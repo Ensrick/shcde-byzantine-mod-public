@@ -1,0 +1,271 @@
+{
+  "status": "24 auxiliary region masks bound; native mask files unchanged",
+  "contract": "R and alpha exclusively from actual native mask; G/B exclusively from raw source region pass. Diagnostic only, never game cutaway.",
+  "limit": "Raw diagnostic Red differs from native Red. Active-output node selection did not resolve it; render/denoising cause is not established. Preserve raw evidence rather than claim identical render output.",
+  "pairs": [
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f0\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f0\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f0\\regions_bound.png",
+      "native_sha256": "f4abdf58f91cdfb0b016db6b86837ea0216f26b65afba0f8efdabb64c0bfdf9e",
+      "raw_sha256": "cc8cf87f56f979ac7e8a7b556c9dced98c9b1cc2fc5ac73fcd4da209610d7662",
+      "bound_sha256": "fcfca52e41c60464e40241e91a6a3948a9004e735216dedec329ebf23627f7a7",
+      "raw_red_max_difference": 141,
+      "raw_red_changed_opaque_pixels": 408,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f1\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f1\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f1\\regions_bound.png",
+      "native_sha256": "d2cd0430221b128c62907a3f588a0fb3dc3814ba2a25d2bf27fcdda64d91c1cf",
+      "raw_sha256": "7c37b657212b145b0239c5b7cc260273c289674ce2ff178754a370f6a3d34a71",
+      "bound_sha256": "9e78c69f4112bbc0f0f84a45551ec758fd19156a216484dc1d5b35055b37fa04",
+      "raw_red_max_difference": 130,
+      "raw_red_changed_opaque_pixels": 374,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f2\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f2\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f2\\regions_bound.png",
+      "native_sha256": "62541b917f956ee84eb572eb12ba060be6e420955b4b4c3234e38a2aeda68392",
+      "raw_sha256": "a340b7c5bd62860da3f560cb1dd348eee64b76947f6d4428c4b9057a03f92784",
+      "bound_sha256": "3f6fbd85ea3cd253071f62da08e6f09952569006d4f8608d32dde7de80386ad5",
+      "raw_red_max_difference": 140,
+      "raw_red_changed_opaque_pixels": 225,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f3\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f3\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f3\\regions_bound.png",
+      "native_sha256": "225c474129de870addffa9d57a5b7e52477f9488566b19b1773ec927ba62fa80",
+      "raw_sha256": "b0a96570dd102170027f41f40c1a35ad3b1cfb443f14a3a2622f651290e83638",
+      "bound_sha256": "065eed9bbfed9e0350e3983f0b908c1a579d0ccd7a03fdbfdb1ea3062b94ed19",
+      "raw_red_max_difference": 165,
+      "raw_red_changed_opaque_pixels": 499,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f4\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f4\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f4\\regions_bound.png",
+      "native_sha256": "52a0fa06e478e580b581775582dbcc39be8ff038d940e7f2c3cf37cff09a9704",
+      "raw_sha256": "390b4dc0448aecac7c75173235fcc0be59a9f2f8c0b5295c8f93a1587d43081e",
+      "bound_sha256": "1e34328b7cdf0061450685e4f21e00c86b35d2cb04f1c2c921ea9dd38abb9d04",
+      "raw_red_max_difference": 168,
+      "raw_red_changed_opaque_pixels": 503,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f5\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f5\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f5\\regions_bound.png",
+      "native_sha256": "6077d5ef60fcd429e515da1dd695b090e10f9bf3f983df5ac31e6dae5f9d8980",
+      "raw_sha256": "dc4519038ba21c8e354782fab0e99177739e85db598d5753cc104d7fd6c74206",
+      "bound_sha256": "1e8e7578a86eef0561ff4f1379e1f215e822891bbf9e37a784bf3a0e1eb12b4d",
+      "raw_red_max_difference": 103,
+      "raw_red_changed_opaque_pixels": 244,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f6\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f6\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f6\\regions_bound.png",
+      "native_sha256": "346a1b526668015e7f46644f9bd73cb2d62e95e9af6a810632930f14977351d4",
+      "raw_sha256": "7e60c4f960a7e0eea6ce766aa97a71fa0cbced3a187c1d5f4dfa780f938bb282",
+      "bound_sha256": "0ba377c1759aba4e5f95d0f72af7e19758bf302a3b9c431b57231a116b60b14c",
+      "raw_red_max_difference": 108,
+      "raw_red_changed_opaque_pixels": 266,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f7\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f7\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\kite\\f7\\regions_bound.png",
+      "native_sha256": "47a91e5d320796d279cf240723172222f41d4cbcef9a3000a11e21bdb761deee",
+      "raw_sha256": "8cf701bebc74e85eb3cb1fcea777e73fa67bf2cb8f6c701cd20ffe39e41f0db0",
+      "bound_sha256": "a27f031922db844dfe6cc3f22e3b64e65c4092d655b4276f945a8bf49ae1b241",
+      "raw_red_max_difference": 121,
+      "raw_red_changed_opaque_pixels": 306,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f0\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f0\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f0\\regions_bound.png",
+      "native_sha256": "b8b329c330ef1ab228bc14ae9f6140d01abeaf6ccb6c7c69de6c060e49986fbe",
+      "raw_sha256": "518f82d4ba0368c1fb5399315f8e9db6ec5d2208d9f27923a2616f3b9b95d9f1",
+      "bound_sha256": "ed0c16b129a2ec949c69aad9a4d4bf7ac199b049f7718588228c5298a3725579",
+      "raw_red_max_difference": 105,
+      "raw_red_changed_opaque_pixels": 79,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f1\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f1\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f1\\regions_bound.png",
+      "native_sha256": "cdf8b4c70f9e73946d2f6fcf7ba54b9c84a3f3d9d53b88cdf28054c600248d4c",
+      "raw_sha256": "321d5a5cbdad43a520ca3e0bb2c9f0e7ba17bb0fa7c4e93e91fe200fca0dba25",
+      "bound_sha256": "028556bea1e36a740eddba9bba081435223859f1fa59a0382db0da418d9a6037",
+      "raw_red_max_difference": 190,
+      "raw_red_changed_opaque_pixels": 116,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f2\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f2\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f2\\regions_bound.png",
+      "native_sha256": "9a0b5f9d4c60b4ca72cb2079c4fa1710e15a34a07c5f3c662a003240621f1807",
+      "raw_sha256": "42836df5c3c760a260659e0989e0a926d403364968b3e6b9e3a883e3b8ba2e42",
+      "bound_sha256": "e835f779186315c14885e6dfe4b4bd530d9bb04afb81fbcf31aab042da52cbf9",
+      "raw_red_max_difference": 136,
+      "raw_red_changed_opaque_pixels": 293,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f3\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f3\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f3\\regions_bound.png",
+      "native_sha256": "91edeb204d48b9eafa13bc2fbeacc14afb8361dea34603ff7f3d12035e778e9e",
+      "raw_sha256": "a9276a7bb2bf899f961db943a7723fce1eaa908a427a6337230b1c09e6fd294f",
+      "bound_sha256": "35b5dbe4cb3682513444d5b071eb8f1213fe032f8bc8e3c417fbc1ae830e6852",
+      "raw_red_max_difference": 97,
+      "raw_red_changed_opaque_pixels": 641,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f4\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f4\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f4\\regions_bound.png",
+      "native_sha256": "9a2e871d86e6ae363b16beacad2e9e450aec8322f5edecb1b98fafaa30b60cfc",
+      "raw_sha256": "97cfa16161185da0e07640f65b57c7e55eecb351ce5054abeca13274b4f62131",
+      "bound_sha256": "3e37ea4a05f173cc1ca415cf284b4c73d673fe9c2975c4f4866ee62a10900541",
+      "raw_red_max_difference": 143,
+      "raw_red_changed_opaque_pixels": 587,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f5\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f5\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f5\\regions_bound.png",
+      "native_sha256": "5f6b060acb93f3e96b675c3787b11efe3ad54f25b9f6300cde53e5b65a9309cb",
+      "raw_sha256": "23b5ba77c79405440d3f9c719ba39ec7954c9e80a935b07d4c9e51e16c891218",
+      "bound_sha256": "aba3d850e0bcb0f05acfb68e603af8def8a9c46dd88f44524840d348f5e8016f",
+      "raw_red_max_difference": 178,
+      "raw_red_changed_opaque_pixels": 343,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f6\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f6\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f6\\regions_bound.png",
+      "native_sha256": "de6ccca17dc8750995f99fa810554ae263d8d2fdbc56bf718cdeb186723f7a2d",
+      "raw_sha256": "e2fa10edcc46ac227dce38bd044a6b9ff2152d56728939d255c14bc583d14565",
+      "bound_sha256": "43bc0eeb042d19827b3b6f8574935f8f42ea351ad4b6453b2ff2e7dc8e2a5b84",
+      "raw_red_max_difference": 182,
+      "raw_red_changed_opaque_pixels": 130,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f7\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f7\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot1\\Vanguard\\native\\triangular\\f7\\regions_bound.png",
+      "native_sha256": "6f104a4133cafef06e7bd9cab8b159e1e22e0f59e84b7996181558476a83b6ab",
+      "raw_sha256": "36aca8d000e5443ad0719e5c70738bb97993c559c72cbf5c43f7f2d7e355550c",
+      "bound_sha256": "0f3dee8b1e5a1f200c345cc0b0892a9958233e8cfee3847cd8bd3d11ca281994",
+      "raw_red_max_difference": 129,
+      "raw_red_changed_opaque_pixels": 38,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native0\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native0\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native0\\regions_bound.png",
+      "native_sha256": "e82dc388e185aab3ce40a6c4caba194edf5c94cc3e7d1aaab72c24862e3f34f6",
+      "raw_sha256": "77e87b8b121a68ec7d742c043eb594affa92e2237f13b8d90923ba9f287a6368",
+      "bound_sha256": "b5e47c4d49d8ae3bfbc037bf2a25236b4632bb48fe03ad54b973a4ce5f57bb86",
+      "raw_red_max_difference": 152,
+      "raw_red_changed_opaque_pixels": 1075,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native1\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native1\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native1\\regions_bound.png",
+      "native_sha256": "51fef9aac5fc105078d49e9171654ebdd7defc1ad021c4725195fdaaa3535721",
+      "raw_sha256": "b15ef964901f448bae769983c0a8c860c8ac2f3eeaa43c2bb74b0aba33feadd6",
+      "bound_sha256": "0ed96e70f3fdb4f09c91321dfe67501d317ffdb78efdb03a891edd6b9edf3c0c",
+      "raw_red_max_difference": 132,
+      "raw_red_changed_opaque_pixels": 466,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native2\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native2\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native2\\regions_bound.png",
+      "native_sha256": "8b0d4e25d536bed3a532e259524baaf204c0d54c37a1bcab7113e9d7b0250e32",
+      "raw_sha256": "0bfd8c2466143f8922fa5733e62e945da00157a02b957aff01b44215dff89a37",
+      "bound_sha256": "e900f271a986aa040945dd7f81195cce60e045ca6cd56b4e46a9ad1e52bca4e3",
+      "raw_red_max_difference": 120,
+      "raw_red_changed_opaque_pixels": 621,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native3\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native3\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native3\\regions_bound.png",
+      "native_sha256": "b351cbe2bb1bd7ffcf9f64e160bb07244288d532577ec682fad21ee1d768abc0",
+      "raw_sha256": "f150fd71daedfbc6808ea3f641aa8d25845171ea79e884b6e3c658a83afa1ddc",
+      "bound_sha256": "9e8341d8c10cf37bd56fdcc571e77c8dde6a9d00baf2f76e830c0eb56a42b617",
+      "raw_red_max_difference": 185,
+      "raw_red_changed_opaque_pixels": 827,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native4\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native4\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native4\\regions_bound.png",
+      "native_sha256": "fef1bacdcad75dbc725346a18febdf1d91cb99815fab3214241b750a958317a2",
+      "raw_sha256": "205ab22083ebc2a4198947b15c0c835e89f531482b97b98a6880b8b6df694bee",
+      "bound_sha256": "9a5329071403df42434a86b2ce5b027579351ada756f107826ec05d54221ee19",
+      "raw_red_max_difference": 165,
+      "raw_red_changed_opaque_pixels": 678,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native5\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native5\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native5\\regions_bound.png",
+      "native_sha256": "c1e690b844d41eddd55cf2d8b9d83e15fc051f05c4cb45a272e11226df6b2a04",
+      "raw_sha256": "0fe975d582b27cba851c067d0e63c3fa36847ba309a9363e60063b42aff44f0c",
+      "bound_sha256": "a8af6ca3996a9e835a67e315f3742d61ae02f149f16538588336a8657c807b31",
+      "raw_red_max_difference": 138,
+      "raw_red_changed_opaque_pixels": 407,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native6\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native6\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native6\\regions_bound.png",
+      "native_sha256": "d41842e9d95de5aa6173ece9fca9b99c8f4c18965d9f031b37a1f84b33d7d3a1",
+      "raw_sha256": "f47f3ab18cd83291a078190b512518025c212a0a04c73a0c45a356c34aff26b4",
+      "bound_sha256": "31c8897281529c40e44b1f9fa8ae5d157b287ed612883f32eea862fd26e7f73b",
+      "raw_red_max_difference": 150,
+      "raw_red_changed_opaque_pixels": 943,
+      "raw_alpha_changed_pixels": 0
+    },
+    {
+      "native_mask": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native7\\mask.png",
+      "raw_region_pass": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native7\\regions.png",
+      "bound_regions": "C:\\CodexArtReviews\\team_color_standard_r3\\pilot3\\IconBearer\\raw\\eagle\\native7\\regions_bound.png",
+      "native_sha256": "f1570542d11838ccc0076cd838896e6bdc7c7c0f72b7f248ec76efa0a3d9bc1f",
+      "raw_sha256": "f3da2495a29daa1ae13e341f2c7beaf8076d2da78902f609373df9d08d1b0bd3",
+      "bound_sha256": "d9219784d274e00f5340c5ec7097dd281c8c98ea859db359c47165eaef8e3fc0",
+      "raw_red_max_difference": 146,
+      "raw_red_changed_opaque_pixels": 1144,
+      "raw_alpha_changed_pixels": 0
+    }
+  ]
+}

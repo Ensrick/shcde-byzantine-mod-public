@@ -1,0 +1,17 @@
+{
+  "schema": "byzantine_unit_color_standard/1",
+  "stage": "Native shader/palette and white-on-yellow scope confirmed; source brightness calibration candidate awaits author verdict",
+  "palette_source": "art/sentinel/review/team_depth_r65/native_palette.json",
+  "reference_units": ["body_archer", "body_spearman"],
+  "reference_facings": [0, 1, 2, 3, 4, 5, 6, 7],
+  "shader_domain": "encoded PNG RGB, matching native Gamma rendering",
+  "shader_formula": "spriteRGB*((1-maskR)+maskR*resolvedDisplayedTeamRGB)",
+  "solid_selection": {"alpha_min": 250, "team_mask_red_min": 230, "semantic_region_channel_min": 230},
+  "canonical_neutral_range_factor": [0.9, 1.1],
+  "all_facings_neutral_range_factor": [0.8, 1.2],
+  "range_role": "Engineering screening guidance around measured pooled stock neutral median; never automatic source/live acceptance",
+  "team_mask": {"new_solid_team_field": 1.0, "fixed_artwork": 0.0, "edge_coverage": "retain source antialiasing; do not add pale fill by weakening team R"},
+  "yellow_artwork": {"selection": "resolved native renderer RGB, not player owner number", "gold_shield_and_standard_artwork": "white", "other_team_colors": "gold", "existing_white_artwork": "white", "excluded": ["equipment metal", "armor trim", "standard fittings"]},
+  "review_requirements": ["stock Archer and Spearman beside source candidate", "all eight displayed team colors", "all eight native facings", "measure shield/cloth/banner separately", "same saved pose, camera and lights before/after", "exact native palette and actual masks", "source approval before full paired sprite bake", "installed-current-version author verdict separately"],
+  "forbidden_calibration": ["change native team palette", "infer artwork from finished sprite hue", "grade finished atlases to compensate for source material", "flatten every shadow to the median", "average shield and clothing together to hide a dark or bright component"]
+}

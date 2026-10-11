@@ -1,0 +1,168 @@
+{
+  "status": "Read-only extracted stock references; no game mutation",
+  "selection": "alpha>=250 AND maskR>=230; actual mask retained for shader",
+  "palette_path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\review\\team_depth_r65\\native_palette.json",
+  "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+  "shader": "encoded RGB * ((1-maskR/255) + maskR/255 * native resolved team RGB)",
+  "units": {
+    "archer": {
+      "neutral_median": 131.0,
+      "neutral_p10_p90": [
+        79.99999999999999,
+        188.5
+      ],
+      "team_medians": {
+        "red": 35.087,
+        "blue": 63.998,
+        "orange": 72.78779999999999,
+        "yellow": 106.472,
+        "purple": 40.595,
+        "black": 57.0,
+        "light_blue": 109.9434,
+        "green": 87.8332
+      },
+      "solid_team_pixels_per_view": [
+        265,
+        297,
+        289,
+        331,
+        234,
+        310,
+        355,
+        365
+      ],
+      "inputs": {
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-0.png": "6ea1448025e59a48474a0bb6f84568321429afddb99408c89adbbf822932b2c9",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-0_m.png": "93335398154e03ce230084f39baeeb1e4aed62d7cdc2a39a011a0265000a821e",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-1.png": "b74f836c0bf6994aeaf73dd16272491e343c9a465adae5e70b7b028f06789599",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-1_m.png": "460ba61e4f9de860f7a39ee17d1ffd5beb4e2e36110b4309bbfdb104f90f165b",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-2.png": "07a341f0973a6a2b00db742ed64cdaaf5b2ec2948089854d6a43ea6332e7293b",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-2_m.png": "e0dd288da4b84631da39c4c381fa44fc9701bf5e886891712ac2a4f1c68baa89",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-3.png": "ed4134f8050536a7498e94b2b1aeea317567e7b60aa7a1759b0ce74c1755bc0b",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-3_m.png": "4d9f7cabcad2ccb13ce83ad6b5d89a5aeb16e5a185980214679d1ec8fcfbb06c",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-4.png": "eef9aa8b9baeec143a766c539e0d12cd68d137a3f66b3da76f2ff555b8b2d5ea",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-4_m.png": "eac3a184ab68dd13b0d5b6ebac270272763836b9cd61cfba8185346209f368cd",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-5.png": "ae7a077c349187faff1de0cac08b7c638ef3f35f328359f00b3332705f91a39e",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-5_m.png": "2c1b599202d1942bcfded14af13a555cbc349b8dfa99b199f83766a50076aa2b",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-6.png": "0af14ba0b82bd496e7fdd7216f6a5bb88057067ad2f8b7d1b192c0683d6249dc",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-6_m.png": "480e53a88e7062c0e54ed09d46cfd702cc186706c44d8b4bb641fe2686cb91b1",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-7.png": "ac361398251524d7d302bb5b9d3e8bbd9b9c0b76bcd7d8d4bf495e8c490f639d",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-7_m.png": "e780a35e5253f7c8ac75c059af1f1b3a61cba9e7003556ce9de3a5b83914bbe5"
+      }
+    },
+    "spearman": {
+      "neutral_median": 117.99999999999999,
+      "neutral_p10_p90": [
+        22.954720000000002,
+        194.51496000000017
+      ],
+      "team_medians": {
+        "red": 32.0818,
+        "blue": 57.5224,
+        "orange": 65.868,
+        "yellow": 95.61639999999998,
+        "purple": 37.0266,
+        "black": 52.072199999999995,
+        "light_blue": 98.8568,
+        "green": 78.82619999999999
+      },
+      "solid_team_pixels_per_view": [
+        204,
+        99,
+        150,
+        219,
+        166,
+        76,
+        201,
+        290
+      ],
+      "inputs": {
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-0.png": "63649f1f925c640b095483d0439302f5e9efc8b4c3c1d62dfbb93d5cded4bffd",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-0_m.png": "676e4ee2caa59aa1721b085a8bfd6b78fbdd6e5ae9d4c8534246dc3c480d0b4c",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-1.png": "e297506d1c396e72ea079200fb04da9d7a541e9d729b6fae05cd1638b97d0cbf",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-1_m.png": "04165c74bcafa1e2dfd2c2cee83c3f738abbd58ff0a1d9c5ec790895b7b1b56a",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-2.png": "d6c435de166a7e755be0bc748677b122e8e093978ccf110ab87ba57691ea3962",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-2_m.png": "d021c0bd86762cb86047131f592978eab1980df6a87aaedf3220e4ab4a9ad6cd",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-3.png": "76c636f4a9f1be315babed7297454ae6f35de0191332725038c5d267278546d7",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-3_m.png": "1337b8ca4a15250aaed8e62fe9063fa372f164b492692e82f4b2868843e54eda",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-4.png": "5e1dd0f33000330e546870ad0db28a45ff638fff04e0bb15dfec616253fdc949",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-4_m.png": "813d6d0359469e911bda72214f128e44096430ff015a3498fca183a1b7395c82",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-5.png": "623ef84ddd09424f59f5d38c88286be54b4d6a30518f41328dcc258292a798c0",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-5_m.png": "8b897a805d41ea7e580aa0eb479e1e312962b0734b040d2eb6b5c43121960f1c",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-6.png": "3dd3268cf51d6300ed70feb42214b2e5e7d904d4de981425511510716558ea0a",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-6_m.png": "c4c10cf18c19d66a44104832b4f0bf60428ae7af8b142abe1075957c9d505900",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-7.png": "625eeb240965f607d8810073b5579edd2ab1c32374e44b92b9688a98e2a78188",
+        "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-7_m.png": "261d8de55d2d91a37e4eb21a51791a0b5f76a2585aec54dd78904df0b3182e04"
+      }
+    }
+  },
+  "combined": {
+    "neutral_median": 128.0,
+    "neutral_p10_p90": [
+      50.99999999999999,
+      190.49859999999998
+    ],
+    "team_medians": {
+      "red": 34.4296,
+      "blue": 62.1384,
+      "orange": 71.4348,
+      "yellow": 103.74759999999999,
+      "purple": 39.669599999999996,
+      "black": 56.136399999999995,
+      "light_blue": 107.3686,
+      "green": 85.825
+    },
+    "solid_team_pixels_per_view": [
+      265,
+      297,
+      289,
+      331,
+      234,
+      310,
+      355,
+      365,
+      204,
+      99,
+      150,
+      219,
+      166,
+      76,
+      201,
+      290
+    ],
+    "inputs": {
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-0.png": "6ea1448025e59a48474a0bb6f84568321429afddb99408c89adbbf822932b2c9",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-0_m.png": "93335398154e03ce230084f39baeeb1e4aed62d7cdc2a39a011a0265000a821e",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-1.png": "b74f836c0bf6994aeaf73dd16272491e343c9a465adae5e70b7b028f06789599",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-1_m.png": "460ba61e4f9de860f7a39ee17d1ffd5beb4e2e36110b4309bbfdb104f90f165b",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-2.png": "07a341f0973a6a2b00db742ed64cdaaf5b2ec2948089854d6a43ea6332e7293b",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-2_m.png": "e0dd288da4b84631da39c4c381fa44fc9701bf5e886891712ac2a4f1c68baa89",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-3.png": "ed4134f8050536a7498e94b2b1aeea317567e7b60aa7a1759b0ce74c1755bc0b",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-3_m.png": "4d9f7cabcad2ccb13ce83ad6b5d89a5aeb16e5a185980214679d1ec8fcfbb06c",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-4.png": "eef9aa8b9baeec143a766c539e0d12cd68d137a3f66b3da76f2ff555b8b2d5ea",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-4_m.png": "eac3a184ab68dd13b0d5b6ebac270272763836b9cd61cfba8185346209f368cd",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-5.png": "ae7a077c349187faff1de0cac08b7c638ef3f35f328359f00b3332705f91a39e",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-5_m.png": "2c1b599202d1942bcfded14af13a555cbc349b8dfa99b199f83766a50076aa2b",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-6.png": "0af14ba0b82bd496e7fdd7216f6a5bb88057067ad2f8b7d1b192c0683d6249dc",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-6_m.png": "480e53a88e7062c0e54ed09d46cfd702cc186706c44d8b4bb641fe2686cb91b1",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-7.png": "ac361398251524d7d302bb5b9d3e8bbd9b9c0b76bcd7d8d4bf495e8c490f639d",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_archer-7_m.png": "e780a35e5253f7c8ac75c059af1f1b3a61cba9e7003556ce9de3a5b83914bbe5",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-0.png": "63649f1f925c640b095483d0439302f5e9efc8b4c3c1d62dfbb93d5cded4bffd",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-0_m.png": "676e4ee2caa59aa1721b085a8bfd6b78fbdd6e5ae9d4c8534246dc3c480d0b4c",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-1.png": "e297506d1c396e72ea079200fb04da9d7a541e9d729b6fae05cd1638b97d0cbf",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-1_m.png": "04165c74bcafa1e2dfd2c2cee83c3f738abbd58ff0a1d9c5ec790895b7b1b56a",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-2.png": "d6c435de166a7e755be0bc748677b122e8e093978ccf110ab87ba57691ea3962",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-2_m.png": "d021c0bd86762cb86047131f592978eab1980df6a87aaedf3220e4ab4a9ad6cd",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-3.png": "76c636f4a9f1be315babed7297454ae6f35de0191332725038c5d267278546d7",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-3_m.png": "1337b8ca4a15250aaed8e62fe9063fa372f164b492692e82f4b2868843e54eda",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-4.png": "5e1dd0f33000330e546870ad0db28a45ff638fff04e0bb15dfec616253fdc949",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-4_m.png": "813d6d0359469e911bda72214f128e44096430ff015a3498fca183a1b7395c82",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-5.png": "623ef84ddd09424f59f5d38c88286be54b4d6a30518f41328dcc258292a798c0",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-5_m.png": "8b897a805d41ea7e580aa0eb479e1e312962b0734b040d2eb6b5c43121960f1c",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-6.png": "3dd3268cf51d6300ed70feb42214b2e5e7d904d4de981425511510716558ea0a",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-6_m.png": "c4c10cf18c19d66a44104832b4f0bf60428ae7af8b142abe1075957c9d505900",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-7.png": "625eeb240965f607d8810073b5579edd2ab1c32374e44b92b9688a98e2a78188",
+      "C:\\CodexArtReviews\\team_color_standard_r3\\current_native\\body_spearman-7_m.png": "261d8de55d2d91a37e4eb21a51791a0b5f76a2585aec54dd78904df0b3182e04"
+    }
+  }
+}
