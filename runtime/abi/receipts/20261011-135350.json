@@ -1,0 +1,57 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-11T13:54:14.359525-05:00",
+  "toolsCommit": "069a571f5469519ff6f0a4a0874719aa2ffabea9",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261011-135350",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll",
+      "sha256": "3DD767D12A339AB81B85AB10E2B1719E880B47447F4C5F2516588666A1B58D87",
+      "inputSha256": "7852380FC183CB8C3255AE1A0324550C97C1B91BDDCA4B4E6E7AB56FB9261189",
+      "sourceCommit": "3e6bda2dec9bc8f366782cdd81500413f7de3641",
+      "version": "0.2.1",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/info.json",
+      "sha256": "025B73DECD1F6C8938C5D9DF57E525F0762256D2B2AA955B04D4223330484065",
+      "inputSha256": "C34803224AA150AD2F4E89B0AD16CE36167AF6CF475732D143DE6B5FADAEAE8D",
+      "sourceCommit": "3e6bda2dec9bc8f366782cdd81500413f7de3641",
+      "version": "0.2.1",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/README.md",
+      "sha256": "31E944E261924757F9AF8316A2B35A1A85BC0E8E23318E7B4464880D7B21CCCE",
+      "inputSha256": "3A74A8C5C71CA7489151D4BF50756640849530AA537456BA9AC1DAA14EFD9920",
+      "sourceCommit": "3e6bda2dec9bc8f366782cdd81500413f7de3641",
+      "version": "0.2.1",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/AUDIT.md",
+      "sha256": "6A5C2177E46851EFF3C588A8FC3769FC5A4BEEA3D3097F4BF5A48C0EA22F5377",
+      "inputSha256": "5900807EFED5B5309AC85A143A637A2B432AB49C63350E334D67C86AFB3E4A2D",
+      "sourceCommit": "3e6bda2dec9bc8f366782cdd81500413f7de3641",
+      "version": "0.2.1",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/CHANGELOG.md",
+      "sha256": "D4A8AA18A988920850FEA749AF01CE775FA8C9537B716D8DCE2E39176A3465A0",
+      "inputSha256": null,
+      "sourceCommit": "3e6bda2dec9bc8f366782cdd81500413f7de3641",
+      "version": "0.2.1",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 4588,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 27 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}
