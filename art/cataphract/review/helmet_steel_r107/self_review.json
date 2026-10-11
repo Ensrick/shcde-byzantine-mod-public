@@ -1,0 +1,50 @@
+{
+  "status": "PROPOSED",
+  "author_review": "PENDING",
+  "candidate_sha256": "915db77b314135bbc21ea8dc4639d526ad4a01259e3ec03cd26894a778ec17f3",
+  "source_sha256": "437131894aac1a4bbb25a04ed84622ee0664aa387ec6519ed1c1fa6e6cce4546",
+  "native_images_inspected": 14,
+  "independent_reviewer": false,
+  "complete_motion_review_claimed": false,
+  "observations": [
+    "The shell and hanging scales show a modest visible brightness lift, with original rivets, wear/mottle and dark recesses retained.",
+    "Both original steel armor options use the same revised helmet under matched light/pose/camera.",
+    "Front, side, rear and full-horse views retain helmet shape/seat and original armor, cloth, equipment and figure appearance.",
+    "Native-density proofs retain a readable steel highlight; this diagnostic still is not a shipped sprite or in-game acceptance."
+  ],
+  "render_receipt_sha256": "7d358983e75a3341f23bebc3dc4e027701f763d5513a1b3c77a5bd848fe88eaf",
+  "saved_checks_sha256": "591486ee4d64ed49eea2984e720267252038e8bb9018a48fd681fce616d99100",
+  "whole_figure_native_bright_pixel_counts": [
+    {
+      "stage": "before",
+      "armor": "lamellar",
+      "scope": "Whole visible native-density figure, not helmet-only",
+      "visible_pixels": 4457,
+      "all_rgb_at_least_250": 0
+    },
+    {
+      "stage": "before",
+      "armor": "scale",
+      "scope": "Whole visible native-density figure, not helmet-only",
+      "visible_pixels": 4385,
+      "all_rgb_at_least_250": 7
+    },
+    {
+      "stage": "after",
+      "armor": "lamellar",
+      "scope": "Whole visible native-density figure, not helmet-only",
+      "visible_pixels": 4457,
+      "all_rgb_at_least_250": 0
+    },
+    {
+      "stage": "after",
+      "armor": "scale",
+      "scope": "Whole visible native-density figure, not helmet-only",
+      "visible_pixels": 4385,
+      "all_rgb_at_least_250": 7
+    }
+  ],
+  "limits": "Material-only source preservation and manual still review. No new anatomical/contact/full-action approval. Exact tone remains for author review; propagation to other native actions, full export and game acceptance remain open.",
+  "installed": false,
+  "sprite_exported": false
+}

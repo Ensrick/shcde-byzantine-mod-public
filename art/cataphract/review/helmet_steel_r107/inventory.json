@@ -1,0 +1,739 @@
+{
+  "object": "R93_Cataphract_Helmet",
+  "vertices": 2206,
+  "polygons": 1992,
+  "materials": [
+    {
+      "slot": 0,
+      "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "link": "DATA",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "ShaderNodeBsdfPrincipled",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.8600000143051147,
+            "Roughness": 0.30000001192092896,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "ShaderNodeTexImage",
+          "image": "sheffrator_helmet_basecolor_1024.001",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "ShaderNodeTexImage",
+          "image": "sheffrator_helmet_normal_1024.001",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "ShaderNodeNormalMap",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "ShaderNodeMix",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Surface_Coordinates",
+          "type": "ShaderNodeTexCoord",
+          "image": null,
+          "inputs": {}
+        },
+        {
+          "name": "R33_Steel_Mottle",
+          "type": "ShaderNodeTexNoise",
+          "image": null,
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "W": 0.0,
+            "Scale": 38.0,
+            "Detail": 3.0,
+            "Roughness": 0.6499999761581421,
+            "Lacunarity": 2.0,
+            "Offset": 0.0,
+            "Gain": 1.0,
+            "Distortion": 0.0
+          }
+        },
+        {
+          "name": "R33_Worn_Steel_Tone",
+          "type": "ShaderNodeValToRGB",
+          "image": null,
+          "ramp": [
+            {
+              "position": 0.0,
+              "color": [
+                0.3799999952316284,
+                0.36000001430511475,
+                0.3499999940395355,
+                1.0
+              ]
+            },
+            {
+              "position": 1.0,
+              "color": [
+                0.7200000286102295,
+                0.699999988079071,
+                0.6800000071525574,
+                1.0
+              ]
+            }
+          ],
+          "inputs": {
+            "Fac": 0.5
+          }
+        },
+        {
+          "name": "R33_Keep_Native_Texture",
+          "type": "ShaderNodeMixRGB",
+          "image": null,
+          "inputs": {
+            "Fac": 1.0,
+            "Color1": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            "Color2": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Steel_Roughness",
+          "type": "ShaderNodeMapRange",
+          "image": null,
+          "inputs": {
+            "Value": 1.0,
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Subtle_Surface_Wear",
+          "type": "ShaderNodeBump",
+          "image": null,
+          "inputs": {
+            "Strength": 0.11999999731779099,
+            "Distance": 0.0010000000474974513,
+            "Height": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "R33_Surface_Coordinates",
+          "Object",
+          "R33_Steel_Mottle",
+          "Vector"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Worn_Steel_Tone",
+          "Fac"
+        ],
+        [
+          "Mix",
+          "Result",
+          "R33_Keep_Native_Texture",
+          "Color1"
+        ],
+        [
+          "R33_Worn_Steel_Tone",
+          "Color",
+          "R33_Keep_Native_Texture",
+          "Color2"
+        ],
+        [
+          "R33_Keep_Native_Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Steel_Roughness",
+          "Value"
+        ],
+        [
+          "R33_Steel_Roughness",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Subtle_Surface_Wear",
+          "Height"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "R33_Subtle_Surface_Wear",
+          "Normal"
+        ],
+        [
+          "R33_Subtle_Surface_Wear",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "link": "DATA",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "ShaderNodeBsdfPrincipled",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.8600000143051147,
+            "Roughness": 0.5,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "ShaderNodeTexImage",
+          "image": "sheffrator_helmet_basecolor_1024.001",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "ShaderNodeTexImage",
+          "image": "sheffrator_helmet_normal_1024.001",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "ShaderNodeNormalMap",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "ShaderNodeMix",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Surface_Coordinates",
+          "type": "ShaderNodeTexCoord",
+          "image": null,
+          "inputs": {}
+        },
+        {
+          "name": "R33_Steel_Mottle",
+          "type": "ShaderNodeTexNoise",
+          "image": null,
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "W": 0.0,
+            "Scale": 38.0,
+            "Detail": 3.0,
+            "Roughness": 0.6499999761581421,
+            "Lacunarity": 2.0,
+            "Offset": 0.0,
+            "Gain": 1.0,
+            "Distortion": 0.0
+          }
+        },
+        {
+          "name": "R33_Worn_Steel_Tone",
+          "type": "ShaderNodeValToRGB",
+          "image": null,
+          "ramp": [
+            {
+              "position": 0.0,
+              "color": [
+                0.3799999952316284,
+                0.36000001430511475,
+                0.3499999940395355,
+                1.0
+              ]
+            },
+            {
+              "position": 1.0,
+              "color": [
+                0.7200000286102295,
+                0.699999988079071,
+                0.6800000071525574,
+                1.0
+              ]
+            }
+          ],
+          "inputs": {
+            "Fac": 0.5
+          }
+        },
+        {
+          "name": "R33_Keep_Native_Texture",
+          "type": "ShaderNodeMixRGB",
+          "image": null,
+          "inputs": {
+            "Fac": 1.0,
+            "Color1": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            "Color2": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Steel_Roughness",
+          "type": "ShaderNodeMapRange",
+          "image": null,
+          "inputs": {
+            "Value": 1.0,
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R33_Subtle_Surface_Wear",
+          "type": "ShaderNodeBump",
+          "image": null,
+          "inputs": {
+            "Strength": 0.11999999731779099,
+            "Distance": 0.0010000000474974513,
+            "Height": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "R33_Surface_Coordinates",
+          "Object",
+          "R33_Steel_Mottle",
+          "Vector"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Worn_Steel_Tone",
+          "Fac"
+        ],
+        [
+          "Mix",
+          "Result",
+          "R33_Keep_Native_Texture",
+          "Color1"
+        ],
+        [
+          "R33_Worn_Steel_Tone",
+          "Color",
+          "R33_Keep_Native_Texture",
+          "Color2"
+        ],
+        [
+          "R33_Keep_Native_Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Steel_Roughness",
+          "Value"
+        ],
+        [
+          "R33_Steel_Roughness",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Subtle_Surface_Wear",
+          "Height"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "R33_Subtle_Surface_Wear",
+          "Normal"
+        ],
+        [
+          "R33_Subtle_Surface_Wear",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    }
+  ]
+}

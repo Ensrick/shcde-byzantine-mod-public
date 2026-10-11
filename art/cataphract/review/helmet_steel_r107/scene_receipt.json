@@ -1,0 +1,94 @@
+{
+  "source": "art/cataphract/review/forward_height_armor_r106/_work/Cataphract_Forward_Thrust_Height_R106.blend",
+  "source_sha256": "437131894aac1a4bbb25a04ed84622ee0664aa387ec6519ed1c1fa6e6cce4546",
+  "scene": "art/cataphract/review/helmet_steel_r107/_work/Cataphract_Helmet_Steel_R107.blend",
+  "scene_sha256": "915db77b314135bbc21ea8dc4639d526ad4a01259e3ec03cd26894a778ec17f3",
+  "helmet_object": "R93_Cataphract_Helmet",
+  "linear_albedo_multiplier": 1.3,
+  "materials": [
+    {
+      "slot": 0,
+      "original": "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "candidate": "R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "faces": 1614,
+      "tone_before": [
+        [
+          0.3799999952316284,
+          0.36000001430511475,
+          0.3499999940395355,
+          1.0
+        ],
+        [
+          0.7200000286102295,
+          0.699999988079071,
+          0.6800000071525574,
+          1.0
+        ]
+      ],
+      "tone_after": [
+        [
+          0.49399998784065247,
+          0.46800002455711365,
+          0.45499998331069946,
+          1.0
+        ],
+        [
+          0.9360000491142273,
+          0.9099999666213989,
+          0.8840000033378601,
+          1.0
+        ]
+      ],
+      "original_shader_hash": "1aabf2501242135bb8a49085c29332ed0ff037b464301353da0b084a9ccf576f",
+      "candidate_shader_hash": "e120cd149de74665a98f1634302e91f46af06a464cfe07a70ba4e8bc6d93b083"
+    },
+    {
+      "slot": 1,
+      "original": "Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "candidate": "R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "faces": 378,
+      "tone_before": [
+        [
+          0.3799999952316284,
+          0.36000001430511475,
+          0.3499999940395355,
+          1.0
+        ],
+        [
+          0.7200000286102295,
+          0.699999988079071,
+          0.6800000071525574,
+          1.0
+        ]
+      ],
+      "tone_after": [
+        [
+          0.49399998784065247,
+          0.46800002455711365,
+          0.45499998331069946,
+          1.0
+        ],
+        [
+          0.9360000491142273,
+          0.9099999666213989,
+          0.8840000033378601,
+          1.0
+        ]
+      ],
+      "original_shader_hash": "6a341690dd266d3cc4d8a06b292b9bc33771e5193fba6c5cd94938914aed6ce6",
+      "candidate_shader_hash": "12a1fe0151f2b36961021d3993d066fe9380ae5741eaf58ba27c3f4c72d29004"
+    }
+  ],
+  "native_reopened": true,
+  "preserved": {
+    "mesh_uv_weights_shapes": 100,
+    "original_materials": 105,
+    "original_images": 83,
+    "all_actions": 20,
+    "all_object_and_attachment_states": true,
+    "rigs": 2,
+    "sampled_motion_phases": 11
+  },
+  "scope": "Two private OBJECT slots; only native worn-steel tone ramp RGB altered. Original albedo/normal/wear, metallic/roughness, team colors and all model/action data unchanged.",
+  "status": "PROPOSED; author review pending; no export/install"
+}
