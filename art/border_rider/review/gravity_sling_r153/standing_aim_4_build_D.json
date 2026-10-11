@@ -1,0 +1,1032 @@
+{
+  "id": "standing_aim_4",
+  "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_4_Bow_Invisible_R147.blend",
+  "source_sha256": "07dd2935ffeed0a8295b6eb653dcbfe36141184027059445151cb4ca14ed2a4e",
+  "candidate": "art/border_rider/review/gravity_sling_r153/_work/Border_Rider_standing_aim_4_Gravity_R153D.blend",
+  "candidate_sha256": "e1966b34c2b02d2d66ed91d325592a13f1bef912ab618aab7deadb54b410589d",
+  "original_mesh_fingerprints": {
+    "Male_Peasant_Arms": "14cecd2457067aefdc8b260ca0e68bce9e7b286b7a6bf48af02cb23626b1f4d6",
+    "Male_Peasant_Body": "4125019fea857a9961464d0c6868390180fdbfb6966737b21d0fa1ecdd22c391",
+    "Male_Peasant_Feet": "4c7f2aeacbc7c6cc06d44e92a93e11513f94a6884149610677faa23a6043597c",
+    "Male_Peasant_Legs": "38f7c2b87f605a9a17b7de55cf8a2640440b90c592e4c7823e2d0e811e3913b1",
+    "Shared_Humanoid_Rectangular_Buckle": "76734c8c1c84b1efc21a5efd645cf9bd2aa463957e201593d9b0c780235f2600",
+    "CC0_Eyebrows": "e046e03d4431afc5d49433f6784a67ad098acb8db68520aa3ac7b45212739383",
+    "CC0_Eyes": "ea47b1119701c2ba03a6fed7a032f66b1b4e64e7dd1c806b0b2cd659985fee50",
+    "CC0_Head_Only": "f3e27688822e7dc8a4a59212a039e5fe854b2973bebc755d3728921a23181c21",
+    "Ground": "8abd1e5447535f89b55f639de3a980dce22cd4a8a751855160f71c9c4baba8b1",
+    "Byzantine_Padded_Sleeve_L": "45f00d0b6087fbfb6b13fa41a6e0c8ed548a7be0a4ea0b21730dcea43c3c7a7d",
+    "Byzantine_Padded_Sleeve_R": "61642c95a972d57ca1b79793019277b4d8b19f34ffd33c289d9850bd5a8d3c60",
+    "Byzantine_Quilted_Cuirass": "ae5d6184bdc4ff5d8ccf69d15d119bb9285932d89ac250880f44f02c9d1e6f66",
+    "Byzantine_Mail_Gorget": "0bc9f5d05955ae8dbb7517731370308eae153f8dbe224cea293577a806786d6e",
+    "Byzantine_Mail_Front_Slit_Liner": "8a7c09aaddcf52d66962c197cd5809370146a4e75775a24f0b80ef3e5552e41f",
+    "Byzantine_Right_Hand_Spear": "fdcf56c2c826c4aff6f3c9d5470ec4d15c587b42f1aff8c72849b51f01b7e650",
+    "Byzantine_Left_Forearm_Shield": "24f8670d132b6f30cc059134afb83bfff72ba94f5614a6f8d374a063bf487924",
+    "Byzantine_Fitted_Helmet": "ac48f565f227ff75dd784bce26dc31f4b3885d9ee9fd47c4ab77f3939c7b6cad",
+    "Shield_Leather_Forearm_Band": "0b3204a56eec8cdf23cddf83cdfab6a83f6df017534c6aae8f8ba8483fa63e93",
+    "Shield_Band_lower_Rivet": "3c6e4a3c31766c4c4b85291de10e64205a78ac8369faceede5f5bd4d27305cac",
+    "Shield_Band_upper_Rivet": "83f365508264a5b9725fcdf17bb7c3a0ca1e6e80e0ea918d6e90099ccea28eb4",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "b20da80a7d7f08144b12c03199793089c9bcd30c9db4e88dd2ebff327d2be799",
+    "Kenchoo_Sphere": "7876cff7b07e21392cb2f3673b54133b7462ae1bbcf7d45356aad2e74a3752cc",
+    "Kenchoo_Sphere.001": "244cd8bd74bb2380372b641e438d481481137d9186e76aaf2ae219844141b814",
+    "BR_Bow": "6dc15487f65a70e909f451ddbb4d8e00bbe43a4c6e528808365d4f69bedd39f8",
+    "BR_Felt_Cap": "af54c13091aad03b9c11d67bbc348f8e13a128aeef76faeb40d723f0254e82b8",
+    "BR_Quiver": "7a9c703228f15b7a181ea1fb1146051fb5b717e5a3a4832fd58f0d97fbc75c40",
+    "BR_Bow_Case": "7d85dca8096aa9924978343dd2ecc000844b799325f8cf6506acd29872f019ed",
+    "BR_Tack": "ba024db4d6e750e7d5de1fe231ae6a3bd3602ba54833063128090a4d566819b9",
+    "BR_Spear": "925344d2a7b305cff40cb05c1405227f544fbd6334be4af64711f1778b1c4d70",
+    "BR_Spear_Strap": "c7de795582b32f80104ea84c97e344390462acd11298ba1915c1f1af9277c8fa",
+    "BR_Reins": "c6f20594a12550d4d79fc4de37f81f579eacf88115b41245f941003bfbb7b5b2",
+    "Warrior_Outfit": "0dc8e053d450e99d38e2f398b296fa32ca3f1357d0d3af4c0beafa88e3b82066",
+    "Warrior_Bow_String": "d457ad03ad6196b2f398ce1b40792035cb387805afeddf037ab53c5e9587b24a",
+    "Warrior_Outfit_Draped": "4e4aab02e99adb02c6f7a9e786d8daac96cb172d81fe98d0242ec9ccc6dc297d",
+    "BR_Chi_Rho_Shield_Arm": "08ffea8be472486bf4185942f91af61ba00794cc405f5af2ef239b0255854b54",
+    "BR_Chi_Rho_Shield_Saddle": "cbe9c5afefd083b22b40c06c826c401bfcd202c3978c362717bfb1a4e6bccf83",
+    "BR_Death_Arrow": "934d1cc87b9e271f84223cd415e5dc38373b84674f037f14661312563b6a419d",
+    "Warrior_Part_Upper": "a927a4350560c8ec81abb8441dfca0654dca27eebd2247f15424cd1a0fb566d6",
+    "Warrior_Part_Skirt_L": "ea549d59860a6b6f7cc46302ecf8ad36ee204d77418cc049632b244685616595",
+    "Warrior_Part_Skirt_R": "2a77a0116ae9dd16265ea7453e65d8a8f7a1dbd151a0e5fba23617d6d362a5f5",
+    "Warrior_Part_Leg_L": "9fda05b209597825378c5ea3bc3843af2a1572be3e3cb896b603099e286a7984",
+    "Warrior_Part_Leg_R": "3a60ec2bc8b3edad60414e1bf196f5354a8976aceeb17d54f3b4bcd24ffe3573",
+    "BR_R30_Fitted_Harness": "4222b40be769319c3bb7c69dd56c7b8b93b1487931636504f681b78089b8c1b2",
+    "BR_R30_Reins": "a7581531d63f6938a585fab9d46ba522ec4baf76fe929adf8d5a73373a19346b",
+    "BR_R31_Rear_Saddle_Connections": "fc2f7016f2d86ab39d6c15186c8fb0c9440235f5aba037fdd615ed860730887f",
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": "c8b537bebf4c5aac361cc6f383ec7428a1ee1599cd5b42edfd9af4e155a6398c",
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": "7922e9e38cfe296c1032408abeadf6d77542471305e551dc46df4c93459b4934",
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "273c881c7135142e0f122d8111ca40bc305bb9dbc93718a28075bac413aaa367",
+    "BR_R57_Shooting_Arrow": "d74f152ea9d0ca8c920ec66120609ca85c333ca024fbaae03c067db2e8d51b2a",
+    "BR_R57_Drawn_String": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_000": "e73d9d6b626ad2f5307cf3826ba8df953a3cf42aa0adee00feb3bd426d8b5d3d",
+    "BR_R89_Exact_String_001": "7b4dda8f7b2a19fbe4f4f45fc886d2e0982e1ef0afc802e4844aa193ff1afef1",
+    "BR_R89_Exact_String_002": "3e2ec747a577d66b2305aa9c71a85782485813107b9af233e7f9551c0ce85a20",
+    "BR_R89_Exact_String_003": "fd4a10bdd722c5defc4e8c7d9ca6740a0c5fa95db317a118e2b84f4323971039",
+    "BR_R89_Exact_String_004": "acf693fc2f1f4e28e6b46dadd95040e7018f54ba2817972694ad007dc7083bf8",
+    "BR_R89_Exact_String_005": "940d29a8d75184213066abd0041eec2a938734916e24775fe32b6da168aff5b2",
+    "BR_R89_Exact_String_006": "616b45094ff14b9ea976655792548747cf94dc2796f75e8b3719af2e4de3b2ff",
+    "BR_R89_Exact_String_007": "1a17e3325c659ed1dc0e5431e75d0f3f11f5fed4a2e253b5b778ac8900261a92",
+    "BR_R89_Exact_String_008": "5b390ea84c3e2592189982d7e27f7d0f764078630ff6c45623a0bf314bbc8dec",
+    "BR_R89_Exact_String_009": "d16ba8522da7650129169934995341c1d78beae84f05d128d54525900b7a1eb5",
+    "BR_R89_Exact_String_010": "4df0f97a05b0630b1c4375a88ace14f8fbc4f2eddd43262f6bba3edf8f271efb",
+    "BR_R89_Exact_String_011": "38f06490de1777bc4480d737bc816579516a1d7280f574dc5c06c2c835be30fa",
+    "BR_R89_Exact_String_012": "2cf40fbc7fd7fe2a9969560de53c68eeb5d738420ad7f3c801595da2154d5fab",
+    "BR_R89_Exact_String_013": "443dd171072a345efb4ad10e5a0097648328c20b99d110dfd19c22ba1d95ddb4",
+    "BR_R89_Exact_String_014": "a0bdf2a2091b84bd6f290fd96ea3726761df2a723d1c479b9d064fbb18486380",
+    "BR_R89_Exact_String_015": "a893664097d61611f524fd13438735a793bea2df7f45b399c28ed09ed6758e89",
+    "BR_R89_Exact_String_016": "96411af9fd59b9386f0deecaabd329b02b6612d1f1615b9cbcd748a4e861a432",
+    "BR_R89_Exact_String_017": "b21812bfd6941f076a369b68f51b291dbfa7b2eb687c2577c7f9451ae762ea3e",
+    "BR_R89_Exact_String_018": "b29d520e1a7dcce96e611f568cd4d81d5b164f347c193bbb9bd9ea8bc4bd039f",
+    "BR_R89_Exact_String_019": "382dd73208131d1e0851b7aac4b38bbf76fd53954c9130a28d0a07865b6f7ee5",
+    "BR_R89_Exact_String_020": "8d21cb9ea98483c7f8b9cbcc52eef2a4e1f41b430224478be77ada67547fc839",
+    "BR_R89_Exact_String_021": "0222e7b75f585154a89af5bb7b132cdd0385efa84c15a89d69a9e5f0bd7dfab8",
+    "BR_R89_Exact_String_022": "a27c5e240120a420d97aa6dc84d21b8abaf4ae53db69be5e24f9774af34cd744",
+    "BR_R89_Exact_String_023": "35261f21c4d601445ce61c2068c0ac85b236f6d6ae81e4a9af4b710d85cf72a6",
+    "BR_R89_Exact_String_024": "75e9072334c7da6ab1096d016e4e7ec41892364a858fdc0e8fc5a7f76fccf69d",
+    "BR_R89_Exact_String_025": "5f89497cf0118623945b52c815e2983c7e2aecd66d2c76bd5a54c6075f786229",
+    "BR_R89_Exact_String_026": "0b070e073ed271969baca273db544bc24a02035143bdf05e04cd63211d8bda25",
+    "BR_R89_Exact_String_027": "0654eba756efffdae66dd29fe27a4c059daf58047207ebad96552aa09225747a",
+    "BR_R89_Exact_String_028": "0dc8425295d91fed9a2bc87f4150d897a49cee3c3fe629134d88a7cdcb821ac7",
+    "BR_R89_Exact_String_029": "abc2a05c17535f5afbeadb9f50673eede3717b79cd16a30a47268bf1ada20af7",
+    "BR_R89_Exact_String_030": "83d0ceeacb36d867284362c69d139c7672b357acefeec63b634ac4fc0af81f37",
+    "BR_R89_Exact_String_031": "c4bcf5ab9dc46f5207ba32401df4e79ec4cc3e79f1853ebc3d54082a05338c28",
+    "BR_R89_Exact_String_032": "ee9ce39aa5e8b7ae6470c88cca249b637348b2f80c72181b9bb41422275cf9c8",
+    "BR_R89_Exact_String_033": "d2fb33479d376b926a4013eac540e9c872194d9668ee655358495cf5003339ed",
+    "BR_R89_Exact_String_034": "dd1112a824c39a98161bfdd7967267403b2aa67aa318d023ab940a97109859b5",
+    "BR_R89_Exact_String_035": "ff89796942489675211cb109b3cd56ace1899dedaabdd3c3dd25603f2d3aaaea",
+    "BR_R89_Exact_String_036": "8868744d228561e01b8ca6cb52582a2af8ae7711d6cd5995fab76226f2fd61de",
+    "BR_R89_Exact_String_037": "cba449c737278f7adcef0d1f2bb39893b0d343d5218d8daf0857f99520e84b97",
+    "BR_R89_Exact_String_038": "a9e032397ea0d31f1df7e990250621c29bce021da1708ce06c6cf4e5f84bda4d",
+    "BR_R89_Exact_String_039": "fa1e51d9efb20fc2432c8b27083bda576c07147dfc479cea29adf09d717ff9f3",
+    "BR_R89_Exact_String_040": "b3225907ec68b105dd35c038fc17efa2f1ff1bb1b5ad1b7acd513d58653d89ac",
+    "BR_R89_Exact_String_041": "8393bfa6fb53f3e809cd9446fc2df257b61564d6ff65f02b71a7d975d752bf2a",
+    "BR_R89_Exact_String_042": "385afaede5ed8f4b843d89e24d9fb72f1b812804f2a6def367bc59dd422e39b0",
+    "BR_R89_Exact_String_043": "f080a9b4e17a1d71e974df800659a6e38575b0ee7ee920e22a905e9b97d0dd79",
+    "BR_R89_Exact_String_044": "8119164a14a33fa983a3cb037dafe263279d270e7ab6a95198d1ced21f87ae8b",
+    "BR_R89_Exact_String_045": "3565c934365eeaa0fcd848c8ef993bce7395464048c086d5e13f24347a28a014",
+    "BR_R89_Exact_String_046": "fcc481e8c26b89821b59f617f424edbf2deda0f97549331d5e115b39f8d27c92",
+    "BR_R89_Exact_String_047": "897d8e4a19543295026b92261a68c6c693347e800a25e22fa8d6cb71bb168180",
+    "BR_R89_Exact_String_048": "1cdfa8c2f3c17f3ea66fa05443255ffc948f82eb380c760660eac2cbb293b081",
+    "BR_R89_Exact_String_049": "06636f7b2fb2bd9f4f0e8a41229cc219b4f800fe7a5932dc5aed759fdb639aa3",
+    "BR_R89_Exact_String_050": "d1a865f23c3fd96680a0aef9b3cf3836a055a27b0b4ad6e82b4443bbdef3caa6",
+    "BR_R89_Exact_String_051": "1523452faef560f5c616ad7123d439f65f1dd15ff83b060b74e99d53d2a06ff3",
+    "BR_R89_Exact_String_052": "3fe8d387b38d2320db169a1f9673bf8ae1153fc0ba7f5ecda3328119f5beaa27",
+    "BR_R89_Exact_String_053": "addf6d18901a7c0b4cb8f69faeb5603a9caacd43532c7bfeed8be6cf1da620f3",
+    "BR_R89_Exact_String_054": "dae637445b9ab777a962e8ebfcef150a1abec92b3523dd4ce906b6c71c463168",
+    "BR_R89_Exact_String_055": "3a71a5cbc0038136023153fac2eb0e964070d86ac5cd6866687c66e53cae4f24",
+    "BR_R89_Exact_String_056": "686f03041df65c1778f190be3e24129edde52b80d12dc439f3ce6bfc359a06d4",
+    "BR_R89_Exact_String_057": "3629a53a7411a7372d27d186e7170705c69934ddbf39f6c2986811216be8cbf2",
+    "BR_R89_Exact_String_058": "212a2105031e059cd0aea1b70fc239f48943c5efca31ac13a178b4c52a149729",
+    "BR_R89_Exact_String_059": "dd046fb2fcb1c4a2d63f0e8736d5983940c15847a59ab8956511ec13eab1a442",
+    "BR_R89_Exact_String_060": "9cbebacaeddbc76448021c9188c451bf1b509dfb787599e99bcf1a7aebe34981",
+    "BR_R89_Exact_String_061": "19d9a51d7453aa8a5eebf21e5b7062117b65b8222bf7cb9b1763dae32de71a1e",
+    "BR_R89_Exact_String_062": "5ca25372acd200864a1d4970e4f2866f825bfdbfec34c7955c3cc5d375174a9a",
+    "BR_R89_Exact_String_063": "43f1aee8a28db0761c53f8bba123a6cbbeb72a1a57285d887cbf94c40de5fe9d",
+    "BR_R89_Exact_String_064": "6272fcff5f2f6d65356f0a96eaf38c6318b14651970a2364d80c109619bde1cf",
+    "BR_R89_Exact_String_065": "c0d144bc90cf58f808a156217bf194e455b0e63bb8d3696931fcce411626deec",
+    "BR_R89_Exact_String_066": "c90f0eb8314b3227c25f34685bae2e350efc12c92ca6c660856bddfdc997267f",
+    "BR_R89_Exact_String_067": "3b1727e7922ea52d03e981d62a5fc90281387d3070bb39789937d02f11b705fd",
+    "BR_R89_Exact_String_068": "2b16829534b80ede0926caf20f581f1c2f755295af3ee7b6015b1e8319c0aff3",
+    "BR_R89_Exact_String_069": "9c2edb7b040f7c3e4ba625f554e04e1f2c38feb4ee674cdee3ebfb7615b3c9cc",
+    "BR_R89_Exact_String_070": "bc5ad6931cfdba82c91efffeab25a72752c2a1f583869ae47f0c967c44baba1c",
+    "BR_R89_Exact_String_071": "9a622f8f1ccea80493c2d3f16499e798dfb7d3ec3227db1510b4e67683f93824",
+    "BR_R89_Exact_String_072": "ca85f49d4a42e3b0aa496b178a409c38c254fc07a391edb3319f81e705dd4555",
+    "BR_R89_Exact_String_073": "81b8b0ea7f08a75c0df00c572f679dc2a24017fec2414439a1ca5befdd66482f",
+    "BR_R89_Exact_String_074": "a79c061211a26b49a3f62184f280244e9c972087e1284fe6588771c097cd1542",
+    "BR_R89_Exact_String_075": "487f0076670be58d64d4d1e1a2b627ce72312b99b7899808ee6033ab340ffd66",
+    "BR_R89_Exact_String_076": "cc6d6873a1df3ba0a89dc1a3baff63b5465e78efde468051e7c93483c7527a4c",
+    "BR_R89_Exact_String_077": "dc2d2f2299261d133df193b04222a9de6d3f6ffba6f20d3058d01363f0271292",
+    "BR_R89_Exact_String_078": "3668b3df0d0bd8704631d2b5877ec480af2f7e3020189012c9d6227314929687",
+    "BR_R89_Exact_String_079": "fe5a8ca794fbf8ee2e88192f6385f2a98f26ad7b661d322bc16edce2f146b50e",
+    "BR_R89_Exact_String_080": "7f7068b0fb78a34a8ad22eb599044b05c223a16bb57e56801c2cd0196b8edde9",
+    "BR_R89_Exact_String_081": "ba12f3f6f86c8c3404ecfc96e57690b99c4108177ce35e587231d42f9f87b427",
+    "BR_R89_Exact_String_082": "4f3acd65bc142b8ada81cb8c6ff0bae5dd87ade2b08c5f3b2988beeeb97ad9ef",
+    "BR_R89_Exact_String_083": "6d1580b351872e380ab1d7af66643a150cddf1d5dd2db5e5872922fc9c1e5018",
+    "BR_R89_Exact_String_084": "2251ba30dca182362154f4d8dbb78b1d8ed53dd47a07ed1a7ea0e8a2c28224e6",
+    "BR_R89_Exact_String_085": "7aaa9965408fbccd1933d3b61549d16896b69a7ee3e56f9d196b180f665b3a43",
+    "BR_R89_Exact_String_086": "38fafe6bd6df0f1045f196736b775651e62b9196ce575d3e8ab80700493618fb",
+    "BR_R89_Exact_String_087": "0552689e25f0c6c94531253e5627a1fafbd5be5e050f928273e28fdc3c54ee12",
+    "BR_R89_Exact_String_088": "80ad3bb699b2e236cd976f1483be3460a3fef865fdccaae432ada5830280cac6",
+    "BR_R89_Exact_String_089": "84b1ed533c77cd5d0838bacd4abd6bc009c5f9d7c46614a6e372648f4f6ea266",
+    "BR_R89_Exact_String_090": "5c6fe5e9e3a5a022dc04e884a0db76cc9205c727b3e131da41afa1bfec33cbdb",
+    "BR_R89_Exact_String_091": "94a069e3175befea89d82ba7e0f8333b70dc6ff79fbe17c90f0d081884345ba3",
+    "BR_R89_Exact_String_092": "2ffda755666e7cd2275a5f39755b37b0864e7fb1b8638fbb329ab7648cd79206",
+    "BR_R89_Exact_String_093": "fc5d2192aa11c345e6912b3388436532a3ece021b80d8df5d35ec7746fa89fa6",
+    "BR_R89_Exact_String_094": "1b3cab1d502707efcc1fc404a87214fbf1b3cc28f5fb8a4106ca2ae965e051f5",
+    "BR_R89_Exact_String_095": "a4398736c5b1e7c008fc5bd6230bdf6c52ab5cf1194ef91508edba52ba16e3cd",
+    "BR_R89_Exact_String_096": "e6db7f0b0a941ed9dbe695dfe2f4d2bad23cb1f35263f210e8b7ae4ceadb6cfc",
+    "BR_R89_Exact_String_097": "b4878e32e2c9c92bde5660f03c6e33d37defaab9d615ce349e1335411436d990",
+    "BR_R89_Exact_String_098": "90eec91e3d849a5e98c93ced240a3a146fe63aea94b43353b369ee955fb8b254",
+    "BR_R89_Exact_String_099": "36f38b7b4f57fd41c5b929a6306520ffee8533cb70c14ab382ab77ee15c5a94d",
+    "BR_R89_Exact_String_100": "1cea9a03ca4e3c04e446ac302d50fdf62a7df1880e920311039020f119267434",
+    "BR_R89_Exact_String_101": "3e751847cc83475c588392ba82acd0d3695d80b6ede33a44ed85a5a64c64af05",
+    "BR_R89_Exact_String_102": "97d330e6a513ea77e8ef746e395f47063785bc3b9aaf78e641e243075a834183",
+    "BR_R89_Exact_String_103": "52336f46a937dc24a8efb8f7dc57009c8abddc31b6d1cdec2f5dc41139159dfb",
+    "BR_R89_Exact_String_104": "2249946bf4a8b36d76887862169d722b8319297d8b50c1d65ceb1247535ab385",
+    "BR_R89_Exact_String_105": "9590742735683b64ad540778d8d8b18a4849bedea1f23b71902b5d850b476972",
+    "BR_R89_Exact_String_106": "9ed02756d5c7c2f20af9e658ada5a3b9b8ee99e16127db94a23a11f4cca007bd",
+    "BR_R89_Exact_String_107": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_108": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_109": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_110": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_111": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_112": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_113": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_114": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_115": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_116": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_117": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_118": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_119": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Mantle_Native": "7019bd5895036e951f1f0af870668fe0ecdaa09d391b908e387f5336c7933ef1",
+    "BR_R89_Chest_Clasp": "aa0ba724e2e74843f02ee6fda1661c2c146fae24cbdf3100c96a75742d23a328",
+    "BR_R89_Neckline_Closure": "5db6cb2b78fbb2bd3a0794c5af798a5f231d7d544ef1ff8b89fc2760abd1c130",
+    "BR_R89_Display_Male_Peasant_Arms": "bad62fd63078758518ff2d97663caad9b2d516a4ff9a2bda1a4715892533b04d",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "f1b50105b90ce3ab6f9f43ea59857c537d9bdad1fb536056e7546317e6a7ab73",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "0eaaf65b4630d5f0640275f24f0085c2ee1d7a9df9c3e2b9833bbeaea2f153a7",
+    "BR_R89_Display_Kenchoo_Sphere": "d58f0286e52f7013e2e6cdf392ce5dc7843401fab3f13df86e4a5b7005f24f0a",
+    "BR_R89_Display_Kenchoo_Sphere.001": "3b86c3bec7d5481048216db9dcaca527751c67d3f5df59d6694a800919e037d4",
+    "BR_R89_Display_BR_Bow": "eaf38466f128f992806cd83f5fdf809dd8e1acef7cce7af94c3d1e6c1bf477f3",
+    "BR_R89_Display_BR_Quiver": "de56d4a9e278045c145f1bf3cf5f5daa85fdaca920e1fa5a520e0c4042eca2fc",
+    "BR_R89_Display_BR_Tack": "00e8115f192d666b55e9e8a47702e888d1819e9dfd06d6cb016f5081ce43caa3",
+    "BR_R89_Display_BR_Spear": "54ff80859bcc091c28aec48a98298d1487abb02213fa40572a090aee7e958729",
+    "BR_R89_Display_BR_Spear_Strap": "740fb91e7b165f8b85785f21d136842d88d4c00d5fb9dbd7c2d81a6c8a005a1e",
+    "BR_R89_Display_Warrior_Part_Upper": "f202052e899f3330145f0185e7eab618ec71b1c9f1e0313cd4383dd777350a52",
+    "BR_R89_Display_Warrior_Part_Skirt_L": "7223eaffe2a0a0b745dde4199e0f13e7fe94a7b0f8c2d4e66e1686bd97265cf2",
+    "BR_R89_Display_Warrior_Part_Skirt_R": "90f667b7b748afa7eec95245508cae34687fdd03fc86a609953aba9ab6c8fba7",
+    "BR_R89_Display_Warrior_Part_Leg_L": "1a9ffd8c3e20ab7eea9dc1f78117f39c1b915fc91c236755c496becd65cf84f6",
+    "BR_R89_Display_Warrior_Part_Leg_R": "2c3d0eaf28d7a6108eccf7abde39958d02d002a78b115ec57ac5c0776e84f66b",
+    "BR_R89_Display_BR_R30_Fitted_Harness": "721e83596d06f78fe5f316d0964c3d26c61fbfba67fcabe1e3cde1a8edb9b413",
+    "BR_R89_Display_BR_R30_Reins": "a0c6c4e588e90c6ca6e7d67a076444720de5167175b170c688d92f560971f132",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "6f0c234edd906ec6a35e36852aed438fe66490daef438fdd62a7118cf822217b",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "f318f36f5b4da5107f759877db9ed128e8e17625bcc093b5aa9e552283801508",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "9b944412d4acbf6af1c131e1ea9862c97a8ad688a05b8dd1164a9c7aa97d3281",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "d460a1a5bcd3f2fed1379338f9033e31d1e456924515ae8be897886a607ce44c",
+    "BR_R89_Display_BR_R57_Shooting_Arrow": "a49eea9904ce56bf08732e6b872669bdd7c6d22057d95c6b9ab4485a677841bf",
+    "BR_R89_Closed_torso": "6c24fc1a73f91fbacf1db3dde224cf9ec764de85c6b5436222e9c252491f612a",
+    "BR_R89_Closed_left_shoulder": "4ccdf175bf8d994d6a79fa6d4f56f794f1d48cdb4004c7c4b194b3952222144c",
+    "BR_R89_Closed_right_shoulder": "8f0ff7b48ea22aa256e5401c26be655643d2a46092ff6bc90995bc4548d67cfc",
+    "BR_R89_Closed_hood_neck": "86a8bb167c4c7ce143d6f582cbfa6eed7023c0483061e95cc8dfcfaf090b160d",
+    "BR_R89_Closed_hood_head": "8562c8959cb320cd6062a798291932ffafd16e32cd0d55554198eb1ccf704379",
+    "BR_R89_Closed_UpperArm_l": "b4e675344f393f0a6ad01ac3d187f05fc894a0f73e152b4f56beaf3cec02ec96",
+    "BR_R89_Closed_UpperArm_r": "7b9d86ae0736da8a4c9019d02d562b2eb5c067889f53f3571a0885f861fa74f6",
+    "BR_R89_Native_Cloth_Display": "349b13fc6fdd59edd92cf59547be91ef20b2b1e4b80cf0235878aedc7d282bc6",
+    "BR_R89_Loop_Fitted_Cloth": "d832627c047f962923363a1b3b1bcf020438977892bd8e9a010eb3773f0e4944",
+    "R136_Case": "da7019fae6259508707ce41f418ac551f35e31d59c6f6e0378cda8e681ced903",
+    "R136_Case_Lip": "32f3a9472fb2ba230c2ccd1f1974eabab0abf1683e3cbdafdd1a4432185e5bdb",
+    "R136_Saddle_Strap_1": "79bc4fa73787b1bf892ca56404392b9788843f73edcc832fc05d0fc9a1015158",
+    "R136_Saddle_Strap_2": "9b3ec8a88ebb74138254682a0532d78ad0993b4e408a7b6d424c4b915877a3b1"
+  },
+  "original_action_fingerprints": {
+    "BR_R89_Display_BR_BowAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_QuiverAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R30_Fitted_HarnessAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R30_ReinsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R31_Rear_Saddle_ConnectionsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R57_Shooting_ArrowAction": "6798eaad22b19c3898d209b600e1e2b5a681232dbcf05559f84eae1202d2d0da",
+    "BR_R89_Display_BR_Spear_StrapAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_SpearAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_TackAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOFAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_Sphere.001Action": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_SphereAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Male_Peasant_ArmsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009A": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_BuckleAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Leg_LAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Leg_RAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Skirt_LAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Skirt_RAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_UpperAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Native_ClockAction": "1f5d0ca8ef4c8dd8dac5de712e65b01464d45ce7076abb8bbc643f04c48525a0",
+    "Byzantine_Spear_Guard_Idle": "4c81a881c6fce28fd7fd4a0a356386afa9d4f24c3b0ea5d63c9289738f811a41",
+    "Byzantine_Spear_Underarm_Thrust": "75caba7b5ac93788e17665f64da2e63c6ab28085eaffa1ebac7bbcc7afd7ef73",
+    "Byzantine_Walk_Carry": "6ccb1161e1b31fc3a5f5b616157fa61a15e8eb669eb87ef02f8135c5ae308556",
+    "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": "2adde670b5e642f7115fc242bef7d9404293f51bf2deb37755f7b1f89d52f220",
+    "Idle_Loop_Shared_Retargeted": "119d82eebbd10ec90f5be9c3083d94b56c9d5d4b5bba7274c4ed469aef2cdf5b",
+    "Idle_Loop_Shared_Soldier": "63ac732801a319b4aabab0d2e01f33459abf4368ea1a520e76b252700fdebde3",
+    "Idle_Loop_Shared_Upright": "766a366a26addea5aa27d8634cabadfcef4cf27ae6115e86ed69f533d53e4f6c",
+    "R147_Hidden_Gear_BR_R89_Display_BR_Spear": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "R147_Hidden_Gear_BR_R89_Display_BR_Spear_Strap": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "Walk_Loop_Shared_Retargeted": "1530643550696ab7eb3292bb88e8c63f2d981c93200a34fc826f3fb6068ad09b",
+    "Walk_Loop_Shared_Upright": "168f3c9ef3eea350f7c080c245a597b808b000b13a579400479f1757191c5fff"
+  },
+  "protected_samples": {
+    "691": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "a8615cecd609d0fe69bd27ce3f20a4b38d6246bb5c5d8c50f8504119c75c644f",
+      "BR_R89_Display_Male_Peasant_Arms": "dacc49149eb671168ddbba6d774a8debf84432a3084fe6d85469c216e7455d5d",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "b773d6b49580331b1f45f29aa2bb1d376101f0c22c167df1dd41dfb79c08897e",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "6cf2dce9f0244a936187ef0d444c6bdd5e46bf80caeed93c3c6b048d55cd02d0",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "f78ec8c8d44a19c88657e83a3832e75f971227830942855ca6ceb2d788ea2948",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "1100e2d43cb7b6641a5107af7bf47c20c91d81b6b6207440fc24c568bb6c5356",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "c0bdb3db0e02af44ab9376361af540a9b5c8f8340cab46e7ab4c060bc37d825f",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "95531105df7acd9b069c0b2086cf8f7c6aae17921e4fa44bcf0f17b6ee930f3b",
+      "BR_R89_Display_Warrior_Part_Leg_L": "4b670695716c562f9094d7ff1831aae2de9d9c35e1bdd6107b497d6a569d68bd",
+      "BR_R89_Display_Warrior_Part_Leg_R": "3205dc7d265d08b4fce3b4e67a7335011405e84d922125fc6ec2112702904ba9",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "576a48f7d656acdbe11b9a019a50650e656f7ce98467fbb6a564ebd8eb0df3ea",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "9a67ccbd3507562836b7f9b541c4a64bff18943fc9dbefb06d4a381676bd6a17",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "5e7181040499d0fb52f838c2271dd04d1c8086e09f9f467d2b705efaa3aae06e",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "69f8bf4789910fa2e1a4ea805a854370d4e37ae0e6d8f5b9a64276c0daf6ba35",
+      "BR_R89_Loop_Fitted_Cloth": "322267640ec6178f03913432441eb7b1f6fdbe8f8b49829615e8244a688a3854",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "706": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "3a79fe74f8f01aaf2995ecd4cadb60b48b1ab9d986f9e101e04158c3638d0fd6",
+      "BR_R89_Display_Male_Peasant_Arms": "760589bc9b893a1a4b428b84eccd427405143dfeb32ef164f3cccf63e3ee26e0",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "94409576f92197779fd9340c65701c4b72d1865777da4a99259fcd73b25673af",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "6cf2dce9f0244a936187ef0d444c6bdd5e46bf80caeed93c3c6b048d55cd02d0",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "ca42c93b85757f45cf41e8b216854bce9ff6eaf619575639ca0c550179d6cc4e",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "6427b1e9c2c7ade5e5ebcf24513daf5f97cc37d1202435ef23022e10e7cfc23a",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "488c0973e83194a471527702642731a872b3c59165eef578e4a4ce70d70a9fb8",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "21599568c68d54e126e68c5f0c738b1c739966b9be60e6d6547f19a60798cc1d",
+      "BR_R89_Display_Warrior_Part_Leg_L": "aecc32e9a1b8702f0154177c454771eebb66a7cbb4dda1932f43b99b19376d14",
+      "BR_R89_Display_Warrior_Part_Leg_R": "65defa6706941cac08f428c317aa5a14a4d195413de237d5a5ce1596cd906571",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "576a48f7d656acdbe11b9a019a50650e656f7ce98467fbb6a564ebd8eb0df3ea",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "b75483e3c5398033a3a000d9c3ed2f19dee926b73c307935916bfe1225bc6e22",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "f0e2df86d96c81345484d8bbd518ed6a7a4fa34b7e1d495ee23349d55fbb2ff1",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "809f8dba5988b0d39be0c7c59e01ee4707c53bfefd3a999e6976297e8612004d",
+      "BR_R89_Loop_Fitted_Cloth": "b19c68525b167a7d735be174beb911997aec6fa73078400066944c74c4f91326",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "721": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "2e2e7bf0066fe8954d8a50b7979e2c3a46426c19795616d328783c1136328e1b",
+      "BR_R89_Display_Male_Peasant_Arms": "eae63ecb8707e44c532866fb507e132a930e915fbb24f85fa2d0450c30c5a099",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "e61c285418798a26168b6eb9bd1ecc5890eeb5242e7cb660f82e5ec4970f7438",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "b6dcf423155c1f59e331bd193f2b293a1855b299dbf379f3ca8aa596a55e7c0e",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "5b72ab5455d7ce0de641280868f626dc23f5fc1292810f7a6e340f9338d77155",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "eb4abc4880d9804531500369f936c037b78af82f3c3ccc83e7b0248d51d2710d",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "cd2719e207713d7d565b990fa0a53aea8ded1e4528eb92abb60cdc7e878fc408",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "5b6d3b0d41217ffaf045cdecc452da7aaca8ccf8933f0d4e7bbda5c3aae793fe",
+      "BR_R89_Display_Warrior_Part_Leg_L": "79ebb7e3b5d3f77f8eac8958cc9f5aebc13d92707f2a1f25ae216d99348f2e26",
+      "BR_R89_Display_Warrior_Part_Leg_R": "f96dad59210586e9e745632af40b027de2979cef69af4a8cafaf600d6a7831d2",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "576a48f7d656acdbe11b9a019a50650e656f7ce98467fbb6a564ebd8eb0df3ea",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "514e1a05da73cf939299379ac9e4fc000998add77400811d5c80e2788a83e917",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "1f4ca3083e07420c347e7bd6ae6fcede77499ada690c678c70e68837dff5c88d",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "c51fb42f466dd91d430cbcfa73ce8c84bd2c193c7dd13e8b56ecf4d9916f46d0",
+      "BR_R89_Loop_Fitted_Cloth": "56141c234e8a48ce31c442a152e4c59f8c3792b4193b42177eb3ed9593a3ebe5",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "736": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "54de640273905ddd10ad9edce9c9df5d0aa6663f7724132a769b24f07edf5c6b",
+      "BR_R89_Display_Male_Peasant_Arms": "531ec4d7748f16bd1938432ea9b4f5bd7e2c023ab3cf5370a78225946936ac38",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "cbdd2fbd59c75674f01f4c332da7cefc949b5dd7b91bda23aa0035746bd1cd1e",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "05652435803d13e6f8c4bc00bcfdc17d7e63457cfcfbd6f8233dcc6f18ec40ff",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "468e9defd79906073fc5dcf4b88e7ed32879ebd6466e8fba86410464ad3ce5a4",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "bc3bd3705e2f6ea6b31a98458fef7e3247d05c9f96ddc9745a49fb1387c7171b",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "4787d34318562de0d48db18364cece605c499896b291d78d2ebec51487b9fa84",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "2f896e52a4b4972dc0cd31ea3d94c0e0c07a5a0a11af7354eb2ac46ac4ae90ff",
+      "BR_R89_Display_Warrior_Part_Leg_L": "d645aadef2d279c2896ff4c31257614d97da3a75e37bdb3200e4dee1072d84bc",
+      "BR_R89_Display_Warrior_Part_Leg_R": "770d97ff53af7c28a81d5a0f3d983dc6e8f60c51129aa001beb0639ecc2e2acb",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "7e4d56132101a8497233b98e79b03f7530e91fc8f6032d4038cc719d2bb230a6",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "b6a6c7c1308f149921fe88fe527702c15c05894fd54580fa5200bfbb57ed83d1",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "4efd2e8d4ad4e19309ef30d2026d669ffe8e99a4ca80e85f53e2f5fb47807099",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "20b011809f112a800d298718772d70a5f15aaebc7969a064f4f9bfc35519e6dc",
+      "BR_R89_Loop_Fitted_Cloth": "b0470034b6f778246abfcc907d8af0bf177ce61fd4875da887ebdd42a1a70fbc",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "751": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "8d08730d4990d282d77de5e10b3e987c49a81ea5cfa27cb62f6c07fcd285676f",
+      "BR_R89_Display_Male_Peasant_Arms": "b12e11562ed21b6a13ec17364615910f5e3fd9d963441cd8fcf38a5f53584c47",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "ae9277999015f88a057cf4367a7a55f75d8f57d47e9fa19b0be77040647d781a",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "513d87ee25cb6514446dc75955e124d54239380bfc19e60afd8f91203f6c46d4",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "0fe41d3966bf5cb3e45681e50f9af0fd6b3118b91b0c48b5f2784232b12a889d",
+      "BR_R89_Display_BR_Bow": "f8fd03ad1475e84dc7cd8e97451b76e4f71afe1da19030cc2e00fdc73d73beea",
+      "BR_R89_Display_BR_Quiver": "b1593b37d2e1b5a7a06a7b472bc0b38b9348e6cb1a2b6d8b7ab270fb1e4efcff",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "7bd6b4c5619b8da2e88da83215ab0bdad483dde101c79086396db089ca8bcd4d",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "0ed7475820bb921600255f2182b004ca54f051fc36bcfe4415fe2b74a0c2944b",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "37898061124907c21ffd0ea9e2d1eeccf6141e284f7d44ba1bc123cad266cb19",
+      "BR_R89_Display_Warrior_Part_Leg_L": "6dfbb4cb6bb9d2f2db72fba8bd454221ead434cf9d16602325a7f07e3613b6a0",
+      "BR_R89_Display_Warrior_Part_Leg_R": "8d175dac91eb0915197e849bfd4bcded8b3c1493f76503ad31281eb7e7693d2d",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "0e1b0c02a7974f7e4522366d49ab6d1d8423659e8749feb80cbe2621c9610ae8",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "b2b7612da01b67a042b3126d05bae1d52dab0431e78bf647c2881ce49e89c4f2",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "8f93b57b574a1879c709ae3ab2e9bdcfe61c12e9ffa7f405cc42e75d30555ae6",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "91d450e407b23403e42f846cca79ac2a19286ec33155f06a42d7aff0f8f6c23e",
+      "BR_R89_Loop_Fitted_Cloth": "5103bebaf5c29552345bc3779658c5f1cdadcd655946dcda9fb37b6c3b877670",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "766": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "b88d23f2b839354c049194444925b266d0dc9095ff05370d00738dfbd4a5d29d",
+      "BR_R89_Display_Male_Peasant_Arms": "810e7886216bccfcc5bc578cebd999b8dfba7b66acd385df41245705be6bcd69",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "2fe99a96c0855013900fe11553ed5dcd80e671883d518242b52632d04d3dc40e",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "92f2af328d7c7293423ace264666ba9f27861169bd30a2920de76e6c6f98dcd6",
+      "BR_R89_Display_Kenchoo_Sphere": "865e40f5992160c20a58b3729588727369aab9166f3a5640f36d07042e68f6af",
+      "BR_R89_Display_Kenchoo_Sphere.001": "3a71e11e1c2b675443795010ac332a3e86835f7b4e51be52075b8eedbe43c553",
+      "BR_R89_Display_BR_Bow": "0203d4ee5685d621fefe07cca4eb8e2955ac7fa6cd11ffc1b2b1b20b87493c99",
+      "BR_R89_Display_BR_Quiver": "32ff3e5d1836fe3e626c49046bf8ec5b6cf85d78f385d677ad841f7b55d15457",
+      "BR_R89_Display_BR_Tack": "31d5e42357a26defa24d93bbf06b247892476b1e40d1c8abccb0ef3f424f3b88",
+      "BR_R89_Display_Warrior_Part_Upper": "f224913f856973224d888ff894aecc5e7bc33aa558117e4cc823d2079b98a236",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "7044be62f16c5055ddffd1eba73f8ff8f27a15ffd75115eb552c9991c324ab76",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "2a839bc52b1f3f9f0ba9a09f0290b7355db00df4ce43b29cd2a2aa83f9994bf8",
+      "BR_R89_Display_Warrior_Part_Leg_L": "99d6db8cb0bee8609637dd850fa3f7e02b08320647cf34ebe728f1ca75161c32",
+      "BR_R89_Display_Warrior_Part_Leg_R": "93af5f04d9f9e24837e4ea4f7030d74a56ab8433e337a8a96f47a953a8051cc7",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "24b61902c801b7ea8dbe07eb2b21e7a8b4169b820e952d6135daffef0777edfc",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "171fc12397c3e2180dde17e03f6261af6c8e9d5f0b6a36434b5eca23ed92d32c",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "700c22ae71300c0f71f86cfdf1cc1c31a2c60271269585bc7035fee7b05e868a",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "af63486134c8abc93d746f41ca5f1807943cbad121c15481e660a97bd2f08c68",
+      "BR_R89_Loop_Fitted_Cloth": "6a4f661ae8357e929fc484fe91acb3954ecd270a5d93acd3dbf360c278595fdb",
+      "R136_Case": "714212e4ce6a8c1278b1b3c244d98ec714c8452d7b439c35fed8660f138abb13",
+      "R136_Case_Lip": "d2c802640ed6b972e9103298db06fad0f685875493bdeb93940963e007c59796",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "781": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "318fc28540a59c269ee9f0612b570ce0492deddd66ba6c8622b3493d0efe38b5",
+      "BR_R89_Display_Male_Peasant_Arms": "cf8c96875775419d15bd836ca239ebe60ea1be578b88e4f6ac506530110973e1",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "5bdbee57b6598d5fad3a9caf149ae678a8cc5e78ff9aa2495b1adaa21d46b668",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "7bd557879fc0b355e9b73f6b0b2fe6d7d4f7e1b75ec396744fd5200d2389f22a",
+      "BR_R89_Display_Kenchoo_Sphere": "9b8d6a6d704b4a106d8ca03632d680e36410e2b94a0ab366cc8d767d51f9c2ec",
+      "BR_R89_Display_Kenchoo_Sphere.001": "3906742157dde77704a2ad3426f4bf2993a67a29992498e90fac2a24190bf731",
+      "BR_R89_Display_BR_Bow": "96fc764bc10255e2cb7ab4f2c8bb38217e7c47ce4f7c495efa0e8f20015faaa2",
+      "BR_R89_Display_BR_Quiver": "1420518462547f9b55e24135e45dfb9e10f96efe057152ff5824b0b6323b7beb",
+      "BR_R89_Display_BR_Tack": "a30a0829fd27e6dd5c6dcea285a6a4f4e384f5407adf97e3d8f6c83f23c6aee9",
+      "BR_R89_Display_Warrior_Part_Upper": "c10cf004efafefc69816b93f797ab3dcd441b00ed7a8ffd69b7a5d1a956a4550",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "491e0c35e73fb58c7365f6baf85ba27bc94706c04e63ff9a623c0fa03796707f",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "6cc59604afdf29c117b70d5aff993514967fc6ce89377c54c8f32d45b1ab76a0",
+      "BR_R89_Display_Warrior_Part_Leg_L": "5cf76d85ec17a60d5a50bd92ad37a9928873b0e22fe15a76bb4b67ca95d699f7",
+      "BR_R89_Display_Warrior_Part_Leg_R": "5f697c54eb71aa7d6ad7c9d15fcf4183d25a68c8bb3f785e94c0546d63e4a672",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "c4afbf88888534274365a1f7b3ee7eb26ac3578f427d80f780d40afc84c7a7b2",
+      "BR_R89_Display_BR_R30_Reins": "86ba0927e7d2c54be6dcd84d63d85d201d92f495a280408dae23897693e5ac4b",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "5403846fbd15c28ece7d6b41a61346245c9a9827f1bd32d9d0fb8a4de2174c9f",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "50a7a1987694b676fe8638037daa15483e080281de73db269687ae03e0b9a157",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "a313bd614fd79ad5d879156885c1f3d409fdf28444f8a6e02fbc313c209fbed2",
+      "BR_R89_Loop_Fitted_Cloth": "0a84bcc1ee5cdcc3bc579f486777df93fd2dc8c35921332092d8c3af011e16a9",
+      "R136_Case": "eb33343f13981f065ad9fb3c8baa6729052ef896d688a7aef20a61fb09004e68",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "796": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "d60cbe52ea8800ae47ea0b7c8377a60ac7f414590579fc6e57ab8c6d23d33c46",
+      "BR_R89_Display_Male_Peasant_Arms": "54a3c69168fc00287b8bd79fb2ec93cbb04e655b51744b42ffa1fc142c820636",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "9db7feaeeffad800612e712cb1998f1c4cc81ee38bb8fef5922d37dd28ced0c6",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "da3d22fdd38f1f323ed838c4b03a7f96855c6742d3928532420599f4b8f0cbf0",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "a8538b82038d3815fcd5b6755e6c07593b6527422c423a1d36f466f9ce577bdb",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "25cf18ce0abedf2ec5db410b505d6a6b86aa2147ef9c5f19c57f69e2635f38ff",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "21b192c7b5e0add41ed534800e4058ace24e2976dc9aa9deea636adc926fbbfe",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "0b3a806c3da24106b99a7cc58ba78bf04cbd8f862fe9a1d807a1d78acbd72a83",
+      "BR_R89_Display_Warrior_Part_Leg_L": "75384cc9b1133932a37b6c04af696b8a2241f4676fd61abb1f81b1553a8cdf86",
+      "BR_R89_Display_Warrior_Part_Leg_R": "fcebf5ceaea8e39f80b09244f3a4c104befc039319a880c550fb81e614d872f0",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "576a48f7d656acdbe11b9a019a50650e656f7ce98467fbb6a564ebd8eb0df3ea",
+      "BR_R89_Display_BR_R30_Reins": "d6e9e8e897331eb48e64c2ea0b4ff37088bab651f0268a3a8dc68b92b8da6017",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "0e8e1ffda73bea76efc6db6739b75c8a7f5476aceb402d2bf69ea12b9c8ea8c8",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "02324f9924745172015c82dca02033b171abe6986ff191ecb50f365017653e1e",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "039c07b724a6deea7a651d0b6e20c7b8179a112b7d9567b5c2bd2ab7a0d551cd",
+      "BR_R89_Loop_Fitted_Cloth": "1990f7429c38bf0430cde381e71fd5939f60b7a2f6ea179eb5222805c2bf47c8",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    },
+    "810": {
+      "BR_R89_Exact_String_000": "8ed3044916963d51417b383a3e9d8d74be114760cf58f653b0aed711dc475de9",
+      "BR_R89_Chest_Clasp": "5df863302bfa454d55a66954555f4e0993c4aaf0ac93551d9903940d165ad5b0",
+      "BR_R89_Display_Male_Peasant_Arms": "988358c7b157964a6aa10356846feb84934b1b0c4d26251c482d20b0ba7fd3fc",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "deb358ba07077b2e692247dd31a3e2891a8cf1149452af753c882db7e38d08e8",
+      "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "feca0c723116c5c9c947612c7b6b5c9ed860d94c03b584147fd9100592a4a6a5",
+      "BR_R89_Display_Kenchoo_Sphere": "4b04defe58b92d34da56547f1b5600cea67fcd26bcf751f335b903728cf61e14",
+      "BR_R89_Display_Kenchoo_Sphere.001": "8cb6290d1505989229cc95ae63edbd78e500cf55496065dd52b0248df66f7c7d",
+      "BR_R89_Display_BR_Bow": "ec78696a62839ec6a04c092afb9efe9a1be9ac28ac1a353b181986bab66df18b",
+      "BR_R89_Display_BR_Quiver": "4d4beccc95dafe8ca87eb977da929d2f89fa50dc60bfd0c821f95e93c4868029",
+      "BR_R89_Display_BR_Tack": "947d5a6f50512d458123a9e947d81ea1813d360920385296123700b0ea0edb82",
+      "BR_R89_Display_Warrior_Part_Upper": "4ce7b1db122eba89aa2ca1ad6f3dbd1756a1e599ae22347acb4f4d7df2800f06",
+      "BR_R89_Display_Warrior_Part_Skirt_L": "5539402e14ca678bec61f6b1c91537630fbb3b43971f98a5358b671ef96815fa",
+      "BR_R89_Display_Warrior_Part_Skirt_R": "ae9a1739de5ed8c22586ea9b4c75c9fc7cf88f6dd147cf4e12012b4e939f5238",
+      "BR_R89_Display_Warrior_Part_Leg_L": "4b670695716c562f9094d7ff1831aae2de9d9c35e1bdd6107b497d6a569d68bd",
+      "BR_R89_Display_Warrior_Part_Leg_R": "3205dc7d265d08b4fce3b4e67a7335011405e84d922125fc6ec2112702904ba9",
+      "BR_R89_Display_BR_R30_Fitted_Harness": "ed9fabc86b19892f46be09b18fff05bdffed30cd6deca6fdce558934bd19189e",
+      "BR_R89_Display_BR_R30_Reins": "86ba0927e7d2c54be6dcd84d63d85d201d92f495a280408dae23897693e5ac4b",
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "7b01ed27ae23ba9ee226d68b4f0b78a31440cdfca2d477bcac517c6bee9c1208",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "aefe27a15d95c4bff8c716de9fbec64adbaaaa9ba391d67d684eb5fb4c046597",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "a1192b1c28b489e571488b007129791a379689815f59556d3c2441fcc1584c82",
+      "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "5f45f90c3ad0f8884b87655e28b498a6910d2e516726a394b5835fcd7c0e5feb",
+      "BR_R89_Loop_Fitted_Cloth": "b9eaf72fdf3228ba41f160a79930f9988e9de583f04efa119ec33117f252e274",
+      "R136_Case": "e4609a4137f3bc562a74c5829206e488d0cfdc184ca755f46b20a20c6e5d98da",
+      "R136_Case_Lip": "3f6295cbfd95e34e355ac176671eef0c8eff8b3749a5df135f491429cfc272e1",
+      "R136_Saddle_Strap_1": "1837e1c2a690e70d04a83e037c70b7d7299e12ea0c5fc4ff5ca10df0d9b975f7",
+      "R136_Saddle_Strap_2": "5c26925cc6c02c63425d4bcaad9ec47d74c563c9895c1afde4ca2f32b0cc88e1"
+    }
+  },
+  "protected_names": [
+    "BR_R89_Exact_String_000",
+    "BR_R89_Chest_Clasp",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_BR_Bow",
+    "BR_R89_Display_BR_Quiver",
+    "BR_R89_Display_BR_Tack",
+    "BR_R89_Display_Warrior_Part_Upper",
+    "BR_R89_Display_Warrior_Part_Skirt_L",
+    "BR_R89_Display_Warrior_Part_Skirt_R",
+    "BR_R89_Display_Warrior_Part_Leg_L",
+    "BR_R89_Display_Warrior_Part_Leg_R",
+    "BR_R89_Display_BR_R30_Fitted_Harness",
+    "BR_R89_Display_BR_R30_Reins",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+    "BR_R89_Loop_Fitted_Cloth",
+    "R136_Case",
+    "R136_Case_Lip",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "native_cloth_frames": 419,
+  "warmup_shooting_cycles": 2,
+  "guided_body_weights": 0.5,
+  "pin_stiffness": 5.0,
+  "retained_native_samples": 120,
+  "pre_roll_frames": 60,
+  "physics": "Native Blender Cloth sling: gravity, actual moving collision surfaces, cuff pins and torso-bearing goals; two warmup action cycles, third retained without filtering. Pole: supported rigid contact projection with damped target response from C; not coupled Bullet/cloth and not a free physical lance simulation.",
+  "lower_heel_reference": [
+    -0.37,
+    0.36,
+    0.98
+  ],
+  "pole_contacts": [
+    {
+      "frame": 691,
+      "hits": []
+    },
+    {
+      "frame": 692,
+      "hits": []
+    },
+    {
+      "frame": 693,
+      "hits": []
+    },
+    {
+      "frame": 694,
+      "hits": []
+    },
+    {
+      "frame": 695,
+      "hits": []
+    },
+    {
+      "frame": 696,
+      "hits": []
+    },
+    {
+      "frame": 697,
+      "hits": []
+    },
+    {
+      "frame": 698,
+      "hits": []
+    },
+    {
+      "frame": 699,
+      "hits": []
+    },
+    {
+      "frame": 700,
+      "hits": []
+    },
+    {
+      "frame": 701,
+      "hits": []
+    },
+    {
+      "frame": 702,
+      "hits": []
+    },
+    {
+      "frame": 703,
+      "hits": []
+    },
+    {
+      "frame": 704,
+      "hits": []
+    },
+    {
+      "frame": 705,
+      "hits": []
+    },
+    {
+      "frame": 706,
+      "hits": []
+    },
+    {
+      "frame": 707,
+      "hits": []
+    },
+    {
+      "frame": 708,
+      "hits": []
+    },
+    {
+      "frame": 709,
+      "hits": []
+    },
+    {
+      "frame": 710,
+      "hits": []
+    },
+    {
+      "frame": 711,
+      "hits": []
+    },
+    {
+      "frame": 712,
+      "hits": []
+    },
+    {
+      "frame": 713,
+      "hits": []
+    },
+    {
+      "frame": 714,
+      "hits": []
+    },
+    {
+      "frame": 715,
+      "hits": []
+    },
+    {
+      "frame": 716,
+      "hits": []
+    },
+    {
+      "frame": 717,
+      "hits": []
+    },
+    {
+      "frame": 718,
+      "hits": []
+    },
+    {
+      "frame": 719,
+      "hits": []
+    },
+    {
+      "frame": 720,
+      "hits": []
+    },
+    {
+      "frame": 721,
+      "hits": []
+    },
+    {
+      "frame": 722,
+      "hits": []
+    },
+    {
+      "frame": 723,
+      "hits": []
+    },
+    {
+      "frame": 724,
+      "hits": []
+    },
+    {
+      "frame": 725,
+      "hits": []
+    },
+    {
+      "frame": 726,
+      "hits": []
+    },
+    {
+      "frame": 727,
+      "hits": []
+    },
+    {
+      "frame": 728,
+      "hits": []
+    },
+    {
+      "frame": 729,
+      "hits": []
+    },
+    {
+      "frame": 730,
+      "hits": []
+    },
+    {
+      "frame": 731,
+      "hits": []
+    },
+    {
+      "frame": 732,
+      "hits": []
+    },
+    {
+      "frame": 733,
+      "hits": []
+    },
+    {
+      "frame": 734,
+      "hits": []
+    },
+    {
+      "frame": 735,
+      "hits": []
+    },
+    {
+      "frame": 736,
+      "hits": []
+    },
+    {
+      "frame": 737,
+      "hits": []
+    },
+    {
+      "frame": 738,
+      "hits": []
+    },
+    {
+      "frame": 739,
+      "hits": []
+    },
+    {
+      "frame": 740,
+      "hits": []
+    },
+    {
+      "frame": 741,
+      "hits": []
+    },
+    {
+      "frame": 742,
+      "hits": []
+    },
+    {
+      "frame": 743,
+      "hits": []
+    },
+    {
+      "frame": 744,
+      "hits": []
+    },
+    {
+      "frame": 745,
+      "hits": []
+    },
+    {
+      "frame": 746,
+      "hits": []
+    },
+    {
+      "frame": 747,
+      "hits": []
+    },
+    {
+      "frame": 748,
+      "hits": []
+    },
+    {
+      "frame": 749,
+      "hits": []
+    },
+    {
+      "frame": 750,
+      "hits": []
+    },
+    {
+      "frame": 751,
+      "hits": []
+    },
+    {
+      "frame": 752,
+      "hits": []
+    },
+    {
+      "frame": 753,
+      "hits": []
+    },
+    {
+      "frame": 754,
+      "hits": []
+    },
+    {
+      "frame": 755,
+      "hits": []
+    },
+    {
+      "frame": 756,
+      "hits": []
+    },
+    {
+      "frame": 757,
+      "hits": []
+    },
+    {
+      "frame": 758,
+      "hits": []
+    },
+    {
+      "frame": 759,
+      "hits": []
+    },
+    {
+      "frame": 760,
+      "hits": []
+    },
+    {
+      "frame": 761,
+      "hits": []
+    },
+    {
+      "frame": 762,
+      "hits": []
+    },
+    {
+      "frame": 763,
+      "hits": []
+    },
+    {
+      "frame": 764,
+      "hits": []
+    },
+    {
+      "frame": 765,
+      "hits": []
+    },
+    {
+      "frame": 766,
+      "hits": []
+    },
+    {
+      "frame": 767,
+      "hits": []
+    },
+    {
+      "frame": 768,
+      "hits": []
+    },
+    {
+      "frame": 769,
+      "hits": []
+    },
+    {
+      "frame": 770,
+      "hits": []
+    },
+    {
+      "frame": 771,
+      "hits": []
+    },
+    {
+      "frame": 772,
+      "hits": []
+    },
+    {
+      "frame": 773,
+      "hits": []
+    },
+    {
+      "frame": 774,
+      "hits": []
+    },
+    {
+      "frame": 775,
+      "hits": []
+    },
+    {
+      "frame": 776,
+      "hits": []
+    },
+    {
+      "frame": 777,
+      "hits": []
+    },
+    {
+      "frame": 778,
+      "hits": []
+    },
+    {
+      "frame": 779,
+      "hits": []
+    },
+    {
+      "frame": 780,
+      "hits": []
+    },
+    {
+      "frame": 781,
+      "hits": []
+    },
+    {
+      "frame": 782,
+      "hits": []
+    },
+    {
+      "frame": 783,
+      "hits": []
+    },
+    {
+      "frame": 784,
+      "hits": []
+    },
+    {
+      "frame": 785,
+      "hits": []
+    },
+    {
+      "frame": 786,
+      "hits": []
+    },
+    {
+      "frame": 787,
+      "hits": []
+    },
+    {
+      "frame": 788,
+      "hits": []
+    },
+    {
+      "frame": 789,
+      "hits": []
+    },
+    {
+      "frame": 790,
+      "hits": []
+    },
+    {
+      "frame": 791,
+      "hits": []
+    },
+    {
+      "frame": 792,
+      "hits": []
+    },
+    {
+      "frame": 793,
+      "hits": []
+    },
+    {
+      "frame": 794,
+      "hits": []
+    },
+    {
+      "frame": 795,
+      "hits": []
+    },
+    {
+      "frame": 796,
+      "hits": []
+    },
+    {
+      "frame": 797,
+      "hits": []
+    },
+    {
+      "frame": 798,
+      "hits": []
+    },
+    {
+      "frame": 799,
+      "hits": []
+    },
+    {
+      "frame": 800,
+      "hits": []
+    },
+    {
+      "frame": 801,
+      "hits": []
+    },
+    {
+      "frame": 802,
+      "hits": []
+    },
+    {
+      "frame": 803,
+      "hits": []
+    },
+    {
+      "frame": 804,
+      "hits": []
+    },
+    {
+      "frame": 805,
+      "hits": []
+    },
+    {
+      "frame": 806,
+      "hits": []
+    },
+    {
+      "frame": 807,
+      "hits": []
+    },
+    {
+      "frame": 808,
+      "hits": []
+    },
+    {
+      "frame": 809,
+      "hits": []
+    },
+    {
+      "frame": 810,
+      "hits": []
+    }
+  ],
+  "loop_native_seam_m": 0.1409205039013485,
+  "installed": false,
+  "author_review": "pending"
+}
