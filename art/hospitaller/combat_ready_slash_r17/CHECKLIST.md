@@ -56,8 +56,15 @@ mantle ON/OFF. No export, installation or game launch. Author review PENDING.
 ## Delivery
 - [x] Record actual coverage, defects/exclusions and self-review (not approval).
   manifest.json/REVIEW_NOTES.json bind actual G and all opened evidence.
-- [ ] Scoped commit and X-ORDERS-03 evidence; validate delivery board.
-- [ ] Show review previews; leave author approval and remaining action bank OPEN.
+- [x] Scoped commit and X-ORDERS-03 evidence; validate delivery board.
+  Source/evidence commit73c8ebc5a5; render and validation PASS27 parents/174 children.
+  Shared-HEAD compare-and-swap refused the first attempt without touching the
+  shared index; retry preserves the other chat's commit and staged work.
+- [x] Show review previews; leave author approval and remaining action bank OPEN.
+  Both actual G Downloads GIFs shown; clothed version explicitly a failed diagnostic.
+- [ ] Author approves corrected complete clothed motion; export/install/game QA.
+  Workbench integrity PASS; package readiness FALSE because contact_geometry
+  fails and known garment defects remain. No export, installation or game launch.
 
 Unchecked means unfinished or not checked, never a silent pass. Known failed
 tests and excluded coverage will be linked next to the relevant item.
