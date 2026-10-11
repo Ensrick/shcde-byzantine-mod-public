@@ -1,0 +1,43 @@
+{
+  "status": "Isolated gear packaging self-reviewed; no new appearance/action approval",
+  "sheets_inspected": [
+    {
+      "path": "views_1.png",
+      "sha256": "5b891c52ffd10e923f229bcf3c5e47ac9cb83a44ef804627b75cf0c9844b0056",
+      "decoded_views": 12
+    },
+    {
+      "path": "views_2.png",
+      "sha256": "5f788ff78605b37a7441084c55bff1d8dee00c1a8706021f37834bbdb6c305ed",
+      "decoded_views": 12
+    },
+    {
+      "path": "views_3.png",
+      "sha256": "593da3aa0760f2c0f76f87ad078c80fe88e28369ba9f8a89f36645cfd749584d",
+      "decoded_views": 12
+    },
+    {
+      "path": "views_4.png",
+      "sha256": "78d28d69b0b28f5972630e0c6a661a5bc1cc587f2c63d3b4a010be0641b5d9d6",
+      "decoded_views": 12
+    }
+  ],
+  "actual_native_views_inspected": 48,
+  "observations": [
+    "All nine teardrop silhouettes and seven small-round styles are present; no obsolete actor or duplicate board visible.",
+    "Selected stripe/chevron/gold/white motifs and boss/no-boss shapes retained. Textured team-painted surfaces and wooden round-shield backs remain visible.",
+    "Source red tint is retained for these standalone preservation views; its pink appearance is not a current-outfit depth calibration or game acceptance.",
+    "Round backs retain the native center artwork visible through the original back assembly; not changed in this packaging task."
+  ],
+  "preservation": {
+    "normals_maximum_error": 0.0,
+    "current_loader_carrier_attachment_maximum_error_m": 0.0,
+    "native_original_motion_local_geometry_error_m": 3.787197604410153e-07
+  },
+  "not_checked": [
+    "All current actor actions and positive grip/strap/body clearance for every shield",
+    "New shield-mask output for every keyed decal in all team colors",
+    "Production atlas/runtime variant selection and in-game display"
+  ],
+  "installed": false
+}

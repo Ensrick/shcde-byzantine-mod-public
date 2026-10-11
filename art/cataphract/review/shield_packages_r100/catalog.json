@@ -1,0 +1,1186 @@
+{
+  "schema": 1,
+  "source": "art/cataphract/review/movement_shields_r77/_work/Cataphract_Movement_Shields_R77_Review.blend",
+  "source_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+  "entries": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chevrons_white.blend",
+      "sha256": "de169cad9e9315de451b0d09ce61b5451d422dd8d00a5c07374056652b1cfff3",
+      "anchor": "R100_Shield_Anchor_0",
+      "parts": [
+        "R100_Shield_00_Part_0",
+        "R100_Shield_00_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_00_Part_0": {
+          "mesh_hash": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+          "source_part": "R77_00_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_00_Part_1": {
+          "mesh_hash": "c6fb6fafbfd4b767017d864c1094208953f4ce5b21e0e7206fc9157d57c16fdb",
+          "source_part": "R77_00_02",
+          "local_maximum_error_m": 3.4562995354647796e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.002": "db216c89f4b3d3c7b814c0839d2e91d7b3496f7369c130f298c8b1ed584450c2",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.001": "ef296f7a583a4e145dcfa86317977fcbdf2a675bbe8c0204a0b1d61efe4039f6",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.002": "c694f13f18907ee3ce86372e37e4529e708dd6cb569b9b796b398871e33f9556",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.002": "dc83c604bbcdbd9877dc4916f23e60fa796e87638de64bdbbeb79667f4e91407",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.002": "708f941cee9c2910460bf7811c55f37dea793dfe102d1e323e2ab785790c49e9",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.002": "44dfeeb942a8997516492ffc3ec5973be5ba8473595724958e059bae5d552aae",
+        "R100_00_CatShield_Cataphract_Almond_White_Paint_R21.001": "68ef3a44030af70c29736c2329a0449d7651eba8d331f18e1e8bff84358ee163"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.002",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chevrons_gold.blend",
+      "sha256": "36e74834122e5ebbb0f95ab7672016b565fc46f92bc27011f4c74614a7889d84",
+      "anchor": "R100_Shield_Anchor_1",
+      "parts": [
+        "R100_Shield_01_Part_0",
+        "R100_Shield_01_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_01_Part_0": {
+          "mesh_hash": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+          "source_part": "R77_01_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_01_Part_1": {
+          "mesh_hash": "c6fb6fafbfd4b767017d864c1094208953f4ce5b21e0e7206fc9157d57c16fdb",
+          "source_part": "R77_01_02",
+          "local_maximum_error_m": 3.4562995354647796e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.003": "f55c23071018097b0ad2dc63cefa6a88113e30cf038c78deb23eeb7143f27411",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.002": "5f2bb4b473306237820295a80e8e28a0c6ba5e62eea5aa071619098edb7d0589",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.003": "530e4f3f4b70deb2e94736f3e53b99bd63e82388c7ce300bff24ad0348856176",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.003": "e3d3549ac9b80da8434b2e69a294fdb8ae6e4551d136e29e5ec054500c702c13",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.003": "2b9f9dabc46841bd7cf485d020fd470e5e1759ba6c648e1b33fc9b3d319a3c15",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.003": "a9ad7ab07127fc3aaa1a9e3045714b1ac18b361b3aae67267542d7b73133b028",
+        "R100_01_CatShield_Cataphract_Almond_Gold_Paint_R21": "cdd98d0737004e8d3ac168dbb761eef8c7100d381fabe2382a5fb7b7acc2ddd9"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.003",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.003",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/diagonal_white.blend",
+      "sha256": "f2dccc410d5bbd5a9b1c1d4885b55c3c043b404f6d665031f2fd80f31355e065",
+      "anchor": "R100_Shield_Anchor_2",
+      "parts": [
+        "R100_Shield_02_Part_0",
+        "R100_Shield_02_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_02_Part_0": {
+          "mesh_hash": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+          "source_part": "R77_02_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_02_Part_1": {
+          "mesh_hash": "0ca66479fc9c2655ec122ac0c02d02f447e61ca25e51e02b4a6987817597ef0b",
+          "source_part": "R77_02_02",
+          "local_maximum_error_m": 3.429921824338322e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.004": "32536a6e790a40e830a984d1cd97fa3dac6a642fa1e17ab6337916f9615cadea",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.003": "d2ecf74fd3f6a178ff845c75b714f6d40b997589a685a488686fce71b97aa554",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.004": "293a7e3bffb07445cc3361a1f8ba5ebbee17f6b71b093eef89f3b4f2c4112bd6",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.004": "02745546e80aa407a3c78e60aa17e5c589b94408f01158cd06303fe45b613543",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.004": "437d8cd0cda2d8a7fad464bbadc12951564c52587465407fcc8c2680e6a50ae0",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.004": "44198ffe7fc1f6ccb089af095f845db3e0e7dfa25a8a3b4fe59b242007cd93e3",
+        "R100_02_CatShield_Cataphract_Almond_White_Paint_R21.002": "07d6459da587d30c38b1b3ddfd50e73c83efcc8331aa163cc46c5110850ac12b"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.004",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.004",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/diagonal_gold.blend",
+      "sha256": "a640abdf7b750b99f92e5a0dcf019ecfb76de76de8bfae1605d0db805d49115b",
+      "anchor": "R100_Shield_Anchor_3",
+      "parts": [
+        "R100_Shield_03_Part_0",
+        "R100_Shield_03_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_03_Part_0": {
+          "mesh_hash": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+          "source_part": "R77_03_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_03_Part_1": {
+          "mesh_hash": "0ca66479fc9c2655ec122ac0c02d02f447e61ca25e51e02b4a6987817597ef0b",
+          "source_part": "R77_03_02",
+          "local_maximum_error_m": 3.429921824338322e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.005": "f6b38c60e29a345ad3b65e2b55430aaded1f07db27690b6f4bf95f733178c701",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.004": "6b75279fda34677e657d4723e9b3544d4a3eafcdcd1eadf4c2b0525f39e9b199",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.005": "91f85464b36f9a05908ec9b0cc2c8fe36e1d8ba035fa14d25997113e70b1bb53",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.005": "19508b3dbce94ed4d2962d0571f2905e1a9d3d0f93b501070a4845b9bd9dbc0a",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.005": "d437a7d2f801fc9223a0c3ba55194a1f1c027417cf761b8530456e5403532b22",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.005": "18c78c90048feef5b72763842aa59573389f2d2984a6537fe1b935f09b86efc6",
+        "R100_03_CatShield_Cataphract_Almond_Gold_Paint_R21.001": "bb318f66df0b74904a667c8ba54562a10d96da2886593df62f52de942366c79d"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.005",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.005",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chi_rho_gold.blend",
+      "sha256": "5f8a72f2ef923cc719ec15827ed5ddfce513c6981c80d8feb2fb6da7b495d2b0",
+      "anchor": "R100_Shield_Anchor_4",
+      "parts": [
+        "R100_Shield_04_Part_0",
+        "R100_Shield_04_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_04_Part_0": {
+          "mesh_hash": "89478e9a2a37cadb52fe99ea93c635fcfb20e7198c29630207513a51aea94e9d",
+          "source_part": "R77_04_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_04_Part_1": {
+          "mesh_hash": "dca2cccabb13ab0a8dc7c5037f16006be17cbb9fd4eb52f38150aadced740c69",
+          "source_part": "R77_04_02",
+          "local_maximum_error_m": 3.429921824338322e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.006": "083c402c97d914cb124312481b6278a35c57409056d6b46b86475008bace3511",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "6a73717388994b4f78959a4420a69720de44272f3753901494b1699d2d07fb0b",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.006": "ae33ab261b917d20930e0e65b6b82b39419fd85584354177bd02fc346f9ab7de",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.006": "3564cba0df5c4c9178efb9fd4cd04b1a220eaf981c79f00e3ce132ffe3be1a34",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.006": "97134b4160c3c173c9772577237b8bafda3c0a68f8037ab7d836c66d27fe14c2",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.006": "cb6466fb1899749ee0616ed4ab23a3c89cd12bf4ecdedef49c1bca13f69c9428",
+        "R100_04_CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Bos": "52158d5a905f368ba172313205aad907be173b91f1af72d0d8dc18bf2a65fb88"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.006",
+          "packed": true
+        },
+        {
+          "name": "Red_Chi_Rho_sign.png.002",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.006",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/cross_bs_gold.blend",
+      "sha256": "6fce2f413f823b8d25885b72b5a46c57224583fed758c5da367f7b8ed6609250",
+      "anchor": "R100_Shield_Anchor_5",
+      "parts": [
+        "R100_Shield_05_Part_0",
+        "R100_Shield_05_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_05_Part_0": {
+          "mesh_hash": "89478e9a2a37cadb52fe99ea93c635fcfb20e7198c29630207513a51aea94e9d",
+          "source_part": "R77_05_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_05_Part_1": {
+          "mesh_hash": "d8ea0ab9b98ecac1a6b93eb9dfb4bb94a2ef09d83d281c70780a2266bbad0c4e",
+          "source_part": "R77_05_02",
+          "local_maximum_error_m": 3.4254151515256126e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.007": "6bd175720ca2170f5dd2ab532540f855f73177f03b61fca8eef7cc4f9cd374b3",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "f6aa441a1d868024e2b8a4949a21ae3948da21757a3df0d7d64c5fffccc67b73",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.007": "c485a92ee40d5bdb7082a1c17c2259def64f4a138c2f9d10d2bf9e2771eb31ea",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.007": "283cdebc937cde5752d3883ff71447d930fbb0df132e2a8f6cf3e453a5f21b41",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.007": "ee7d931bdfdd7e3b1d4f750f47d6b8940a01106f1a64a802fdaa0f1c93dd9ec9",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.007": "0fccd100348131db21ec7836e4f518c24b87c4d93967c9f86b2a3c22c9bd8f09",
+        "R100_05_CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_M": "1109d32fd4de59f486468f8bd5816d08d7dc477f24756ba4633781d677f0fec2"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.007",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.007",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/four_discs_gold.blend",
+      "sha256": "fab89f653b76d14dd94b92bb30b5dabee1f46264bc1bfcc18bd4eb0924b5b761",
+      "anchor": "R100_Shield_Anchor_6",
+      "parts": [
+        "R100_Shield_06_Part_0",
+        "R100_Shield_06_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_06_Part_0": {
+          "mesh_hash": "89478e9a2a37cadb52fe99ea93c635fcfb20e7198c29630207513a51aea94e9d",
+          "source_part": "R77_06_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_06_Part_1": {
+          "mesh_hash": "48bbdaa22dcfb9b414e898b353a4be6ce784bdc63e09135f7f4bf8c17341dfca",
+          "source_part": "R77_06_02",
+          "local_maximum_error_m": 3.4254151515256126e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.008": "1d9385b4a0fe3cef674424046ad22bce05de7c050ca8f330e9371afe4f234516",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "f4289e3e2085c8a77efadf3e8a11b8711f0013972461efe56f8c6838131482fe",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.008": "ff0bb8fa2b773722bf20d27a27ca9bba40b6aad5c8d281c6b189bd59e7809daa",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.008": "bc7d4e4e289ad3396851ea609a6abfe73fe4df69b8e14d27344b27220498d32e",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.008": "2974241795afacdb5b4f9eac3d32850cdc4eb78903dee418e97f56c4f06f7c4c",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.008": "02ccc86c87cdca148a2a1490369537b7e6aec110ccf1b90fed509c045eedaca9",
+        "R100_06_CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_M": "f7c7e437383b4f218b819a79043c04c2e8bb4f7efec97e40488aee9005ef290b"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.008",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.008",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/crescent_star.blend",
+      "sha256": "e40a2ca92c04a119998df4d79f59941ca30bfeea79ee919ea9f888346363377f",
+      "anchor": "R100_Shield_Anchor_7",
+      "parts": [
+        "R100_Shield_07_Part_0",
+        "R100_Shield_07_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_07_Part_0": {
+          "mesh_hash": "89478e9a2a37cadb52fe99ea93c635fcfb20e7198c29630207513a51aea94e9d",
+          "source_part": "R77_07_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_07_Part_1": {
+          "mesh_hash": "a195beec82b7813746743c9f88411a1e44ad7080711b017086180631f52ae31f",
+          "source_part": "R77_07_02",
+          "local_maximum_error_m": 3.429921824338322e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.009": "fb693d92b2ada90fed0db320796748b0dc545f242deeddc13534c0ca11432350",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "a9fc31dc859ac46bd40598e8e713a2fe3a34331d90f657089985b8e56ba04da8",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.009": "2214662e4858e4a44a69ac0098934c6300beaf5d3eafe48a6559b9a530148c20",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.009": "8eabca9bc9abbd8c6ebba5efa120569d37dfe9b62297a0d235e364ba34cc63df",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.009": "83b8fafe8ca3905fbeaf6e0188ac49e8e50dbefb4b829f7e06df0ca2e1493182",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.009": "e539174bb333a9e3e06c9bfb80372f1a6d800adc24cca5622ece21d14908ca20",
+        "R100_07_Cataphract_Teardrop_Hoplite_crescent_star_Paint_R38": "02ad0124910dfdf181d3450cf135a4cf9f017ac82d286ed39178b9d8525d6d41"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.009",
+          "packed": true
+        },
+        {
+          "name": "R38_Fixed_Hoplite_Artwork",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "shape": "teardrop",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/flower_border.blend",
+      "sha256": "2994d8da7e7cfd91dc1189fd12b7ea43b5bbec3edf208265e913d71ebee03f1a",
+      "anchor": "R100_Shield_Anchor_8",
+      "parts": [
+        "R100_Shield_08_Part_0",
+        "R100_Shield_08_Part_1"
+      ],
+      "mesh_checks": {
+        "R100_Shield_08_Part_0": {
+          "mesh_hash": "89478e9a2a37cadb52fe99ea93c635fcfb20e7198c29630207513a51aea94e9d",
+          "source_part": "R77_08_01",
+          "local_maximum_error_m": 3.4384257108222016e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_08_Part_1": {
+          "mesh_hash": "a195beec82b7813746743c9f88411a1e44ad7080711b017086180631f52ae31f",
+          "source_part": "R77_08_02",
+          "local_maximum_error_m": 3.429921824338322e-08,
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.010": "556ddf9d3b04c00a57f0d53dcf308558cac2855b52b650242eadfc97c7718d9b",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "5aba252bfb2ebb138b17f57cc7d38ad2b0345d2a86a711b891dc8e5562799791",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.010": "cf39fe65b2bba1ddc01965e68fc4c0bfaf1a01f165c041cef8e42cc85328ccd4",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.010": "c259573cd7f7e14db6a3e86b0764c6e19da97e2576945c0a760af416a0296010",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.010": "7fc30f9f54313a403af60cbb5af0d725466e3d7360b2fd2e50db11d35f5b7c2c",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.010": "0b7ef17025d3a218f2dd8991f3a0f3956ca2b7cc0d0a2012883efdb8c26467e0",
+        "R100_08_Cataphract_Teardrop_White_Flower_Paint_R39": "70b81ecb2e571c9891b4edede7d61a63c4b1dd035f8ae58df5c8db6361b20a79"
+      },
+      "images": [
+        {
+          "name": "Kite_Shield_metal_1_albedo.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_wood_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_letner_4_albedo.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_1_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_2_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Kite_Shield_lether_3_neutral.010",
+          "packed": true
+        },
+        {
+          "name": "Cataphract_White_Flower_Artwork_R39",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/chi_rho.blend",
+      "sha256": "104027cb5b47622224bf03f06bac463cc25ce52f39610cf0366377a67fab8292",
+      "anchor": "R100_Shield_Anchor_9",
+      "parts": [
+        "R100_Shield_09_Part_0",
+        "R100_Shield_09_Part_1",
+        "R100_Shield_09_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_09_Part_0": {
+          "mesh_hash": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+          "source_part": "R77_09_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_09_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_09_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_09_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_09_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_09_Sentinel_Alt_Round_R8_Source_Material.001": "8df98c3b811f8f5d69943c1010e0dc5a5645d29c672e2c751bad4fe65bfcb76c",
+        "R100_09_Sentinel_Shield_Team_Paint_R9.001": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_09_Sentinel_Shield_Pattern_R11.001": "1a2566136efbed8000c1aa4d78a806ea3fc8c70081a4dfae83857a19c7f97e34"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.001",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.001",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.001",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.001",
+          "packed": true
+        },
+        {
+          "name": "Original_Hoplite_Chi_Rho",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/flower_border.blend",
+      "sha256": "38e68f8afa05f5e4f12197cccf468fe5d63f4e9bc72bed99c5863e00dc8e5f4c",
+      "anchor": "R100_Shield_Anchor_10",
+      "parts": [
+        "R100_Shield_10_Part_0",
+        "R100_Shield_10_Part_1",
+        "R100_Shield_10_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_10_Part_0": {
+          "mesh_hash": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+          "source_part": "R77_10_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_10_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_10_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_10_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_10_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_10_Sentinel_Alt_Round_R8_Source_Material.002": "1147229381fc5e2148527a6c0659d59e682e605714dd8166c49228ce6c3d94cc",
+        "R100_10_Sentinel_Shield_Team_Paint_R9.002": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_10_Sentinel_Shield_Pattern_R11.002": "f603bc10a62afee26ffc71b4609f9ce4e2d8124d8a78dc4df1485e552aab09e4"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.002",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.002",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.002",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.002",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.001",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/crescent_star.blend",
+      "sha256": "3327e77b9fdfc8c52e21bdcfc11f2d9534558191e1ddd8fb962522e1f1c26390",
+      "anchor": "R100_Shield_Anchor_11",
+      "parts": [
+        "R100_Shield_11_Part_0",
+        "R100_Shield_11_Part_1",
+        "R100_Shield_11_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_11_Part_0": {
+          "mesh_hash": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+          "source_part": "R77_11_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_11_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_11_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_11_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_11_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_11_Sentinel_Alt_Round_R8_Source_Material.003": "0ae045894d9de89a1978c101313bd873b86d66c19073ba83487e5316f8c1935f",
+        "R100_11_Sentinel_Shield_Team_Paint_R9.003": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_11_Sentinel_Shield_Pattern_R12": "52fe41a2a81a098fb82ef0d006ac5cc2b21c6d46e25a521a3f68535e7d68052f"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.003",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.003",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.003",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.003",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.002",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/tetragrammatic_cross.blend",
+      "sha256": "c635ed37dbe9b3876d7912f0c31ac4a3ecb67bb8fd939fd6f72e7c72b5ff09bc",
+      "anchor": "R100_Shield_Anchor_12",
+      "parts": [
+        "R100_Shield_12_Part_0",
+        "R100_Shield_12_Part_1",
+        "R100_Shield_12_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_12_Part_0": {
+          "mesh_hash": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+          "source_part": "R77_12_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_12_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_12_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_12_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_12_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_12_Sentinel_Alt_Round_R8_Source_Material.004": "574eb2837b41d58a93919721dfabe064031ea0f4737c1a09d7268a531584a5ce",
+        "R100_12_Sentinel_Shield_Team_Paint_R9.004": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_12_Sentinel_Shield_Pattern_R12.001": "f7812177ae0bbb6c187aecffac377ecd2b11246a56f0d0974eb80c750a561d49"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.004",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.004",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.004",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.004",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.003",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/four_discs_cross.blend",
+      "sha256": "599683476e97d0b98f6fc4e35805dfb996e2c66a73f09c1f5b6bd03457855cf4",
+      "anchor": "R100_Shield_Anchor_13",
+      "parts": [
+        "R100_Shield_13_Part_0",
+        "R100_Shield_13_Part_1",
+        "R100_Shield_13_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_13_Part_0": {
+          "mesh_hash": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+          "source_part": "R77_13_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_13_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_13_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_13_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_13_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_13_Sentinel_Alt_Round_R8_Source_Material.005": "954d440c6cc05f9363fe1940d7215d17250bc003ec0560762c748e75dbf31476",
+        "R100_13_Sentinel_Shield_Team_Paint_R9.005": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_13_Sentinel_Shield_Pattern_R12.002": "428a7fa3e83ec1a942a9be84bf1a815ed8a0251d354fc337449dd77416f0db9a"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.005",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.005",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.005",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.005",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.004",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/scalloped_star.blend",
+      "sha256": "bcd4671f89e85f8c9947bd470aa2dc08577bfacd76eb6d9b74e665a9fdfd3174",
+      "anchor": "R100_Shield_Anchor_14",
+      "parts": [
+        "R100_Shield_14_Part_0",
+        "R100_Shield_14_Part_1",
+        "R100_Shield_14_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_14_Part_0": {
+          "mesh_hash": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+          "source_part": "R77_14_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_14_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_14_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_14_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_14_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_14_Sentinel_Alt_Round_R8_Source_Material.006": "cf30656aa6c0f7d98c4590347f225cb30b72e8c04fd920b4014ff4d1578eb4d8",
+        "R100_14_Sentinel_Shield_Team_Paint_R9.006": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_14_Sentinel_Shield_Pattern_R11.003": "a05f0b417cbed3b384e80bcbf43dc3ddbcb844ffe4504dd32cd737b56e1c2f47"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.006",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.006",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.006",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.006",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.005",
+          "packed": true
+        },
+        {
+          "name": "Team_eligible_border_tone",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "shape": "sentinel_small_round",
+      "library": "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/diamond_ring.blend",
+      "sha256": "b3dc7316b52d955dbbcbeb71f647c02180da1ec4b7e9f9aa7d8d09074e94f839",
+      "anchor": "R100_Shield_Anchor_15",
+      "parts": [
+        "R100_Shield_15_Part_0",
+        "R100_Shield_15_Part_1",
+        "R100_Shield_15_Part_2"
+      ],
+      "mesh_checks": {
+        "R100_Shield_15_Part_0": {
+          "mesh_hash": "be42be6cc0127ed2da27c0a459150203677b4a621a5c648f3d614fe7945320a2",
+          "source_part": "R77_15_00",
+          "local_maximum_error_m": 1.877214961254481e-08,
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R15"
+          ],
+          "has_custom_normals": false
+        },
+        "R100_Shield_15_Part_1": {
+          "mesh_hash": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+          "source_part": "R77_15_01",
+          "local_maximum_error_m": 1.9221865654728276e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        },
+        "R100_Shield_15_Part_2": {
+          "mesh_hash": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+          "source_part": "R77_15_02",
+          "local_maximum_error_m": 1.6944731874579677e-08,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "has_custom_normals": true
+        }
+      },
+      "materials": {
+        "R100_15_Sentinel_Alt_Round_R8_Source_Material.007": "d5d540134da43ba539a60a5b49aa571414adcfc59d00ecb08466492c74a8aabc",
+        "R100_15_Sentinel_Shield_Team_Paint_R9.007": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+        "R100_15_Sentinel_Shield_Pattern_R15": "16e60d393759545e95adc78c0e13f79ed1b9a2d5f47c1ce40fc10beabed36087"
+      },
+      "images": [
+        {
+          "name": "Viking_Shield_1_BaseColor.png.007",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Metallic.png.007",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_Roughness.png.007",
+          "packed": true
+        },
+        {
+          "name": "Viking_Shield_1_NormalOpenGL.png.007",
+          "packed": true
+        },
+        {
+          "name": "Hoplite_round_artwork.006",
+          "packed": true
+        }
+      ]
+    }
+  ],
+  "scope": "Native evaluated shield gear only, not a replacement production catalog or actor."
+}
