@@ -2,7 +2,7 @@
 import argparse,concurrent.futures,hashlib,json,subprocess,time
 from pathlib import Path
 H=Path(__file__).resolve().parent;ROOT=H.parents[2]
-ap=argparse.ArgumentParser();ap.add_argument('--run',default='render_run2');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--run',default='render_run2');ap.add_argument('--workers',type=int,default=2);a=ap.parse_args();assert 1<=a.workers<=3
 data=json.loads((H/'inputs.json').read_bytes());OUT=Path(data['external_out']);logs=OUT/a.run;logs.mkdir(exist_ok=True)
 BLENDER='C:/Program Files/Blender Foundation/Blender 4.4/blender.exe'
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
@@ -19,7 +19,7 @@ def job(item):
  with log.open('wb') as f:result=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
  return {'job':name,'exit':result.returncode,'seconds':round(time.time()-start,1),'log':str(log),'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()}
 def batch(jobs):
- with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=a.workers) as pool:
   for result in pool.map(job,jobs):
    record['jobs'].append(result);(OUT/'render_progress.json').write_text(json.dumps(record,indent=2)+'\n');print('DONE',result,flush=True)
    assert result['exit']==0,result
