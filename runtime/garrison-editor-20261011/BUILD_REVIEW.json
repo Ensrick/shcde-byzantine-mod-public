@@ -1,0 +1,27 @@
+{
+  "schema": "garrison_diagnostic_release_review/1",
+  "checkedAtUtc": "2026-10-11T17:55:03.9722942Z",
+  "sourceCommit": "05e84febf02b5bf5ff2289c36bd2e244798caaa4",
+  "candidateSHA256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+  "independentReview": {
+    "result": "PASS",
+    "reviewer": "tab_state_audit",
+    "file": "INDEPENDENT_REVIEW.md",
+    "sha256": "1f37c990029f0aa3d4329e2fa9c224b79650d5ea8076b1cf95da56d5e4d5b8bd",
+    "ProgramBlobSHA256": "b6227c7de3f5995c39967e5551bdbf93e292118f6a9f237b764b3e5ed2316cb8",
+    "recipeBlobSHA256": "8e44e18ba194a0c194f2ee82054fa9233bbafa83b28cc4e9ebb9aa00ea09d6d6",
+    "sourceReviewSHA256": "1f37c990029f0aa3d4329e2fa9c224b79650d5ea8076b1cf95da56d5e4d5b8bd"
+  },
+  "personalPathGate": {
+    "result": "PASS",
+    "tool": "tools/check_personal_paths.ps1 -Staged",
+    "scope": "12 owned additions in an isolated Git directory/index with HEAD pinned to source parent",
+    "timing": "After source commit, before any promotion",
+    "sharedIndexTouched": false
+  },
+  "releaseScope": "One-file diagnostic SDK1.0.0.1; Garrison behavior and unrelated installed consumers/assets/configs protected",
+  "coverage": "Actual production managed SDK IL/CLR boundaries; native trampolines and UI modeled. No startup/native coexistence/live placement success claim.",
+  "placementIssue": "OPEN; cause unresolved; one author click needed for boundary evidence",
+  "installed": false,
+  "phase": "Pre-promotion independent release review; installation is recorded separately in INSTALL.json"
+}

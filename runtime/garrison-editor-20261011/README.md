@@ -1,6 +1,6 @@
 # Imperial Garrison mapper boundary probe
 
-PROPOSED diagnostics, not a placement correction. Author October11: clicking the
+**INSTALLED SDK1.0.0.1 diagnostics — not a placement correction.** See [installation receipt](INSTALL.json) and [independent review](INDEPENDENT_REVIEW.md). Author October11: clicking the
 editor Garrison still does nothing. The preserved actual0.5.5.3 log proves the
 button callback and its gates work, then no SDK mapper event/action follows.
 [Incident and acceptance matrix](INCIDENT.md). Keep G-01/S-GARRISON-01 OPEN.
@@ -66,3 +66,12 @@ injections; actual helper64/200 cap, metadata and logger failure containment;
 five corruption controls. Native trampolines and UI dispatch are simulated, no
 Unity/native calls or plugin/detour constructors run. These tests prove protected
 managed behavior and diagnostic scope, not startup coexistence or live placement.
+
+## October11 installation
+
+Installed from05e84febf0, exact reviewed33093fe2 candidate, with the game closed
+and the root shared lock held across consumer/currency checks and promotion.
+Whole native ABI PASS26/5 pre-existing warnings;4571 other plugin/config files
+preserved, one-file backup and exact rollback dry run PASS. No game start/input.
+The source preparation and earlier failed receipts remain history. One author
+Garrison click is needed for real boundary evidence; placement remains OPEN.

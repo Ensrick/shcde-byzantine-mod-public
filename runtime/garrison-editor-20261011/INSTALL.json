@@ -1,0 +1,211 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-11T12:56:17.915409-05:00",
+  "toolsCommit": "069a571f5469519ff6f0a4a0874719aa2ffabea9",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261011-125552",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "sha256": "33093FE2CF8E5544123A384778D7BD9D27C93A15143DAACDC3CD55F21691E9E2",
+      "inputSha256": "fcfdaf11545500048af11db82a815113433ce59beb4edeaf69e8de1661db8471",
+      "sourceCommit": "05e84febf02b5bf5ff2289c36bd2e244798caaa4",
+      "version": "1.0.0.1",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    }
+  ],
+  "otherFilesPreserved": 4571,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification",
+  "sourceCommit": "05e84febf02b5bf5ff2289c36bd2e244798caaa4",
+  "diagnostic": {
+    "state": "INSTALLED diagnostics only; placement cause and corrected gameplay UNKNOWN",
+    "sourceCommit": "05e84febf02b5bf5ff2289c36bd2e244798caaa4",
+    "scope": {
+      "schema": "garrison_mapper_scope/1",
+      "result": "PASS",
+      "beforeSHA256": "fcfdaf11545500048af11db82a815113433ce59beb4edeaf69e8de1661db8471",
+      "afterSHA256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+      "beforeVersion": "1.0.0",
+      "afterVersion": "1.0.0.1",
+      "changedOriginalMethods": 4,
+      "preservedMethods": 255,
+      "helperMethods": 5,
+      "allOriginalLayoutsResourcesReferencesPreserved": true,
+      "placementSemanticsChanged": false,
+      "hooksAdded": false,
+      "budget": 64,
+      "mapper": 87,
+      "expectedGameMVID": "29ade4ef-f587-422f-a1eb-f81dff066e0a",
+      "expectedSdkMVID": "6fb29b13-3cf1-4fec-967a-f43968157a45"
+    },
+    "sourceBindings": {
+      "MapperProbeTool.csproj": {
+        "blobSHA256": "7bca599e58e0b10255ec5089103ccad59f11f91ca4b2c4a1739b3bd3bc759260",
+        "exportSHA256": "c93784352edec3163d55c2f466a98b28743240f32626bd8275593697d33fa33c"
+      },
+      "Program.cs": {
+        "blobSHA256": "b6227c7de3f5995c39967e5551bdbf93e292118f6a9f237b764b3e5ed2316cb8",
+        "exportSHA256": "7ce5876fcfb5efbe1c96474e8090ecba2942879589d75f14967e328e533c466e"
+      },
+      "recipe.json": {
+        "blobSHA256": "8e44e18ba194a0c194f2ee82054fa9233bbafa83b28cc4e9ebb9aa00ea09d6d6",
+        "exportSHA256": "03bbd39b9fa7de922e4ef3a7d4f7bc259bedb609619ca2ce101bfc3aa1741707"
+      },
+      "RuntimeProbe.csproj": {
+        "blobSHA256": "bc3bdac4e8a37cb26cd08598e2e42239a2a66fe8b2b2ebc34c4efefbafc28fc6",
+        "exportSHA256": "a479673a30ac82fb9a1f7ce452b855ef08ee92e06fc8ec5b5ca9973b46dcd7db"
+      },
+      "RuntimeProbe.cs": {
+        "blobSHA256": "18f04bf855d3da7840ad5c1e259320897946fc2c489be941c9596153a944390d",
+        "exportSHA256": "41aaec2a5155745677a1af14fbbdee793a08bdf930b0968e94149215aa0ad19e"
+      },
+      "ConsumerAudit.csproj": {
+        "blobSHA256": "37f6232511b6d94bdb9cb89e78d3148d6fd9a40a87407c80c8686c2439c207dd",
+        "exportSHA256": "13768aa51a270d48e7db3ea3ab0c6d381689ca6e6a314328574fe601801813f4"
+      },
+      "ConsumerAudit.cs": {
+        "blobSHA256": "1a657983ca19d0dca67c84d7ca7f316aa8acb1ffc99f3195bf1244a96dfef2f8",
+        "exportSHA256": "f0b053b33931705500d065f6f27ec6fbee1d2cff214cb651e99b911ea855fe9a"
+      },
+      "release.py": {
+        "blobSHA256": "be6c3b0bfde30ca80788b784523b84f3c7d1c77a156d97d9ce437aafb0dd86c5",
+        "exportSHA256": "3acbcac5f44f559d7af616f221da6a5b6ad06c00384cb0e0c3005a4c7d3bf99e"
+      },
+      "collect.py": {
+        "blobSHA256": "b3d60c80a7e5bc0df5bd31b6f2ca20e1421d413e887c4d78cb6fb6fa1a88bb2d",
+        "exportSHA256": "faee70a3f4eb7ba51e0367c862fa4fa9f0d2e1d671c1ca2587d5c936b69a7eb0"
+      },
+      "README.md": {
+        "blobSHA256": "d23a18d66a39ee6f4b5c95bb380bbbe8b682ba6841be1c300b74001d8ce05671",
+        "exportSHA256": "c8770ff141c8fcc54c328288c71638f0caf8ca32c69669647caaca91288bde6d"
+      },
+      "CHANGELOG.md": {
+        "blobSHA256": "163644f2526722483c2f2001119ed31edafa956ac25d2f2bdb4667af4b599f3c",
+        "exportSHA256": "894969998604e20cdb418a85d47592987696210d8d4ad33cede6efa22bcf1e7b"
+      },
+      "INCIDENT.md": {
+        "blobSHA256": "e7c0b3198922db04aa2d83d5504e373cbb5577bdba377968fa0af373c8da6d35",
+        "exportSHA256": "82bfa9cdbe14ccd99d67bc55b2d21a3bcd71a6f04507843429f95b21991f0260"
+      }
+    },
+    "dependencyCurrency": {
+      "schema": 1,
+      "checkedAtUtc": "2026-10-11T17:55:39.3997649+00:00",
+      "policy": "exact latest official published stable assembly version; fail closed when unknown",
+      "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+      "latestTag": "v2.14.1",
+      "latestVersion": "2.14.1.0",
+      "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+      "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+      "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+      "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "installedVersion": "2.14.1.0",
+      "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+      "state": "CURRENT",
+      "passed": true,
+      "current": true,
+      "reason": "Installed assembly version equals the latest official published stable release.",
+      "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+    },
+    "consumerAudit": {
+      "schema": "sdk_consumer_audit/1",
+      "managedModulesScanned": 80,
+      "exactSdkHashPins": 0,
+      "consumers": [
+        {
+          "path": "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+          "sha256": "d4a83d4bc73353d3d100f8ba2b41bf0e0269c29aa18c219d24d655c183f19456",
+          "references": [
+            "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          ],
+          "dependencies": [
+            [
+              "byzantine.sdk",
+              1
+            ]
+          ],
+          "sdkLiterals": [],
+          "exactBaselineHashPresent": false
+        },
+        {
+          "path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+          "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+          "references": [
+            "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          ],
+          "dependencies": [
+            [
+              "byzantine.sdk",
+              1
+            ]
+          ],
+          "sdkLiterals": [],
+          "exactBaselineHashPresent": false
+        }
+      ],
+      "result": "PASS",
+      "boundary": "Managed assembly references/dependency attributes/SDK-named literals and exact SDK SHA byte text audited. Arbitrary computed hashes or external unindexed data are not proven absent."
+    },
+    "beforeABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "candidateABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "tests": [
+      "PASS exact diagnostic delta: 255 other methods, all original layouts/resources/references preserved.",
+      "RED: installed SDK has no boundary/rejection/hook/native-result traces.",
+      "GREEN:96 actual SDK Begin IL cases preserve call ordering, zero/one native dispatch and return across unavailable/delayed/destroyed editor/controls/paused/native-negative/native-success states. Native/UI callees modeled.",
+      "PASS rejects foreign-method",
+      "PASS rejects edited-method",
+      "PASS rejects helper",
+      "PASS rejects field-layout",
+      "PASS rejects version"
+    ],
+    "runtimeBaseline": [
+      "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+      "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+      "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+      "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+      "RED actual baseline: behavior forwarding passes but no boundary diagnostics exist."
+    ],
+    "runtimeCandidate": [
+      "PASS first-attempt budget:200 actual ordinary Barracks starts+committed placements do not activate/log/count; explicit SDK entry then records availability.",
+      "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+      "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+      "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+      "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+      "PASS actual helper:64/200 budget, actual game/SDK MVID metadata, missing/throwing logger containment and untouched gate/native result."
+    ],
+    "sdkSmoke": [
+      "ByzantineSdk 1.0.0.0 against SHCDESE 2.14.1.0",
+      "PASS contract resolves at run time: R3EventHook`1.Raise(T) [internal, reflection]",
+      "PASS contract resolves at run time: BulkUnitDetours.c_game_unit_transition_hook2_c_game_player_buy_eu_mercenary",
+      "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoldCostTableRVA",
+      "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoodTypeCostsTableRVA",
+      "PASS contract resolves at run time: EngineInterface.threadLock [private, reflection]",
+      "PASS contract resolves at run time: MainViewModel.instance [private, reflection]",
+      "PASS OnStarted raised through SE's internal Raise reaches a subscriber (mapper 42, result 7)",
+      "PASS OnPlacement observer can claim a committed click (SkipOriginal round-trips)",
+      "ALL SDK SMOKE CHECKS PASSED"
+    ],
+    "independentReview": "BUILD_REVIEW.json and INDEPENDENT_REVIEW.md",
+    "outerInstallLock": "Held by root across fresh currency/consumer review, dry run and promotion; nested generic installer inherited token",
+    "rollbackDryRun": "PASS exact one-file preconditions; no rollback performed",
+    "afterABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "explicitProtectedFiles": {
+      "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+      "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+      "BepInEx/config/ByzantineCombatAudio.cfg": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png": "bd05b54350c1e1ace4f28222768a47061594ca5b29bfe082a488b11eba9b6f21",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_hover.png": "84eb56e2fb90d1e44f0fd016e15522dcfdc9bb1637e71099e33529ce6ce35062",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_active.png": "b087b3dbad43cd2f43839461b5fbafc3d9fbef4d9552028908b5d666d96e2681",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_disabled.png": "e3da700127213f9671c52f397a8e8fd62d007ac7661aed4595c4fe0c14137b81"
+    },
+    "coverage": "Actual production SDK instruction streams and CLR event forwarding with native/UI boundaries simulated. No startup/coexistence/live placement acceptance.",
+    "sounds": "Greek dialogue, bow-only rotation and10% nonfatal melee/projectile hurt preserved; remaining SFX stay quarantined",
+    "artwork": "No icon changes installed. Prior2026.10.10.1 is rejected live; cef5d77dee proposal remains uninstalled."
+  }
+}

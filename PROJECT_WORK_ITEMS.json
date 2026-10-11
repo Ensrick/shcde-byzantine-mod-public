@@ -1020,7 +1020,7 @@
         "../stronghold-static-preview/review/GARRISON_NATIVE_UI_2026-10-04.md",
         "../stronghold-static-preview/native-integration-installed.json"
       ],
-      "current_parts": "Garrison0.5.5.3 remains installed; October11 captured click reaches placement begin but leaves action0/no cursor and emits no OnStarted callback. Actual SDK1.0.0, Units0.1.66 and native mapper/hook chain audited. Targeted SDK diagnostic candidate is being prepared; no gameplay correction established or installed. Eight-slot integration exists; editor/Skirmish placement remains failed/unaccepted. Prior runtime/garrison-editor-20261009/INSTALL.json preserved as history.",
+      "current_parts": "SDK1.0.0.1 boundary diagnostics INSTALLED from05e84febf0, exact reviewed33093fe2; Garrison0.5.5.3 and all other consumers/art/audio byte-preserved. October11 click reaches placement begin but leaves action0/no cursor/no OnStarted. Full native ABI26/5,4571 other plugin/config files preserved and exact SDK rollback validated; runtime/garrison-editor-20261011/INSTALL.json. Eight-slot integration exists; editor/Skirmish placement remains FAILED/unaccepted. Diagnostics establish no gameplay fix.",
       "remaining": "Identify the editor no-op from actual click/mapper traces and correct it; retain the unresolved Skirmish placement, resources/elevation/flatten/UI/recruitment/crash/save acceptance.",
       "items": [
         {
@@ -1028,7 +1028,7 @@
           "title": "Placement/resources/elevation/flatten",
           "status": "open",
           "required": true,
-          "evidence": "Author2026-10-11 confirms editor button still does nothing. Preserved actual SDK1.0.0/Garrison0.5.5.3/Units0.1.66 log and bytes: shown/enabled editor click reaches entry, native-unpaused and begin, then cursor-not-armed; action0, StartMapper false, no Garrison OnStarted callback. Actual native mapper87 and installed hook forwarding audited; no causal gameplay fix established. Bounded diagnostic candidate inside actual SDK is being prepared to distinguish early API/Unity rejection, native dispatch and hook/event lifecycle. Prior0.5.5.3 diagnostic receipt remains history. Editor/Skirmish placement and full live acceptance OPEN.",
+          "evidence": "Author2026-10-11 REJECTS current editor placement: actual Garrison0.5.5.3 click passes entry/unpaused/begin then cursor-not-armed/action0; no OnStarted callback. InstalledSDK1.0.0.1 boundary diagnostics from05e84febf0, exact independently reviewed33093fe2 candidate; original placement/native hooks/public SDK APIs and255 other methods preserved.96 actual Begin IL cases, native-result/pre/Post/error/finally/observer tests and first-attempt budget regression pass with native/UI boundaries modeled. Two actual SDK consumers audited; freshSE2.14.1 CURRENT, whole native ABI26/5,4571 other plugin/config files preserved, exact rollback dry run PASS. runtime/garrison-editor-20261011/INCIDENT.md, INSTALL.json and INDEPENDENT_REVIEW.md. Diagnostics only; cause/correct cursor/editor/Skirmish placement and author acceptance remain OPEN pending one real click trace.",
           "acceptance": "Accept editor click-to-cursor-to-placement and ordinary building coexistence, actual Skirmish cost rejection/payment, high-ground position, previews and synchronized flatten states."
         },
         {
