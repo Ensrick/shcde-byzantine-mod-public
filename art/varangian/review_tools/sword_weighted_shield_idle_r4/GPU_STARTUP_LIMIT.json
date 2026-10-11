@@ -1,0 +1,20 @@
+{
+  "state": "OWNED_GPU_ATTEMPT_STOPPED_PARTIAL_PHASES",
+  "observed": "At the last pre-stop inspection OPTIX initialization was still at Loading render kernels after more than6minutes. Two frame0 equipped phase images finished immediately before the verified stop and are preserved with their exact hashes. No complete phase bank or native motion frames were produced. No model/motion/check failure implied; startup deadline is an operational choice, not proof of broken GPU support.",
+  "preserved": {
+    "art/varangian/review/sword_weighted_shield_idle_r4/progress_b_before_cpu_render.json": "9f74d09331536c9a642791ad4a1e4662b7c7644a72a29aebf2602644a51c7596",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_b.log": "7bfded84067ac304778589b62b6c364911a1d59d8175c9fcea0007554e50c67c",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_shield_idle_r4/launch_b_resumed.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_shield_idle_r4/launch_b_resumed.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/proof_b.py": "55bfdc7b37ab3a2b9f6730efe2bd0330367dc349920f2047f4671dd0c7c6b62b",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/render_b.py": "f769d5f5e242f8a0f1e31e46bc41bfdf7733d62bd22666bf754834485aa86371",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/launch_b.py": "3e946769a65c3a3b4bd15678e3e0d1fcbcb1faf7eba5c4936eaf6ae5780fb188",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_b/equipped_arm_000.png": "cb5d5e7d4f64592864adea3f9bf425b68eab389632150ba21871d6e9c61f08a4",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_b/equipped_model_000.png": "06184fac1022f78b9acc1861b376011e41df17ceebd1d7d41ca34514d360a379"
+  },
+  "owned_runner_stopped": 38764,
+  "owned_native_child_stopped": 43164,
+  "identity": "Both exact scoped command lines and native parent PID verified before stopping; no other sessions/processes changed.",
+  "replacement": "Same immutable B motion, source native Cycles CPU renderer in distinct proof_b_cpu folder; the two preserved GPU phase stills are not mixed with the CPU phase bank or complete motion frames. Build/193 saved checks retained and not duplicated."
+}
