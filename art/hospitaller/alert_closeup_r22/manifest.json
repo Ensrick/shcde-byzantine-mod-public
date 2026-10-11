@@ -1,0 +1,259 @@
+{
+  "date": "2026-10-11",
+  "issue": "X-ORDERS-03",
+  "state": "INSPECTION ONLY; reported defects unresolved",
+  "author_report": {
+    "date": "2026-10-11",
+    "issue": "X-ORDERS-03",
+    "author_report": "I see some strange flickering on the alert idle the run his head is tilted down a bit far. I need to see a closup of the alert idle",
+    "baseline_commit": "2f8a24d241",
+    "alert_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+    "sprint_sha256": "78f098e50f0592aa45859d7d05ce282b82f6eeabff45863dabbaaef86633216e",
+    "scope": "Read-only complete native-material alert close-up; preserve R21 motion and cloth. Sprint head-angle correction recorded as pending. No new whole-action approval or rejection of retained carry/fastening is inferred.",
+    "state": "Reported visual defects remain unresolved; inspection requested, not corrected motion."
+  },
+  "source": {
+    "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/inspection_frozen.blend",
+    "sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418"
+  },
+  "sprint_source": {
+    "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/run_cloth_d/inspection_frozen.blend",
+    "sha256": "78f098e50f0592aa45859d7d05ce282b82f6eeabff45863dabbaaef86633216e"
+  },
+  "allowed_changes": [
+    "Read-only camera framing/resolution/samples and RGB MP4 transport."
+  ],
+  "unchanged": [
+    "Source scenes/media",
+    "Body/gear motion and grasps",
+    "Frozen native cloth and clock",
+    "Materials/team tint and sprite lighting"
+  ],
+  "source_hashes_verified": true,
+  "motion_changed": false,
+  "simulation_run": false,
+  "camera": {
+    "ortho_scale": 5.2,
+    "target": [
+      0,
+      -0.25,
+      3.2
+    ],
+    "size": [
+      780,
+      601
+    ],
+    "views": [
+      "front",
+      "right"
+    ],
+    "intentional_crop": "Lower body/hem."
+  },
+  "rendering": {
+    "engine": "CYCLES",
+    "samples": 64,
+    "preview_fps": 24,
+    "phases": 97,
+    "native_start": 121,
+    "native_end": 241
+  },
+  "receipts": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_render_c/render.json",
+      "sha256": "d35352939b13e03b5720dab605e597bb1e7fba837cd3ab4455701865529e0141"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/composition.json",
+      "sha256": "3c54ab388d97b25a8e26723937a4e44b6fbddee0c454161af001e66b6abb8aaa"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/video.json",
+      "sha256": "c7722242cbcae2fe50961f16e9dcac152384e760af87ad1aae5af7484cdec570"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/published.json",
+      "sha256": "7b5085c14bb6d61d8baa4efd6e691e9ee6990f80991ae6d2e5425e73f60297c3"
+    }
+  ],
+  "previews": [
+    {
+      "path": "../../../Downloads/Crusader_Sword_Shield_Alert_Closeup_R22.mp4",
+      "sha256": "1fc4950ccf1a1100d21b400ef7cf460c0615e329409192a8fbf667f57cf9f488",
+      "bytes": 659250
+    },
+    {
+      "path": "../../../Downloads/Crusader_Sword_Shield_Alert_Closeup_R22.png",
+      "sha256": "53bef6fc8ef4c8730f22975e2e5b3e6a79131b36257d12014ec90b17750b8ae7",
+      "bytes": 392016
+    },
+    {
+      "path": "../../../Downloads/Crusader_Sword_Shield_Alert_Closeup_R22_Clipping.png",
+      "sha256": "7be0b252d5c2b5c0fbc88634881d8b09ab01e59ff42aa0e93c8ff4c227621f41",
+      "bytes": 396470
+    }
+  ],
+  "decoded_transport": {
+    "maximum_mean_rgb_error": 0.5399204795537131,
+    "limitation": "Lossy RGB transport check and full decode, not a temporal-artifact or animation-quality certification."
+  },
+  "visual_review": {
+    "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+    "reviewer": "Codex self-review, not independent review",
+    "opened_evidence": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_00.jpg",
+        "sha256": "4ca4fc975161c5b9c1a1f1d94d8e93de089ce856a0f43b2455f140023216d52e",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          0,
+          11
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_01.jpg",
+        "sha256": "d3c86428dba47d83f5d18dc5eafc568452795d84b3f5d0d2d2497977385ef1d0",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          12,
+          23
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_02.jpg",
+        "sha256": "b3ba145c709b635621f4d8cbddf9d34917fd1b1c6ad5e6cee32705f703d43287",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          24,
+          35
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_03.jpg",
+        "sha256": "31d5523b6174928aa887bd4c5bb839e37e3671c8da5dae86ecb5156e28f5adf9",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          36,
+          47
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_04.jpg",
+        "sha256": "6b0a34b56e837ebc9a880054e3889fd4b303c18c952f15a8962bd8e5ffdb409f",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          48,
+          59
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_05.jpg",
+        "sha256": "5c37effb6666e6efd63966f22f2277078cd1b4c9f6cd14d526a14816545cb1bb",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          60,
+          71
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_06.jpg",
+        "sha256": "78d312cd330b4794a77fa828960d95c39eb1225a36984b1b35eed21f419b9c58",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          72,
+          83
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_07.jpg",
+        "sha256": "65006d6152d79f6508440ed22dcff2389fd9adc6d2b8ac72d61ea9c4a24f61a0",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          84,
+          95
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded_chronology_08.jpg",
+        "sha256": "2c384cac2916be74039b7f4b29716486ab413d9db6f0afbe9585c491ad19d9d1",
+        "opened": true,
+        "views": [
+          "front",
+          "right"
+        ],
+        "indices": [
+          96,
+          96
+        ]
+      }
+    ],
+    "opened_stills": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/Crusader_Alert_Closeup_R22_048.png",
+        "sha256": "53bef6fc8ef4c8730f22975e2e5b3e6a79131b36257d12014ec90b17750b8ae7"
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-alert-closeup-r22-20261011/alert_media_c/decoded/frame_084.png",
+        "sha256": "11a894a76474177abd4d1ad8966d24d4ee62853596d66e690983bfbc177d0236"
+      }
+    ],
+    "observations": [
+      "All97 decoded phases opened as nine chronology pages, both fixed upper-body views; same source-speed idle and sword-side carry.",
+      "Cloth flap visibly crosses the shield front from roughly2.75seconds and is prominent at3.50seconds; present in native RGB and decoded MP4.",
+      "Late-loop right-shoulder chainmail patches become visible through the mantle; actual source garment overlap, not evidence of a corrected cloth fit.",
+      "Sprint original GIF first-phase side/game views show the reported downward head tilt; full sprint correction/review not performed.",
+      "Camera trials: first portrait framing cropped held gear; wider landscape trial underused frame; selected landscape upper-body framing keeps blade/held gear visible while cropping lower body."
+    ],
+    "unresolved": [
+      "Exact garment/collider/solver cause of overlap and any other author-observed flicker not yet isolated. No clipping/flicker fix claimed.",
+      "Native cloth contacts and loop seams remain the R21 unresolved debt.",
+      "Sprint head motion remains unchanged and correction pending.",
+      "Source/decoded chronology review is not continuous playback or author acceptance; lower-body/game/alternate combinations not newly certified."
+    ]
+  },
+  "source_code": {
+    "compose.py": "3fc666b08679938fc0c45d2d58a8b438cc6b24060c5d8f35b9b3f1d8c4cc767c",
+    "encode.py": "c807f662cf00e6f625788cc61e8d0f8d0cb11506b9d64a73a962225c18b78fef",
+    "record.py": "d83ebfa2e337b5d5201d3ae25d38292468103441590613ee82b7a0ef3616f053",
+    "render_closeup.py": "d6ddc548aa972691b999ef2f0f009ae9a2c0ea8c8a9ca436ccd3217ef1e0284c",
+    "verify_media.py": "41c7133faf825cf24f2d665043fc5a1b622ccd5619cb3f968198321f1e8cfd01"
+  },
+  "limitations": [
+    "Exact garment/collider/solver cause of overlap and any other author-observed flicker not yet isolated. No clipping/flicker fix claimed.",
+    "Native cloth contacts and loop seams remain the R21 unresolved debt.",
+    "Sprint head motion remains unchanged and correction pending.",
+    "Source/decoded chronology review is not continuous playback or author acceptance; lower-body/game/alternate combinations not newly certified."
+  ],
+  "no_runtime_install_game_desktop": true
+}
