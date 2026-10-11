@@ -1,0 +1,32 @@
+{
+  "schema": "byzantine_team_heraldry/1",
+  "status": "source review candidate; not exported or installed",
+  "yellow_display_rgb": [1.0, 0.823, 0.137],
+  "normal_gold_reference_srgb": "#f1be6a",
+  "yellow_artwork_linear_rgba": [1.0, 1.0, 1.0, 1.0],
+  "scope": "Gold shield and standard artwork only. Existing white artwork stays unchanged. Equipment, metal rims, bosses, poles, fittings and armor trim keep their materials.",
+  "units": {
+    "Hoplite": {
+      "gold_patterns": ["chi_rho", "tetragrammatic_cross", "four_discs_cross", "scalloped_star"],
+      "unchanged_patterns": ["flower_border", "crescent_star"],
+      "route": "Hoplite_Pale_Cream_Gold output on shield paint material; compass blue facets excluded"
+    },
+    "Sentinel": {
+      "gold_patterns": ["chi_rho", "tetragrammatic_cross", "four_discs_cross", "scalloped_star"],
+      "unchanged_patterns": ["flower_border", "crescent_star", "diamond_ring"],
+      "route": "Fixed_pattern_over_team_field artwork socket on shield; compass gold pixels only"
+    },
+    "Vanguard": {
+      "gold_patterns": ["chi_rho_gold", "cross_bs_gold", "four_discs_gold", "chevrons_gold", "diagonal_gold"],
+      "unchanged_patterns": ["flower_border", "crescent_star", "chevrons_white", "diagonal_white"],
+      "shapes": ["kite", "triangular"],
+      "route": "Kite R125_PaintGrain artwork socket; triangular paint-object material only"
+    },
+    "IconBearer": {
+      "gold_patterns": ["eagle", "four_discs_cross", "tetragrammatic_cross"],
+      "unchanged_patterns": [],
+      "route": "IB_R39_Eagle_Gold_Print artwork tint and IB_Banner_Gold cloth artwork; standard fittings excluded"
+    }
+  },
+  "rollout": "First four named units; every other unit adopts this policy at its next authorized in-game art update."
+}

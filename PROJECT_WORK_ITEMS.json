@@ -18,6 +18,14 @@
       "remaining": "Author in-game dig/fill and appearance QA; existing ladder, cadence/size, voice, balance, save/editor and whole-unit acceptance. Shield appearance rejected 2026-10-11; R52 Sentinel-gold source preview awaits author verdict and export/install.",
       "items": [
         {
+          "id": "U-HOP-12",
+          "title": "Yellow-team shield and standard artwork",
+          "status": "open",
+          "required": true,
+          "evidence": "2026-10-11 author confines yellow white replacement to shield/standard artwork. Shared semantic source adapter and four-unit Cycles comparisons prepared;20 close pairs retain raw alpha/masks,10 native projections retain masks and paired normal mattes (one Icon Bearer raw alpha edge pixel differs by11, recorded).13 source protection,19 standalone palette-selection and6 matte/pairing checks pass. art/team_heraldry/yellow_r1/README.md and checks.json. Source verdict, full paired atlas bake, production draw integration, deployment and live QA pending; no game write.",
+          "acceptance": "Gold artwork becomes white only for resolved displayed yellow; other team colors keep gold and existing white designs stay white. Metal equipment/armor trim/fittings remain unchanged. Cover all current actions, shapes and selected banks, preserve timing/pivots/masks/scales, review source then accept the installed result separately."
+        },
+        {
           "id": "U-HOP-01",
           "title": "Preserve accepted installed melee",
           "status": "accepted",
@@ -152,6 +160,14 @@
       "remaining": "Author in-game review of current Sentinel art package0.1.66.1: corrected equipped digging/reverse filling and action transitions; inter-shot lifecycle, recruitment/payment/equipment and combat balance remain under current live QA. Runtime DLL0.1.66 preserved. Existing approvals credited; whole-unit live acceptance remains open.",
       "items": [
         {
+          "id": "U-SEN-11",
+          "title": "Yellow-team shield and standard artwork",
+          "status": "open",
+          "required": true,
+          "evidence": "2026-10-11 author confines yellow white replacement to shield/standard artwork. Shared semantic source adapter and four-unit Cycles comparisons prepared;20 close pairs retain raw alpha/masks,10 native projections retain masks and paired normal mattes (one Icon Bearer raw alpha edge pixel differs by11, recorded).13 source protection,19 standalone palette-selection and6 matte/pairing checks pass. art/team_heraldry/yellow_r1/README.md and checks.json. Source verdict, full paired atlas bake, production draw integration, deployment and live QA pending; no game write.",
+          "acceptance": "Gold artwork becomes white only for resolved displayed yellow; other team colors keep gold and existing white designs stay white. Metal equipment/armor trim/fittings remain unchanged. Cover all current actions, shapes and selected banks, preserve timing/pivots/masks/scales, review source then accept the installed result separately."
+        },
+        {
           "id": "U-SEN-01",
           "title": "Approved current-look source set",
           "status": "staged",
@@ -262,6 +278,14 @@
       "current_parts": "R138 full-unit author live review FAILED October11. Failed .66/log/atlas evidence and source approvals preserved. R139 gait-only Units0.1.67 INSTALLED October11 13:10 from84ecbb54b911, exact9773471b01a7 DLL; two-file guarded deployment,4588 nonowned files and137 Vanguard assets preserved; whole27 native ABI0broken/errors5existing warnings and hash readback pass. Normal speed walks, faster configured base speed runs is PENDING author QA. R140 darker3D team materials and R141 matching rear/diagonal source previews are PROPOSED, unexported/uninstalled. Receipt and audit: art/vanguard/game_ready_r139/DELIVERY.md. Ammo/depot and current throw/climb/death appearance remain unimplemented/failed; no whole-unit acceptance.",
       "remaining": "R139 failure audit and corrections: Crossbowman-speed walk/faster-only run; zero spawn ammo, finite3/depot-only refills and native military-menu Imperial Arsenal; complete current throw/death/melee appearance coverage and diagnostics; deeper3D team materials, matching shield backs/diagonal stripe proportions. Preserve approved motions, source art and stock units. Guarded corrected deployment and author live acceptance required; see art/vanguard/game_ready_r139/AUDIT.md.",
       "items": [
+        {
+          "id": "U-VAN-15",
+          "title": "Yellow-team shield and standard artwork",
+          "status": "open",
+          "required": true,
+          "evidence": "2026-10-11 author confines yellow white replacement to shield/standard artwork. Shared semantic source adapter and four-unit Cycles comparisons prepared;20 close pairs retain raw alpha/masks,10 native projections retain masks and paired normal mattes (one Icon Bearer raw alpha edge pixel differs by11, recorded).13 source protection,19 standalone palette-selection and6 matte/pairing checks pass. art/team_heraldry/yellow_r1/README.md and checks.json. Source verdict, full paired atlas bake, production draw integration, deployment and live QA pending; no game write.",
+          "acceptance": "Gold artwork becomes white only for resolved displayed yellow; other team colors keep gold and existing white designs stay white. Metal equipment/armor trim/fittings remain unchanged. Cover all current actions, shapes and selected banks, preserve timing/pivots/masks/scales, review source then accept the installed result separately."
+        },
         {
           "id": "U-VAN-01",
           "title": "Sword/shield action set",
@@ -725,6 +749,14 @@
       "current_parts": "Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence. Approved R3 spathion and supplied sheath installed with all3712 current frames in IconBearer0.1.7.",
       "remaining": "Author review of corrected native enemy attack orders, continuous joins and 95% size; missing melee audio, aura/pace/role and other required current-unit acceptance. Active attack speed accepted on 0.1.3. Author in-game review of approved R11 victory/developer Cheer (I-11). Author in-game acceptance of the new R3 sword/sheath across current actions and both death drops.",
       "items": [
+        {
+          "id": "U-ICO-12",
+          "title": "Yellow-team shield and standard artwork",
+          "status": "open",
+          "required": true,
+          "evidence": "2026-10-11 author confines yellow white replacement to shield/standard artwork. Shared semantic source adapter and four-unit Cycles comparisons prepared;20 close pairs retain raw alpha/masks,10 native projections retain masks and paired normal mattes (one Icon Bearer raw alpha edge pixel differs by11, recorded).13 source protection,19 standalone palette-selection and6 matte/pairing checks pass. art/team_heraldry/yellow_r1/README.md and checks.json. Source verdict, full paired atlas bake, production draw integration, deployment and live QA pending; no game write.",
+          "acceptance": "Gold artwork becomes white only for resolved displayed yellow; other team colors keep gold and existing white designs stay white. Metal equipment/armor trim/fittings remain unchanged. Cover all current actions, shapes and selected banks, preserve timing/pivots/masks/scales, review source then accept the installed result separately."
+        },
         {
           "id": "U-ICO-01",
           "title": "Current art/banner/cape assembly",

@@ -1,0 +1,1296 @@
+{
+  "status": "source candidate, author review pending; no atlas or installed runtime integration",
+  "unit_receipts": {
+    "Hoplite": {
+      "status": "source review only; not exported or installed",
+      "policy_sha256": "dd512d8b47acff56a901ae9594c627f51f97567c741cc7240b7187aa552bbe6a",
+      "adapter_sha256": "01ca3f65b38c4305c0a814854b9d741de804a11ff27e58fcc6e0593c35130e16",
+      "rows": [
+        {
+          "pattern": "chi_rho",
+          "source": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\candidates\\chi_rho\\hoplite_chi_rho.blend",
+          "source_sha256": "378e13c75ac022bd529458fc79949920febfc1963bbd3c3b29dbb2b3e1ad1e6f",
+          "candidate": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\candidates\\chi_rho\\hoplite_chi_rho.blend",
+          "candidate_sha256": "475cc7985aa6141ab9c80996b29166bd048f7ef8aaa1d2846fafac9fa7617a74",
+          "exact_restore": true,
+          "edits": [
+            {
+              "material": "Hoplite_Shield_Downloaded_Gold_Chi_Rho",
+              "before": "0cf720bc5222c32d3fb78aeb96ce70d55692594730c7c4e21f3653330eb0fb3b",
+              "after": "31503d3a43a5f635c2fdb3844d0e25ee09226bdf8634e9d63293d79ba434ac17",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 20,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "tetragrammatic_cross",
+          "source": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\candidates\\tetragrammatic_cross\\hoplite_tetragrammatic_cross.blend",
+          "source_sha256": "58b4acaa476c43bc05db0a4b308c60ce4de965425fc90888c913cfbcc585d8cc",
+          "candidate": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\candidates\\tetragrammatic_cross\\hoplite_tetragrammatic_cross.blend",
+          "candidate_sha256": "74a05b0f1bd9ce6a83aa555f7178a3c2da1862f58ae7cb885783b67b79dc7947",
+          "exact_restore": true,
+          "edits": [
+            {
+              "material": "Hoplite_Shield_Reference_Pattern",
+              "before": "fdad26fb97dc8f5e5ab06a5f5bb9fb68e0886f59242dc6f0604ee1c8fcb97ed0",
+              "after": "0854db24bebd01ce3473d14a0032387816cd4f1f8c2954a882060cd83717a5ca",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 20,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "four_discs_cross",
+          "source": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\candidates\\four_discs_cross\\hoplite_four_discs_cross.blend",
+          "source_sha256": "67521e35e20b68852c47ef318e630261fc3a8445176c23eba40e03f6ea0fae90",
+          "candidate": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\candidates\\four_discs_cross\\hoplite_four_discs_cross.blend",
+          "candidate_sha256": "8af8bc19287523b78d99759c7923b17691e3e33214fbe559245cf2c58c1d4cf1",
+          "exact_restore": true,
+          "edits": [
+            {
+              "material": "Hoplite_Shield_Reference_Pattern",
+              "before": "fdad26fb97dc8f5e5ab06a5f5bb9fb68e0886f59242dc6f0604ee1c8fcb97ed0",
+              "after": "0854db24bebd01ce3473d14a0032387816cd4f1f8c2954a882060cd83717a5ca",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 20,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "scalloped_star",
+          "source": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\candidates\\scalloped_star\\hoplite_scalloped_star.blend",
+          "source_sha256": "bc1fb73db42fd65ba2291f6101528d48dee699cc878978e1d554942eb4771116",
+          "candidate": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\candidates\\scalloped_star\\hoplite_scalloped_star.blend",
+          "candidate_sha256": "39e1345c7d68781898ab6d43a423ba73600a0000428f0775cdee938fe9d518ce",
+          "exact_restore": true,
+          "edits": [
+            {
+              "material": "Hoplite_Shield_Reference_Pattern",
+              "before": "2ed3efb61f05335f03bd3699fc1047867422e6ccbf82d7830ba499c39ef3d3ab",
+              "after": "b20f5bd8c7dea60d4b3ee0310f5baa3c7a9cbe16894abcd34dfcc55d097efd2a",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 20,
+          "object_and_bone_transforms_exact": true
+        }
+      ]
+    },
+    "Sentinel": {
+      "status": "source review only; not exported or installed",
+      "policy_sha256": "dd512d8b47acff56a901ae9594c627f51f97567c741cc7240b7187aa552bbe6a",
+      "adapter_sha256": "01ca3f65b38c4305c0a814854b9d741de804a11ff27e58fcc6e0593c35130e16",
+      "rows": [
+        {
+          "pattern": "chi_rho",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\chi_rho\\Sentinel_chi_rho_R11.blend",
+          "source_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+          "assembly": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+          "assembly_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\gold.png",
+              "sha256": "63058962f3fd6c8a7963ceedf8b536172cc95a361d783da10e6b6c96376314d7"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\white.png",
+              "sha256": "9cd635bdec3e7f9af3fd921bb7d7b05de48d2908b0d5726e1064c58941a4e598"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\gold.png",
+              "sha256": "90aaac1817e7685d09c9d27c7c9438b5f9e7aa38b1939f955a02effdb52524ee"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\white.png",
+              "sha256": "7922b8efd6043910b2afb3a0f28444a6e3f42ab3274745cb8daf23c0bb246d0f"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native7\\gold.png",
+              "sha256": "add73b532966f249527196b00c6c219aa5d9b20b8afd03e01f42a8addef84bc7"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native7\\white.png",
+              "sha256": "3afb1a8f6154c34290c3e08b7e91b1e4e585653faad29221675ea5a118bc1120"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\mask.png",
+              "sha256": "56245e6f757201f63a00d5dbbf085b1493b8093de8b758d8d4238108ca6526da"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\mask.png",
+              "sha256": "582b11ff5b97cceaadf2fb938bee7205b748309d760708b374009b07a2b890b0"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native7\\mask.png",
+              "sha256": "a9c4843b9755ddc116b6f2d957d9bc4bf79e5de456e1bc04699c3c0a762024d6"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Sentinel_Shield_Pattern_R11.001",
+              "before": "179fc3c4b5415758ece109aebb9cf81ea68b6b3a5f3ef467487bf75a5dae3844",
+              "after": "bb658019e04d49eb42d45786df7762a4190ba3e09929ce8b1b7ae88696d11581",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 57,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "tetragrammatic_cross",
+          "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_tetragrammatic_cross_R63.blend",
+          "source_sha256": "999ae484344cf83807820647cb409d629e4563d8576ebd4da2c417e830b3d25e",
+          "assembly": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+          "assembly_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\close\\gold.png",
+              "sha256": "56f6f6c2e6c7c29aaa0208b3a4eaf7ce7087c9825a39137effbf4914669e81b4"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\close\\white.png",
+              "sha256": "9baea23abe711fa7e19566f33213d03fc963c0fc11058e1fb44cde4d81be333b"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native6\\gold.png",
+              "sha256": "5be2e99a24f48378137bcdfbdbaecd89c7b3756a8b46d4a3a26d4a0981a0d75b"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native6\\white.png",
+              "sha256": "62f044245f65d991101e6402419f1227b187b7c7e918a845cbd3d16f019587f8"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native7\\gold.png",
+              "sha256": "d17089ce1019f0258aae7711044567bbee58e5016b030a6a80d3c0fecc75df94"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native7\\white.png",
+              "sha256": "68775b2c19e04c1408d1458b1f1a7754169a635662470b54b64afbb6e1e43761"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\close\\mask.png",
+              "sha256": "510650c9fbe0a752d1c2379532a42eba184942bb8d479e1428658a4a8befd407"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native6\\mask.png",
+              "sha256": "b4eb47e4a4a9caef163f735ebf9015b3512f263b2bead2b8f3f1824ffe402bd0"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\tetragrammatic_cross\\native7\\mask.png",
+              "sha256": "4cd44bda7386653d826aa76b63716e7dfbeaa7d3372bca766c1ebb9d50b4e34f"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Sentinel_Shield_Pattern_R12",
+              "before": "b2e884292e21d8b6c8849e64b76435d0453a89aadb66634ca37b2b1edcdb8c49",
+              "after": "2c920ea5c786129c0eef9dd8759de83a5a26d2e5d929efa5078b26d2ef0d8a3f",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 60,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "four_discs_cross",
+          "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_four_discs_cross_R63.blend",
+          "source_sha256": "7a3c6581b4fddf3fd4a3a2a72acaa7bf621f8f2b0a4a133dfcde88fed8467086",
+          "assembly": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+          "assembly_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\close\\gold.png",
+              "sha256": "4e4a9f4517736e2b1458e93527ffbf1c37adf8d7f7b8bfeb30a6443be56bf1a5"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\close\\white.png",
+              "sha256": "efd0943600123fc9b6bdae21e276ec2f575fde5bc09e1f163241cf7cd0d0fe2d"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native6\\gold.png",
+              "sha256": "54cc739388596d8b8c8e0fb9b11361a1f4ab22c205878c8812440bf5ce156088"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native6\\white.png",
+              "sha256": "a7c897245b5ea1f6cedd9d3e598cc760f78ad0d1caaf9963b5c4c09c22557ae7"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native7\\gold.png",
+              "sha256": "95126a5be31e5513ac20346895488a4c476722d269b51701267d46d5c6a58aa3"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native7\\white.png",
+              "sha256": "ad357315aaa1647309c66b134d8a10db4de58e6dc2494d20ec97486c23046bae"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\close\\mask.png",
+              "sha256": "6e56a75f7a493439bbd548623c5ef34cca951b0fffb23327d2a6b3119ad2451a"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native6\\mask.png",
+              "sha256": "c3768a745e2e4006a8bfc4117e7c36b33ec8efb8adc2e6a5c9d380e0b1d43c8a"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\four_discs_cross\\native7\\mask.png",
+              "sha256": "c5dce1a14815b8a86b273301807d6ee8cc954d077d72e42dbc7833b222889074"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Sentinel_Shield_Pattern_R12.001",
+              "before": "5b3288a82aa71b25dd87e6b68ded89d949a780ec3e7e1b46c75a4054c544ada0",
+              "after": "e18bd198b3ad3cebf35a8dc4a6f93d83499f8bdc75145631cafb5598a7db0b55",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 63,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "scalloped_star",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\scalloped_star\\Sentinel_scalloped_star_R11.blend",
+          "source_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+          "assembly": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+          "assembly_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\close\\gold.png",
+              "sha256": "a13f17b77b58c69457631df03f747fc0c8bade57d792900fb40f8ef44a421b42"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\close\\white.png",
+              "sha256": "51e7ecb5ac422c0011cd41ab21cc7fc33d67edaa627ab0bba975db65bb0b7d52"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native6\\gold.png",
+              "sha256": "d69a0719892719535cf2c254741b3eb3ae445a52589f27738d3dcd49bddd76d9"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native6\\white.png",
+              "sha256": "3c02f37d43d232defc218d11cacd293e0e4348a2fa26db506ae6b80d18e82a76"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native7\\gold.png",
+              "sha256": "5f2f8c95e424703195c7c38fb7456de608195ae3c0e8e15507b390127f0e293d"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native7\\white.png",
+              "sha256": "21ca8152e25e83c70cb4cddf5b83390b605d61a66fc989d6e7f90f5b28688369"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\close\\mask.png",
+              "sha256": "b16fce213ef5672ec25bcdb248d2ba333749d799ab3cf74875aec4875ee1d056"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native6\\mask.png",
+              "sha256": "a96e60030b06127b17926ea8d92a50f7be69fe0b2f80940d33d4065b226f5f8e"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\scalloped_star\\native7\\mask.png",
+              "sha256": "fbf80f48a1fbaa1cb1ac2e49f3d486b09c56208b915f9fc8aedb728eae1a0bc8"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Sentinel_Shield_Pattern_R11.002",
+              "before": "4f25339f4c41375ac8c2acc2dd7d65056f9e472257aef2fb1b4f12f090f4ef34",
+              "after": "16b0b796f2f690ff53ea812d23ce6e0348258872e0163377dd675a3d2a227b5d",
+              "edited_sockets": 1,
+              "added_nodes": [
+                "Byzantine_Yellow_Artwork_CompassChannels",
+                "Byzantine_Yellow_Artwork_CompassGoldKey",
+                "Byzantine_Yellow_Artwork_CompassGoldCoverage",
+                "Byzantine_Yellow_Artwork_CompassWhitePaint"
+              ]
+            }
+          ],
+          "other_materials_exact": 66,
+          "object_and_bone_transforms_exact": true
+        }
+      ]
+    },
+    "Vanguard": {
+      "status": "source review only; not exported or installed",
+      "policy_sha256": "dd512d8b47acff56a901ae9594c627f51f97567c741cc7240b7187aa552bbe6a",
+      "adapter_sha256": "01ca3f65b38c4305c0a814854b9d741de804a11ff27e58fcc6e0593c35130e16",
+      "rows": [
+        {
+          "shape": "kite",
+          "pattern": "chi_rho_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\approved_guard_thrust_r49\\vanguard_approved_guard_thrust_r49.blend",
+          "source_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\gold.png",
+              "sha256": "d9fa643a28a993aca531f93ea8b78902d25a39aff9181bb7c8df8ca190fc2a2d"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\white.png",
+              "sha256": "2f6702498d7c12f3a55719df6e676d3684aa13bfaf056fa67bfe6cc347040b72"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\quarter\\gold.png",
+              "sha256": "c24b78b7772fc06d0ac171484141f4dfcd6153c51685dfa3620e35236db6ce03"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\quarter\\white.png",
+              "sha256": "2113d157ca2d46d7f1eb60126b6f19dbe42304de8ea47d0ac45c2763b3446a55"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\mask.png",
+              "sha256": "66ac7318b0f22c5ad195ca2c327f9c74dd659d552dce8e3dfe69ed21bce2efb2"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\quarter\\mask.png",
+              "sha256": "5c354dd18d1f498928a652407418390899e45b922756e49a9016434734ffbb43"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Kite_Shield_Leather_R125_R134",
+              "before": "8447a10067be3860c07ff77d427af1b192284dfd84a0bd85d6cc1b585c675a40",
+              "after": "6367837b699565c03ff8c78b8660022ca564a115d68d80caf231325f01a82faa",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 107,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "kite",
+          "pattern": "cross_bs_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\approved_guard_thrust_r49\\vanguard_approved_guard_thrust_r49.blend",
+          "source_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\close\\gold.png",
+              "sha256": "ab18f431900938fd18cf6dd273122931e4b8e68472fa3e9065f923b132926d6d"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\close\\white.png",
+              "sha256": "338e8dcc01448d5a99fc7102cc1fad08fce49716ed0420204fff6825b39a64e3"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\quarter\\gold.png",
+              "sha256": "defbfe6bdad9bd738a485886308ce386c5a7b66b964d419a6bc10fdb9a1855a2"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\quarter\\white.png",
+              "sha256": "44013f4c1aab09172bd54755721963ddfb978ce926083bf8134aca864e623962"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\close\\mask.png",
+              "sha256": "2f163a01b79ee063a680b8637934ee7b0f1c0ca31e0eeaa17737a5866705bc2e"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\cross_bs_gold\\quarter\\mask.png",
+              "sha256": "922480f27bf15d1f3bb341f896595a9c9b975dba1bd7002798eaa243100ca33a"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Kite_Shield_Leather_R125_R134",
+              "before": "e820ec49deb6752433e2fcc827b31dd749cf622aa331e9f509aeb57b3f8bfe9f",
+              "after": "f47bdd81ae11e4e2846cbbab277acbea66fcdd7d46f25ac4f677ae383f8177c5",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 107,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "kite",
+          "pattern": "four_discs_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\approved_guard_thrust_r49\\vanguard_approved_guard_thrust_r49.blend",
+          "source_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\close\\gold.png",
+              "sha256": "10425919ab40b897e47444688f9f96a9d750f21bac7bd34a655bb2d07b73582f"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\close\\white.png",
+              "sha256": "c5f514e72b8bff44755816f18fcb6d2b9617be23432d49ba35d621418b99a326"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\quarter\\gold.png",
+              "sha256": "60ea89085334b23a4613bc04861bd17b012e88ac77f22e374d9e9ba555a2e0fc"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\quarter\\white.png",
+              "sha256": "e10cd230400fd422b5d4d85d8efcd75e0c288e8dec3a1d75e89b2a699a1eb2fc"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\close\\mask.png",
+              "sha256": "8da4f7a27da640709818a93abd28c8f4d4c28a8e4863d9273883e84643bd3a13"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\four_discs_gold\\quarter\\mask.png",
+              "sha256": "ec4a88f84d1ef47c7450d4f8b5b3dc6fc163647d016bca85b959559ee587bde8"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Kite_Shield_Leather_R125_R134",
+              "before": "5b3d9c8773d5dfcb49f7468d3a0142cdb15b401ab7d2a4e200ac2f8d310792a3",
+              "after": "137fab096bb510e5ecf9b4ca86b6a530fb2fdd49f46452e87c16af2e99ba758e",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 107,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "kite",
+          "pattern": "chevrons_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\approved_guard_thrust_r49\\vanguard_approved_guard_thrust_r49.blend",
+          "source_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\close\\gold.png",
+              "sha256": "46181b83ce72b03d56164654e3ec072ae3347e5dc6309727207e8e2d1460c31f"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\close\\white.png",
+              "sha256": "6ea2d64148796bb5ad9176f019cbe28ce2181b671b2444d95c04ab42efd0685e"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\quarter\\gold.png",
+              "sha256": "8e2dc993d8c34870d5660fc9e885eb626870fc04cf613c18d86164b79296fbe9"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\quarter\\white.png",
+              "sha256": "145dd079e3b3de34a61fc6381bce4dd07512a94e8e2960b157c28b315bf4dc0a"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\close\\mask.png",
+              "sha256": "781bb846d784eccc9cc904a7a057a3f6586cd2c2b331630735410cb63e1be36b"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chevrons_gold\\quarter\\mask.png",
+              "sha256": "63c17cf805660f9836a57985be9f59c302866623163afd2828306f8d024f4cb7"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Kite_Shield_Leather_R125_R134",
+              "before": "ca244d9df5c489c9cbd8069ca9bd449cda4fc267f9d6309a65c74e8e420493f7",
+              "after": "ba2097c7bdfecd3992144a7607cd6a31796cdc94e4d35b9f52b822e5647d3b32",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 107,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "kite",
+          "pattern": "diagonal_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\approved_guard_thrust_r49\\vanguard_approved_guard_thrust_r49.blend",
+          "source_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\close\\gold.png",
+              "sha256": "ae7677810e3819f8fdf6a8bafb8f2b75d556deeae0733c9a0c7d46d3a26d4325"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\close\\white.png",
+              "sha256": "4c6bf9280641eaf8f788fe080914b6ba9f2928fda3b5c82c7eb7ad82731fb73c"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\quarter\\gold.png",
+              "sha256": "21a15439cf7e915004a230f0571ff7db95027617887845f243197e2569f3a79e"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\quarter\\white.png",
+              "sha256": "e848435fc566cfda521423123275fc972335f7764cf95541c6ec1fcce5e696ab"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\close\\mask.png",
+              "sha256": "813c2707f91e021a49e1389c7391446736c6740566d1f7d819cc7037d1f18511"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\diagonal_gold\\quarter\\mask.png",
+              "sha256": "4cb46467d716808588ecda7144e1dda81ae624ef23e2fdaf0ad2e904c334d84c"
+            }
+          ],
+          "edits": [
+            {
+              "material": "Kite_Shield_Leather_R125_R134",
+              "before": "8c08e152fdbf4e5fa56b6021b7badf30e672126ca6b37bbdb20c1d91180f0c77",
+              "after": "81ab3219af5ed944de1010dea1e37f8cd459ea533f283fc07bf28c0041e99018",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 107,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "triangular",
+          "pattern": "chi_rho_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\shields\\_work\\long_kite\\chi_rho_gold.blend",
+          "source_sha256": "4e01d4a61629c3649853ce4598afea57f6055f01949fc6f2cc4351e39d7cd5ea",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\gold.png",
+              "sha256": "f5435e52f84470b3d041e2e4135915a986ae2e57ca7a4b48e300edfa1bf4a6a3"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\white.png",
+              "sha256": "5833bb29a5ea833d0057f076855ef14ef04a583044148c000fca259b0dd3f2f2"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\quarter\\gold.png",
+              "sha256": "2f377854db8a78533173e16dd9e092c63b8c8a0d29600a24c9cc4702b64e2ba0"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\quarter\\white.png",
+              "sha256": "37f705e9a8160d76d39ce4c5b45e9bfc0aa92d76e3c9400c2825cefe70d04089"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\mask.png",
+              "sha256": "154633d474fc3b82fd3effc8e102314905360836584e4e21d5ac268b2a31d94e"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\quarter\\mask.png",
+              "sha256": "f5bde514002287396f2a851d44ca409fe238ee5c96ff3a8c2d680c75a6f54844"
+            }
+          ],
+          "edits": [
+            {
+              "material": "CatShield_Cataphract_Hoplite_Chi_Rho_Paint_R19.001_No_Boss_R20",
+              "before": "dec2cced4095ef48b359b18552bd08ba48e9b01bfe3ae71aa17a8f83de84496e",
+              "after": "f020b1f63e5d78f574ead06189e50322397702274b98af5c7ca9393966e3b132",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 3,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "triangular",
+          "pattern": "cross_bs_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\shields\\_work\\long_kite\\cross_bs_gold.blend",
+          "source_sha256": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\close\\gold.png",
+              "sha256": "b490fc9ecd622fc6fabb2381af906bc80540f6f11500d42a571ebfa222e132d8"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\close\\white.png",
+              "sha256": "35445d0f891424de64189f1e7bd987c9b0021833ccd52e1f6b15f51a8e880014"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\quarter\\gold.png",
+              "sha256": "8d244d94878645a1e1d7826ff138162fee0a4e9ea5fcb4f672799e01d43703e8"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\quarter\\white.png",
+              "sha256": "b4af51f14045cc487938e6167a9bea045bbf676b378f8a578f31f52a96f72973"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\close\\mask.png",
+              "sha256": "fc2c733166e48c9aec4c3af08be8bf556d1e9b75a296887ad595913b2ab611c0"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\cross_bs_gold\\quarter\\mask.png",
+              "sha256": "4cc578f1547945889a2b09f3a6c3f08587c4beceece1aaed32bd13ac5efcc810"
+            }
+          ],
+          "edits": [
+            {
+              "material": "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R",
+              "before": "ccbaa2d02a2747953774b28ed1526f12fcd035b734b0865bb30d098d20a14cb9",
+              "after": "c13eac0f0f75b9ecdca4614ff40ca089342e42aace38d154919eadeacbfb14c1",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 3,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "triangular",
+          "pattern": "four_discs_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\shields\\_work\\long_kite\\four_discs_gold.blend",
+          "source_sha256": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\close\\gold.png",
+              "sha256": "fa8c56e4683ece2cc1e1a42f3d0150e7d36af07c21c1c83e084ebac42af0cdba"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\close\\white.png",
+              "sha256": "62d7968ca24374eecbea5a4afd0a0a51160eded2c52a30b820a16a7b14565fdb"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\quarter\\gold.png",
+              "sha256": "c604826e368581a39966e21f50cdcd316c2f2919a2d4b3de7e2434470f68f835"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\quarter\\white.png",
+              "sha256": "83dffa7145e8bffffddbacb2c80869a7901d15ed92adc52004d4a3cdc41053eb"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\close\\mask.png",
+              "sha256": "b4d8dbfe994ead5d213af54e3bf297987105a5f2799bda118676299271a0e850"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\four_discs_gold\\quarter\\mask.png",
+              "sha256": "d6f72ca87e86e81bb71d72a0788bb076bfa86c3a7dd8e1054dadd54b2a0cdb3a"
+            }
+          ],
+          "edits": [
+            {
+              "material": "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R",
+              "before": "ccbaa2d02a2747953774b28ed1526f12fcd035b734b0865bb30d098d20a14cb9",
+              "after": "c13eac0f0f75b9ecdca4614ff40ca089342e42aace38d154919eadeacbfb14c1",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 3,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "triangular",
+          "pattern": "chevrons_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\shields\\_work\\long_kite\\chevrons_gold.blend",
+          "source_sha256": "73b824bfa16967bc856caa81e35513526cd7b6584d2974b9ca47c06818efc5fc",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\close\\gold.png",
+              "sha256": "c5d49b8ac369af68a46dabe47dc74663580179df39c7aa3ca133dd3516322d32"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\close\\white.png",
+              "sha256": "cda888b3a52e1f0a61f634a3632cd49e5ba75e1297ad9fcefbb9320c82cb97eb"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\quarter\\gold.png",
+              "sha256": "432bece9eae4a049850e2c07bee5fed6d171c01905c5d9e389aa4cc6a0a9a4f1"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\quarter\\white.png",
+              "sha256": "6d10a9ede08898f6910af90af40815bfbe80492c281a707f365a506de77f326e"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\close\\mask.png",
+              "sha256": "22ff9999913a4f82bc3c6aeba39fdc7df675b4a9c28b2836f3d1ea4a015f1d46"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chevrons_gold\\quarter\\mask.png",
+              "sha256": "42227c54b41096cb5a90b745121dcb34ca0aa04b51a0a8933d3c7ad2695c599e"
+            }
+          ],
+          "edits": [
+            {
+              "material": "CatShield_Cataphract_Broad_Painted_Golden_Yellow_R18",
+              "before": "c7565dcd807854ff97299f5f9b142993f180d2eb878ec078c0734f04cf9abd81",
+              "after": "6fbbe4bcfa41ca033fe762966392bf67d828fc92e40ace06133ef5f873017397",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 3,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "shape": "triangular",
+          "pattern": "diagonal_gold",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\shields\\_work\\long_kite\\diagonal_gold.blend",
+          "source_sha256": "a6ce9f4dc3b00fa82d83303665218b81ecde8566739deec75ca99a57e24708ca",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\close\\gold.png",
+              "sha256": "269ff1d98cb0ad4d475d8998df41da59e720e2a84a7969a030f3a436f9c9033a"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\close\\white.png",
+              "sha256": "58865e8c058ac4a388f6641533438e81643cecc6a0114fb7ec865d9fb7a73fe1"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\quarter\\gold.png",
+              "sha256": "7c921dc09860ffbdd6ccee7956b00827774b8280af4a823dd462cdf035c83462"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\quarter\\white.png",
+              "sha256": "8409d835755c0bb9b62d635e1b492af1dee28e5aec30102b3145c7f8f435c968"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\close\\mask.png",
+              "sha256": "f32f19aa03cf4b856ae14804d36211e03487e9dee62fc3631ef7a5ef0d2c1730"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\diagonal_gold\\quarter\\mask.png",
+              "sha256": "9abad886a80fa88a16d1dde6d5b6620ee53b27fb43350c7ae1c75535a8862725"
+            }
+          ],
+          "edits": [
+            {
+              "material": "CatShield_Cataphract_Broad_Painted_Golden_Yellow_R18",
+              "before": "c7565dcd807854ff97299f5f9b142993f180d2eb878ec078c0734f04cf9abd81",
+              "after": "6fbbe4bcfa41ca033fe762966392bf67d828fc92e40ace06133ef5f873017397",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 3,
+          "object_and_bone_transforms_exact": true
+        }
+      ]
+    },
+    "IconBearer": {
+      "status": "source review only; not exported or installed",
+      "policy_sha256": "dd512d8b47acff56a901ae9594c627f51f97567c741cc7240b7187aa552bbe6a",
+      "adapter_sha256": "01ca3f65b38c4305c0a814854b9d741de804a11ff27e58fcc6e0593c35130e16",
+      "rows": [
+        {
+          "pattern": "eagle",
+          "view": "quarter",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\final_scenes\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+          "source_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\gold.png",
+              "sha256": "d7a131c3666d8d27c5d7361b159570ee2efa9004b48cde0eab7a66c94d6d739d"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\white.png",
+              "sha256": "d241738d626766dfeccace1f8a8abf1024f58e54230ba771f93024b982658604"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\mask.png",
+              "sha256": "a60a8ccd9c4d9c32eb9a9059f8f5709ba176c664b379f28b3060c8ea78b170c0"
+            }
+          ],
+          "edits": [
+            {
+              "material": "IB_R39_Eagle_Gold_Print",
+              "before": "0955929deafeada714a08535a906f52bc06dcf29d2f755cf4158e66baded44e3",
+              "after": "b5a6efa5ad65ffd924d434c2bdc984a5fed2ad326cd6cc8e49dfc4ba4f381a7d",
+              "edited_sockets": 1,
+              "added_nodes": []
+            },
+            {
+              "material": "IB_Banner_Gold",
+              "before": "9a14c40a9b71e04c866e405fe722ab617e906f4ab48cf21c025cba43684199f8",
+              "after": "f014c9cfc072db220e32e0c7247efee4257c95769fd63fc79661d4f1f3daca0a",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 58,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "eagle",
+          "view": "rear",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\final_scenes\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+          "source_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\rear\\gold.png",
+              "sha256": "2a0e25451d055808a6691ff4c6a1cdaf84591715315615735b168ae2aece8e11"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\rear\\white.png",
+              "sha256": "2619fcc6f8e86e68c8a9529f906fa522f300d848071901ed97abd9d7773e5afa"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\rear\\mask.png",
+              "sha256": "1a96e44efb02cfee73adbe4d377410698a28bfc49e7f6142e02b13e9b67d23d0"
+            }
+          ],
+          "edits": [
+            {
+              "material": "IB_R39_Eagle_Gold_Print",
+              "before": "0955929deafeada714a08535a906f52bc06dcf29d2f755cf4158e66baded44e3",
+              "after": "b5a6efa5ad65ffd924d434c2bdc984a5fed2ad326cd6cc8e49dfc4ba4f381a7d",
+              "edited_sockets": 1,
+              "added_nodes": []
+            },
+            {
+              "material": "IB_Banner_Gold",
+              "before": "9a14c40a9b71e04c866e405fe722ab617e906f4ab48cf21c025cba43684199f8",
+              "after": "f014c9cfc072db220e32e0c7247efee4257c95769fd63fc79661d4f1f3daca0a",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 58,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "eagle",
+          "view": "native3",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\final_scenes\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+          "source_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\gold.png",
+              "sha256": "bef8548c7718a6c642d8e5602c37d9cb9c2edbaf94d2357fa59a820db78b13a3"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\white.png",
+              "sha256": "154529300af779782a6417ea56ba979ea83db77aa67a6c93744e0a7077d6b8b0"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\mask.png",
+              "sha256": "9ff257bc4a95f2e19fdde2b29b7439f98107604e6dd301babd9492977d88e5ea"
+            }
+          ],
+          "edits": [
+            {
+              "material": "IB_R39_Eagle_Gold_Print",
+              "before": "0955929deafeada714a08535a906f52bc06dcf29d2f755cf4158e66baded44e3",
+              "after": "b5a6efa5ad65ffd924d434c2bdc984a5fed2ad326cd6cc8e49dfc4ba4f381a7d",
+              "edited_sockets": 1,
+              "added_nodes": []
+            },
+            {
+              "material": "IB_Banner_Gold",
+              "before": "9a14c40a9b71e04c866e405fe722ab617e906f4ab48cf21c025cba43684199f8",
+              "after": "f014c9cfc072db220e32e0c7247efee4257c95769fd63fc79661d4f1f3daca0a",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 58,
+          "object_and_bone_transforms_exact": true
+        },
+        {
+          "pattern": "eagle",
+          "view": "native5",
+          "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\final_scenes\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+          "source_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+          "exact_restore": true,
+          "renders": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native5\\gold.png",
+              "sha256": "b7759a7d548a453f4d4dc48642d8809c8cdf339d7f8b0b49d5e9610ab1f405d4"
+            },
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native5\\white.png",
+              "sha256": "7143315678d945209911d1f1462d70d2bf6756179f7014c00365d4bece0aab60"
+            }
+          ],
+          "masks": [
+            {
+              "path": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native5\\mask.png",
+              "sha256": "2727664c00d9207c48b6a94e4a3859026c428326921cefb96b3c4867806cb6aa"
+            }
+          ],
+          "edits": [
+            {
+              "material": "IB_R39_Eagle_Gold_Print",
+              "before": "0955929deafeada714a08535a906f52bc06dcf29d2f755cf4158e66baded44e3",
+              "after": "b5a6efa5ad65ffd924d434c2bdc984a5fed2ad326cd6cc8e49dfc4ba4f381a7d",
+              "edited_sockets": 1,
+              "added_nodes": []
+            },
+            {
+              "material": "IB_Banner_Gold",
+              "before": "9a14c40a9b71e04c866e405fe722ab617e906f4ab48cf21c025cba43684199f8",
+              "after": "f014c9cfc072db220e32e0c7247efee4257c95769fd63fc79661d4f1f3daca0a",
+              "edited_sockets": 1,
+              "added_nodes": []
+            }
+          ],
+          "other_materials_exact": 58,
+          "object_and_bone_transforms_exact": true
+        }
+      ]
+    }
+  },
+  "close_comparisons": {
+    "Hoplite/None/chi_rho/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 22853
+    },
+    "Hoplite/None/tetragrammatic_cross/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 53227
+    },
+    "Hoplite/None/four_discs_cross/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 62606
+    },
+    "Hoplite/None/scalloped_star/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 28003
+    },
+    "Sentinel/None/chi_rho/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 9608
+    },
+    "Sentinel/None/tetragrammatic_cross/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 20124
+    },
+    "Sentinel/None/four_discs_cross/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 25476
+    },
+    "Sentinel/None/scalloped_star/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 8461
+    },
+    "Vanguard/kite/chi_rho_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 7646
+    },
+    "Vanguard/kite/cross_bs_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 13812
+    },
+    "Vanguard/kite/four_discs_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 13972
+    },
+    "Vanguard/kite/chevrons_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 22985
+    },
+    "Vanguard/kite/diagonal_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 28489
+    },
+    "Vanguard/triangular/chi_rho_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 9824
+    },
+    "Vanguard/triangular/cross_bs_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 14681
+    },
+    "Vanguard/triangular/four_discs_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 14715
+    },
+    "Vanguard/triangular/chevrons_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 26982
+    },
+    "Vanguard/triangular/diagonal_gold/close": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 33455
+    },
+    "IconBearer/None/eagle/quarter": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 1997
+    },
+    "IconBearer/None/eagle/rear": {
+      "alpha_exact": true,
+      "mask_exact": true,
+      "changed_fixed_pixels_above5": 1885
+    }
+  },
+  "native_projections": [
+    {
+      "unit": "Hoplite",
+      "facing": 3,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        66,
+        153
+      ],
+      "source_sha256": "18a9adf57d21981a3b7d73e23f1ca688973ba55bb361ada88ce3dd451365050f"
+    },
+    {
+      "unit": "Hoplite",
+      "facing": 5,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        42,
+        167
+      ],
+      "source_sha256": "e9ead29546734076bffff83b4f12c95b953932349cfa4695e2dbd716b7e04721"
+    },
+    {
+      "unit": "Sentinel",
+      "facing": 6,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        55,
+        93
+      ],
+      "source_sha256": "90aaac1817e7685d09c9d27c7c9438b5f9e7aa38b1939f955a02effdb52524ee"
+    },
+    {
+      "unit": "Sentinel",
+      "facing": 7,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        56,
+        92
+      ],
+      "source_sha256": "add73b532966f249527196b00c6c219aa5d9b20b8afd03e01f42a8addef84bc7"
+    },
+    {
+      "unit": "Vanguard kite",
+      "facing": 3,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        41,
+        88
+      ],
+      "source_sha256": "841f7ac1a72974e4d16a361685055bba995b779ab21064bebe00eb5ef60af1fe"
+    },
+    {
+      "unit": "Vanguard kite",
+      "facing": 5,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        70,
+        89
+      ],
+      "source_sha256": "59d17cef917b3a56192f9c1a6ff2d8f707fa23bbb5d5225487ded5f3e8f18e96"
+    },
+    {
+      "unit": "Vanguard triangular",
+      "facing": 3,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        40,
+        88
+      ],
+      "source_sha256": "9c0a17c066143573222763ba85922eb9198f1707e0aafd3d1e0dae15b9fcff34"
+    },
+    {
+      "unit": "Vanguard triangular",
+      "facing": 5,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        70,
+        89
+      ],
+      "source_sha256": "9b6b10de7875f8320b576b861c7debe44c1d71b2536534a847ff59b24b280893"
+    },
+    {
+      "unit": "Icon Bearer",
+      "facing": 3,
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        79,
+        139
+      ],
+      "source_sha256": "bef8548c7718a6c642d8e5602c37d9cb9c2edbaf94d2357fa59a820db78b13a3"
+    },
+    {
+      "unit": "Icon Bearer",
+      "facing": 5,
+      "mask_exact": true,
+      "raw_alpha_exact": false,
+      "changed_edge_pixels": 1,
+      "maximum_raw_alpha_delta": 11,
+      "paired_alpha_exact": true,
+      "native_crop_size": [
+        50,
+        139
+      ],
+      "source_sha256": "b7759a7d548a453f4d4dc48642d8809c8cdf339d7f8b0b49d5e9610ab1f405d4"
+    }
+  ],
+  "source_protection": [
+    {
+      "unit": "Hoplite",
+      "pattern": "flower_border",
+      "source_sha256": "87245ddd8ef4f8b3dfa828d10e35c987afa77fe5c14dde72722ac0b1c842ae5c",
+      "all_materials_exact": 21
+    },
+    {
+      "unit": "Hoplite",
+      "pattern": "crescent_star",
+      "source_sha256": "9fc2ea1b78b05dec1bf1f0620acf3ad7ac6ff702fc83b4ae3a7be693acf60f32",
+      "all_materials_exact": 21
+    },
+    {
+      "unit": "Sentinel",
+      "pattern": "flower_border",
+      "source_sha256": "1a3b5160bc89b23516aa8372749f65402a75c8e1611fcae86a2d8dac91308b2a",
+      "all_materials_exact": 34
+    },
+    {
+      "unit": "Sentinel",
+      "pattern": "crescent_star",
+      "source_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "all_materials_exact": 34
+    },
+    {
+      "unit": "Sentinel",
+      "pattern": "diamond_ring",
+      "source_sha256": "54716154ae2b77228384628359f491489bf509ee5556f5394814c88793641e47",
+      "all_materials_exact": 34
+    },
+    {
+      "unit": "Vanguard",
+      "pattern": "flower_border",
+      "no_op": true
+    },
+    {
+      "unit": "Vanguard",
+      "pattern": "crescent_star",
+      "no_op": true
+    },
+    {
+      "unit": "Vanguard",
+      "pattern": "chevrons_white",
+      "no_op": true
+    },
+    {
+      "unit": "Vanguard",
+      "pattern": "diagonal_white",
+      "no_op": true
+    },
+    {
+      "unit": "Hoplite",
+      "unknown_equipment_refused": true
+    },
+    {
+      "unit": "Sentinel",
+      "unknown_equipment_refused": true
+    },
+    {
+      "unit": "Vanguard",
+      "unknown_equipment_refused": true
+    },
+    {
+      "unit": "IconBearer",
+      "unknown_equipment_refused": true
+    }
+  ],
+  "palette_selector_checks": 19,
+  "matte_pairing_checks": {
+    "checks": 6,
+    "fixture": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\matte_fixture\\25a8497560844cd590c94ff0cedd8ce0",
+    "status": "offline pairing guards only; no game hook test"
+  },
+  "visual_checks_sha256": "3bd0c1eff9dddabea8850e3388b8be7a1223d764f222058ce86b9382c7e6a6bb",
+  "native_checks_sha256": "74d5e2c2c566a668438fdbb6570719a02b7c0bda05bb5550f7973b417368f839",
+  "overview_sha256": "cb5f753a74c28be579a13913a65df9e47428351d1a1ffdca4ddc54e5f88f1451",
+  "output": "C:\\CodexArtReviews\\yellow_team_heraldry_r1"
+}
