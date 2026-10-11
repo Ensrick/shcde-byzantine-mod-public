@@ -1,9 +1,14 @@
 """Private-index R105 correction/evidence commit; preserve concurrent rows/staging."""
 from pathlib import Path
-import json,ast,re,subprocess,os,uuid
+import json,ast,re,subprocess,os,uuid,runpy
 R=Path.cwd();H=R/'art/cataphract/review/shield_forearm_fit_r105'
 def git(*args,data=None,env=None):
  p=subprocess.run(['git',*args],cwd=R,input=data,capture_output=True,env=env);assert p.returncode==0,p.stderr.decode(errors='replace');return p.stdout
+def assert_matching_delivery_rows(project_raw,issues_raw):
+ board=runpy.run_path(str(R/'tools/project_work_items.py'))
+ expected=board['render'](json.loads(project_raw.decode('utf8')));start=issues_raw.index(board['START']);end=issues_raw.index(board['END'])+len(board['END'])
+ if issues_raw[end:end+1]==b'\n':end+=1
+ assert issues_raw[start:end]==expected,'Pre-existing delivery-board divergence: refuse shared commit/render; preserve foreign rows'
 read=lambda p:json.loads(p.read_text(encoding='utf8'))
 review=read(H/'self_review.json');a=read(H/'fit_c_checks.json');b=read(H/'medium_d_checks.json');backup=read(H/'backup_manifest.json')
 assert review['native_views_inspected']==328 and review['author_review']=='PENDING'
@@ -46,6 +51,8 @@ for path in ['PROJECT_WORK_ITEMS.json','ISSUES.md','WORK_LOG.md']:
  base=owned(path,git('show',head+':'+path));value=git('hash-object','-w','--path='+path,'--stdin',data=base).decode().strip();git('update-index','--cacheinfo','100644,'+value+','+path,env=env)
  oldstage=git('show',':'+path);oldwork=(R/path).read_bytes();stage=owned(path,oldstage);work=owned(path,oldwork);value=git('hash-object','-w','--path='+path,'--stdin',data=stage).decode().strip();updates.append((path,value,work,oldstage,oldwork))
 paths=git('diff','--cached','--name-only',head,env=env).decode().splitlines();assert set(paths)==set(whole+['PROJECT_WORK_ITEMS.json','ISSUES.md','WORK_LOG.md'])
+predicted_work={path:work for path,value,work,oldstage,oldwork in updates if work is not None}
+assert_matching_delivery_rows(predicted_work['PROJECT_WORK_ITEMS.json'],predicted_work['ISSUES.md'])
 check=subprocess.run(['pwsh','-NoProfile','-File','tools/check_personal_paths.ps1','-Staged'],env=env,cwd=R,capture_output=True);assert check.returncode==0,check.stdout.decode(errors='replace')+check.stderr.decode(errors='replace')
 msg=H/'_work/commit_message.txt';msg.write_text('art(cataphract): fit shield to forearm through lance attacks\n\nCorrect the author-rejected R103/R104 walking-origin shield fit on\ncomplete R94 downward and R93 forward lance sources. Rear grip stays\non the original fist; hard board/rim/paint have no measured crossings\nagainst33 visible surfaces at201 phases per saved action. Forward\nloose-rein routing is separately declared; endpoints/opposite rein and\nall protected actor/weapon/cloth motion remain exact.328 native views\nself-reviewed with full40fps clips and matched attachment comparisons.\nAuthor review pending; all variants and game integration remain open.\nExact backup verified; no source replacement or runtime install.\n\nAgent: Sol (ChatGPT Codex)\n',encoding='utf8')
 tree=git('write-tree',env=env).decode().strip();commit=git('commit-tree',tree,'-p',head,'-F',str(msg),env=env).decode().strip()
