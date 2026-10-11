@@ -1,0 +1,15 @@
+# Mameluke approved armor styles
+
+`approved.json` is the current standard appearance index. It adds R97 scale mail alongside the preserved R41 lamellar designs. This is an appearance axis for the same unit, separate from armor finish, trim, team color, horse coat and saber/lance loadout. It does not introduce another troop, change stats or assign recruitment probabilities. The separately approved R45 rare fire-gilded render-time design is preserved outside these twenty standard entries; its Mameluke rarity and silver/scale propagation remain open.
+
+Scale mail uses the exact R97 native approved on 2026-10-11. Leather straps retain their source texture and material response. The chest center follows the selected armor color and always has a gold rim; other metal trim follows gold/silver selection. Five finishes by two trims are available for each armor style, twenty registered appearances in total. Historical lamellar files and existing animations remain untouched.
+
+Author appearance approval: `../design_r97/AUTHOR_APPROVAL_2026-10-11.json`. Historical pending receipts remain unchanged; this later verdict supersedes their appearance-review state. Approval applies to the shown static design, not an unreviewed motion transfer or an installed unit.
+
+Use `source_selector.py --list`, or `source_selector.py --style scale_mail --finish ruddy --trim gold` to resolve a hash-checked native source. In a headless Blender script, add this folder to `sys.path`, import `source_selector`, and call `load_for_static_review(...)`; it opens the selected frozen scene and applies only its existing body/gear material slots. The ten scale variants share one packed native with distinct slot mappings. No source is saved by the loader. R97's raw detailed recurve remains render-only through the established bow helper. The descriptive module name avoids collision with Python's standard `select` module.
+
+Next: connect the approved scale outfit and continuous head/neck to the protected mounted motion carrier in a separate candidate. Begin with relaxed idle and slow walk; verify head/neck, shoulders, wrists/grips, shield and horse-armour clearances before broader action banks. The retained original action bank in the R97 static scene does not currently drive its fitted scale rig. Never export it as an animated unit merely because actions exist in the file. Preserve the independently approved lamellar motions and compare both native armor styles under identical lights. Then complete the requested eight-facing appearance/team/loadout gallery and mounted bow aim/gait/layer audit before the sprite/export/game gate.
+
+Source licenses continue to apply. This catalogue adds no new asset files, rerenders, game installation or desktop interaction.
+
+Loader verification: `native_selection_receipt.json` preserves five actual saved-scene selections using the initial loader filename; `current_loader_receipt.json` checks the final descriptive module name in real headless Blender for both styles. The current supported reproduction entry is `check_current_loader.py`. Source hashes remain unchanged and no native scene is saved by either check.

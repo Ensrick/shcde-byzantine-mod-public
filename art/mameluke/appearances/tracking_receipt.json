@@ -1,0 +1,20 @@
+{
+  "only_owned_evidence_appended": true,
+  "all_statuses_and_other_items_preserved": true,
+  "checks": [
+    {
+      "args": [
+        "--render"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 27 parent deliverables, 178 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.\n",
+      "stderr": ""
+    },
+    {
+      "args": [],
+      "exit_code": 0,
+      "stdout": "PASS: 27 parent deliverables, 178 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,4 +1,14 @@
-# Mameluke static finish catalogue — 2026-10-05
+# Mameluke armor-style catalogue
+
+## Current approved standard styles — 2026-10-11
+
+Keep both **lamellar** and **scale mail** as appearances for the same Mameluke. The author approves the exact R97 scale outfit: “Great, I like it, it looks good. Let's proceed with this as a variant”. Its belts remain leather; the chest centerpiece matches its armor color with a gold rim. The five existing finishes and gold/silver trim selections are preserved.
+
+Current hash-checked sources and twenty standard style/finish/trim combinations: `appearances/approved.json`. Exact scale approval: `design_r97/AUTHOR_APPROVAL_2026-10-11.json`. Native static selector: `appearances/source_selector.py`. Armor style is independent of horse color, team and weapon; no recruitment odds, stats or default have changed. Motion fit, full facing/team/loadout coverage and game integration remain open.
+
+The independently approved rare fire-gilded design in R45 also remains preserved. This twenty-entry index covers the standard finishes; it does not cancel or replace R45's separate render-time palette. Its Mameluke rarity and silver-trim/scale propagation have not been decided or completed.
+
+## Historical finish checkpoint notes — 2026-10-05
 
 **Weapon-design review: R42.** Darker-ruddy gold/silver lance prototypes
 have a sheathed native sabre and the new Arabic-style lance in the original
@@ -70,3 +80,5 @@ R40 raises the accepted R39 bow/case to 35 degrees above horizontal at the
 same height/fore-aft origin (20 mm outward clearance) and rolls the matching scabbard 90 degrees around its
 native length, rings included. Latest kit review is in `design_r40/`;
 finish propagation still awaits equipment approval. Earlier scenes preserved.
+
+2026-10-11 Sol R97 AUTHOR APPEARANCE APPROVED / armor-style registration claim released: exact author quote: Great, I like it, it looks good. Let's proceed with this as a variant. Exact native f48380a990c80770163d35c78e03682a51df7096fa641c78b1f8a9dbaae9af87 and gallery/media/backup hashes in private art/mameluke/design_r97/AUTHOR_APPROVAL_2026-10-11.json. Scale mail retained alongside lamellar as an additional appearance for the same Mameluke. New private art/mameluke/appearances/approved.json registers two styles x five finishes x two trims (20 appearances), source files hash-verified. Scale belts remain original leather; medallion center matches armor with gold rim on every trim. Existing model/material sources, lamellar motions, stats/defaults and all prior review evidence preserved; no armor-style spawn weights invented. Static headless source selector available; scale motion carrier/rest/walk validation, full eight-facing teams/coats/loadout gallery and mounted bow aim/gait/layer audit are the next gates. Historical pending receipts superseded only for this shown native appearance. Full unit acceptance remains OPEN; no sprite export/runtime/game/Steam/desktop/install.
