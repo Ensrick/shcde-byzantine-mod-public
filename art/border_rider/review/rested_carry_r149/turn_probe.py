@@ -1,0 +1,25 @@
+"""Diagonal rear-turn audition at the actual close surface, no scene edits."""
+import sys,json,math,itertools,time
+from pathlib import Path
+import bpy,numpy as np
+from mathutils.bvhtree import BVHTree
+O=Path(__file__).resolve().parent;R=O.parents[3];P=R/'art/border_rider/review/shoulder_sling_r146'
+sys.path[:0]=[str(O),str(P),str(R/'art/border_rider/review/stowed_lance_r144')]
+import probe,inspect_fitting as read,geometry_reader as geo,body_frame,carry_motion as cm
+def main():
+    bank=json.loads((R/'art/border_rider/review/bow_invisible_r147/inputs.json').read_bytes());raw=np.load(P/'_work/canonical_lance.npz');local=raw['points'];tris=raw['triangles'];ref=np.load(P/'_work/body_reference.npz')['points'];definition=json.loads((O/'surface.json').read_bytes());records=[]
+    for ident in ('standing_aim_4','moving_aim_4'):
+        row=next(r for r in bank['actions'] if r['id']==ident);bpy.ops.wm.open_mainfile(filepath=str(R/row['candidate']));read.frame(751);mount,surface,normal=probe.sample_surface(definition);clasp,_=geo.world(bpy.data.objects['BR_R89_Chest_Clasp']);rot,off,_=body_frame.fit(ref,clasp);parts=[]
+        for ob in bpy.context.scene.objects:
+            if ob.type=='MESH' and not ob.hide_render and ob.visible_camera:
+                p,t=geo.world(ob)
+                if len(t):parts.append((ob.name,p.min(0),p.max(0),BVHTree.FromPolygons(p,t,all_triangles=True)))
+        valid=[];failures={}
+        for below,tilt,az in itertools.product((1.6,1.75),range(55,81,5),range(-180,180,5)):
+            a=math.radians(tilt);b=math.radians(az);laxis=np.array([math.sin(a)*math.cos(b),math.sin(a)*math.sin(b),math.cos(a)]);axis=rot@laxis;bottom=mount-axis*below;pts=cm.lance_points(local,axis,bottom)
+            if pts[:,2].max()>3.27 or pts[:,2].min()<.14:continue
+            bad=probe.collision(pts,tris,parts)
+            if bad:failures[bad[0]]=failures.get(bad[0],0)+1;continue
+            valid.append({'below':below,'tilt':tilt,'azimuth':az,'local_axis':laxis.tolist(),'world_axis':axis.tolist(),'bottom':bottom.tolist(),'top_z':float(pts[:,2].max())})
+        records.append({'id':ident,'frame':751,'mount':mount.tolist(),'valid':valid,'failures':failures});(O/'turn_audition.json').write_text(json.dumps({'records':records},indent=2)+'\n',encoding='utf-8',newline='\n');print('## R149 TURN',ident,'clear',len(valid),'lowest tilt',min((v['tilt'] for v in valid),default=None),flush=True)
+if __name__=='__main__':main()

@@ -1,0 +1,87 @@
+{
+  "schema": "r149-close-rested-review/1",
+  "state": "PROPOSED lower close-supported forward-shot trial; author review and full carry bank OPEN",
+  "source_bank": "trial_i/fitting_manifest.json",
+  "source_bank_sha256": "a29b111838dbfd0e6513d00c2cf7969bce0d17c5805c7ad1c1e89615ca537c8b",
+  "audit": "trial_i/saved_audit.json",
+  "audit_sha256": "2f040636c95f1c215cd35b67de7bb2447214d8844ac00d6a545c6eff893708d2",
+  "render": "trial_i/render_manifest.json",
+  "render_sha256": "d963b04e493cea2efeabf7637a49854123e2a6bf9b55525c651797ebfce6de6c",
+  "layout": "trial_i/layout_manifest.json",
+  "layout_sha256": "f7ad274af79fe441d05e7c1a127bb3c4b1a142073978ae1125b4d5f1e2b3e513",
+  "visual": "trial_i/visual_review.json",
+  "visual_sha256": "c2ebb453a852419b5954f2fb12e29e5c9725c5e8a0c80dec2368041cfa322591",
+  "failure_review_sha256": "1edb12100527491d176baf3a7fc6fdc0be0e32ca095f0e78f3a0ac87eff5f207",
+  "full_lance_length_m": 2.76,
+  "shaft_center_to_garment_m": 0.035,
+  "max_height_m": 2.681734085083008,
+  "whole_half_samples": 241,
+  "cleared_source_actions": [
+    "standing_aim_0"
+  ],
+  "complete_visual_reviews": [
+    "standing_aim_0"
+  ],
+  "author_review": "pending",
+  "rigid_body_simulation": false,
+  "independent_horse_clock_certified": false,
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": "Nearly-upright rest author verdict, rear/all other aim states, moving-horse clock separation, all coats/shields/facings, native layer assignment, export/install and author game acceptance",
+  "recipes": {
+    "audit.py": "ea21581f660455e77b6ee3a051654196d30f7c26c9e5bca0cda6f8294d92d0ef",
+    "audit_dense.py": "537612e625fd3c2e721eb3b57ea5982ec4f443c7c196c1375c629f11a17019fd",
+    "build.py": "a178704bbc46849d6950bb46c1ef9b029e814d25be13927057a03b7c4850f3f6",
+    "build_dense.py": "b64db0402643f7641b7d44eb50a9ff6093707fbd6811773e06d8ed7859844af8",
+    "compose.py": "3634ea30e354f6d89eb2ce6ec1fa9ac4413b2c0e4c337f64b40518e11dd5dead",
+    "contact.py": "4793ed22f7265a787209528adb15727eff38d4d8e3e8e584b92139f47e6c185e",
+    "corner_probe.py": "4230fe857ee11d83862dd325fddf048b555528c8bfeaecc68a1e8503a0829f96",
+    "diagnostic_render.py": "c82ac49f641f92aef1278b23917df20ca8d9a7ee9f9312d9231eb071b024c146",
+    "direct_rest.py": "16806915064afded6ff31947d1f001dd161ff1b6b2abc836e0b44253f63e221e",
+    "exposed_probe.py": "8322a42668e99345f683c19795387bd67f8d7965d7e57060944c463a35492a5e",
+    "fit_motion.py": "853bca5bff76837e162d3ae569a69f09e46df91cd5bdcee36e50a0687a692aca",
+    "fit_pivot.py": "3bacd0b934c8b3e0921c60e7ee526ba874fd58c757ef29caac8a0d268faad006",
+    "mount_probe.py": "53229a00255b6bc157babaec4dc3fd88ba7ef53abea9798c897ca7362c7c8dcd",
+    "probe.py": "1d496fa7da95f7b28c98df4c74d73f4118f3507ba2992061fa01c37133bcd794",
+    "probe_key_clock.py": "aee3aa83926996446a6b410d06d70219838074502d5aacef61ed380690ef5890",
+    "recovery_probe.py": "5a147fbd178853e171f77fdcd0b61cc7603634ff0ce1ec8ca78bbe9bfffa980c",
+    "render.py": "fcc82ba4919b2b7474e628eaf1eefc161dbe162c05e7b9f5e9edc12c263dac6b",
+    "repair_forward.py": "4c1962e1282a432b5fb7a0dcd99155e8cbc97b4bb0c1d87f4a95fb19d9db5589",
+    "short_loop_probe.py": "08c83ac09f92977aee1b75d89755dbb141d165961220184a80e855e42854f12b",
+    "surface_search.py": "8ae8b3c4824eb853701bfe29a0e3ab2bac39b33f906d4c4a13120f172e9eaaf3",
+    "tangent_probe.py": "bcb0bbe5b12f6578822e353d799dc867d996eff1590df69cb6d16508f0467ada",
+    "torso_contact.py": "88472bb983203d216a3900958d39b09b105f16fa8ab10ad88e7ae038ef4c268f",
+    "torso_probe.py": "abd2321cd5b284fcc0a26142818c82f3c69541c67eeae5a08765d7421b59b936",
+    "turn_probe.py": "94dbb464dab97656a41478fd9eeb7b6186322741c4f034ea0307ad7006d30ca8"
+  },
+  "external_inputs": {
+    "art/border_rider/review/shoulder_sling_r146/body_frame.py": "f81618fce5d842d70d723e4deb9005391bac8011d6dd7aa4e5ac40086a8b333b",
+    "art/border_rider/review/shoulder_sling_r146/rigid_lance.py": "6009b70e779c5883bd30c015365933c73f102f13f8e9eac0562607874b1c72de",
+    "art/border_rider/review/shoulder_sling_r146/build_sling.py": "eff5ee04ab8a32c434baf260bdeae1b4de57a25f997c8585f6207b065627eb73",
+    "art/border_rider/review/shoulder_sling_r146/carry_motion.py": "e85bcea2796af06322b9db598a86865892a4f19aed4943cdad22b8bf497358aa",
+    "art/border_rider/review/shoulder_sling_r146/_work/body_reference.npz": "c2e24d5ebd21dc698a5f32807b5b389b5a225346d61977bdf056845cef4cb60e",
+    "art/border_rider/review/shoulder_sling_r146/_work/canonical_lance.npz": "737df5423bb7262722405dfd533c33ddcb409ec092ad60c47928e8cbac4a29fb",
+    "art/border_rider/review/stowed_lance_r144/inspect_fitting.py": "2d0be9114d470bb89ad151bd4bc85e6e349a59b2da71a79c50bdbb2a206cc87f",
+    "art/border_rider/review/stowed_lance_r144/geometry_reader.py": "5d0899b3da61dd03d4b67b16ba08daa87cbd0bcf04a3d3cd67ee6fbedcbcec76",
+    "art/border_rider/review/equipment_idle_r136/propagate.py": "f268d18588169adfdffecf4faddf99a1ae0a9c5c07d56dde9f1b197da4208e40",
+    "art/border_rider/review/bow_invisible_r147/inputs.json": "2a9ea666bd97d8b5270b78ecc22dafac138e0fdbcab0fd8660f803252c0c4437"
+  },
+  "media": [
+    {
+      "file": "standing_aim_0_close_carry.gif",
+      "sha256": "8ce1b30b93d2a8d5518d41ea0ba07ffa2dad1415bd624fc2075cdbfb0151eb31"
+    },
+    {
+      "file": "standing_aim_0_left_all_frames.jpg",
+      "sha256": "48f5c77affdeef39bb5faaea0786bc807811c785a0fe99fc624704a886c31223"
+    },
+    {
+      "file": "standing_aim_0_rear_all_frames.jpg",
+      "sha256": "67f2439bd52eb69bd6170ad2d2a0dd79e6cef20c7ef8d57e1936a8cb101158ab"
+    },
+    {
+      "file": "standing_aim_0_rest_turn.jpg",
+      "sha256": "39a86c969239597e1f37d2831f78b5cb13127a800f5d6a34d7e5bc17513dce62"
+    }
+  ]
+}

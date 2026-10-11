@@ -1,0 +1,375 @@
+{
+  "schema": "r149-source-failure-review/1",
+  "collected_utc": "2026-10-11T00:21:03.974438+00:00",
+  "stage": "source-only; no installation by this work",
+  "author_report": "It can't be pointing that high up, and it can't be magically floating like 14 inches away from his back, it has to naturally rest. Go back, and follow the previous instructions more closely",
+  "failed_baseline_commit": "9f2fbc1e1f",
+  "findings": [
+    {
+      "severity": "high",
+      "finding": "R148 clearance did not enforce close support and low upper projection",
+      "evidence": "../left_shoulder_carry_r148/AUTHOR_REJECTION.json",
+      "confidence": "author rejection and explicit connector geometry"
+    },
+    {
+      "severity": "high",
+      "finding": "Five-frame fits miss brief recovery intersections",
+      "evidence": [
+        "saved_audit.json",
+        "trial_g/saved_audit.json",
+        "trial_h/saved_audit.json",
+        "recovery_probe_i.json"
+      ],
+      "reproduced_counts": {
+        "B": 18,
+        "G": 4,
+        "H": 4,
+        "I": 0
+      }
+    },
+    {
+      "severity": "high",
+      "finding": "Rear C/E have clear individual poses but no bounded complete periodic route",
+      "evidence": [
+        "motion_fitting_c.json",
+        "pivot_fitting_e.json"
+      ],
+      "state": "OPEN; no cleared rear scene"
+    },
+    {
+      "severity": "medium",
+      "finding": "B/F lower end had wrong-flank direction; F stopped before completion",
+      "state": "preserved log; no complete F source"
+    },
+    {
+      "severity": "medium",
+      "finding": "Dense key timing build failed on read-only frame property and accumulated native float spacing",
+      "evidence": "probe_key_clock.py",
+      "correction": "native key spacing and doubled original-clock read; actor clock unchanged; reopened seating gate unchanged"
+    }
+  ],
+  "acceptance": {
+    "low_close_support": "I measured; author visual acceptance pending",
+    "original_actor_fist_materials": "209 original mesh datasets and35 original action curves protected",
+    "complete_forward_action": "241 reopened whole/half phases and120 decoded camera-frame reviews",
+    "nearly_upright_rest": "OPEN author judgment; I is diagonal in3D",
+    "rear_other_actions_and_variants": "OPEN",
+    "independent_horse_clock_and_native_layers": "NOT CERTIFIED",
+    "export_install_live_QA": "NOT PERFORMED"
+  },
+  "logs": [
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_surface.log",
+      "sha256": "7c24eaf8015635407c95efa06f857fbb4147eb00ee6f1766c06c7072de215a92",
+      "bytes": 6891
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_surface.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_turn.log",
+      "sha256": "20de0e234cb602a991419ac07f91096385e8b426750e3ae93cf037728302ce74",
+      "bytes": 506
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_turn.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_exposed.log",
+      "sha256": "ac200b0b08538c56418041ba810dca559ee948c434754c2c9ddf003edaf5e6aa",
+      "bytes": 1198
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_exposed.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_torso.log",
+      "sha256": "ae4e3c3565fef2f71b0601b19a36d645c1710b6556027b8ce21949335c8b1107",
+      "bytes": 817
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_torso.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_mount.log",
+      "sha256": "e64b5e9eef2c69cdc48ad48f2e1658226e32edbfccef9059bb58131b7b88385a",
+      "bytes": 641
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_mount.err",
+      "sha256": "7b0dfeb7b1bbad20bfb28490be2b2320c9dc1f4c65771c870ba6a958e4e8c090",
+      "bytes": 627
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_corner.log",
+      "sha256": "54d32e1313f3a8315679e43a3118bbad4a1edb44ab6ac0af4d4434b036f37578",
+      "bytes": 238
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_corner.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_tangent.log",
+      "sha256": "15d3979888d9ab052ec0ecb0e1c58d87299d280cf31169357f035772847c814f",
+      "bytes": 408
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_tangent.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_surface_search.log",
+      "sha256": "c8574868b0c4faa7b0540b53eed230a7c6dd19f385475107072724573a9126d0",
+      "bytes": 419
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_surface_search.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_short_loop.log",
+      "sha256": "b0d1ff995f836b170bf67eb68e18eae0aeed478aa79b3cf9bed1cccb681ee623",
+      "bytes": 884
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_short_loop.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_diagnostic.log",
+      "sha256": "423d850ccbf1bedf3ed1f2fb0abfc47bfe5dd2ce7255cf4e2e27ddfc6b2e87fb",
+      "bytes": 112476
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_diagnostic.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit.log",
+      "sha256": "49699f547b24a4bd4c39f5f0f619e31ed0e9360500ea63af1798559e35eae057",
+      "bytes": 2664
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit_b.log",
+      "sha256": "e425509b72d3255d299b7250e80c7731dc4dbbba7647d20c770e026c06f893e5",
+      "bytes": 3236
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit_b.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit_c.log",
+      "sha256": "373a3c839fd8a93ef2392a86b1aeee6576d6c53ff9f3751f666b13378192fc58",
+      "bytes": 1678
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_fit_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_b.log",
+      "sha256": "c48fddc48f57e8bc18911fa899f7cd5d64faa81825af4767d51f1ccdc587254f",
+      "bytes": 356
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_b.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_c.log",
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "bytes": 74
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_d.log",
+      "sha256": "662eaab5bca99adff64a3c455235ef81a86d1fb4f674ac37c5e1dcd44e18f806",
+      "bytes": 614
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_d.err",
+      "sha256": "0295bf0a8031c37b7d453b43d7bf3726407c4385e7b97418894483c8fc855ae3",
+      "bytes": 679
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_pivot_e.log",
+      "sha256": "0996e275676bcd092a1adb0dc98181cdaa5253e52075d5af08d65d7ed56bc35e",
+      "bytes": 1711
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_pivot_e.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_dense_f.log",
+      "sha256": "3f1bdcdce7dcf1e1c485e891ff655c83b7eef751a12b319b5f8715308c171d57",
+      "bytes": 167
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_dense_f.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_direct_g.log",
+      "sha256": "536d8e87629628ab55f5f7659032345601df341123ab246c578fa2740a876d04",
+      "bytes": 1765
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_direct_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g.log",
+      "sha256": "3e592abb55aa239b7fea2bb32f961e5a4b472c81441403e734952cce561c993d",
+      "bytes": 238
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g.err",
+      "sha256": "5733b911b8a13aed3bf497a00fa4503654af1f38e14f85b79109b03d02b28545",
+      "bytes": 1412
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g_clock.log",
+      "sha256": "3e592abb55aa239b7fea2bb32f961e5a4b472c81441403e734952cce561c993d",
+      "bytes": 238
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g_clock.err",
+      "sha256": "bf5dea1afc2bb418a7a50c10eb8c6464c632d3d6d64f678ba7085125b8baa31c",
+      "bytes": 1459
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_key_clock_probe.log",
+      "sha256": "af2465ff040ece475d217323bfd7e9e9d5e5c3358f5cb0bc8283d7ac0f8c4558",
+      "bytes": 328
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_key_clock_probe.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_key_clock_dense_probe.log",
+      "sha256": "f608c259e7335c78cd1c8cf5b72551831b2b776a39558199cbb847f709c5f0be",
+      "bytes": 318
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_key_clock_dense_probe.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g_spacing.log",
+      "sha256": "63855a3b564f7e2424d8370f5aac328683a082e948383b3f2ff9a6f1c81629ce",
+      "bytes": 344
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_g_spacing.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_g.log",
+      "sha256": "5c7e5c4b343c9fda885cf52814392af1c41e39a6c043d9dbc4a6d1fb21119683",
+      "bytes": 628
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_g.err",
+      "sha256": "abc06c63a8fa65545ea59488b1380c22688d54a0d34501aa983cb9da8e7f4c68",
+      "bytes": 697
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_h.log",
+      "sha256": "98d0adbd5fcfddd6f867fe255e61c1baaa9384af51ff9a74cd98f022b71a2b63",
+      "bytes": 344
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_h.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_h.log",
+      "sha256": "0038eed54f6607c315b8fcc79ad31abd433ddbee99b64f1edb929071cf5c07f3",
+      "bytes": 626
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_h.err",
+      "sha256": "abc06c63a8fa65545ea59488b1380c22688d54a0d34501aa983cb9da8e7f4c68",
+      "bytes": 697
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_recovery_i.log",
+      "sha256": "f7d9efa3dd98dea8c433c93b761094dbcf209a57fccdb98646315e2bc0e6dcf6",
+      "bytes": 530
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_recovery_i.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_i.log",
+      "sha256": "85ca6499e2c7442b4f6bfc97091a939682ad39b01f420cbb99458c60566c7547",
+      "bytes": 344
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_build_i.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_i.log",
+      "sha256": "27513eb619b524c8c64db056827c827fc54fdc22aa94948adb6de71a9e0b8768",
+      "bytes": 627
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_audit_i.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_render_i.log",
+      "sha256": "9ab09907086a0de564c821fff0a5c4c9eb740fb60c8f0ec233eac84f3fb68c73",
+      "bytes": 2420150
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r149_render_i.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "fallback": "../bow_invisible_r147/inputs.json",
+  "rigid_body_simulation": false,
+  "reviewer": "Sol, self-audit"
+}
