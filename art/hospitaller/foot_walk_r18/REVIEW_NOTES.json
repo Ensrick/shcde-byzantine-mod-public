@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+  "reviewer": "Codex self-review, author verdict pending",
+  "method": "Opened all 12 chronology sheets: all 61 rendered samples per state, six fixed angles, three in-place cycles. GIF decoding, pixel chronology and published hashes checked separately. No claim of realtime playback or in-game review.",
+  "opened_evidence": [
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_00.jpg", "opened": true, "frames": [121,143], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_01.jpg", "opened": true, "frames": [145,167], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_02.jpg", "opened": true, "frames": [169,191], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_03.jpg", "opened": true, "frames": [193,215], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_04.jpg", "opened": true, "frames": [217,239], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_05.jpg", "opened": true, "frames": [241,241], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","loop_join"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_00.jpg", "opened": true, "frames": [121,143], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_01.jpg", "opened": true, "frames": [145,167], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_02.jpg", "opened": true, "frames": [169,191], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_03.jpg", "opened": true, "frames": [193,215], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_04.jpg", "opened": true, "frames": [217,239], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","left_support","right_support","swing"]},
+    {"path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_05.jpg", "opened": true, "frames": [241,241], "views": ["front","right","quarter","game","rear","left"], "phases": ["stance","loop_join"]}
+  ],
+  "observations": [
+    "Bare views show alternating leg swing and ankle motion, a restrained equipped carry and body participation. Sword stays below the right hand without a grip flip; the selected heater stays on the left arm below the helmet.",
+    "At this preview scale no large sword/body or shield/helmet collision is visible. This is separate from the sampled saved geometry pass and does not establish exhaustive continuous contact freedom.",
+    "Clothed views retain the shoulder cross and approved R16 red material appearance. Hem shape and drape change across the three cycles; mantle folds remain compressed around the shoulders/upper arms.",
+    "Start and end body/equipment pose agree within the saved matrix bound. Cloth drape does not match exactly across each repeat, so this is not a seamless cloth-loop certification.",
+    "Both complete 4.1-second, 61-frame GIFs are pixel-decoded and copied to Downloads with matching hashes. Author has not reviewed this new walk."
+  ],
+  "remaining_defects": [
+    "Native cloth/body and selected cloth/arm crossing tests remain nonzero. Mantle compression/contact fitting is deferred under the current author direction, not certified clear.",
+    "Mantle/cape cycle drape is not identical; the repeat seam and idle/locomotion joins require later correction or acceptance before final export."
+  ],
+  "excluded_checks": [
+    "Realtime playback and author visual verdict.",
+    "Clinical left-arm/leg ROM, every shield shape and colour/pattern combination.",
+    "Translated runtime travel, gameplay speed/timing, native action-bank routing and in-game acceptance."
+  ]
+}

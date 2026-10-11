@@ -1,0 +1,58 @@
+# On-Foot Sword And Shield Action Bank
+
+X-ORDERS-03 remains OPEN. Review each action with cloak/mantle ON and OFF.
+Existing two-handed actions are a separate loadout, not completed shield actions.
+
+## Current Direction
+
+2026-10-10 author: "I don't recall major clipping issues, we'll fix them as
+they arise. Let's resume building all the animations we'll need on foot for
+sword+shield". Continue motion work; retain known R17 cloth observations as
+deferred review items, not a cloth pass or blanket animation approval.
+
+Preserve R11 equipment proportions/grips and approved R16 colour. Four shield
+shapes and independent cross/pattern choices remain part of the eventual set.
+The current action audition uses Heater1; other moving fits remain unchecked.
+
+## Coverage
+
+| Action | Current evidence | Remaining |
+|---|---|---|
+| Quiet relaxed idle | R14/R16 shown | Current motion/cloth verdict and loop join |
+| Sword-inspection idle | R13 shown motion credited; R14 catch correction | Current cloth verdict and idle join |
+| Relaxed-to-ready entry | R17 complete review | Author motion verdict; reverse/exit join |
+| Combat-ready idle | R17 complete review | Author verdict; repeatable cloth/body loop |
+| First cut and recovery | R17 rising cut | Author verdict; attack-bank joins |
+| Walk | R18 complete three-cycle ON/OFF preview; PROPOSED | Author verdict, deferred cloth contacts/seam, runtime travel/joins |
+| Run/sprint | Missing for this loadout | Complete restrained-carry cycle and preview |
+| Descending/overhead cut | Missing for this loadout | Full-body cut, supported shield, recovery |
+| Opposite diagonal cut | Missing for this loadout | Full-body cut, supported shield, recovery |
+| Thrust | Missing for this loadout | Preparation, drive, follow-through, recovery |
+| Shield defense/reaction | Unassigned | Determine native routing; review if used |
+| Melee death | Missing for this loadout | Fall, released/supporting gear, blood/corpse hold |
+| Arrow death | Missing for this loadout | Backward fall, arrow, blood/corpse hold |
+| Victory | Missing for this loadout | Complete motion and return/join |
+| Movement/idle/attack connectors | Missing | Exact equipped endpoints and clock/cloth joins |
+| All shield and cosmetic fits | Static evidence only | Moving contacts and team/mask proof |
+| Final native action mapping | Pending | Confirm required runtime banks/timing before export |
+
+Digging and ladders were excluded for the order unit by the author. Native
+Swordsman replacement coverage must be audited separately before its release;
+do not infer that this exclusion changes ordinary Swordsman behavior.
+Mount/dismount and mounted attacks are tracked separately in X-ORDERS-01/04/05.
+
+## Per-Action Gates
+
+- [ ] Human source inspected across preparation/action/recovery or full cycle.
+- [ ] Protected mesh/material/UV/weights/rest/fists/native limits preserved.
+- [ ] Saved fractional motion, connected chains, actual grips and equipment checked.
+- [ ] Actual soles, support/step/root assumptions and complete return/loop checked.
+- [ ] Cloth sampled natively, frozen with exact clock; live physics disabled.
+- [ ] Native Cycles lighting and game RGB; complete multi-angle ON/OFF media inspected.
+- [ ] Visible defects and excluded checks recorded; Downloads copies read back.
+- [ ] Author review recorded for the exact candidate; no inferred full-bank approval.
+- [ ] Final mapping/export/install and in-game acceptance, only after source review.
+
+Each action's receipt fills these gates independently. No whole-bank completion
+from a single preview or a numeric pass. R17's separate contact failures remain
+in combat_ready_slash_r17/FAILURE_REVIEW.md; do not overwrite that evidence.

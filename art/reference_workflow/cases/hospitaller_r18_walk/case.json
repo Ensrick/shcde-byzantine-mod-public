@@ -1,0 +1,399 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-11T03:40:31.736946+00:00",
+  "unit": "hospitaller",
+  "request": "Resume complete on-foot sword/shield bank, first equipped walk with cloak and mantle ON/OFF; defer minor cloth correction while retaining observations",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "../../../AppData/Local/Temp/hospitaller-cloth-colour-r16-20261010/quiet_a/cloth_colour_r16.blend",
+    "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "reason": "Exact R16 shown appearance approval; R17 action remains separate. User 2026-10-10 requests continuing on-foot bank, preserves equipment and colours."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/donor_review/original_walk_00.jpg",
+        "sha256": "5da56475e888855788fc5b3b5cdf19e6d3e883cdaa3bd01fe97b2ad00c17b0b8",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing",
+          "loop_join"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/donor_review/original_walk_01.jpg",
+        "sha256": "86b5ffffc348a279e828b8b3f1fded4f396e902a8ace501591c5eae036e227a3",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing",
+          "loop_join"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/donor_review/original_walk_02.jpg",
+        "sha256": "ece71b576ea0291f141d0f39c3c9025facc62d53aa58bc30a2985d3d1c6d4495",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing",
+          "loop_join"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Original human donor unarmed; forearm-supported shield and sword retained in native grips.",
+    "adaptation_plan": "Rest-aware complete leg/hip cycle; restrained torso/upper-arm carry, exact forearms/fingers, actual sole fitting."
+  },
+  "allowed_changes": [
+    "New copied body/leg action, bounded fixed-length foot support and native garment copies."
+  ],
+  "protected_details": [
+    "Original143 meshes/UV/weights,138 actions,78 rest bones and original material/image/binding/driver data.",
+    "Exact original hand/finger/forearm rotations, physical hand mounts, kit proportions and native limits.",
+    "Approved R16 colours and native RGB; no geometry/texture changes or simulated output filtering."
+  ],
+  "candidate": {
+    "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/inspection_frozen.blend",
+    "sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "stance",
+    "left_support",
+    "right_support",
+    "swing",
+    "loop_join"
+  ],
+  "evidence": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_00.jpg",
+      "sha256": "0331c64d628c7ff40e814f3f298ea7a5db91062b218401a157a94659617c51a2",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_01.jpg",
+      "sha256": "752e6a24adc522b3ce16dffbf826ae8bac05787da2d58453bf501b590ae502f8",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_02.jpg",
+      "sha256": "48fe8c4c8b295940af69fa684c9a99679a8530c4418c5365f35198c6df3f03a9",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_03.jpg",
+      "sha256": "ed480bb6ae4dc40198222bc5e38d82ad1452eed1e37de8bc89519a8273fa3742",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_04.jpg",
+      "sha256": "a6e6a63ed535c2d4fd3fd14dd11893903e01c382a52a81b6810ad4fe7b8115c9",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_05.jpg",
+      "sha256": "9d79253cc89f0a6e50cde8e1d58ad92df6c8f8aa0cf64e7b125f992434e75407",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "loop_join"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_00.jpg",
+      "sha256": "936b554698674bd2c70e66a9c43891980976c03849452a27aaed3cae495c7572",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_01.jpg",
+      "sha256": "a77ebc27e219b13210152faefb0bffd1b5e713f89808e0a1455f1edb90f5c439",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_02.jpg",
+      "sha256": "45912da3657e7b2f213e08ce72423581e8fd5ce7aa14692a8e294c20f0cbbcc1",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_03.jpg",
+      "sha256": "799310ebecafb558690d5e3ddc4a86eb6bf10d3b7d34855410826e5927ef8d5b",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_04.jpg",
+      "sha256": "b1869c0b822672043b158cf85ad6003c53a876eb97af1dd136533a8120b8e44b",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "left_support",
+        "right_support",
+        "swing"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_05.jpg",
+      "sha256": "7e2c05c248608a9016184854e9d50dc957a8c603913e6ecd4e2ab2ea9dd2b0c0",
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "stance",
+        "loop_join"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 626,
+      "values": {
+        "meshes": 143,
+        "bones": 78
+      },
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/audit.json",
+        "sha256": "4fa152e1d854f45e3974ded58a14e810964d0d33a9d0d27b0f2cd6d8fccbbba3"
+      },
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "limitations": "Full original asset data checked; not every modifier/collider RNA property."
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "maximum_half_frame_degrees": 5.093978561770782,
+        "loop_matrix_error": 7.152557373046875e-07
+      },
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/audit.json",
+        "sha256": "4fa152e1d854f45e3974ded58a14e810964d0d33a9d0d27b0f2cd6d8fccbbba3"
+      },
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "limitations": "Native right guard and both connected chains, not clinical ROM."
+    },
+    {
+      "category": "contact_geometry",
+      "status": "fail",
+      "sample_count": 15,
+      "values": {
+        "cloth_body_max": 621,
+        "minimum_sole_z": 0.006000177934765816
+      },
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/audit.json",
+        "sha256": "4fa152e1d854f45e3974ded58a14e810964d0d33a9d0d27b0f2cd6d8fccbbba3"
+      },
+      "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+      "limitations": "Equipped meshes and sampled cloth contacts; no universal containment certificate or gameplay root travel."
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+    "reviewer": "Codex self-review",
+    "observations": [
+      "Bare views show alternating leg swing and ankle motion, a restrained equipped carry and body participation. Sword stays below the right hand without a grip flip; the selected heater stays on the left arm below the helmet.",
+      "At this preview scale no large sword/body or shield/helmet collision is visible. This is separate from the sampled saved geometry pass and does not establish exhaustive continuous contact freedom.",
+      "Clothed views retain the shoulder cross and approved R16 red material appearance. Hem shape and drape change across the three cycles; mantle folds remain compressed around the shoulders/upper arms.",
+      "Start and end body/equipment pose agree within the saved matrix bound. Cloth drape does not match exactly across each repeat, so this is not a seamless cloth-loop certification.",
+      "Both complete 4.1-second, 61-frame GIFs are pixel-decoded and copied to Downloads with matching hashes. Author has not reviewed this new walk."
+    ],
+    "remaining_defects": [
+      "Native cloth/body and selected cloth/arm crossing tests remain nonzero. Mantle compression/contact fitting is deferred under the current author direction, not certified clear.",
+      "Mantle/cape cycle drape is not identical; the repeat seam and idle/locomotion joins require later correction or acceptance before final export."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+    "evidence": null
+  }
+}

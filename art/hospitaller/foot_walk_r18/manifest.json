@@ -1,0 +1,420 @@
+{
+  "date": "2026-10-10",
+  "issue": "X-ORDERS-03",
+  "state": "PROPOSED walk review; author pending",
+  "scope": "One selected-Heater1 equipped in-place walk, three cycles, mantle/cloak ON and OFF.",
+  "source": {
+    "path": "../../../AppData/Local/Temp/hospitaller-cloth-colour-r16-20261010/quiet_a/cloth_colour_r16.blend",
+    "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "approved_scope": "R16 shown material appearance only"
+  },
+  "candidate": {
+    "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/inspection_frozen.blend",
+    "sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e"
+  },
+  "human_reference": {
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "action": "Walk_Loop",
+    "range": [
+      0,
+      40
+    ],
+    "fps": 30,
+    "limitation": "Unarmed donor: sword/shield/fingers retain original grasp with restrained upper-arm layering."
+  },
+  "receipts": {
+    "build": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/body_c/build.json",
+      "sha256": "bbd9bae08d8f7b883e72240e1e4bab9ede73e71764b61a22970488db7dfbccff"
+    },
+    "audit": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/audit.json",
+      "sha256": "4fa152e1d854f45e3974ded58a14e810964d0d33a9d0d27b0f2cd6d8fccbbba3"
+    },
+    "freeze": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/verification.json",
+      "sha256": "a7460ef3e6c533e74bc952412a50c6cb819d51372b058220ea83c6abb78abbba"
+    },
+    "bake": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/bake.json",
+      "sha256": "990585d40af05939bd9fa9a16d3ef9f7c72b5f0dbe538079b8dee7dc818a4656"
+    },
+    "raw": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/cloth_f/native_cloth.npz",
+      "sha256": "f9232b936fa0f61ee8897fe574fff9a1c1954266d95653f4375d92414755adfc"
+    },
+    "media": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/media.json",
+      "sha256": "3cd45ae44a2a82241d794cac226080844e2afa1bfbb508054430c4861f04c26d"
+    }
+  },
+  "checks": {
+    "protected_counts": {
+      "meshes": 143,
+      "actions": 138,
+      "drivers": 6,
+      "images": 82,
+      "materials": 49,
+      "rig": 78,
+      "bindings": 130
+    },
+    "half_frame_samples": 241,
+    "equipment_phases": 15,
+    "source_assets_preserved": true,
+    "body_equipment_clear": true,
+    "negative_rollbacks": 2,
+    "mount_matrix_error": 3.814697265625e-06,
+    "half_frame_degrees": 5.093978561770782,
+    "body_loop_matrix_error": 7.152557373046875e-07,
+    "minimum_sole_z": 0.006000177934765816,
+    "cloth_contact_clear": false,
+    "cloth_body_max": {
+      "mantle": 353,
+      "cloak": 621
+    },
+    "exact_native_freeze": [
+      {
+        "role": "mantle",
+        "raw_keys_exact": 241,
+        "clock_samples": 9,
+        "maximum_local_interpolation_error": 5.364418029785156e-07,
+        "cycle_seam_local_delta": {
+          "121": 0.2577288746833801,
+          "161": 0.3335859477519989,
+          "201": 0.5038551688194275
+        },
+        "quality": 10,
+        "collision_quality": 8
+      },
+      {
+        "role": "cloak",
+        "raw_keys_exact": 241,
+        "clock_samples": 9,
+        "maximum_local_interpolation_error": 2.1457672119140625e-06,
+        "cycle_seam_local_delta": {
+          "121": 0.3419872522354126,
+          "161": 0.28440701961517334,
+          "201": 0.2214563935995102
+        },
+        "quality": 10,
+        "collision_quality": 8
+      }
+    ],
+    "render_checks": 732,
+    "live_physics": 0
+  },
+  "previews": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/Crusader_Sword_Shield_Walk_R18_clothed.gif",
+      "published": "../../../Downloads/Crusader_Sword_Shield_Walk_R18_clothed.gif",
+      "sha256": "8d45cb1b894185791d395be77973fe2e1b95ec22a2575c14dce328856bc916f5",
+      "bytes": 2770184,
+      "encoded_frames": 61,
+      "duration_ms": 4100,
+      "decoded_pixels_verified": true
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/Crusader_Sword_Shield_Walk_R18_bare.gif",
+      "published": "../../../Downloads/Crusader_Sword_Shield_Walk_R18_bare.gif",
+      "sha256": "2a5670d4637c4ebf3686eb63a1cfde5ef86553eea3e474e2ea6fbe495c0e0b39",
+      "bytes": 2664026,
+      "encoded_frames": 61,
+      "duration_ms": 4100,
+      "decoded_pixels_verified": true
+    }
+  ],
+  "visual_review": {
+    "candidate_sha256": "bb6026aaf9de5392fcb82728ec77d80d8c329b84e1518e440512ac49d95c0d7e",
+    "reviewer": "Codex self-review, author verdict pending",
+    "method": "Opened all 12 chronology sheets: all 61 rendered samples per state, six fixed angles, three in-place cycles. GIF decoding, pixel chronology and published hashes checked separately. No claim of realtime playback or in-game review.",
+    "opened_evidence": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_00.jpg",
+        "opened": true,
+        "frames": [
+          121,
+          143
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_01.jpg",
+        "opened": true,
+        "frames": [
+          145,
+          167
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_02.jpg",
+        "opened": true,
+        "frames": [
+          169,
+          191
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_03.jpg",
+        "opened": true,
+        "frames": [
+          193,
+          215
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_04.jpg",
+        "opened": true,
+        "frames": [
+          217,
+          239
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/bare_chronology_05.jpg",
+        "opened": true,
+        "frames": [
+          241,
+          241
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "loop_join"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_00.jpg",
+        "opened": true,
+        "frames": [
+          121,
+          143
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_01.jpg",
+        "opened": true,
+        "frames": [
+          145,
+          167
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_02.jpg",
+        "opened": true,
+        "frames": [
+          169,
+          191
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_03.jpg",
+        "opened": true,
+        "frames": [
+          193,
+          215
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_04.jpg",
+        "opened": true,
+        "frames": [
+          217,
+          239
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "left_support",
+          "right_support",
+          "swing"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-walk-r18-20261010/media_f/clothed_chronology_05.jpg",
+        "opened": true,
+        "frames": [
+          241,
+          241
+        ],
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "stance",
+          "loop_join"
+        ]
+      }
+    ],
+    "observations": [
+      "Bare views show alternating leg swing and ankle motion, a restrained equipped carry and body participation. Sword stays below the right hand without a grip flip; the selected heater stays on the left arm below the helmet.",
+      "At this preview scale no large sword/body or shield/helmet collision is visible. This is separate from the sampled saved geometry pass and does not establish exhaustive continuous contact freedom.",
+      "Clothed views retain the shoulder cross and approved R16 red material appearance. Hem shape and drape change across the three cycles; mantle folds remain compressed around the shoulders/upper arms.",
+      "Start and end body/equipment pose agree within the saved matrix bound. Cloth drape does not match exactly across each repeat, so this is not a seamless cloth-loop certification.",
+      "Both complete 4.1-second, 61-frame GIFs are pixel-decoded and copied to Downloads with matching hashes. Author has not reviewed this new walk."
+    ],
+    "remaining_defects": [
+      "Native cloth/body and selected cloth/arm crossing tests remain nonzero. Mantle compression/contact fitting is deferred under the current author direction, not certified clear.",
+      "Mantle/cape cycle drape is not identical; the repeat seam and idle/locomotion joins require later correction or acceptance before final export."
+    ],
+    "excluded_checks": [
+      "Realtime playback and author visual verdict.",
+      "Clinical left-arm/leg ROM, every shield shape and colour/pattern combination.",
+      "Translated runtime travel, gameplay speed/timing, native action-bank routing and in-game acceptance."
+    ]
+  },
+  "limitations": [
+    "Right native guard only; both chains connected, not clinical leg/left-arm ROM.",
+    "In-place support requires runtime root travel; fixed-world foot planting not claimed.",
+    "15 equipped phases are sampled triangle tests, not exhaustive containment/strap clearance.",
+    "Fractional boot sampling bound -0.003 native units; not calibrated footwear penetration tolerance.",
+    "Full shield/colour combinations and actual runtime animation routing unverified.",
+    "Cloth contacts/seam are retained for later correction under current author direction.",
+    "Three visible in-place cycles are not a runtime speed or translation acceptance test.",
+    "Only selected Heater1/red, no full bank/other shield/colour/export/game approval."
+  ]
+}
