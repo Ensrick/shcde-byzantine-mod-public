@@ -1,0 +1,259 @@
+{
+  "schema": "r150-failure-review/1",
+  "issue": "U-BOR-01",
+  "author_request": "Undo changes since left-shoulder proposal; correct intended attachment to RIGHT shoulder and horse RIGHT flank; diagonal on torso turn.",
+  "installed_changes": false,
+  "findings": [
+    {
+      "severity": "major",
+      "cause": "Historical LEFT attachment is superseded by current RIGHT request",
+      "evidence": "preservation_contract_g.json reopens actual R149I native mount and fails current RIGHT contract; new native scenes pass it",
+      "confidence": "measured",
+      "correction": "reconstruct from protected R147 actors, never left trial geometry"
+    },
+    {
+      "severity": "major",
+      "cause": "Five-frame fitting auditions omit brief cape/horse/harness crossings",
+      "evidence": "C complete saved native audit fails at58 object/phase records across two actions",
+      "confidence": "measured",
+      "correction": "Separate bounded smooth local prop pivots, complete reopened F/G whole/half and targeted-quarter audits"
+    },
+    {
+      "severity": "moderate",
+      "cause": "D fitting predicted wall-frame direction at a loop clock alias",
+      "evidence": "native_agreement_c.json: at810.5 actual source clock595; up to0.97m wrong predicted prop",
+      "confidence": "reproduced",
+      "correction": "E uses actual evaluated source phase; original actor timing and keys preserved"
+    },
+    {
+      "severity": "moderate",
+      "cause": "Normalizing an interpolated guide about the butt displaces its support, and half-frame sampling omitted a horse crossing at790.25",
+      "evidence": "saved_audit_f.json: rear349 checks fail one horse crossing and2.04mm max seating error",
+      "confidence": "reproduced",
+      "correction": "G uses a support-centred native guide and derives the butt by normalized axis times1.85m; separate45-quarter-pose probe selects1degree eased recovery tilt; verify actual saved G action"
+    }
+  ],
+  "preserved_failed_trials": [
+    {
+      "file": "audition_a.json",
+      "sha256": "39506f161128d11e0255dd79bb58506786128edc5e425f9d3b4d15707594112a"
+    },
+    {
+      "file": "motion_search_b.json",
+      "sha256": "b42b1e42aaff145e5285da76e9d9b95c7bbd72d873d9d1e7e5c5c3b797ac49de"
+    },
+    {
+      "file": "saved_audit_c.json",
+      "sha256": "c2812093ef42f9702b4498c33f698071f522f35becf787b689e94f11f11696dc"
+    },
+    {
+      "file": "refined_d.json",
+      "sha256": "f9bc61b2baf6bf7cd057ca4816b32be53f948c3888a2f14b7a6c98644a0951bf"
+    },
+    {
+      "file": "refined_e.json",
+      "sha256": "e05a8d4efaba2e201bc09ed7b461ee28d7e7c18fb45717b06bc48f274323793e"
+    },
+    {
+      "file": "saved_audit_f.json",
+      "sha256": "5eb7136ed43e7af7ca1db19afe0cdd08d440e6c45ea003b76327513bdbdfb823"
+    },
+    {
+      "file": "native_agreement_c.json",
+      "sha256": "44aca5521c59359f6e6202871d7f8c9601ca33081028f7e8716d99ac5442fb15"
+    }
+  ],
+  "private_logs": [
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_native_agreement_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_native_agreement_c.log",
+      "sha256": "c3705dfc7e4065a6dcfaa9dc3176ec71d1a4cddfff25e57082cc22fd24eaec62"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_a.log",
+      "sha256": "3e9eea81a494110056d8b9d0aeeec09558bdd5a1a4de447d4c70e9d9ae87ecd9"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_c.err",
+      "sha256": "80ed26264f398c0af412d6d04d7029504955754d408b3cb4b4498f343045aef6"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_c.log",
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_c2.err",
+      "sha256": "edb6c1cfa2f7511f6b21c1132b8443904257dc26b668ef8313c2515d2d89e0b5"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_c2.log",
+      "sha256": "e9825c775fda56a7dfdb5417dc1a850a12fc42bb8fe841f6c21768bfc1113b68"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_f.err",
+      "sha256": "6cfbc0b81c355e204cb97c8fae9f54b28a12c493572dc4aa5d80b483e4f15fc7"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_f.log",
+      "sha256": "f0d7378fd5f6193e6e4a7f5bac02cb03f64c0e705a53631437fa61268d4fad3c"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_audit_g.log",
+      "sha256": "1176cf7e171d734efb19f9f63c560d97162aa1e14a3b129f702d3a4f7eb31239"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_b.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_b.log",
+      "sha256": "4139b3cb776ca68d6e1f8a2f59379cb5f739a6970ede20a2edc3a75d427d9faa"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_c.log",
+      "sha256": "631f81ec8a8bcd1a639988a6e062087c844ca1b97afc200116115292872b3eba"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_f.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_f.log",
+      "sha256": "43a47f72fe213da1454e71185c4303128653a3904b6a586819c7261e47242994"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_build_g.log",
+      "sha256": "2e11c027d69b550ba2b24547fa12906e3ef34aa9385a0114dfc260d9965b046a"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_c.log",
+      "sha256": "c8a95c3795819346e10677fa27369379a4e0fb895b3c2c38440d2bf778b7d4b5"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_c.log",
+      "sha256": "d467a18c8a90ca8b64e6f492138cec220807a3e5dd548043cc6ed400ba43508a"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_f.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_f.log",
+      "sha256": "5c3c46d403dcdb13a1f7c0380717991c20952a7aba8423d919508d5b165c705b"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_contract_g.log",
+      "sha256": "fd2560a6315150fc50ffb83b917b0c9a147ad97b239e0d4f3e93d59adaf868bd"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_diagnostic_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_diagnostic_c.log",
+      "sha256": "a2cbe2de95293b14913c0c495e2dda90696a3d1751af2e6975611c074a232b08"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_d.err",
+      "sha256": "65e4d7ff1957830d0cdb16b737d6d0005ff9943f077df370d8ef083bd9ca13e6"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_d.log",
+      "sha256": "93edf02b724a5c0e61bb10a5c0a2ae1f3ee2dc56dfbf6c1a69b033752a6e229c"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_e.err",
+      "sha256": "bd21bfaa1fad856365c3cd7f48ab3d0092c9adc9d20d9340781d4b8943dcc4f6"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_e.log",
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_e2.err",
+      "sha256": "828b6fae2732a62e21bca828ee405c72a32d09ef5c7ab5d9f90d8788e9b741ad"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_e2.log",
+      "sha256": "0543f6b575bba8a0ee86af64bb4e82ba9519d4173b0fc674c7855e0fc4cdb2af"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_f.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_f.log",
+      "sha256": "41d192ebb39a03d218b792c18d5cc0b3bf04d872b47b0030f9dc3537f6725a79"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_refine_g.log",
+      "sha256": "7e72ee5b53ee0f394393c441a6dd679883ca122688b1c30c8028fa18c8ce1894"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_render_f.err",
+      "sha256": "99722d9e4dbe8b68787e74e0f4ff921abd1e1b1bdeccbea178cfdd55f505da17"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_render_f.log",
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_render_g.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art/varangian/_scratch/logs/br_r150_right_render_g.log",
+      "sha256": "8be1c41ccf49d721b72bf25b4f543cc3ba082e6d04b6ddc2bb3d74c482762367"
+    }
+  ],
+  "withdrawn_evidence": [
+    {
+      "file": "art/border_rider/review/left_shoulder_carry_r148/review_manifest.json",
+      "sha256": "cd8a9786c5dd2aa96085d468214d7baece8002c1cf7bf0f88eda41a251db01bc",
+      "current_disposition": "WITHDRAWN/SUPERSEDED by author RIGHT-side reset, immutable historical evidence"
+    },
+    {
+      "file": "art/border_rider/review/rested_carry_r149/review_manifest.json",
+      "sha256": "7a973669bbf5679ebd7496618d56dc9b721a091483a5ae12a1129be05b6dc06a",
+      "current_disposition": "WITHDRAWN/SUPERSEDED by author RIGHT-side reset, immutable historical evidence"
+    }
+  ],
+  "remaining": "Author source verdict, other six stationary and all moving bow aims, independent gait/upper clocks, equipment joins, six coats/all shield patterns and shapes, eight facings, native layers/export/assignment/install and live QA",
+  "reviewer": "Sol self-audit; no independent review or author approval claimed",
+  "current_source": "Forward F exact unchanged passed source plus rear G separate support-centred correction"
+}

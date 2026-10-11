@@ -1,0 +1,84 @@
+{
+  "id": "standing_aim_4",
+  "window": [
+    785,
+    788.5,
+    791.5,
+    796
+  ],
+  "choices": [
+    {
+      "delta": -3,
+      "failures": [
+        {
+          "frame": 787.75,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 10
+        }
+      ]
+    },
+    {
+      "delta": -2,
+      "failures": [
+        {
+          "frame": 788.25,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 8
+        }
+      ]
+    },
+    {
+      "delta": -1,
+      "failures": [
+        {
+          "frame": 789.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 4
+        }
+      ]
+    },
+    {
+      "delta": 0,
+      "failures": [
+        {
+          "frame": 790.25,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 16
+        }
+      ]
+    },
+    {
+      "delta": 1,
+      "failures": []
+    },
+    {
+      "delta": 2,
+      "failures": []
+    },
+    {
+      "delta": 3,
+      "failures": []
+    },
+    {
+      "delta": 4,
+      "failures": []
+    },
+    {
+      "delta": 5,
+      "failures": [
+        {
+          "frame": 790.5,
+          "object": "BR_R89_Loop_Fitted_Cloth",
+          "pairs": 12
+        }
+      ]
+    }
+  ],
+  "chosen": {
+    "delta": 1,
+    "failures": []
+  },
+  "samples": 45,
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,410 @@
+{
+  "schema": "r150-right-saved-source-audit/1",
+  "records": [
+    {
+      "id": "standing_aim_0",
+      "candidate_sha256": "625d53b178c81c9fe621a4479e4fdfd8188490340f592799936855c802a2802a",
+      "samples": 241,
+      "max_height_m": 2.8610358238220215,
+      "min_height_m": 0.1392243504524231,
+      "max_surface_to_shaft_center_m": 0.038002736857438345,
+      "max_seating_error_m": 5.48247707104956e-06,
+      "max_sampled_rigidity_error_m": 7.699102272940017e-07,
+      "loop_geometry_gap_m": 0.0,
+      "protected_meshes": 209,
+      "protected_actions": 35,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [
+        {
+          "frame": 694.0,
+          "object": "BR_R89_Loop_Fitted_Cloth",
+          "pairs": 4
+        },
+        {
+          "frame": 786.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 16
+        },
+        {
+          "frame": 787.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 4
+        },
+        {
+          "frame": 787.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 10
+        },
+        {
+          "frame": 788.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 23
+        },
+        {
+          "frame": 788.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 28
+        },
+        {
+          "frame": 788.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 16
+        },
+        {
+          "frame": 789.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 30
+        },
+        {
+          "frame": 789.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 99
+        },
+        {
+          "frame": 789.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 25
+        },
+        {
+          "frame": 789.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 82
+        },
+        {
+          "frame": 790.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        },
+        {
+          "frame": 790.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 16
+        },
+        {
+          "frame": 809.0,
+          "object": "BR_R89_Loop_Fitted_Cloth",
+          "pairs": 8
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "standing_aim_4",
+      "candidate_sha256": "5508aa85c061b510020712a4fa6528a3b547f357efb229d95b7e78521da566c2",
+      "samples": 241,
+      "max_height_m": 2.8372228145599365,
+      "min_height_m": 0.23774132132530212,
+      "max_surface_to_shaft_center_m": 0.03800249399894264,
+      "max_seating_error_m": 7.375767705301601e-06,
+      "max_sampled_rigidity_error_m": 8.533146726996677e-07,
+      "loop_geometry_gap_m": 0.0,
+      "protected_meshes": 208,
+      "protected_actions": 34,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [
+        {
+          "frame": 713.0,
+          "object": "R136_Case",
+          "pairs": 26
+        },
+        {
+          "frame": 713.0,
+          "object": "R136_Case_Lip",
+          "pairs": 48
+        },
+        {
+          "frame": 713.5,
+          "object": "R136_Case",
+          "pairs": 64
+        },
+        {
+          "frame": 713.5,
+          "object": "R136_Case_Lip",
+          "pairs": 96
+        },
+        {
+          "frame": 714.0,
+          "object": "R136_Case",
+          "pairs": 64
+        },
+        {
+          "frame": 714.0,
+          "object": "R136_Case_Lip",
+          "pairs": 44
+        },
+        {
+          "frame": 726.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 29
+        },
+        {
+          "frame": 727.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 47
+        },
+        {
+          "frame": 727.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 6
+        },
+        {
+          "frame": 727.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 52
+        },
+        {
+          "frame": 727.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 36
+        },
+        {
+          "frame": 728.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 89
+        },
+        {
+          "frame": 728.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 26
+        },
+        {
+          "frame": 728.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 39
+        },
+        {
+          "frame": 728.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 24
+        },
+        {
+          "frame": 729.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 38
+        },
+        {
+          "frame": 729.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 80
+        },
+        {
+          "frame": 767.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 29
+        },
+        {
+          "frame": 767.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 104
+        },
+        {
+          "frame": 767.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 40
+        },
+        {
+          "frame": 767.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 26
+        },
+        {
+          "frame": 768.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 77
+        },
+        {
+          "frame": 768.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 89
+        },
+        {
+          "frame": 769.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 38
+        },
+        {
+          "frame": 769.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 10
+        },
+        {
+          "frame": 769.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 37
+        },
+        {
+          "frame": 769.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 54
+        },
+        {
+          "frame": 770.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 43
+        },
+        {
+          "frame": 770.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 54
+        },
+        {
+          "frame": 787.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 15
+        },
+        {
+          "frame": 787.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 26
+        },
+        {
+          "frame": 787.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 18
+        },
+        {
+          "frame": 788.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 32
+        },
+        {
+          "frame": 788.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 98
+        },
+        {
+          "frame": 788.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 42
+        },
+        {
+          "frame": 788.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 22
+        },
+        {
+          "frame": 789.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 43
+        },
+        {
+          "frame": 789.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 16
+        },
+        {
+          "frame": 789.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 43
+        },
+        {
+          "frame": 789.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 26
+        },
+        {
+          "frame": 790.0,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 51
+        },
+        {
+          "frame": 790.0,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 24
+        },
+        {
+          "frame": 790.5,
+          "object": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 46
+        },
+        {
+          "frame": 790.5,
+          "object": "BR_R89_Display_BR_R30_Fitted_Harness",
+          "pairs": 42
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "rigid_body_simulation": false,
+  "independent_horse_clock": "Not certified by these standing-source actions",
+  "installed": false
+}

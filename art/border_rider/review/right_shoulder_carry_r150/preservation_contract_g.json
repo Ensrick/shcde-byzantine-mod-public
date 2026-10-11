@@ -1,0 +1,51 @@
+{
+  "schema": "r150-native-preservation-contract/1",
+  "withdrawn_r149_actual_left_baseline": {
+    "reference_mount": [
+      0.23605047026656362,
+      -0.0678541236557789,
+      2.010775923710407
+    ],
+    "world_tilt_deg": 49.99999871994694,
+    "pass_right_shoulder": false
+  },
+  "records": [
+    {
+      "id": "standing_aim_0",
+      "source_sha256": "58747104722382dc5a80700898b18eb336f07cde8bcc50efb8e75d37653577cd",
+      "candidate_sha256": "a0aeaa8cc573fff0969eb233f322e3f63819725b840dfe3f94058ffba4f9b83f",
+      "right_shoulder": {
+        "reference_mount": [
+          -0.2917112790221098,
+          -0.04148908150490072,
+          1.9633581931863666
+        ],
+        "world_tilt_deg": 10.000001918298667
+      },
+      "protected_hosts": 209,
+      "protected_materials": 80,
+      "original_evaluated_poses": 9,
+      "pass": true,
+      "reused_exact_preservation": "preservation_contract_f.json"
+    },
+    {
+      "id": "standing_aim_4",
+      "source_sha256": "07dd2935ffeed0a8295b6eb653dcbfe36141184027059445151cb4ca14ed2a4e",
+      "candidate_sha256": "bddf0f22433840df01a13c3c311f30579196971a359e94fdc0c20b2f278d12d2",
+      "right_shoulder": {
+        "reference_mount": [
+          -0.2748020291328431,
+          -0.041885424405336054,
+          1.980954766273496
+        ],
+        "world_tilt_deg": 19.999999839134446
+      },
+      "protected_hosts": 208,
+      "protected_materials": 78,
+      "original_evaluated_poses": 9,
+      "pass": true
+    }
+  ],
+  "installed": false,
+  "author_review": "pending"
+}
