@@ -1,0 +1,1412 @@
+{
+  "body": {
+    "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+    "slot": 0,
+    "material": "Mameluke_R96_ruddy_gold_scale_0",
+    "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+  },
+  "nodes": [
+    {
+      "name": "Principled BSDF",
+      "type": "BSDF_PRINCIPLED",
+      "image": null,
+      "inputs": [
+        {
+          "name": "Base Color",
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "R96 actual trim over original ornament regions",
+              "socket": "Color"
+            }
+          ]
+        },
+        {
+          "name": "Metallic",
+          "value": 0.0,
+          "links": [
+            {
+              "node": "R96 ADD.002",
+              "socket": "Value"
+            }
+          ]
+        },
+        {
+          "name": "Roughness",
+          "value": 0.5,
+          "links": [
+            {
+              "node": "R96 ADD.003",
+              "socket": "Value"
+            }
+          ]
+        },
+        {
+          "name": "IOR",
+          "value": 1.5,
+          "links": []
+        },
+        {
+          "name": "Alpha",
+          "value": 1.0,
+          "links": []
+        },
+        {
+          "name": "Normal",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": [
+            {
+              "node": "Normal Map",
+              "socket": "Normal"
+            }
+          ]
+        },
+        {
+          "name": "Weight",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Diffuse Roughness",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Subsurface Weight",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Subsurface Radius",
+          "value": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "links": []
+        },
+        {
+          "name": "Subsurface Scale",
+          "value": 0.05000000074505806,
+          "links": []
+        },
+        {
+          "name": "Subsurface IOR",
+          "value": 1.399999976158142,
+          "links": []
+        },
+        {
+          "name": "Subsurface Anisotropy",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Specular IOR Level",
+          "value": 0.5,
+          "links": []
+        },
+        {
+          "name": "Specular Tint",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Anisotropic",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Anisotropic Rotation",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Tangent",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Transmission Weight",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Coat Weight",
+          "value": 0.0,
+          "links": [
+            {
+              "node": "R96 ADD.004",
+              "socket": "Value"
+            }
+          ]
+        },
+        {
+          "name": "Coat Roughness",
+          "value": 0.029999999329447746,
+          "links": []
+        },
+        {
+          "name": "Coat IOR",
+          "value": 1.5,
+          "links": []
+        },
+        {
+          "name": "Coat Tint",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Coat Normal",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Sheen Weight",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Sheen Roughness",
+          "value": 0.5,
+          "links": []
+        },
+        {
+          "name": "Sheen Tint",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Emission Color",
+          "value": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Emission Strength",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Thin Film Thickness",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "Thin Film IOR",
+          "value": 1.3300000429153442,
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Image Texture",
+      "type": "TEX_IMAGE",
+      "image": "Armor001_albedo.jpeg",
+      "inputs": [
+        {
+          "name": "Vector",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Image Texture.001",
+      "type": "TEX_IMAGE",
+      "image": "Armor001_metallic.jpeg",
+      "inputs": [
+        {
+          "name": "Vector",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Image Texture.002",
+      "type": "TEX_IMAGE",
+      "image": "Armor001_roughness.jpeg",
+      "inputs": [
+        {
+          "name": "Vector",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "Image Texture.003",
+      "type": "TEX_IMAGE",
+      "image": "Armor001_normal.png.001",
+      "inputs": [
+        {
+          "name": "Vector",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "R88_Desaturate_Darken_Metal",
+      "type": "HUE_SAT",
+      "image": null,
+      "inputs": [
+        {
+          "name": "Hue",
+          "value": 0.5,
+          "links": []
+        },
+        {
+          "name": "Saturation",
+          "value": 0.11999999731779099,
+          "links": []
+        },
+        {
+          "name": "Value",
+          "value": 0.6200000047683716,
+          "links": []
+        },
+        {
+          "name": "Fac",
+          "value": 1.0,
+          "links": []
+        },
+        {
+          "name": "Color",
+          "value": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "Image Texture",
+              "socket": "Color"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "R88_Metal_Only_Original_Leather",
+      "type": "MIX_RGB",
+      "image": null,
+      "inputs": [
+        {
+          "name": "Fac",
+          "value": 0.5,
+          "links": [
+            {
+              "node": "R95 metal region, not reflectance opacity",
+              "socket": "Result"
+            }
+          ]
+        },
+        {
+          "name": "Color1",
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "Image Texture",
+              "socket": "Color"
+            }
+          ]
+        },
+        {
+          "name": "Color2",
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "R89 Metal palette",
+              "socket": "Color"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "R88_Worn_Steel_Roughness",
+      "type": "MAP_RANGE",
+      "image": null,
+      "inputs": [
+        {
+          "name": "Value",
+          "value": 1.0,
+          "links": [
+            {
+              "node": "Image Texture.002",
+              "socket": "Color"
+            }
+          ]
+        },
+        {
+          "name": "From Min",
+          "value": 0.0,
+          "links": []
+        },
+        {
+          "name": "From Max",
+          "value": 1.0,
+          "links": []
+        },
+        {
+          "name": "To Min",
+          "value": 0.3499999940395355,
+          "links": []
+        },
+        {
+          "name": "To Max",
+          "value": 0.5799999833106995,
+          "links": []
+        },
+        {
+          "name": "Steps",
+          "value": 4.0,
+          "links": []
+        },
+        {
+          "name": "Vector",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        },
+        {
+          "name": "From Min",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        },
+        {
+          "name": "From Max",
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "To Min",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "links": []
+        },
+        {
+          "name": "To Max",
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "links": []
+        },
+        {
+          "name": "Steps",
+          "value": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "R88_Metal_Only_Roughness",
+      "type": "MIX_RGB",
+      "image": null,
+      "inputs": [
+        {
+          "name": "Fac",
+          "value": 0.5,
+          "links": [
+            {
+              "node": "Image Texture.001",
+              "socket": "Color"
+            }
+          ]
+        },
+        {
+          "name": "Color1",
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "Image Texture.002",
+              "socket": "Color"
+            }
+          ]
+        },
+        {
+          "name": "Color2",
+          "value": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "links": [
+            {
+              "node": "R88_Worn_Steel_Roughness",
+              "socket": "Result"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    [
+      "Principled BSDF",
+      "BSDF",
+      "Material Output",
+      "Surface"
+    ],
+    [
+      "Image Texture.003",
+      "Color",
+      "Normal Map",
+      "Color"
+    ],
+    [
+      "Normal Map",
+      "Normal",
+      "Principled BSDF",
+      "Normal"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R88_Desaturate_Darken_Metal",
+      "Color"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R88_Metal_Only_Original_Leather",
+      "Color1"
+    ],
+    [
+      "Image Texture.002",
+      "Color",
+      "R88_Worn_Steel_Roughness",
+      "Value"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "R88_Metal_Only_Roughness",
+      "Fac"
+    ],
+    [
+      "Image Texture.002",
+      "Color",
+      "R88_Metal_Only_Roughness",
+      "Color1"
+    ],
+    [
+      "R88_Worn_Steel_Roughness",
+      "Result",
+      "R88_Metal_Only_Roughness",
+      "Color2"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R89 Metal original wear",
+      "Color"
+    ],
+    [
+      "R89 Metal original wear",
+      "Val",
+      "R89 Metal wear range",
+      "Value"
+    ],
+    [
+      "R89 Metal wear range",
+      "Result",
+      "R89 Metal palette",
+      "Fac"
+    ],
+    [
+      "R89 Metal palette",
+      "Color",
+      "R88_Metal_Only_Original_Leather",
+      "Color2"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R89 Original ornament color",
+      "Color"
+    ],
+    [
+      "R89 Original ornament color",
+      "Red",
+      "R89 GREATER_THAN",
+      "Value"
+    ],
+    [
+      "R89 Original ornament color",
+      "Red",
+      "R89 MULTIPLY",
+      "Value"
+    ],
+    [
+      "R89 Original ornament color",
+      "Blue",
+      "R89 LESS_THAN",
+      "Value"
+    ],
+    [
+      "R89 MULTIPLY",
+      "Value",
+      "R89 LESS_THAN",
+      "Value"
+    ],
+    [
+      "R89 GREATER_THAN",
+      "Value",
+      "R89 MULTIPLY.001",
+      "Value"
+    ],
+    [
+      "R89 LESS_THAN",
+      "Value",
+      "R89 MULTIPLY.001",
+      "Value"
+    ],
+    [
+      "R89 Original ornament color",
+      "Red",
+      "R89 MULTIPLY.002",
+      "Value"
+    ],
+    [
+      "R89 Original ornament color",
+      "Green",
+      "R89 GREATER_THAN.001",
+      "Value"
+    ],
+    [
+      "R89 MULTIPLY.002",
+      "Value",
+      "R89 GREATER_THAN.001",
+      "Value"
+    ],
+    [
+      "R89 MULTIPLY.001",
+      "Value",
+      "R89 MULTIPLY.003",
+      "Value"
+    ],
+    [
+      "R89 GREATER_THAN.001",
+      "Value",
+      "R89 MULTIPLY.003",
+      "Value"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "R89 GREATER_THAN.002",
+      "Value"
+    ],
+    [
+      "R89 MULTIPLY.003",
+      "Value",
+      "R89 MULTIPLY.004",
+      "Value"
+    ],
+    [
+      "R89 GREATER_THAN.002",
+      "Value",
+      "R89 MULTIPLY.004",
+      "Value"
+    ],
+    [
+      "R89 MULTIPLY.004",
+      "Value",
+      "R89 Original metallic ornaments only",
+      "Fac"
+    ],
+    [
+      "R88_Metal_Only_Original_Leather",
+      "Color",
+      "R89 Original metallic ornaments only",
+      "Color1"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R89 Trim original wear",
+      "Color"
+    ],
+    [
+      "R89 Trim original wear",
+      "Val",
+      "R89 Trim wear range",
+      "Value"
+    ],
+    [
+      "R89 Trim wear range",
+      "Result",
+      "R89 Trim palette",
+      "Fac"
+    ],
+    [
+      "R89 Trim palette",
+      "Color",
+      "R89 Original metallic ornaments only",
+      "Color2"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "R95 metal region, not reflectance opacity",
+      "Value"
+    ],
+    [
+      "R95 metal region, not reflectance opacity",
+      "Result",
+      "R88_Metal_Only_Original_Leather",
+      "Fac"
+    ],
+    [
+      "R95 metal region, not reflectance opacity",
+      "Result",
+      "R96 exact lamellar finish on scale metal",
+      "Fac"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R96 exact lamellar finish on scale metal",
+      "Color1"
+    ],
+    [
+      "R89 Metal palette",
+      "Color",
+      "R96 exact lamellar finish on scale metal",
+      "Color2"
+    ],
+    [
+      "R96 original scale UV",
+      "UV",
+      "R96 scale UV regions",
+      "Vector"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN",
+      "Value",
+      "R96 MULTIPLY",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN",
+      "Value",
+      "R96 MULTIPLY",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.001",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.001",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.001",
+      "Value",
+      "R96 MULTIPLY.001",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.001",
+      "Value",
+      "R96 MULTIPLY.001",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY",
+      "Value",
+      "R96 MULTIPLY.002",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.001",
+      "Value",
+      "R96 MULTIPLY.002",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.002",
+      "Value",
+      "R96 MAXIMUM",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN.002",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN.002",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.002",
+      "Value",
+      "R96 MULTIPLY.003",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.002",
+      "Value",
+      "R96 MULTIPLY.003",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.003",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.003",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.003",
+      "Value",
+      "R96 MULTIPLY.004",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.003",
+      "Value",
+      "R96 MULTIPLY.004",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.003",
+      "Value",
+      "R96 MULTIPLY.005",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.004",
+      "Value",
+      "R96 MULTIPLY.005",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM",
+      "Value",
+      "R96 MAXIMUM.001",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.005",
+      "Value",
+      "R96 MAXIMUM.001",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN.004",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN.004",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.004",
+      "Value",
+      "R96 MULTIPLY.006",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.004",
+      "Value",
+      "R96 MULTIPLY.006",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.005",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.005",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.005",
+      "Value",
+      "R96 MULTIPLY.007",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.005",
+      "Value",
+      "R96 MULTIPLY.007",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.006",
+      "Value",
+      "R96 MULTIPLY.008",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.007",
+      "Value",
+      "R96 MULTIPLY.008",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.001",
+      "Value",
+      "R96 MAXIMUM.002",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.008",
+      "Value",
+      "R96 MAXIMUM.002",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN.006",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN.006",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.006",
+      "Value",
+      "R96 MULTIPLY.009",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.006",
+      "Value",
+      "R96 MULTIPLY.009",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.007",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.007",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.007",
+      "Value",
+      "R96 MULTIPLY.010",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.007",
+      "Value",
+      "R96 MULTIPLY.010",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.009",
+      "Value",
+      "R96 MULTIPLY.011",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.010",
+      "Value",
+      "R96 MULTIPLY.011",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.002",
+      "Value",
+      "R96 MAXIMUM.003",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.011",
+      "Value",
+      "R96 MAXIMUM.003",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.003",
+      "Value",
+      "R96 MULTIPLY.012",
+      "Value"
+    ],
+    [
+      "R95 metal region, not reflectance opacity",
+      "Result",
+      "R96 MULTIPLY.012",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN.008",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN.008",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.008",
+      "Value",
+      "R96 MULTIPLY.013",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.008",
+      "Value",
+      "R96 MULTIPLY.013",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.009",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.009",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.009",
+      "Value",
+      "R96 MULTIPLY.014",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.009",
+      "Value",
+      "R96 MULTIPLY.014",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.013",
+      "Value",
+      "R96 MULTIPLY.015",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.014",
+      "Value",
+      "R96 MULTIPLY.015",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.012",
+      "Value",
+      "R96 MAXIMUM.004",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.015",
+      "Value",
+      "R96 MAXIMUM.004",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 GREATER_THAN.010",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "X",
+      "R96 LESS_THAN.010",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.010",
+      "Value",
+      "R96 MULTIPLY.016",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.010",
+      "Value",
+      "R96 MULTIPLY.016",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 GREATER_THAN.011",
+      "Value"
+    ],
+    [
+      "R96 scale UV regions",
+      "Y",
+      "R96 LESS_THAN.011",
+      "Value"
+    ],
+    [
+      "R96 GREATER_THAN.011",
+      "Value",
+      "R96 MULTIPLY.017",
+      "Value"
+    ],
+    [
+      "R96 LESS_THAN.011",
+      "Value",
+      "R96 MULTIPLY.017",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.016",
+      "Value",
+      "R96 MULTIPLY.018",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.017",
+      "Value",
+      "R96 MULTIPLY.018",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.004",
+      "Value",
+      "R96 MAXIMUM.005",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.018",
+      "Value",
+      "R96 MAXIMUM.005",
+      "Value"
+    ],
+    [
+      "Image Texture",
+      "Color",
+      "R96 original ornament wear",
+      "Color"
+    ],
+    [
+      "R96 original ornament wear",
+      "Val",
+      "R96 actual lamellar trim wear range",
+      "Value"
+    ],
+    [
+      "R96 actual lamellar trim wear range",
+      "Result",
+      "R96 actual lamellar body trim",
+      "Fac"
+    ],
+    [
+      "R96 MAXIMUM.005",
+      "Value",
+      "R96 actual trim over original ornament regions",
+      "Fac"
+    ],
+    [
+      "R96 exact lamellar finish on scale metal",
+      "Color",
+      "R96 actual trim over original ornament regions",
+      "Color1"
+    ],
+    [
+      "R96 actual lamellar body trim",
+      "Color",
+      "R96 actual trim over original ornament regions",
+      "Color2"
+    ],
+    [
+      "R96 actual trim over original ornament regions",
+      "Color",
+      "Principled BSDF",
+      "Base Color"
+    ],
+    [
+      "R95 metal region, not reflectance opacity",
+      "Result",
+      "R96 MAXIMUM.006",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.005",
+      "Value",
+      "R96 MAXIMUM.006",
+      "Value"
+    ],
+    [
+      "R96 actual lamellar metal roughness grain",
+      "Fac",
+      "R96 MULTIPLY.019",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.019",
+      "Value",
+      "R96 ADD",
+      "Value"
+    ],
+    [
+      "R96 ADD",
+      "Value",
+      "R96 SUBTRACT",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.005",
+      "Value",
+      "R96 MULTIPLY.020",
+      "Value"
+    ],
+    [
+      "R96 SUBTRACT",
+      "Value",
+      "R96 MULTIPLY.020",
+      "Value"
+    ],
+    [
+      "R96 ADD",
+      "Value",
+      "R96 ADD.001",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.020",
+      "Value",
+      "R96 ADD.001",
+      "Value"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "R96 SUBTRACT.001",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.006",
+      "Value",
+      "R96 MULTIPLY.021",
+      "Value"
+    ],
+    [
+      "R96 SUBTRACT.001",
+      "Value",
+      "R96 MULTIPLY.021",
+      "Value"
+    ],
+    [
+      "Image Texture.001",
+      "Color",
+      "R96 ADD.002",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.021",
+      "Value",
+      "R96 ADD.002",
+      "Value"
+    ],
+    [
+      "R96 ADD.002",
+      "Value",
+      "Principled BSDF",
+      "Metallic"
+    ],
+    [
+      "R96 ADD.001",
+      "Value",
+      "R96 SUBTRACT.002",
+      "Value"
+    ],
+    [
+      "R88_Metal_Only_Roughness",
+      "Color",
+      "R96 SUBTRACT.002",
+      "Value"
+    ],
+    [
+      "R96 MAXIMUM.006",
+      "Value",
+      "R96 MULTIPLY.022",
+      "Value"
+    ],
+    [
+      "R96 SUBTRACT.002",
+      "Value",
+      "R96 MULTIPLY.022",
+      "Value"
+    ],
+    [
+      "R88_Metal_Only_Roughness",
+      "Color",
+      "R96 ADD.003",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.022",
+      "Value",
+      "R96 ADD.003",
+      "Value"
+    ],
+    [
+      "R96 ADD.003",
+      "Value",
+      "Principled BSDF",
+      "Roughness"
+    ],
+    [
+      "R96 MAXIMUM.006",
+      "Value",
+      "R96 MULTIPLY.023",
+      "Value"
+    ],
+    [
+      "R96 SUBTRACT.003",
+      "Value",
+      "R96 MULTIPLY.023",
+      "Value"
+    ],
+    [
+      "R96 MULTIPLY.023",
+      "Value",
+      "R96 ADD.004",
+      "Value"
+    ],
+    [
+      "R96 ADD.004",
+      "Value",
+      "Principled BSDF",
+      "Coat Weight"
+    ]
+  ]
+}
