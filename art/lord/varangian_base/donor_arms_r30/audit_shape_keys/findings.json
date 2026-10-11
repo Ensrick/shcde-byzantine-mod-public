@@ -1,0 +1,56 @@
+{
+  "status": "READ-ONLY DIAGNOSIS; MISMATCH NOT REPRODUCED",
+  "blender_version": "4.4.0",
+  "blender_build_hash": "05377985c527",
+  "original_sha256": "d94d13efdafa8a294ae486fe67ad8821f7eebb7fd699f2a7b7f6b05b7eb6896d",
+  "candidate_arm_v1_sha256": "3eb3f5f69226c83cb1ae9cc48ee66f9bd646c6351e476d0f89ff0db745928e77",
+  "coverage": {
+    "meshes": 10,
+    "native_saves": 0,
+    "paired_load_order": ["original", "candidate", "candidate", "original"],
+    "phases": ["before explicit frame update", "frame240 after view layer update"],
+    "factory_startup_disable_autoexec": "PASS",
+    "default_preferences_candidate_command_line_startup": "PASS",
+    "raw_bitwise_equal_reference_key_every_capture": true,
+    "raw_foreach_get_equal_direct_vertex_co_every_capture": true,
+    "raw_equal_arm_v1_stored_baseline": true,
+    "raw_equal_save_diagnosis_fresh_original": true,
+    "every_shape_key_coordinate_hash_equal_original_candidate": true,
+    "shape_key_values_mute_and_relative_key_equal_original_candidate": true
+  },
+  "default_preferences_execution_findings": {
+    "bpy_data_texts": [],
+    "use_scripts_auto_execute": false,
+    "autoexec_fail": false,
+    "drivers_on_objects_meshes_shape_keys_armatures_scenes": [],
+    "frame_and_depsgraph_handlers": [],
+    "load_handlers": [
+      {"module": "pose_library.gui", "behavior": "Unregister/register pose-library message bus; no mesh writes in load handlers."},
+      {"module": "bl_ext.blender_org.io_scene_psk_psa", "behavior": "Convert legacy action psa_sequence_fps custom property; no mesh writes in load handler."}
+    ],
+    "startup_error": "user_default/bitsquid fails import uvicorn before addon registration; Blender continues. No mesh-mutation path observed."
+  },
+  "facts": [
+    "All ten raw arrays equal their reference-key Basis bitwise, even when a non-Basis key value is 1.0.",
+    "Current paired captures match the original stored baseline co hashes rather than just each other.",
+    "Two native load configurations and repeated loads did not reproduce coordinate drift.",
+    "No evidence from this capture supports classifying original Mesh.vertices.co as an expendable process cache."
+  ],
+  "hypotheses_not_established": [
+    "Some operation in the failing process changes original mesh positions while leaving key-block positions intact.",
+    "A Blender/runtime state difference absent from this reproducer changes the read path.",
+    "The historical gate failure came from an earlier signature/file/process state not retained in the supplied successful capture evidence."
+  ],
+  "recommended_gate": [
+    "Keep all original raw-coordinate, shape-key, topology, UV, weight, binding, rig, action and material checks.",
+    "Pair freshly opened exact-SHA original and candidate at the same phase.",
+    "Additionally assert raw coordinates equal the reference-key Basis on these ten keyed meshes in both loads; do not replace raw hashes with Basis hashes.",
+    "On the next mismatch, preserve raw arrays, all key hashes/values, raw-to-Basis bitwise differences, direct-read hashes, handler/driver metadata and exact file SHA inside the failing process before reopening anything."
+  ],
+  "evidence": [
+    "C:/CodexArtBackups/lord-varangian/donor_arms_r30/audit_shape_keys/pair_v1/report.json",
+    "C:/CodexArtBackups/lord-varangian/donor_arms_r30/audit_shape_keys/startup_default_v1/report.json",
+    "C:/CodexArtBackups/lord-varangian/donor_arms_r30/audit_shape_keys/startup_default_v1/*_execution.json"
+  ],
+  "limits": "This is a ten-mesh coordinate/load-path diagnosis, not a full original-model preservation gate, anatomy/cloth proof, or author acceptance. Original/candidate exact file hashes remained the expected hashes. No scene save, model edit, desktop/game action, native cloth solve, render or installation."
+}
