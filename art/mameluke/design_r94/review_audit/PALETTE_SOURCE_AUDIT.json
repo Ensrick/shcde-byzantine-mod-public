@@ -1,0 +1,515 @@
+{
+  "scope": "READ_ONLY palette/source audit; no Blender/native/source/helper/shared/game changes",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\Mameluke_R93_Full_Skull_Neck_Collar_Review.blend",
+  "source_sha256": "94e14d5589463463f427ffc479a857f0af5eed7c4df392af331c1b29f864d3c1",
+  "r89_registry_exact": true,
+  "all_sets_same_object_slot_source_bindings": true,
+  "sets": {
+    "warm_gold": {
+      "finish": "warm",
+      "trim": "gold",
+      "palette": {
+        "label": "Warm metal",
+        "low": [
+          0.025186860853719784,
+          0.021219011710401362,
+          0.010960095410964477
+        ],
+        "high": [
+          0.030713449205379148,
+          0.025186860853719784,
+          0.012983033765949807
+        ],
+        "mid": [
+          0.027,
+          0.023,
+          0.012
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "warm_silver": {
+      "finish": "warm",
+      "trim": "silver",
+      "palette": {
+        "label": "Warm metal",
+        "low": [
+          0.025186860853719784,
+          0.021219011710401362,
+          0.010960095410964477
+        ],
+        "high": [
+          0.030713449205379148,
+          0.025186860853719784,
+          0.012983033765949807
+        ],
+        "mid": [
+          0.027,
+          0.023,
+          0.012
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "blue_grey_gold": {
+      "finish": "blue_grey",
+      "trim": "gold",
+      "palette": {
+        "label": "Blue-grey",
+        "low": [
+          0.06,
+          0.08,
+          0.105
+        ],
+        "high": [
+          0.095,
+          0.125,
+          0.165
+        ],
+        "mid": [
+          0.075,
+          0.1,
+          0.135
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "blue_grey_silver": {
+      "finish": "blue_grey",
+      "trim": "silver",
+      "palette": {
+        "label": "Blue-grey",
+        "low": [
+          0.06,
+          0.08,
+          0.105
+        ],
+        "high": [
+          0.095,
+          0.125,
+          0.165
+        ],
+        "mid": [
+          0.075,
+          0.1,
+          0.135
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "ruddy_gold": {
+      "finish": "ruddy",
+      "trim": "gold",
+      "palette": {
+        "label": "Dark ruddy red",
+        "low": [
+          0.0741,
+          0.01794,
+          0.010920000000000001
+        ],
+        "high": [
+          0.12090000000000001,
+          0.031200000000000002,
+          0.019500000000000003
+        ],
+        "mid": [
+          0.0936,
+          0.0234,
+          0.01482
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "ruddy_silver": {
+      "finish": "ruddy",
+      "trim": "silver",
+      "palette": {
+        "label": "Dark ruddy red",
+        "low": [
+          0.0741,
+          0.01794,
+          0.010920000000000001
+        ],
+        "high": [
+          0.12090000000000001,
+          0.031200000000000002,
+          0.019500000000000003
+        ],
+        "mid": [
+          0.0936,
+          0.0234,
+          0.01482
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "brass_gold": {
+      "finish": "brass",
+      "trim": "gold",
+      "palette": {
+        "label": "Muted brass",
+        "low": [
+          0.105,
+          0.09,
+          0.059
+        ],
+        "high": [
+          0.18,
+          0.156,
+          0.108
+        ],
+        "mid": [
+          0.14,
+          0.121,
+          0.081
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "brass_silver": {
+      "finish": "brass",
+      "trim": "silver",
+      "palette": {
+        "label": "Muted brass",
+        "low": [
+          0.105,
+          0.09,
+          0.059
+        ],
+        "high": [
+          0.18,
+          0.156,
+          0.108
+        ],
+        "mid": [
+          0.14,
+          0.121,
+          0.081
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "charcoal_gold": {
+      "finish": "charcoal",
+      "trim": "gold",
+      "palette": {
+        "label": "Charcoal",
+        "low": [
+          0.012,
+          0.013,
+          0.014
+        ],
+        "high": [
+          0.026,
+          0.029,
+          0.033
+        ],
+        "mid": [
+          0.019,
+          0.021,
+          0.024
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    },
+    "charcoal_silver": {
+      "finish": "charcoal",
+      "trim": "silver",
+      "palette": {
+        "label": "Charcoal",
+        "low": [
+          0.012,
+          0.013,
+          0.014
+        ],
+        "high": [
+          0.026,
+          0.029,
+          0.033
+        ],
+        "mid": [
+          0.019,
+          0.021,
+          0.024
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": 20,
+      "materials": 13
+    }
+  },
+  "source_bindings": [
+    [
+      "Cataphract_R6_Front_Quarter_Armor",
+      0,
+      "Cataphract_R91_Matching_Scale_body"
+    ],
+    [
+      "Cataphract_R7_Hind_Quarter_Armor",
+      0,
+      "Cataphract_R91_Matching_Scale_body"
+    ],
+    [
+      "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      0,
+      "Cataphract_R91_Matching_Scale_neck"
+    ],
+    [
+      "Cataphract_R9_Joined_Poll_Face_Armor",
+      0,
+      "Cataphract_R91_Matching_Scale_head"
+    ],
+    [
+      "Cataphract_R10_Hind_Leather_Hem",
+      0,
+      "Mameluke_Horse_Armor_Gold_Edging_R15"
+    ],
+    [
+      "Cataphract_R12_Leather_Tail_Parting_Edges",
+      0,
+      "Mameluke_Horse_Armor_Gold_Edging_R15"
+    ],
+    [
+      "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      0,
+      "Cataphract_R91_Matching_Scale_body"
+    ],
+    [
+      "Cataphract_R13_Arched_Tail_Opening_Leather",
+      0,
+      "Mameluke_Horse_Armor_Gold_Edging_R15"
+    ],
+    [
+      "Cataphract_R15_Split_Front_Leather_Hem",
+      0,
+      "Mameluke_Horse_Armor_Gold_Edging_R15"
+    ],
+    [
+      "Cataphract_R15_Open_Front_Seam_Leather",
+      0,
+      "Mameluke_Horse_Armor_Gold_Edging_R15"
+    ],
+    [
+      "Mameluke_Sabre_Roll_Corrected_R10",
+      0,
+      "Mameluke_R41_gold_hilt"
+    ],
+    [
+      "Mameluke_Lower_Helmet_R14",
+      0,
+      "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+    ],
+    [
+      "Mameluke_Seljuk_Eagle_Shield_R28",
+      0,
+      "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+    ],
+    [
+      "Mameluke_R38_Bow_Case_Rolled_Lip",
+      0,
+      "Mameluke_R41_gold_bow_case_lip"
+    ],
+    [
+      "Mameluke_R38_Matching_Sabre_Scabbard",
+      0,
+      "Mameluke_R41_gold_scabbard"
+    ],
+    [
+      "Mameluke_R38_Scabbard_Suspension_Ring_1",
+      0,
+      "Mameluke_R41_gold_ring1"
+    ],
+    [
+      "Mameluke_R38_Scabbard_Suspension_Ring_2",
+      0,
+      "Mameluke_R41_gold_ring2"
+    ],
+    [
+      "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      0,
+      "Cataphract_R91_Matching_Scale_body"
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+      0,
+      "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+      0,
+      "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+    ]
+  ],
+  "established_coverage": [
+    "Complete rider scale Torso including shoulder/neck region",
+    "Complete scale boots and lower-body mesh",
+    "Horse front/rear/poll/face/neck armor, tail closure and saddle rear underlap",
+    "Helmet steel field plus alternating retained crown ornament",
+    "Shield field plus six original eagle reliefs",
+    "Sabre hilt only, blade preserved",
+    "Matching sabre scabbard, two suspension rings, bow-case lip",
+    "Horse edging/hind/front seams"
+  ],
+  "established_requirements": [
+    "Five finishes: warm dark metal, blue-grey, deep ruddy red, muted desaturated brass, charcoal black. Each has gold and silver trim.",
+    "Deep ruddy palette retains approved 0.78 darkening of R35/R36 red; do not revert to initial bright red.",
+    "Helmet included in finish; alternate half crown ornaments retain finish color, half use trim.",
+    "Shield metal included in finish; original eagle reliefs retain gold or silver trim, not recolored with field.",
+    "Scabbard and sabre hilt must match selected trim. Blade/wood/grip/cloth and team color are outside armor-palette changes.",
+    "Source leather regions, original wear/roughness/normal maps preserved; do not turn material into flat plastic tint."
+  ],
+  "binding_risk": "No lost body material slots found in saved receipts/source. R89 and R93 bindings match exactly and full Torso/boots each use slot 0. R92 assembly reparents/retargets but does not replace those meshes or alter slot count. Still require effective OBJECT slot checks, original graph preservation and visual finish coverage on final saved native.",
+  "not_certified": [
+    "Final R94 native material bindings (not yet supplied)",
+    "Visual finish/trim correctness (awaits images)",
+    "Animation/game integration and variant spawn logic"
+  ]
+}

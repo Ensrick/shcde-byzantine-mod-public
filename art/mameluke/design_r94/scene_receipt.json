@@ -1,0 +1,2977 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r94\\Mameluke_R94_Corrected_Scale_Finishes_And_Trims.blend",
+  "scene_sha256": "d4af9095c46d45df61a74053980f20ff110e8598d2f8e75efa74098fb77c9596",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\Mameluke_R93_Full_Skull_Neck_Collar_Review.blend",
+  "source_sha256": "94e14d5589463463f427ffc479a857f0af5eed7c4df392af331c1b29f864d3c1",
+  "source_commit": "88d87eb1",
+  "default": "ruddy_gold",
+  "registry": {
+    "warm_gold": {
+      "finish": "warm",
+      "trim": "gold",
+      "palette": {
+        "label": "Warm metal",
+        "low": [
+          0.025186860853719784,
+          0.021219011710401362,
+          0.010960095410964477
+        ],
+        "high": [
+          0.030713449205379148,
+          0.025186860853719784,
+          0.012983033765949807
+        ],
+        "mid": [
+          0.027,
+          0.023,
+          0.012
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_gold_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_warm_gold_scale_0": "4e2871031f91e8a462d55ca36da3c5de08d2e0af90e29c2526b7fb26fc364a9e",
+        "Mameluke_R89_warm_gold_scale_1": "fd0f96e4731c5e82fd3399dcd23afe6695995d5b0bb589f6885940c48c3cba14",
+        "Mameluke_R89_warm_gold_scale_2": "d16a4707ef737fc00f1ec3d70b16f49d85680358dfc397cff033abdccae92f60",
+        "Mameluke_R89_warm_gold_scale_3": "605b4a433c5eb93a8768cafb20e5462d833394d70d0e526a02f52df3840ed5e2",
+        "Mameluke_R89_warm_gold_scale_4": "f194a2d00eadddece8d58f5479982eae80c0a509b649d9b96331dea93cf9fdae",
+        "Mameluke_R89_warm_gold_helmet_5": "8df6ca8162e7ece3a78623d53f638094d60bed3405e5edccc716becf470853ba",
+        "Mameluke_R89_warm_gold_shield_6": "19a61328d1906560384bdfa9cd48f6286682f544a0cfb5f171693d06494d8589",
+        "Mameluke_R89_warm_gold_kit_trim_7": "f55ed0dbfebabc6e02a8970313251af227cdbe512325ebb32b801e854e6ac331",
+        "Mameluke_R89_warm_gold_kit_trim_8": "f7ff843237b0ebcce0bc0b28417151b01bca2c45a47bbc31d12f69df6c56c019",
+        "Mameluke_R89_warm_gold_kit_trim_9": "ca95b5d545db3b259f554b6062c387d790df1cc94c5a10af9531d521227b7768",
+        "Mameluke_R89_warm_gold_kit_trim_10": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_warm_gold_kit_trim_11": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_warm_gold_kit_trim_12": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8"
+      }
+    },
+    "warm_silver": {
+      "finish": "warm",
+      "trim": "silver",
+      "palette": {
+        "label": "Warm metal",
+        "low": [
+          0.025186860853719784,
+          0.021219011710401362,
+          0.010960095410964477
+        ],
+        "high": [
+          0.030713449205379148,
+          0.025186860853719784,
+          0.012983033765949807
+        ],
+        "mid": [
+          0.027,
+          0.023,
+          0.012
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_warm_silver_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_warm_silver_scale_0": "b319161a1579470539aea15b9d628569365452ea5daa268231faaeee1918253e",
+        "Mameluke_R89_warm_silver_scale_1": "aa6d25c0ceff4e2d1440baa8b0600b8674362c24be7a42462bbad16bb6830ffd",
+        "Mameluke_R89_warm_silver_scale_2": "b17ee87e9b0f9150f582749869e718623463f77e0c645cf44b34b51313a9145b",
+        "Mameluke_R89_warm_silver_scale_3": "ad372a0abd32c17687baf204ba747c9c5bd70637ab98ff8417cf1313f11d6b87",
+        "Mameluke_R89_warm_silver_scale_4": "0505e5f7cbd1d29e720ef05e2c6adc99b022e0a039da162cc0f0d6f18fc4993d",
+        "Mameluke_R89_warm_silver_helmet_5": "49c736bd8bd2d9d8f9c3c2dec5c4cb95137740f207c82ed6285906a8a26932a1",
+        "Mameluke_R89_warm_silver_shield_6": "4cceffea71758d69e7b20fa1b919612996ac1f42716ab31b4026a6130fcf173a",
+        "Mameluke_R89_warm_silver_kit_trim_7": "30c5030f28a71eff270c8596bf144b3e2b73f5fd017fd6fbc197b1f87949c3f2",
+        "Mameluke_R89_warm_silver_kit_trim_8": "bd156a25b309ed5916e6ada7c83a356963c1b3855e30f066e4d3f448cbb40a66",
+        "Mameluke_R89_warm_silver_kit_trim_9": "ea77bfa20024780943be5881e417248da15579eeaeecb2d46369a55b9e6b470e",
+        "Mameluke_R89_warm_silver_kit_trim_10": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_warm_silver_kit_trim_11": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_warm_silver_kit_trim_12": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be"
+      }
+    },
+    "blue_grey_gold": {
+      "finish": "blue_grey",
+      "trim": "gold",
+      "palette": {
+        "label": "Blue-grey",
+        "low": [
+          0.06,
+          0.08,
+          0.105
+        ],
+        "high": [
+          0.095,
+          0.125,
+          0.165
+        ],
+        "mid": [
+          0.075,
+          0.1,
+          0.135
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_gold_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_blue_grey_gold_scale_0": "d206301b17f20389a7ce6aeff213d0d676bb4ca74443e8fa8fc59ca3f45038bc",
+        "Mameluke_R89_blue_grey_gold_scale_1": "6bfb7c4c200062aeb2c17ec6fed9dbd4f60c3416e1733c0203484fa6a62a1b31",
+        "Mameluke_R89_blue_grey_gold_scale_2": "ed4a5abab31c939af6d59cdb24cd5eff122ac5646e21466c8299b4a6ad48819a",
+        "Mameluke_R89_blue_grey_gold_scale_3": "6d488d7ed9053de398f0656399a7a48ddc09a6e564a7cab950c79585bc2bb983",
+        "Mameluke_R89_blue_grey_gold_scale_4": "d2b137234759990ad3142b75b906d4e93b886dbfbcc2e0ddfc51a0909a7820e9",
+        "Mameluke_R89_blue_grey_gold_helmet_5": "7bbb22400dae460a58f652f62b46f9b6981a8440bb25e9d0ce109ab7e1bcda75",
+        "Mameluke_R89_blue_grey_gold_shield_6": "70c84b7b6d694f0a7143aeac9d5b601cce6a9b212b13ca8210de920983ae8c77",
+        "Mameluke_R89_blue_grey_gold_kit_trim_7": "f55ed0dbfebabc6e02a8970313251af227cdbe512325ebb32b801e854e6ac331",
+        "Mameluke_R89_blue_grey_gold_kit_trim_8": "f7ff843237b0ebcce0bc0b28417151b01bca2c45a47bbc31d12f69df6c56c019",
+        "Mameluke_R89_blue_grey_gold_kit_trim_9": "ca95b5d545db3b259f554b6062c387d790df1cc94c5a10af9531d521227b7768",
+        "Mameluke_R89_blue_grey_gold_kit_trim_10": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_blue_grey_gold_kit_trim_11": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_blue_grey_gold_kit_trim_12": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8"
+      }
+    },
+    "blue_grey_silver": {
+      "finish": "blue_grey",
+      "trim": "silver",
+      "palette": {
+        "label": "Blue-grey",
+        "low": [
+          0.06,
+          0.08,
+          0.105
+        ],
+        "high": [
+          0.095,
+          0.125,
+          0.165
+        ],
+        "mid": [
+          0.075,
+          0.1,
+          0.135
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_blue_grey_silver_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_blue_grey_silver_scale_0": "ddc7c226edf00de0cc85dc1d9405137bd336c15bd089322e7bba4013c856a014",
+        "Mameluke_R89_blue_grey_silver_scale_1": "7492c4d0c54f607aaf774ceb743e69ead38d8ef6f99cafa93474671e3f6a82f7",
+        "Mameluke_R89_blue_grey_silver_scale_2": "577d0d622c8c4149a8121758f8c83ff673118241b721b3d5727b3a5eb6f406ff",
+        "Mameluke_R89_blue_grey_silver_scale_3": "0ed33f3c0c8acb49a33ec60fec531a09756c890ebc332f0f65d4f75a8401b468",
+        "Mameluke_R89_blue_grey_silver_scale_4": "48bb71e9f6dfd6557ecbd8e15275b339a97720ed0f0f24b36882ea56026c1236",
+        "Mameluke_R89_blue_grey_silver_helmet_5": "d84817db99402d381e4d22eede41a5f05e7636430f36f07610d956f0eb6ce2ca",
+        "Mameluke_R89_blue_grey_silver_shield_6": "c7d20207dda968026a07b38541056efe3a439df5734bf74217cd67b571d263b5",
+        "Mameluke_R89_blue_grey_silver_kit_trim_7": "30c5030f28a71eff270c8596bf144b3e2b73f5fd017fd6fbc197b1f87949c3f2",
+        "Mameluke_R89_blue_grey_silver_kit_trim_8": "bd156a25b309ed5916e6ada7c83a356963c1b3855e30f066e4d3f448cbb40a66",
+        "Mameluke_R89_blue_grey_silver_kit_trim_9": "ea77bfa20024780943be5881e417248da15579eeaeecb2d46369a55b9e6b470e",
+        "Mameluke_R89_blue_grey_silver_kit_trim_10": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_blue_grey_silver_kit_trim_11": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_blue_grey_silver_kit_trim_12": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be"
+      }
+    },
+    "ruddy_gold": {
+      "finish": "ruddy",
+      "trim": "gold",
+      "palette": {
+        "label": "Dark ruddy red",
+        "low": [
+          0.0741,
+          0.01794,
+          0.010920000000000001
+        ],
+        "high": [
+          0.12090000000000001,
+          0.031200000000000002,
+          0.019500000000000003
+        ],
+        "mid": [
+          0.0936,
+          0.0234,
+          0.01482
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_gold_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_ruddy_gold_scale_0": "df058b19ce26a99375e112f384839607196d8e15077b372d1b5eda2169f731cb",
+        "Mameluke_R89_ruddy_gold_scale_1": "ae815ce9149204aae4d9d97972e4caddba9cae8addaa7d3f2bd58807b239e8eb",
+        "Mameluke_R89_ruddy_gold_scale_2": "cd516d6e8b66b700b4448b36f736f2a7c4931153a9bd373973caf02c0644b791",
+        "Mameluke_R89_ruddy_gold_scale_3": "cf460ba17b8fe5bc3ecae8d4c7a6a0a1aa2b544deb0eaea909d392a02693dd9d",
+        "Mameluke_R89_ruddy_gold_scale_4": "71a214bc57940987fa126eb4e5e389d12362efe22a67197d1913bb18441fbaf1",
+        "Mameluke_R89_ruddy_gold_helmet_5": "3599f7c5d150702641d1a9b314b07b855293062a150928f64f10a95ad33e0032",
+        "Mameluke_R89_ruddy_gold_shield_6": "c7451da73b400640f04fa1b48d3d3bec9f80527610a5fdd301e14ba26e0b0898",
+        "Mameluke_R89_ruddy_gold_kit_trim_7": "f55ed0dbfebabc6e02a8970313251af227cdbe512325ebb32b801e854e6ac331",
+        "Mameluke_R89_ruddy_gold_kit_trim_8": "f7ff843237b0ebcce0bc0b28417151b01bca2c45a47bbc31d12f69df6c56c019",
+        "Mameluke_R89_ruddy_gold_kit_trim_9": "ca95b5d545db3b259f554b6062c387d790df1cc94c5a10af9531d521227b7768",
+        "Mameluke_R89_ruddy_gold_kit_trim_10": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_ruddy_gold_kit_trim_11": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_ruddy_gold_kit_trim_12": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8"
+      }
+    },
+    "ruddy_silver": {
+      "finish": "ruddy",
+      "trim": "silver",
+      "palette": {
+        "label": "Dark ruddy red",
+        "low": [
+          0.0741,
+          0.01794,
+          0.010920000000000001
+        ],
+        "high": [
+          0.12090000000000001,
+          0.031200000000000002,
+          0.019500000000000003
+        ],
+        "mid": [
+          0.0936,
+          0.0234,
+          0.01482
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_ruddy_silver_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_ruddy_silver_scale_0": "ee55653501188ea3fab8fa6a25eacc5e040c9909a097e6be6391cf1b0d95c5eb",
+        "Mameluke_R89_ruddy_silver_scale_1": "70b140b96bb34feaf0c62e8cef61d013c42dbb4acea23c333b4d078965628acd",
+        "Mameluke_R89_ruddy_silver_scale_2": "be61c08cbf11e1e63b4a1c88be0acd57e20e8e0277adefb18eae710739bba7bd",
+        "Mameluke_R89_ruddy_silver_scale_3": "6a548a6eee4b59489070876a851e17de2270ca8083c6a045f81c5cd510679546",
+        "Mameluke_R89_ruddy_silver_scale_4": "4f81dd6aac4fb08043ec00bd18e6d6fd8348c03b5bc5393b56d518aed65b09fc",
+        "Mameluke_R89_ruddy_silver_helmet_5": "d3027e4f6372171ad1ff45a1a92acc3b6292f662d4300a373d6cb293d0491fb9",
+        "Mameluke_R89_ruddy_silver_shield_6": "c7ae12335632a2ab478959af145956627ca09b7c896d7be2b474ecdc06ded239",
+        "Mameluke_R89_ruddy_silver_kit_trim_7": "30c5030f28a71eff270c8596bf144b3e2b73f5fd017fd6fbc197b1f87949c3f2",
+        "Mameluke_R89_ruddy_silver_kit_trim_8": "bd156a25b309ed5916e6ada7c83a356963c1b3855e30f066e4d3f448cbb40a66",
+        "Mameluke_R89_ruddy_silver_kit_trim_9": "ea77bfa20024780943be5881e417248da15579eeaeecb2d46369a55b9e6b470e",
+        "Mameluke_R89_ruddy_silver_kit_trim_10": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_ruddy_silver_kit_trim_11": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_ruddy_silver_kit_trim_12": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be"
+      }
+    },
+    "brass_gold": {
+      "finish": "brass",
+      "trim": "gold",
+      "palette": {
+        "label": "Muted brass",
+        "low": [
+          0.105,
+          0.09,
+          0.059
+        ],
+        "high": [
+          0.18,
+          0.156,
+          0.108
+        ],
+        "mid": [
+          0.14,
+          0.121,
+          0.081
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_gold_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_brass_gold_scale_0": "e5604d0ab23905d0d17d21159514e672b63829b7dd5f327089c6428e3108d64e",
+        "Mameluke_R89_brass_gold_scale_1": "d16c6267adab4e7c14dbad1a7d0d022049e3aaaf546284f73b463d52c6ce1c62",
+        "Mameluke_R89_brass_gold_scale_2": "72cc6d8c57758b625bb1a83944d31cb9cc131e0ab257d69230a44646d66edd97",
+        "Mameluke_R89_brass_gold_scale_3": "2b6fc33d937944e97af2099c32b71dda3557997cb024ea0e14be790bb2c1f671",
+        "Mameluke_R89_brass_gold_scale_4": "2212a06b8de4bb7d0a65dbde704d55ddbc55d947460a61b57a378169907e2f23",
+        "Mameluke_R89_brass_gold_helmet_5": "42931731450ecd4bf4fba65e32912221b3ee5cf6614f0794b9b86c567733fdcf",
+        "Mameluke_R89_brass_gold_shield_6": "cad32383da001c43b0f579caaef4bba07132ae5d656555aa88d569472f23b1a3",
+        "Mameluke_R89_brass_gold_kit_trim_7": "f55ed0dbfebabc6e02a8970313251af227cdbe512325ebb32b801e854e6ac331",
+        "Mameluke_R89_brass_gold_kit_trim_8": "f7ff843237b0ebcce0bc0b28417151b01bca2c45a47bbc31d12f69df6c56c019",
+        "Mameluke_R89_brass_gold_kit_trim_9": "ca95b5d545db3b259f554b6062c387d790df1cc94c5a10af9531d521227b7768",
+        "Mameluke_R89_brass_gold_kit_trim_10": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_brass_gold_kit_trim_11": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_brass_gold_kit_trim_12": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8"
+      }
+    },
+    "brass_silver": {
+      "finish": "brass",
+      "trim": "silver",
+      "palette": {
+        "label": "Muted brass",
+        "low": [
+          0.105,
+          0.09,
+          0.059
+        ],
+        "high": [
+          0.18,
+          0.156,
+          0.108
+        ],
+        "mid": [
+          0.14,
+          0.121,
+          0.081
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_brass_silver_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_brass_silver_scale_0": "c0e0ed8593085bda71463e0978ec9c22b78cc251649fc81bd08baaa948cfcdb3",
+        "Mameluke_R89_brass_silver_scale_1": "680e3fc5cab0ad6ca9fbfe0f569d154ff4950ed16b8c0a6f0f7b65e887a1bfdd",
+        "Mameluke_R89_brass_silver_scale_2": "9dc37cdbd6578e373798f0f622cfe4de7ec5f7fb9aa3dfa03262e29edb57892d",
+        "Mameluke_R89_brass_silver_scale_3": "77987fb882f1162a40166c5b643525be721264584181cc64e6fbd01b823e64e0",
+        "Mameluke_R89_brass_silver_scale_4": "77dbe52258b6184ee0fe4ef2f708f0d41c2994de10eb5e4059caec442d16e4ff",
+        "Mameluke_R89_brass_silver_helmet_5": "8c5efc65947677fe9230a3a38d0b02c91ccd924ad12187298c87f00fc78f61b2",
+        "Mameluke_R89_brass_silver_shield_6": "779f39d162b8d647d431b1299c7badb1565540213edbeac316c232747b85957e",
+        "Mameluke_R89_brass_silver_kit_trim_7": "30c5030f28a71eff270c8596bf144b3e2b73f5fd017fd6fbc197b1f87949c3f2",
+        "Mameluke_R89_brass_silver_kit_trim_8": "bd156a25b309ed5916e6ada7c83a356963c1b3855e30f066e4d3f448cbb40a66",
+        "Mameluke_R89_brass_silver_kit_trim_9": "ea77bfa20024780943be5881e417248da15579eeaeecb2d46369a55b9e6b470e",
+        "Mameluke_R89_brass_silver_kit_trim_10": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_brass_silver_kit_trim_11": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_brass_silver_kit_trim_12": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be"
+      }
+    },
+    "charcoal_gold": {
+      "finish": "charcoal",
+      "trim": "gold",
+      "palette": {
+        "label": "Charcoal",
+        "low": [
+          0.012,
+          0.013,
+          0.014
+        ],
+        "high": [
+          0.026,
+          0.029,
+          0.033
+        ],
+        "mid": [
+          0.019,
+          0.021,
+          0.024
+        ]
+      },
+      "trim_palette": [
+        [
+          0.25999999046325684,
+          0.11999999731779099,
+          0.017999999225139618,
+          1.0
+        ],
+        [
+          0.5799999833106995,
+          0.3400000035762787,
+          0.06499999761581421,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_gold_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_charcoal_gold_scale_0": "c92bc4bef4a83a6ada9f48fab3fa0f7271d3e017fba70686781b886a18bb0494",
+        "Mameluke_R89_charcoal_gold_scale_1": "102eb8a6d460ed11226057ed52051868cc0fc266d46540e98a4bf324423e7bb8",
+        "Mameluke_R89_charcoal_gold_scale_2": "cb6c724f59260e4ac117f2b31e65bf1ab16edb4dbb527f624755bba2b16cc976",
+        "Mameluke_R89_charcoal_gold_scale_3": "b589fdc64331ccb784257cd5ff9930063399d754cbe40a15ba62ffb64f76c2b8",
+        "Mameluke_R89_charcoal_gold_scale_4": "700c599effc4631f6e4697f97e087b073e4609f9c06e3875aebad1b2b15318a3",
+        "Mameluke_R89_charcoal_gold_helmet_5": "6a974c4dc523ab0ca6dce57cd0bfdc9a2ff3d66a271ce2eb1452f44f0fec92ff",
+        "Mameluke_R89_charcoal_gold_shield_6": "67defe395d4cd3c76119095fe329a544bc4b0a3cf6071c0a30226c3bc5960f7b",
+        "Mameluke_R89_charcoal_gold_kit_trim_7": "f55ed0dbfebabc6e02a8970313251af227cdbe512325ebb32b801e854e6ac331",
+        "Mameluke_R89_charcoal_gold_kit_trim_8": "f7ff843237b0ebcce0bc0b28417151b01bca2c45a47bbc31d12f69df6c56c019",
+        "Mameluke_R89_charcoal_gold_kit_trim_9": "ca95b5d545db3b259f554b6062c387d790df1cc94c5a10af9531d521227b7768",
+        "Mameluke_R89_charcoal_gold_kit_trim_10": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_charcoal_gold_kit_trim_11": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8",
+        "Mameluke_R89_charcoal_gold_kit_trim_12": "626d2d0af960471f806548620abe7e1522d7fad81f91f49a173052f4e22d2ac8"
+      }
+    },
+    "charcoal_silver": {
+      "finish": "charcoal",
+      "trim": "silver",
+      "palette": {
+        "label": "Charcoal",
+        "low": [
+          0.012,
+          0.013,
+          0.014
+        ],
+        "high": [
+          0.026,
+          0.029,
+          0.033
+        ],
+        "mid": [
+          0.019,
+          0.021,
+          0.024
+        ]
+      },
+      "trim_palette": [
+        [
+          0.18000000715255737,
+          0.19499999284744263,
+          0.2150000035762787,
+          1.0
+        ],
+        [
+          0.550000011920929,
+          0.5899999737739563,
+          0.6399999856948853,
+          1.0
+        ]
+      ],
+      "bindings": [
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_3",
+          "source": "Cataphract_R91_Matching_Scale_neck"
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_4",
+          "source": "Cataphract_R91_Matching_Scale_head"
+        },
+        {
+          "object": "Cataphract_R10_Hind_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Split_Front_Leather_Hem",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Cataphract_R15_Open_Front_Seam_Leather",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_7",
+          "source": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        },
+        {
+          "object": "Mameluke_Sabre_Roll_Corrected_R10",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_8",
+          "source": "Mameluke_R41_gold_hilt"
+        },
+        {
+          "object": "Mameluke_Lower_Helmet_R14",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_helmet_5",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+        },
+        {
+          "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_shield_6",
+          "source": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+        },
+        {
+          "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_9",
+          "source": "Mameluke_R41_gold_bow_case_lip"
+        },
+        {
+          "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_10",
+          "source": "Mameluke_R41_gold_scabbard"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_11",
+          "source": "Mameluke_R41_gold_ring1"
+        },
+        {
+          "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_kit_trim_12",
+          "source": "Mameluke_R41_gold_ring2"
+        },
+        {
+          "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_2",
+          "source": "Cataphract_R91_Matching_Scale_body"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_0",
+          "source": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        },
+        {
+          "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+          "slot": 0,
+          "material": "Mameluke_R89_charcoal_silver_scale_1",
+          "source": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+        }
+      ],
+      "material_signatures": {
+        "Mameluke_R89_charcoal_silver_scale_0": "9e7d83aaadafeda2baadd31ce2f5fa0bf5ba2a62af1227bfd139378bb4742f55",
+        "Mameluke_R89_charcoal_silver_scale_1": "e7cd86ac6e6a3b1737ccfde7165616765b37f4fc1360efd31536f6997f43c4ee",
+        "Mameluke_R89_charcoal_silver_scale_2": "d6a4355f814e6d4177ff2856e1e6c835ea154c561c669a66e14c3eacbfb560bf",
+        "Mameluke_R89_charcoal_silver_scale_3": "4eae873f61383ba3fb18a239edbbab82b1968670f46e78753a16e1a6d6c06ebe",
+        "Mameluke_R89_charcoal_silver_scale_4": "aedc82fe0724fe0636e6345e9cf37f65a33e5c39cd3f18ef111273b1a6451fbe",
+        "Mameluke_R89_charcoal_silver_helmet_5": "01adbbdb17cf3cf3d10fdebe7873f437321e58cf90926e8b63cc7de45bc5eb22",
+        "Mameluke_R89_charcoal_silver_shield_6": "4a362b62bab899ae3fdda2630b43e2cdcf9ee27ba3f73224a925d7fd6258d29b",
+        "Mameluke_R89_charcoal_silver_kit_trim_7": "30c5030f28a71eff270c8596bf144b3e2b73f5fd017fd6fbc197b1f87949c3f2",
+        "Mameluke_R89_charcoal_silver_kit_trim_8": "bd156a25b309ed5916e6ada7c83a356963c1b3855e30f066e4d3f448cbb40a66",
+        "Mameluke_R89_charcoal_silver_kit_trim_9": "ea77bfa20024780943be5881e417248da15579eeaeecb2d46369a55b9e6b470e",
+        "Mameluke_R89_charcoal_silver_kit_trim_10": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_charcoal_silver_kit_trim_11": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be",
+        "Mameluke_R89_charcoal_silver_kit_trim_12": "444d419153dd375fc212597c959719dbfb98271794962c559f77f4c1c2a024be"
+      }
+    }
+  },
+  "effective_slots_checked": {
+    "warm_gold": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_gold_scale_1"
+      }
+    ],
+    "warm_silver": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_warm_silver_scale_1"
+      }
+    ],
+    "blue_grey_gold": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_gold_scale_1"
+      }
+    ],
+    "blue_grey_silver": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_blue_grey_silver_scale_1"
+      }
+    ],
+    "ruddy_gold": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_gold_scale_1"
+      }
+    ],
+    "ruddy_silver": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_ruddy_silver_scale_1"
+      }
+    ],
+    "brass_gold": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_gold_scale_1"
+      }
+    ],
+    "brass_silver": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_brass_silver_scale_1"
+      }
+    ],
+    "charcoal_gold": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_gold_scale_1"
+      }
+    ],
+    "charcoal_silver": [
+      {
+        "object": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_3"
+      },
+      {
+        "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_4"
+      },
+      {
+        "object": "Cataphract_R10_Hind_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_2"
+      },
+      {
+        "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Split_Front_Leather_Hem",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_7"
+      },
+      {
+        "object": "Cataphract_R15_Open_Front_Seam_Leather",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_7"
+      },
+      {
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_8"
+      },
+      {
+        "object": "Mameluke_Lower_Helmet_R14",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_helmet_5"
+      },
+      {
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_shield_6"
+      },
+      {
+        "object": "Mameluke_R38_Bow_Case_Rolled_Lip",
+        "type": "CURVE",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_9"
+      },
+      {
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_10"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_11"
+      },
+      {
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_kit_trim_12"
+      },
+      {
+        "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_2"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_0"
+      },
+      {
+        "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+        "type": "MESH",
+        "slot": 0,
+        "material": "Mameluke_R89_charcoal_silver_scale_1"
+      }
+    ]
+  },
+  "preserved": {
+    "meshes": 125,
+    "object_states": 146,
+    "rest_rigs": 3,
+    "actions": 24,
+    "material_graphs": 269,
+    "packed_images": 97,
+    "head_geometry_normals_pose": true,
+    "all_geometry_uvs_weights_poses_attachments": true
+  },
+  "saved_and_reopened": true,
+  "inherited_library_no_new_recolor_graphs": true,
+  "author_review": "pending",
+  "motion_validation": "not performed",
+  "installed": false
+}

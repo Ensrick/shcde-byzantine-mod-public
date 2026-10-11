@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r94\render.py", line 98, in <module>
+    bow.strip_models()
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\shared_gear\recurve_bow\recurve_bow.py", line 95, in strip_models
+    raise RuntimeError(f"{obj.name} holds a model mesh but no saved mesh to put back")
+RuntimeError: Cataphract_Helmet holds a model mesh but no saved mesh to put back
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r94\render.py', exiting.

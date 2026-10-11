@@ -1,0 +1,15 @@
+{
+  "original_job": "logs/actual_saved_palette_proofs_v1.log",
+  "original_script": "failure/render_v1.py",
+  "original_script_sha256": "d717333ca20fcacc27cfd64f357c38165b63f058b7275b2374286c0113879dd3",
+  "failure": "All 36 renders completed; global gear_model cleanup misidentified inherited Cataphract_Helmet as a bow import and exited before receipt.",
+  "original_process_saved_nothing": true,
+  "completed_image_sha_and_decode_verified": 36,
+  "first_recovery_dependency_failure": "logs/scoped_bow_cleanup_recovery_v1.err: Blender has no PIL; failed before opening source. Recovery now uses Blender image decoding.",
+  "second_recovery_path_failure": "logs/scoped_bow_cleanup_recovery_v2.err: local helper directory missing from sys.path; failed before opening source. Recovery now includes HERE explicitly.",
+  "corrected_scoped_bow_swap_cleanup_probe": true,
+  "full_loaded_preservation_snapshot_exact": true,
+  "source_and_native_disk_hashes_exact": true,
+  "rerendered": false,
+  "note": "Failed job remains recorded. Final evidence adopts its completed PNGs after exact hash/decode checks; corrected cleanup is verified in a separate unsaved process."
+}
