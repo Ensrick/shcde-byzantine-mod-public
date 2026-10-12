@@ -2,10 +2,14 @@
 
 ## 0.1.1 (2026-10-11)
 
-PROPOSED for ISSUES.md FWP-D1-02: built from a commit and reviewed, not installed.
+INSTALLED 2026-10-11 22:41 through install.ps1, author verdict pending (ISSUES.md
+FWP-D1-02; receipt runtime/abi/receipts/20261011-224110.json, replaced 0.1.0). Built from a
+commit and reviewed.
 0.1.0 never started on SE 2.14.1: it hashed `typeof(MainViewModel).Assembly.Location`,
-which is empty because SE's KillSwitch preloader patches Assembly-CSharp in memory
-("Medium goods startup failed; candidate hooks rolled back: System.ArgumentException:
+which is empty: Assembly-CSharp is loaded from memory because SE's KillSwitch preloader
+targets it; its Patch body is empty (SE v2.14.1
+src/SHCDESE.KillSwitch.Preloader/KillSwitchPatcher.cs:16, :160) [BepInEx load-from-memory
+detail unverified] ("Medium goods startup failed; candidate hooks rolled back: System.ArgumentException:
 Path is empty", live log 2026-10-11 20:48, line 948). It now hashes the game's file on
 disk, `Path.Combine(BepInEx.Paths.ManagedPath, "Assembly-CSharp.dll")`, against the
 unchanged pin `bc8b6a39...`; the file on disk matches it. The fail-closed rollback is

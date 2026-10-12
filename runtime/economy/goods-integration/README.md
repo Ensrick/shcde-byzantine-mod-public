@@ -11,9 +11,12 @@ assemblies with5 unchanged warnings;4283 other plugin/config files preserved.
 No game launch or input. Companion issue:
 https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58
 
-**0.1.1 PROPOSED (FWP-D1-02), not installed.** 0.1.0 failed at every launch on SE 2.14.1
-("Path is empty"): the loaded Assembly-CSharp has no Location because SE's KillSwitch
-preloader patches it in memory. 0.1.1 hashes `Path.Combine(BepInEx.Paths.ManagedPath,
+**0.1.1 INSTALLED 2026-10-11 22:41 over 0.1.0, author verdict pending (FWP-D1-02;
+receipt runtime/abi/receipts/20261011-224110.json).** 0.1.0 failed at every launch on SE
+2.14.1 ("Path is empty"): the loaded Assembly-CSharp has no Location because it is loaded
+from memory; SE's KillSwitch preloader targets it, with an empty Patch body (SE v2.14.1
+src/SHCDESE.KillSwitch.Preloader/KillSwitchPatcher.cs:16, :160) [BepInEx load-from-memory
+detail unverified]. 0.1.1 hashes `Path.Combine(BepInEx.Paths.ManagedPath,
 "Assembly-CSharp.dll")`, accepts the Armorer 0.2.4.1 and 0.2.5 builds, and its info.json
 declares `GUID` ByzantineMediumGoods and `NetworkMode` 0. See CHANGELOG.md.
 

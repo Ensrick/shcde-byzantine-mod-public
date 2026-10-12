@@ -7,12 +7,15 @@ its own.
 
 ## 0.2.5 (2026-10-11)
 
-PROPOSED for ISSUES.md FWP-D1-02: built from a commit and reviewed, not installed.
+INSTALLED 2026-10-11 22:42, author verdict pending (ISSUES.md FWP-D1-02; receipt
+runtime/abi/receipts/20261011-224158.json, replaced 0.2.4.1). Built from a commit and reviewed.
 
 - The market panel hashes the game's `Assembly-CSharp.dll` on disk
   (`Path.Combine(BepInEx.Paths.ManagedPath, "Assembly-CSharp.dll")`) instead of the loaded
-  assembly's `Location`. SE's KillSwitch preloader patches Assembly-CSharp in memory, so that
-  `Location` is empty and 0.2.4.1 failed at every launch with "Armorer UI startup failed:
+  assembly's `Location`, which is empty: Assembly-CSharp is loaded from memory because SE's
+  KillSwitch preloader targets it; its Patch body is empty (SE v2.14.1
+  src/SHCDESE.KillSwitch.Preloader/KillSwitchPatcher.cs:16, :160) [BepInEx load-from-memory
+  detail unverified]. 0.2.4.1 therefore failed at every launch with "Armorer UI startup failed:
   System.ArgumentException: Path is empty". The pin `bc8b6a39...` is unchanged; the file on disk
   matches it.
 - Startup is one transaction (`ArmorerStartup`). If any part fails, everything installed before it
