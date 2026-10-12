@@ -24,7 +24,7 @@ All tools are offline. None of them starts the game.
 
 | Tool | What it proves |
 |---|---|
-| `AbiCheck` | Every type, field (name and type) and method (name and signature) each plugin references resolves against the exact assembly set the game loads (candidate SE: `--se-dir`; extra assemblies that will be installed alongside: `--env`). `--baseline-se-dir` adds struct layout drift for fields we read; `--core-dir` binds against a candidate BepInEx core. `--native` reads the SE's own hook byte patterns from SHCDESE.dll, locates them in CrusaderDE.dll and reports plugin native sites (`*Rva*` constants, `HookTarget.FromRva(...)`, scanned patterns) that collide: NEW collisions versus the baseline SE are errors, shared ones warnings. An assembly whose analysis throws is reported as ERROR (counted as broken) and the run continues. Exit 0 PASS, 2 broken. About 3 s. |
+| `AbiCheck` | Every type, field (name and type) and method (name and signature) each plugin references resolves against the exact assembly set the game loads (candidate SE: `--se-dir`; extra assemblies that will be installed alongside: `--env`). `--baseline-se-dir` adds struct layout drift for fields we read; `--core-dir` binds against a candidate BepInEx core. `--native` reads the SE's own hook byte patterns from SHCDESE.dll, locates them in CrusaderDE.dll and reports plugin native sites (`*Rva*` constants, constant RVA arguments of `HookTarget.FromRva(rva, offset)` and of any parameter named `rva`/`...Rva`, scanned patterns; see Native sites below) that collide: NEW collisions versus the baseline SE are errors, shared ones warnings. An assembly whose analysis throws is reported as ERROR (counted as broken) and the run continues. Exit 0 PASS, 2 broken. About 3 s. |
 | `JitCheck` (net481, x64) | An independent binder: forces the CLR JIT to compile every method of the given plugins against a chosen SE folder. Reproduced the game's exact 2026-10-08 error; 55 binding failures before the repair, 0 after. |
 | `AbiMigrate` | Rebinds an installed plugin DLL from the SE 2.12 fork ABI to SE 2.14 with byte-exact replacement reads (R1-R5), retargets fork-only API types to ByzantineSdk with a hard `[BepInDependency]` (T1), and sets the `[BepInPlugin]` version's fourth number (V1). Deterministic: the same input gives the same bytes. |
 | `AbiMigrateVerify` | Independently re-reads the original and migrated DLLs and requires them to be identical except for the documented rewrites. |
@@ -32,6 +32,7 @@ All tools are offline. None of them starts the game.
 | `AbiTests mutation` | Ten corrupted copies of a migrated DLL must each FAIL the verifier; the real one must PASS. |
 | `AbiTests control` | A pre-migration plugin must PASS against the old SE and FAIL against the installed SE (the incident's RED/GREEN pair). |
 | `AbiTests sdk-surface` / `sdk-contracts` | ByzantineSdk exposes exactly the fork's public API; the SE members it reaches by reflection exist in a candidate SE. |
+| `AbiTests native-sites` | On a synthetic game (never the real one): each RVA shape the installed plugins use is found (FromRva after `conv.i8`, guard parameters named `rva`, `*Rva` constants, patterns, plus `ldc.i8`, `conv.u8`, offsets, instance and constructor calls) and nothing that is not provably a constant RVA (locals, parameters, arithmetic, branches, `dup`, data addresses, other parameter names); with a baseline SE lacking the hook each found overlap is a NEW-conflict ERROR. 32/32; the pre-fix binary fails 18. |
 | `AbiTests plugin-graph` | Unique GUIDs, every hard `[BepInDependency]` present (BepInEx silently skips a plugin whose hard dependency is missing), no cycles; prints the installed-state listing. |
 | `check_candidate_se.py` | The SE update gate: AbiCheck `--native` over every installed plugin against the staged candidate (dependent bundle substituted), plus the SDK contracts. Refuses to run from uncommitted tools. |
 | `check_candidate_bepinex.py` | The BepInEx update gate: AbiCheck over every plugin, the SE bundle and the patchers, once with the installed core and once with the staged candidate; a reference that links today and not with the candidate fails it. Failures present with both cores (three SE-bundled libraries name framework assemblies the game does not ship) are listed as pre-existing. Does not cover the doorstop loader or runtime behaviour. |
@@ -52,6 +53,7 @@ $game = "<Stronghold Crusader Definitive Edition folder>"
 dotnet build tools/abi/AbiCheck/AbiCheck.csproj -c Release
 dotnet tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll --game $game --native
 dotnet tools/abi/AbiTests/bin/Release/net9.0/AbiTests.dll plugin-graph --game $game
+dotnet tools/abi/AbiTests/bin/Release/net9.0/AbiTests.dll native-sites --abicheck tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll --work <fresh folder>
 py -3 tools/game_install/install_lock.py status --game $game
 ```
 
@@ -59,6 +61,31 @@ A FAIL names the plugin, the missing member, what the SE now has under that name
 methods that use it. Reflection by string (one plugin binding another's private members by name) is
 invisible to AbiCheck and JitCheck; such contracts need their own tests (see ByzantineSdk's contracts
 and AUDIT_2026-10-08.md G5).
+
+## Native sites (FWP-ABI-01, 2026-10-11)
+
+Until 2026-10-11 the scanner read only the instruction right before a `FromRva` call. SE 2.14's
+`HookTarget.FromRva(ulong rva, int offset)` takes two arguments, so that instruction is the offset
+(`ldc.i4.0`) and every `ldc.i4 <rva>; conv.i8; ldc.i4.0; call FromRva` site was missed: 22 calls in
+the live install, including all four of ByzantineArmorerUI 0.2.5 (it showed 0 native sites). It also
+read a constant offset as an RVA. Now:
+
+- the RVA is the argument bound to the parameter named `rva` (the callee is resolved; for
+  `HookTarget.FromRva` the site is `rva + offset`, as SE 2.14.1 RedBird.X64
+  `HookCommitPipeline.ResolveAll`/`ApplyOffset` resolve it); any other callee parameter whose name
+  ends in the word `rva` (`rva`, `baseRva`) is also a site, which covers the plugins' own guards
+  (`NativeGuard.RequireImageBytes(image, int rva, ...)` and similar);
+- an argument counts only when the instructions that produce it, found by walking the evaluation
+  stack back from the call, are a straight-line run of `ldc.i4*`/`ldc.i8` and integer `conv.*` with
+  no branch target or handler boundary inside. Values from locals, parameters, fields, arithmetic,
+  calls or `dup` are not followed (no guessed sites); their constant source still counts where it is
+  an `*Rva*` constant or a literal argument elsewhere;
+- a site still has to point into an executable section of CrusaderDE.dll, and keeps the 16-byte
+  window; guard lengths (for example 64 or 0x114B bytes) are not modelled.
+
+Live install 2026-10-11 (SE 2.14.1): 56 -> 79 plugin native sites, no new error; three new
+shared-site warnings (MountedHybrid 0xE2610 and 0x196280, Preview 0xEDF0), all present with the
+SE 2.12 baseline too. Details: ISSUES.md FWP-ABI-01.
 
 ## Decisions
 

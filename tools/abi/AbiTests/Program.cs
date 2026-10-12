@@ -27,6 +27,10 @@
 //   rename-member <in.dll> <out.dll> <type full name> <member> <new name>
 //       Writes a copy of an assembly with every method, field or property of that name renamed: a
 //       deliberate API break for gate tests (test_bepinex_gate.ps1). Never point <out> into the game.
+//   native-sites --abicheck <AbiCheck.dll> --work <fresh folder>
+//       Synthetic game (NativeSitesFixture.cs): AbiCheck --native must find each RVA shape the installed
+//       plugins use (FromRva after conv.i8, guard parameters named rva, *Rva constants, patterns) and no
+//       value that is not provably a constant RVA (FWP-ABI-01). Never point --work into the game.
 // Prints PASS/FAIL lines; exit 0 only when every case passes.
 using System.Diagnostics;
 using System.Reflection;
@@ -55,6 +59,7 @@ switch (mode)
     case "sdk-contracts": SdkContracts(opt["--se-dir"], opt["--game"]); break;
     case "plugin-graph": PluginGraph(opt["--game"]); break;
     case "rename-member": RenameMember(args[1], args[2], args[3], args[4], args[5]); break;
+    case "native-sites": NativeSitesFixture.Run(opt["--abicheck"], opt["--work"], Pass, Fail); break;
     default: Console.Error.WriteLine("usage: AbiTests semantic|mutation|control ..."); return 1;
 }
 Console.WriteLine(failures == 0 ? $"ALL {passes} CHECKS PASSED ({mode})" : $"{failures} FAILED, {passes} passed ({mode})");

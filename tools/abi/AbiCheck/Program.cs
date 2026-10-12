@@ -146,7 +146,15 @@ else if (opt.Native)
     foreach (var pr in report.Plugins.Where(p => p.Status is not ("SKIPPED-NATIVE" or "ERROR")))
     {
         var path = Path.IsPathRooted(pr.Path) ? pr.Path : Path.Combine(opt.Game, pr.Path);
-        var sites = NativeSites.Extract(path, image);
+        List<NativeSites.Site> sites;
+        try { sites = NativeSites.Extract(path, image, env.Resolver); }
+        catch (Exception e)
+        {
+            // Same rule as the link check: an assembly whose analysis throws fails, and the run continues.
+            pr.Errors.Add(new Problem("NATIVE-ANALYSIS-FAILED", e.GetType().Name + ": " + e.Message, null));
+            pr.Status = "BROKEN";
+            continue;
+        }
         pr.NativeSites = sites.Count;
         foreach (var site in sites)
         {
@@ -639,15 +647,24 @@ sealed class SeHookMap
         Matches.Where(x => x.Rva < rva + length && x.Rva + x.Length > rva).ToList();
 }
 
-// Native code sites a plugin hooks or requires untouched: constants named *Rva*, arguments of
-// HookTarget.FromRva(...), and byte patterns it scans for, kept only when they point into code.
+// Native code sites a plugin hooks or requires untouched, kept only when they point into code:
+//   * constants named *Rva*;
+//   * RVA arguments of calls: HookTarget.FromRva(ulong rva, int offset), whose hook lands on
+//     rva + offset (SE 2.14.1 RedBird.X64 HookCommitPipeline.ResolveAll and ApplyOffset), and every
+//     parameter whose name ends in the word "rva" (rva, baseRva), which covers the plugins' own guards
+//     such as NativeGuard.RequireImageBytes(expected, int rva, ...);
+//   * byte patterns it scans for.
+// An argument counts only when its value provably comes from constants (see ConstantArgument). Before
+// FWP-ABI-01 (2026-10-11) only the instruction right before the FromRva call was read, which for the
+// two-argument FromRva is the offset: the 22 `ldc.i4 <rva>; conv.i8; ldc.i4.0; call FromRva` sites of
+// the installed plugins were missed (ByzantineArmorerUI 0.2.5 showed 0 native sites).
 static class NativeSites
 {
     public sealed record Site(string Name, long Rva, int Length);
-    public static List<Site> Extract(string path, NativeImage image)
+    public static List<Site> Extract(string path, NativeImage image, IAssemblyResolver resolver = null)
     {
         var sites = new List<Site>();
-        using var m = ModuleDefinition.ReadModule(path, new ReaderParameters { InMemory = true });
+        using var m = ModuleDefinition.ReadModule(path, new ReaderParameters { InMemory = true, AssemblyResolver = resolver });
         foreach (var t in m.GetTypes())
         {
             foreach (var f in t.Fields.Where(f => f.HasConstant && f.Name.Contains("Rva", StringComparison.OrdinalIgnoreCase)))
@@ -658,13 +675,12 @@ static class NativeSites
             foreach (var md in t.Methods.Where(x => x.HasBody))
             {
                 var ins = md.Body.Instructions;
+                HashSet<Instruction> joins = null;
                 for (int i = 0; i < ins.Count; i++)
                 {
-                    if (i + 1 < ins.Count && ins[i + 1].Operand is MethodReference call && call.Name == "FromRva")
-                    {
-                        long v = ins[i].Operand switch { int x => x, long x => x, sbyte x => x, _ => -1 };
-                        if (v > 0 && image.IsCode(v)) sites.Add(new Site(t.Name + "." + md.Name + ":FromRva", v, 16));
-                    }
+                    if (ins[i].OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj && ins[i].Operand is MethodReference callee)
+                        foreach (var (name, rva) in RvaArguments(md.Body, i, callee, ref joins))
+                            if (image.IsCode(rva)) sites.Add(new Site(t.Name + "." + md.Name + ":" + name, rva, 16));
                     if (ins[i].OpCode.Code == Code.Ldstr && SeHookMap.IsPattern(ins[i].Operand as string))
                     {
                         var s = (string)ins[i].Operand;
@@ -679,5 +695,149 @@ static class NativeSites
             }
         }
         return sites.DistinctBy(x => (x.Rva, x.Length)).ToList();
+    }
+
+    // The constant RVAs passed to the call at body.Instructions[at], as (site name, RVA).
+    static List<(string Name, long Rva)> RvaArguments(MethodBody body, int at, MethodReference callee, ref HashSet<Instruction> joins)
+    {
+        var found = new List<(string, long)>();
+        if (!callee.Parameters.Any(p => IsInteger(p.ParameterType))) return found;
+        MethodDefinition def;
+        try { def = callee.Resolve(); } catch (AssemblyResolutionException) { return found; } // the link check reports it
+        if (def == null || def.Parameters.Count != callee.Parameters.Count) return found;
+        bool hookTarget = callee.Name == "FromRva" && callee.DeclaringType.Name == "HookTarget";
+        int offsetArg = hookTarget ? def.Parameters.ToList().FindIndex(p => p.Name == "offset" && IsInteger(p.ParameterType)) : -1;
+        for (int k = 0; k < def.Parameters.Count; k++)
+        {
+            if (!IsRvaName(def.Parameters[k].Name) || !IsInteger(callee.Parameters[k].ParameterType)) continue;
+            joins ??= Joins(body);
+            var rva = ConstantArgument(body, at, callee, k, joins);
+            if (rva is not > 0) continue;
+            long offset = 0;
+            if (offsetArg >= 0)
+            {
+                var o = ConstantArgument(body, at, callee, offsetArg, joins);
+                if (o == null) continue; // the hooked address is not provable
+                offset = o.Value;
+            }
+            var name = callee.Name == "FromRva" ? "FromRva" : callee.DeclaringType.Name + "." + callee.Name + "(" + def.Parameters[k].Name + ")";
+            found.Add((offset == 0 ? name : $"{name}(+{offset})", rva.Value + offset));
+        }
+        return found;
+    }
+
+    static bool IsInteger(TypeReference t) => t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Int64 or MetadataType.UInt64 or MetadataType.IntPtr or MetadataType.UIntPtr;
+
+    // The parameter name's last word is "rva": rva, baseRva, entry_rva, SiteRVA; not rvaCount or server.
+    static readonly System.Text.RegularExpressions.Regex Words = new(@"[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+");
+    public static bool IsRvaName(string name)
+    {
+        var w = Words.Matches(name ?? "");
+        return w.Count > 0 && w[^1].Value.Equals("rva", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Instructions where control flow can join (branch and switch targets, handler boundaries): a value
+    // that crosses one may come from another path.
+    static HashSet<Instruction> Joins(MethodBody body)
+    {
+        var j = new HashSet<Instruction>();
+        foreach (var x in body.Instructions)
+        {
+            if (x.Operand is Instruction t) j.Add(t);
+            if (x.Operand is Instruction[] ts) foreach (var y in ts) j.Add(y);
+        }
+        foreach (var h in body.ExceptionHandlers)
+            foreach (var y in new[] { h.TryStart, h.TryEnd, h.HandlerStart, h.HandlerEnd, h.FilterStart }) if (y != null) j.Add(y);
+        return j;
+    }
+
+    // The value of argument k of the call at body.Instructions[at], as the callee receives it, when it is
+    // provably constant: walking the evaluation stack back from the call finds the instruction that
+    // pushed it, and that value and its operands come from a straight-line run (no join, no branch) of
+    // ldc.i4/ldc.i8 and integer conv.* only. Anything else (locals, parameters, fields, arithmetic,
+    // calls, dup) gives null: no site rather than a guessed one.
+    public static long? ConstantArgument(MethodBody body, int at, MethodReference callee, int k, HashSet<Instruction> joins)
+    {
+        var ins = body.Instructions;
+        int self = callee.HasThis && !callee.ExplicitThis && ins[at].OpCode.Code != Code.Newobj ? 1 : 0;
+        int above = callee.Parameters.Count + self - 1 - (self + k); // stack slots above our argument at the call
+        int j = at - 1;
+        while (true)
+        {
+            if (j < 0 || joins.Contains(ins[j + 1])) return null;
+            var (pop, push) = StackEffect(ins[j]);
+            if (pop < 0 || push < 0 || ins[j].OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw) return null;
+            if (above < push) break;
+            above += pop - push;
+            j--;
+        }
+        if (StackEffect(ins[j]).Push != 1) return null; // dup and other multi-push producers are not followed
+        int start = j, owed = StackEffect(ins[j]).Pop;
+        while (owed > 0)
+        {
+            if (joins.Contains(ins[start]) || --start < 0) return null;
+            var (pop, push) = StackEffect(ins[start]);
+            if (pop < 0 || push < 0 || ins[start].OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw) return null;
+            owed += pop - push;
+        }
+        if (owed < 0) return null;
+        var stack = new Stack<(long Bits, bool Wide)>();
+        for (int x = start; x <= j; x++)
+        {
+            var i = ins[x];
+            switch (i.OpCode.Code)
+            {
+                case Code.Ldc_I4_M1: stack.Push((-1, false)); break;
+                case Code.Ldc_I4_0: case Code.Ldc_I4_1: case Code.Ldc_I4_2: case Code.Ldc_I4_3: case Code.Ldc_I4_4:
+                case Code.Ldc_I4_5: case Code.Ldc_I4_6: case Code.Ldc_I4_7: case Code.Ldc_I4_8:
+                    stack.Push((i.OpCode.Code - Code.Ldc_I4_0, false)); break;
+                case Code.Ldc_I4_S: stack.Push(((sbyte)i.Operand, false)); break;
+                case Code.Ldc_I4: stack.Push(((int)i.Operand, false)); break;
+                case Code.Ldc_I8: stack.Push(((long)i.Operand, true)); break;
+                case Code.Conv_I8: case Code.Conv_I: // native int: the game is x64
+                    { if (stack.Count == 0) return null; var a = stack.Pop(); stack.Push((a.Wide ? a.Bits : (int)a.Bits, true)); break; }
+                case Code.Conv_U8: case Code.Conv_U:
+                    { if (stack.Count == 0) return null; var a = stack.Pop(); stack.Push((a.Wide ? a.Bits : (uint)(int)a.Bits, true)); break; }
+                case Code.Conv_I4: case Code.Conv_U4:
+                    { if (stack.Count == 0) return null; var a = stack.Pop(); stack.Push(((int)a.Bits, false)); break; }
+                case Code.Nop: break;
+                default: return null;
+            }
+        }
+        if (stack.Count != 1) return null;
+        var (bits, wide) = stack.Pop();
+        return callee.Parameters[k].ParameterType.MetadataType switch
+        {
+            MetadataType.UInt32 => (long)(uint)(int)bits,
+            MetadataType.Int32 => (long)(int)bits,
+            _ => wide ? bits : (long)(int)bits,
+        };
+    }
+
+    // Evaluation stack effect (values popped, values pushed); (-1, -1) when it cannot be stated.
+    static (int Pop, int Push) StackEffect(Instruction x)
+    {
+        var op = x.OpCode;
+        if (op.Code is Code.Ret or Code.Calli or Code.Jmp) return (-1, -1);
+        int pop = op.StackBehaviourPop switch
+        {
+            StackBehaviour.Pop0 => 0,
+            StackBehaviour.Pop1 or StackBehaviour.Popi or StackBehaviour.Popref => 1,
+            StackBehaviour.Pop1_pop1 or StackBehaviour.Popi_pop1 or StackBehaviour.Popi_popi or StackBehaviour.Popi_popi8 or StackBehaviour.Popi_popr4
+                or StackBehaviour.Popi_popr8 or StackBehaviour.Popref_pop1 or StackBehaviour.Popref_popi => 2,
+            StackBehaviour.Popi_popi_popi or StackBehaviour.Popref_popi_popi or StackBehaviour.Popref_popi_popi8 or StackBehaviour.Popref_popi_popr4
+                or StackBehaviour.Popref_popi_popr8 or StackBehaviour.Popref_popi_popref => 3,
+            StackBehaviour.Varpop when x.Operand is MethodReference m => m.Parameters.Count + (m.HasThis && !m.ExplicitThis && op.Code != Code.Newobj ? 1 : 0),
+            _ => -1,
+        };
+        int push = op.StackBehaviourPush switch
+        {
+            StackBehaviour.Push0 => 0,
+            StackBehaviour.Push1_push1 => 2,
+            StackBehaviour.Push1 or StackBehaviour.Pushi or StackBehaviour.Pushi8 or StackBehaviour.Pushr4 or StackBehaviour.Pushr8 or StackBehaviour.Pushref => 1,
+            StackBehaviour.Varpush when x.Operand is MethodReference m => op.Code == Code.Newobj || m.ReturnType.MetadataType != MetadataType.Void ? 1 : 0,
+            _ => -1,
+        };
+        return (pop, push);
     }
 }
