@@ -315,6 +315,8 @@ def run(args):
         'limits': 'No genuinely cold-cache run: cache flushing is deliberately absent. Warm-requested runs use an explicit parent pre-read. '
                   'Fresh worker per sample; process start excluded from operation timers and reported separately. '
                   'Pillow and .NET/Pfim are distinct CPU/allocator proxies, not Unity LoadImage or driver upload. '
+                  'Preparation timers exclude integrity hashing, measured in separate full-stream audits; '
+                  'do not add those audit times to preparation and double-count their separate file reads. '
                   'OS peak working set and peak commit cover each whole worker lifetime; commit is not physical RAM, '
                   'and runtime baselines are reported without subtracting them to invent isolated texture memory. '
                   'Payload math excludes mipmaps, driver alignment, sharing, materials and actual demand/residency. '

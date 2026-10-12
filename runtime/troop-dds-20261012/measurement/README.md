@@ -36,6 +36,9 @@ Different runtimes and allocators make these preparation proxies, not an exact
 Unity-versus-Unity comparison. Shipping Windows BCrypt factory full-content
 audits use explicit 4096-byte blocks and one owned provider per file; they are
 not a complete production metadata loader or Unity Mono startup fixture.
+Preparation timers exclude integrity hashing. Stream audit timings include their
+own reads; adding them to preparation would double-count that separate I/O and
+does not reproduce the production single-buffer first-demand transaction.
 
 OS peak working set is physical-resident process accounting. Peak commit is
 the process's peak commit charge, not physical RAM or GPU memory; current private
