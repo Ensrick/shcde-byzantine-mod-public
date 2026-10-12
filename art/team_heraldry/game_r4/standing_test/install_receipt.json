@@ -1,0 +1,2788 @@
+{
+ "schema": "byzantine_abi_migration_install/1",
+ "installedAt": "2026-10-12T01:46:34.287074-05:00",
+ "toolsCommit": "c5f98e917d01b5f41eabace253b4caf3cc899cfc",
+ "seVersion": null,
+ "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+ "backup": "BepInEx/plugins_archive/abi-migration-20261012-014615",
+ "items": [],
+ "newFiles": [
+  {
+   "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+   "sha256": "DF67047614F6431FEF92B5764EC5FCD2AD1F5578DEE970DEAD7D15EFA7067754",
+   "inputSha256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.10",
+   "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+  },
+  {
+   "target": "BepInEx/plugins/ByzantinePreview/info.json",
+   "sha256": "8D25BAA0CD749B48DB83DD36EFDF88E4894EBA90C915B9E3B7B048B66408B2B7",
+   "inputSha256": "951f179c48919cf567bb0e209ff03163c1825464f34b3f276c028dd451cb0c66",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.10",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+   "sha256": "D94B66B9A114A60B6ACABA030AAD1514BC77B8407FFFE28C15DD748185B49734",
+   "inputSha256": "c86d8818fe18c770f77c66844a7586f878415f228d831b11f8604eddda3bb287",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.69",
+   "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineUnits/info.json",
+   "sha256": "6D811E50489C2F375644DB37C3B5025ADA141FE188723BCA7621B7F98949B3E2",
+   "inputSha256": "5c1d223076643851a6840a40552199a91720f923b911addabe8b01719d26ef66",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.69",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+   "sha256": "E3B90F33A454DA2423BC1AD935C8319EFDF3889C7EF6BFCD7AE684556B71A0C2",
+   "inputSha256": "6c4212650b0e79413f4f009739513490f36e0558608ffd14afae9c2e986d677c",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.8",
+   "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineIconBearerController/info.json",
+   "sha256": "575D061E01AFC3A85A0AFB2A18D19DD27EE6AACC42C2D5C5AEB33D8AEE28C106",
+   "inputSha256": "9f2b495c3876c645603f1557878c9b2633073e6128d518fd2e2c2bb4a31e7fbd",
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.8",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+   "sha256": "CBF9E74F547E1213D0F1B79AD2D4AF88364EA7C5AAE867FC4C974597DD857B2F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "0.1.0",
+   "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__alert_private.png",
+   "sha256": "90C601273E7AA3C662B311FD1257DCD398953687318ACCE72CC6251A56C3DB24",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__alert_private_white.png",
+   "sha256": "75870676549A7CD07B8C4C2E826DEA54C50CD7C9C201DC0A41AD40C2625DEA3A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__alert_private_m.png",
+   "sha256": "BECA39BE1996084FC6D3DCDA047C9FD12485C188BA1A2C8CC079F55571FCC327",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__rest_private.png",
+   "sha256": "BB4B5283266ECB0752DE0F6F9EE047EE4AADD2B2791C4FE1833FB7CE503E7F8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__rest_private_white.png",
+   "sha256": "4362D3A7298A06DE4B040F05E94D952594C0694F70E608F6FB36399F7E68D726",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__rest_private_m.png",
+   "sha256": "919A5E6C0B91BC2F6728107852FA3A8B85BD7B366E1E8B7F1BE05A542349B40C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__alert_private.png",
+   "sha256": "8572ACB8A056344FF4284D49B952C6F866E44319657423F9570D32745D53C64F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__alert_private_white.png",
+   "sha256": "D4D7AE2A76EBA249E05C1453B2B7BC923DC3555F272CD6D19556B4F1833192BD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__alert_private_m.png",
+   "sha256": "060E043B81DF4F89F972E7CF1674EF2DCD965CE7ABDFE74FF24D6B6A0EBA0A17",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__rest_private.png",
+   "sha256": "3EE42C79AEFE04F87B4D997C042DB0A1D19EB4DBD2A10BDDD18855299CBA3CC0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__rest_private_white.png",
+   "sha256": "5A30EFDFD098D1C2F2E50C4D8B50C5459967137F62E3ADE9BE5CCFB07230EEF4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__clean__rest_private_m.png",
+   "sha256": "412EC8ECD3E91ED0403BA26D707A0CC5CCCF5657DB8D4B65D4ECBF7A8C22707F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__alert_private.png",
+   "sha256": "ED2F47049B2991FF6611F80AD853E699EE588F92C7ECBDD22149774C8FF5DC22",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__alert_private_white.png",
+   "sha256": "ED2F47049B2991FF6611F80AD853E699EE588F92C7ECBDD22149774C8FF5DC22",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__alert_private_m.png",
+   "sha256": "D13EA42970AD62F1AC5702D060B31FDB0E9248DE35C167B0D1F6C5F433753F2D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__rest_private.png",
+   "sha256": "F1636267A74C1CDE26817321FED25BF006C71D57E484FD5D9416824E4472A81E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__rest_private_white.png",
+   "sha256": "F1636267A74C1CDE26817321FED25BF006C71D57E484FD5D9416824E4472A81E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__black__rest_private_m.png",
+   "sha256": "6C033EE3D91B244A4697F9F55C9510B164ACEDA63C6F6F49DC8FFA3DAE6A6F60",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__alert_private.png",
+   "sha256": "6B87BE2B0C6309CEF5DF9B9E22E61B9E3CEF0778BFE3F3A1B6EE63FCE95EE056",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__alert_private_white.png",
+   "sha256": "6B87BE2B0C6309CEF5DF9B9E22E61B9E3CEF0778BFE3F3A1B6EE63FCE95EE056",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__alert_private_m.png",
+   "sha256": "82C3D57F0FCA3979E1FA949DBC47BA6F21EE66232615D1A53C1635973EACEE4D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__rest_private.png",
+   "sha256": "3BB80E17A973C5EE9C7814EA0FCE89130375D2501FE7C4D641A8922C7C9C1200",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__rest_private_white.png",
+   "sha256": "3BB80E17A973C5EE9C7814EA0FCE89130375D2501FE7C4D641A8922C7C9C1200",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__crescent_star__clean__rest_private_m.png",
+   "sha256": "CC22F359D7372AA1DA30D0EF005C39711980411C22E539E6836DFBCD31C38CBE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__alert_private.png",
+   "sha256": "607B08D755C0B71BA09692010CC94468AC3629CA31FE1900F9C5B29D073D2408",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__alert_private_white.png",
+   "sha256": "607B08D755C0B71BA09692010CC94468AC3629CA31FE1900F9C5B29D073D2408",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__alert_private_m.png",
+   "sha256": "C70CEB638B2EE60C495C51BD8109A20A5A2FFD6BABAAA665CFF65A295877C37E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__rest_private.png",
+   "sha256": "A922A1241EAC85368ADCC6EA8E468F93BE9F0202F0B64B9D24FA3A48A1957FED",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__rest_private_white.png",
+   "sha256": "A922A1241EAC85368ADCC6EA8E468F93BE9F0202F0B64B9D24FA3A48A1957FED",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__black__rest_private_m.png",
+   "sha256": "CCD311B6D9BB199F39CB4D7A524980AC1B8FE83EB558E5F53FA7B4196607FFE4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__alert_private.png",
+   "sha256": "94D2A3CA6E596D2D18A02546A8D1D7DBE1CBD88CA13EA6D2217D46EF0649454E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__alert_private_white.png",
+   "sha256": "94D2A3CA6E596D2D18A02546A8D1D7DBE1CBD88CA13EA6D2217D46EF0649454E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__alert_private_m.png",
+   "sha256": "F454307416ED0005A2122C2E69F992412DA669F8D3BDC9443052E72D364AC250",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__rest_private.png",
+   "sha256": "B8BCD0782758B0A4C67AAC28DBFC0E8C28F11DDFC191DC8ACACA492B73CEBE90",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__rest_private_white.png",
+   "sha256": "B8BCD0782758B0A4C67AAC28DBFC0E8C28F11DDFC191DC8ACACA492B73CEBE90",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__flower_border__clean__rest_private_m.png",
+   "sha256": "8C64436DD4C8A649F3BE6487CCC748D69FCA0280EB291936F8EB09F7EED3BC1A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__alert_private.png",
+   "sha256": "8A0B11BB2AE7CCD1A079115237773F36F5D69258D439E093593B0F95FB363DBD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__alert_private_white.png",
+   "sha256": "74098332E6DF4696B0C2201FE9DA0FB40D10685153FCBD4ABB7B6D6A23B1127B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__alert_private_m.png",
+   "sha256": "3A89863AED94258F5A39278C4864A220125791AA99BC483FAE315E9408E0ADA2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__rest_private.png",
+   "sha256": "9C85B27B2AC2FC707C3C4E5EDFF31A5F06D44E299A9F7CF4287F787206DAF5F2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__rest_private_white.png",
+   "sha256": "7EB45100C49E389D015CDE24D2EADE9A49492EC9180960BADD287D681BACE2C5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__black__rest_private_m.png",
+   "sha256": "4CCF1E6BC285F9ACB177010B5B2E81577C32C31EF1A9B467038024D5AED2B6F1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__alert_private.png",
+   "sha256": "8363196612EFEE588C035B4DDB71AEC36FDD0892FF59171C531A7C22208B2DDB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__alert_private_white.png",
+   "sha256": "095B1E8B3F250F8E16D12C39D98BDB7A6613D926DB62BB72324CAF85B4A90673",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__alert_private_m.png",
+   "sha256": "26DC86428149F138BC5181898B6964BDB8DA86700C25E1232E156007F7305BA0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__rest_private.png",
+   "sha256": "2C2D464429BF16D98B9B931953C7207DD29508D016E36E745703CA79156792C4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__rest_private_white.png",
+   "sha256": "99D65521F6D7A35237A7654AE5048981DE07F8B2C5D6E688F3F0FE2C679B2966",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__four_discs_cross__clean__rest_private_m.png",
+   "sha256": "806F09A2F3434FA804F7A0A3B785278BB9B2F323AA84850580EED8D8661AC34D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__alert_private.png",
+   "sha256": "4A50A5A567CDE0B64F9C652CF87FD1BBAA30B294A78945252EF435EA201F2A5C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__alert_private_white.png",
+   "sha256": "D49935A44350CA5E363353DE2994C071E7DF2270D8FE1FB7DCF10FA3561A5897",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__alert_private_m.png",
+   "sha256": "921FABE4ABD787B6F5A666745CE6FB01C45A1C48081D22B1878E75B9CDC507B9",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__rest_private.png",
+   "sha256": "E89AE44862BB72294B81548F2449F4D4FB5DB4E4554C8BD6AA3320BC78948D25",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__rest_private_white.png",
+   "sha256": "3CBE6F84304076DF91D68C0A13F6780100D7BAF7ED88CB7ACF795366E5800A8F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__black__rest_private_m.png",
+   "sha256": "C0881D456603A5A95D15F02A3E948EC1D0A2685E8ED26319E9DEFB2376730AAA",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__alert_private.png",
+   "sha256": "84004734A0CD03CE96D5C5364FB93809A387FE1B029C938D9BC152E4CC44184A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__alert_private_white.png",
+   "sha256": "BE2C57E30D22286EB6089AF1B96087C2EF65EED78F14C972C708319E8C20FD28",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__alert_private_m.png",
+   "sha256": "F7593A3B6267D611F050031DC846FFF9F44A732FB618882766C0E1875396B139",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__rest_private.png",
+   "sha256": "5E37F8DF6B78C3ABF96657AA9265F407BB9B87F56EBD4A0CAFADC05185152D39",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__rest_private_white.png",
+   "sha256": "CD61D85692453D4595E62A8AECF46F5E577BBB18BCDA8006AB2075BFB3902ACF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__scalloped_star__clean__rest_private_m.png",
+   "sha256": "8B7BD7A54DE184B9D00E7331097744C9916FE34AE652983F96FD55D412001B48",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__alert_private.png",
+   "sha256": "BCE61D60C8EB215330CAC4E7C984D0C2D850CFA0A9EB2ADD2E46D88865096641",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__alert_private_white.png",
+   "sha256": "1A329B80CD0A8F01C489BBFF6C608F4C4C5979C007CAFBC89E53CB3E629138DF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__alert_private_m.png",
+   "sha256": "86833472216047B9D3F4F10A9DC05B14C103ECF23EE184C42BF368671A4DB65B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__rest_private.png",
+   "sha256": "43DD81F0F5C8D9319DB24BFD060CD4AC6515A5B8B7C1DA80CB46D0D70F48D373",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__rest_private_white.png",
+   "sha256": "92F439890EE252B6B0A61B64DE4B08AC93F8D966FF135B637EDB384A42389ADF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__black__rest_private_m.png",
+   "sha256": "DB8C3E91B81CA5D29B0B9A568D3D339199F80DC5888BCBE69D92AB3477C9ED95",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__alert_private.png",
+   "sha256": "188153446673F57735E4C6261C8A915F37E89F2D24EB636A1A487598658AF39D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__alert_private_white.png",
+   "sha256": "5688676826FA4642095995DE873862AB28ED55030BC301CCE0D17735E8403858",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__alert_private_m.png",
+   "sha256": "BDB1250EF86B0D2E44BDA69A441FF986E8718AAE80C666E5B811676D526C4294",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__rest_private.png",
+   "sha256": "6F83588D8253F3E92FC3FC8CD86F26722537AE555648E9BE8CC89218D01D9735",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__rest_private_white.png",
+   "sha256": "ACC7435B537E12E71859A6E053E0C093008E1E6C9CCE584A0F8ED918C5A3E802",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__tetragrammatic_cross__clean__rest_private_m.png",
+   "sha256": "C8CB0F6B5D3B0032ADCE25948C0624DA2E406E69E3664B0D096F03E97649D2FA",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/IconBearer__idle.png",
+   "sha256": "A774EBCCB7E37B24EC189BD772D63E49FE7975B8AADEB6093711B9161AFD04ED",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/IconBearer__idle_white.png",
+   "sha256": "AD011A22B691D3D58ED51A06B4A3751C150799D7B5DD13CD3D1B10976061007C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/IconBearer__idle_m.png",
+   "sha256": "149ECCD0B4B8AE4D9CBF9D1A64E65307C375659A4807F9C1440E8C7098569A6E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__alert.png",
+   "sha256": "F09BE2D2E1B375E9D42E8DF3A67360DD0C180D405EE95829E770E435C1BDE2B7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__alert_white.png",
+   "sha256": "1268624992E5E6BC475FEA625869FA405B70260E2F5904A00FC9FB8577001D4B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__alert_m.png",
+   "sha256": "F939AF35077D5DC738FCE2F506C8C1A9FBAEC5A712B73D05830E14E902489EB4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__relaxed.png",
+   "sha256": "3F54601FE0C557BECDA50D6DEA4EAD77C18D9BF9868515EB7220D59158A6D0A2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__relaxed_white.png",
+   "sha256": "4DF390788312626BC606836EC36F9BC8920817A37FC8CECAD40E3FE0DBAB8CC8",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_1__relaxed_m.png",
+   "sha256": "8FBEF9CB16A2B72E6AA317C64D3A55697C1619196D704140B78DBD757B4F8D35",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__alert.png",
+   "sha256": "059661C3343373F6F5DAF280E469009EA186538BC54FAC7A2EBA17287828493A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__alert_white.png",
+   "sha256": "059661C3343373F6F5DAF280E469009EA186538BC54FAC7A2EBA17287828493A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__alert_m.png",
+   "sha256": "971880DE5186BF9990A83430D1C2202771875AEC956C6A79D109EA78E55585C3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__relaxed.png",
+   "sha256": "81640AB6EE93A8FEE7F11769C885E0E5994625CF1677D3CE8712C6594128EDA1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__relaxed_white.png",
+   "sha256": "81640AB6EE93A8FEE7F11769C885E0E5994625CF1677D3CE8712C6594128EDA1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_2__relaxed_m.png",
+   "sha256": "645D576F9B827F171D481D89ED5983F90A592CF98CE1D81FD64CF7F3E2927854",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__alert.png",
+   "sha256": "90DEE1FD563670FFEFF6B50B04DABE6FC897DC926DB0D5225DA090A8E5F452E1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__alert_white.png",
+   "sha256": "90DEE1FD563670FFEFF6B50B04DABE6FC897DC926DB0D5225DA090A8E5F452E1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__alert_m.png",
+   "sha256": "454680F1DD81050790508A0BA0A6E384BF72AA11C70BC635B6EA4C223029821D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__relaxed.png",
+   "sha256": "1BE7008EDB39C52D60BE7211008775A79D40241C2FB3E1B2DBA26A2646BF30D1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__relaxed_white.png",
+   "sha256": "1BE7008EDB39C52D60BE7211008775A79D40241C2FB3E1B2DBA26A2646BF30D1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_3__relaxed_m.png",
+   "sha256": "E16B0F21FC3B3FF7185BD53B651C24AD05ED3F5F521E56D4FECCC04A23DAD7BE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__alert.png",
+   "sha256": "127C89BE35C5E394F164FE5A38669C839747D38F775522B7156F646637C3ACCF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__alert_white.png",
+   "sha256": "06943630AF7938B38EF16C7915BE1F2F11DF9ECEE7F8C986632281CA92069EE0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__alert_m.png",
+   "sha256": "C65AFA8753E9F0519C911996F1BCB08CE3762F936F5691E53BFFC95735DE3980",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__relaxed.png",
+   "sha256": "8E9E6AD18AEC1FC32F8FDF53A1E328234ACBAA1185ED01261F3AB032811E66E6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__relaxed_white.png",
+   "sha256": "738940B98A3166EF75F8B8F850619AD91426AA4F3C67FD57AAEB24BF1EBC3BB2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_4__relaxed_m.png",
+   "sha256": "493F80197EEFAEDEAFF54ADF2CFA05FD5DF1C6E888BC6D6A904805A343E9BBAE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__alert.png",
+   "sha256": "7D06D679618C85881540E5F20CEFE7C0BB617F90A9BF6F2FC58028E157229A5E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__alert_white.png",
+   "sha256": "9D76871A28CCE1D75C8C7908649607930023B9B77D22F6226FCA6875E9606443",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__alert_m.png",
+   "sha256": "9E3CFE900C04E5C4113C5A80618D7A3E087356AAA0BDB5822278214F3CBA4257",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__relaxed.png",
+   "sha256": "AB6A8B3E82515CD4521EADBA6BA5253931EFCE39358F15AD85609A63699A9F2D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__relaxed_white.png",
+   "sha256": "B682D993B9DEC1F979287F5794276F4520C3EF2BE0D741F6EEE2DB7F5376FC74",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_5__relaxed_m.png",
+   "sha256": "6564598DB096E0583AE93E021E8439EF7DF2397CFE92950D0CFDE13559E4FA7B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__alert.png",
+   "sha256": "FB83B8A1EEEE492487C8F68C76390307360FAD0002E8D8C9A94FAA55BF6D58F9",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__alert_white.png",
+   "sha256": "858EF85301C1C7309923A34A07201768F7A0E8B3881C80EEB5428E84D5E0B542",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__alert_m.png",
+   "sha256": "4E5BB9CFA672BDB29D5BE5DA4042D1A0AA5055704A3FC71CCC85F709CB6F4922",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__relaxed.png",
+   "sha256": "DC1CE6EEC078720C664F2012ED0AF135D35EE93A314E1E2B8FEFD5567F14E411",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__relaxed_white.png",
+   "sha256": "88C131A683E0FF43DECD820BD770F2175703DA985C4C5ED2607A3E12AF2E022B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_6__relaxed_m.png",
+   "sha256": "72CDB90B9C21870DAEBFE52C43C9A23CAF2A6B2E8F2F44CFF1DC26BB3F9305FD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__alert.png",
+   "sha256": "E8BF0B0A79419B748139927073896376D0F29A09D697785BBDB97D71429A4EEB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__alert_white.png",
+   "sha256": "E8BF0B0A79419B748139927073896376D0F29A09D697785BBDB97D71429A4EEB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__alert_m.png",
+   "sha256": "9CB8DAF2CEEF213338B5A0271FE8FE93851E42854098125EDE9C2F393444184E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__relaxed.png",
+   "sha256": "37650360058AEDE615579323B56F8EF07FCC81B806397594F1BC53663A8C5C61",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__relaxed_white.png",
+   "sha256": "37650360058AEDE615579323B56F8EF07FCC81B806397594F1BC53663A8C5C61",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Sentinel__pattern_7__relaxed_m.png",
+   "sha256": "C62B4523FEAEE81920D31037421A251453D5409BC4D080F532AAE7F6D15E62C9",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_javelin.png",
+   "sha256": "2B2C0955363F44B3ED9344979FC4BB9C79901E2E215BBC5CE245C41537C88080",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_javelin_white.png",
+   "sha256": "E55DC17FD3DB0CF985C863BA18FE0613C5C23D7F1F50298FB94876B114105F82",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_javelin_m.png",
+   "sha256": "DC64FB5D3034EF765DEC2587EF77F1773B15561754FA4BB62349E5DFCB02FA4E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_sword.png",
+   "sha256": "ACAD9A20236000086D5F970BCF6A44F35E2F138A5FB6F72F13D279AA32DE569A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_sword_white.png",
+   "sha256": "C528306A9BD0A3A59D28D899B379C819FCE128E1436B3EFCD19ED4976F4D9E2D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__alert_sword_m.png",
+   "sha256": "15E1DD4773163B73F64787DE30D3BE60B5D43AA7C3F2D1A60F782C437216E1F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_javelin.png",
+   "sha256": "3406C566658823B58AA68B668B4896309DA89698379A561E3666A3A8E2B0BB35",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_javelin_white.png",
+   "sha256": "D69085AE5D8FB90DF9DFE00CB21BF708CAE56C9010E100C53BF8E2FA993C10E6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_javelin_m.png",
+   "sha256": "ED2676E47D685570841C9AA4A4402DDD507791C23FD9EB0FA9B30DEE727852F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_sword.png",
+   "sha256": "F381D793F34B620F2ADE2DC248EEB6C94D67307F2BEBFB39D740A852A651CBBA",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_sword_white.png",
+   "sha256": "258ED7DB83FCC423954CA54C29A167E526EA8EF11C5F42DF85357A375272A8F6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_gold__rest_sword_m.png",
+   "sha256": "CB9EDF95E8F13E9CAB80BD83E90D1E19D5EAD3366FE1DAE5A0EDCECC11765B07",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_javelin.png",
+   "sha256": "8A6CCE82BB4312F65CC53FCC05497C2966650C27732749B892183147C1EF2DAB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_javelin_white.png",
+   "sha256": "8A6CCE82BB4312F65CC53FCC05497C2966650C27732749B892183147C1EF2DAB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_javelin_m.png",
+   "sha256": "DC64FB5D3034EF765DEC2587EF77F1773B15561754FA4BB62349E5DFCB02FA4E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_sword.png",
+   "sha256": "3051384E388FC008264287ACDB0CACEE3819927F5D018EF5358646F239EAEA1B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_sword_white.png",
+   "sha256": "3051384E388FC008264287ACDB0CACEE3819927F5D018EF5358646F239EAEA1B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__alert_sword_m.png",
+   "sha256": "15E1DD4773163B73F64787DE30D3BE60B5D43AA7C3F2D1A60F782C437216E1F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_javelin.png",
+   "sha256": "F2B3C012EAB56D3A2DEE7B43E72792CACAE640CAD4192BEDCBE49F46F7D0F6F1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_javelin_white.png",
+   "sha256": "F2B3C012EAB56D3A2DEE7B43E72792CACAE640CAD4192BEDCBE49F46F7D0F6F1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_javelin_m.png",
+   "sha256": "ED2676E47D685570841C9AA4A4402DDD507791C23FD9EB0FA9B30DEE727852F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_sword.png",
+   "sha256": "E0CBAACD7C00E952A27E282572B6EF3F66AA9E3B5CAB4AA6F6E052E9590475E2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_sword_white.png",
+   "sha256": "E0CBAACD7C00E952A27E282572B6EF3F66AA9E3B5CAB4AA6F6E052E9590475E2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chevrons_white__rest_sword_m.png",
+   "sha256": "CB9EDF95E8F13E9CAB80BD83E90D1E19D5EAD3366FE1DAE5A0EDCECC11765B07",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_javelin.png",
+   "sha256": "5E467BAA717D8D69ED9949591B1FC481EB6B0914F1EFE2460066B36F07D37B64",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_javelin_white.png",
+   "sha256": "33C3BBDB328FD6486BE551D419ADDE5AFDB4E5D951E6F0E5E117E3769D7A5FB4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_javelin_m.png",
+   "sha256": "7CAB522DAE3507438B056A789858896D237716019B5EE2A0E3B2A8E63011B988",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_sword.png",
+   "sha256": "FE91601116EBC667CBFFAF531F05BE4CF661D2108A737A93E32C6FA40FF79EBE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_sword_white.png",
+   "sha256": "1640A7037F39470E964AAB8FEA332E6B5E3982DCD08FFBB8412516C04F117C9D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__alert_sword_m.png",
+   "sha256": "C6C3FD449CEDC87B32F91A23196140998D7A9B07D3497889860187B0800375E9",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_javelin.png",
+   "sha256": "534C0180B127C7EF7574FF584EB601C1971248231A6164C4B425227C1B1B9268",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_javelin_white.png",
+   "sha256": "311505B4C492E1A33D4F024BBC9F4078EDDF83A64975DD5952B21FE9C4294554",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_javelin_m.png",
+   "sha256": "90D9DDCBE18D58044A731313704EC5B35B95F0029FD80395945BFF002CD7535B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_sword.png",
+   "sha256": "A96A9E00F3210101EF41E23530026FDAC480C04FA899351F5A1385CA5BF53D96",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_sword_white.png",
+   "sha256": "61A335EA560EE6279E5BFA8694629711A6D8FBE93CFC1A5E753342DF3199A490",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__chi_rho_gold__rest_sword_m.png",
+   "sha256": "C572A3EE0A1917C8E8A05134351AD9B4A058C98DC39AF6A50C9714640DC2B5DB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_javelin.png",
+   "sha256": "A8C98D98B5A3137FA079B90364FAE2A5FCA5FA8788EB6A4BD145A6C2ADF1C024",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_javelin_white.png",
+   "sha256": "A8C98D98B5A3137FA079B90364FAE2A5FCA5FA8788EB6A4BD145A6C2ADF1C024",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_javelin_m.png",
+   "sha256": "B91CE973FC42857C811515E6D20FBA690D573F293348BE2DB2FC5C40D03CB701",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_sword.png",
+   "sha256": "7E8870D246F4A4F55E086AA872DD909C3A3561CF3A9752BE746F4689335BFDA8",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_sword_white.png",
+   "sha256": "7E8870D246F4A4F55E086AA872DD909C3A3561CF3A9752BE746F4689335BFDA8",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__alert_sword_m.png",
+   "sha256": "33F53BC50D52B116F20364235A2F7FF4EFF4CE43FFA92807F5F85AEABB5596BE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_javelin.png",
+   "sha256": "E134DA08452442AD0CA08A316238469EE28DAA8803A5663E2741F5E81916E823",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_javelin_white.png",
+   "sha256": "E134DA08452442AD0CA08A316238469EE28DAA8803A5663E2741F5E81916E823",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_javelin_m.png",
+   "sha256": "926A24F55438547C53D34EE50F283287733FDE42B061FBE9930A18FBE9683C0A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_sword.png",
+   "sha256": "11CBC286FC0DD4CDFF684F4A93AD8A59C4C8D15B91DF9245357F755C5B6780EE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_sword_white.png",
+   "sha256": "11CBC286FC0DD4CDFF684F4A93AD8A59C4C8D15B91DF9245357F755C5B6780EE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__crescent_star__rest_sword_m.png",
+   "sha256": "B665C06213D1168412F57DA08D34E6A5887D6832C8C1257F87115228DEA2D34C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_javelin.png",
+   "sha256": "2604A3429C7163D454584D39724425B1AFAA9F26DDBCD7C3716C491F67284FA7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_javelin_white.png",
+   "sha256": "281829ED955A3C5216D73FC59B2468D99D16237116ADB0076A6FF7FB1B5EE96B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_javelin_m.png",
+   "sha256": "C7B9C07EEB73FC8B2127C3B4F4B268025A1B893B439F36A03F4EA9492B88D6DF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_sword.png",
+   "sha256": "5793934739CE10839C4CA8989710C32FE4CE69E8CF99A80B3DB2278B2B9226CC",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_sword_white.png",
+   "sha256": "07A40DA838DC4C8D21351401AC4418CD93B263D5F0F7AD702AD0067A25A10A64",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__alert_sword_m.png",
+   "sha256": "BB80C5FFAB2ED4A9B5B4D1C09EBB02D489BA8D3312691149D96A73C4CFA96A7E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_javelin.png",
+   "sha256": "EC89D48CDF15B0B4C4905E7D9C2E82594301C9509A6E6658CFEC904EF6C1E94C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_javelin_white.png",
+   "sha256": "818C8CEA8CDA90A2D7CE87469B641481A2AFE4BCFA5F5080718DA2864D68AE3D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_javelin_m.png",
+   "sha256": "272EA58F66E7F4CDD4BB8C0405CCB8761B3282E9DB7717970DF7B3F43FF57AB6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_sword.png",
+   "sha256": "8D994C2EC4FB4F866C1CA4628F83A0965CC69D5AF74F5FC299BC4DDFB30D37FB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_sword_white.png",
+   "sha256": "2378C52A6A82DBD526813B305526C58CC8DEA6A19B834835AE0E9C0AD91B93BF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__cross_bs_gold__rest_sword_m.png",
+   "sha256": "2EF9E8DD0A1E7E9697B5D9D00EE0A0E0652A16E13E49CCD20D0425B7BAAD559E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_javelin.png",
+   "sha256": "FE8D68ADE1073E551477B2A3DC935931186549B724ECB3BA3E60F1E0F96C1F05",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_javelin_white.png",
+   "sha256": "5EFF26C8F2AA2D55BC09AC3D3B38CA706669106D2B5643988AAA009F403B044E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_javelin_m.png",
+   "sha256": "830ADE37EFEDF2684F702AD8A519B608D5B57B957128A95F3BB5EF314C34DD9F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_sword.png",
+   "sha256": "1B35CAF0BAD3D291142D5437A9147123D6A3F15464E245E21D758076686E7276",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_sword_white.png",
+   "sha256": "7CEC17BD2DE221B59A93B0644EDEC9923755C1C4BCE45097B43BCDC4FE620241",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__alert_sword_m.png",
+   "sha256": "FF3D8A7431E7C712DA15974F5FC5DF8D7B10A5930A882E80B289DD5DDF9971F8",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_javelin.png",
+   "sha256": "21817159AC1D17C8286CA734AA559B898B0BA13559CEB1B596D2C77779FA633C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_javelin_white.png",
+   "sha256": "92DD441B4EF2AEA47CF092BE2272F483412C19A91EEA4594BB278F1B3DEAEC6A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_javelin_m.png",
+   "sha256": "6BD28EA90CFAE06B845004FFA1CDBDB4431B36E9771DE696C17D3F06E6486685",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_sword.png",
+   "sha256": "A12406E02C6847F06352200DBAF693A18F8C72372FBCC88E101C0990D643F44C",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_sword_white.png",
+   "sha256": "D4AB83D5FC5ED5D897103D92D9140BE77B5C7E289CDB7A202696ACEA124F5B1F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_gold__rest_sword_m.png",
+   "sha256": "E86DBBE94A2405E9B2BE7C251AF512656E1FCDBF710167F5922C43D025B207CF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_javelin.png",
+   "sha256": "829992572C2BADBA1589B87A4661CCF64F42E1CAC878649158F725BF5AFE1D78",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_javelin_white.png",
+   "sha256": "829992572C2BADBA1589B87A4661CCF64F42E1CAC878649158F725BF5AFE1D78",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_javelin_m.png",
+   "sha256": "830ADE37EFEDF2684F702AD8A519B608D5B57B957128A95F3BB5EF314C34DD9F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_sword.png",
+   "sha256": "26ADF144243EEF51CF7E68C97E20F0F70967920E458042B9A69816079CAB5048",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_sword_white.png",
+   "sha256": "26ADF144243EEF51CF7E68C97E20F0F70967920E458042B9A69816079CAB5048",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__alert_sword_m.png",
+   "sha256": "FF3D8A7431E7C712DA15974F5FC5DF8D7B10A5930A882E80B289DD5DDF9971F8",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_javelin.png",
+   "sha256": "475646EF7DF36FEBDFFC21C01A026A90549C79EADDE9E36AA4B7B66D27B7397B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_javelin_white.png",
+   "sha256": "475646EF7DF36FEBDFFC21C01A026A90549C79EADDE9E36AA4B7B66D27B7397B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_javelin_m.png",
+   "sha256": "6BD28EA90CFAE06B845004FFA1CDBDB4431B36E9771DE696C17D3F06E6486685",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_sword.png",
+   "sha256": "D2CC4824EA2AEE782535E3A32DA1E63BF6D0C6FE942CC8F42623BABEF808D7D7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_sword_white.png",
+   "sha256": "D2CC4824EA2AEE782535E3A32DA1E63BF6D0C6FE942CC8F42623BABEF808D7D7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__diagonal_white__rest_sword_m.png",
+   "sha256": "E86DBBE94A2405E9B2BE7C251AF512656E1FCDBF710167F5922C43D025B207CF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_javelin.png",
+   "sha256": "B17F22264433E8E3D7B5676C019569F00610840ECF0FCA545C501F028D258C4E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_javelin_white.png",
+   "sha256": "B17F22264433E8E3D7B5676C019569F00610840ECF0FCA545C501F028D258C4E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_javelin_m.png",
+   "sha256": "A738B237C6A4E2A2315B0879ED6BD8C607256B88BC7EB1C5CE0360C152FAB999",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_sword.png",
+   "sha256": "3593A1CA1C9A46AA2084415752A31C7CCD9578A3E3C8BFE99BD72D18401A3BBD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_sword_white.png",
+   "sha256": "3593A1CA1C9A46AA2084415752A31C7CCD9578A3E3C8BFE99BD72D18401A3BBD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__alert_sword_m.png",
+   "sha256": "045048EE74DA54ACB2C7B1A538B1353F374CC62050F26A17613DF08D6B866B99",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_javelin.png",
+   "sha256": "C1A6F1FDDB2400D61DFDCB85F17EB7E2DF8E69C85DADB3B3DAE316B8CE105C88",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_javelin_white.png",
+   "sha256": "C1A6F1FDDB2400D61DFDCB85F17EB7E2DF8E69C85DADB3B3DAE316B8CE105C88",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_javelin_m.png",
+   "sha256": "40342A6CB754710F569EAD9072B903F0BD08D8E3FB928BA03AE96F00116D5529",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_sword.png",
+   "sha256": "4BCB63B994587215031FA5EE36E83D749D2AD18AB50B48555E69A3AE80A4DDCD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_sword_white.png",
+   "sha256": "4BCB63B994587215031FA5EE36E83D749D2AD18AB50B48555E69A3AE80A4DDCD",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__flower_border__rest_sword_m.png",
+   "sha256": "DD9D07ED3B6A2037EBF4DDB6817963D054B32D38C4177DDCC21CD0C70E7197D5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_javelin.png",
+   "sha256": "219159BD65FD19858F06EF0D3DDA520B84C70FEFAECDC6A62FDC3331253EBF90",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_javelin_white.png",
+   "sha256": "9229BF7AB736727839829F8A9AA95B1E94311F586981E3E615C1692548399CB6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_javelin_m.png",
+   "sha256": "5C19FF894CBF14DD423817AF117FE721B010E7E55C136D63C7B2125A19F1FFDC",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_sword.png",
+   "sha256": "D3B2CBFE10186773F70C951DD343A505D34AEC6545D67E0A53D73CC25CA63C62",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_sword_white.png",
+   "sha256": "CB8CB1C2A2ABFA42193CCA06CAB04B527DEA99080BFDF25C6E142FA9E2E20A15",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__alert_sword_m.png",
+   "sha256": "2801F174E46DB67337AA6E3EC087F6395499E9EECB9A2D814AD290EC3B10DA67",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_javelin.png",
+   "sha256": "D5BB8CCBB6C84D9EBFA4BF54EDA53390657C52A34774A4A25E95B0334E81CFC4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_javelin_white.png",
+   "sha256": "D34E71753589EE5C4D98A19310D0EBA8605750F8628BD870A5DDFEB0A7920D4B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_javelin_m.png",
+   "sha256": "3800B582D28D26F859BEA17D407BB8891C3909097D036F0011921307D9C8C92B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_sword.png",
+   "sha256": "7F88252C0CB61B42D0F5A3B173B57E901923CE84F502D652FBE3DB05679EEF55",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_sword_white.png",
+   "sha256": "18B735F37C2A780FDB553D5FCE6A79E06258FE75C00B94ED5DDA27A09082C336",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__kite__four_discs_gold__rest_sword_m.png",
+   "sha256": "1398F545F9FC8D8F44BD509F15570498EB75B7DF3B09312EA8415EC748984D27",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_javelin.png",
+   "sha256": "50DB30C7B8EF2681A3B18ABD242696822F572718858642692082CDCBFC34D62E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_javelin_white.png",
+   "sha256": "0AC0492882F51AF8F32A743A8615E9B8F922E29CBCD47931145A2E2F4B22242F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_javelin_m.png",
+   "sha256": "C616A5099F5ABC683D9E5A3BC8701B42C5865B1FA4AEDC69699A71629259F59F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_sword.png",
+   "sha256": "825C492FE3DBE77EC6EC917F3C7AAF26DAA83D4F37C0AB7ABFDEE772EB9FF756",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_sword_white.png",
+   "sha256": "F907372467659A738A41A2941B3EF3694976094CAB7EC52422AB503164ECCBF0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__alert_sword_m.png",
+   "sha256": "7931DD615B2A01B93B03381FC95D50EDB556B92FCC9470979B72B6DB4143AA36",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_javelin.png",
+   "sha256": "5D23E7E3E10CD08B29471AF05010B9372C17D7480D42D1EFA9F8B7575967FFDA",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_javelin_white.png",
+   "sha256": "91E546EFDFA1EEF3BC7BAE18A2723BD78FFC8AA87844739185B2506CBB50DFC4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_javelin_m.png",
+   "sha256": "27BA20ABC53DA51AAD72DA25E0119017B730EABF4783DDAAA97C98ED55505433",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_sword.png",
+   "sha256": "A05807FFA1B2E9859C6C8356A912E6CE0F7DE9A96FC0BDBADA9CE96059AF949F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_sword_white.png",
+   "sha256": "CE859AE7FA3C59BBCA9F351BA63EDFBBEA0F80D9C7B8D66918374292A749E4FC",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_gold__rest_sword_m.png",
+   "sha256": "D90DE293DCF92EDB456521B067DC7D061B24B522E36E5FA8DC3A5E317708869B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_javelin.png",
+   "sha256": "25EF54F20829573221D1E310EFD7CA38AB52B101EEB72C3D738C03F0BCBD0410",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_javelin_white.png",
+   "sha256": "25EF54F20829573221D1E310EFD7CA38AB52B101EEB72C3D738C03F0BCBD0410",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_javelin_m.png",
+   "sha256": "C616A5099F5ABC683D9E5A3BC8701B42C5865B1FA4AEDC69699A71629259F59F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_sword.png",
+   "sha256": "48266AB45B3CF7E98E52EA513BD4D93F6A190C6E1B00D6BEFAB663BF6A135B8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_sword_white.png",
+   "sha256": "48266AB45B3CF7E98E52EA513BD4D93F6A190C6E1B00D6BEFAB663BF6A135B8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__alert_sword_m.png",
+   "sha256": "7931DD615B2A01B93B03381FC95D50EDB556B92FCC9470979B72B6DB4143AA36",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_javelin.png",
+   "sha256": "0B02B108AA1426D1C6787C844E9DC001FF37A0470CCE9E403181690A5AB4EA8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_javelin_white.png",
+   "sha256": "0B02B108AA1426D1C6787C844E9DC001FF37A0470CCE9E403181690A5AB4EA8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_javelin_m.png",
+   "sha256": "27BA20ABC53DA51AAD72DA25E0119017B730EABF4783DDAAA97C98ED55505433",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_sword.png",
+   "sha256": "11C5AA0B9C4A1BCB95DE0520599BE1BA18F3C70D58F1226B210751747AE66726",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_sword_white.png",
+   "sha256": "11C5AA0B9C4A1BCB95DE0520599BE1BA18F3C70D58F1226B210751747AE66726",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chevrons_white__rest_sword_m.png",
+   "sha256": "D90DE293DCF92EDB456521B067DC7D061B24B522E36E5FA8DC3A5E317708869B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_javelin.png",
+   "sha256": "60F5FE739E51B82495EB87DCE8A1D566E80877FC0EF373E6C78ADF44208F97A3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_javelin_white.png",
+   "sha256": "EDB5D15774334138C160E7186AA1C2F671C250580FFC5500C3F280A2E5038FA3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_javelin_m.png",
+   "sha256": "F018342D0D570629702597303F95CD36A0417279B04851B90BFBEBA790AE450B",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_sword.png",
+   "sha256": "4E44023877A8693AAD3862576FCFB0BB572C9D19B8123FE65F95CB989274FE2E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_sword_white.png",
+   "sha256": "A54ADE233FD3A932D280B765D4260144B3882B4CD60A8BABAFF73816CAC5B058",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__alert_sword_m.png",
+   "sha256": "2442C80FFADB6DD74F7F9E9DAD5C71D0AAE3D206C1AA871AA0FF407AAACCA204",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_javelin.png",
+   "sha256": "27DADC8CCBB4FD76A26B2E86754BE33B4BBCFB317EF0A18A6B7F837DA4B9CB9D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_javelin_white.png",
+   "sha256": "ED8A575057B50DB7BD5FD02EB4FC80D581B408441C3608E8B7A5288E3F94DD74",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_javelin_m.png",
+   "sha256": "CDC208C8B167913FBACBEC72DB580069A8CC9BDFC7C94958C1049A72B00ACDAC",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_sword.png",
+   "sha256": "E006801CE4F8EF26EE8AAA6C866984341958FAF360C9697A3314C300F2F96B8A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_sword_white.png",
+   "sha256": "3FDEA102802A15C7243D5907E079694B4E8113AE8FC9834705F37F4986B810A7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__chi_rho_gold__rest_sword_m.png",
+   "sha256": "527A7391F8B25B593B44A12F2C5966C4AEB2A6A9859474869B6D1AC2545226A4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_javelin.png",
+   "sha256": "78D3F54B50C6F37B7278CE5BB5ADCD24E45ED0C8B155960CC59FC38111044051",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_javelin_white.png",
+   "sha256": "78D3F54B50C6F37B7278CE5BB5ADCD24E45ED0C8B155960CC59FC38111044051",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_javelin_m.png",
+   "sha256": "3C4B91D5887E65AC3DB2567722CFAEB0BCBCC41AA7C393206FE1BE9F44839885",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_sword.png",
+   "sha256": "3ACDA862316BC8599EEC69B3EEC7E791EC9911D10A1DBA501377A1B1DE308DBE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_sword_white.png",
+   "sha256": "3ACDA862316BC8599EEC69B3EEC7E791EC9911D10A1DBA501377A1B1DE308DBE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__alert_sword_m.png",
+   "sha256": "ACBA6E8CEE2F248878E4175BA0C3AD1F1EC16331C2C3C7C77D6992E988F3B137",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_javelin.png",
+   "sha256": "96937E6CD19FCCD625226C754898B64E0957B066EB986E1944FAC81E5D057AF4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_javelin_white.png",
+   "sha256": "96937E6CD19FCCD625226C754898B64E0957B066EB986E1944FAC81E5D057AF4",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_javelin_m.png",
+   "sha256": "59CACE7FE3BE11F45407879F400C87644196319F49A6ED5DE25E216C3D506BB2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_sword.png",
+   "sha256": "0F739FA2705B1BFF2FEEC42D91B32D2F3718C36487564AC869714CBC6350C0A5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_sword_white.png",
+   "sha256": "0F739FA2705B1BFF2FEEC42D91B32D2F3718C36487564AC869714CBC6350C0A5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__crescent_star__rest_sword_m.png",
+   "sha256": "73FE1AC427BE087064290D54CD245FE6B91FB30BC84AB8B39ACA116868691E43",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_javelin.png",
+   "sha256": "D90E33A71D8E6FF545AF3D86EE26EF9249455CCCCDEE3CA7D227F0C03E122F18",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_javelin_white.png",
+   "sha256": "2AC961A267675DEB996522652F12ECBD6E848E284576E0BEA60B60D8F68EE559",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_javelin_m.png",
+   "sha256": "DA1C0650F16A6F2BC99CE822306BED0F2A86F42C997734BF32284A9A65B89672",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_sword.png",
+   "sha256": "45C40461D1D9E483D0E3931D4257A9D20FB9285C72AEBCB801B4EBA540C42F48",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_sword_white.png",
+   "sha256": "47FF92A89C94D868BF323BC58C8896A0F9F6FC1D4B49B9F65E75FEB8C4120D2A",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__alert_sword_m.png",
+   "sha256": "B0C64CE41BE61A205ACC8E31710248084821D2552F600B6B0FCDB0C89DBDA491",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_javelin.png",
+   "sha256": "DCCE1A275EE166476973F2BAAFF436811E528CD73A1B5B501E1417058AC8CF07",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_javelin_white.png",
+   "sha256": "F149918026E930D3F1814A9772F9D428BFC4FABE9B7457563EB4B26415555B08",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_javelin_m.png",
+   "sha256": "EB77967B7D0FBDE928230693901AA0598F5B549033F160F10EBA1BBFCAD3E7E3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_sword.png",
+   "sha256": "0B12CB2CB647B5BA7D6953F4543B1CB9B5CBA01FB7BF7FD828182952A1EAC95E",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_sword_white.png",
+   "sha256": "A1BE187E7306F254EBCB2943CE74223306AB4B0CCBECC946B219081B0148DC3F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__cross_bs_gold__rest_sword_m.png",
+   "sha256": "311012D3CFE12B48E895A7A52192FFE7B9BCC0CE98F37C7CAC925EB483FF4EFE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_javelin.png",
+   "sha256": "7F12C3C5A903E201FC6BE2AFA3452B5E5ABAC8BD7552BF8A1525BA3768F8EA58",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_javelin_white.png",
+   "sha256": "55A3191CE52B1BC2534E5A18F44F6E6E05DF34B6C7F27F8996E395A9AFBE9F05",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_javelin_m.png",
+   "sha256": "D5C1BEAF463CD45AABD2714FD377D138D96917B4195061029C0B7335DE524583",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_sword.png",
+   "sha256": "305A8D73EB181255BE3DF61E9B5D6BAD5C0F334C86F2F1A9C1CB6F545520B1BE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_sword_white.png",
+   "sha256": "7BF8277B282D71D17F3CC9EDC0D8AEE66ED3C706569AE1F39CF1F6E655E66859",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__alert_sword_m.png",
+   "sha256": "BE073FB29051ABF4830CA26B63C9718C73B3C502EB5177565DAF125A1B14C9AE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_javelin.png",
+   "sha256": "AFB6C48FD48A706B341762C4363BC41B94B7D5B95CC46E1054B7B6F6388D2830",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_javelin_white.png",
+   "sha256": "0D4EBCB389CC6F7D90CEC2EDD38C6E917EE5F5E6CCE38C264AD4E9046ED393D6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_javelin_m.png",
+   "sha256": "CE3991B92EF40AA277A85F540C2C171B60A4DFFCF951AC9444CAC74CA09200F0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_sword.png",
+   "sha256": "4B3545CEA97F26F2FC0452C61C1972C575D0C3A94687ED88884C0D659FF49F5F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_sword_white.png",
+   "sha256": "426596B2F87D7DC793FE6793C16C4C46DEDF427A7663CF467CACFA963D9B7F71",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_gold__rest_sword_m.png",
+   "sha256": "287CE0C48F945DEB855592AA68BF4AF1AA7D3AE4D82CBC76DBC6F4B886C6FB0D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_javelin.png",
+   "sha256": "67F3B91CD7CC9F07DC09FF11B0F4870F6F69C94812967B459EE81390B8BD55BF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_javelin_white.png",
+   "sha256": "67F3B91CD7CC9F07DC09FF11B0F4870F6F69C94812967B459EE81390B8BD55BF",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_javelin_m.png",
+   "sha256": "D5C1BEAF463CD45AABD2714FD377D138D96917B4195061029C0B7335DE524583",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_sword.png",
+   "sha256": "D8C76C74D8694E8850169BB9BF2F91D747A12EFEE5A63B0D06B143FD3791A6F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_sword_white.png",
+   "sha256": "D8C76C74D8694E8850169BB9BF2F91D747A12EFEE5A63B0D06B143FD3791A6F3",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__alert_sword_m.png",
+   "sha256": "BE073FB29051ABF4830CA26B63C9718C73B3C502EB5177565DAF125A1B14C9AE",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_javelin.png",
+   "sha256": "03BE4D6708687A35AE01897817161D8ECEC7BB4A22CD1B0159C7657381821E53",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_javelin_white.png",
+   "sha256": "03BE4D6708687A35AE01897817161D8ECEC7BB4A22CD1B0159C7657381821E53",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_javelin_m.png",
+   "sha256": "CE3991B92EF40AA277A85F540C2C171B60A4DFFCF951AC9444CAC74CA09200F0",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_sword.png",
+   "sha256": "F691CCAD2285C1CF97E0389212BF30510373365B834E015E1F33AA96089FD6F5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_sword_white.png",
+   "sha256": "F691CCAD2285C1CF97E0389212BF30510373365B834E015E1F33AA96089FD6F5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__diagonal_white__rest_sword_m.png",
+   "sha256": "287CE0C48F945DEB855592AA68BF4AF1AA7D3AE4D82CBC76DBC6F4B886C6FB0D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_javelin.png",
+   "sha256": "68342A4D3F439736C181CDCAFF76992221485FE5C6E079BC05E36853DCA31678",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_javelin_white.png",
+   "sha256": "68342A4D3F439736C181CDCAFF76992221485FE5C6E079BC05E36853DCA31678",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_javelin_m.png",
+   "sha256": "B306075EF2433B54924B4B47EA22A2807A199E601186D3FC915601547FB09DC5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_sword.png",
+   "sha256": "3AFB81B1A1D8404B721FD1A8276EC163AFEC69901F7C380202AE0C92E02CE040",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_sword_white.png",
+   "sha256": "3AFB81B1A1D8404B721FD1A8276EC163AFEC69901F7C380202AE0C92E02CE040",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__alert_sword_m.png",
+   "sha256": "8A0965C6DBAFD5D3C24DFD402F9E86926CEE7942063883EEB203E68E79FFE6BB",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_javelin.png",
+   "sha256": "FDDFB528D384EA68FC3A41F6E6D5A374F1B1E88EB5954AE7B0E1944F2DE3F447",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_javelin_white.png",
+   "sha256": "FDDFB528D384EA68FC3A41F6E6D5A374F1B1E88EB5954AE7B0E1944F2DE3F447",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_javelin_m.png",
+   "sha256": "BFE2563EC210D5E04FF387F40116B158EB0AFDCE0B0055F03589B9AA7F362C6D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_sword.png",
+   "sha256": "C213382F1C06275A80C7DF4EA0950508F5566F13F431E183818C5CB86E9B63D2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_sword_white.png",
+   "sha256": "C213382F1C06275A80C7DF4EA0950508F5566F13F431E183818C5CB86E9B63D2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__flower_border__rest_sword_m.png",
+   "sha256": "E6A2992ABB999E36F7447F198E57421894C90749D7CA171DACFBFBFB909E7670",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_javelin.png",
+   "sha256": "254DF35397734646FF0FF374A12A8BCEA85F6AA30431FC46FFAC8C90E437DA23",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_javelin_white.png",
+   "sha256": "78487EF2007602322353D8C9CAFA522F0E5F9D7FA8BF1DD5E0A7C59257E37C9F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_javelin_m.png",
+   "sha256": "555E58144F4A4E910D02516020E2B01438D872722947AE25836249360688DC09",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_sword.png",
+   "sha256": "93C8B6399C394BE165AE59861735528E7B7B1CB1809F9E61A7D71F990CA1B596",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_sword_white.png",
+   "sha256": "76F06E3F14B111971A373790D38F9B06C7371D9B28BB7BB35C2845FB504618B9",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__alert_sword_m.png",
+   "sha256": "D2D16E1146CB45F6A145BCEFCC85898D9B25D6585A1F490F9AB8BC71C927F1EA",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_javelin.png",
+   "sha256": "99944C066047B18533EA393C6EF5DE4312B56B367D25CEDEB476750D359EE880",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_javelin_white.png",
+   "sha256": "B9265FBE265C02CDE8331C9C2B686DE8C721DBF0856C1254D821CAC22352FC5F",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_javelin_m.png",
+   "sha256": "90B38941BBF57E31F75297101EE7D8BF70B2DB9BFA719F9B4F8A7F133B453690",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_sword.png",
+   "sha256": "601397CCA7F6B38B242AB16CC2405DE897D8F3D3DA15DC0E4EA2B62CCF65E2F1",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_sword_white.png",
+   "sha256": "64A0D7230A97F7A6CE00746403BD8E1A65AC714D6D4B10E32940CCF01D70099D",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/Vanguard__triangular__four_discs_gold__rest_sword_m.png",
+   "sha256": "C1EA2270B22E20C5535E86902D21A5DDB18A50A37694264F556D0ADF02B8C5C2",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/standing-pages.tsv",
+   "sha256": "3DD0912A4C2C25001CEF117F3A51EE816754048AD90A3D3A37C429052D8A70E7",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/standing-frames.tsv",
+   "sha256": "F08C55AF253B932D0C13AA129078649C24476DCBD11D4C2D172259B2CF56BA46",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/pairs.tsv",
+   "sha256": "F0F6B1507DD0AE1BC56F14CB145474597700A94E67B5E9E9B1128223CF6423A6",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/standing-rules.tsv",
+   "sha256": "BD492CBBE9B63C83F1CD04C08AED060F2BF39E93D9314AED1478B91918EC60C5",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/asset_receipt.json",
+   "sha256": "A49986859A7F9AC21F3CF1EF92010647372BA88F0A3D270EBF122E547DCFCA33",
+   "inputSha256": null,
+   "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+   "version": "standing-r4",
+   "abicheck": null
+  }
+ ],
+ "otherFilesPreserved": 4605,
+ "abicheckAfterExit": 0,
+ "abicheckAfter": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+ "gameStarted": false,
+ "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification",
+ "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+ "originalReceiptSha256": "1c0bfed4670998e83d8c59cd71964d3fd5a60a6da2e542d51a360d3cfcf1158a",
+ "sanitization": "Only the machine-specific game root was removed; original local receipt retained.",
+ "scope": "Author-selected standing/idle color test; full action bake pending",
+ "originalAssetsUnchanged": 751,
+ "rollbackDryRun": {
+  "passed": true,
+  "files": 345,
+  "logSha256": "7979dc3ede4113823bafd7855b090c529a5fbdcc041453f4872f77c484f26c3a"
+ },
+ "artStandardAccepted": false,
+ "sentinelDeathSymptomFixed": false
+}

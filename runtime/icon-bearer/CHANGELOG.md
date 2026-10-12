@@ -1,5 +1,9 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.8 standing color test (2026-10-12)
+
+- Install managed art callbacks from actual0.1.7, source b2764241ce0b; retain current95% size adapter across standing/white refreshes. Private attacks, Cheer, gameplay and original art preserved. Whole native ABI PASS29/8 pre-existing warnings; author standing-color verdict pending.
+
 ## 0.1.7 (2026-10-09)
 
 - Replace only the Icon Bearer sword and sheath with the approved R3 Byzantine

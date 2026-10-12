@@ -1,5 +1,9 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.69 standing color test (2026-10-12)
+
+- Install exact installed0.1.68 managed art callbacks for the author-selected R3 standing/idle test from b2764241ce0b. Preserve the Fire planner, Vanguard gait, all other compiled gameplay/audio and all original art. Add bounded Sentinel arrow-death final-assignment observations. Whole native ABI PASS29/8 pre-existing warnings; author color verdict and death diagnosis pending.
+
 ## 0.1.68 Fire Siphoner planner fix (2026-10-11)
 
 - F-07: the Fire Siphoner's stream combat no longer aborts at startup on the SE's own move-order hook at 196280; it requests paths through the SE's named Int64 planner wrapper. Fix from 23e72f29 (reviewed as 0.1.61, never installed), grafted into installed 0.1.67 bytes by fire-graft-0.1.68; all other units, Vanguard gait, Sentinel, audio quarantine and art unchanged.

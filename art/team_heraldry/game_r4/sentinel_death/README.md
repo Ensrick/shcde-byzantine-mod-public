@@ -30,7 +30,10 @@ of the Sentinel arrow block. It records requested/selected slot, facing/bank,
 foot clipping, actual shader cutoff, fade/renderer alpha, rect and PPU. It logs
 at most64 deduplicated session lines, performs no pixel capture or native
 reads/writes, and changes no output. Marker: `sentinel-death-r4`. Absence of an
-observation remains unknown. This observer is **prepared, not installed**.
+observation remains unknown. This observer is **INSTALLED2026-10-12 in
+Units0.1.69**, source `b2764241ce0b`, with the standing-color test. Its7000
+compiled selector cases pass on the exact candidate. No death art/motion changes
+or live symptom correction are claimed.
 
 Acceptance requires an installed-version trace and the author's confirmation
 that the backward bow death shows its arrow and final blood. Keep source

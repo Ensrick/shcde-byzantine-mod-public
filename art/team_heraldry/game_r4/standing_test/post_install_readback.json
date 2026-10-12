@@ -1,0 +1,33 @@
+{
+ "checkedAtUtc": "2026-10-12T06:47:15.978139+00:00",
+ "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+ "originalAssetsVerified": 751,
+ "installedFilesVerified": 345,
+ "otherFilesPreserved": 4605,
+ "abicheckAfter": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+ "gameStarted": false,
+ "providers": [
+  {
+   "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+   "sha256": "DF67047614F6431FEF92B5764EC5FCD2AD1F5578DEE970DEAD7D15EFA7067754",
+   "version": "0.1.10"
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+   "sha256": "D94B66B9A114A60B6ACABA030AAD1514BC77B8407FFFE28C15DD748185B49734",
+   "version": "0.1.69"
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+   "sha256": "E3B90F33A454DA2423BC1AD935C8319EFDF3889C7EF6BFCD7AE684556B71A0C2",
+   "version": "0.1.8"
+  },
+  {
+   "target": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+   "sha256": "CBF9E74F547E1213D0F1B79AD2D4AF88364EA7C5AAE867FC4C974597DD857B2F",
+   "version": "0.1.0"
+  }
+ ],
+ "passed": true,
+ "liveAcceptance": "pending"
+}

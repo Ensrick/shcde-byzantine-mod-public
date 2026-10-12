@@ -1,0 +1,222 @@
+{
+ "sourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+ "builtFromIsolatedExport": true,
+ "nativeHooksAdded": false,
+ "nativeWritesAdded": false,
+ "scope": "Author-selected temporary standing/idle color test",
+ "asset_receipt_sha256": "a49986859a7f9ac21f3cf1ef92010647372ba88f0a3d270ebf122e547dcfca33",
+ "checks": {
+  "build_PolicyChecks": {
+   "exit": 0,
+   "log_sha256": "a87347125ac2779b8b8f6942a64c265b69940e35fd3fc2138dd95d948c0604b4",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.41"
+   ]
+  },
+  "PolicyChecks": {
+   "exit": 0,
+   "log_sha256": "a882ed523afedcf15e2e6ea39b6b9ad857c732db6aac456764da83335533bac0",
+   "last_lines": [
+    "PASS: 19 shared palette/selection checks. No game runtime hook was tested."
+   ]
+  },
+  "build_RuntimeChecks": {
+   "exit": 0,
+   "log_sha256": "342c0f905c35cd2946e87cbb045eec1fb63f49653c247672e50fccd60a28777b",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.27"
+   ]
+  },
+  "RuntimeChecks": {
+   "exit": 0,
+   "log_sha256": "15a72912dd8f1ad64ad8a72df84289c1e60e2ecce34a0e353fb01137b86fdb35",
+   "last_lines": [
+    "TeamHeraldry registry: 2 declared paired pages; displayed-yellow selector; live verdict pending",
+    "PASS 30 production-source checks; Unity image upload/lifetime boundary simulated; no live verdict"
+   ]
+  },
+  "build_StandingChecks": {
+   "exit": 0,
+   "log_sha256": "0e67e83af20aee74f8448f29ca083b3cb52931dee2bf4ce0926381102f106041",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.21"
+   ]
+  },
+  "StandingChecks": {
+   "exit": 0,
+   "log_sha256": "e60710bb1ca908227c10679e67458c784f3ad996c09695b3c118b63a6e2ab4fd",
+   "last_lines": [
+    "standing-color-r4|assigned=true|art=ByzantineUnits_body_archer-49152|yellow=False|pixels_observed=false",
+    "standing-color-r4|FAILED|InvalidDataException|Standing asset hash changed|original_route_preserved=true",
+    "PASS 2057 production standing-source checks; Unity boundary simulated, native pixels/Mono activation unverified"
+   ]
+  },
+  "build_InstalledSentinelDeaths": {
+   "exit": 0,
+   "log_sha256": "6f81055fdda6f3f9f2593f0dd8e9ff589e7733afa94844206b11e29ec44e64be",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.14"
+   ]
+  },
+  "matte": {
+   "exit": 0,
+   "log_sha256": "afc0d2beaca6578c7d61955883d9040dd1fb4d390900cf0d8c1653faad34df5e",
+   "last_lines": [
+    "PASS: 6 matte/pairing checks; only synthetic fixtures written outside game"
+   ]
+  },
+  "build_helper": {
+   "exit": 0,
+   "log_sha256": "6f81055fdda6f3f9f2593f0dd8e9ff589e7733afa94844206b11e29ec44e64be",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.14"
+   ]
+  },
+  "build_graft": {
+   "exit": 0,
+   "log_sha256": "5219783736975c9c2296439499837c76792b3283bfbfa771502df06809d7da6a",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.62"
+   ]
+  },
+  "graft_Preview": {
+   "exit": 0,
+   "log_sha256": "b67bf0153d26e111b57dac8d0346c1a21cbcf4e52d181340ec04aa272a48e2aa",
+   "last_lines": [
+    "SCOPE PASS Preview: 559 methods preserved, 1 atlas loader, 4 sprite assignments"
+   ]
+  },
+  "graft_Units": {
+   "exit": 0,
+   "log_sha256": "10d23d8f87654ef02975618c12ba783cf3724bc1d65de0a58099f3ee6da06953",
+   "last_lines": [
+    "SCOPE PASS Units: 890 methods preserved, 1 atlas loader, 3 sprite assignments"
+   ]
+  },
+  "graft_Icon": {
+   "exit": 0,
+   "log_sha256": "59d3adbd9b3d72479beb67c53ce70aab4c0bfa4b454a5e3e94556b9df6d692cd",
+   "last_lines": [
+    "SCOPE PASS Icon: 105 methods preserved, 1 atlas loader, 3 sprite assignments"
+   ]
+  },
+  "InstalledSentinelDeaths": {
+   "exit": 0,
+   "log_sha256": "5cfba1b221f360db1cacaa2d7f1f356cc0cadf73f1af6246a171c1cbb381723c",
+   "last_lines": [
+    "PASS 7000 actual compiled installed death/corpse selector cases; live output unverified"
+   ]
+  },
+  "build_fire_startup": {
+   "exit": 0,
+   "log_sha256": "3728bec293f5469f1b0351486960887b30624fa59562983f597b9afe2ae4e503",
+   "last_lines": [
+    "    0 Error(s)",
+    "",
+    "Time Elapsed 00:00:01.87"
+   ]
+  },
+  "FireStartup": {
+   "exit": 0,
+   "log_sha256": "42d4655d546892d3992570d6899b360b41b1975bb8c4e7e6ce4ff5847a27ea11",
+   "last_lines": [
+    "PASS startup/partial_subscription_failure_restores_native_site_171049",
+    "PASS startup/partial_subscription_failure_restores_native_site_19B630",
+    "PASS startup/partial_subscription_failure_restores_native_site_18EB2F"
+   ]
+  }
+ },
+ "scopes": {
+  "ByzantinePreview": {
+   "passed": true,
+   "provider": "Preview",
+   "version": "0.1.10",
+   "capturedLoaderReturns": 1,
+   "standingLoaderContexts": 0,
+   "resolvedBodyAssignments": 4,
+   "standingAssignments": 3,
+   "standingScaleFollowups": 0,
+   "normalizedScaleInputs": 0,
+   "cleanupReturns": 0,
+   "deathObservations": 0,
+   "preservedMethods": 559,
+   "changed": [
+    "UnityEngine.Texture2D ByzantinePreview.PreviewArtLoader::LoadTexture(System.String,System.String)",
+    "System.Void ByzantinePreview.SpriteSwap::ReleaseHopliteGhost()",
+    "System.Void ByzantinePreview.SpriteSwap::ReleaseBorderRiderGhost()",
+    "System.Void ByzantinePreview.SpriteSwap::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+   ],
+   "baselineSHA256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+   "candidateSHA256": "df67047614f6431fef92b5764ec5fcd2ad1f5578dee970dead7d15efa7067754",
+   "helperSHA256": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+   "nativeHooksAdded": false,
+   "nativeWritesAdded": false
+  },
+  "ByzantineUnits": {
+   "passed": true,
+   "provider": "Units",
+   "version": "0.1.69",
+   "capturedLoaderReturns": 1,
+   "standingLoaderContexts": 1,
+   "resolvedBodyAssignments": 3,
+   "standingAssignments": 2,
+   "standingScaleFollowups": 0,
+   "normalizedScaleInputs": 0,
+   "cleanupReturns": 0,
+   "deathObservations": 1,
+   "preservedMethods": 890,
+   "changed": [
+    "ByzantineUnits.VariantArt ByzantineUnits.UnitArtLoader::Load(System.String,ByzantineUnits.UnitVariant,UnityEngine.Shader)",
+    "UnityEngine.Texture2D ByzantineUnits.UnitArtLoader::LoadTexture(System.Byte[],System.String,ByzantineUnits.ManifestPage)",
+    "System.Void ByzantineUnits.UnitSprites::ReleaseGhost()",
+    "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+    "System.Void ByzantineUnits.UnitSprites::TryDrawStockCheer(UnityEngine.SpriteRenderer,ByzantineUnits.UnitSprites/Binding,System.Int32,System.Int32,System.Boolean)"
+   ],
+   "baselineSHA256": "c86d8818fe18c770f77c66844a7586f878415f228d831b11f8604eddda3bb287",
+   "candidateSHA256": "d94b66b9a114a60b6acaba030aad1514bc77b8407fffe28c15dd748185b49734",
+   "helperSHA256": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+   "nativeHooksAdded": false,
+   "nativeWritesAdded": false
+  },
+  "ByzantineIconBearerController": {
+   "passed": true,
+   "provider": "Icon",
+   "version": "0.1.8",
+   "capturedLoaderReturns": 1,
+   "standingLoaderContexts": 0,
+   "resolvedBodyAssignments": 3,
+   "standingAssignments": 1,
+   "standingScaleFollowups": 3,
+   "normalizedScaleInputs": 3,
+   "cleanupReturns": 1,
+   "deathObservations": 0,
+   "preservedMethods": 105,
+   "changed": [
+    "UnityEngine.Texture2D ByzantineIconBearer.AttackArt::Texture(System.Byte[],ByzantineIconBearer.AttackManifest/Page)",
+    "System.Void ByzantineIconBearer.AttackArt::Dispose()",
+    "System.Void ByzantineIconBearer.Plugin::Paint()"
+   ],
+   "baselineSHA256": "6c4212650b0e79413f4f009739513490f36e0558608ffd14afae9c2e986d677c",
+   "candidateSHA256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+   "helperSHA256": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+   "nativeHooksAdded": false,
+   "nativeWritesAdded": false
+  }
+ },
+ "passed": true,
+ "installed": false,
+ "liveAcceptance": "pending",
+ "builtAtUtc": "2026-10-12T06:44:49.886018+00:00"
+}

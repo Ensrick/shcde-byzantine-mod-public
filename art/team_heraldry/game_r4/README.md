@@ -21,10 +21,13 @@ wraps the R50 production action recipe, using R52 warm-gold source materials,
 R3 field gain and the semantic white-artwork bank. Old sources and review
 outputs stay read-only. Heavy renders live outside the checkout on D:.
 
-Current stage: export preparation. No game bytes installed by R4 yet. Full
-paired export, runtime integration, committed installation, fresh dependency
-checks, lock/rollback, whole-install ABI/readback and author live verdict are
-separate remaining stages. Do not mark the standard or four work items accepted.
+Current stage: **standing/idle test INSTALLED2026-10-12** from `b2764241ce0b`.
+[Installation receipt](standing_test/install_receipt.json):345 files read back,
+751 original asset files unchanged,4605 other plugin/config files preserved,
+whole native ABI PASS29 assemblies/8 existing warnings and rollback dry-run PASS.
+Preview0.1.10, Units0.1.69, IconController0.1.8, heraldry helper0.1.0. No game
+launch or live acceptance. Full paired action bake and author color verdict
+remain pending. Do not mark the standard or four work items accepted.
 
 ## Standing-first test
 

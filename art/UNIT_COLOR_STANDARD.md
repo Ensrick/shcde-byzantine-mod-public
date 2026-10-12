@@ -7,14 +7,21 @@ on displayed yellow. The earlier clarification excludes equipment metal,
 armor trim and standard fittings from that artwork rule.
 
 The native palette, tint equation and white-on-yellow scope are confirmed.
-The R3 material calibration is a **source candidate awaiting the author's
-visual verdict**, not an installed update. Preserve existing motion/geometry
+The R3 material calibration is a **provisional in-game standing color test**.
+Preserve existing motion/geometry
 approvals; approval of a color sheet does not establish live acceptance.
 
 Author clarification, 2026-10-11: "Get those in-game before I approve, and we'll
 use this from now on if it looks good in-game". R4 test export/installation is
 authorized before the usual source gate. The look and standard remain
 provisional until that in-game verdict; the earlier praise is not final approval.
+
+The standing/idle test is INSTALLED2026-10-12 from `b2764241ce0b` for Hoplite,
+Sentinel, Vanguard kite/triangular and Icon Bearer, covering current appearances
+and eight directions. Idles hold their first approved pose for this color review;
+other actions retain their existing art. See
+[standing test receipt](team_heraldry/game_r4/standing_test/install_receipt.json).
+The complete paired action bake and adoption of the standard remain OPEN.
 
 ## Native color behavior
 

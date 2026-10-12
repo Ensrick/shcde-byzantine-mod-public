@@ -1,13 +1,16 @@
 {
-  "date": "2026-10-11",
-  "timezone": "America/Chicago",
-  "author_words": "Get those in-game before I approve, and we'll use this from now on if it looks good in-game",
-  "scope": "R3 source-color candidate and white shield/standard artwork on displayed yellow; Hoplite, Sentinel, Vanguard both shields, Icon Bearer",
-  "permission": "Test export and guarded in-game installation before normal source-art approval gate",
-  "standard_status": "provisional until author's verdict in game",
-  "look_accepted": false,
-  "installed": false,
-  "motion_approvals": "existing approvals preserved; no animation authoring in this round",
-  "first_test_author_words": "Standing/idle color test first",
-  "first_test_scope": "Temporary eight-facing first-idle-pose snapshots for all current appearances; other action banks unchanged; full bake separately pending"
+ "date": "2026-10-11",
+ "timezone": "America/Chicago",
+ "author_words": "Get those in-game before I approve, and we'll use this from now on if it looks good in-game",
+ "scope": "R3 source-color candidate and white shield/standard artwork on displayed yellow; Hoplite, Sentinel, Vanguard both shields, Icon Bearer",
+ "permission": "Test export and guarded in-game installation before normal source-art approval gate",
+ "standard_status": "provisional until author's verdict in game",
+ "look_accepted": false,
+ "installed": true,
+ "motion_approvals": "existing approvals preserved; no animation authoring in this round",
+ "first_test_author_words": "Standing/idle color test first",
+ "first_test_scope": "Temporary eight-facing first-idle-pose snapshots for all current appearances; other action banks unchanged; full bake separately pending",
+ "installedScope": "standing/idle test only; all-action bake pending",
+ "installedSourceCommit": "b2764241ce0b2effe2da3f0dbdac77876c5b056f",
+ "installedReceipt": "standing_test/install_receipt.json"
 }

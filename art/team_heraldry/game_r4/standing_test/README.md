@@ -10,8 +10,16 @@ patterns/two beard choices/two idles; Sentinel seven patterns/two idles;
 Vanguard nine patterns/two shield shapes/four idle kits; Icon Bearer idle.
 The original751 asset files and143 track tables remain read-only.
 
+**INSTALLED2026-10-12**, source `b2764241ce0b`. See
+[install_receipt.json](install_receipt.json) and
+[post_install_readback.json](post_install_readback.json).345 owned files match
+the committed bundle;4605 other plugin/config files and all751 original assets
+are unchanged. Whole native ABI PASS29 assemblies/8 pre-existing warnings;
+exact345-file rollback preconditions pass. No game launch, rendered live output
+or author verdict is claimed.
+
 Runtime is a scoped graft into actual installed Preview0.1.9, Units0.1.68
-and IconController0.1.7. Planned versions:0.1.10,0.1.69,0.1.8; helper0.1.0.
+and IconController0.1.7. Installed versions:0.1.10,0.1.69,0.1.8; helper0.1.0.
 The graft verifies every unrelated method, type layout, field, resource and
 assembly reference, and existing native hooks. It adds only managed atlas
 capture and final output callbacks; no native memory access or hooks.
