@@ -54,13 +54,15 @@ def main():
     before = {t: sha(game / t) for t in targets if (game / t).exists()}
     run(["pwsh", "-NoProfile", "-File", REPO / "tools/dependencies/check_script_extender.ps1",
          "-GamePath", game, "-OutputPath", out / "currency.json"])
+    # The GameDir spelling reaches the PDB and so the DLL's IDs: always the forward-slash form
+    # (C:/Program Files (x86)/...), which reproduces tools/abi/build_plugin_from_commit.py output.
     export = out / "export"
     archive = subprocess.run(["git", "archive", commit, "runtime/economy"], cwd=REPO,
                              capture_output=True, check=True).stdout
     tarfile.open(fileobj=io.BytesIO(archive)).extractall(export, filter="data")
     built = run(["dotnet", "build", export / PROJECT, "-c", "Release", "-nologo", "-v", "q", "--no-incremental",
                  "-p:SourceRevisionId=" + commit, "-p:ContinuousIntegrationBuild=true",
-                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + str(game)])
+                 "-p:PathMap=" + str(export) + "=/_/", "-p:GameDir=" + game.as_posix()])
     bundle.mkdir()
     shutil.copy2(export / "runtime/economy/bin/Release/net481/ByzantineArmorerUI.dll", bundle / "ByzantineArmorerUI.dll")
     info = subprocess.run(["git", "show", commit + ":runtime/economy/armorer-ui/info.json"], cwd=REPO,
