@@ -10,8 +10,9 @@ import sys
 import tarfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
-p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--game',type=Path,required=True);a=p.parse_args()
-base=a.out;plan=json.loads((base/'plan.json').read_bytes());package=base/'standing/package';out=base/'standing/committed_build';out.mkdir(exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--game',type=Path,required=True);p.add_argument('--build-folder',default='committed_build_v2');a=p.parse_args()
+assert Path(a.build_folder).name==a.build_folder
+base=a.out;plan=json.loads((base/'plan.json').read_bytes());package=base/'standing/package';out=base/'standing'/a.build_folder;out.mkdir(exist_ok=False)
 commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse',a.commit],text=True).strip()
 data=subprocess.check_output(['git','-C',str(ROOT),'archive',commit,'runtime/team-heraldry','runtime/icon-bearer/src/SpriteScale.cs','runtime/units/fire-startup-check','art/team_heraldry/game_r4'])
 export=out/'export';export.mkdir();tarfile.open(fileobj=io.BytesIO(data)).extractall(export,filter='data')
@@ -19,7 +20,7 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 recipe_files=['render_standing.py','run_standing.py','pack_standing.py','render_hoplite.py','render_sentinel.py','render_vanguard.py','render_icon.py','finish_group.py']
 for name in recipe_files:
     live=HERE/name;arch=export/'art/team_heraldry/game_r4'/name
-    assert live.read_bytes().replace(b'\r\n',b'\n')==arch.read_bytes(),('Render recipe differs from committed source',name)
+    assert live.read_bytes().replace(b'\r\n',b'\n')==arch.read_bytes().replace(b'\r\n',b'\n'),('Render recipe differs from committed source',name)
 art=json.loads((package/'asset_receipt.json').read_bytes())
 assert art['pages']==111 and art['sourceFrames']==1408 and art['rules']==298 and not art['approved']
 for name,hash in art['assets'].items():assert sha(package/name)==hash,('Packed asset changed',name)
