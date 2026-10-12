@@ -1,0 +1,148 @@
+{
+  "date_utc": "2026-10-12T23:23:36.533947+00:00",
+  "reviewer": "Codex self-review; no independent or author verdict inferred",
+  "approved_scale_source_unchanged": "f48380a990c80770163d35c78e03682a51df7096fa641c78b1f8a9dbaae9af87",
+  "actions": [
+    {
+      "action": "idle",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Idle_Saber_Review_v2.blend",
+      "scene_sha256": "74ca7df7b5a689983cd116b0d5860889893d3efd5284f46c35e7ac4918578dc0",
+      "capture_replay_samples_each": 289,
+      "visible_contact_samples": 37,
+      "native_loop_images": 144,
+      "fps": 40,
+      "period_seconds": 3.6,
+      "original_source_signatures_preserved": {
+        "meshes": 125,
+        "materials": 469,
+        "actions": 24,
+        "rest": 3,
+        "images": 97
+      },
+      "maximum_reopened_surface_error_m": 2.2810963078434554e-06,
+      "maximum_finger_limb_basis_error": 2.682209014892578e-07,
+      "maximum_loop_surface_seam_m": 0.0,
+      "review_sampling_note": "Idle20fps, walk40fps; native source40fps. GIF centisecond durations alternate20/30ms for walk, preserving800ms cycle."
+    },
+    {
+      "action": "walk",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Walk_Saber_Review_v3.blend",
+      "scene_sha256": "9d8a3df0a0a3c08170f0dc631b371c4ad29c0ae1f585a56c66ae81a4e085e5d9",
+      "capture_replay_samples_each": 65,
+      "visible_contact_samples": 65,
+      "native_loop_images": 64,
+      "fps": 40,
+      "period_seconds": 0.8,
+      "original_source_signatures_preserved": {
+        "meshes": 125,
+        "materials": 469,
+        "actions": 24,
+        "rest": 3,
+        "images": 97
+      },
+      "maximum_reopened_surface_error_m": 4.245511493028431e-06,
+      "maximum_finger_limb_basis_error": 2.682209014892578e-07,
+      "maximum_loop_surface_seam_m": 9.43933243124917e-07,
+      "review_sampling_note": "Idle20fps, walk40fps; native source40fps. GIF centisecond durations alternate20/30ms for walk, preserving800ms cycle."
+    }
+  ],
+  "actual_appearance_binding_checks": 20,
+  "actual_probe_images_inspected": 18,
+  "actual_loop_images_inspected": 208,
+  "media": {
+    "output": "C:\\Users\\danjo\\Downloads\\Mameluke_R98_Scale_Motion_Review",
+    "clips": [
+      {
+        "kind": "idle",
+        "gif": "C:\\Users\\danjo\\Downloads\\Mameluke_R98_Scale_Motion_Review\\idle.gif",
+        "sha256": "7520d2536f6834f4ec033a89d14203ab82e311efea71dd12fb3dffc260cfccde",
+        "source_phases": 72,
+        "decoded_gif_frames": 72,
+        "decoded_phase_timeline_verified": true,
+        "source_fps": 40,
+        "review_duration_ms": 3600,
+        "review_sampling_fps": 20,
+        "gif_bytes": 5506136,
+        "scene_sha256": "74ca7df7b5a689983cd116b0d5860889893d3efd5284f46c35e7ac4918578dc0"
+      },
+      {
+        "kind": "walk",
+        "gif": "C:\\Users\\danjo\\Downloads\\Mameluke_R98_Scale_Motion_Review\\walk.gif",
+        "sha256": "9fb8e1a52257e98b4e1b8043c946bdbbeaa1b16919ac98651441002bf5410632",
+        "source_phases": 32,
+        "decoded_gif_frames": 32,
+        "decoded_phase_timeline_verified": true,
+        "source_fps": 40,
+        "review_duration_ms": 800,
+        "review_sampling_fps": 40,
+        "gif_bytes": 2391513,
+        "scene_sha256": "9d8a3df0a0a3c08170f0dc631b371c4ad29c0ae1f585a56c66ae81a4e085e5d9"
+      }
+    ],
+    "background_only_composition": true,
+    "no_artistic_model_recoloring": true,
+    "gif_palette": "224-color shared presentation palette; source PNG/shaders unchanged",
+    "all_consumed_native_png_sha256_and_actual_alpha_bounds_verified": true,
+    "author_review": "pending",
+    "installed": false
+  },
+  "visual_review": {
+    "date": "2026-10-12",
+    "reviewer": "Codex self-review",
+    "native_review_complete": true,
+    "scope": "Saber loadout, representative ruddy/gold approved scale appearance: complete relaxed idle and slow walk only.",
+    "native_images_inspected": {
+      "idle_game": 72,
+      "idle_side": 72,
+      "walk_game": 32,
+      "walk_side": 32,
+      "three_angle_probes": 18
+    },
+    "decoded_gif_frames_inspected": {
+      "idle": 72,
+      "walk": 32
+    },
+    "method": "Inspected all four complete native phase sheets, all three-view probes, critical native full-size stills, and five paginated decoded GIF sheets. Composition also verifies the actual decoded image at every source phase time. This is static complete-sequence inspection and timing verification; no real-time playback or author perceptual verdict is claimed.",
+    "observations": [
+      "Head and neck remain seated against the current scale collar through both complete sequences; no detached skull or dropped shoulders observed.",
+      "Shield/saber retain their accepted mounts, original hand posture and whole rider motion. No new visible hand warp observed.",
+      "The complete walking horse is visible, and the rider follows the saddle throughout the loop.",
+      "Existing fitted rear/front horse panels fold with the donor gait; no flattening, new simulation or new raw geometry edit.",
+      "Ruddy armor, gold rim/eagles, original leather crossed straps and red cloth retained. Full ten-finish binding checks are separate from rendered representative-color review.",
+      "Fixed camera and loop joins remain consistent; every consumed native PNG passed hash and actual alpha-border checks."
+    ],
+    "limits": "Finite geometric/sample checks and visual inspection, not continuous clearance or all equipment/variants coverage. Full teams/coats/loadouts, mounted shooting and other scale actions remain open.",
+    "author_review": "pending",
+    "independent_review": false,
+    "installed": false
+  },
+  "recipe_sha256": {
+    "appearance.py": "61aac62cc14bf3200337301555782891914b22b62177106814c54386e64e0a77",
+    "binding_receipt_failure\\build.py": "95d7d9125e6f9c177e312a02180771ae0e415682813d25aa73727a6108a770b8",
+    "binding_receipt_failure\\contacts.py": "a67062f891e155bd91d1d882fe8f2a77995e77f89e205b6a7ce2b12e99342686",
+    "binding_receipt_failure\\motion.py": "b85929eff41355285ddd377c184f34f5b64207fe98a2ba90382c5553b75b6eef",
+    "binding_receipt_failure\\reproduce.py": "822afe9390a77ba87b3ee55f0e0603c44415187612e675cb73eaf9c914b4ccc5",
+    "build.py": "987491c9b22aef654bb63f785346727d91c10a59b01b23da9c5ddbc424c3d378",
+    "capture.py": "32506a2f85c4981ed6a4caecd98ef6ecab1e681f38217efaba833b57b36e4f89",
+    "compose.py": "89fcfb917179f76886fef1ee2f72457b392252f717e4ea6abe3eb7ee372bc87d",
+    "contacts.py": "b3a8ee49aad461762bb1124d34738991f0ae0e9fbfe56681329455ad21462491",
+    "decode_review.py": "4ae9bf723eaebf8d0ac3b7b995bc50c13b4a3968482c7a333df4203898707087",
+    "finalize_review.py": "1d1860e81fbe939910c98c5b436d9b61a4584a3e35c96626d60078e4958d9f58",
+    "framing_failure\\render.py": "e653f923b6b322451a22c1f876c000287d5eb3c7a346fa137c2572bd094948b7",
+    "framing_inventory.py": "187d244f35d2366a609cfbae3bf1c19bf647435620450d0fc0fbbbd1050170c7",
+    "inventory.py": "9434a9db135305528d3ff0b602ec59d9652f47f95fa355038d9e0ea161c1eeaf",
+    "memory_failure\\build.py": "5334f6605c177a5dcfea97f3ea50cbb6350729216a6219ec965ccfd279119234",
+    "memory_failure\\motion.py": "cc47dcd908439d3793f56dad56ecbb0c5956a9ec9208e00eced2ea5dd35bd07d",
+    "motion.py": "12df4e46837b997fb957f5403ada8177264e44320fb55f04ed3398cd8767d2c4",
+    "native_dependencies.py": "9263a0e27a76d3368f0f791c00f9f536de1a724e21726aeda7a2c2c2f5819b3b",
+    "package_review.py": "a23745dc3ba66c2ca980f52314b897ab5258fb7a83d0ffae1b9b3ac34f9cd4f3",
+    "preview_sheets.py": "10f0db8f79392db58a066540b9d79c759e2fe4534ea0599d74fcc8ceb6efa5f7",
+    "progress_idle.py": "55c9527fe8ffbbda6cd9dee0d9fd34f82ccee2be061ebebefacb628618bf1855",
+    "render.py": "a1cf8263511f179058733fd346384bb3c02fd60db6dddaeb5fbc7dd8a48bf82c",
+    "verify_appearances.py": "3531074170b19b33541535262c5e4064236cdb29f2e6adad084073bf0f9c7a91"
+  },
+  "state": "READY FOR AUTHOR NATIVE REVIEW: saber relaxed idle and slow walk only",
+  "author_review": "pending",
+  "installed": false,
+  "remaining": "All other fitted-scale actions/loadouts, full eight-facing teams/horse/appearance gallery, independent mounted-bow aim/gait/layer gates, sprites/runtime/game acceptance."
+}

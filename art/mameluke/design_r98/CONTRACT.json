@@ -1,0 +1,22 @@
+{
+  "request": "Do it: check approved scale outfit on existing mounted animations before sprite export",
+  "source": "R97 approved full scale-mail native",
+  "actions": [
+    "relaxed idle",
+    "slow walk"
+  ],
+  "allowed": [
+    "new whole-actor/horse/dependent gear animation bindings",
+    "new independent actions and baked display motion where needed"
+  ],
+  "protected": [
+    "approved static anatomy and head/neck correction",
+    "original finger local bases",
+    "all original geometry/UV/weights/materials",
+    "shield palm-relative attitude",
+    "gear grips",
+    "horse gait timing"
+  ],
+  "review": "full mounted Cycles multi-angle loops; author approval pending",
+  "installed": false
+}

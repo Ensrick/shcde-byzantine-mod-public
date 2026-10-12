@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "version": "old",
+      "json_serializable": false,
+      "key_types": [
+        "Object"
+      ],
+      "evidence": "keys must be str, int, float, bool or None, not Object"
+    },
+    {
+      "version": "corrected",
+      "json_serializable": true,
+      "key_types": [
+        "str"
+      ],
+      "evidence": "{\"Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor\": \"Mameluke_R98_Walk_Rear\", \"Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather\": \"Mameluke_R98_Walk_Rear_Trim\", \"Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor\": \"Mameluke_R98_Walk_Front\", \"Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath\": \"Mameluke_R98_Walk_Front_Trim\", \"Mameluke_R56_Saddle_Rear_Coverage_Underlap\": \"Mameluke_R98_Walk_Saddle_Underlap\"}"
+    }
+  ],
+  "old_contact_helper_missing": true,
+  "corrected_contact_helper": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\shield_collision_r71\\contact_geometry.py",
+  "helper_sha256": "8d7d91deda5fbea0691e514cf239fc788b52704794ca7338edcd98d68c1b3d47",
+  "failed_walk_scene_sha256": "9e46ce0ea7fe6ce31b86e16bea72b042b8103af38b834a476d96b1ce2a51b962",
+  "failed_scripts": {
+    "motion.py": "b85929eff41355285ddd377c184f34f5b64207fe98a2ba90382c5553b75b6eef",
+    "build.py": "95d7d9125e6f9c177e312a02180771ae0e415682813d25aa73727a6108a770b8",
+    "contacts.py": "a67062f891e155bd91d1d882fe8f2a77995e77f89e205b6a7ce2b12e99342686"
+  },
+  "approved_source_unchanged": true,
+  "scope": "No geometry/pose/threshold changes: old mutable request-name list gives Object JSON keys, corrected independent string list serializes actual loaded objects. Contact helper import resolves its actual maintained location. Native contact verdict remains separate."
+}

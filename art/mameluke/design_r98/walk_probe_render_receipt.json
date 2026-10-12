@@ -1,0 +1,146 @@
+{
+  "scene_sha256": "9d8a3df0a0a3c08170f0dc631b371c4ad29c0ae1f585a56c66ae81a4e085e5d9",
+  "lighting_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "render_only_bow_inputs": {
+    "recurve_bow.blend": "c53850dce782b6813a3a75a712cabc8f050328a36acd0fb98eaae48fa5ba2410",
+    "recurve_bow.json": "5af6e818e02ba045498de56cf702b196db04054593af93c022a1a44bf2024d56"
+  },
+  "renderer": "Cycles CPU, production hoplite-b lighting, Standard color management, original node materials",
+  "framing": {
+    "game": {
+      "direction": [
+        -0.7,
+        1.0,
+        -0.7047458170621991
+      ],
+      "target": [
+        0.23481644690036774,
+        0.04903605952858925,
+        1.2938135862350464
+      ],
+      "ortho_m": 4.927803233084438
+    },
+    "side": {
+      "direction": [
+        1.0,
+        0.0,
+        -0.16
+      ],
+      "target": [
+        0.07628767937421799,
+        -0.005926522891968489,
+        1.4336265325546265
+      ],
+      "ortho_m": 4.385017092406761
+    },
+    "back": {
+      "direction": [
+        0.7,
+        -1.0,
+        -0.2
+      ],
+      "target": [
+        0.20840191841125488,
+        0.08677791059017181,
+        1.409608244895935
+      ],
+      "ortho_m": 4.804263172055098
+    }
+  },
+  "images": [
+    {
+      "view": "game",
+      "frame": 1.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\game_0002.png",
+      "sha256": "5f6adf353b3b18a2bdb4a39018f82cd065b5e7a921021bbc646a4bc45b49d22f",
+      "projected_bounds": [
+        0.08382512386623131,
+        0.9114506348098268
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 9.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\game_0018.png",
+      "sha256": "8d2037aa4057f713cc2fa4b6f4fa71835c361574de0eda1e76675603b1337f89",
+      "projected_bounds": [
+        0.09047780764988533,
+        0.9158339919279415
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 21.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\game_0042.png",
+      "sha256": "0b807e1c742e1604cdf6f22b816e5fdc55e01edbad155410158e73962d83c5ff",
+      "projected_bounds": [
+        0.09110848901166307,
+        0.9199999205086069
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 1.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\side_0002.png",
+      "sha256": "6fc2fd7e050c6a374e398fd51ef02878183cb0414e680fa3a7f08436f36d39f3",
+      "projected_bounds": [
+        0.079999999945782,
+        0.919999999945782
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 9.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\side_0018.png",
+      "sha256": "8e07911e2c40e5fc7c571790973116d54f6ffba491815651bc0f98d70c86240f",
+      "projected_bounds": [
+        0.08386225645523232,
+        0.9129631447004876
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 21.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\side_0042.png",
+      "sha256": "4d035a70ddb3be086343ab2e1e1ae811aad82c7f2e9a5268096b8b5278863c77",
+      "projected_bounds": [
+        0.08114816149074217,
+        0.9173928126931109
+      ]
+    },
+    {
+      "view": "back",
+      "frame": 1.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\back_0002.png",
+      "sha256": "e12c4ec03d84fe20d5e750be520d3fe9c199d1abd856bad2ee502500583a4256",
+      "projected_bounds": [
+        0.0800002133746896,
+        0.911319299820799
+      ]
+    },
+    {
+      "view": "back",
+      "frame": 9.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\back_0018.png",
+      "sha256": "cf997bf14b31e4e5cb2e017ed66c6294ac9ee1f45a1a1884419fcd28afdd1318",
+      "projected_bounds": [
+        0.08742645196029225,
+        0.9181112074229929
+      ]
+    },
+    {
+      "view": "back",
+      "frame": 21.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\walk_probe\\back_0042.png",
+      "sha256": "0f6b209e87fa41e3735b0c087f87c8ef05fbfe3fbb6c4febca74afc9252c90b1",
+      "projected_bounds": [
+        0.0939003665788754,
+        0.9194062199582094
+      ]
+    }
+  ],
+  "original_sources_unchanged": true,
+  "native_pose_before_after_render_checked": true,
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,49 @@
+{
+  "idle": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+    "sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+    "frames": [
+      1.0,
+      145.0
+    ],
+    "sample_count": 289,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013713954016566277,
+      "spine_02": 0.015996595844626427,
+      "spine_03": 0.015996528789401054,
+      "neck_01": 0.08279476030054411,
+      "Head": 0.08645394304403453
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\idle_source.npz",
+    "cache_sha256": "dd940a5eda6cdf1a31f986e264e29b9f4eacd4a0ba55bd15191cd4abf46e752e",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R74_Relaxed_saber_Shared_Humanoid_CC0_Rig",
+      "Mameluke_R74_Relaxed_saber_AnimalArmature"
+    ]
+  },
+  "walk": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r83\\Mameluke_R83_Slow_Walk_Saber_Review.blend",
+    "sha256": "ca495352d15e702f226de1e12af9508271acde5463510dc0f78b7f4aec051557",
+    "frames": [
+      1.0,
+      33.0
+    ],
+    "sample_count": 65,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013553973287343979,
+      "spine_02": 0.008559301495552063,
+      "spine_03": 0.004635976627469063,
+      "neck_01": 0.00428167125210166
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\walk_source.npz",
+    "cache_sha256": "52863ebfba989724cebe04779d35deccfa772eb50132cce3fa3383f1c0422181",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R83_Saber_Walk_Rider",
+      "Mameluke_R81_Walk_Horse"
+    ]
+  }
+}

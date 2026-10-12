@@ -1,0 +1,3053 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Walk_Saber_Review_v3.blend",
+  "scene_sha256": "9d8a3df0a0a3c08170f0dc631b371c4ad29c0ae1f585a56c66ae81a4e085e5d9",
+  "approved_scale_source_sha256": "f48380a990c80770163d35c78e03682a51df7096fa641c78b1f8a9dbaae9af87",
+  "motion_source": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r83\\Mameluke_R83_Slow_Walk_Saber_Review.blend",
+    "sha256": "ca495352d15e702f226de1e12af9508271acde5463510dc0f78b7f4aec051557",
+    "frames": [
+      1.0,
+      33.0
+    ],
+    "sample_count": 65,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013553973287343979,
+      "spine_02": 0.008559301495552063,
+      "spine_03": 0.004635976627469063,
+      "neck_01": 0.00428167125210166
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\walk_source.npz",
+    "cache_sha256": "52863ebfba989724cebe04779d35deccfa772eb50132cce3fa3383f1c0422181",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R83_Saber_Walk_Rider",
+      "Mameluke_R81_Walk_Horse"
+    ]
+  },
+  "frames": [
+    1,
+    33
+  ],
+  "fps": 40,
+  "period_seconds": 0.8,
+  "original_finger_bases_exact": 40,
+  "original_rig_rest_geometry_material_image_action_signatures": {
+    "meshes": 125,
+    "materials": 469,
+    "actions": 24,
+    "rest": 3,
+    "images": 97
+  },
+  "display_mapping": {
+    "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor": "Mameluke_R98_Walk_Rear",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather": "Mameluke_R98_Walk_Rear_Trim",
+    "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor": "Mameluke_R98_Walk_Front",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath": "Mameluke_R98_Walk_Front_Trim",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "Mameluke_R98_Walk_Saddle_Underlap"
+  },
+  "hidden_originals": [
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R10_Front_Leather_Hem",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap"
+  ],
+  "relative_mounts": {
+    "Mameluke_Sabre_Roll_Corrected_R10": [
+      [
+        -0.051215194165706635,
+        -0.9325667023658752,
+        0.22202801704406738,
+        -0.03384394943714142
+      ],
+      [
+        0.30196264386177063,
+        -0.2267197072505951,
+        -0.8826189041137695,
+        0.10718372464179993
+      ],
+      [
+        0.9098328351974487,
+        0.022750183939933777,
+        0.30542856454849243,
+        0.05781176686286926
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Mameluke_Seljuk_Eagle_Shield_R28": [
+      [
+        -0.04872337356209755,
+        0.17729796469211578,
+        0.04664129391312599,
+        -0.08091935515403748
+      ],
+      [
+        -0.1639777421951294,
+        -0.06372764706611633,
+        0.07095086574554443,
+        0.2374715805053711
+      ],
+      [
+        0.08198339492082596,
+        -0.02209438942372799,
+        0.1696304827928543,
+        0.010517559945583344
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "loop_seams_m": {
+    "world": 3.725290298461914e-09,
+    "horse_world": 0.0,
+    "saber": 8.344650268554688e-07,
+    "shield": 2.9802322387695312e-08,
+    "head": 2.4020402999980206e-07,
+    "torso": 9.43933243124917e-07,
+    "rider_bases": 7.450580596923828e-09
+  },
+  "captured_checks": [
+    {
+      "frame": 1.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 5.066394805908203e-07,
+      "shield_mount_error": 1.1548399925231934e-07,
+      "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023023221641778946,
+        "mean": 0.03665474468531708,
+        "maximum": 0.04583093151450157,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4705179047030288
+    },
+    {
+      "frame": 1.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 2.086162567138672e-07,
+      "shield_mount_error": 1.1920928955078125e-07,
+      "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023025598376989365,
+        "mean": 0.03665558473827938,
+        "maximum": 0.04583035781979561,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.477562178926975
+    },
+    {
+      "frame": 2.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.364418029785156e-07,
+      "saber_mount_error": 2.384185791015625e-07,
+      "shield_mount_error": 1.862645149230957e-07,
+      "source_relative_native_bone_length_error_m": 2.1606683731079102e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02302858605980873,
+        "mean": 0.036656464372451104,
+        "maximum": 0.045829709619283676,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4846039074454476
+    },
+    {
+      "frame": 2.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.980232238769531e-07,
+      "saber_mount_error": 7.748603820800781e-07,
+      "shield_mount_error": 6.705522537231445e-08,
+      "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.0230360496789217,
+        "mean": 0.03665848712747296,
+        "maximum": 0.045827120542526245,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4908701082578295
+    },
+    {
+      "frame": 3.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 8.940696716308594e-07,
+      "shield_mount_error": 3.91155481338501e-08,
+      "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023043891414999962,
+        "mean": 0.03666078563158711,
+        "maximum": 0.04582475125789642,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4971333604323815
+    },
+    {
+      "frame": 3.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 9.5367431640625e-07,
+      "shield_mount_error": 1.043081283569336e-07,
+      "source_relative_native_bone_length_error_m": 1.1175870895385742e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023056136444211006,
+        "mean": 0.036664469012369715,
+        "maximum": 0.045821599662303925,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4990108655340797
+    },
+    {
+      "frame": 4.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 1.0579824447631836e-06,
+      "shield_mount_error": 1.4156103134155273e-07,
+      "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02306823618710041,
+        "mean": 0.0366678653905789,
+        "maximum": 0.04581747204065323,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5008805494554935
+    },
+    {
+      "frame": 4.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.364418029785156e-07,
+      "saber_mount_error": 2.682209014892578e-07,
+      "shield_mount_error": 8.009374141693115e-08,
+      "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023082168772816658,
+        "mean": 0.03667220248219868,
+        "maximum": 0.04581412300467491,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5025146124724407
+    },
+    {
+      "frame": 5.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 5.960464477539062e-07,
+      "shield_mount_error": 9.499490261077881e-08,
+      "source_relative_native_bone_length_error_m": 1.341104507446289e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023096419870853424,
+        "mean": 0.036676436895504594,
+        "maximum": 0.04581000655889511,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.504135015169025
+    },
+    {
+      "frame": 5.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.980232238769531e-07,
+      "saber_mount_error": 6.258487701416016e-07,
+      "shield_mount_error": 4.0978193283081055e-08,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.0231095589697361,
+        "mean": 0.03668011197199424,
+        "maximum": 0.045805834233760834,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5057571494137647
+    },
+    {
+      "frame": 6.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 2.682209014892578e-07,
+      "shield_mount_error": 1.1548399925231934e-07,
+      "source_relative_native_bone_length_error_m": 2.3096799850463867e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023122578859329224,
+        "mean": 0.03668403943690161,
+        "maximum": 0.04580213874578476,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5073710923205508
+    },
+    {
+      "frame": 6.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 7.152557373046875e-07,
+      "shield_mount_error": 1.8812716007232666e-07,
+      "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023131974041461945,
+        "mean": 0.03668689914047718,
+        "maximum": 0.04579949378967285,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5075444037648056
+    },
+    {
+      "frame": 7.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 4.507601261138916e-07,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 2.5331974029541016e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023141484707593918,
+        "mean": 0.03668978693895042,
+        "maximum": 0.045797642320394516,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5077105294675484
+    },
+    {
+      "frame": 7.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.172325134277344e-07,
+      "saber_mount_error": 4.172325134277344e-07,
+      "shield_mount_error": 2.0489096641540527e-07,
+      "source_relative_native_bone_length_error_m": 1.043081283569336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023145772516727448,
+        "mean": 0.0366908791474998,
+        "maximum": 0.045795995742082596,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5060678168151838
+    },
+    {
+      "frame": 8.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 2.8312206268310547e-07,
+      "shield_mount_error": 1.4901161193847656e-07,
+      "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02315000630915165,
+        "mean": 0.03669212223030627,
+        "maximum": 0.045794904232025146,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5044301895022147
+    },
+    {
+      "frame": 8.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.662441253662109e-07,
+      "saber_mount_error": 5.364418029785156e-07,
+      "shield_mount_error": 5.029141902923584e-08,
+      "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314981073141098,
+        "mean": 0.036692142797013126,
+        "maximum": 0.04579521343111992,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.501655360372123
+    },
+    {
+      "frame": 9.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.364418029785156e-07,
+      "saber_mount_error": 1.1026859283447266e-06,
+      "shield_mount_error": 1.0058283805847168e-07,
+      "source_relative_native_bone_length_error_m": 9.685754776000977e-08,
+      "protected_scale_error": 1.1920928955078125e-07,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314918301999569,
+        "mean": 0.036692084511741996,
+        "maximum": 0.04579562321305275,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4988792008032485
+    },
+    {
+      "frame": 9.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 6.016343832015991e-07,
+      "shield_mount_error": 9.313225746154785e-08,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314600721001625,
+        "mean": 0.036691004099945225,
+        "maximum": 0.04579629376530647,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4964745294139525
+    },
+    {
+      "frame": 10.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 6.109476089477539e-07,
+      "saber_mount_error": 4.470348358154297e-07,
+      "shield_mount_error": 1.8440186977386475e-07,
+      "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023142464458942413,
+        "mean": 0.03669004778688153,
+        "maximum": 0.04579707235097885,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.494064911366642
+    },
+    {
+      "frame": 10.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 3.5762786865234375e-07,
+      "shield_mount_error": 8.009374141693115e-08,
+      "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02313673309981823,
+        "mean": 0.03668814990669489,
+        "maximum": 0.045798927545547485,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4918454685934355
+    },
+    {
+      "frame": 11.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 1.471489667892456e-07,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 2.60770320892334e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023130428045988083,
+        "mean": 0.0366864213719964,
+        "maximum": 0.04580055549740791,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4896245352471358
+    },
+    {
+      "frame": 11.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 9.5367431640625e-07,
+      "shield_mount_error": 7.078051567077637e-08,
+      "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023122165352106094,
+        "mean": 0.03668401398075124,
+        "maximum": 0.04580318555235863,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4845649190111334
+    },
+    {
+      "frame": 12.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.023313522338867e-07,
+      "saber_mount_error": 4.470348358154297e-07,
+      "shield_mount_error": 1.0058283805847168e-07,
+      "source_relative_native_bone_length_error_m": 1.0058283805847168e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023113733157515526,
+        "mean": 0.03668152641815444,
+        "maximum": 0.045805349946022034,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4795108977762161
+    },
+    {
+      "frame": 12.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.980232238769531e-07,
+      "saber_mount_error": 1.043081283569336e-06,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 1.2665987014770508e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023103784769773483,
+        "mean": 0.03667867905460298,
+        "maximum": 0.04580819979310036,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4688027232251035
+    },
+    {
+      "frame": 13.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 6.258487701416016e-07,
+      "saber_mount_error": 8.642673492431641e-07,
+      "shield_mount_error": 2.9802322387695312e-08,
+      "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02309398725628853,
+        "mean": 0.03667570177155236,
+        "maximum": 0.04581058397889137,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4580951794061126
+    },
+    {
+      "frame": 13.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 7.152557373046875e-07,
+      "shield_mount_error": 1.5273690223693848e-07,
+      "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02308356575667858,
+        "mean": 0.036672679552187525,
+        "maximum": 0.04581363871693611,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4564751836950163
+    },
+    {
+      "frame": 14.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 2.2351741790771484e-07,
+      "shield_mount_error": 1.564621925354004e-07,
+      "source_relative_native_bone_length_error_m": 1.4156103134155273e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023073459044098854,
+        "mean": 0.03666960300567249,
+        "maximum": 0.04581640660762787,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4548562557381244
+    },
+    {
+      "frame": 14.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 3.5762786865234375e-07,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023063791915774345,
+        "mean": 0.03666676813736558,
+        "maximum": 0.04581873118877411,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.461006579320303
+    },
+    {
+      "frame": 15.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.980232238769531e-07,
+      "saber_mount_error": 7.450580596923828e-07,
+      "shield_mount_error": 8.381903171539307e-08,
+      "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02305438742041588,
+        "mean": 0.03666397572184602,
+        "maximum": 0.04582139477133751,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4671604094298043
+    },
+    {
+      "frame": 15.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 3.2782554626464844e-07,
+      "shield_mount_error": 5.774199962615967e-08,
+      "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023046433925628662,
+        "mean": 0.036661634144062795,
+        "maximum": 0.04582341015338898,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4736149867524733
+    },
+    {
+      "frame": 16.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 7.152557373046875e-07,
+      "shield_mount_error": 1.6391277313232422e-07,
+      "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023038923740386963,
+        "mean": 0.03665945616861185,
+        "maximum": 0.04582580551505089,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.480072008968715
+    },
+    {
+      "frame": 16.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 4.76837158203125e-07,
+      "shield_mount_error": 1.4156103134155273e-07,
+      "source_relative_native_bone_length_error_m": 1.043081283569336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023033596575260162,
+        "mean": 0.03665768882880608,
+        "maximum": 0.04582659900188446,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4834595907920711
+    },
+    {
+      "frame": 17.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 4.917383193969727e-07,
+      "shield_mount_error": 1.8812716007232666e-07,
+      "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023028360679745674,
+        "mean": 0.036656093473235764,
+        "maximum": 0.045828163623809814,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4868501444974318
+    },
+    {
+      "frame": 17.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 1.1622905731201172e-06,
+      "shield_mount_error": 6.705522537231445e-08,
+      "source_relative_native_bone_length_error_m": 1.0058283805847168e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023026062175631523,
+        "mean": 0.03665555090022584,
+        "maximum": 0.04582874849438667,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4910240691178085
+    },
+    {
+      "frame": 18.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 5.885958671569824e-07,
+      "shield_mount_error": 6.146728992462158e-08,
+      "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02302359975874424,
+        "mean": 0.03665477642789483,
+        "maximum": 0.045829854905605316,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4951996576358755
+    },
+    {
+      "frame": 18.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 8.940696716308594e-07,
+      "shield_mount_error": 4.470348358154297e-08,
+      "source_relative_native_bone_length_error_m": 2.60770320892334e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02302420325577259,
+        "mean": 0.03665503727582594,
+        "maximum": 0.04582919552922249,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4991518613178432
+    },
+    {
+      "frame": 19.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.3213367462158203e-07,
+      "saber_mount_error": 2.0116567611694336e-07,
+      "shield_mount_error": 1.9185245037078857e-07,
+      "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023024916648864746,
+        "mean": 0.03665529975357155,
+        "maximum": 0.045829273760318756,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5031058270811912
+    },
+    {
+      "frame": 19.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 8.195638656616211e-07,
+      "shield_mount_error": 2.7939677238464355e-08,
+      "source_relative_native_bone_length_error_m": 2.682209014892578e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02302955649793148,
+        "mean": 0.036656772795443736,
+        "maximum": 0.045828480273485184,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5062538613778735
+    },
+    {
+      "frame": 20.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 7.748603820800781e-07,
+      "shield_mount_error": 1.1175870895385742e-07,
+      "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023034177720546722,
+        "mean": 0.03665791420886914,
+        "maximum": 0.0458267480134964,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.509401898271893
+    },
+    {
+      "frame": 20.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 3.0547380447387695e-07,
+      "shield_mount_error": 8.195638656616211e-08,
+      "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02304302342236042,
+        "mean": 0.03666053883110484,
+        "maximum": 0.04582417383790016,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5107162453632903
+    },
+    {
+      "frame": 21.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 6.556510925292969e-07,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 1.043081283569336e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023051295429468155,
+        "mean": 0.03666306659579277,
+        "maximum": 0.045822642743587494,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120253838352364
+    },
+    {
+      "frame": 21.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 2.980232238769531e-07,
+      "shield_mount_error": 2.9802322387695312e-08,
+      "source_relative_native_bone_length_error_m": 1.7136335372924805e-07,
+      "protected_scale_error": 1.1920928955078125e-07,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023062950000166893,
+        "mean": 0.03666663092250625,
+        "maximum": 0.04581918194890022,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120331410457581
+    },
+    {
+      "frame": 22.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 4.3213367462158203e-07,
+      "shield_mount_error": 4.0978193283081055e-08,
+      "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+      "protected_scale_error": 1.1920928955078125e-07,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02307460457086563,
+        "mean": 0.036670075341438256,
+        "maximum": 0.04581607133150101,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120429382264988
+    },
+    {
+      "frame": 22.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 1.043081283569336e-06,
+      "shield_mount_error": 2.123415470123291e-07,
+      "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023087138310074806,
+        "mean": 0.03667375755806764,
+        "maximum": 0.045812543481588364,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120366702452497
+    },
+    {
+      "frame": 23.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 2.384185791015625e-07,
+      "shield_mount_error": 6.51925802230835e-08,
+      "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023099690675735474,
+        "mean": 0.036677387775853276,
+        "maximum": 0.045809343457221985,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120222340016136
+    },
+    {
+      "frame": 23.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 4.377216100692749e-07,
+      "shield_mount_error": 1.6391277313232422e-07,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02311127632856369,
+        "mean": 0.036680731999998294,
+        "maximum": 0.045806191861629486,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5120051195870379
+    },
+    {
+      "frame": 24.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 7.152557373046875e-07,
+      "shield_mount_error": 5.960464477539063e-08,
+      "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023122895509004593,
+        "mean": 0.036684179600949086,
+        "maximum": 0.04580260068178177,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5119798775310194
+    },
+    {
+      "frame": 24.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.980232238769531e-07,
+      "saber_mount_error": 8.940696716308594e-07,
+      "shield_mount_error": 8.568167686462402e-08,
+      "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023131361231207848,
+        "mean": 0.036686467938125134,
+        "maximum": 0.045800015330314636,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.511318481656568
+    },
+    {
+      "frame": 25.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 3.5762786865234375e-07,
+      "shield_mount_error": 8.568167686462402e-08,
+      "source_relative_native_bone_length_error_m": 1.4156103134155273e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023139994591474533,
+        "mean": 0.03668932834019264,
+        "maximum": 0.04579802230000496,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5106621978509227
+    },
+    {
+      "frame": 25.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 1.1920928955078125e-06,
+      "saber_mount_error": 1.1026859283447266e-06,
+      "shield_mount_error": 1.4156103134155273e-07,
+      "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023144613951444626,
+        "mean": 0.0366905954045554,
+        "maximum": 0.045796606689691544,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.508907754550827
+    },
+    {
+      "frame": 26.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 4.76837158203125e-07,
+      "shield_mount_error": 5.587935447692871e-08,
+      "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314903400838375,
+        "mean": 0.03669175893689195,
+        "maximum": 0.04579516872763634,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5071524793546638
+    },
+    {
+      "frame": 26.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 7.152557373046875e-07,
+      "saber_mount_error": 1.7136335372924805e-07,
+      "shield_mount_error": 1.1548399925231934e-07,
+      "source_relative_native_bone_length_error_m": 1.341104507446289e-07,
+      "protected_scale_error": 1.1920928955078125e-07,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314941957592964,
+        "mean": 0.03669217725594839,
+        "maximum": 0.04579538851976395,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5045334693531245
+    },
+    {
+      "frame": 27.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 7.301568984985352e-07,
+      "shield_mount_error": 1.0244548320770264e-07,
+      "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+      "protected_scale_error": 1.1920928955078125e-07,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02314937673509121,
+        "mean": 0.03669202389816443,
+        "maximum": 0.04579513147473335,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.5019132498614232
+    },
+    {
+      "frame": 27.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 5.21540641784668e-07,
+      "shield_mount_error": 1.043081283569336e-07,
+      "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023143289610743523,
+        "mean": 0.036690236922974385,
+        "maximum": 0.045796677470207214,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4989752173645805
+    },
+    {
+      "frame": 28.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 8.344650268554688e-07,
+      "saber_mount_error": 1.9371509552001953e-07,
+      "shield_mount_error": 5.21540641784668e-08,
+      "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02313719317317009,
+        "mean": 0.03668847198908528,
+        "maximum": 0.0457988977432251,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.496035224172268
+    },
+    {
+      "frame": 28.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 3.5762786865234375e-07,
+      "saber_mount_error": 2.980232238769531e-07,
+      "shield_mount_error": 5.4016709327697754e-08,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023124724626541138,
+        "mean": 0.036684746543566384,
+        "maximum": 0.04580208286643028,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.491632718307709
+    },
+    {
+      "frame": 29.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 9.834766387939453e-07,
+      "shield_mount_error": 2.514570951461792e-07,
+      "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02311219461262226,
+        "mean": 0.03668108729956051,
+        "maximum": 0.04580497369170189,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4872245480244148
+    },
+    {
+      "frame": 29.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.960464477539062e-07,
+      "saber_mount_error": 4.6193599700927734e-07,
+      "shield_mount_error": 1.2293457984924316e-07,
+      "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023096205666661263,
+        "mean": 0.036676276164750256,
+        "maximum": 0.04580986127257347,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4751616092922846
+    },
+    {
+      "frame": 30.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 8.940696716308594e-07,
+      "saber_mount_error": 2.980232238769531e-07,
+      "shield_mount_error": 1.2852251529693604e-07,
+      "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02308007702231407,
+        "mean": 0.03667138641079267,
+        "maximum": 0.045814014971256256,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4630848584362595
+    },
+    {
+      "frame": 30.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.76837158203125e-07,
+      "saber_mount_error": 5.234032869338989e-07,
+      "shield_mount_error": 3.725290298461914e-08,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.0230651143938303,
+        "mean": 0.03666689844491581,
+        "maximum": 0.04581867903470993,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4558444966818231
+    },
+    {
+      "frame": 31.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 4.172325134277344e-07,
+      "saber_mount_error": 6.556510925292969e-07,
+      "shield_mount_error": 7.078051567077637e-08,
+      "source_relative_native_bone_length_error_m": 1.1175870895385742e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.0230500940233469,
+        "mean": 0.03666281459542612,
+        "maximum": 0.04582320898771286,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4485948787312783
+    },
+    {
+      "frame": 31.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 3.2782554626464844e-07,
+      "shield_mount_error": 1.3969838619232178e-07,
+      "source_relative_native_bone_length_error_m": 1.2665987014770508e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.02304016426205635,
+        "mean": 0.03665968092779318,
+        "maximum": 0.0458260178565979,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.452827588552726
+    },
+    {
+      "frame": 32.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 5.364418029785156e-07,
+      "saber_mount_error": 4.470348358154297e-07,
+      "shield_mount_error": 6.332993507385254e-08,
+      "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023029904812574387,
+        "mean": 0.03665679848442475,
+        "maximum": 0.04582896828651428,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.457061624201507
+    },
+    {
+      "frame": 32.5,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 7.450580596923828e-07,
+      "shield_mount_error": 1.4156103134155273e-07,
+      "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023026322945952415,
+        "mean": 0.03665561585997542,
+        "maximum": 0.04582980275154114,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4637932130562612
+    },
+    {
+      "frame": 33.0,
+      "unchanged_limb_finger_basis_error": 8.940696716308594e-08,
+      "horse_surface_error_m": 2.384185791015625e-07,
+      "saber_mount_error": 4.470348358154297e-07,
+      "shield_mount_error": 8.195638656616211e-08,
+      "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+      "protected_scale_error": 5.960464477539063e-08,
+      "neck_head_local_translation_error_m": 0.0,
+      "actual_lower_neck_collar_distance_m": {
+        "minimum": 0.023023221641778946,
+        "mean": 0.03665474468531708,
+        "maximum": 0.04583093151450157,
+        "nonempty_vertices": 24
+      },
+      "saber_floor_m": 1.4705171151190284
+    }
+  ],
+  "reopened_checks": [
+    {
+      "frame": 1.0,
+      "rider_basis_error": 1.7881393432617188e-07,
+      "horse_basis_error": 7.450580596923828e-09,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 4.0046870708465576e-08,
+      "actual_head_surface_error_m": 7.118612623813192e-07,
+      "actual_torso_surface_error_m": 9.073852624830181e-07,
+      "saved_audit": {
+        "frame": 1.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.384185791015625e-07,
+        "saber_mount_error": 7.897615432739258e-07,
+        "shield_mount_error": 1.2852251529693604e-07,
+        "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023023201152682304,
+          "mean": 0.03665475004042188,
+          "maximum": 0.04583096504211426,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4705178938071755
+      }
+    },
+    {
+      "frame": 1.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 8.940696716308594e-08,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 2.540724519661808e-07,
+      "actual_torso_surface_error_m": 5.944640043553662e-07,
+      "saved_audit": {
+        "frame": 1.5,
+        "unchanged_limb_finger_basis_error": 2.682209014892578e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 3.0919909477233887e-07,
+        "shield_mount_error": 8.381903171539307e-08,
+        "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023025907576084137,
+          "mean": 0.036655747486899294,
+          "maximum": 0.04583032429218292,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4775621707136268
+      }
+    },
+    {
+      "frame": 2.0,
+      "rider_basis_error": 1.4901161193847656e-07,
+      "horse_basis_error": 1.4901161193847656e-07,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 1.955777406692505e-08,
+      "actual_head_surface_error_m": 4.924542063022841e-07,
+      "actual_torso_surface_error_m": 5.924280332969545e-07,
+      "saved_audit": {
+        "frame": 2.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 5.662441253662109e-07,
+        "shield_mount_error": 4.600733518600464e-07,
+        "source_relative_native_bone_length_error_m": 2.1606683731079102e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02302861027419567,
+          "mean": 0.03665651668173572,
+          "maximum": 0.04582995921373367,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.484603903448325
+      }
+    },
+    {
+      "frame": 2.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 8.940696716308594e-08,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 7.233792427285834e-07,
+      "actual_torso_surface_error_m": 2.110142711231333e-06,
+      "saved_audit": {
+        "frame": 2.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.748603820800781e-07,
+        "saber_mount_error": 1.7881393432617188e-06,
+        "shield_mount_error": 2.2910535335540771e-07,
+        "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023036031052470207,
+          "mean": 0.036658481151486434,
+          "maximum": 0.04582694172859192,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4908701026918496
+      }
+    },
+    {
+      "frame": 3.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 1.564621925354004e-07,
+      "rider_world_error": 1.7440049404626734e-10,
+      "horse_world_error": 0.0,
+      "saber_error": 1.210719347000122e-07,
+      "shield_error": 7.450580596923828e-09,
+      "actual_head_surface_error_m": 7.146930220969239e-07,
+      "actual_torso_surface_error_m": 7.324486250848139e-07,
+      "saved_audit": {
+        "frame": 3.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 1.0132789611816406e-06,
+        "shield_mount_error": 1.6391277313232422e-07,
+        "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023043928667902946,
+          "mean": 0.036660816598062716,
+          "maximum": 0.04582497477531433,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4971333497386277
+      }
+    },
+    {
+      "frame": 3.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 2.0489096641540527e-08,
+      "actual_head_surface_error_m": 3.8955101278048687e-07,
+      "actual_torso_surface_error_m": 3.016474986239359e-06,
+      "saved_audit": {
+        "frame": 3.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 2.2202730178833008e-06,
+        "shield_mount_error": 2.9243528842926025e-07,
+        "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023056184872984886,
+          "mean": 0.036664621671661735,
+          "maximum": 0.04582151770591736,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.499010859310791
+      }
+    },
+    {
+      "frame": 4.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.6903504729270935e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 7.450580596923828e-09,
+      "actual_head_surface_error_m": 4.836544547082156e-07,
+      "actual_torso_surface_error_m": 4.872187475690737e-07,
+      "saved_audit": {
+        "frame": 4.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 1.1026859283447266e-06,
+        "shield_mount_error": 1.4156103134155273e-07,
+        "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02306816354393959,
+          "mean": 0.03666791987294952,
+          "maximum": 0.04581780731678009,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5008805458965766
+      }
+    },
+    {
+      "frame": 4.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.6577541828155518e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 8.940696716308594e-08,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 3.720946990526386e-07,
+      "actual_torso_surface_error_m": 2.2490806497188487e-06,
+      "saved_audit": {
+        "frame": 4.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.5944242477416992e-06,
+        "shield_mount_error": 1.341104507446289e-07,
+        "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023082269355654716,
+          "mean": 0.03667213907465339,
+          "maximum": 0.04581368342041969,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.50251460378575
+      }
+    },
+    {
+      "frame": 5.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.7881393432617188e-07,
+      "rider_world_error": 3.725290298461914e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 3.259629011154175e-07,
+      "shield_error": 5.9138983488082886e-08,
+      "actual_head_surface_error_m": 7.309291270019003e-07,
+      "actual_torso_surface_error_m": 5.56216570635204e-07,
+      "saved_audit": {
+        "frame": 5.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 3.8743019104003906e-07,
+        "saber_mount_error": 9.98377799987793e-07,
+        "shield_mount_error": 1.0617077350616455e-07,
+        "source_relative_native_bone_length_error_m": 2.682209014892578e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023096464574337006,
+          "mean": 0.03667643122995893,
+          "maximum": 0.04581000655889511,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5041349960598236
+      }
+    },
+    {
+      "frame": 5.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.2351741790771484e-07,
+      "shield_error": 6.332993507385254e-08,
+      "actual_head_surface_error_m": 4.591452564817189e-07,
+      "actual_torso_surface_error_m": 5.925194490608021e-07,
+      "saved_audit": {
+        "frame": 5.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.980232238769531e-07,
+        "saber_mount_error": 6.258487701416016e-07,
+        "shield_mount_error": 2.0489096641540527e-07,
+        "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02310960926115513,
+          "mean": 0.036680066181967654,
+          "maximum": 0.045805856585502625,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.505757129173912
+      }
+    },
+    {
+      "frame": 6.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 1.4901161193847656e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.6391277313232422e-07,
+      "shield_error": 2.2351741790771484e-08,
+      "actual_head_surface_error_m": 4.795254153755479e-07,
+      "actual_torso_surface_error_m": 1.0836271977510137e-06,
+      "saved_audit": {
+        "frame": 6.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 8.344650268554688e-07,
+        "shield_mount_error": 5.21540641784668e-08,
+        "source_relative_native_bone_length_error_m": 2.3096799850463867e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023122534155845642,
+          "mean": 0.03668419426927964,
+          "maximum": 0.04580258950591087,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5073710909707965
+      }
+    },
+    {
+      "frame": 6.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.4901161193847656e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 3.6600977182388306e-07,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 6.018317595390954e-07,
+      "actual_torso_surface_error_m": 1.5393569687827124e-06,
+      "saved_audit": {
+        "frame": 6.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.384185791015625e-07,
+        "saber_mount_error": 1.5497207641601562e-06,
+        "shield_mount_error": 2.1606683731079102e-07,
+        "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023131826892495155,
+          "mean": 0.03668683348223567,
+          "maximum": 0.045799776911735535,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.50754438330585
+      }
+    },
+    {
+      "frame": 7.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.7881393432617188e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 4.0978193283081055e-08,
+      "actual_head_surface_error_m": 3.6933606928357676e-07,
+      "actual_torso_surface_error_m": 3.3095531464244488e-06,
+      "saved_audit": {
+        "frame": 7.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 2.0563602447509766e-06,
+        "shield_mount_error": 3.427267074584961e-07,
+        "source_relative_native_bone_length_error_m": 2.5331974029541016e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023141691461205482,
+          "mean": 0.03668990762283405,
+          "maximum": 0.045797720551490784,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5077105348144253
+      }
+    },
+    {
+      "frame": 7.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.2258609533309937e-07,
+      "shield_error": 2.60770320892334e-08,
+      "actual_head_surface_error_m": 6.094818441049199e-07,
+      "actual_torso_surface_error_m": 1.7621625127972607e-06,
+      "saved_audit": {
+        "frame": 7.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.0579824447631836e-06,
+        "shield_mount_error": 2.0302832126617432e-07,
+        "source_relative_native_bone_length_error_m": 1.043081283569336e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023145541548728943,
+          "mean": 0.036690834211185575,
+          "maximum": 0.045796122401952744,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.506067799915145
+      }
+    },
+    {
+      "frame": 8.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 2.2351741790771484e-08,
+      "actual_head_surface_error_m": 4.947081246875484e-07,
+      "actual_torso_surface_error_m": 1.2798032470451304e-06,
+      "saved_audit": {
+        "frame": 8.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 1.1324882507324219e-06,
+        "saber_mount_error": 1.3932585716247559e-06,
+        "shield_mount_error": 1.4156103134155273e-07,
+        "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023149967193603516,
+          "mean": 0.03669202156985799,
+          "maximum": 0.04579492658376694,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.504430185505092
+      }
+    },
+    {
+      "frame": 8.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 1.4901161193847656e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 1.979060471057892e-08,
+      "actual_head_surface_error_m": 4.6566903755262956e-07,
+      "actual_torso_surface_error_m": 2.554289211031957e-06,
+      "saved_audit": {
+        "frame": 8.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.748603820800781e-07,
+        "saber_mount_error": 1.5757977962493896e-06,
+        "shield_mount_error": 1.043081283569336e-07,
+        "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023149855434894562,
+          "mean": 0.03669232541384796,
+          "maximum": 0.045795194804668427,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5016553545870401
+      }
+    },
+    {
+      "frame": 9.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.8114224076271057e-07,
+      "shield_error": 3.934837877750397e-08,
+      "actual_head_surface_error_m": 3.651644542301824e-07,
+      "actual_torso_surface_error_m": 1.037866560693601e-06,
+      "saved_audit": {
+        "frame": 9.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 5.364418029785156e-07,
+        "saber_mount_error": 1.2516975402832031e-06,
+        "shield_mount_error": 1.341104507446289e-07,
+        "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+        "protected_scale_error": 1.7881393432617188e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02314920350909233,
+          "mean": 0.03669226410177847,
+          "maximum": 0.04579569771885872,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4988792116991019
+      }
+    },
+    {
+      "frame": 9.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 2.384185791015625e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.424923539161682e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 3.5887495419828497e-07,
+      "actual_torso_surface_error_m": 6.696721186472132e-07,
+      "saved_audit": {
+        "frame": 9.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.0728836059570312e-06,
+        "shield_mount_error": 1.5832483768463135e-07,
+        "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023145975545048714,
+          "mean": 0.036690951557829976,
+          "maximum": 0.045796263962984085,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4964745152134222
+      }
+    },
+    {
+      "frame": 10.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.809094101190567e-07,
+      "shield_error": 2.2351741790771484e-08,
+      "actual_head_surface_error_m": 6.085738517569439e-07,
+      "actual_torso_surface_error_m": 5.956327178147092e-07,
+      "saved_audit": {
+        "frame": 10.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 7.972121238708496e-07,
+        "shield_mount_error": 7.450580596923828e-08,
+        "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023142460733652115,
+          "mean": 0.03668999873722593,
+          "maximum": 0.04579704999923706,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4940649024608483
+      }
+    },
+    {
+      "frame": 10.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 7.450580596923828e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.8085120245814323e-07,
+      "shield_error": 1.979060471057892e-08,
+      "actual_head_surface_error_m": 4.896752718863695e-07,
+      "actual_torso_surface_error_m": 1.3863104055822362e-06,
+      "saved_audit": {
+        "frame": 10.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.748603820800781e-07,
+        "saber_mount_error": 8.940696716308594e-07,
+        "shield_mount_error": 8.940696716308594e-08,
+        "source_relative_native_bone_length_error_m": 1.862645149230957e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023136397823691368,
+          "mean": 0.03668810108986994,
+          "maximum": 0.04579900950193405,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4918454570402735
+      }
+    },
+    {
+      "frame": 11.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 7.450580596923828e-08,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.200249582529068e-07,
+      "shield_error": 3.9814040064811707e-08,
+      "actual_head_surface_error_m": 4.786226828201734e-07,
+      "actual_torso_surface_error_m": 4.784976654903517e-07,
+      "saved_audit": {
+        "frame": 11.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 4.76837158203125e-07,
+        "shield_mount_error": 1.471489667892456e-07,
+        "source_relative_native_bone_length_error_m": 2.60770320892334e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023130515590310097,
+          "mean": 0.03668665699660778,
+          "maximum": 0.04580071195960045,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.489624524991588
+      }
+    },
+    {
+      "frame": 11.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 9.313225746154785e-10,
+      "horse_world_error": 0.0,
+      "saber_error": 3.6065466701984406e-07,
+      "shield_error": 3.958120942115784e-08,
+      "actual_head_surface_error_m": 4.769496197987166e-07,
+      "actual_torso_surface_error_m": 1.2085409883955123e-06,
+      "saved_audit": {
+        "frame": 11.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 8.344650268554688e-07,
+        "saber_mount_error": 1.4901161193847656e-06,
+        "shield_mount_error": 1.2852251529693604e-07,
+        "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023122187703847885,
+          "mean": 0.03668403827274839,
+          "maximum": 0.045803215354681015,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4845649027684034
+      }
+    },
+    {
+      "frame": 12.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 4.774691970688139e-07,
+      "actual_torso_surface_error_m": 8.122452992420648e-07,
+      "saved_audit": {
+        "frame": 12.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 4.172325134277344e-07,
+        "saber_mount_error": 7.37607479095459e-07,
+        "shield_mount_error": 1.043081283569336e-07,
+        "source_relative_native_bone_length_error_m": 1.0058283805847168e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023113777860999107,
+          "mean": 0.03668152253764371,
+          "maximum": 0.045805349946022034,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4795108984686616
+      }
+    },
+    {
+      "frame": 12.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.086162567138672e-07,
+      "shield_error": 7.450580596923828e-09,
+      "actual_head_surface_error_m": 9.792084560977798e-07,
+      "actual_torso_surface_error_m": 1.5790442557950257e-06,
+      "saved_audit": {
+        "frame": 12.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.6689300537109375e-06,
+        "shield_mount_error": 8.940696716308594e-08,
+        "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02310398407280445,
+          "mean": 0.03667897987179458,
+          "maximum": 0.04580848291516304,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.468802713662001
+      }
+    },
+    {
+      "frame": 13.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 3.725290298461914e-09,
+      "actual_head_surface_error_m": 7.333102085560483e-07,
+      "actual_torso_surface_error_m": 1.726842764337988e-06,
+      "saved_audit": {
+        "frame": 13.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.5124678611755371e-06,
+        "shield_mount_error": 3.725290298461914e-08,
+        "source_relative_native_bone_length_error_m": 1.341104507446289e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023094072937965393,
+          "mean": 0.036675861881424986,
+          "maximum": 0.045810915529727936,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.45809517540899
+      }
+    },
+    {
+      "frame": 13.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 9.601808486081609e-07,
+      "actual_torso_surface_error_m": 2.1450608091999612e-06,
+      "saved_audit": {
+        "frame": 13.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.384185791015625e-07,
+        "saber_mount_error": 1.4863908290863037e-06,
+        "shield_mount_error": 1.1920928955078125e-07,
+        "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023083610460162163,
+          "mean": 0.0366726548721393,
+          "maximum": 0.04581349715590477,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.456475185685076
+      }
+    },
+    {
+      "frame": 14.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 7.450580596923828e-09,
+      "actual_head_surface_error_m": 2.696486451903013e-07,
+      "actual_torso_surface_error_m": 1.2533278150872462e-06,
+      "saved_audit": {
+        "frame": 14.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 6.556510925292969e-07,
+        "saber_mount_error": 1.4677643775939941e-06,
+        "shield_mount_error": 8.009374141693115e-08,
+        "source_relative_native_bone_length_error_m": 1.4156103134155273e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023073436692357063,
+          "mean": 0.036669587095578514,
+          "maximum": 0.04581640288233757,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4548562515218988
+      }
+    },
+    {
+      "frame": 14.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 7.117297897707431e-07,
+      "actual_torso_surface_error_m": 1.4152199052652747e-06,
+      "saved_audit": {
+        "frame": 14.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.2330710887908936e-06,
+        "shield_mount_error": 9.685754776000977e-08,
+        "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023063920438289642,
+          "mean": 0.036666794292007886,
+          "maximum": 0.045818887650966644,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4610065671098322
+      }
+    },
+    {
+      "frame": 15.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.907599322478973e-07,
+      "actual_torso_surface_error_m": 4.939780655632831e-07,
+      "saved_audit": {
+        "frame": 15.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 2.682209014892578e-07,
+        "saber_mount_error": 6.183981895446777e-07,
+        "shield_mount_error": 1.8998980522155762e-07,
+        "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02305450476706028,
+          "mean": 0.036664076847955585,
+          "maximum": 0.04582138732075691,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4671604036447214
+      }
+    },
+    {
+      "frame": 15.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.833878719523454e-07,
+      "actual_torso_surface_error_m": 9.409764720746949e-07,
+      "saved_audit": {
+        "frame": 15.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.980232238769531e-07,
+        "saber_mount_error": 4.805624485015869e-07,
+        "shield_mount_error": 3.725290298461914e-08,
+        "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023046433925628662,
+          "mean": 0.0366616384126246,
+          "maximum": 0.045823585242033005,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4736149776275769
+      }
+    },
+    {
+      "frame": 16.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.3969838619232178e-07,
+      "shield_error": 3.94647940993309e-08,
+      "actual_head_surface_error_m": 4.803959638977062e-07,
+      "actual_torso_surface_error_m": 2.933709026375908e-06,
+      "saved_audit": {
+        "frame": 16.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 1.9781291484832764e-06,
+        "shield_mount_error": 2.0675361156463623e-07,
+        "source_relative_native_bone_length_error_m": 1.043081283569336e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02303909882903099,
+          "mean": 0.0366595919088771,
+          "maximum": 0.04582584276795387,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4800720054097982
+      }
+    },
+    {
+      "frame": 16.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 8.940696716308594e-08,
+      "shield_error": 2.2351741790771484e-08,
+      "actual_head_surface_error_m": 7.05340893691897e-07,
+      "actual_torso_surface_error_m": 2.8369595508337397e-06,
+      "saved_audit": {
+        "frame": 16.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.748603820800781e-07,
+        "saber_mount_error": 1.8291175365447998e-06,
+        "shield_mount_error": 1.043081283569336e-07,
+        "source_relative_native_bone_length_error_m": 1.0058283805847168e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02303341031074524,
+          "mean": 0.03665774594992399,
+          "maximum": 0.0458267405629158,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.483459589004111
+      }
+    },
+    {
+      "frame": 17.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 3.9450242184102535e-08,
+      "actual_head_surface_error_m": 9.689898718967527e-07,
+      "actual_torso_surface_error_m": 4.789587477738166e-07,
+      "saved_audit": {
+        "frame": 17.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 5.662441253662109e-07,
+        "shield_mount_error": 7.078051567077637e-08,
+        "source_relative_native_bone_length_error_m": 2.2351741790771484e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023028653115034103,
+          "mean": 0.0366562627411137,
+          "maximum": 0.04582836851477623,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.486850145847186
+      }
+    },
+    {
+      "frame": 17.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.7881393432617188e-07,
+      "rider_world_error": 1.4901161193847656e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.803231181682577e-07,
+      "actual_torso_surface_error_m": 7.379287327857753e-07,
+      "saved_audit": {
+        "frame": 17.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.6689300537109375e-06,
+        "shield_mount_error": 1.1175870895385742e-07,
+        "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023025894537568092,
+          "mean": 0.03665550914593041,
+          "maximum": 0.04582900181412697,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.491024062219078
+      }
+    },
+    {
+      "frame": 18.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 1.9717845134437084e-08,
+      "actual_head_surface_error_m": 2.5022009131348e-07,
+      "actual_torso_surface_error_m": 1.8886628729841703e-06,
+      "saved_audit": {
+        "frame": 18.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 7.748603820800781e-07,
+        "saber_mount_error": 1.4193356037139893e-06,
+        "shield_mount_error": 7.450580596923828e-08,
+        "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023023448884487152,
+          "mean": 0.036654743986825146,
+          "maximum": 0.0458296500146389,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4951996480727732
+      }
+    },
+    {
+      "frame": 18.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.4901161193847656e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.1792948246002197e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 7.262476575675691e-07,
+      "actual_torso_surface_error_m": 9.711177533233695e-07,
+      "saved_audit": {
+        "frame": 18.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.5497207641601562e-06,
+        "shield_mount_error": 1.73225998878479e-07,
+        "source_relative_native_bone_length_error_m": 2.60770320892334e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023024363443255424,
+          "mean": 0.03665518652026852,
+          "maximum": 0.0458294153213501,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4991518446369072
+      }
+    },
+    {
+      "frame": 19.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 5.973034142847666e-07,
+      "actual_torso_surface_error_m": 8.060002232301855e-07,
+      "saved_audit": {
+        "frame": 19.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 7.7858567237854e-07,
+        "shield_mount_error": 8.195638656616211e-08,
+        "source_relative_native_bone_length_error_m": 2.0116567611694336e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023025119677186012,
+          "mean": 0.03665540957202514,
+          "maximum": 0.04582950845360756,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5031058159662352
+      }
+    },
+    {
+      "frame": 19.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.564621925354004e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.169981598854065e-07,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 7.21393324631947e-07,
+      "actual_torso_surface_error_m": 1.8774728929304985e-06,
+      "saved_audit": {
+        "frame": 19.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.344829797744751e-06,
+        "shield_mount_error": 5.960464477539063e-08,
+        "source_relative_native_bone_length_error_m": 2.682209014892578e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02302965149283409,
+          "mean": 0.03665692242793739,
+          "maximum": 0.04582864046096802,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5062538420495692
+      }
+    },
+    {
+      "frame": 20.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 4.0978193283081055e-08,
+      "actual_head_surface_error_m": 4.666759796378983e-07,
+      "actual_torso_surface_error_m": 1.0789215872941682e-06,
+      "saved_audit": {
+        "frame": 20.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 5.364418029785156e-07,
+        "saber_mount_error": 6.891787052154541e-07,
+        "shield_mount_error": 7.450580596923828e-08,
+        "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023034224286675453,
+          "mean": 0.03665791366559764,
+          "maximum": 0.0458267480134964,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5094019058279324
+      }
+    },
+    {
+      "frame": 20.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.8032809495925903e-07,
+      "shield_error": 4.470348358154297e-08,
+      "actual_head_surface_error_m": 4.860292563968471e-07,
+      "actual_torso_surface_error_m": 2.1766742714923737e-06,
+      "saved_audit": {
+        "frame": 20.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 8.046627044677734e-07,
+        "saber_mount_error": 1.7657876014709473e-06,
+        "shield_mount_error": 1.30385160446167e-07,
+        "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02304326929152012,
+          "mean": 0.036660602083429694,
+          "maximum": 0.045824289321899414,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5107162306894175
+      }
+    },
+    {
+      "frame": 21.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.774446260569221e-07,
+      "actual_torso_surface_error_m": 6.216579375717401e-07,
+      "saved_audit": {
+        "frame": 21.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 7.748603820800781e-07,
+        "shield_mount_error": 6.332993507385254e-08,
+        "source_relative_native_bone_length_error_m": 9.685754776000977e-08,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02305126190185547,
+          "mean": 0.036663071950897574,
+          "maximum": 0.045822642743587494,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120253673734034
+      }
+    },
+    {
+      "frame": 21.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.6810372471809387e-07,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.3969838619232178e-07,
+      "shield_error": 1.979060471057892e-08,
+      "actual_head_surface_error_m": 4.875774815005229e-07,
+      "actual_torso_surface_error_m": 1.2336007413349392e-06,
+      "saved_audit": {
+        "frame": 21.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 1.1920928955078125e-06,
+        "shield_mount_error": 5.960464477539063e-08,
+        "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+        "protected_scale_error": 1.7881393432617188e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023062903434038162,
+          "mean": 0.036666707368567586,
+          "maximum": 0.045819807797670364,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120331310614534
+      }
+    },
+    {
+      "frame": 22.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.7881393432617188e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.9802322387695312e-08,
+      "shield_error": 4.470348358154297e-08,
+      "actual_head_surface_error_m": 7.200851972477551e-07,
+      "actual_torso_surface_error_m": 2.036511640435279e-06,
+      "saved_audit": {
+        "frame": 22.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.3262033462524414e-06,
+        "shield_mount_error": 1.5459954738616943e-07,
+        "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+        "protected_scale_error": 1.7881393432617188e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023074734956026077,
+          "mean": 0.03667012423587342,
+          "maximum": 0.04581615328788757,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120429382264988
+      }
+    },
+    {
+      "frame": 22.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 1.979060471057892e-08,
+      "actual_head_surface_error_m": 7.151223933021811e-07,
+      "actual_torso_surface_error_m": 1.0776897585440537e-06,
+      "saved_audit": {
+        "frame": 22.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 8.940696716308594e-07,
+        "shield_mount_error": 2.9802322387695312e-08,
+        "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023087138310074806,
+          "mean": 0.03667370129066209,
+          "maximum": 0.045812562108039856,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120366706834556
+      }
+    },
+    {
+      "frame": 23.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 7.450580596923828e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 1.9907020032405853e-08,
+      "actual_head_surface_error_m": 9.59403930966829e-07,
+      "actual_torso_surface_error_m": 5.272062326699967e-07,
+      "saved_audit": {
+        "frame": 23.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 6.258487701416016e-07,
+        "saber_mount_error": 6.854534149169922e-07,
+        "shield_mount_error": 8.195638656616211e-08,
+        "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.0230997446924448,
+          "mean": 0.03667748960045477,
+          "maximum": 0.04580937698483467,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120222311351423
+      }
+    },
+    {
+      "frame": 23.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 1.4901161193847656e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 3.958120942115784e-08,
+      "actual_head_surface_error_m": 4.7629875998822513e-07,
+      "actual_torso_surface_error_m": 4.245511493028431e-06,
+      "saved_audit": {
+        "frame": 23.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 6.556510925292969e-07,
+        "saber_mount_error": 3.337860107421875e-06,
+        "shield_mount_error": 1.4901161193847656e-07,
+        "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023111144080758095,
+          "mean": 0.036680709958697356,
+          "maximum": 0.04580596834421158,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5120051229268516
+      }
+    },
+    {
+      "frame": 24.0,
+      "rider_basis_error": 8.940696716308594e-08,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 1.979060471057892e-08,
+      "actual_head_surface_error_m": 7.292288892735144e-07,
+      "actual_torso_surface_error_m": 2.099807893340966e-06,
+      "saved_audit": {
+        "frame": 24.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 8.344650268554688e-07,
+        "saber_mount_error": 1.7434358596801758e-06,
+        "shield_mount_error": 8.195638656616211e-08,
+        "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02312266081571579,
+          "mean": 0.03668410703539848,
+          "maximum": 0.045802678912878036,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.511979868677366
+      }
+    },
+    {
+      "frame": 24.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.4901161193847656e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.8114224076271057e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.6208721560248023e-07,
+      "actual_torso_surface_error_m": 1.690374311191789e-06,
+      "saved_audit": {
+        "frame": 24.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.173466444015503e-06,
+        "shield_mount_error": 4.470348358154297e-08,
+        "source_relative_native_bone_length_error_m": 1.6391277313232422e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023131348192691803,
+          "mean": 0.0366864570726951,
+          "maximum": 0.04580002278089523,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.511318470103406
+      }
+    },
+    {
+      "frame": 25.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 8.940696716308594e-08,
+      "shield_error": 1.1175870895385742e-08,
+      "actual_head_surface_error_m": 6.135360650638688e-07,
+      "actual_torso_surface_error_m": 2.922426209472917e-06,
+      "saved_audit": {
+        "frame": 25.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 2.115964889526367e-06,
+        "shield_mount_error": 8.940696716308594e-08,
+        "source_relative_native_bone_length_error_m": 1.7881393432617188e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023140059784054756,
+          "mean": 0.036689298460260034,
+          "maximum": 0.04579826816916466,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5106621922849428
+      }
+    },
+    {
+      "frame": 25.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 6.332993507385254e-08,
+      "actual_head_surface_error_m": 3.639024068746721e-07,
+      "actual_torso_surface_error_m": 1.0293154772966773e-06,
+      "saved_audit": {
+        "frame": 25.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 9.238719940185547e-07,
+        "saber_mount_error": 1.2814998626708984e-06,
+        "shield_mount_error": 4.023313522338867e-07,
+        "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023144584149122238,
+          "mean": 0.03669095132499933,
+          "maximum": 0.04579712077975273,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5089077554623753
+      }
+    },
+    {
+      "frame": 26.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 2.9802322387695312e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.424923539161682e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.775766306863716e-07,
+      "actual_torso_surface_error_m": 4.7002411340812955e-07,
+      "saved_audit": {
+        "frame": 26.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 8.940696716308594e-07,
+        "saber_mount_error": 5.662441253662109e-07,
+        "shield_mount_error": 2.0675361156463623e-07,
+        "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02314905636012554,
+          "mean": 0.03669177337239186,
+          "maximum": 0.04579516872763634,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5071524680206048
+      }
+    },
+    {
+      "frame": 26.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 2.9802322387695312e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 3.958120942115784e-08,
+      "actual_head_surface_error_m": 4.843040350976935e-07,
+      "actual_torso_surface_error_m": 1.434663598587349e-06,
+      "saved_audit": {
+        "frame": 26.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 1.2814998626708984e-06,
+        "saber_mount_error": 7.748603820800781e-07,
+        "shield_mount_error": 1.5459954738616943e-07,
+        "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+        "protected_scale_error": 1.7881393432617188e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02314930222928524,
+          "mean": 0.03669222289075454,
+          "maximum": 0.04579540714621544,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5045334691340215
+      }
+    },
+    {
+      "frame": 27.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 4.470348358154297e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 4.837164278015393e-07,
+      "actual_torso_surface_error_m": 9.237002365214408e-07,
+      "saved_audit": {
+        "frame": 27.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 1.519918441772461e-06,
+        "shield_mount_error": 6.146728992462158e-08,
+        "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+        "protected_scale_error": 1.7881393432617188e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023149386048316956,
+          "mean": 0.03669223266964158,
+          "maximum": 0.045795321464538574,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.5019132420862809
+      }
+    },
+    {
+      "frame": 27.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 4.0512531995773315e-08,
+      "actual_head_surface_error_m": 2.588613186027544e-07,
+      "actual_torso_surface_error_m": 2.0367262787424067e-06,
+      "saved_audit": {
+        "frame": 27.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.2740492820739746e-06,
+        "shield_mount_error": 1.1362135410308838e-07,
+        "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023143185302615166,
+          "mean": 0.036690264785041414,
+          "maximum": 0.045796800404787064,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.498975224701517
+      }
+    },
+    {
+      "frame": 28.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 9.313225746154785e-10,
+      "horse_world_error": 0.0,
+      "saber_error": 5.960464477539063e-08,
+      "shield_error": 3.725290298461914e-09,
+      "actual_head_surface_error_m": 4.879996455819935e-07,
+      "actual_torso_surface_error_m": 1.2051530502432684e-06,
+      "saved_audit": {
+        "frame": 28.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 9.5367431640625e-07,
+        "saber_mount_error": 6.966292858123779e-07,
+        "shield_mount_error": 6.705522537231445e-08,
+        "source_relative_native_bone_length_error_m": 1.2293457984924316e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023137392476201057,
+          "mean": 0.03668858390301466,
+          "maximum": 0.0457993783056736,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4960352279502878
+      }
+    },
+    {
+      "frame": 28.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4901161193847656e-07,
+      "shield_error": 1.955777406692505e-08,
+      "actual_head_surface_error_m": 4.790392233999796e-07,
+      "actual_torso_surface_error_m": 1.2106089664065678e-06,
+      "saved_audit": {
+        "frame": 28.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 4.76837158203125e-07,
+        "saber_mount_error": 1.430511474609375e-06,
+        "shield_mount_error": 1.1920928955078125e-07,
+        "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02312471903860569,
+          "mean": 0.03668483059542874,
+          "maximum": 0.04580226540565491,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4916327212093168
+      }
+    },
+    {
+      "frame": 29.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.4435499906539917e-07,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 4.7542035774839064e-07,
+      "actual_torso_surface_error_m": 1.7537212189111528e-06,
+      "saved_audit": {
+        "frame": 29.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 1.3560056686401367e-06,
+        "shield_mount_error": 1.0244548320770264e-07,
+        "source_relative_native_bone_length_error_m": 2.4586915969848633e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023112066090106964,
+          "mean": 0.03668098718238374,
+          "maximum": 0.04580545425415039,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4872245409065814
+      }
+    },
+    {
+      "frame": 29.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.7881393432617188e-07,
+      "shield_error": 0.0,
+      "actual_head_surface_error_m": 7.264343446777843e-07,
+      "actual_torso_surface_error_m": 1.5007897333774167e-06,
+      "saved_audit": {
+        "frame": 29.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 7.152557373046875e-07,
+        "saber_mount_error": 1.1399388313293457e-06,
+        "shield_mount_error": 8.940696716308594e-08,
+        "source_relative_native_bone_length_error_m": 1.1920928955078125e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.0230963584035635,
+          "mean": 0.03667644077601532,
+          "maximum": 0.045809827744960785,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4751616019553482
+      }
+    },
+    {
+      "frame": 30.0,
+      "rider_basis_error": 8.940696716308594e-08,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.2351741790771484e-07,
+      "shield_error": 2.0023435354232788e-08,
+      "actual_head_surface_error_m": 4.804930764379378e-07,
+      "actual_torso_surface_error_m": 1.5177254357734427e-06,
+      "saved_audit": {
+        "frame": 30.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 1.0728836059570312e-06,
+        "saber_mount_error": 1.1622905731201172e-06,
+        "shield_mount_error": 1.30385160446167e-07,
+        "source_relative_native_bone_length_error_m": 1.4901161193847656e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023080190643668175,
+          "mean": 0.03667134892505904,
+          "maximum": 0.04581422731280327,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4630848417553235
+      }
+    },
+    {
+      "frame": 30.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.1920928955078125e-07,
+      "shield_error": 2.0023435354232788e-08,
+      "actual_head_surface_error_m": 2.464762234311024e-07,
+      "actual_torso_surface_error_m": 1.188595370571477e-06,
+      "saved_audit": {
+        "frame": 30.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 5.960464477539062e-07,
+        "saber_mount_error": 7.152557373046875e-07,
+        "shield_mount_error": 1.6763806343078613e-07,
+        "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023065093904733658,
+          "mean": 0.036666893400251865,
+          "maximum": 0.04581870138645172,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4558445013713912
+      }
+    },
+    {
+      "frame": 31.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 2.2165477275848389e-07,
+      "shield_error": 7.450580596923828e-09,
+      "actual_head_surface_error_m": 4.899613066378095e-07,
+      "actual_torso_surface_error_m": 7.086250199961341e-07,
+      "saved_audit": {
+        "frame": 31.0,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 1.3113021850585938e-06,
+        "saber_mount_error": 8.344650268554688e-07,
+        "shield_mount_error": 1.2293457984924316e-07,
+        "source_relative_native_bone_length_error_m": 1.1175870895385742e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.02305021695792675,
+          "mean": 0.03666291727373997,
+          "maximum": 0.04582369700074196,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.44859486872997
+      }
+    },
+    {
+      "frame": 31.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 2.2351741790771484e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.8440186977386475e-07,
+      "shield_error": 1.4901161193847656e-08,
+      "actual_head_surface_error_m": 4.926660559512186e-07,
+      "actual_torso_surface_error_m": 4.717856407765453e-07,
+      "saved_audit": {
+        "frame": 31.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 3.5762786865234375e-07,
+        "saber_mount_error": 5.960464477539062e-07,
+        "shield_mount_error": 1.1734664440155029e-07,
+        "source_relative_native_bone_length_error_m": 1.341104507446289e-07,
+        "protected_scale_error": 5.960464477539063e-08,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023040376603603363,
+          "mean": 0.03665978189868232,
+          "maximum": 0.04582623019814491,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4528275796469323
+      }
+    },
+    {
+      "frame": 32.0,
+      "rider_basis_error": 1.1920928955078125e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 5.960464477539063e-08,
+      "horse_world_error": 0.0,
+      "saber_error": 1.825392246246338e-07,
+      "shield_error": 3.91155481338501e-08,
+      "actual_head_surface_error_m": 5.995263330227374e-07,
+      "actual_torso_surface_error_m": 1.5321170641069415e-06,
+      "saved_audit": {
+        "frame": 32.0,
+        "unchanged_limb_finger_basis_error": 1.4901161193847656e-07,
+        "horse_surface_error_m": 8.344650268554688e-07,
+        "saber_mount_error": 1.0728836059570312e-06,
+        "shield_mount_error": 1.043081283569336e-07,
+        "source_relative_native_bone_length_error_m": 1.564621925354004e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023030107840895653,
+          "mean": 0.03665694501250982,
+          "maximum": 0.045829128473997116,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4570616252800181
+      }
+    },
+    {
+      "frame": 32.5,
+      "rider_basis_error": 2.086162567138672e-07,
+      "horse_basis_error": 5.960464477539063e-08,
+      "rider_world_error": 0.0,
+      "horse_world_error": 0.0,
+      "saber_error": 1.825392246246338e-07,
+      "shield_error": 1.1175870895385742e-08,
+      "actual_head_surface_error_m": 4.887363882488671e-07,
+      "actual_torso_surface_error_m": 7.204937169102976e-07,
+      "saved_audit": {
+        "frame": 32.5,
+        "unchanged_limb_finger_basis_error": 1.7881393432617188e-07,
+        "horse_surface_error_m": 2.384185791015625e-07,
+        "saber_mount_error": 1.1324882507324219e-06,
+        "shield_mount_error": 5.960464477539063e-08,
+        "source_relative_native_bone_length_error_m": 2.086162567138672e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023026473820209503,
+          "mean": 0.03665564046241343,
+          "maximum": 0.04582977667450905,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4637932086209327
+      }
+    },
+    {
+      "frame": 33.0,
+      "rider_basis_error": 5.960464477539063e-08,
+      "horse_basis_error": 1.1920928955078125e-07,
+      "rider_world_error": 1.862645149230957e-09,
+      "horse_world_error": 0.0,
+      "saber_error": 2.60770320892334e-07,
+      "shield_error": 1.955777406692505e-08,
+      "actual_head_surface_error_m": 4.775418909197526e-07,
+      "actual_torso_surface_error_m": 6.046576723761632e-07,
+      "saved_audit": {
+        "frame": 33.0,
+        "unchanged_limb_finger_basis_error": 1.1920928955078125e-07,
+        "horse_surface_error_m": 2.384185791015625e-07,
+        "saber_mount_error": 6.109476089477539e-07,
+        "shield_mount_error": 1.1362135410308838e-07,
+        "source_relative_native_bone_length_error_m": 1.9371509552001953e-07,
+        "protected_scale_error": 1.1920928955078125e-07,
+        "neck_head_local_translation_error_m": 0.0,
+        "actual_lower_neck_collar_distance_m": {
+          "minimum": 0.023023223504424095,
+          "mean": 0.03665471915155649,
+          "maximum": 0.045830946415662766,
+          "nonempty_vertices": 24
+        },
+        "saber_floor_m": 1.4705170928721127
+      }
+    }
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "scope": "Saber loadout, approved ruddy/gold scale appearance; whole saved horse gait and bounded complete spine/neck/head motion transfer; native scale arms/fists/posture and R93 neck seat protected. New moving walking garment copies use exact approved scale shaders; original objects hidden and preserved."
+}

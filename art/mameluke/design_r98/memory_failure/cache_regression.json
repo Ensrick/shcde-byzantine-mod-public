@@ -1,0 +1,15 @@
+{
+  "old_boundary_RED": {
+    "same_bank_object": false,
+    "each_bank_bytes": 51478992,
+    "repeated_gets_allocate_distinct_banks": true,
+    "values_equal": true
+  },
+  "cached_boundary_GREEN": {
+    "same_bank_object": true,
+    "values_equal_to_original": true,
+    "bank_bytes": 51478992,
+    "total_cached_bytes": 56205388
+  },
+  "scope": "Actual NPZ accessor used by verifier: allocation identity and exact data. Does not emulate the entire OS memory pressure or certify native motion."
+}

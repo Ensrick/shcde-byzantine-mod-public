@@ -6,7 +6,7 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 |---|---|---|
 | Armour finishes (5 x gold/silver trim), team colour on cloth only | Approved | R41, R43-R44 |
 | Scale-mail armor style, leather straps, armor-colored chest center with gold rim | Author approved 2026-10-11: “Great, I like it, it looks good. Let's proceed with this as a variant”. Retained alongside lamellar; two standard armor styles and twenty finish/trim appearances registered in appearances/approved.json. Exact native/media approval in design_r97/AUTHOR_APPROVAL_2026-10-11.json | R97 |
-| Approved scale appearance on mounted motion carrier | Open; next native fitting gate starts with relaxed idle and slow walk. Static R97 has retained actions but they do not drive its fitted scale rig. No game export yet | R93–R97 |
+| Approved scale appearance on mounted motion carrier | R98 saber relaxed idle and slow walk READY FOR AUTHOR NATIVE REVIEW: 289/65 saved half phases, visible contacts37/65, all20 finish/action bindings, 18 probes/208 full-loop images/104 decoded GIF frames self-inspected. Original R97 source data/head/neck/fists retained; dark gallery and native backup documented in design_r98. Author motion verdict and all other scale action/loadout coverage OPEN. No sprite/game export | R93–R98 |
 | Rare fire-gilded armour | Approved | R45 |
 | Shield finishes (10) | Shown, author checked | shield_review_2026_10_05 |
 | Lance + sheathed sabre, 50/50 melee loadout | Sheath approved; lance shown | R42 |
