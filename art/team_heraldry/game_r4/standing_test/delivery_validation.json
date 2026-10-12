@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "command": "project_work_items.py --render",
+   "isolatedSnapshot": true,
+   "exit": 0,
+   "output": "PASS: 27 parent deliverables, 179 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.\n"
+  },
+  {
+   "command": "project_work_items.py ",
+   "isolatedSnapshot": true,
+   "exit": 0,
+   "output": "PASS: 27 parent deliverables, 179 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.\n"
+  },
+  {
+   "command": "project_work_items.py",
+   "actualSharedWorkspace": true,
+   "exit": 0,
+   "output": "PASS: 27 parent deliverables, 179 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.\n"
+  }
+ ],
+ "ownedRowsMatch": true,
+ "sharedLedgersRegenerated": false,
+ "passed": true
+}

@@ -17,6 +17,9 @@ the committed bundle;4605 other plugin/config files and all751 original assets
 are unchanged. Whole native ABI PASS29 assemblies/8 pre-existing warnings;
 exact345-file rollback preconditions pass. No game launch, rendered live output
 or author verdict is claimed.
+The full27-parent/179-item delivery validator passes. Its production render
+was checked in an isolated ledger snapshot; only the five owned rows were
+updated in the shared ledgers. [Validation receipt](delivery_validation.json).
 
 Runtime is a scoped graft into actual installed Preview0.1.9, Units0.1.68
 and IconController0.1.7. Installed versions:0.1.10,0.1.69,0.1.8; helper0.1.0.
