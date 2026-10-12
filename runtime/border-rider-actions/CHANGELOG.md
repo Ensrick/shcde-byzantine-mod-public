@@ -1,5 +1,28 @@
 # Changes
 
+## 0.1.1 (2026-10-11)
+
+PROPOSED, not installed (FWP-U-36; Claude, with the author's leave of
+2026-10-11 to fix Byzantine-family bugs directly; owner Sol).
+
+info.json named its key "Guid". The Script Extender reads info.json with
+System.Text.Json defaults, which match property names case-sensitively, so
+ModInfo.GUID stayed empty and SE refused the folder at every launch (SE
+v2.14.1 GameAssetModManager.cs:433 and :449-453; author log 2026-10-11
+21:28, line 32: "Mod at [...ByzantineBorderRiderActions] declares no GUID in
+its info.json and cannot be registered"). Unregistered, the plugin was
+listed to multiplayer lobbies as a bare gameplay mod (GameNetworkAPI.cs:
+302-310). The key is now "GUID", matching the BepInEx GUID, so SE registers
+the folder; NetworkMode stays undeclared (Clientside, ModInfo.cs:74), which
+fits this plugin: it only repaints sprites and reads unit state (no
+simulation writes, src/Plugin.cs:134 and :140-151).
+
+Version only otherwise: the BepInEx version and the art-route-ready log line
+read 0.1.1. The art bank, the bridge and its Preview pin are unchanged, so
+the plugin still refuses at startup while the installed Preview differs from
+art/preview.sha256 (FWP-D2-05, R138 failed in the author's review of
+2026-10-09; not changed here).
+
 ##0.1.0 — October9, 2026
 
 Initial isolated companion for the approved R138 Border Rider base art bank:
