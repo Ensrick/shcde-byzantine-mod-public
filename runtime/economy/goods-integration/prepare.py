@@ -45,6 +45,8 @@ def main():
     parser.add_argument("--game", required=True)
     parser.add_argument("--commit", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--armorer", action="append", default=[],
+                        help="staged Armorer DLL that must also pass the pinned contract (repeatable)")
     args = parser.parse_args()
     game, out = Path(args.game).resolve(), Path(args.out).resolve()
     if out.exists():
@@ -62,9 +64,12 @@ def main():
         tar.extractall(export, filter="data")
     source = export / FOLDER
     build_args = ["-c", "Release", f"-p:GameDir={game}", "-warnaserror", "-v:minimal", "--no-incremental",
-                  f"-p:SourceRevisionId={commit}", "-p:ContinuousIntegrationBuild=true", f"-p:PathMap={export}=/_/"]
+                  f"-p:SourceRevisionId={commit}", "-p:ContinuousIntegrationBuild=true", f"-p:PathMap={export}=/_/",
+                  # Inside this checkout SourceLink would embed the current HEAD, not the staged commit.
+                  "-p:EnableSourceLink=false", "-p:EnableSourceControlManagerQueries=false"]
     checks_build = run(["dotnet", "build", str(source / "checks/GoodsChecks.csproj"), *build_args])
-    checks = run([str(source / "checks/bin/Release/net481/GoodsChecks.exe"), str(game)])
+    checks = run([str(source / "checks/bin/Release/net481/GoodsChecks.exe"), str(game),
+                  *[str(Path(a).resolve()) for a in args.armorer]])
     plugin_build = run(["dotnet", "build", str(source / "ByzantineGoodsIntegration.csproj"), *build_args])
     bundle = out / "bundle"
     bundle.mkdir()
@@ -88,7 +93,7 @@ def main():
     (out / "plan.json").write_text(json.dumps({
         "schema": "medium_goods_stage/1", "state": "PROPOSED", "sourceCommit": commit,
         "version": VERSION, "dependencies": before, "currency": json.loads(currency_file.read_text(encoding="utf-8-sig")),
-        "files": files, "checks": checks, "candidateAbi": candidate_abi.splitlines()[-1],
+        "files": files, "checks": checks, "armorerCandidates": {str(Path(a).resolve()): sha(a) for a in args.armorer}, "candidateAbi": candidate_abi.splitlines()[-1],
         "wholeInstallAbi": whole_abi.splitlines()[-1], "gameWritten": False,
         "liveAcceptance": "pending: author must verify the actual Unity/Noesis lifecycle, layout and behavior",
     }, indent=2) + "\n", encoding="utf-8")
