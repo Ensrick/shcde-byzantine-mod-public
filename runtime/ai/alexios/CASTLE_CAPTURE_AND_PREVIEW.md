@@ -6,18 +6,30 @@ economy and dialogue drafts do not make him playable.
 
 ## If the author builds it in Free Build
 
-Free Build is a good way to settle the appearance and spacing of the castle.
-Build on a flat, ordinary skirmish-compatible map with one clearly identified
-Keep. Keep a clear ground route from the gate to the cavalry rally point and
-room for the Imperial Garrison's complete 5×5 footprint. Save the game and
-tell the agent the save filename and map name. A couple of views from the front
-and back can clarify intended walls and entrances, but the save is the primary
-reference. Preserve the original save unchanged.
+Free Build is a good way to settle the appearance and spacing of the **fixed
+castle core**. The author only needs a Keep, walls, gate, towers, stairs and a
+clear ground route from the gate to the cavalry rally point. Leave room for
+the Imperial Garrison's complete 5×5 footprint and for a stockpile, granary,
+Armory, housing and a few workshops. These economic buildings can be placed
+as examples if their location matters to the design; the castle does not need
+to be a fully functioning Free Build economy.
+
+Do **not** spend time laying out all the farms, woodcutters, mines or quarries.
+Firefly's editor guide says these are controlled by the lord configuration and
+placed according to map resources rather than ordinary AIV build steps. Keep
+space and access for them outside the fixed core. Build on an ordinary
+skirmish-compatible map, save the game, and tell the agent the save filename
+and map name. A couple of views from the front and back can clarify intended
+walls and entrances, but the save is the primary reference. Preserve the
+original save unchanged.
 
 **A `.sav` is not an `.aivjson` export.** Serpens's `MapParser` explicitly does
 not parse `.sav`/`.msv`, and `CastlePlanner` consumes existing `.aivjson`
 castles; neither claims a Free Build-to-AIV converter. A finished save also
 does not provide a reliable AI construction order or troop-post assignments.
+The final footprint is useful, but the sequence must be authored separately:
+early food/worker support and a usable gate first, then defenses, workshops
+and later elite structures as resources permit.
 Do not rename or copy a save into `CustomLords` and call it an AIV.
 
 After a save exists, inspect it read-only. The Script Extender exposes the live
