@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(HelperWork)/obj/$(Kind)/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(HelperWork)/obj/$(Kind)/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>ByzantineStartupArt.$(Kind).Helpers</AssemblyName>
+    <DefineConstants Condition="'$(Kind)' == 'Units'">$(DefineConstants);UNIT_LOADER</DefineConstants>
+    <OutputPath>$(HelperWork)/bin/$(Kind)/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="DeferredArt.cs" />
+    <Compile Include="UnitsLoader.cs" Condition="'$(Kind)' == 'Units'" />
+    <Compile Include="PreviewLoader.cs" Condition="'$(Kind)' == 'Preview'" />
+    <Reference Include="$(KindReference)"><HintPath>$(CompileReference)</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedPath)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineTeamHeraldry"><HintPath>$(StackPath)/BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(StackPath)/BepInEx/core/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(StackPath)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedPath)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="ValidateHelperInputs" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(Kind)' != 'Units' and '$(Kind)' != 'Preview'" Text="Kind must be Units or Preview." />
+    <Error Condition="'$(HelperWork)' == '' or '$(CompileReference)' == '' or '$(ManagedPath)' == '' or '$(StackPath)' == ''" Text="Explicit isolated HelperWork, CompileReference, ManagedPath and StackPath are required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

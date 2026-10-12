@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UnitLoader Condition="'$(UnitLoader)' == ''">true</UnitLoader>
+    <DefineConstants Condition="'$(UnitLoader)' == 'true'">$(DefineConstants);UNIT_LOADER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../DeferredArt.cs" Link="DeferredArt.cs" />
+    <Compile Include="CoreStubs.cs" />
+    <Compile Include="CoreChecks.cs" />
+  </ItemGroup>
+</Project>

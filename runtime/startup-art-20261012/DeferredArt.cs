@@ -1,0 +1,427 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Security.Cryptography;
+using System.Threading;
+using UnityEngine;
+#if UNIT_LOADER
+using FrameArt = ByzantineUnits.FrameArt;
+#else
+using FrameArt = ByzantinePreview.FrameArt;
+#endif
+
+namespace ByzantineStartupArt
+{
+    // A PageSpec instance denotes one original loader page, never a content cache key.
+    public sealed class PageSpec
+    {
+        public string ColourPath, MaskPath, ColourHash, MaskHash, Label, Context;
+        public int Width, Height;
+        public Shader Shader;
+    }
+
+    public sealed class FrameSpec
+    {
+        public string Name;
+        public int X, Y, Width, Height;
+        public float PivotX, PivotY, PixelsPerUnit;
+    }
+
+    // RGBA byte totals are width*height*4 per colour and mask, not measured GPU,
+    // driver, process-private or working-set memory. Unity may allocate differently.
+    public sealed class ArtStatistics
+    {
+        public long MetadataPages, MetadataFrames, TheoreticalAllPageRgbaBytes;
+        public long FileReads, DecodeAttempts, TextureAllocations, MaterialAllocations, SpriteAllocations;
+        public long PagesRealized, SpritesRealized, ResidentPages, ResidentSprites, ResidentRgbaBytes, Failures;
+    }
+
+    /// <summary>
+    /// Stable original FrameArt wrappers hold metadata until a renderer needs them. This source
+    /// is merged into each original provider assembly; no Unity work runs on a worker thread.
+    /// Successful unit art retains its original process lifetime. ReleaseFrames is called only
+    /// by the existing explicit Hoplite owner and never creates an owner or an eviction policy.
+    /// </summary>
+    public static class DeferredArt
+    {
+        private sealed class Page
+        {
+            internal string ColourPath, MaskPath, ColourHash, MaskHash, Label, Context;
+            internal int Width, Height, OwnerThread, ActiveFrames;
+            internal Shader Shader;
+            internal Texture2D Colour, Mask;
+            internal Material[] Materials, OwnedMaterials;
+            internal Exception Failure, ThreadFailure;
+            internal bool Ready, Released;
+            internal readonly List<Frame> Frames = new List<Frame>();
+        }
+
+        private sealed class Frame
+        {
+            internal Page Page;
+            internal string Name;
+            internal int X, Y, Width, Height;
+            internal float PivotX, PivotY, PixelsPerUnit;
+            internal Sprite Sprite;
+            internal Exception Failure;
+            internal bool Released;
+        }
+
+        private static readonly object gate = new object();
+        private static readonly Dictionary<PageSpec, Page> pages = new Dictionary<PageSpec, Page>();
+        private static readonly Dictionary<FrameArt, Frame> frames = new Dictionary<FrameArt, Frame>();
+        private static readonly ArtStatistics totals = new ArtStatistics();
+        private static int readyNotices, failureNotices;
+
+        public static FrameArt Create(PageSpec page, FrameSpec frame)
+        {
+            if (page == null) throw new ArgumentNullException(nameof(page));
+            if (frame == null) throw new ArgumentNullException(nameof(frame));
+            lock (gate)
+            {
+                Page owner;
+                if (!pages.TryGetValue(page, out owner))
+                {
+                    ValidatePage(page);
+                    owner = new Page {
+                        ColourPath = page.ColourPath, MaskPath = page.MaskPath,
+                        ColourHash = page.ColourHash, MaskHash = page.MaskHash,
+                        Width = page.Width, Height = page.Height, Shader = page.Shader,
+                        Label = page.Label, Context = page.Context,
+                        OwnerThread = Thread.CurrentThread.ManagedThreadId
+                    };
+                    pages.Add(page, owner);
+                    totals.MetadataPages++;
+                    totals.TheoreticalAllPageRgbaBytes += (long)owner.Width * owner.Height * 8;
+                }
+                CheckThread(owner);
+                if (owner.Released) throw new ObjectDisposedException(nameof(PageSpec));
+                ValidateFrame(owner, frame);
+                var descriptor = new Frame {
+                    Page = owner, Name = frame.Name, X = frame.X, Y = frame.Y,
+                    Width = frame.Width, Height = frame.Height, PivotX = frame.PivotX,
+                    PivotY = frame.PivotY, PixelsPerUnit = frame.PixelsPerUnit
+                };
+                var wrapper = new FrameArt(null, null);
+                frames.Add(wrapper, descriptor);
+                owner.Frames.Add(descriptor);
+                owner.ActiveFrames++;
+                totals.MetadataFrames++;
+                return wrapper;
+            }
+        }
+
+        public static bool IsDeferred(FrameArt frame)
+        {
+            if (ReferenceEquals(frame, null)) return false;
+            lock (gate) return frames.ContainsKey(frame);
+        }
+
+        // A production hook can skip a terminal failure before any renderer mutation or
+        // repeated outer catch/log. This predicate does not touch native Unity objects.
+        public static bool IsUsable(FrameArt frame)
+        {
+            if (ReferenceEquals(frame, null)) return true;
+            lock (gate)
+            {
+                Frame descriptor;
+                return !frames.TryGetValue(frame, out descriptor) ||
+                    (Thread.CurrentThread.ManagedThreadId == descriptor.Page.OwnerThread &&
+                     !descriptor.Released && descriptor.Failure == null &&
+                     !descriptor.Page.Released && descriptor.Page.Failure == null);
+            }
+        }
+
+        public static Sprite GetSprite(FrameArt frame, Sprite existing)
+        {
+            lock (gate)
+            {
+                Frame descriptor;
+                if (ReferenceEquals(frame, null) || !frames.TryGetValue(frame, out descriptor)) return existing;
+                EnsureFrame(descriptor);
+                return descriptor.Sprite;
+            }
+        }
+
+        public static Material[] GetMaterials(FrameArt frame, Material[] existing)
+        {
+            lock (gate)
+            {
+                Frame descriptor;
+                if (ReferenceEquals(frame, null) || !frames.TryGetValue(frame, out descriptor)) return existing;
+                EnsureFrame(descriptor);
+                return descriptor.Page.Materials;
+            }
+        }
+
+        private static void EnsureFrame(Frame frame)
+        {
+            Page page = frame.Page;
+            CheckThread(page);
+            if (page.Failure != null) throw page.Failure;
+            if (frame.Failure != null) throw frame.Failure;
+            if (frame.Released || page.Released) throw new ObjectDisposedException(frame.Name);
+            if (page.Ready)
+            {
+                if (!PageAlive(page))
+                {
+                    FailPage(page, new InvalidOperationException("Realized art page lost a Unity resource."), "resource-lifetime");
+                    throw page.Failure;
+                }
+                if (!ReferenceEquals(frame.Sprite, null))
+                {
+                    if (frame.Sprite != null) return;
+                    FailFrame(frame, new InvalidOperationException("Realized art frame lost its Unity sprite."));
+                    throw frame.Failure;
+                }
+                Sprite sprite = null;
+                try
+                {
+                    sprite = MakeSprite(frame, page.Colour);
+                    frame.Sprite = sprite;
+                    totals.SpritesRealized++;
+                    totals.ResidentSprites++;
+                    return;
+                }
+                catch (Exception error)
+                {
+                    Destroy(sprite);
+                    FailFrame(frame, error);
+                    throw frame.Failure;
+                }
+            }
+
+            var timer = Stopwatch.StartNew();
+            Texture2D colour = null, mask = null;
+            Material[] materials = new Material[7];
+            Sprite first = null;
+            string stage = "texture-limit";
+            try
+            {
+                if (page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
+                    throw new InvalidDataException("Art page exceeds this graphics card's maximum texture size.");
+                stage = "colour";
+                colour = LoadTexture(page, page.ColourPath, page.ColourHash, page.Label);
+                stage = "mask";
+                mask = LoadTexture(page, page.MaskPath, page.MaskHash, page.Label + "_m");
+                stage = "materials";
+                for (int level = 0; level < materials.Length; level++)
+                {
+                    // Track each allocation before setters/Keep can fail.
+                    Material material = new Material(page.Shader);
+                    materials[level] = material;
+                    totals.MaterialAllocations++;
+                    material.name = page.Label + "_chop" + level;
+                    material.SetTexture("_TeamMask", mask);
+                    material.SetFloat("_SpriteCutoff", level == 0 ? 0f : (level + 4f) / 20f);
+                    Keep(material);
+                }
+                stage = "sprite";
+                first = MakeSprite(frame, colour);
+                Material[] ownedMaterials = (Material[])materials.Clone();
+                // Publish only a fully usable page and the requested sprite. In particular,
+                // Sprite returns after the mask and all seven materials have succeeded.
+                page.Colour = colour; page.Mask = mask; page.Materials = materials; page.OwnedMaterials = ownedMaterials;
+                frame.Sprite = first; page.Ready = true;
+                totals.PagesRealized++; totals.SpritesRealized++;
+                totals.ResidentPages++; totals.ResidentSprites++;
+                totals.ResidentRgbaBytes += (long)page.Width * page.Height * 8;
+                ReadyNotice(page, timer.ElapsedMilliseconds);
+            }
+            catch (Exception error)
+            {
+                Destroy(first);
+                foreach (Material material in materials) Destroy(material);
+                Destroy(mask); Destroy(colour);
+                FailPage(page, error, stage);
+                throw page.Failure;
+            }
+        }
+
+        private static Texture2D LoadTexture(Page page, string path, string hash, string name)
+        {
+            // Neither bytes nor a verified-atlas object enter descriptor state.
+            totals.FileReads++;
+            byte[] png = File.ReadAllBytes(path);
+            using (SHA256 sha = SHA256.Create())
+                if (!string.Equals(BitConverter.ToString(sha.ComputeHash(png)).Replace("-", ""), hash,
+                    StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Deferred art asset hash changed: " + name);
+            Texture2D texture = null;
+            try
+            {
+                texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                totals.TextureAllocations++;
+                texture.name = name; texture.filterMode = FilterMode.Point; texture.wrapMode = TextureWrapMode.Clamp;
+                totals.DecodeAttempts++;
+                if (!texture.LoadImage(png, true)) throw new InvalidDataException("Unity could not decode " + name);
+                if (texture.width != page.Width || texture.height != page.Height)
+                    throw new InvalidDataException("Decoded art dimensions changed: " + name);
+                Keep(texture);
+                // The heraldry integration has thread-local folder identity. Loading another
+                // bank between metadata and demand must never change this page's identity.
+                ByzantineTeamHeraldry.StandingPreview.SetContext(Path.GetDirectoryName(path));
+                ByzantineTeamHeraldry.SpriteArtwork.CaptureBytes(texture, png);
+                return texture;
+            }
+            catch { Destroy(texture); throw; }
+        }
+
+        private static Sprite MakeSprite(Frame frame, Texture2D colour)
+        {
+            Sprite sprite = null;
+            try
+            {
+                sprite = Sprite.Create(colour, new Rect(frame.X, frame.Y, frame.Width, frame.Height),
+                    new Vector2(frame.PivotX, frame.PivotY), frame.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+                if (sprite == null) throw new InvalidOperationException("Unity could not create " + frame.Name);
+                totals.SpriteAllocations++;
+                sprite.name = frame.Name;
+                Keep(sprite);
+                return sprite;
+            }
+            catch { Destroy(sprite); throw; }
+        }
+
+        public static void ReleaseFrames(IEnumerable<FrameArt> ownedFrames)
+        {
+            if (ownedFrames == null) return;
+            lock (gate)
+            {
+                // Enumerate and check all threads before destroying anything. Duplicate
+                // wrapper aliases do not count as extra owners or force native getters.
+                var release = new HashSet<Frame>();
+                foreach (FrameArt wrapper in ownedFrames)
+                {
+                    Frame frame;
+                    if (!ReferenceEquals(wrapper, null) && frames.TryGetValue(wrapper, out frame) && !frame.Released)
+                    { CheckThread(frame.Page); release.Add(frame); }
+                }
+                foreach (Frame frame in release)
+                {
+                    frame.Released = true;
+                    if (frame.Failure == null) frame.Failure = new ObjectDisposedException(frame.Name);
+                    if (!ReferenceEquals(frame.Sprite, null))
+                    { Destroy(frame.Sprite); frame.Sprite = null; totals.ResidentSprites--; }
+                    if (--frame.Page.ActiveFrames == 0)
+                    { DisposePage(frame.Page); frame.Page.Released = true; }
+                }
+                // Keep lightweight managed tombstones: a surviving array alias cannot
+                // realize disposed art again or silently return the wrapper's null fields.
+            }
+        }
+
+        private static void DisposePage(Page page)
+        {
+            if (!page.Ready) return;
+            foreach (Frame frame in page.Frames)
+                if (!ReferenceEquals(frame.Sprite, null))
+                { Destroy(frame.Sprite); frame.Sprite = null; totals.ResidentSprites--; }
+            foreach (Material material in page.OwnedMaterials) Destroy(material);
+            Destroy(page.Mask); Destroy(page.Colour);
+            page.Materials = null; page.OwnedMaterials = null; page.Mask = null; page.Colour = null; page.Ready = false;
+            totals.ResidentPages--;
+            totals.ResidentRgbaBytes -= (long)page.Width * page.Height * 8;
+        }
+
+        private static bool PageAlive(Page page)
+        {
+            if (page.Colour == null || page.Mask == null || page.Materials == null || page.Materials.Length != 7 ||
+                page.OwnedMaterials == null || page.OwnedMaterials.Length != 7) return false;
+            for (int level = 0; level < page.Materials.Length; level++)
+                if (!ReferenceEquals(page.Materials[level], page.OwnedMaterials[level]) || page.OwnedMaterials[level] == null) return false;
+            return true;
+        }
+
+        private static void FailPage(Page page, Exception error, string stage)
+        {
+            if (page.Failure != null) return;
+            page.Failure = error;
+            DisposePage(page);
+            totals.Failures++;
+            FailureNotice(page.Label, stage, error);
+        }
+
+        private static void FailFrame(Frame frame, Exception error)
+        {
+            if (frame.Failure != null) return;
+            frame.Failure = error;
+            if (!ReferenceEquals(frame.Sprite, null))
+            { Destroy(frame.Sprite); frame.Sprite = null; totals.ResidentSprites--; }
+            totals.Failures++;
+            FailureNotice(frame.Name, "sprite", error);
+        }
+
+        private static void CheckThread(Page page)
+        {
+            if (Thread.CurrentThread.ManagedThreadId == page.OwnerThread) return;
+            if (page.ThreadFailure == null)
+                page.ThreadFailure = new InvalidOperationException("Deferred Unity art must run on its metadata owner thread.");
+            throw page.ThreadFailure;
+        }
+
+        private static void ValidatePage(PageSpec page)
+        {
+            if (page.Width <= 0 || page.Height <= 0 || ReferenceEquals(page.Shader, null) ||
+                string.IsNullOrEmpty(page.ColourPath) || string.IsNullOrEmpty(page.MaskPath) ||
+                string.IsNullOrEmpty(page.Label) || !ValidHash(page.ColourHash) || !ValidHash(page.MaskHash))
+                throw new InvalidDataException("Invalid deferred art page metadata.");
+        }
+
+        private static bool ValidHash(string hash)
+        {
+            if (hash == null || hash.Length != 64) return false;
+            foreach (char c in hash)
+                if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'))) return false;
+            return true;
+        }
+
+        private static bool Finite(float value) { return !float.IsNaN(value) && !float.IsInfinity(value); }
+        private static void ValidateFrame(Page page, FrameSpec frame)
+        {
+            if (string.IsNullOrEmpty(frame.Name) || frame.X < 0 || frame.Y < 0 || frame.Width <= 0 || frame.Height <= 0 ||
+                (long)frame.X + frame.Width > page.Width || (long)frame.Y + frame.Height > page.Height ||
+                !Finite(frame.PivotX) || !Finite(frame.PivotY) || !Finite(frame.PixelsPerUnit) || frame.PixelsPerUnit <= 0)
+                throw new InvalidDataException("Invalid deferred art frame metadata.");
+        }
+
+        private static void Keep(UnityEngine.Object asset)
+        { asset.hideFlags = HideFlags.HideAndDontSave; UnityEngine.Object.DontDestroyOnLoad(asset); }
+        private static void Destroy(UnityEngine.Object asset)
+        { if (!ReferenceEquals(asset, null)) UnityEngine.Object.Destroy(asset); }
+
+        private static void ReadyNotice(Page page, long elapsed)
+        {
+            if (readyNotices++ >= 16) return;
+            WriteNotice("startup-art|stage=page-realized|label=" + page.Label + "|context=" + page.Context +
+                "|elapsed_ms=" + elapsed + "|reads=" + totals.FileReads + "|decodes=" + totals.DecodeAttempts +
+                "|resident_pages=" + totals.ResidentPages + "|resident_sprites=" + totals.ResidentSprites +
+                "|resident_rgba_estimate_bytes=" + totals.ResidentRgbaBytes + "|pixels_observed=false");
+        }
+
+        private static void FailureNotice(string label, string stage, Exception error)
+        {
+            if (failureNotices++ >= 16) return;
+            WriteNotice("startup-art|stage=" + stage + "|FAILED|label=" + label + "|error=" +
+                error.GetType().Name + "|reason=" + error.Message + "|retry=false|original_route_preserved=true");
+        }
+
+        // Diagnostics must not turn a fully published page into a failed page.
+        private static void WriteNotice(string notice) { try { Console.WriteLine(notice); } catch { } }
+
+        public static ArtStatistics GetStatistics()
+        {
+            lock (gate) return new ArtStatistics {
+                MetadataPages = totals.MetadataPages, MetadataFrames = totals.MetadataFrames,
+                TheoreticalAllPageRgbaBytes = totals.TheoreticalAllPageRgbaBytes,
+                FileReads = totals.FileReads, DecodeAttempts = totals.DecodeAttempts,
+                TextureAllocations = totals.TextureAllocations, MaterialAllocations = totals.MaterialAllocations,
+                SpriteAllocations = totals.SpriteAllocations, PagesRealized = totals.PagesRealized,
+                SpritesRealized = totals.SpritesRealized, ResidentPages = totals.ResidentPages,
+                ResidentSprites = totals.ResidentSprites, ResidentRgbaBytes = totals.ResidentRgbaBytes,
+                Failures = totals.Failures
+            };
+        }
+    }
+}

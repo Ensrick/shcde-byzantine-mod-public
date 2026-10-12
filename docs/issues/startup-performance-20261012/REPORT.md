@@ -15,4 +15,8 @@ This report followed installation of Byzantine SDK 1.0.0.3 for the Garrison life
 - Correct the identified bottleneck without sacrificing required mod behavior, and demonstrate a substantial measured reduction on repeated launches.
 - Keep this issue open until the author confirms acceptable startup time on the corrected installation.
 
-No performance fix or game launch has been attempted for this filing. Any live tests remain with the author; existing read-only logs and offline analysis can be used without disrupting their work.
+The original filing preceded profiling. Subsequent read-only evidence brackets frontend linkage at 177.813 seconds and two major main-thread intervals around troop artwork at 140.313 seconds combined. An audit of the actual installed loaders identifies 520 eagerly decoded PNG references and 270,314 Sprite creations. Estimated RGBA32 page data is 20.319 GiB; this is theoretical, not a measured memory peak. See [the preserved incident and correction boundary](../../../runtime/startup-art-20261012/INCIDENT.md).
+
+The author has made concurrent memory pressure a blocking priority. They report the delay with and without background tasks, including the present Claude Handicap support shell. Leave all those tasks running. An isolated metadata-first, demand-loaded artwork correction is being prepared against the exact installed DLLs. It must preserve required visuals/gameplay, pass actual production regression and independent review, and be installed through the shared guard. Issue remains OPEN pending measured author confirmation.
+
+No game has been launched for this investigation. Live tests remain with the author; logs and offline analysis can be used without disrupting their work.
