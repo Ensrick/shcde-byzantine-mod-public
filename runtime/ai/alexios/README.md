@@ -30,6 +30,9 @@ is not connected to the game.
 - [`CASTLE.md`](CASTLE.md): one distinct layered fortress, ordered construction,
   Garrison/Depot anchors and troop posts. This is the source for an eventual
   native castle export, not a fake `.aivjson`.
+- [`CASTLE_CAPTURE_AND_PREVIEW.md`](CASTLE_CAPTURE_AND_PREVIEW.md): how to use an
+  author-built Free Build save as a castle reference or author directly in the
+  official editor, then preview the real AIV before any AI integration.
 - [`ECONOMY.md`](ECONOMY.md): native food/weapon/horse production and purchase
   policy, exact-unit recruitment priorities, attack/defense behavior and
   failure behavior.
@@ -40,9 +43,10 @@ is not connected to the game.
 - [`DIALOGUE_FOR_RECORDING.md`](DIALOGUE_FOR_RECORDING.md): copy-friendly
   reading script generated from the JSON. Speech files are not present.
 
-The first native milestone is one actual Alexios castle exported from Firefly's
-Castle & CPU Lord Editor, decoded and round-tripped with the Script Extender's
-AIV decoder. Its exact checksum and orientation must then be bound to the
+The first native milestone is one actual Alexios castle, authored in Firefly's
+Castle & CPU Lord Editor or reconstructed there from an author-built Free Build
+reference, then decoded and round-tripped with the Script Extender's AIV
+decoder. Its exact checksum and orientation must then be bound to the
 Garrison, Depot, defenders and cavalry route. A native personality must be
 authored from an inspected `.lordjson` base so its worker/economy choices are
 real game fields. `lordmeta.json` can be assembled only after recorded audio

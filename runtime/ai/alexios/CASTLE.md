@@ -3,6 +3,8 @@
 **Design source, not native AIV.** The AIV editor/export must supply actual
 tiles, construction frames, defensive markers and orientations. Do not invent
 an `.aivjson` from this text or relabel a vanilla castle as Alexios's.
+The [capture and preview workflow](CASTLE_CAPTURE_AND_PREVIEW.md) also allows an
+author-built Free Build castle to serve as the visual and spatial reference.
 
 ## Shape
 
