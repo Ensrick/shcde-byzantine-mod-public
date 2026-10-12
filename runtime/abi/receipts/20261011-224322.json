@@ -1,0 +1,33 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-11T22:43:38.070356-05:00",
+  "toolsCommit": "069a571f5469519ff6f0a4a0874719aa2ffabea9",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261011-224322",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll",
+      "sha256": "4CDCF0641EE196C136A74267FA3CE1626E03727AC7A712F9253E72FD1C8D8D84",
+      "inputSha256": "C0E415C6A0F79CDD3AE6F9E24F6559BAC8FDD2CFAE8A26BBB7D35066D7603C2E",
+      "sourceCommit": "5274fe4f4c787863e269070c139caefae75d2442",
+      "version": "0.1.4",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineMountedHybrid/info.json",
+      "sha256": "4E9C1E0E1A24F2B87E656B17ED3144F812B0665291169D01F72064FB332C7AD7",
+      "inputSha256": "3EF42ECA14AEAC3D6C40FE314694C6ACC1DFD9B6EB70CA2F8B55E358691DDC62",
+      "sourceCommit": "5274fe4f4c787863e269070c139caefae75d2442",
+      "version": "0.1.4",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 4609,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 28 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}
