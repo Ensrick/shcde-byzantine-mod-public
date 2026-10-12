@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "issue": "PERF-01 / GitHub #60",
+  "installedBaseline": "Preview0.1.11 / Units0.1.70",
+  "authorReview": "FAILED: It took a very long time",
+  "captures": {
+    "logStack": "2026-10-12 15:11:42\u201315:11:44 America/Chicago",
+    "cryptoRuntime": "Separate later read-only runtime collection; not part of the original log-stack snapshot"
+  },
+  "timing": {
+    "currentSeAwakeToFrontendSeconds": 56.901,
+    "priorSeAwakeToFrontendSeconds": 177.813,
+    "remainingArtBracketsSeconds": [
+      34.674,
+      5.395
+    ],
+    "fullLaunchUsableMenuMeasured": false
+  },
+  "assetWork": {
+    "adapterPngHashCalls": 520,
+    "adapterPngHashBytes": 2475510410,
+    "hoplitePackagePngHashCalls": 301,
+    "hoplitePackagePngHashBytes": 1108059322,
+    "preflightFullPngArrayCalls": 280,
+    "preflightPngArrayBytes": 1035582826,
+    "fullHashPngBytes": 3583569732,
+    "logicalReadPngBytes": 4619152558,
+    "provenance": "Previous installed PNG inventory and local assets.sha256 matching prior install/art receipts; exact frozen DLL caller audit. Current installed PNG membership/content not freshly rehashed. Cumulative logical code-path work, not measured OS IO or concurrent residency."
+  },
+  "runtimeIdentities": [
+    {
+      "file": "mono-2.0-bdwgc.dll",
+      "bytes": 7900408,
+      "sha256": "6ef9f938fe54c1d4ed6958f892596a39721b488d4ebed1a54f1644ecb230216f"
+    },
+    {
+      "file": "mscorlib.dll",
+      "bytes": 4631552,
+      "sha256": "066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad"
+    },
+    {
+      "file": "System.Core.dll",
+      "bytes": 1113088,
+      "sha256": "771dbf3f43fe24a8849ae78dc9640e3db9127d543f121e9a00740d71ef9ccab6"
+    },
+    {
+      "file": "System.Security.dll",
+      "bytes": 320000,
+      "sha256": "f54ba987619737424586ce30f5f1e12c1a9580312f905c83a22a62a45d69c41d"
+    }
+  ],
+  "syntheticProbe": {
+    "scope": "isolated Python process; frozen Unity Mono and corelib; 16MiB deterministic memory input; one JIT/warmup then three samples; no file IO/game/Unity/plugin entrypoints",
+    "provider": "SHA256Managed",
+    "input_bytes": 16777216,
+    "sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+    "mono_compute_hash_byte_array_samples": [
+      {
+        "elapsed_ms": 165.18660000292584,
+        "mb_per_second": 101.56523591927454
+      },
+      {
+        "elapsed_ms": 162.08280000137165,
+        "mb_per_second": 103.51015653640003
+      },
+      {
+        "elapsed_ms": 166.85189999407157,
+        "mb_per_second": 100.55154301866573
+      }
+    ],
+    "bcrypt_sha256_64k_stream_samples": [
+      {
+        "elapsed_ms": 9.252799965906888,
+        "mb_per_second": 1813.2042259443383
+      },
+      {
+        "elapsed_ms": 9.280099999159575,
+        "mb_per_second": 1807.8701739765067
+      },
+      {
+        "elapsed_ms": 10.035299987066537,
+        "mb_per_second": 1671.8200772894106
+      }
+    ],
+    "limits": "Synthetic CPU throughput is not live startup attribution, file IO latency, Mono JIT configuration equivalence, GPU allocation or author acceptance."
+  },
+  "evidence": [
+    {
+      "path": "_work/startup-followup-20261012/timeline-review/FINDINGS.md",
+      "sha256": "703be4a56d234a23de2fad658efefa8a07bd44acc5a72ca8f146553a515f49e9"
+    },
+    {
+      "path": "_work/startup-followup-20261012/remaining-path-audit/RESIDUAL_AUDIT.md",
+      "sha256": "6cb99bcaccaca1799cd19e6c58362109c7320081bccbd4171d6466dd8ba7c127"
+    },
+    {
+      "path": "_work/startup-followup-20261012/remaining-path-audit/evidence-file-hashes.json",
+      "sha256": "35acf29e535f7e8a218fb2ebd6175f08edaa8004ca5b1450e56b4047a244ef4f"
+    },
+    {
+      "path": "_work/startup-followup-20261012/remaining-path-audit/atlas-counts/validation-read-counts.json",
+      "sha256": "26726eb9ff089befb7a77431bd3bcb7aec682561b20f17d157de94d49fe9a920"
+    },
+    {
+      "path": "_work/startup-followup-20261012/remaining-path-audit/crypto/pure_hash_probe.py",
+      "sha256": "9e1562c3642a18a32e212211b8e0200c837dc061ebf40e1071abb8171ad27887"
+    },
+    {
+      "path": "_work/startup-followup-20261012/remaining-path-audit/crypto/pure_hash_probe.json",
+      "sha256": "f9d307973149dbba69d8f781360cb204494f05efda887f3340902b0e643637aa"
+    }
+  ],
+  "candidate": "Header-only preflight plus tested BCrypt SHA256 factory at six explicit art callsites; all integrity checks preserved",
+  "nativeGameOrUnityExecuted": false,
+  "gameProcessAttachedOrControlled": false,
+  "installed": false,
+  "liveAcceptance": "OPEN"
+}

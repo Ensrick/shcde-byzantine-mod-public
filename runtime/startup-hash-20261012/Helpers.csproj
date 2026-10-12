@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(HelperWork)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(HelperWork)/obj/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>ByzantineStartupHash.Helpers</AssemblyName>
+    <OutputPath>$(HelperWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="FastHash.cs" /><Compile Include="HeaderOnly.cs" /></ItemGroup>
+  <Target Name="ValidateHelperInputs" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(HelperWork)' == ''" Text="An explicit isolated HelperWork path is required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
