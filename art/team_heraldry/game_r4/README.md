@@ -38,7 +38,8 @@ No resource guard was weakened and no other owner's process was stopped.
 requires111 gold and65 white groups, eight facings each, exact paired masks,
 bounded alpha-edge agreement, and native-pixel atlas round trips. Original
 installed tables/PNGs remain unchanged. The helper binds exact original PNG
-hash + carrier sprite name + idle slot interval, clones the current material
+hash + actual atlas-load folder + carrier sprite name + idle slot interval,
+clones the current material
 with the corresponding native mask, preserves cutoff/fade/PPU, and selects
 white artwork only from the renderer's displayed yellow RGB. The temporary
 test holds idle poses at their first source frame. No game state/clock changes.

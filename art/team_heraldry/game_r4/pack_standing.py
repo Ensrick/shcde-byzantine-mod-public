@@ -80,7 +80,8 @@ def bind(track,prefix,first,last,page):
     assert selected,('Idle route absent from pinned installed bank',track,first,last)
     for number in sorted(set(int(r['page']) for r in selected)):
         filename=meta['pages'][number]['name'];path=track+'/'+filename;hash=plan['installed_assets'][path]['sha256']
-        rules.add(f'{hash}\t{prefix}\t{first}\t{last}\t{page}')
+        context='units/'+track.split('/units/',1)[1]
+        rules.add(f'{hash}\t{prefix}\t{first}\t{last}\t{page}\t{context}')
     bound.append({'track':track,'first':first,'last':last,'page':page,'rows':len(selected)})
 for t in plan['tracks']:
     track=t['directory'];parts=track.split('/');file=parts[-1]
@@ -98,6 +99,13 @@ for t in plan['tracks']:
         for group,start in [('alert_javelin',984),('alert_sword',1240)]:bind(track,'ByzantineUnits_body_skirmisher-',start,start+255,f'Vanguard__{shape}__{pattern}__{group}')
     elif '/IconBearer/' in track and file=='body_bedouin_healer':bind(track,'ByzantineUnits_body_bedouin_healer-',640,895,'IconBearer__idle')
 declared={line.split('\t')[0] for line in pages};assert all(line.split('\t')[4] in declared for line in rules)
+decoded=[line.split('\t') for line in rules]
+for i,left in enumerate(decoded):
+    for right in decoded[:i]:
+        assert not(left[0]==right[0] and left[1]==right[1] and left[5]==right[5] and int(left[2])<=int(right[3]) and int(right[2])<=int(left[3]) and left[4]!=right[4]),('Ambiguous exact appearance route',left,right)
+seen={}
+for row in pair_rows:
+    f=row.split('\t');value=(f[2],f[3],f[4]);assert f[0] not in seen or seen[f[0]]==value,('Ambiguous paired page',f);seen[f[0]]=value
 for name,lines in [('standing-pages.tsv',pages),('standing-frames.tsv',frame_rows),('pairs.tsv',pair_rows),('standing-rules.tsv',sorted(rules))]:
     (dest/name).write_text('\n'.join(lines)+'\n')
 receipt={'scope':'Temporary standing/idle color test; original action atlases unchanged','pages':len(pages),'sourceFrames':len(gold+white)*8,'facings':8,'bindings':bound,'rules':len(rules),'pair_checks':checks,'assets':{p.name:sha(p) for p in dest.iterdir() if p.is_file() and p.name!='asset_receipt.json'},'approved':False,'installed':False,'motion_changed':False,'idle_playback':'Held at first approved source pose for this bounded author test'}

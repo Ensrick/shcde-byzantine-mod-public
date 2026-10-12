@@ -23,6 +23,15 @@ int captured = 0, assignments = 0, scaleInputs = 0, cleanupReturns = 0;
 int deathObservations = 0;
 int standingAssignments = 0;
 int standingScaleFollowups = 0;
+int standingLoaderContexts=0;
+if(provider=="Units")
+{
+    var method=Types(candidate).Single(t=>t.FullName==loader).Methods.Single(m=>m.Name=="Load");
+    Check(method.Parameters.Count==3 && method.Parameters[0].ParameterType.FullName=="System.String","Exact unit atlas-load context contract changed");
+    var context=candidate.ImportReference(Types(helper).Single(t=>t.FullName=="ByzantineTeamHeraldry.StandingPreview").Methods.Single(m=>m.Name=="SetContext"));
+    Insert(method,method.Body.Instructions[0],[Instruction.Create(OpCodes.Ldarg,method.Parameters[0]),Instruction.Create(OpCodes.Call,context)]);
+    allowed.Add(method.FullName);standingLoaderContexts++;
+}
 var tex = Types(candidate).Single(t => t.FullName == loader).Methods.Single(m => m.Name == textureMethod);
 if (tex.Parameters[0].ParameterType.FullName != (provider == "Preview" ? "System.String" : "System.Byte[]")) throw new Exception("Atlas loader input changed");
 foreach (var ret in tex.Body.Instructions.Where(i => i.OpCode.Code == Code.Ret).ToArray())
@@ -132,7 +141,7 @@ foreach (var r in baseline.Resources.OfType<EmbeddedResource>()) Check(r.GetReso
 foreach (var m in Types(read).SelectMany(t => t.Methods).Where(m => m.HasBody && allowed.Contains(m.FullName)))
     foreach (var i in m.Body.Instructions.Where(i => i.Operand is Instruction))
         Check(m.Body.Instructions.Contains((Instruction)i.Operand), "Invalid branch target");
-File.WriteAllText(args[4], JsonSerializer.Serialize(new { passed = true, provider, version = args[3], capturedLoaderReturns = captured, resolvedBodyAssignments = assignments, standingAssignments, standingScaleFollowups, normalizedScaleInputs = scaleInputs, cleanupReturns, deathObservations, preservedMethods = preserved, changed, baselineSHA256 = Hash(args[0]), candidateSHA256 = Hash(args[2]), helperSHA256 = Hash(args[1]), nativeHooksAdded = false, nativeWritesAdded = false }, new JsonSerializerOptions { WriteIndented = true }));
+File.WriteAllText(args[4], JsonSerializer.Serialize(new { passed = true, provider, version = args[3], capturedLoaderReturns = captured, standingLoaderContexts, resolvedBodyAssignments = assignments, standingAssignments, standingScaleFollowups, normalizedScaleInputs = scaleInputs, cleanupReturns, deathObservations, preservedMethods = preserved, changed, baselineSHA256 = Hash(args[0]), candidateSHA256 = Hash(args[2]), helperSHA256 = Hash(args[1]), nativeHooksAdded = false, nativeWritesAdded = false }, new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine($"SCOPE PASS {provider}: {preserved} methods preserved, {captured} atlas loader, {assignments} sprite assignments");
 
 static string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant();

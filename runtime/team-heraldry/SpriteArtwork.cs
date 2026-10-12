@@ -62,6 +62,7 @@ namespace ByzantineTeamHeraldry
         }
         public static Texture2D CaptureFile(Texture2D texture, string path)
         {
+            StandingPreview.SetContext(System.IO.Path.GetDirectoryName(path));
             return CaptureBytes(texture, File.ReadAllBytes(path));
         }
         public static Texture2D CaptureBytes(Texture2D texture, byte[] bytes)

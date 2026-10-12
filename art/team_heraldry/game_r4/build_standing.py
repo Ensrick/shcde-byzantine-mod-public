@@ -22,7 +22,7 @@ for name in recipe_files:
     live=HERE/name;arch=export/'art/team_heraldry/game_r4'/name
     assert live.read_bytes().replace(b'\r\n',b'\n')==arch.read_bytes().replace(b'\r\n',b'\n'),('Render recipe differs from committed source',name)
 art=json.loads((package/'asset_receipt.json').read_bytes())
-assert art['pages']==111 and art['sourceFrames']==1408 and art['rules']==298 and not art['approved']
+assert art['pages']==111 and art['sourceFrames']==1408 and art['rules']==304 and not art['approved']
 for name,hash in art['assets'].items():assert sha(package/name)==hash,('Packed asset changed',name)
 for path,hash in plan['installed_assemblies'].items():assert sha(a.game/path)==hash,('Installed provider baseline changed',path)
 checks={}

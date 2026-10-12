@@ -9,10 +9,12 @@ using UnityEngine;
 namespace ByzantineTeamHeraldry
 {
     // Temporary author-selected standing color test. Exact original PNG hash,
-    // sprite file and idle-slot interval are required. No native reads or writes.
+    // loader folder, sprite file and idle-slot interval are required. No native reads or writes.
     public static class StandingPreview
     {
-        private sealed class Rule { internal string Hash, Prefix, Page; internal int First, Last; }
+        private sealed class Rule { internal string Hash, Prefix, Page, Context; internal int First, Last; }
+        private sealed class Source { internal string Hash, Context; }
+        [ThreadStatic] private static string loadingContext;
         private sealed class Page
         {
             internal string ColourPath, ColourHash, MaskPath, MaskHash;
@@ -24,7 +26,7 @@ namespace ByzantineTeamHeraldry
         private static readonly string root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         private static List<Rule> rules;
         private static Dictionary<string, Page> pages;
-        private static readonly Dictionary<Texture2D, string> sources = new Dictionary<Texture2D, string>();
+        private static readonly Dictionary<Texture2D, Source> sources = new Dictionary<Texture2D, Source>();
         private static readonly Dictionary<Sprite, Frame> frames = new Dictionary<Sprite, Frame>();
         private static readonly Dictionary<Material, Dictionary<Page, Material>> materials = new Dictionary<Material, Dictionary<Page, Material>>();
         private static readonly Dictionary<Material, Material> originalMaterials = new Dictionary<Material, Material>();
@@ -62,10 +64,10 @@ namespace ByzantineTeamHeraldry
             foreach (string line in File.ReadAllLines(Path.Combine(root,"standing-rules.tsv")))
             {
                 if (line.Length==0 || line[0]=='#') continue;string[] f=line.Split('\t');
-                if(f.Length!=5 || f[0].Length!=64 || !ps.ContainsKey(f[4]))throw new InvalidDataException("Invalid standing binding");
-                var r=new Rule {Hash=f[0],Prefix=f[1],First=Int(f[2]),Last=Int(f[3]),Page=f[4]};
+                if(f.Length!=6 || f[0].Length!=64 || !ps.ContainsKey(f[4]) || !f[5].StartsWith("units/",StringComparison.Ordinal))throw new InvalidDataException("Invalid standing binding");
+                var r=new Rule {Hash=f[0],Prefix=f[1],First=Int(f[2]),Last=Int(f[3]),Page=f[4],Context=f[5]};
                 if(r.First<0 || r.Last<r.First)throw new InvalidDataException("Invalid standing interval");
-                foreach(var old in rs)if(old.Hash==r.Hash && old.Prefix==r.Prefix && old.First<=r.Last && r.First<=old.Last && old.Page!=r.Page)throw new InvalidDataException("Ambiguous standing binding");
+                foreach(var old in rs)if(old.Hash==r.Hash && old.Context==r.Context && old.Prefix==r.Prefix && old.First<=r.Last && r.First<=old.Last && old.Page!=r.Page)throw new InvalidDataException("Ambiguous standing binding");
                 rs.Add(r);
             }
             if(rs.Count==0)throw new InvalidDataException("Empty standing test");
@@ -79,8 +81,17 @@ namespace ByzantineTeamHeraldry
         }
         public static void Capture(Texture2D texture, byte[] png)
         {
-            try {Load();if(failure!=null)return;string h=Hash(png);foreach(var r in rules)if(r.Hash==h){sources[texture]=h;break;} }
+            try {Load();if(failure!=null)return;string h=Hash(png);foreach(var r in rules)if(r.Hash==h && r.Context==loadingContext){sources[texture]=new Source {Hash=h,Context=loadingContext};break;} }
             catch(Exception e){Failed(e);}
+        }
+        public static void SetContext(string directory)
+        {
+            // Exact loader directory distinguishes deliberately shared Vanguard
+            // legacy pages. Names/hashes alone cannot identify their appearance.
+            if(directory==null){loadingContext=null;return;}
+            string path=directory.Replace('\\','/').TrimEnd('/');int start=path.LastIndexOf("/units/",StringComparison.OrdinalIgnoreCase);int marker=7;
+            if(start<0){start=path.LastIndexOf("/identity_units/",StringComparison.OrdinalIgnoreCase);marker=16;}
+            loadingContext=start<0?null:"units/"+path.Substring(start+marker);
         }
         private static Texture2D Texture(string path,string hash)
         {
@@ -112,11 +123,11 @@ namespace ByzantineTeamHeraldry
                 Sprite original=Normal(SpriteArtwork.Normal(renderer.sprite));Frame frame;
                 if(!frames.TryGetValue(original,out frame))
                 {
-                    string hash;if(!sources.TryGetValue(original.texture,out hash))return;
+                    Source source;if(!sources.TryGetValue(original.texture,out source))return;
                     Rule selected=null;int slot=0;
                     foreach(var r in rules)
                     {
-                        if(r.Hash!=hash || !original.name.StartsWith(r.Prefix,StringComparison.Ordinal))continue;
+                        if(r.Hash!=source.Hash || r.Context!=source.Context || !original.name.StartsWith(r.Prefix,StringComparison.Ordinal))continue;
                         string tail=original.name.Substring(r.Prefix.Length);
                         const string scaleSuffix="-icon-95pct";
                         if(tail.EndsWith(scaleSuffix,StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-scaleSuffix.Length);
