@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-10-12T17:28:57.231112-05:00",
+  "authorObservedStartupSeconds": [
+    50,
+    60
+  ],
+  "authorVerdict": "Massive improvement; still slower than expected",
+  "gameControlled": false,
+  "records": [
+    {
+      "path": "BepInEx/LogOutput.log",
+      "bytes": 188332,
+      "sha256": "39dd8eed5257bd94697b85b8dd3b675793dabc6cb415dccee3d6166117afd536",
+      "stable": true,
+      "attempts": 1
+    },
+    {
+      "path": "Unity/Player.log",
+      "bytes": 209771,
+      "sha256": "a7e5b5f3593f60640c4bb00aad85ee3cc0a6be6b230dec4e65c8405902674b6d",
+      "stable": true,
+      "attempts": 1
+    },
+    {
+      "path": "Unity/Player-prev.log",
+      "bytes": 212623,
+      "sha256": "554bcfddd96d531361799a0ac47f66d3503025a1a08df2597ae15ad4ae066a12",
+      "stable": true,
+      "attempts": 1
+    },
+    {
+      "path": "ByzantinePreview.dll",
+      "bytes": 207360,
+      "sha256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "stable": true,
+      "attempts": 1
+    },
+    {
+      "path": "ByzantineUnits.dll",
+      "bytes": 367104,
+      "sha256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "stable": true,
+      "attempts": 1
+    }
+  ]
+}
