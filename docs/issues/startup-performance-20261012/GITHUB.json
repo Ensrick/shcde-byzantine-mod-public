@@ -1,0 +1,21 @@
+{
+  "schema": "byzantine_startup_defect_publication/1",
+  "publishedAt": "2026-10-12T01:55:15.895965-05:00",
+  "localDefect": "PERF-01",
+  "repository": "Ensrick/shcde-byzantine-mod-builds",
+  "number": 60,
+  "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60",
+  "title": "Game startup takes approximately three minutes",
+  "state": "OPEN",
+  "labels": [
+    "bug"
+  ],
+  "bodySHA256": "003c18e8a183bd1c6b6fd5c37d815496e3552a9eeffe9215bf85410478cad021",
+  "titleStateLabelAndBodyReadBackExactly": true,
+  "duplicateCheck": "Independent read-only scan of all 59 existing open/closed issue titles and bodies: no slow launch duplicate.",
+  "durationSeconds": 180,
+  "durationEvidence": "approximate author report; not instrumented",
+  "cause": "unconfirmed",
+  "gameStartedByThisTask": false,
+  "runtimeFilesChanged": false
+}
