@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.1 (2026-10-11)
+
+PROPOSED for ISSUES.md FWP-D1-02: built from a commit and reviewed, not installed.
+0.1.0 never started on SE 2.14.1: it hashed `typeof(MainViewModel).Assembly.Location`,
+which is empty because SE's KillSwitch preloader patches Assembly-CSharp in memory
+("Medium goods startup failed; candidate hooks rolled back: System.ArgumentException:
+Path is empty", live log 2026-10-11 20:48, line 948). It now hashes the game's file on
+disk, `Path.Combine(BepInEx.Paths.ManagedPath, "Assembly-CSharp.dll")`, against the
+unchanged pin `bc8b6a39...`; the file on disk matches it. The fail-closed rollback is
+unchanged: a changed or unreadable dependency still refuses before any hook attaches.
+
+- The Armorer pin accepts exactly two audited builds: 0.2.4.1 (`6da4346c...`, installed)
+  and 0.2.5 (`be1de023...`, FWP-D1-02, built from 1d70ac2a). Both pass the same private
+  member contract, so the two plugins can be installed in either order.
+- info.json gains `"GUID": "ByzantineMediumGoods"` (the BepInEx GUID). Without it SE
+  refused to register the folder ("declares no GUID in its info.json", GameAssetModManager
+  at v2.14.1 lines 449-451) and the lobby check listed the plugin as an undeclared gameplay
+  mod (GameNetworkAPI lines 302-311).
+- `"NetworkMode": 0` (Clientside), declared explicitly: nothing in this plugin changes
+  simulation in multiplayer. Trading policy returns false and the setter throws outside
+  singleplayer, the Armorer's own trade entry refuses multiplayer, and the remaining hooks
+  forward to the native or Armorer method exactly once and only add to this plugin's own
+  counters.
+- `prepare.py` writes `replaces` for files already installed, as `install_abi_migration.py`
+  requires for an upgrade. `checks/GoodsChecks.exe <game> [armorer.dll...]` also verifies the
+  contract against staged Armorer builds.
+
 ## 0.1.0 (2026-10-08)
 
 PROPOSED for issue58. Add a native-style Medium entry to the scenario traded-goods

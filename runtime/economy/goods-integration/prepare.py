@@ -10,6 +10,7 @@ import tarfile
 
 REPO = Path(__file__).resolve().parents[3]
 FOLDER = "runtime/economy/goods-integration"
+VERSION = "0.1.1"
 DEPENDENCIES = [
     "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
     "BepInEx/plugins/ByzantineArmorerUI/assets/medium_armor_normal.png",
@@ -71,8 +72,12 @@ def main():
     shutil.copy2(source / "bin/Release/net481" / dll, bundle / dll)
     shutil.copy2(source / "info.json", bundle / "info.json")
     files = [{"target": f"BepInEx/plugins/ByzantineGoodsIntegration/{name}", "source": name,
-              "sha256": sha(bundle / name), "sourceCommit": commit, "version": "0.1.0"}
+              "sha256": sha(bundle / name), "sourceCommit": commit, "version": VERSION}
              for name in (dll, "info.json")]
+    for row in files:
+        # An upgrade names the installed file it replaces (install_abi_migration.py refuses otherwise).
+        if (game / row["target"]).exists():
+            row["replaces"] = sha(game / row["target"])
     (bundle / "new-files.json").write_text(json.dumps(files, indent=2) + "\n", encoding="utf-8")
     abicheck = REPO / "tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll"
     candidate_abi = run(["dotnet", str(abicheck), "--game", str(game), "--env", str(bundle / dll),
@@ -82,7 +87,7 @@ def main():
         raise SystemExit("Shared dependency inputs changed during staging; preserve this stage and replan.")
     (out / "plan.json").write_text(json.dumps({
         "schema": "medium_goods_stage/1", "state": "PROPOSED", "sourceCommit": commit,
-        "version": "0.1.0", "dependencies": before, "currency": json.loads(currency_file.read_text(encoding="utf-8-sig")),
+        "version": VERSION, "dependencies": before, "currency": json.loads(currency_file.read_text(encoding="utf-8-sig")),
         "files": files, "checks": checks, "candidateAbi": candidate_abi.splitlines()[-1],
         "wholeInstallAbi": whole_abi.splitlines()[-1], "gameWritten": False,
         "liveAcceptance": "pending: author must verify the actual Unity/Noesis lifecycle, layout and behavior",
@@ -91,7 +96,7 @@ def main():
     print(checks.splitlines()[-1])
     print(candidate_abi.splitlines()[-1])
     print(whole_abi.splitlines()[-1])
-    print("PROPOSED0.1.0 staged from " + commit[:12] + "; no game writes.")
+    print("PROPOSED " + VERSION + " staged from " + commit[:12] + "; no game writes.")
 
 
 if __name__ == "__main__":

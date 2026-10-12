@@ -11,6 +11,12 @@ assemblies with5 unchanged warnings;4283 other plugin/config files preserved.
 No game launch or input. Companion issue:
 https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58
 
+**0.1.1 PROPOSED (FWP-D1-02), not installed.** 0.1.0 failed at every launch on SE 2.14.1
+("Path is empty"): the loaded Assembly-CSharp has no Location because SE's KillSwitch
+preloader patches it in memory. 0.1.1 hashes `Path.Combine(BepInEx.Paths.ManagedPath,
+"Assembly-CSharp.dll")`, accepts the Armorer 0.2.4.1 and 0.2.5 builds, and its info.json
+declares `GUID` ByzantineMediumGoods and `NetworkMode` 0. See CHANGELOG.md.
+
 ## Research findings and implemented candidate
 
 The pinned native scenario `ScenarioViewTradedGoods` has a 6-column icon matrix.
@@ -57,6 +63,9 @@ omit the current map's Medium counters rather than assigning them to an old game
 
 The audited installed Armorer assembly is0.2.4.0, SHA-256
 `6da4346cb295eedb21dfd110616fae298e253e59c1748942a91afe3ec8e2156f`.
+0.1.1 also accepts Armorer 0.2.5 (FWP-D1-02), SHA-256
+`be1de02329243e16b4508ecce2c065f1d29db85193b1b49e9f43122b8774fd67`; the managed game
+assembly is hashed from `BepInEx.Paths.ManagedPath`, never from the loaded assembly.
 Managed game assembly SHA-256:
 `bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789`.
 Native scenario XAML SHA-256:

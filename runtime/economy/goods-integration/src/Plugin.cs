@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ByzantineGoodsIntegration
 {
-    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.0")]
+    [BepInPlugin(Guid, "Byzantine Medium goods integration", "0.1.1")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineArmorerUI")]
     public sealed class Plugin : BaseUnityPlugin
@@ -84,7 +84,9 @@ namespace ByzantineGoodsIntegration
         internal Integration(ManualLogSource logger, Assembly armorer, string assets)
         {
             log = logger;
-            ArmorerContract.RequireHash(typeof(MainViewModel).Assembly.Location, ArmorerContract.ManagedHash);
+            // SE's KillSwitch preloader patches Assembly-CSharp in memory, so the loaded
+            // assembly has no Location (FWP-D1-02). Pin the game's file on disk instead.
+            ArmorerContract.RequireHash(Path.Combine(Paths.ManagedPath, "Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
             gate = ArmorerContract.Field(typeof(EngineInterface), "threadLock", typeof(object), true).GetValue(null)
                 ?? throw new InvalidOperationException("Simulation lock is absent.");
             var audited = new ArmorerContract(armorer, typeof(SHCDESE.EventAPI.Buildings.AddGoodToGoodsyardEventArgs));

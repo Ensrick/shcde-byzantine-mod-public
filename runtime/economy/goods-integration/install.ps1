@@ -14,7 +14,7 @@ if ($goodsPlan.schema -ne 'medium_goods_stage/1') { throw 'Unknown goods stage s
 if (Get-Process -Name 'Stronghold Crusader Definitive Edition', 'SHCDE' -ErrorAction SilentlyContinue) {
     throw 'The game is running; the prepared candidate is unchanged. Installation requires it closed.'
 }
-$goodsLockToken = py -3 (Join-Path $goodsRepo 'tools/game_install/install_lock.py') acquire --game $goodsGame --session 'Medium goods integration0.1.0' --purpose 'Guarded issue58 Medium policy/statistics installation'
+$goodsLockToken = py -3 (Join-Path $goodsRepo 'tools/game_install/install_lock.py') acquire --game $goodsGame --session 'Medium goods integration 0.1.1' --purpose 'Guarded issue58 Medium policy/statistics installation'
 if ($LASTEXITCODE -ne 0) { throw 'Another session owns the shared game install; retain the prepared stage.' }
 $goodsOldLockEnvironment = $env:BYZANTINE_INSTALL_LOCK_TOKEN
 $env:BYZANTINE_INSTALL_LOCK_TOKEN = $goodsLockToken

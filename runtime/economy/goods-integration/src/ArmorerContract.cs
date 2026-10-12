@@ -10,14 +10,18 @@ namespace ByzantineGoodsIntegration
     // A changed dependency requires a new audit; no guessed member fallback.
     internal sealed class ArmorerContract
     {
+        // Audited Armorer builds: 0.2.4.1 (installed 2026-10-08) and 0.2.5 (FWP-D1-02,
+        // built from 1d70ac2a; MediumEconomy members below unchanged). Exact pins only.
         internal const string ArmorerHash = "6da4346cb295eedb21dfd110616fae298e253e59c1748942a91afe3ec8e2156f";
+        internal const string ArmorerHash025 = "be1de02329243e16b4508ecce2c065f1d29db85193b1b49e9f43122b8774fd67";
+        internal static readonly string[] ArmorerHashes = { ArmorerHash, ArmorerHash025 };
         internal const string ManagedHash = "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789";
         internal const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
         internal readonly Type Economy;
         internal readonly FieldInfo Current, Batch, Completed, Picked, Phase, Yield, Carried, Workshop, Owner;
-        internal ArmorerContract(Assembly assembly, Type addEvent, string expectedHash = ArmorerHash)
+        internal ArmorerContract(Assembly assembly, Type addEvent, params string[] expectedHashes)
         {
-            RequireHash(assembly.Location, expectedHash);
+            RequireHash(assembly.Location, expectedHashes.Length == 0 ? ArmorerHashes : expectedHashes);
             Economy = assembly.GetType("ByzantineArmorerUI.MediumEconomy", true);
             var frame = Economy.GetNestedType("Frame", BindingFlags.NonPublic) ?? throw new MissingMemberException("MediumEconomy.Frame");
             Current = Field(Economy, "current", frame, true);
@@ -45,11 +49,11 @@ namespace ByzantineGoodsIntegration
             if (field == null || field.FieldType != value || field.IsStatic != isStatic) throw new MissingFieldException(type.FullName, name);
             return field;
         }
-        internal static void RequireHash(string file, string expected)
+        internal static void RequireHash(string file, params string[] expected)
         {
             using (var sha = SHA256.Create())
             using (var stream = File.OpenRead(file))
-                if (BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant() != expected)
+                if (Array.IndexOf(expected, BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant()) < 0)
                     throw new InvalidDataException("Goods integration contract changed: " + Path.GetFileName(file));
         }
         internal int BatchOwner(object batch) => (byte)Owner.GetValue(Workshop.GetValue(batch));

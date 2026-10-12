@@ -11,6 +11,7 @@ internal static class Checks
 {
     private static int assertions;
     private static string game;
+    private static string[] extraArmorers = new string[0];
     private static void Require(bool condition, string message)
     { assertions++; if (!condition) throw new Exception("FAILED: " + message); }
     private static void Reject(Action action, string message)
@@ -29,6 +30,7 @@ internal static class Checks
     private static void Run(string[] args)
     {
         game = args[0];
+        extraArmorers = args.Skip(1).ToArray();
         AppDomain.CurrentDomain.AssemblyResolve += (sender, e) => {
             string file = new AssemblyName(e.Name).Name + ".dll";
             foreach (string dir in new[] { "BepInEx/core", "BepInEx/plugins/000shcdese", "Stronghold Crusader Definitive Edition_Data/Managed" })
@@ -152,6 +154,29 @@ internal static class Checks
         Require(contract.Economy.FullName == "ByzantineArmorerUI.MediumEconomy", "actual installed Armorer private hooks and fields match pinned contract");
         ArmorerContract.RequireHash(Path.Combine(game, "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
         Require(true, "actual managed native UI hash matches");
+        // FWP-D1-02. RED: SE's KillSwitch preloader leaves Assembly-CSharp loaded from memory, which
+        // has no Location; hashing it fails as in the live log. GREEN: BepInEx's ManagedPath, which
+        // the plugin now hashes, names the game's Managed folder, whose file matches the pin.
+        string managedFile = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Managed", "Assembly-CSharp.dll");
+        var inMemory = Assembly.Load(File.ReadAllBytes(managedFile));
+        Require(inMemory.Location == "", "an in-memory Assembly-CSharp has an empty Location");
+        bool emptyPath = false;
+        try { ArmorerContract.RequireHash(inMemory.Location, ArmorerContract.ManagedHash); } catch (ArgumentException) { emptyPath = true; }
+        Require(emptyPath, "RED: hashing the empty Location throws ArgumentException (live: Path is empty)");
+        var paths = Type.GetType("BepInEx.Paths, BepInEx", true);
+        paths.GetMethod("SetExecutablePath", BindingFlags.Static | BindingFlags.NonPublic)
+            .Invoke(null, new object[] { Path.Combine(game, "Stronghold Crusader Definitive Edition.exe"), null, null, null });
+        string managedPath = (string)paths.GetProperty("ManagedPath").GetValue(null);
+        Require(string.Equals(Path.GetFullPath(Path.Combine(managedPath, "Assembly-CSharp.dll")), Path.GetFullPath(managedFile), StringComparison.OrdinalIgnoreCase),
+            "BepInEx Paths.ManagedPath names the game's Managed folder");
+        ArmorerContract.RequireHash(Path.Combine(managedPath, "Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
+        Require(true, "GREEN: the on-disk file at Paths.ManagedPath matches the pin");
         Reject(() => ArmorerContract.RequireHash(armorerPath, new string('0', 64)), "changed dependency fails before attaching any hook");
+        // Optional: a staged Armorer candidate (FWP-D1-02: 0.2.5) must satisfy the same pinned contract.
+        foreach (string candidate in extraArmorers)
+        {
+            var staged = Assembly.LoadFile(Path.GetFullPath(candidate));
+            Require(new ArmorerContract(staged, typeof(AddGoodToGoodsyardEventArgs)).Economy.Assembly == staged, "staged Armorer " + Hash(candidate).Substring(0, 12) + " matches the pinned contract");
+        }
     }
 }
