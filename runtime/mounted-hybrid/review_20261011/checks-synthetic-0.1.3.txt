@@ -1,0 +1,23 @@
+PASS synthetic: SE-style stubs ending exactly at one hybrid CALL and starting right after another pass (declared and live)
+PASS synthetic: the same adjacent stubs pass without SE's hook list (live-versus-disk only)
+PASS synthetic: a stub whose displaced bytes reach one byte into a hybrid CALL is refused at that byte
+PASS synthetic: a declared foreign span over a hybrid CALL is refused even while its bytes still match the disk image
+PASS synthetic: a retargeted hybrid CALL (one rel32 byte changed) is refused
+PASS synthetic: a change inside the outer update entry span is refused
+PASS own spans are exactly the outer update entry and the eight five-byte CALL sites
+PASS SE engage-range spans 16E62C+16, 16E73F+15 and 16E97A+15 end exactly at hybrid CALLs 16E63C, 16E74E and 16E989
+PASS synthetic image at the real RVAs: the three SE engage-range stubs pass beside the production span table
+PASS synthetic image at the real RVAs: the same stub one byte later overlaps CALL 16E63C and is refused
+PASS synthetic call-only: a pristine entry passes
+PASS synthetic call-only: a five-byte jmp rel32 entry detour to executable memory passes
+PASS synthetic call-only: an inline jmp [rip] absolute detour with NOP filler to the next boundary passes
+PASS synthetic call-only: the same detour with INT3 filler passes
+PASS synthetic call-only: a mov rax,imm64; jmp rax entry detour passes
+PASS synthetic call-only: a jmp [rip+slot] detour through a readable pointer slot passes
+PASS synthetic call-only: a jmp [rip+slot] detour whose slot cannot be read is refused
+PASS synthetic call-only: an entry jump to non-executable memory is refused
+PASS synthetic call-only: an entry jump back into the function body is refused
+PASS synthetic call-only: a detour that also rewrites bytes after the displaced entry is refused
+PASS synthetic call-only: non-NOP garbage between the detour and the next boundary is refused
+PASS synthetic call-only: a rewritten entry that is not a detour (xor eax,eax; ret) is refused
+RESULT PASS checks=22 synthetic-only installation=none

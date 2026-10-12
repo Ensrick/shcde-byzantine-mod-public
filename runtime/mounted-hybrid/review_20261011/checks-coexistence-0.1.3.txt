@@ -1,0 +1,225 @@
+PASS synthetic: SE-style stubs ending exactly at one hybrid CALL and starting right after another pass (declared and live)
+PASS synthetic: the same adjacent stubs pass without SE's hook list (live-versus-disk only)
+PASS synthetic: a stub whose displaced bytes reach one byte into a hybrid CALL is refused at that byte
+PASS synthetic: a declared foreign span over a hybrid CALL is refused even while its bytes still match the disk image
+PASS synthetic: a retargeted hybrid CALL (one rel32 byte changed) is refused
+PASS synthetic: a change inside the outer update entry span is refused
+PASS own spans are exactly the outer update entry and the eight five-byte CALL sites
+PASS SE engage-range spans 16E62C+16, 16E73F+15 and 16E97A+15 end exactly at hybrid CALLs 16E63C, 16E74E and 16E989
+PASS synthetic image at the real RVAs: the three SE engage-range stubs pass beside the production span table
+PASS synthetic image at the real RVAs: the same stub one byte later overlaps CALL 16E63C and is refused
+PASS synthetic call-only: a pristine entry passes
+PASS synthetic call-only: a five-byte jmp rel32 entry detour to executable memory passes
+PASS synthetic call-only: an inline jmp [rip] absolute detour with NOP filler to the next boundary passes
+PASS synthetic call-only: the same detour with INT3 filler passes
+PASS synthetic call-only: a mov rax,imm64; jmp rax entry detour passes
+PASS synthetic call-only: a jmp [rip+slot] detour through a readable pointer slot passes
+PASS synthetic call-only: a jmp [rip+slot] detour whose slot cannot be read is refused
+PASS synthetic call-only: an entry jump to non-executable memory is refused
+PASS synthetic call-only: an entry jump back into the function body is refused
+PASS synthetic call-only: a detour that also rewrites bytes after the displaced entry is refused
+PASS synthetic call-only: non-NOP garbage between the detour and the next boundary is refused
+PASS synthetic call-only: a rewritten entry that is not a detour (xor eax,eax; ret) is refused
+PASS installed Script Extender metadata confirms actual command/global offsets despite inaccurate source comments
+PASS installed building metadata confirms audited global/alive offsets
+PASS actual installed metadata field: r_TicksAlive2
+PASS actual installed metadata field: r_AliveState
+PASS actual installed metadata field: r_UnitChimp
+PASS actual installed metadata field: r_ControllableForPlayerId
+PASS actual installed metadata field: r_GlobalId
+PASS actual installed metadata field: r_CurrentWorldPositionX
+PASS actual installed metadata field: r_CurrentWorldPositionY
+PASS actual installed metadata field: r_HeightElevation
+PASS actual installed metadata field: N0000006A
+PASS actual installed metadata field: r_CurrentTilePositionX
+PASS actual installed metadata field: r_CurrentTilePositionY
+PASS actual installed metadata field: r_CurrentPositionTileId
+PASS actual installed metadata field: r_TargetTilePositionX2
+PASS actual installed metadata field: r_TargetTilePositionY2
+PASS actual installed metadata field: r_PathPlanStateBitFlags
+PASS actual installed metadata field: r_PathPlanLength
+PASS actual installed metadata field: r_IsKilledByProjectile
+PASS actual installed metadata field: r_AnimationTimer
+PASS actual installed metadata field: r_AIState
+PASS actual installed metadata field: r_TribeId
+PASS actual installed metadata field: N000000B9_2
+PASS actual installed metadata field: r_AttackingUnitId
+PASS actual installed metadata field: N000001C2
+PASS actual installed metadata field: r_RangedAttackTargetUnitId
+PASS actual installed metadata field: r_PathConnectionMode
+PASS actual installed metadata field: r_AI_LastIssuedTribeCommand
+PASS actual installed metadata field: r_AI_ContextTargetUnitId
+PASS actual installed metadata field: r_AI_ContextTargetUnitGlobalId
+PASS actual installed metadata field: r_AI_ContextTargetBuildingTileId
+PASS actual installed metadata field: N000000D7
+PASS installed Border Rider identity owner exposes the production adapter ABI
+PASS missing Border Rider owner waits
+PASS delayed placement Active waits despite managed owner shell
+PASS production reflection adapter reads exact tags and preserves stock carriers
+PASS overlapping identity owners fail closed
+PASS duplicate owner key rejected
+PASS Mameluk can register independent exact identity and pursuit settings
+PASS provider unload releases Mameluk identity
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS actual native enemy eligibility accepts enemy and rejects recycled target global
+PASS actual native PCL graph plus mounted contact selects closest valid contact tile
+PASS elevated wall enemy is not mounted-reachable
+PASS all obstructed contact tiles reject melee instead of charging wall
+PASS actual graph rejects disconnected ground rather than comparing height alone
+PASS reachable building preserves the engine's already chosen contact tile
+PASS recycled building global refuses melee
+PASS invalid building slot is bounded before pointer read
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller coexistence: own spans pristine=9 foreign bytes outside own spans=0 in 0 runs; declared SE spans=0 source=SE BulkUnitDetours.UnitEngageRangedHooks; call-only E2610=foreign entry detour (jmp [rip] slot -> 0x7FF8D4BA3024, displaced 6 bytes) 1867A0=foreign entry detour (jmp [rip] inline absolute -> 0x7FF79A0E0000, displaced 18 bytes)
+[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+PASS controller installs while another owner detours call-only 0xE2610 (entry detour) and 0x1867A0 (18-byte inline hook)
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS enemy eligibility called through another owner's 0x1867A0 inline hook keeps the native results
+PASS region graph query reaches another owner's 0xE2610 detour and keeps the native contact tile
+PASS call-only 0x1867A0 with a rewritten body behind an intact entry (not a detour) is refused
+PASS SE-style engage-range hooks displace 16E62C+16, 16E73F+15, 16E97A+15 and end exactly at hybrid CALLs 16E63C, 16E74E, 16E989
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller coexistence: own spans pristine=9 foreign bytes outside own spans=46 in 3 runs; declared SE spans=3 (16E62C+16, 16E73F+15, 16E97A+15) source=SE BulkUnitDetours.UnitEngageRangedHooks; call-only E2610=pristine 1867A0=pristine
+[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+PASS controller installs beside SE 2.14 engage-range stubs inside the Horse Archer update (0.1.2 refused: conflict at RVA 16E62C)
+PASS a controller installed beside SE stubs restores only its own bytes on disposal
+PASS partial caller installation failure restores the complete native controller bytes
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS unknown caller-site owner is refused before any other caller is changed
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller coexistence: own spans pristine=9 foreign bytes outside own spans=48 in 4 runs; declared SE spans=3 (16E62C+16, 16E73F+15, 16E97A+15) source=SE BulkUnitDetours.UnitEngageRangedHooks; call-only E2610=pristine 1867A0=pristine
+[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+PASS unknown interior owner outside the hybrid's spans is accepted, left intact while routed, and disposal restores only the hybrid's bytes
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS another owner's inline hook at 16E943 displacing 20 bytes over hybrid CALL 16E945 is refused without changing any native bytes
+PASS missing Script Extender planner capability refuses activation
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller coexistence: own spans pristine=9 foreign bytes outside own spans=46 in 3 runs; declared SE spans=3 (16E62C+16, 16E73F+15, 16E97A+15) source=SE BulkUnitDetours.UnitEngageRangedHooks; call-only E2610=pristine 1867A0=pristine
+[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+PASS production hook converts explicit reachable attack to native mounted pursuit and retires bow sequence
+PASS pursuit preserves carrier, saved global and explicit order
+PASS pursuit replanning is throttled rather than reissued every native tick
+PASS save roundtrip preserves engagement without issuing a duplicate move
+PASS invalid save clears ephemeral engagements and is rejected
+PASS inaccessible wall target retains one native bow request rather than a mounted charge
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+PASS reachable target interrupts active bow action and pursues without a shot
+[HYBRID] melee-decision id=1 global=101 target=0 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=0 destination=15,10 accepted=True command=9 state=101 path_flags=2 path_length=4
+PASS explicit building attack keeps its native contact point and suppresses bow pursuit
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path-refused id=1 global=101 request_respected=False reason=observer-request-or-identity-order-changed
+PASS skipped planner returning positive cannot authorize pursuit or retire a bow sequence
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path-refused id=1 global=101 request_respected=False reason=observer-request-or-identity-order-changed
+PASS redirected planner destination is preserved without forcing the original pursuit
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path-refused id=1 global=101 request_respected=True reason=observer-request-or-identity-order-changed
+PASS source recycled inside planner receives no custom state or bow write
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path-refused id=1 global=101 request_respected=True reason=observer-request-or-identity-order-changed
+PASS replacement order inside planner is not overwritten by stale attack commitment
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=False command=4 state=4 path_flags=0 path_length=0
+PASS positive planner result without a native path cannot claim movement
+PASS replacement player move cancels obsolete melee commitment without restoring old order
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=False path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=3 state=101 path_flags=2 path_length=4
+PASS moving defensive hybrid acquires reachable visible enemy for melee
+PASS automatic engagement resumes original player destination after target dies
+PASS hold-ground stance does not chase opportunistic targets
+PASS multiplayer falls through without touching exact hybrid bow/pursuit
+PASS recycled rider slot refuses old exact identity
+PASS stock Horse Archer never receives custom melee route
+PASS unscoped query reaches existing RedBird shared entry owner exactly once
+PASS actual distant contact rejects melee and actual completion retains unfinished path
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+PASS explicit engagement replans only after the twelve-beat bound
+PASS actual native completion acknowledges terminal path flags
+PASS actual contact publishes victim/global and pending melee before the native movement boundary
+PASS actual native contact enters melee at adjacent enemy with correct victim/global
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] native-melee-observed id=1 global=101 state=106 victim=2 victim_global=102 command=4 damage_dispatch=native authorQA=pending
+PASS hybrid preserves actual native contact edge without replanning
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] native-melee-observed id=1 global=101 state=106 victim=2 victim_global=102 command=4 damage_dispatch=native authorQA=pending
+PASS native melee state is retained without extra movement or damage dispatch
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=False command=4 state=0 path_flags=0 path_length=0
+PASS temporary path crowding keeps melee commitment and suppresses new bow sequence
+[HYBRID] melee-decision id=1 global=201 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=201 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=202 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=202 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=203 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=203 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=204 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=204 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=205 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=205 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=206 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=206 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=207 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=207 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=208 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=208 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=209 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=209 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=210 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=210 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=211 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=211 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=212 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=212 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=213 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=213 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=214 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=214 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=215 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=215 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=216 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=216 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=217 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=217 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=218 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=218 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-decision id=1 global=219 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=219 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+[HYBRID] melee-path id=1 global=220 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+PASS recycled source slot retains only current engagement rather than historical globals
+PASS save payload cannot reintroduce duplicate generations of a source slot
+PASS late callback worker started
+PASS actual callback is queued on the engine lock before detach
+PASS queued callback survives teardown without null/freed trampoline or swallowed fault
+PASS late detached callback produces byte-identical original native carrier output
+PASS late callback forwards native query the same number of times as one original update
+PASS already-entered query callback retains exactly-once forwarder after detach
+PASS already-entered shot callback retains exactly-once forwarder after detach
+PASS hybrid disposal preserves pre-existing shared query entry bytes
+PASS hybrid disposal leaves the SE-style engage-range stubs installed and restores its own CALLs and entry
+PASS untagged carrier output matches original native update byte for byte after detachment
+PASS unscoped query matches original native return and output after detachment
+PASS existing native detour conflict rejected without replacing other mod
+[HYBRID] loaded version=0.1.3
+[HYBRID] disabled reason=config
+PASS production plugin disabled gate is observable
+[HYBRID] loaded version=0.1.3
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller coexistence: own spans pristine=9 foreign bytes outside own spans=46 in 3 runs; declared SE spans=3 (16E62C+16, 16E73F+15, 16E97A+15) source=SE BulkUnitDetours.UnitEngageRangedHooks; call-only E2610=pristine 1867A0=pristine
+[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+[HYBRID] waiting for exact identity owners; Mameluk must register its own provider
+PASS production library callback installs hooks, registers save owner and creates driver
+[HYBRID] Border Rider exact identity owner ready
+PASS production readiness driver registers exact Border Rider owner
+[HYBRID] melee-decision id=1 global=101 target=2 explicit=True path_pending=true
+[HYBRID] melee-path id=1 global=101 target=2 destination=14,9 accepted=True command=4 state=101 path_flags=2 path_length=4
+PASS production startup reaches actual native hybrid decision and movement assignment
+PASS production save callbacks preserve engagement payload
+PASS production driver teardown detaches hooks and unregisters identities/save owner
+PASS SE-style stubs removed: the Horse Archer update equals the disk image again
+RESULT PASS checks=132 installation=none liveQA=pending

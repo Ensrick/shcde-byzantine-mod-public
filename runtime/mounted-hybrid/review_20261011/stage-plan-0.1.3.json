@@ -1,0 +1,108 @@
+{
+  "schema": "mounted_hybrid_stage/1",
+  "state": "PROPOSED",
+  "plugin": "ByzantineMountedHybrid",
+  "version": "0.1.3",
+  "sourceCommit": "1142ad9e5ff05e19696d3e481aca3c465f1ec2db",
+  "replaces": {
+    "BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll": "C0E415C6A0F79CDD3AE6F9E24F6559BAC8FDD2CFAE8A26BBB7D35066D7603C2E",
+    "BepInEx/plugins/ByzantineMountedHybrid/info.json": "3EF42ECA14AEAC3D6C40FE314694C6ACC1DFD9B6EB70CA2F8B55E358691DDC62"
+  },
+  "files": [
+    {
+      "target": "BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll",
+      "source": "ByzantineMountedHybrid.dll",
+      "sha256": "B94E7AC556A5D83FE41291AC243F39BCA88047E3D089FECB698B311F83381F6E",
+      "sourceCommit": "1142ad9e5ff05e19696d3e481aca3c465f1ec2db",
+      "version": "0.1.3",
+      "replaces": "C0E415C6A0F79CDD3AE6F9E24F6559BAC8FDD2CFAE8A26BBB7D35066D7603C2E"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineMountedHybrid/info.json",
+      "source": "info.json",
+      "sha256": "98704452803BC0496A9870E25E245D872F5AC2439FD643C5E0A40A1E5E01D923",
+      "sourceCommit": "1142ad9e5ff05e19696d3e481aca3c465f1ec2db",
+      "version": "0.1.3",
+      "replaces": "3EF42ECA14AEAC3D6C40FE314694C6ACC1DFD9B6EB70CA2F8B55E358691DDC62"
+    }
+  ],
+  "currency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-12T02:54:52.9071348+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "checks": {
+    "coexistence": "RESULT PASS checks=132 installation=none liveQA=pending",
+    "plain": "RESULT PASS checks=129 installation=none liveQA=pending",
+    "synthetic": "RESULT PASS checks=22 synthetic-only installation=none"
+  },
+  "redProbe": {
+    "base": "1dda34a43fc9f5353eb47f3d81c4c194d59290c3",
+    "productionFiles": [
+      "src/HybridController.cs",
+      "src/NativeCallerRoutes.cs",
+      "src/Plugin.cs"
+    ],
+    "result": "RESULT RED-PROBE red=2 passed=71",
+    "red": [
+      "RED controller installs while another owner detours call-only 0xE2610 (entry detour) and 0x1867A0 (18-byte inline hook): Mounted hybrid conflict at RVA E2610; existing detour retained.",
+      "RED controller installs beside SE 2.14 engage-range stubs inside the Horse Archer update (0.1.2 refused: conflict at RVA 16E62C): Mounted hybrid live controller conflict at RVA 16E62C"
+    ]
+  },
+  "candidateAbi": [
+    "Native: 370 SE byte patterns, 370 located in CrusaderDE.dll (FBCB93195FC7); 3 plugin native sites checked.",
+    "AbiCheck: SE 2.14.1.0 (B170F163E69F) from BepInEx/plugins/000shcdese",
+    "OK                <repo>\\_work\\fwp-d2-01\\mounted-hybrid-0.1.3-1142ad9e\\bundle\\ByzantineMountedHybrid.dll  [ByzantineMountedHybrid 0.1.3.0]  errors=0 warnings=0",
+    "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+  ],
+  "wholeInstallAbi": [
+    "Native: 370 SE byte patterns, 370 located in CrusaderDE.dll (FBCB93195FC7); 56 plugin native sites checked.",
+    "AbiCheck: SE 2.14.1.0 (B170F163E69F) from BepInEx/plugins/000shcdese",
+    "OK                BepInEx/plugins/ByzantineAbiGuard/ByzantineAbiGuard.dll  [ByzantineAbiGuard 1.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll  [ByzantineArmorerUI 0.2.4.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll  [ByzantineBorderRiderActions 0.1.0.0]  errors=0 warnings=0",
+    "OK-WITH-WARNINGS  BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll  [ByzantineCombatAudio 0.2.0.0]  errors=0 warnings=1",
+    "OK                BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll  [ByzantineGoodsIntegration 0.1.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll  [ByzantineHopliteBalance 0.3.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll  [ByzantineIconBearerController 0.1.7.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll  [ByzantineMountedHybrid 0.1.2.0]  errors=0 warnings=0",
+    "OK-WITH-WARNINGS  BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll  [ByzantineNaval 0.2.7.0]  errors=0 warnings=1",
+    "OK                BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll  [ByzantinePreview 0.1.8.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll  [ByzantineRawhide 0.1.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll  [ByzantineRosterBalance 0.1.4.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll  [ByzantineSdk 1.0.0.0]  errors=0 warnings=0",
+    "OK-WITH-WARNINGS  BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll  [ByzantineUnits 0.1.68.0]  errors=0 warnings=2",
+    "OK                BepInEx/plugins/ByzantineVanguardBalance.dll  [ByzantineVanguardBalance 1.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll  [ByzantineVanguardLiveSliceProbe 1.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/CrusaderDEHandicap/CrusaderDEHandicap.dll  [CrusaderDEHandicap 1.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll  [Tomlyn 0.19.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/HospitallerTest/HospitallerTest.dll  [HospitallerTest 0.1.3.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll  [LandscapeAnimals 0.2.1.0]  errors=0 warnings=0",
+    "OK-WITH-WARNINGS  BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll  [LandscapeThemes 0.4.2.0]  errors=0 warnings=1",
+    "OK                BepInEx/plugins/lorrdysubject/Assembly-CSharp.dll  [Assembly-CSharp 0.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/lorrdysubject/LorrdySubject.dll  [LorrdySubject 1.0.0.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/lorrdysubject/System.Buffers.dll  [System.Buffers 4.0.5.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/lorrdysubject/System.Memory.dll  [System.Memory 4.0.5.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/lorrdysubject/System.Numerics.Vectors.dll  [System.Numerics.Vectors 4.1.6.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/lorrdysubject/System.Runtime.CompilerServices.Unsafe.dll  [System.Runtime.CompilerServices.Unsafe 6.0.3.0]  errors=0 warnings=0",
+    "OK                BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll  [StrongholdStaticPreview 0.5.5.0]  errors=0 warnings=0",
+    "PASS: 28 assemblies link against SE 2.14.1.0; 5 warnings."
+  ],
+  "gameWritten": false,
+  "install": "game closed, install lock: py -3 tools/abi/install_abi_migration.py --game <game> --bundle <this>/bundle",
+  "liveAcceptance": "pending: a fresh log shows [HYBRID] controller-installed version=0.1.3 and no 'conflict at RVA'; then the author's U-BOR-05 melee-first matrix (INSTALLED.md)"
+}
