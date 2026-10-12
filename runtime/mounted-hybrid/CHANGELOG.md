@@ -1,5 +1,23 @@
 # Changes
 
+## 0.1.4 (2026-10-11)
+
+PROPOSED, not installed (FWP-U-36; Claude, with the author's leave of
+2026-10-11 to fix Byzantine-family bugs directly; owner Sol). Contains 0.1.3
+unchanged; supersedes the 0.1.3 stage, which was never installed.
+
+info.json named its key "Guid". The Script Extender reads info.json with
+System.Text.Json defaults, which match property names case-sensitively, so
+ModInfo.GUID stayed empty and SE refused the folder at every launch (SE
+v2.14.1 GameAssetModManager.cs:433 and :449-453; author log 2026-10-11
+21:28, line 36: "Mod at [...ByzantineMountedHybrid] declares no GUID in its
+info.json and cannot be registered"). The key is now "GUID", matching the
+BepInEx GUID. NetworkMode stays undeclared (Clientside, SE ModInfo.cs:74):
+every simulation write of the controller is behind HybridController.Exact,
+which returns false in a multiplayer game on each call
+(src/HybridController.cs:122). Version 0.1.4 in info.json, the csproj, the
+BepInPlugin attribute and both [HYBRID] log lines; no other change.
+
 ## 0.1.3 (2026-10-11)
 
 PROPOSED, not installed (FWP-D2-01 and FWP-D2-02; Claude, with the author's

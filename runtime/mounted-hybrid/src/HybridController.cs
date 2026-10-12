@@ -97,7 +97,7 @@ namespace ByzantineMountedHybrid
             if(update.IsHooked())publishedUpdate=RedBird.Core.Memory.CodePatch.Read((ulong)(m+UpdateRva).ToInt64(),32);
             if (!attached || !update.IsHooked() || nativeTrampoline == null)
                 throw new InvalidOperationException("Mounted hybrid detours failed to attach.");
-            log.LogInfo("[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
+            log.LogInfo("[HYBRID] controller-installed version=0.1.4 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
         }
         // Own entry: the outer update detour replaces these bytes, so they must be pristine.
         private static void Check(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)

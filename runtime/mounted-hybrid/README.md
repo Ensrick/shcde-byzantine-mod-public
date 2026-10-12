@@ -8,6 +8,10 @@ verifies only its own patch spans and accepts foreign entry detours on the
 two functions it only calls. [Changes](CHANGELOG.md),
 [evidence](review_20261011/README.md). The installed version below is still
 0.1.2 until the lead installs 0.1.3 under the install lock.
+
+**0.1.4 PROPOSED, not installed (2026-10-11, FWP-U-36):** 0.1.3 plus the
+info.json key "GUID" (was "Guid", which SE does not read, so SE refused to
+register the folder). Install 0.1.4 instead of 0.1.3.
 State: **INSTALLED for a guarded author trial; author acceptance pending**.
 Source, exact artifact, independent review, installation and rollback:
 [current installation](INSTALLED.md).
