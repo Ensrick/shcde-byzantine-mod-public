@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace ByzantineArmorerUI
+{
+    internal enum BatchPhase : byte { Forging = 1, Ready = 2, Carrying = 3 }
+    internal sealed class MediumBatch
+    {
+        internal int WorkerSlot, WorkshopSlot, Yield;
+        internal uint WorkerGlobal;
+        internal ArmorerIdentity Workshop;
+        internal BatchPhase Phase;
+        internal int Carried;
+    }
+    internal sealed class MediumRack
+    {
+        internal int Slot, Count;
+        internal ArmorerIdentity Identity;
+    }
+    internal readonly struct RackSpace
+    {
+        internal readonly int Slot, NativeCount;
+        internal readonly ArmorerIdentity Identity;
+        internal RackSpace(int slot, ArmorerIdentity id, int nativeCount)
+        { Slot = slot; Identity = id; NativeCount = nativeCount; }
+    }
+
+    // All access, including save callbacks and UI trades, is serialized by EngineInterface.threadLock.
+    // Slots are only lookup hints; global ID AND owner must still match before native access.
+    internal sealed class MediumState
+    {
+        internal readonly Dictionary<uint, MediumBatch> Batches = new Dictionary<uint, MediumBatch>();
+        internal readonly Dictionary<int, MediumRack> Racks = new Dictionary<int, MediumRack>();
+        internal void Clear() { Batches.Clear(); Racks.Clear(); }
+        internal void RemoveWorker(int slot)
+        {
+            foreach (uint id in Batches.Where(p => p.Value.WorkerSlot == slot && p.Value.Phase != BatchPhase.Ready).Select(p => p.Key).ToArray()) Batches.Remove(id);
+        }
+        internal MediumBatch AdoptReady(ArmorerIdentity workshop, int slot, uint global)
+        {
+            if (!workshop.Valid || slot <= 0 || global == 0 || Batches.ContainsKey(global)) return null;
+            var batch = Batches.Values.FirstOrDefault(b => b.Phase == BatchPhase.Ready && b.Workshop.Equals(workshop));
+            if (batch == null) return null;
+            Batches.Remove(batch.WorkerGlobal); batch.WorkerGlobal = global; batch.WorkerSlot = slot; Batches.Add(global, batch);
+            return batch;
+        }
+        internal int Count(RackSpace rack) => Racks.TryGetValue(rack.Slot, out var row) && row.Identity.Equals(rack.Identity) ? row.Count : 0;
+        internal int Free(RackSpace rack) => Math.Max(0, 50 - rack.NativeCount - Count(rack));
+        internal int Total(byte owner) => Racks.Values.Where(r => r.Identity.Owner == owner).Sum(r => r.Count);
+        internal void Set(RackSpace rack, int amount)
+        {
+            if (!rack.Identity.Valid || rack.Slot <= 0 || amount < 0 || amount > 50) throw new InvalidDataException("Invalid Medium rack.");
+            if (amount == 0) Racks.Remove(rack.Slot);
+            else Racks[rack.Slot] = new MediumRack { Slot = rack.Slot, Identity = rack.Identity, Count = amount };
+        }
+        internal bool Deposit(MediumBatch batch, RackSpace rack)
+        {
+            if (batch.Phase != BatchPhase.Carrying || batch.Carried <= 0 || batch.Workshop.Owner != rack.Identity.Owner || Free(rack) < 1) return false;
+            Set(rack, Count(rack) + 1); batch.Carried--;
+            return true;
+        }
+        internal bool Trade(byte owner, bool buy, int quantity, int price, ref int gold, IList<RackSpace> racks, out string message)
+        {
+            message = "";
+            if (owner < 1 || owner > 8 || quantity < 1 || quantity > 100 || price < 1 || price > 10000 || gold < 0)
+            { message = "Invalid trade."; return false; }
+            long cost = (long)quantity * price;
+            if (buy && gold < cost) { message = "Not enough gold."; return false; }
+            if (!buy && (long)gold + cost > int.MaxValue) { message = "Gold limit reached."; return false; }
+            var plan = new List<KeyValuePair<RackSpace, int>>();
+            var seen = new HashSet<int>();
+            int remaining = quantity;
+            foreach (var rack in racks.OrderBy(r => r.Slot))
+            {
+                if (!rack.Identity.Valid || rack.Identity.Owner != owner || !seen.Add(rack.Slot)) continue;
+                int available = buy ? Free(rack) : Count(rack);
+                int amount = Math.Min(remaining, available);
+                if (amount > 0) plan.Add(new KeyValuePair<RackSpace, int>(rack, amount));
+                remaining -= amount; if (remaining == 0) break;
+            }
+            if (remaining != 0) { message = buy ? "Not enough Armory space." : "Not enough Medium armor."; return false; }
+            foreach (var item in plan) Set(item.Key, Count(item.Key) + (buy ? item.Value : -item.Value));
+            gold = (int)(buy ? gold - cost : gold + cost);
+            message = (buy ? "Bought " : "Sold ") + quantity + " Medium armor.";
+            return true;
+        }
+        internal bool Consume(byte owner, IList<RackSpace> racks)
+        {
+            if (owner < 1 || owner > 8) return false;
+            foreach (var rack in racks.OrderBy(r => r.Slot))
+                if (rack.Identity.Valid && rack.Identity.Owner == owner && Count(rack) > 0)
+                { Set(rack, Count(rack) - 1); return true; }
+            return false;
+        }
+        internal byte[] Save()
+        {
+            using (var stream = new MemoryStream()) using (var writer = new BinaryWriter(stream))
+            {
+                writer.Write(0x3244454D); writer.Write(1); writer.Write(Racks.Count);
+                foreach (var r in Racks.Values.OrderBy(r => r.Slot))
+                { writer.Write(r.Slot); WriteId(writer, r.Identity); writer.Write(r.Count); }
+                writer.Write(Batches.Count);
+                foreach (var b in Batches.Values.OrderBy(b => b.WorkerGlobal))
+                {
+                    writer.Write(b.WorkerSlot); writer.Write(b.WorkerGlobal); writer.Write(b.WorkshopSlot); WriteId(writer, b.Workshop);
+                    writer.Write((byte)b.Phase); writer.Write(b.Yield); writer.Write(b.Carried);
+                }
+                return stream.ToArray();
+            }
+        }
+        internal void Load(byte[] data)
+        {
+            var next = new MediumState();
+            if (data != null && data.Length != 0)
+            using (var stream = new MemoryStream(data, false)) using (var reader = new BinaryReader(stream))
+            {
+                if (reader.ReadInt32() != 0x3244454D || reader.ReadInt32() != 1) throw new InvalidDataException("Unknown Medium economy save.");
+                int count = ReadCount(reader);
+                for (int i = 0; i < count; i++)
+                {
+                    int slot = reader.ReadInt32(); var id = ReadId(reader); int quantity = reader.ReadInt32();
+                    if (slot < 1 || slot > 100000 || !id.Valid || quantity < 1 || quantity > 50 || next.Racks.ContainsKey(slot)) throw new InvalidDataException("Invalid saved Medium rack.");
+                    next.Set(new RackSpace(slot, id, 0), quantity);
+                }
+                count = ReadCount(reader);
+                for (int i = 0; i < count; i++)
+                {
+                    var b = new MediumBatch { WorkerSlot = reader.ReadInt32(), WorkerGlobal = reader.ReadUInt32(), WorkshopSlot = reader.ReadInt32(),
+                        Workshop = ReadId(reader), Phase = (BatchPhase)reader.ReadByte(), Yield = reader.ReadInt32(), Carried = reader.ReadInt32() };
+                    if (b.WorkerSlot < 1 || b.WorkerSlot > 100000 || b.WorkerGlobal == 0 || b.WorkshopSlot < 1 || b.WorkshopSlot > 100000 ||
+                        !b.Workshop.Valid || b.Phase < BatchPhase.Forging || b.Phase > BatchPhase.Carrying || b.Yield < 1 || b.Yield > 10 ||
+                        b.Carried < 0 || b.Carried > 100 || (b.Phase != BatchPhase.Carrying && b.Carried != 0) || next.Batches.ContainsKey(b.WorkerGlobal))
+                        throw new InvalidDataException("Invalid saved Medium batch.");
+                    next.Batches.Add(b.WorkerGlobal, b);
+                }
+                if (stream.Position != stream.Length) throw new InvalidDataException("Trailing Medium save data.");
+            }
+            Clear(); foreach (var p in next.Racks) Racks.Add(p.Key, p.Value); foreach (var p in next.Batches) Batches.Add(p.Key, p.Value);
+        }
+        private static int ReadCount(BinaryReader r) { int n = r.ReadInt32(); if (n < 0 || n > 10000) throw new InvalidDataException("Medium save count out of bounds."); return n; }
+        private static void WriteId(BinaryWriter w, ArmorerIdentity id) { w.Write(id.Global); w.Write(id.Owner); }
+        private static ArmorerIdentity ReadId(BinaryReader r) => new ArmorerIdentity(r.ReadUInt32(), r.ReadByte());
+    }
+}

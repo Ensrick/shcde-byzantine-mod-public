@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="../armorer-ui/ArmorerSelection.cs" Link="ArmorerSelection.cs"/><Compile Include="../armorer-ui/MediumState.cs" Link="MediumState.cs"/><Compile Include="../armorer-ui/MediumVisualPlan.cs" Link="MediumVisualPlan.cs"/><Compile Include="Program.cs"/><Compile Include="MediumChecks.cs"/><Compile Include="VisualChecks.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="../armorer-ui/MediumTradeNavigation.cs" Link="MediumTradeNavigation.cs"/><Compile Include="MarketChecks.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="../armorer-ui/MediumMarketArt.cs" Link="MediumMarketArt.cs"/></ItemGroup>
+</Project>
