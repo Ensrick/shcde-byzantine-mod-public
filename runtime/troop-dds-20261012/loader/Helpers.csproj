@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(HelperWork)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(HelperWork)/obj/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework><LangVersion>7.3</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>ByzantineTroopDds.Helpers</AssemblyName>
+    <OutputPath>$(HelperWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="DdsHeader.cs" /><Compile Include="DdsTexture.cs" />
+    <Compile Include="../../startup-hash-20261012/FastHash.cs" />
+    <Reference Include="SHCDESE"><HintPath>$(StackPath)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="ValidateHelperInputs" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(HelperWork)' == '' or '$(StackPath)' == '' or '$(ManagedPath)' == ''" Text="Explicit isolated HelperWork, frozen StackPath and ManagedPath are required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

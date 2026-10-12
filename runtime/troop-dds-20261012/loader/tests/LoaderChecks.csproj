@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(TestWork)/obj/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(TestWork)/obj/</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType>
+    <LangVersion>7.3</LangVersion><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DefineConstants Condition="'$(UnitLoader)' == 'true'">$(DefineConstants);UNIT_LOADER</DefineConstants>
+    <OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../DdsHeader.cs" /><Compile Include="../DdsTexture.cs" />
+    <Compile Include="../../../startup-hash-20261012/FastHash.cs" />
+    <Compile Include="$(TestWork)/DeferredArt.Adapter.cs" />
+    <Compile Include="BoundaryStubs.cs" /><Compile Include="LoaderChecks.cs" />
+  </ItemGroup>
+  <Target Name="ValidateTestInputs" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(TestWork)' == ''" Text="Explicit isolated TestWork is required." />
+  </Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
