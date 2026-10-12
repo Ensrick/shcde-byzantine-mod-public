@@ -1,0 +1,1204 @@
+{
+  "schema": "byzantine_startup_art_install/1",
+  "recordedAtUTC": "2026-10-12T19:03:15.882971+00:00",
+  "state": "INSTALLED; author live startup, memory and artwork acceptance pending",
+  "issue": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60",
+  "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b",
+  "files": [
+    {
+      "source": "ByzantinePreview.dll",
+      "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "sha256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+      "replaces": "df67047614f6431fef92b5764ec5fcd2ad1f5578dee970dead7d15efa7067754",
+      "version": "0.1.11",
+      "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b"
+    },
+    {
+      "source": "ByzantineUnits.dll",
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "sha256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+      "replaces": "d94b66b9a114a60b6acaba030aad1514bc77b8407fffe28c15dd748185b49734",
+      "version": "0.1.70",
+      "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b"
+    }
+  ],
+  "sourceBindings": {
+    "runtime/startup-art-20261012/CHANGELOG.md": {
+      "blobSHA256": "e6b3395f70a02c35ad1abcdeb47d0d6366c2297b223a338c3b5f47e1ef64ae35",
+      "exportSHA256": "55c04a54b761c384ea139c767bfb4d16335cc65b7e7ed8adfb981c1b84470e6d"
+    },
+    "runtime/startup-art-20261012/DeferredArt.cs": {
+      "blobSHA256": "a65a95a2fe6d0b4c43df8c0892b0b4a412edc6c452360fccafc0e5bcee11d584",
+      "exportSHA256": "e9f9f5d8573bed6dd233327c767184888bf567996289ea9d964ccdc0bbbcc628"
+    },
+    "runtime/startup-art-20261012/FixtureHost.cs": {
+      "blobSHA256": "e60e2c6c39e7bca257ce47aa9fabc61e758cbe0788911aead366d9efab7a12c0",
+      "exportSHA256": "f39ab246ba1b1f452a6e5066b0f258f4f7186f4532b503010f4c87ba0c057409"
+    },
+    "runtime/startup-art-20261012/Helpers.csproj": {
+      "blobSHA256": "2bdb167663bbaa0a4de6ac758effd89e365a06a0c81bc142476ff6091053f204",
+      "exportSHA256": "1ac686c3c312cd078d007418170c6cdc87034c509ba9bf33fdde13232c385991"
+    },
+    "runtime/startup-art-20261012/INCIDENT.md": {
+      "blobSHA256": "dcdc1179cbb0970ecfbe1934e7204e93809092950685acc609f0a2bdb43e8905",
+      "exportSHA256": "047c10d0f52dab6d1dd95fac7ef5877ef94e355b1b09e349fb4402e040b42043"
+    },
+    "runtime/startup-art-20261012/PreviewLoader.cs": {
+      "blobSHA256": "b3324e4d0756a36df6192cfc4319059d080adde78f951a41d06e6a15cefd3d3b",
+      "exportSHA256": "53bf2313dea5f25788f558d3223546410e151668f21014ae47535ce8766d5f1b"
+    },
+    "runtime/startup-art-20261012/ProbeTool.csproj": {
+      "blobSHA256": "8587501e5011b2751894aacadcd76053d2b8e2aa31987e2cd3e7c1e084e2c2d5",
+      "exportSHA256": "5219665b565d65b22ae8e33d626294b421f6b05be0875e1c5e07c4a54bb6b85a"
+    },
+    "runtime/startup-art-20261012/Program.cs": {
+      "blobSHA256": "d23be4d9e8624b1e5526ba2d629d142b6926109cea7ce6b921a86b878c9f3202",
+      "exportSHA256": "4d9b29c9820d38c449373241c790b44cdbbe2c24eb001389b15acc67df412c16"
+    },
+    "runtime/startup-art-20261012/README.md": {
+      "blobSHA256": "339d8f7f139c3be4d5edb6543c1b3d4b40ad06a00d8edb1023653cb8ea31a756",
+      "exportSHA256": "a584c48915be5e56b06023c2766f53fd1e1e1062e4b7782f35260b81ad37458b"
+    },
+    "runtime/startup-art-20261012/UnitsLoader.cs": {
+      "blobSHA256": "3644ab8db6f51f2add0850da5613802b8cc2b7f5506dfc66803ccca84f9add08",
+      "exportSHA256": "5e6da63ecb1fa3310ef5bfc0233a1e7488b6e501a9685946fa36ff3ea8dc4f20"
+    },
+    "runtime/startup-art-20261012/preview-recipe.json": {
+      "blobSHA256": "f81912940184fbb6173fe3b1ec20aec60b0bb44cf43949fa588061eb5e6ac715",
+      "exportSHA256": "6ac5e51d81b6608be58c5ac32e1bdf8426a93e013ad05b7354428abe31d8b1b4"
+    },
+    "runtime/startup-art-20261012/promote.py": {
+      "blobSHA256": "94c8836395dc0322fa3696993fb91bb8d096f6d9245537b77410be3cef3dc68e",
+      "exportSHA256": "ff267cb29419385dc41c88e6e1c0ae8651226a98565fb73fc508a3aab172c385"
+    },
+    "runtime/startup-art-20261012/release.py": {
+      "blobSHA256": "74078b1e6fa9f0f55800ea38e1fa76541ecd60a369dffe2fb7c58ea09594d0ea",
+      "exportSHA256": "ae20ccd7043e3dcbffa2efb863c6ceec22bb3c47767a5e10324de515f6e94b24"
+    },
+    "runtime/startup-art-20261012/tests/CoreChecks.cs": {
+      "blobSHA256": "544fe542238281ab70d2a5c383b0773a180d3c72f4eaa76ad02edc34356aaa4f",
+      "exportSHA256": "054139cfa595cb825038d79593afb3ac348febf172a6ea92871cdbbe45e0b5cd"
+    },
+    "runtime/startup-art-20261012/tests/CoreChecks.csproj": {
+      "blobSHA256": "3586406c38efc024361dace9610e56a094a3cd92c6ec8e954e47964fd662cf99",
+      "exportSHA256": "ca8a029d937457655a8543c671e2bc9615847b3e63853f1f663b58816f9b8f10"
+    },
+    "runtime/startup-art-20261012/tests/CoreStubs.cs": {
+      "blobSHA256": "8b10f21d06bb8e2f0b5f449fc0025d1304f1c7be6f58cf1d8c7484a22e406ba4",
+      "exportSHA256": "4ec5c11dac7fe352175198f3c91feefba8d1eef6fc7c064e4cc12694769525c9"
+    },
+    "runtime/startup-art-20261012/tests/promotion_checks.py": {
+      "blobSHA256": "f0b7d471c914a5d54a15890ccacefba0fd8d69b95cf1bc8c7056da51f12cac15",
+      "exportSHA256": "39d7305d5b329c8f5ff7c3e8fc3a30099df4a5ec57d287de2027209b171c2eb8"
+    },
+    "runtime/startup-art-20261012/units-recipe.json": {
+      "blobSHA256": "2da784f1fb7c4c95dbd77da1e3f66d8cae9f8a77ce53bcd47e4b90ca6e82a288",
+      "exportSHA256": "016c78128f6671704c073a7f523097f05a9fd27649eac503f5aee55be5be68f3"
+    },
+    "tools/abi/AbiCheck/AbiCheck.csproj": {
+      "blobSHA256": "442c504b678a34dbce10c3d60ee1a523d40963689f222f4e647cd6577f238690",
+      "exportSHA256": "cfb5d2d837e9bfeffa078e832737948ef2dca2af8a544410917b4a71010ea8a2"
+    },
+    "tools/abi/AbiCheck/Program.cs": {
+      "blobSHA256": "d6e7c5499d098ab6b637ec65b25095d332b19f61ff196dbbd747aec8f2c57bc7",
+      "exportSHA256": "03bdc7f77d9b0f06b37d6d4154edf3959b11b5b4733683a104f218168ba81acc"
+    },
+    "tools/abi/install_abi_migration.py": {
+      "blobSHA256": "773c290397c6e20dd93d080a11d86d822d998984a0d6555d969a4b3a773b679a",
+      "exportSHA256": "8e2c723b8d87e0d56cf21fab42fb311785ce401678ffd27b24e9175626e52186"
+    },
+    "tools/game_install/install_lock.py": {
+      "blobSHA256": "8b6dd7ae86308863af0f3310df1eaeec3210210c71d261026451bb3f2e347fe5",
+      "exportSHA256": "9080f0e9129be3cfc5c50580f795ea30e8eec8cbc89bdb190fe8cbd0bfba727d"
+    },
+    "tools/abi/AbiMigrateVerify/AbiMigrateVerify.csproj": {
+      "blobSHA256": "442c504b678a34dbce10c3d60ee1a523d40963689f222f4e647cd6577f238690",
+      "exportSHA256": "cfb5d2d837e9bfeffa078e832737948ef2dca2af8a544410917b4a71010ea8a2"
+    },
+    "tools/abi/AbiMigrateVerify/Program.cs": {
+      "blobSHA256": "06d0c690674226367fedb5e138ff1a9f84a2d6eab1531c2d95c77b46b7473e09",
+      "exportSHA256": "5d18245fb1870cdd0e688097c9e228b36b81780f0d7d3a35e3283eb29b49e2d8"
+    },
+    "tools/dependencies/check_script_extender.ps1": {
+      "blobSHA256": "40b9e568457f56b448436d897d775524edd176482bb179cace043f60237f16c0",
+      "exportSHA256": "825a8567e62dca8d272f8da6fecc94cf796c4edc677c09db84d15bb657bcffc1"
+    }
+  },
+  "scopes": {
+    "Preview": {
+      "schema": "byzantine_startup_art_scope/1",
+      "result": "PASS",
+      "kind": "Preview",
+      "beforeSHA256": "df67047614f6431fef92b5764ec5fcd2ad1f5578dee970dead7d15efa7067754",
+      "afterSHA256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+      "helperSHA256": "18a06fce63fc8eb70a2481771c7d47fc318bae1ec1e3ed95e73bfd3c93b2bea9",
+      "recipeSHA256": "6ac5e51d81b6608be58c5ac32e1bdf8426a93e013ad05b7354428abe31d8b1b4",
+      "BeforeVersion": "0.1.10",
+      "AfterVersion": "0.1.11",
+      "changedOriginalMethods": 5,
+      "preservedMethods": 558,
+      "injectedMethods": 36,
+      "originalLayoutsAndTokensPreserved": true,
+      "originalStaticInitializersNativeAPIsResourcesReferencesPreserved": true,
+      "allInjectedMethodBodiesMatchCompiledSource": true,
+      "nativeTrampolineForwardedBeforeGuardExactlyOnceWithOriginalArguments": true,
+      "memoizedFaultGuardBeforeGhostOrRendererMutation": true,
+      "rendererCallbacksVerifiedLive": false,
+      "hooksAdded": false,
+      "liveAcceptance": "PENDING"
+    },
+    "Units": {
+      "schema": "byzantine_startup_art_scope/1",
+      "result": "PASS",
+      "kind": "Units",
+      "beforeSHA256": "d94b66b9a114a60b6acaba030aad1514bc77b8407fffe28c15dd748185b49734",
+      "afterSHA256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+      "helperSHA256": "44b0a43c6a9baa59bd71610d0fe6ca20457835dae2d11fa11ec590297045b95d",
+      "recipeSHA256": "016c78128f6671704c073a7f523097f05a9fd27649eac503f5aee55be5be68f3",
+      "BeforeVersion": "0.1.69",
+      "AfterVersion": "0.1.70",
+      "changedOriginalMethods": 4,
+      "preservedMethods": 891,
+      "injectedMethods": 34,
+      "originalLayoutsAndTokensPreserved": true,
+      "originalStaticInitializersNativeAPIsResourcesReferencesPreserved": true,
+      "allInjectedMethodBodiesMatchCompiledSource": true,
+      "nativeTrampolineForwardedBeforeGuardExactlyOnceWithOriginalArguments": true,
+      "memoizedFaultGuardBeforeGhostOrRendererMutation": true,
+      "rendererCallbacksVerifiedLive": false,
+      "hooksAdded": false,
+      "liveAcceptance": "PENDING"
+    }
+  },
+  "tests": {
+    "promotion": [
+      "PASS: 15 offline two-provider recovery checks; actual game and ABI untouched"
+    ],
+    "preview-scope": [
+      "PASS Preview: 5 allowed method bodies; 558 original methods and exact helper bodies, metadata, tokens, native/API flags, static initializers, resources and references protected",
+      "PASS rejects silent-baseline",
+      "PASS rejects foreign-method",
+      "PASS rejects loader",
+      "PASS rejects sprite-getter",
+      "PASS rejects materials-getter",
+      "PASS rejects draw-guard",
+      "PASS rejects native-forwarding",
+      "PASS rejects native-argument",
+      "PASS rejects helper-body",
+      "PASS rejects helper-attribute",
+      "PASS rejects helper-source-binding",
+      "PASS rejects layout",
+      "PASS rejects cctor",
+      "PASS rejects native-api",
+      "PASS rejects version",
+      "PASS rejects reference",
+      "PASS rejects resource",
+      "PASS rejects cleanup",
+      "PASS negative controls"
+    ],
+    "preview-determinism": {
+      "sameFrozenInputsSameCandidateBytes": true,
+      "sha256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0"
+    },
+    "preview-baseline": {
+      "schema": "startup_art_installed_clr_fixture/1",
+      "provider": "ByzantinePreview",
+      "candidate": false,
+      "passed": false,
+      "demandLoaded": false,
+      "behaviorPassed": true,
+      "failure": null,
+      "inputSha256": "DF67047614F6431FEF92B5764EC5FCD2AD1F5578DEE970DEAD7D15EFA7067754",
+      "fixtureSha256": "048F7F11A189C13A41D7A0D5130F4F380EE8236538A7BD072A1565BBA8446A4F",
+      "retargeted": [
+        "ByzantineTeamHeraldry.SpriteArtwork",
+        "ByzantineTeamHeraldry.StandingPreview",
+        "UnityEngine.FilterMode",
+        "UnityEngine.HideFlags",
+        "UnityEngine.ImageConversion",
+        "UnityEngine.Material",
+        "UnityEngine.Object",
+        "UnityEngine.Rect",
+        "UnityEngine.Shader",
+        "UnityEngine.Sprite",
+        "UnityEngine.SpriteMeshType",
+        "UnityEngine.SystemInfo",
+        "UnityEngine.Texture",
+        "UnityEngine.Texture2D",
+        "UnityEngine.TextureFormat",
+        "UnityEngine.TextureWrapMode",
+        "UnityEngine.Vector2"
+      ],
+      "stages": {
+        "afterLoad": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "firstRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "samePageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "secondPageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "released": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 21,
+          "Live": 0
+        }
+      },
+      "helperStages": {},
+      "checks": [
+        {
+          "name": "startup/load_has_zero_Unity_art_allocations_and_decodes",
+          "passed": false
+        },
+        {
+          "name": "startup/production_loader_preserves_stable_sparse_normal_and_alternate_arrays",
+          "passed": true
+        },
+        {
+          "name": "startup/production_counts_match_table_without_requesting_art",
+          "passed": true
+        },
+        {
+          "name": "startup/coverage_queries_allocate_no_Unity_art",
+          "passed": true
+        },
+        {
+          "name": "startup/installed_baseline_reproduces_four_decodes_four_textures_fourteen_materials_three_sprites",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/repeated_getters_reuse_same_sprite_and_material_array_without_allocation",
+          "passed": true
+        },
+        {
+          "name": "demand/normal_and_alternate_frames_share_page_materials",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0x",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_2",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_1",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_1",
+          "passed": true
+        },
+        {
+          "name": "demand/different_page_retains_distinct_texture_and_material_identity",
+          "passed": true
+        },
+        {
+          "name": "demand/frame_wrappers_remain_identical_after_realization",
+          "passed": true
+        },
+        {
+          "name": "demand/legacy_FrameArt_getters_preserve_original_backing_objects",
+          "passed": true
+        },
+        {
+          "name": "cleanup/actual_release_API_destroys_each_realized_resource_once",
+          "passed": true
+        }
+      ],
+      "loaderBodyReplacedByFixture": false,
+      "parserBodyReplacedByFixture": false,
+      "getterBodyReplacedByFixture": false,
+      "previewReleaseBodyReplacedByFixture": false,
+      "limits": "Nondeployable CLR fixture. Unity art allocation, PNG decoding, native null/destruction, and heraldry SetContext/CaptureBytes use declared tracked stubs. Valid synthetic 16x16 PNG files and manifest/table parsing use installed/candidate production code from the input module. The transform replaces candidate loader/getter/release bodies; this fixture does not further replace them. Unity GPU upload, actual pixel drawing, hooks/renderer callbacks, live startup timing/memory, heraldry rendering, and in-game acceptance are unverified. Units baseline has no explicit art-release owner; candidate Units release invokes its actual helper directly. Preview invokes the input provider's explicit owner Release."
+    },
+    "preview-candidate": {
+      "schema": "startup_art_installed_clr_fixture/1",
+      "provider": "ByzantinePreview",
+      "candidate": true,
+      "passed": true,
+      "demandLoaded": true,
+      "behaviorPassed": true,
+      "failure": null,
+      "inputSha256": "48115A0CDB00157956F0491E84EEAA86B441F3C45C184A0AFA51AC49A1D012E0",
+      "fixtureSha256": "C6FB4650114C46BE7915A12FB07570ECDCAA483C792FFAECACAB1D8D6C0A80C6",
+      "retargeted": [
+        "ByzantineTeamHeraldry.SpriteArtwork",
+        "ByzantineTeamHeraldry.StandingPreview",
+        "UnityEngine.FilterMode",
+        "UnityEngine.HideFlags",
+        "UnityEngine.ImageConversion",
+        "UnityEngine.Material",
+        "UnityEngine.Object",
+        "UnityEngine.Rect",
+        "UnityEngine.Shader",
+        "UnityEngine.Sprite",
+        "UnityEngine.SpriteMeshType",
+        "UnityEngine.SystemInfo",
+        "UnityEngine.Texture",
+        "UnityEngine.Texture2D",
+        "UnityEngine.TextureFormat",
+        "UnityEngine.TextureWrapMode",
+        "UnityEngine.Vector2"
+      ],
+      "stages": {
+        "afterLoad": {
+          "Textures": 0,
+          "Materials": 0,
+          "Sprites": 0,
+          "Decodes": 0,
+          "Destroys": 0,
+          "Live": 0
+        },
+        "firstRequest": {
+          "Textures": 2,
+          "Materials": 7,
+          "Sprites": 1,
+          "Decodes": 2,
+          "Destroys": 0,
+          "Live": 10
+        },
+        "samePageRequest": {
+          "Textures": 2,
+          "Materials": 7,
+          "Sprites": 2,
+          "Decodes": 2,
+          "Destroys": 0,
+          "Live": 11
+        },
+        "secondPageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "released": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 21,
+          "Live": 0
+        }
+      },
+      "helperStages": {
+        "afterLoad": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 0,
+          "DecodeAttempts": 0,
+          "TextureAllocations": 0,
+          "MaterialAllocations": 0,
+          "SpriteAllocations": 0,
+          "PagesRealized": 0,
+          "SpritesRealized": 0,
+          "ResidentPages": 0,
+          "ResidentSprites": 0,
+          "ResidentRgbaBytes": 0,
+          "Failures": 0
+        },
+        "firstRequest": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 2,
+          "DecodeAttempts": 2,
+          "TextureAllocations": 2,
+          "MaterialAllocations": 7,
+          "SpriteAllocations": 1,
+          "PagesRealized": 1,
+          "SpritesRealized": 1,
+          "ResidentPages": 1,
+          "ResidentSprites": 1,
+          "ResidentRgbaBytes": 2048,
+          "Failures": 0
+        },
+        "released": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 4,
+          "DecodeAttempts": 4,
+          "TextureAllocations": 4,
+          "MaterialAllocations": 14,
+          "SpriteAllocations": 3,
+          "PagesRealized": 2,
+          "SpritesRealized": 3,
+          "ResidentPages": 0,
+          "ResidentSprites": 0,
+          "ResidentRgbaBytes": 0,
+          "Failures": 0
+        }
+      },
+      "checks": [
+        {
+          "name": "startup/load_has_zero_Unity_art_allocations_and_decodes",
+          "passed": true
+        },
+        {
+          "name": "startup/production_loader_preserves_stable_sparse_normal_and_alternate_arrays",
+          "passed": true
+        },
+        {
+          "name": "startup/production_counts_match_table_without_requesting_art",
+          "passed": true
+        },
+        {
+          "name": "startup/coverage_queries_allocate_no_Unity_art",
+          "passed": true
+        },
+        {
+          "name": "startup/candidate_is_metadata_only",
+          "passed": true
+        },
+        {
+          "name": "demand/first_getter_realizes_only_its_page_and_frame",
+          "passed": true
+        },
+        {
+          "name": "heraldry/actual_helper_restores_page_context_and_passes_exact_colour_and_mask_bytes",
+          "passed": true
+        },
+        {
+          "name": "diagnostics/actual_helper_counters_observe_metadata_and_first_page_residency",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/repeated_getters_reuse_same_sprite_and_material_array_without_allocation",
+          "passed": true
+        },
+        {
+          "name": "demand/normal_and_alternate_frames_share_page_materials",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0x",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/another_frame_on_resident_page_allocates_only_its_sprite",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_2",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_1",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_1",
+          "passed": true
+        },
+        {
+          "name": "demand/different_page_retains_distinct_texture_and_material_identity",
+          "passed": true
+        },
+        {
+          "name": "demand/frame_wrappers_remain_identical_after_realization",
+          "passed": true
+        },
+        {
+          "name": "demand/legacy_FrameArt_getters_preserve_original_backing_objects",
+          "passed": true
+        },
+        {
+          "name": "cleanup/actual_release_API_destroys_each_realized_resource_once",
+          "passed": true
+        },
+        {
+          "name": "diagnostics/release_returns_actual_helper_residency_to_zero",
+          "passed": true
+        },
+        {
+          "name": "cleanup/surviving_frame_alias_cannot_realize_released_art",
+          "passed": true
+        },
+        {
+          "name": "cleanup/disposed_getter_has_no_new_allocations",
+          "passed": true
+        },
+        {
+          "name": "cleanup/release_before_first_draw_performs_no_Unity_work",
+          "passed": true
+        },
+        {
+          "name": "cleanup/released_unrealized_frame_is_terminal",
+          "passed": true
+        },
+        {
+          "name": "failure/mask_decode_failure_propagates_through_original_getter",
+          "passed": true
+        },
+        {
+          "name": "failure/partial_colour_and_mask_are_destroyed_before_publication",
+          "passed": true
+        },
+        {
+          "name": "failure/terminal_page_is_unusable_to_production_guard",
+          "passed": true
+        },
+        {
+          "name": "failure/terminal_decode_failure_never_retries_or_allocates",
+          "passed": true
+        },
+        {
+          "name": "failure/changed_asset_hash_is_rejected_on_first_demand",
+          "passed": true
+        },
+        {
+          "name": "failure/hash_refusal_happens_before_Unity_allocation",
+          "passed": true
+        },
+        {
+          "name": "failure/original_parser_rejects_malformed_frame_table",
+          "passed": true
+        },
+        {
+          "name": "failure/table_preflight_refusal_happens_before_Unity_allocation",
+          "passed": true
+        }
+      ],
+      "loaderBodyReplacedByFixture": false,
+      "parserBodyReplacedByFixture": false,
+      "getterBodyReplacedByFixture": false,
+      "previewReleaseBodyReplacedByFixture": false,
+      "limits": "Nondeployable CLR fixture. Unity art allocation, PNG decoding, native null/destruction, and heraldry SetContext/CaptureBytes use declared tracked stubs. Valid synthetic 16x16 PNG files and manifest/table parsing use installed/candidate production code from the input module. The transform replaces candidate loader/getter/release bodies; this fixture does not further replace them. Unity GPU upload, actual pixel drawing, hooks/renderer callbacks, live startup timing/memory, heraldry rendering, and in-game acceptance are unverified. Units baseline has no explicit art-release owner; candidate Units release invokes its actual helper directly. Preview invokes the input provider's explicit owner Release."
+    },
+    "preview-core": [
+      "startup-art|stage=page-realized|label=identity|context=fixture-identity|elapsed_ms=5|reads=2|decodes=2|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=materials-first|context=fixture-materials-first|elapsed_ms=0|reads=4|decodes=4|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=same-bytes-other-context|context=other-context|elapsed_ms=0|reads=6|decodes=6|resident_pages=2|resident_sprites=2|resident_rgba_estimate_bytes=1024|pixels_observed=false",
+      "startup-art|stage=colour|FAILED|label=hash-fail|error=InvalidDataException|reason=Deferred art asset hash changed: hash-fail|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=dimension|error=InvalidDataException|reason=Decoded art dimensions changed: dimension_m|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=decode|error=InvalidDataException|reason=Unity could not decode decode_m|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=capture|error=InvalidOperationException|reason=injected capture failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=materials|FAILED|label=material|error=InvalidOperationException|reason=injected material failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=sprite|FAILED|label=sprite|error=InvalidOperationException|reason=injected sprite failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=sprite|FAILED|label=keep-sprite|error=InvalidOperationException|reason=injected Keep failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=texture-limit|FAILED|label=texture-limit|error=InvalidDataException|reason=Art page exceeds this graphics card's maximum texture size.|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=thread|context=fixture-thread|elapsed_ms=0|reads=21|decodes=20|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=lost-sprite|context=fixture-lost-sprite|elapsed_ms=0|reads=23|decodes=22|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=sprite|FAILED|label=lost-sprite-0|error=InvalidOperationException|reason=Realized art frame lost its Unity sprite.|retry=false|original_route_preserved=true",
+      "startup-art|stage=resource-lifetime|FAILED|label=lost-sprite|error=InvalidOperationException|reason=Realized art page lost a Unity resource.|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=late-sprite-fail|context=fixture-late-sprite-fail|elapsed_ms=0|reads=25|decodes=24|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=sprite|FAILED|label=late-sprite-fail-1|error=InvalidOperationException|reason=injected sprite failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=borrowed-material|context=fixture-borrowed-material|elapsed_ms=0|reads=27|decodes=26|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=resource-lifetime|FAILED|label=borrowed-material|error=InvalidOperationException|reason=Realized art page lost a Unity resource.|retry=false|original_route_preserved=true",
+      "CORE CHECKS PASS: 102 checks; actual core source; Unity/TeamHeraldry native boundaries are stubs."
+    ],
+    "units-scope": [
+      "PASS Units: 4 allowed method bodies; 891 original methods and exact helper bodies, metadata, tokens, native/API flags, static initializers, resources and references protected",
+      "PASS rejects silent-baseline",
+      "PASS rejects foreign-method",
+      "PASS rejects loader",
+      "PASS rejects sprite-getter",
+      "PASS rejects materials-getter",
+      "PASS rejects draw-guard",
+      "PASS rejects native-forwarding",
+      "PASS rejects native-argument",
+      "PASS rejects helper-body",
+      "PASS rejects helper-attribute",
+      "PASS rejects helper-source-binding",
+      "PASS rejects layout",
+      "PASS rejects cctor",
+      "PASS rejects native-api",
+      "PASS rejects version",
+      "PASS rejects reference",
+      "PASS rejects resource",
+      "PASS negative controls"
+    ],
+    "units-determinism": {
+      "sameFrozenInputsSameCandidateBytes": true,
+      "sha256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1"
+    },
+    "units-baseline": {
+      "schema": "startup_art_installed_clr_fixture/1",
+      "provider": "ByzantineUnits",
+      "candidate": false,
+      "passed": false,
+      "demandLoaded": false,
+      "behaviorPassed": true,
+      "failure": null,
+      "inputSha256": "D94B66B9A114A60B6ACABA030AAD1514BC77B8407FFFE28C15DD748185B49734",
+      "fixtureSha256": "777A4EFF58DBA009D1114657AD1A9BDEB41948FD822E167F106FEE5F1480252E",
+      "retargeted": [
+        "ByzantineTeamHeraldry.SpriteArtwork",
+        "ByzantineTeamHeraldry.StandingPreview",
+        "UnityEngine.FilterMode",
+        "UnityEngine.HideFlags",
+        "UnityEngine.ImageConversion",
+        "UnityEngine.Material",
+        "UnityEngine.Object",
+        "UnityEngine.Rect",
+        "UnityEngine.Shader",
+        "UnityEngine.Sprite",
+        "UnityEngine.SpriteMeshType",
+        "UnityEngine.SystemInfo",
+        "UnityEngine.Texture",
+        "UnityEngine.Texture2D",
+        "UnityEngine.TextureFormat",
+        "UnityEngine.TextureWrapMode",
+        "UnityEngine.Vector2"
+      ],
+      "stages": {
+        "afterLoad": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "firstRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "samePageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "secondPageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        }
+      },
+      "helperStages": {},
+      "checks": [
+        {
+          "name": "startup/load_has_zero_Unity_art_allocations_and_decodes",
+          "passed": false
+        },
+        {
+          "name": "startup/production_loader_preserves_stable_sparse_normal_and_alternate_arrays",
+          "passed": true
+        },
+        {
+          "name": "startup/production_counts_match_table_without_requesting_art",
+          "passed": true
+        },
+        {
+          "name": "startup/coverage_queries_allocate_no_Unity_art",
+          "passed": true
+        },
+        {
+          "name": "startup/installed_baseline_reproduces_four_decodes_four_textures_fourteen_materials_three_sprites",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/repeated_getters_reuse_same_sprite_and_material_array_without_allocation",
+          "passed": true
+        },
+        {
+          "name": "demand/normal_and_alternate_frames_share_page_materials",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0x",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_2",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_1",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_1",
+          "passed": true
+        },
+        {
+          "name": "demand/different_page_retains_distinct_texture_and_material_identity",
+          "passed": true
+        },
+        {
+          "name": "demand/frame_wrappers_remain_identical_after_realization",
+          "passed": true
+        },
+        {
+          "name": "demand/legacy_FrameArt_getters_preserve_original_backing_objects",
+          "passed": true
+        },
+        {
+          "name": "render/actual_installed_Fire_Siphoner_scale_is_preserved",
+          "passed": true
+        }
+      ],
+      "loaderBodyReplacedByFixture": false,
+      "parserBodyReplacedByFixture": false,
+      "getterBodyReplacedByFixture": false,
+      "previewReleaseBodyReplacedByFixture": false,
+      "limits": "Nondeployable CLR fixture. Unity art allocation, PNG decoding, native null/destruction, and heraldry SetContext/CaptureBytes use declared tracked stubs. Valid synthetic 16x16 PNG files and manifest/table parsing use installed/candidate production code from the input module. The transform replaces candidate loader/getter/release bodies; this fixture does not further replace them. Unity GPU upload, actual pixel drawing, hooks/renderer callbacks, live startup timing/memory, heraldry rendering, and in-game acceptance are unverified. Units baseline has no explicit art-release owner; candidate Units release invokes its actual helper directly. Preview invokes the input provider's explicit owner Release."
+    },
+    "units-candidate": {
+      "schema": "startup_art_installed_clr_fixture/1",
+      "provider": "ByzantineUnits",
+      "candidate": true,
+      "passed": true,
+      "demandLoaded": true,
+      "behaviorPassed": true,
+      "failure": null,
+      "inputSha256": "CE2C5759CA85335539785CF9A4177DAA69C410572B8AD913C5B32F72F1B49EB1",
+      "fixtureSha256": "E1A3663A67D1A3768FC43D82E5C6730678062703B3AF0842972A8AE5A4D13DA8",
+      "retargeted": [
+        "ByzantineTeamHeraldry.SpriteArtwork",
+        "ByzantineTeamHeraldry.StandingPreview",
+        "UnityEngine.FilterMode",
+        "UnityEngine.HideFlags",
+        "UnityEngine.ImageConversion",
+        "UnityEngine.Material",
+        "UnityEngine.Object",
+        "UnityEngine.Rect",
+        "UnityEngine.Shader",
+        "UnityEngine.Sprite",
+        "UnityEngine.SpriteMeshType",
+        "UnityEngine.SystemInfo",
+        "UnityEngine.Texture",
+        "UnityEngine.Texture2D",
+        "UnityEngine.TextureFormat",
+        "UnityEngine.TextureWrapMode",
+        "UnityEngine.Vector2"
+      ],
+      "stages": {
+        "afterLoad": {
+          "Textures": 0,
+          "Materials": 0,
+          "Sprites": 0,
+          "Decodes": 0,
+          "Destroys": 0,
+          "Live": 0
+        },
+        "firstRequest": {
+          "Textures": 2,
+          "Materials": 7,
+          "Sprites": 1,
+          "Decodes": 2,
+          "Destroys": 0,
+          "Live": 10
+        },
+        "samePageRequest": {
+          "Textures": 2,
+          "Materials": 7,
+          "Sprites": 2,
+          "Decodes": 2,
+          "Destroys": 0,
+          "Live": 11
+        },
+        "secondPageRequest": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 0,
+          "Live": 21
+        },
+        "released": {
+          "Textures": 4,
+          "Materials": 14,
+          "Sprites": 3,
+          "Decodes": 4,
+          "Destroys": 21,
+          "Live": 0
+        }
+      },
+      "helperStages": {
+        "afterLoad": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 0,
+          "DecodeAttempts": 0,
+          "TextureAllocations": 0,
+          "MaterialAllocations": 0,
+          "SpriteAllocations": 0,
+          "PagesRealized": 0,
+          "SpritesRealized": 0,
+          "ResidentPages": 0,
+          "ResidentSprites": 0,
+          "ResidentRgbaBytes": 0,
+          "Failures": 0
+        },
+        "firstRequest": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 2,
+          "DecodeAttempts": 2,
+          "TextureAllocations": 2,
+          "MaterialAllocations": 7,
+          "SpriteAllocations": 1,
+          "PagesRealized": 1,
+          "SpritesRealized": 1,
+          "ResidentPages": 1,
+          "ResidentSprites": 1,
+          "ResidentRgbaBytes": 2048,
+          "Failures": 0
+        },
+        "released": {
+          "MetadataPages": 2,
+          "MetadataFrames": 3,
+          "TheoreticalAllPageRgbaBytes": 4096,
+          "FileReads": 4,
+          "DecodeAttempts": 4,
+          "TextureAllocations": 4,
+          "MaterialAllocations": 14,
+          "SpriteAllocations": 3,
+          "PagesRealized": 2,
+          "SpritesRealized": 3,
+          "ResidentPages": 0,
+          "ResidentSprites": 0,
+          "ResidentRgbaBytes": 0,
+          "Failures": 0
+        }
+      },
+      "checks": [
+        {
+          "name": "startup/load_has_zero_Unity_art_allocations_and_decodes",
+          "passed": true
+        },
+        {
+          "name": "startup/production_loader_preserves_stable_sparse_normal_and_alternate_arrays",
+          "passed": true
+        },
+        {
+          "name": "startup/production_counts_match_table_without_requesting_art",
+          "passed": true
+        },
+        {
+          "name": "startup/coverage_queries_allocate_no_Unity_art",
+          "passed": true
+        },
+        {
+          "name": "startup/candidate_is_metadata_only",
+          "passed": true
+        },
+        {
+          "name": "demand/first_getter_realizes_only_its_page_and_frame",
+          "passed": true
+        },
+        {
+          "name": "heraldry/actual_helper_restores_page_context_and_passes_exact_colour_and_mask_bytes",
+          "passed": true
+        },
+        {
+          "name": "diagnostics/actual_helper_counters_observe_metadata_and_first_page_residency",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/repeated_getters_reuse_same_sprite_and_material_array_without_allocation",
+          "passed": true
+        },
+        {
+          "name": "demand/normal_and_alternate_frames_share_page_materials",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_0x",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_0",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_0",
+          "passed": true
+        },
+        {
+          "name": "demand/another_frame_on_resident_page_allocates_only_its_sprite",
+          "passed": true
+        },
+        {
+          "name": "render/exact_sprite_arguments_and_keep_flags_slot_2",
+          "passed": true
+        },
+        {
+          "name": "render/exact_seven_cutoffs_mask_shader_and_texture_arguments_page_1",
+          "passed": true
+        },
+        {
+          "name": "render/exact_colour_texture_constructor_and_keep_flags_page_1",
+          "passed": true
+        },
+        {
+          "name": "demand/different_page_retains_distinct_texture_and_material_identity",
+          "passed": true
+        },
+        {
+          "name": "demand/frame_wrappers_remain_identical_after_realization",
+          "passed": true
+        },
+        {
+          "name": "demand/legacy_FrameArt_getters_preserve_original_backing_objects",
+          "passed": true
+        },
+        {
+          "name": "cleanup/actual_release_API_destroys_each_realized_resource_once",
+          "passed": true
+        },
+        {
+          "name": "diagnostics/release_returns_actual_helper_residency_to_zero",
+          "passed": true
+        },
+        {
+          "name": "cleanup/surviving_frame_alias_cannot_realize_released_art",
+          "passed": true
+        },
+        {
+          "name": "cleanup/disposed_getter_has_no_new_allocations",
+          "passed": true
+        },
+        {
+          "name": "render/actual_installed_Fire_Siphoner_scale_is_preserved",
+          "passed": true
+        },
+        {
+          "name": "cleanup/release_before_first_draw_performs_no_Unity_work",
+          "passed": true
+        },
+        {
+          "name": "cleanup/released_unrealized_frame_is_terminal",
+          "passed": true
+        },
+        {
+          "name": "failure/mask_decode_failure_propagates_through_original_getter",
+          "passed": true
+        },
+        {
+          "name": "failure/partial_colour_and_mask_are_destroyed_before_publication",
+          "passed": true
+        },
+        {
+          "name": "failure/terminal_page_is_unusable_to_production_guard",
+          "passed": true
+        },
+        {
+          "name": "failure/terminal_decode_failure_never_retries_or_allocates",
+          "passed": true
+        },
+        {
+          "name": "failure/changed_asset_hash_is_rejected_on_first_demand",
+          "passed": true
+        },
+        {
+          "name": "failure/hash_refusal_happens_before_Unity_allocation",
+          "passed": true
+        },
+        {
+          "name": "failure/original_parser_rejects_malformed_frame_table",
+          "passed": true
+        },
+        {
+          "name": "failure/table_preflight_refusal_happens_before_Unity_allocation",
+          "passed": true
+        }
+      ],
+      "loaderBodyReplacedByFixture": false,
+      "parserBodyReplacedByFixture": false,
+      "getterBodyReplacedByFixture": false,
+      "previewReleaseBodyReplacedByFixture": false,
+      "limits": "Nondeployable CLR fixture. Unity art allocation, PNG decoding, native null/destruction, and heraldry SetContext/CaptureBytes use declared tracked stubs. Valid synthetic 16x16 PNG files and manifest/table parsing use installed/candidate production code from the input module. The transform replaces candidate loader/getter/release bodies; this fixture does not further replace them. Unity GPU upload, actual pixel drawing, hooks/renderer callbacks, live startup timing/memory, heraldry rendering, and in-game acceptance are unverified. Units baseline has no explicit art-release owner; candidate Units release invokes its actual helper directly. Preview invokes the input provider's explicit owner Release."
+    },
+    "units-core": [
+      "startup-art|stage=page-realized|label=identity|context=fixture-identity|elapsed_ms=6|reads=2|decodes=2|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=materials-first|context=fixture-materials-first|elapsed_ms=0|reads=4|decodes=4|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=same-bytes-other-context|context=other-context|elapsed_ms=0|reads=6|decodes=6|resident_pages=2|resident_sprites=2|resident_rgba_estimate_bytes=1024|pixels_observed=false",
+      "startup-art|stage=colour|FAILED|label=hash-fail|error=InvalidDataException|reason=Deferred art asset hash changed: hash-fail|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=dimension|error=InvalidDataException|reason=Decoded art dimensions changed: dimension_m|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=decode|error=InvalidDataException|reason=Unity could not decode decode_m|retry=false|original_route_preserved=true",
+      "startup-art|stage=mask|FAILED|label=capture|error=InvalidOperationException|reason=injected capture failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=materials|FAILED|label=material|error=InvalidOperationException|reason=injected material failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=sprite|FAILED|label=sprite|error=InvalidOperationException|reason=injected sprite failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=sprite|FAILED|label=keep-sprite|error=InvalidOperationException|reason=injected Keep failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=texture-limit|FAILED|label=texture-limit|error=InvalidDataException|reason=Art page exceeds this graphics card's maximum texture size.|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=thread|context=fixture-thread|elapsed_ms=0|reads=21|decodes=20|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=page-realized|label=lost-sprite|context=fixture-lost-sprite|elapsed_ms=0|reads=23|decodes=22|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=sprite|FAILED|label=lost-sprite-0|error=InvalidOperationException|reason=Realized art frame lost its Unity sprite.|retry=false|original_route_preserved=true",
+      "startup-art|stage=resource-lifetime|FAILED|label=lost-sprite|error=InvalidOperationException|reason=Realized art page lost a Unity resource.|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=late-sprite-fail|context=fixture-late-sprite-fail|elapsed_ms=0|reads=25|decodes=24|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=sprite|FAILED|label=late-sprite-fail-1|error=InvalidOperationException|reason=injected sprite failure|retry=false|original_route_preserved=true",
+      "startup-art|stage=page-realized|label=borrowed-material|context=fixture-borrowed-material|elapsed_ms=0|reads=27|decodes=26|resident_pages=1|resident_sprites=1|resident_rgba_estimate_bytes=512|pixels_observed=false",
+      "startup-art|stage=resource-lifetime|FAILED|label=borrowed-material|error=InvalidOperationException|reason=Realized art page lost a Unity resource.|retry=false|original_route_preserved=true",
+      "CORE CHECKS PASS: 102 checks; actual core source; Unity/TeamHeraldry native boundaries are stubs."
+    ]
+  },
+  "coverage": "Actual installed/candidate CLR loader, parser, FrameArt getter and explicit Preview release bodies run in nondeployable fixtures with tracked Unity and heraldry stubs. Source kernel and mutation checks cover declared contracts. The fixture does not measure real PNG decode/GPU upload, physical RAM, renderer/native callbacks, game startup timing or author acceptance. Later demand residency depends on the pages used; no eviction is added.",
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-12T18:54:41.6185814+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "beforeABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "candidateABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "explicitCandidateABI": {
+    "Preview": "PASS: 1 assemblies link against SE 2.14.1.0; 1 warnings.",
+    "Units": "PASS: 1 assemblies link against SE 2.14.1.0; 2 warnings."
+  },
+  "postInstallABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "otherFilesPreserved": 4955,
+  "genericReceipt": {
+    "path": "_work/startup-fix-20261012/export-0fcff847eb/install-receipts/20261012-140133.json",
+    "sha256": "b6e0243a4049de4252f82c1ac3dc8f53bfe07cb3587bc0f68b2245f8feb610b4",
+    "schema": "byzantine_abi_migration_install/1",
+    "backup": "BepInEx/plugins_archive/abi-migration-20261012-140133",
+    "newFiles": [
+      {
+        "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+        "sha256": "48115A0CDB00157956F0491E84EEAA86B441F3C45C184A0AFA51AC49A1D012E0",
+        "inputSha256": "df67047614f6431fef92b5764ec5fcd2ad1f5578dee970dead7d15efa7067754",
+        "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b",
+        "version": "0.1.11",
+        "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+      },
+      {
+        "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+        "sha256": "CE2C5759CA85335539785CF9A4177DAA69C410572B8AD913C5B32F72F1B49EB1",
+        "inputSha256": "d94b66b9a114a60b6acaba030aad1514bc77b8407fffe28c15dd748185b49734",
+        "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b",
+        "version": "0.1.70",
+        "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+      }
+    ]
+  },
+  "review": {
+    "originalSHA256": "081c1234140787c31ab6ec61f0f4c39ac0d9f784e9c112e63c14199b3e47f5d3",
+    "portableSHA256": "f5097369d6504540a7260489849540ce0efbc4c41b757e8cc3938026b7004219"
+  },
+  "rollbackDryRun": "PASS",
+  "gameStartedOrControlled": false,
+  "backgroundTasksTerminated": false,
+  "initialLogSHA256": "b177e6be5a339a05ec397cae7876a20ef1079d5201eba852e008bb34fa820587",
+  "liveAcceptance": "PENDING"
+}

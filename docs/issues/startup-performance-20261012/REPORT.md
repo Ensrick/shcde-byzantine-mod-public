@@ -20,3 +20,7 @@ The original filing preceded profiling. Subsequent read-only evidence brackets f
 The author has made concurrent memory pressure a blocking priority. They report the delay with and without background tasks, including the present Claude Handicap support shell. Leave all those tasks running. An isolated metadata-first, demand-loaded artwork correction is being prepared against the exact installed DLLs. It must preserve required visuals/gameplay, pass actual production regression and independent review, and be installed through the shared guard. Issue remains OPEN pending measured author confirmation.
 
 No game has been launched for this investigation. Live tests remain with the author; logs and offline analysis can be used without disrupting their work.
+
+## Installed candidate
+
+Preview 0.1.11 and Units 0.1.70 were installed from source 0fcff847ebb2017c5f3f4b82a70a41e8440d290b after independent exact-byte review, committed production tests and native compatibility checks. Only those two DLLs changed. Whole-install post-write native ABI and rollback dry run passed; 4955 other plugin/config/art files were preserved. [Installation, scope and test receipt](../../../runtime/startup-art-20261012/INSTALL.json). No game launch or desktop input was performed. Startup duration, first-use behavior and launch memory remain for the author to confirm.
