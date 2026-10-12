@@ -903,7 +903,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED current0.1.58: expected SE planner hook rejected at196280; stream combat never registers, native grenades retained behind independent visual. SE2.14.1 already installed. .59 repair committed/offline-tested but NOT INSTALLED and stale .57 baseline requires rebase. Current exact-byte read-only startup gate FAIL; independent installed-DLL review agrees. runtime/units/CLAUDE_FIRE_SIPHONER_HANDOFF_2026-10-08.md; runtime/units/review-evidence/fire-current-0.1.58/current-failure.json",
+          "evidence": "AUTHOR 2026-10-11 on units 0.1.68: stream combat works in game (it worked good, it's effective); session gate on that log: startup PASS, 0 runtime errors, release/contact/approach traces not logged (runtime/units/review-evidence/fire-planner-0.1.68/session-startup.json). Visual follow-ups F-08 (spread-out look) and F-09 (tile-shaped cutouts). Earlier: FAILED current0.1.58: expected SE planner hook rejected at196280; stream combat never registers, native grenades retained behind independent visual. SE2.14.1 already installed. .59 repair committed/offline-tested but NOT INSTALLED and stale .57 baseline requires rebase. Current exact-byte read-only startup gate FAIL; independent installed-DLL review agrees. runtime/units/CLAUDE_FIRE_SIPHONER_HANDOFF_2026-10-08.md; runtime/units/review-evidence/fire-current-0.1.58/current-failure.json",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {
