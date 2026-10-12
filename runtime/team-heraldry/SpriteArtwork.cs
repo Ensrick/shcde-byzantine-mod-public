@@ -69,6 +69,7 @@ namespace ByzantineTeamHeraldry
             if (texture == null) throw new ArgumentNullException(nameof(texture));
             LoadRegistry();
             Prune();
+            StandingPreview.Capture(texture, bytes);
             Pair p;
             if (pairs.TryGetValue(Hash(bytes), out p))
             {
@@ -80,6 +81,7 @@ namespace ByzantineTeamHeraldry
         }
         public static void Prune()
         {
+            StandingPreview.Prune();
             var deadTextures = new List<Texture2D>();
             foreach (var entry in declared) if (entry.Key == null) deadTextures.Add(entry.Key);
             foreach (var normal in deadTextures)
@@ -127,7 +129,7 @@ namespace ByzantineTeamHeraldry
         {
             if (original == null) return original;
             Frame f;
-            return frames.TryGetValue(original, out f) ? f.Normal : original;
+            return StandingPreview.Normal(frames.TryGetValue(original, out f) ? f.Normal : original);
         }
         public static Sprite Resolve(Color displayed, Sprite original)
         {

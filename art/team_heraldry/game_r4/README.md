@@ -9,8 +9,11 @@ Scope: current Hoplite, Sentinel, Vanguard kite/triangular and Icon Bearer
 shield/standard artwork and the R3 brightness corrections. Preserve actual
 installed animation banks, timings, scale, ladder, gameplay and sound policy.
 Use the R3 semantic source adapters; no finished-atlas hue guessing or grading.
-All normal/white companions must be complete for each promoted unit, including
-private Icon Bearer attacks/Cheer and appearance variants.
+Full rollout requires complete normal/white companions for every action,
+including private Icon Bearer attacks/Cheer and appearance variants. The author
+subsequently selected **"Standing/idle color test first"**. The bounded first
+test covers all current idle appearances, using eight-facing paired snapshots;
+other actions keep their installed art until the full bake is reviewed.
 
 `prepare.py --game GAME --out OUT` freezes actual installed hashes, provider
 assemblies and frame tables without changing the game. `render_hoplite.py`
@@ -22,3 +25,26 @@ Current stage: export preparation. No game bytes installed by R4 yet. Full
 paired export, runtime integration, committed installation, fresh dependency
 checks, lock/rollback, whole-install ABI/readback and author live verdict are
 separate remaining stages. Do not mark the standard or four work items accepted.
+
+## Standing-first test
+
+`run_standing.py` / `render_standing.py` retain approved first idle poses,
+production source adapters, lights, camera, mask and geometry guards. The
+resumable queue renders one Vanguard pattern per process: the initial multi-
+pattern job hit its existing memory gate; that failed output was preserved.
+No resource guard was weakened and no other owner's process was stopped.
+
+`pack_standing.py` uses the unchanged native finisher and ground pivot. It
+requires111 gold and65 white groups, eight facings each, exact paired masks,
+bounded alpha-edge agreement, and native-pixel atlas round trips. Original
+installed tables/PNGs remain unchanged. The helper binds exact original PNG
+hash + carrier sprite name + idle slot interval, clones the current material
+with the corresponding native mask, preserves cutoff/fade/PPU, and selects
+white artwork only from the renderer's displayed yellow RGB. The temporary
+test holds idle poses at their first source frame. No game state/clock changes.
+
+All four units and both Vanguard shapes are covered, including current shield
+patterns and Hoplite beard/clean appearances. Separate assembled-stack,
+committed-source, install lock/rollback/readback and author verdict gates still
+apply. The separate Sentinel arrow-death report remains open; the bounded
+final-assignment observer supplies evidence without changing death art/motion.

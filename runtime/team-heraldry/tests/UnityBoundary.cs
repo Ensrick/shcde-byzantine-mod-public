@@ -57,6 +57,10 @@ namespace UnityEngine
     public class Material : Object
     {
         public float cutoff;
+        public Texture2D Mask;
+        public Material() {}
+        public Material(Material source) { cutoff=source.cutoff;Mask=source.Mask; }
+        public void SetTexture(string name, Texture2D texture) { if(name!="_TeamMask")throw new Exception("Unexpected material write");Mask=texture; }
         public bool HasProperty(string name) => name=="_SpriteCutoff";
         public float GetFloat(string name) => cutoff;
     }

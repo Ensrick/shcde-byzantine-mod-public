@@ -1,0 +1,156 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
+using UnityEngine;
+
+namespace ByzantineTeamHeraldry
+{
+    // Temporary author-selected standing color test. Exact original PNG hash,
+    // sprite file and idle-slot interval are required. No native reads or writes.
+    public static class StandingPreview
+    {
+        private sealed class Rule { internal string Hash, Prefix, Page; internal int First, Last; }
+        private sealed class Page
+        {
+            internal string ColourPath, ColourHash, MaskPath, MaskHash;
+            internal Texture2D Colour, Mask;
+            internal readonly Dictionary<int, Entry> Entries = new Dictionary<int, Entry>();
+        }
+        private sealed class Entry { internal Rect Rect; internal Vector2 Pivot; }
+        private sealed class Frame { internal Sprite Original, Preview; internal Page Page; }
+        private static readonly string root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+        private static List<Rule> rules;
+        private static Dictionary<string, Page> pages;
+        private static readonly Dictionary<Texture2D, string> sources = new Dictionary<Texture2D, string>();
+        private static readonly Dictionary<Sprite, Frame> frames = new Dictionary<Sprite, Frame>();
+        private static readonly Dictionary<Material, Dictionary<Page, Material>> materials = new Dictionary<Material, Dictionary<Page, Material>>();
+        private static readonly Dictionary<Material, Material> originalMaterials = new Dictionary<Material, Material>();
+        private static Exception failure;
+        private static int notices;
+        private static string Hash(byte[] b) { using (var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
+        private static string Safe(string name)
+        {
+            string p=Path.GetFullPath(Path.Combine(root,name));
+            if (!p.StartsWith(Path.GetFullPath(root)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Standing page outside package");
+            return p;
+        }
+        private static int Int(string s) { return int.Parse(s,CultureInfo.InvariantCulture); }
+        private static float Float(string s) { return float.Parse(s,CultureInfo.InvariantCulture); }
+        private static void Load()
+        {
+            if (rules!=null || failure!=null) return;
+            // Absence of this optional test registry leaves the complete-atlas mode alone.
+            if (!File.Exists(Path.Combine(root,"standing-rules.tsv"))) { rules=new List<Rule>(); pages=new Dictionary<string,Page>();return; }
+            var rs=new List<Rule>();var ps=new Dictionary<string,Page>(StringComparer.Ordinal);
+            foreach (string line in File.ReadAllLines(Path.Combine(root,"standing-pages.tsv")))
+            {
+                if (line.Length==0 || line[0]=='#') continue;string[] f=line.Split('\t');
+                if (f.Length!=5 || f[2].Length!=64 || f[4].Length!=64) throw new InvalidDataException("Invalid standing page");
+                ps.Add(f[0],new Page {ColourPath=Safe(f[1]),ColourHash=f[2],MaskPath=Safe(f[3]),MaskHash=f[4]});
+            }
+            foreach (string line in File.ReadAllLines(Path.Combine(root,"standing-frames.tsv")))
+            {
+                if (line.Length==0 || line[0]=='#') continue;string[] f=line.Split('\t');
+                if (f.Length!=8) throw new InvalidDataException("Invalid standing frame");
+                int face=Int(f[1]);if(face<0 || face>7)throw new InvalidDataException("Invalid facing");
+                ps[f[0]].Entries.Add(face,new Entry {Rect=new Rect(Int(f[2]),Int(f[3]),Int(f[4]),Int(f[5])),Pivot=new Vector2(Float(f[6]),Float(f[7]))});
+            }
+            foreach (var p in ps.Values) if(p.Entries.Count!=8) throw new InvalidDataException("Incomplete standing facings");
+            foreach (string line in File.ReadAllLines(Path.Combine(root,"standing-rules.tsv")))
+            {
+                if (line.Length==0 || line[0]=='#') continue;string[] f=line.Split('\t');
+                if(f.Length!=5 || f[0].Length!=64 || !ps.ContainsKey(f[4]))throw new InvalidDataException("Invalid standing binding");
+                var r=new Rule {Hash=f[0],Prefix=f[1],First=Int(f[2]),Last=Int(f[3]),Page=f[4]};
+                if(r.First<0 || r.Last<r.First)throw new InvalidDataException("Invalid standing interval");
+                foreach(var old in rs)if(old.Hash==r.Hash && old.Prefix==r.Prefix && old.First<=r.Last && r.First<=old.Last && old.Page!=r.Page)throw new InvalidDataException("Ambiguous standing binding");
+                rs.Add(r);
+            }
+            if(rs.Count==0)throw new InvalidDataException("Empty standing test");
+            pages=ps;rules=rs;
+            Console.WriteLine("standing-color-r4|registry="+ps.Count+"|rules="+rs.Count+"|scope=idle-only|author_verdict=pending");
+        }
+        private static void Failed(Exception error)
+        {
+            if(failure==null)Console.WriteLine("standing-color-r4|FAILED|"+error.GetType().Name+"|"+error.Message+"|original_route_preserved=true");
+            failure=error;
+        }
+        public static void Capture(Texture2D texture, byte[] png)
+        {
+            try {Load();if(failure!=null)return;string h=Hash(png);foreach(var r in rules)if(r.Hash==h){sources[texture]=h;break;} }
+            catch(Exception e){Failed(e);}
+        }
+        private static Texture2D Texture(string path,string hash)
+        {
+            byte[] b=File.ReadAllBytes(path);if(Hash(b)!=hash)throw new InvalidDataException("Standing asset hash changed");
+            var t=new Texture2D(2,2,TextureFormat.RGBA32,false);
+            try {if(!t.LoadImage(b,true))throw new InvalidDataException("Standing image decode failed");
+                t.name="ByzantineStanding_R4_"+Path.GetFileName(path);t.filterMode=FilterMode.Point;t.wrapMode=TextureWrapMode.Clamp;t.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(t);return t;}
+            catch {UnityEngine.Object.Destroy(t);throw;}
+        }
+        private static void Ready(Page p)
+        {
+            if(p.Colour!=null)return;
+            Texture2D c=null,m=null;
+            try {c=Texture(p.ColourPath,p.ColourHash);m=Texture(p.MaskPath,p.MaskHash);
+                if(c.width!=m.width || c.height!=m.height)throw new InvalidDataException("Standing mask dimensions differ");
+                foreach(var f in p.Entries.Values)if(f.Rect.width<=0 || f.Rect.height<=0 || f.Rect.x<0 || f.Rect.y<0 || f.Rect.x+f.Rect.width>c.width || f.Rect.y+f.Rect.height>c.height)throw new InvalidDataException("Standing frame outside page");
+                SpriteArtwork.CaptureBytes(c,File.ReadAllBytes(p.ColourPath));p.Colour=c;p.Mask=m;}
+            catch {UnityEngine.Object.Destroy(c);UnityEngine.Object.Destroy(m);throw;}
+        }
+        public static Sprite Normal(Sprite sprite)
+        {
+            Frame f;return sprite!=null && frames.TryGetValue(sprite,out f)?f.Original:sprite;
+        }
+        public static void Apply(SpriteRenderer renderer)
+        {
+            if(renderer==null || renderer.sprite==null || renderer.sharedMaterial==null || failure!=null)return;
+            try
+            {
+                Sprite original=Normal(SpriteArtwork.Normal(renderer.sprite));Frame frame;
+                if(!frames.TryGetValue(original,out frame))
+                {
+                    string hash;if(!sources.TryGetValue(original.texture,out hash))return;
+                    Rule selected=null;int slot=0;
+                    foreach(var r in rules)
+                    {
+                        if(r.Hash!=hash || !original.name.StartsWith(r.Prefix,StringComparison.Ordinal))continue;
+                        string tail=original.name.Substring(r.Prefix.Length);
+                        const string scaleSuffix="-icon-95pct";
+                        if(tail.EndsWith(scaleSuffix,StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-scaleSuffix.Length);
+                        if(tail.EndsWith("x",StringComparison.Ordinal))tail=tail.Substring(0,tail.Length-1);
+                        if(int.TryParse(tail,NumberStyles.None,CultureInfo.InvariantCulture,out slot) && slot>=r.First && slot<=r.Last){selected=r;break;}
+                    }
+                    if(selected==null)return;
+                    Page p=pages[selected.Page];Ready(p);Entry e=p.Entries[slot&7];
+                    Sprite s=Sprite.Create(p.Colour,e.Rect,e.Pivot,original.pixelsPerUnit,0,SpriteMeshType.FullRect,original.border);
+                    s.name=original.name;s.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(s);
+                    frame=new Frame {Original=original,Preview=s,Page=p};frames.Add(original,frame);frames.Add(s,frame);
+                }
+                Material current=renderer.sharedMaterial, baseMaterial;Dictionary<Page,Material> map;
+                if(originalMaterials.TryGetValue(current,out baseMaterial))current=baseMaterial;
+                if(!materials.TryGetValue(current,out map)){map=new Dictionary<Page,Material>();materials.Add(current,map);}
+                Material mat;if(!map.TryGetValue(frame.Page,out mat))
+                {
+                    mat=new Material(current);mat.name=current.name+"_standing_R4";mat.SetTexture("_TeamMask",frame.Page.Mask);mat.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(mat);map.Add(frame.Page,mat);originalMaterials.Add(mat,current);
+                }
+                Sprite result=SpriteArtwork.Resolve(renderer.color,frame.Preview);
+                renderer.sprite=result;renderer.sharedMaterial=mat;
+                if(notices++<8)Console.WriteLine("standing-color-r4|assigned=true|art="+original.name+"|yellow="+TeamArtworkPolicy.IsDisplayedYellow(renderer.color.r,renderer.color.g,renderer.color.b)+"|pixels_observed=false");
+            }
+            catch(Exception e){Failed(e);}
+        }
+        public static void Prune()
+        {
+            var dead=new List<Sprite>();foreach(var f in frames)if(f.Value.Original==null || f.Value.Original.texture==null)dead.Add(f.Key);
+            foreach(var key in dead){UnityEngine.Object.Destroy(frames[key].Preview);frames.Remove(key);}
+            var dt=new List<Texture2D>();foreach(var s in sources)if(s.Key==null)dt.Add(s.Key);foreach(var t in dt)sources.Remove(t);
+            var dm=new List<Material>();foreach(var m in materials)if(m.Key==null)dm.Add(m.Key);foreach(var key in dm){foreach(var m in materials[key].Values){UnityEngine.Object.Destroy(m);originalMaterials.Remove(m);}materials.Remove(key);}
+            // Pages are shared across original atlases; release only when all providers
+            // have disposed their declared textures, including delayed Unity destruction.
+            if(sources.Count==0 && pages!=null)foreach(var p in pages.Values){UnityEngine.Object.Destroy(p.Colour);UnityEngine.Object.Destroy(p.Mask);p.Colour=null;p.Mask=null;}
+        }
+    }
+}
