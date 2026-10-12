@@ -100,7 +100,7 @@ for t in plan['tracks']:
 declared={line.split('\t')[0] for line in pages};assert all(line.split('\t')[4] in declared for line in rules)
 for name,lines in [('standing-pages.tsv',pages),('standing-frames.tsv',frame_rows),('pairs.tsv',pair_rows),('standing-rules.tsv',sorted(rules))]:
     (dest/name).write_text('\n'.join(lines)+'\n')
-receipt={'scope':'Temporary standing/idle color test; original action atlases unchanged','pages':len(pages),'sourceFrames':len(gold+white)*8,'facings':8,'bindings':bound,'rules':len(rules),'pair_checks':checks,'assets':{p.name:sha(p) for p in dest.iterdir() if p.is_file()},'approved':False,'installed':False,'motion_changed':False,'idle_playback':'Held at first approved source pose for this bounded author test'}
+receipt={'scope':'Temporary standing/idle color test; original action atlases unchanged','pages':len(pages),'sourceFrames':len(gold+white)*8,'facings':8,'bindings':bound,'rules':len(rules),'pair_checks':checks,'assets':{p.name:sha(p) for p in dest.iterdir() if p.is_file() and p.name!='asset_receipt.json'},'approved':False,'installed':False,'motion_changed':False,'idle_playback':'Held at first approved source pose for this bounded author test'}
 (dest/'asset_receipt.json').write_text(json.dumps(receipt,indent=1)+'\n')
 print('PACK PASS',len(pages),'normal/white idle pages;',len(rules),'pinned route rules;',len(gold+white)*8,'source frames',flush=True)
 # A native-mask reference sheet for self-inspection, same display palette as game.
