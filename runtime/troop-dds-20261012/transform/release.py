@@ -1,0 +1,119 @@
+"""Offline exact-installed DDS transform builder. Never writes to the game.
+
+Prepare compiles reviewed helpers/templates against public compile-only copies of the
+frozen providers. Build additionally requires the real converter mapping and runs
+the strict transform, exact scope, deterministic repeat and negative controls.
+"""
+import argparse, hashlib, json, pathlib, subprocess, sys
+sys.dont_write_bytecode=True
+from asset_gate import validate as validate_assets
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+PROVIDERS = {
+    'ByzantinePreview': ('0.1.12', '0.1.13'),
+    'ByzantineUnits': ('0.1.71', '0.1.72'),
+    'ByzantineBorderRiderActions': ('0.1.1', '0.1.2'),
+    'ByzantineIconBearerController': ('0.1.8', '0.1.9'),
+    'ByzantineTeamHeraldry': ('0.1.0.0', '0.1.1.0'),
+}
+BASELINE_HASH = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
+BODY_NAMES = {
+    'ByzantinePreview': {'HopliteAppearanceArt::Size':'AppearanceSize','PreviewArtLoader::PngSize':'PrivateAtlasSize','PreviewArtLoader::LoadTexture':'PrivateAtlasTexture','DeferredArt::LoadTexture':'DeferredTexture','DemandLoader::ReadPage':'ReadPage'},
+    'ByzantineUnits': {'AtlasManifest::PngSize':'AtlasSize','UnitArtLoader::LoadTexture':'AtlasTexture','DeferredArt::LoadTexture':'DeferredTexture','DemandLoader::ReadPage':'ReadPage'},
+    'ByzantineBorderRiderActions': {'AssetContract::Size':'PageSize','ArtBank::Texture':'PageTexture'},
+    'ByzantineIconBearerController': {'AttackArt::Texture':'PageTexture'},
+    'ByzantineTeamHeraldry': {'SpriteArtwork::White':'White','StandingPreview::Texture':'StandingTexture'},
+}
+
+def sha(path):
+    with path.open('rb') as f:
+        h=hashlib.sha256()
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+def write(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf-8')
+
+def run(command,log):
+    result=subprocess.run([str(x) for x in command],cwd=REPO,capture_output=True,text=True)
+    log.parent.mkdir(parents=True,exist_ok=True);log.write_text(result.stdout+result.stderr,encoding='utf-8')
+    if result.returncode:
+        write(log.with_suffix('.failure.json'),{'command':[str(x) for x in command],'exit':result.returncode,'sourceHashes':source_hashes()})
+        raise RuntimeError(f'Command failed ({result.returncode}); preserved {log}')
+
+def source_hashes():
+    files=[HERE/name for name in ('Program.cs','Metadata.cs','HelperMerge.cs','Tool.csproj','Templates.csproj','release.py','asset_gate.py')]
+    files += [HERE/'Templates'/f'{provider}.cs' for provider in PROVIDERS]
+    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','Helpers.csproj')]
+    files += [HERE.parent/'design'/name for name in ('ASSET_CENSUS.json','MANIFEST_REGISTRY_AUDIT.json','METHOD_MIGRATION_SITES.json','PROVIDER_BASELINES.json')]
+    files += [REPO/'runtime/startup-hash-20261012/FastHash.cs']
+    return {p.relative_to(REPO).as_posix():sha(p) for p in sorted(files)}
+
+def main():
+    if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
+    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['prepare','check','build']);ap.add_argument('--baseline',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,required=True);ap.add_argument('--mapping',type=pathlib.Path)
+    args=ap.parse_args();baseline=args.baseline.resolve();out=args.out.resolve();stack=baseline/'stack'
+    assert sha(baseline/'index.json')==BASELINE_HASH,'Frozen baseline index differs'
+    # The committed source may be an export checkout; the immutable baseline's
+    # sibling transform workspace is the explicitly assigned output location.
+    assert baseline.name=='baseline' and baseline.parent.name=='bc7-dds-20261012'
+    assert out.is_relative_to(baseline.parent/'transform'),'Output outside owned private transform root'
+    assert not out.is_relative_to(HERE),'Generated outputs cannot become source inputs'
+    index=json.loads((baseline/'index.json').read_text());assert index['complete'] and index['schema']=='troop_dds_baseline/1'
+    records={r['source']:r for r in index['records']};dependencies={}
+    for name,row in records.items():
+        if row['copy'].startswith('stack/'):
+            assert sha(baseline/row['copy'])==row['sha256'],name
+            dependencies[name]=row['sha256']
+    managed=next(stack.glob('*_Data/Managed'))
+    tool=out/'tool/TroopDdsTransform.dll'
+    run(['dotnet','build',HERE/'Tool.csproj','-c','Release','-nologo','-v','q',f'-p:BaseIntermediateOutputPath={out}/tool-obj/',f'-p:OutputPath={out}/tool/'],out/'tool-build.log')
+    contract={'schema':'troop_dds_prepare_contract/1','baselineIndexSHA256':BASELINE_HASH,'deployable':False,'sourceHashes':source_hashes()}
+    if args.mode=='build':
+        assert args.mapping is not None,'Real converted asset mapping required'
+        contract=json.loads(args.mapping.read_text());assert contract['schema']=='troop_dds_conversion/1'
+        write(out/'asset-binding.json',validate_assets(args.mapping.resolve(),baseline,HERE.parent/'design'))
+    write(out/'asset-contract.json',contract)
+    receipts=[]
+    for provider,(old,new) in PROVIDERS.items():
+        target=next(n for n in dependencies if n.endswith('/'+provider+'.dll'))
+        before=stack/target;work=out/provider;work.mkdir(parents=True,exist_ok=True)
+        audit=work/'audit.json';run(['dotnet',tool,'audit',stack,before,audit],work/'audit.log');data=json.loads(audit.read_text())
+        recipe={'schema':'troop_dds_transform/1','provider':provider,'beforeSHA256':dependencies[target],'beforeVersion':old,'afterVersion':new,'target':target,'versionKind':'library' if provider=='ByzantineTeamHeraldry' else 'plugin','addSeReference':provider=='ByzantineTeamHeraldry','helperSHA256':'','helperAssemblyName':'ByzantineTroopDds.Helpers','dependencies':dependencies,'assetContractPath':'asset-contract.json','assetContractSHA256':sha(out/'asset-contract.json'),'assetContractSchema':contract['schema'],'edits':[],'bodies':[]}
+        if provider=='ByzantineTeamHeraldry':recipe.update(beforeInformationalVersion='0.1.0+b2764241ce0b2effe2da3f0dbdac77876c5b056f',afterInformationalVersion='0.1.1+troop-dds-20261012')
+        for m in data['methods']:
+            match=next((value for key,value in BODY_NAMES[provider].items() if key+'(' in m['method']),None)
+            if match:
+                # Completed from compiler audit after building this exact template.
+                recipe['bodies'].append({'method':m['method'],'token':m['token'],'beforeBodySHA256':m['bodySHA256'],'templateName':match,'templateMethod':''});continue
+            for i in m['instructions']:
+                if i['opCode']=='ldstr' and '.png' in i['operand']:
+                    recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='string',after=i['operand'].replace('.png','.dds')))
+                elif provider=='ByzantinePreview' and 'HopliteAppearanceArt::Preflight(' in m['method'] and i['operand']=='System.Byte[] ByzantineStartupHash.HeaderOnly::Read(System.String)':
+                    recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='call',after='System.Byte[] ByzantineTroopDds.DdsHeader::ReadPrefix(System.String)'))
+                elif i['opCode']=='ldstr' and ('png_bytes=' in i['operand'] or i['operand']=='|decodes='):
+                    recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='string',after=i['operand'].replace('png_bytes=','dds_bytes=').replace('|decodes=','|upload_attempts=')))
+        recipepath=out/(provider+'.recipe.json');write(recipepath,recipe)
+        public=work/'public-ref'/before.name
+        run(['dotnet',tool,'ref',stack,before,public,recipepath],work/'public-ref.log')
+        run(['dotnet','build',HERE/'Templates.csproj','-c','Release','-nologo','-v','q',f'-p:HelperWork={work}/helper',f'-p:StackPath={stack}',f'-p:ManagedPath={managed}',f'-p:PublicReference={public}',f'-p:Provider={provider}'],work/'helper-build.log')
+        helper=work/'helper/bin/ByzantineTroopDds.Helpers.dll';recipe['helperSHA256']=sha(helper)
+        # Template signatures are deterministic source contracts, not inferred runtime behavior.
+        for body in recipe['bodies']:
+            name=body.pop('templateName');method=body['method'];ret,rest=method.split(' ',1);params=rest.split('(',1)[1][:-1]
+            if provider=='ByzantineIconBearerController':params='ByzantineIconBearer.AttackArt,'+params
+            body['templateMethod']=ret+' ByzantineTroopDdsTemplates.Templates::'+name+'('+params+')'
+        write(recipepath,recipe)
+        if args.mode!='prepare':
+            candidate=work/'candidate'/before.name;scope=work/'scope.json'
+            run(['dotnet',tool,'patch',stack,before,candidate,helper,recipepath,scope],work/'patch.log')
+            repeat=work/'repeat'/before.name
+            run(['dotnet',tool,'patch',stack,before,repeat,helper,recipepath,work/'repeat-scope.json'],work/'repeat.log');assert sha(candidate)==sha(repeat),'Non-deterministic output'
+            run(['dotnet',tool,'test',stack,before,candidate,helper,recipepath,scope],work/'negative-controls.log')
+            receipts.append({'target':target,'beforeSHA256':sha(before),'afterSHA256':sha(candidate),'recipeSHA256':sha(recipepath),'helperSHA256':sha(helper),'scopeSHA256':sha(scope)})
+        print(provider,'prepared' if args.mode=='prepare' else 'verified',flush=True)
+    write(out/'receipt.json',{'schema':'troop_dds_transform_release/1','mode':args.mode,'deployable':args.mode=='build','baselineIndexSHA256':BASELINE_HASH,'assetContractSHA256':sha(out/'asset-contract.json'),'sourceHashes':source_hashes(),'providers':receipts,'authorAcceptance':'PENDING'})
+
+if __name__=='__main__':main()

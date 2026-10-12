@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>$(HelperWork)/obj/</BaseIntermediateOutputPath><MSBuildProjectExtensionsPath>$(HelperWork)/obj/</MSBuildProjectExtensionsPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework><LangVersion>7.3</LangVersion><Deterministic>true</Deterministic><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo><AssemblyName>ByzantineTroopDds.Helpers</AssemblyName>
+    <OutputPath>$(HelperWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../loader/DdsHeader.cs"/><Compile Include="../loader/DdsTexture.cs"/><Compile Include="../../startup-hash-20261012/FastHash.cs"/>
+    <Compile Include="Templates/$(Provider).cs"/>
+    <Reference Include="$(Provider)"><HintPath>$(PublicReference)</HintPath><Private>false</Private><Aliases>provider</Aliases></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(StackPath)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedPath)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineTeamHeraldry" Condition="'$(Provider)' != 'ByzantineTeamHeraldry'"><HintPath>$(StackPath)/BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="Inputs" BeforeTargets="BeforeBuild"><Error Condition="'$(HelperWork)' == '' or '$(StackPath)' == '' or '$(ManagedPath)' == '' or '$(PublicReference)' == '' or '$(Provider)' == ''" Text="Explicit frozen dependencies and isolated compile-only provider reference are required."/></Target>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

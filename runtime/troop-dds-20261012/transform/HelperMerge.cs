@@ -1,0 +1,242 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+internal sealed class HelperMerge
+{
+    private readonly ModuleDefinition target;
+    private readonly ModuleDefinition source;
+    private readonly Dictionary<TypeDefinition, TypeDefinition> types = new();
+    private readonly Dictionary<TypeDefinition, TypeDefinition> copies = new();
+    private readonly HashSet<TypeDefinition> reused = new();
+    private readonly Dictionary<MethodDefinition, MethodDefinition> methods = new();
+    private readonly Dictionary<FieldDefinition, FieldDefinition> fields = new();
+    private readonly Dictionary<GenericParameter, GenericParameter> generics = new();
+    private readonly Dictionary<string, TypeDefinition> original;
+    public HelperMerge(ModuleDefinition target, ModuleDefinition source) { this.target = target; this.source = source; original = Program.Types(target.Types).ToDictionary(t => t.FullName); }
+
+    public void Copy()
+    {
+        var natives = Program.Types(source.Types).SelectMany(t => t.Methods).Where(m => m.HasPInvokeInfo).ToArray();
+        if (natives.Length > 0) ValidateCrypto(source);
+        Program.Require(source.ModuleReferences.All(r => r.Name == "bcrypt.dll"), "Only reviewed Windows crypto native imports permitted");
+        foreach (var native in source.ModuleReferences)
+            if (!target.ModuleReferences.Any(r => r.Name == native.Name)) target.ModuleReferences.Add(new ModuleReference(native.Name));
+        foreach (var reference in source.AssemblyReferences.Where(r => r.Name != target.Assembly.Name.Name))
+        {
+            Program.Require(target.AssemblyReferences.Any(r => r.Name == reference.Name), "Helper introduces a managed dependency: " + reference.FullName);
+            var identity = target.AssemblyReferences.SingleOrDefault(r => r.Name == reference.Name);
+            Program.Require(identity != null, "Helper introduces dependency: " + reference.FullName);
+            reference.Version = identity.Version; reference.Culture = identity.Culture; reference.PublicKeyToken = identity.PublicKeyToken; reference.Attributes = identity.Attributes;
+        }
+        foreach (var type in source.Types.Where(t => t.Name != "<Module>" && t.Namespace != "ByzantineTroopDdsTemplates"))
+        {
+            Program.Require(type.Namespace is "ByzantineStartupHash" or "ByzantineTroopDds" || type.Name == "<PrivateImplementationDetails>" || type.FullName is "Microsoft.CodeAnalysis.EmbeddedAttribute" or "System.Runtime.CompilerServices.RefSafetyRulesAttribute", "Unexpected compiled type: " + type.FullName);
+            Declare(type, null);
+        }
+        foreach (var pair in copies)
+        {
+            var s = pair.Key; var c = pair.Value; c.BaseType = Type(s.BaseType);
+            foreach (var f in s.Fields) { var copy = new FieldDefinition(f.Name, f.Attributes, Type(f.FieldType)) { Offset = f.Offset, InitialValue = f.InitialValue }; if (f.HasConstant) copy.Constant = f.Constant; Program.Require(!f.HasMarshalInfo, "Helper field marshal unsupported"); c.Fields.Add(copy); fields.Add(f, reused.Contains(s) ? original[c.FullName].Fields.Single(x => x.Name == f.Name) : copy); }
+            foreach (var m in s.Methods)
+            {
+                Program.Require(!m.HasSecurityDeclarations, "Injected security declaration forbidden");
+                var copy = new MethodDefinition(m.Name, m.Attributes, target.TypeSystem.Void) { ImplAttributes = m.ImplAttributes, CallingConvention = m.CallingConvention, HasThis = m.HasThis, ExplicitThis = m.ExplicitThis, SemanticsAttributes = m.SemanticsAttributes };
+                c.Methods.Add(copy); methods.Add(m, reused.Contains(s) ? original[c.FullName].Methods.Single(x => x.Name == m.Name && x.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(m.Parameters.Select(p => p.ParameterType.FullName))) : copy); DeclareGenerics(m, copy); copy.ReturnType = Type(m.ReturnType);
+                if (m.HasPInvokeInfo) {
+                    var native = m.PInvokeInfo;
+                    Program.Require(native.Module.Name == "bcrypt.dll" && (native.Attributes & PInvokeAttributes.CallConvMask) == PInvokeAttributes.CallConvWinapi && new[] { "BCryptOpenAlgorithmProvider", "BCryptGetProperty", "BCryptCreateHash", "BCryptHashData", "BCryptFinishHash", "BCryptDestroyHash", "BCryptCloseAlgorithmProvider" }.Contains(native.EntryPoint), "Unapproved native import: " + native.Module.Name + ":" + native.EntryPoint);
+                    var library = target.ModuleReferences.Single(r => r.Name == "bcrypt.dll"); copy.PInvokeInfo = new PInvokeInfo(native.Attributes, native.EntryPoint, library);
+                }
+                foreach (var p in m.Parameters) copy.Parameters.Add(Parameter(p));
+                copy.MethodReturnType.Attributes = m.MethodReturnType.Attributes; if (m.MethodReturnType.HasConstant) copy.MethodReturnType.Constant = m.MethodReturnType.Constant;
+                Program.Require(!m.MethodReturnType.HasMarshalInfo, "Helper return marshal unsupported");
+            }
+        }
+        foreach (var pair in copies)
+        {
+            var s = pair.Key; var c = pair.Value; Attributes(s.CustomAttributes, c.CustomAttributes); Constraints(s.GenericParameters);
+            foreach (var i in s.Interfaces) { var copy = new InterfaceImplementation(Type(i.InterfaceType)); Attributes(i.CustomAttributes, copy.CustomAttributes); c.Interfaces.Add(copy); }
+            foreach (var f in s.Fields) Attributes(f.CustomAttributes, c.Fields.Single(x => x.Name == f.Name).CustomAttributes);
+            foreach (var p in s.Properties)
+            {
+                var copy = new PropertyDefinition(p.Name, p.Attributes, Type(p.PropertyType)) { GetMethod = p.GetMethod == null ? null : methods[p.GetMethod], SetMethod = p.SetMethod == null ? null : methods[p.SetMethod] };
+                if (p.HasConstant) copy.Constant = p.Constant; foreach (var parameter in p.Parameters) copy.Parameters.Add(Parameter(parameter)); foreach (var m in p.OtherMethods) copy.OtherMethods.Add(methods[m]); Attributes(p.CustomAttributes, copy.CustomAttributes); c.Properties.Add(copy);
+            }
+            foreach (var e in s.Events)
+            {
+                var copy = new EventDefinition(e.Name, e.Attributes, Type(e.EventType)) { AddMethod = e.AddMethod == null ? null : methods[e.AddMethod], RemoveMethod = e.RemoveMethod == null ? null : methods[e.RemoveMethod], InvokeMethod = e.InvokeMethod == null ? null : methods[e.InvokeMethod] };
+                foreach (var m in e.OtherMethods) copy.OtherMethods.Add(methods[m]); Attributes(e.CustomAttributes, copy.CustomAttributes); c.Events.Add(copy);
+            }
+        }
+        foreach (var pair in copies.SelectMany(p => p.Key.Methods.Select(m => new KeyValuePair<MethodDefinition, MethodDefinition>(m, p.Value.Methods.Single(x => x.Name == m.Name && x.Parameters.Select(q => q.ParameterType.FullName).SequenceEqual(m.Parameters.Select(q => q.ParameterType.FullName)))))))
+        {
+            var s = pair.Key; var c = pair.Value; Attributes(s.CustomAttributes, c.CustomAttributes); Attributes(s.MethodReturnType.CustomAttributes, c.MethodReturnType.CustomAttributes); Constraints(s.GenericParameters);
+            for (int i = 0; i < s.Parameters.Count; i++) Attributes(s.Parameters[i].CustomAttributes, c.Parameters[i].CustomAttributes);
+            foreach (var o in s.Overrides) c.Overrides.Add(Method(o));
+            if (!s.HasBody) continue;
+            c.Body = new MethodBody(c) { InitLocals = s.Body.InitLocals, MaxStackSize = s.Body.MaxStackSize };
+            var vars = new Dictionary<VariableDefinition, VariableDefinition>(); foreach (var v in s.Body.Variables) { var copy = new VariableDefinition(Type(v.VariableType)); c.Body.Variables.Add(copy); vars.Add(v, copy); }
+            var instructions = s.Body.Instructions.ToDictionary(i => i, _ => Instruction.Create(OpCodes.Nop));
+            foreach (var i in s.Body.Instructions) { var copy = instructions[i]; copy.OpCode = i.OpCode; copy.Operand = Operand(i.Operand, c, instructions, vars); c.Body.Instructions.Add(copy); }
+            Instruction At(Instruction i) => i == null ? null : instructions[i];
+            foreach (var e in s.Body.ExceptionHandlers) c.Body.ExceptionHandlers.Add(new ExceptionHandler(e.HandlerType) { CatchType = Type(e.CatchType), TryStart = At(e.TryStart), TryEnd = At(e.TryEnd), HandlerStart = At(e.HandlerStart), HandlerEnd = At(e.HandlerEnd), FilterStart = At(e.FilterStart) });
+        }
+        foreach (var s in reused)
+        {
+            var expected = copies[s]; var actual = types[s];
+            Program.Require(Metadata.TypeSig(expected) == Metadata.TypeSig(actual), "Reused helper type metadata differs: " + actual.FullName);
+            foreach (var m in expected.Methods)
+            {
+                var a = actual.Methods.Single(x => x.FullName == m.FullName);
+                Program.Require(Metadata.MethodSig(m) == Metadata.MethodSig(a) && Metadata.Body(m) == Metadata.Body(a), "Reused helper source differs: " + a.FullName);
+            }
+        }
+        // Injection must not grant access to original private members.
+        foreach (var method in copies.Where(p => !reused.Contains(p.Key)).SelectMany(p => p.Value.Methods).Where(m => m.HasBody)) foreach (var instruction in method.Body.Instructions)
+        {
+            if (instruction.Operand is MethodReference mr && mr.DeclaringType.Scope == target && original.ContainsKey(mr.DeclaringType.FullName))
+            {
+                var actual = original[mr.DeclaringType.FullName].Methods.Single(m => m.FullName == mr.FullName);
+                Program.Require(actual.IsPublic || actual.IsAssembly || actual.IsFamilyOrAssembly, "Illegal original private/protected method access: " + actual.FullName);
+            }
+            if (instruction.Operand is FieldReference fr && fr.DeclaringType.Scope == target && original.ContainsKey(fr.DeclaringType.FullName))
+            {
+                var actual = original[fr.DeclaringType.FullName].Fields.Single(f => f.FullName == fr.FullName);
+                Program.Require(actual.IsPublic || actual.IsAssembly || actual.IsFamilyOrAssembly, "Illegal original private/protected field access: " + actual.FullName);
+            }
+        }
+    }
+
+    public void ReplaceBody(MethodDefinition destination, string templateFullName)
+    {
+        var s = Program.Types(source.Types).SelectMany(t => t.Methods).Single(m => m.FullName == templateFullName);
+        Program.Require(s.DeclaringType.Namespace == "ByzantineTroopDdsTemplates" && s.IsStatic && s.HasBody && !s.HasGenericParameters, "Only pinned static body templates permitted");
+        var expectedParameters = (destination.HasThis ? new[] { destination.DeclaringType.FullName } : Array.Empty<string>()).Concat(destination.Parameters.Select(p => p.ParameterType.FullName));
+        Program.Require(s.ReturnType.FullName == destination.ReturnType.FullName && s.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(expectedParameters), "Body template signature differs: " + destination.FullName);
+        destination.Body = new MethodBody(destination) { InitLocals = s.Body.InitLocals, MaxStackSize = s.Body.MaxStackSize };
+        var vars = new Dictionary<VariableDefinition, VariableDefinition>();
+        foreach (var v in s.Body.Variables) { var copy = new VariableDefinition(Type(v.VariableType)); destination.Body.Variables.Add(copy); vars.Add(v, copy); }
+        var instructions = s.Body.Instructions.ToDictionary(i => i, _ => Instruction.Create(OpCodes.Nop));
+        foreach (var i in s.Body.Instructions)
+        {
+            var copy = instructions[i]; copy.OpCode = i.OpCode;
+            copy.Operand = i.Operand is ParameterDefinition p ? destination.HasThis && p.Index == 0 ? destination.Body.ThisParameter : destination.Parameters[p.Index - (destination.HasThis ? 1 : 0)] : Operand(i.Operand, destination, instructions, vars);
+            destination.Body.Instructions.Add(copy);
+        }
+        Instruction At(Instruction i) => i == null ? null : instructions[i];
+        foreach (var e in s.Body.ExceptionHandlers) destination.Body.ExceptionHandlers.Add(new ExceptionHandler(e.HandlerType) { CatchType = Type(e.CatchType), TryStart = At(e.TryStart), TryEnd = At(e.TryEnd), HandlerStart = At(e.HandlerStart), HandlerEnd = At(e.HandlerEnd), FilterStart = At(e.FilterStart) });
+    }
+
+    private static void ValidateCrypto(ModuleDefinition module)
+    {
+        var contracts = new[] {
+            new NativeContract("BCryptOpenAlgorithmProvider", "System.IntPtr&,System.String,System.String,System.UInt32", "Out,None,None,None", true),
+            new NativeContract("BCryptGetProperty", "System.IntPtr,System.String,System.UInt32&,System.UInt32,System.UInt32&,System.UInt32", "None,None,Out,None,Out,None", true),
+            new NativeContract("BCryptCreateHash", "System.IntPtr,System.IntPtr&,System.IntPtr,System.UInt32,System.IntPtr,System.UInt32,System.UInt32", "None,Out,None,None,None,None,None", false),
+            new NativeContract("BCryptHashData", "System.IntPtr,System.IntPtr,System.UInt32,System.UInt32", "None,None,None,None", false),
+            new NativeContract("BCryptFinishHash", "System.IntPtr,System.Byte[],System.UInt32,System.UInt32", "None,Out,None,None", false),
+            new NativeContract("BCryptDestroyHash", "System.IntPtr", "None", false),
+            new NativeContract("BCryptCloseAlgorithmProvider", "System.IntPtr,System.UInt32", "None,None", false)
+        };
+        var natives = Program.Types(module.Types).SelectMany(t => t.Methods).Where(m => m.HasPInvokeInfo).ToArray();
+        Program.Require(natives.Length == contracts.Length, "Exact seven Windows crypto imports required");
+        foreach (var contract in contracts)
+        {
+            var m = natives.Single(n => n.Name == contract.Name); var native = m.PInvokeInfo;
+            Program.Require(m.DeclaringType.FullName == "ByzantineStartupHash.WindowsCng" && m.ReturnType.FullName == "System.Int32" && string.Join(",", m.Parameters.Select(p => p.ParameterType.FullName)) == contract.Parameters, "Windows crypto signature differs: " + contract.Name);
+            Program.Require(m.Attributes == (MethodAttributes.Private | MethodAttributes.Static | MethodAttributes.HideBySig | MethodAttributes.PInvokeImpl) && m.ImplAttributes == MethodImplAttributes.PreserveSig && m.CallingConvention == MethodCallingConvention.Default && !m.HasThis && !m.ExplicitThis && !m.HasBody, "Windows crypto method flags differ: " + contract.Name);
+            var expectedFlags = PInvokeAttributes.CallConvWinapi | (contract.Unicode ? PInvokeAttributes.CharSetUnicode : PInvokeAttributes.CharSetNotSpec);
+            Program.Require(native.Module.Name == "bcrypt.dll" && native.EntryPoint == contract.Name && native.Attributes == expectedFlags, "Windows crypto import flags differ: " + contract.Name);
+            Program.Require(string.Join(",", m.Parameters.Select(p => p.Attributes.ToString())) == contract.ParameterAttributes && m.Parameters.All(p => !p.HasMarshalInfo && !p.HasConstant && !p.HasCustomAttributes) && m.MethodReturnType.Attributes == ParameterAttributes.None && !m.MethodReturnType.HasMarshalInfo && !m.MethodReturnType.HasConstant && !m.MethodReturnType.HasCustomAttributes, "Windows crypto marshaling contract differs: " + contract.Name);
+        }
+    }
+    private sealed record NativeContract(string Name, string Parameters, string ParameterAttributes, bool Unicode);
+
+    private void Declare(TypeDefinition s, TypeDefinition parent)
+    {
+        Program.Require(!s.HasSecurityDeclarations, "Injected security declaration forbidden");
+        string ns = s.FullName is "Microsoft.CodeAnalysis.EmbeddedAttribute" or "System.Runtime.CompilerServices.RefSafetyRulesAttribute" ? "ByzantineStartupHash.CompilerMetadata" : s.Namespace;
+        var c = new TypeDefinition(ns, s.Name == "<PrivateImplementationDetails>" ? "<ByzantineStartupHash.PrivateImplementationDetails>" : s.Name, s.Attributes) { PackingSize = s.PackingSize, ClassSize = s.ClassSize };
+        // Attach nested expected copies to their expected parent before collision lookup;
+        // their Cecil FullName otherwise omits the declaring type.
+        if(parent!=null)parent.NestedTypes.Add(c);
+        if (original.TryGetValue(c.FullName, out var existing))
+        {
+            Program.Require(c.FullName.StartsWith("ByzantineStartupHash.", StringComparison.Ordinal) || c.FullName.StartsWith("<ByzantineStartupHash.PrivateImplementationDetails>", StringComparison.Ordinal), "DDS helper type collision: " + c.FullName);
+            types.Add(s, existing); copies.Add(s, c); reused.Add(s);
+        }
+        else
+        {
+            if (parent == null) target.Types.Add(c);
+            types.Add(s, c); copies.Add(s, c);
+        }
+        DeclareGenerics(s, c);
+        foreach (var nested in s.NestedTypes) Declare(nested, c);
+    }
+    private void DeclareGenerics(IGenericParameterProvider s, IGenericParameterProvider c) { foreach (var p in s.GenericParameters) { var copy = new GenericParameter(p.Name, c) { Attributes = p.Attributes }; c.GenericParameters.Add(copy); generics.Add(p, copy); } }
+    private void Constraints(IEnumerable<GenericParameter> ps) { foreach (var p in ps) { var c = generics[p]; Attributes(p.CustomAttributes, c.CustomAttributes); foreach (var v in p.Constraints) { var copy = new GenericParameterConstraint(Type(v.ConstraintType)); Attributes(v.CustomAttributes, copy.CustomAttributes); c.Constraints.Add(copy); } } }
+    private ParameterDefinition Parameter(ParameterDefinition p) { Program.Require(!p.HasMarshalInfo, "Helper parameter marshal unsupported"); var copy = new ParameterDefinition(p.Name, p.Attributes, Type(p.ParameterType)); if (p.HasConstant) copy.Constant = p.Constant; return copy; }
+    private bool Own(TypeReference t) => t.Scope == source || t.Scope.Name == source.Assembly.Name.Name || t.Scope.Name == source.Name;
+    private bool Self(TypeReference t) => t.Scope.Name == target.Assembly.Name.Name || t.Scope.Name == target.Name;
+
+    private TypeReference Type(TypeReference t)
+    {
+        if (t == null) return null;
+        if (t is GenericParameter p)
+        {
+            if (generics.TryGetValue(p, out var copy)) return copy;
+            if (p.Owner is TypeReference owner) return Type(owner).GenericParameters[p.Position];
+            if (p.Owner is MethodReference method) return Method(method).GenericParameters[p.Position];
+            throw new InvalidDataException("Unmapped generic parameter");
+        }
+        if (t is GenericInstanceType gi) { var copy = new GenericInstanceType(Type(gi.ElementType)); foreach (var a in gi.GenericArguments) copy.GenericArguments.Add(Type(a)); return copy; }
+        if (t is ArrayType array) { var copy = new ArrayType(Type(array.ElementType), array.Rank); for (int i = 0; i < array.Dimensions.Count; i++) copy.Dimensions[i] = array.Dimensions[i]; return copy; }
+        if (t is ByReferenceType by) return new ByReferenceType(Type(by.ElementType));
+        if (t is PointerType ptr) return new PointerType(Type(ptr.ElementType));
+        if (t is PinnedType pin) return new PinnedType(Type(pin.ElementType));
+        if (t is SentinelType sentinel) return new SentinelType(Type(sentinel.ElementType));
+        if (t is OptionalModifierType opt) return new OptionalModifierType(Type(opt.ModifierType), Type(opt.ElementType));
+        if (t is RequiredModifierType req) return new RequiredModifierType(Type(req.ModifierType), Type(req.ElementType));
+        if (t is FunctionPointerType fn) { var copy = new FunctionPointerType { HasThis = fn.HasThis, ExplicitThis = fn.ExplicitThis, CallingConvention = fn.CallingConvention, ReturnType = Type(fn.ReturnType) }; foreach (var p2 in fn.Parameters) copy.Parameters.Add(Parameter(p2)); return copy; }
+        if (Own(t)) return types.Single(pair => pair.Key.FullName == t.FullName).Value;
+        if (Self(t)) return original[t.FullName];
+        return target.ImportReference(t);
+    }
+    private MethodReference Method(MethodReference m)
+    {
+        if (m is GenericInstanceMethod gi) { var copy = new GenericInstanceMethod(Method(gi.ElementMethod)); foreach (var a in gi.GenericArguments) copy.GenericArguments.Add(Type(a)); return copy; }
+        if (m.DeclaringType is not TypeSpecification)
+        {
+            if (Own(m.DeclaringType)) return methods.Single(pair => pair.Key.FullName == m.FullName).Value;
+            if (Self(m.DeclaringType)) return original[m.DeclaringType.FullName].Methods.Single(x => MethodShape(x) == MethodShape(m));
+        }
+        var reference = new MethodReference(m.Name, target.TypeSystem.Void, Type(m.DeclaringType)) { HasThis = m.HasThis, ExplicitThis = m.ExplicitThis, CallingConvention = m.CallingConvention };
+        var temp = new List<GenericParameter>(); foreach (var p in m.GenericParameters) { if (generics.ContainsKey(p)) continue; var copy = new GenericParameter(p.Name, reference) { Attributes = p.Attributes }; reference.GenericParameters.Add(copy); generics.Add(p, copy); temp.Add(p); }
+        reference.ReturnType = Type(m.ReturnType); foreach (var p in m.Parameters) reference.Parameters.Add(Parameter(p)); foreach (var p in temp) generics.Remove(p); return reference;
+    }
+    private static string TypeShape(TypeReference t)=>t switch
+    {
+        GenericParameter p=>(p.Type==GenericParameterType.Method?"!!":"!")+p.Position,
+        GenericInstanceType g=>g.ElementType.FullName+"<"+string.Join(",",g.GenericArguments.Select(TypeShape))+">",
+        ByReferenceType b=>TypeShape(b.ElementType)+"&",
+        ArrayType a=>TypeShape(a.ElementType)+"["+new string(',',a.Rank-1)+"]",
+        _=>t.FullName
+    };
+    private static string MethodShape(MethodReference m)=>m.Name+":"+m.GenericParameters.Count+":"+m.HasThis+":"+m.ExplicitThis+":"+m.CallingConvention+":"+TypeShape(m.ReturnType)+":"+string.Join(",",m.Parameters.Select(p=>TypeShape(p.ParameterType)));
+    private FieldReference Field(FieldReference f)
+    {
+        if (f.DeclaringType is not TypeSpecification)
+        {
+            if (Own(f.DeclaringType)) return fields.Single(pair => pair.Key.FullName == f.FullName).Value;
+            if (Self(f.DeclaringType)) return original[f.DeclaringType.FullName].Fields.Single(x => x.FullName == f.FullName);
+        }
+        return new FieldReference(f.Name, Type(f.FieldType), Type(f.DeclaringType));
+    }
+    private CallSite Site(CallSite s) { var copy = new CallSite(Type(s.ReturnType)) { CallingConvention = s.CallingConvention, HasThis = s.HasThis, ExplicitThis = s.ExplicitThis }; foreach (var p in s.Parameters) copy.Parameters.Add(Parameter(p)); return copy; }
+    private object Operand(object o, MethodDefinition m, Dictionary<Instruction, Instruction> ins, Dictionary<VariableDefinition, VariableDefinition> vars) => o switch { null => null, Instruction i => ins[i], Instruction[] a => a.Select(i => ins[i]).ToArray(), VariableDefinition v => vars[v], ParameterDefinition p => p.Index < 0 ? m.Body.ThisParameter : m.Parameters[p.Index], TypeReference t => Type(t), MethodReference method => Method(method), FieldReference f => Field(f), CallSite s => Site(s), _ => o };
+    private CustomAttributeArgument Argument(CustomAttributeArgument a) => new(Type(a.Type), a.Value switch { TypeReference t => Type(t), CustomAttributeArgument[] values => values.Select(Argument).ToArray(), CustomAttributeArgument value => Argument(value), _ => a.Value });
+    private void Attributes(IEnumerable<CustomAttribute> sourceAttributes, Mono.Collections.Generic.Collection<CustomAttribute> targetAttributes)
+    {
+        foreach (var a in sourceAttributes) { var copy = new CustomAttribute(Method(a.Constructor)); foreach (var v in a.ConstructorArguments) copy.ConstructorArguments.Add(Argument(v)); foreach (var f in a.Fields) copy.Fields.Add(new CustomAttributeNamedArgument(f.Name, Argument(f.Argument))); foreach (var p in a.Properties) copy.Properties.Add(new CustomAttributeNamedArgument(p.Name, Argument(p.Argument))); targetAttributes.Add(copy); }
+    }
+}
