@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace ByzantineArmorerUI
 {
-    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.4")]
+    [BepInPlugin(Guid, "Byzantine Armorer and Medium armor", "0.2.5")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -34,17 +34,43 @@ namespace ByzantineArmorerUI
         private static void StartPanel(IntPtr module, ReadOnlySpan<byte> image)
         {
             if (started) return; started = true;
+            var parts = new LiveParts(module);
             try
             {
-                var store = new ArmorerSelection();
+                // One transaction (FWP-D1-02): a failure in any part rolls back
+                // every hook, save handler and API binding installed before it.
+                ArmorerStartup.Run(parts, image, failure => log.LogError("Armorer UI rollback step failed: " + failure));
+                rackRoute = parts.RackRoute;
+                log.LogInfo("Armorer native GUI ready: Heavy/Medium production, native market controls, saved batches and Armory stock.");
+            }
+            catch (Exception ex) { rackRoute = null; log.LogError("Armorer UI startup failed; Medium hooks rolled back: " + ex); }
+        }
+
+        private sealed class LiveParts : IArmorerStartupParts
+        {
+            private readonly ArmorerSelection store = new ArmorerSelection();
+            private readonly IntPtr module;
+            private MediumEconomy economy;
+            private ArmorerPanel panel;
+            private MediumMarketPanel market;
+            internal MediumRackRoute RackRoute { get; private set; }
+            internal LiveParts(IntPtr module) { this.module = module; }
+            public void RegisterSelectionSave()
+            {
                 if (!ModSaveDataAPI.Instance.RegisterModDataHandler(Guid, _ => store.Save(),
                     (bytes, _) => { store.Clear(); store.Load(bytes); }, store.Clear))
                     throw new InvalidOperationException("Armorer UI save handler already registered.");
-                var economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image);
-                MediumRecruitmentApi.Bind(economy.RecruitmentStock, economy.ConsumeReserved);
-                rackRoute = new MediumRackRoute(economy, module, image, log);
-                var panel = new ArmorerPanel(log, store, Path.Combine(directory, "assets"), economy);
-                var market = new MediumMarketPanel(log, economy, Path.Combine(directory, "assets"));
+            }
+            public void UnregisterSelectionSave() => ModSaveDataAPI.Instance.UnregisterModDataHandler(Guid);
+            public IDisposable StartEconomy(ReadOnlySpan<byte> image) => economy = new MediumEconomy(log, store, yield, buy, sell, tradingEnabled, module, image);
+            public void BindRecruitment() => MediumRecruitmentApi.Bind(economy.RecruitmentStock, economy.ConsumeReserved);
+            public void UnbindRecruitment() => MediumRecruitmentApi.Unbind();
+            public IDisposable StartRackRoute(ReadOnlySpan<byte> image) => RackRoute = new MediumRackRoute(economy, module, image, log);
+            public IDisposable CreatePanel() => panel = new ArmorerPanel(log, store, Path.Combine(directory, "assets"), economy);
+            public IDisposable StartMarket() => market = new MediumMarketPanel(log, economy, Path.Combine(directory, "assets"));
+            public void StartDriver()
+            {
+                var economy = this.economy; var panel = this.panel; var market = this.market;
                 ArmorerUIDriver.Run(() => {
                     if (worldArt == null && !worldArtFailed && spriteLoader.instance != null)
                     {
@@ -53,9 +79,8 @@ namespace ByzantineArmorerUI
                     }
                     panel.Update(); market.Update();
                 });
-                log.LogInfo("Armorer native GUI ready: Heavy/Medium production, native market controls, saved batches and Armory stock.");
             }
-            catch (Exception ex) { log.LogError("Armorer UI startup failed: " + ex); }
+            public void StopDriver() => ArmorerUIDriver.Stop();
         }
     }
 
@@ -71,6 +96,7 @@ namespace ByzantineArmorerUI
             host = new GameObject("ByzantineArmorerUI.Driver") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(host); host.AddComponent<ArmorerUIDriver>();
         }
+        internal static void Stop() { tick = null; if (host != null) Destroy(host); host = null; }
         private void LateUpdate() => tick?.Invoke();
     }
 }

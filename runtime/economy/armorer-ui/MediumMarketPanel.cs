@@ -15,7 +15,7 @@ namespace ByzantineArmorerUI
 {
     // Extend the actual mode-57 trade panel. Never create another trade panel or
     // put a virtual resource ID into the engine's fixed 25-resource arrays.
-    internal sealed class MediumMarketPanel
+    internal sealed class MediumMarketPanel : IDisposable
     {
         private delegate void Command(MainViewModel self, object parameter);
         private delegate void Refresh(FatControler self);
@@ -42,7 +42,9 @@ namespace ByzantineArmorerUI
             try
             {
                 using (var sha = SHA256.Create())
-                    if (BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(typeof(MainViewModel).Assembly.Location))).Replace("-", "").ToLowerInvariant()
+                    // SE's KillSwitch preloader patches Assembly-CSharp in memory, so the loaded
+                    // assembly has no Location (FWP-D1-02). Hash the game's file on disk.
+                    if (BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(Path.Combine(BepInEx.Paths.ManagedPath, "Assembly-CSharp.dll")))).Replace("-", "").ToLowerInvariant()
                         != "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789")
                         throw new InvalidDataException("Native managed market UI changed; re-audit its commands and bindings before enabling Medium trading.");
                 nativeOpen = HookCommand("ButtonNewTradeGoodsType", OpenNative);
@@ -54,6 +56,13 @@ namespace ByzantineArmorerUI
                 hooks.Add(hook); nativeRefresh = hook.GenerateTrampoline<Refresh>();
             }
             catch { foreach (var hook in hooks) hook.Dispose(); throw; }
+        }
+        // Startup rollback (FWP-D1-02): removes the six managed market hooks, newest first.
+        public void Dispose()
+        {
+            failed = true;
+            for (int i = hooks.Count - 1; i >= 0; i--) hooks[i].Dispose();
+            hooks.Clear();
         }
         private Command HookCommand(string name, Command detour)
         {

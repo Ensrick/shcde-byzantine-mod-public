@@ -16,7 +16,7 @@ namespace ByzantineArmorerUI
     // Writes only the four native animation image fields. Valid GM28 frames 161..176
     // distinguish Medium in an Armory context; native Leather keeps 129..144.
     // No surrogate inventory, extra world objects or guessed placement coordinates.
-    internal sealed unsafe class MediumRackRoute
+    internal sealed unsafe class MediumRackRoute : IDisposable
     {
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void UpdateArmory();
         private readonly DetourHandle<UpdateArmory> update = new DetourHandle<UpdateArmory>();
@@ -26,7 +26,7 @@ namespace ByzantineArmorerUI
         private readonly IntPtr module;
         private readonly ManualLogSource log;
         private readonly Dictionary<uint, int> shown = new Dictionary<uint, int>();
-        private bool warned;
+        private bool warned, disposed;
         internal MediumRackRoute(MediumEconomy economy, IntPtr module, ReadOnlySpan<byte> image, ManualLogSource log)
         {
             this.economy = economy; this.module = module; this.log = log;
@@ -47,6 +47,8 @@ namespace ByzantineArmorerUI
             }
             catch { hooks.Dispose(); region.Dispose(); throw; }
         }
+        // Startup rollback (FWP-D1-02): removes the Armory display detour.
+        public void Dispose() { if (disposed) return; disposed = true; hooks.Dispose(); region.Dispose(); }
         private void Apply()
         {
             // Read the dispatch slot before the original can call other building helpers.

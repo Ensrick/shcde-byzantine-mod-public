@@ -1,0 +1,37 @@
+# Changelog: ByzantineArmorerUI
+
+Versions up to 0.2.4 are recorded in [../ARMORER_NATIVE_UI.md](../ARMORER_NATIVE_UI.md). 0.2.4.1 is
+the AbiMigrate R1 rebind of the 0.2.4 DLL to Script Extender 2.14
+([incident record](../../../docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)); it has no source of
+its own.
+
+## 0.2.5 (2026-10-11)
+
+PROPOSED for ISSUES.md FWP-D1-02: built from a commit and reviewed, not installed.
+
+- The market panel hashes the game's `Assembly-CSharp.dll` on disk
+  (`Path.Combine(BepInEx.Paths.ManagedPath, "Assembly-CSharp.dll")`) instead of the loaded
+  assembly's `Location`. SE's KillSwitch preloader patches Assembly-CSharp in memory, so that
+  `Location` is empty and 0.2.4.1 failed at every launch with "Armorer UI startup failed:
+  System.ArgumentException: Path is empty". The pin `bc8b6a39...` is unchanged; the file on disk
+  matches it.
+- Startup is one transaction (`ArmorerStartup`). If any part fails, everything installed before it
+  is removed, newest first: the driver, the six managed market hooks, the Armorer panel, the Armory
+  display detour (0xAF210), the recruitment API binding, the Medium economy (its three native
+  detours 0x13CF30, 0xC6EA0, 0xC6FC0, four event subscriptions and the `ByzantineMediumEconomy`
+  save handler) and the `ByzantineArmorerUI` save handler. 0.2.4.1 left the economy and Armory
+  detours installed after the market failure. New: `Dispose` on MediumEconomy, MediumRackRoute and
+  MediumMarketPanel, `MediumRecruitmentApi.Unbind`, `ArmorerUIDriver.Stop`.
+- Source port to SE 2.14: the two `GameUnit.r_ControllableForPlayerId` reads (now `ushort`) are cast
+  to `byte`, the same read the installed 0.2.4.1 makes after its R1 rewrite. Decompiled diff against
+  0.2.4.1: only the changes above and the version.
+- Checks: `armorer-ui-checks` adds 60 startup failure-injection assertions over the production
+  startup sequence (a failure at each of the seven steps leaves nothing installed); they fail with
+  the rollback removed.
+
+Log lines: success is unchanged ("Armorer native GUI ready: ..."); a failure now reads "Armorer UI
+startup failed; Medium hooks rolled back: ...", and any undo that itself fails adds "Armorer UI
+rollback step failed: ...".
+
+Byzantine Medium goods integration pins this DLL's SHA-256; its 0.1.1 accepts both 0.2.4.1 and
+this build.

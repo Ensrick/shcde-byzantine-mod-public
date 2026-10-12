@@ -108,7 +108,7 @@ namespace ByzantineArmorerUI
             {
                 return GameUnitManagerAPI.Instance.TryGetUnitById(slot, out GameUnit* u) && u != null && u->r_GlobalId != 0 &&
                     economy.State.Batches.TryGetValue(u->r_GlobalId, out var b) && b.WorkerSlot == slot &&
-                    b.Workshop.Owner == u->r_ControllableForPlayerId && b.Phase == BatchPhase.Carrying && b.Carried > 0;
+                    b.Workshop.Owner == (byte)u->r_ControllableForPlayerId && b.Phase == BatchPhase.Carrying && b.Carried > 0;
             }
         }
         private void Render(SpriteRenderer renderer, int file, int image, int colour, bool alternate, int chopFeet, int transparency)

@@ -22,7 +22,7 @@ using SHCDESE.Interop.Enums;
 
 namespace ByzantineArmorerUI
 {
-    internal sealed unsafe class MediumEconomy
+    internal sealed unsafe class MediumEconomy : IDisposable
     {
         internal readonly object Gate = typeof(EngineInterface).GetField("threadLock", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
         internal readonly MediumState State = new MediumState();
@@ -51,7 +51,7 @@ namespace ByzantineArmorerUI
             internal ushort BeforeState;
         }
         [ThreadStatic] private static Frame current;
-        private bool warned;
+        private bool warned, saveRegistered, disposed;
         internal bool Ready { get; private set; }
         internal bool WorldArtReady { get; set; }
         internal static bool SinglePlayer => Director.instance != null && !Director.instance.MultiplayerGame;
@@ -108,10 +108,21 @@ namespace ByzantineArmorerUI
                 if (!ModSaveDataAPI.Instance.RegisterModDataHandler("ByzantineMediumEconomy", _ => { lock (Gate) { PruneRacks(); return State.Save(); } },
                     (bytes, _) => { lock (Gate) { State.Clear(); State.Load(bytes); } }, () => { lock (Gate) State.Clear(); }))
                     throw new InvalidOperationException("Medium economy save handler already registered.");
+                saveRegistered = true;
                 Ready = true;
                 log.LogInfo($"Medium economy ready: pinned native worker/capacity hooks; {Yield} suits/iron, native forging time, buy {BuyPrice}/sell {SellPrice}. Separate saved stock; singleplayer.");
             }
             catch { foreach (var s in subscriptions) s.Dispose(); hooks.Dispose(); region.Dispose(); throw; }
+        }
+        // Startup rollback (FWP-D1-02): callbacks forward to native code first, then
+        // the save handler, event subscriptions and the three native detours go.
+        public void Dispose()
+        {
+            if (disposed) return; disposed = true; Ready = false;
+            if (saveRegistered) ModSaveDataAPI.Instance.UnregisterModDataHandler("ByzantineMediumEconomy");
+            foreach (var s in subscriptions) s.Dispose();
+            subscriptions.Clear();
+            hooks.Dispose(); region.Dispose();
         }
         private void CheckEntry(int rva, string expected)
         {
@@ -162,7 +173,7 @@ namespace ByzantineArmorerUI
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(slot, out u) || u == null || u->r_GlobalId == 0 ||
                     (IntPtr)u != IntPtr.Add(imageBase, 0x67E8400 + 0x65C + slot * 0x490)) { invoked = true; worker.Original(); return; }
                 State.Batches.TryGetValue(u->r_GlobalId, out var batch);
-                if (batch != null && (batch.WorkerSlot != slot || batch.Workshop.Owner != u->r_ControllableForPlayerId)) { State.Batches.Remove(u->r_GlobalId); batch = null; }
+                if (batch != null && (batch.WorkerSlot != slot || batch.Workshop.Owner != (byte)u->r_ControllableForPlayerId)) { State.Batches.Remove(u->r_GlobalId); batch = null; }
                 int workshopSlot = u->r_LinkedProductionBuildingId;
                 bool workshopValid = Building(workshopSlot, out b) && b->r_BuildingType == eStructs.STRUCT_ARMOURERS_WORKSHOP &&
                     b->r_GlobalId == u->r_LinkedProductionBuildingGlobalId && Identity(b).Valid;

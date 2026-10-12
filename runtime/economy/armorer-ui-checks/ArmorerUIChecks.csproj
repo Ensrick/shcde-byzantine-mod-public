@@ -3,4 +3,5 @@
   <ItemGroup><Compile Include="../armorer-ui/ArmorerSelection.cs" Link="ArmorerSelection.cs"/><Compile Include="../armorer-ui/MediumState.cs" Link="MediumState.cs"/><Compile Include="../armorer-ui/MediumVisualPlan.cs" Link="MediumVisualPlan.cs"/><Compile Include="Program.cs"/><Compile Include="MediumChecks.cs"/><Compile Include="VisualChecks.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../armorer-ui/MediumTradeNavigation.cs" Link="MediumTradeNavigation.cs"/><Compile Include="MarketChecks.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../armorer-ui/MediumMarketArt.cs" Link="MediumMarketArt.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="../armorer-ui/ArmorerStartup.cs" Link="ArmorerStartup.cs"/><Compile Include="StartupChecks.cs"/></ItemGroup>
 </Project>

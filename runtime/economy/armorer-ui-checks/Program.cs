@@ -50,6 +50,7 @@ internal static class Program
         MediumChecks.Run();
         VisualChecks.Run();
         MarketChecks.Run();
+        StartupChecks.Run();
     }
     private static byte[] Corrupt(byte[] source,int offset,byte value) { var c=(byte[])source.Clone();c[offset]=value;return c; }
 }
