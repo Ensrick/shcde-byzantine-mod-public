@@ -21,6 +21,7 @@ KINDS = ('Preview', 'Units')
 TOOLS = ('tools/abi', 'tools/game_install', 'tools/dependencies')
 EXTRA = ('tools/abi/AbiCheck/AbiCheck.csproj', 'tools/abi/AbiCheck/Program.cs',
          'tools/abi/install_abi_migration.py', 'tools/game_install/install_lock.py',
+         'tools/abi/AbiMigrateVerify/AbiMigrateVerify.csproj', 'tools/abi/AbiMigrateVerify/Program.cs',
          'tools/dependencies/check_script_extender.ps1')
 MANDATORY = ('DeferredArt.cs', 'UnitsLoader.cs', 'PreviewLoader.cs', 'Program.cs',
              'ProbeTool.csproj', 'Helpers.csproj', 'FixtureHost.cs', 'release.py',
