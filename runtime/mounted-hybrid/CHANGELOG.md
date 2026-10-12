@@ -2,16 +2,19 @@
 
 ## 0.1.4 (2026-10-11)
 
-PROPOSED, not installed (FWP-U-36; Claude, with the author's leave of
-2026-10-11 to fix Byzantine-family bugs directly; owner Sol). Contains 0.1.3
-unchanged; supersedes the 0.1.3 stage, which was never installed.
+INSTALLED 2026-10-11 22:43, author verdict pending (receipt
+runtime/abi/receipts/20261011-224322.json, replaced 0.1.2; FWP-U-36; Claude,
+with the author's leave of 2026-10-11 to fix Byzantine-family bugs directly;
+owner Sol). Contains 0.1.3 unchanged; supersedes the 0.1.3 stage, which was
+never installed.
 
 info.json named its key "Guid". The Script Extender reads info.json with
 System.Text.Json defaults, which match property names case-sensitively, so
 ModInfo.GUID stayed empty and SE refused the folder at every launch (SE
-v2.14.1 GameAssetModManager.cs:433 and :449-453; author log 2026-10-11
-21:28, line 36: "Mod at [...ByzantineMountedHybrid] declares no GUID in its
-info.json and cannot be registered"). The key is now "GUID", matching the
+v2.14.1 GameAssetModManager.cs:433 and :449-453; LogOutput.log of 2026-10-11
+21:28, written by the cdt-gh5 windowless self-test (install journal 21:28:49
+to 21:41:04), line 36: "Mod at [...ByzantineMountedHybrid] declares no GUID
+in its info.json and cannot be registered"). The key is now "GUID", matching the
 BepInEx GUID. NetworkMode stays undeclared (Clientside, SE ModInfo.cs:74):
 every simulation write of the controller is behind HybridController.Exact,
 which returns false in a multiplayer game on each call
@@ -26,7 +29,8 @@ leave of 2026-10-11 to fix Byzantine-family bugs directly; owner Sol).
 0.1.2 never started on SE 2.14.x: it compared all 0x114B live bytes of the
 Horse Archer update with the disk image, and SE installs its engage-range
 inline hooks inside that function (SE v2.14.1 Detours/BulkUnitDetours.cs:1136,
-1153-1164). Author session log of 2026-10-11 21:28, line 959: "startup
+1153-1164). LogOutput.log of 2026-10-11 21:28 (the cdt-gh5 windowless
+self-test, install journal 21:28:49 to 21:41:04), line 959: "startup
 inactive: ... live controller conflict at RVA 16E62C".
 
 The controller now verifies only the spans it owns: the 32-byte update entry

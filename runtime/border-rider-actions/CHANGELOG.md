@@ -2,15 +2,18 @@
 
 ## 0.1.1 (2026-10-11)
 
-PROPOSED, not installed (FWP-U-36; Claude, with the author's leave of
-2026-10-11 to fix Byzantine-family bugs directly; owner Sol).
+INSTALLED 2026-10-11 22:44, author verdict pending (receipt
+runtime/abi/receipts/20261011-224352.json, replaced 0.1.0; FWP-U-36; Claude,
+with the author's leave of 2026-10-11 to fix Byzantine-family bugs directly;
+owner Sol).
 
 info.json named its key "Guid". The Script Extender reads info.json with
 System.Text.Json defaults, which match property names case-sensitively, so
 ModInfo.GUID stayed empty and SE refused the folder at every launch (SE
-v2.14.1 GameAssetModManager.cs:433 and :449-453; author log 2026-10-11
-21:28, line 32: "Mod at [...ByzantineBorderRiderActions] declares no GUID in
-its info.json and cannot be registered"). Unregistered, the plugin was
+v2.14.1 GameAssetModManager.cs:433 and :449-453; LogOutput.log of 2026-10-11
+21:28, written by the cdt-gh5 windowless self-test (install journal 21:28:49
+to 21:41:04), line 32: "Mod at [...ByzantineBorderRiderActions] declares no
+GUID in its info.json and cannot be registered"). Unregistered, the plugin was
 listed to multiplayer lobbies as a bare gameplay mod (GameNetworkAPI.cs:
 302-310). The key is now "GUID", matching the BepInEx GUID, so SE registers
 the folder; NetworkMode stays undeclared (Clientside, ModInfo.cs:74), which

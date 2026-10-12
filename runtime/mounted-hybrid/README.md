@@ -2,16 +2,19 @@
 
 Version 0.1.2 candidate. Owner: Sol, 2026-10-09.
 
-**0.1.3 PROPOSED, not installed (2026-10-11, FWP-D2-01/02):** 0.1.2 refuses
-to start on SE 2.14.x ("live controller conflict at RVA 16E62C"). 0.1.3
-verifies only its own patch spans and accepts foreign entry detours on the
-two functions it only calls. [Changes](CHANGELOG.md),
-[evidence](review_20261011/README.md). The installed version below is still
-0.1.2 until the lead installs 0.1.3 under the install lock.
+**0.1.3 (2026-10-11, FWP-D2-01/02), never installed on its own:** 0.1.2
+refuses to start on SE 2.14.x ("live controller conflict at RVA 16E62C").
+0.1.3 verifies only its own patch spans and accepts foreign entry detours on
+the two functions it only calls. [Changes](CHANGELOG.md),
+[evidence](review_20261011/README.md). It reached the game inside 0.1.4.
 
-**0.1.4 PROPOSED, not installed (2026-10-11, FWP-U-36):** 0.1.3 plus the
-info.json key "GUID" (was "Guid", which SE does not read, so SE refused to
-register the folder). Install 0.1.4 instead of 0.1.3.
+**0.1.4 INSTALLED 2026-10-11 22:43, author verdict pending (FWP-U-36):**
+0.1.3 plus the info.json key "GUID" (was "Guid", which SE does not read, so
+SE refused to register the folder). It replaced the installed 0.1.2; receipt
+[20261011-224322](../abi/receipts/20261011-224322.json), backup
+BepInEx/plugins_archive/abi-migration-20261011-224322. INSTALLED.md below
+still describes the 0.1.2 install and its author test matrix.
+
 State: **INSTALLED for a guarded author trial; author acceptance pending**.
 Source, exact artifact, independent review, installation and rollback:
 [current installation](INSTALLED.md).
