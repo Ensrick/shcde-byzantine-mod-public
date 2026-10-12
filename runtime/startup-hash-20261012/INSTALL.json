@@ -1,0 +1,2286 @@
+{
+  "schema": "byzantine_startup_hash_install/1",
+  "recordedAtUTC": "2026-10-12T20:59:59.891582+00:00",
+  "state": "INSTALLED; author full startup, memory and artwork acceptance pending",
+  "issue": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60",
+  "sourceCommit": "a5a3501681da3e504773a023f84a5ac6aa5f96fc",
+  "planSHA256": "96126faae23f029ec7091be79e7a105f5844de9f00fffb78e756324ca2863af7",
+  "files": [
+    {
+      "source": "ByzantinePreview.dll",
+      "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "sha256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "replaces": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+      "version": "0.1.12",
+      "sourceCommit": "a5a3501681da3e504773a023f84a5ac6aa5f96fc"
+    },
+    {
+      "source": "ByzantineUnits.dll",
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "sha256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "replaces": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+      "version": "0.1.71",
+      "sourceCommit": "a5a3501681da3e504773a023f84a5ac6aa5f96fc"
+    }
+  ],
+  "sourceBindings": {
+    "runtime/startup-hash-20261012/AUDIT.json": {
+      "blobSHA256": "bbfc0f1430082d601ccd5309b2a0a177c13ea51ab5e7b5e56953acb560da8ee5",
+      "exportSHA256": "b15d82821934327b678a07afb21bf2c140add21f5d4308373d41962918e3dba5"
+    },
+    "runtime/startup-hash-20261012/CHANGELOG.md": {
+      "blobSHA256": "2657cda0b024537c130bd83d656b00c91e42723d1faced1cae6e9284cbfbf2f6",
+      "exportSHA256": "1c2d2df32879e1c1d4b8f19935a7dd2c4ff204424e4e0b32f6b0fd0bf41735ed"
+    },
+    "runtime/startup-hash-20261012/FastHash.cs": {
+      "blobSHA256": "387c58fc78527f5c08bbbaddee3f87916c04a0b7d22c1c9692fa574be86e5056",
+      "exportSHA256": "f9539bae23156a5e03512438e00b82c37dad8f13bc15b912996dace7e4fe2126"
+    },
+    "runtime/startup-hash-20261012/FixtureHost.cs": {
+      "blobSHA256": "6f6c677ac158faf42dd27eb316970895c2db5064dba3be75feca8887a10d5be7",
+      "exportSHA256": "b8f0d2be4901a4af619777a18801a2ecd30676cabf5bf3c8a8b3c2d98b5a4b4a"
+    },
+    "runtime/startup-hash-20261012/HeaderOnly.cs": {
+      "blobSHA256": "21ecd7ab0a04b0d303aa032f26bf03cacf560b88f80e9751ca6ce3a5a8e7feb7",
+      "exportSHA256": "1d097061065c3217bb70106037189aeb6a32fe97c7a98b6dc3992ce6de32327a"
+    },
+    "runtime/startup-hash-20261012/Helpers.csproj": {
+      "blobSHA256": "4e07e1405ebd47328f7db6529ee337c12bb407566980e2f46acb466699031ab6",
+      "exportSHA256": "18dc32c468860e0a0be1adea988b523ca851cc19c2375e660dbfd90b2b768cd5"
+    },
+    "runtime/startup-hash-20261012/INCIDENT.md": {
+      "blobSHA256": "d7c6a113cce4421e3ae03c6f348c039a26b4a492409b4f986ae0d1ed6b1bbee4",
+      "exportSHA256": "afd005db1c7f91dd7abdaf7c7121e261f1685a0f28121fb4432913dcf53cbe5e"
+    },
+    "runtime/startup-hash-20261012/Program.cs": {
+      "blobSHA256": "7a34829c9e335c8a74b0a484f940b63c27766f4c5ff93094c4ed6b391db1b492",
+      "exportSHA256": "09149691d92b226c25f9ede852a32718c12c87f3afbdedb00f33e60ccd0b37eb"
+    },
+    "runtime/startup-hash-20261012/README.md": {
+      "blobSHA256": "5ddbd396906cd7127847de5e1dee94cbacbd66277e13a04252d82f42f4034f78",
+      "exportSHA256": "bd8653d1cc230016de35ebc57eb1ce59e7bc8972bf7418aabfcf3cf2983bfa2b"
+    },
+    "runtime/startup-hash-20261012/Tool.csproj": {
+      "blobSHA256": "1dba10a087eb89668d3821cd17515d66c591388a47e968256f72e54501049c44",
+      "exportSHA256": "418e55ba20fcf1a3f4187a76b92eab34468d6cb870a09f6ad55cd97f07e4f9f4"
+    },
+    "runtime/startup-hash-20261012/preview-recipe.json": {
+      "blobSHA256": "4ee636c28ce2d917d8da883369cb8b336635aa47ed9614e57978b8666344acac",
+      "exportSHA256": "5bdde85306632779c7e7be5c7978f1416b6dba74354b5eaf88cb5dcc31666299"
+    },
+    "runtime/startup-hash-20261012/promote.py": {
+      "blobSHA256": "e8eca769bb1abf2d233bc46682aca1ee5e93ef0ced80d7011033e2ed1040fc63",
+      "exportSHA256": "61718c5bd32f1f4323ed6a3de61e2634c799f4f806e2bf0993698e706733f6c0"
+    },
+    "runtime/startup-hash-20261012/release.py": {
+      "blobSHA256": "364733c6ec51729138bbe00e4b15006978bb6da168a7b7c04c91e586c70e4557",
+      "exportSHA256": "f8fb0c964ae0c86c9aa42b3fe4ee893f48ccfc7314985c3a56f1d59a036e2fcf"
+    },
+    "runtime/startup-hash-20261012/tests/crypto_checks.py": {
+      "blobSHA256": "2bbb9d9f14ff848f2bf1704e6852c5dccbd8aa351e9da1ae00ab36e9a40624f9",
+      "exportSHA256": "aad02f81801090862c41bfa6631b77b36f87729825d0c9ce1952f938dd7c2be0"
+    },
+    "runtime/startup-hash-20261012/tests/crypto_fixture.cs": {
+      "blobSHA256": "07a3bfd0ebdedfe814c2a9108bc90d166407f69d9fae345fd23913705922635d",
+      "exportSHA256": "fa487f98935eb07bb94fea77da9adde57c438a06b29fb50d72ce952b7191d605"
+    },
+    "runtime/startup-hash-20261012/tests/promotion_checks.py": {
+      "blobSHA256": "41718ad1fe4380cf3a6a9cabbc6311f92c5beee21f8d8059f28a60a7ca943fb5",
+      "exportSHA256": "65dea971e821051388fe377d01e59402d136d69e16a75ddff6443de25e4d202c"
+    },
+    "runtime/startup-hash-20261012/units-recipe.json": {
+      "blobSHA256": "2202fc30eba247606a22cf2f7bcacda4e0dd41322907e8c86467d2b4c5ee36ef",
+      "exportSHA256": "17429fef4f5b2a2c607e484241b956a72959ac3f9e1c626c50b550869a1ebd73"
+    },
+    "tools/abi/AbiCheck/AbiCheck.csproj": {
+      "blobSHA256": "442c504b678a34dbce10c3d60ee1a523d40963689f222f4e647cd6577f238690",
+      "exportSHA256": "cfb5d2d837e9bfeffa078e832737948ef2dca2af8a544410917b4a71010ea8a2"
+    },
+    "tools/abi/AbiCheck/Program.cs": {
+      "blobSHA256": "d6e7c5499d098ab6b637ec65b25095d332b19f61ff196dbbd747aec8f2c57bc7",
+      "exportSHA256": "03bdc7f77d9b0f06b37d6d4154edf3959b11b5b4733683a104f218168ba81acc"
+    },
+    "tools/abi/install_abi_migration.py": {
+      "blobSHA256": "773c290397c6e20dd93d080a11d86d822d998984a0d6555d969a4b3a773b679a",
+      "exportSHA256": "8e2c723b8d87e0d56cf21fab42fb311785ce401678ffd27b24e9175626e52186"
+    },
+    "tools/game_install/install_lock.py": {
+      "blobSHA256": "8b6dd7ae86308863af0f3310df1eaeec3210210c71d261026451bb3f2e347fe5",
+      "exportSHA256": "9080f0e9129be3cfc5c50580f795ea30e8eec8cbc89bdb190fe8cbd0bfba727d"
+    },
+    "tools/abi/AbiMigrateVerify/AbiMigrateVerify.csproj": {
+      "blobSHA256": "442c504b678a34dbce10c3d60ee1a523d40963689f222f4e647cd6577f238690",
+      "exportSHA256": "cfb5d2d837e9bfeffa078e832737948ef2dca2af8a544410917b4a71010ea8a2"
+    },
+    "tools/abi/AbiMigrateVerify/Program.cs": {
+      "blobSHA256": "06d0c690674226367fedb5e138ff1a9f84a2d6eab1531c2d95c77b46b7473e09",
+      "exportSHA256": "5d18245fb1870cdd0e688097c9e228b36b81780f0d7d3a35e3283eb29b49e2d8"
+    },
+    "tools/abi/rollback_abi_migration.py": {
+      "blobSHA256": "41c400801cbbbfc97ccffa3fbb6838179dabc493136630973ac9a13f7b011694",
+      "exportSHA256": "edca1dc19d36e63bca390fbb7ea00b1fa29b800929be03ba40e8e07b2bc3a02c"
+    },
+    "tools/dependencies/check_script_extender.ps1": {
+      "blobSHA256": "40b9e568457f56b448436d897d775524edd176482bb179cace043f60237f16c0",
+      "exportSHA256": "825a8567e62dca8d272f8da6fecc94cf796c4edc677c09db84d15bb657bcffc1"
+    }
+  },
+  "buildStack": {
+    "BepInEx/plugins/000shcdese/ARM64/lua54.dll": "c21a8ee06181f33fca889bdaaa04a2eccde8722325a935d2075f00b605ee77a2",
+    "BepInEx/plugins/000shcdese/Blake3.dll": "1258402a7ff3ac460f1b3aee7dd20a61fee9487d69406e442e1339d48a1f7624",
+    "BepInEx/plugins/000shcdese/blake3_dotnet.dll": "4bc8bd9869144b57c58b51a85915fd51e0d22f91e9cf7d6809341e85ab56f720",
+    "BepInEx/plugins/000shcdese/Iced.dll": "cc915d1c2e7be60933c5b129842ca3d08d1fe3cda6c6d6ade8824dcdde16191f",
+    "BepInEx/plugins/000shcdese/ICSharpCode.SharpZipLib.dll": "cb9c05b5a1e1db26ff43490ee26f2e02abae3f321d2dd5ddd43a68da48eab83d",
+    "BepInEx/plugins/000shcdese/ImCTE.NET.dll": "b903b77bd2ce5de76f0f840c522b5c99750e57809b2f0ffaa559913a2639e6d0",
+    "BepInEx/plugins/000shcdese/ImGui.NET.dll": "24e65586dcfbc8ccf13426586c2b854f6ca747c2a1ca3232991bf50d285502ba",
+    "BepInEx/plugins/000shcdese/ImNodes.NET.dll": "024052c39af1ef8afdfd415a280f227fd11aefe65b70c00dd21bc457ffa213c4",
+    "BepInEx/plugins/000shcdese/ImPlot.NET.dll": "71b05552988290724c6ba546dcc309161e8533b80b5d5a16c76d32258a0c887e",
+    "BepInEx/plugins/000shcdese/ImPlot3D.NET.dll": "a0116ba8818813d90e2fb0cedd1fc3e0bde4bc72338922569123d145cd167fe1",
+    "BepInEx/plugins/000shcdese/KeraLua.dll": "02095f7fe9d24c0999e2bd073038a1161b569c1a64be894804116d5b195a858e",
+    "BepInEx/plugins/000shcdese/Lepo.i18n.dll": "cdb6f31b609cc0c2092e179dda995115f2a5840eeb5283e8ec2b63f7d95afb9f",
+    "BepInEx/plugins/000shcdese/Lepo.i18n.Json.dll": "905557ef9de682a747f7ede440f8090411f5d073bd977f60b1c321315c10cf4b",
+    "BepInEx/plugins/000shcdese/lua54.dll": "a563b9210be2868728092e82d88d75edcd9c8d95ed0eb399942b16bd4c88b87a",
+    "BepInEx/plugins/000shcdese/MessagePack.Annotations.dll": "d6d77e65edef6b60ce8fb9e5cba402d70fd97d1401c240c8b2c5389e08009315",
+    "BepInEx/plugins/000shcdese/MessagePack.dll": "dddf11570bc44c5b7a99d46de3e276d0ba1889f8b6e44326bde934efd248dd07",
+    "BepInEx/plugins/000shcdese/Microsoft.Bcl.AsyncInterfaces.dll": "1009baea2f1a87f37530a1eecedbe1e7f42227df8ca9775799bf403cee022325",
+    "BepInEx/plugins/000shcdese/Microsoft.Bcl.TimeProvider.dll": "693242b67da91af78dda4b91d6020e0b8cda08d4c9102177a12522009ef9b940",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.DependencyInjection.Abstractions.dll": "bebe73dcc4667ef7103f470e6346677fe8fa5e6d6f62cc1ddd9b45fe766499e0",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.DependencyInjection.dll": "3d40ad658bfd68b67cad63fb8ced46044e2a0c8909ddb684373ff5a2c0a0ce5d",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll": "2ffe4217a536b447ba35ca5b6ad79b3a43dd3041dab07b266615780786a33c17",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.dll": "9fa7ead66657a4da71d1ee8731314708042954101773a8549cb2b752ad79a346",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.Options.dll": "4ac292670c857a81372275a0340858b56520093c2235472902b8cd9636db4d2b",
+    "BepInEx/plugins/000shcdese/Microsoft.Extensions.Primitives.dll": "a14fab7827ab2560fb478ce1b7aa0c87aecb95cc6cc2246b24f7ed3986a02dc0",
+    "BepInEx/plugins/000shcdese/Microsoft.NET.StringTools.dll": "81925a5e0e690da37e64929511dc007da32d59db7134f701fe6e2706f8eb3895",
+    "BepInEx/plugins/000shcdese/netstandard.dll": "fada723de68eca78dc6e4279ebf1c886810dcd7b4a970290cb7ac068ef04b766",
+    "BepInEx/plugins/000shcdese/NLua.dll": "476fff1274aa8a85d18df8ca1cfc1f420ed4654dcf9aba0957b93b978a3592f6",
+    "BepInEx/plugins/000shcdese/NVorbis.dll": "2c6c2281c29344679c97df33a283897ab60c6a676c858d7c675209195315e982",
+    "BepInEx/plugins/000shcdese/Pfim.dll": "5041386a568bd5729b416998fd7b6dffe4c01affbdd0e443ca5c80a975883499",
+    "BepInEx/plugins/000shcdese/PolyHook2.NET.dll": "a72ab7089e333d84529c2116c9e7ae0fb4aefd59328b1a5fd5e67f14b932ff23",
+    "BepInEx/plugins/000shcdese/R3.dll": "8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609",
+    "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll": "339cece116f66f59ecc7da5e9a5c0b2dfe24f4e7a5e7efc005864fa77c027a1e",
+    "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll": "0843dd4c381a3e77dd6d8b51d5ccf95465b3fb49bfdf2980f39a212d774aadb0",
+    "BepInEx/plugins/000shcdese/RedBird.Core.dll": "ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f",
+    "BepInEx/plugins/000shcdese/RedBird.X64.dll": "e085b83b2b87b5d2142c980090d8d9ec616a90a443bd125c17b41e0bb47a44eb",
+    "BepInEx/plugins/000shcdese/runtimes/win-x64/native/asmjit.dll": "464f7be5dfb6bc2a8ef6ec40dce62784a8fc3be246ce4044f31529a7b4f9687a",
+    "BepInEx/plugins/000shcdese/runtimes/win-x64/native/asmtk.dll": "39a0e4049460f2612a370229f5338a75e9d72aaf2f374fa1cf21a4486475ba6a",
+    "BepInEx/plugins/000shcdese/runtimes/win-x64/native/cpolyhook2.dll": "9e25d011cd22ca420469ccf4bd07bd37db7f1e54992269bd34e95ff9f85188e9",
+    "BepInEx/plugins/000shcdese/runtimes/win-x64/native/PolyHook_2.dll": "a34ee0425d6766e513f3164f67a5c95fb65aa6f1ea657f17c8de87358b8aee96",
+    "BepInEx/plugins/000shcdese/runtimes/win-x64/native/Zydis.dll": "baa4e175d08a697e9a81e8a5b9bfe22b4353d996036971587d16b2b8c150b7f0",
+    "BepInEx/plugins/000shcdese/runtimes/win-x86/native/asmjit.dll": "a8faaa4a449d62c9fdc6c48b68cf6d9155bb8cbbf2de46e1ab583cd29c451afa",
+    "BepInEx/plugins/000shcdese/runtimes/win-x86/native/asmtk.dll": "3c841e8b8d1bcb31027374b7e45ca8a1c468b0653620a5c3181b13968b0586fa",
+    "BepInEx/plugins/000shcdese/runtimes/win-x86/native/cpolyhook2.dll": "df55f3a3402507a9d4bfbb36910a05e12760c0979aaf05168b3341fcfa7c9ab8",
+    "BepInEx/plugins/000shcdese/runtimes/win-x86/native/PolyHook_2.dll": "4a8a6a3a6fcb2ab50b93dc959e2779244f68d112346ed6175fc0d0ac37fcc355",
+    "BepInEx/plugins/000shcdese/runtimes/win-x86/native/Zydis.dll": "d498e69f28a60883c39f57386aef32eeef32f6e451f338d046242a019ac73aa5",
+    "BepInEx/plugins/000shcdese/Serilog.dll": "dd3f5a33a059e59b8c3d114cc6bf23c96fb178202b51c8c85fb3de951fa03b90",
+    "BepInEx/plugins/000shcdese/Serilog.Extensions.Logging.dll": "736c8a117b2fd1242d06fc6a10ace6c4e14bec9603854cda4bcd9ec8227215a7",
+    "BepInEx/plugins/000shcdese/Serilog.Sinks.Async.dll": "50516ed78347f0bc1feaf213f5ad5f95bf7ccaccc9a49531ed0676057e9e9f2e",
+    "BepInEx/plugins/000shcdese/Serilog.Sinks.Console.dll": "9bef5cc4a2daae89a7a669b714abaa25e86fdfe36e06136533fb83ef7eaaca76",
+    "BepInEx/plugins/000shcdese/Serilog.Sinks.File.dll": "f57dc69a0fcc22b908bc6f6c9c180d634013749ebdb25b07a85c83776bd75625",
+    "BepInEx/plugins/000shcdese/SHCDESE.dll": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+    "BepInEx/plugins/000shcdese/SHCDESE.NativeCrashHandler.dll": "7872bb8f22e4b34fcf412c564130330cc716cb0033588a9e3de0bfedada643de",
+    "BepInEx/plugins/000shcdese/System.Buffers.dll": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+    "BepInEx/plugins/000shcdese/System.Collections.Immutable.dll": "d5ec0837bb176abf13dcd52c658c4e84c5264f67065b9c19679b6643f7d21564",
+    "BepInEx/plugins/000shcdese/System.ComponentModel.Annotations.dll": "04113c8549185519f3202790ceb23df609644872b9c249a56d2bcf59566102c4",
+    "BepInEx/plugins/000shcdese/System.Diagnostics.DiagnosticSource.dll": "07f1825f419f32f83c59a45acd491a9e8c6bdc3a4a37fc27f7cae27876b95a20",
+    "BepInEx/plugins/000shcdese/System.IO.Hashing.dll": "767f6eada38cbc6f5f359e99b9e117b48a866e2a464673a46037c6e9281aaa7a",
+    "BepInEx/plugins/000shcdese/System.IO.Pipelines.dll": "eb4d58a1769115fe6452437fa0e5e0bc22e140366d67e688b81d1dc8f61ec74a",
+    "BepInEx/plugins/000shcdese/System.Memory.dll": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+    "BepInEx/plugins/000shcdese/System.Numerics.Vectors.dll": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+    "BepInEx/plugins/000shcdese/System.Runtime.CompilerServices.Unsafe.dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+    "BepInEx/plugins/000shcdese/System.Text.Encodings.Web.dll": "2ca6caee74e5e7c3714ed8284970813befaba446fc82e17d9d07397eed8d93d7",
+    "BepInEx/plugins/000shcdese/System.Text.Json.dll": "8bc0e77a67553d9b16eee8981365f1b13d9de714a540cef1051daf0d1a392eba",
+    "BepInEx/plugins/000shcdese/System.Threading.Channels.dll": "a42e45a1bb8e6528d244f8611cf1e3e731cab481a67928c1be815e635ffe8ec7",
+    "BepInEx/plugins/000shcdese/System.Threading.Tasks.Extensions.dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca",
+    "BepInEx/plugins/000shcdese/System.ValueTuple.dll": "7cd7ac314a72774b5e2255fd798f876926c63e19f9b8304cae25df012beabbcb",
+    "BepInEx/plugins/000shcdese/System.Xml.Linq.dll": "e30ca84d504878d66c592a9492f1eabc73a34ce7dff3ab7ca3f66b64063a8357",
+    "BepInEx/plugins/000shcdese/universal-unity-imgui-api.dll": "d98415528ba84f0dff17f283f72d0003d65eca8f30993e5bafe1d425ba8ce9b7",
+    "BepInEx/plugins/000shcdese/x64/lua54.dll": "a563b9210be2868728092e82d88d75edcd9c8d95ed0eb399942b16bd4c88b87a",
+    "BepInEx/plugins/000shcdese/x86/lua54.dll": "e70e33f4b68edd118c79d6c98b80692009ae53e57e9b2e4b16005a6e51131236",
+    "BepInEx/plugins/000shcdese/x86_64/asmjit.dll": "ce523baf7cb8215e3050a18a23604df0775712e38334d12856f5955dd0d3404f",
+    "BepInEx/plugins/000shcdese/x86_64/asmtk.dll": "7c4cd833bd0bba43379bca1135d5b4b824d7622c9f0d35132c9f3069b4f71d0b",
+    "BepInEx/plugins/000shcdese/x86_64/cimguiaio.dll": "bf43f0854c7ca51c33862d092e53e39fae8fc6528c8103e4563d000eaf507e80",
+    "BepInEx/plugins/000shcdese/x86_64/cpolyhook2.dll": "ceaab4cf3f7c40979996d70f7e3c72641408c9df779cca5af66654d1af225284",
+    "BepInEx/plugins/000shcdese/x86_64/PolyHook_2.dll": "ea8514ac2d59f6b57da23e3a9059526acea23b4803b81977033274ca5d71ead2",
+    "BepInEx/plugins/000shcdese/x86_64/Zydis.dll": "327474e73d25c9edd8f090d9ea174c5933384022375a84a221e283d408a79d7d",
+    "BepInEx/plugins/ByzantineAbiGuard/ByzantineAbiGuard.dll": "0f348ba45675d6b3c4e25842edf88e334d80c90901eaca643ed88b399923d8e7",
+    "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll": "be1de02329243e16b4508ecce2c065f1d29db85193b1b49e9f43122b8774fd67",
+    "BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll": "ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",
+    "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+    "BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll": "e39abdd2836312d83332e55fba4a2a46657eb4053ff5d9a46ca26779ea8ab4e0",
+    "BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll": "52242c82ff60e97798a50f86ef0db0f5fdbe7fd4374d6f43f1050a5658349717",
+    "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+    "BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll": "4cdcf0641ee196c136a74267fa3ce1626e03727ac7a712f9253e72fd1c8d8d84",
+    "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll": "a8cde536cf27a16ab5069377c603e3226cf35830236b93abebe61130e12b5673",
+    "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+    "BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll": "518b03f61c150410332d83a04220bc0383cfa38d4618567b54ba08c939a0fb46",
+    "BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll": "754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887",
+    "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0",
+    "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+    "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+    "BepInEx/plugins/ByzantineVanguardBalance.dll": "3ff8a29a1fe417062429f7c5d764cf8e4e661073597fc1e07e1a0d638ddd47c9",
+    "BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll": "a3cabe615a5009c3d96c45d8452c35be7b7e127bce0dfb6efd73a2543ed9dbd0",
+    "BepInEx/plugins/CrusaderDEHandicap/CrusaderDEHandicap.dll": "35cf71657903d9415c44367b93c5f4c2a97c884a6d1962b5d6d1a68c2dc94454",
+    "BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll": "a7d2ea40533a5a912bc6a64ab8f1347e60fe92ea0ab456d423b64db2214c904b",
+    "BepInEx/plugins/HospitallerTest/HospitallerTest.dll": "2505103b6a964d178b58bdb60383053f74f0a2152f511f2e11f07fd7b9745ba5",
+    "BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll": "3dd767d12a339ab81b85ab10e2b1719e880b47447f4c5f2516588666a1b58d87",
+    "BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll": "a944c7c400c04d14f1bd95138f29158351c27502e1c6a0bf187a7a4099c5d017",
+    "BepInEx/plugins/lorrdysubject/Assembly-CSharp.dll": "7ede892f5b02eeb5af92d443af222be2150a6e4f8b4f99b1c784a24a0c879331",
+    "BepInEx/plugins/lorrdysubject/LorrdySubject.dll": "ba7f331ff4e6bad7fc110faf82efa637b747f82604bd459636bbc81a43c47692",
+    "BepInEx/plugins/lorrdysubject/System.Buffers.dll": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+    "BepInEx/plugins/lorrdysubject/System.Memory.dll": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+    "BepInEx/plugins/lorrdysubject/System.Numerics.Vectors.dll": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+    "BepInEx/plugins/lorrdysubject/System.Runtime.CompilerServices.Unsafe.dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+    "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+    "BepInEx/core/0Harmony.dll": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031",
+    "BepInEx/core/0Harmony20.dll": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663",
+    "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+    "BepInEx/core/BepInEx.Harmony.dll": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601",
+    "BepInEx/core/BepInEx.Preloader.dll": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f",
+    "BepInEx/core/HarmonyXInterop.dll": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493",
+    "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+    "BepInEx/core/Mono.Cecil.Mdb.dll": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e",
+    "BepInEx/core/Mono.Cecil.Pdb.dll": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984",
+    "BepInEx/core/Mono.Cecil.Rocks.dll": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927",
+    "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+    "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+    "BepInEx/patchers/SHCDESE.KillSwitch/Blake3.dll": "1258402a7ff3ac460f1b3aee7dd20a61fee9487d69406e442e1339d48a1f7624",
+    "BepInEx/patchers/SHCDESE.KillSwitch/blake3_dotnet.dll": "4bc8bd9869144b57c58b51a85915fd51e0d22f91e9cf7d6809341e85ab56f720",
+    "BepInEx/patchers/SHCDESE.KillSwitch/BouncyCastle.Cryptography.dll": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d",
+    "BepInEx/patchers/SHCDESE.KillSwitch/Microsoft.Bcl.AsyncInterfaces.dll": "1009baea2f1a87f37530a1eecedbe1e7f42227df8ca9775799bf403cee022325",
+    "BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.dll": "1757162ec629d86ad58a311c32fc022b92770eeec5d2e8962b246fad81b3e453",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Buffers.dll": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.IO.Pipelines.dll": "eb4d58a1769115fe6452437fa0e5e0bc22e140366d67e688b81d1dc8f61ec74a",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Memory.dll": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Numerics.Vectors.dll": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Runtime.CompilerServices.Unsafe.dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Text.Encodings.Web.dll": "2ca6caee74e5e7c3714ed8284970813befaba446fc82e17d9d07397eed8d93d7",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Text.Json.dll": "8bc0e77a67553d9b16eee8981365f1b13d9de714a540cef1051daf0d1a392eba",
+    "BepInEx/patchers/SHCDESE.KillSwitch/System.Threading.Tasks.Extensions.dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll": "e468e19789d608b41e2c7fe4f367c7082fece7d1883f568e75870f6c5384cc86",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll": "1fe9119a493265849938f734e384a7a63cf6b8c75ed20c43c742feb601eba8ed",
+    "Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+    "Stronghold Crusader Definitive Edition_Data/Managed/System.dll": "b271ae651c463425d5f4e55579bd1fba4af246cce549e322e47f5b463783b326",
+    "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll": "6ef9f938fe54c1d4ed6958f892596a39721b488d4ebed1a54f1644ecb230216f",
+    "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll": "066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad",
+    "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll": "771dbf3f43fe24a8849ae78dc9640e3db9127d543f121e9a00740d71ef9ccab6",
+    "Stronghold Crusader Definitive Edition_Data/Managed/System.Security.dll": "f54ba987619737424586ce30f5f1e12c1a9580312f905c83a22a62a45d69c41d"
+  },
+  "scopes": {
+    "Preview": {
+      "schema": "byzantine_startup_hash_scope/1",
+      "result": "PASS",
+      "kind": "Preview",
+      "beforeSHA256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+      "afterSHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "helperSHA256": "0897f53df06917d3163ec64bd7004efcae1ae8333f1c191d835917a5a83189f0",
+      "recipeSHA256": "5bdde85306632779c7e7be5c7978f1416b6dba74354b5eaf88cb5dcc31666299",
+      "BeforeVersion": "0.1.11",
+      "AfterVersion": "0.1.12",
+      "changedOriginalMethods": 4,
+      "preservedMethods": 595,
+      "injectedMethods": 46,
+      "allowedCallOperands": [
+        {
+          "Method": "System.Void ByzantinePreview.HopliteAppearanceArt::Preflight(System.String,ByzantinePreview.CarrierFile)",
+          "Index": 11,
+          "Offset": 35,
+          "Kind": "header"
+        },
+        {
+          "Method": "System.Void ByzantinePreview.HopliteAppearanceArt::Preflight(System.String,ByzantinePreview.CarrierFile)",
+          "Index": 19,
+          "Offset": 63,
+          "Kind": "header"
+        },
+        {
+          "Method": "System.Void ByzantinePreview.HopliteAppearanceArt::VerifyHashes(System.String)",
+          "Index": 65,
+          "Offset": 165,
+          "Kind": "hash"
+        },
+        {
+          "Method": "UnityEngine.Texture2D ByzantineStartupArt.DeferredArt::LoadTexture(ByzantineStartupArt.DeferredArt/Page,System.String,System.String,System.String)",
+          "Index": 10,
+          "Offset": 26,
+          "Kind": "hash"
+        },
+        {
+          "Method": "System.Void ByzantineStartupArt.DemandLoader::ReadPage(System.String,System.Int32&,System.Int32&,System.String&,System.Int64&)",
+          "Index": 124,
+          "Offset": 193,
+          "Kind": "hash"
+        }
+      ],
+      "originalLayoutsAndTokensPreserved": true,
+      "nativeRenderHooksAndAllOtherMethodBodiesUnchanged": true,
+      "originalResourcesReferencesAndStaticInitializersPreserved": true,
+      "allInjectedBodiesMatchCompiledSource": true,
+      "windowsCryptoImportsOnly": true,
+      "hooksAdded": false,
+      "liveAcceptance": "PENDING"
+    },
+    "Units": {
+      "schema": "byzantine_startup_hash_scope/1",
+      "result": "PASS",
+      "kind": "Units",
+      "beforeSHA256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+      "afterSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "helperSHA256": "0897f53df06917d3163ec64bd7004efcae1ae8333f1c191d835917a5a83189f0",
+      "recipeSHA256": "17429fef4f5b2a2c607e484241b956a72959ac3f9e1c626c50b550869a1ebd73",
+      "BeforeVersion": "0.1.70",
+      "AfterVersion": "0.1.71",
+      "changedOriginalMethods": 3,
+      "preservedMethods": 926,
+      "injectedMethods": 46,
+      "allowedCallOperands": [
+        {
+          "Method": "System.String ByzantineUnits.AtlasManifest::Sha256(System.Byte[])",
+          "Index": 0,
+          "Offset": 0,
+          "Kind": "hash"
+        },
+        {
+          "Method": "UnityEngine.Texture2D ByzantineStartupArt.DeferredArt::LoadTexture(ByzantineStartupArt.DeferredArt/Page,System.String,System.String,System.String)",
+          "Index": 10,
+          "Offset": 26,
+          "Kind": "hash"
+        },
+        {
+          "Method": "System.Void ByzantineStartupArt.DemandLoader::ReadPage(System.String,System.String,System.String,System.Int32&,System.Int32&,System.Int64&)",
+          "Index": 70,
+          "Offset": 145,
+          "Kind": "hash"
+        }
+      ],
+      "originalLayoutsAndTokensPreserved": true,
+      "nativeRenderHooksAndAllOtherMethodBodiesUnchanged": true,
+      "originalResourcesReferencesAndStaticInitializersPreserved": true,
+      "allInjectedBodiesMatchCompiledSource": true,
+      "windowsCryptoImportsOnly": true,
+      "hooksAdded": false,
+      "liveAcceptance": "PENDING"
+    }
+  },
+  "tests": {
+    "promotion": [
+      "PASS: 51 offline two-provider recovery checks; actual game and ABI untouched"
+    ],
+    "crypto": {
+      "passed": true,
+      "checks": 210,
+      "scope": "pure managed fixture in frozen Unity Mono; real Windows BCrypt; no Unity/game/plugin entrypoints",
+      "corelib": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "corelib_location": "<repo>\\_work\\startup-followup-20261012\\export-a5a3501681\\stack\\Stronghold Crusader Definitive Edition_Data\\Managed\\mscorlib.dll",
+      "runtime_version": "4.0.30319.42000",
+      "windows": "Microsoft Windows NT 10.0.26300.0",
+      "default_provider": "System.Security.Cryptography.SHA256Managed",
+      "fast_provider": "ByzantineStartupHash.WindowsSha256",
+      "native_statuses": [
+        "open=0x00000000",
+        "property=0x00000000",
+        "create=0x00000000",
+        "update=0x00000000",
+        "finish=0x00000000",
+        "destroy=0x00000000",
+        "create=0x00000000",
+        "update=0x00000000",
+        "finish=0x00000000",
+        "destroy=0x00000000",
+        "create=0x00000000",
+        "destroy=0x00000000",
+        "close=0x00000000",
+        "real-invalid-algorithm=CryptographicException: BCryptOpenAlgorithmProvider failed: NTSTATUS 0xc0000225"
+      ],
+      "actual_file": "<repo>\\_work\\startup-followup-20261012\\export-a5a3501681\\stack\\Stronghold Crusader Definitive Edition_Data\\Managed\\Assembly-CSharp.dll",
+      "actual_file_bytes": 3693056,
+      "actual_file_sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+      "input_bytes": 16777216,
+      "input_sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+      "real_mono": true,
+      "real_bcrypt": true,
+      "baseline_candidate_digests_equal": true,
+      "native_success_statuses_zero": true,
+      "fallback_before_input_passed": true,
+      "terminal_after_input_passed": true,
+      "disposal_checks_passed": true,
+      "stream_mode_verified": true,
+      "declared_failure_tests_passed": true,
+      "loaded_assemblies": [
+        "mscorlib",
+        "HashFixture"
+      ],
+      "benchmark": [
+        {
+          "factory": "SHA256.Create",
+          "provider": "System.Security.Cryptography.SHA256Managed",
+          "mode": "byte-array-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 147.9139,
+              "mb_per_second": 113.425554
+            },
+            {
+              "elapsed_ms": 169.4767,
+              "mb_per_second": 98.994233
+            },
+            {
+              "elapsed_ms": 152.2199,
+              "mb_per_second": 110.216969
+            }
+          ]
+        },
+        {
+          "factory": "SHA256CryptoServiceProvider",
+          "provider": "System.Security.Cryptography.SHA256CryptoServiceProvider",
+          "mode": "byte-array-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 155.2755,
+              "mb_per_second": 108.048057
+            },
+            {
+              "elapsed_ms": 147.7127,
+              "mb_per_second": 113.580051
+            },
+            {
+              "elapsed_ms": 147.9493,
+              "mb_per_second": 113.398414
+            }
+          ]
+        },
+        {
+          "factory": "SHA256Cng",
+          "provider": "System.Security.Cryptography.SHA256Cng",
+          "mode": "byte-array-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 167.5089,
+              "mb_per_second": 100.157162
+            },
+            {
+              "elapsed_ms": 159.8431,
+              "mb_per_second": 104.960527
+            },
+            {
+              "elapsed_ms": 160.4908,
+              "mb_per_second": 104.536933
+            }
+          ]
+        },
+        {
+          "factory": "WindowsSha256",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "byte-array-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 9.0902,
+              "mb_per_second": 1845.63772
+            },
+            {
+              "elapsed_ms": 11.0896,
+              "mb_per_second": 1512.878373
+            },
+            {
+              "elapsed_ms": 9.9708,
+              "mb_per_second": 1682.634894
+            }
+          ]
+        },
+        {
+          "factory": "FastHash.Create",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "byte-array-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 8.8529,
+              "mb_per_second": 1895.109625
+            },
+            {
+              "elapsed_ms": 8.8156,
+              "mb_per_second": 1903.128091
+            },
+            {
+              "elapsed_ms": 8.7829,
+              "mb_per_second": 1910.213711
+            }
+          ]
+        },
+        {
+          "factory": "SHA256.Create",
+          "provider": "System.Security.Cryptography.SHA256Managed",
+          "mode": "ComputeHash-Stream-4096-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 159.2784,
+              "mb_per_second": 105.33265
+            },
+            {
+              "elapsed_ms": 150.1774,
+              "mb_per_second": 111.715984
+            },
+            {
+              "elapsed_ms": 196.9484,
+              "mb_per_second": 85.185846
+            }
+          ]
+        },
+        {
+          "factory": "SHA256CryptoServiceProvider",
+          "provider": "System.Security.Cryptography.SHA256CryptoServiceProvider",
+          "mode": "ComputeHash-Stream-4096-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 222.1193,
+              "mb_per_second": 75.532455
+            },
+            {
+              "elapsed_ms": 223.8394,
+              "mb_per_second": 74.952024
+            },
+            {
+              "elapsed_ms": 214.323,
+              "mb_per_second": 78.280054
+            }
+          ]
+        },
+        {
+          "factory": "SHA256Cng",
+          "provider": "System.Security.Cryptography.SHA256Cng",
+          "mode": "ComputeHash-Stream-4096-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 210.79,
+              "mb_per_second": 79.592087
+            },
+            {
+              "elapsed_ms": 170.1914,
+              "mb_per_second": 98.578518
+            },
+            {
+              "elapsed_ms": 228.7147,
+              "mb_per_second": 73.354341
+            }
+          ]
+        },
+        {
+          "factory": "WindowsSha256",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "ComputeHash-Stream-4096-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 11.1531,
+              "mb_per_second": 1504.264823
+            },
+            {
+              "elapsed_ms": 11.0535,
+              "mb_per_second": 1517.819333
+            },
+            {
+              "elapsed_ms": 13.4262,
+              "mb_per_second": 1249.587821
+            }
+          ]
+        },
+        {
+          "factory": "FastHash.Create",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "ComputeHash-Stream-4096-16MiB",
+          "bytes_per_sample": 16777216,
+          "samples": [
+            {
+              "elapsed_ms": 12.9753,
+              "mb_per_second": 1293.011799
+            },
+            {
+              "elapsed_ms": 13.1473,
+              "mb_per_second": 1276.095928
+            },
+            {
+              "elapsed_ms": 12.1992,
+              "mb_per_second": 1375.271821
+            }
+          ]
+        },
+        {
+          "factory": "SHA256.Create",
+          "provider": "System.Security.Cryptography.SHA256Managed",
+          "mode": "200-new-providers-8KiB",
+          "bytes_per_sample": 1638400,
+          "samples": [
+            {
+              "elapsed_ms": 16.8804,
+              "mb_per_second": 97.059311
+            },
+            {
+              "elapsed_ms": 16.8036,
+              "mb_per_second": 97.502916
+            },
+            {
+              "elapsed_ms": 21.6044,
+              "mb_per_second": 75.836404
+            }
+          ]
+        },
+        {
+          "factory": "SHA256CryptoServiceProvider",
+          "provider": "System.Security.Cryptography.SHA256CryptoServiceProvider",
+          "mode": "200-new-providers-8KiB",
+          "bytes_per_sample": 1638400,
+          "samples": [
+            {
+              "elapsed_ms": 23.3961,
+              "mb_per_second": 70.028765
+            },
+            {
+              "elapsed_ms": 22.3598,
+              "mb_per_second": 73.274358
+            },
+            {
+              "elapsed_ms": 17.6906,
+              "mb_per_second": 92.614157
+            }
+          ]
+        },
+        {
+          "factory": "SHA256Cng",
+          "provider": "System.Security.Cryptography.SHA256Cng",
+          "mode": "200-new-providers-8KiB",
+          "bytes_per_sample": 1638400,
+          "samples": [
+            {
+              "elapsed_ms": 21.9039,
+              "mb_per_second": 74.799465
+            },
+            {
+              "elapsed_ms": 18.9228,
+              "mb_per_second": 86.583381
+            },
+            {
+              "elapsed_ms": 19.0414,
+              "mb_per_second": 86.044093
+            }
+          ]
+        },
+        {
+          "factory": "WindowsSha256",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "200-new-providers-8KiB",
+          "bytes_per_sample": 1638400,
+          "samples": [
+            {
+              "elapsed_ms": 2.08,
+              "mb_per_second": 787.692308
+            },
+            {
+              "elapsed_ms": 2.4902,
+              "mb_per_second": 657.939121
+            },
+            {
+              "elapsed_ms": 2.626,
+              "mb_per_second": 623.914699
+            }
+          ]
+        },
+        {
+          "factory": "FastHash.Create",
+          "provider": "ByzantineStartupHash.WindowsSha256",
+          "mode": "200-new-providers-8KiB",
+          "bytes_per_sample": 1638400,
+          "samples": [
+            {
+              "elapsed_ms": 2.616,
+              "mb_per_second": 626.299694
+            },
+            {
+              "elapsed_ms": 2.7632,
+              "mb_per_second": 592.935727
+            },
+            {
+              "elapsed_ms": 2.6667,
+              "mb_per_second": 614.39232
+            }
+          ]
+        }
+      ],
+      "limits": "Synthetic bounded CPU/stream timings include per-instance provider open/reset/dispose. They are not live startup attribution, file IO latency, Unity JIT configuration equivalence, GPU memory or author acceptance.",
+      "contracts": {
+        "vectors": true,
+        "stream_chunking": true,
+        "object_reuse": true,
+        "cleanup": true,
+        "native_initialization_failure_fallback": true,
+        "late_update_final_failure_throw": true,
+        "no_native_silent_fallback": true,
+        "wrong_state_compatibility": true,
+        "hashvalue_preserved": true,
+        "finalizer_double_dispose": true,
+        "offset_and_input_integrity": true,
+        "actual_file_digest_equality": true,
+        "automatic_post_digest_reset_failure": true,
+        "explicit_partial_input_reset_failure": true
+      },
+      "speed_ratio_stream": 12.275508106935504,
+      "stream_median_mb_per_second": {
+        "SHA256.Create": 105.33265,
+        "SHA256CryptoServiceProvider": 75.532455,
+        "SHA256Cng": 79.592087,
+        "WindowsSha256": 1504.264823,
+        "FastHash.Create": 1293.011799
+      },
+      "inputs": {
+        "mono": {
+          "path": "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+          "bytes": 7900408,
+          "sha256": "6ef9f938fe54c1d4ed6958f892596a39721b488d4ebed1a54f1644ecb230216f"
+        },
+        "mscorlib": {
+          "path": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "bytes": 4631552,
+          "sha256": "066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad"
+        },
+        "System.Core": {
+          "path": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "bytes": 1113088,
+          "sha256": "771dbf3f43fe24a8849ae78dc9640e3db9127d543f121e9a00740d71ef9ccab6"
+        },
+        "System.Security": {
+          "path": "Stronghold Crusader Definitive Edition_Data/Managed/System.Security.dll",
+          "bytes": 320000,
+          "sha256": "f54ba987619737424586ce30f5f1e12c1a9580312f905c83a22a62a45d69c41d"
+        },
+        "System": {
+          "path": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "bytes": 2639360,
+          "sha256": "b271ae651c463425d5f4e55579bd1fba4af246cce549e322e47f5b463783b326"
+        },
+        "FastHash.cs": {
+          "path": "FastHash.cs",
+          "bytes": 11239,
+          "sha256": "f9539bae23156a5e03512438e00b82c37dad8f13bc15b912996dace7e4fe2126"
+        },
+        "crypto_fixture.cs": {
+          "path": "tests/crypto_fixture.cs",
+          "bytes": 20166,
+          "sha256": "fa487f98935eb07bb94fea77da9adde57c438a06b29fb50d72ce952b7191d605"
+        },
+        "crypto_checks.py": {
+          "path": "tests/crypto_checks.py",
+          "bytes": 12450,
+          "sha256": "aad02f81801090862c41bfa6631b77b36f87729825d0c9ce1952f938dd7c2be0"
+        },
+        "actual_file": {
+          "bytes": 3693056,
+          "sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789"
+        }
+      },
+      "fixture": {
+        "sha256": "f57c2b254a4ea0aeafd99ea3625488a91658fe3bdb7d55ca6af706c350866d8b",
+        "bytes": 32256
+      },
+      "mono_initialization": {
+        "separate_python_child_process": true,
+        "main_entrypoint_executed": true,
+        "api": "mono_set_dirs;mono_set_assemblies_path;mono_config_parse;mono_jit_init_version;mono_jit_exec(Main);mono_runtime_invoke(Run)",
+        "version_argument": "v4.0.30319",
+        "corlib_pin_verified": true,
+        "config": "isolated empty native DLL-map config; no game/Unity/BepInEx config or entrypoints",
+        "elapsed_seconds": 5.072151800035499,
+        "limits": "Same pinned native Mono and BCL implementations; Unity host JIT flags/startup process/configuration and live IO remain separate acceptance evidence."
+      },
+      "compiler": {
+        "path": "C:\\Program Files\\dotnet\\sdk\\9.0.311\\Roslyn\\bincore\\csc.dll",
+        "sha256": "9dc221f7b2443b91237465346feb70807a02936a600bdf0b777e28232e2d607a",
+        "role": "IL producer only; fixture executed in pinned Mono"
+      },
+      "actual_file_independent_sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789"
+    },
+    "preview-scope": [
+      "PASS Preview: 4 methods/5 exact call operands; 595 original methods, all metadata/tokens/resources/references/render/native hooks and exact injected source preserved",
+      "PASS rejects silent-baseline",
+      "PASS rejects hash-call",
+      "PASS rejects skip-validation",
+      "PASS rejects native-call-order",
+      "PASS rejects unrelated-method",
+      "PASS rejects original-layout",
+      "PASS rejects static-initializer",
+      "PASS rejects version",
+      "PASS rejects injected-body",
+      "PASS rejects source-binding",
+      "PASS rejects crypto-source-signature",
+      "PASS rejects crypto-source-convention",
+      "PASS rejects crypto-source-count",
+      "PASS rejects crypto-import",
+      "PASS rejects crypto-signature",
+      "PASS rejects crypto-convention",
+      "PASS rejects crypto-module",
+      "PASS rejects reference",
+      "PASS rejects resource",
+      "PASS rejects header-call",
+      "PASS rejects preflight-coverage"
+    ],
+    "preview-determinism": {
+      "sameFrozenInputsSameCandidateBytes": true,
+      "sha256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73"
+    },
+    "preview-baseline": {
+      "schema": "startup_hash_installed_clr_fixture/1",
+      "provider": "ByzantinePreview",
+      "candidate": false,
+      "passed": false,
+      "behaviorPassed": true,
+      "headerOnly": false,
+      "failure": null,
+      "inputSha256": "48115A0CDB00157956F0491E84EEAA86B441F3C45C184A0AFA51AC49A1D012E0",
+      "fixtureSha256": "9114D5FD2C6C5D9FC5EB3814384A96BE28A916CB8649567D48CF6E609BE890C1",
+      "instrumentation": [
+        "Preflight/File.ReadAllBytes",
+        "Preflight/File.ReadAllBytes"
+      ],
+      "measurements": {
+        "validRun": {
+          "reads": {
+            "LogicalReadBytes": 2097399,
+            "ReturnedBufferBytes": 2097399,
+            "WholeFileCalls": 2,
+            "HeaderCalls": 0,
+            "StreamReadCalls": 0,
+            "LargestBuffer": 1048715
+          },
+          "currentThreadAllocatedBytes": 2210720,
+          "elapsedMilliseconds": 16,
+          "colourFileBytes": 1048684,
+          "maskFileBytes": 1048715
+        },
+        "validMultiplePages": {
+          "LogicalReadBytes": 2097846,
+          "ReturnedBufferBytes": 2097846,
+          "WholeFileCalls": 4,
+          "HeaderCalls": 0,
+          "StreamReadCalls": 0,
+          "LargestBuffer": 1048715
+        }
+      },
+      "checks": [
+        {
+          "name": "preflight/returned_PNG_buffers_and_logical_reads_are_two_24_byte_headers",
+          "passed": false
+        },
+        {
+          "name": "preflight/installed_baseline_RED_returns_and_reads_entire_PNG_payloads",
+          "passed": true
+        },
+        {
+          "name": "preflight/production_loop_parses_frame_rectangles_on_later_pages",
+          "passed": true
+        },
+        {
+          "name": "preflight/read_policy_applies_to_each_colour_and_mask_page",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Alert_accepts_all_240_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Alert_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Rest_accepts_all_256_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Rest_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Dig_accepts_all_480_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Dig_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Run_accepts_all_128_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Run_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Attack_accepts_all_2304_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Attack_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Combat_accepts_all_2304_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Combat_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Ladder_accepts_all_96_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Ladder_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_accepts_1142_normal_and_128_alternate_sparse_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_rejects_missing_required_slot",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_rejects_forbidden_gap_slot_with_same_frame_count",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_preflight_rejects_colour_mask_mismatch",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_Size_rejects_width_above_4096",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_Size_rejects_zero_dimension",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_rejects_short_header",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_rejects_invalid_signature",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_accepts_existing_4096_boundary",
+          "passed": true
+        },
+        {
+          "name": "files/production_preflight_rejects_missing_mask",
+          "passed": true
+        },
+        {
+          "name": "files/production_preflight_rejects_no_pages",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_malformed_table",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_duplicate_slot",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_carrier_bounds",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_matches_empty_boundary_and_large_SHA256_vectors",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_changed_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_duplicate_inventory_entry",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_unrecorded_variant_file",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_path_escape_before_reading",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_missing_recorded_file",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_recovers_for_restored_valid_inputs",
+          "passed": true
+        }
+      ],
+      "fixtureHostPlatform": {
+        "policy": "Legacy framework references resolve only to the current .NET host runtime platform inventory; captured Mono framework assemblies are never loaded by this fixture.",
+        "hostCoreLibrary": "System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "hostCoreLibraryLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Private.CoreLib.dll",
+        "allowedPlatformAssemblyNames": [
+          "Microsoft.CSharp",
+          "Microsoft.VisualBasic",
+          "Microsoft.VisualBasic.Core",
+          "Microsoft.Win32.Primitives",
+          "Microsoft.Win32.Registry",
+          "System",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.Collections.Concurrent",
+          "System.Collections.Immutable",
+          "System.Collections.NonGeneric",
+          "System.Collections.Specialized",
+          "System.ComponentModel",
+          "System.ComponentModel.Annotations",
+          "System.ComponentModel.DataAnnotations",
+          "System.ComponentModel.EventBasedAsync",
+          "System.ComponentModel.Primitives",
+          "System.ComponentModel.TypeConverter",
+          "System.Configuration",
+          "System.Console",
+          "System.Core",
+          "System.Data",
+          "System.Data.Common",
+          "System.Data.DataSetExtensions",
+          "System.Diagnostics.Contracts",
+          "System.Diagnostics.Debug",
+          "System.Diagnostics.DiagnosticSource",
+          "System.Diagnostics.FileVersionInfo",
+          "System.Diagnostics.Process",
+          "System.Diagnostics.StackTrace",
+          "System.Diagnostics.TextWriterTraceListener",
+          "System.Diagnostics.Tools",
+          "System.Diagnostics.TraceSource",
+          "System.Diagnostics.Tracing",
+          "System.Drawing",
+          "System.Drawing.Primitives",
+          "System.Dynamic.Runtime",
+          "System.Formats.Asn1",
+          "System.Formats.Tar",
+          "System.Globalization",
+          "System.Globalization.Calendars",
+          "System.Globalization.Extensions",
+          "System.IO",
+          "System.IO.Compression",
+          "System.IO.Compression.Brotli",
+          "System.IO.Compression.FileSystem",
+          "System.IO.Compression.ZipFile",
+          "System.IO.FileSystem",
+          "System.IO.FileSystem.AccessControl",
+          "System.IO.FileSystem.DriveInfo",
+          "System.IO.FileSystem.Primitives",
+          "System.IO.FileSystem.Watcher",
+          "System.IO.IsolatedStorage",
+          "System.IO.MemoryMappedFiles",
+          "System.IO.Pipelines",
+          "System.IO.Pipes",
+          "System.IO.Pipes.AccessControl",
+          "System.IO.UnmanagedMemoryStream",
+          "System.Linq",
+          "System.Linq.Expressions",
+          "System.Linq.Parallel",
+          "System.Linq.Queryable",
+          "System.Memory",
+          "System.Net",
+          "System.Net.Http",
+          "System.Net.Http.Json",
+          "System.Net.HttpListener",
+          "System.Net.Mail",
+          "System.Net.NameResolution",
+          "System.Net.NetworkInformation",
+          "System.Net.Ping",
+          "System.Net.Primitives",
+          "System.Net.Quic",
+          "System.Net.Requests",
+          "System.Net.Security",
+          "System.Net.ServicePoint",
+          "System.Net.Sockets",
+          "System.Net.WebClient",
+          "System.Net.WebHeaderCollection",
+          "System.Net.WebProxy",
+          "System.Net.WebSockets",
+          "System.Net.WebSockets.Client",
+          "System.Numerics",
+          "System.Numerics.Vectors",
+          "System.ObjectModel",
+          "System.Private.CoreLib",
+          "System.Private.DataContractSerialization",
+          "System.Private.Uri",
+          "System.Private.Xml",
+          "System.Private.Xml.Linq",
+          "System.Reflection",
+          "System.Reflection.DispatchProxy",
+          "System.Reflection.Emit",
+          "System.Reflection.Emit.ILGeneration",
+          "System.Reflection.Emit.Lightweight",
+          "System.Reflection.Extensions",
+          "System.Reflection.Metadata",
+          "System.Reflection.Primitives",
+          "System.Reflection.TypeExtensions",
+          "System.Resources.Reader",
+          "System.Resources.ResourceManager",
+          "System.Resources.Writer",
+          "System.Runtime",
+          "System.Runtime.CompilerServices.Unsafe",
+          "System.Runtime.CompilerServices.VisualC",
+          "System.Runtime.Extensions",
+          "System.Runtime.Handles",
+          "System.Runtime.InteropServices",
+          "System.Runtime.InteropServices.JavaScript",
+          "System.Runtime.InteropServices.RuntimeInformation",
+          "System.Runtime.Intrinsics",
+          "System.Runtime.Loader",
+          "System.Runtime.Numerics",
+          "System.Runtime.Serialization",
+          "System.Runtime.Serialization.Formatters",
+          "System.Runtime.Serialization.Json",
+          "System.Runtime.Serialization.Primitives",
+          "System.Runtime.Serialization.Xml",
+          "System.Security",
+          "System.Security.AccessControl",
+          "System.Security.Claims",
+          "System.Security.Cryptography",
+          "System.Security.Cryptography.Algorithms",
+          "System.Security.Cryptography.Cng",
+          "System.Security.Cryptography.Csp",
+          "System.Security.Cryptography.Encoding",
+          "System.Security.Cryptography.OpenSsl",
+          "System.Security.Cryptography.Primitives",
+          "System.Security.Cryptography.X509Certificates",
+          "System.Security.Principal",
+          "System.Security.Principal.Windows",
+          "System.Security.SecureString",
+          "System.ServiceModel.Web",
+          "System.ServiceProcess",
+          "System.Text.Encoding",
+          "System.Text.Encoding.CodePages",
+          "System.Text.Encoding.Extensions",
+          "System.Text.Encodings.Web",
+          "System.Text.Json",
+          "System.Text.RegularExpressions",
+          "System.Threading",
+          "System.Threading.Channels",
+          "System.Threading.Overlapped",
+          "System.Threading.Tasks",
+          "System.Threading.Tasks.Dataflow",
+          "System.Threading.Tasks.Extensions",
+          "System.Threading.Tasks.Parallel",
+          "System.Threading.Thread",
+          "System.Threading.ThreadPool",
+          "System.Threading.Timer",
+          "System.Transactions",
+          "System.Transactions.Local",
+          "System.ValueTuple",
+          "System.Web",
+          "System.Web.HttpUtility",
+          "System.Windows",
+          "System.Xml",
+          "System.Xml.Linq",
+          "System.Xml.ReaderWriter",
+          "System.Xml.Serialization",
+          "System.Xml.XDocument",
+          "System.Xml.XPath",
+          "System.Xml.XPath.XDocument",
+          "System.Xml.XmlDocument",
+          "System.Xml.XmlSerializer",
+          "WindowsBase",
+          "mscorlib",
+          "netstandard"
+        ],
+        "substitutions": [
+          {
+            "requestedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Core.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\mscorlib.dll",
+            "capturedAssemblyBypassed": true
+          }
+        ],
+        "capturedMonoFrameworkAssembliesLoaded": false
+      },
+      "preflightBodyReplacedByFixture": false,
+      "headerOnlyBodyReplacedByFixture": false,
+      "sizeBodyReplacedByFixture": false,
+      "tableBodyReplacedByFixture": false,
+      "coverageBodyReplacedByFixture": false,
+      "hashFactoryStubbed": false,
+      "limits": "Nondeployable .NET CLR fixture using real synthetic disk files and declared host-platform substitution for legacy framework references; the captured Mono core library/BCL are preserved and pinned but are not executed in this .NET host. Two Preflight read calls and one candidate HeaderOnly stream-read call are instrumented by delegating to their real input helper/API. Logical read bytes and returned buffer lengths are measured; current-thread managed allocation includes reflection/parsing/instrumentation. Hash verification uses actual input SHA256.Create or merged FastHash.Create with its real native/fallback selection, never a digest stub. Units executes AtlasManifest.Sha256 and public ReadVerified, not current DemandLoader.ReadPage or DeferredArt.LoadTexture. The separate pinned Mono crypto test establishes that runtime boundary. This does not establish Mono performance, OS physical disk I/O, live startup/memory improvements, Unity rendering, actual installed asset correctness, or in-game acceptance."
+    },
+    "preview-candidate": {
+      "schema": "startup_hash_installed_clr_fixture/1",
+      "provider": "ByzantinePreview",
+      "candidate": true,
+      "passed": true,
+      "behaviorPassed": true,
+      "headerOnly": true,
+      "failure": null,
+      "inputSha256": "4F4908F844A624E2E6DED617FE1F21232029FAF11F0D0008C5EF25F293F5AF73",
+      "fixtureSha256": "2F48E9528F2A8DD1673F72D4A6394FB087C7E00390279A28E54F76A72DA0F909",
+      "instrumentation": [
+        "Preflight/HeaderOnly.Read proxy to actual input helper",
+        "Preflight/HeaderOnly.Read proxy to actual input helper",
+        "HeaderOnly/Stream.Read delegates to original real stream"
+      ],
+      "measurements": {
+        "validRun": {
+          "reads": {
+            "LogicalReadBytes": 48,
+            "ReturnedBufferBytes": 48,
+            "WholeFileCalls": 0,
+            "HeaderCalls": 2,
+            "StreamReadCalls": 2,
+            "LargestBuffer": 24
+          },
+          "currentThreadAllocatedBytes": 123328,
+          "elapsedMilliseconds": 15,
+          "colourFileBytes": 1048684,
+          "maskFileBytes": 1048715
+        },
+        "validMultiplePages": {
+          "LogicalReadBytes": 96,
+          "ReturnedBufferBytes": 96,
+          "WholeFileCalls": 0,
+          "HeaderCalls": 4,
+          "StreamReadCalls": 4,
+          "LargestBuffer": 24
+        }
+      },
+      "checks": [
+        {
+          "name": "preflight/returned_PNG_buffers_and_logical_reads_are_two_24_byte_headers",
+          "passed": true
+        },
+        {
+          "name": "preflight/candidate_executes_actual_header_reader",
+          "passed": true
+        },
+        {
+          "name": "preflight/production_loop_parses_frame_rectangles_on_later_pages",
+          "passed": true
+        },
+        {
+          "name": "preflight/read_policy_applies_to_each_colour_and_mask_page",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Alert_accepts_all_240_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Alert_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Rest_accepts_all_256_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Rest_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Dig_accepts_all_480_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Dig_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Run_accepts_all_128_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Run_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Attack_accepts_all_2304_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Attack_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Combat_accepts_all_2304_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Combat_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Ladder_accepts_all_96_normal_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_Ladder_rejects_incomplete_track",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_accepts_1142_normal_and_128_alternate_sparse_slots",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_rejects_missing_required_slot",
+          "passed": true
+        },
+        {
+          "name": "coverage/production_main_rejects_forbidden_gap_slot_with_same_frame_count",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_preflight_rejects_colour_mask_mismatch",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_Size_rejects_width_above_4096",
+          "passed": true
+        },
+        {
+          "name": "dimensions/production_Size_rejects_zero_dimension",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_rejects_short_header",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_rejects_invalid_signature",
+          "passed": true
+        },
+        {
+          "name": "headers/production_Size_accepts_existing_4096_boundary",
+          "passed": true
+        },
+        {
+          "name": "files/production_preflight_rejects_missing_mask",
+          "passed": true
+        },
+        {
+          "name": "files/production_preflight_rejects_no_pages",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_malformed_table",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_duplicate_slot",
+          "passed": true
+        },
+        {
+          "name": "table/production_parser_rejects_carrier_bounds",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_matches_empty_boundary_and_large_SHA256_vectors",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_changed_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_duplicate_inventory_entry",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_unrecorded_variant_file",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_path_escape_before_reading",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_rejects_missing_recorded_file",
+          "passed": true
+        },
+        {
+          "name": "hash/production_VerifyHashes_recovers_for_restored_valid_inputs",
+          "passed": true
+        }
+      ],
+      "fixtureHostPlatform": {
+        "policy": "Legacy framework references resolve only to the current .NET host runtime platform inventory; captured Mono framework assemblies are never loaded by this fixture.",
+        "hostCoreLibrary": "System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "hostCoreLibraryLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Private.CoreLib.dll",
+        "allowedPlatformAssemblyNames": [
+          "Microsoft.CSharp",
+          "Microsoft.VisualBasic",
+          "Microsoft.VisualBasic.Core",
+          "Microsoft.Win32.Primitives",
+          "Microsoft.Win32.Registry",
+          "System",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.Collections.Concurrent",
+          "System.Collections.Immutable",
+          "System.Collections.NonGeneric",
+          "System.Collections.Specialized",
+          "System.ComponentModel",
+          "System.ComponentModel.Annotations",
+          "System.ComponentModel.DataAnnotations",
+          "System.ComponentModel.EventBasedAsync",
+          "System.ComponentModel.Primitives",
+          "System.ComponentModel.TypeConverter",
+          "System.Configuration",
+          "System.Console",
+          "System.Core",
+          "System.Data",
+          "System.Data.Common",
+          "System.Data.DataSetExtensions",
+          "System.Diagnostics.Contracts",
+          "System.Diagnostics.Debug",
+          "System.Diagnostics.DiagnosticSource",
+          "System.Diagnostics.FileVersionInfo",
+          "System.Diagnostics.Process",
+          "System.Diagnostics.StackTrace",
+          "System.Diagnostics.TextWriterTraceListener",
+          "System.Diagnostics.Tools",
+          "System.Diagnostics.TraceSource",
+          "System.Diagnostics.Tracing",
+          "System.Drawing",
+          "System.Drawing.Primitives",
+          "System.Dynamic.Runtime",
+          "System.Formats.Asn1",
+          "System.Formats.Tar",
+          "System.Globalization",
+          "System.Globalization.Calendars",
+          "System.Globalization.Extensions",
+          "System.IO",
+          "System.IO.Compression",
+          "System.IO.Compression.Brotli",
+          "System.IO.Compression.FileSystem",
+          "System.IO.Compression.ZipFile",
+          "System.IO.FileSystem",
+          "System.IO.FileSystem.AccessControl",
+          "System.IO.FileSystem.DriveInfo",
+          "System.IO.FileSystem.Primitives",
+          "System.IO.FileSystem.Watcher",
+          "System.IO.IsolatedStorage",
+          "System.IO.MemoryMappedFiles",
+          "System.IO.Pipelines",
+          "System.IO.Pipes",
+          "System.IO.Pipes.AccessControl",
+          "System.IO.UnmanagedMemoryStream",
+          "System.Linq",
+          "System.Linq.Expressions",
+          "System.Linq.Parallel",
+          "System.Linq.Queryable",
+          "System.Memory",
+          "System.Net",
+          "System.Net.Http",
+          "System.Net.Http.Json",
+          "System.Net.HttpListener",
+          "System.Net.Mail",
+          "System.Net.NameResolution",
+          "System.Net.NetworkInformation",
+          "System.Net.Ping",
+          "System.Net.Primitives",
+          "System.Net.Quic",
+          "System.Net.Requests",
+          "System.Net.Security",
+          "System.Net.ServicePoint",
+          "System.Net.Sockets",
+          "System.Net.WebClient",
+          "System.Net.WebHeaderCollection",
+          "System.Net.WebProxy",
+          "System.Net.WebSockets",
+          "System.Net.WebSockets.Client",
+          "System.Numerics",
+          "System.Numerics.Vectors",
+          "System.ObjectModel",
+          "System.Private.CoreLib",
+          "System.Private.DataContractSerialization",
+          "System.Private.Uri",
+          "System.Private.Xml",
+          "System.Private.Xml.Linq",
+          "System.Reflection",
+          "System.Reflection.DispatchProxy",
+          "System.Reflection.Emit",
+          "System.Reflection.Emit.ILGeneration",
+          "System.Reflection.Emit.Lightweight",
+          "System.Reflection.Extensions",
+          "System.Reflection.Metadata",
+          "System.Reflection.Primitives",
+          "System.Reflection.TypeExtensions",
+          "System.Resources.Reader",
+          "System.Resources.ResourceManager",
+          "System.Resources.Writer",
+          "System.Runtime",
+          "System.Runtime.CompilerServices.Unsafe",
+          "System.Runtime.CompilerServices.VisualC",
+          "System.Runtime.Extensions",
+          "System.Runtime.Handles",
+          "System.Runtime.InteropServices",
+          "System.Runtime.InteropServices.JavaScript",
+          "System.Runtime.InteropServices.RuntimeInformation",
+          "System.Runtime.Intrinsics",
+          "System.Runtime.Loader",
+          "System.Runtime.Numerics",
+          "System.Runtime.Serialization",
+          "System.Runtime.Serialization.Formatters",
+          "System.Runtime.Serialization.Json",
+          "System.Runtime.Serialization.Primitives",
+          "System.Runtime.Serialization.Xml",
+          "System.Security",
+          "System.Security.AccessControl",
+          "System.Security.Claims",
+          "System.Security.Cryptography",
+          "System.Security.Cryptography.Algorithms",
+          "System.Security.Cryptography.Cng",
+          "System.Security.Cryptography.Csp",
+          "System.Security.Cryptography.Encoding",
+          "System.Security.Cryptography.OpenSsl",
+          "System.Security.Cryptography.Primitives",
+          "System.Security.Cryptography.X509Certificates",
+          "System.Security.Principal",
+          "System.Security.Principal.Windows",
+          "System.Security.SecureString",
+          "System.ServiceModel.Web",
+          "System.ServiceProcess",
+          "System.Text.Encoding",
+          "System.Text.Encoding.CodePages",
+          "System.Text.Encoding.Extensions",
+          "System.Text.Encodings.Web",
+          "System.Text.Json",
+          "System.Text.RegularExpressions",
+          "System.Threading",
+          "System.Threading.Channels",
+          "System.Threading.Overlapped",
+          "System.Threading.Tasks",
+          "System.Threading.Tasks.Dataflow",
+          "System.Threading.Tasks.Extensions",
+          "System.Threading.Tasks.Parallel",
+          "System.Threading.Thread",
+          "System.Threading.ThreadPool",
+          "System.Threading.Timer",
+          "System.Transactions",
+          "System.Transactions.Local",
+          "System.ValueTuple",
+          "System.Web",
+          "System.Web.HttpUtility",
+          "System.Windows",
+          "System.Xml",
+          "System.Xml.Linq",
+          "System.Xml.ReaderWriter",
+          "System.Xml.Serialization",
+          "System.Xml.XDocument",
+          "System.Xml.XPath",
+          "System.Xml.XPath.XDocument",
+          "System.Xml.XmlDocument",
+          "System.Xml.XmlSerializer",
+          "WindowsBase",
+          "mscorlib",
+          "netstandard"
+        ],
+        "substitutions": [
+          {
+            "requestedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Core.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\mscorlib.dll",
+            "capturedAssemblyBypassed": true
+          }
+        ],
+        "capturedMonoFrameworkAssembliesLoaded": false
+      },
+      "preflightBodyReplacedByFixture": false,
+      "headerOnlyBodyReplacedByFixture": false,
+      "sizeBodyReplacedByFixture": false,
+      "tableBodyReplacedByFixture": false,
+      "coverageBodyReplacedByFixture": false,
+      "hashFactoryStubbed": false,
+      "limits": "Nondeployable .NET CLR fixture using real synthetic disk files and declared host-platform substitution for legacy framework references; the captured Mono core library/BCL are preserved and pinned but are not executed in this .NET host. Two Preflight read calls and one candidate HeaderOnly stream-read call are instrumented by delegating to their real input helper/API. Logical read bytes and returned buffer lengths are measured; current-thread managed allocation includes reflection/parsing/instrumentation. Hash verification uses actual input SHA256.Create or merged FastHash.Create with its real native/fallback selection, never a digest stub. Units executes AtlasManifest.Sha256 and public ReadVerified, not current DemandLoader.ReadPage or DeferredArt.LoadTexture. The separate pinned Mono crypto test establishes that runtime boundary. This does not establish Mono performance, OS physical disk I/O, live startup/memory improvements, Unity rendering, actual installed asset correctness, or in-game acceptance."
+    },
+    "units-scope": [
+      "PASS Units: 3 methods/3 exact call operands; 926 original methods, all metadata/tokens/resources/references/render/native hooks and exact injected source preserved",
+      "PASS rejects silent-baseline",
+      "PASS rejects hash-call",
+      "PASS rejects skip-validation",
+      "PASS rejects native-call-order",
+      "PASS rejects unrelated-method",
+      "PASS rejects original-layout",
+      "PASS rejects static-initializer",
+      "PASS rejects version",
+      "PASS rejects injected-body",
+      "PASS rejects source-binding",
+      "PASS rejects crypto-source-signature",
+      "PASS rejects crypto-source-convention",
+      "PASS rejects crypto-source-count",
+      "PASS rejects crypto-import",
+      "PASS rejects crypto-signature",
+      "PASS rejects crypto-convention",
+      "PASS rejects crypto-module",
+      "PASS rejects reference",
+      "PASS rejects resource"
+    ],
+    "units-determinism": {
+      "sameFrozenInputsSameCandidateBytes": true,
+      "sha256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec"
+    },
+    "units-baseline": {
+      "schema": "startup_hash_installed_clr_fixture/1",
+      "provider": "ByzantineUnits",
+      "candidate": false,
+      "passed": true,
+      "behaviorPassed": true,
+      "headerOnly": null,
+      "failure": null,
+      "inputSha256": "CE2C5759CA85335539785CF9A4177DAA69C410572B8AD913C5B32F72F1B49EB1",
+      "fixtureSha256": "CE423695BAD97846AF90D5862D03127C3D67A4C7430F8E4CA23DC68A9BF8A7D3",
+      "instrumentation": [],
+      "measurements": {},
+      "checks": [
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_0_length_0",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_1_length_3",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_2_length_55",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_3_length_56",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_4_length_63",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_5_length_64",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_6_length_65",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_7_length_65536",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_8_length_1048583",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_accepts_valid_page_mask_and_table_hashes",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_colour_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_mask_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_table_content",
+          "passed": true
+        },
+        {
+          "name": "files/production_ReadVerified_rejects_missing_mask",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_recovers_for_restored_valid_inputs",
+          "passed": true
+        }
+      ],
+      "fixtureHostPlatform": {
+        "policy": "Legacy framework references resolve only to the current .NET host runtime platform inventory; captured Mono framework assemblies are never loaded by this fixture.",
+        "hostCoreLibrary": "System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "hostCoreLibraryLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Private.CoreLib.dll",
+        "allowedPlatformAssemblyNames": [
+          "Microsoft.CSharp",
+          "Microsoft.VisualBasic",
+          "Microsoft.VisualBasic.Core",
+          "Microsoft.Win32.Primitives",
+          "Microsoft.Win32.Registry",
+          "System",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.Collections.Concurrent",
+          "System.Collections.Immutable",
+          "System.Collections.NonGeneric",
+          "System.Collections.Specialized",
+          "System.ComponentModel",
+          "System.ComponentModel.Annotations",
+          "System.ComponentModel.DataAnnotations",
+          "System.ComponentModel.EventBasedAsync",
+          "System.ComponentModel.Primitives",
+          "System.ComponentModel.TypeConverter",
+          "System.Configuration",
+          "System.Console",
+          "System.Core",
+          "System.Data",
+          "System.Data.Common",
+          "System.Data.DataSetExtensions",
+          "System.Diagnostics.Contracts",
+          "System.Diagnostics.Debug",
+          "System.Diagnostics.DiagnosticSource",
+          "System.Diagnostics.FileVersionInfo",
+          "System.Diagnostics.Process",
+          "System.Diagnostics.StackTrace",
+          "System.Diagnostics.TextWriterTraceListener",
+          "System.Diagnostics.Tools",
+          "System.Diagnostics.TraceSource",
+          "System.Diagnostics.Tracing",
+          "System.Drawing",
+          "System.Drawing.Primitives",
+          "System.Dynamic.Runtime",
+          "System.Formats.Asn1",
+          "System.Formats.Tar",
+          "System.Globalization",
+          "System.Globalization.Calendars",
+          "System.Globalization.Extensions",
+          "System.IO",
+          "System.IO.Compression",
+          "System.IO.Compression.Brotli",
+          "System.IO.Compression.FileSystem",
+          "System.IO.Compression.ZipFile",
+          "System.IO.FileSystem",
+          "System.IO.FileSystem.AccessControl",
+          "System.IO.FileSystem.DriveInfo",
+          "System.IO.FileSystem.Primitives",
+          "System.IO.FileSystem.Watcher",
+          "System.IO.IsolatedStorage",
+          "System.IO.MemoryMappedFiles",
+          "System.IO.Pipelines",
+          "System.IO.Pipes",
+          "System.IO.Pipes.AccessControl",
+          "System.IO.UnmanagedMemoryStream",
+          "System.Linq",
+          "System.Linq.Expressions",
+          "System.Linq.Parallel",
+          "System.Linq.Queryable",
+          "System.Memory",
+          "System.Net",
+          "System.Net.Http",
+          "System.Net.Http.Json",
+          "System.Net.HttpListener",
+          "System.Net.Mail",
+          "System.Net.NameResolution",
+          "System.Net.NetworkInformation",
+          "System.Net.Ping",
+          "System.Net.Primitives",
+          "System.Net.Quic",
+          "System.Net.Requests",
+          "System.Net.Security",
+          "System.Net.ServicePoint",
+          "System.Net.Sockets",
+          "System.Net.WebClient",
+          "System.Net.WebHeaderCollection",
+          "System.Net.WebProxy",
+          "System.Net.WebSockets",
+          "System.Net.WebSockets.Client",
+          "System.Numerics",
+          "System.Numerics.Vectors",
+          "System.ObjectModel",
+          "System.Private.CoreLib",
+          "System.Private.DataContractSerialization",
+          "System.Private.Uri",
+          "System.Private.Xml",
+          "System.Private.Xml.Linq",
+          "System.Reflection",
+          "System.Reflection.DispatchProxy",
+          "System.Reflection.Emit",
+          "System.Reflection.Emit.ILGeneration",
+          "System.Reflection.Emit.Lightweight",
+          "System.Reflection.Extensions",
+          "System.Reflection.Metadata",
+          "System.Reflection.Primitives",
+          "System.Reflection.TypeExtensions",
+          "System.Resources.Reader",
+          "System.Resources.ResourceManager",
+          "System.Resources.Writer",
+          "System.Runtime",
+          "System.Runtime.CompilerServices.Unsafe",
+          "System.Runtime.CompilerServices.VisualC",
+          "System.Runtime.Extensions",
+          "System.Runtime.Handles",
+          "System.Runtime.InteropServices",
+          "System.Runtime.InteropServices.JavaScript",
+          "System.Runtime.InteropServices.RuntimeInformation",
+          "System.Runtime.Intrinsics",
+          "System.Runtime.Loader",
+          "System.Runtime.Numerics",
+          "System.Runtime.Serialization",
+          "System.Runtime.Serialization.Formatters",
+          "System.Runtime.Serialization.Json",
+          "System.Runtime.Serialization.Primitives",
+          "System.Runtime.Serialization.Xml",
+          "System.Security",
+          "System.Security.AccessControl",
+          "System.Security.Claims",
+          "System.Security.Cryptography",
+          "System.Security.Cryptography.Algorithms",
+          "System.Security.Cryptography.Cng",
+          "System.Security.Cryptography.Csp",
+          "System.Security.Cryptography.Encoding",
+          "System.Security.Cryptography.OpenSsl",
+          "System.Security.Cryptography.Primitives",
+          "System.Security.Cryptography.X509Certificates",
+          "System.Security.Principal",
+          "System.Security.Principal.Windows",
+          "System.Security.SecureString",
+          "System.ServiceModel.Web",
+          "System.ServiceProcess",
+          "System.Text.Encoding",
+          "System.Text.Encoding.CodePages",
+          "System.Text.Encoding.Extensions",
+          "System.Text.Encodings.Web",
+          "System.Text.Json",
+          "System.Text.RegularExpressions",
+          "System.Threading",
+          "System.Threading.Channels",
+          "System.Threading.Overlapped",
+          "System.Threading.Tasks",
+          "System.Threading.Tasks.Dataflow",
+          "System.Threading.Tasks.Extensions",
+          "System.Threading.Tasks.Parallel",
+          "System.Threading.Thread",
+          "System.Threading.ThreadPool",
+          "System.Threading.Timer",
+          "System.Transactions",
+          "System.Transactions.Local",
+          "System.ValueTuple",
+          "System.Web",
+          "System.Web.HttpUtility",
+          "System.Windows",
+          "System.Xml",
+          "System.Xml.Linq",
+          "System.Xml.ReaderWriter",
+          "System.Xml.Serialization",
+          "System.Xml.XDocument",
+          "System.Xml.XPath",
+          "System.Xml.XPath.XDocument",
+          "System.Xml.XmlDocument",
+          "System.Xml.XmlSerializer",
+          "WindowsBase",
+          "mscorlib",
+          "netstandard"
+        ],
+        "substitutions": [
+          {
+            "requestedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Core.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\mscorlib.dll",
+            "capturedAssemblyBypassed": true
+          }
+        ],
+        "capturedMonoFrameworkAssembliesLoaded": false
+      },
+      "preflightBodyReplacedByFixture": false,
+      "headerOnlyBodyReplacedByFixture": false,
+      "sizeBodyReplacedByFixture": false,
+      "tableBodyReplacedByFixture": false,
+      "coverageBodyReplacedByFixture": false,
+      "hashFactoryStubbed": false,
+      "limits": "Nondeployable .NET CLR fixture using real synthetic disk files and declared host-platform substitution for legacy framework references; the captured Mono core library/BCL are preserved and pinned but are not executed in this .NET host. Two Preflight read calls and one candidate HeaderOnly stream-read call are instrumented by delegating to their real input helper/API. Logical read bytes and returned buffer lengths are measured; current-thread managed allocation includes reflection/parsing/instrumentation. Hash verification uses actual input SHA256.Create or merged FastHash.Create with its real native/fallback selection, never a digest stub. Units executes AtlasManifest.Sha256 and public ReadVerified, not current DemandLoader.ReadPage or DeferredArt.LoadTexture. The separate pinned Mono crypto test establishes that runtime boundary. This does not establish Mono performance, OS physical disk I/O, live startup/memory improvements, Unity rendering, actual installed asset correctness, or in-game acceptance."
+    },
+    "units-candidate": {
+      "schema": "startup_hash_installed_clr_fixture/1",
+      "provider": "ByzantineUnits",
+      "candidate": true,
+      "passed": true,
+      "behaviorPassed": true,
+      "headerOnly": null,
+      "failure": null,
+      "inputSha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+      "fixtureSha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+      "instrumentation": [],
+      "measurements": {},
+      "checks": [
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_0_length_0",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_1_length_3",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_2_length_55",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_3_length_56",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_4_length_63",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_5_length_64",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_6_length_65",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_7_length_65536",
+          "passed": true
+        },
+        {
+          "name": "hash/production_AtlasManifest_Sha256_matches_vector_8_length_1048583",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_accepts_valid_page_mask_and_table_hashes",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_colour_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_mask_content",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_rejects_changed_table_content",
+          "passed": true
+        },
+        {
+          "name": "files/production_ReadVerified_rejects_missing_mask",
+          "passed": true
+        },
+        {
+          "name": "hash/production_ReadVerified_recovers_for_restored_valid_inputs",
+          "passed": true
+        }
+      ],
+      "fixtureHostPlatform": {
+        "policy": "Legacy framework references resolve only to the current .NET host runtime platform inventory; captured Mono framework assemblies are never loaded by this fixture.",
+        "hostCoreLibrary": "System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+        "hostCoreLibraryLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Private.CoreLib.dll",
+        "allowedPlatformAssemblyNames": [
+          "Microsoft.CSharp",
+          "Microsoft.VisualBasic",
+          "Microsoft.VisualBasic.Core",
+          "Microsoft.Win32.Primitives",
+          "Microsoft.Win32.Registry",
+          "System",
+          "System.AppContext",
+          "System.Buffers",
+          "System.Collections",
+          "System.Collections.Concurrent",
+          "System.Collections.Immutable",
+          "System.Collections.NonGeneric",
+          "System.Collections.Specialized",
+          "System.ComponentModel",
+          "System.ComponentModel.Annotations",
+          "System.ComponentModel.DataAnnotations",
+          "System.ComponentModel.EventBasedAsync",
+          "System.ComponentModel.Primitives",
+          "System.ComponentModel.TypeConverter",
+          "System.Configuration",
+          "System.Console",
+          "System.Core",
+          "System.Data",
+          "System.Data.Common",
+          "System.Data.DataSetExtensions",
+          "System.Diagnostics.Contracts",
+          "System.Diagnostics.Debug",
+          "System.Diagnostics.DiagnosticSource",
+          "System.Diagnostics.FileVersionInfo",
+          "System.Diagnostics.Process",
+          "System.Diagnostics.StackTrace",
+          "System.Diagnostics.TextWriterTraceListener",
+          "System.Diagnostics.Tools",
+          "System.Diagnostics.TraceSource",
+          "System.Diagnostics.Tracing",
+          "System.Drawing",
+          "System.Drawing.Primitives",
+          "System.Dynamic.Runtime",
+          "System.Formats.Asn1",
+          "System.Formats.Tar",
+          "System.Globalization",
+          "System.Globalization.Calendars",
+          "System.Globalization.Extensions",
+          "System.IO",
+          "System.IO.Compression",
+          "System.IO.Compression.Brotli",
+          "System.IO.Compression.FileSystem",
+          "System.IO.Compression.ZipFile",
+          "System.IO.FileSystem",
+          "System.IO.FileSystem.AccessControl",
+          "System.IO.FileSystem.DriveInfo",
+          "System.IO.FileSystem.Primitives",
+          "System.IO.FileSystem.Watcher",
+          "System.IO.IsolatedStorage",
+          "System.IO.MemoryMappedFiles",
+          "System.IO.Pipelines",
+          "System.IO.Pipes",
+          "System.IO.Pipes.AccessControl",
+          "System.IO.UnmanagedMemoryStream",
+          "System.Linq",
+          "System.Linq.Expressions",
+          "System.Linq.Parallel",
+          "System.Linq.Queryable",
+          "System.Memory",
+          "System.Net",
+          "System.Net.Http",
+          "System.Net.Http.Json",
+          "System.Net.HttpListener",
+          "System.Net.Mail",
+          "System.Net.NameResolution",
+          "System.Net.NetworkInformation",
+          "System.Net.Ping",
+          "System.Net.Primitives",
+          "System.Net.Quic",
+          "System.Net.Requests",
+          "System.Net.Security",
+          "System.Net.ServicePoint",
+          "System.Net.Sockets",
+          "System.Net.WebClient",
+          "System.Net.WebHeaderCollection",
+          "System.Net.WebProxy",
+          "System.Net.WebSockets",
+          "System.Net.WebSockets.Client",
+          "System.Numerics",
+          "System.Numerics.Vectors",
+          "System.ObjectModel",
+          "System.Private.CoreLib",
+          "System.Private.DataContractSerialization",
+          "System.Private.Uri",
+          "System.Private.Xml",
+          "System.Private.Xml.Linq",
+          "System.Reflection",
+          "System.Reflection.DispatchProxy",
+          "System.Reflection.Emit",
+          "System.Reflection.Emit.ILGeneration",
+          "System.Reflection.Emit.Lightweight",
+          "System.Reflection.Extensions",
+          "System.Reflection.Metadata",
+          "System.Reflection.Primitives",
+          "System.Reflection.TypeExtensions",
+          "System.Resources.Reader",
+          "System.Resources.ResourceManager",
+          "System.Resources.Writer",
+          "System.Runtime",
+          "System.Runtime.CompilerServices.Unsafe",
+          "System.Runtime.CompilerServices.VisualC",
+          "System.Runtime.Extensions",
+          "System.Runtime.Handles",
+          "System.Runtime.InteropServices",
+          "System.Runtime.InteropServices.JavaScript",
+          "System.Runtime.InteropServices.RuntimeInformation",
+          "System.Runtime.Intrinsics",
+          "System.Runtime.Loader",
+          "System.Runtime.Numerics",
+          "System.Runtime.Serialization",
+          "System.Runtime.Serialization.Formatters",
+          "System.Runtime.Serialization.Json",
+          "System.Runtime.Serialization.Primitives",
+          "System.Runtime.Serialization.Xml",
+          "System.Security",
+          "System.Security.AccessControl",
+          "System.Security.Claims",
+          "System.Security.Cryptography",
+          "System.Security.Cryptography.Algorithms",
+          "System.Security.Cryptography.Cng",
+          "System.Security.Cryptography.Csp",
+          "System.Security.Cryptography.Encoding",
+          "System.Security.Cryptography.OpenSsl",
+          "System.Security.Cryptography.Primitives",
+          "System.Security.Cryptography.X509Certificates",
+          "System.Security.Principal",
+          "System.Security.Principal.Windows",
+          "System.Security.SecureString",
+          "System.ServiceModel.Web",
+          "System.ServiceProcess",
+          "System.Text.Encoding",
+          "System.Text.Encoding.CodePages",
+          "System.Text.Encoding.Extensions",
+          "System.Text.Encodings.Web",
+          "System.Text.Json",
+          "System.Text.RegularExpressions",
+          "System.Threading",
+          "System.Threading.Channels",
+          "System.Threading.Overlapped",
+          "System.Threading.Tasks",
+          "System.Threading.Tasks.Dataflow",
+          "System.Threading.Tasks.Extensions",
+          "System.Threading.Tasks.Parallel",
+          "System.Threading.Thread",
+          "System.Threading.ThreadPool",
+          "System.Threading.Timer",
+          "System.Transactions",
+          "System.Transactions.Local",
+          "System.ValueTuple",
+          "System.Web",
+          "System.Web.HttpUtility",
+          "System.Windows",
+          "System.Xml",
+          "System.Xml.Linq",
+          "System.Xml.ReaderWriter",
+          "System.Xml.Serialization",
+          "System.Xml.XDocument",
+          "System.Xml.XPath",
+          "System.Xml.XPath.XDocument",
+          "System.Xml.XmlDocument",
+          "System.Xml.XmlSerializer",
+          "WindowsBase",
+          "mscorlib",
+          "netstandard"
+        ],
+        "substitutions": [
+          {
+            "requestedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\System.Core.dll",
+            "capturedAssemblyBypassed": true
+          },
+          {
+            "requestedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedAssembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+            "selectedLocation": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App\\9.0.13\\mscorlib.dll",
+            "capturedAssemblyBypassed": true
+          }
+        ],
+        "capturedMonoFrameworkAssembliesLoaded": false
+      },
+      "preflightBodyReplacedByFixture": false,
+      "headerOnlyBodyReplacedByFixture": false,
+      "sizeBodyReplacedByFixture": false,
+      "tableBodyReplacedByFixture": false,
+      "coverageBodyReplacedByFixture": false,
+      "hashFactoryStubbed": false,
+      "limits": "Nondeployable .NET CLR fixture using real synthetic disk files and declared host-platform substitution for legacy framework references; the captured Mono core library/BCL are preserved and pinned but are not executed in this .NET host. Two Preflight read calls and one candidate HeaderOnly stream-read call are instrumented by delegating to their real input helper/API. Logical read bytes and returned buffer lengths are measured; current-thread managed allocation includes reflection/parsing/instrumentation. Hash verification uses actual input SHA256.Create or merged FastHash.Create with its real native/fallback selection, never a digest stub. Units executes AtlasManifest.Sha256 and public ReadVerified, not current DemandLoader.ReadPage or DeferredArt.LoadTexture. The separate pinned Mono crypto test establishes that runtime boundary. This does not establish Mono performance, OS physical disk I/O, live startup/memory improvements, Unity rendering, actual installed asset correctness, or in-game acceptance."
+    }
+  },
+  "coverage": "Actual installed/candidate Hoplite preflight and public manifest/hash methods run in nondeployable CLR fixtures using the .NET host platform libraries. Captured Mono/BCL files remain pinned and are executed separately by the pure hash regression. Other artwork factory operands are checked structurally; render/first-demand callbacks are not executed. The exact pinned game Mono runtime executes the compiled hash helper for digest, incremental/reuse/disposal/error and bounded synthetic throughput checks. Native crypto failure controls use declared boundaries. Whole game startup time, physical memory, GPU/renderer callbacks and author acceptance remain unverified. Existing demand loading is preserved, with no cache, integrity removal or texture eviction added.",
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-12T20:54:28.8997703+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "beforeABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "candidateABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "explicitCandidateABI": {
+    "Preview": "PASS: 1 assemblies link against SE 2.14.1.0; 1 warnings.",
+    "Units": "PASS: 1 assemblies link against SE 2.14.1.0; 2 warnings."
+  },
+  "postInstallABI": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "otherFilesPreserved": 4962,
+  "nonTargetExecutableStackPreserved": true,
+  "genericReceipt": {
+    "path": "_work/startup-followup-20261012/export-a5a3501681/install-receipts/20261012-155910.json",
+    "sha256": "af6d15edaa1ec428aebd5155b87f8e922074cf0507db31b36132b6a6fb329c4e",
+    "schema": "byzantine_abi_migration_install/1",
+    "backup": "BepInEx/plugins_archive/abi-migration-20261012-155910",
+    "newFiles": [
+      {
+        "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+        "sha256": "4F4908F844A624E2E6DED617FE1F21232029FAF11F0D0008C5EF25F293F5AF73",
+        "inputSha256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0",
+        "sourceCommit": "a5a3501681da3e504773a023f84a5ac6aa5f96fc",
+        "version": "0.1.12",
+        "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+      },
+      {
+        "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+        "sha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+        "inputSha256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+        "sourceCommit": "a5a3501681da3e504773a023f84a5ac6aa5f96fc",
+        "version": "0.1.71",
+        "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+      }
+    ]
+  },
+  "review": {
+    "originalSHA256": "be4c0923c16ed239788823de0077461ed73c7fa1ec3674176849e79b52ecd029",
+    "portableSHA256": "be4c0923c16ed239788823de0077461ed73c7fa1ec3674176849e79b52ecd029"
+  },
+  "rollbackDryRun": "PASS",
+  "lockReleased": true,
+  "gameStartedOrControlled": false,
+  "backgroundTasksTerminated": false,
+  "liveAcceptance": "PENDING",
+  "failedPriorInstallation": "runtime/startup-art-20261012/FOLLOWUP_2026-10-12.md"
+}

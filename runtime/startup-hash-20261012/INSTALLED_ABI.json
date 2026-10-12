@@ -1,0 +1,2494 @@
+{
+  "Tool": "AbiCheck/1",
+  "CheckedAtUtc": "2026-10-12T20:59:32.0526567Z",
+  "GamePath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "SeDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\000shcdese",
+  "SeVersion": "2.14.1.0",
+  "SeSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "BaselineSeDir": null,
+  "BaselineSeVersion": null,
+  "NativeDll": "Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll",
+  "NativeSha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "SeHookPatterns": 370,
+  "SeHookMatches": 370,
+  "Summary": {
+    "Targets": 29,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 8
+  },
+  "Plugins": [
+    {
+      "Path": "BepInEx/plugins/ByzantineAbiGuard/ByzantineAbiGuard.dll",
+      "Sha256": "0F348BA45675D6B3C4E25842EDF88E334D80C90901EACA643ED88B399923D8E7",
+      "Assembly": "ByzantineAbiGuard 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "Mono.Cecil",
+          "Version": "0.10.4.0",
+          "Resolved": "BepInEx/core/Mono.Cecil.dll",
+          "ResolvedVersion": "0.10.4.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
+      "Sha256": "BE1DE02329243E16B4508ECCE2C065F1D29DB85193B1B49E9F43122B8774FD67",
+      "Assembly": "ByzantineArmorerUI 0.2.5.0",
+      "Status": "OK",
+      "NativeSites": 5,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll",
+      "Sha256": "CCC69AA48D0866CCE8F118533930A637FED0C35CE2A86EBB8E6BD3BAB3A85559",
+      "Assembly": "ByzantineBorderRiderActions 0.1.1.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll",
+      "Sha256": "8F383BA725B3FF6DDCCC3835EAD6C21F060033716C159396A36F2A5912C69839",
+      "Assembly": "ByzantineCombatAudio 0.2.0.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 3,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.12.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.AudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.AudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "RangedHurtRoute.FunctionRva [0x192750,+16) overlaps the SE hook pattern at 0x192750 (+28)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll",
+      "Sha256": "E39ABDD2836312D83332E55FBA4A2A46657EB4053FF5D9A46CA26779EA8AB4E0",
+      "Assembly": "ByzantineGoodsIntegration 0.1.1.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll",
+      "Sha256": "52242C82FF60E97798A50F86EF0DB0F5FDBE7FD4374D6F43F1050A5658349717",
+      "Assembly": "ByzantineHopliteBalance 0.3.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.12.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+      "Sha256": "E3B90F33A454DA2423BC1AD935C8319EFDF3889C7EF6BFCD7AE684556B71A0C2",
+      "Assembly": "ByzantineIconBearerController 0.1.8.0",
+      "Status": "OK",
+      "NativeSites": 3,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "ByzantineTeamHeraldry",
+          "Version": "0.1.0.0",
+          "Resolved": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+          "ResolvedVersion": "0.1.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll",
+      "Sha256": "4CDCF0641EE196C136A74267FA3CE1626E03727AC7A712F9253E72FD1C8D8D84",
+      "Assembly": "ByzantineMountedHybrid 0.1.4.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 6,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Iced",
+          "Version": "1.21.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/Iced.dll",
+          "ResolvedVersion": "1.21.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "HybridController.InstallCore:HybridController.RequireCallable(rva) [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)",
+          "UsedBy": null
+        },
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "HybridController.InstallCore:NativeGuard.RequireImageBytes(rva) [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+      "Sha256": "A8CDE536CF27A16AB5069377C603E3226CF35830236B93ABEBE61130E12B5673",
+      "Assembly": "ByzantineNaval 0.2.8.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 22,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "ByzantineSdk",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "Iced",
+          "Version": "1.21.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/Iced.dll",
+          "ResolvedVersion": "1.21.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.InputLegacyModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.InputLegacyModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "ShipNativeNavigation..ctor:pattern [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "Sha256": "4F4908F844A624E2E6DED617FE1F21232029FAF11F0D0008C5EF25F293F5AF73",
+      "Assembly": "ByzantinePreview 0.1.10.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 7,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.AudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.AudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Numerics",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Numerics.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "ByzantineTeamHeraldry",
+          "Version": "0.1.0.0",
+          "Resolved": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+          "ResolvedVersion": "0.1.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "HopliteAudioRuntime.Install:HopliteAudioRuntime.Guard(rva) [0xEDF0,+16) overlaps the SE hook pattern at 0xEDF0 (+14)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll",
+      "Sha256": "518B03F61C150410332D83A04220BC0383CFA38D4618567B54BA08C939A0FB46",
+      "Assembly": "ByzantineRawhide 0.1.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll",
+      "Sha256": "754C3A81A1CB714D0352E4E3E4703622011139F28D34F03481704CF127519887",
+      "Assembly": "ByzantineRosterBalance 0.1.4.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.12.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "Sha256": "ED3B4AF6F37C7325A32D5561D0310A3136AE7827DA0E9C077894D78175D95BD0",
+      "Assembly": "ByzantineSdk 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 10,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Iced",
+          "Version": "1.21.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/Iced.dll",
+          "ResolvedVersion": "1.21.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+      "Sha256": "CBF9E74F547E1213D0F1B79AD2D4AF88364EA7C5AAE867FC4C974597DD857B2F",
+      "Assembly": "ByzantineTeamHeraldry 0.1.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "Sha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+      "Assembly": "ByzantineUnits 0.1.69.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 20,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "PolyHook2.NET",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.AudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.AudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Numerics",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Numerics.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "ByzantineTeamHeraldry",
+          "Version": "0.1.0.0",
+          "Resolved": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+          "ResolvedVersion": "0.1.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "FireSiphonerCombat.IgniteRva [0x9C120,+16) overlaps the SE hook pattern at 0x9C120 (+14)",
+          "UsedBy": null
+        },
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "FireSiphonerRange.PlanRva [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineVanguardBalance.dll",
+      "Sha256": "3FF8A29A1FE417062429F7C5D764CF8E4E661073597FC1E07E1A0D638DDD47C9",
+      "Assembly": "ByzantineVanguardBalance 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.12.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll",
+      "Sha256": "A3CABE615A5009C3D96C45D8452C35BE7B7E127BCE0DFB6EFD73A2543ED9DBD0",
+      "Assembly": "ByzantineVanguardLiveSliceProbe 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 1,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/CrusaderDEHandicap/CrusaderDEHandicap.dll",
+      "Sha256": "35CF71657903D9415C44367B93C5F4C2A97C884A6D1962B5D6D1A68C2DC94454",
+      "Assembly": "CrusaderDEHandicap 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.8.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "Tomlyn",
+          "Version": "0.19.0.0",
+          "Resolved": "BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll",
+          "ResolvedVersion": "0.19.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll",
+      "Sha256": "A7D2EA40533A5A912BC6A64AB8F1347E60FE92EA0AB456D423B64DB2214C904B",
+      "Assembly": "Tomlyn 0.19.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "netstandard",
+          "Version": "2.0.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/netstandard.dll",
+          "ResolvedVersion": "2.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/HospitallerTest/HospitallerTest.dll",
+      "Sha256": "2505103B6A964D178B58BDB60383053F74F0A2152F511F2E11F07FD7B9745BA5",
+      "Assembly": "HospitallerTest 0.1.3.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Text.Json",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Text.Json.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.AudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.AudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll",
+      "Sha256": "3DD767D12A339AB81B85AB10E2B1719E880B47447F4C5F2516588666A1B58D87",
+      "Assembly": "LandscapeAnimals 0.2.1.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll",
+      "Sha256": "A944C7C400C04D14F1BD95138F29158351C27502E1C6A0BF187A7A4099C5D017",
+      "Assembly": "LandscapeThemes 0.4.2.0",
+      "Status": "OK-WITH-WARNINGS",
+      "NativeSites": 2,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.12.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "RedBird.Core",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Core.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Abstractions",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.X64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.X64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "RedBird.Backends.NativeX64",
+          "Version": "1.5.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+          "ResolvedVersion": "1.5.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Microsoft.Extensions.Logging.Abstractions",
+          "Version": "10.0.0.12",
+          "Resolved": "BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+          "ResolvedVersion": "10.0.0.12",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.TilemapModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.TilemapModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": [
+        {
+          "Kind": "NATIVE-SITE-SHARED",
+          "Member": "TerrainPlacementObserver.RefreshRva [0xD90D0,+16) overlaps the SE hook pattern at 0xD90D0 (+34)",
+          "UsedBy": null
+        }
+      ]
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/Assembly-CSharp.dll",
+      "Sha256": "7EDE892F5B02EEB5AF92D443AF222BE2150A6E4F8B4F99B1C784A24A0C879331",
+      "Assembly": "Assembly-CSharp 0.0.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.UnityWebRequestModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "mcpiroman.UnityNativeTool",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mcpiroman.UnityNativeTool.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.TilemapModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.TilemapModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "com.rlabrecque.steamworks.net",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/com.rlabrecque.steamworks.net.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.AudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.AudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.GridModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.GridModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.Physics2DModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.Physics2DModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.UIModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.UIModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.UI",
+          "Version": "1.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.UI.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Vuplex.WebView",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Vuplex.WebView.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.InputLegacyModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.InputLegacyModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.JSONSerializeModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "CodeStage.AFPSCounter.Runtime",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/CodeStage.AFPSCounter.Runtime.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.IMGUIModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.IMGUIModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.UnityWebRequestAudioModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/LorrdySubject.dll",
+      "Sha256": "BA7F331FF4E6BAD7FC110FAF82EFA637B747F82604BD459636BBC81A43C47692",
+      "Assembly": "LorrdySubject 1.0.0.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "1.23.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/System.Buffers.dll",
+      "Sha256": "2D78D770C9CB997199154AE8C018B9F1D1EFBC86729F7264DDE6DBAD2A12CAC3",
+      "Assembly": "System.Buffers 4.0.5.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/System.Memory.dll",
+      "Sha256": "D5E8E4866F9CFA66F7765660F84B210198893E55335487AFE5EBDA342C0E913D",
+      "Assembly": "System.Memory 4.0.5.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Numerics.Vectors",
+          "Version": "4.1.6.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Numerics.Vectors.dll",
+          "ResolvedVersion": "4.1.6.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Runtime.CompilerServices.Unsafe",
+          "Version": "6.0.3.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Runtime.CompilerServices.Unsafe.dll",
+          "ResolvedVersion": "6.0.3.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Buffers",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Buffers.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/System.Numerics.Vectors.dll",
+      "Sha256": "20C2FA81B8C70D651099D762954F285FD4F942E63B2D7217C145DAB8D4B2F4C9",
+      "Assembly": "System.Numerics.Vectors 4.1.6.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Numerics",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Numerics.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/lorrdysubject/System.Runtime.CompilerServices.Unsafe.dll",
+      "Sha256": "08CBD7278B66F1E68425A82D4B97181A4130D93E3DD91831407ABA7212CCDACF",
+      "Assembly": "System.Runtime.CompilerServices.Unsafe 6.0.3.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    },
+    {
+      "Path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+      "Sha256": "6E40723B1347A3D8A3F44C87157C63C25ED350A3CB07607060EBEB3B4F8B567C",
+      "Assembly": "StrongholdStaticPreview 0.5.5.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.4",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.0.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": "version differs (simple-name binding)"
+        },
+        {
+          "Name": "System.Memory",
+          "Version": "4.0.5.0",
+          "Resolved": "BepInEx/plugins/000shcdese/System.Memory.dll",
+          "ResolvedVersion": "4.0.5.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "Noesis.NoesisGUI",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "R3",
+          "Version": "1.3.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/R3.dll",
+          "ResolvedVersion": "1.3.1.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "ByzantineSdk",
+          "Version": "1.0.0.0",
+          "Resolved": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+          "ResolvedVersion": "1.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    }
+  ]
+}
