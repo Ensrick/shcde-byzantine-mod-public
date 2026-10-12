@@ -1,0 +1,2234 @@
+{
+  "schema": 1,
+  "issue": "PERF-01 / GitHub #60",
+  "authorReport": "It took a very long time",
+  "liveReview": "FAILED",
+  "installationRecord": "runtime/startup-art-20261012/INSTALL.json",
+  "sourceCommit": "0fcff847ebb2017c5f3f4b82a70a41e8440d290b",
+  "collection": "2026-10-12 15:11:42 America/Chicago",
+  "rawCapture": "_work/startup-followup-20261012/20261012-151142/capture",
+  "copiesStable": true,
+  "copiedFiles": 444,
+  "files": [
+    {
+      "path": "BepInEx/LogOutput.log",
+      "size": 190707,
+      "sha256": "52c1a88e0163f11a79b292809353686bbe3636542b408dc0571379dd6417896c"
+    },
+    {
+      "path": "Unity/Player.log",
+      "size": 212623,
+      "sha256": "554bcfddd96d531361799a0ac47f66d3503025a1a08df2597ae15ad4ae066a12"
+    },
+    {
+      "path": "Unity/Player-prev.log",
+      "size": 222637,
+      "sha256": "3a2eb8aba57a95573e2b68d7213efe00c90f954bcfc686c932011a28f027b09c"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ARM64/lua54.dll",
+      "size": 519168,
+      "sha256": "c21a8ee06181f33fca889bdaaa04a2eccde8722325a935d2075f00b605ee77a2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Blake3.dll",
+      "size": 16384,
+      "sha256": "1258402a7ff3ac460f1b3aee7dd20a61fee9487d69406e442e1339d48a1f7624"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/blake3_dotnet.dll",
+      "size": 398336,
+      "sha256": "4bc8bd9869144b57c58b51a85915fd51e0d22f91e9cf7d6809341e85ab56f720"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/aobcache.json",
+      "size": 21991,
+      "sha256": "fbe35a3db142b991a1a4ab2ff4298f7ef6a21a7053171224ed1a793cb0b69baa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/localization/de-DE.json",
+      "size": 22352,
+      "sha256": "b21e733888a162f820b9adc10a64cf82a94ca4f8715cd1a84c599f3bf073a86f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/localization/en-US.json",
+      "size": 21807,
+      "sha256": "55006f92e21ee34ecc367c08f263e72b42cab6adcc000d11d88740f06165a452"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/localization/ja-JP.json",
+      "size": 22773,
+      "sha256": "64eb8fea14380b82cca2c5a09a8c7b6e7cc912dc52ec0b35ecca9e6aa88cd202"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/localization/pl-PL.json",
+      "size": 21900,
+      "sha256": "8c3f4cfaaa3671479aca72c3f9d2285f0f0d0bc96d8a440893cf1eed9307aa30"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/data/localization/zh-CN.json",
+      "size": 21223,
+      "sha256": "6a08ac4160f345e26617319b3851514c7896f82a45da6ce8ad39394d3287ef24"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Iced.dll",
+      "size": 1894912,
+      "sha256": "cc915d1c2e7be60933c5b129842ca3d08d1fe3cda6c6d6ade8824dcdde16191f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ICSharpCode.SharpZipLib.dll",
+      "size": 253952,
+      "sha256": "cb9c05b5a1e1db26ff43490ee26f2e02abae3f321d2dd5ddd43a68da48eab83d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ImCTE.NET.dll",
+      "size": 19968,
+      "sha256": "b903b77bd2ce5de76f0f840c522b5c99750e57809b2f0ffaa559913a2639e6d0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ImGui.NET.dll",
+      "size": 340480,
+      "sha256": "24e65586dcfbc8ccf13426586c2b854f6ca747c2a1ca3232991bf50d285502ba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ImNodes.NET.dll",
+      "size": 32256,
+      "sha256": "024052c39af1ef8afdfd415a280f227fd11aefe65b70c00dd21bc457ffa213c4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ImPlot.NET.dll",
+      "size": 498176,
+      "sha256": "71b05552988290724c6ba546dcc309161e8533b80b5d5a16c76d32258a0c887e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/ImPlot3D.NET.dll",
+      "size": 136192,
+      "sha256": "a0116ba8818813d90e2fb0cedd1fc3e0bde4bc72338922569123d145cd167fe1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/info.json",
+      "size": 447,
+      "sha256": "88f1540a9f97321c483ec29178dfcdcb235690ece748d6192ad3f89f902cce05"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/KeraLua.dll",
+      "size": 30720,
+      "sha256": "02095f7fe9d24c0999e2bd073038a1161b569c1a64be894804116d5b195a858e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Lepo.i18n.dll",
+      "size": 22528,
+      "sha256": "cdb6f31b609cc0c2092e179dda995115f2a5840eeb5283e8ec2b63f7d95afb9f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Lepo.i18n.Json.dll",
+      "size": 16384,
+      "sha256": "905557ef9de682a747f7ede440f8090411f5d073bd977f60b1c321315c10cf4b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/lua54.dll",
+      "size": 521728,
+      "sha256": "a563b9210be2868728092e82d88d75edcd9c8d95ed0eb399942b16bd4c88b87a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/MessagePack.Annotations.dll",
+      "size": 18432,
+      "sha256": "d6d77e65edef6b60ce8fb9e5cba402d70fd97d1401c240c8b2c5389e08009315"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/MessagePack.dll",
+      "size": 380416,
+      "sha256": "dddf11570bc44c5b7a99d46de3e276d0ba1889f8b6e44326bde934efd248dd07"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Bcl.AsyncInterfaces.dll",
+      "size": 27944,
+      "sha256": "1009baea2f1a87f37530a1eecedbe1e7f42227df8ca9775799bf403cee022325"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Bcl.TimeProvider.dll",
+      "size": 32528,
+      "sha256": "693242b67da91af78dda4b91d6020e0b8cda08d4c9102177a12522009ef9b940"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "size": 65832,
+      "sha256": "bebe73dcc4667ef7103f470e6346677fe8fa5e6d6f62cc1ddd9b45fe766499e0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.DependencyInjection.dll",
+      "size": 102200,
+      "sha256": "3d40ad658bfd68b67cad63fb8ced46044e2a0c8909ddb684373ff5a2c0a0ce5d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll",
+      "size": 69968,
+      "sha256": "2ffe4217a536b447ba35ca5b6ad79b3a43dd3041dab07b266615780786a33c17"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.dll",
+      "size": 55048,
+      "sha256": "9fa7ead66657a4da71d1ee8731314708042954101773a8549cb2b752ad79a346"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.Options.dll",
+      "size": 70408,
+      "sha256": "4ac292670c857a81372275a0340858b56520093c2235472902b8cd9636db4d2b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.Extensions.Primitives.dll",
+      "size": 51504,
+      "sha256": "a14fab7827ab2560fb478ce1b7aa0c87aecb95cc6cc2246b24f7ed3986a02dc0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Microsoft.NET.StringTools.dll",
+      "size": 31504,
+      "sha256": "81925a5e0e690da37e64929511dc007da32d59db7134f701fe6e2706f8eb3895"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/netstandard.dll",
+      "size": 84992,
+      "sha256": "fada723de68eca78dc6e4279ebf1c886810dcd7b4a970290cb7ac068ef04b766"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/NLua.dll",
+      "size": 92160,
+      "sha256": "476fff1274aa8a85d18df8ca1cfc1f420ed4654dcf9aba0957b93b978a3592f6"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/NVorbis.dll",
+      "size": 81408,
+      "sha256": "2c6c2281c29344679c97df33a283897ab60c6a676c858d7c675209195315e982"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Pfim.dll",
+      "size": 93696,
+      "sha256": "5041386a568bd5729b416998fd7b6dffe4c01affbdd0e443ca5c80a975883499"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/PolyHook2.NET.dll",
+      "size": 75264,
+      "sha256": "a72ab7089e333d84529c2116c9e7ae0fb4aefd59328b1a5fd5e67f14b932ff23"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/R3.dll",
+      "size": 604160,
+      "sha256": "8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/RedBird.Abstractions.dll",
+      "size": 28160,
+      "sha256": "339cece116f66f59ecc7da5e9a5c0b2dfe24f4e7a5e7efc005864fa77c027a1e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll",
+      "size": 44544,
+      "sha256": "0843dd4c381a3e77dd6d8b51d5ccf95465b3fb49bfdf2980f39a212d774aadb0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/RedBird.Core.dll",
+      "size": 119296,
+      "sha256": "ee4b036c486077f7d8898ae054f124edde73e6ae1a059e8991c361e2b720d29f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/RedBird.X64.dll",
+      "size": 173568,
+      "sha256": "e085b83b2b87b5d2142c980090d8d9ec616a90a443bd125c17b41e0bb47a44eb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x64/native/asmjit.dll",
+      "size": 376320,
+      "sha256": "464f7be5dfb6bc2a8ef6ec40dce62784a8fc3be246ce4044f31529a7b4f9687a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x64/native/asmtk.dll",
+      "size": 23552,
+      "sha256": "39a0e4049460f2612a370229f5338a75e9d72aaf2f374fa1cf21a4486475ba6a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x64/native/cpolyhook2.dll",
+      "size": 38912,
+      "sha256": "9e25d011cd22ca420469ccf4bd07bd37db7f1e54992269bd34e95ff9f85188e9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x64/native/PolyHook_2.dll",
+      "size": 676352,
+      "sha256": "a34ee0425d6766e513f3164f67a5c95fb65aa6f1ea657f17c8de87358b8aee96"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x64/native/Zydis.dll",
+      "size": 577024,
+      "sha256": "baa4e175d08a697e9a81e8a5b9bfe22b4353d996036971587d16b2b8c150b7f0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x86/native/asmjit.dll",
+      "size": 340480,
+      "sha256": "a8faaa4a449d62c9fdc6c48b68cf6d9155bb8cbbf2de46e1ab583cd29c451afa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x86/native/asmtk.dll",
+      "size": 22016,
+      "sha256": "3c841e8b8d1bcb31027374b7e45ca8a1c468b0653620a5c3181b13968b0586fa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x86/native/cpolyhook2.dll",
+      "size": 31744,
+      "sha256": "df55f3a3402507a9d4bfbb36910a05e12760c0979aaf05168b3341fcfa7c9ab8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x86/native/PolyHook_2.dll",
+      "size": 628224,
+      "sha256": "4a8a6a3a6fcb2ab50b93dc959e2779244f68d112346ed6175fc0d0ac37fcc355"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/runtimes/win-x86/native/Zydis.dll",
+      "size": 549888,
+      "sha256": "d498e69f28a60883c39f57386aef32eeef32f6e451f338d046242a019ac73aa5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Serilog.dll",
+      "size": 166912,
+      "sha256": "dd3f5a33a059e59b8c3d114cc6bf23c96fb178202b51c8c85fb3de951fa03b90"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Serilog.Extensions.Logging.dll",
+      "size": 29696,
+      "sha256": "736c8a117b2fd1242d06fc6a10ace6c4e14bec9603854cda4bcd9ec8227215a7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Serilog.Sinks.Async.dll",
+      "size": 16896,
+      "sha256": "50516ed78347f0bc1feaf213f5ad5f95bf7ccaccc9a49531ed0676057e9e9f2e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Serilog.Sinks.Console.dll",
+      "size": 40960,
+      "sha256": "9bef5cc4a2daae89a7a669b714abaa25e86fdfe36e06136533fb83ef7eaaca76"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/Serilog.Sinks.File.dll",
+      "size": 38912,
+      "sha256": "f57dc69a0fcc22b908bc6f6c9c180d634013749ebdb25b07a85c83776bd75625"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "size": 1583104,
+      "sha256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/shcdese.manifest.json",
+      "size": 27709,
+      "sha256": "75f08aa47bcc8ba4e3e90232306d7372b346e6f1289974f5b41b66ae1845f566"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/SHCDESE.NativeCrashHandler.dll",
+      "size": 118784,
+      "sha256": "7872bb8f22e4b34fcf412c564130330cc716cb0033588a9e3de0bfedada643de"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Buffers.dll",
+      "size": 23816,
+      "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Collections.Immutable.dll",
+      "size": 252696,
+      "sha256": "d5ec0837bb176abf13dcd52c658c4e84c5264f67065b9c19679b6643f7d21564"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.ComponentModel.Annotations.dll",
+      "size": 43152,
+      "sha256": "04113c8549185519f3202790ceb23df609644872b9c249a56d2bcf59566102c4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Diagnostics.DiagnosticSource.dll",
+      "size": 223056,
+      "sha256": "07f1825f419f32f83c59a45acd491a9e8c6bdc3a4a37fc27f7cae27876b95a20"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.IO.Hashing.dll",
+      "size": 52008,
+      "sha256": "767f6eada38cbc6f5f359e99b9e117b48a866e2a464673a46037c6e9281aaa7a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.IO.Pipelines.dll",
+      "size": 85288,
+      "sha256": "eb4d58a1769115fe6452437fa0e5e0bc22e140366d67e688b81d1dc8f61ec74a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Memory.dll",
+      "size": 145200,
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Numerics.Vectors.dll",
+      "size": 110344,
+      "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 19256,
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Text.Encodings.Web.dll",
+      "size": 87376,
+      "sha256": "2ca6caee74e5e7c3714ed8284970813befaba446fc82e17d9d07397eed8d93d7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Text.Json.dll",
+      "size": 778064,
+      "sha256": "8bc0e77a67553d9b16eee8981365f1b13d9de714a540cef1051daf0d1a392eba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Threading.Channels.dll",
+      "size": 74000,
+      "sha256": "a42e45a1bb8e6528d244f8611cf1e3e731cab481a67928c1be815e635ffe8ec7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Threading.Tasks.Extensions.dll",
+      "size": 27960,
+      "sha256": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.ValueTuple.dll",
+      "size": 16136,
+      "sha256": "7cd7ac314a72774b5e2255fd798f876926c63e19f9b8304cae25df012beabbcb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/System.Xml.Linq.dll",
+      "size": 137216,
+      "sha256": "e30ca84d504878d66c592a9492f1eabc73a34ce7dff3ab7ca3f66b64063a8357"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/universal-unity-imgui-api.dll",
+      "size": 71680,
+      "sha256": "d98415528ba84f0dff17f283f72d0003d65eca8f30993e5bafe1d425ba8ce9b7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x64/lua54.dll",
+      "size": 521728,
+      "sha256": "a563b9210be2868728092e82d88d75edcd9c8d95ed0eb399942b16bd4c88b87a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86/lua54.dll",
+      "size": 460800,
+      "sha256": "e70e33f4b68edd118c79d6c98b80692009ae53e57e9b2e4b16005a6e51131236"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/asmjit.dll",
+      "size": 357888,
+      "sha256": "ce523baf7cb8215e3050a18a23604df0775712e38334d12856f5955dd0d3404f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/asmtk.dll",
+      "size": 24064,
+      "sha256": "7c4cd833bd0bba43379bca1135d5b4b824d7622c9f0d35132c9f3069b4f71d0b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/cimguiaio.dll",
+      "size": 3619840,
+      "sha256": "bf43f0854c7ca51c33862d092e53e39fae8fc6528c8103e4563d000eaf507e80"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/cpolyhook2.dll",
+      "size": 15360,
+      "sha256": "ceaab4cf3f7c40979996d70f7e3c72641408c9df779cca5af66654d1af225284"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/PolyHook_2.dll",
+      "size": 654336,
+      "sha256": "ea8514ac2d59f6b57da23e3a9059526acea23b4803b81977033274ca5d71ead2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/000shcdese/x86_64/Zydis.dll",
+      "size": 570880,
+      "sha256": "327474e73d25c9edd8f090d9ea174c5933384022375a84a221e283d408a79d7d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineAbiGuard/ByzantineAbiGuard.dll",
+      "size": 14336,
+      "sha256": "0f348ba45675d6b3c4e25842edf88e334d80c90901eaca643ed88b399923d8e7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineAbiGuard/info.json",
+      "size": 298,
+      "sha256": "8f20e266c7a4e4c3b911009ffdd04fc7453d75718d764b83b8043ab35e57dbad"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
+      "size": 73728,
+      "sha256": "be1de02329243e16b4508ecce2c065f1d29db85193b1b49e9f43122b8774fd67"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineArmorerUI/info.json",
+      "size": 321,
+      "sha256": "9fe5a37eace8c642ec3ff1c7893003d7632c9fb6db883e08a111f1210bfab3f3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll",
+      "size": 31744,
+      "sha256": "ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineBorderRiderActions/info.json",
+      "size": 193,
+      "sha256": "4c5f678536cd728200327442b7d68e8fd0b1ab76140dd23cc9aabaadbb39e627"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll",
+      "size": 32256,
+      "sha256": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll",
+      "size": 34816,
+      "sha256": "e39abdd2836312d83332e55fba4a2a46657eb4053ff5d9a46ca26779ea8ab4e0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineGoodsIntegration/info.json",
+      "size": 312,
+      "sha256": "867ce5d6d489ec57f61886d2cc7aaac3ab985cc118ed1b3ee1439f33d847e47e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll",
+      "size": 33280,
+      "sha256": "52242c82ff60e97798a50f86ef0db0f5fdbe7fd4374d6f43f1050a5658349717"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/attacks/manifest.json",
+      "size": 45932,
+      "sha256": "132c7a3401cc6ab1526428f86e222faddb1aea6764009fa9d489a5f4ddf36dcd"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/attacks/sources.json",
+      "size": 6767,
+      "sha256": "83639884f0227fbb5c943ca50ce2f75e532c4dcd0d2f44a43327f98ea521e1b7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+      "size": 47616,
+      "sha256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261009T1838423314299Z.log",
+      "size": 92622,
+      "sha256": "fe4b5181b35645e24e27910f437ec4d6c5fdda91341094169be2601d5f776b8f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261009T1852299649595Z.log",
+      "size": 5605,
+      "sha256": "9b23d20b45ae5c697a865086777e64a1f4de387da38aad418184696fb5c598cc"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261010T0009411332976Z.log",
+      "size": 612553,
+      "sha256": "b625019b5e1a8ecb8e14a20e4ec5bf70da4f095e88fb161dd0851c1b55b92231"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261010T0112013686864Z.log",
+      "size": 2386,
+      "sha256": "38367e2d8a2a27b3e137837773cddbc6c55d6bbfeb5f4809cd19ac87de3ec129"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261010T1913498918856Z.log",
+      "size": 23152,
+      "sha256": "389fda103b83df1c30d5244b9023b89364417f5cb431c62dc64fb006b225645e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261010T2335312994380Z.log",
+      "size": 3430,
+      "sha256": "2df60b96225ae0fe31b1363a07fd10cdd6f8e2f8bb2e40fb6414d84aaeb82f28"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261010T2359473689807Z.log",
+      "size": 1429,
+      "sha256": "70b52aea06e7e63f65e1be681bc862a1c10b93167439000f282cc00105192966"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0026391867905Z.log",
+      "size": 319,
+      "sha256": "e46acafe8697f5d63ddff7d0c8f4a1fe19e682f87c377421629beb1b8ec2ab37"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0051493236549Z.log",
+      "size": 1951,
+      "sha256": "38b0027ef39e774c26a784bb094afd9cfb7633b7f2e9221e89e7f70ace47e59a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0106445973131Z.log",
+      "size": 8128,
+      "sha256": "44f93a349c89d345e60509212b037e28774eed1118576808edbf1ccf171e2f26"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0127056602736Z.log",
+      "size": 1864,
+      "sha256": "58d1232eec8dbc2e159bc0f5986fdb8e7d239132c714ae5872e98f45de4abd3a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0136357194943Z.log",
+      "size": 2125,
+      "sha256": "6151eb864d6c9efb3c0f4d41cdf61a5b9fe1cc8edd4a77c43b8a9747b8ebaafd"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0146254277225Z.log",
+      "size": 1342,
+      "sha256": "f2c0f29589dd4795b67f0ffb777143c9c030f07d6fb8d915e5b955d4158bdfdb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0157354454629Z.log",
+      "size": 3256,
+      "sha256": "9c2ad8f26e794e50692fe9944582c4fc598afe817ee52b36644a92b45b047b1a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0213189100747Z.log",
+      "size": 5431,
+      "sha256": "706b77e361395b3252105d1ecf96bb110b21f832b47e57fa582dfcf805c21c47"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0227511035135Z.log",
+      "size": 7693,
+      "sha256": "6c3232a7f6bed679db9bb019b7f90c48e7d4243a5cbabda4b9be75de8f653905"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0246182974378Z.log",
+      "size": 5866,
+      "sha256": "a1621a7cb582775046dae3d3248f6d157e55b198655aa84738957b1e9ad50f46"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T0259064530212Z.log",
+      "size": 2299,
+      "sha256": "cfe4bc668152ec58ad170e7a0e47c7c54e1b0417e027cb318d67a9a0fea02899"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T1651227692174Z.log",
+      "size": 241185,
+      "sha256": "b6310e588afdd684d32493ccb1b190e3adcdff847775f1623ea9fb8dcda27ad2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T1715233148139Z.log",
+      "size": 2560,
+      "sha256": "e28baea9b5ab47946cd1143db57f9054dc18bb19f1a42416eeceedd14d82ddfe"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T1836422606677Z.log",
+      "size": 2908,
+      "sha256": "2ee9a71a2208455d6468a4a4534f437c9c26a0b2b77a452d543fabbb57ddc829"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T2232288386320Z.log",
+      "size": 2908,
+      "sha256": "49e49fd023fb4ab17a8bda56f7ac0a734425bdffc1d56a04d19be3078e48e19a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T2301459583009Z.log",
+      "size": 1951,
+      "sha256": "ce70948adb21ea7909aab3f353eda4fdddc98d6219cff2e347a9f758146794ef"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261011T2354034000889Z.log",
+      "size": 4039,
+      "sha256": "32cac5dd24e39b607473ee5832daf3e77d12c4276204d14757dea38d75a2bcd5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0007308130059Z.log",
+      "size": 1342,
+      "sha256": "147b332e5a663e257e346683526cae975679ccea96b20cd53fc8241acb477da0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0011287770532Z.log",
+      "size": 13783,
+      "sha256": "60e193f22cefc4f0ecda036609b46b029dd6972f5f99f69e4f47933d05f133ed"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0039485616669Z.log",
+      "size": 8737,
+      "sha256": "b965d5f12b020ca08326579b18605d5fd9e57b75f5067128bb1be31302598c21"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0058124914655Z.log",
+      "size": 1951,
+      "sha256": "2d1bf2289b480fee275c45c6d8ff8b58a21a5bc9d09d687001e345a206aed2c1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0103078363813Z.log",
+      "size": 6040,
+      "sha256": "64deaf5df684a928971c1f549044ac2341005b41f6f6d3ed76829dfca9c89268"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0115321065632Z.log",
+      "size": 1951,
+      "sha256": "75ae9c87f4db34c1a67f370f3b3f96eb28f04c082494f917118fef1ca12a1f5f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0120319659503Z.log",
+      "size": 1951,
+      "sha256": "40ddeb3db0a9508546f2f4547a8407480be7710edefbeddad1fed6942f0204ec"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0125418229595Z.log",
+      "size": 1951,
+      "sha256": "a7089ddc34e54c9449f7d91f03ac4d44153dfa87fa2948bb69ff147f9f33adba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0129264029961Z.log",
+      "size": 10129,
+      "sha256": "10a4dcd6824a8dad6383c8f958fc98f10fe9d433c30d078297000e0c681fb5e3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0149445015302Z.log",
+      "size": 10303,
+      "sha256": "f03d6aa94b004e5ab26607a89aa0ab7dcb12da2a87d4978effcef6e8a46547ec"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0209532708419Z.log",
+      "size": 10564,
+      "sha256": "815117ba46b24335a00147e9137e9c435f850c96c43af26d4cf8b1a7fb3339d4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0230343165898Z.log",
+      "size": 6301,
+      "sha256": "244a54e65247655f17476b6005954c165d92575ffcd38f450f13990912db4497"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T0651260076440Z.log",
+      "size": 14305,
+      "sha256": "757ac83f314d17e410206b1f295e891cf3553c61db9360db6f72af6d2fb85de3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1624142829511Z.log",
+      "size": 10390,
+      "sha256": "456bd0184dc5fa3c33a64ec9854613aeb26accc446d156ba6682623b894fcd4f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1815467732396Z.log",
+      "size": 1603,
+      "sha256": "c9a99195b8bf0e7a5f2d36e714af5deaacb20cc3ab5a6666127f76b9c1f731f9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1828574619721Z.log",
+      "size": 1255,
+      "sha256": "37d9f88981d6e477915a856773300176f434955be153f8c1a5be33d7e2fffaa9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1834081213055Z.log",
+      "size": 1168,
+      "sha256": "9b7aa4af71eecf0b63ddaeb988cc79cb9ef4345254d290bcb25dc8464fa70a40"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1844557079377Z.log",
+      "size": 5692,
+      "sha256": "6cef39357319d98f722a268b2156b41227a7ef74a80721662fa0c015926b4185"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1858024774140Z.log",
+      "size": 2125,
+      "sha256": "53df061f31229e04280ce7c37c122b955e152e189ceeb4110273ea8c9a4f3127"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1905495023893Z.log",
+      "size": 1255,
+      "sha256": "9b476921a155c9d8d7ad12a561cd22f8b6c035aee8c348d76d6eecd69cdf2418"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1907416997676Z.log",
+      "size": 1603,
+      "sha256": "3ba6d8e6929ba14ba34588ce60c02c57d94ada55507b113d31cfb0d521d41970"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1911291108591Z.log",
+      "size": 2038,
+      "sha256": "47da26ddc6280092f87f2730f2eb7f65900f736a457a31dc5c397a8d2dcd81b3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1915037267491Z.log",
+      "size": 1603,
+      "sha256": "de838f48bc9467921b61debc5d45cc7c473efd89a3867d64dc02ad4d0c9e6f36"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1917414323455Z.log",
+      "size": 1603,
+      "sha256": "80adbcb80689cc9086e1b1d3c774a37aee074ea7b1b444de15266c535b37315d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T1923541520164Z.log",
+      "size": 1690,
+      "sha256": "8bab691d8c3a62014e18f1dc1ff4e179b4abc7f7aa2612a252767e7208b66ea0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261012T2002021147554Z.log",
+      "size": 3256,
+      "sha256": "f84800eefd913336e6f08c4b655d0fb46787d84ab6bd69ad348a98ff00b17862"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/info.json",
+      "size": 383,
+      "sha256": "575d061e01afc3a85a0afb2a18d19dd27ee6aacc42c2d5c5aeb33d8aee28c106"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/victory/manifest.json",
+      "size": 46201,
+      "sha256": "a961c20a51d38ca8236215ef98a33d549db5ec7ec4fcb127928d9b94ad471088"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineIconBearerController/victory/sources.json",
+      "size": 6269,
+      "sha256": "457a5fbbc30b2f45cadce8d9746c8c9d0160d644ba76ed387988fd91ec6b1005"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll",
+      "size": 52736,
+      "sha256": "4cdcf0641ee196c136a74267fa3ce1626e03727ac7a712f9253e72fd1c8d8d84"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineMountedHybrid/info.json",
+      "size": 246,
+      "sha256": "4e9c1e0e1a24f2b87e656b17ed3144f812b0665291169d01f72064fb332c7ad7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+      "size": 214016,
+      "sha256": "a8cde536cf27a16ab5069377c603e3226cf35830236b93abebe61130e12b5673"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineNaval/ByzantineNaval.log",
+      "size": 3920,
+      "sha256": "215ed84f5e5d539ac77efff2a6ea5c9cb119afc4f93e67b5b374d1d75958b664"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineNaval/info.json",
+      "size": 359,
+      "sha256": "9d4a434d148b7c421b9a03d214d8257e2f970e7e65aa23288d844f098a42657a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "size": 201216,
+      "sha256": "48115a0cdb00157956f0491e84eeaa86b441f3c45c184a0afa51ac49a1d012e0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/info.json",
+      "size": 373,
+      "sha256": "8d25baa0cd749b48db83dd36efdf88e4894eba90c915b9e3b7b048b66408b2b7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer/manifest.json",
+      "size": 1521,
+      "sha256": "3eecbc5e765cde250e79d62ece913b671cb3536c769b71b20597fda3d5e17740"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/body_horse_archer_top/manifest.json",
+      "size": 1196,
+      "sha256": "f1269312c440edc4bef17e5af74feb5339d5c6cf4dc864c1400a8978ebaa702a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/coats/Bay/body_horse_archer/manifest.json",
+      "size": 1864,
+      "sha256": "3f7182bf956d2747e37368ccf96a47446537a096d66991c39f7940ea062c8448"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/coats/Black/body_horse_archer/manifest.json",
+      "size": 1866,
+      "sha256": "791c9d44f237a5ccc78de0808c299337b66fd3820c2911dfb9802327f4d14779"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/coats/Chestnut/body_horse_archer/manifest.json",
+      "size": 1869,
+      "sha256": "5fe40ea1a7e44498abb60c4eb69d801cea1b4e201f4f4a9316e8f4ddc53fe1a7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/BorderRider/coats/IronGrey/body_horse_archer/manifest.json",
+      "size": 1869,
+      "sha256": "1d94f336dc225de4591cd08e77eb9f37680d95754f22ba1080188736b6021148"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "f81630d4e24513821b3881b0f5f6914edf72b6b7329f85d457ddcef42f1d49b5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "693f8ae7c8348729d265a9afa43089ebcc872835208a0b1de4a5a168619e8fe3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "50c79a8fd8305622e751421b86079195ff78ebf2dde2e1766c4103965c31fd5e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "6e81f6b687ab6358990a670808454246142b07860dbfe8bea4ca075c91908922"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "fe9ecd00a8b1614dc3b526e1727597f6c2a142542607c663f6167f899931c389"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "f9d7d5e3d8555ba8aebc6d5eff6a4322b9b774128115198691f2e8c46eabde50"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "519444b44b040bf0965d2f7de7f04bce3df2a8076f9ac4b1766aa5c764fcd286"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "61d349b01c329787b174de7e96f275087d009bdf7d15cf8f5ac23c61ce2d4707"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/chi_rho_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "77e972ba0b09c3a5785875c83c8a3e2562366b33d55ee2f2f6c966ac75c4cf80"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "81fdc0022e89a56e37b22ee22450bd0e51a8cdaed33cc930ba1d472022282dd0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "b04738d5b751565ab0d58fb50f478b9f85492b112396fb7a92efa7f66317de58"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "d2c7bae848f5ffe29b06536d78d16ae9c558c07d58399a55b858d41078e3ee1b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "61b7015a953d7698c8950f1f1b973dce63ca9df0190de94f76adf2e900f0f29e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "710ea7ac7dc736e442db0346525b2f6f9a7ed7e51c96dff91540d3812d66a093"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "7d47107c5393ff29ec8c33421547a1100868e1c0f6f4e3b9a862c2138e8c9c20"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "90f4a3958aa3a144a1e65ae58b13753218c6a5daffd401013c093e1fc5eaacd8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "2f7e1446316038cea1251600340c48d7845733b36f3b688f32c7e2829fa68752"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "be87abefa1d6e7a8c2ccb691ecdf4a369965389c15ac62dec0fb057d4094c416"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "c5bee1415a00cfa15b1638d4c4a45172c88e0421f6db8df42d484082708baf96"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "820c53d48deecca9fb2ffbbfbe5cb679d4491e79af3d4d4c97e65cdf3c31e61b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "803fbfe6a6709c2c27161d9f5b02667c003ccb6616af2a294bf45076804fb207"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "a25081bea1e9f62ffeee99bf1d613cabc12f1772987b4795c42848d7813a68ba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "7d639db5b7a21c931ba03142922e2de57fe3a7b1b7c970df9f26842beb69eaa9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/crescent_star_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "9ef1de3e253a561a31e8db227f17d3c58cce087a7f1d1241d61ec3c71b2a6581"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "f4afae56fe0063bdbd1135f36887b0bca94f0d2d28c25de20cdf0cbfb502e0d2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "28318a2cbc2c3dd220a53191d07d936dd4186692e6f8f2607779bc4e76d45648"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "8f25a6f193e8f6d2ee0886167a89af958d3bf36b5c7ec3a08ca0572ad92df799"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "4a05250eb974eb099f8f1da31e65f5a0bb39a3df41cadf2c94a9c36078a39f0b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "f55d6a6460343821421c709ca647f742bab694a473ce8191a36e4d2f4a2cb88f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "aed09e524c324c8dbbcc60a4ab6914bd08f9846a323704eb7522556d87f680cc"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "c51933a5fe4f3aae8a03e13faf7741daaa47c446bcb366694fcc504e59bda75b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "5ac624d28f2c039302e5adcb255befd3a8d75010ea5b2ddda943362e5266a8c8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "350750ef8a25cdf8b9d154ec8ccd37932ce3844bc37220b0748a56c9304b51b1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "01d8be0abfaa9ce22a901aa896f8073c8ad31bb0948a550befc074ef2b1d0afd"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "9b587576af9d653aac18f88e57af673c08475ca42fa94ed5eeb7231c51220531"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "6bfcdecf077a0261689a5db9a84bbea759c7c73fa5a29c23d0bdd71fbe4aecb3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "2b9f51568333f60fc6f300dce2afb08f99ba0dba82f352d3a52e91527f6191f3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "4b3ff42943f011a4d4321592c8503402bb78c1a993a0f536c05c5107cc073f9e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "6ea237be2c6b17207d9e58e4124cc8d4dc5063ae5a8bce7421959488a78faf82"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/flower_border_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "71a0f990bc0521ebf16b76a097ebd55534d92d19d5055ce6bfc680502b55aa50"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "81c3a8a455cabb4da915d004df21f36b204787d460fd7ce519f77f48ff39f5ed"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "9fc74f8edb36bc7ca56cc195f47148f411285c80b84960ede31d29c078ba6b2b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "1c955dd505d10b3ef12b768f942bac78823ab6b9ef59cd0b31f168ab3eec49a6"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "0cf93c4e3bdea6a7f929a2c9059fb1dc740d3350c22607403ced405c40ea9389"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "b875e0c54ef889faa97de86e88ae1f579cfb057427de2f23b69c7be88556876f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "e284e60b8bf52f28e4272a868ca26d3eb21a848f66240b229c34c1e32b3e75fc"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "6a14c57256cb185da809c5a0f79817850f1ac0921847d844d6c762d059898461"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "1af19ecedb9993c77d87c8b9f2efd3d125037dfe449ea9be4b87c5ffc9ee6f61"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "638bbf61eecde1876b8355406380a82337af105edeef318466e33e40b982a807"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "a4803e09eec8fc59c427ec6aba3bc38b8cf16c04817d7731a9444b154b9eb240"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "3c06397310c5df5a8ef1f0325cef2fe7b025ece128d65aad8d9d43df14da1e63"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "a5242de50d60571f35e4763869f87c63deaa7fc728b670e41e59c6cbab0711ff"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "48bb67750b272df0ed332b63fcb271d59e0f1509570779d79aebd0a06a4531bb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "e791cb8c4d741039fb9e4993d33abe2bb61d05f8c87d32b32a7d0c2ccbce7d45"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "f18d9059277d37ffcd3f2ea29cb2a64a272477a25debac0b35c1ef7609a52d89"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/four_discs_cross_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "71143b219415e8a86b0fe176d19e9da9f7ce13f16635ee86c2825b079c7ac162"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "f81630d4e24513821b3881b0f5f6914edf72b6b7329f85d457ddcef42f1d49b5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "693f8ae7c8348729d265a9afa43089ebcc872835208a0b1de4a5a168619e8fe3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "50c79a8fd8305622e751421b86079195ff78ebf2dde2e1766c4103965c31fd5e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "6e81f6b687ab6358990a670808454246142b07860dbfe8bea4ca075c91908922"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "fe9ecd00a8b1614dc3b526e1727597f6c2a142542607c663f6167f899931c389"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "f9d7d5e3d8555ba8aebc6d5eff6a4322b9b774128115198691f2e8c46eabde50"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "519444b44b040bf0965d2f7de7f04bce3df2a8076f9ac4b1766aa5c764fcd286"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "61d349b01c329787b174de7e96f275087d009bdf7d15cf8f5ac23c61ce2d4707"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/plain_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "71e45707369f37bdc3e96e26aa8d57ede88703652a342d249bd988aa446ca83f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "0495f386ed6773c4333772cefe5735a74b082513c75b5eea18fa2f1b576db748"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "87b08739f5ec1a8bcf4ee873d6ed693a603a1009026a89ed50dc5e057869adb0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "15f644e798144a9945ecd99558563c728908bce15e76613a24fe3f4efb53229d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "b429d1fd86ca14bc51bc6e94e465cf3c63266ab2bd8bab21f6730e3fcc04fde7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "e90588ec64115580d19841250052bede66b9dffa873850908af3dadb3d1dc0ba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "af253fb6897a53accea0ca0c02b821a3596f9d1dc2408e11a4016f9719d06049"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "7e5e020b848dc3166988e037c61307ab546da004bcc214b6f679329cd8f93157"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "6fdc727aa20081a61633ea5e40cff83290de0b9cfd449eba80ff9d4b2f8c83cb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "e783ce27590a567c1be6a3d0b7284a7f166bcc00e8c1ac3e0170876d8d7be63a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "b895d1f5aa71184e76107f8139da1ab3576b3ee365261dcbfaff4a1b49cc996b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "75e46a11dc8e87c437707f218a270a37cd4b864294f54f68fafcf075d6c533af"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "ef3b3e4d593a5cd71d9872b3ba49dd91cf19b9ae4d7d0376fbd920bcaf14dfef"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "4228b32e4008be72216e1b30a5c56e0876ff29f03d89e5d48843350f0221c195"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "2d8112d90cd6b2d4a13f001119cbc0dd3d28912bbdb06ac37c725de0e1bf4bf8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/scalloped_star_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "24f816c8e1a1f6c014f6423ddc1e5d11a7f3ea00d2c13b2c9fe9f3576d2a476e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "d47b0d157b98b163bbcc8bfe22f204bab95f61798105b589fc67dc8ae0ff700e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "4a3445e79ee52a59c51e3e9a5743ba010b4c92b1cb1644497767bd219b75e051"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "90284050013ed89aef551a5837a85658cf36eadb47de482283a8071fcc63bd3f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "a8cd1946dadb71245043a925636cc2048343262b9999d12e8cf11d8821fe51f8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "12a407dddbffae9d249dafe4855dd69652ff4fe10ab34e10bd13b476f7f77cd6"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "967bf05c7bf28532d7ebdc2f017a6a8aa3370757abe370d9fcb2849554803e8b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "ab09220f9e4710478dbceeff3ac9ab2f6384515b8ed800c69e3786594ca0c7d4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "3b1f69486baf62f0f370d2f87254d18947ff1bba68c46667eea1b58e7e1cbdee"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/manifest.json",
+      "size": 19349,
+      "sha256": "c34fd56f86213305f6b11c57fc93164f27b8c1c0c6930dfacd8532bff38a1d05"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/manifest.json",
+      "size": 19123,
+      "sha256": "55f3fd8acc7f26fdd04b4775d2dac91aacbdd110aba331ed88b10e51f362a787"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/manifest.json",
+      "size": 19727,
+      "sha256": "493fc2bbcd05d3ed7daf9c2d7f018393808cc17c44648e44a0f7e34ffdd0618a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/manifest.json",
+      "size": 19646,
+      "sha256": "768bdf3684260c88bedc7f1aeef083c9635c91a0de2705aa835fb8da596e3af9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_dig/manifest.json",
+      "size": 19119,
+      "sha256": "9b840c6f3bb35c75aad3e26c50a0be9915d3c480acc925ba4c3df87d79c932af"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/manifest.json",
+      "size": 23166,
+      "sha256": "b0f0eb2ae017342d4ff5bf84f3bc7b457ac8a89b1bdd92aaa023e138368fe796"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_rest/manifest.json",
+      "size": 19121,
+      "sha256": "af9d7fcc7234b8b59bdb4cec01b4795b18b60e084b4e21ea89849583471e89d8"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_run/manifest.json",
+      "size": 19119,
+      "sha256": "35db34a760c115d4d23435f2a02e951c15bfe3b473e5aec5da977cac1c29a3b5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantinePreview/units/Lord/body_lord/manifest.json",
+      "size": 2017,
+      "sha256": "e39b451ac2989c7707e8e65a548eae88208cf95b0f6c0418513360d725febf33"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll",
+      "size": 14336,
+      "sha256": "518b03f61c150410332d83a04220bc0383cfa38d4618567b54ba08c939a0fb46"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineRawhide/info.json",
+      "size": 227,
+      "sha256": "9af39839e4102faea8867dc39359e00fee48ef2c615d1059bc7048810f46eb4b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll",
+      "size": 42496,
+      "sha256": "754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineRosterBalance/info.json",
+      "size": 294,
+      "sha256": "3e263543c5202b05e1d29a05bd2e473aee74829620b927188502b39e4d81f32a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "size": 66048,
+      "sha256": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineSdk/info.json",
+      "size": 339,
+      "sha256": "1aead4d4f598f5a7bc06c0c1f51c6250fbbe23f8da97f75803a4fbb80d2a05c0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineTeamHeraldry/asset_receipt.json",
+      "size": 229902,
+      "sha256": "a49986859a7f9ac21f3cf1ef92010647372ba88f0a3d270ebf122e547dcfca33"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+      "size": 20480,
+      "sha256": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "size": 361472,
+      "sha256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/info.json",
+      "size": 454,
+      "sha256": "6d811e50489c2f375644db37c3b5025ada141fe188723bca7621b7f98949b3e2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/body_knight/manifest.json",
+      "size": 66595,
+      "sha256": "cfd815b909579f119a766d5ca3b8cb062a77c0ecda44c75f5c4195f894a41bcc"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/coats/Bay/body_knight/manifest.json",
+      "size": 67113,
+      "sha256": "62d3f93039ee361008d5f45c2a6d0b29da52f819870e720673496b40f548c507"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/coats/Black/body_knight/manifest.json",
+      "size": 67121,
+      "sha256": "be3fb84248f675c8e76cc68ab8e7076abd88f82d007cb1d46a7b1bec4e1d818c"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/coats/Chestnut/body_knight/manifest.json",
+      "size": 67124,
+      "sha256": "65f6d67bcf9ee87c4404bff125b1906ebe268d812a99e9b219ccbd17c3136974"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/coats/IronGrey/body_knight/manifest.json",
+      "size": 67124,
+      "sha256": "f34ca182033860318de3096c05a555c4653bb5cd12252e1810c31c353a1fbb55"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/gold/coats/Bay/body_knight/manifest.json",
+      "size": 67757,
+      "sha256": "d6fc11ba34ee065a4f0805d9fbe8a3c0e05c79cccc9733f330aa25e17a8973c1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/gold/coats/Black/body_knight/manifest.json",
+      "size": 67765,
+      "sha256": "32ddb7b1c3676dde9635b45630af2f21853f4dd531ef3ab01801241decec451d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/gold/coats/Chestnut/body_knight/manifest.json",
+      "size": 67768,
+      "sha256": "1426001105967b8dae91a9e03550b3d5b8b027938e8b6b63d9983e34fc110913"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Cataphract/gold/coats/IronGrey/body_knight/manifest.json",
+      "size": 67768,
+      "sha256": "8a650427d20ececdc0c2f943e8c021c72d6be7fc65523f1d93f29caa4d016975"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/FireSiphoner/body_arab_grenadier/manifest.json",
+      "size": 10584,
+      "sha256": "a33678a6903d0365542024b742ca048a933a5d1d30f05a20c55cc2368803174f"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/FireSiphoner/siphon_attachments.json",
+      "size": 1887802,
+      "sha256": "9b760635e9e50b3148bd98bf1c490eaa6b59baeb7c7565e721b35342a63967fa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/IconBearer/body_bedouin_healer/manifest.json",
+      "size": 61062,
+      "sha256": "040ef723e3e734ada5afd4991922ba32e4a56ad4dc8281f6269fcdef39de0346"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/audit.json",
+      "size": 46812,
+      "sha256": "6b2689a5d7c1b5ad28ee6ea72f279f77ac10a7195caaa3dcac128f2a77bcb6e1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/bloodless_check.json",
+      "size": 2007,
+      "sha256": "88cf7eb0e5b1e2492d9f51fa4e87bb9d9e2f073d821f9c979179f491c0254a4a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/coverage.json",
+      "size": 477,
+      "sha256": "5dc3a952e7ec05003bd0418a910eb18d39e5686e82c7346e4673ef3c2317defa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/export_inputs.json",
+      "size": 3333087,
+      "sha256": "926808d70534908140da25dd118b3f4a29981562e412b184478003407da7f1cc"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json",
+      "size": 182520,
+      "sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r67.json",
+      "size": 402,
+      "sha256": "99c0c3ed8a88be14a01d1bb4dda635c3c68834d3bbbb6735dc7a60cd7f33769a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r70.json",
+      "size": 437,
+      "sha256": "6479614528895301c639398a1cd3a43dc4263bb35ced40dbb23d1783528b54ee"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r72.json",
+      "size": 438,
+      "sha256": "a82399ee683071b30b3e81b41ecd39fe5f31020a4443cd5bd1bb6b559e064d97"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r77.json",
+      "size": 473,
+      "sha256": "2450097057dc61aadf0edc9ddc5ee95cda53426b4877b61ee753b034a3af7f50"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r80.json",
+      "size": 360,
+      "sha256": "ae2b91da93eea3bfd3462d5024e77191d1d47a1a255f1a3093328b214847bb4e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r82.json",
+      "size": 622,
+      "sha256": "cbd77a0a29fff4534f9558f4035d3e373288b2a64228bbd0d4898b7ec9a3b6a4"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sources.json",
+      "size": 68042,
+      "sha256": "ead6f83e358c179a1735ca1a659a158ac243268e529cd847ec908a115fcedd2b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json",
+      "size": 35854,
+      "sha256": "22fd96ebb1e3316b77ff85e3020412e00e47ffb9e4e5940b56bc3c15f6e768ba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "1f0d621c25adf1bf787cafc66e0d164e8121b8aa56a2cabb973c2ff977e4326a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/manifest.json",
+      "size": 1120,
+      "sha256": "d77cf2f6359a82ec8aa63271a204b0b27dc7133716f1b0ab87b0f4a462713744"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/manifest.json",
+      "size": 1118,
+      "sha256": "450983ad2200b97849de50196798001af04e2d58c04da40258c4af3b47e789a1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "edd337f839656e0c139bc1b743e4c2425bc8156b749e13b4189419a69cb60abd"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "e8c3b478623f5fdf5ba982feaeff51b035bb4f0714cb5b540138151be6476959"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "8e3f0dbe4c137faa7462a6ef0c19dffe5574cfe25ee52a557d323d4a2c50d76c"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/manifest.json",
+      "size": 1120,
+      "sha256": "5c5e3fef0bc83d04c69a4b4a2576e48adfc7583f5cc203ed1e54a4ba5d607028"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "4e5fb1550f01eb710b10757b911ccc9ac17763a9d54b55681c7cd3c2a68772fa"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/manifest.json",
+      "size": 1121,
+      "sha256": "6500b26f1c3886d7ee359c36d79ebb08e563836a3769f424234e1599c4d101a7"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "7904cf017003e055d16045b52c98760c6f8760f40dda008e34e25ae3f8a5733c"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/manifest.json",
+      "size": 1120,
+      "sha256": "b82f357fb193263bd4e65b9c8717c718f9c2e4558a33a1d6249f26f83758464a"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/manifest.json",
+      "size": 1118,
+      "sha256": "81a86487dc2ac297b312a3d22be1d3c11c7b6c4c58b7a6e39e680ce28db9d2c6"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "24803d6db00c4855fae02b2ff4232d442faf4f26365813216f33276630880a8e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "560f569c5899769f8ea98b3bb1de82a526a4fd0bbacf8bad8ab399a38dbd3f57"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "264d2b0ebdc0da42d49e74f77c220a87d13109f1206a618291ba05fc2abb7eba"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/manifest.json",
+      "size": 1120,
+      "sha256": "03cc38fbbf04557cd346603011fa0d097822cee4685ef95aba2ca052a2722b65"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/manifest.json",
+      "size": 1119,
+      "sha256": "7a9b5bbdb8877aee1391548a4d31e22a92f712e8e9d46da677ac8920370bd4f2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/manifest.json",
+      "size": 1121,
+      "sha256": "9edf53804b39380f6aa0280c2807909a92b370839c80204a0095fd26d2c6dfcb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Varangian/danish_axe/body_swordsman/manifest.json",
+      "size": 5034,
+      "sha256": "bfb653c3e0ced981ae220c4f6b20cdfaf699b58f4a37e03388d5196b66d53f74"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Varangian/one_hand_axe/body_swordsman/manifest.json",
+      "size": 5070,
+      "sha256": "74ea5435c312f92e2edf0d911e6848f663a41bea4e59bf136a170fc7bf29b0d1"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineUnits/units/Varangian/sword_shield/body_swordsman/manifest.json",
+      "size": 5071,
+      "sha256": "4b0231db0fcf7d8a246979165965fab5b24263db8007d1f5e57c431daec9e2eb"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineVanguardBalance.dll",
+      "size": 26624,
+      "sha256": "3ff8a29a1fe417062429f7c5d764cf8e4e661073597fc1e07e1a0d638ddd47c9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll",
+      "size": 16896,
+      "sha256": "a3cabe615a5009c3d96c45d8452c35be7b7e127bce0dfb6efd73a2543ed9dbd0"
+    },
+    {
+      "path": "stack/BepInEx/plugins/CrusaderDEHandicap/CrusaderDEHandicap.dll",
+      "size": 39424,
+      "sha256": "35cf71657903d9415c44367b93c5f4c2a97c884a6d1962b5d6d1a68c2dc94454"
+    },
+    {
+      "path": "stack/BepInEx/plugins/CrusaderDEHandicap/info.json",
+      "size": 487,
+      "sha256": "7ab85f5ee464aa4d0338401de980aa6e86fc1136bd92eda971ab80fe4c0e2a68"
+    },
+    {
+      "path": "stack/BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll",
+      "size": 150528,
+      "sha256": "a7d2ea40533a5a912bc6a64ab8f1347e60fe92ea0ab456d423b64db2214c904b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/HospitallerTest/art/atlas.json",
+      "size": 528836,
+      "sha256": "25f443fc24e31ca3b13d54a0f668028c0b6f7f39d175b89627e1b98042585856"
+    },
+    {
+      "path": "stack/BepInEx/plugins/HospitallerTest/HospitallerTest.dll",
+      "size": 45056,
+      "sha256": "2505103b6a964d178b58bdb60383053f74f0a2152f511f2e11f07fd7b9745ba5"
+    },
+    {
+      "path": "stack/BepInEx/plugins/HospitallerTest/info.json",
+      "size": 292,
+      "sha256": "4fc9f07634c0f7d17e36fd3baa7eadd8bfe4d9d1cdf7bce59bbbb631ed67b95b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/HospitallerTest/voices/voices.json",
+      "size": 6191,
+      "sha256": "568611edc651c1646a5586ccf39b80177f5a75cb1f8fb45650959d067e25507b"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeAnimals/animals/export.json",
+      "size": 4123,
+      "sha256": "eaa8bcd159c33cd3c1afd38448f8479e8034e02ad2f32f1de519e31aaacd7711"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeAnimals/info.json",
+      "size": 275,
+      "sha256": "025b73decd1f6c8938c5d9df57e525f0762256d2b2aa955b04d4223330484065"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll",
+      "size": 37888,
+      "sha256": "3dd767d12a339ab81b85ab10e2b1719e880b47447f4c5f2516588666a1b58d87"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeAnimals/PROVENANCE.json",
+      "size": 52191,
+      "sha256": "a33d52f4f9bb8626041c8e9fd6e450b1d8273e6fb49eb1d91b2152d25badc179"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/info.json",
+      "size": 315,
+      "sha256": "3943f226424ad478afe800f68afbf83e7688d0b270c100c5bfda22419a5e3f9e"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll",
+      "size": 82432,
+      "sha256": "a944c7c400c04d14f1bd95138f29158351c27502e1c6a0bf187a7a4099c5d017"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/themes/byzantine/buildings/manifest.json",
+      "size": 19890,
+      "sha256": "83736be44fe54bffd6babc5e438223651e2ca205c72ee788237d4d5fb6f76738"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/themes/byzantine/manifest.json",
+      "size": 151339,
+      "sha256": "0a659474905d36daa4c09c102540862e28464ec97034c1c6704f0af2509affe2"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/themes/byzantine/terrain/manifest.json",
+      "size": 376604,
+      "sha256": "ae23f74521acef8f213d1c7e423e2e0f262364f7c5cbe6c3267a8739b8427b70"
+    },
+    {
+      "path": "stack/BepInEx/plugins/LandscapeThemes/themes/byzantine/trees/manifest.json",
+      "size": 17966,
+      "sha256": "ae5fb12609632c6047f5fa0454904bebef7cf6023b47169d5ccf05863d87158d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/Assembly-CSharp.dll",
+      "size": 3492352,
+      "sha256": "7ede892f5b02eeb5af92d443af222be2150a6e4f8b4f99b1c784a24a0c879331"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/info.json",
+      "size": 278,
+      "sha256": "4a09adec74acbe8dafdd8e1dafd5877bcf3e59c1c44651d5294e2c1bcab04347"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/LorrdySubject.dll",
+      "size": 15872,
+      "sha256": "ba7f331ff4e6bad7fc110faf82efa637b747f82604bd459636bbc81a43c47692"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/System.Buffers.dll",
+      "size": 23816,
+      "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/System.Memory.dll",
+      "size": 145200,
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/System.Numerics.Vectors.dll",
+      "size": 110344,
+      "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+    },
+    {
+      "path": "stack/BepInEx/plugins/lorrdysubject/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 19256,
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+    },
+    {
+      "path": "stack/BepInEx/plugins/StrongholdStaticPreview/info.json",
+      "size": 277,
+      "sha256": "6d61571ee8e8a377fe912956957a2ca461e35919ea14512d9624b851bf7fffe6"
+    },
+    {
+      "path": "stack/BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+      "size": 94720,
+      "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c"
+    },
+    {
+      "path": "stack/BepInEx/core/0Harmony.dll",
+      "size": 204800,
+      "sha256": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031"
+    },
+    {
+      "path": "stack/BepInEx/core/0Harmony20.dll",
+      "size": 112640,
+      "sha256": "c755a5ab2712915a32f9a850d580a8c1b70ff1653bc76600f2767aa8ffccc663"
+    },
+    {
+      "path": "stack/BepInEx/core/BepInEx.dll",
+      "size": 128512,
+      "sha256": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70"
+    },
+    {
+      "path": "stack/BepInEx/core/BepInEx.Harmony.dll",
+      "size": 6656,
+      "sha256": "00c8f2ac48593e4d45ce4eb26ce4e68b18113c5c489b38b8bf0850f65830d601"
+    },
+    {
+      "path": "stack/BepInEx/core/BepInEx.Preloader.dll",
+      "size": 43008,
+      "sha256": "55d3895351a9d16b63b6f35f1c01b44ac650979e853d0bd3a442b92a082af64f"
+    },
+    {
+      "path": "stack/BepInEx/core/HarmonyXInterop.dll",
+      "size": 23552,
+      "sha256": "7ce1342d3afa0334b59a3e38c0aed15e162b9abe9d46f95f34be44af47f3b493"
+    },
+    {
+      "path": "stack/BepInEx/core/Mono.Cecil.dll",
+      "size": 339456,
+      "sha256": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6"
+    },
+    {
+      "path": "stack/BepInEx/core/Mono.Cecil.Mdb.dll",
+      "size": 43008,
+      "sha256": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e"
+    },
+    {
+      "path": "stack/BepInEx/core/Mono.Cecil.Pdb.dll",
+      "size": 86528,
+      "sha256": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984"
+    },
+    {
+      "path": "stack/BepInEx/core/Mono.Cecil.Rocks.dll",
+      "size": 27648,
+      "sha256": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927"
+    },
+    {
+      "path": "stack/BepInEx/core/MonoMod.RuntimeDetour.dll",
+      "size": 105984,
+      "sha256": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c"
+    },
+    {
+      "path": "stack/BepInEx/core/MonoMod.Utils.dll",
+      "size": 187904,
+      "sha256": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/Blake3.dll",
+      "size": 16384,
+      "sha256": "1258402a7ff3ac460f1b3aee7dd20a61fee9487d69406e442e1339d48a1f7624"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/blake3_dotnet.dll",
+      "size": 398336,
+      "sha256": "4bc8bd9869144b57c58b51a85915fd51e0d22f91e9cf7d6809341e85ab56f720"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/BouncyCastle.Cryptography.dll",
+      "size": 4885392,
+      "sha256": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/Microsoft.Bcl.AsyncInterfaces.dll",
+      "size": 27944,
+      "sha256": "1009baea2f1a87f37530a1eecedbe1e7f42227df8ca9775799bf403cee022325"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.dll",
+      "size": 34304,
+      "sha256": "1757162ec629d86ad58a311c32fc022b92770eeec5d2e8962b246fad81b3e453"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Buffers.dll",
+      "size": 23816,
+      "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.IO.Pipelines.dll",
+      "size": 85288,
+      "sha256": "eb4d58a1769115fe6452437fa0e5e0bc22e140366d67e688b81d1dc8f61ec74a"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Memory.dll",
+      "size": 145200,
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Numerics.Vectors.dll",
+      "size": 110344,
+      "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Runtime.CompilerServices.Unsafe.dll",
+      "size": 19256,
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Text.Encodings.Web.dll",
+      "size": 87376,
+      "sha256": "2ca6caee74e5e7c3714ed8284970813befaba446fc82e17d9d07397eed8d93d7"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Text.Json.dll",
+      "size": 778064,
+      "sha256": "8bc0e77a67553d9b16eee8981365f1b13d9de714a540cef1051daf0d1a392eba"
+    },
+    {
+      "path": "stack/BepInEx/patchers/SHCDESE.KillSwitch/System.Threading.Tasks.Extensions.dll",
+      "size": 27960,
+      "sha256": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca"
+    },
+    {
+      "path": "stack/BepInEx/config/000shcdese.cfg",
+      "size": 5701,
+      "sha256": "22f100a795c2192dea36b4fc37f07fd74b62b2b44887ba753c1ea006c72b63ad"
+    },
+    {
+      "path": "stack/BepInEx/config/BepInEx.cfg",
+      "size": 5565,
+      "sha256": "d5ee8405ed150e9dca68a3d173bd3954bd8f9721936c13296778b9de943824ad"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineArmorerUI.cfg",
+      "size": 813,
+      "sha256": "bbe554a1bee45fe049735cf77266ccdb090dfc568a6b3710de11a4818b6899da"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineCombatAudio.cfg",
+      "size": 1020,
+      "sha256": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineHopliteBalance.cfg",
+      "size": 1062,
+      "sha256": "78ddd21fcec0964ccb097912bf39713771d4cd2cdc1f2fd59a113d96380cc727"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineIconBearerController.cfg",
+      "size": 487,
+      "sha256": "4e78b9e701e3fe7490ca1ddca61ad513ac8f0632e3dd0ac285f23154912cd8e6"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineMediumGoods.cfg",
+      "size": 263,
+      "sha256": "45c6f238f4f00c03492e80131543a9b7134d2bf8b5e90f1cde7a84cff54a0661"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineMountedHybrid.cfg",
+      "size": 282,
+      "sha256": "6b1618fbce460eb9eb7220aa6fefa81efe2d34365a6651a6a841aa8889d6dd89"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineNaval.cfg",
+      "size": 22362,
+      "sha256": "25b73a52102932a83172c4aeb4b4b0ed4973755ed23c3f97430f185a3eec344c"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantinePreview.cfg",
+      "size": 3113,
+      "sha256": "7515c65927257d3e5b5130f0cf37fd43fe468e270c8b3b1c2d4642bedff7e24c"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineRawhide.cfg",
+      "size": 292,
+      "sha256": "77bbcfe060664dec28d59092116dfcc2b68428aae3500ac704540ebf04e36e9a"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineRosterBalance.cfg",
+      "size": 1140,
+      "sha256": "b280845f0759c1b951900e7649d39ec3876c213ab40799a195981b5aa7daf38a"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineUnits.cfg",
+      "size": 3159,
+      "sha256": "e388e7a77e84da214a4d06f6b7d47b313dd34af03a0b5de4d81e0a1b569283f3"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineVanguardBalance.cfg",
+      "size": 367,
+      "sha256": "37775f7257cc9f8c96572cc1f61152d0a2ee2b578e0373ef9b9ac4f7b331d3a9"
+    },
+    {
+      "path": "stack/BepInEx/config/ByzantineVanguardLiveSliceProbe.cfg",
+      "size": 302,
+      "sha256": "f5ffb0bffc1331a137a66544bf9e2a032fde4a828126eac10eb512335e6aab7e"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEFogOfWar.bak.v0.5.0/CrusaderDEFogOfWar.cfg",
+      "size": 3122,
+      "sha256": "511799859ace2b1c93a13cbc4e96fa5f52c32f1b1b05083ef19691e0908c806c"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEHandicap/CrusaderDEHandicap_Settings.cfg",
+      "size": 1361,
+      "sha256": "c2315eda8a621ca8d504d1f53c7d57ae1032d5ffb4a6c2a34ca5e2a40d812a96"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEHandicap.bak.20260923-1429/Backups/pre-v1.0-release/CrusaderDEHandicap_Settings.cfg",
+      "size": 1366,
+      "sha256": "75c509201f32fcb865771a874f3cf46fe4863dd9abf9d8d3c6ff3978e4a88ad6"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEHandicap.bak.20260923-1429/Backups/pre-v1.2.1/CrusaderDEHandicap_Settings.cfg",
+      "size": 1363,
+      "sha256": "8cefa6813b15ad9d98b3e67e1ccf4a5b4040001a2d567b7d32a2cc2ca059a581"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEHandicap.bak.20260923-1429/Backups/pre-v1.2.1b/CrusaderDEHandicap_Settings.cfg",
+      "size": 1363,
+      "sha256": "8cefa6813b15ad9d98b3e67e1ccf4a5b4040001a2d567b7d32a2cc2ca059a581"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDEHandicap.bak.20260923-1429/CrusaderDEHandicap_Settings.cfg",
+      "size": 1363,
+      "sha256": "8cefa6813b15ad9d98b3e67e1ccf4a5b4040001a2d567b7d32a2cc2ca059a581"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 5796,
+      "sha256": "a27eaf4f34934cfbd9589481f3e18bafad6fe6e6d475ab0965e6c631b6333c73"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/2026-03-03_101311/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 5551,
+      "sha256": "c7e7fafb9822c1ebeb095853837ba7781f64375ea96caf3a9d4be345c407345f"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/2026-06-09_121504/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-2.1.5-release/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 5841,
+      "sha256": "c74b89e8e223479844176202d5f9540c57682f43c1aa9eead249c199b4e9867a"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-2.4.1-smoketest/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-2.6.4-shieldtest/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6443,
+      "sha256": "2839e6ccae26567c905e8c3a9ad7dd4bb950824f2cceff28a1f4617690c84e9c"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-gold-cost-fix/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 5551,
+      "sha256": "c7e7fafb9822c1ebeb095853837ba7781f64375ea96caf3a9d4be345c407345f"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-maxcount-migfix/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-package/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.1.4/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 5841,
+      "sha256": "c74b89e8e223479844176202d5f9540c57682f43c1aa9eead249c199b4e9867a"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.3.0-release/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.4.0/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.4.1-release/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.6.2/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6443,
+      "sha256": "2839e6ccae26567c905e8c3a9ad7dd4bb950824f2cceff28a1f4617690c84e9c"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/pre-v2.6.2-csvtest/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6443,
+      "sha256": "2839e6ccae26567c905e8c3a9ad7dd4bb950824f2cceff28a1f4617690c84e9c"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/Backups/v2.3.0-final/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6482,
+      "sha256": "91d709727758be2f362396deece21166a3a19c8b952ce9e782e99a960d2a18f1"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/CrusaderDETweaker_GlobalMultipliers.cfg",
+      "size": 6443,
+      "sha256": "2839e6ccae26567c905e8c3a9ad7dd4bb950824f2cceff28a1f4617690c84e9c"
+    },
+    {
+      "path": "stack/BepInEx/config/CrusaderDETweaker.bak.20260923-1429/CrusaderDETweaker_RangerAI.json",
+      "size": 470,
+      "sha256": "941cb8ba7d2894cbe2845d16aedefeba4ad98a70c320d5d9c2077514b6126799"
+    },
+    {
+      "path": "stack/BepInEx/config/HospitallerTest.cfg",
+      "size": 243,
+      "sha256": "8d7bea3a1afc26ef79a6e571027efc82e0fdb5fac522a82ae4799327f114af3a"
+    },
+    {
+      "path": "stack/BepInEx/config/LandscapeAnimals.cfg",
+      "size": 452,
+      "sha256": "d5d15dc8944e990d475fba9c140cf45efbe13520795bb24d195f01d18b4dc74f"
+    },
+    {
+      "path": "stack/BepInEx/config/LandscapeThemes.cfg",
+      "size": 483,
+      "sha256": "9670bc9eee537643feb69da592c5c697ef09f88943a5a646a83cbcababce2f9f"
+    },
+    {
+      "path": "stack/BepInEx/config/RangerPrototype.cfg",
+      "size": 12479,
+      "sha256": "8ffb88fb96b07db16314d595f76c748694f140c5d7f4a40622e87b45d001a71e"
+    },
+    {
+      "path": "stack/BepInEx/config/StrongholdStaticPreview.cfg",
+      "size": 807,
+      "sha256": "b052179a599cd22252459e1daad2be3bdf4e89a7ae72ec9dad5eb2c27fd543db"
+    },
+    {
+      "path": "stack/BepInEx/config/uuimgui.cfg",
+      "size": 933,
+      "sha256": "83ecd3ee28a441464a8271f8d09c2feb5089deef1df7b99d8391d7f9d017c957"
+    },
+    {
+      "path": "stack/Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+      "size": 3693056,
+      "sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789"
+    },
+    {
+      "path": "stack/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+      "size": 1275640,
+      "sha256": "e468e19789d608b41e2c7fe4f367c7082fece7d1883f568e75870f6c5384cc86"
+    },
+    {
+      "path": "stack/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "size": 22776,
+      "sha256": "1fe9119a493265849938f734e384a7a63cf6b8c75ed20c43c742feb601eba8ed"
+    }
+  ]
+}

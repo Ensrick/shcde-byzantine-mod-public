@@ -24,3 +24,7 @@ No game has been launched for this investigation. Live tests remain with the aut
 ## Installed candidate
 
 Preview 0.1.11 and Units 0.1.70 were installed from source 0fcff847ebb2017c5f3f4b82a70a41e8440d290b after independent exact-byte review, committed production tests and native compatibility checks. Only those two DLLs changed. Whole-install post-write native ABI and rollback dry run passed; 4955 other plugin/config/art files were preserved. [Installation, scope and test receipt](../../../runtime/startup-art-20261012/INSTALL.json). No game launch or desktop input was performed. Startup duration, first-use behavior and launch memory remain for the author to confirm.
+
+## Continued delay after installation
+
+The author reports: “It took a very long time.” Record this as **FAILED live review / OPEN**, separately from the historical installation. Latest logs and exact installed files were preserved before further work. Preview 0.1.11 and Units 0.1.70 loaded in the 15:01 session. Its SE Awake-to-frontend-link interval is 56.901 seconds, compared with 177.813 seconds previously; this is a log-stage comparison, not a full launch/usable-menu benchmark. Two former art intervals still bracket 40.069 seconds of initialization. No further runtime changes have been made. See [the follow-up incident](../../../runtime/startup-art-20261012/FOLLOWUP_2026-10-12.md) and [sanitized capture inventory](../../../runtime/startup-art-20261012/FOLLOWUP_CAPTURE.json).
