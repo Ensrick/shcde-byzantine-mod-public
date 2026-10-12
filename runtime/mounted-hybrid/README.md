@@ -13,7 +13,8 @@ the two functions it only calls. [Changes](CHANGELOG.md),
 SE refused to register the folder). It replaced the installed 0.1.2; receipt
 [20261011-224322](../abi/receipts/20261011-224322.json), backup
 BepInEx/plugins_archive/abi-migration-20261011-224322. INSTALLED.md below
-still describes the 0.1.2 install and its author test matrix.
+has the 0.1.4 install, its log checks and rollback, and keeps the 0.1.2
+record and its author test matrix.
 
 State: **INSTALLED for a guarded author trial; author acceptance pending**.
 Source, exact artifact, independent review, installation and rollback:
