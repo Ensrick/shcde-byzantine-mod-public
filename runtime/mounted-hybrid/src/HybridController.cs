@@ -70,8 +70,10 @@ namespace ByzantineMountedHybrid
             Check(m, image, UpdateRva, "7e0e07f0cd25e4c75be8fd8e4f8ea052b224b76e510a823f8db4f6c99236707b");
             ByzantineUnits.NativeGuard.RequireImageBytes(image, QueryRva, 64, "fb64a45579f2f1dc2f269ae907e5aecb4d8ebc9b2b1f28b86fb338161fe1bb89", "callable target search");
             ByzantineUnits.NativeGuard.RequireImageBytes(image, ShootRva, 64, "9dc6896e92b2bd5df8d71afe459da8788f5f9623c9396cc4bba982b7c0a36255", "callable mounted shot");
-            Check(m, image, 0x0E2610, "d3fb0024544770447ff5ca6f39b64605ca0ae2f50cc8f5cc937892b8a03c49e9");
-            Check(m, image, 0x1867A0, "48de7313a9b0097e9db0ed553efd1100b59670e8770de9bb391f862aeb40a633");
+            // FWP-D2-02: these are only called, never patched. Another owner's entry detour
+            // (for example a pathing or wildlife fix) is accepted; a rewritten body is not.
+            string graphEntry = RequireCallable(m, image, 0x0E2610, "d3fb0024544770447ff5ca6f39b64605ca0ae2f50cc8f5cc937892b8a03c49e9");
+            string eligibleEntry = RequireCallable(m, image, 0x1867A0, "48de7313a9b0097e9db0ed553efd1100b59670e8770de9bb391f862aeb40a633");
             // This live entry is legitimately detoured by Script Extender. Validate canonical
             // code, then call the existing chain; never replace its hook.
             ByzantineUnits.NativeGuard.RequireImageBytes(image, 0x196280, 64,
@@ -86,6 +88,7 @@ namespace ByzantineMountedHybrid
             shoot = Marshal.GetDelegateForFunctionPointer<ShootFn>(m+ShootRva);
             nativeUpdate = Marshal.GetDelegateForFunctionPointer<UpdateFn>(m+UpdateRva);
             callers = new NativeCallerRoutes(m,image,queryCallback,shootCallback);
+            log.LogInfo("[HYBRID] controller coexistence: " + callers.Coexistence + "; call-only E2610=" + graphEntry + " 1867A0=" + eligibleEntry);
             // Own the handle before enabling it. A newly entered callback waits
             // on this installation lock until its forwarding route is published.
             update = new X64ManagedFunctionDetour<UpdateFn>((ulong)(m + UpdateRva).ToInt64(), updateCallback, false);
@@ -94,14 +97,24 @@ namespace ByzantineMountedHybrid
             if(update.IsHooked())publishedUpdate=RedBird.Core.Memory.CodePatch.Read((ulong)(m+UpdateRva).ToInt64(),32);
             if (!attached || !update.IsHooked() || nativeTrampoline == null)
                 throw new InvalidOperationException("Mounted hybrid detours failed to attach.");
-            log.LogInfo("[HYBRID] controller-installed version=0.1.2 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
+            log.LogInfo("[HYBRID] controller-installed version=0.1.3 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
         }
+        // Own entry: the outer update detour replaces these bytes, so they must be pristine.
         private static void Check(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)
         {
             ByzantineUnits.NativeGuard.RequireImageBytes(image, rva, 64, hash, "mounted hybrid dependency");
             byte[] live = new byte[32]; Marshal.Copy(m + rva, live, 0, 32);
             for (int i = 0; i < live.Length; i++) if (live[i] != image[rva + i])
                 throw new InvalidOperationException("Mounted hybrid conflict at RVA " + rva.ToString("X") + "; existing detour retained.");
+        }
+        // Call-only dependency: pinned on disk; live, pristine or a foreign entry detour.
+        private static string RequireCallable(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)
+        {
+            ByzantineUnits.NativeGuard.RequireImageBytes(image, rva, 64, hash, "mounted hybrid call-only dependency");
+            byte[] live = new byte[32]; Marshal.Copy(m + rva, live, 0, 32);
+            LivePatchPolicy.ClassifyCallable(live, image.Slice(rva, 64), unchecked((ulong)(m + rva).ToInt64()), rva,
+                LiveMemory.ReadPointer, LiveMemory.IsExecutable, out string detail);
+            return detail;
         }
         private bool Exact(int id, out GameUnit* u, out HybridSettings settings)
         {

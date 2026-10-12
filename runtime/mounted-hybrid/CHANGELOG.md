@@ -1,5 +1,40 @@
 # Changes
 
+## 0.1.3 (2026-10-11)
+
+PROPOSED, not installed (FWP-D2-01 and FWP-D2-02; Claude, with the author's
+leave of 2026-10-11 to fix Byzantine-family bugs directly; owner Sol).
+
+0.1.2 never started on SE 2.14.x: it compared all 0x114B live bytes of the
+Horse Archer update with the disk image, and SE installs its engage-range
+inline hooks inside that function (SE v2.14.1 Detours/BulkUnitDetours.cs:1136,
+1153-1164). Author session log of 2026-10-11 21:28, line 959: "startup
+inactive: ... live controller conflict at RVA 16E62C".
+
+The controller now verifies only the spans it owns: the 32-byte update entry
+and the eight five-byte CALLs, each byte-identical to the disk image. Foreign
+bytes elsewhere in the function are accepted. SE's published hook list
+(BulkUnitDetours.UnitEngageRangedHooks, :1322) is read when present and any
+declared span over an own span refuses even before its bytes change; without
+the list, the live-versus-disk comparison is the guard. SE's three spans
+(16E62C+16, 16E73F+15, 16E97A+15) end exactly at our CALLs 16E63C, 16E74E and
+16E989. Any overlap still refuses before a caller is changed. This replaces
+0.1.2's "unknown patch anywhere in the controller" rule.
+
+The call-only targets 0xE2610 (region graph) and 0x1867A0 (enemy
+eligibility) keep their disk pins but accept another owner's entry detour:
+one unconditional jump to executable memory outside the function, filler up to
+the next original instruction boundary, original bytes after it. A rewritten
+body is still refused. A startup line "[HYBRID] controller coexistence: ..."
+names the spans and call-only states found.
+
+Checks: 132 with --coexistence (129 without, 22 --synthetic): the 99 retained
+0.1.2 checks, 22 synthetic byte-image policy checks and 11 native fixture
+checks (SE-style RedBird inline hooks at the three SE sites, a real entry
+detour on 0xE2610 and an 18-byte inline hook on 0x1867A0, an overlapping hook
+over CALL 16E945). The two coexistence probes are RED on the 0.1.2 sources and
+GREEN here; see review_20261011/.
+
 ## 0.1.2 (2026-10-09)
 
 Installed for a bounded author-QA trial; acceptance pending. Preserve safe

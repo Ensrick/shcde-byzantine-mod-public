@@ -19,13 +19,40 @@ internal static unsafe class Program
  private static void Need(bool b,string text) { if(!b)throw new Exception("FAIL "+text);passed++;Console.WriteLine("PASS "+text); }
  private static void W(GameUnit* u,int off,ushort v)=>NativeWorld.W(u,off,v);
  private static void I(GameUnit* u,int off,int v)=>*(int*)((byte*)u+off)=v;
+ // RED probe builds (-p:DefineConstants=RED_PROBE) compile the two FWP-D2 coexistence probes
+ // against older production sources and report them instead of stopping at the first one.
+ private static readonly List<string> redFindings=new List<string>();
+ private static void Probe(bool ok,string text)
+ {
+#if RED_PROBE
+  Console.WriteLine((ok?"PASS ":"RED ")+text);if(!ok)redFindings.Add(text);
+#else
+  Need(ok,text);
+#endif
+ }
+ private static byte[] Controller(IntPtr module)=>RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
+ private static string TryInstall(IntPtr module,byte[] image)
+ {
+  try{using var guest=new HybridController(new ManualLogSource());guest.Install(module,image);return null;}
+  catch(InvalidOperationException ex){return ex.Message;}
+ }
  private static int Main(string[] args)
  {
-  try { Run(args[0],args.Length>1&&args[1]=="--coexistence");Console.WriteLine("RESULT PASS checks="+passed+" installation=none liveQA=pending");return 0; }
+  try {
+   if(args.Length>0&&args[0]=="--synthetic"){PatchPolicyChecks.Run(Need);Console.WriteLine("RESULT PASS checks="+passed+" synthetic-only installation=none");return 0;}
+   Run(args[0],args.Length>1&&args[1]=="--coexistence");
+#if RED_PROBE
+   Console.WriteLine("RESULT RED-PROBE red="+redFindings.Count+" passed="+passed);return redFindings.Count==0?0:3;
+#else
+   Console.WriteLine("RESULT PASS checks="+passed+" installation=none liveQA=pending");return 0;
+#endif
+  }
   catch(Exception ex) { Console.Error.WriteLine(ex);return 1; }
  }
  private static void Run(string game,bool coexistence)
  {
+  // FWP-D2-01/02 policy on synthetic byte images first; no game bytes involved.
+  PatchPolicyChecks.Run(Need);
   using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","000shcdese","SHCDESE.dll"))) {
    int Offset(string type,string field) {
     var t=assembly.MainModule.GetType(type);int offset=0;
@@ -100,6 +127,19 @@ internal static unsafe class Program
   Need(world.Building(u,out int bx,out int by)&&bx==15&&by==10,"reachable building preserves the engine's already chosen contact tile");
   I(u,0x39C,999);Need(!world.Building(u,out _,out _),"recycled building global refuses melee");
   W(u,0x332,4000);Need(!world.Building(u,out _,out _),"invalid building slot is bounded before pointer read");W(u,0x332,0);I(u,0x39C,0);
+  // FWP-D2-02: another owner detours the two functions the hybrid only calls (0.1.2 refused both).
+  using(var foreign=new CallOnlyOwners(module)) {
+   string refusal=TryInstall(module,image);
+   Probe(refusal==null,"controller installs while another owner detours call-only 0xE2610 (entry detour) and 0x1867A0 ("+foreign.EligibleDisplaced+"-byte inline hook)"+(refusal==null?"":": "+refusal));
+   var through=new NativeWorld(module);int graphCalls=foreign.GraphCalls;
+   Need(through.Enemy(1,u,2,102,out _)&&!through.Enemy(1,u,2,999,out _),"enemy eligibility called through another owner's 0x1867A0 inline hook keeps the native results");
+   Need(through.Contact(u,e,out int gx,out int gy)&&gx==14&&gy==9&&foreign.GraphCalls>graphCalls,"region graph query reaches another owner's 0xE2610 detour and keeps the native contact tile");
+  }
+  using(var body=new RedBird.X64.Hooks.X64AssemblyPatch((ulong)(module+0x1867A0+5).ToInt64(),3)){
+   body.Generate((asm,_)=>asm.nop());body.Enable();
+   string refusal=TryInstall(module,image);
+   Need(refusal!=null&&refusal.Contains("conflict at RVA 1867A0"),"call-only 0x1867A0 with a rewritten body behind an intact entry (not a detour) is refused");
+  }
   // Named fixture boundaries: tribe stance API, move path builder, per-tribe housekeeping,
   // idle collision and path-completion; controller and native Horse Archer FSM are real.
   int moves=0,lastX=0,lastY=0,shots=0;bool moveWorks=true,writePath=true;
@@ -117,6 +157,23 @@ internal static unsafe class Program
   // callback is a forwarding stand-in; the native entry/trampoline are real.
   using var priorQueryOwner=coexistence?new ExistingQueryOwner(module):null;
   byte[] sharedQueryBefore=new byte[32];Marshal.Copy(module+HybridController.QueryRva,sharedQueryBefore,0,32);
+  // FWP-D2-01: SE 2.14.1 inline hooks at its three engage-range sites in this function
+  // (BulkUnitDetours.cs:1136, 1153-1164), published like SE's UnitEngageRangedHooks (:1322).
+  // They stay installed for the rest of the run, as in the live game.
+  using var seStubs=new InlineOwners(module,"SE-style engage-range fixture",0x16E62C,0x16E73F,0x16E97A);
+  SHCDESE.Detours.BulkUnitDetours.UnitEngageRangedHooks[eChimps.HorseArcher]=seStubs.Handles;
+  var seSpans=seStubs.Handles.Select(h=>new {Start=(int)((long)h.Hook.TargetAddress-module.ToInt64()),Length=h.Hook.DisplacedByteCount}).ToArray();
+  Need(seSpans.Select(s=>s.Start+s.Length).SequenceEqual(new[]{0x16E63C,0x16E74E,0x16E989}),
+   "SE-style engage-range hooks displace "+string.Join(", ",seSpans.Select(s=>s.Start.ToString("X")+"+"+s.Length))+" and end exactly at hybrid CALLs 16E63C, 16E74E, 16E989");
+  byte[] seInstalled=Controller(module);
+  {
+   string refusal=TryInstall(module,image);
+   Probe(refusal==null,"controller installs beside SE 2.14 engage-range stubs inside the Horse Archer update (0.1.2 refused: conflict at RVA 16E62C)"+(refusal==null?"":": "+refusal));
+   Need(Controller(module).AsSpan().SequenceEqual(seInstalled),"a controller installed beside SE stubs restores only its own bytes on disposal");
+  }
+#if RED_PROBE
+  return;
+#endif
   byte[] callsOriginal=RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
   bool rollback=false;
   try{using var injected=new NativeCallerRoutes(module,image,(_,_)=>0,_=>{},n=>{if(n==3)throw new InvalidOperationException("injected third caller failure");});}
@@ -128,12 +185,23 @@ internal static unsafe class Program
    bool refused=false;try{using var badController=new HybridController(new ManualLogSource());badController.Install(module,image);}catch(InvalidOperationException){refused=true;}
    Need(refused&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(conflicted),"unknown caller-site owner is refused before any other caller is changed");
   }
+  // 0.1.3: an unknown interior owner outside the hybrid's spans is accepted and left intact
+  // (0.1.2 refused it); one whose displaced bytes cover a hybrid CALL is still refused.
   using(var interior=new RedBird.X64.Hooks.X64AssemblyPatch((ulong)(module+HybridController.UpdateRva+0x120).ToInt64(),2)){
    interior.Generate((asm,_)=>asm.nop());interior.Enable();
-   var changed=RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
-   bool refused=false;try{using var badController=new HybridController(new ManualLogSource());badController.Install(module,image);}catch(InvalidOperationException){refused=true;}
-   Need(refused&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(changed),
-       "unknown interior controller owner is refused without changing any native bytes");
+   var changed=Controller(module);string refusal=null;bool routed=false;
+   try{
+    using var guest=new HybridController(new ManualLogSource());guest.Install(module,image);
+    var during=Controller(module);int site=NativeCallerRoutes.QuerySites[0]-HybridController.UpdateRva;
+    routed=!during.AsSpan(site,5).SequenceEqual(changed.AsSpan(site,5))&&during.AsSpan(0x120,2).SequenceEqual(changed.AsSpan(0x120,2));
+   }catch(InvalidOperationException ex){refusal=ex.Message;}
+   Need(refusal==null&&routed&&Controller(module).AsSpan().SequenceEqual(changed),
+       "unknown interior owner outside the hybrid's spans is accepted, left intact while routed, and disposal restores only the hybrid's bytes"+(refusal==null?"":": "+refusal));
+  }
+  using(var overlap=new InlineOwners(module,"overlapping inline fixture",0x16E943)){
+   var changed=Controller(module);string refusal=TryInstall(module,image);
+   Need(refusal!=null&&refusal.Contains("conflict at RVA 16E945")&&Controller(module).AsSpan().SequenceEqual(changed),
+       "another owner's inline hook at 16E943 displacing "+overlap.Handles[0].Hook.DisplacedByteCount+" bytes over hybrid CALL 16E945 is refused without changing any native bytes");
   }
   SHCDESE.Detours.BulkUnitDetours.c_game_unit_issueorder_movehere_hook.IsInstalled=false;
   bool plannerMissing=false;try{_=new NativePlanner(new ManualLogSource(),manager);}catch(InvalidOperationException){plannerMissing=true;}
@@ -244,6 +312,7 @@ internal static unsafe class Program
   LateCallbackChecks.Run(c,module,(IntPtr)stock,stockInitial,priorQueryOwner,Need,()=>shots);
   byte[] sharedQueryAfter=new byte[32];Marshal.Copy(module+HybridController.QueryRva,sharedQueryAfter,0,32);
   Need(sharedQueryBefore.AsSpan().SequenceEqual(sharedQueryAfter),"hybrid disposal preserves pre-existing shared query entry bytes");
+  Need(Controller(module).AsSpan().SequenceEqual(seInstalled),"hybrid disposal leaves the SE-style engage-range stubs installed and restores its own CALLs and entry");
   stockInitial.CopyTo(new Span<byte>(stock,0x490));Call(3,122);
   Need(new ReadOnlySpan<byte>(stock,0x490).SequenceEqual(stockOutput),"untagged carrier output matches original native update byte for byte after detachment");
   queryInitial.CopyTo(new Span<byte>(stock,0x490));
@@ -271,5 +340,7 @@ internal static unsafe class Program
   Need(ModSaveDataAPI.Instance.Save(null).Length==payload.Length,"production save callbacks preserve engagement payload");
   driver.GetType().GetMethod("OnDestroy",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(driver,null);
   Need(!ModSaveDataAPI.Instance.Registered&&!HybridUnits.Read(1,out _,out _),"production driver teardown detaches hooks and unregisters identities/save owner");
+  seStubs.Dispose();
+  Need(Controller(module).AsSpan().SequenceEqual(image.AsSpan(HybridController.UpdateRva,NativeCallerRoutes.FunctionLength)),"SE-style stubs removed: the Horse Archer update equals the disk image again");
  }
 }

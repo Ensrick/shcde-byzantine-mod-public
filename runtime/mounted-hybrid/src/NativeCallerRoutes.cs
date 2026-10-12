@@ -14,6 +14,8 @@ namespace ByzantineMountedHybrid
     internal sealed class NativeCallerRoutes : IDisposable
     {
         internal const int FunctionLength = 0x114B;
+        // The outer update detour owns the entry; HybridController pins these bytes pristine.
+        internal const int EntryLength = 32;
         internal static readonly int[] QuerySites = { 0x16E607, 0x16E63C, 0x16E74E, 0x16E989 };
         internal static readonly int[] ShootSites = { 0x16E945, 0x16E9AF, 0x16E9C1, 0x16EE6D };
         private readonly List<X64AssemblyPatch> patches = new List<X64AssemblyPatch>();
@@ -21,6 +23,13 @@ namespace ByzantineMountedHybrid
         private readonly Delegate queryRoot, shootRoot;
         private static readonly List<NativeCallerRoutes> FailedRoots = new List<NativeCallerRoutes>();
         private bool disposed;
+        internal OwnSpanReport Coexistence { get; }
+
+        // Every byte this plugin writes inside the Horse Archer controller: the outer
+        // update detour at the entry and the eight five-byte CALLs it reroutes.
+        internal static CodeSpan[] OwnSpans() =>
+            new[] { new CodeSpan(HybridController.UpdateRva, EntryLength) }
+                .Concat(QuerySites.Concat(ShootSites).OrderBy(s => s).Select(s => new CodeSpan(s, 5))).ToArray();
 
         internal NativeCallerRoutes(IntPtr module, ReadOnlySpan<byte> image,
             HybridController.QueryFn query, HybridController.ShootFn shoot, Action<int> afterInstall=null)
@@ -28,13 +37,17 @@ namespace ByzantineMountedHybrid
             queryRoot = query; shootRoot = shoot;
             ByzantineUnits.NativeGuard.RequireImageBytes(image, HybridController.UpdateRva, FunctionLength,
                 "569b2e3458fcb4e77e204427284623f84c13cc04ec6a8318886d1383b0d287af", "complete Horse Archer controller");
-            // A pristine snapshot does not prove live ownership. Reject any
-            // unknown interior patch, not only changes at our eight CALL sites.
-            var liveFunction=CodePatch.Read(unchecked((ulong)(module+HybridController.UpdateRva).ToInt64()),FunctionLength);
-            for(int n=0;n<FunctionLength;n++)
-                if(liveFunction[n]!=image[HybridController.UpdateRva+n])
-                    throw new InvalidOperationException("Mounted hybrid live controller conflict at RVA "+(HybridController.UpdateRva+n).ToString("X"));
             ulong entry = unchecked((ulong)(module + HybridController.UpdateRva).ToInt64());
+            // 0.1.3 (FWP-D2-01): verify only the spans this plugin owns. SE 2.14 installs
+            // engage-range inline hooks inside this function whose displaced bytes end where
+            // our CALLs at 16E63C/16E74E/16E989 begin (SE v2.14.1 BulkUnitDetours.cs:1136,
+            // 1153-1164). Foreign bytes elsewhere are accepted; any overlap with an own span,
+            // live or declared in SE's public hook list, refuses before a caller is changed.
+            var liveFunction=CodePatch.Read(entry,FunctionLength);
+            var window=new CodeSpan(HybridController.UpdateRva,FunctionLength);
+            var declared=SeEngageSpans.Read(module,window,out string source);
+            Coexistence=LivePatchPolicy.RequireOwnSpans(liveFunction,image.Slice(HybridController.UpdateRva,FunctionLength),
+                HybridController.UpdateRva,OwnSpans(),declared,source);
             var decoder = Decoder.Create(64, new ByteArrayCodeReader(image.Slice(HybridController.UpdateRva, FunctionLength).ToArray()), entry);
             var found = new Dictionary<int, int>();
             // Confirm instruction boundaries through the final audited call. The

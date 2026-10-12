@@ -98,6 +98,9 @@ namespace SHCDESE.Detours {
  public sealed class FixtureMoveHook {public bool IsInstalled=true;}
  public static unsafe class BulkUnitDetours {
   public static readonly FixtureMoveHook c_game_unit_issueorder_movehere_hook=new FixtureMoveHook();
+  // Same public shape as SE v2.14.1 BulkUnitDetours.cs:1322; the harness fills it with
+  // handles of real RedBird inline hooks installed at SE's three Horse Archer sites.
+  public static Dictionary<SHCDESE.Interop.Enums.eChimps,List<RedBird.Abstractions.Hooks.Transaction.HookHandle<RedBird.X64.Hooks.X64InlineHook>>> UnitEngageRangedHooks {get;}=new();
   public static IntPtr Module;
   public static long c_game_unit_issueorder_movehere_hook_impl(RedBird.Core.Memory.NativePointer<SHCDESE.Interop.GameUnitManager> manager,int id,int x,int y,int flags) {
    var pre=new SHCDESE.EventAPI.Units.UnitMoveHereEventArgs {Phase=SHCDESE.EventAPI.EventHookPhase.Pre,UnitId=id,TileX=x,TileY=y,Unknown=flags};

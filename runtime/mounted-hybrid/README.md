@@ -1,6 +1,13 @@
 # Mounted melee-priority hybrid prototype
 
 Version 0.1.2 candidate. Owner: Sol, 2026-10-09.
+
+**0.1.3 PROPOSED, not installed (2026-10-11, FWP-D2-01/02):** 0.1.2 refuses
+to start on SE 2.14.x ("live controller conflict at RVA 16E62C"). 0.1.3
+verifies only its own patch spans and accepts foreign entry detours on the
+two functions it only calls. [Changes](CHANGELOG.md),
+[evidence](review_20261011/README.md). The installed version below is still
+0.1.2 until the lead installs 0.1.3 under the install lock.
 State: **INSTALLED for a guarded author trial; author acceptance pending**.
 Source, exact artifact, independent review, installation and rollback:
 [current installation](INSTALLED.md).
