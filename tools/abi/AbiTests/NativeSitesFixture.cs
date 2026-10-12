@@ -119,6 +119,16 @@ static class NativeSitesFixture
             var ctor = fx.Ctor(("rva", fx.M.TypeSystem.Int32));
             fx.Il.Emit(OpCodes.Ldc_I4, 0x2000); fx.Il.Emit(OpCodes.Newobj, ctor); fx.Il.Emit(OpCodes.Pop);
         });
+        // An object initializer with an init-only property after the RVA (`Check2(0x2000, new Holder { X = 5 })`):
+        // the setter returns `void modreq(IsExternalInit)` and pushes nothing. Counting it as a push
+        // (review of f287147f) put the walk one slot off and lost this site.
+        Add("InitSetterAfterRva", 1, new[] { "Install:Guard.Check2(rva) [0x2000,+16)" }, "ldc.i4 rva, then new Holder { X = 5 } with an init-only setter", fx =>
+        {
+            var (holder, setX) = fx.InitHolder();
+            var check = fx.Helper("Check2", true, ("rva", fx.M.TypeSystem.Int32), ("settings", fx.M.TypeSystem.Object));
+            fx.Il.Emit(OpCodes.Ldc_I4, 0x2000); fx.Il.Emit(OpCodes.Newobj, holder); fx.Il.Emit(OpCodes.Dup); fx.Il.Emit(OpCodes.Ldc_I4_5);
+            fx.Il.Emit(OpCodes.Callvirt, setX); fx.Il.Emit(OpCodes.Call, check);
+        });
 
         // ---- not provable, so never a site (every constant below is in code and on the SE pattern) ----
         Add("OffsetIsNotRva", 0, Array.Empty<string>(), "FromRva(parameter, 0x2000): the old scanner read the offset as the RVA", fx =>
@@ -165,6 +175,17 @@ static class NativeSitesFixture
         Add("DataSection", 0, Array.Empty<string>(), "FromRva(0x5004): data, not code", fx =>
         {
             fx.Il.Emit(OpCodes.Ldc_I4, 0x5004); fx.Il.Emit(OpCodes.Conv_I8); fx.Il.Emit(OpCodes.Ldc_I4_0); fx.Il.Emit(OpCodes.Call, fx.FromRva); fx.Il.Emit(OpCodes.Pop);
+        });
+        // `Check3((int)c, 0x2000, new Holder { X = 5 })`: rva comes from a parameter. f287147f counted the
+        // init-only setter (`void modreq(IsExternalInit)`) as a push and read the 0x2000 of argument b as
+        // the RVA (a false SHARED warning; against a baseline SE a false NEW-conflict error).
+        Add("InitSetter", 0, Array.Empty<string>(), "rva from a parameter, then a constant and an init-only setter", fx =>
+        {
+            var (holder, setX) = fx.InitHolder();
+            var check = fx.Helper("Check3", true, ("rva", fx.M.TypeSystem.Int32), ("b", fx.M.TypeSystem.Int32), ("settings", fx.M.TypeSystem.Object));
+            fx.Il.Emit(OpCodes.Ldarg_2); fx.Il.Emit(OpCodes.Conv_I4); fx.Il.Emit(OpCodes.Ldc_I4, 0x2000);
+            fx.Il.Emit(OpCodes.Newobj, holder); fx.Il.Emit(OpCodes.Dup); fx.Il.Emit(OpCodes.Ldc_I4_5);
+            fx.Il.Emit(OpCodes.Callvirt, setX); fx.Il.Emit(OpCodes.Call, check);
         });
 
         // ---- run 1: --native (no baseline): overlaps are shared-site warnings ----
@@ -257,6 +278,23 @@ static class NativeSitesFixture
             m.Body.GetILProcessor().Emit(OpCodes.Ret);
             Guard.Methods.Add(m);
             return m;
+        }
+        // class Holder { public int X { set => ...; } } with a C# 9 init-only setter: its return type is
+        // `void modreq(System.Runtime.CompilerServices.IsExternalInit)`, the marker class declared in the
+        // plugin itself as compilers require on frameworks without it.
+        public (MethodDefinition Ctor, MethodDefinition SetX) InitHolder()
+        {
+            var marker = new TypeDefinition("System.Runtime.CompilerServices", "IsExternalInit", TypeAttributes.NotPublic | TypeAttributes.Class | TypeAttributes.Abstract | TypeAttributes.Sealed, M.TypeSystem.Object);
+            var holder = new TypeDefinition("", "Holder", TypeAttributes.Public | TypeAttributes.Class, M.TypeSystem.Object);
+            M.Types.Add(marker); M.Types.Add(holder);
+            var ctor = new MethodDefinition(".ctor", MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName | MethodAttributes.RTSpecialName, M.TypeSystem.Void);
+            ctor.Body.GetILProcessor().Emit(OpCodes.Ret);
+            holder.Methods.Add(ctor);
+            var setX = new MethodDefinition("set_X", MethodAttributes.Public | MethodAttributes.HideBySig | MethodAttributes.SpecialName, new RequiredModifierType(marker, M.TypeSystem.Void));
+            setX.Parameters.Add(new ParameterDefinition("value", ParameterAttributes.None, M.TypeSystem.Int32));
+            setX.Body.GetILProcessor().Emit(OpCodes.Ret);
+            holder.Methods.Add(setX);
+            return (ctor, setX);
         }
         public MethodDefinition Sink3()
         {

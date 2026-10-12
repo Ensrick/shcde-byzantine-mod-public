@@ -32,7 +32,7 @@ All tools are offline. None of them starts the game.
 | `AbiTests mutation` | Ten corrupted copies of a migrated DLL must each FAIL the verifier; the real one must PASS. |
 | `AbiTests control` | A pre-migration plugin must PASS against the old SE and FAIL against the installed SE (the incident's RED/GREEN pair). |
 | `AbiTests sdk-surface` / `sdk-contracts` | ByzantineSdk exposes exactly the fork's public API; the SE members it reaches by reflection exist in a candidate SE. |
-| `AbiTests native-sites` | On a synthetic game (never the real one): each RVA shape the installed plugins use is found (FromRva after `conv.i8`, guard parameters named `rva`, `*Rva` constants, patterns, plus `ldc.i8`, `conv.u8`, offsets, instance and constructor calls) and nothing that is not provably a constant RVA (locals, parameters, arithmetic, branches, `dup`, data addresses, other parameter names); with a baseline SE lacking the hook each found overlap is a NEW-conflict ERROR. 32/32; the pre-fix binary fails 18. |
+| `AbiTests native-sites` | On a synthetic game (never the real one): each RVA shape the installed plugins use is found (FromRva after `conv.i8`, guard parameters named `rva`, `*Rva` constants, patterns, plus `ldc.i8`, `conv.u8`, offsets, instance and constructor calls, and an RVA followed by an object initializer with an init-only setter) and nothing that is not provably a constant RVA (locals, parameters, arithmetic, branches, `dup`, data addresses, other parameter names, a parameter RVA followed by a constant and an init-only setter); with a baseline SE lacking the hook each found overlap is a NEW-conflict ERROR. 35/35; the binary before FWP-ABI-01 fails 20 checks, the f287147f binary fails 5 (the two init-setter shapes). |
 | `AbiTests plugin-graph` | Unique GUIDs, every hard `[BepInDependency]` present (BepInEx silently skips a plugin whose hard dependency is missing), no cycles; prints the installed-state listing. |
 | `check_candidate_se.py` | The SE update gate: AbiCheck `--native` over every installed plugin against the staged candidate (dependent bundle substituted), plus the SDK contracts. Refuses to run from uncommitted tools. |
 | `check_candidate_bepinex.py` | The BepInEx update gate: AbiCheck over every plugin, the SE bundle and the patchers, once with the installed core and once with the staged candidate; a reference that links today and not with the candidate fails it. Failures present with both cores (three SE-bundled libraries name framework assemblies the game does not ship) are listed as pre-existing. Does not cover the doorstop loader or runtime behaviour. |
@@ -79,7 +79,11 @@ read a constant offset as an RVA. Now:
   stack back from the call, are a straight-line run of `ldc.i4*`/`ldc.i8` and integer `conv.*` with
   no branch target or handler boundary inside. Values from locals, parameters, fields, arithmetic,
   calls or `dup` are not followed (no guessed sites); their constant source still counts where it is
-  an `*Rva*` constant or a literal argument elsewhere;
+  an `*Rva*` constant or a literal argument elsewhere. The walk counts a call as pushing a value
+  only when its return type, with custom modifiers removed, is not `void`: an init-only setter
+  returns `void modreq(IsExternalInit)`, and counting it as a push (f287147f, found in review) put
+  the walk one slot off, so `Check(parameter, 0x2000, new Holder { X = 5 })` read 0x2000 as the
+  RVA (a false shared-site warning, and against a baseline SE a false NEW-conflict error);
 - a site still has to point into an executable section of CrusaderDE.dll, and keeps the 16-byte
   window; guard lengths (for example 64 or 0x114B bytes) are not modelled.
 

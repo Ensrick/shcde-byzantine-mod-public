@@ -835,9 +835,17 @@ static class NativeSites
             StackBehaviour.Push0 => 0,
             StackBehaviour.Push1_push1 => 2,
             StackBehaviour.Push1 or StackBehaviour.Pushi or StackBehaviour.Pushi8 or StackBehaviour.Pushr4 or StackBehaviour.Pushr8 or StackBehaviour.Pushref => 1,
-            StackBehaviour.Varpush when x.Operand is MethodReference m => op.Code == Code.Newobj || m.ReturnType.MetadataType != MetadataType.Void ? 1 : 0,
+            StackBehaviour.Varpush when x.Operand is MethodReference m => op.Code == Code.Newobj || !IsVoid(m.ReturnType) ? 1 : 0,
             _ => -1,
         };
         return (pop, push);
+    }
+
+    // void, also behind custom modifiers: an init-only setter returns `void modreq(IsExternalInit)`,
+    // which Cecil reports as MetadataType.RequiredModifier, and it pushes nothing.
+    static bool IsVoid(TypeReference t)
+    {
+        while (t is IModifierType mt) t = mt.ElementType;
+        return t.MetadataType == MetadataType.Void;
     }
 }
