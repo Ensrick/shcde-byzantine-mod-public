@@ -129,3 +129,35 @@ Private working DDS files were compressed in NTFS storage to recover
 remained identical. This is artifact storage recovery, not a game-memory result.
 Final benchmarks and deployment files must use verified uncompressed copies;
 working-file decompression must not influence the PNG/DDS comparison.
+
+## Actual repair trial and throughput correction
+
+The first full-size generic color repair stopped at its unchanged 300-second
+fit-stage limit. Initial selection failed 114 of 2,506 frames; the run did not
+reach post-fit validation or native page assembly. This timeout does not prove
+quality infeasibility. Its source/tool closure stayed stable and its failed
+artifacts are retained. Result SHA is
+`60c7992537d410e2b4952bb61ef9355f6c926264bc2e5e92f18449d900a558dd`.
+
+Preflight took 89.704 seconds, verified copying 111.031 seconds, and repair work
+354.515 seconds. Sixty batches handled 3,520 requests and 10,560 candidates:
+fitter compute totaled 3.111 seconds while recorded adapter time was 139.831
+seconds. That adapter timer excludes the first source/runtime boundary. A
+separate read-only probe measured each 3,396-file boundary at about 1.9 seconds.
+Grouping up to 256 requests and hashing captured output once per batch are
+being checked without removing source, ancestry, decoder or quality gates.
+No measured whole-page speed improvement is established yet.
+
+The run retained 6,497,891,966 logical bytes including its complete copied
+6,426,949,416-byte input tree. D's exFAT allocation unit is 1 MiB, so many small
+trace files consume more physical space. The complete conservative plan at a
+65,536-block cap is 2,197,203,437,834 bytes and remains unapproved. A bounded
+serial resource contract must account for actual allocation and preserve all
+proofs before full-corpus execution.
+
+Fitter-worker peak working set was 43,212,800 bytes; encoder peak was
+245,166,080 bytes. Full parent decode/fit peak remains unknown because the
+historical failure path omitted its final measurement. A separate tail-aware
+measurement correction is under review. These are conversion-worker results,
+not game startup, Unity/GPU residency or final accepted-asset measurements.
+No DDS release is installed; PERF-01 and GitHub #60 remain open.
