@@ -1,0 +1,94 @@
+{
+  "schema": "byz-s2-speed-targets/1",
+  "source": "docs/issues/unit-speed-20261012/REPORT.md, 'Required per unit (author targets to be confirmed in committed DESIGN.md)' and 'Acceptance' item 3, 2026-10-12",
+  "how_to_confirm": "Only on the author's ruling: set the unit's 'confirmed' to true, put his words and the date in 'author_words', and set 'target_tolerance_confirmed' once he confirms the tolerance. S2 then turns the target into PASS/FAIL with no code change. Never set a flag from an agent's own reading.",
+  "rules": {
+    "oscillation_k": 4,
+    "consistency_tolerance": 0.20,
+    "consistency_min_legs": 2,
+    "target_tolerance": 0.10,
+    "target_tolerance_confirmed": false
+  },
+  "targets": [
+    {
+      "key": "byzantine:vanguard",
+      "reference": "Crossbowman",
+      "ratio": 1.0,
+      "gait": "walk",
+      "confirmed": false,
+      "author_words": "Crossbowman pace, walk by default, run only when edited faster",
+      "status": "FAILED (P-12)",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:sentinel",
+      "reference": "Crossbowman",
+      "ratio": 1.0,
+      "gait": "walk",
+      "confirmed": false,
+      "author_words": "walk at Crossbowman speed",
+      "status": "installed R67, pace unverified",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:icon_bearer",
+      "reference": "Crossbowman",
+      "ratio": 1.0,
+      "gait": "walk",
+      "confirmed": false,
+      "author_words": "walk at Crossbowman speed, sprint only when edited faster",
+      "status": "FAILED 0.1.0/0.1.1, open",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:hoplite",
+      "reference": null,
+      "ratio": null,
+      "gait": null,
+      "confirmed": false,
+      "author_words": "CONFLICT: needs the author's ruling (Spearman vs medium vs between Crossbowman and Maceman)",
+      "status": "unverified",
+      "source": "REPORT.md Required per unit; 'Targets drift': changed 4 times"
+    },
+    {
+      "key": "byzantine:varangian",
+      "reference": "Crossbowman",
+      "ratio": 1.0,
+      "gait": null,
+      "confirmed": false,
+      "author_words": "about Crossbowman speed (all three kits)",
+      "status": "never reviewed",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:cataphract",
+      "reference": "Knight",
+      "ratio": 1.0,
+      "gait": null,
+      "confirmed": false,
+      "author_words": "Knight",
+      "status": "never reviewed",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:border_rider",
+      "reference": "Horse Archer",
+      "ratio": 1.0,
+      "gait": null,
+      "confirmed": false,
+      "author_words": "Arab horsemen (Horse Archer)",
+      "status": "never reviewed",
+      "source": "REPORT.md Required per unit"
+    },
+    {
+      "key": "byzantine:fire_siphoner",
+      "reference": null,
+      "ratio": null,
+      "gait": null,
+      "confirmed": false,
+      "author_words": "not committed",
+      "status": "never reviewed",
+      "source": "REPORT.md Required per unit"
+    }
+  ]
+}

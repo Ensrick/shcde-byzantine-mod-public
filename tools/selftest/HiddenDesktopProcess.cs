@@ -4,15 +4,24 @@
 //   (scripts/HiddenDesktopProcess.cs, "test_headless.ps1: MainWindowHandle kill check; run in the foreground",
 //   2026-10-12), whose own pattern is skyrim-mod-assistant/audit/QuietWorker.cs. Extended here for the Byzantine
 //   self-test runner (tools/selftest/run_headless.ps1):
-//   - a job memory cap (JOB_OBJECT_LIMIT_JOB_MEMORY) and PeakJobMemoryUsed read back: a batch-mode run committed
-//     about 30 GB on a 32 GB PC (memory note 2026-10-12), so the runner caps the job at the available RAM minus a
-//     floor it keeps free for the author;
+//   - a job memory cap (JOB_OBJECT_LIMIT_JOB_MEMORY, which limits COMMITTED memory) and PeakJobMemoryUsed read back:
+//     an older note (2026-10-12) said a batch-mode run commits about 30 GB; that was inferred, never measured. Since 2026-10-13 the runner sizes
+//     the cap from the system's commit headroom (AvailableCommitBytes) and protects physical RAM with its
+//     available-RAM kill floor: sizing it from available PHYSICAL RAM gave a 6.5 GB commit cap that killed the game
+//     while it created the editor map (run-20261013-011246 unity.log:12441, 12469); PeakWorkingSetBytes reports the
+//     game's physical peak next to it;
 //   - an explicit environment block for the child (SteamAppId, SteamGameId, BYZ_SELFTEST_RUN) instead of changing
 //     the runner's own environment;
 //   - descendant processes found by a Toolhelp snapshot in addition to the job's list: the game starts a Chromium
 //     child and a hidden Unity.BatchModeWindow even in batch mode, and an owned-PID MainWindowHandle check alone
 //     misses child windows (memory note 2026-10-12);
-//   - the available physical memory, for the runner's low-memory kill;
+//   - the available physical memory and commit headroom, for the runner's memory kill floors; a native watchdog
+//     (a 100 ms timer started once the job exists, before the game's thread is resumed) ends the JOB when either
+//     falls under its floor and records why (WatchdogReason): the runner's 250 ms poll is the second layer, and it
+//     stalls while the runner writes to disk or starts a py child, while the commit cap can exceed physical RAM
+//     (review 2026-10-13);
+//   - the summed current working set of the run's processes (JobWorkingSetBytes): the job also holds a Chromium
+//     child, so the game's own peak working set is not the run's physical footprint (review 2026-10-13);
 //   - the runner's own window station and desktop (CurrentStationAndDesktop): EnumWindows only sees the calling
 //     thread's desktop, so the window watch is valid only when the runner itself runs on WinSta0\Default (a
 //     detached runner started through WMI must be checked, review 2026-10-12).
@@ -29,6 +38,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -78,6 +88,12 @@ public sealed class HiddenDesktopProcess : IDisposable
         public uint length, load;
         public ulong totalPhys, availPhys, totalPageFile, availPageFile, totalVirtual, availVirtual, availExtendedVirtual;
     }
+    [StructLayout(LayoutKind.Sequential)]
+    struct ProcessMemoryCounters
+    {
+        public uint cb, pageFaultCount;
+        public UIntPtr peakWorkingSetSize, workingSetSize, quotaPeakPagedPoolUsage, quotaPagedPoolUsage, quotaPeakNonPagedPoolUsage, quotaNonPagedPoolUsage, pagefileUsage, peakPagefileUsage;
+    }
     delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -107,6 +123,8 @@ public sealed class HiddenDesktopProcess : IDisposable
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool Process32FirstW(IntPtr snapshot, ref ProcessEntry32 entry);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool Process32NextW(IntPtr snapshot, ref ProcessEntry32 entry);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool GlobalMemoryStatusEx(ref MemoryStatusEx status);
+    [DllImport("kernel32.dll", SetLastError = true)] static extern bool K32GetProcessMemoryInfo(IntPtr process, out ProcessMemoryCounters counters, uint size);
+    [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(uint access, bool inheritHandle, uint pid);
     [DllImport("user32.dll", SetLastError = true)] static extern IntPtr GetProcessWindowStation();
     [DllImport("user32.dll", SetLastError = true)] static extern IntPtr GetThreadDesktop(uint threadId);
     [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
@@ -116,6 +134,10 @@ public sealed class HiddenDesktopProcess : IDisposable
     const uint CreateSuspended = 0x4, CreateUnicodeEnvironment = 0x400, BelowNormalPriority = 0x4000, CreateNoWindow = 0x08000000;
     const uint KillOnJobClose = 0x2000, DieOnUnhandledException = 0x400, JobMemoryLimit = 0x200;
     const int ExtendedLimitInformation = 9, BasicProcessIdList = 3;
+    const uint QueryLimitedInformation = 0x1000;
+    /// <summary>The exit code of every process the watchdog ended (TerminateJobObject).</summary>
+    public const uint WatchdogExitCode = 123;
+    const double GiB = 1024.0 * 1024.0 * 1024.0;
 
     IntPtr _desktop, _job;
     ProcessInfo _process;
@@ -123,18 +145,35 @@ public sealed class HiddenDesktopProcess : IDisposable
     public int Pid { get { return (int)_process.pid; } }
     public ulong JobMemoryLimitBytes { get; private set; }
 
+    // Native memory watchdog. Everything it touches is guarded by _watchLock, which Dispose also takes before it closes
+    // the job handle: the timer can only ever terminate THIS run's job (never a closed handle whose value Windows has
+    // handed to another object), never a process by id.
+    readonly object _watchLock = new object();
+    System.Threading.Timer _watchdog;
+    bool _watchStopped;
+    ulong _physicalFloor, _commitFloor;
+    string _watchdogReason;
+
+    /// <summary>Why the native watchdog ended the job ("available RAM 3.9 GB under 4 GB, native watchdog at
+    /// 2026-10-13T01:02:03.456Z" or "commit headroom ..."), or null when it did not.</summary>
+    public string WatchdogReason { get { lock (_watchLock) return _watchdogReason; } }
+
     /// <summary>Starts <paramref name="app"/> on a private desktop in a kill-on-close job.</summary>
     /// <param name="environment">Variables to set or override for the child (null: inherit unchanged).</param>
     /// <param name="jobMemoryLimitBytes">Committed-memory cap for the whole job (0: no cap).</param>
-    public static HiddenDesktopProcess Start(string app, string arguments, string directory, IDictionary environment, ulong jobMemoryLimitBytes)
+    /// <param name="physicalKillFloorBytes">The watchdog ends the job when available physical RAM falls under this (0: off).</param>
+    /// <param name="commitKillFloorBytes">The watchdog ends the job when the commit headroom falls under this (0: off).</param>
+    public static HiddenDesktopProcess Start(string app, string arguments, string directory, IDictionary environment, ulong jobMemoryLimitBytes,
+        ulong physicalKillFloorBytes, ulong commitKillFloorBytes)
     {
         var p = new HiddenDesktopProcess();
-        try { p.Launch(app, arguments, directory, environment, jobMemoryLimitBytes); }
+        try { p.Launch(app, arguments, directory, environment, jobMemoryLimitBytes, physicalKillFloorBytes, commitKillFloorBytes); }
         catch { p.Dispose(); throw; }
         return p;
     }
 
-    void Launch(string app, string arguments, string directory, IDictionary environment, ulong jobMemoryLimitBytes)
+    void Launch(string app, string arguments, string directory, IDictionary environment, ulong jobMemoryLimitBytes,
+        ulong physicalKillFloorBytes, ulong commitKillFloorBytes)
     {
         DesktopName = "ByzSelfTest-" + Guid.NewGuid().ToString("N");
         _desktop = CreateDesktop(DesktopName, IntPtr.Zero, IntPtr.Zero, 0, 0xF01FF, IntPtr.Zero);
@@ -151,6 +190,8 @@ public sealed class HiddenDesktopProcess : IDisposable
         }
         if (!SetInformationJobObject(_job, ExtendedLimitInformation, ref limits, (uint)Marshal.SizeOf(typeof(ExtendedLimits))))
             throw new Win32Exception(Marshal.GetLastWin32Error(), "SetInformationJobObject");
+        // The watchdog runs from here on (an empty job is left alone), so it guards the game from its first instruction.
+        StartWatchdog(physicalKillFloorBytes, commitKillFloorBytes);
 
         IntPtr block = IntPtr.Zero;
         uint flags = CreateSuspended | BelowNormalPriority | CreateNoWindow;
@@ -176,7 +217,47 @@ public sealed class HiddenDesktopProcess : IDisposable
             throw new Win32Exception(Marshal.GetLastWin32Error(), "AssignProcessToJobObject");
         }
         if (ResumeThread(_process.thread) == uint.MaxValue)
-            throw new Win32Exception(Marshal.GetLastWin32Error(), "ResumeThread");
+        {
+            int error = Marshal.GetLastWin32Error();
+            if (WatchdogReason == null) throw new Win32Exception(error, "ResumeThread");
+            // The watchdog ended the job before the resume: the runner sees the exit and reads WatchdogReason.
+        }
+    }
+
+    void StartWatchdog(ulong physicalFloorBytes, ulong commitFloorBytes)
+    {
+        lock (_watchLock)
+        {
+            _physicalFloor = physicalFloorBytes;
+            _commitFloor = commitFloorBytes;
+            if (_watchStopped || (physicalFloorBytes == 0 && commitFloorBytes == 0)) return;
+            _watchdog = new System.Threading.Timer(Watch, null, 0, 100);
+        }
+    }
+
+    /// <summary>One watchdog pass (every 100 ms on a pool thread): ends the job when available physical RAM or the commit
+    /// headroom is under its floor while the job holds a process. Never throws (an exception on a timer thread would end
+    /// the runner).</summary>
+    void Watch(object state)
+    {
+        try
+        {
+            lock (_watchLock)
+            {
+                if (_watchStopped || _job == IntPtr.Zero || _watchdogReason != null) return;
+                var s = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
+                if (!GlobalMemoryStatusEx(ref s)) return;
+                string what = null;
+                ulong value = 0, floor = 0;
+                if (_physicalFloor > 0 && s.availPhys < _physicalFloor) { what = "available RAM"; value = s.availPhys; floor = _physicalFloor; }
+                else if (_commitFloor > 0 && s.availPageFile < _commitFloor) { what = "commit headroom"; value = s.availPageFile; floor = _commitFloor; }
+                if (what == null || JobPids().Length == 0) return;
+                TerminateJobObject(_job, WatchdogExitCode);
+                _watchdogReason = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0} GB under {2:0.##} GB, native watchdog at {3:yyyy-MM-ddTHH:mm:ss.fff}Z",
+                    what, value / GiB, floor / GiB, DateTime.UtcNow);
+            }
+        }
+        catch (Exception) { }
     }
 
     /// <summary>The runner's environment with <paramref name="overrides"/> applied, as a sorted Unicode block.</summary>
@@ -304,6 +385,50 @@ public sealed class HiddenDesktopProcess : IDisposable
         return info.peakJobMemory.ToUInt64();
     }
 
+    /// <summary>Peak working set (physical memory) of the game process so far, in bytes (0 when unknown).</summary>
+    public ulong PeakWorkingSetBytes()
+    {
+        if (_process.process == IntPtr.Zero) return 0;
+        ProcessMemoryCounters c;
+        return K32GetProcessMemoryInfo(_process.process, out c, (uint)Marshal.SizeOf(typeof(ProcessMemoryCounters))) ? c.peakWorkingSetSize.ToUInt64() : 0;
+    }
+
+    /// <summary>Current working set (physical memory) summed over the run's processes (OwnedPids(): the game, its
+    /// Chromium child and any descendant), in bytes. Each process is opened for query only.</summary>
+    public ulong JobWorkingSetBytes() { return JobWorkingSetBytes(OwnedPids()); }
+
+    /// <summary>As JobWorkingSetBytes(), over <paramref name="owned"/> (an OwnedPids() set the caller already has).</summary>
+    public ulong JobWorkingSetBytes(HashSet<uint> owned)
+    {
+        ulong sum = 0;
+        foreach (uint pid in owned ?? OwnedPids())
+        {
+            IntPtr h = OpenProcess(QueryLimitedInformation, false, pid);
+            if (h == IntPtr.Zero) continue;   // gone already
+            try
+            {
+                ProcessMemoryCounters c;
+                if (K32GetProcessMemoryInfo(h, out c, (uint)Marshal.SizeOf(typeof(ProcessMemoryCounters)))) sum += c.workingSetSize.ToUInt64();
+            }
+            finally { CloseHandle(h); }
+        }
+        return sum;
+    }
+
+    /// <summary>Commit headroom of the system (GlobalMemoryStatusEx ullAvailPageFile: what can still be committed), in bytes.</summary>
+    public static ulong AvailableCommitBytes()
+    {
+        var s = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
+        return GlobalMemoryStatusEx(ref s) ? s.availPageFile : 0;
+    }
+
+    /// <summary>The system commit limit (GlobalMemoryStatusEx ullTotalPageFile: RAM plus page files), in bytes.</summary>
+    public static ulong CommitLimitBytes()
+    {
+        var s = new MemoryStatusEx { length = (uint)Marshal.SizeOf(typeof(MemoryStatusEx)) };
+        return GlobalMemoryStatusEx(ref s) ? s.totalPageFile : 0;
+    }
+
     /// <summary>Available physical memory of the machine, in bytes.</summary>
     public static ulong AvailablePhysicalBytes()
     {
@@ -341,8 +466,14 @@ public sealed class HiddenDesktopProcess : IDisposable
 
     public void Dispose()
     {
-        // Closing the job ends anything still running in it (KILL_ON_JOB_CLOSE).
-        if (_job != IntPtr.Zero) { CloseHandle(_job); _job = IntPtr.Zero; }
+        // The watchdog stops before the job handle closes (same lock: no pass can run between the two). Closing the job
+        // ends anything still running in it (KILL_ON_JOB_CLOSE).
+        lock (_watchLock)
+        {
+            _watchStopped = true;
+            if (_watchdog != null) { _watchdog.Dispose(); _watchdog = null; }
+            if (_job != IntPtr.Zero) { CloseHandle(_job); _job = IntPtr.Zero; }
+        }
         if (_process.thread != IntPtr.Zero) { CloseHandle(_process.thread); _process.thread = IntPtr.Zero; }
         if (_process.process != IntPtr.Zero) { CloseHandle(_process.process); _process.process = IntPtr.Zero; }
         if (_desktop != IntPtr.Zero) { CloseDesktop(_desktop); _desktop = IntPtr.Zero; }

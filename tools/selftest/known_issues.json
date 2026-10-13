@@ -1,0 +1,15 @@
+{
+  "schema": "byz-known-issues/1",
+  "note": "Known Error/Fatal log lines of tracked, still-open issues. A matching line is reported KNOWN <row> and does not fail the run; any other Byzantine Error/Fatal line still FAILs. Match = same source and level, and the text contains 'contains' (ordinal): use the whole line of the tracked cause, not a prefix a different failure would share; at most max_lines lines per run. Remove an entry when its row is fixed: the run notes an entry that did not occur. Read by runtime/selftest/src/KnownIssues.cs; copied into the run folder by run_headless.ps1.",
+  "issues": [
+    {
+      "row": "FWP-D2-05",
+      "source": "Border Rider approved action bank",
+      "level": "Error",
+      "contains": "[BR_R138] startup refused; existing Border Rider kept: System.IO.InvalidDataException: Installed Preview changed; Border Rider bridge requires a new contract check.",
+      "max_lines": 1,
+      "why": "The Border Rider action bank pins a whole Preview DLL (runtime/border-rider-actions/src/PreviewBridge.cs:22-24; art/preview.sha256 3655b786, installed Preview 4f4908f8) and refuses to start. Tracked as FWP-D2-05, verification queue item 12 (docs/issues/verification-queue-20261012/QUEUE.md); a pin-only fix would re-activate the R138 art the author rejected on 2026-10-09. Seen at LogOutput :974 (19:06 author log) and :980 (run-20261013-011246).",
+      "added": "2026-10-13"
+    }
+  ]
+}

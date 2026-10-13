@@ -2,7 +2,9 @@
 //
 // PURPOSE: Offline proof of the self-test plugin's activation guard (runtime/selftest/src/SelfTestGuard.cs):
 //          every case below is a command line + batch-mode flag + environment + "does the run folder exist",
-//          and the decision the plugin must take. Exit 0 when every case matches, 1 otherwise.
+//          and the decision the plugin must take; then S2's pure rules (S2AnalysisTests.cs) and the known-issue matcher
+//          (KnownIssuesTests.cs). Exit 0 when every case
+//          matches, 1 otherwise.
 //
 using System;
 using System.Collections.Generic;
@@ -50,6 +52,8 @@ namespace ByzantineSelfTest.GuardTests
             Case("environment variable of another run", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, otherEnv, GuardMode.RefuseAndQuit);
             Case("environment variable differs in case", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, new Dictionary<string, string> { [SelfTestGuard.EnvRun] = Id.ToUpperInvariant() }, GuardMode.RefuseAndQuit);
             Case("unknown scenario", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S9" }, true, env, GuardMode.RefuseAndQuit);
+            Case("scenario S3 does not exist yet", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S3" }, true, env, GuardMode.RefuseAndQuit);
+            Case("S2 without -batchmode", new[] { exe, "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2" }, false, env, GuardMode.RefuseAndQuit);
             Case("scenario without value", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario" }, true, env, GuardMode.RefuseAndQuit);
             Case("scenario twice", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S0", "-byz-scenario", "S1" }, true, env, GuardMode.RefuseAndQuit);
             Case("deadline not a number", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-deadline", "5m" }, true, env, GuardMode.RefuseAndQuit);
@@ -67,6 +71,8 @@ namespace ByzantineSelfTest.GuardTests
 
             // Active.
             Case("runner command line, S1", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S1", "-byz-deadline", "390", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S1", expectDeadline: 390);
+            Case("runner command line, S2", new[] { exe, "-batchmode", "-nosound", "-silent-crashes", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "S2", "-byz-deadline", "810", "-byz-stall-ms", "100", "-logFile", Dir + @"\unity.log" }, true, env, GuardMode.Active, expectScenario: "S2", expectDeadline: 810);
+            Case("scenario s2 letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s2" }, true, env, GuardMode.Active, expectScenario: "S2");
             Case("stall limit set", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-stall-ms", "250" }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, expectStallMs: 250);
             Case("scenario defaults to S0", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true);
             Case("scenario letter case normalised", new[] { exe, "-batchmode", "-byz-selftest", Dir, "-byz-run", Id, "-byz-scenario", "s0" }, true, env, GuardMode.Active, expectScenario: "S0");
@@ -74,7 +80,10 @@ namespace ByzantineSelfTest.GuardTests
             Case("forward-slash run folder", new[] { exe, "-batchmode", "-byz-selftest", "C:/work/run-1", "-byz-run", Id }, true, env, GuardMode.Active, expectScenario: "S0", expectDefaulted: true, dirExists: _ => true);
 
             Console.WriteLine($"GuardTests: {_passed} PASS, {_failed} FAIL");
-            return _failed == 0 ? 0 : 1;
+            var (s2Passed, s2Failed) = S2AnalysisTests.Run();
+            var (knownPassed, knownFailed) = KnownIssuesTests.Run();
+            Console.WriteLine($"All: {_passed + s2Passed + knownPassed} PASS, {_failed + s2Failed + knownFailed} FAIL");
+            return _failed == 0 && s2Failed == 0 && knownFailed == 0 ? 0 : 1;
         }
 
         private static void Case(string name, string[] args, bool batch, Dictionary<string, string> env, GuardMode expect,

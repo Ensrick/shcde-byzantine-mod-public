@@ -6,7 +6,7 @@
 //   result.jsonl  schema byz-selftest/1: one JSON object per header field, census row, placement, frame,
 //                 unit readback, check and the end record;
 //   result.txt    first line PASS, FAIL or INCOMPLETE (FAIL while the run is unfinished), the header (harness
-//                 DLL SHA-256 and every Byzantine DLL SHA-256), PASS/FAIL/SKIP/NOTE lines, last line
+//                 DLL SHA-256 and every Byzantine DLL SHA-256), PASS/FAIL/SKIP/NOTE/MEASURE lines, last line
 //                 "END PASS|FAIL|INCOMPLETE (...)" which the runner waits for.
 //
 // VERDICT (review 2026-10-12: "0 FAIL" alone let a run that placed no Byzantine unit read PASS):
@@ -251,6 +251,14 @@ namespace ByzantineSelfTest
             string text = $"[ByzSelfTest] {status} {name}: {detail}";
             if (status == "FAIL") _log.LogWarning(text); else _log.LogInfo(text);
             Json("type", "check", "status", status, "required", required, "name", name, "detail", detail);
+        }
+
+        /// <summary>A measurement (result.txt "MEASURE name: detail"): reported numbers, never a check, never changes the verdict.</summary>
+        public void Measure(string name, string detail)
+        {
+            lock (_sync) _lines.AppendLine("MEASURE " + name + ": " + detail);
+            _log.LogInfo("[ByzSelfTest] MEASURE " + name + ": " + detail);
+            Json("type", "measure", "name", name, "detail", detail);
         }
 
         public void Pass(string name, string detail) => Check(name, "PASS", detail);

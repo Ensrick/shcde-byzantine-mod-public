@@ -3,7 +3,9 @@
     Offline tests of tools/selftest/RunnerLib.ps1 on a fixture folder (never the game): signatures, before-copies,
     the attributed restore (only the run's own changes are put back; an edit outside the game's lifetime is left in
     place), crash-dump preservation against the Script Extender's start-up trim, the BepInEx load-order comparison,
-    Unity exception scanning, the state-file round trip, AbiCheck parsing, memory cap, WORK_LOG claim, provenance.
+    Unity exception scanning, the state-file round trip, AbiCheck parsing, memory cap, memory safety parameters,
+    the OVERALL verdict and exit code (memory-floor environment abort), WORK_LOG claim, provenance, the commit state
+    of the verdict inputs (on a fixture git repository in -WorkDir).
 .EXAMPLE
     pwsh -NoProfile -File tools\selftest\test_runner_lib.ps1 -WorkDir <empty scratch folder>
     Exit 0 when every case passes. The fixture is left in -WorkDir (nothing is deleted).
@@ -165,9 +167,78 @@ $r = Read-AbiCheckResult @('BROKEN y.dll', 'FAIL: 1 of 29 assemblies do not link
 T 'AbiCheck FAIL parsed' (-not $r.Ok -and $r.Line -like 'FAIL:*')
 $r = Read-AbiCheckResult @('PASS: odd') 2
 T 'AbiCheck nonzero exit is not ok' (-not $r.Ok)
-T 'memory cap = available - floor' ((Get-JobMemoryCap ([UInt64](20GB)) 7 0) -eq [UInt64](13GB))
-T 'memory cap explicit' ((Get-JobMemoryCap ([UInt64](20GB)) 7 16) -eq [UInt64](16GB))
-T 'memory cap never negative' ((Get-JobMemoryCap ([UInt64](5GB)) 7 0) -eq 0)
+T 'commit cap = commit headroom - margin' ((Get-JobMemoryCap ([UInt64](20GB)) 4 0 32) -eq [UInt64](16GB))
+T 'commit cap at most the maximum' ((Get-JobMemoryCap ([UInt64](60GB)) 4 0 32) -eq [UInt64](32GB))
+T 'commit cap explicit' ((Get-JobMemoryCap ([UInt64](20GB)) 4 16 32) -eq [UInt64](16GB))
+T 'commit cap never negative' ((Get-JobMemoryCap ([UInt64](3GB)) 4 0 32) -eq 0)
+T 'R0: 12.4 GB of physical RAM no longer sizes the cap (30 GB headroom gives 26 GB)' ((Get-JobMemoryCap ([UInt64](30GB)) 4 0 32) -eq [UInt64](26GB))
+$m0 = Get-ScenarioMemoryNeed 'S0'; $m1 = Get-ScenarioMemoryNeed 'S1'; $m2 = Get-ScenarioMemoryNeed 'S2'
+T 'memory need S0/S1 12 GB cap, 4 GB physical; S2 16 / 6' ($m0.JobGB -eq 12 -and $m0.WorkingSetGB -eq 4 -and $m1.JobGB -eq 12 -and $m2.JobGB -eq 16 -and $m2.WorkingSetGB -eq 6)
+$mx = Get-ScenarioMemoryNeed 'S2' 20 8
+T 'explicit memory need wins' ($mx.JobGB -eq 20 -and $mx.WorkingSetGB -eq 8)
+T 'commit cap with the 8 GB default margin (42 GB headroom gives the 32 GB maximum; 30 GB gives 22 GB)' ((Get-JobMemoryCap ([UInt64](42GB)) 8 0 32) -eq [UInt64](32GB) -and (Get-JobMemoryCap ([UInt64](30GB)) 8 0 32) -eq [UInt64](22GB))
+
+# ---- memory safety parameters (review 2026-10-13: refused in the preflight)
+T 'safety: the defaults are accepted (RAM floor 4, commit floor 8, margin 8, max 32, cap 0)' (@(Test-SafetyParameters 4 8 8 32 0).Count -eq 0)
+T 'safety: 2 GB floors and margin and an explicit cap equal to the maximum are accepted' (@(Test-SafetyParameters 2 2 2 32 32).Count -eq 0)
+$sp = @(Test-SafetyParameters 1.5 8 8 32 0)
+T 'safety: a RAM kill floor under 2 GB is refused' ($sp.Count -eq 1 -and $sp[0] -like '-RamKillFloorGB 1.5 is under 2 GB*') ($sp -join '; ')
+$sp = @(Test-SafetyParameters 4 1 8 32 0)
+T 'safety: a commit kill floor under 2 GB is refused' ($sp.Count -eq 1 -and $sp[0] -like '-CommitKillFloorGB 1 *') ($sp -join '; ')
+$sp = @(Test-SafetyParameters 4 8 0 32 0)
+T 'safety: a commit margin under 2 GB is refused' ($sp.Count -eq 1 -and $sp[0] -like '-CommitMarginGB 0 *') ($sp -join '; ')
+$sp = @(Test-SafetyParameters 4 8 8 0 0)
+T 'safety: a maximum cap that is not positive is refused' ($sp.Count -eq 1 -and $sp[0] -like '-JobMemoryMaxGB 0 is not positive*') ($sp -join '; ')
+$sp = @(Test-SafetyParameters 4 8 8 32 40)
+T 'safety: an explicit cap above the maximum is refused' ($sp.Count -eq 1 -and $sp[0] -like '-JobMemoryCapGB 40 exceeds -JobMemoryMaxGB 32*') ($sp -join '; ')
+$sp = @(Test-SafetyParameters 4 8 8 32 -1)
+T 'safety: a negative explicit cap is refused' ($sp.Count -eq 1 -and $sp[0] -like '-JobMemoryCapGB -1 is negative*') ($sp -join '; ')
+$sp = @(Test-SafetyParameters ([double]::NaN) 0 0 -5 0)
+T 'safety: every problem is listed (NaN counts as a problem)' ($sp.Count -eq 4) ($sp -join '; ')
+
+# ---- OVERALL verdict and exit code (review 2026-10-13: a memory-floor kill is an environment abort, INCOMPLETE)
+$prov = @('FAIL', 'RUN byz-1 scenario S1 armed', 'PASS Main menu reached: 40 s', 'FAIL the run did not finish (the game stopped, hung, was stopped by the runner or crashed before the end)')
+$okRunner = @('PASS [runner] No game window on the user''s desktop: 0 hit(s)', 'NOTE [runner] peak job memory 1 GB')
+T 'verdict: memory floor + provisional driver result is INCOMPLETE (exit 4)' ((Get-OverallVerdict $okRunner $prov $true 'available RAM 3.9 GB under 4 GB') -eq 'INCOMPLETE' -and (Get-VerdictExitCode 'INCOMPLETE') -eq 4)
+T 'verdict: memory floor without any result.txt is INCOMPLETE' ((Get-OverallVerdict $okRunner @('FAIL', 'FAIL the driver wrote no result file') $false 'commit headroom 7.5 GB under 8 GB, native watchdog at 2026-10-13T05:00:00.000Z') -eq 'INCOMPLETE')
+T 'verdict: memory floor + a runner FAIL (restore) is FAIL' ((Get-OverallVerdict ($okRunner + 'FAIL [runner] Every restore action succeeded: 1 FAILED') $prov $true 'available RAM 3.9 GB under 4 GB') -eq 'FAIL')
+T 'verdict: memory floor + a FAIL the driver measured before the abort is FAIL' ((Get-OverallVerdict $okRunner ($prov[0..2] + 'FAIL S1 Vanguard: max HP: 15000, expected 18000' + $prov[3]) $true 'available RAM 3.9 GB under 4 GB') -eq 'FAIL')
+T 'verdict: memory floor after the driver''s END PASS is still at most INCOMPLETE' ((Get-OverallVerdict $okRunner @('PASS', 'PASS a: b', 'END PASS (1 PASS, 0 FAIL, 0 SKIP of which 0 required; 0 BZSTAT lines in bzstat.log)') $true 'available RAM 3.9 GB under 4 GB') -eq 'INCOMPLETE')
+T 'verdict: without a memory floor the provisional result is FAIL (exit 1)' ((Get-OverallVerdict $okRunner $prov $true '') -eq 'FAIL' -and (Get-VerdictExitCode 'FAIL') -eq 1)
+T 'verdict: without a memory floor a missing result.txt is FAIL' ((Get-OverallVerdict $okRunner @('FAIL', 'FAIL the driver wrote no result file') $false $null) -eq 'FAIL')
+T 'verdict: driver PASS and runner PASS is PASS (exit 0)' ((Get-OverallVerdict $okRunner @('PASS', 'END PASS (1 PASS)') $true '') -eq 'PASS' -and (Get-VerdictExitCode 'PASS') -eq 0)
+T 'verdict: driver INCOMPLETE is INCOMPLETE' ((Get-OverallVerdict $okRunner @('INCOMPLETE', 'END INCOMPLETE') $true '') -eq 'INCOMPLETE')
+T 'verdict: driver PASS with a runner FAIL is FAIL' ((Get-OverallVerdict ($okRunner + 'FAIL [runner] The run ended normally: killed: timeout after 480 s') @('PASS', 'END PASS') $true '') -eq 'FAIL')
+
+# ---- verdict inputs: commit state (review 2026-10-13: an uncommitted known_issues.json / s2_speed_targets.json is refused)
+$gr = Join-Path $WorkDir 'inputs-repo'
+New-Item -ItemType Directory -Path (Join-Path $gr 'tools/selftest') -Force | Out-Null
+& git -C $gr init -q 2>$null
+[IO.File]::WriteAllText((Join-Path $gr 'tools/selftest/known_issues.json'), '{"schema":"byz-known-issues/1","issues":[]}')
+[IO.File]::WriteAllText((Join-Path $gr 'tools/selftest/s2_speed_targets.json'), '{"schema":"byz-s2-speed-targets/1"}')
+& git -C $gr add -- tools/selftest/known_issues.json tools/selftest/s2_speed_targets.json 2>$null
+& git -C $gr -c user.name=fixture -c user.email=fixture@invalid commit -q -m 'fixture inputs' 2>$null
+T 'inputs: fixture repository committed' ($LASTEXITCODE -eq 0)
+$ic = Test-InputCommitted $gr 'tools/selftest/known_issues.json'
+T 'inputs: a committed clean file is accepted' ($ic.Ok -and $ic.State -eq 'committed') $ic.Detail
+[IO.File]::WriteAllText((Join-Path $gr 'tools/selftest/known_issues.json'), '{"schema":"byz-known-issues/1","issues":[{"row":"X"}]}')
+$ic = Test-InputCommitted $gr 'tools/selftest/known_issues.json'
+T 'inputs: a modified file is refused (uncommitted)' (-not $ic.Ok -and $ic.State -eq 'uncommitted') $ic.Detail
+& git -C $gr add -- tools/selftest/known_issues.json 2>$null
+$ic = Test-InputCommitted $gr 'tools/selftest/known_issues.json'
+T 'inputs: a staged but uncommitted change is refused' (-not $ic.Ok -and $ic.State -eq 'uncommitted') $ic.Detail
+[IO.File]::WriteAllText((Join-Path $gr 'tools/selftest/new_input.json'), '{}')
+$ic = Test-InputCommitted $gr 'tools/selftest/new_input.json'
+T 'inputs: an untracked file is refused' (-not $ic.Ok -and $ic.State -eq 'untracked') $ic.Detail
+[IO.File]::WriteAllText((Join-Path $gr '.gitignore'), "ignored.json`n")
+[IO.File]::WriteAllText((Join-Path $gr 'tools/selftest/ignored.json'), '{}')
+$ic = Test-InputCommitted $gr 'tools/selftest/ignored.json'
+T 'inputs: an ignored (never committed) file is refused' (-not $ic.Ok -and $ic.State -eq 'untracked') $ic.Detail
+$ic = Test-InputCommitted $gr 'tools/selftest/missing.json'
+T 'inputs: a missing file is reported missing (fails closed in the runner)' (-not $ic.Ok -and $ic.State -eq 'missing') $ic.Detail
+$ic = Test-InputCommitted $gr 'tools/selftest/s2_speed_targets.json'
+T 'inputs: the other committed file stays accepted' ($ic.Ok) $ic.Detail
+T 'inputs: the checks never left an index.lock' (-not (Test-Path -LiteralPath (Join-Path $gr '.git/index.lock')))
 $wl = Join-Path $WorkDir 'WORK_LOG.md'
 [IO.File]::WriteAllLines($wl, @('# Work log', '~~| 2026-10-12 | Claude | selftest S1 old | claim |~~', '| 2026-10-13 | Claude | selftest S1 run 2026-10-13 | claim |'))
 T 'WORK_LOG claim found' (Test-WorkLogClaim $wl 'selftest S1 run 2026-10-13')
@@ -179,13 +250,42 @@ $dll = Join-Path $repo 'runtime\selftest\bin\Release\net481\ByzantineSelfTest.dl
 if (Test-Path -LiteralPath $dll) {
     $p = Test-BuildProvenance $repo $dll 'runtime/selftest'
     Write-Host "INFO provenance of the current build: $($p.Ok) - $($p.Detail)"
-    $status = @(& git -C $repo status --porcelain -- runtime/selftest)
+    $status = @(& git --no-optional-locks -C $repo status --porcelain -- runtime/selftest)
     T 'provenance refuses a build while runtime/selftest is uncommitted' ($status.Count -eq 0 -or -not $p.Ok) $p.Detail
 }
 $fake = Join-Path $WorkDir 'noversion.dll'
 WB '../noversion.dll' ([byte[]](1..10))
 $p = Test-BuildProvenance $repo $fake 'runtime/selftest'
 T 'provenance refuses a DLL without a source commit' (-not $p.Ok) $p.Detail
+
+# ---- scenario defaults and inputs (S2)
+T 'timeout default S0 480 s' ((Get-ScenarioTimeout 'S0') -eq 480)
+T 'timeout default S1 480 s' ((Get-ScenarioTimeout 'S1' 0) -eq 480)
+T 'timeout default S2 900 s' ((Get-ScenarioTimeout 'S2' 0) -eq 900)
+T 'explicit timeout wins' ((Get-ScenarioTimeout 'S2' 1200) -eq 1200 -and (Get-ScenarioTimeout 'S0' 150) -eq 150)
+$threw = $false; try { Get-ScenarioTimeout 'S2' 100 | Out-Null } catch { $threw = $true }
+T 'explicit timeout under 150 s refused' $threw
+$threw = $false; try { Get-ScenarioTimeout 'S1' 4000 | Out-Null } catch { $threw = $true }
+T 'explicit timeout over 3690 s refused' $threw
+$inRun = Join-Path $WorkDir 'inputs-run'
+New-Item -ItemType Directory -Path $inRun | Out-Null
+T 'S1 copies no scenario input' ($null -eq (Copy-ScenarioInputs 'S1' $PSScriptRoot $inRun) -and @(Get-ChildItem -LiteralPath $inRun).Count -eq 0)
+$sha = Copy-ScenarioInputs 'S2' $PSScriptRoot $inRun
+$copied = Join-Path $inRun 's2-speed-targets.json'
+T 'S2 copies the target table into the run folder as s2-speed-targets.json' ((Test-Path -LiteralPath $copied) -and $sha -eq (Get-FileSha256 (Join-Path $PSScriptRoot 's2_speed_targets.json')) -and $sha -eq (Get-FileSha256 $copied)) "$sha"
+$table = Get-Content -LiteralPath $copied -Raw | ConvertFrom-Json
+T 'shipped S2 target table: schema byz-s2-speed-targets/1, nothing confirmed' ($table.schema -eq 'byz-s2-speed-targets/1' -and @($table.targets | Where-Object { $_.confirmed }).Count -eq 0 -and -not $table.rules.target_tolerance_confirmed) "$(@($table.targets).Count) targets"
+T 'S2 without a target table copies nothing' ($null -eq (Copy-ScenarioInputs 'S2' (Join-Path $WorkDir 'no-such-dir') $inRun))
+
+# ---- known-issue list (every scenario)
+$knRun = Join-Path $WorkDir 'known-run'
+New-Item -ItemType Directory -Path $knRun | Out-Null
+$ksha = Copy-KnownIssues $PSScriptRoot $knRun
+$kcopied = Join-Path $knRun 'known-issues.json'
+T 'known-issue list copied into the run folder as known-issues.json' ((Test-Path -LiteralPath $kcopied) -and $ksha -eq (Get-FileSha256 (Join-Path $PSScriptRoot 'known_issues.json')) -and $ksha -eq (Get-FileSha256 $kcopied)) "$ksha"
+$klist = Get-Content -LiteralPath $kcopied -Raw | ConvertFrom-Json
+T 'shipped known-issue list: schema byz-known-issues/1, every entry has row/source/level/contains' ($klist.schema -eq 'byz-known-issues/1' -and @($klist.issues).Count -gt 0 -and @($klist.issues | Where-Object { -not $_.row -or -not $_.source -or $_.level -notin @('Error', 'Fatal') -or -not $_.contains }).Count -eq 0) "$(@($klist.issues).Count) entries: $(@($klist.issues | ForEach-Object { $_.row }) -join ', ')"
+T 'known-issue list missing: copies nothing' ($null -eq (Copy-KnownIssues (Join-Path $WorkDir 'no-such-dir') $knRun))
 
 Write-Host "test_runner_lib: $($script:pass) PASS, $($script:fail) FAIL (fixture left in $WorkDir)"
 exit $(if ($script:fail) { 1 } else { 0 })

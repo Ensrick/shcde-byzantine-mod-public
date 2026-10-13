@@ -4,13 +4,19 @@
 
 Reads overall.txt, result.txt, result.jsonl (schema byz-selftest/1), bzstat.log and, when present, the run's
 LogOutput.log (BZSTAT lines of other plugins, CONVENTIONS.md section 9). Writes <run folder>/summary.md (or
---out) and prints it. Sections: verdict (PASS / FAIL / INCOMPLETE: a required check SKIP never reads as PASS) and
-runner checks; harness and DLL SHA-256; FAIL/SKIP checks and the required checks that were not measured; the
+--out) and prints it. Sections: verdict (PASS / FAIL / INCOMPLETE: a required check SKIP never reads as PASS), an
+environment abort when a memory kill floor ended the run (available RAM or commit headroom: the author's own programs
+needed the memory, not a harness or mod failure) and runner checks; harness and DLL SHA-256; FAIL/SKIP checks and the required checks that were not measured; the
 PERF-02 line (limit, worst Byzantine and stock windows, kinds whose art path ran); the stall table (one row per
 placement: arm route, call ms, lock wait ms, frames over 50 ms and over the limit, simulation gaps, UNCAPPED art
 counters of the owning assembly - pages and sprites realized - units drawn, and the capped page-realized notices);
-the batch-mode scope; readback mismatches (BZSTAT sight lines marked WARN); the roster profile lines; Unity
-exceptions with a Byzantine frame (unity-exceptions.txt); BZSTAT counts by kind/topic and plugin.
+the batch-mode scope; readback mismatches (BZSTAT sight lines marked WARN); the roster profile lines; S2 travel
+speed (a warning when no Byzantine unit was measured; the probe, the test area, legs run and expected keys not
+measured; one row per measured unit with its unit id: axis pace in tiles per OnTick event and ticks per tile, tiles/s at
+the nominal 40 ticks/s, diagonal pace apart, ratios to Crossbowman, Spearman and the stock carrier, the dominant speed
+fields after the writers, speed bonus and AI state while moving, speed-field changes and flips, the target and the
+verdicts; the legs not paced, the contradictions of tagged units and the other S2 FAIL lines apart, and the MEASURE
+lines); Unity exceptions with a Byzantine frame (unity-exceptions.txt); BZSTAT counts by kind/topic and plugin.
 Standard library only; reads the run folder, writes only the summary file.
 """
 import argparse
@@ -76,6 +82,21 @@ def md_cell(text):
     return str(text).replace('|', '\\|').replace('\n', ' ')
 
 
+MEMORY_FLOOR = re.compile(r'(?:environment abort: memory floor \(|The run ended normally: killed: )(?P<what>(?:available RAM|commit headroom) [^);]*)')
+
+
+def memory_floor_abort(overall):
+    """(what, old_format) when a memory kill floor ended the run, else None. The runner writes
+    'NOTE [runner] environment abort: memory floor (<what>): ...' since 2026-10-13; older runners wrote
+    'FAIL [runner] The run ended normally: killed: available RAM <x> GB under <y> GB; ...' and counted it as a FAIL."""
+    for l in overall:
+        if l.startswith(('NOTE [runner] environment abort: memory floor (', 'FAIL [runner] The run ended normally: killed: ')):
+            m = MEMORY_FLOOR.search(l)
+            if m:
+                return m.group('what').strip(), l.startswith('FAIL ')
+    return None
+
+
 def summarize(run, max_lines=40):
     run = Path(run)
     overall = read_lines(run / 'overall.txt')
@@ -88,8 +109,16 @@ def summarize(run, max_lines=40):
     verdict = overall[0] if overall else ('DRIVER ' + result[0] if result else 'no overall.txt and no result.txt')
     w('# Self-test run %s' % run.name)
     w('')
-    w('**%s**' % verdict)
     run_row = next((r for r in rows if r.get('type') == 'run'), {})
+    s2_no_tagged = run_row.get('scenario') == 'S2' and not any(r.get('type') == 's2_unit' and r.get('key') for r in rows)
+    w('**%s**%s' % (verdict, ' (S2 measured no Byzantine unit)' if s2_no_tagged and 'PASS' in verdict else ''))
+    abort = memory_floor_abort(overall)
+    if abort:
+        w('')
+        w('**Environment abort: memory floor (%s).** The game was killed to keep memory free for the author\'s programs: '
+          'not a harness or mod failure. %s Run it again when more memory is free.' % (abort[0], (
+              'This run\'s runner predates 2026-10-13 and counted the abort as a FAIL; the current runner reads it INCOMPLETE '
+              'unless another check failed.') if abort[1] else 'The run is at most INCOMPLETE (a FAIL measured before the abort still counts).'))
     if run_row:
         w('')
         w('Scenario %s, run id `%s`, harness %s sha256 `%s`' % (run_row.get('scenario'), run_row.get('run'), run_row.get('harness_version'), run_row.get('harness_sha256')))
@@ -132,6 +161,18 @@ def summarize(run, max_lines=40):
             w('- ' + (l if len(l) < 700 else l[:700] + ' ...'))
         if len(bad) > max_lines:
             w('- ... %d more in result.txt' % (len(bad) - max_lines))
+
+    # Lines of tools/selftest/known_issues.json (runtime/selftest/src/KnownIssues.cs): reported, not counted.
+    known = [l[len('NOTE '):] for l in result if l.startswith('NOTE KNOWN ')]
+    absent = [l[len('NOTE '):] for l in result if l.startswith('NOTE Known issue ') and ' did not occur in this run ' in l]
+    if known or absent:
+        w('')
+        w('## Known issues (tools/selftest/known_issues.json): %d line(s) not counted' % len(known))
+        w('')
+        for l in known[:max_lines]:
+            w('- ' + (l if len(l) < 700 else l[:700] + ' ...'))
+        for l in absent:
+            w('- ' + l)
 
     perf = [b for b in bz if b.get('kind') == 'summary' and b.get('topic') == 'perf02']
     if perf:
@@ -189,7 +230,7 @@ def summarize(run, max_lines=40):
         w('')
         w('Arm routes: ' + '; '.join('%s (%d)' % (r, n) for r, n in routes.items()))
 
-    sights = [b for b in bz if b.get('kind') == 'sight']
+    sights = [b for b in bz if b.get('kind') == 'sight' and b.get('src') != 'editor-selftest-s2']
     warned = [b for b in sights if b.get('WARN')]
     if sights:
         phases = Counter(b.get('phase') for b in sights)
@@ -229,6 +270,8 @@ def summarize(run, max_lines=40):
         for b in scope:
             w('- %s: %s (dll %s, list derived from %s...)' % (b.get('subject'), b.get('not_exercised'), str(b.get('dll_sha256'))[:8], b.get('derived_from')))
 
+    s2_lines(out, run, rows, bz, result, max_lines)
+
     unity = read_lines(run / 'unity-exceptions.txt')
     if unity:
         blocks = [l for l in unity if l.startswith('--- unity.log line ')]
@@ -239,7 +282,7 @@ def summarize(run, max_lines=40):
             if l.startswith('--- unity.log line ') and len([x for x in unity[:i] if x.startswith('--- ')]) < 5:
                 w('- %s: `%s`' % (l[4:], md_cell(unity[i + 1] if i + 1 < len(unity) else '')))
 
-    profiles = [b for b in bz if b.get('kind') == 'profile']
+    profiles = [b for b in bz if b.get('kind') == 'profile' and not str(b.get('topic', '')).startswith('s2-')]
     if profiles:
         w('')
         w('## Installed roster profile and reference defaults')
@@ -272,6 +315,125 @@ def summarize(run, max_lines=40):
         else:
             w('## Other plugins emitted no BZSTAT line in the run\'s LogOutput.log')
     return '\n'.join(out) + '\n'
+
+
+def fmt3(v):
+    v = num(v, None) if v is not None else None
+    return '-' if v is None else '%.3f' % v
+
+
+def s2_lines(out, run, rows, bz, result, max_lines):
+    """The S2 travel-speed section (nothing when the run has no S2 record)."""
+    w = out.append
+    probes = [r for r in rows if r.get('type') == 's2_probe']
+    areas = [r for r in rows if r.get('type') == 's2_area']
+    units = [r for r in rows if r.get('type') == 's2_unit']
+    legs = [r for r in rows if r.get('type') == 's2_leg']
+    coverage = [r for r in rows if r.get('type') == 's2_coverage']
+    run_row = next((r for r in rows if r.get('type') == 'run'), {})
+    if not (probes or areas or units or legs or coverage or run_row.get('scenario') == 'S2'):
+        return
+    w('')
+    w('## S2 travel speed (tiles per OnTick event = native tick; tiles/s at the nominal 40 ticks/s)')
+    w('')
+    tagged = [u for u in units if u.get('key')]
+    if not tagged:
+        w('**No Byzantine unit was measured in this S2 run: no PASS here is evidence about Byzantine speed.**')
+        w('')
+    if probes:
+        p = probes[-1]
+        if p.get('moved'):
+            w('Probe: a stock Crossbowman came %s tiles closer to its target %s ticks after the order through the %s route (%s attempt(s)).' % (
+                p.get('progress_tiles', '?'), p.get('progress_ticks', p.get('onset_ticks')), p.get('route'), p.get('attempts')))
+        else:
+            w('**Probe: NO MOVEMENT - no speed is reported (INCOMPLETE).** %s' % md_cell(p.get('reason', '')))
+    else:
+        w('Probe: not reached.')
+    if areas:
+        a = areas[-1]
+        if a.get('ok') is False:
+            w('')
+            w('Area: none usable (%s)' % md_cell(a.get('tried', '')))
+        else:
+            w('')
+            w('Area: legs of %s tiles around %s, %s lanes, probe at %s; heights %s..%s (%s)' % (
+                a.get('leg_tiles'), a.get('centre'), a.get('lanes'), a.get('probe'), a.get('height_min'), a.get('height_max'),
+                'flat' if a.get('flat') else 'NOT flat'))
+    if coverage:
+        c = coverage[-1]
+        w('')
+        w('Legs run: %s of %s%s' % (c.get('legs_run'), c.get('legs_planned'),
+                                    '' if c.get('legs_run') == c.get('legs_planned') else ' - **' + md_cell(c.get('legs_why') or 'stopped early') + '**'))
+        if c.get('not_measured'):
+            w('')
+            w('**Expected Byzantine keys not measured:** ' + md_cell(c.get('not_measured')))
+    stops = [l for l in result if l.startswith(('NOTE S2 time budget', 'NOTE S2 stopped early', 'NOTE S2: no unit to move'))]
+    for l in stops[:5]:
+        w('')
+        w('**' + md_cell(l[len('NOTE '):]) + '**')
+    if legs:
+        w('')
+        w('Legs: ' + '; '.join('%s %s: %s/%s moved, %s arrived, %s clean, roster writer +%s in/+%s out of the before/after bracket, Hoplite writer +%s/+%s, %s ticks sampled (%s after the writers), %s native ticks dropped' % (
+            l.get('leg'), l.get('dir'), l.get('moved'), l.get('units'), l.get('arrived'), l.get('clean', '?'), l.get('roster_global_in', l.get('roster_movement_adjustments')),
+            l.get('roster_global_out', '?'), l.get('hoplite_global_in', l.get('hoplite_speed_applications')), l.get('hoplite_global_out', '?'),
+            l.get('ontick_events'), l.get('post_events', '?'), l.get('dropped_ticks', '?')) for l in legs))
+    if units:
+        w('')
+        w('| unit | id | key | carrier | moved/arrived/clean legs | ticks/tile (axis) | tiles/tick (axis) | tiles/s (axis) | tiles/tick (diagonal) | x Crossbowman | x Spearman | x carrier | d348/d346/bonus/walk | speed bonus +0x2BA | AI state | changes | max flips | default delay | target | verdicts |')
+        w('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
+        for u in units:
+            target = '-'
+            if u.get('target_ref') or u.get('target_ratio') is not None:
+                target = '%sx%s %s (%s)' % ('' if u.get('target_confirmed') else 'UNCONFIRMED ', fmt3(u.get('target_ratio')), u.get('target_ref') or '-',
+                                           'measured x' + fmt3(u.get('target_measured')))
+            share = num(u.get('ai_share'), None)
+            w('| %s | %s | %s | %s | %s/%s/%s of %s | %s | %s | %s | %s | %s | %s | %s (%s) | %s | %s | %s%s | %s | %s | %s | %s | %s |' % (
+                md_cell(u.get('label')), u.get('unit'), u.get('key') or 'stock', u.get('carrier'), u.get('moved'), u.get('arrived'), u.get('clean', '?'), u.get('legs'),
+                fmt3(u.get('ticks_per_tile')), fmt3(u.get('axis_tiles_per_tick', u.get('tiles_per_tick'))), fmt3(u.get('tiles_per_s_nominal')), fmt3(u.get('diag_tiles_per_tick')),
+                fmt3(u.get('x_crossbowman')), fmt3(u.get('x_spearman')), fmt3(u.get('x_carrier')), u.get('carrier_ref'),
+                u.get('signature'), md_cell(u.get('speed_bonus', u.get('gait'))), u.get('ai_mode'), '' if share is None else ' (%d%%)' % round(share * 100),
+                u.get('changes'), str(u.get('max_flips')) + ('' if u.get('max_flip_field') in (None, '-') else ' (' + str(u.get('max_flip_field')) + ')'),
+                u.get('default_delay'), md_cell(target), md_cell(u.get('verdicts') or '')))
+        w('')
+        w('Pace = tiles / OnTick events from the first tile entry to the arrival, on clean legs only (no stall, detour or re-entry; '
+          'median over legs); the headline is the axis legs, diagonal legs apart. Ratios = median over legs of the pace next to the '
+          'reference on the same leg through the same order route. d348..walk are the values after the OnTick speed writers. '
+          'r_SpeedBonus is reported as "speed bonus", not as the drawn gait. Per-tick samples: the speed-<unit>.csv files.')
+        not_paced = [u for u in units if u.get('not_paced')]
+        if not_paced:
+            w('')
+            w('Legs not paced: ' + '; '.join('%s u%s: %s' % (u.get('label'), u.get('unit'), md_cell(u.get('not_paced'))) for u in not_paced[:max_lines]))
+    fights = [l for l in result if l.startswith('FAIL S2 [')]
+    if fights:
+        w('')
+        w('**S2 contradictions of tagged units (FAIL):**')
+        w('')
+        for l in fights[:max_lines]:
+            w('- ' + (l if len(l) < 900 else l[:900] + ' ...'))
+    other_fail = [l for l in result if l.startswith('FAIL S2 ') and not l.startswith('FAIL S2 [')]
+    if other_fail:
+        w('')
+        w('**Other S2 FAIL lines (harness stages, identity, references):**')
+        w('')
+        for l in other_fail[:max_lines]:
+            w('- ' + (l if len(l) < 900 else l[:900] + ' ...'))
+    excluded = [b for b in bz if b.get('kind') == 'sight' and b.get('src') == 'editor-selftest-s2' and b.get('WARN')]
+    if excluded:
+        w('')
+        w('Not measured: ' + '; '.join('%s unit %s (%s)' % (b.get('label'), b.get('unit'), b.get('mismatch')) for b in excluded[:max_lines]))
+    measures = [l for l in result if l.startswith('MEASURE S2 ')]
+    if measures:
+        w('')
+        w('MEASURE lines (result.txt):')
+        w('')
+        for l in measures[:max_lines]:
+            w('- `%s`' % l.replace('`', "'"))
+        if len(measures) > max_lines:
+            w('- ... %d more in result.txt' % (len(measures) - max_lines))
+    csvs = sorted(x.name for x in run.glob('speed-*.csv'))
+    if csvs:
+        w('')
+        w('Per-tick CSV files: %d (%s)' % (len(csvs), ', '.join(csvs[:12]) + (' ...' if len(csvs) > 12 else '')))
 
 
 def main(argv=None):

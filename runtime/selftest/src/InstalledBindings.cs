@@ -30,6 +30,25 @@
 //   ByzantinePreview.HoplitePlacement / BorderRiderPlacement: Arm(Action), IsArmed, ReadIdentity(int, out int, out bool), const Mapper
 //   ByzantineStats.StatProfile (ByzantineRosterBalance): static Profiles; fields Key, Carrier, NativeHp, Hp, NativeSpeed, Speed
 //   ByzantineRosterBalance config (public BepInEx API): [General] Enabled, [Profile] Health
+//   S2 speed writers (read only, ResolveWriters; decompiles of the installed bytes 2026-10-13: RosterBalance 0.1.4
+//   754c3a81..., HopliteBalance 0.3.0 52242c82...):
+//     ByzantineStats.RosterBalancePlugin.runtimes   private static List<IDisposable> (the ExactUnitStatsRuntime instances)
+//     ByzantineStats.ExactUnitStatsRuntime.{speed (private readonly bool), saveKey (private readonly string),
+//       MovementAdjustments (internal long property), records (private Dictionary<uint, Record>)}
+//     ByzantineStats.ExactUnitStatsRuntime/Record.{SpeedActive (bool), AppliedSpeed (ushort), LastMarker (uint)}
+//     ByzantineStats.HopliteBalancePlugin.movement  private static HopliteMovementRuntime (null when [Profile] Movement is off)
+//     ByzantineStats.HopliteMovementRuntime.SpeedApplications  internal long property
+//     configs (public BepInEx API): ByzantineRosterBalance [Profile] Movement, ByzantineHopliteBalance [Profile] Movement
+//
+// PLUGIN TYPES (review 2026-10-13): a plugin's type is the class carrying [BepInPlugin(guid)] in the loaded assembly whose
+// Location is Chainloader.PluginInfos[guid].Location (public BepInEx API; PluginInfo.TypeName is internal in BepInEx
+// 5.4.23.5), NEVER found through `info.Instance == null`:
+// PluginInfo.Instance is a BaseUnityPlugin, so `==` is UnityEngine.Object's operator, which reads a destroyed
+// MonoBehaviour as null. Every plugin instance read as null that way (run-20261013-011246 bzstat.log: 25 of 25
+// plugins instance=0), so S1/S2 would have bound no Byzantine member and measured stock units only. The teardown is
+// not special to batch mode: the author's windowed 19:06 session shows the same after 'Chainloader startup complete'
+// (LogOutput_1906.log:1080-1083, as R0 :1085-1088), and the writers S2 measures keep running through SE OnTick
+// (review 2026-10-13). Whether Unity still considers the instance alive is reported as a NOTE (Notes).
 //
 using System;
 using System.Collections;
@@ -76,6 +95,7 @@ namespace ByzantineSelfTest
 
         public readonly List<string> Verified = new List<string>();
         public readonly List<string> Missing = new List<string>();
+        public readonly List<string> Notes = new List<string>();   // facts that are not members (Unity-alive state of the plugin objects)
 
         // ByzantineUnits
         public Assembly Units;
@@ -108,6 +128,16 @@ namespace ByzantineSelfTest
         public readonly Dictionary<string, ProfileInfo> Profiles = new Dictionary<string, ProfileInfo>(StringComparer.Ordinal);
         public bool? RosterEnabled, RosterHealth;   // null: the config entry was not readable
 
+        // Speed writers (S2, ResolveWriters): counters and records read on the simulation thread, never written.
+        public readonly List<object> RosterSpeedRuntimes = new List<object>();
+        public readonly List<string> RosterSpeedRuntimeKeys = new List<string>();
+        public PropertyInfo RosterMovementAdjustments;
+        public FieldInfo RosterRecords, RosterRecordSpeedActive, RosterRecordAppliedSpeed, RosterRecordLastMarker;
+        public bool? RosterMovement, HopliteMovement;   // [Profile] Movement of each plugin; null: not readable
+        public object HopliteMovementRuntime;
+        public PropertyInfo HopliteSpeedApplications;
+        public bool WritersResolved;
+
         internal sealed class PreviewOwner
         {
             public string Key;          // byzantine:hoplite / byzantine:border_rider
@@ -137,17 +167,63 @@ namespace ByzantineSelfTest
         private void Ok(string what) => Verified.Add(what);
         private void Miss(string what, string why) => Missing.Add(what + " (" + why + ")");
 
-        private static Type PluginType(string guid)
+        /// <summary>
+        /// The plugin's class: the [BepInPlugin(guid)] class of the loaded assembly at PluginInfo.Location, or null when the
+        /// GUID is not loaded. Never tests Instance with Unity's == (see the header).
+        /// </summary>
+        internal static Type PluginType(string guid) => PluginType(guid, null);
+
+        private static Type PluginType(string guid, List<string> notes)
         {
-            if (!Chainloader.PluginInfos.TryGetValue(guid, out var info) || info?.Instance == null) return null;
-            return info.Instance.GetType();
+            if (!Chainloader.PluginInfos.TryGetValue(guid, out var info) || info == null) return null;
+            object instance = info.Instance;   // reference only: no UnityEngine.Object operator
+            Type type = null;
+            try
+            {
+                string location = string.IsNullOrEmpty(info.Location) ? null : System.IO.Path.GetFullPath(info.Location);
+                if (location != null)
+                    foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        string l;
+                        try { l = a.IsDynamic || string.IsNullOrEmpty(a.Location) ? null : System.IO.Path.GetFullPath(a.Location); } catch { l = null; }
+                        if (l == null || !string.Equals(l, location, StringComparison.OrdinalIgnoreCase)) continue;
+                        Type[] types;
+                        try { types = a.GetTypes(); } catch (ReflectionTypeLoadException ex) { types = ex.Types; }
+                        foreach (Type t in types)
+                        {
+                            if (t == null) continue;
+                            foreach (object attr in t.GetCustomAttributes(typeof(BepInEx.BepInPlugin), false))
+                                if (attr is BepInEx.BepInPlugin bp && string.Equals(bp.GUID, guid, StringComparison.Ordinal)) { type = t; break; }
+                            if (type != null) break;
+                        }
+                        if (type != null) break;
+                    }
+            }
+            catch { type = null; }
+            if (type == null && instance != null) type = instance.GetType();   // a managed reference exists even when Unity calls it destroyed
+            if (notes != null)
+            {
+                bool alive = false;
+                try { alive = info.Instance; } catch { }   // UnityEngine.Object's bool operator: false for a destroyed object
+                notes.Add($"{guid}: plugin type {(type == null ? "NOT FOUND" : type.FullName)} ([BepInPlugin] class of {info.Location}); instance reference {(instance == null ? "null" : "set")}, Unity-alive {alive}");
+            }
+            return type;
+        }
+
+        /// <summary>The plugin's BepInEx config through the managed reference (fine for a Unity-destroyed object), or null with a MISSING line.</summary>
+        private BepInEx.Configuration.ConfigFile PluginConfig(string guid)
+        {
+            if (!Chainloader.PluginInfos.TryGetValue(guid, out var info) || info == null) return null;
+            var plugin = (object)info.Instance as BepInEx.BaseUnityPlugin;
+            if (ReferenceEquals(plugin, null)) { Miss(guid + " config", "PluginInfo.Instance is a true null (no managed reference)"); return null; }
+            return plugin.Config;
         }
 
         // ------------------------------------------------------------------ ByzantineUnits
 
         private void ResolveUnits()
         {
-            Type plugin = PluginType("ByzantineUnits");
+            Type plugin = PluginType("ByzantineUnits", Notes);
             if (plugin == null) { Miss("ByzantineUnits plugin", "not loaded"); return; }
             Units = plugin.Assembly;
             Ok($"ByzantineUnits plugin type {plugin.FullName} in {Units.GetName().Name}");
@@ -427,7 +503,7 @@ namespace ByzantineSelfTest
 
         private void ResolvePreview()
         {
-            Type plugin = PluginType("ByzantinePreview");
+            Type plugin = PluginType("ByzantinePreview", Notes);
             if (plugin == null) { Miss("ByzantinePreview plugin", "not loaded"); return; }
             Preview = plugin.Assembly;
             Ok($"ByzantinePreview plugin type {plugin.FullName}");
@@ -496,7 +572,7 @@ namespace ByzantineSelfTest
 
         private void ResolveRoster()
         {
-            Type plugin = PluginType("ByzantineRosterBalance");
+            Type plugin = PluginType("ByzantineRosterBalance", Notes);
             if (plugin == null) { Miss("ByzantineRosterBalance plugin", "not loaded"); return; }
             Roster = plugin.Assembly;
             Type profile = Roster.GetType("ByzantineStats.StatProfile", false);
@@ -530,13 +606,139 @@ namespace ByzantineSelfTest
             // The installed config decides whether the HP profile is applied at all (public BepInEx API).
             try
             {
-                var config = Chainloader.PluginInfos["ByzantineRosterBalance"].Instance.Config;
-                if (config.TryGetEntry<bool>("General", "Enabled", out var enabled)) RosterEnabled = enabled.Value;
-                if (config.TryGetEntry<bool>("Profile", "Health", out var health)) RosterHealth = health.Value;
+                var config = PluginConfig("ByzantineRosterBalance");
+                if (config != null && config.TryGetEntry<bool>("General", "Enabled", out var enabled)) RosterEnabled = enabled.Value;
+                if (config != null && config.TryGetEntry<bool>("Profile", "Health", out var health)) RosterHealth = health.Value;
             }
             catch { }
             if (RosterEnabled == null || RosterHealth == null) Miss("ByzantineRosterBalance config [General] Enabled / [Profile] Health", "entry not bound");
             else Ok($"ByzantineRosterBalance config: [General] Enabled = {RosterEnabled}, [Profile] Health = {RosterHealth}");
+        }
+
+        // ------------------------------------------------------------------ speed writers (S2)
+
+        /// <summary>
+        /// The speed writers' own counters and records (see the header). Each missing member is listed in Missing and
+        /// the reading that needs it returns -1 / false ("not detectable"), never a guess.
+        /// </summary>
+        public void ResolveWriters()
+        {
+            if (WritersResolved) return;
+            WritersResolved = true;
+            try
+            {
+                if (Roster != null)
+                {
+                    Type plugin = Roster.GetType("ByzantineStats.RosterBalancePlugin", false);
+                    Type runtime = Roster.GetType("ByzantineStats.ExactUnitStatsRuntime", false);
+                    FieldInfo list = plugin?.GetField("runtimes", Static);
+                    FieldInfo speed = runtime?.GetField("speed", Instance);
+                    FieldInfo saveKey = runtime?.GetField("saveKey", Instance);
+                    RosterMovementAdjustments = runtime?.GetProperty("MovementAdjustments", Instance);
+                    if (RosterMovementAdjustments != null && RosterMovementAdjustments.PropertyType != typeof(long)) RosterMovementAdjustments = null;
+                    RosterRecords = runtime?.GetField("records", Instance);
+                    Type record = runtime?.GetNestedType("Record", BindingFlags.Public | BindingFlags.NonPublic);
+                    RosterRecordSpeedActive = record?.GetField("SpeedActive", Instance);
+                    RosterRecordAppliedSpeed = record?.GetField("AppliedSpeed", Instance);
+                    RosterRecordLastMarker = record?.GetField("LastMarker", Instance);
+                    if (RosterRecordSpeedActive?.FieldType != typeof(bool)) RosterRecordSpeedActive = null;
+                    if (RosterRecordAppliedSpeed?.FieldType != typeof(ushort)) RosterRecordAppliedSpeed = null;
+                    if (RosterRecordLastMarker?.FieldType != typeof(uint)) RosterRecordLastMarker = null;
+                    if (list == null || runtime == null || speed == null) Miss("ByzantineStats.RosterBalancePlugin.runtimes / ExactUnitStatsRuntime.speed (ByzantineRosterBalance)", "member not found: the roster writer's activity is not detectable");
+                    else if (list.GetValue(null) is IEnumerable items)
+                    {
+                        foreach (object o in items)
+                        {
+                            if (o == null || o.GetType() != runtime) continue;
+                            if (!(speed.GetValue(o) is bool on) || !on) continue;
+                            RosterSpeedRuntimes.Add(o);
+                            RosterSpeedRuntimeKeys.Add(saveKey?.GetValue(o) as string ?? "?");
+                        }
+                        Ok($"ByzantineStats.RosterBalancePlugin.runtimes: {RosterSpeedRuntimes.Count} ExactUnitStatsRuntime with movement on ({string.Join(", ", RosterSpeedRuntimeKeys)})");
+                    }
+                    Report("ByzantineStats.ExactUnitStatsRuntime.MovementAdjustments (long; the roster speed writer's counter)", RosterMovementAdjustments);
+                    Report("ByzantineStats.ExactUnitStatsRuntime.records / Record.{SpeedActive,AppliedSpeed,LastMarker} (per-unit roster speed record)",
+                        RosterRecords != null && RosterRecordSpeedActive != null && RosterRecordAppliedSpeed != null && RosterRecordLastMarker != null ? (MemberInfo)RosterRecords : null);
+                    try
+                    {
+                        var config = PluginConfig("ByzantineRosterBalance");
+                        if (config != null && config.TryGetEntry<bool>("Profile", "Movement", out var movement)) RosterMovement = movement.Value;
+                    }
+                    catch { }
+                    if (RosterMovement == null) Miss("ByzantineRosterBalance config [Profile] Movement", "entry not bound");
+                }
+                Type hoplitePlugin = PluginType("ByzantineHopliteBalance", Notes);
+                if (hoplitePlugin == null) Miss("ByzantineHopliteBalance plugin", "not loaded: the Hoplite speed writer is absent");
+                else
+                {
+                    Type runtime = hoplitePlugin.Assembly.GetType("ByzantineStats.HopliteMovementRuntime", false);
+                    FieldInfo field = hoplitePlugin.GetField("movement", Static);
+                    HopliteSpeedApplications = runtime?.GetProperty("SpeedApplications", Instance);
+                    if (HopliteSpeedApplications != null && HopliteSpeedApplications.PropertyType != typeof(long)) HopliteSpeedApplications = null;
+                    if (field == null || runtime == null || field.FieldType != runtime) Miss("ByzantineStats.HopliteBalancePlugin.movement (HopliteMovementRuntime)", "member not found");
+                    else
+                    {
+                        HopliteMovementRuntime = field.GetValue(null);
+                        Ok("ByzantineStats.HopliteBalancePlugin.movement (" + (HopliteMovementRuntime == null ? "null: the Hoplite movement writer is not running" : "live") + ")");
+                    }
+                    Report("ByzantineStats.HopliteMovementRuntime.SpeedApplications (long; the Hoplite speed writer's counter)", HopliteSpeedApplications);
+                    try
+                    {
+                        var config = PluginConfig("ByzantineHopliteBalance");
+                        if (config != null && config.TryGetEntry<bool>("Profile", "Movement", out var movement)) HopliteMovement = movement.Value;
+                    }
+                    catch { }
+                    if (HopliteMovement == null) Miss("ByzantineHopliteBalance config [Profile] Movement", "entry not bound");
+                }
+            }
+            catch (Exception ex) { Miss("speed writer bindings", "threw " + ex.GetType().Name + ": " + ex.Message); }
+        }
+
+        /// <summary>Sum of MovementAdjustments over the roster runtimes with movement on; -1 when not detectable.</summary>
+        public long RosterMovementAdjustmentsTotal()
+        {
+            if (RosterMovementAdjustments == null || RosterSpeedRuntimes.Count == 0) return -1;
+            try
+            {
+                long sum = 0;
+                foreach (object o in RosterSpeedRuntimes) sum += (long)RosterMovementAdjustments.GetValue(o, null);
+                return sum;
+            }
+            catch { return -1; }
+        }
+
+        /// <summary>The Hoplite writer's SpeedApplications; 0 when the writer is not running, -1 when not detectable.</summary>
+        public long HopliteSpeedApplicationsTotal()
+        {
+            if (HopliteSpeedApplications == null) return -1;
+            if (HopliteMovementRuntime == null) return 0;
+            try { return (long)HopliteSpeedApplications.GetValue(HopliteMovementRuntime, null); }
+            catch { return -1; }
+        }
+
+        /// <summary>
+        /// The roster speed record of a global id: 1 found (applied = AppliedSpeed while SpeedActive, else -1), 0 no record,
+        /// -1 not readable.
+        /// </summary>
+        public int RosterRecord(uint global, out int applied, out uint marker)
+        {
+            applied = -1;
+            marker = 0;
+            if (RosterRecords == null || RosterRecordSpeedActive == null || RosterRecordAppliedSpeed == null || RosterRecordLastMarker == null || RosterSpeedRuntimes.Count == 0) return -1;
+            try
+            {
+                foreach (object o in RosterSpeedRuntimes)
+                {
+                    if (!(RosterRecords.GetValue(o) is IDictionary d) || !d.Contains(global)) continue;
+                    object rec = d[global];
+                    if (rec == null) continue;
+                    marker = (uint)RosterRecordLastMarker.GetValue(rec);
+                    if ((bool)RosterRecordSpeedActive.GetValue(rec)) applied = (ushort)RosterRecordAppliedSpeed.GetValue(rec);
+                    return 1;
+                }
+                return 0;
+            }
+            catch { return -1; }
         }
     }
 }

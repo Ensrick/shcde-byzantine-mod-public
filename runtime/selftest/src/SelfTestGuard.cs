@@ -13,7 +13,7 @@
 //       -byz-selftest <runDir>  exactly once; <runDir> a fully qualified existing folder;
 //       -byz-run <id>           exactly once; <id> 1-64 of [A-Za-z0-9_.-], starting alphanumeric;
 //       environment BYZ_SELFTEST_RUN equals <id> exactly (set only by tools/selftest/run_headless.ps1);
-//       -byz-scenario <S>       at most once; S0 or S1 (any case); absent means S0;
+//       -byz-scenario <S>       at most once; S0, S1 or S2 (any case); absent means S0;
 //       -byz-deadline <s>       at most once; whole seconds 60-3600 after the plugin arms; absent means 400
 //                               (the runner passes its timeout minus a margin, so the result is written first);
 //       -byz-stall-ms <ms>      at most once; whole milliseconds 20-5000, the S1 PERF-02 frame/call limit; absent
@@ -58,7 +58,7 @@ namespace ByzantineSelfTest
         public const int DefaultDeadlineSeconds = 400;
         public const int DefaultStallMs = 100;
         public const string EnvRun = "BYZ_SELFTEST_RUN";
-        public static readonly string[] Scenarios = { "S0", "S1" };
+        public static readonly string[] Scenarios = { "S0", "S1", "S2" };
 
         private static readonly Regex RunIdPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$", RegexOptions.CultureInvariant);
         private static readonly Regex QualifiedPath = new Regex(@"^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)", RegexOptions.CultureInvariant);

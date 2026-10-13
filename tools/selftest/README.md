@@ -51,10 +51,10 @@ Plugin GUID `byzantine.selftest`, folder `ByzantineSelfTest`, never shipped. Its
 | no `-byz-selftest` (any letter case) | **Inactive**: returns at once, hooks and logs nothing |
 | `-byz-selftest` without `-batchmode` | **RefuseAndQuit**: one error line, `Application.Quit()` |
 | batch mode, but run folder missing/relative, `-byz-run` missing/twice/invalid, `BYZ_SELFTEST_RUN` unset or different, bad `-byz-scenario` / `-byz-deadline` / `-byz-stall-ms` | **RefuseAndQuit** |
-| batch mode, existing run folder, `BYZ_SELFTEST_RUN` equals `-byz-run`, scenario S0/S1 (default S0), deadline 60-3600 s (default 400), stall limit 20-5000 ms (default 100) | **Active**; first line `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
+| batch mode, existing run folder, `BYZ_SELFTEST_RUN` equals `-byz-run`, scenario S0/S1/S2 (default S0), deadline 60-3600 s (default 400), stall limit 20-5000 ms (default 100) | **Active**; first line `[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION` |
 
 Only dependency: hard on `000shcdese` (it sorts first, so nothing moves; the harness loads after `byzantine.sdk`
-and before `ByzantineArmorerUI`). Proof: `GuardTests` (42 cases), BindingCheck (harness metadata).
+and before `ByzantineArmorerUI`). Proof: `GuardTests` (46 guard cases, plus 113 cases of S2's pure rules and verdict replays), BindingCheck (harness metadata).
 
 ## Verdict
 
@@ -62,8 +62,11 @@ and before `ByzantineArmorerUI`). Proof: `GuardTests` (42 cases), BindingCheck (
 no FAIL, but a required check is SKIP (or an expected check was never reported): something the scenario promises
 was not measured, for example no Byzantine unit placed, PERF-02 without the art path having run, the author's
 editor button not reachable, or the roster config unreadable. A run is PASS only when every required check
-PASSed. Optional SKIPs are marked `SKIP (optional)` (S1's travel speed, which needs a movement scenario). Runner
-exit codes: 0 PASS, 1 FAIL, 4 INCOMPLETE, 3 refused.
+PASSed. Optional SKIPs are marked `SKIP (optional)` (S1's travel speed, which S2 measures). `MEASURE` lines carry
+numbers (S2's speeds) and never change the verdict. Runner exit codes: 0 PASS, 1 FAIL, 4 INCOMPLETE, 3 refused.
+
+Known issues: an Error/Fatal line listed in the committed `known_issues.json` (same source and level, the text contains the entry's text, which is the whole line of the tracked cause rather than a prefix another failure would
+share; at most `max_lines` lines per run, a listener copy of a LogOutput.log line being the same occurrence) is reported `KNOWN <row>` (a NOTE, a BZSTAT fault line with `known=<row>`, and the check's detail) and does not fail the run; every other Byzantine Error/Fatal line still FAILs. Each entry names a tracked row (today FWP-D2-05, the Border Rider `[BR_R138] startup refused` line, verification queue item 12, which failed R0 whatever it measured). An entry that did not occur in a run is noted so the list is pruned when its row is fixed. The runner copies the list into every run folder (`known-issues.json`) and preflight notes its SHA-256 and whether it is committed.
 
 ## Scenarios
 
@@ -110,7 +113,102 @@ exit codes: 0 PASS, 1 FAIL, 4 INCOMPLETE, 3 refused.
     side by side.
   - **Identity**: a stock unit "stays stock" only when every Byzantine identity reader that could claim its
     carrier is bound (Units `TryReadTag` and both Preview readers); otherwise SKIP naming the missing reader.
-  - Speed outcome (travel) is an optional SKIP: S1 orders no movement.
+  - Speed outcome (travel) is an optional SKIP: S1 orders no movement (S2 measures it).
+- **S2 measured travel speed** (P-12, [REPORT](../../docs/issues/unit-speed-20261012/REPORT.md)). S0, then on the
+  editor map:
+  - **Why the editor map.** Units move in the editor's simulation: the author's 19:06 session (LogOutput sha256
+    215198668d55...) placed Vanguards "in the editor" (lines 1287-1340) and moved them there (VANGUARD_ROUTE state 101
+    with native movement slots at 1446-1449, Static preview `editor=True ... sim=True`, no map start in between), and
+    SE OnTick fired there (the roster's OnTick HP writer logged "Exact byzantine:vanguard HP" at 1343, 1364). The
+    editor's simulation is the game's own tick (Director.runSimTickTest -> EngineInterface.run -> DLL_RunTick, decompile
+    Director.cs:156,407, EngineInterface.cs:6783) and SE raises OnTick inside that native loop (SE v2.14.1
+    BulkTimeDetours.cs). A skirmish would not help: the tagged units are placed only through the editor routes
+    (EditorPanel needs IsMapEditorMode); in a skirmish only Garrison recruitment makes them.
+  - **Probe first.** One stock Crossbowman is ordered 8 tiles; it must come at least 2 tiles (Chebyshev) closer to the
+    target within 160 OnTick events (a world-position change alone, a settle or a nudge, does not count). Order routes,
+    in this order: `tribe`, the player's order (SE `GameTribeManagerAPI.IssueMoveHereCommand` on the unit's own
+    one-unit tribe; writes nothing); `plugin`, the installed plugins' order (SE `GameUnitManagerAPI.MoveToTile`, then
+    `r_AIState = 101` only when the unit accepted the route: target tile = the order, path flags & 2, path length > 0,
+    exactly as ByzantineUnits FireSiphonerRange does, Units 178aedb3 decompile :252-255; VanguardPitchScoop.MoveTo and
+    MountedHybrid HybridController also set 101 after their order). `MoveToTile` alone plans a path; every installed
+    caller sets the AI state itself. That write is the harness's only unit-field write (registry line
+    `topic=s2-order-route`). Every order logs its route, the unit's tribe and whether it is a one-unit tribe, and the
+    target/path state before and after (`s2_order`); an order counts as accepted only when the target or the path
+    changed. No progress under either route: `SKIP S2 probe` (required), the run is INCOMPLETE and no speed is reported.
+  - **Area.** 27 lanes (3 columns x 9 rows, rows 4 tiles apart, columns leg+6 apart) and a probe lane around the screen
+    centre, else the map centre 400,400; every tile of every straight and diagonal path must be inside the map diamond
+    and walkable without a building (SE `GameTileManagerAPI`); legs of 20 tiles, else 16, else 12. Lanes of unequal
+    height make the area check SKIP (the speeds are still measured).
+  - **Units**, all for player 1, through the editor route S1 verifies (`EditorPlacement.cs`, shared): Crossbowman x2,
+    Spearman x2, Archer, Maceman, every stock carrier (Skirmisher, Fire Thrower, Knight, Bedouin Healer, Swordsman,
+    Pikeman, Horse Archer), every Units catalog variant (Vanguard until both shield shapes, `VanguardShieldFor / 9`, are
+    present, at most 4; Sentinel, Fire Siphoner, Cataphract, Icon Bearer, three Varangian kits) and the Hoplite and
+    Border Rider editor actions. A kind the author's entry cannot place is reported and not measured.
+  - **Legs.** Eight: axis out 20, back, diagonal (+1,+1) out 20, back, twice; every unit ordered in the same frame under
+    `EngineInterface.threadLock`. Every SE OnTick samples every unit TWICE: the harness's first handler (subscribed at
+    LibraryLoaded, before the roster and Hoplite writers) and a second handler subscribed when S2 starts, last in SE's
+    invocation list (OnTick is one multicast delegate called in subscription order: SE v2.14.1
+    StrongholdFrameProvider.cs:105, GameTimeManagerAPI.cs:137-141). So every speed field has a value before and after
+    the OnTick writers of that tick. Sampled: world and tile position, target tile, `r_CurrentSpeed` +0x348,
+    `r_CurrentSpeed2` +0x346, `r_SpeedBonus` +0x2BA, +0x408 (byte and uint), +0x2B8, `r_PathPlanRelated1` +0xF0,
+    `r_AIState`, path flags, path index and length, substep, tribe, last tribe command, `r_AliveTicks1` +0x34C, the
+    roster writer's `MovementAdjustments` and the Hoplite writer's `SpeedApplications` (GLOBAL counters, read in both
+    handlers: `roster_global_in` = steps between the two samples of a tick, `roster_global_out` = steps outside that
+    bracket, which would mean the ordering assumption broke), and the unit's roster speed record (`AppliedSpeed` while
+    active, and whether it wrote at this tick's +0x34C marker). Ticks are OnTick EVENTS (one per native tick that ran);
+    SE's tick argument is `Director.simTickCount`, which advances even when `EngineInterface.run` finds no free render
+    buffer and never calls DLL_RunTick (decompile Director.cs:407 then :426; EngineInterface.cs:6763-6764, :6800), so
+    it is kept beside the event count and their difference is reported as dropped native ticks. A leg ends when every
+    unit arrived and stood still 16 events, stopped, never moved (240 events), or at 2400 events / 120 s. Process
+    memory (private bytes, working set, GC) and the uncapped art counters are logged after every placement and every
+    leg (`kind=counter topic=s2-memory`), so a cap hit mid-run shows where memory went.
+  - **Results per unit**: pace = tiles / OnTick events from the first tile entry toward the target to the arrival tile
+    entry (Chebyshev distance d to the target; progress = d reaching a new minimum; arrival = first tick with d = 0, and
+    the unit must still be there at the end), so neither the order latency nor whether the world position updates
+    continuously or once per completed step enters it. Only CLEAN legs are paced: no stall (a per-tile progress gap
+    over 2 x the median), no detour (a tile more than 1 off the straight line, or 2 tiles of backtracking), no leaving
+    the target after arriving; an unclean leg is named in the MEASURE line and the travel line (WARN). Headline: the
+    median over AXIS legs (ticks per tile; tiles/s at the nominal 40 ticks/s, Director.engineFrameTime 0.025 s,
+    Director.cs:85; SE DeterministicClock.BASE_TICKS_PER_SECOND 40), the diagonal median apart; a leg that lost native
+    ticks inside its pace window is left out of the absolute pace (kept in the ratios, which compare units on the same
+    leg). Ratios to Crossbowman, Spearman and the stock carrier: median over the unit's clean legs of its pace over the
+    references' clean pace on the same leg ordered through the same route, with the number of legs. Also: the
+    dominant +0x348/+0x346/bonus/walk while moving (after the writers; before-writer signature beside it), the speed
+    bonus `r_SpeedBonus` (reported as "speed bonus", never as the drawn gait), the dominant AI state and its share,
+    `GetDefaultSpeed(carrier)`, the speed-field change series (`tick field old->new`, BZSTAT `kind=move`, 48 per unit
+    and leg in bzstat.log, all in the CSV), its flips (A->B->A) before and after the writers, and per field the ticks
+    it was re-applied by an OnTick writer (before != after) and put back between ticks. Files: `speed-<unit>.csv` (every
+    sample, both values), BZSTAT `kind=registry` (the four speed writers seen in the installed bytes, which of them
+    are observable at OnTick, `WARN conflict=true` for Sentinel and Icon Bearer, the harness's own order route),
+    `kind=profile` (targets and defaults), `kind=sight` (at rest, with the identity read back for stock units too),
+    `kind=travel` (per unit and leg), `kind=counter` (probe, area, legs, memory), `kind=summary topic=s2-unit`, and
+    `MEASURE S2 <label> u<id> [<key>]` lines in result.txt. (CONVENTIONS 9.1 has no `kind=observed`: 9.6's observed
+    outcome is `kind=travel`.)
+  - **Verdicts** (`S2Analysis.cs`, proven offline by GuardTests; every per-unit check is named
+    `S2 [<key>] <label> u<id>: ...`, so two units of one label stay apart). FAIL only on internal contradictions of a
+    tagged unit: (1) it did not arrive (and covered fewer than the reference's tiles - 1) in a leg where its reference
+    (carrier, else Crossbowman), ordered through the same route, arrived; (2) a speed field, before or after the OnTick
+    writers, flips more than K=4 times in a leg while its stock carrier (same chimp only) moved and stayed at K or
+    less; without a carrier, or for Sentinel and Icon Bearer, whose writers run inside a native update, this is a
+    required SKIP, never PASS (a fight inside one tick is not observable at OnTick); (3) its pace is more than 20 % off
+    stock units moving cleanly with the SAME effective speed fields, same leg, same route, in at least half of at
+    least 2 comparable legs (fewer than 2: required SKIP; stock units with equal fields that disagree: optional SKIP;
+    Sentinel and Icon Bearer: required SKIP). Targets: data in `tools/selftest/s2_speed_targets.json` (copied into the
+    run folder), one entry per key with a `confirmed` flag, all false today (REPORT "Required per unit"); a target is
+    PASS/FAIL only when it AND the tolerance (`target_tolerance_confirmed`, 10 % per REPORT acceptance 3) are
+    confirmed, with at least 2 clean legs shared with the reference through the same route and at least half the legs
+    arrived; else `SKIP ... target unconfirmed (P-12 REPORT)` or `not enough evidence` (required), so the run is
+    INCOMPLETE. A gait in a target stays a required SKIP until the drawn gait bank is measured (S3 census). The
+    author's later ruling becomes PASS/FAIL by editing the table, no code change. Stock units are measured, never
+    judged; a stock unit that reads back a Byzantine identity or a roster speed record is excluded from the references
+    (`S2 stock references carry no Byzantine identity or roster speed record` FAILs).
+  - **Coverage** (required, expected, so a run cannot read PASS without them): `S2 every planned move leg run` (8 of 8;
+    else SKIP with the reason, e.g. the time budget), `S2 every planned kind placed through the author's editor entry`,
+    one `S2 [<key>]: travel measured` per expected key (the target table, the roster profiles, the Units catalog
+    variants and the external editor actions; PASS needs at least 2 clean legs; else SKIP saying whether the key was
+    not planned, not placed, excluded or short of legs) and `S2 every expected Byzantine kind measured`.
+  - Default `-TimeoutSeconds` 900 (S0/S1: 480); the driver starts no leg with less than 165 s left and reports the legs
+    it measured.
 
 Every unmeasurable check is SKIP with its reason, never PASS. A missing installed member is SKIP naming it.
 
@@ -119,13 +217,14 @@ Every unmeasurable check is SKIP with its reason, never PASS. A missing installe
 | File | Content |
 |---|---|
 | `overall.txt` | `OVERALL PASS/FAIL/INCOMPLETE` (or `REFUSED` from a detached child's preflight), runner checks (window hits, foreign process, end reason, restore steps and actions, crash dumps, outside changes, hashes, Saves, lock release, load order, Unity exceptions, AbiCheck before/after, peak job memory, duration), then the driver's `result.txt` |
-| `result.txt` | first line PASS/FAIL/INCOMPLETE (FAIL until the run ends), header (harness and every Byzantine DLL SHA-256), PASS/FAIL/SKIP/NOTE lines, `INCOMPLETE ...` (the unmeasured required checks), `END ...` |
-| `result.jsonl` | schema `byz-selftest/1`: run, header, dll, declared_plugin, plugin census, placement, window_log, bindings, check (with `required`), end records and every BZSTAT line as JSON |
+| `result.txt` | first line PASS/FAIL/INCOMPLETE (FAIL until the run ends), header (harness and every Byzantine DLL SHA-256; S2: the target table's SHA-256), PASS/FAIL/SKIP/NOTE/MEASURE lines, `INCOMPLETE ...` (the unmeasured required checks), `END ...` |
+| `result.jsonl` | schema `byz-selftest/1`: run, header, dll, declared_plugin, plugin census, placement, window_log, bindings, check (with `required`), measure, end records, S2's s2_area, s2_probe, s2_order, s2_leg, s2_travel, s2_unit and s2_coverage records, and every BZSTAT line as JSON |
 | `bzstat.log` | every BZSTAT line (`BZSTAT schema=1 kind=... plugin=byzantine.selftest ver=... sha256=... tick=... utc=... k=v`) |
 | `captured-log.txt`, `LogOutput.log`, `unity.log`, `abi-guard.txt`, `unity-exceptions.txt` | the run's logs (the author's own LogOutput.log/Player.log are put back) and the Unity exception blocks with a Byzantine frame |
 | `run-state.json`, `runner.log`, `transcript.txt`, `preflight.txt`, `detach-args.json` | the runner's phase record (for `-Recover`), progress log, detached transcript, preflight and plan |
 | `before/` | `hashes.json`/`hashes.txt`, `listing-before.json`, `listing-launch.json`, `user-launch.json`, `crashdumps.json` + `crashdumps/` (hard links), `files/` (before-copies), `userdata/`, `saves.txt` |
 | `game-exit.json`, `game-after/`, `game-created/`, `userdata-after/`, `crashdumps/`, `hashes-after.txt` | the exit listings, the run's versions of changed files, files the run created, the run's own crash dumps |
+| `speed-<unit>.csv`, `s2-speed-targets.json` | S2: every per-tick sample of one unit (header line, then one row per tick and leg); the target table the run read |
 | `summary.md` | written by `summarize.py` |
 
 ## How to run
@@ -148,6 +247,7 @@ pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -DryRun
 # `conhost.exe --headless pwsh ...` (no console window for it or its py/dotnet children, outside the agent's
 # shell) and returns the run folder at once.
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -WorkLogClaim "<text of your claim line>" -Detach
+pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "<text of your claim line>" -Detach
 #   watch <run>\runner.log; the run is over when <run>\overall.txt exists
 # if a runner died (preflight then refuses every new run and names the folder):
 pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-<stamp>
@@ -157,13 +257,28 @@ py -3 -I tools\selftest\summarize.py _work\selftest\run-<stamp>
 Preflight refuses a real run when: the runner is not on `WinSta0\Default`; an earlier run is unfinished
 (`_work\selftest\ACTIVE_RUN.json`, a leftover `ByzantineSelfTest` folder or a `byz-selftest` lock: use
 `-Recover`); the game runs; Steam does not; the BepInEx console is on; the install lock is held; no WORK_LOG.md
-claim matches `-WorkLogClaim`; available RAM minus `-RamFloorGB` (7) is under `-MinJobMemoryGB` (12); a drive has
-less than `-MinFreeDiskGB` (15) free; baseline `AbiCheck --native` is not PASS; the harness DLL does not link
-(`AbiCheck --plugin`) or is not built from committed source. The job is capped at the available RAM minus the
-floor (`-JobMemoryCapGB` to set it; a batch run committed about 30 GB on this 32 GB PC); `PeakJobMemoryUsed` is
-reported, and a run is killed when the available RAM falls under `-RamKillFloorGB` (3). Default timeout 480 s
-(`-TimeoutSeconds`); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
-driver's END line. The lock is taken for the timeout plus 10 minutes.
+claim matches `-WorkLogClaim`; the memory safety parameters are out of range (`Test-SafetyParameters`:
+`-RamKillFloorGB`, `-CommitKillFloorGB` and `-CommitMarginGB` at least 2 GB, `-JobMemoryMaxGB` above 0, an explicit
+`-JobMemoryCapGB` not above it); at the start, available physical RAM is under `-RamFloorGB` (7) plus
+`-MinWorkingSetGB`, or the job commit cap is under `-MinJobMemoryGB` (per scenario, `Get-ScenarioMemoryNeed`: S0/S1
+4 GB and 12 GB, S2 6 GB and 16 GB; policy values, the first S2 run measures the real need); a drive has less than
+`-MinFreeDiskGB` (15) free; baseline `AbiCheck --native` is not PASS; the harness DLL does not link (`AbiCheck
+--plugin`) or is not built from committed source; a verdict input (`known_issues.json` always, `s2_speed_targets.json`
+for S2) is untracked, modified or only staged (`Test-InputCommitted`; `-AllowUncommittedInputs` turns that into a NOTE,
+and each input's SHA-256 and commit state is a runner NOTE in `overall.txt`). The git calls use `--no-optional-locks`
+(shared checkout). The job's cap limits COMMITTED memory (JOB_OBJECT_LIMIT_JOB_MEMORY), so it is the system's commit
+headroom minus `-CommitMarginGB` (8), at most `-JobMemoryMaxGB` (32), or `-JobMemoryCapGB`. During the run two kill
+floors protect the author's desktop: available physical RAM under `-RamKillFloorGB` (4) and system commit headroom
+under `-CommitKillFloorGB` (8), checked by a native 100 ms watchdog in `HiddenDesktopProcess` (exit code 123, the
+reason in `WatchdogReason`) and again by the runner's poll. A memory-floor kill is an environment abort (the author's
+own programs can trigger it): `overall.txt` says INCOMPLETE with a NOTE `environment abort: memory floor (...)`,
+unless the runner or the driver had already recorded a real FAIL. R0 (run-20261013-011246) sized the cap from
+available physical RAM (6.5 GB) and the game died at it creating the editor map (unity.log:12441).
+`PeakJobMemoryUsed` (committed), the game's peak working set and the job-wide peak working set (every process of the
+job, the Chromium child included) are reported. Default timeout 480 s for S0
+and S1, 900 s for S2 (`-TimeoutSeconds`, 150-3690); the driver gets that minus 90 s as its deadline and the runner ends the process 60 s after the
+driver's END line. The lock is taken for the timeout plus 10 minutes. The run-folder inputs are copied after the
+run state is saved; a failed copy writes `OVERALL REFUSED` and exits 3.
 
 `-Recover <run folder>` refuses while that run's runner is still alive, while a Stronghold process runs, or while
 another session holds the lock. It continues under the dead runner's lock (or takes a new one), archives the test
@@ -175,11 +290,13 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 
 | File | Role |
 |---|---|
-| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`) |
+| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`) |
+| `s2_speed_targets.json` | S2's target table (data; every `confirmed` false until the author rules) |
+| `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |
 | `HiddenDesktopProcess.cs` | private desktop + kill-on-close job + memory cap + the runner's own desktop (provenance header: hc/support 56c9488) |
-| `summarize.py` | run folder -> `summary.md` (verdict, SHA header, FAIL/SKIP and unmeasured checks, PERF-02 line, stall table, batch-mode scope, readback mismatches, profile, Unity exceptions, BZSTAT counts) |
-| `GuardTests/`, `BindingCheck/`, `test_runner_lib.ps1`, `test_summarize.py`, `test_recover.ps1` | offline tests (`test_recover.ps1`: `-Recover` end to end on a fixture game folder) |
+| `summarize.py` | run folder -> `summary.md` (verdict, SHA header, FAIL/SKIP and unmeasured checks, PERF-02 line, stall table, batch-mode scope, readback mismatches, profile, S2 section: a warning when no Byzantine unit was measured, probe, area, legs run and keys not measured, the speed table with unit ids and the axis/diagonal split, legs not paced, contradictions of tagged units apart from other S2 FAIL lines, MEASURE lines; Unity exceptions, BZSTAT counts) |
+| `GuardTests/`, `BindingCheck/`, `test_runner_lib.ps1`, `test_summarize.py`, `test_recover.ps1` | offline tests (`GuardTests`: the guard and S2's rules on synthetic samples, including a writer fight, stalls, detours, nudges, stepwise motion, dropped ticks, the before/after pair, the coverage checks and Evidence replays of a stock-only and a leg-less run, with the 2026-10-13 review's A1-A13 as regressions, and the known-issue matcher against the shipped list and the R0 line; `test_summarize.py`: S1, an S2 writer-fight run, an S2 probe-INCOMPLETE run, an S2 PASS run, the review's SA1-SA5 and a known-issue run; `test_recover.ps1`: `-Recover` end to end on a fixture game folder) |
 
 ## Name-bound members (verified against the installed bytes, 2026-10-12)
 
@@ -201,13 +318,26 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   `DeferredArt.GetStatistics()`; log texts `Hoplite editor unit placed id=`, `Border Rider editor unit placed id=`.
 - ByzantineRosterBalance: `ByzantineStats.StatProfile.{Profiles, Key, Carrier, NativeHp, Hp, NativeSpeed, Speed}`;
   config `[General] Enabled`, `[Profile] Health` (public BepInEx API).
+- Plugin types: the `[BepInPlugin(guid)]` class of the loaded assembly at `Chainloader.PluginInfos[guid].Location`
+  (public BepInEx API; `PluginInfo.TypeName` is internal in BepInEx 5.4.23.5). Never `PluginInfo.Instance == null`:
+  that is UnityEngine.Object's operator, and in batch mode every plugin object read as destroyed (run-20261013-011246:
+  25 of 25 `instance=0`), which would have left S1/S2 with no Byzantine member bound. S0's "declared plugin is
+  loaded" check uses a reference test; Unity's view is a NOTE and the census field `unity_alive`.
 - ByzantineCombatAudio: log text `Combat audio swaps bypassed in batch mode.` (batch-mode scope evidence).
+- S2 speed writers (read only; 2026-10-13): ByzantineRosterBalance `ByzantineStats.RosterBalancePlugin.runtimes`,
+  `ExactUnitStatsRuntime.{speed, saveKey, records, MovementAdjustments}`, `ExactUnitStatsRuntime/Record.{SpeedActive,
+  AppliedSpeed, LastMarker}`, config `[Profile] Movement`; ByzantineHopliteBalance 0.3.0 (52242c82...)
+  `ByzantineStats.HopliteBalancePlugin.movement`, `HopliteMovementRuntime.SpeedApplications`, config `[Profile] Movement`.
 - Assembly-CSharp: `EngineInterface.threadLock`. Compile-time game, SE, BepInEx and Mono.Cecil members link
   (`AbiCheck --plugin` PASS).
 - SHCDESE `GameUnit` (Pack=1, size 1168): `r_CurrentSpeed2` 0x346, `r_CurrentSpeed` 0x348, `r_SpeedBonus` 0x2BA,
   `r_AIState` 0x2BC, `r_ContextCurrentPositionTileId` 0x400, `r_CurrentHealth` 0x3C4, `r_MaxHealth` 0x3C8; +0x2B8 is
   the unnamed `N000000AA` (ushort) and +0x408 the unnamed `N000000D4` (uint; S1 reads its low byte, the walk flag
-  of the carrier notes art/hoplite/CARRIER_*.md). The plugin re-checks the named offsets at run time
+  of the carrier notes art/hoplite/CARRIER_*.md). S2 also reads (named SE fields, offsets checked by BindingCheck):
+  `r_AliveState` 0x88, `r_UnitChimp` 0x8A, `r_CurrentWorldPositionX/Y` 0xB2/0xB4, `r_CurrentTilePositionX/Y` 0xC0/0xC2,
+  `r_TargetTilePositionX2/Y2` 0xE8/0xEA, `r_PathPlanRelated1` 0xF0, `r_PathPlanStateBitFlags` 0xF2,
+  `r_MovementSubstep` 0xF4, `r_CurrentPathPlanIndex` 0xF6, `r_PathPlanLength` 0xF8, `r_TribeId` 0x2D4,
+  `r_AliveTicks1` 0x34C, `r_AI_LastIssuedTribeCommand` 0x398. The plugin re-checks the named offsets at run time
   (`Marshal.OffsetOf`); a mismatch makes every speed field SKIP. Note: +0x2B8 is NOT `r_AIState` (that is +0x2BC).
 
 ## Known limits
@@ -237,3 +367,27 @@ ByzantineUnits 0.1.71 (sha256 178aedb3...), ByzantinePreview 0.1.12 (4f4908f8...
   top-level files and the Saves listing.
 - No live run has been made yet (2026-10-12): every in-game behaviour above is designed against the installed
   bytes but unobserved.
+- **S2 limits.** Movement in the editor is proven by the author's own session, not yet in batch mode: the first S0 run
+  (run-20261013-011246) died right after `createNewMap` with its 6.5 GB job memory cap hit, before any editor tick was
+  counted; the probe decides per run. The order routes are the SE move APIs, not the mouse: whether the tribe route
+  behaves exactly like a right-click (`TribeMoveType.DefaultInSync`, new order) is [unverified], and so is whether
+  editor-placed units have a one-unit tribe; the plugin route mirrors the installed plugins (MoveToTile plus AI state
+  101 after an accepted route) and is the harness's only unit-field write. Every order's route, tribe, return value
+  and the path state before and after are in `result.jsonl` (`s2_order`). "Arrives" is judged only against a
+  reference ordered through the same route. Two samples per tick at SE's OnTick point: a writer that sets and
+  restores a field inside one native update (Sentinel's +0x408 walk byte and +0x348, SentinelGameplay.OnUpdate; Icon
+  Bearer's EnsureSpeed around the native fighter) is invisible, so their fight and pace-vs-fields checks are required
+  SKIPs until an OnUnitMovement Pre/Post sampler exists (P-12 EVIDENCE.json L5); OnTick writers (roster, Hoplite) are
+  bracketed, and a writer counter that steps outside the bracket is reported per leg. Which value the native movement
+  read when a field is re-applied every tick is not observable here (such legs are left out of the pace-vs-fields
+  rule). `r_PathPlanLength`'s unit is not established [unverified]: a path longer than the leg is a WARN, the detour
+  test uses the observed tiles. A tick number SE skipped is taken as a native tick that did not run (decompile
+  Director.cs:407/:426, EngineInterface.cs:6763-6800); whether `mpFrameSkip`/low-FPS compensation ticks
+  (Director.cs, `lowFPSCompensationLevel`) still move units is [unverified]. A leg with dropped ticks or with more
+  OnTick events than Director sim ticks is left out of the absolute tiles/s (ratios keep it). Without
+  `EngineInterface.threadLock` S2 orders, writes and samples nothing (area and probe are required SKIPs). NOT measured by S2 (HARNESS_DESIGN 'S2
+  Speed', QUEUE.md R2): the DRAWN gait bank (needs the S3 census; `r_SpeedBonus` is reported as "speed bonus" only, and
+  the R139 Vanguard selector chooses run art from `r_CurrentSpeed`, P-12 EVIDENCE.json:27,29), the repeat after a
+  save/load, and the repeat at the fast game speed. Batch-mode ticks run at wall-clock pace; the measure is per native
+  tick, so it does not depend on that. Up to four Vanguards realize their shield pages (hundreds of MB each in the
+  19:06 log): the memory counters show the cost per placement.

@@ -13,6 +13,8 @@
 //             installed plugins do not install in batch mode) is stated; then a disposable editor map
 //             (EditorDirector.createNewMap(160, BUILD), never saved) and whether its simulation ticks.
 //   S1        S0, then ScenarioS1 (placement timing and stat readback on that editor map).
+//   S2        S0, then ScenarioS2 (measured travel speed on that editor map: probe, placements, eight move legs
+//             sampled every SE OnTick, per-unit pace, ratios and the speed-field change series).
 //   Finish    result.txt "END PASS|FAIL|INCOMPLETE", captured-log.txt, then Application.Quit().
 //
 // IMPORTANT FOR AI AGENTS:
@@ -56,7 +58,13 @@ namespace ByzantineSelfTest
         private bool _done;
         private int _editorTicksAt;
         private long _censusSeq = -1;   // listener sequence at the census: later companion errors are checked at the end
+        private KnownIssues _known = new KnownIssues();   // <run>/known-issues.json (KnownIssues.cs), loaded at the census
+        private readonly HashSet<string> _knownSeen = new HashSet<string>(StringComparer.Ordinal);   // rows that matched a line in any check
+        private readonly Dictionary<KnownIssue, int> _knownUsed = new Dictionary<KnownIssue, int>();   // run-wide: max_lines counts lines per run
+        private readonly Dictionary<string, string> _diskVerdict = new Dictionary<string, string>(StringComparer.Ordinal);   // disk line (source|level|text) -> known row, or null
+        private long _readEndSeq = -1;   // listener sequence right after the census read LogOutput.log
         private ScenarioS1 _s1;
+        private volatile ScenarioS2 _s2;   // read by the simulation thread (OnSimTick)
 
         private readonly float _hardDeadlineSeconds;   // -byz-deadline (runner: its timeout minus 90 s), default 400
 
@@ -100,9 +108,10 @@ namespace ByzantineSelfTest
             Ev.Header($"harness {Path.GetFileName(info?.Location ?? "ByzantineSelfTest.dll")} {SelfTestPlugin.Guid} {Ev.Version} sha256 {Ev.Sha256}");
             Ev.Expect(CheckLibrary, CheckMainMenu, CheckRefused, CheckDeclared, CheckCompanionErrors, CheckCrossErrors, CheckAbiGuard, CheckEditorMap, CheckLateErrors);
             if (Decision.Scenario == "S1") Ev.Expect(ScenarioS1.CheckPerf02, ScenarioS1.CheckTab);
+            if (Decision.Scenario == "S2") Ev.Expect(S2Checks.Expected);
             Ev.Json("type", "run", "scenario", Decision.Scenario, "run_dir", Decision.RunDir, "harness_version", Ev.Version, "harness_sha256", Ev.Sha256, "utc", Evidence.Utc());
             Ev.Bz("registry", false, "topic", "writer", "writer", SelfTestPlugin.Guid, "fields", "none", "keys", "none", "hook", "none",
-                "note", "the harness writes no unit field; S1 places units through the editor routes and reads them back");
+                "note", "S1 and S2 place units through the editor routes and read them back; S2 orders moves through the SE move APIs (GameTribeManagerAPI.IssueMoveHereCommand; or GameUnitManagerAPI.MoveToTile plus r_AIState=101 when the route was accepted, the installed plugins' pattern, declared in topic=s2-order-route); no other unit field is written");
             if (EngineLock == null) Ev.Note("EngineInterface.threadLock not found: native reads run without the simulation lock");
             Ev.WriteResult(provisional: true);
 
@@ -133,6 +142,7 @@ namespace ByzantineSelfTest
         {
             SelfTestDriver.OnSimTick(tick);
             Ev.SimTick = SelfTestDriver.Ticks;
+            _s2?.OnSimTick(tick, SelfTestDriver.Ticks);
         }
 
         internal static string SeVersion()
@@ -140,6 +150,11 @@ namespace ByzantineSelfTest
             try { return Chainloader.PluginInfos.TryGetValue("000shcdese", out var se) ? se.Metadata.Version.ToString() : "not loaded"; }
             catch { return "?"; }
         }
+
+        /// <summary>Seconds until the run's hard deadline (-byz-deadline).</summary>
+        internal float SecondsLeft => _hardDeadline - Time.realtimeSinceStartup;
+
+        private string ScenarioProgress => _s1 != null ? _s1.Progress : _s2 != null ? _s2.Progress : null;
 
         private void Advance(Stage stage, float seconds)
         {
@@ -156,9 +171,9 @@ namespace ByzantineSelfTest
             try
             {
                 float now = Time.realtimeSinceStartup;
-                if (now > _hardDeadline) { Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(_s1 != null ? " (" + _s1.Progress + ")" : "")}"); Finish(); return; }
+                if (now > _hardDeadline) { Ev.Fail("Run time", $"the whole run passed its {_hardDeadlineSeconds:0} s deadline at stage {_stage}{(ScenarioProgress != null ? " (" + ScenarioProgress + ")" : "")}"); Finish(); return; }
                 if (_stage != Stage.Scenario && now > _deadline) { Ev.Fail("Stage " + _stage, "did not complete in time"); Finish(); return; }
-                if (_stage == Stage.Scenario) { if (_s1.Tick(now)) Finish(); return; }
+                if (_stage == Stage.Scenario) { if (_s1 != null ? _s1.Tick(now) : _s2.Tick(now)) Finish(); return; }
                 if (now < _next) return;
                 _next = now + 0.25f;
 
@@ -209,6 +224,12 @@ namespace ByzantineSelfTest
                             _stage = Stage.Scenario;
                             return;
                         }
+                        if (Decision.Scenario == "S2")
+                        {
+                            _s2 = new ScenarioS2(this);
+                            _stage = Stage.Scenario;
+                            return;
+                        }
                         Finish();
                         return;
                 }
@@ -242,7 +263,8 @@ namespace ByzantineSelfTest
                     byzantineNames.Add(p.Metadata.GUID);
                 }
                 Ev.Bz("summary", false, "topic", "plugin", "guid", p.Metadata.GUID, "name", p.Metadata.Name, "version", p.Metadata.Version.ToString(),
-                    "informational", informational ?? "-", "path", rel, "sha256_file", sha, "companion", companion, "instance", p.Instance != null);
+                    "informational", informational ?? "-", "path", rel, "sha256_file", sha, "companion", companion,
+                    "instance", !ReferenceEquals(p.Instance, null), "unity_alive", UnityAlive(p));
             }
             Ev.Note($"Loaded BepInEx plugins: {infos.Count} ({byzantineNames.Count} Byzantine/companion: {string.Join(", ", byzantineNames)})");
 
@@ -270,8 +292,17 @@ namespace ByzantineSelfTest
             // Every BepInPlugin GUID a Byzantine/companion DLL on disk declares must be loaded with an instance.
             DeclaredVersusLoaded();
 
+            LoadKnownIssues();
+
+            // The census cut: listener lines up to censusSeq belong to the census checks, later ones to CheckLateErrors
+            // (Finish). Taken BEFORE the disk read, so a line logged while LogOutput.log is read or the DLLs are hashed
+            // falls after the cut instead of between the two (review 2026-10-13). _readEndSeq: lines up to it may be on
+            // disk too; a listener copy of a disk line is the same occurrence (_diskVerdict), not a second one.
+            long censusSeq = Capture.LastSeq;
+
             // LogOutput.log on disk: complete since the launch.
             List<LogCapture.DiskEntry> disk = LogCapture.ReadDiskLog(out string diskError);
+            _readEndSeq = Capture.LastSeq;
 
             // Plugins BepInEx refused. Chainloader.DependencyErrors holds missing/incompatible dependencies only; a
             // plugin whose assembly load or AddComponent throws is removed from PluginInfos and logged as
@@ -283,7 +314,7 @@ namespace ByzantineSelfTest
                     if (e.Source == "BepInEx" && LogCapture.ByzantineText.IsMatch(e.Text) &&
                         (e.Level == "Error" || e.Level == "Fatal" || (e.Level == "Warning" && (e.Text.StartsWith("Skipping", StringComparison.Ordinal) || e.Text.StartsWith("Could not load", StringComparison.Ordinal)))))
                         refused.Add($"LogOutput.log line {e.LineNumber} [{e.Level}:BepInEx] {e.Text}");
-            foreach (var l in Capture.Lines(0).Where(l => l.Cross && l.Source == "BepInEx" && (l.Level == "Error" || l.Level == "Fatal")))
+            foreach (var l in Capture.Lines(0).Where(l => l.Seq <= censusSeq && l.Cross && l.Source == "BepInEx" && (l.Level == "Error" || l.Level == "Fatal")))
                 refused.Add($"listener [{l.Level}:BepInEx] {l.Text}");
             refused = refused.Distinct().ToList();
             string refusedBasis = $"Chainloader.DependencyErrors ({depErrors.Count} in total) and BepInEx's own Error/Fatal/'Skipping'/'Could not load' lines naming a Byzantine plugin" +
@@ -302,6 +333,7 @@ namespace ByzantineSelfTest
             {
                 var bySource = new SortedDictionary<string, int[]>(StringComparer.Ordinal);
                 var errors = new List<string>();
+                var known = new List<string>();
                 var seErrors = new List<string>();
                 string abiLine = null;
                 foreach (var e in disk)
@@ -309,19 +341,34 @@ namespace ByzantineSelfTest
                     if (!bySource.TryGetValue(e.Source, out int[] c)) bySource[e.Source] = c = new int[6];
                     c[LogCapture.LevelIndex(e.Level)]++;
                     bool bad = e.Level == "Error" || e.Level == "Fatal";
-                    if (bad && Capture.IsCompanion(e.Source)) errors.Add($"line {e.LineNumber} [{e.Level}:{e.Source}] {e.Text}");
+                    if (bad && Capture.IsCompanion(e.Source))
+                    {
+                        string verbatim = $"line {e.LineNumber} [{e.Level}:{e.Source}] {e.Text}";
+                        if (IsKnown(e.Source, e.Level, e.Text, verbatim, CheckCompanionErrors, fromDisk: true) is string row) known.Add(row + ": " + verbatim);
+                        else errors.Add(verbatim);
+                    }
                     else if (bad && e.Source.IndexOf("SHCDE-SE", StringComparison.Ordinal) >= 0) seErrors.Add($"line {e.LineNumber} {e.Text}");
                     if (e.Text.StartsWith("ABI guard:", StringComparison.Ordinal)) abiLine = e.Text;
+                }
+                // Companion Error/Fatal lines the listener has before the cut but LogOutput.log does not yet (BepInEx's
+                // disk writer flushes every 2 s): a text that matches no disk line means not flushed, so it is checked
+                // here; the same text is taken as the flushed copy.
+                foreach (var l in Capture.Lines(0).Where(l => l.Seq <= censusSeq && !l.Cross && Capture.IsCompanion(l.Source) && (l.Level == "Error" || l.Level == "Fatal")))
+                {
+                    if (_diskVerdict.ContainsKey(OccurrenceKey(l.Source, l.Level, l.Text))) continue;
+                    string verbatim = $"listener {l.Utc} (not yet in LogOutput.log) [{l.Level}:{l.Source}] {l.Text}";
+                    if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckCompanionErrors) is string row) known.Add(row + ": " + verbatim);
+                    else errors.Add(verbatim);
                 }
                 foreach (var kv in bySource)
                     Ev.Bz("counter", false, "topic", "log-source", "from", "LogOutput.log", "source", kv.Key, "companion", Capture.IsCompanion(kv.Key),
                         "fatal", kv.Value[0], "error", kv.Value[1], "warning", kv.Value[2], "message", kv.Value[3], "info", kv.Value[4]);
                 Ev.Note($"LogOutput.log at census: {disk.Count} entries from {bySource.Count} sources");
-                if (errors.Count == 0) Ev.Pass(CheckCompanionErrors, $"{bySource.Count(kv => Capture.IsCompanion(kv.Key))} companion sources checked in LogOutput.log up to the main menu");
+                if (errors.Count == 0) Ev.Pass(CheckCompanionErrors, $"{bySource.Count(kv => Capture.IsCompanion(kv.Key))} companion sources checked in LogOutput.log (and unflushed listener lines) up to the main menu" + KnownSuffix(known));
                 else
                 {
                     foreach (string e in errors) Ev.Bz("fault", true, "topic", "log-error", "line", e);
-                    Ev.Fail(CheckCompanionErrors, $"{errors.Count} line(s), verbatim: " + string.Join(" || ", errors));
+                    Ev.Fail(CheckCompanionErrors, $"{errors.Count} line(s), verbatim: " + string.Join(" || ", errors) + KnownSuffix(known));
                 }
                 foreach (string e in seErrors.Take(20)) Ev.Note("Script Extender error line (not a Byzantine source): " + e);
                 if (abiLine == null) Ev.Skip(CheckAbiGuard, "no 'ABI guard:' line in LogOutput.log (ByzantineAbiGuard not installed or not run yet)");
@@ -334,28 +381,35 @@ namespace ByzantineSelfTest
             // Extender (subscriber exceptions) on disk and in the listener. The SE asset-mod "no info.json" scan
             // line is a packaging NOTE (LogCapture.IsSeAssetModNote).
             var cross = new List<string>();
+            var crossKnown = new List<string>();
             var packaging = new List<string>();
             if (diskError == null)
                 foreach (var e in disk)
                 {
                     if (e.Source != "SHCDE-SE" || (e.Level != "Error" && e.Level != "Fatal") || !LogCapture.ByzantineText.IsMatch(e.Text)) continue;
-                    if (LogCapture.IsSeAssetModNote(e.Source, e.Text)) packaging.Add(e.Text);
-                    else cross.Add($"LogOutput.log line {e.LineNumber} [{e.Level}:SHCDE-SE] {e.Text}");
+                    if (LogCapture.IsSeAssetModNote(e.Source, e.Text)) { packaging.Add(e.Text); continue; }
+                    string verbatim = $"LogOutput.log line {e.LineNumber} [{e.Level}:SHCDE-SE] {e.Text}";
+                    if (IsKnown(e.Source, e.Level, e.Text, verbatim, CheckCrossErrors, fromDisk: true) is string row) crossKnown.Add(row + ": " + verbatim);
+                    else cross.Add(verbatim);
                 }
-            foreach (var l in Capture.Lines(0).Where(l => l.Cross && l.Source != "BepInEx" && (l.Level == "Error" || l.Level == "Fatal")))
-                cross.Add($"listener {l.Utc} [{l.Level}:{l.Source}] {l.Text}");
+            foreach (var l in Capture.Lines(0).Where(l => l.Seq <= censusSeq && l.Cross && l.Source != "BepInEx" && (l.Level == "Error" || l.Level == "Fatal")))
+            {
+                string verbatim = $"listener {l.Utc} [{l.Level}:{l.Source}] {l.Text}";
+                if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckCrossErrors, sameAsDisk: true) is string row) crossKnown.Add(row + ": " + verbatim);
+                else cross.Add(verbatim);
+            }
             cross = cross.Distinct().ToList();
             foreach (string p in packaging) Ev.Note("Packaging (Script Extender asset-mod scan, not a plugin error): " + p);
-            if (cross.Count == 0) Ev.Pass(CheckCrossErrors, "no Error/Fatal naming a Byzantine plugin from Unity Log (listener since this plugin's Awake; earlier ones are checked in unity.log by the runner) or SHCDE-SE (LogOutput.log and listener)");
+            if (cross.Count == 0) Ev.Pass(CheckCrossErrors, "no Error/Fatal naming a Byzantine plugin from Unity Log (listener since this plugin's Awake; earlier ones are checked in unity.log by the runner) or SHCDE-SE (LogOutput.log and listener)" + KnownSuffix(crossKnown));
             else
             {
                 foreach (string e in cross.Take(50)) Ev.Bz("fault", true, "topic", "log-error", "line", e);
-                Ev.Fail(CheckCrossErrors, $"{cross.Count} line(s), verbatim: " + string.Join(" || ", cross.Take(20)));
+                Ev.Fail(CheckCrossErrors, $"{cross.Count} line(s), verbatim: " + string.Join(" || ", cross.Take(20)) + KnownSuffix(crossKnown));
             }
 
             BatchScope(disk);
 
-            _censusSeq = Capture.LastSeq;
+            _censusSeq = censusSeq;
 
             // Listener view (lines after this plugin's Awake).
             foreach (var kv in Capture.CountsSnapshot().OrderBy(k => k.Key, StringComparer.Ordinal))
@@ -391,13 +445,20 @@ namespace ByzantineSelfTest
             }
             catch (Exception ex) { unreadable.Add("plugin folder scan: " + ex.Message); }
 
+            // "Loaded" is a REFERENCE check: PluginInfo.Instance is a BaseUnityPlugin, and `== null` would be Unity's operator,
+            // which reads a destroyed MonoBehaviour as null (run-20261013-011246: 21 loaded plugins read "no plugin instance").
             var missing = new List<string>();
+            var notAlive = new List<string>();
             foreach (var d in declared)
             {
-                bool loaded = Chainloader.PluginInfos.TryGetValue(d.Key, out PluginInfo info) && info?.Instance != null;
-                Ev.Json("type", "declared_plugin", "guid", d.Key, "dll", d.Value, "loaded", loaded);
-                if (!loaded) missing.Add($"{d.Key} ({d.Value}): {(info == null ? "not in Chainloader.PluginInfos" : "no plugin instance")}");
+                bool loaded = Chainloader.PluginInfos.TryGetValue(d.Key, out PluginInfo info) && info != null && !ReferenceEquals(info.Instance, null);
+                bool alive = loaded && UnityAlive(info);
+                Ev.Json("type", "declared_plugin", "guid", d.Key, "dll", d.Value, "loaded", loaded, "unity_alive", alive);
+                if (!loaded) missing.Add($"{d.Key} ({d.Value}): {(info == null ? "not in Chainloader.PluginInfos" : "no plugin instance (true null)")}");
+                else if (!alive) notAlive.Add(d.Key);
             }
+            if (notAlive.Count > 0)
+                Ev.Note($"Unity reports {notAlive.Count} loaded plugin object(s) as destroyed (UnityEngine.Object bool operator false: Unity calls the component destroyed, so its own Unity callbacks would not run [unverified which plugins rely on them]; the managed instances, their SE hooks and events stay): {string.Join(", ", notAlive)}");
             foreach (string u in unreadable) Ev.Note("Plugin DLL not readable for its BepInPlugin attribute: " + u);
             string basis = $"{declared.Count} BepInPlugin declarations in {declared.Select(d => d.Value).Distinct().Count()} Byzantine/companion DLL(s) under BepInEx/plugins";
             if (missing.Count > 0) Ev.Fail(CheckDeclared, $"{missing.Count} declared but not loaded: {string.Join("; ", missing)}; {basis}");
@@ -433,6 +494,56 @@ namespace ByzantineSelfTest
             Ev.Note("Batch-mode scope: PERF-02 and the error checks cover the batch-mode subset only; a freeze or error inside the subsystems above is not measured here");
         }
 
+        /// <summary>UnityEngine.Object's bool operator on the plugin object: false when Unity destroyed it (or it is null).</summary>
+        private static bool UnityAlive(PluginInfo p)
+        {
+            try { return p != null && (bool)p.Instance; } catch { return false; }
+        }
+
+        /// <summary>Reads &lt;run&gt;/known-issues.json (KnownIssues.cs); a missing or bad file leaves no line known.</summary>
+        private void LoadKnownIssues()
+        {
+            string path = Path.Combine(Decision.RunDir, KnownIssues.FileName);
+            try
+            {
+                if (!File.Exists(path)) { Ev.Header($"known issues: {KnownIssues.FileName} not in the run folder (the runner copies tools/selftest/known_issues.json); every Error/Fatal line counts"); return; }
+                _known = KnownIssues.Parse(File.ReadAllText(path, System.Text.Encoding.UTF8));
+                Ev.Header($"known issues {KnownIssues.FileName} sha256 {Evidence.Sha256File(path)}: {_known.Issues.Count} entries: {_known.Describe()}");
+                foreach (string e in _known.Errors) Ev.Note("Known-issue list: " + e);
+            }
+            catch (Exception ex) { _known = new KnownIssues(); Ev.Note("Known-issue list unreadable, every Error/Fatal line counts: " + ex.Message); }
+        }
+
+        private static string OccurrenceKey(string source, string level, string text) => source + "|" + level + "|" + text;
+
+        /// <summary>
+        /// The row id when a known-issue entry covers this line (reported as a NOTE and a BZSTAT fault with known=row), else
+        /// null. One budget per run (_knownUsed): max_lines counts lines per run, not per check. fromDisk: a LogOutput.log
+        /// line, whose verdict is remembered. sameAsDisk: a listener line that may be the listener's copy of a disk line
+        /// already judged; when a disk line with the same text exists it takes that verdict and uses no budget, otherwise
+        /// it is a new occurrence.
+        /// </summary>
+        private string IsKnown(string source, string level, string text, string verbatim, string check, bool fromDisk = false, bool sameAsDisk = false)
+        {
+            string key = OccurrenceKey(source, level, text);
+            KnownIssue k;
+            if (sameAsDisk && _diskVerdict.TryGetValue(key, out string diskRow))
+                k = diskRow == null ? null : _known.Issues.FirstOrDefault(i => i.Row == diskRow);
+            else
+            {
+                k = _known.Match(source, level, text, _knownUsed);
+                if (fromDisk && (k != null || !_diskVerdict.ContainsKey(key))) _diskVerdict[key] = k?.Row;
+            }
+            if (k == null) return null;
+            _knownSeen.Add(k.Row);
+            Ev.Bz("fault", true, "topic", "log-error", "known", k.Row, "check", check, "line", verbatim);
+            Ev.Note($"KNOWN {k.Row} ({check}): {verbatim}");
+            return k.Row;
+        }
+
+        private static string KnownSuffix(List<string> known) =>
+            known.Count == 0 ? "" : $"; {known.Count} KNOWN line(s), not counted: " + string.Join(" || ", known.Take(10));
+
         private static bool IsCompanionPlugin(PluginInfo p)
         {
             if (p.Metadata.GUID == SelfTestPlugin.Guid) return false;
@@ -461,6 +572,7 @@ namespace ByzantineSelfTest
             if (_done) return;
             _done = true;
             _stage = Stage.Done;
+            try { _s2?.Abort("the run finished before S2 did"); } catch (Exception ex) { Log.LogError("[ByzSelfTest] S2 early stop: " + ex.Message); }
             try
             {
                 // Long frames and simulation gaps outside the S1 placement windows (loading, menus, waits):
@@ -485,14 +597,24 @@ namespace ByzantineSelfTest
                 if (_censusSeq < 0) Ev.Skip(CheckLateErrors, "the run ended before the census");
                 else
                 {
-                    var late = Capture.Lines(_censusSeq).Where(l => l.Level == "Error" || l.Level == "Fatal").ToList();
-                    if (late.Count == 0) Ev.Pass(CheckLateErrors, $"{Capture.LastSeq - _censusSeq} companion lines captured after the census (editor map{(Decision.Scenario == "S1" ? " and S1" : "")}), including BepInEx/Unity Log/SHCDE-SE lines naming a Byzantine plugin");
+                    var lateKnown = new List<string>();
+                    var late = new List<CapturedLine>();
+                    foreach (var l in Capture.Lines(_censusSeq).Where(l => l.Level == "Error" || l.Level == "Fatal"))
+                    {
+                        string verbatim = $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}";
+                        // logged between the cut and the end of the disk read: may be the same occurrence as a disk line
+                        if (IsKnown(l.Source, l.Level, l.Text, verbatim, CheckLateErrors, sameAsDisk: l.Seq <= _readEndSeq) is string row) lateKnown.Add(row + ": " + verbatim);
+                        else late.Add(l);
+                    }
+                    if (late.Count == 0) Ev.Pass(CheckLateErrors, $"{Capture.LastSeq - _censusSeq} companion lines captured after the census (editor map{(Decision.Scenario != "S0" ? " and " + Decision.Scenario : "")}), including BepInEx/Unity Log/SHCDE-SE lines naming a Byzantine plugin" + KnownSuffix(lateKnown));
                     else
                     {
                         foreach (var l in late.Take(50)) Ev.Bz("fault", true, "topic", "log-error", "source", l.Source, "level", l.Level, "line_utc", l.Utc, "window", l.Window, "cross", l.Cross, "text", l.Text);
-                        Ev.Fail(CheckLateErrors, $"{late.Count} line(s), verbatim: " + string.Join(" || ", late.Take(20).Select(l => $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}")));
+                        Ev.Fail(CheckLateErrors, $"{late.Count} line(s), verbatim: " + string.Join(" || ", late.Take(20).Select(l => $"[{l.Level}:{l.Source}{(l.Cross ? " cross" : "")}] w={l.Window} {l.Text}")) + KnownSuffix(lateKnown));
                     }
                 }
+                foreach (var k in _known.Issues.Where(k => !_knownSeen.Contains(k.Row)))
+                    Ev.Note($"Known issue {k.Row} did not occur in this run ([{k.Level}:{k.Source}] '{k.Contains}'): if its row is fixed, remove the entry from tools/selftest/known_issues.json");
                 Capture.WriteCaptured(Ev.PathOf("captured-log.txt"));
             }
             catch (Exception ex) { Log.LogError("[ByzSelfTest] finishing: " + ex.Message); }

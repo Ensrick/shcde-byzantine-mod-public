@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Offline unit tests of the self-test plugin's activation guard (runtime/selftest/src/SelfTestGuard.cs,
-       compiled here from the same file; it has no Unity, BepInEx or game reference).
+  <!-- Offline unit tests of the self-test plugin's activation guard (runtime/selftest/src/SelfTestGuard.cs), of
+       S2's pure rules (runtime/selftest/src/S2Analysis.cs), of the known-issue matcher (KnownIssues.cs) and of the run verdict (runtime/selftest/src/Evidence.cs,
+       with BepInExLogStub.cs), compiled here from the same files; none has a Unity or game reference.
        Run: dotnet run (project tools/selftest/GuardTests, configuration Release); exit 0 = every case passes. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -11,9 +12,19 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RootNamespace>ByzantineSelfTest.GuardTests</RootNamespace>
+    <!-- CS0649: some S2Sample/S2LegInput fields are assigned only by the in-game ScenarioS2.cs, which is not compiled here. -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="..\..\..\runtime\selftest\src\SelfTestGuard.cs" Link="SelfTestGuard.cs" />
+    <Compile Include="S2AnalysisTests.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\S2Analysis.cs" Link="S2Analysis.cs" />
+    <!-- Evidence.cs for the verdict replays (A12/A13): its only BepInEx dependency is stubbed in BepInExLogStub.cs. -->
+    <Compile Include="..\..\..\runtime\selftest\src\Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="BepInExLogStub.cs" />
+    <!-- The known-issue matcher (KnownIssues.cs uses S2Json from S2Analysis.cs). -->
+    <Compile Include="..\..\..\runtime\selftest\src\KnownIssues.cs" Link="KnownIssues.cs" />
+    <Compile Include="KnownIssuesTests.cs" />
   </ItemGroup>
 </Project>

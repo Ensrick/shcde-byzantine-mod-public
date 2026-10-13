@@ -10,10 +10,14 @@
          desktop (WinSta0\Default, so the window watch sees the user's windows); no earlier run is unfinished
          (_work\selftest\ACTIVE_RUN.json, a leftover ByzantineSelfTest folder or a byz-selftest lock: use -Recover);
          the game is not running; Steam is running; the BepInEx console is off; the install lock is free; a
-         WORK_LOG.md claim names this run; the available RAM leaves the job at least -MinJobMemoryGB above
-         -RamFloorGB; C: has -MinFreeDiskGB free; baseline AbiCheck --native PASS; the harness DLL links (AbiCheck
-         --plugin) and was built from committed source. BindingCheck (the name-bound members the harness reaches,
-         and that it declares no soft dependency) is reported.
+         WORK_LOG.md claim names this run; the memory safety parameters are sane (Test-SafetyParameters: kill floors
+         and commit margin at least 2 GB, an explicit cap within -JobMemoryMaxGB); at the start the available physical
+         RAM is at least -MinWorkingSetGB above -RamFloorGB and the commit headroom gives a job memory cap of at least
+         -MinJobMemoryGB (both per scenario: Get-ScenarioMemoryNeed); C: has -MinFreeDiskGB free; baseline AbiCheck
+         --native PASS; the harness DLL links (AbiCheck --plugin) and was built from committed source; the verdict
+         inputs (known_issues.json, and s2_speed_targets.json for S2) are committed and clean, unless
+         -AllowUncommittedInputs (then a NOTE). BindingCheck (the name-bound members the harness reaches, and that it
+         declares no soft dependency) is reported.
       2. Takes the install lock (purpose names the runner PID and the run-state file); every game-folder change is
          journaled (install_lock.py record). run-state.json in the run folder records the phase before every
          game-folder change, so a killed runner can be finished with -Recover.
@@ -23,13 +27,18 @@
          and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt), hard links of every crash dump (the
          Script Extender deletes the oldest at start-up), copies of the game's user-folder top-level files
          (Player.log, Player-prev.log, *.cfg), the Saves listing, and the launch listing of all of it.
-      4. Starts the game on a private desktop in a kill-on-close job with a memory cap (HiddenDesktopProcess.cs):
+      4. Starts the game on a private desktop in a kill-on-close job with a commit cap (HiddenDesktopProcess.cs; the
+         commit headroom minus -CommitMarginGB, at most -JobMemoryMaxGB, or -JobMemoryCapGB) and a native memory
+         watchdog (every 100 ms from before the game's first instruction: ends the job when available RAM falls under
+         -RamKillFloorGB or the commit headroom under -CommitKillFloorGB):
            -batchmode -nosound -silent-crashes -byz-selftest <run> -byz-run <id> -byz-scenario <S>
            -byz-deadline <TimeoutSeconds - 90> -byz-stall-ms <StallMs> -logFile <run>\unity.log
          environment SteamAppId=SteamGameId=3024040 and BYZ_SELFTEST_RUN=<id> for the child only.
       5. Every 250 ms: a visible window of any process of the run (job and descendants) on the user's desktop, or
          the game's MainWindowHandle, kills the run at once; so does a foreign Stronghold process, available RAM
-         under -RamKillFloorGB, or -TimeoutSeconds. 60 s after the driver's END line the run is ended. The exit is
+         under -RamKillFloorGB, commit headroom under -CommitKillFloorGB (the second layer behind the watchdog), or
+         -TimeoutSeconds. A memory-floor kill is an environment abort (the author's own programs needed the memory):
+         OVERALL INCOMPLETE, never FAIL by itself. 60 s after the driver's END line the run is ended. The exit is
          awaited on the process handle; then the exit listing of the game and user folders is taken.
       6. Always afterwards, each step on its own (a failing step is recorded and the next one runs; a foreign
          Stronghold process appearing stops the remaining steps and journals what is left):
@@ -40,9 +49,14 @@
            now) are put back or moved out; anything changed before the launch or after the exit is someone else's
            and is left in place and reported (FAIL); plugins\** and config\** must hash equal to the before-state
            except those and -HashAllowlist. The lock is released in an inner finally. AbiCheck --native again.
+      Scenarios: S0 boot census; S1 placement timing and stat readback; S2 measured travel speed (the probe, eight move
+         legs, per-unit pace, ratios and speed-field change series; reads tools\selftest\s2_speed_targets.json, copied
+         into the run folder before the launch). Default -TimeoutSeconds: 480 s for S0/S1, 900 s for S2.
       7. overall.txt: OVERALL PASS / FAIL / INCOMPLETE (the driver's verdict: INCOMPLETE when a required check was
-         SKIP), runner checks (window hits, restore steps, crash dumps, outside changes, hashes, load order,
-         Unity exceptions in unity.log, AbiCheck before/after, peak job memory, duration) and the driver's result.txt.
+         SKIP or a memory floor ended the run), runner checks (window hits, restore steps, crash dumps, outside changes,
+         hashes, load order, Unity exceptions in unity.log, AbiCheck before/after, peak job memory and working sets,
+         the copied inputs' SHA-256 and commit state, duration) and the driver's result.txt. Exit code: 0 PASS,
+         1 FAIL, 4 INCOMPLETE, 3 REFUSED (preflight, lock or run inputs).
 
     -DryRun: preflight and the plan only. Writes nothing, takes no lock, launches nothing.
     -Detach: preflight, then start the real run in a separate hidden process (WMI Win32_Process.Create of
@@ -60,27 +74,34 @@
 .EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S1 -WorkLogClaim "selftest S1 run 2026-10-13" -Detach
 .EXAMPLE
+    pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Scenario S2 -WorkLogClaim "selftest S2 run 2026-10-13" -Detach
+.EXAMPLE
     pwsh -NoProfile -File tools\selftest\run_headless.ps1 -Recover _work\selftest\run-20261013-101500
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('S0', 'S1')][string]$Scenario = 'S0',
+    [ValidateSet('S0', 'S1', 'S2')][string]$Scenario = 'S0',
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$PluginBuild = '',
     [string]$Session = 'byz-selftest',
     [string]$WorkLogClaim = '',
-    [ValidateRange(150, 3690)][int]$TimeoutSeconds = 480,
+    [ValidateRange(0, 3690)][int]$TimeoutSeconds = 0,   # 0: the scenario default (Get-ScenarioTimeout: S0/S1 480 s, S2 900 s); else 150-3690
     [ValidateRange(20, 5000)][int]$StallMs = 100,
-    [double]$RamFloorGB = 7,
-    [double]$MinJobMemoryGB = 12,
-    [double]$JobMemoryCapGB = 0,
-    [double]$RamKillFloorGB = 3,
+    [double]$RamFloorGB = 7,          # start condition: physical RAM the preflight wants free for the author besides the scenario's need
+    [double]$MinJobMemoryGB = 0,      # 0: the scenario default (Get-ScenarioMemoryNeed: S0/S1 12 GB, S2 16 GB of commit cap)
+    [double]$MinWorkingSetGB = 0,     # 0: the scenario default (S0/S1 4 GB, S2 6 GB of physical RAM above -RamFloorGB)
+    [double]$CommitMarginGB = 8,      # commit headroom left to the rest of the system when the cap is sized (at least 2)
+    [double]$JobMemoryMaxGB = 32,     # the commit cap never exceeds this
+    [double]$JobMemoryCapGB = 0,      # explicit commit cap (overrides the headroom sizing; at most -JobMemoryMaxGB)
+    [double]$RamKillFloorGB = 4,      # the run is killed when available physical RAM falls under this (at least 2)
+    [double]$CommitKillFloorGB = 8,   # the run is killed when the system's commit headroom falls under this (at least 2)
     [double]$MinFreeDiskGB = 15,
     [string[]]$HashAllowlist = @(),
     [string]$EvidenceRoot = '',
     [string]$LockTool = '',
     [string]$AbiCheckDll = '',
     [switch]$AllowUncommittedBuild,
+    [switch]$AllowUncommittedInputs,  # only while developing known_issues.json / s2_speed_targets.json themselves
     [switch]$Detach,
     [string]$Recover = '',
     [string]$DetachedArgs = '',
@@ -96,6 +117,8 @@ if ($DetachedArgs) {
     foreach ($k in $da['Params'].Keys) { Set-Variable -Name $k -Value $da['Params'][$k] -Scope Script }
     $runFromParent = [string]$da['Run']
 }
+
+if (-not $Recover) { $TimeoutSeconds = Get-ScenarioTimeout $Scenario $TimeoutSeconds }   # throws outside 150-3690
 
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $PluginBuild) { $PluginBuild = Join-Path $repo 'runtime\selftest\bin\Release\net481' }
@@ -314,7 +337,10 @@ function Write-Verdict {
     Add-RunnerLine $(if ($ctx.WindowHits -eq 0) { 'PASS' } else { 'FAIL' }) 'No game window on the user''s desktop' "checks every 250 ms over the job and its descendants plus MainWindowHandle: $($ctx.WindowHits) hit(s); windows on the private desktop: $(if ($ctx.PrivateWindows.Count) { ($ctx.PrivateWindows | Sort-Object -Unique) -join '; ' } else { 'none seen' })"
     Add-RunnerLine $(if (-not $ctx.Foreign) { 'PASS' } else { 'FAIL' }) 'No foreign Stronghold process during the run' $(if ($ctx.Foreign) { "PID $($ctx.Foreign) appeared; the run was stopped (the foreign process was never touched)" } else { 'none appeared' })
     $normalEnd = $driverDone -and ($ctx.EndReason -like 'the game exited by itself*' -or $ctx.EndReason -like 'ended by the runner*')
-    Add-RunnerLine $(if ($normalEnd) { 'PASS' } else { 'FAIL' }) 'The run ended normally' "$($ctx.EndReason); driver END line: $driverDone"
+    # A memory kill floor (the runner's poll or the native watchdog) is an environment abort: the author's own programs
+    # can trigger it, so it is not a harness or mod failure; the run is at most INCOMPLETE (Get-OverallVerdict).
+    if ($ctx.MemoryFloor) { Add-RunnerLine 'NOTE' "environment abort: memory floor ($($ctx.MemoryFloor)): the game was killed to keep memory free for the author's programs, not a harness or mod failure; OVERALL is at most INCOMPLETE; run again when more memory is free (driver END line: $driverDone)" }
+    else { Add-RunnerLine $(if ($normalEnd) { 'PASS' } else { 'FAIL' }) 'The run ended normally' "$($ctx.EndReason); driver END line: $driverDone" }
     if ($ctx.Installed) {
         $still = Test-Path -LiteralPath $testPlugin
         Add-RunnerLine $(if (-not $still) { 'PASS' } else { 'FAIL' }) 'Test plugin moved to plugins_archive' $(if ($still) { "STILL INSTALLED at $testPlugin (inert without the run's flags and environment)" } else { "$($ctx.ArchivedTo)" })
@@ -357,13 +383,14 @@ function Write-Verdict {
     elseif ($ctx.Launched) { Add-RunnerLine 'FAIL' 'No exception with a Byzantine frame in unity.log' 'unity.log missing (the game wrote no player log)' }
     Add-RunnerLine $(if ($abiAfter.Ok) { 'PASS' } else { 'FAIL' }) 'AbiCheck --native after the run' "before: $(if ($ctx.AbiBefore) { $ctx.AbiBefore } else { 'n/a' }); after: $($abiAfter.Line)"
     $capHit = $ctx.Cap -gt 0 -and $ctx.Peak -ge ($ctx.Cap - 64MB)
-    Add-RunnerLine 'NOTE' ("peak job memory {0:N2} GB of a {1:N1} GB cap{2}" -f ($ctx.Peak / $gib), ($ctx.Cap / $gib), $(if ($capHit) { ' - THE CAP WAS PROBABLY HIT (raise -JobMemoryCapGB only when the author is not using the PC)' } else { '' }))
+    Add-RunnerLine 'NOTE' ("peak job memory {0:N2} GB (committed) of a {1:N1} GB cap; game peak working set {2:N2} GB (physical); job-wide peak working set {3:N2} GB (sum over the job's processes, polled every 250 ms){4}" -f ($ctx.Peak / $gib), ($ctx.Cap / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), $(if ($capHit) { ' - THE CAP WAS PROBABLY HIT (raise -JobMemoryCapGB only when the author is not using the PC)' } else { '' }))
+    foreach ($i in @($ctx.Inputs)) { Add-RunnerLine 'NOTE' $i }
     $ended = if ($ctx.ExitAtUtc) { ConvertTo-UtcDate $ctx.ExitAtUtc } else { (Get-Date).ToUniversalTime() }
     Add-RunnerLine 'NOTE' ("run started {0:o}; game {1:N0} s; scenario {2}; run id {3}; harness sha256 {4}; PERF-02 limit {5} ms" -f (ConvertTo-UtcDate $ctx.StartedAtUtc), $(if ($ctx.LaunchAtUtc) { ($ended - (ConvertTo-UtcDate $ctx.LaunchAtUtc)).TotalSeconds } else { 0 }), $ctx.Scenario, $ctx.RunId, $ctx.PluginSha, $ctx.StallMs)
 
-    $driver = if (Test-Path -LiteralPath $result) { @(Get-Content -LiteralPath $result) } else { @('FAIL', 'FAIL the driver wrote no result file') }
-    $runnerFail = [bool]($ctx.Runner | Where-Object { $_.StartsWith('FAIL') })
-    $head = if ($runnerFail -or $driver.Count -eq 0 -or $driver[0] -eq 'FAIL' -or ($driver[0] -ne 'PASS' -and $driver[0] -ne 'INCOMPLETE')) { 'FAIL' } elseif ($driver[0] -eq 'INCOMPLETE') { 'INCOMPLETE' } else { 'PASS' }
+    $haveResult = Test-Path -LiteralPath $result
+    $driver = if ($haveResult) { @(Get-Content -LiteralPath $result) } else { @('FAIL', 'FAIL the driver wrote no result file') }
+    $head = Get-OverallVerdict @($ctx.Runner) $driver $haveResult ([string]$ctx.MemoryFloor)
     $overall = @("OVERALL $head") + $ctx.Runner + @('', '--- driver (result.txt) ---') + $driver
     Set-Content -LiteralPath (Join-Path $runDir 'overall.txt') -Value $overall -Encoding utf8
     $done = $ctx.StepsSkipped.Count -eq 0 -and (-not $ctx.Token -or $ctx.LockReleased) -and -not (Test-Path -LiteralPath $testPlugin)
@@ -371,7 +398,7 @@ function Write-Verdict {
     Say "OVERALL $head"
     Say "Evidence: $runDir"
     Say "Summary:  py -3 -I `"$(Join-Path $PSScriptRoot 'summarize.py')`" `"$runDir`""
-    return $(switch ($head) { 'PASS' { 0 } 'INCOMPLETE' { 4 } default { 1 } })
+    return (Get-VerdictExitCode $head)
 }
 
 function New-Context([string]$run, [string]$runId) {
@@ -381,7 +408,8 @@ function New-Context([string]$run, [string]$runId) {
         RunnerPid = $PID; RunnerStartTicks = (Get-Process -Id $PID).StartTime.ToUniversalTime().Ticks
         Phase = 'starting'; PhaseLog = @(); HeartbeatUtc = $null; StartedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
         Installed = $false; Launched = $false; LaunchAtUtc = $null; ExitAtUtc = $null; GamePid = 0; EndReason = 'not launched'
-        WindowHits = 0; PrivateWindows = @(); Foreign = $null; ForeignAtRestore = $null; Peak = [UInt64]0; Cap = [UInt64]0
+        WindowHits = 0; PrivateWindows = @(); Foreign = $null; ForeignAtRestore = $null; Peak = [UInt64]0; PeakWs = [UInt64]0; PeakJobWs = [UInt64]0; Cap = [UInt64]0
+        MemoryFloor = $null; Inputs = @()
         PluginSha = $null; AbiBefore = $null; ArchivedTo = $null; Recovery = $false; RecoveredFromPhase = $null
         StepsDone = @(); StepFailures = @(); StepsSkipped = @(); RestoreActions = @(); Outside = @(); OutsideRels = @()
         CrashOwn = @(); CrashOther = @(); CrashRestored = @(); CrashFailed = @()
@@ -402,7 +430,7 @@ if ($Recover) {
     $runLog = Join-Path $runDir 'runner.log'
     $ctx = New-Context $runDir ([string]$state['RunId'])
     foreach ($k in $state.Keys) { if ($ctx.Contains($k)) { $ctx[$k] = $state[$k] } }
-    foreach ($k in @('PhaseLog', 'PrivateWindows', 'StepsDone', 'StepFailures', 'StepsSkipped', 'RestoreActions', 'Outside', 'OutsideRels', 'CrashOwn', 'CrashOther', 'CrashRestored', 'CrashFailed', 'HashDiff', 'ListDiff', 'Runner')) { $ctx[$k] = @($ctx[$k] | Where-Object { $null -ne $_ }) }
+    foreach ($k in @('PhaseLog', 'PrivateWindows', 'StepsDone', 'StepFailures', 'StepsSkipped', 'RestoreActions', 'Outside', 'OutsideRels', 'CrashOwn', 'CrashOther', 'CrashRestored', 'CrashFailed', 'HashDiff', 'ListDiff', 'Runner', 'Inputs')) { $ctx[$k] = @($ctx[$k] | Where-Object { $null -ne $_ }) }
     $Scenario = $ctx.Scenario
     $refuse = @()
     if ($ctx.Phase -eq 'done') { $refuse += "the run is already done (phase 'done')" }
@@ -487,9 +515,15 @@ Pre 'No self-test plugin installed already' (-not (Test-Path -LiteralPath $testP
 
 $availBytes = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::AvailablePhysicalBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1KB) }
 $totalBytes = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::TotalPhysicalBytes() } else { [UInt64]((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory) }
-$cap = Get-JobMemoryCap $availBytes $RamFloorGB $JobMemoryCapGB
-$needGB = if ($JobMemoryCapGB -gt 0) { $JobMemoryCapGB } else { $MinJobMemoryGB }   # an explicit cap must also fit above the floor
-Pre 'RAM' (($availBytes / $gib - $RamFloorGB) -ge $needGB) ("available {0:N1} GB of {1:N1} GB; floor kept free {2} GB; job memory cap {3:N1} GB (needs {4} GB above the floor){5}" -f ($availBytes / $gib), ($totalBytes / $gib), $RamFloorGB, ($cap / $gib), $needGB, $(if ($JobMemoryCapGB -gt 0) { '; cap set explicitly' } else { '' }))
+$commitAvail = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::AvailableCommitBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory * 1KB) }
+$commitLimit = if ('HiddenDesktopProcess' -as [type]) { [HiddenDesktopProcess]::CommitLimitBytes() } else { [UInt64]((Get-CimInstance Win32_OperatingSystem).TotalVirtualMemorySize * 1KB) }
+$memNeed = Get-ScenarioMemoryNeed $Scenario $MinJobMemoryGB $MinWorkingSetGB
+$cap = Get-JobMemoryCap $commitAvail $CommitMarginGB $JobMemoryCapGB $JobMemoryMaxGB
+$safety = @(Test-SafetyParameters $RamKillFloorGB $CommitKillFloorGB $CommitMarginGB $JobMemoryMaxGB $JobMemoryCapGB)
+Pre 'Memory safety parameters' ($safety.Count -eq 0) $(if ($safety.Count) { ($safety -join '; ') + ' (kill floors and the commit margin must be at least 2 GB; an explicit -JobMemoryCapGB at most -JobMemoryMaxGB)' } else { "-RamKillFloorGB $RamKillFloorGB, -CommitKillFloorGB $CommitKillFloorGB, -CommitMarginGB $CommitMarginGB, -JobMemoryMaxGB $JobMemoryMaxGB, -JobMemoryCapGB $(if ($JobMemoryCapGB -gt 0) { $JobMemoryCapGB } else { '0 (sized from the commit headroom)' })" })
+Pre 'RAM' (($availBytes / $gib - $RamFloorGB) -ge $memNeed.WorkingSetGB) ("start condition: available {0:N1} GB of {1:N1} GB physical, needs at least -RamFloorGB {2} GB + {4} GB for scenario {3}; during the run the game is killed when available RAM falls under {5} GB (-RamKillFloorGB) or the commit headroom under {6} GB (-CommitKillFloorGB), checked by a native watchdog every 100 ms and by the runner every 250 ms" -f ($availBytes / $gib), ($totalBytes / $gib), $RamFloorGB, $Scenario, $memNeed.WorkingSetGB, $RamKillFloorGB, $CommitKillFloorGB)
+$capFits = ($cap / $gib) -ge $memNeed.JobGB -and ($JobMemoryCapGB -le 0 -or $cap -le ($commitAvail - $CommitMarginGB * 1GB))   # an explicit cap must also fit in the headroom
+Pre 'Commit headroom (job memory cap)' $capFits ("commit headroom {0:N1} GB of a {1:N1} GB commit limit; job commit cap {2:N1} GB ({3}); scenario {4} needs {5} GB" -f ($commitAvail / $gib), ($commitLimit / $gib), ($cap / $gib), $(if ($JobMemoryCapGB -gt 0) { 'set explicitly' } else { "headroom - $CommitMarginGB GB margin, at most $JobMemoryMaxGB GB" }), $Scenario, $memNeed.JobGB)
 foreach ($p in @(@($GamePath, $EvidenceRoot) | ForEach-Object { [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($_)) } | Sort-Object -Unique)) {
     $free = (New-Object IO.DriveInfo $p).AvailableFreeSpace / $gib
     Pre "Disk $p free" ($free -ge $MinFreeDiskGB) ("{0:N1} GB free (minimum {1} GB)" -f $free, $MinFreeDiskGB)
@@ -526,6 +560,23 @@ if (Test-Path -LiteralPath $bindingCheckDll) {
     Pre 'Name-bound installed members and harness metadata (BindingCheck)' ($bindingExit -eq 0) ($last + $(if ($missing.Count) { ': ' + ($missing -join ' | ') } else { '' })) -Info
 }
 else { Pre 'Name-bound installed members and harness metadata (BindingCheck)' $false "not built: $bindingCheckDll (S1 reports missing members as SKIP)" -Info }
+# Verdict inputs copied into the run folder: a real run uses committed versions only (review 2026-10-13: they failed
+# open). A missing file fails closed (every Error/Fatal line counts; every S2 target SKIP), so it is only a NOTE.
+$runInputs = @([pscustomobject]@{ Name = 'Known-issue list'; Rel = 'tools/selftest/known_issues.json'; As = 'known-issues.json'
+        Use = 'a listed Error/Fatal line is reported KNOWN <row> and does not fail the run'; Missing = 'every Byzantine Error/Fatal line fails the run' })
+if ($Scenario -eq 'S2') {
+    $runInputs += [pscustomobject]@{ Name = 'S2 target table'; Rel = 'tools/selftest/s2_speed_targets.json'; As = 's2-speed-targets.json'
+        Use = 'unconfirmed targets are SKIP (INCOMPLETE)'; Missing = 'every S2 target would be SKIP' }
+}
+foreach ($in in $runInputs) {
+    $full = Join-Path $repo $in.Rel
+    $st = Test-InputCommitted $repo $in.Rel
+    if ($st.State -eq 'missing') { Pre $in.Name $false "$full missing: $($in.Missing)" -Info; continue }
+    $d = "$full sha256 $(Get-FileSha256 $full) ($($st.Detail)); copied into the run folder as $($in.As); $($in.Use)"
+    if ($st.Ok) { Pre $in.Name $true $d }
+    elseif ($AllowUncommittedInputs) { Pre $in.Name $false ("-AllowUncommittedInputs: " + $d) -Info }
+    else { Pre $in.Name $false ($d + ' (a verdict input must be committed; -AllowUncommittedInputs only while developing the list itself)') }
+}
 
 Say ''
 Say "Preflight (scenario $Scenario$(if ($DryRun) { ', DRY RUN' })$(if ($runFromParent) { ', detached child' }))"
@@ -542,10 +593,11 @@ $plan = @(
     "Lock: py -3 -I $LockTool acquire --game <game> --session `"$Session (<run id>)`" --minutes $lockMinutes (purpose names the runner PID and run-state.json); every change below journaled with 'record'; run-state.json + $activeFile track the phase for -Recover",
     "Before-state: SHA-256 of $($hashZones -join ', ') ; listing of the whole game folder (excluding $($listingExclude -join ', '))",
     "Install: create $testPlugin with ByzantineSelfTest.dll (sha256 $(if ($pluginSha) { $pluginSha } else { 'n/a' })) and info.json",
+    $(if ($Scenario -eq 'S2') { "Run folder input: tools\selftest\s2_speed_targets.json -> <run>\s2-speed-targets.json and tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads them there; nothing else is written); their commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and each copy's sha256 and state is a NOTE in overall.txt" } else { "Run folder input: tools\selftest\known_issues.json -> <run>\known-issues.json (the game reads it there; nothing else is written); its commit state is checked again at the copy (REFUSED when uncommitted$(if ($AllowUncommittedInputs) { ', allowed here by -AllowUncommittedInputs' })) and the copy's sha256 and state is a NOTE in overall.txt" }),
     "Right before the launch: before-copies (config/**, cache/**, diagnostics/**, small text files of plugins/**, game-root and BepInEx top-level files <= 8 MB, LogOutput.log, abi-guard.txt); hard links of every crash dump; user-folder top-level copies; Saves listing; launch listings",
-    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, below-normal priority): `"$exe`" -batchmode -nosound -silent-crashes -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
+    "Launch on a private desktop (job: kill on close, no WER dialog, memory cap $([Math]::Round($cap / $gib, 1)) GB, native memory watchdog every 100 ms (available RAM < $RamKillFloorGB GB or commit headroom < $CommitKillFloorGB GB ends the job), below-normal priority): `"$exe`" -batchmode -nosound -silent-crashes -byz-selftest `"$runPlan`" -byz-run <run id> -byz-scenario $Scenario -byz-deadline $driverDeadline -byz-stall-ms $StallMs -logFile `"$runPlan\unity.log`"",
     "Child environment only: SteamAppId=3024040 SteamGameId=3024040 BYZ_SELFTEST_RUN=<run id>",
-    "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, timeout $TimeoutSeconds s; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
+    "Watch every 250 ms: user-desktop windows of the job and its descendants, MainWindowHandle, foreign '$processName' process, available RAM < $RamKillFloorGB GB, commit headroom < $CommitKillFloorGB GB (a memory-floor kill is an environment abort: INCOMPLETE), timeout $TimeoutSeconds s; peak job memory, game and job-wide working sets; end the run 60 s after the driver's END line; await the exit on the process handle; exit listings",
     "Afterwards, each step on its own (a foreign Stronghold process stops the rest): keep the run's logs; move $testPlugin to $archive\ByzantineSelfTest.bak.<stamp>; crash dumps (run's own to the run folder, SE-trimmed ones put back); put back ONLY what changed during the game's lifetime, report anything else (left in place); verify plugins/** and config/** hashes (allowlist: $(if ($HashAllowlist.Count) { $HashAllowlist -join ', ' } else { 'none' })); release the lock (inner finally); AbiCheck --native again; load-order and unity.log checks; overall.txt",
     "Real runs take longer than an agent's 10-minute foreground call: use -Detach and watch $runPlan\runner.log; if a runner dies, finish it with -Recover <run folder>",
     "Summary afterwards: py -3 -I tools\selftest\summarize.py <run folder>"
@@ -608,6 +660,29 @@ $script:windowEndUtc = $null
 Say "Run $runId, scenario $Scenario, folder $run, runner PID $PID"
 Save-State 'starting'
 
+# ---- verdict inputs into the run folder (after the state file exists: a failure here is a REFUSED run with an
+# overall.txt, never a detached child that left nothing). Their commit state is checked again at the copy.
+function Add-RunInput([string]$rel, [string]$copiedAs, [string]$ifMissing, [scriptblock]$copy) {
+    $st = Test-InputCommitted $repo $rel
+    if ($st.State -eq 'missing') { $ctx.Inputs += "run input $copiedAs not copied: $rel missing ($ifMissing)"; Say "Run input: $rel missing; $ifMissing"; return }
+    if (-not $st.Ok -and -not $AllowUncommittedInputs) { throw "$rel is not committed at the copy ($($st.Detail)); a verdict input must be committed (-AllowUncommittedInputs only while developing it)" }
+    $sha = & $copy
+    if (-not $sha) { throw "$rel was not copied into the run folder" }
+    $ctx.Inputs += "run input $copiedAs sha256 $sha from ${rel}: $(if ($st.Ok) { $st.Detail } else { "UNCOMMITTED, allowed by -AllowUncommittedInputs ($($st.Detail))" })"
+    Say "Run input: $copiedAs sha256 $sha in the run folder ($(if ($st.Ok) { 'committed' } else { 'UNCOMMITTED' }))"
+}
+try {
+    if ($Scenario -eq 'S2') { Add-RunInput 'tools/selftest/s2_speed_targets.json' 's2-speed-targets.json' 'every S2 target is SKIP' { Copy-ScenarioInputs $Scenario $PSScriptRoot $run } }
+    Add-RunInput 'tools/selftest/known_issues.json' 'known-issues.json' 'every Byzantine Error/Fatal line counts' { Copy-KnownIssues $PSScriptRoot $run }
+}
+catch {
+    $why = "run inputs not copied: $($_.Exception.Message)"
+    Say $why; $ctx.EndReason = $why
+    try { Save-State 'done' } catch { Say "state not saved: $($_.Exception.Message)" }
+    Set-Content -LiteralPath (Join-Path $run 'overall.txt') -Value @('OVERALL REFUSED', $why) -Encoding utf8
+    exit 3
+}
+
 $lockOut = @(& py -3 -I $LockTool acquire --game $GamePath --session $ctx.LockSession --purpose "Byzantine windowless self-test $Scenario run $runId (runner PID $PID; state $run\run-state.json; install plugins\ByzantineSelfTest for one run, game on a private desktop, the run's changes put back; recover a dead runner with run_headless.ps1 -Recover)" --minutes $lockMinutes 2>&1 | ForEach-Object { "$_" })
 if ($LASTEXITCODE -ne 0) { Say "Install lock not acquired: $($lockOut -join ' ')"; $ctx.EndReason = 'lock not acquired'; Save-State 'done'; Set-Content -LiteralPath (Join-Path $run 'overall.txt') -Value @('OVERALL REFUSED', "install lock not acquired: $($lockOut -join ' ')") -Encoding utf8; exit 3 }
 $ctx.Token = $lockOut[$lockOut.Count - 1].Trim()
@@ -666,10 +741,10 @@ try {
     $ctx.LaunchAtUtc = $launchAt.ToUniversalTime().ToString('o')
     $ctx.Launched = $true
     Save-State 'launching'
-    $game = [HiddenDesktopProcess]::Start($exe, $arguments, $GamePath, $envOverrides, $cap)
+    $game = [HiddenDesktopProcess]::Start($exe, $arguments, $GamePath, $envOverrides, $cap, [UInt64]($RamKillFloorGB * 1GB), [UInt64]($CommitKillFloorGB * 1GB))
     $ctx.GamePid = $game.Pid
     Save-State 'launched'
-    Lock-Record "launched the game windowless for self-test run $runId (PID $($ctx.GamePid), private desktop $($game.DesktopName), job memory cap $([Math]::Round($cap / $gib, 1)) GB)"
+    Lock-Record "launched the game windowless for self-test run $runId (PID $($ctx.GamePid), private desktop $($game.DesktopName), job memory cap $([Math]::Round($cap / $gib, 1)) GB, memory kill floors $RamKillFloorGB GB RAM / $CommitKillFloorGB GB commit)"
     Say "Game PID $($ctx.GamePid) on private desktop $($game.DesktopName); arguments: $arguments"
     $deadline = $launchAt.AddSeconds($TimeoutSeconds)
     $lastNote = Get-Date; $lastBeat = Get-Date; $finalAt = $null; $privateWindows = @{}
@@ -692,11 +767,18 @@ try {
             $ctx.Foreign = ($others | ForEach-Object Id) -join ', '
             $game.Kill(); $ctx.EndReason = "killed: a foreign Stronghold process appeared (PID $($ctx.Foreign); never touched)"; break
         }
+        # The memory kill floors (second layer behind the native watchdog): an environment abort, never a FAIL by itself.
         $avail = [HiddenDesktopProcess]::AvailablePhysicalBytes()
         if ($avail -gt 0 -and $avail / $gib -lt $RamKillFloorGB) {
-            $game.Kill(); $ctx.EndReason = ("killed: available RAM {0:N1} GB under {1} GB" -f ($avail / $gib), $RamKillFloorGB); break
+            $game.Kill(); $ctx.MemoryFloor = ("available RAM {0:N1} GB under {1} GB" -f ($avail / $gib), $RamKillFloorGB); $ctx.EndReason = "killed: $($ctx.MemoryFloor)"; break
+        }
+        $commit = [HiddenDesktopProcess]::AvailableCommitBytes()
+        if ($commit -gt 0 -and $commit / $gib -lt $CommitKillFloorGB) {
+            $game.Kill(); $ctx.MemoryFloor = ("commit headroom {0:N1} GB under {1} GB" -f ($commit / $gib), $CommitKillFloorGB); $ctx.EndReason = "killed: $($ctx.MemoryFloor)"; break
         }
         $p = $game.PeakJobMemoryBytes(); if ($p -gt $ctx.Peak) { $ctx.Peak = $p }
+        $pw = $game.PeakWorkingSetBytes(); if ($pw -gt [UInt64]$ctx.PeakWs) { $ctx.PeakWs = $pw }
+        $jw = $game.JobWorkingSetBytes($owned); if ($jw -gt [UInt64]$ctx.PeakJobWs) { $ctx.PeakJobWs = $jw }
         foreach ($w in $game.WindowsOnPrivateDesktop()) { $privateWindows[$w] = $true }
         if ((Get-Date) -gt $deadline) { $game.Kill(); $ctx.EndReason = "killed: timeout after $TimeoutSeconds s"; break }
         if (-not $finalAt -and (Test-Path -LiteralPath $result) -and (Select-String -LiteralPath $result -Pattern '^END (PASS|FAIL|INCOMPLETE) ' -Quiet)) { $finalAt = Get-Date }
@@ -705,9 +787,14 @@ try {
         if (((Get-Date) - $lastNote).TotalSeconds -ge 60) {
             $lastNote = Get-Date
             $tail = if (Test-Path -LiteralPath $result) { @(Get-Content -LiteralPath $result -Tail 1)[0] } else { 'no result yet' }
-            Say ("running {0:N0} s; peak job memory {1:N1} GB; last result line: {2}" -f ((Get-Date) - $launchAt).TotalSeconds, ($ctx.Peak / $gib), $tail)
+            Say ("running {0:N0} s; peak job memory {1:N1} GB, game peak working set {2:N1} GB, job-wide peak working set {3:N1} GB (now {4:N1}); last result line: {5}" -f ((Get-Date) - $launchAt).TotalSeconds, ($ctx.Peak / $gib), ([double]$ctx.PeakWs / $gib), ([double]$ctx.PeakJobWs / $gib), ([double]$jw / $gib), $tail)
         }
     }
+    # The native watchdog ended the job (the loop saw the exit first): its reason is the memory floor of the run. The exit
+    # code tells it from a game that had exited by itself before the watchdog ended a leftover child.
+    $wd = $game.WatchdogReason
+    if ($wd -and $ctx.EndReason -eq 'not launched' -and $game.ExitCode -eq [HiddenDesktopProcess]::WatchdogExitCode) { $ctx.MemoryFloor = $wd; $ctx.EndReason = "killed: $wd" }
+    if ($ctx.MemoryFloor) { Say "Memory floor: $($ctx.MemoryFloor) (environment abort)"; Save-State 'launched' -Beat }
     $ctx.PrivateWindows = @($privateWindows.Keys)
     # The exit is awaited on the process handle (never a PID poll: a reused PID could hide the author's new game).
     if (-not $game.WaitForExit(15000)) { $game.Kill(); [void]$game.WaitForExit(15000) }
@@ -727,7 +814,7 @@ catch {
     }
 }
 finally {
-    if ($game) { try { $p = $game.PeakJobMemoryBytes(); if ($p -gt $ctx.Peak) { $ctx.Peak = $p } } catch { }; $game.Dispose() }   # closing the job ends anything left
+    if ($game) { try { $p = $game.PeakJobMemoryBytes(); if ($p -gt $ctx.Peak) { $ctx.Peak = $p }; $pw = $game.PeakWorkingSetBytes(); if ($pw -gt [UInt64]$ctx.PeakWs) { $ctx.PeakWs = $pw } } catch { }; $game.Dispose() }   # closing the job ends anything left
     if ($ctx.Launched -and -not (Test-Path -LiteralPath (Join-Path $run 'game-exit.json'))) { $script:windowEndUtc = (Get-Date).ToUniversalTime() }
     Invoke-Afterwards
 }

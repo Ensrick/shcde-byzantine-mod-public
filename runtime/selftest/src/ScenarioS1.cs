@@ -24,6 +24,7 @@
 //        b. each placement clicks its tile through the tile's own handler (EditorPanel.OnTile): Units variants go
 //           through Ready (UnitSprites.Covers) and Place; Hoplite and Border Rider through ExternalAction.Ready and
 //           TryArm. Route check per kind: PASS when every placement armed this way.
+//        (the route itself lives in EditorPlacement.cs, shared with S2)
 //        c. only when the tab cannot be opened: the tile's body with the SAME precondition (Covers / Ready); a
 //           false precondition is a FAIL ("the author's tile would refuse"), a fallback placement makes the route
 //           check SKIP (required: the verdict is INCOMPLETE, never PASS).
@@ -87,65 +88,6 @@ namespace ByzantineSelfTest
         private const int MaxWindowLogJson = 200;
         private const string BatchSubset = "batch mode: unit voices, armor-order audio, the aura ring and combat-audio swaps are not installed, Hoplite/Border Rider audio is silent, frames are not presented (no render or GPU upload cost)";
 
-        private sealed class PlanItem
-        {
-            public int Index;
-            public string Label;
-            public string Group;          // "stock", "units", "preview"
-            public string ExpectedKey;    // exact Byzantine key, null for stock
-            public int ExpectedChimp = -1;
-            public int StockMapper = -1;
-            public VariantInfo Variant;
-            public InstalledBindings.PreviewOwner Owner;
-            public int Player;
-            public int X, Y;
-        }
-
-        private sealed class CreatedUnit
-        {
-            public int UnitId;
-            public int Chimp;
-            public int OwnerArg;
-            public int TileX, TileY;
-            public double AtMs;
-            public bool Rendered;
-        }
-
-        private sealed class Placement
-        {
-            public PlanItem Item;
-            public string StartUtc;
-            public string Route = "";
-            public bool ButtonRoute;      // armed through the author's tab + tile click handlers
-            public bool Fallback;         // armed through the tile body because the tab could not be opened
-            public string Refused;        // the author's tile would refuse (precondition false)
-            public bool Armed;
-            public string ArmDetail = "";
-            public int Mapper = -1, Player = -1;
-            public double ArmMs, LockWaitMs, CallMs;
-            public string Error;
-            public readonly List<CreatedUnit> Units = new List<CreatedUnit>();
-            public int FrameIndex0, GapIndex0;
-            public long LogSeq0;
-            public float OpenedAt;
-            public int OpenedFrame;
-            public int TicksAtOpen;
-            public ArtStats UnitsArt0, PreviewArt0, OwnArt0, OwnArt1;
-            // window results
-            public int Over50, Over100, OverLimit;
-            public double MaxFrameMs;
-            public int SimGaps;
-            public double MaxSimGapMs;
-            public int LogLines, ArtNotices;
-            public long PagesDelta = -1, SpritesDelta = -1, DecodesDelta = -1, ReadsDelta = -1, RgbaDelta = -1, ArtFailuresDelta = -1;
-            public int RenderedUnits;
-            public bool PlacedLogSeen;
-            public string PlacedLog;
-            public float ClosedAfter;
-            public double Worst => Math.Max(CallMs, MaxFrameMs);
-            public bool ArtExercised => PagesDelta > 0 || SpritesDelta > 0 || RenderedUnits > 0;
-        }
-
         private sealed class Readback
         {
             public int UnitId;
@@ -174,15 +116,11 @@ namespace ByzantineSelfTest
         private Phase _phase = Phase.Bind;
         private int _cursor;
         private Placement _open;
-        private readonly object _sync = new object();
-        private Placement _placing;
-        private IDisposable _createSub;
+        private EditorPlacer _placer;   // the shared editor route (EditorPlacement.cs)
         private bool _layoutOk;
         private string _layoutDetail;
         private int _ticksAtFirstPlacement = -1, _ticksAtB, _waitTicks0;
         private float _waitStart, _tabStart;
-        private bool _tabTried, _tabActive;
-        private string _tabDetail = "not attempted";
         private readonly Dictionary<int, Readback> _a = new Dictionary<int, Readback>();
         private readonly Dictionary<int, Readback> _bRead = new Dictionary<int, Readback>();
         private int _cx = -1, _cy = -1;
@@ -211,29 +149,28 @@ namespace ByzantineSelfTest
 
                     case Phase.Place:
                         if (_cursor >= _plan.Count) { _phase = Phase.ReadbackA; return false; }
-                        if (!_tabTried && _plan[_cursor].Group != "stock") { _phase = Phase.OpenTab; return false; }
+                        if (!_placer.TabTried && _plan[_cursor].Group != "stock") { _phase = Phase.OpenTab; return false; }
                         Open(_plan[_cursor++], now);
                         _phase = Phase.Settle;
                         return false;
 
                     case Phase.OpenTab:
-                        _tabTried = true;
-                        if (OpenTab()) { _tabStart = now; _phase = Phase.WaitTab; }
+                        if (_placer.OpenTab()) { _tabStart = now; _phase = Phase.WaitTab; }
                         else _phase = Phase.Place;
                         return false;
 
                     case Phase.WaitTab:
                         if (_b.MenuActive())
                         {
-                            _tabActive = true;
-                            _tabDetail = $"menu active {now - _tabStart:0.00} s after the click; {TabState()}";
-                            Ev.Pass(CheckTab, _tabDetail);
+                            _placer.TabActive = true;
+                            _placer.TabDetail = $"menu active {now - _tabStart:0.00} s after the click; {_placer.TabState()}";
+                            Ev.Pass(CheckTab, _placer.TabDetail);
                             _phase = Phase.Place;
                         }
                         else if (now - _tabStart > TabWaitSeconds)
                         {
-                            _tabDetail = $"menu not active {TabWaitSeconds:0} s after EditorPanel.OnByzantineClick; {TabState()}";
-                            Ev.Skip(CheckTab, _tabDetail + "; the Byzantine placements use the tile body with the same preconditions (route SKIP)");
+                            _placer.TabDetail = $"menu not active {TabWaitSeconds:0} s after EditorPanel.OnByzantineClick; {_placer.TabState()}";
+                            Ev.Skip(CheckTab, _placer.TabDetail + "; the Byzantine placements use the tile body with the same preconditions (route SKIP)");
                             _phase = Phase.Place;
                         }
                         return false;
@@ -284,8 +221,8 @@ namespace ByzantineSelfTest
 
         private void Dispose()
         {
-            try { _createSub?.Dispose(); } catch { }
-            _createSub = null;
+            try { _placer?.Dispose(); } catch { }
+            _placer = null;
             LogCapture.Window = -1;
         }
 
@@ -302,7 +239,7 @@ namespace ByzantineSelfTest
             _layoutOk = CheckLayout(out _layoutDetail);
             Ev.Note("GameUnit layout guard: " + _layoutDetail);
 
-            _createSub = UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(OnUnitCreate);
+            _placer = new EditorPlacer(_run, _b, CheckTab);
 
             DumpProfiles();
             Center();
@@ -311,7 +248,7 @@ namespace ByzantineSelfTest
             Ev.WriteResult(provisional: true);
         }
 
-        private static bool CheckLayout(out string detail)
+        internal static bool CheckLayout(out string detail)
         {
             int size = Marshal.SizeOf(typeof(GameUnit));
             int o348 = Off(nameof(GameUnit.r_CurrentSpeed)), o346 = Off(nameof(GameUnit.r_CurrentSpeed2)),
@@ -324,13 +261,13 @@ namespace ByzantineSelfTest
             return ok;
         }
 
-        private static int Off(string field)
+        internal static int Off(string field)
         {
             try { return Marshal.OffsetOf(typeof(GameUnit), field).ToInt32(); }
             catch { return -1; }
         }
 
-        private static readonly (string Label, global::Enums.eMappers Mapper, eChimps Chimp)[] Stock =
+        internal static readonly (string Label, global::Enums.eMappers Mapper, eChimps Chimp)[] Stock =
         {
             ("Crossbowman", global::Enums.eMappers.MAPPER_PEOPLE_XBOWMEN, eChimps.CHIMP_TYPE_XBOWMAN),
             ("Spearman", global::Enums.eMappers.MAPPER_PEOPLE_SPEARMEN, eChimps.CHIMP_TYPE_SPEARMAN),
@@ -407,9 +344,9 @@ namespace ByzantineSelfTest
                 _centerDetail = $"tile index {c},{c} has no GameMapTile ({screen})";
             }
             catch (Exception ex) { _centerDetail = "GameMap centre unreadable: " + ex.Message; }
-            _cx = 80;
-            _cy = 80;
-            _centerDetail += "; fallback game tile 80,80";
+            _cx = 400;   // the playable map is a diamond centred at 400,400 of the 800x800 game grid (SE 2.14.1 GameTileManagerAPI.IsTileInsideMapBounds)
+            _cy = 400;
+            _centerDetail += "; fallback game tile 400,400";
         }
 
         /// <summary>Tile offsets around the centre, nearest first (square rings, then distance).</summary>
@@ -496,61 +433,6 @@ namespace ByzantineSelfTest
 
         // ------------------------------------------------------------------ 2. placements
 
-        private void OnUnitCreate(UnitCreateEventArgs args)
-        {
-            try
-            {
-                if (args == null || args.Phase != EventHookPhase.Post || args.ReturnValue <= 0 || args.ReturnValue > int.MaxValue) return;
-                lock (_sync)
-                {
-                    if (_placing == null) return;
-                    _placing.Units.Add(new CreatedUnit
-                    {
-                        UnitId = (int)args.ReturnValue,
-                        Chimp = (int)args.UnitType,
-                        OwnerArg = args.PlayerOwnerId,
-                        TileX = args.WorldTileX,
-                        TileY = args.WorldTileY,
-                        AtMs = LogCapture.Clock.Elapsed.TotalMilliseconds,
-                    });
-                }
-            }
-            catch { }
-        }
-
-        /// <summary>Clicks the "Place Byzantine Troops" tab through its own handler; false when that route is not bound.</summary>
-        private bool OpenTab()
-        {
-            if (!_b.ButtonRouteBound)
-            {
-                _tabDetail = "the tab/tile Click handlers are not bound: " + string.Join("; ", _b.Missing.Where(m => m.IndexOf("EditorPanel", StringComparison.Ordinal) >= 0 || m.IndexOf("panel", StringComparison.Ordinal) >= 0));
-                Ev.Skip(CheckTab, _tabDetail + "; the Byzantine placements use the tile body with the same preconditions (route SKIP)");
-                return false;
-            }
-            try
-            {
-                _b.ClickByzantineTab();
-                Ev.Note("Clicked the Byzantine editor tab through EditorPanel.OnByzantineClick; " + TabState());
-                return true;
-            }
-            catch (Exception ex)
-            {
-                _tabDetail = "EditorPanel.OnByzantineClick threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message + "; " + TabState();
-                Ev.Skip(CheckTab, _tabDetail + "; the Byzantine placements use the tile body with the same preconditions (route SKIP)");
-                return false;
-            }
-        }
-
-        private string TabState()
-        {
-            try
-            {
-                var vm = global::CrusaderDE.MainViewModel.Instance;
-                return $"IsMapEditorMode {vm.IsMapEditorMode}, Show_HUD_Main {vm.Show_HUD_Main}, MEMode {vm.MEMode}, SubMode {vm.SubMode} (51 wanted), buildScreenID {vm.buildScreenID} (20 wanted), menu available {_b.MenuAvailable()}, active {_b.MenuActive()}, tiles {_b.TileCount()}";
-            }
-            catch (Exception ex) { return "editor state unreadable: " + ex.Message; }
-        }
-
         private void Open(PlanItem it, float now)
         {
             var p = new Placement { Item = it, StartUtc = Evidence.Utc() };
@@ -567,130 +449,8 @@ namespace ByzantineSelfTest
             _open = p;
             LogCapture.Window = it.Index;
 
-            var ed = global::EditorDirector.instance;
-            var controls = global::MainControls.instance;
-            var vm = global::CrusaderDE.MainViewModel.Instance;
-            if (ed == null || controls == null || vm == null) { p.Error = "EditorDirector, MainControls or MainViewModel missing"; return; }
-            if (global::Director.instance != null && global::Director.instance.Paused) { p.Error = "the editor simulation is paused (placeBuildingInteraction returns at once)"; return; }
-
-            try
-            {
-                if (ed.ActivePlayerID != it.Player) ed.SetEditorPlayerID(it.Player);
-            }
-            catch (Exception ex) { p.ArmDetail += "SetEditorPlayerID threw " + Inner(ex).Message + "; "; }
-
-            var sw = Stopwatch.StartNew();
-            try { Arm(it, p, ed); }
-            catch (Exception ex) { p.Error = "arm threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message; }
-            p.ArmMs = sw.Elapsed.TotalMilliseconds;
-            p.Mapper = controls.CurrentSubAction;
-            p.Player = ed.ActivePlayerID;
-            p.ArmDetail += $"MainControls action {controls.CurrentAction} sub {controls.CurrentSubAction}; editor player {p.Player}";
-            if (p.Refused != null && p.Error == null) p.Error = p.Refused;
-            if (p.Error != null || !p.Armed) { if (p.Error == null) p.Error = "did not arm (" + p.ArmDetail + ")"; return; }
-
-            bool inGame = !vm.IsMapEditorMode;
-            object gate = _run.EngineLock ?? new object();
-            bool taken = false;
-            sw.Restart();
-            try
-            {
-                Monitor.Enter(gate, ref taken);
-                p.LockWaitMs = sw.Elapsed.TotalMilliseconds;
-                lock (_sync) _placing = p;
-                sw.Restart();
-                global::EngineInterface.PlaceMapperItem(p.Mapper, it.X, it.Y, 0, p.Player, inGame, false, 3);
-                p.CallMs = sw.Elapsed.TotalMilliseconds;
-            }
-            catch (Exception ex)
-            {
-                p.CallMs = sw.Elapsed.TotalMilliseconds;
-                p.Error = "PlaceMapperItem threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message;
-            }
-            finally
-            {
-                lock (_sync) _placing = null;
-                if (taken) Monitor.Exit(gate);
-            }
+            _placer.ArmAndPlace(it, p);
         }
-
-        private void Arm(PlanItem it, Placement p, global::EditorDirector ed)
-        {
-            var controls = global::MainControls.instance;
-            switch (it.Group)
-            {
-                case "stock":
-                    p.Route = "native editor tool: EditorDirector.placeBuildingInteraction(" + (global::Enums.eMappers)it.StockMapper + ")";
-                    ed.placeBuildingInteraction((global::Enums.eMappers)it.StockMapper);
-                    p.Armed = controls.CurrentAction == 7 && controls.CurrentSubAction == it.StockMapper;
-                    return;
-
-                case "units":
-                {
-                    var v = it.Variant;
-                    bool covers = _b.Covers(v);
-                    p.ArmDetail += "UnitSprites.Covers " + covers + "; ";
-                    object tile = _tabActive ? _b.TileFor(v) : null;
-                    if (_tabActive && tile != null && _b.MenuActive())
-                    {
-                        p.Route = "editor button: tab active, EditorPanel.OnTile(" + v.ExactKey + " tile) -> Ready (UnitSprites.Covers) -> Place";
-                        _b.ClickTile(tile);
-                        p.Armed = _b.IsArmed(v) && controls.CurrentAction == 7 && controls.CurrentSubAction == v.Mapper;
-                        p.ButtonRoute = p.Armed;
-                        if (!p.Armed && !covers) p.Refused = "the author's tile refuses: art not covered (UnitSprites.Covers false)";
-                        return;
-                    }
-                    if (_tabActive) p.ArmDetail += (tile == null ? "no editor tile for this variant; " : "menu inactive at the click; ");
-                    if (!covers) { p.Refused = "the author's tile would refuse: art not covered (UnitSprites.Covers false)"; p.Route = "tile body not run (precondition false)"; return; }
-                    p.Fallback = true;
-                    p.Route = "fallback (tab not active): tile body UnitPlacement.Arm(" + v.ExactKey + ", EditorDirector.placeBuildingInteraction(" + (global::Enums.eMappers)v.Mapper + ")) after its precondition Covers";
-                    int mapper = v.Mapper;
-                    Action native = () => global::EditorDirector.instance.placeBuildingInteraction((global::Enums.eMappers)mapper);
-                    _b.PlacementArm.Invoke(_b.Placement, new object[] { v.Variant, native });
-                    p.Armed = _b.IsArmed(v) && controls.CurrentAction == 7 && controls.CurrentSubAction == v.Mapper;
-                    return;
-                }
-
-                case "preview":
-                {
-                    var o = it.Owner;
-                    bool? ready = _b.ExternalIsReady(it.ExpectedKey, out string readyError);
-                    p.ArmDetail += "ExternalAction.Ready " + (ready.HasValue ? ready.Value.ToString() : "unknown (" + readyError + ")") + "; ";
-                    object tile = _tabActive ? _b.TileForExternal(it.ExpectedKey) : null;
-                    if (_tabActive && tile != null && _b.MenuActive())
-                    {
-                        p.Route = "editor button: tab active, EditorPanel.OnTile(" + it.ExpectedKey + " tile) -> ExternalAction.Ready -> TryArm";
-                        _b.ClickTile(tile);
-                        p.Armed = _b.PreviewArmed(o) && controls.CurrentAction == 7;
-                        p.ButtonRoute = p.Armed;
-                        if (!p.Armed && ready == false) p.Refused = "the author's tile refuses: " + it.ExpectedKey + " ExternalAction.Ready() is false";
-                        return;
-                    }
-                    if (_tabActive) p.ArmDetail += (tile == null ? "no editor tile for this action; " : "menu inactive at the click; ");
-                    if (ready == false) { p.Refused = "the author's tile would refuse: " + it.ExpectedKey + " ExternalAction.Ready() is false"; p.Route = "tile body not run (precondition false)"; return; }
-                    p.Fallback = true;
-                    Func<bool> tryArm = _b.ExternalArm(it.ExpectedKey);
-                    bool armed = false;
-                    if (tryArm != null)
-                    {
-                        p.Route = "fallback (tab not active): ExternalAction.TryArm(" + it.ExpectedKey + ")";
-                        armed = tryArm();
-                        p.ArmDetail += "TryArm returned " + armed + "; ";
-                    }
-                    if (!armed && o.Mapper >= 0)
-                    {
-                        int mapper = o.Mapper;
-                        p.Route += (p.Route.Length > 0 ? " -> " : "fallback (tab not active): ") + "owner " + o.Owner.GetType().Name + ".Arm(EditorDirector.placeBuildingInteraction(" + (global::Enums.eMappers)mapper + "))";
-                        Action native = () => global::EditorDirector.instance.placeBuildingInteraction((global::Enums.eMappers)mapper);
-                        o.Arm.Invoke(o.Owner, new object[] { native });
-                    }
-                    p.Armed = _b.PreviewArmed(o) && controls.CurrentAction == 7;
-                    return;
-                }
-            }
-        }
-
-        private static Exception Inner(Exception ex) => ex is TargetInvocationException t && t.InnerException != null ? t.InnerException : ex;
 
         private static int FrameCount() { SelfTestDriver.FramesSince(int.MaxValue, out int next); return next; }
         private static int GapCount() { SelfTestDriver.GapsSince(int.MaxValue, out int next); return next; }
@@ -940,7 +700,7 @@ namespace ByzantineSelfTest
                     var notButton = list.Where(p => !p.ButtonRoute && !p.Fallback && p.Refused == null).Select(p => $"#{p.Item.Index}: {p.Error ?? "not armed"} ({p.ArmDetail})").ToList();
                     if (refused.Count > 0) Ev.Fail(rname, string.Join("; ", refused));
                     else if (notButton.Count > 0) Ev.Fail(rname, "the tile click did not arm: " + string.Join("; ", notButton));
-                    else if (fallback.Count > 0) Ev.Skip(rname, $"{fallback.Count}/{list.Count} placements used the tile body because the tab was not active ({_tabDetail}): {string.Join(", ", fallback)}");
+                    else if (fallback.Count > 0) Ev.Skip(rname, $"{fallback.Count}/{list.Count} placements used the tile body because the tab was not active ({_placer.TabDetail}): {string.Join(", ", fallback)}");
                     else Ev.Pass(rname, $"{list.Count}/{list.Count} armed by EditorPanel.OnTile with the tab open (its Ready precondition and Place/TryArm)");
                 }
 

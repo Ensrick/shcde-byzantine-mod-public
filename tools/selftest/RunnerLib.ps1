@@ -5,7 +5,8 @@
 #          file signatures (SHA-256 or length+time), before-copies, the ATTRIBUTED restore of the game folder
 #          (only what the run itself changed is put back), crash-dump preservation, the BepInEx load-order
 #          comparison, Unity exception scanning, allowlists, AbiCheck output parsing, the job memory cap, the
-#          WORK_LOG claim, build provenance and the run-state file.
+#          safety-parameter limits, the WORK_LOG claim, build provenance, the commit state of the verdict inputs,
+#          the OVERALL verdict and its exit code, and the run-state file.
 #
 # RULES: nothing here deletes anything. A file the run created is MOVED into the run folder; a file the run
 #        changed is copied into the run folder and then put back from its before-copy; a file someone else
@@ -313,12 +314,33 @@ function Read-AbiCheckResult([string[]]$Output, [int]$ExitCode) {
     return [pscustomobject]@{ Ok = ($ExitCode -eq 0 -and "$line" -like 'PASS*'); Line = "$line"; Exit = $ExitCode }
 }
 
-<# The job memory cap in bytes: explicit -CapGB, else available minus the floor. 0 when that leaves nothing. #>
-function Get-JobMemoryCap([UInt64]$AvailableBytes, [double]$FloorGB, [double]$CapGB) {
+<#
+  The job memory cap in bytes. JOB_OBJECT_LIMIT_JOB_MEMORY limits COMMITTED memory, so the cap comes from the system's
+  commit headroom (GlobalMemoryStatusEx ullAvailPageFile) minus -MarginGB, at most -MaxGB; an explicit -CapGB wins.
+  0 when that leaves nothing. Physical RAM and the commit headroom left during the run are protected by the kill
+  floors (-RamKillFloorGB, -CommitKillFloorGB: the runner's poll and the native watchdog), not by this cap. R0 (run-20261013-011246): a cap sized from available PHYSICAL RAM (12.4 - 7 = 5.4 GB that day,
+  6.5 GB in the run) killed the game while it created the editor map (unity.log:12441 'Could not allocate memory').
+#>
+function Get-JobMemoryCap([UInt64]$AvailableCommitBytes, [double]$MarginGB, [double]$CapGB, [double]$MaxGB = 32) {
     if ($CapGB -gt 0) { return [UInt64]([Math]::Floor($CapGB * 1GB)) }
-    $cap = [double]$AvailableBytes - $FloorGB * 1GB
+    $cap = [double]$AvailableCommitBytes - $MarginGB * 1GB
+    if ($MaxGB -gt 0) { $cap = [Math]::Min($cap, $MaxGB * 1GB) }
     if ($cap -le 0) { return [UInt64]0 }
     return [UInt64][Math]::Floor($cap)
+}
+
+<#
+  The preflight memory minimums of a scenario, in GB: JobGB = the job commit cap it needs, WorkingSetGB = the available
+  physical RAM it needs above -RamFloorGB. Explicit values (> 0) win. Defaults are policy, not measurements: S0/S1
+  12 / 4, S2 16 / 6 (S2 places about 27 units and realizes Vanguard art pages of hundreds of MB each, 19:06 log); the
+  first S2 run measures its real need (BZSTAT counter topic=s2-memory after every placement and leg).
+#>
+function Get-ScenarioMemoryNeed([string]$Scenario, [double]$JobGB = 0, [double]$WorkingSetGB = 0) {
+    $job = 12; $ws = 4
+    if ($Scenario -eq 'S2') { $job = 16; $ws = 6 }
+    if ($JobGB -gt 0) { $job = $JobGB }
+    if ($WorkingSetGB -gt 0) { $ws = $WorkingSetGB }
+    return [pscustomobject]@{ JobGB = [double]$job; WorkingSetGB = [double]$ws }
 }
 
 <# True when WORK_LOG.md has a line that contains $Claim and is not struck through (~~). #>
@@ -334,21 +356,124 @@ function Test-WorkLogClaim([string]$WorkLog, [string]$Claim) {
   Build provenance (AGENTS.md rule 3: never install bytes built from an uncommitted working tree).
   The SDK writes the source commit into AssemblyInformationalVersion ("0.1.0+<sha>"). The build is from
   committed source when: that commit exists, it contains $SourceDir, $SourceDir is identical between that
-  commit and HEAD, and git status shows no change under $SourceDir.
+  commit and HEAD, and git status shows no change under $SourceDir. Every git call passes --no-optional-locks: git
+  status would otherwise take the shared checkout's optional index.lock (review 2026-10-13).
 #>
 function Test-BuildProvenance([string]$Repo, [string]$Dll, [string]$SourceDir) {
     $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($Dll).ProductVersion
     $sha = if ($info -match '\+([0-9a-f]{7,40})$') { $Matches[1] } else { $null }
     if (-not $sha) { return [pscustomobject]@{ Ok = $false; Detail = "the DLL's informational version '$info' names no source commit" } }
-    & git -C $Repo cat-file -e "$sha^{commit}" 2>$null
+    & git --no-optional-locks -C $Repo cat-file -e "$sha^{commit}" 2>$null
     if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; Detail = "build commit $sha is not in the repository" } }
-    $inCommit = @(& git -C $Repo ls-tree -r --name-only $sha -- $SourceDir 2>$null)
+    $inCommit = @(& git --no-optional-locks -C $Repo ls-tree -r --name-only $sha -- $SourceDir 2>$null)
     if ($inCommit.Count -eq 0) { return [pscustomobject]@{ Ok = $false; Detail = "build commit $sha does not contain $SourceDir (built before the harness was committed)" } }
-    & git -C $Repo diff --quiet $sha HEAD -- $SourceDir 2>$null
+    & git --no-optional-locks -C $Repo diff --quiet $sha HEAD -- $SourceDir 2>$null
     if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; Detail = "$SourceDir differs between the build commit $sha and HEAD: rebuild" } }
-    $dirty = @(& git -C $Repo status --porcelain -- $SourceDir 2>$null)
+    $dirty = @(& git --no-optional-locks -C $Repo status --porcelain -- $SourceDir 2>$null)
     if ($dirty.Count -gt 0) { return [pscustomobject]@{ Ok = $false; Detail = "$SourceDir has uncommitted changes: $($dirty -join '; ')" } }
     return [pscustomobject]@{ Ok = $true; Detail = "built from commit $sha; $SourceDir unchanged since and clean" }
+}
+
+<#
+  Commit state of a verdict input the runner copies into the run folder (tools/selftest/known_issues.json for every
+  scenario, tools/selftest/s2_speed_targets.json for S2): the harness's verdict depends on it, so a real run uses a
+  committed version only (review 2026-10-13: the preflight was PASS whenever the file existed, committed or not).
+  { Ok; State = committed|uncommitted|untracked|missing|unknown; Detail }. git --no-optional-locks: the shared
+  checkout's index.lock is never taken.
+#>
+function Test-InputCommitted([string]$Repo, [string]$RelPath) {
+    if (-not (Test-Path -LiteralPath (Join-Path $Repo $RelPath) -PathType Leaf)) { return [pscustomobject]@{ Ok = $false; State = 'missing'; Detail = "$RelPath missing" } }
+    $tracked = @(& git --no-optional-locks -C $Repo ls-files -- $RelPath 2>$null)
+    if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; State = 'unknown'; Detail = "git ls-files failed for $RelPath (exit $LASTEXITCODE)" } }
+    if ($tracked.Count -eq 0) { return [pscustomobject]@{ Ok = $false; State = 'untracked'; Detail = "$RelPath is untracked (never committed)" } }
+    $dirty = @(& git --no-optional-locks -C $Repo status --porcelain -- $RelPath 2>$null)
+    if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; State = 'unknown'; Detail = "git status failed for $RelPath (exit $LASTEXITCODE)" } }
+    if ($dirty.Count -gt 0) { return [pscustomobject]@{ Ok = $false; State = 'uncommitted'; Detail = "$RelPath has uncommitted changes: $($dirty -join '; ')" } }
+    $last = @(& git --no-optional-locks -C $Repo log -1 --format=%h -- $RelPath 2>$null)
+    return [pscustomobject]@{ Ok = $true; State = 'committed'; Detail = "committed, clean$(if ($last.Count) { " (last changed in $($last[0]))" })" }
+}
+
+<#
+  The memory safety parameters a run refuses to start with (review 2026-10-13): the physical and commit kill floors and
+  the commit margin under 2 GB (they leave the author's programs nothing), a maximum cap that is not positive, a
+  negative explicit cap, or an explicit cap above the maximum. Writes one problem per line (none: acceptable; callers
+  wrap the call in @()).
+#>
+function Test-SafetyParameters([double]$RamKillFloorGB, [double]$CommitKillFloorGB, [double]$CommitMarginGB, [double]$JobMemoryMaxGB, [double]$JobMemoryCapGB) {
+    $p = New-Object System.Collections.Generic.List[string]
+    if (-not ($RamKillFloorGB -ge 2)) { $p.Add("-RamKillFloorGB $RamKillFloorGB is under 2 GB") }
+    if (-not ($CommitKillFloorGB -ge 2)) { $p.Add("-CommitKillFloorGB $CommitKillFloorGB is under 2 GB") }
+    if (-not ($CommitMarginGB -ge 2)) { $p.Add("-CommitMarginGB $CommitMarginGB is under 2 GB") }
+    if (-not ($JobMemoryMaxGB -gt 0)) { $p.Add("-JobMemoryMaxGB $JobMemoryMaxGB is not positive") }
+    if (-not ($JobMemoryCapGB -ge 0)) { $p.Add("-JobMemoryCapGB $JobMemoryCapGB is negative (0: sized from the commit headroom)") }
+    elseif ($JobMemoryCapGB -gt 0 -and -not ($JobMemoryCapGB -le $JobMemoryMaxGB)) { $p.Add("-JobMemoryCapGB $JobMemoryCapGB exceeds -JobMemoryMaxGB $JobMemoryMaxGB") }
+    return $p.ToArray()
+}
+
+<#
+  The OVERALL head of overall.txt: PASS, FAIL or INCOMPLETE.
+    $Runner      the runner's lines ("PASS|FAIL|NOTE [runner] ..."); any FAIL makes the run FAIL;
+    $Driver      result.txt's lines (first line PASS, FAIL or INCOMPLETE; FAIL while the run is unfinished);
+    $HaveResult  result.txt exists;
+    $MemoryFloor set when a memory kill floor ended the run (the runner's poll or the native watchdog): an environment
+                 abort (the author's own programs needed the memory), so the run is at most INCOMPLETE. The driver's
+                 provisional FAIL head and its "FAIL the run did not finish" line do not count; a FAIL the runner or
+                 the driver measured before the abort still does (review 2026-10-13).
+#>
+function Get-OverallVerdict([string[]]$Runner, [string[]]$Driver, [bool]$HaveResult, [string]$MemoryFloor) {
+    $runnerFail = @($Runner | Where-Object { "$_".StartsWith('FAIL') }).Count -gt 0
+    $first = if (@($Driver).Count) { "$(@($Driver)[0])" } else { '' }
+    if ($MemoryFloor) {
+        $measured = $HaveResult -and @($Driver | Select-Object -Skip 1 | Where-Object { "$_".StartsWith('FAIL ') -and -not "$_".StartsWith('FAIL the run did not finish') }).Count -gt 0
+        return $(if ($runnerFail -or $measured) { 'FAIL' } else { 'INCOMPLETE' })
+    }
+    if ($runnerFail -or -not $HaveResult -or $first -eq 'FAIL' -or ($first -ne 'PASS' -and $first -ne 'INCOMPLETE')) { return 'FAIL' }
+    return $(if ($first -eq 'INCOMPLETE') { 'INCOMPLETE' } else { 'PASS' })
+}
+
+<# The runner's exit code for an OVERALL head: 0 PASS, 1 FAIL, 4 INCOMPLETE (3 is a refusal, never a verdict). #>
+function Get-VerdictExitCode([string]$Head) {
+    switch ($Head) { 'PASS' { return 0 } 'INCOMPLETE' { return 4 } default { return 1 } }
+}
+
+<#
+  The runner's timeout for a scenario: an explicit -TimeoutSeconds (150-3690) wins; otherwise S0 and S1 480 s, S2 900 s
+  (S2: the boot and the editor map, the probe, about 27 placements and eight move legs of up to 120 s each; the driver
+  stops starting legs when less than 165 s remain, runtime/selftest/src/ScenarioS2.cs).
+#>
+function Get-ScenarioTimeout([string]$Scenario, [int]$Explicit = 0) {
+    if ($Explicit -ne 0) {
+        if ($Explicit -lt 150 -or $Explicit -gt 3690) { throw "-TimeoutSeconds $Explicit is outside 150-3690" }
+        return $Explicit
+    }
+    switch ($Scenario) { 'S2' { return 900 } default { return 480 } }
+}
+
+<#
+  Copies the scenario's input data into the run folder (the game reads it from there; nothing goes into the game folder):
+  S2 reads <run>\s2-speed-targets.json, copied from tools\selftest\s2_speed_targets.json. Returns the copied file's
+  SHA-256, or $null when the scenario has no input or the source is missing.
+#>
+function Copy-ScenarioInputs([string]$Scenario, [string]$SelftestDir, [string]$RunDir) {
+    if ($Scenario -ne 'S2') { return $null }
+    $src = Join-Path $SelftestDir 's2_speed_targets.json'
+    if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { return $null }
+    $dst = Join-Path $RunDir 's2-speed-targets.json'
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    return (Get-FileSha256 $dst)
+}
+
+<#
+  Copies the committed known-issue list into the run folder for every scenario: tools\selftest\known_issues.json ->
+  <run>\known-issues.json (runtime/selftest/src/KnownIssues.cs reads it there; a line it lists is reported KNOWN <row>
+  and does not fail the run). Returns the copied file's SHA-256, or $null when the source is missing.
+#>
+function Copy-KnownIssues([string]$SelftestDir, [string]$RunDir) {
+    $src = Join-Path $SelftestDir 'known_issues.json'
+    if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { return $null }
+    $dst = Join-Path $RunDir 'known-issues.json'
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    return (Get-FileSha256 $dst)
 }
 
 <# Writes $Object as JSON to $Path through a temporary file and a rename (never a half-written state file). #>

@@ -5,7 +5,9 @@
 //          SelfTestRun.cs (EngineInterface.threadLock), plus the SE GameUnit offsets S1 reads (computed from
 //          the installed SHCDESE.dll struct layout, sequential with its declared packing), the author's editor-button
 //          route (EditorPanel.OnByzantineClick / OnTile / tiles), the DeferredArt counters of Units and Preview, the
-//          batch-mode bypass line of ByzantineCombatAudio, and the harness's own metadata (exactly one dependency).
+//          batch-mode bypass line of ByzantineCombatAudio, the S2 speed writers' counters and records (RosterBalance
+//          runtimes/MovementAdjustments/records, HopliteBalance movement/SpeedApplications) and the GameUnit position,
+//          path and tribe offsets S2 samples, and the harness's own metadata (exactly one dependency).
 //          Compile-time references (SE API, game types) are covered by AbiCheck --plugin on the harness DLL.
 //
 // USAGE:   BindingCheck <game folder>          exit 0 all found, 2 something missing, 1 usage / I/O
@@ -42,6 +44,7 @@ internal static class Program
             CheckUnits(Find(plugins, "ByzantineUnits.dll"));
             CheckPreview(Find(plugins, "ByzantinePreview.dll"));
             CheckRoster(Find(plugins, "ByzantineRosterBalance.dll"));
+            CheckHoplite(Find(plugins, "ByzantineHopliteBalance.dll"));
             CheckCombatAudio(Find(plugins, "ByzantineCombatAudio.dll"));
             CheckGame(Path.Combine(managed, "Assembly-CSharp.dll"));
             CheckLayout(Path.Combine(plugins, "000shcdese", "SHCDESE.dll"));
@@ -130,6 +133,27 @@ internal static class Program
         Field(p, "Key", false, "System.String");
         Field(p, "Carrier", false, "SHCDESE.Interop.eChimps");
         foreach (string f in new[] { "NativeHp", "Hp", "NativeSpeed", "Speed" }) Field(p, f, false, "System.Int32");
+        // S2: the roster speed writer's runtimes, counter and per-unit record (InstalledBindings.ResolveWriters).
+        const string R = "ByzantineStats.ExactUnitStatsRuntime";
+        Field(Type(asm, "ByzantineStats.RosterBalancePlugin"), "runtimes", true, "System.Collections.Generic.List`1<System.IDisposable>");
+        var runtime = Type(asm, R);
+        Field(runtime, "speed", false, "System.Boolean");
+        Field(runtime, "saveKey", false, "System.String");
+        Field(runtime, "records", false, "System.Collections.Generic.Dictionary`2<System.UInt32," + R + "/Record>");
+        Prop(runtime, "MovementAdjustments", "System.Int64");
+        var record = Type(asm, R + "/Record");
+        Field(record, "SpeedActive", false, "System.Boolean");
+        Field(record, "AppliedSpeed", false, "System.UInt16");
+        Field(record, "LastMarker", false, "System.UInt32");
+    }
+
+    /// <summary>S2: the Hoplite speed writer's runtime and counter (InstalledBindings.ResolveWriters).</summary>
+    private static void CheckHoplite(string path)
+    {
+        var asm = Load(path);
+        if (asm == null) return;
+        Field(Type(asm, "ByzantineStats.HopliteBalancePlugin"), "movement", true, "ByzantineStats.HopliteMovementRuntime");
+        Prop(Type(asm, "ByzantineStats.HopliteMovementRuntime"), "SpeedApplications", "System.Int64");
     }
 
     /// <summary>ByzantineStartupArt.DeferredArt.GetStatistics() and the ArtStatistics counters S1 reads (each assembly has its own copy).</summary>
@@ -169,6 +193,14 @@ internal static class Program
             ("r_AIState", 0x2BC, "System.UInt16"), ("N000000AA", 0x2B8, "System.UInt16"), ("N000000D4", 0x408, "System.UInt32"),
             ("r_ContextCurrentPositionTileId", 0x400, "System.UInt32"), ("r_CurrentHealth", 0x3C4, "System.UInt32"), ("r_MaxHealth", 0x3C8, "System.UInt32"),
             ("r_GlobalId", 0x94, "System.UInt32"), ("r_ControllableForPlayerId", 0x92, "System.UInt16"),
+            // S2 samples (named SE fields; offsets as the SE source comments them, v2.14.1 Interop/GameUnit.cs)
+            ("r_AliveState", 0x88, "SHCDESE.Interop.Enums.AliveState"), ("r_UnitChimp", 0x8A, "SHCDESE.Interop.eChimps"),
+            ("r_CurrentWorldPositionX", 0xB2, "System.UInt16"), ("r_CurrentWorldPositionY", 0xB4, "System.UInt16"),
+            ("r_CurrentTilePositionX", 0xC0, "System.UInt16"), ("r_CurrentTilePositionY", 0xC2, "System.UInt16"),
+            ("r_TargetTilePositionX2", 0xE8, "System.UInt16"), ("r_TargetTilePositionY2", 0xEA, "System.UInt16"),
+            ("r_PathPlanRelated1", 0xF0, "System.UInt16"), ("r_PathPlanStateBitFlags", 0xF2, "System.UInt16"), ("r_MovementSubstep", 0xF4, "System.UInt16"),
+            ("r_CurrentPathPlanIndex", 0xF6, "System.UInt16"), ("r_PathPlanLength", 0xF8, "System.UInt16"),
+            ("r_TribeId", 0x2D4, "System.UInt16"), ("r_AliveTicks1", 0x34C, "System.UInt32"), ("r_AI_LastIssuedTribeCommand", 0x398, "System.UInt16"),
         })
         {
             if (!offsets.TryGetValue(field, out var info)) { Fail($"GameUnit.{field}", "field not found"); continue; }

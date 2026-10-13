@@ -200,8 +200,8 @@ The author: "For things you can verify by running the game without having it pop
 other things, keep it silent and run it in the background." Agents may launch the game for verification only:
 windowless (private desktop and `-batchmode`, the pattern in CrusaderDEHandicap `scripts/HiddenDesktopProcess.cs`),
 never on the author's desktop, never while the author or another session has the game running, only while holding
-the install lock and a WORK_LOG claim, after preserving the current logs (section 9.11), with a RAM check (a batch
-run commits about 30 GB), and with any self-test driver inert unless explicitly activated for that run. A
+the install lock and a WORK_LOG claim, after preserving the current logs (section 9.11), with RAM and commit checks
+(the first run, R0 2026-10-13, needed more than 6.5 GB commit; tools/selftest/README.md has the floors), and with any self-test driver inert unless explicitly activated for that run. A
 background run is evidence for log-checkable facts; visual and feel verdicts stay with the author.
 
 ## Runtime incident evidence and test gates
