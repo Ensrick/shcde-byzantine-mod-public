@@ -96,3 +96,36 @@ disk files total 6,364,866,028 bytes versus 2,861,153,242 PNG bytes: 2.22458 tim
 the disk volume. Neither total describes actual residency or startup speed.
 The larger verification-read volume remains a measured tradeoff to retain in
 the final corpus benchmark. PERF-01 / GitHub #60 stays OPEN.
+
+## Native repair and loader integration checkpoint
+
+Two difficult Vanguard pages now have actual assembled DDS proofs. The repaired
+4096 by 4016 mask passes all 2,500 original frame identities, supplemental B/A
+and raw-alpha checks. Its DDS SHA is
+`bdde626afd3ab3370cc1fccfcbb87dd3ffe01a1fd6fc2a72ee8c2c4fc7cf1b08`;
+native receipt SHA is
+`992d6286730b45e629a9e331f29716ee0b22324459b2c57c9d5e217c3bdd78a9`.
+The repaired diagonal-gold color page passes all 2,506 color frames and exact
+compressed-block replay, independently reviewed after assembly; its receipt SHA
+is `ad470836e1aecd5a5b1f41755117401bf98e73744ce6d2909c851532d2b6b608`.
+That color proof explicitly retains 1,555 failures from its unchanged old mask.
+Neither pilot substitutes for the complete corpus gates or author acceptance.
+
+The serial repair producer and managed BC7 fitter are implemented. Independent
+final source reviews pass 26 manufactured producer controls and bounded replay
+of the actual fitter, including archive line endings and deterministic worker
+responses. Full corpus execution, final metadata and all-team visual review
+remain pending. The original partial mapping is still rejected by release.
+
+The committed scalar art-evidence helper also passes its actual exported-source
+replay. Integration into the five current provider DLLs is underway, preserving
+their original non-art code. A separate guarded time adapter is under review;
+it must observe an existing constructed time provider without creating one.
+An observed initialization attempt never proves subscriber completion. These
+offline checks do not demonstrate Unity uploads or native shader behavior.
+
+Private working DDS files were compressed in NTFS storage to recover
+3,928,322,048 allocated bytes. All 983 file contents and protected originals
+remained identical. This is artifact storage recovery, not a game-memory result.
+Final benchmarks and deployment files must use verified uncompressed copies;
+working-file decompression must not influence the PNG/DDS comparison.
