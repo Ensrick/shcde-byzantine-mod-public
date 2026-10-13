@@ -205,9 +205,10 @@ internal static class Program
             foreach(var asset in art.RootElement.EnumerateObject())Require(protectedFiles.TryGetValue(asset.Name,out string digest)&&digest==asset.Value.GetProperty("sha256").GetString(),"Original troop art drift: "+asset.Name);
             const string authorizationHash="beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6";
             const string runtimeAuthorizationHash="87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8";
+            const string generatedAuthorizationHash="1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd";
             const string receiptHash="9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968";
             string currentAuthorizationHash=selected.GetProperty("reviewedAuthorizationSHA256").GetString();
-            Require((currentAuthorizationHash==authorizationHash||currentAuthorizationHash==runtimeAuthorizationHash)&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Unreviewed current drift evidence");
+            Require((currentAuthorizationHash==authorizationHash||currentAuthorizationHash==runtimeAuthorizationHash||currentAuthorizationHash==generatedAuthorizationHash)&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Unreviewed current drift evidence");
             foreach(var binding in new[]{("reviewed-unowned-stack-delta.json",currentAuthorizationHash),("source-receipt.json",receiptHash),("journal.jsonl",selected.GetProperty("journalSHA256").GetString()),("drift.json",selected.GetProperty("driftSHA256").GetString()),("original-owned-identity.json",selected.GetProperty("originalOwnedIdentitySHA256").GetString())})
             {string path=Within(root,binding.Item1);ContextNoReparse(path);Require(ContextHash(binding.Item2)&&Hash(path)==binding.Item2,"Current context provenance differs: "+binding.Item1);}
             using var owned=JsonDocument.Parse(File.ReadAllText(Within(root,"original-owned-identity.json")));var identity=owned.RootElement;
@@ -221,9 +222,12 @@ internal static class Program
             var allowed=authorization.RootElement.GetProperty("allowedChanges").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>(Before:r.GetProperty("beforeSHA256").GetString(),After:r.GetProperty("afterSHA256").GetString()),StringComparer.Ordinal);
             var logs=new Dictionary<string,(string Hash,long Bytes)>(StringComparer.Ordinal);
             Require(authorizationRoot.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&allowed.Count==19,"Reviewed original delta context/count differs");
-            if(currentAuthorizationHash==runtimeAuthorizationHash)
+            var generated=new Dictionary<string,(string Before,string After,long Bytes)>(StringComparer.Ordinal);
+            if(currentAuthorizationHash==generatedAuthorizationHash)
+                generated=ContextGeneratedAuthorization(authorizationRoot,oldStack,frozen);
+            if(currentAuthorizationHash==runtimeAuthorizationHash||currentAuthorizationHash==generatedAuthorizationHash)
             {
-                Require(authorizationRoot.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/2","Runtime log authorization schema differs");
+                Require(authorizationRoot.GetProperty("schema").GetString()==(currentAuthorizationHash==generatedAuthorizationHash?"troop_dds_reviewed_unowned_stack_delta/3":"troop_dds_reviewed_unowned_stack_delta/2"),"Runtime log authorization schema differs");
                 string originalAuthorization=authorizationRoot.GetProperty("originalReviewedAuthorizationUTF8").GetString();
                 Require(authorizationRoot.GetProperty("originalReviewedAuthorizationSHA256").GetString()==authorizationHash&&Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(originalAuthorization))).ToLowerInvariant()==authorizationHash,"Original reviewed authorization bytes differ");
                 using var originalAuthorizationDocument=JsonDocument.Parse(originalAuthorization);var originalAuthorizationRoot=originalAuthorizationDocument.RootElement;
@@ -246,9 +250,13 @@ internal static class Program
             Require(!logs.Keys.Any(oldProtected.ContainsKey)&&protectedFiles.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(oldProtected.Keys.Concat(logs.Keys)),"Current protected path set differs");
             foreach(var log in logs)Require(protectedFiles[log.Key]==log.Value.Hash,"Runtime log protected hash differs");
             ContextRuntimeLogs(root,selected,logs);
+            ContextGeneratedEvidence(root,selected,authorizationRoot,generated);
             foreach(var pair in allowed)Require(pair.Key.StartsWith("BepInEx/plugins/LandscapeAnimals/",StringComparison.Ordinal)&&oldProtected[pair.Key]==pair.Value.Before&&protectedFiles[pair.Key]==pair.Value.After,"Reviewed current before/after hash differs: "+pair.Key);
             var changed=oldProtected.Where(p=>protectedFiles[p.Key]!=p.Value).Select(p=>p.Key).ToHashSet(StringComparer.Ordinal);
-            Require(changed.SetEquals(allowed.Where(p=>p.Value.Before!=p.Value.After).Select(p=>p.Key)),"Unlisted current protected drift");
+            foreach(var pair in generated)Require(oldProtected.TryGetValue(pair.Key,out string previous)&&previous==pair.Value.Before&&protectedFiles[pair.Key]==pair.Value.After,"Exact generated before/current hash differs");
+            Require(changed.SetEquals(allowed.Where(p=>p.Value.Before!=p.Value.After).Select(p=>p.Key).Concat(generated.Keys)),"Unlisted current protected drift");
+            if(generated.Count>0)ContextGeneratedDrift(root,allowed,generated,changed.Count);
+
             foreach(var pair in frozen)Require(pair.Value==(allowed.TryGetValue(pair.Key,out var delta)?delta.After:oldStack[pair.Key]),"Unlisted current native dependency drift: "+pair.Key);
             var records=selected.GetProperty("records").EnumerateArray().ToArray();
             Require(records.Length==frozen.Count&&ContextEqual(records.ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString(),StringComparer.Ordinal),frozen),"Incomplete/duplicate current native records");
@@ -284,6 +292,75 @@ internal static class Program
             Require(before.Length==approved.Value.Bytes&&before.LastWriteTimeUtc.Ticks==stamp&&Hash(path)==approved.Value.Hash,"Runtime log bytes/stat churned");
         }
         Require(ContextFiles(Path.Combine(root,"runtime-log-evidence")).SetEquals(logs.Keys),"Unlisted copied runtime log evidence");
+    }
+    private static bool ContextJsonEqual(JsonElement left,JsonElement right)
+    {
+        if(left.ValueKind!=right.ValueKind)return false;
+        if(left.ValueKind==JsonValueKind.Object)
+        {var a=left.EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value,StringComparer.Ordinal);var b=right.EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value,StringComparer.Ordinal);return a.Count==b.Count&&a.All(p=>b.TryGetValue(p.Key,out var value)&&ContextJsonEqual(p.Value,value));}
+        if(left.ValueKind==JsonValueKind.Array)
+        {var a=left.EnumerateArray().ToArray();var b=right.EnumerateArray().ToArray();return a.Length==b.Length&&a.Zip(b).All(p=>ContextJsonEqual(p.First,p.Second));}
+        return left.ValueKind==JsonValueKind.String?left.GetString()==right.GetString():left.GetRawText()==right.GetRawText();
+    }
+    private static string ContextTextHash(string text)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(new System.Text.UTF8Encoding(false,true).GetBytes(text))).ToLowerInvariant();
+    private static byte[] ContextOriginalConfig(JsonElement row)
+    {
+        Require(row.GetProperty("target").GetString()=="BepInEx/config/LandscapeAnimals.cfg"&&row.GetProperty("beforeSHA256").GetString()=="d5d15dc8944e990d475fba9c140cf45efbe13520795bb24d195f01d18b4dc74f"&&row.GetProperty("afterSHA256").GetString()=="49457b02f08ae0b0784946214beecd8efa5a115c62e132c084c05e08a0bd816c"&&row.GetProperty("bytes").GetInt64()==452&&row.GetProperty("encoding").GetString()=="utf-8"&&row.GetProperty("byteOffset").GetInt32()==70&&row.GetProperty("beforeASCII").GetInt32()==49&&row.GetProperty("afterASCII").GetInt32()==50&&row.GetProperty("allOtherBytesIdentical").GetBoolean(),"Only exact one-byte generated config permitted");
+        string original=row.GetProperty("beforeUTF8").GetString();var bytes=new System.Text.UTF8Encoding(false,true).GetBytes(original);
+        Require(bytes.Length==452&&bytes[70]==49&&ContextTextHash(original)==row.GetProperty("beforeSHA256").GetString(),"Historical raw config differs");
+        var after=(byte[])bytes.Clone();after[70]=50;
+        Require(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(after)).ToLowerInvariant()==row.GetProperty("afterSHA256").GetString(),"Exact generated config transformation differs");return bytes;
+    }
+    private static Dictionary<string,(string Before,string After,long Bytes)> ContextGeneratedAuthorization(JsonElement value,Dictionary<string,string> oldStack,Dictionary<string,string> selectedStack)
+    {
+        const string previousHash="87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8";
+        Require(value.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/3"&&value.GetProperty("previousReviewedAuthorizationSHA256").GetString()==previousHash&&ContextTextHash(value.GetProperty("previousReviewedAuthorizationUTF8").GetString())==previousHash,"Exact previous schema2 bytes differ");
+        using var previous=JsonDocument.Parse(value.GetProperty("previousReviewedAuthorizationUTF8").GetString());
+        Require(previous.RootElement.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/2","Previous authorization schema differs");
+        foreach(string name in new[]{"allowedChanges","sourceReceipt","allowedRuntimeLogAdditions","runtimeLogGenerator","originalReviewedAuthorizationSHA256","originalReviewedAuthorizationUTF8"})Require(ContextJsonEqual(value.GetProperty(name),previous.RootElement.GetProperty(name)),"Previous19/two-log authorization field changed: "+name);
+        var configs=value.GetProperty("allowedGeneratedConfigChanges").EnumerateArray().ToArray();var logs=value.GetProperty("allowedExistingRuntimeLogReplacements").EnumerateArray().ToArray();
+        Require(configs.Length==1&&logs.Length==1,"Only one config/one existing log replacement permitted");_ = ContextOriginalConfig(configs[0]);
+        const string animal="BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll",animalHash="101069831cea3bfe6ee9fd961746d7e25e25e8930d468a7a6a366ca0fd2c8f08",framework="BepInEx/core/BepInEx.dll",frameworkHash="8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70";
+        var generator=value.GetProperty("generatedConfigGenerator");
+        Require(generator.GetProperty("providerTarget").GetString()==animal&&generator.GetProperty("providerSHA256").GetString()==animalHash&&generator.GetProperty("version").GetString()=="0.2.2"&&generator.GetProperty("sourceCommit").GetString()=="80cbeeb29248db099bf0731b9b4a7c78922ce7b3"&&ContextJsonEqual(generator.GetProperty("sourceReceipt"),value.GetProperty("sourceReceipt"))&&generator.GetProperty("frameworkTarget").GetString()==framework&&generator.GetProperty("frameworkSHA256").GetString()==frameworkHash&&selectedStack[animal]==animalHash&&oldStack[framework]==frameworkHash&&selectedStack[framework]==frameworkHash,"Generated config provider/framework differs");
+        const string naval="BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",navalHash="a8cde536cf27a16ab5069377c603e3226cf35830236b93abebe61130e12b5673",navalReceipt="a686520bd8460378329318dd027656148df24208ac6248c9e45ebd3f13631e56";
+        var log=logs[0];Require(log.GetProperty("target").GetString()=="BepInEx/plugins/ByzantineNaval/ByzantineNaval.log"&&log.GetProperty("beforeSHA256").GetString()=="6bfcb70d4ed83bdb98084e76b2d085f5c79608d64edaa5450a399567f7d3f59b"&&log.GetProperty("afterSHA256").GetString()=="010fcdb1cfa2a5fca07900f5be36743af7f5f39a7d45ecb0751f40cc781e1d37"&&log.GetProperty("bytes").GetInt64()==3920&&log.GetProperty("encoding").GetString()=="utf-8"&&!log.GetProperty("originalBytesRetained").GetBoolean()&&log.GetProperty("beforeEvidence").GetString()=="Original protected-inventory.json SHA256 fingerprint only; no old text or length reconstructed.","Only exact existing Naval log replacement permitted");
+        var logGenerator=value.GetProperty("existingRuntimeLogGenerator");Require(logGenerator.GetProperty("providerTarget").GetString()==naval&&logGenerator.GetProperty("providerSHA256").GetString()==navalHash&&logGenerator.GetProperty("version").GetString()=="0.2.8"&&logGenerator.GetProperty("sourceCommit").GetString()=="1af3f118447c7ae340d234c675949f78b2c6d7a9"&&logGenerator.GetProperty("sourceReceiptSHA256").GetString()==navalReceipt&&ContextTextHash(logGenerator.GetProperty("sourceReceiptUTF8").GetString())==navalReceipt&&oldStack[naval]==navalHash&&selectedStack[naval]==navalHash,"Existing log unchanged generator/receipt differs");
+        using var receipt=JsonDocument.Parse(logGenerator.GetProperty("sourceReceiptUTF8").GetString());var receiptRows=receipt.RootElement.GetProperty("newFiles").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>r,StringComparer.Ordinal);Require(receipt.RootElement.GetProperty("schema").GetString()=="byzantine_abi_migration_install/1"&&receiptRows.Count==2&&receiptRows[naval].GetProperty("sha256").GetString().ToLowerInvariant()==navalHash&&receiptRows[naval].GetProperty("version").GetString()=="0.2.8"&&receiptRows[naval].GetProperty("sourceCommit").GetString()==logGenerator.GetProperty("sourceCommit").GetString(),"Naval installed source receipt differs");
+        return configs.Concat(logs).ToDictionary(r=>r.GetProperty("target").GetString(),r=>(r.GetProperty("beforeSHA256").GetString(),r.GetProperty("afterSHA256").GetString(),r.GetProperty("bytes").GetInt64()),StringComparer.Ordinal);
+    }
+    private static byte[] ContextEvidenceBytes(string root,string copy,string expected,long bytes)
+    {
+        string path=Within(root,copy);ContextNoReparse(path);var info=new FileInfo(path);Require(info.Exists&&(info.Attributes&FileAttributes.Directory)==0&&info.Length==bytes&&Hash(path)==expected,"Generated copied file hash/regular size differs");
+        long stamp=info.LastWriteTimeUtc.Ticks;var data=File.ReadAllBytes(path);_ = new System.Text.UTF8Encoding(false,true).GetString(data);info.Refresh();Require(data.LongLength==bytes&&info.Length==bytes&&info.LastWriteTimeUtc.Ticks==stamp&&Hash(path)==expected,"Generated evidence bytes/stat churned");return data;
+    }
+    private static void ContextGeneratedEvidence(string root,JsonElement index,JsonElement authorization,Dictionary<string,(string Before,string After,long Bytes)> generated)
+    {
+        if(generated.Count==0){Require((!index.TryGetProperty("generatedConfigChanges",out var configCount)||configCount.GetInt32()==0)&&(!index.TryGetProperty("existingRuntimeLogReplacements",out var logCount)||logCount.GetInt32()==0)&&!File.Exists(Path.Combine(root,"generated-protected-evidence.json"))&&!Directory.Exists(Path.Combine(root,"generated-protected-evidence")),"Unreviewed generated evidence");return;}
+        Require(index.GetProperty("generatedConfigChanges").GetInt32()==1&&index.GetProperty("existingRuntimeLogReplacements").GetInt32()==1&&index.GetProperty("generatedProtectedCopyBytes").GetInt64()==4824,"Generated evidence count/copy budget differs");
+        string evidence=Within(root,"generated-protected-evidence.json");ContextNoReparse(evidence);Require(Hash(evidence)==index.GetProperty("generatedProtectedEvidenceSHA256").GetString(),"Generated evidence pin differs");
+        using var document=JsonDocument.Parse(File.ReadAllText(evidence));var value=document.RootElement;Require(value.GetProperty("schema").GetString()=="troop_dds_generated_protected_evidence/1","Generated evidence schema differs");var paths=new HashSet<string>(StringComparer.Ordinal);
+        foreach(string name in new[]{"configChanges","runtimeLogReplacements"})
+        {
+            var rows=value.GetProperty(name).EnumerateArray().ToArray();Require(rows.Length==1,"Generated evidence exact record count differs");var row=rows[0];string target=row.GetProperty("target").GetString();Require(generated.TryGetValue(target,out var approved)&&(name=="configChanges")==target.Equals("BepInEx/config/LandscapeAnimals.cfg",StringComparison.Ordinal),"Generated evidence exact target differs");
+            string afterCopy="generated-protected-evidence/after/"+target;Require(row.GetProperty("afterCopy").GetString()==afterCopy&&row.GetProperty("beforeSHA256").GetString()==approved.Before&&row.GetProperty("afterSHA256").GetString()==approved.After&&row.GetProperty("bytes").GetInt64()==approved.Bytes&&ContextJsonEqual(row.GetProperty("sourceStatBefore"),row.GetProperty("sourceStatAfter"))&&row.GetProperty("sourceStatBefore").GetProperty("bytes").GetInt64()==approved.Bytes&&row.GetProperty("stableDuringCopy").GetBoolean()&&row.GetProperty("copyMatchesSource").GetBoolean()&&row.GetProperty("strictUTF8").GetBoolean(),"Generated source/copy record differs");
+            var after=ContextEvidenceBytes(root,afterCopy,approved.After,approved.Bytes);paths.Add("after/"+target);
+            if(name=="configChanges")
+            {
+                string beforeCopy="generated-protected-evidence/before/"+target;Require(row.GetProperty("beforeCopy").GetString()==beforeCopy&&row.GetProperty("byteOffset").GetInt32()==70&&row.GetProperty("beforeASCII").GetInt32()==49&&row.GetProperty("afterASCII").GetInt32()==50&&row.GetProperty("historicalRawSource").GetString()=="Exact root-reviewed authorization beforeUTF8; bound to original protected hash","Historical config evidence contract differs");
+                var before=ContextEvidenceBytes(root,beforeCopy,approved.Before,approved.Bytes);Require(before.SequenceEqual(ContextOriginalConfig(authorization.GetProperty("allowedGeneratedConfigChanges")[0])),"Historical raw config copy differs");before[70]=50;Require(after.SequenceEqual(before),"Generated config contains another changed byte");paths.Add("before/"+target);
+            }
+            else Require(!row.GetProperty("originalBytesRetained").GetBoolean(),"Historical Naval raw bytes cannot be fabricated");
+        }
+        Require(ContextFiles(Path.Combine(root,"generated-protected-evidence")).SetEquals(paths),"Unlisted generated evidence copied path");
+    }
+    private static void ContextGeneratedDrift(string root,Dictionary<string,(string Before,string After)> allowed,Dictionary<string,(string Before,string After,long Bytes)> generated,int changedCount)
+    {
+        using var document=JsonDocument.Parse(File.ReadAllText(Within(root,"drift.json")));var drift=document.RootElement;
+        Require(drift.GetProperty("allowedInstalledTargets").GetInt32()==19&&drift.GetProperty("actualChangedFiles").GetInt32()==18&&drift.GetProperty("unchangedAuthorizedTargets").GetInt32()==1&&drift.GetProperty("runtimeLogAdditions").GetInt32()==2&&drift.GetProperty("generatedConfigChanges").GetInt32()==1&&drift.GetProperty("existingRuntimeLogReplacements").GetInt32()==1&&drift.GetProperty("actualProtectedChangedFiles").GetInt32()==changedCount&&changedCount==20,"Generated/installed separate drift counts differ");
+        var changes=drift.GetProperty("changes").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>(Before:r.GetProperty("beforeSHA256").GetString(),After:r.GetProperty("afterSHA256").GetString()),StringComparer.Ordinal);var expected=allowed.Where(p=>p.Value.Before!=p.Value.After).ToDictionary(p=>p.Key,p=>p.Value,StringComparer.Ordinal);Require(changes.Count==expected.Count&&expected.All(p=>changes.TryGetValue(p.Key,out var value)&&value==p.Value),"Installed drift rows differ");
+        foreach(string name in new[]{"generatedConfigFiles","existingRuntimeLogFiles"})
+        {var rows=drift.GetProperty(name).EnumerateArray().ToArray();Require(rows.Length==1,"Generated drift row count differs");var row=rows[0];string target=row.GetProperty("target").GetString();Require(generated.TryGetValue(target,out var approved)&&(name=="generatedConfigFiles")==target.Equals("BepInEx/config/LandscapeAnimals.cfg",StringComparison.Ordinal)&&row.GetProperty("beforeSHA256").GetString()==approved.Before&&row.GetProperty("afterSHA256").GetString()==approved.After&&row.GetProperty("bytes").GetInt64()==approved.Bytes,"Generated drift row differs");}
     }
     private static bool ContextEqual(Dictionary<string,string> left,Dictionary<string,string> right)=>left.Count==right.Count&&left.All(p=>right.TryGetValue(p.Key,out string value)&&value==p.Value);
     private static Dictionary<string,string> ContextInventory(string root,string relative,string expected)

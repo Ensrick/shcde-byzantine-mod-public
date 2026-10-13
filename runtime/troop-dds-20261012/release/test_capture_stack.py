@@ -27,7 +27,8 @@ def main(args):
     original = REPO / '_work/bc7-dds-20261012/baseline'
     authorization = REPO / '_work/bc7-dds-20261012/reviewed-landscape-stack-delta.json'
     runtime_authorization = REPO / '_work/bc7-dds-20261012/reviewed-installation-stack-runtime-log-delta.json'
-    source_paths = [HERE / 'capture_stack.py', HERE / 'test_capture_stack.py', HERE.parent / 'transform/Program.cs', HERE.parent / 'transform/release.py', authorization, runtime_authorization,
+    generated_authorization = REPO / '_work/bc7-dds-20261012/reviewed-installation-stack-generated-delta.json'
+    source_paths = [generated_authorization, HERE / 'capture_stack.py', HERE / 'test_capture_stack.py', HERE / 'STACK_CONTEXT.md', HERE.parent / 'transform/Program.cs', HERE.parent / 'transform/release.py', authorization, runtime_authorization,
                     original / 'index.json', original / 'protected-inventory.json', original / 'executable-stack.json', original / 'art-inventory.json']
     before = {str(p): c.sha(p) for p in source_paths}
     tests = []
@@ -184,6 +185,104 @@ def main(args):
     refused('strict-UTF8-decoder-real-boundary', lambda: c.runtime_log_file(invalid, bad_row))
     changed_log = out / 'changed-runtime-log.log'; changed_log.write_bytes(b'changed')
     refused('real-log-copy-hash-churn', lambda: c.runtime_log_file(changed_log, runtime_logs[0]))
+
+    generated_auth, _ = c.authorization_context(REPO, generated_authorization, c.GENERATED_AUTHORIZATION_SHA)
+    configs, existing_logs = c.reviewed_generated(generated_auth, c.GENERATED_AUTHORIZATION_SHA)
+    generated_protected = logged_protected | {r['target']: r['afterSHA256'] for r in (*configs, *existing_logs)}
+    def generated_delta(protected=generated_protected, stack=current_stack, cfg=configs, logs=existing_logs):
+        return c.validate_delta(old_protected, old_stack, art, protected, stack, auth['allowedChanges'], runtime_logs, cfg, logs)
+    generated_drift = generated_delta()
+    assert (generated_drift['allowedInstalledTargets'], generated_drift['actualChangedFiles'],
+            generated_drift['unchangedAuthorizedTargets'], generated_drift['runtimeLogAdditions'],
+            generated_drift['generatedConfigChanges'], generated_drift['existingRuntimeLogReplacements'],
+            generated_drift['actualProtectedChangedFiles']) == (19, 18, 1, 2, 1, 1, 20)
+    passed('schema3-exact-generated-replacements-separate19-18-1-two-additions-total20', generated_delta)
+    refused('schema2-refuses-generated-config-and-existing-log-drift', lambda: log_delta(generated_protected))
+    refused('schema1-refuses-all-generated-drift', lambda: delta(generated_protected))
+    for name, mutate in (
+        ('schema3-prior-raw-approval-changed', lambda d: d.update(previousReviewedAuthorizationUTF8=d['previousReviewedAuthorizationUTF8'] + ' ')),
+        ('schema3-original19-row-changed', lambda d: d['allowedChanges'][0].update(afterSHA256='0' * 64)),
+        ('schema3-original-two-additions-changed', lambda d: d['allowedRuntimeLogAdditions'][0].update(bytes=1)),
+        ('schema3-config-second-byte', lambda d: d['allowedGeneratedConfigChanges'][0].update(beforeUTF8=d['allowedGeneratedConfigChanges'][0]['beforeUTF8'][:-1] + ' ')),
+        ('schema3-config-setting-value', lambda d: d['allowedGeneratedConfigChanges'][0].update(beforeUTF8=d['allowedGeneratedConfigChanges'][0]['beforeUTF8'].replace('Enabled = true', 'Enabled = false'))),
+        ('schema3-config-header-version', lambda d: d['allowedGeneratedConfigChanges'][0].update(afterASCII=51)),
+        ('schema3-config-line-ending', lambda d: d['allowedGeneratedConfigChanges'][0].update(beforeUTF8=d['allowedGeneratedConfigChanges'][0]['beforeUTF8'].replace('\r\n', '\n'))),
+        ('schema3-config-historical-hash', lambda d: d['allowedGeneratedConfigChanges'][0].update(beforeSHA256='0' * 64)),
+        ('schema3-config-after-hash', lambda d: d['allowedGeneratedConfigChanges'][0].update(afterSHA256='0' * 64)),
+        ('schema3-config-byte-offset', lambda d: d['allowedGeneratedConfigChanges'][0].update(byteOffset=71)),
+        ('schema3-missing-original-config-raw', lambda d: d['allowedGeneratedConfigChanges'][0].pop('beforeUTF8')),
+        ('schema3-Animal-generator', lambda d: d['generatedConfigGenerator'].update(providerSHA256='0' * 64)),
+        ('schema3-BepInEx-generator', lambda d: d['generatedConfigGenerator'].update(frameworkSHA256='0' * 64)),
+        ('schema3-Naval-generator', lambda d: d['existingRuntimeLogGenerator'].update(providerSHA256='0' * 64)),
+        ('schema3-Naval-receipt-raw', lambda d: d['existingRuntimeLogGenerator'].update(sourceReceiptUTF8=d['existingRuntimeLogGenerator']['sourceReceiptUTF8'] + ' ')),
+        ('schema3-existing-log-after-hash', lambda d: d['allowedExistingRuntimeLogReplacements'][0].update(afterSHA256='0' * 64)),
+        ('schema3-existing-log-original-hash', lambda d: d['allowedExistingRuntimeLogReplacements'][0].update(beforeSHA256='0' * 64)),
+        ('schema3-existing-log-size', lambda d: d['allowedExistingRuntimeLogReplacements'][0].update(bytes=3921)),
+        ('schema3-old-Naval-byte-fabrication', lambda d: d['allowedExistingRuntimeLogReplacements'][0].update(originalBytesRetained=True))):
+        changed = copy.deepcopy(generated_auth); mutate(changed)
+        refused(name, lambda changed=changed: c.reviewed_generated(changed, c.GENERATED_AUTHORIZATION_SHA))
+    for name, mutate in (
+        ('schema3-generated-protected-hash-churn', lambda d: d.update({configs[0]['target']: '0' * 64})),
+        ('schema3-existing-log-hash-churn', lambda d: d.update({existing_logs[0]['target']: '0' * 64})),
+        ('schema3-third-log-addition', lambda d: d.update({'BepInEx/plugins/ByzantineNaval/third.log': '0' * 64})),
+        ('schema3-original-protected-removal', lambda d: d.pop(next(iter(old_protected))))):
+        changed = generated_protected.copy(); mutate(changed)
+        refused(name, lambda changed=changed: generated_delta(changed))
+    for name, mutate in (
+        ('schema3-live-framework-hash-churn', lambda d: d.update({c.FRAMEWORK_GENERATOR: '0' * 64})),
+        ('schema3-live-Naval-generator-hash-churn', lambda d: d.update({c.NAVAL_GENERATOR: '0' * 64})),
+        ('schema3-generator-DLL-rename', lambda d: d.update({c.NAVAL_GENERATOR + '.renamed': d.pop(c.NAVAL_GENERATOR)}))):
+        changed = current_stack.copy(); mutate(changed)
+        refused(name, lambda changed=changed: generated_delta(stack=changed))
+
+    generated_fingerprints = {}
+    for row in (*configs, *existing_logs):
+        source = c.within(game, row['target'])
+        generated_fingerprints[row['target']] = c.generated_file(source, row)
+        source_paths.append(source); before[str(source)] = c.sha(source)
+    generated_evidence = c.copy_generated_evidence(game, fixture, configs, existing_logs, generated_fingerprints)
+    c.write(fixture / 'generated-protected-evidence.json', generated_evidence)
+    c.write(fixture / 'protected-inventory.json', generated_protected)
+    c.write(fixture / 'drift.json', generated_drift)
+    (fixture / 'reviewed-unowned-stack-delta.json').write_bytes(generated_authorization.read_bytes())
+    generated_value = copy.deepcopy(logged_value)
+    generated_value.update(protectedFiles=len(generated_protected), generatedConfigChanges=1, existingRuntimeLogReplacements=1,
+                           generatedProtectedCopyBytes=c.generated_copy_bytes(configs, existing_logs),
+                           generatedProtectedEvidenceSHA256=c.sha(fixture / 'generated-protected-evidence.json'))
+    for name, field in (('protected-inventory.json', 'protectedInventorySHA256'), ('drift.json', 'driftSHA256'),
+                        ('reviewed-unowned-stack-delta.json', 'reviewedAuthorizationSHA256')):
+        generated_value[field] = c.sha(fixture / name)
+    assert generated_value['generatedProtectedCopyBytes'] == 4824
+    with mock.patch.object(c, 'sha', fixture_hash), mock.patch.object(c, 'paths', fixture_paths):
+        passed('schema3-context-actual-three-generated-copies-controlled-native-boundary',
+               lambda: c.validate_context(original, fixture, seal(generated_value)))
+        for name, field, bad in (('schema3-evidence-index-pin', 'generatedProtectedEvidenceSHA256', '0' * 64),
+                                 ('schema3-evidence-copy-budget', 'generatedProtectedCopyBytes', 1)):
+            changed = copy.deepcopy(generated_value); changed[field] = bad
+            refused(name, lambda changed=changed: c.validate_context(original, fixture, seal(changed)))
+    for name, mutate in (
+        ('schema3-evidence-after-copy-alias', lambda d: d['configChanges'][0].update(afterCopy=d['configChanges'][0]['afterCopy'] + '.dll')),
+        ('schema3-evidence-before-copy-alias', lambda d: d['configChanges'][0].update(beforeCopy=d['configChanges'][0]['beforeCopy'] + '.dll')),
+        ('schema3-evidence-second-config', lambda d: d['configChanges'].append(copy.deepcopy(d['configChanges'][0]))),
+        ('schema3-evidence-source-stat-churn', lambda d: d['runtimeLogReplacements'][0].update(sourceStatAfter={'bytes': 3920, 'mtimeNs': 0})),
+        ('schema3-evidence-fabricates-Naval-before', lambda d: d['runtimeLogReplacements'][0].update(originalBytesRetained=True))):
+        changed = copy.deepcopy(generated_evidence); mutate(changed)
+        c.write(fixture / 'generated-protected-evidence.json', changed)
+        changed_index = copy.deepcopy(generated_value)
+        changed_index['generatedProtectedEvidenceSHA256'] = c.sha(fixture / 'generated-protected-evidence.json')
+        refused(name, lambda changed_index=changed_index: c.validate_generated_evidence(fixture, changed_index, configs, existing_logs))
+    c.write(fixture / 'generated-protected-evidence.json', generated_evidence)
+    extra = fixture / 'generated-protected-evidence/unlisted.log'; extra.write_text('unlisted')
+    refused('schema3-unlisted-generated-copy', lambda: c.validate_generated_evidence(fixture, generated_value, configs, existing_logs))
+    extra.rename(fixture / 'unlisted-generated-copy-refusal-preserved.log')
+    original_copy = c.within(fixture, generated_evidence['configChanges'][0]['beforeCopy'])
+    original_copy.rename(original_copy.with_name(original_copy.name + '.preserved'))
+    refused('schema3-missing-original-byte-copy', lambda: c.validate_generated_evidence(fixture, generated_value, configs, existing_logs))
+    original_copy.with_name(original_copy.name + '.preserved').rename(original_copy)
+    config_bad = out / 'changed-setting.cfg'; config_bad.write_bytes(c.generated_config_bytes(configs[0])[1].replace(b'Enabled = true', b'Enabled = false'))
+    refused('schema3-real-setting-change', lambda: c.generated_file(config_bad, configs[0]))
+    log_bad = out / 'changed-Naval.log'; log_bad.write_bytes(b'changed')
+    refused('schema3-real-existing-log-hash-churn', lambda: c.generated_file(log_bad, existing_logs[0]))
 
     source = out / 'tiny-source.bin'; source.write_bytes(b'unchanged original source')
     target = out / 'tiny-copy.bin'

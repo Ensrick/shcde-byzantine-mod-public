@@ -14,7 +14,7 @@ plugin/config paths and hashes are recorded and rechecked. All 1,481 historical
 troop-art entries, including PNGs outside the migration subset, must remain
 unchanged. Streaming hashes/copies use 1 MiB buffers and at most four workers.
 
-The sole reviewed drift is the author-installed LandscapeAnimals 0.2.2 release.
+The original reviewed installation drift is the author-installed LandscapeAnimals 0.2.2 release.
 Authorization SHA `beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6`
 binds source receipt SHA
 `9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968`.
@@ -42,6 +42,52 @@ malformed or changed logs and target/art/dependency drift are refused.
 This collector does not authorize
 future drift, refresh inputs automatically, install anything or control the game.
 
+The committed f3441dc8f0 schema2 capture subsequently refused two changes in
+existing protected members. It remains FAILED, with no successful index or native
+copy. A read-only audit compared all 230 original config files and 3,254 original
+nonart/nonconfig protected files; only the two changes below exceeded the reviewed
+installation rows. The root reviewed the raw config comparison, installed static
+IL, committed generator sources and installation receipts before approving the
+exact supplemental schema3 authorization SHA
+`1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd`.
+It embeds the exact87b693 schema2 UTF-8 bytes and retains the embedded beba bytes,
+all19 installation rows/source receipt and both Icon addition identities.
+
+| Existing protected member | Before SHA-256 | After SHA-256 | Current bytes |
+| --- | --- | --- | --- |
+| `BepInEx/config/LandscapeAnimals.cfg` | `d5d15dc8944e990d475fba9c140cf45efbe13520795bb24d195f01d18b4dc74f` | `49457b02f08ae0b0784946214beecd8efa5a115c62e132c084c05e08a0bd816c` | 452 |
+| `BepInEx/plugins/ByzantineNaval/ByzantineNaval.log` | `6bfcb70d4ed83bdb98084e76b2d085f5c79608d64edaa5450a399567f7d3f59b` | `010fcdb1cfa2a5fca07900f5be36743af7f5f39a7d45ecb0751f40cc781e1d37` | 3,920 |
+
+`allowedGeneratedConfigChanges` has exactly one row. Its historical `beforeUTF8`
+bytes have the original protected hash and length452; offset70 must be ASCII49.
+Changing only that byte to ASCII50 must produce the fixed current hash and raw
+bytes. The generated comment changes version0.2.1 to0.2.2; both settings and all
+other bytes remain identical. Its fixed Landscape generator is SHA101069831c...
+from80cbeeb292 version0.2.2, already identified by the unchanged9350 receipt.
+The fixed BepInEx framework SHA8255b289... must be identical in original/current
+native inventories. Its ConfigFile.Bind/Save contract restores existing serialized
+settings then writes the current plugin metadata comment. No other config grant
+is made, including settings, whitespace, headers, line endings or additional bytes.
+
+`allowedExistingRuntimeLogReplacements` has exactly one row. The historical Naval
+log has only its original protected SHA fingerprint; matching old raw text and old
+length were not retained. `originalBytesRetained:false` records this reviewed
+boundary; old raw bytes are never fabricated. The current3,920 bytes are strict
+UTF-8. Its Naval generator SHAa8cde536... is identical to the original/native
+baseline, installed version0.2.8 from1af3f11844. The exact embedded installed receipt
+SHAa686520b... identifies that generator. Installed static IL recreates the named
+log with FileMode.Create/FileShare.Read/UTF8Encoding(false) at startup. Neither
+proposed Naval0.2.9 source nor any other log/path is authorized.
+
+Schema3 retains the exact4,965 original members plus the same two Icon additions:
+4,967 current protected members,344 native members,1,481 unchanged original art
+hashes,983/168 source identities and five original provider DLL pins. Drift retains
+`allowedInstalledTargets:19`, `actualChangedFiles:18`, `unchangedAuthorizedTargets:1`
+and `runtimeLogAdditions:2`. It separately records `generatedConfigChanges:1`,
+`existingRuntimeLogReplacements:1` and `actualProtectedChangedFiles:20`, with the
+two exact replacements in `generatedConfigFiles`/`existingRuntimeLogFiles`.
+Schema1/2 do not acquire these grants and still refuse this new drift.
+
 Run the committed/exported collector only after the root session has reviewed
 the source and authorized capture. All paths below are explicit absolute paths:
 
@@ -58,6 +104,9 @@ and its exact87b693... SHA. Run from a reviewed committed source/data overlay:
 the source files match the source-export ZIP byte for byte, and the separately
 declared nonexecutable installed receipt retains its9350... pin. Do not add data
 to the immutable export or import working code into the committed collector.
+For the approved schema3 context, pass the reviewed generated-delta file with
+its exact1136937b... SHA. Source/export review and a new root capture Go remain
+required; failed outputs cannot be retried or reused.
 
 An active installer/lock, file churn, raw-path symlink/junction ancestry,
 nonregular input, insufficient disk reserve or partial copy fails the capture.
@@ -76,7 +125,8 @@ The current index binds these files:
 | `reviewed-unowned-stack-delta.json` | `reviewedAuthorizationSHA256` |
 | `source-receipt.json` | `sourceReceiptSHA256` |
 | `journal.jsonl` | `journalSHA256` |
-| `runtime-log-evidence.json` (schema2 only) | `runtimeLogEvidenceSHA256` |
+| `runtime-log-evidence.json` (schema2/3) | `runtimeLogEvidenceSHA256` |
+| `generated-protected-evidence.json` (schema3 only) | `generatedProtectedEvidenceSHA256` |
 
 Each executable record has `source`, `copy: "stack/" + source`, `sha256`, `bytes`,
 source before/after hash/stat, `stableDuringCopy` and `copyMatchesSource`. The
@@ -93,7 +143,24 @@ before/end fingerprints are included in the capture bindings. Offline Python
 and C# independently recheck both copies and reject unlisted evidence files.
 These are nonexecutable evidence copies, with zero art copies. Native `copyBytes`
 and records remain344 files. Disk planning includes native bytes, runtime-log
-bytes, a16MiB metadata allowance and the unchanged production1GiB reserve.
+bytes, generated evidence bytes, a16MiB metadata allowance and the unchanged
+production1GiB reserve.
+
+Schema3 adds only4,824 copied bytes:452 original config bytes from the exact reviewed
+authorization,452 current config bytes and3,920 current Naval log bytes. Companion
+`generated-protected-evidence.json` uses `troop_dds_generated_protected_evidence/1`
+with exactly one `configChanges` row and one `runtimeLogReplacements` row.
+Both have `target`, `beforeSHA256`, `afterSHA256`, `bytes`,
+`afterCopy:"generated-protected-evidence/after/"+target`, matching live
+`sourceStatBefore/After`, `stableDuringCopy`, `copyMatchesSource` and `strictUTF8`.
+The config row additionally has `beforeCopy:"generated-protected-evidence/before/"+target`,
+`byteOffset:70`, `beforeASCII:49`, `afterASCII:50` and
+`historicalRawSource:"Exact root-reviewed authorization beforeUTF8; bound to original protected hash"`.
+The Naval row has `originalBytesRetained:false`. Exact three copied paths, hashes,
+lengths, UTF-8, regular/reparse status, config raw-byte equality and source/copy
+stability are independently rechecked by Python and C#. The index binds this
+companion plus `generatedConfigChanges:1`, `existingRuntimeLogReplacements:1` and
+`generatedProtectedCopyBytes:4824`. Existing two-row runtime-log evidence is unchanged.
 
 `original-owned-identity.json` uses `troop_dds_original_owned_identity/1`. It binds
 the original art inventory, the three pinned design documents, exact
@@ -129,6 +196,9 @@ metadata, controlled copied-native boundaries and actual filesystem refusals.
 Its synthetic current index is explicitly a metadata fixture; it does not prove
 a live stack capture, compile success, ABI/runtime behavior or art acceptance.
 Actual current capture and build remain separate reviewed gates.
-The extended suite retains the original40 controls and adds16 schema2/log
-refusal and real UTF-8/hash controls. Its positive native-copy boundary remains
-controlled; copied log bytes and filesystem/UTF-8 refusals are real.
+The extended suite retains the original40 and16 schema2 controls and adds41
+schema3 controls (97 total): exact retained authorization/config/generator/receipt
+bindings, separate drift counts, settings/second-byte/header/line-ending changes,
+historical raw-copy loss, existing-log/native/provider/hash/size changes, extra paths,
+source-stat churn and evidence aliases are tested. Its positive native-copy boundary
+remains controlled; config/log copies and filesystem/UTF-8 refusals are real.
