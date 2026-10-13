@@ -1,0 +1,370 @@
+"""Bounded synthetic generic proof controls. No real page/corpus acceptance."""
+import argparse
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path
+import stat
+import struct
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from unittest.mock import patch
+
+sys.dont_write_bytecode = True
+import corpus_native_guard as g
+import transaction as t
+import test_transaction as fixture
+
+
+def fitter_controls(out, passed, refused):
+    """Actual retained-byte protocol checks; no child or real compiler invoked."""
+    out.mkdir(); paths, inputs = {}, {}
+    package = {'generic': {'fitterInputs': {}, 'outputs': {}, 'outputRelativeRoot': 'conversion/corpus-repairs/fixture'}}
+    def put(name, data, **extra):
+        path = out / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+        role = 'role' + str(len(paths)); paths[role] = path
+        inputs[role] = {'sha256': t.sha(path), 'bytes': len(data), **extra}; return path, role
+    def doc(name, value):
+        return put(name, (json.dumps(value, indent=2) + '\n').encode())
+    source = out / 'declared-source'; source.mkdir()
+    sources = {}
+    for filename in ('Codec.cs', 'Program.cs', 'FastBc7Fitter.csproj', 'global.json', 'build.py', 'controls.py', 'INTERFACE.md', 'README.md'):
+        data = b'<Project><PropertyGroup><TargetFramework>net9.0</TargetFramework></PropertyGroup></Project>' if filename.endswith('.csproj') else b'Nondeployable source fixture\n'
+        path, role = put('declared-source/' + filename, data, basis='source-export', source=t.REL + '/conversion/fast_bc7_fitter/' + filename)
+        sources[str(path)] = {'sha256': t.sha(path), 'bytes': len(data)}; package['generic']['fitterInputs'][str(path)] = role
+    dotnet, dotnet_role = put('dotnet.exe', b'Nonexecutable compiler fixture')
+    worker, worker_role = put('FastBc7Fitter.dll', b'Nonexecutable managed worker fixture')
+    project = ET.fromstring((source / 'FastBc7Fitter.csproj').read_bytes()); group = ET.SubElement(project, 'ItemGroup')
+    for name in ('Codec.cs', 'Program.cs'):
+        ET.SubElement(group, 'Compile', Include=str(source / name))
+    generated, generated_role = put('CapturedBuildInputs.csproj', ET.tostring(project, encoding='utf-8', xml_declaration=True))
+    build = {'schema': 'troop_dds_fast_bc7_build/1', 'passed': True, 'source': str(source), 'sourceBefore': sources, 'sourceAfter': sources,
+        'toolchainBefore': {str(dotnet): {'sha256': t.sha(dotnet), 'bytes': dotnet.stat().st_size}},
+        'toolchainAfter': {str(dotnet): {'sha256': t.sha(dotnet), 'bytes': dotnet.stat().st_size}},
+        'artifacts': {str(worker): {'sha256': t.sha(worker), 'bytes': worker.stat().st_size}},
+        'capturedExplicitCompileProject': {str(generated): {'sha256': t.sha(generated), 'bytes': generated.stat().st_size}},
+        'binary': str(worker), 'binarySHA256': t.sha(worker), 'sourceAndCompilerRuntimeStable': True, 'nugetDependencies': [],
+        'compileSourceFiles': ['Codec.cs', 'Program.cs'], 'implicitSourceGlobsEnabled': False,
+        'executedWrapperSource': {'path': str(source / 'build.py'), 'rawBootstrapSHA256': t.sha(source / 'build.py'), 'executedCapturedSHA256': t.sha(source / 'build.py')},
+        'command': [str(dotnet), 'build', str(generated), '-p:ImportDirectoryBuildProps=false', '-p:ImportDirectoryBuildTargets=false',
+                    '-p:EnableDefaultItems=false', '-p:UseSharedCompilation=false', '-nodeReuse:false', '--disable-build-servers']}
+    receipt, role = doc('build-receipt.json', build); package['generic']['buildReceipt'] = role
+    package['generic']['fitterInputs'].update({str(dotnet): dotnet_role, str(worker): worker_role, str(generated): generated_role, str(receipt): role})
+    binding = {'kind': 'reviewed_managed_fast_fitter', 'runtimeVersion': '9.0.13', 'dotnet': str(dotnet), 'worker': str(worker),
+               'binarySHA256': t.sha(worker), 'buildReceipt': str(receipt), 'buildReceiptSHA256': t.sha(receipt)}
+    passed('retained-build-source-compiler-project-closure', lambda: g.check_build(g.Evidence(paths, inputs, package), {'fitter': binding}, {'fitter': binding}))
+    for name, mutation in [('build-source-globs', lambda b: b.update(implicitSourceGlobsEnabled=True)),
+                           ('build-wrapper-memory-identity', lambda b: b['executedWrapperSource'].update(executedCapturedSHA256='0' * 64)),
+                           ('build-nuget-addition', lambda b: b.update(nugetDependencies=['foreign'])),
+                           ('build-compile-membership', lambda b: b.update(compileSourceFiles=['Codec.cs']))]:
+        changed = copy.deepcopy(build); mutation(changed); receipt.write_text(json.dumps(changed))
+        inputs[role].update(sha256=t.sha(receipt), bytes=receipt.stat().st_size)
+        altered = dict(binding, buildReceiptSHA256=t.sha(receipt))
+        refused(name, lambda altered=altered: g.check_build(g.Evidence(paths, inputs, package), {'fitter': altered}, {'fitter': altered}))
+    recipe_path, recipe_role = doc('recipe.json', {'outputRoot': g.EXTERNAL}); package['generic']['recipe'] = recipe_role
+    source_bytes = bytes(range(64)); request_id = 'a' * 64; payload = b'\x20' + bytes(15)
+    budget = g.BUDGETS[0]
+    request = {'id': request_id, 'role': 'colour', 'rgbaHex': source_bytes.hex()}
+    header = {'schema': 'troop_dds_fast_bc7_fit_batch/1', 'pixelOrder': 'native-bottom-up-x+4*y', 'records': 1, **budget}
+    raw_input, input_role = put('batch/input.jsonl', ''.join(json.dumps(v) + '\n' for v in (header, request)).encode())
+    result_header = {'schema': 'troop_dds_fast_bc7_fit_results/1', 'inputSHA256': t.sha(raw_input), 'binarySHA256': binding['binarySHA256'],
+                     'runtimeVersion': '9.0.13', 'jitPolicy': '0', 'records': 1, 'pixelOrder': header['pixelOrder'], **budget}
+    result = {'id': request_id, 'sourceRGBA_SHA256': hashlib.sha256(source_bytes).hexdigest(), 'pairedAlpha_SHA256': None,
+              'candidates': [{'payloadHex': payload.hex(), 'mode': 5, 'rotation': 0, 'indexSelector': 0, 'decodedNativeRGBAHex': bytes(64).hex()}]}
+    footer = {'schema': 'troop_dds_fast_bc7_batch_complete/1', 'inputSHA256': t.sha(raw_input), 'binarySHA256': binding['binarySHA256'], 'completed': 1}
+    raw_output, output_role = put('batch/output.jsonl', ''.join(json.dumps(v) + '\n' for v in (result_header, result, footer)).encode())
+    root = g.EXTERNAL + '/' + package['generic']['outputRelativeRoot']
+    batch = {'schema': 'troop_dds_corpus_fit_batch_receipt/1', 'inputSHA256': t.sha(raw_input), 'outputSHA256': t.sha(raw_output),
+             'binding': binding, 'completePageProof': False, 'command': [binding['dotnet'], 'exec', '--fx-version', '9.0.13', '--roll-forward', 'Disable',
+                binding['worker'], 'fit', '--input', root + '/batch/input.jsonl', '--output', root + '/batch/output.jsonl']}
+    raw_receipt, receipt_role = doc('batch/receipt.json', batch)
+    package['generic']['outputs'] = {'batch/input.jsonl': input_role, 'batch/output.jsonl': output_role, 'batch/receipt.json': receipt_role}
+    option = {'fitInputTrace': {'pathBase': 'corpus_output', 'recordId': request_id, **{k: {'source': 'batch/' + k + '.jsonl' if k != 'receipt' else 'batch/receipt.json',
+        'sha256': t.sha(p)} for k, p in [('input', raw_input), ('output', raw_output), ('receipt', raw_receipt)]}},
+        'fitRequestSHA256': request_id, 'sourceNativePixelSHA256': hashlib.sha256(source_bytes).hexdigest(), 'originalAlphaBlockSHA256': [],
+        'budget': budget, 'configuration': [5, 0, 0]}
+    passed('bounded-native-fit-batch-member-and-runtime-policy', lambda: g.check_batch(g.Evidence(paths, inputs, package), option, payload, binding))
+    for name, mutation in [('fit-source-pixels', lambda p: p.update(sourceNativePixelSHA256='0' * 64)),
+                           ('fit-member-config', lambda p: p.update(configuration=[4, 0, 0])),
+                           ('fit-semantic-mask-relabel', lambda p: p.update(originalAlphaBlockSHA256=['0' * 64])),
+                           ('fit-budget-relabel', lambda p: p.update(budget=g.BUDGETS[1]))]:
+        changed = copy.deepcopy(option); mutation(changed)
+        refused(name, lambda changed=changed: g.check_batch(g.Evidence(paths, inputs, package), changed, payload, binding))
+    bad = copy.deepcopy(batch); bad['command'][5] = 'LatestPatch'; raw_receipt.write_text(json.dumps(bad))
+    inputs[receipt_role].update(sha256=t.sha(raw_receipt), bytes=raw_receipt.stat().st_size)
+    changed = copy.deepcopy(option); changed['fitInputTrace']['receipt']['sha256'] = t.sha(raw_receipt)
+    refused('fit-runtime-roll-forward', lambda: g.check_batch(g.Evidence(paths, inputs, package), changed, payload, binding))
+    bad = copy.deepcopy(batch); bad['command'][9] = 'D:/unrelated/input.jsonl'; raw_receipt.write_text(json.dumps(bad))
+    inputs[receipt_role].update(sha256=t.sha(raw_receipt), bytes=raw_receipt.stat().st_size)
+    changed['fitInputTrace']['receipt']['sha256'] = t.sha(raw_receipt)
+    refused('fit-command-unrelated-input', lambda: g.check_batch(g.Evidence(paths, inputs, package), changed, payload, binding))
+
+
+def main(args):
+    out = t.canonical_absolute(args.out); assert not out.exists(); out.mkdir(parents=True)
+    inputs_before = {p.name: t.sha(p) for p in (Path(__file__), Path(g.__file__), Path(t.__file__))}
+    checks = []
+    def passed(name, action):
+        action(); checks.append({'name': name, 'passed': True})
+    def refused(name, action):
+        try:
+            action()
+        except (RuntimeError, KeyError, ValueError, TypeError, IndexError):
+            checks.append({'name': name, 'passed': True, 'expectedRefusal': True})
+        else:
+            raise AssertionError('Accepted negative control: ' + name)
+    def put(name, raw):
+        p = out / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(raw); return p
+    paths, inputs = {}, {}
+    def bind(name, path, **extras):
+        paths[name] = path; inputs[name] = {'sha256': t.sha(path), 'bytes': path.stat().st_size, **extras}; return name
+    def document(name, value):
+        p = out / (name + '.json'); t.write(p, value); bind(name, p); return name
+    source = 'BepInEx/plugins/ByzantineUnits/units/fixture/body/page0.png'
+    original_sha = 'a' * 64; new_sha = 'b' * 64
+    row = {'source': source, 'target': source[:-4] + '.dds', 'oldSHA256': original_sha, 'newSHA256': new_sha,
+           'role': 'colour', 'format': 'BC7_UNORM', 'logicalWidth': 8, 'logicalHeight': 4, 'width': 8, 'height': 4, 'payloadBytes': 32}
+    context = {'source': source, 'target': row['target'], 'oldSHA256': original_sha, 'currentDDS_SHA256': 'c' * 64,
+               'logicalDimensions': [8, 4], 'physicalDimensions': [8, 4], 'frameContext': {'kind': 'atlas', 'page': 0,
+                 'table': source.rsplit('/', 1)[0] + '/frames.tsv', 'tableSHA256': '', 'rowCount': 2}}
+    initial = {'files': [{**row, 'newSHA256': 'c' * 64}]}; final = {'files': [row]}
+    census = {'schema': 'troop_dds_repair_generalization_metadata_census/1', 'diagnosticOnly': True, 'candidateModified': False,
+              'additionalPixelDecoding': False, 'sourceAndMetadataIdentitiesUnchanged': True, 'cohorts': [{'aliases': [context]}]}
+    proof = {'role': 'colour', 'aliases': [{'role': 'colour', 'context': context}]}
+    passed('complete-original-alias-membership', lambda: g.alias_rows(proof, row, initial, final, census))
+    for name, alter in [('missing-alias', lambda p: p.update(aliases=[])), ('mask-label-on-colour', lambda p: p.update(role='mask'))]:
+        bad = copy.deepcopy(proof); alter(bad); refused(name, lambda bad=bad: g.alias_rows(bad, row, initial, final, census))
+    bad = copy.deepcopy(final); bad['files'][0]['role'] = 'white-companion'
+    refused('white-alias-relabel', lambda: g.alias_rows(proof, row, initial, bad, census))
+    bad = copy.deepcopy(final); bad['files'].append({**row, 'source': source + 'extra', 'target': row['target'] + 'extra'})
+    refused('extra-published-alias', lambda: g.alias_rows(proof, row, initial, bad, census))
+    table = put('original-frames.tsv', b'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n0\t0\t0\t0\t0\t4\t4\t.5\t.5\t100\n1\t0\t0\t4\t0\t4\t4\t.5\t.5\t100\n')
+    bind('table', table, basis='baseline-art', source=context['frameContext']['table']); context['frameContext']['tableSHA256'] = t.sha(table)
+    package = {'generic': {'contexts': {context['frameContext']['table']: 'table'}, 'outputs': {}, 'jobPrefix': 'jobs/' + original_sha}}
+    evidence = g.Evidence(paths, inputs, package)
+    entries = g.context_frames(context, row, evidence); assert len(entries) == 2
+    passed('full-original-frame-table', lambda: g.context_frames(context, row, evidence))
+    bad = copy.deepcopy(context); bad['frameContext']['rowCount'] = 1
+    refused('original-frame-count-cannot-shrink', lambda: g.context_frames(bad, row, evidence))
+    bad = dict(row, logicalWidth=7)
+    refused('original-frame-geometry-bound', lambda: g.context_frames(context, bad, evidence))
+    report_rows = [{'alias': source, 'contextNumber': 0, 'frame': entry, 'passed': True, 'failures': [], 'supplementalFailures': []} for entry in entries]
+    report = put('frame-report.jsonl', ''.join(json.dumps(r) + '\n' for r in report_rows).encode()); bind('frames', report)
+    original = put('original.bin', b'Nondeployable original context fixture'); bind('original', original, basis='baseline-art', source=source)
+    context['oldSHA256'] = t.sha(original); package['generic']['contexts'][source] = 'original'
+    package['generic']['outputs'][package['generic']['jobPrefix'] + '/frames.jsonl'] = 'frames'
+    proof['frameReport'] = {'source': 'frames.jsonl', 'sha256': t.sha(report)}
+    proof['gates'] = {'frameCount': 2, 'passed': True, 'failures': [], 'failedFrameCount': 0, 'physicalHardHoles': 0}
+    passed('actual-frame-identity-order', lambda: g.check_frames(proof, row, g.Evidence(paths, inputs, package)))
+    original_report = report.read_bytes()
+    for name, changed in [('repinned-frame-subset', report_rows[:1]), ('repinned-frame-reorder', report_rows[::-1]),
+                           ('repinned-frame-duplicate', [report_rows[0], report_rows[0]])]:
+        report.write_bytes(''.join(json.dumps(r) + '\n' for r in changed).encode()); bind('frames', report)
+        changed_proof = copy.deepcopy(proof); changed_proof['gates']['frameCount'] = len(changed); changed_proof['frameReport']['sha256'] = t.sha(report)
+        refused(name, lambda p=changed_proof: g.check_frames(p, row, g.Evidence(paths, inputs, package)))
+    report.write_bytes(original_report); bind('frames', report)
+    # Real bounded DDS/ZIP readers, manufactured payloads; no encoder/quality claim.
+    header = bytearray(fixture.dds()[:148]); struct.pack_into('<I', header, 16, 8); struct.pack_into('<I', header, 20, 32); header = bytes(header)
+    pool, options = [], []
+    for n, weight in enumerate((1, 4, 8, 16, 32, 64)):
+        data = header + bytes([64]) + bytes([n]) * 15 + bytes([64]) + bytes([n + 1]) * 15
+        archive_path = out / ('official-' + str(n) + '.zip')
+        entry = zipfile.ZipInfo('payload.dds', (1980, 1, 1, 0, 0, 0)); entry.create_system = 3
+        entry.external_attr = (stat.S_IFREG | 0o444) << 16; entry.compress_type = zipfile.ZIP_DEFLATED
+        with zipfile.ZipFile(archive_path, 'x') as archive:
+            archive.writestr(entry, data)
+        with zipfile.ZipFile(archive_path) as archive:
+            crc = archive.infolist()[0].CRC
+        name = 'official' + str(n)
+        bind(name, archive_path, storage='zip', member='payload.dds', crc32=crc, ddsSHA256=hashlib.sha256(data).hexdigest(),
+             ddsBytes=len(data), headerSHA256=hashlib.sha256(header).hexdigest())
+        option = {'kind': 'official_whole_same_offset', 'alphaWeight': weight, 'archive': archive_path.name,
+                  'archive_sha256': t.sha(archive_path), 'payload_sha256': hashlib.sha256(data).hexdigest(),
+                  'payload_bytes': len(data), 'container': 'zip', 'member': 'payload.dds'}
+        pool.append(option); options.append(option)
+        package['generic']['outputs'][package['generic']['jobPrefix'] + '/' + archive_path.name] = name
+    grid = put('native-grid.bin', struct.pack('<ii', 0, 1)); bind('grid', grid)
+    owned = put('owned.jsonl', b''); bind('owned', owned)
+    package['generic']['outputs'].update({package['generic']['jobPrefix'] + '/grid.bin': 'grid', package['generic']['jobPrefix'] + '/owned.jsonl': 'owned'})
+    target = put('target.dds', header + bytes([64]) + bytes(15) + bytes([64]) + bytes([2]) * 15)
+    proof_native = {'nativeChoiceGrid': {'source': 'grid.bin', 'sha256': t.sha(grid)}, 'ownedSelectedBlocks': {'source': 'owned.jsonl', 'sha256': t.sha(owned)},
+                    'selectedOptions': options, 'officialPool': pool, 'base': {'sha256': pool[0]['payload_sha256'], 'archive': pool[0]['archive'], 'headerSHA256': hashlib.sha256(header).hexdigest()}}
+    passed('complete-six-source-native-replay', lambda: g.replay_native(g.Evidence(paths, inputs, package), proof_native, target, row, {}))
+    grid_data = grid.read_bytes()
+    for name, values in [('native-hole', [-1, 1]), ('unknown-native-option', [6, 1]), ('native-choice-orientation', [1, 0])]:
+        grid.write_bytes(struct.pack('<ii', *values)); bind('grid', grid)
+        bad = copy.deepcopy(proof_native); bad['nativeChoiceGrid']['sha256'] = t.sha(grid)
+        refused(name, lambda p=bad: g.replay_native(g.Evidence(paths, inputs, package), p, target, row, {}))
+    grid.write_bytes(grid_data); bind('grid', grid)
+    bad = copy.deepcopy(proof_native); bad['officialPool'] = bad['officialPool'][:-1]
+    refused('six-source-pool-omission', lambda: g.replay_native(g.Evidence(paths, inputs, package), bad, target, row, {}))
+    changed = put('changed-target.dds', target.read_bytes()[:-1] + b'\x04')
+    refused('unlisted-final-block-mismatch', lambda: g.replay_native(g.Evidence(paths, inputs, package), proof_native, changed, row, {}))
+    # File-relative native coordinates include transparent top/right padding.
+    pixels = bytes(range(3 * 2 * 4)); padded_item = {'width': 4, 'height': 4}
+    native = g.native_pixels(pixels, 3, 2, padded_item, 0, 4)
+    assert native[:12] == pixels[12:] and native[12:16] == bytes(4) and native[16:28] == pixels[:12] and native[32:] == bytes(32)
+    checks.append({'name': 'native-bottom-up-original-padding', 'passed': True})
+    components = ('officialArchiveCeilingBytes', 'privatePhysicalPngCeilingBytes', 'originalAlphaCacheBytes', 'finalCandidateTreeBytes',
+                  'retainedRepairedDDSBytes', 'fitCacheCeilingBytes', 'fitProofCeilingBytes', 'frameReportCeilingBytes', 'ownedSelectedProofCeilingBytes', 'peakTemporaryBytes')
+    computed = {k: 10 for k in components}; computed.update(schema='troop_dds_corpus_disk_plan/1', maximumAdditionalBytes=100,
+        compressionSavingsAssumed=False, hardlinkSavingsAssumed=False, maximumBlocksPerStage=32)
+    recipe = {'outputRoot': g.EXTERNAL, 'treeMode': 'copy', 'maximumBlocksPerStage': 32, 'stageSeconds': 300,
+              'diskPolicy': {'reserveBytes': 1024 ** 3, 'temporaryBytes': 100, 'maximumAdditionalBytes': 100}}
+    passed('explicit-exfat-copy-and-cumulative-budget', lambda: g.output_budget(recipe, computed))
+    for name, mutate in [('unreviewed-D-root', lambda r: r.update(outputRoot='D:/Elsewhere')),
+                         ('exfat-hardlink-refused', lambda r: r.update(treeMode='hardlink')),
+                         ('missing-reserve', lambda r: r['diskPolicy'].update(reserveBytes=0)),
+                         ('understated-cumulative-disk', lambda r: r['diskPolicy'].update(maximumAdditionalBytes=99)),
+                         ('oversized-temporary-budget', lambda r: r['diskPolicy'].update(temporaryBytes=3 * 1024 ** 3))]:
+        bad = copy.deepcopy(recipe); mutate(bad); refused(name, lambda bad=bad: g.output_budget(bad, computed))
+    bad = dict(computed, maximumAdditionalBytes=1)
+    refused('faked-computed-total', lambda: g.output_budget(recipe, bad))
+    refused('decoder-inventory-not-a-label', lambda: g.host_decoder({'files': {'fixture': {'role': 'PIL/fake.py', 'sha256': 'a' * 64}}, 'inventorySHA256': 'b' * 64}))
+    fitter_controls(out / 'fitter', passed, refused)
+    passed('no-generic-index-for-unrepaired-map', lambda: g.aggregate(out, None, {'files': [row]}, 'd' * 64))
+    repaired = dict(row, corpusRepair={'proof': 'jobs/' + original_sha + '/receipt.json', 'proofSHA256': 'e' * 64, 'sourceSHA256': original_sha})
+    refused('generic-map-cannot-skip-release-index', lambda: g.aggregate(out, None, {'files': [repaired]}, 'd' * 64))
+    index_root = out / 'aggregate'; index_root.mkdir()
+    native_proof = put('aggregate/evidence/codec/page-receipt.json', b'{"fixture":true}\n')
+    repaired['corpusRepair']['proofSHA256'] = t.sha(native_proof)
+    final_mapping = index_root / 'evidence/codec/final-mapping.json'; t.write(final_mapping, {'files': [repaired]})
+    actual_map_sha = t.sha(final_mapping)
+    package_path = index_root / 'evidence/codec/package.json'
+    aggregate_package = {'schema': 'troop_dds_codec_provenance/1', 'kind': g.KIND, 'source': row['source'],
+                         'sourceSHA256': original_sha, 'role': row['role'], 'candidateSHA256': new_sha,
+                         'producerProof': 'nativeProof', 'generic': {'finalMapping': 'finalMapping'}, 'namedInputs': {'finalMapping': {
+                             'basis': 'proof-evidence', 'source': 'evidence/codec/final-mapping.json',
+                             'sha256': actual_map_sha, 'bytes': final_mapping.stat().st_size}, 'nativeProof': {
+                             'basis': 'proof-evidence', 'source': 'evidence/codec/page-receipt.json',
+                             'sha256': t.sha(native_proof), 'bytes': native_proof.stat().st_size}}}
+    t.write(package_path, aggregate_package)
+    declaration = {'kind': g.KIND, 'reason': 'Manufactured dispatch graph; no actual payload proof',
+                   'proof': {'source': 'evidence/codec/package.json', 'sha256': t.sha(package_path), 'bytes': package_path.stat().st_size}}
+    index = {'schema': 'troop_dds_corpus_native_release_evidence/1', 'mappingSHA256': actual_map_sha, 'groups': {original_sha: declaration}}
+    index_path = index_root / 'evidence/codec/index.json'; t.write(index_path, index)
+    index_binding = {'source': 'evidence/codec/index.json', 'sha256': t.sha(index_path), 'bytes': index_path.stat().st_size}
+    passed('generic-canonical-release-index-graph', lambda: g.aggregate(index_root, index_binding, {'files': [repaired]}, actual_map_sha))
+    for name, mutation in [('generic-index-extra-group', lambda value: value['groups'].update({'f' * 64: declaration})),
+                           ('generic-index-wrong-mapping', lambda value: value.update(mappingSHA256='0' * 64)),
+                           ('generic-index-pilot-relabel', lambda value: value['groups'][original_sha].update(kind='owned-bc7-block-repair'))]:
+        changed = copy.deepcopy(index); mutation(changed); t.write(index_path, changed)
+        altered = dict(index_binding, sha256=t.sha(index_path), bytes=index_path.stat().st_size)
+        refused(name, lambda altered=altered: g.aggregate(index_root, altered, {'files': [repaired]}, actual_map_sha))
+    t.write(index_path, index)
+    mixed = dict(repaired, codecException=declaration)
+    refused('generic-pilot-contract-mixing', lambda: g.aggregate(index_root, index_binding, {'files': [mixed]}, actual_map_sha))
+    foreign_mapping = index_root / 'evidence/codec/foreign-mapping.json'; t.write(foreign_mapping, {'files': [repaired], 'foreignContext': True})
+    changed_package = copy.deepcopy(aggregate_package); changed_package['namedInputs']['finalMapping'].update(
+        source='evidence/codec/foreign-mapping.json', sha256=t.sha(foreign_mapping), bytes=foreign_mapping.stat().st_size)
+    t.write(package_path, changed_package)
+    changed_index = copy.deepcopy(index); changed_index['groups'][original_sha]['proof'].update(sha256=t.sha(package_path), bytes=package_path.stat().st_size)
+    t.write(index_path, changed_index); changed_binding = dict(index_binding, sha256=t.sha(index_path), bytes=index_path.stat().st_size)
+    refused('generic-repinned-foreign-final-mapping', lambda: g.aggregate(index_root, changed_binding, {'files': [repaired]}, actual_map_sha))
+    if args.original_reader:
+        old_path = t.canonical_absolute(args.original_reader)
+        old_sha = t.sha(old_path); assert old_sha == 'ae58066e22985551af45fe23aca1d1c4216f7950cc197ac9a918c8bc8527b259'
+        original_ast = ast.parse(old_path.read_text())
+        old_function = next(n for n in original_ast.body if isinstance(n, ast.FunctionDef) and n.name == 'aggregate')
+        old_budget = next(n for n in original_ast.body if isinstance(n, ast.FunctionDef) and n.name == 'output_budget')
+        scope = {'t': t, 'KIND': g.KIND, 'require': g.require, 're': g.re, 'EXTERNAL': g.EXTERNAL,
+                 'INTERNAL': t.literal_assignment(old_path, 'INTERNAL')}
+        exec(compile(ast.Module(body=[old_function, old_budget], type_ignores=[]), str(old_path), 'exec'), scope)
+        old_groups, _ = scope['aggregate'](index_root, changed_binding, {'files': [repaired]}, actual_map_sha)
+        assert set(old_groups) == {original_sha} and t.sha(old_path) == old_sha
+        checks.append({'name': 'historical-foreign-map-admission-red-retained', 'passed': True})
+        t.write(out / 'foreign-final-mapping-red-green.json', {'schema': 'troop_dds_generic_final_map_admission_control/1',
+            'passed': True, 'historicalReaderSHA256': old_sha, 'correctedReaderSHA256': t.sha(Path(g.__file__)),
+            'actualMappingSHA256': actual_map_sha, 'foreignPortableMappingSHA256': t.sha(foreign_mapping),
+            'oldMetadataAdmissionAccepted': True, 'correctedMetadataAdmissionRefused': True,
+            'realGameWrites': False, 'boundary': 'Manufactured valid index/package graph with re-pinned foreign final map; metadata admission only, no production payload, full package quality or deployment bypass claimed.'})
+        old_c_recipe = copy.deepcopy(recipe); old_c_recipe.update(outputRoot=scope['INTERNAL'], treeMode='hardlink')
+        scope['output_budget'](old_c_recipe, computed)
+        refused('historical-root-C-output-now-refused', lambda: g.output_budget(old_c_recipe, computed))
+        t.write(out / 'output-root-restriction.json', {'schema': 'troop_dds_generic_output_root_restriction/1', 'passed': True,
+            'historicalReaderSHA256': old_sha, 'correctedReaderSHA256': t.sha(Path(g.__file__)),
+            'oldActualCPredicateAcceptedBoundedMetadata': True, 'correctedCPredicateRefused': True,
+            'approvedDNamespace': g.EXTERNAL, 'approvedDMode': 'copy', 'originalInputOrCompilerPathsChanged': False,
+            'realGameWrites': False, 'boundary': 'Actual old/new output_budget functions, controlled bounded numerical policy only. No C/D output directory, corpus encode, package or install was executed by this control.'})
+    passed('generic-consumer-uses-captured-pinned-bytes', lambda: captured_reader_control(out))
+    if any((args.cohorts, args.cohorts_sha, args.original_reader)):
+        assert all((args.cohorts, args.cohorts_sha, args.original_reader))
+        passed('actual-captured-duplicate-alpha-path-old-red-new-green',
+               lambda: actual_alpha_alias_control(args, out))
+    assert inputs_before == {p.name: t.sha(p) for p in (Path(__file__), Path(g.__file__), Path(t.__file__))}
+    report = {'schema': 'troop_dds_generic_guard_controls/1', 'passed': True, 'checks': checks, 'count': len(checks), 'sourceInputs': inputs_before,
+              'sourceBeforeEndStable': True, 'realGameWrites': False, 'actualCorpusOrPageAccepted': False,
+              'boundary': 'Manufactured metadata/native bytes; actual bounded DDS/ZIP and filesystem reads. No GPU, fitter child, real troop pixels, whole-corpus quality or install.'}
+    t.write(out / 'receipt.json', report); print(json.dumps({'passed': True, 'count': len(checks), 'receiptSHA256': t.sha(out / 'receipt.json')}))
+
+
+def captured_reader_control(out):
+    path = out / 'captured-consumer.py'; data = b'VALUE = "reviewed"\n'
+    path.write_bytes(data); fingerprint = t.sha(path)
+    with t.corpus_native_reader(path, fingerprint) as module:
+        assert module.VALUE == 'reviewed' and module.t is t
+    calls = []
+    original_read = Path.read_bytes
+    def intercepted(path_value):
+        if path_value == path:
+            calls.append(path_value)
+            return data if len(calls) == 1 else b'raise RuntimeError("unreviewed second read")\n'
+        return original_read(path_value)
+    with patch.object(Path, 'read_bytes', intercepted):
+        with t.corpus_native_reader(path, fingerprint) as module:
+            assert module.VALUE == 'reviewed'
+    assert len(calls) == 1
+    def wrong(path_value):
+        return b'raise RuntimeError("unreviewed")\n' if path_value == path else original_read(path_value)
+    with patch.object(Path, 'read_bytes', wrong):
+        try:
+            with t.corpus_native_reader(path, fingerprint):
+                raise AssertionError('Wrong consumer executed')
+        except RuntimeError as error:
+            assert 'snapshot differs' in str(error)
+
+
+def actual_alpha_alias_control(args, out):
+    census_path, old_path = map(t.canonical_absolute, (args.cohorts, args.original_reader))
+    assert args.cohorts_sha == 'a8cbef79a3a35e31fe31d5375b01fd2bd81b5f385dd44dac032fad005a726581'
+    before = {str(p): g.stamp(p) for p in (census_path, old_path)}
+    assert t.sha(census_path) == args.cohorts_sha
+    assert t.sha(old_path) == 'ae58066e22985551af45fe23aca1d1c4216f7950cc197ac9a918c8bc8527b259'
+    old = ast.parse(old_path.read_text())
+    function = next(n for n in old.body if isinstance(n, ast.FunctionDef) and n.name == 'original_pixels')
+    assignment = next(n for n in function.body if isinstance(n, ast.Assign) and any(isinstance(k, ast.Name) and k.id == 'needed' for k in n.targets))
+    # Evaluate only the exact frozen historical metadata expression, not decoder
+    # code or a generated payload. The old mismatch is retained as RED evidence.
+    expression = compile(ast.Expression(assignment.value), str(old_path), 'eval')
+    census = t.codec_read(census_path); observations = []
+    for cohort in census['cohorts']:
+        original = sorted(cohort['aliases'], key=lambda a: a['target'])
+        if not original or 'pairedOriginalColourSHA256' not in original[0]:
+            continue
+        aliases = [{'context': a} for a in original]
+        producer_first = {}
+        for context in original:
+            fingerprint = context['pairedOriginalColourSHA256']
+            if fingerprint not in producer_first:
+                producer_first[fingerprint] = context['pairedOriginalColour']
+        historical = eval(expression, {'__builtins__': {}}, {'aliases': aliases, 'proof': {'role': 'mask'}})
+        corrected = g.paired_original_sources(aliases)
+        assert corrected == producer_first
+        if historical != producer_first:
+            observations.append({'originalMaskSHA256': cohort['sourcePNG_SHA256'], 'aliasCount': len(aliases),
+                                 'actualProducerFirst': producer_first, 'historicalConsumerLast': historical,
+                                 'oldWouldRejectRealProducerRecord': True, 'correctedMatchesRealProducerRecord': True})
+    assert len(observations) == 24
+    assert before == {p: g.stamp(Path(p)) for p in before}
+    t.write(out / 'actual-duplicate-alpha-paths.json', {'schema': 'troop_dds_actual_alpha_alias_contract/1', 'passed': True,
+        'censusSHA256': args.cohorts_sha, 'originalReaderSHA256': before[str(old_path)][0], 'correctedReaderSHA256': t.sha(Path(g.__file__)),
+        'oldREDNewGREENCases': len(observations), 'observations': observations, 'inputsBeforeAfterStable': True,
+        'realGameWrites': False, 'boundary': 'Actual immutable census metadata and actual producer first-occurrence dedup contract; no pixel decode, encoded output, fitter or complete page/corpus acceptance.'})
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True)
+    parser.add_argument('--cohorts'); parser.add_argument('--cohorts-sha'); parser.add_argument('--original-reader')
+    main(parser.parse_args())

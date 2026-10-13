@@ -169,6 +169,36 @@ def installation_context(stage, plan, original, current=None, expected=None):
                 raise RuntimeError('Installation stack runtime log copy path differs')
             codec_ref(current, {'source': row['copy'], 'sha256': row['sha256'], 'bytes': row['bytes']})
         context_names += ('runtime-log-evidence.json', *(r['copy'] for r in records))
+    if current_index.get('generatedConfigChanges', 0) or current_index.get('existingRuntimeLogReplacements', 0):
+        companion = secure(current, 'generated-protected-evidence.json')
+        generated = codec_read(companion)
+        if (current_index.get('generatedConfigChanges') != 1
+                or current_index.get('existingRuntimeLogReplacements') != 1
+                or current_index.get('generatedProtectedCopyBytes') != 4824
+                or sha(companion) != current_index.get('generatedProtectedEvidenceSHA256')
+                or generated.get('schema') != 'troop_dds_generated_protected_evidence/1'
+                or len(generated.get('configChanges', [])) != 1 or len(generated.get('runtimeLogReplacements', [])) != 1):
+            raise RuntimeError('Installation stack generated evidence count/hash/schema differs')
+        copies = []
+        for name, target, size in (('configChanges', 'BepInEx/config/LandscapeAnimals.cfg', 452),
+                                   ('runtimeLogReplacements', 'BepInEx/plugins/ByzantineNaval/ByzantineNaval.log', 3920)):
+            row = generated[name][0]
+            codec_relative(row.get('target')); codec_relative(row.get('afterCopy'))
+            if row['target'] != target or row['bytes'] != size or row['afterCopy'] != 'generated-protected-evidence/after/' + target:
+                raise RuntimeError('Installation stack generated copy target/path/length differs')
+            codec_ref(current, {'source': row['afterCopy'], 'sha256': row['afterSHA256'], 'bytes': size})
+            copies.append(row['afterCopy'])
+            if name == 'configChanges':
+                codec_relative(row.get('beforeCopy'))
+                if row['beforeCopy'] != 'generated-protected-evidence/before/' + target:
+                    raise RuntimeError('Installation stack historical config copy path differs')
+                codec_ref(current, {'source': row['beforeCopy'], 'sha256': row['beforeSHA256'], 'bytes': size})
+                copies.append(row['beforeCopy'])
+            elif row.get('originalBytesRetained') is not False:
+                raise RuntimeError('Installation stack historical Naval raw bytes cannot be claimed')
+        if len({p.casefold() for p in copies}) != 3:
+            raise RuntimeError('Installation stack generated copy aliases differ')
+        context_names += ('generated-protected-evidence.json', *copies)
     context_before = {name: (sha(secure(current, name)), secure(current, name).stat().st_size,
                             secure(current, name).stat().st_mtime_ns) for name in context_names}
     helper = types.ModuleType('exact_committed_stack_context')
@@ -265,6 +295,28 @@ def operation_check(row, protected, art, stack):
         raise RuntimeError('Portrait/UI PNGs are protected')
 
 
+@contextlib.contextmanager
+def corpus_native_reader(path, expected):
+    """Execute only the exact captured/exported generic consumer bytes."""
+    path = canonical_absolute(path)
+    before = path.stat()
+    data = path.read_bytes()
+    after = path.stat()
+    identity = (before.st_size, before.st_mtime_ns)
+    if (len(data) != before.st_size or identity != (after.st_size, after.st_mtime_ns)
+            or hashlib.sha256(data).hexdigest() != expected):
+        raise RuntimeError('Generic native consumer snapshot differs from pinned export')
+    module = types.ModuleType('frozen_corpus_native_guard')
+    module.__file__, module.t = str(path), sys.modules[__name__]
+    exec(compile(data, str(path), 'exec'), module.__dict__)
+    try:
+        yield module
+    finally:
+        end = path.stat()
+        if sha(path) != expected or identity != (end.st_size, end.st_mtime_ns):
+            raise RuntimeError('Generic native consumer source changed before/end')
+
+
 def check_assets(stage, plan, baseline):
     if plan.get('schema') != 'troop_dds_install_plan/1' or plan.get('promotable') is not True:
         raise RuntimeError('A committed promotable DDS plan is required')
@@ -332,35 +384,27 @@ def check_assets(stage, plan, baseline):
     by_target = {r['target']: r for r in rows}
     if len({r['source'] for r in mapping['files']}) != len(mapping['files']):
         raise RuntimeError('Duplicate converted PNG source')
-    required_archives, required_adds = set(), set()
-    for item in mapping['files']:
-        source, target = item['source'], item['target']
-        if (source not in art or Path(source).suffix != '.png' or Path(target).suffix != '.dds'
-                or Path(source).with_suffix('.dds').as_posix() != target
-                or item['oldSHA256'] != art[source]['sha256']
-                or item['logicalWidth'] != art[source]['width']
-                or item['logicalHeight'] != art[source]['height']
-                or item['width'] != ((item['logicalWidth'] + 3) // 4) * 4
-                or item['height'] != ((item['logicalHeight'] + 3) // 4) * 4):
-            raise RuntimeError('DDS mapping differs from captured source/dimensions')
-        if item['role'] != scope[source]['role'] or item['oldSHA256'] != scope[source]['sha256']:
-            raise RuntimeError('Conversion role/source differs from committed census')
-        if item['role'] == 'mask':
-            if item['format'] == 'BC1_UNORM' and scope[source]['fractionalAlphaPixels'] != 0:
-                raise RuntimeError('BC1 mask cannot discard captured fractional alpha')
-        check_codec_exception(stage, baseline, item, gates)
-        if (by_target.get(source, {}).get('kind') != 'archive'
-                or by_target.get(target, {}).get('kind') != 'add'
-                or by_target[source]['before'] != item['oldSHA256']
-                or by_target[target]['after'] != item['newSHA256']):
-            raise RuntimeError('Every DDS must pair with exact archived source PNG')
-        check_dds(secure(stage / 'bundle', target), item)
-        required_archives.add(source)
-        required_adds.add(target)
+    native_binding = plan['evidence'].get('corpusNative')
+    native_groups, native_files = {}, set()
+    native_results = {}
+    with contextlib.ExitStack() as native_context:
+        native_reader = None
+        if native_binding is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
+            helper = REL + '/release/corpus_native_guard.py'
+            if helper not in plan['sourceBindings']:
+                raise RuntimeError('Generic proof requires committed generic consumer source')
+            native_reader = native_context.enter_context(corpus_native_reader(
+                secure(stage / 'src', helper), plan['sourceBindings'][helper]['exportSHA256']))
+            native_groups, native_files = native_reader.aggregate(stage, native_binding, mapping,
+                                                                  plan['conversionMapping']['sha256'])
+        check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gates,
+                         native_reader, native_groups, native_results)
+    required_archives = {r['source'] for r in mapping['files']}
+    required_adds = {r['target'] for r in mapping['files']}
     if ({r['target'] for r in rows if r['kind'] == 'archive'} != required_archives
             or {r['target'] for r in rows if r['kind'] == 'add'} != required_adds):
         raise RuntimeError('DDS/archive operation set differs from complete mapping')
-    codec_files = set()
+    codec_files = set(native_files)
     for item in mapping['files']:
         codec_files.update(codec_evidence_files(stage, item))
     codec_root = secure(stage, 'evidence/codec')
@@ -384,7 +428,8 @@ def check_assets(stage, plan, baseline):
     if metadata_targets != required_metadata:
         raise RuntimeError('Changed metadata set differs from committed registry audit')
     check_conversion_reports(stage, plan, mapping, registry_audit, baseline, art)
-    if set(plan['evidence']) != {'conversion', 'loader', 'measurement', 'maskChannels'}:
+    expected_evidence = {'conversion', 'loader', 'measurement', 'maskChannels'} | ({'corpusNative'} if native_binding is not None else set())
+    if set(plan['evidence']) != expected_evidence:
         raise RuntimeError('Named conversion/loader/measurement/mask-channel receipts required')
     for name, evidence in plan['evidence'].items():
         path = secure(stage, evidence['source'])
@@ -412,6 +457,40 @@ def check_assets(stage, plan, baseline):
         if measurement.get('inputs', {}).get(key) != sha(stage / 'src' / REL / 'measurement' / name):
             raise RuntimeError('Offline measurement source differs from committed export')
     return protected, stack
+
+
+def check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gates,
+                     native_reader, native_groups, native_results):
+    for item in mapping['files']:
+        source, target = item['source'], item['target']
+        if (source not in art or Path(source).suffix != '.png' or Path(target).suffix != '.dds'
+                or Path(source).with_suffix('.dds').as_posix() != target
+                or item['oldSHA256'] != art[source]['sha256']
+                or item['logicalWidth'] != art[source]['width']
+                or item['logicalHeight'] != art[source]['height']
+                or item['width'] != ((item['logicalWidth'] + 3) // 4) * 4
+                or item['height'] != ((item['logicalHeight'] + 3) // 4) * 4):
+            raise RuntimeError('DDS mapping differs from captured source/dimensions')
+        if item['role'] != scope[source]['role'] or item['oldSHA256'] != scope[source]['sha256']:
+            raise RuntimeError('Conversion role/source differs from committed census')
+        if item['role'] == 'mask':
+            if item['format'] == 'BC1_UNORM' and scope[source]['fractionalAlphaPixels'] != 0:
+                raise RuntimeError('BC1 mask cannot discard captured fractional alpha')
+        if item.get('corpusRepair') is not None:
+            if item['oldSHA256'] not in native_groups or native_reader is None:
+                raise RuntimeError('Generic row has no exact release group')
+            if item['oldSHA256'] not in native_results:
+                group = native_groups[item['oldSHA256']]
+                native_results[item['oldSHA256']] = native_reader.verify_package(
+                    stage, baseline, group['item'], gates, group['binding'])
+        else:
+            check_codec_exception(stage, baseline, item, gates)
+        if (by_target.get(source, {}).get('kind') != 'archive'
+                or by_target.get(target, {}).get('kind') != 'add'
+                or by_target[source]['before'] != item['oldSHA256']
+                or by_target[target]['after'] != item['newSHA256']):
+            raise RuntimeError('Every DDS must pair with exact archived source PNG')
+        check_dds(secure(stage / 'bundle', target), item)
 
 
 def literal_assignment(path, name, replacements=None):

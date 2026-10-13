@@ -275,6 +275,20 @@ that same snapshot. Final file SHA/metadata remain pinned. Hashing a file and
 then compiling a separate unbound read is not permitted.
 See [STACK_CONTEXT.md](STACK_CONTEXT.md) for the collector's actual schema.
 
+The reviewed schema3 context additionally permits only its exact generated config
+transition and existing Naval log replacement. The bound
+`generated-protected-evidence.json` companion and three copies (4,824 bytes) join
+the consumer's before/end snapshot. Historical Naval text is unavailable and is
+never claimed as retained. Its producing DLL and all existing original-art/provider
+bindings remain exact; no future runtime/config exclusion is granted.
+
+Actual generic corpus repairs retain the final mapping's original `corpusRepair`
+rows. The optional explicit `corpusNative:{path,sha256}` release input binds a
+separate exact aggregate index; it is required if any mapped row has that field.
+See [CORPUS_NATIVE_PROVENANCE.md](CORPUS_NATIVE_PROVENANCE.md) for its discriminated
+schema, portable input correspondence and complete finalizer gates. A limited
+page trial cannot substitute for the complete corpus proof.
+
 The guard owns one shared lock over fresh SE currency, exact consumer/native
 ABI, complete baseline/native stack checks, independent candidate copies,
 archive/metadata/DLL operations, post-ABI verification, journal and narrow

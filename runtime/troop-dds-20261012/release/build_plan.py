@@ -13,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import types
 import zipfile
 import zlib
 
@@ -217,6 +218,35 @@ def prepare(repo, inputs_path, output, link_dds=False):
         raise RuntimeError('Transform was not built against this exact final conversion mapping')
     artifacts = []
     operations, scopes = [], []
+    native_binding = None
+    if inputs.get('corpusNative') is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
+        if inputs.get('corpusNative') is None:
+            raise RuntimeError('Generic final mapping requires its explicit pinned release index')
+        helper_relative = t.REL + '/release/corpus_native_guard.py'
+        if helper_relative not in required:
+            raise RuntimeError('Generic release consumer must be committed in the requested source export')
+        # This collector uses the exact committed blob in memory. The complete
+        # guard later executes the actual staged archive bytes under its pin.
+        helper_bytes = git_blob(repo, commit, helper_relative)
+        module = types.ModuleType('committed_corpus_native_collector')
+        module.__file__, module.t = helper_relative, t
+        exec(compile(helper_bytes, helper_relative, 'exec'), module.__dict__)
+        native_path = pinned(inputs['corpusNative'])
+        if not native_path.is_relative_to(conversion_root):
+            raise RuntimeError('Generic release index must be inside the explicit conversion artifact root')
+        native_binding = {'source': native_path.relative_to(conversion_root).as_posix(),
+                          'sha256': inputs['corpusNative']['sha256'], 'bytes': native_path.stat().st_size}
+        groups, native_files = module.aggregate(conversion_root, native_binding, mapping, inputs['conversion']['sha256'])
+        identities = {native_binding['source']: native_binding}
+        for group in groups.values():
+            package, _ = t.codec_package(conversion_root, dict(group['item'], codecException=group['binding']))
+            declarations = [group['binding']['proof'], *[r for r in package['namedInputs'].values() if r['basis'] == 'proof-evidence']]
+            for declaration in declarations:
+                prior = identities.setdefault(declaration['source'], declaration)
+                if prior != declaration:
+                    raise RuntimeError('Generic shared portable artifact declaration conflicts')
+        for relative in sorted(native_files):
+            artifacts.append((t.secure(conversion_root, relative), relative, identities[relative]['sha256'], False))
     for row in mapping['files']:
         source = t.secure(conversion_root / 'art', row['target'])
         artifacts.append((source, 'bundle/' + row['target'], row['newSHA256'], True))
@@ -362,6 +392,8 @@ def prepare(repo, inputs_path, output, link_dds=False):
                     'loader': {'source': 'evidence/loader.json', 'sha256': t.sha(output / 'evidence/loader.json')},
                     'maskChannels': mask_binding,
                     'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']}}}
+        if native_binding is not None:
+            plan['evidence']['corpusNative'] = native_binding
         if installation_binding is not None:
             plan['installationStackBaseline'] = installation_binding
         t.installation_context(output, plan, baseline, current, current_sha)

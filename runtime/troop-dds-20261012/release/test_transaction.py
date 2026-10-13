@@ -877,6 +877,58 @@ def validate_context(original,current,expected):
     helper.write_bytes(mutated_log)
     changed = copy.deepcopy(plan); changed['sourceBindings'][t.REL + '/release/capture_stack.py']['exportSHA256'] = t.sha(helper)
     refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
+    # Schema3 consumer pins exactly three additional copied byte artifacts.
+    # The authorization/one-byte semantics remain the actual collector's suite;
+    # this declared validator stub proves consumer snapshot/dispatch mechanics.
+    helper.write_bytes(helper_data)
+    log_path.write_bytes(original_log)
+    put(current, 'journal.jsonl', b'Controlled current-context consumer fixture\n')
+    generated = {'schema': 'troop_dds_generated_protected_evidence/1', 'configChanges': [], 'runtimeLogReplacements': []}
+    for category, target, size in [('configChanges', 'BepInEx/config/LandscapeAnimals.cfg', 452),
+                                    ('runtimeLogReplacements', 'BepInEx/plugins/ByzantineNaval/ByzantineNaval.log', 3920)]:
+        after_name = 'generated-protected-evidence/after/' + target
+        after_path = put(current, after_name, b'A' * size)
+        row = {'target': target, 'bytes': size, 'afterCopy': after_name, 'afterSHA256': t.sha(after_path), 'beforeSHA256': 'd' * 64}
+        if category == 'configChanges':
+            row['beforeCopy'] = 'generated-protected-evidence/before/' + target
+            before_path = put(current, row['beforeCopy'], b'B' * size)
+            row['beforeSHA256'] = t.sha(before_path)
+        else:
+            row['originalBytesRetained'] = False
+        generated[category].append(row)
+    generated_path = current / 'generated-protected-evidence.json'; t.write(generated_path, generated)
+    value = t.read(current / 'index.json'); value.update(generatedConfigChanges=1, existingRuntimeLogReplacements=1,
+        generatedProtectedCopyBytes=4824, generatedProtectedEvidenceSHA256=t.sha(generated_path))
+    t.write(current / 'index.json', value)
+    context['indexSHA256'] = t.sha(current / 'index.json')
+    transform['installationStackBaseline']['indexSHA256'] = context['indexSHA256']
+    t.write(transform_path, transform); loader['transform']['sha256'] = t.sha(transform_path)
+    t.write(loader_path, loader); plan['evidence']['loader']['sha256'] = t.sha(loader_path)
+    assert t.installation_context(stage, plan, original, current, context['indexSHA256']) == selected
+    def repin_generated(document):
+        t.write(generated_path, document)
+        value['generatedProtectedEvidenceSHA256'] = t.sha(generated_path); t.write(current / 'index.json', value)
+        context['indexSHA256'] = t.sha(current / 'index.json')
+        transform['installationStackBaseline']['indexSHA256'] = context['indexSHA256']
+        t.write(transform_path, transform); loader['transform']['sha256'] = t.sha(transform_path)
+        t.write(loader_path, loader); plan['evidence']['loader']['sha256'] = t.sha(loader_path)
+    for key in ('beforeCopy', 'afterCopy'):
+        changed_generated = copy.deepcopy(generated); changed_generated['configChanges'][0][key] = '../escape'
+        repin_generated(changed_generated)
+        refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'codec relative path')
+    changed_generated = copy.deepcopy(generated); changed_generated['runtimeLogReplacements'][0]['originalBytesRetained'] = True
+    repin_generated(changed_generated)
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'cannot be claimed')
+    repin_generated(generated)
+    generated_copy = current / generated['configChanges'][0]['beforeCopy']; saved_generated = generated_copy.read_bytes()
+    generated_copy.write_bytes(b'Wrong original bytes')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file differs')
+    generated_copy.write_bytes(saved_generated)
+    mutation = ("    (current/'" + generated['runtimeLogReplacements'][0]['afterCopy'] + "').write_bytes(b'changed')\n    value=json.loads").encode()
+    helper.write_bytes(helper_data.replace(b'    value=json.loads', mutation))
+    changed = copy.deepcopy(plan); changed['sourceBindings'][t.REL + '/release/capture_stack.py']['exportSHA256'] = t.sha(helper)
+    refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
+    (current / generated['runtimeLogReplacements'][0]['afterCopy']).write_bytes(b'A' * 3920)
     log_path.write_bytes(original_log)
     # Alter a bound companion from inside the helper; before/end detection must refuse.
     mutated = helper_data.replace(b"    value=json.loads", b"    (current/'journal.jsonl').write_bytes(b'changed')\n    value=json.loads")

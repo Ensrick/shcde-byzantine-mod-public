@@ -256,6 +256,18 @@ requires `--original-reader`, `--candidate-reader`, `--mapping`, `--art`,
 
 ## Remaining gates
 
+Generic corpus-native repairs use the separate
+[CORPUS_NATIVE_PROVENANCE.md](CORPUS_NATIVE_PROVENANCE.md) contract and retain the
+actual final mapping bytes. Their consumer source is captured and hashed before
+execution, just like the current-stack helper. Pilot provenance remains a distinct
+branch. `test_corpus_native_guard.py` covers manufactured alias/frame/native/ZIP,
+retained fitter protocol and resource refusals; it performs no GPU/fitter child,
+actual corpus acceptance, game write or install.
+
+The schema3 current-stack consumer also snapshots the exact generated companion
+and three approved config/log copies. The independent source review is
+[STACK_GENERATED_CONTEXT_REVIEW_20261013.md](STACK_GENERATED_CONTEXT_REVIEW_20261013.md).
+
 The final production mapping, supplemental mask gate, final committed-export
 transform/fixtures/measurement, exact independent plan review, fresh SE currency,
 candidate and whole-install native ABI, closed-game guarded installation and
