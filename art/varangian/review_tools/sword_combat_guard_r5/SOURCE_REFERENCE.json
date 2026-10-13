@@ -1,0 +1,23 @@
+{
+  "author_requested_reference": {
+    "scene": "art/vanguard/animation_review/wrist_ease_r48/vanguard_wrist_ease_r48.blend",
+    "sha256": "77e12ce5ba7baa5e920a0e419df1a9a484317ce76c74a554bdbe44c4c0fba398",
+    "opened": [
+      "art/vanguard/animation_review/wrist_ease_r48/vanguard_wrist_ease_front.png",
+      "art/vanguard/animation_review/wrist_ease_r48/vanguard_wrist_ease_side.png"
+    ],
+    "scope": "Approved Vanguard combat posture as requested visual relationship, not anatomy certification."
+  },
+  "human_authored_reference": {
+    "scene": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "creator": "Quaternius",
+    "license": "CC0",
+    "action": "Sword_Idle",
+    "opened": "art/reference_workflow/cases/varangian_combat_guard_r5_donor/Sword_Idle_overview.jpg",
+    "opened_sha256": "b9e3edc9abcc70b87c1df42895afe70623421c4b306d916fd8d120118e050f84",
+    "coverage": "Three sparse phases (0,.833,1.667 seconds), five views each. Body posture only, original source has no equipped Varangian sword/shield; not full-motion inspection or a retarget claim."
+  },
+  "animation_source": "Complete quiet loop retained from R4 C; native control posture changes only, no new original donor-motion import.",
+  "author_review": "PENDING"
+}
