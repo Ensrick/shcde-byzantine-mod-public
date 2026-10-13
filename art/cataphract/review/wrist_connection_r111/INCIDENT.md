@@ -54,3 +54,7 @@ may be committed.
 The full bilateral hand comparison refused transfer because the Mameluke has an unrelated left-only MAM_R19_ARM_L_Twist bind. The exact failed guard, report and logs remain. Both cuffs match in full raw geometry/topology/UV/deform weights/native rest bind; the original hand geometry/topology/UV match in full. The scoped guard additionally proves exact bindings on all 1,409 actual right wrist/hand vertices, including all 80 visibility entries. No donor weights, skeleton or left-hand data are transferred.
 
 Quick native A proof reproduces the gaping source cuff and shows the restored original wrist inside the fitted existing cuffs. Its side camera was occluded by the shield: aim_camera takes a viewing direction, not an eye offset. Preserve A and rerender B from the actual right side; do not hide the shield to manufacture a production view.
+
+## Author verdict 2026-10-13
+
+The shown native wrist/cuff correction is **3D-APPROVED** (“Good, now let's continue with tracked process”), pinned in `author_approval.json`. The original failure remains above as history. This resolves the shown native fitting; broader propagation and in-game acceptance remain OPEN and are not inferred. No separate new rare-rest playback was shown in R111.

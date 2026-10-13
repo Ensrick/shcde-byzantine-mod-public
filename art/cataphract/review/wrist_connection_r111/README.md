@@ -84,3 +84,5 @@ lamellar/loadouts/shield variants, sprite export/routing and game acceptance are
 separate. No game files, dependencies, desktop applications or other chats' work
 were changed. The exact final native scenes and owned evidence are in the verified
 private backup named by `backup_manifest.json`; Downloads is not used for scratch.
+
+Author verdict 2026-10-13: **3D-APPROVED shown original wrist/cuff fitting**, “Good, now let's continue with tracked process.” Exact candidate and shown media are in `author_approval.json`. Propagation, other loadouts/actions, sprites and game acceptance remain separate.
