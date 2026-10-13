@@ -1,0 +1,62 @@
+# AUD-24-guards log facts (read-only grep, 2026-10-12). Mod log lines only; no game code.
+# 19:06 = _work/critical-20261012/evidence-1906/LogOutput.log sha256 215198668d55c7435e6c7987a8ccc3edb1487746681d0f30c3b33a04bb912324
+# 20:43 = _work/critical-20261012/evidence-2043/LogOutput.log sha256 0adbc14bc6f3cb78b5b0fbe3d6052d0c995f2b61803c78eda2f0ffbaabac6413 (full session)
+
+== log 21519866
+L876: [Info   :   BepInEx] Loading [Byzantine animation preview 0.1.12]
+L915: [Warning:Byzantine animation preview] Optional spear impacts unavailable; native combat sounds remain. Could not find file "C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive
+L918: [Info   :   BepInEx] Loading [Byzantine units 0.1.71]
+L955: [Info   :Byzantine units] Sentinel gameplay ready: WALK at live Crossbowman base; six forward horizontal-cut entries=True; mod non-dialogue sound changes withdrawn; native kill cues retained. Exact id
+L956: [Info   :Byzantine units] Fire Siphoner melee animation ready: two updates per phase; no custom attack sounds. Animation cadence does not change melee DPS.
+L963: [Info   :Byzantine units] Fire Siphoner combat ready: exact-tag grenades suppressed; 7-tile flame strip, native burning deaths, eight-facing gun-aligned AoE, 834 damage per 4-tick contact pulse (0.1s;
+L964: [Info   :Byzantine units] Vanguard pitch scooping ready: a tagged Vanguard scoops enemy pitch on the tile he stands on or walks onto, as the Demolisher does: 5 passes of his dig animation (about 7.5 s
+L971: [Info   :Byzantine units] Armor order pack is not installed; native order sounds remain.
+L972: [Info   :Byzantine units] Byzantine units 0.1.68 waiting for the Script Extender; units switched on: Vanguard, Sentinel, FireSiphoner, Cataphract, IconBearer, Varangian.
+L978: [Info   :Byzantine combat audio] Combat audio swap armed: bows 4 custom + 4 vanilla in rotation; sword impacts stock. One sound per game request; native timing, volume, pan and channel limits retained
+L979: [Info   :Byzantine combat audio] Ranged nonfatal hurt filter active: 10% vocal playback; arrows, bolts, sling stones and other projectiles. Damage, death and shield/wood impacts retained.
+L980: [Info   :Byzantine combat audio] Melee hurt filter active: 10% vocal playback across units. Death/damage route and wood/weapon impacts unchanged.
+count 'mace accent': 0; count 'hits=N kills=': 0; count StartScrollSwish/swish: 0
+Vanguard scoop status lines:
+1281:[Info   :Byzantine units] Vanguard pitch scooping so far: 0 tiles scooped, 0 chain steps, 0 resets (0 scoops started, 0 walks resumed, 0 interrupted by an order or the game).
+Fire Siphoner: streams/totals last line:
+fire_contact lines logged (sampled): 6; lethal (hp_before>0, hp_after=0):
+Fire Siphoner editor placements: 7
+
+== log 0adbc14b
+L876: [Info   :   BepInEx] Loading [Byzantine animation preview 0.1.12]
+L915: [Warning:Byzantine animation preview] Optional spear impacts unavailable; native combat sounds remain. Could not find file "C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive
+L918: [Info   :   BepInEx] Loading [Byzantine units 0.1.71]
+L955: [Info   :Byzantine units] Sentinel gameplay ready: WALK at live Crossbowman base; six forward horizontal-cut entries=True; mod non-dialogue sound changes withdrawn; native kill cues retained. Exact id
+L956: [Info   :Byzantine units] Fire Siphoner melee animation ready: two updates per phase; no custom attack sounds. Animation cadence does not change melee DPS.
+L963: [Info   :Byzantine units] Fire Siphoner combat ready: exact-tag grenades suppressed; 7-tile flame strip, native burning deaths, eight-facing gun-aligned AoE, 834 damage per 4-tick contact pulse (0.1s;
+L964: [Info   :Byzantine units] Vanguard pitch scooping ready: a tagged Vanguard scoops enemy pitch on the tile he stands on or walks onto, as the Demolisher does: 5 passes of his dig animation (about 7.5 s
+L971: [Info   :Byzantine units] Armor order pack is not installed; native order sounds remain.
+L972: [Info   :Byzantine units] Byzantine units 0.1.68 waiting for the Script Extender; units switched on: Vanguard, Sentinel, FireSiphoner, Cataphract, IconBearer, Varangian.
+L978: [Info   :Byzantine combat audio] Combat audio swap armed: bows 4 custom + 4 vanilla in rotation; sword impacts stock. One sound per game request; native timing, volume, pan and channel limits retained
+L979: [Info   :Byzantine combat audio] Ranged nonfatal hurt filter active: 10% vocal playback; arrows, bolts, sling stones and other projectiles. Damage, death and shield/wood impacts retained.
+L980: [Info   :Byzantine combat audio] Melee hurt filter active: 10% vocal playback across units. Death/damage route and wood/weapon impacts unchanged.
+count 'mace accent': 0; count 'hits=N kills=': 0; count StartScrollSwish/swish: 0
+Vanguard scoop status lines:
+1400:[Info   :Byzantine units] Vanguard pitch scooping so far: 0 tiles scooped, 0 chain steps, 0 resets (0 scoops started, 0 walks resumed, 0 interrupted by an order or the game).
+Fire Siphoner: streams/totals last line:
+5913:[Info   :Byzantine units] Fire Siphoner totals: streams=11, verified damaging contacts=164, HP removed=134742, contacts without HP loss=182, successful ground-fire calls=9, intended checks=261, intended misses=64, intended hits=81, intended HP=67132.
+fire_contact lines logged (sampled): 16; lethal (hp_before>0, hp_after=0):
+4036:[Info   :Byzantine units] fire_contact source_global=142 source_player=1 target=38 target_global=116 victim=38 victim_global=116 victim_key=native victim_type=44 victim_player=0 intended=True hp_before=700 hp_after=0 requested=834 hp_removed=700 burn_route=exact applied_amount=834 flags=0
+Fire Siphoner editor placements: 20
+
+# Native cross-check (pinned native decompile, not copied): ranger-sprite-prototype/vendor/runtime-research/Serpens66/_inspect/CrusaderDE-Native-Baseline/FBCB9319.../exports/decompiled-functions.c
+# FUN_180192400 (fire routine 0x192400) spans L227647-227779; it returns 1 before any sound while HP stays above 0 (body line +68),
+# sets +0x6E4 = 4 (body line +91), and calls FUN_180002960 (positional sound wrapper, RVA 0x2960) at L227776 (other callee: FUN_180007560 on DAT_18856a6d0, the value that also picks the cue id).
+
+# Manual IL facts (installed mod assemblies, ilspycmd 9.1 IL; mod code only). Reproduce: ilspycmd -il <dll> and grep.
+# Units 0.1.71 sha256 178aedb3..., Preview 0.1.12 4f4908f8..., Garrison (StrongholdStaticPreview) 0.5.5.3 6e40723b...
+AUD-18 Units IL L37583-37594: SentinelGameplay::OnMelee, code size 1, body 'IL_0000: ret'.
+AUD-18 Units IL L37973: the only call to SentinelGameplayRule::AxeKill, inside RouteKillRecord (L37911-38026); RouteKillRecord has no call site.
+AUD-21 Units IL L16936: EditorPanel::OnByzantineClick calls QuietPageTransition::Begin(HUD_Main).
+AUD-22 Garrison IL L13428 / L13482: NativeRuinsPage::ToggleNext / ToggleBack call QuietPageTransition::Begin on the Byzantine ruins page only; other pages forward to native originalNext/originalBack.
+AUD-22 harness-only native swish callers, flag-gated: ByzantineSurvey::Update ('-byz-preview-survey', L3494; L3684, L3687-3750, L3938) and StoneHeadlessAudit::Update ('-stone-preview-test', L17997; L18187).
+AUD-21/22 'StartScrollSwish' occurrences in Units, Preview, Garrison and Sdk IL: 0.
+AUD-23 Units IL L58120-58131: VanguardPitchScoop::Drive loads soundAt plus 4 arguments, then 5 pops and br; SoundAtDelegate::Invoke appears only as the delegate's own definition (L57174), with no call site.
+AUD-24 Units IL L28597: FireSiphonerVoices::Tick PlaySpeech is the only MyAudioManager call in a Fire* class.
+AUD-24 Units IL L18968: FireDamageHook::ApplyStreamBurn invokes BurnDelegate (native fire routine 0x192400), reached from FireSiphonerCombat::OnTick (L21529). Not matched by the name-based scanner.
+Out of rows: ArmorerUI 0.2.5 (be1de023) IL L6092 MediumEconomy::Trade invokes TradeSound(IntPtr.Zero, 26) after every accepted buy or sell (source runtime/economy/armorer-ui/MediumEconomy.cs:339).

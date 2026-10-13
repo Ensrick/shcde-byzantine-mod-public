@@ -1,0 +1,462 @@
+[
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 4659,
+  "il": "IL_0177",
+  "op": "call",
+  "operand": "class [mscorlib]System.Delegate [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer(native int, class [mscorlib]System.Type)",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::.ctor",
+  "methodEndLine": 4823
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4729,
+  "il": "IL_0244",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/MoveOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::.ctor",
+  "methodEndLine": 4823
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4734,
+  "il": "IL_0251",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/TargetOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::.ctor",
+  "methodEndLine": 4823
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4739,
+  "il": "IL_025e",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/RoutedOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::.ctor",
+  "methodEndLine": 4823
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4744,
+  "il": "IL_026b",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/RoutedOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::.ctor",
+  "methodEndLine": 4823
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4888,
+  "il": "IL_0069",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/MoveOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::OnMoveOrder",
+  "methodEndLine": 4901
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4940,
+  "il": "IL_0045",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/TargetOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::OnTargetOrder",
+  "methodEndLine": 4950
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 4985,
+  "il": "IL_0039",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/RoutedOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::OnBuildingOrder",
+  "methodEndLine": 4994
+ },
+ {
+  "assembly": "Units",
+  "kind": "SoundTrampoline",
+  "line": 5029,
+  "il": "IL_0039",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineUnits.ArmorOrderAudioRuntime/RoutedOrderDelegate>::get_Trampoline()",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::OnWallOrder",
+  "methodEndLine": 5038
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 6331,
+  "il": "IL_024e",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::playSFX(class [UnityEngine.AudioModule]UnityEngine.AudioClip, float32, float32, bool, bool)",
+  "method": "ByzantineUnits.ArmorOrderAudioRuntime::Tick",
+  "methodEndLine": 6382
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 14885,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.CataphractVoices::Tick",
+  "methodEndLine": 14917
+ },
+ {
+  "assembly": "Units",
+  "kind": "QuietPageTransition",
+  "line": 16936,
+  "il": "IL_009d",
+  "op": "call",
+  "operand": "void ByzantineAudioQuarantine.QuietPageTransition::Begin(class ['Assembly-CSharp']CrusaderDE.HUD_Main)",
+  "method": "ByzantineUnits.EditorPanel::OnByzantineClick",
+  "methodEndLine": 16975
+ },
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 18495,
+  "il": "IL_00c2",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineUnits.FireDamageHook/BurnDelegate>(native int)",
+  "method": "ByzantineUnits.FireDamageHook::.ctor",
+  "methodEndLine": 18599
+ },
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 20122,
+  "il": "IL_00b8",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineUnits.FireSiphonerCombat/HeightDelegate>(native int)",
+  "method": "ByzantineUnits.FireSiphonerCombat::.ctor",
+  "methodEndLine": 20225
+ },
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 20128,
+  "il": "IL_00cf",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineUnits.FireSiphonerCombat/IgniteDelegate>(native int)",
+  "method": "ByzantineUnits.FireSiphonerCombat::.ctor",
+  "methodEndLine": 20225
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 28597,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.FireSiphonerVoices::Tick",
+  "methodEndLine": 28629
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 34347,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.IconBearerVoices::Tick",
+  "methodEndLine": 34379
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 41294,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.SentinelVoices::Tick",
+  "methodEndLine": 41326
+ },
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 57399,
+  "il": "IL_00ea",
+  "op": "call",
+  "operand": "class [mscorlib]System.Delegate [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer(native int, class [mscorlib]System.Type)",
+  "method": "ByzantineUnits.VanguardPitchScoop::.ctor",
+  "methodEndLine": 57475
+ },
+ {
+  "assembly": "Units",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 57408,
+  "il": "IL_0110",
+  "op": "call",
+  "operand": "class [mscorlib]System.Delegate [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer(native int, class [mscorlib]System.Type)",
+  "method": "ByzantineUnits.VanguardPitchScoop::.ctor",
+  "methodEndLine": 57475
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 62980,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.VanguardVoices::Tick",
+  "methodEndLine": 63012
+ },
+ {
+  "assembly": "Units",
+  "kind": "MyAudioManager",
+  "line": 65376,
+  "il": "IL_00b7",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantineUnits.VarangianVoices::Tick",
+  "methodEndLine": 65408
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 5466,
+  "il": "IL_00b2",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantinePreview.BorderRiderVoices::Tick",
+  "methodEndLine": 5498
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 12896,
+  "il": "IL_01fb",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.HopliteAudioRuntime/QueueSpeechDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.HopliteAudioRuntime::Install",
+  "methodEndLine": 12955
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 12901,
+  "il": "IL_0208",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.HopliteAudioRuntime/SpeechDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.HopliteAudioRuntime::Install",
+  "methodEndLine": 12955
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 13292,
+  "il": "IL_009d",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.HopliteAudioRuntime/SpeechDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.HopliteAudioRuntime::GenerateSpeech",
+  "methodEndLine": 13314
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundDelegateInvoke",
+  "line": 13297,
+  "il": "IL_00a7",
+  "op": "callvirt",
+  "operand": "instance void ByzantinePreview.HopliteAudioRuntime/SpeechDelegate::Invoke(native int, int32, int32, int32)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::GenerateSpeech",
+  "methodEndLine": 13314
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 13437,
+  "il": "IL_0109",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.HopliteAudioRuntime/QueueSpeechDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.HopliteAudioRuntime::QueueSpeech",
+  "methodEndLine": 13466
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundDelegateInvoke",
+  "line": 13449,
+  "il": "IL_0120",
+  "op": "callvirt",
+  "operand": "instance void ByzantinePreview.HopliteAudioRuntime/QueueSpeechDelegate::Invoke(native int, native int)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::QueueSpeech",
+  "methodEndLine": 13466
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 13525,
+  "il": "IL_005d",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::PlaySpeech",
+  "methodEndLine": 13573
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 13559,
+  "il": "IL_00af",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::PlaySpeech",
+  "methodEndLine": 13573
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundDelegateInvoke",
+  "line": 13571,
+  "il": "IL_00c4",
+  "op": "callvirt",
+  "operand": "instance void ByzantinePreview.HopliteAudioRuntime/PlaySpeechDelegate::Invoke(class ['Assembly-CSharp']SFXManager, int32, string, float32, bool, bool)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::PlaySpeech",
+  "methodEndLine": 13573
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 13937,
+  "il": "IL_0119",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "ByzantinePreview.HopliteAudioRuntime::Tick",
+  "methodEndLine": 13966
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 33863,
+  "il": "IL_0164",
+  "op": "call",
+  "operand": "float32 ['Assembly-CSharp']MyAudioManager::GetMasterVolume()",
+  "method": "ByzantinePreview.SpearImpactAudioRuntime::Tick",
+  "methodEndLine": 34065
+ },
+ {
+  "assembly": "Preview",
+  "kind": "MyAudioManager",
+  "line": 33965,
+  "il": "IL_023f",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::playSFX(class [UnityEngine.AudioModule]UnityEngine.AudioClip, float32, float32, bool, bool)",
+  "method": "ByzantinePreview.SpearImpactAudioRuntime::Tick",
+  "methodEndLine": 34065
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 35139,
+  "il": "IL_0232",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.SpearKillAudioRoute/SoundDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.SpearKillAudioRoute::Install",
+  "methodEndLine": 35174
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundTrampoline",
+  "line": 35380,
+  "il": "IL_000d",
+  "op": "call",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantinePreview.SpearKillAudioRoute/SoundDelegate>::get_Trampoline()",
+  "method": "ByzantinePreview.SpearKillAudioRoute::OnSound",
+  "methodEndLine": 35631
+ },
+ {
+  "assembly": "Preview",
+  "kind": "SoundDelegateInvoke",
+  "line": 35629,
+  "il": "IL_025f",
+  "op": "callvirt",
+  "operand": "instance void ByzantinePreview.SpearKillAudioRoute/SoundDelegate::Invoke(native int, int32, int32, int32)",
+  "method": "ByzantinePreview.SpearKillAudioRoute::OnSound",
+  "methodEndLine": 35631
+ },
+ {
+  "assembly": "Garrison",
+  "kind": "QuietPageTransition",
+  "line": 13428,
+  "il": "IL_0030",
+  "op": "call",
+  "operand": "void ByzantineAudioQuarantine.QuietPageTransition::Begin(class ['Assembly-CSharp']CrusaderDE.HUD_Main)",
+  "method": "StrongholdStaticPreview.NativeRuinsPage::ToggleNext",
+  "methodEndLine": 13439
+ },
+ {
+  "assembly": "Garrison",
+  "kind": "QuietPageTransition",
+  "line": 13482,
+  "il": "IL_0037",
+  "op": "call",
+  "operand": "void ByzantineAudioQuarantine.QuietPageTransition::Begin(class ['Assembly-CSharp']CrusaderDE.HUD_Main)",
+  "method": "StrongholdStaticPreview.NativeRuinsPage::ToggleBack",
+  "methodEndLine": 13493
+ },
+ {
+  "assembly": "Sdk",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 3562,
+  "il": "IL_00ed",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineSdk.GameBarracksVariantAPI/FormationsDelegate>(native int)",
+  "method": "ByzantineSdk.GameBarracksVariantAPI::Initialize",
+  "methodEndLine": 3754
+ },
+ {
+  "assembly": "Sdk",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 9209,
+  "il": "IL_0205",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineSdk.GameRecruitmentAPI/PurchaseDelegate>(native int)",
+  "method": "ByzantineSdk.GameRecruitmentAPI::Initialize",
+  "methodEndLine": 9223
+ },
+ {
+  "assembly": "CombatAudio",
+  "kind": "SoundTrampoline",
+  "line": 1694,
+  "il": "IL_0230",
+  "op": "callvirt",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineCombatAudio.MeleeHurtRoute/TargetHitSoundDelegate>::get_Trampoline()",
+  "method": "ByzantineCombatAudio.MeleeHurtRoute::Install",
+  "methodEndLine": 1727
+ },
+ {
+  "assembly": "CombatAudio",
+  "kind": "SoundTrampoline",
+  "line": 1755,
+  "il": "IL_000d",
+  "op": "call",
+  "operand": "instance !0 class [PolyHook2.NET]PolyHook2.Managed.ManagedFunctionDetour`1<class ByzantineCombatAudio.MeleeHurtRoute/TargetHitSoundDelegate>::get_Trampoline()",
+  "method": "ByzantineCombatAudio.MeleeHurtRoute::OnTargetHitSound",
+  "methodEndLine": 1857
+ },
+ {
+  "assembly": "CombatAudio",
+  "kind": "SoundDelegateInvoke",
+  "line": 1854,
+  "il": "IL_00c8",
+  "op": "callvirt",
+  "operand": "instance void ByzantineCombatAudio.MeleeHurtRoute/TargetHitSoundDelegate::Invoke(native int, int32)",
+  "method": "ByzantineCombatAudio.MeleeHurtRoute::OnTargetHitSound",
+  "methodEndLine": 1857
+ },
+ {
+  "assembly": "CombatAudio",
+  "kind": "MyAudioManager",
+  "line": 2626,
+  "il": "IL_0010",
+  "op": "call",
+  "operand": "float32 ['Assembly-CSharp']MyAudioManager::GetMasterVolume()",
+  "method": "ByzantineCombatAudio.NativeSfxSwapRoute::Eligible",
+  "methodEndLine": 2695
+ }
+]

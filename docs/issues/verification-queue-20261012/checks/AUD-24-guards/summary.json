@@ -1,0 +1,14 @@
+{
+  "check": "AUD-24-guards",
+  "at": "2026-10-12 (offline, read-only)",
+  "installedBytes": {
+    "ByzantineUnits.dll (BepInPlugin 0.1.71)": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+    "ByzantinePreview.dll (0.1.12)": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+    "StrongholdStaticPreview.dll (0.5.5.3)": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+    "ByzantineCombatAudio.dll (0.2.0)": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+    "ByzantineSdk.dll": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0",
+    "Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789"
+  },
+  "scanner": "scan_sound_il.py -> hits.json (46 hits Units/Preview/Garrison/Sdk/CombatAudio), hits-other.json (15 hits, 16 other plugins)",
+  "result": "PASS (compiled/file guards only; audible acceptance not tested)"
+}

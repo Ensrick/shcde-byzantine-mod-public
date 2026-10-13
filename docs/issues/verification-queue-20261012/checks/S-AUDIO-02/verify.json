@@ -1,0 +1,239 @@
+{
+ "Hoplite": {
+  "bank_sha": "2475c74215506d871100b2a1057082bd1bd2188b8cc695e0ae32104791c7cf50",
+  "count": 27,
+  "required": 27,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 26,
+   "files": [
+    "Pike_ATKS1.wav",
+    "Pike_ATKS2.wav",
+    "Pike_ATKS3.wav",
+    "Pike_ATKS4.wav",
+    "Pike_ATKW1.wav",
+    "Pike_ATKW2.wav",
+    "Pike_ATKW3.wav",
+    "Pike_ATKW4.wav",
+    "Pike_Disband1.wav",
+    "Pike_Ladder1.wav",
+    "Pike_Ladder2.wav",
+    "Pike_Ladder3.wav",
+    "Pike_M1.wav",
+    "Pike_M2.wav",
+    "Pike_M3.wav",
+    "Pike_M4.wav",
+    "Pike_M5.wav",
+    "Pike_Moat1.wav",
+    "Pike_Moat2.wav",
+    "Pike_Moat3.wav",
+    "Pike_S1.wav",
+    "Pike_S2.wav",
+    "Pike_S3.wav",
+    "Pike_S4.wav",
+    "Pike_S5.wav",
+    "Pike_S6.wav"
+   ]
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "6b8f269bb01a",
+   1.92
+  ],
+  "atk_pcm": {
+   "Hoplite_ATKS1.wav": [
+    "58d5f9b151ac",
+    2.08
+   ],
+   "Hoplite_ATKS2.wav": [
+    "3c8f2ec06a9f",
+    1.84
+   ],
+   "Hoplite_ATKS3.wav": [
+    "285ed8dc094a",
+    2.88
+   ],
+   "Hoplite_ATKS4.wav": [
+    "2f1eecf143e2",
+    1.92
+   ],
+   "Hoplite_ATKW1.wav": [
+    "58d5f9b151ac",
+    2.08
+   ],
+   "Hoplite_ATKW2.wav": [
+    "3c8f2ec06a9f",
+    1.84
+   ],
+   "Hoplite_ATKW3.wav": [
+    "285ed8dc094a",
+    2.88
+   ],
+   "Hoplite_ATKW4.wav": [
+    "2f1eecf143e2",
+    1.92
+   ]
+  },
+  "dup_pcm": [
+   [
+    "Hoplite_ATKS1.wav",
+    "Hoplite_ATKW1.wav"
+   ],
+   [
+    "Hoplite_ATKS2.wav",
+    "Hoplite_ATKW2.wav"
+   ],
+   [
+    "Hoplite_ATKS3.wav",
+    "Hoplite_ATKW3.wav"
+   ],
+   [
+    "Hoplite_ATKS4.wav",
+    "Hoplite_ATKW4.wav"
+   ]
+  ]
+ },
+ "Sentinel": {
+  "bank_sha": "03f66948e66226a0d8acbc0c22979fbed1ee1759906e95f4d4502d901f00e660",
+  "count": 25,
+  "required": 24,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 24,
+   "table": 24,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "69d409b7c304",
+   1.52
+  ],
+  "dup_pcm": []
+ },
+ "Vanguard": {
+  "bank_sha": "5daaf15db575a3707b603461b36af2794b13df8ad8adb7524188acf236e8b0f3",
+  "count": 24,
+  "required": 23,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 23,
+   "table": 23,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "489e73575171",
+   2.16
+  ],
+  "dup_pcm": []
+ },
+ "Varangian": {
+  "bank_sha": "f4b733ee93c7b6f96eab870c3609166fe7fd411bd9bca4554f9aa8a03a422da8",
+  "count": 20,
+  "required": 19,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 19,
+   "table": 19,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "5e3a9a97d8fd",
+   2.08
+  ],
+  "dup_pcm": []
+ },
+ "IconBearer": {
+  "bank_sha": "d8ab51756009d38fa3685fb701650bc22afcc2a6a80c8c71bf69896c9f00b190",
+  "count": 24,
+  "required": 23,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 23,
+   "table": 23,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "e0f0425932bf",
+   2.4
+  ],
+  "dup_pcm": []
+ },
+ "FireSiphoner": {
+  "bank_sha": "69cd86ffbdfa9aae3ce080ca0ee04cc92d8c9ba35c4947bc7ffa7363243d714b",
+  "count": 19,
+  "required": 18,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 18,
+   "table": 18,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "8e83a69d551d",
+   2.16
+  ],
+  "dup_pcm": []
+ },
+ "Cataphract": {
+  "bank_sha": "c19548d4d43186e8819cf2301552bac9d535ff74b8b09e2c221411dbf5f96522",
+  "count": 20,
+  "required": 19,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 19,
+   "table": 19,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "5e61002d5537",
+   2.4
+  ],
+  "dup_pcm": []
+ },
+ "BorderRider": {
+  "bank_sha": "e1b49b15d8fb2d7e460b65d5a4a6681f8441dd20993f4689607e22b8c0ea33ed",
+  "count": 20,
+  "required": 19,
+  "missing": [],
+  "unexpected": [],
+  "dup": false,
+  "native": {
+   "native_on_disk": 19,
+   "table": 19,
+   "table_not_on_disk": [],
+   "disk_not_in_table": []
+  },
+  "master_mismatch": [],
+  "recruit": [
+   "4305a1b0c0d2",
+   2.16
+  ],
+  "dup_pcm": []
+ },
+ "_total": 179
+}

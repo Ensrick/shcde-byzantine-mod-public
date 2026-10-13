@@ -1,0 +1,152 @@
+[
+ {
+  "assembly": "ByzantineArmorerUI",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 3586,
+  "il": "IL_00c8",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineArmorerUI.MediumEconomy/TradeSound>(native int)",
+  "method": "ByzantineArmorerUI.MediumEconomy::.ctor",
+  "methodEndLine": 3860
+ },
+ {
+  "assembly": "ByzantineIconBearerController",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 4080,
+  "il": "IL_0257",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineIconBearer.IconBearerController/UpdateDelegate>(native int)",
+  "method": "ByzantineIconBearer.IconBearerController::Install",
+  "methodEndLine": 4147
+ },
+ {
+  "assembly": "ByzantineMountedHybrid",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 1208,
+  "il": "IL_0136",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineMountedHybrid.HybridController/QueryFn>(native int)",
+  "method": "ByzantineMountedHybrid.HybridController::InstallCore",
+  "methodEndLine": 1329
+ },
+ {
+  "assembly": "ByzantineMountedHybrid",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 1214,
+  "il": "IL_014c",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineMountedHybrid.HybridController/ShootFn>(native int)",
+  "method": "ByzantineMountedHybrid.HybridController::InstallCore",
+  "methodEndLine": 1329
+ },
+ {
+  "assembly": "ByzantineMountedHybrid",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 1220,
+  "il": "IL_0162",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineMountedHybrid.HybridController/UpdateFn>(native int)",
+  "method": "ByzantineMountedHybrid.HybridController::InstallCore",
+  "methodEndLine": 1329
+ },
+ {
+  "assembly": "ByzantineMountedHybrid",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 7598,
+  "il": "IL_002a",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineMountedHybrid.NativeWorld/Graph>(native int)",
+  "method": "ByzantineMountedHybrid.NativeWorld::.ctor",
+  "methodEndLine": 7620
+ },
+ {
+  "assembly": "ByzantineMountedHybrid",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 7604,
+  "il": "IL_0040",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineMountedHybrid.NativeWorld/Eligible>(native int)",
+  "method": "ByzantineMountedHybrid.NativeWorld::.ctor",
+  "methodEndLine": 7620
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 2589,
+  "il": "IL_0094",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.FishingController/Assign>(native int)",
+  "method": "ByzantineNaval.FishingController::.ctor",
+  "methodEndLine": 2717
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 2595,
+  "il": "IL_00aa",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.FishingController/UnitOp>(native int)",
+  "method": "ByzantineNaval.FishingController::.ctor",
+  "methodEndLine": 2717
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 2601,
+  "il": "IL_00c0",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.FishingController/UnitOp>(native int)",
+  "method": "ByzantineNaval.FishingController::.ctor",
+  "methodEndLine": 2717
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 33076,
+  "il": "IL_0147",
+  "op": "call",
+  "operand": "class [mscorlib]System.Delegate [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer(native int, class [mscorlib]System.Type)",
+  "method": "ByzantineNaval.ShipCrewRequirement::.ctor",
+  "methodEndLine": 33082
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 34377,
+  "il": "IL_0057",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.ShipNativeNavigation/UnconnectedGroupMove>(native int)",
+  "method": "ByzantineNaval.ShipNativeNavigation::.ctor",
+  "methodEndLine": 34552
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 34871,
+  "il": "IL_0010",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.ShipNativeNavigation/MouseTarget>(native int)",
+  "method": "ByzantineNaval.ShipNativeNavigation::ProbeHoverForTest",
+  "methodEndLine": 34909
+ },
+ {
+  "assembly": "ByzantineNaval",
+  "kind": "GetDelegateForFunctionPointer",
+  "line": 34883,
+  "il": "IL_003c",
+  "op": "call",
+  "operand": "!!0 [mscorlib]System.Runtime.InteropServices.Marshal::GetDelegateForFunctionPointer<class ByzantineNaval.ShipNativeNavigation/Dispatch>(native int)",
+  "method": "ByzantineNaval.ShipNativeNavigation::ProbeHoverForTest",
+  "methodEndLine": 34909
+ },
+ {
+  "assembly": "HospitallerTest",
+  "kind": "MyAudioManager",
+  "line": 8279,
+  "il": "IL_0177",
+  "op": "callvirt",
+  "operand": "instance void ['Assembly-CSharp']MyAudioManager::PlaySpeech(int32, string, string, bool, bool, bool, bool)",
+  "method": "HospitallerTest.Voices::Tick",
+  "methodEndLine": 8299
+ }
+]

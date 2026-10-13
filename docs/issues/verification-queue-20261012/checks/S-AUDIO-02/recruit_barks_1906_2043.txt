@@ -1,0 +1,45 @@
+# S-AUDIO-02 recruit-bark and voice-bank log facts (read-only grep, 2026-10-12)
+# logs: 19:06 = _work/critical-20261012/evidence-1906/LogOutput.log sha256 215198668d55c7435e6c7987a8ccc3edb1487746681d0f30c3b33a04bb912324 lines 1704
+#       20:43 = _work/critical-20261012/evidence-2043/LogOutput.log sha256 0adbc14bc6f3cb78b5b0fbe3d6052d0c995f2b61803c78eda2f0ffbaabac6413 lines 5937 (full session, quit 21:33)
+# commands: grep -c '<Unit> placed in the editor' / 'Varangian (<loadout>) placed in the editor' / 'Hoplite editor unit placed'; grep -c '<Unit> recruitment bark previewed on exact editor placement'
+
+== log 21519866
+Vanguard      placements=16  barks=12  first_bark_line=1342
+FireSiphoner  placements=7   barks=2   first_bark_line=1291
+Sentinel      placements=0   barks=0   first_bark_line=-
+IconBearer    placements=0   barks=0   first_bark_line=-
+Cataphract    placements=0   barks=0   first_bark_line=-
+Varangian     placements=0   barks=0   first_bark_line=-  loadouts: 
+Hoplite       placements=0   barks=0   first_bark_line=-
+BorderRider   voice_ready_lines=0  placements(any text)=0
+paid Garrison recruitment barks (non-editor): 0
+bridge line 'Voice families from ByzantineUnits connected': 1289
+voice-ready lines:
+914:[Info   :Byzantine animation preview] Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags o
+965:[Info   :Byzantine units] Varangian voice ready: 20 recordings for exact-tagged Varangians, played through Byzantine
+966:[Info   :Byzantine units] Sentinel voice ready: 25 recordings for exact-tagged Sentinels, played through ByzantinePr
+967:[Info   :Byzantine units] Vanguard voice ready: 24 recordings for exact-tagged Vanguards, played through ByzantinePr
+968:[Info   :Byzantine units] IconBearer voice ready: 24 recordings for exact-tagged IconBearers, played through Byzanti
+969:[Info   :Byzantine units] FireSiphoner voice ready: 19 recordings for exact-tagged FireSiphoners, played through Byz
+970:[Info   :Byzantine units] Cataphract voice ready: 20 recordings for exact-tagged Cataphracts, played through Byzanti
+
+== log 0adbc14b
+Vanguard      placements=16  barks=12  first_bark_line=1491
+FireSiphoner  placements=20  barks=5   first_bark_line=2449
+Sentinel      placements=7   barks=4   first_bark_line=1654
+IconBearer    placements=2   barks=2   first_bark_line=1758
+Cataphract    placements=0   barks=0   first_bark_line=-
+Varangian     placements=67  barks=11  first_bark_line=3555  loadouts:  62 Varangian (danish_axe) placed; 5 Varangian (sword_shield) placed;
+Hoplite       placements=9   barks=5   first_bark_line=1849
+BorderRider   voice_ready_lines=0  placements(any text)=0
+paid Garrison recruitment barks (non-editor): 0
+bridge line 'Voice families from ByzantineUnits connected': 1461
+voice-ready lines:
+914:[Info   :Byzantine animation preview] Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags o
+965:[Info   :Byzantine units] Varangian voice ready: 20 recordings for exact-tagged Varangians, played through Byzantine
+966:[Info   :Byzantine units] Sentinel voice ready: 25 recordings for exact-tagged Sentinels, played through ByzantinePr
+967:[Info   :Byzantine units] Vanguard voice ready: 24 recordings for exact-tagged Vanguards, played through ByzantinePr
+968:[Info   :Byzantine units] IconBearer voice ready: 24 recordings for exact-tagged IconBearers, played through Byzanti
+969:[Info   :Byzantine units] FireSiphoner voice ready: 19 recordings for exact-tagged FireSiphoners, played through Byz
+970:[Info   :Byzantine units] Cataphract voice ready: 20 recordings for exact-tagged Cataphracts, played through Byzanti
+
