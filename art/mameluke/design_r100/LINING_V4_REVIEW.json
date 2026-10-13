@@ -1,0 +1,8 @@
+{
+  "state": "Self-rejected; black seam in added wrist surfaces",
+  "scene_sha256": "a98df724d3f6382a2684d9f97dd861d7497cb590e20cab52c8a0d5e6b3ebe57d",
+  "observed": "Fuller hidden-face restoration shows a black triangular seam over the wrist in the actual grip close-up. Source surface equality does not establish useful hidden geometry or continuous rendered coverage.",
+  "preserved": ["restore_lining_v4.py", "lining_v4_scene_receipt.json", "render_lining_v4.py", "render_lining_v4_receipt.json"],
+  "next": "Use the actual rendered glove wrist boundary to build a small separate lining, retain the already-cleared V1 armor and unchanged original fist. Do not restore arbitrary masked palm/finger surfaces.",
+  "author_review": "pending"
+}

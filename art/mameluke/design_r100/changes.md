@@ -1,0 +1,5 @@
+- Shorten the distal right cuff on both the scale suit and additional gauntlet layer, preserving the original hand, fingers, arm pose, saber mount and materials.
+- Use actual evaluated wrist geometry and raw-ID provenance through the donor-glove Mask; avoid selection by names/weights alone.
+- Retain original topology/UV/weights and all coordinates outside the local cuff regions; preserve the rejected source and diagnostic evidence.
+- Verify the complete unchanged attentive idle and saved reopening; render the preceding close cameras and multiple cuff phases for author review.
+- Other armor/action carriers and game integration remain separate pending scope.

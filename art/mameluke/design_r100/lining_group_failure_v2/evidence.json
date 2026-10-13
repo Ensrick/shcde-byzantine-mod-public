@@ -1,0 +1,7 @@
+{
+  "actual_failed_source": "restore_lining_v2.py",
+  "stage": "Skin-group equality before adding any weights or saving a candidate",
+  "observed": "Object.copy followed by assigning a newly created Mesh does not retain the old mesh vertex-group name table. Guard stops before save. Original sources remain unchanged.",
+  "failed_log_sha256": "8648b3b0f94641a5f4b162b0027d83d41fd7465dac9e2f19df319f19eb07f801",
+  "correction": "Recreate the original source group names on the new lining mesh, preserve original order and keep the equality guard; then transfer original weights and verify actual deformed surfaces."
+}

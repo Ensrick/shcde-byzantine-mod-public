@@ -1,0 +1,10 @@
+{
+  "state": "Self-rejected for exposed wrist lining gap; not offered as ready",
+  "source_native_sha256": "8396d370fea895679e96ba229c10e3b1b52a3a712bd498d1fee6fb852d46ada8",
+  "preserved_evidence": ["scene_receipt.json", "two_layer_mesh_delta.json", "render_receipt.json", "render_review.py", "build_layers.py", "fit_layers.py"],
+  "observed": "Cuff/hand crossings are removed, but the oblique production view exposes an open lining area inside the retracted bracer. The original hand stayed fixed; the arm lining hidden beneath the long armor did not close this aperture.",
+  "missed_gate": "Finite cuff-to-hand intersection checks do not prove connected wrist coverage; production multi-angle visual inspection is required.",
+  "next_scope": "Retain cleared cuffs and original hand/pose. Inspect the actual open cuff and wrist boundaries, then add/fix their clothing lining locally without reshaping fingers or moving joints.",
+  "author_review": "pending",
+  "installed": false
+}

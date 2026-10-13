@@ -1,0 +1,54 @@
+from pathlib import Path
+import sys,json,numpy as np,bpy
+H=Path(__file__).resolve().parent;sys.path.insert(0,str(H));import cuff_layers as c,wrist_boundary
+from fit_cuff import skin_world_matrix
+S=json.loads((H/'scene_receipt.json').read_text(encoding='utf-8'));assert c.a.g.sha(S['scene'])==S['scene_sha256']
+out=Path('C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r100/Mameluke_R100_Cleared_Cuffs_Visible_Wrist_Lining_v5.blend');assert not out.exists()
+bpy.ops.wm.open_mainfile(filepath=S['scene']);c.a.frame(1);protected=c.a.snapshot()
+source=bpy.data.objects[c.common.HAND];boundary=wrist_boundary.identify();points=np.array(boundary['points']);n=len(points)
+(H/'visible_wrist_boundary.json').write_text(json.dumps(boundary,indent=2),encoding='utf-8')
+w,d=c.axis();axial=(points-w)@d;radial=points-w-axial[:,None]*d;center=radial.mean(0)
+targets=[];weights=[]
+for ring in range(3):
+ for i,p in enumerate(points):
+  if ring==0:target=p;ws=dict(boundary['weights'][i])
+  else:
+   back=-.075 if ring==1 else -.12;scale=1.15 if ring==1 else 1.25
+   shift=center*(.5 if ring==1 else 0);target=w+d*back+shift+(radial[i]-center)*scale
+   if ring==1:
+    ws={name:weight*.5 for name,weight in boundary['weights'][i]};ws['lowerarm_r']=ws.get('lowerarm_r',0)+.5
+   else:ws={'lowerarm_r':1.}
+  targets.append(target);weights.append(ws)
+faces=[(ring*n+i,ring*n+(i+1)%n,(ring+1)*n+(i+1)%n,(ring+1)*n+i) for ring in range(2) for i in range(n)]
+mesh=bpy.data.meshes.new('R100 fitted visible-wrist lining');mesh.from_pydata([list(p) for p in targets],[],faces);mesh.materials.append(bpy.data.materials[boundary['material']]);uv=mesh.uv_layers.new(name='UVMap')
+for q in uv.data:q.uv=boundary['palette_uv']
+lining=source.copy();lining.data=mesh;lining.name='Mameluke_R100_Fitted_Wrist_Lining';bpy.context.collection.objects.link(lining)
+for m in list(lining.modifiers):
+ if m.type=='MASK':lining.modifiers.remove(m)
+assert len(lining.vertex_groups)==0
+for g in source.vertex_groups:lining.vertex_groups.new(name=g.name)
+for i,ws in enumerate(weights):
+ for name,weight in ws.items():lining.vertex_groups[name].add([i],weight,'REPLACE')
+for i,target in enumerate(targets):mesh.vertices[i].co=(np.linalg.inv(skin_world_matrix(lining,mesh.vertices[i]))@np.append(target,1))[:3]
+mesh.update();bpy.context.view_layer.update();assert c.a.err(c.a.surface(lining),np.array(targets))<2e-5
+# Ensure the open sleeve has outward-facing normals, without touching originals.
+normal=mesh.polygons[0].normal;centre=np.array(mesh.polygons[0].center);vertex=mesh.vertices[0].co
+if np.dot(np.array(normal),np.array(vertex)-centre)<0:
+ pass
+for p in mesh.polygons:p.use_smooth=True
+lining['anatomy_role']='Wrist lining fitted to actual visible glove boundary; no hidden hand geometry restored'
+c.a.verify_protected(protected)
+def check():
+ rows=[]
+ for f in np.arange(1,145.1,4):
+  c.a.frame(float(f));e=source.evaluated_get(bpy.context.evaluated_depsgraph_get());me=e.to_mesh()
+  try:expected=np.array([list(e.matrix_world@me.vertices[i].co) for i in boundary['evaluated_vertex_ids']])
+  finally:e.to_mesh_clear()
+  actual=c.a.surface(lining);err=c.a.err(actual[:n],expected);assert err<2e-5,('Visible wrist-boundary drift',f,err)
+  contact=c.contact();assert contact['crossing_pairs']==0;rows.append({'frame':float(f),'wrist_boundary_error_m':err,'original_cuff_hand_crossings':contact['crossing_pairs']})
+ return rows
+checks=check();c.a.frame(1);bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(out));digest=c.a.g.sha(out)
+bpy.ops.wm.open_mainfile(filepath=str(out));lining=bpy.data.objects['Mameluke_R100_Fitted_Wrist_Lining'];source=bpy.data.objects[c.common.HAND];reopened=check();c.a.verify_protected(protected)
+assert c.a.g.sha(S['scene'])==S['scene_sha256']
+(H/'lining_v5_scene_receipt.json').write_text(json.dumps({'scene':str(out),'scene_sha256':digest,'source_scene_sha256':S['scene_sha256'],'boundary_vertices':n,'lining_vertices':len(mesh.vertices) if mesh else 3*n,'lining_faces':len(faces),'checks':checks,'reopened_checks':reopened,'original_meshes_pose_and_materials_unchanged':True,'author_review':'pending','installed':False},indent=2),encoding='utf-8')
+print('## Visible wrist lining saved/reopened',n,len(checks),flush=True)

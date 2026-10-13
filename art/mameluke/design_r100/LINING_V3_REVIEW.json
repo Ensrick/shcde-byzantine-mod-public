@@ -1,0 +1,8 @@
+{
+  "state": "Self-rejected: incomplete mask seam coverage",
+  "scene_sha256": "92c1bbcae4ceaed6a0eccc05bae473e077a4ab5caa635b8a36af60bfc937351e",
+  "observed": "Restored source forearm follows the original exactly but the oblique view retains a small open wrist seam. The face selector required every corner to have strong lowerarm/hand-only weights and lie before the wrist cutoff; this omits boundary-spanning quads with thumb/palm influence.",
+  "preserved": ["restore_lining_v3.py", "lining_v3_scene_receipt.json", "render_lining_v3.py", "render_lining_v3_receipt.json"],
+  "correction": "Restore original masked faces spanning the local wrist seam using the full right-hand descendant group, with a bounded wrist neighborhood. Preserve source coordinates and original glove/finger data; do not invent or pose fingers.",
+  "author_review": "pending"
+}

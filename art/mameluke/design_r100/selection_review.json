@@ -1,0 +1,10 @@
+{
+  "reviewer": "Sol (ChatGPT Codex), self-inspection",
+  "two_layer_region_identified": true,
+  "proof": "C:/Users/danjo/Downloads/Mameluke_R100_Cuff_Review/source_cuff_layers_selection.png",
+  "observed": "Amber markers follow the visible outer scale bracer and its wrist opening. Green markers identify the underlying scale-suit cuff. The fixed glove and saber are unmarked. Both regions use the actual wrist envelope, excluding distant waist/hip vertices with inherited forearm weights.",
+  "selected_vertices": {"scale_suit_cuff": 134, "outer_gauntlet_cuff": 187},
+  "baseline_contacts": "two_layer_baseline.json: 29 actual cuff-to-hand triangle crossings, both layers, across37 phases",
+  "superseded_diagnostic": "The first torso-only marker proof included remote weighted waist vertices and omitted the visible outer bracer. It was not used to edit or save a model; retained as diagnostic evidence.",
+  "author_review": "pending"
+}

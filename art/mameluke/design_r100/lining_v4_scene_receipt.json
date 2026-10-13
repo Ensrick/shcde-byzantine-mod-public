@@ -1,0 +1,1414 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r100\\Mameluke_R100_Cuff_Fit_With_Original_Wrist_Lining_v4.blend",
+  "scene_sha256": "a98df724d3f6382a2684d9f97dd861d7497cb590e20cab52c8a0d5e6b3ebe57d",
+  "source_scene_sha256": "8396d370fea895679e96ba229c10e3b1b52a3a712bd498d1fee6fb852d46ada8",
+  "original_rejected_source_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+  "new_mesh": "Mameluke_R100_Original_CC0_Wrist_Lining",
+  "original_cc0_raw_vertex_ids": [
+    2216,
+    2217,
+    2219,
+    2220,
+    2221,
+    2222,
+    2223,
+    2241,
+    2242,
+    2243,
+    2244,
+    2245,
+    2246,
+    2247,
+    2250,
+    2251,
+    2252,
+    2253,
+    2254,
+    2261,
+    2262,
+    2263,
+    2265,
+    2268,
+    2269,
+    2270,
+    2271,
+    2282,
+    2283,
+    2287,
+    2288,
+    2431,
+    2681,
+    2682,
+    2688,
+    2733,
+    2734,
+    2735,
+    2736,
+    2737,
+    2738,
+    2739,
+    2740,
+    2743,
+    2747,
+    2748,
+    2749,
+    2750,
+    2755,
+    2756,
+    2757,
+    2758,
+    2759,
+    2760
+  ],
+  "vertices": 54,
+  "polygons": 67,
+  "original_all_data_unchanged": {
+    "meshes": 125,
+    "materials": 469,
+    "actions": 28,
+    "constraints": 3,
+    "rest": 3,
+    "images": 97
+  },
+  "geometry_source": "Exact existing CC0 wrist/lower-forearm surface from the gloved source body, previously suppressed by its original Mask. No original hand/finger vertices or bone poses edited. New separate clothing lining reuses the existing glove material/palette UV; no material graph changes.",
+  "checks": [
+    {
+      "frame": 1.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999996537773326
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999997162881762
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 5.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999906093740645
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000208476320553
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 9.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995092499781743
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000651360639651
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 13.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978068099475749
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012003697606705367
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 17.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011941500018267362
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012010507994411232
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 21.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011888215335176675
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012021540610388569
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 25.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011828873705104215
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012031367623150857
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 29.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011782804460730045
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012041199577305242
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 33.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011755076287031783
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012045675752499893
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 37.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011746530927556408
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044068579767085
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 41.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011756081012187867
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012048701520847674
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 45.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01178454385958472
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044517884107249
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 49.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011830862146599022
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012035352572203896
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 53.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011889914776961531
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012024788004956342
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 57.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011943017222769954
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012012881512498774
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 61.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978692201623104
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012004737165265731
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 65.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995059707226042
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000761023832747
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 69.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01199992906937871
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000348891066924
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 73.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999828810031804
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999829828057421
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 77.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999825509066872
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01200022438121442
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 81.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995269015636887
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01200097932075163
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 85.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978692201623104
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012004737165265731
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 89.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011943028363514421
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012012918107338568
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 93.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01188978893474798
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012024709859771403
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 97.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011830866975880403
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012035355519045016
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 101.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011784487243093191
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044540457255667
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 105.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011756072697124632
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012048690897866938
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 109.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011746530927556408
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044068579767085
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 113.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011755158033543383
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012045785895401982
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 117.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011782634296568667
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012041005432470797
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 121.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011828804015165024
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012031370384940308
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 125.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011888146466437478
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012021471168824837
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 129.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011941500018267362
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012010507994411232
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 133.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01197817193480444
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012003799810157985
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 137.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995144238422573
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000669805938516
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 141.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999920130424389
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000208829047352
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 145.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999983372465583
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01199996022781255
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    }
+  ],
+  "reopened_checks": [
+    {
+      "frame": 1.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999996537773326
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999997162881762
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 5.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999906093740645
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000208476320553
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 9.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995092499781743
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000651360639651
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 13.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978068099475749
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012003697606705367
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 17.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011941500018267362
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012010507994411232
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 21.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011888215335176675
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012021540610388569
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 25.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011828873705104215
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012031367623150857
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 29.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011782804460730045
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012041199577305242
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 33.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011755076287031783
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012045675752499893
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 37.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011746530927556408
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044068579767085
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 41.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011756081012187867
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012048701520847674
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 45.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01178454385958472
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044517884107249
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 49.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011830862146599022
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012035352572203896
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 53.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011889914776961531
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012024788004956342
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 57.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011943017222769954
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012012881512498774
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 61.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978692201623104
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012004737165265731
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 65.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995059707226042
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000761023832747
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 69.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01199992906937871
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000348891066924
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 73.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999828810031804
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999829828057421
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 77.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999825509066872
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01200022438121442
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 81.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995269015636887
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01200097932075163
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 85.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011978692201623104
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012004737165265731
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 89.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011943028363514421
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012012918107338568
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 93.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01188978893474798
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012024709859771403
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 97.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011830866975880403
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012035355519045016
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 101.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011784487243093191
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044540457255667
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 105.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011756072697124632
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012048690897866938
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 109.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011746530927556408
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012044068579767085
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 113.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011755158033543383
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 250,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012045785895401982
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 117.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011782634296568667
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012041005432470797
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 121.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011828804015165024
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012031370384940308
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 125.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011888146466437478
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012021471168824837
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 129.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011941500018267362
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012010507994411232
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 133.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01197817193480444
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012003799810157985
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 137.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011995144238422573
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000669805938516
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 141.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999920130424389
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.012000208829047352
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    },
+    {
+      "frame": 145.0,
+      "hand_triangles": 1588,
+      "layers": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "cuff_triangles": 154,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.011999983372465583
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "cuff_triangles": 249,
+          "crossing_pairs": 0,
+          "distal_cuff_m": -0.01199996022781255
+        }
+      },
+      "crossing_pairs": 0,
+      "original_forearm_surface_error_m": 0.0
+    }
+  ],
+  "surface_check_phases": 37,
+  "cuff_geometry_remains_v1_verified_at289_half_phases": true,
+  "author_review": "pending",
+  "installed": false
+}

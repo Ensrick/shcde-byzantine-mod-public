@@ -1,0 +1,5 @@
+{
+  "stage": "Wrist surface-section calibration",
+  "observed": "The section25mm behind the nominal wrist joint is too narrow and fails the6mm minimum radial-extent guard before any candidate creation.",
+  "correction": "Use the actual wrist-joint plane, retaining the same nonempty/full-size profile guard; do not reduce the threshold."
+}

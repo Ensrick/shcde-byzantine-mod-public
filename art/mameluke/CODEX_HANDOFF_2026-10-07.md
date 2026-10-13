@@ -1,5 +1,11 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R100 scale wrist clipping — 2026-10-13
+
+Current authority is `design_r100/CURRENT_REVIEW.json`, not the highest numbered lining trial. Selected native `8396d370fea895679e96ba229c10e3b1b52a3a712bd498d1fee6fb852d46ada8` is the trim-only cuff fit on R99.131 scale-suit and159 additional-gauntlet vertices moved; actual source contacts29 to0 over289 half phases and saved reopen. All other coordinates, topology/UV/weights, original hands/pose/gear,28 actions, material graphs and packed images retained. Seven native close-up/phase images are self-inspected. Gallery `C:/Users/danjo/Downloads/Mameluke_R100_Cuff_Review/index.html`; verified native backup in `design_r100/backup_receipt.json` when packaged.
+
+Author must review the shortened cuff length and exposed original padded opening. Added lining experiments looked worse and remain excluded; do not restore arbitrary masked source faces or use a nominal bone axis as a garment centerline without actual visible-geometry proof. Read `INCIDENT.md` and retained trial records. No appearance-registry promotion, other action adoption, sprites/runtime/install/game changes. Native verdict remains pending.
+
 ## R99 scale attentive saber idle — 2026-10-12
 
 Current native review candidate: `design_r99/review_receipt.json`, saved scene SHA `c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107`. Complete approved R78 attentive saber idle is fitted to the exact approved R97 scale actor without changing its original geometry, material graphs, packed images, fists, head/neck fit or relative equipment mounts. Source horse cycle and 3.6-second timing remain intact. The actual target left elbow has a different bend plane and lacks the old source hinge; read `design_r99/README.md`, `control_inventory.json` and `INCIDENT.md` before reusing the adapter. Its pure-flex mapping is action-specific, not a general retarget.

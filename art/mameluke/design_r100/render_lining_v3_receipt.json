@@ -1,0 +1,127 @@
+{
+  "scene_sha256": "92c1bbcae4ceaed6a0eccc05bae473e077a4ab5caa635b8a36af60bfc937351e",
+  "baseline_scene_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+  "same_cameras_as": "../design_r99_arm_closeup_2026-10-13/receipt.json",
+  "renderer": "Cycles CPU, 8 samples with denoising, original node materials and production Hoplite-b lighting",
+  "images": [
+    {
+      "view": "arm_side",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\Downloads\\Mameluke_R100_Cuff_Review\\lining_v3\\arm_side.png",
+      "sha256": "2e09f6248b9516011c1d22d187250a6faae257057c6480f831c27f492789aa17",
+      "contact": {
+        "frame": 1.0,
+        "hand_triangles": 1588,
+        "layers": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+            "cuff_triangles": 154,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999996537773326
+          },
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+            "cuff_triangles": 249,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999997162881762
+          }
+        },
+        "crossing_pairs": 0
+      }
+    },
+    {
+      "view": "arm_oblique",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\Downloads\\Mameluke_R100_Cuff_Review\\lining_v3\\arm_oblique.png",
+      "sha256": "2309a541999a874c3e9260d088c17ddc180e13a499d1ff6f960b2eff5cfd7b09",
+      "contact": {
+        "frame": 1.0,
+        "hand_triangles": 1588,
+        "layers": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+            "cuff_triangles": 154,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999996537773326
+          },
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+            "cuff_triangles": 249,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999997162881762
+          }
+        },
+        "crossing_pairs": 0
+      }
+    },
+    {
+      "view": "grip_detail",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\Downloads\\Mameluke_R100_Cuff_Review\\lining_v3\\grip_detail.png",
+      "sha256": "3f718a33e612ccec304d6640346f8d18df305ac07a735026a95dfb0dc5919f36",
+      "contact": {
+        "frame": 1.0,
+        "hand_triangles": 1588,
+        "layers": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+            "cuff_triangles": 154,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999996537773326
+          },
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+            "cuff_triangles": 249,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999997162881762
+          }
+        },
+        "crossing_pairs": 0
+      }
+    },
+    {
+      "view": "grip_detail",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\Downloads\\Mameluke_R100_Cuff_Review\\lining_v3\\grip_detail_f73.png",
+      "sha256": "47e370511d455aee802c19a11fbb7fcfb5346d1968d1a8d9d733504b5589f17e",
+      "contact": {
+        "frame": 73.0,
+        "hand_triangles": 1588,
+        "layers": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+            "cuff_triangles": 154,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999828810031804
+          },
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+            "cuff_triangles": 249,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999829828057421
+          }
+        },
+        "crossing_pairs": 0
+      }
+    },
+    {
+      "view": "grip_detail",
+      "frame": 145,
+      "path": "C:\\Users\\danjo\\Downloads\\Mameluke_R100_Cuff_Review\\lining_v3\\grip_detail_f145.png",
+      "sha256": "9525e6e0fae96db94d2c6afd46313a808c80e3c2a473e76cf8e277a4015b69fa",
+      "contact": {
+        "frame": 145.0,
+        "hand_triangles": 1588,
+        "layers": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+            "cuff_triangles": 154,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.011999983372465583
+          },
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+            "cuff_triangles": 249,
+            "crossing_pairs": 0,
+            "distal_cuff_m": -0.01199996022781255
+          }
+        },
+        "crossing_pairs": 0
+      }
+    }
+  ],
+  "native_pose_and_mounts_preserved": true,
+  "source_and_candidate_native_unchanged": true,
+  "author_review": "pending",
+  "installed": false
+}

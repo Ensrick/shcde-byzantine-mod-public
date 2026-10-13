@@ -1,0 +1,136 @@
+{
+  "source_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+  "weighted_selection_radial_range_m": [
+    0.0027814890721634573,
+    0.16156054779814996
+  ],
+  "actual_near_wrist_layers": [
+    {
+      "object": "Cataphract_Varangian_Gloved_Hands_R2",
+      "type": "MESH",
+      "raw_vertices": 3315,
+      "near_wrist_vertices": 896,
+      "near_wrist_faces": 1409,
+      "hand_crossing_pairs": 260,
+      "min_distance_m": 0.019729351991009024,
+      "axial_range_m": [
+        -0.047894754945016764,
+        0.12920945378176546
+      ],
+      "radial_range_m": [
+        0.004017782426878238,
+        0.08186102862060232
+      ],
+      "parent": "Mameluke_R92_Cataphract_Assembly_Rig",
+      "parent_bone": "",
+      "modifiers": [
+        {
+          "name": "Varangian_Armour_Shown_Only",
+          "type": "MASK",
+          "show_render": true
+        },
+        {
+          "name": "Cataphract_native_shared_rig_R2",
+          "type": "ARMATURE",
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "MI_Peasant.001",
+        "MI_Regular_Male.001"
+      ]
+    },
+    {
+      "object": "Mameluke_Sabre_Roll_Corrected_R10",
+      "type": "MESH",
+      "raw_vertices": 1520,
+      "near_wrist_vertices": 766,
+      "near_wrist_faces": 1589,
+      "hand_crossing_pairs": 0,
+      "min_distance_m": 0.07978422046769364,
+      "axial_range_m": [
+        0.049527946382445814,
+        0.121849869157364
+      ],
+      "radial_range_m": [
+        0.020007776332278935,
+        0.08694869018364675
+      ],
+      "parent": null,
+      "parent_bone": "",
+      "modifiers": [
+        {
+          "name": "Mameluke_Stowed_Blade_R42",
+          "type": "NODES",
+          "show_render": false
+        }
+      ],
+      "materials": [
+        "Sword"
+      ]
+    },
+    {
+      "object": "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+      "type": "MESH",
+      "raw_vertices": 5994,
+      "near_wrist_vertices": 139,
+      "near_wrist_faces": 188,
+      "hand_crossing_pairs": 8,
+      "min_distance_m": 0.008685944471390698,
+      "axial_range_m": [
+        -0.12206373758119671,
+        0.014482035079652452
+      ],
+      "radial_range_m": [
+        0.002781485986887241,
+        0.0682001133433389
+      ],
+      "parent": "Mameluke_R92_Cataphract_Assembly_Rig",
+      "parent_bone": "",
+      "modifiers": [
+        {
+          "name": "Original full armor fitted to native body",
+          "type": "ARMATURE",
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+      ]
+    },
+    {
+      "object": "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+      "type": "MESH",
+      "raw_vertices": 5686,
+      "near_wrist_vertices": 196,
+      "near_wrist_faces": 312,
+      "hand_crossing_pairs": 21,
+      "min_distance_m": 0.01296216465820515,
+      "axial_range_m": [
+        -0.11848783135473882,
+        0.0648877348874923
+      ],
+      "radial_range_m": [
+        0.008483911297768843,
+        0.0843203123532846
+      ],
+      "parent": "Mameluke_R92_Cataphract_Assembly_Rig",
+      "parent_bone": "",
+      "modifiers": [
+        {
+          "name": "Original fists retained; donor gloves stored intact",
+          "type": "MASK",
+          "show_render": true
+        },
+        {
+          "name": "Original full armor fitted to native body",
+          "type": "ARMATURE",
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+      ]
+    }
+  ]
+}
