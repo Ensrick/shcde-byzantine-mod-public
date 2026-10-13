@@ -1,0 +1,1054 @@
+{
+  "head_turn": {
+    "source": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_turn_R97B.blend",
+    "sha256": "b62e8a3adf06a22a9b455008271c97cfaea498ad788887cbfdf619795022bfa3",
+    "details": {
+      "R97_Cataphract_Native_Cloth_Cloak_R1": {
+        "vertices": 285,
+        "faces": 252,
+        "evaluated_vertices": 9090,
+        "parent": null,
+        "parent_bone": "",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Cloak_Team.001"
+        ],
+        "modifiers": [
+          {
+            "name": "R90 Native Static Drape No Wind No Noise",
+            "type": "CLOTH",
+            "on": false,
+            "render": false,
+            "settings": {
+              "quality": 16,
+              "mass": 0.0031578948255628347,
+              "air_damping": 0.05999999865889549,
+              "tension_stiffness": 80.0,
+              "compression_stiffness": 80.0,
+              "shear_stiffness": 60.0,
+              "bending_stiffness": 9.999999747378752e-05,
+              "pin_stiffness": 1.0,
+              "goal_spring": 1.0,
+              "goal_friction": 0.0,
+              "vertex_group_mass": "R90 Fitted Sewn Neckline",
+              "use_dynamic_mesh": false
+            },
+            "collision": {
+              "use_collision": true,
+              "distance_min": 0.012000000104308128,
+              "collision_quality": 8,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032
+            }
+          },
+          {
+            "name": "Wool_thickness_after_physics",
+            "type": "SOLIDIFY",
+            "on": true,
+            "render": true
+          },
+          {
+            "name": "Cloak_surface_smoothing",
+            "type": "SUBSURF",
+            "on": true,
+            "render": true
+          }
+        ],
+        "groups": {
+          "Sewn_top_edge_15_vertices": 15,
+          "Sewn_seam_contact_exclusion": 30,
+          "R90 Fitted Sewn Neckline": 15,
+          "R90 Sewn Contact Exclusion": 30
+        },
+        "bounds": [
+          [
+            -0.33423173427581787,
+            -0.2455529421567917,
+            1.0800937414169312
+          ],
+          [
+            0.44603678584098816,
+            0.5181153416633606,
+            2.0311086177825928
+          ]
+        ]
+      },
+      "R97_Cataphract_Plume": {
+        "vertices": 52,
+        "faces": 60,
+        "evaluated_vertices": 52,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "Head",
+        "world": [
+          [
+            1.0,
+            0.0,
+            2.60770320892334e-08,
+            0.0
+          ],
+          [
+            2.9802322387695312e-08,
+            1.0000001192092896,
+            -1.1175870895385742e-07,
+            8.940696716308594e-08
+          ],
+          [
+            -9.313225746154785e-09,
+            2.9802322387695312e-08,
+            1.0000001192092896,
+            -4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Plume_Team.001"
+        ],
+        "modifiers": [],
+        "groups": {},
+        "bounds": [
+          [
+            -0.16848416678638856,
+            -0.41775988186296403,
+            2.2396583745927536
+          ],
+          [
+            0.0176871042932758,
+            -0.31573140158966795,
+            2.3832395411390688
+          ]
+        ]
+      },
+      "R97_Cataphract_Helmet": {
+        "vertices": 2206,
+        "faces": 1992,
+        "evaluated_vertices": 2206,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "Head",
+        "world": [
+          [
+            1.0,
+            2.9802322387695312e-08,
+            2.421438694000244e-08,
+            -6.984919309616089e-09
+          ],
+          [
+            1.4901161193847656e-08,
+            0.997563898563385,
+            -0.06975674629211426,
+            -0.22283485531806946
+          ],
+          [
+            -1.862645149230957e-08,
+            0.06975667923688889,
+            0.9975637793540955,
+            0.6653496026992798
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+          "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+        ],
+        "modifiers": [],
+        "groups": {},
+        "bounds": [
+          [
+            -0.12107236975398128,
+            -0.47901185087344245,
+            1.9917854743018675
+          ],
+          [
+            0.11750008627909192,
+            -0.14681911384408114,
+            2.375712963982029
+          ]
+        ]
+      },
+      "R97_Cataphract_R83_Full_Original_Torso": {
+        "vertices": 5994,
+        "faces": 8187,
+        "evaluated_vertices": 5994,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.6257381909723064e-20
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -4.153754447564645e-18
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.7435726541698994e-18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        ],
+        "modifiers": [
+          {
+            "name": "Original full armor fitted to native body",
+            "type": "ARMATURE",
+            "on": true,
+            "render": true
+          }
+        ],
+        "groups": {
+          "spine_01": 2656,
+          "pelvis": 2433,
+          "spine_02": 2397,
+          "thigh_r": 1644,
+          "thigh_l": 1287,
+          "lowerarm_r": 404,
+          "hand_r": 150,
+          "spine_03": 1681,
+          "neck_01": 608,
+          "calf_r": 219,
+          "calf_l": 218,
+          "upperarm_l": 594,
+          "lowerarm_l": 345,
+          "hand_l": 131,
+          "upperarm_r": 595
+        },
+        "bounds": [
+          [
+            -0.4038974642753601,
+            -0.6292557120323181,
+            0.9097927212715149
+          ],
+          [
+            0.40057793259620667,
+            -0.09634731709957123,
+            2.074090003967285
+          ]
+        ]
+      }
+    },
+    "visible": [
+      {
+        "name": "CC0_Eyebrows",
+        "vertices": 646,
+        "faces": 984,
+        "collision": false
+      },
+      {
+        "name": "CC0_Eyes",
+        "vertices": 556,
+        "faces": 768,
+        "collision": false
+      },
+      {
+        "name": "Byzantine_Mail_Front_Slit_Liner",
+        "vertices": 24,
+        "faces": 14,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "vertices": 7422,
+        "faces": 13443,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Sphere",
+        "vertices": 553,
+        "faces": 960,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Sphere.001",
+        "vertices": 553,
+        "faces": 960,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_Mace",
+        "vertices": 7766,
+        "faces": 14948,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_Varangian_Gloved_Hands_R2",
+        "vertices": 3315,
+        "faces": 5338,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Front_Quarter_Armor",
+        "vertices": 4274,
+        "faces": 3086,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Original_Straps_Stirrups",
+        "vertices": 56,
+        "faces": 48,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Team_Saddle_Blanket",
+        "vertices": 1225,
+        "faces": 1152,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Saddle_Seat",
+        "vertices": 1026,
+        "faces": 1088,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Pommel",
+        "vertices": 738,
+        "faces": 736,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Cantle",
+        "vertices": 738,
+        "faces": 736,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Leather_Flap_R",
+        "vertices": 74,
+        "faces": 39,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Leather_Flap_L",
+        "vertices": 74,
+        "faces": 39,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R7_Hind_Quarter_Armor",
+        "vertices": 4257,
+        "faces": 3086,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "vertices": 1323,
+        "faces": 1096,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "vertices": 4838,
+        "faces": 4406,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Eye_Blinder_L",
+        "vertices": 779,
+        "faces": 720,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Eye_Blinder_R",
+        "vertices": 779,
+        "faces": 720,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Team_Leather_Bridle",
+        "vertices": 5013,
+        "faces": 4416,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Leather_Reins",
+        "vertices": 564,
+        "faces": 280,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Hind_Leather_Hem",
+        "vertices": 486,
+        "faces": 320,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "vertices": 630,
+        "faces": 528,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "vertices": 1330,
+        "faces": 1242,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "vertices": 295,
+        "faces": 232,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R15_Split_Front_Leather_Hem",
+        "vertices": 162,
+        "faces": 104,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R15_Open_Front_Seam_Leather",
+        "vertices": 350,
+        "faces": 272,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_R83_Full_Original_Torso",
+        "vertices": 5994,
+        "faces": 8187,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_R83_Full_Original_boots",
+        "vertices": 5686,
+        "faces": 7520,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Native_Cloth_Cloak_R1",
+        "vertices": 285,
+        "faces": 252,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Cloak_Brooch",
+        "vertices": 32,
+        "faces": 18,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Helmet",
+        "vertices": 2206,
+        "faces": 1992,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Plume",
+        "vertices": 52,
+        "faces": 60,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_00",
+        "vertices": 211,
+        "faces": 292,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_01",
+        "vertices": 195,
+        "faces": 390,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_02",
+        "vertices": 77,
+        "faces": 140,
+        "collision": false
+      }
+    ],
+    "actions": [
+      "Byzantine_Spear_Guard_Idle",
+      "Byzantine_Spear_Underarm_Thrust",
+      "Byzantine_Walk_Carry",
+      "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+      "Cataphract_Native_Cloth_Cloak_R1_mesh.002Action",
+      "Idle_Loop_Shared_Retargeted",
+      "Idle_Loop_Shared_Soldier",
+      "Idle_Loop_Shared_Upright",
+      "Native_cloak_collider_Horse_barding_saddle_meshAction",
+      "Native_cloak_collider_Rider_torso_helmet_limbs_meshAction",
+      "Native_cloak_collider_Shield_meshAction",
+      "Native_cloak_collider_Weapon_reins_meshAction",
+      "R72_Round_Shared_Ground_ContactAction",
+      "R97_head_turn_Exact_Approved_Horse",
+      "R97_head_turn_Protected_Rider_With_R81_Shield",
+      "Sol_Outfit_Idle_UAL2_Upright",
+      "Walk_Loop_Shared_Retargeted",
+      "Walk_Loop_Shared_Upright"
+    ],
+    "period": 144
+  },
+  "head_shake": {
+    "source": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_shake_R97B.blend",
+    "sha256": "c849aa69516a5039fd720571c5d31b8f5e2eae31ba05621e41a104f84f8e078b",
+    "details": {
+      "R97_Cataphract_Native_Cloth_Cloak_R1": {
+        "vertices": 285,
+        "faces": 252,
+        "evaluated_vertices": 9090,
+        "parent": null,
+        "parent_bone": "",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Cloak_Team.001"
+        ],
+        "modifiers": [
+          {
+            "name": "R90 Native Static Drape No Wind No Noise",
+            "type": "CLOTH",
+            "on": false,
+            "render": false,
+            "settings": {
+              "quality": 16,
+              "mass": 0.0031578948255628347,
+              "air_damping": 0.05999999865889549,
+              "tension_stiffness": 80.0,
+              "compression_stiffness": 80.0,
+              "shear_stiffness": 60.0,
+              "bending_stiffness": 9.999999747378752e-05,
+              "pin_stiffness": 1.0,
+              "goal_spring": 1.0,
+              "goal_friction": 0.0,
+              "vertex_group_mass": "R90 Fitted Sewn Neckline",
+              "use_dynamic_mesh": false
+            },
+            "collision": {
+              "use_collision": true,
+              "distance_min": 0.012000000104308128,
+              "collision_quality": 8,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032
+            }
+          },
+          {
+            "name": "Wool_thickness_after_physics",
+            "type": "SOLIDIFY",
+            "on": true,
+            "render": true
+          },
+          {
+            "name": "Cloak_surface_smoothing",
+            "type": "SUBSURF",
+            "on": true,
+            "render": true
+          }
+        ],
+        "groups": {
+          "Sewn_top_edge_15_vertices": 15,
+          "Sewn_seam_contact_exclusion": 30,
+          "R90 Fitted Sewn Neckline": 15,
+          "R90 Sewn Contact Exclusion": 30
+        },
+        "bounds": [
+          [
+            -0.33423173427581787,
+            -0.2455529421567917,
+            1.0800937414169312
+          ],
+          [
+            0.44603678584098816,
+            0.5181153416633606,
+            2.0311086177825928
+          ]
+        ]
+      },
+      "R97_Cataphract_Plume": {
+        "vertices": 52,
+        "faces": 60,
+        "evaluated_vertices": 52,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "Head",
+        "world": [
+          [
+            1.0,
+            0.0,
+            2.60770320892334e-08,
+            0.0
+          ],
+          [
+            2.9802322387695312e-08,
+            1.0000001192092896,
+            -1.1175870895385742e-07,
+            8.940696716308594e-08
+          ],
+          [
+            -9.313225746154785e-09,
+            2.9802322387695312e-08,
+            1.0000001192092896,
+            -4.76837158203125e-07
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Plume_Team.001"
+        ],
+        "modifiers": [],
+        "groups": {},
+        "bounds": [
+          [
+            -0.16848416678638856,
+            -0.41775988186296403,
+            2.2396583745927536
+          ],
+          [
+            0.0176871042932758,
+            -0.31573140158966795,
+            2.3832395411390688
+          ]
+        ]
+      },
+      "R97_Cataphract_Helmet": {
+        "vertices": 2206,
+        "faces": 1992,
+        "evaluated_vertices": 2206,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "Head",
+        "world": [
+          [
+            1.0,
+            2.9802322387695312e-08,
+            2.421438694000244e-08,
+            -6.984919309616089e-09
+          ],
+          [
+            1.4901161193847656e-08,
+            0.997563898563385,
+            -0.06975674629211426,
+            -0.22283485531806946
+          ],
+          [
+            -1.862645149230957e-08,
+            0.06975667923688889,
+            0.9975637793540955,
+            0.6653496026992798
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+          "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+        ],
+        "modifiers": [],
+        "groups": {},
+        "bounds": [
+          [
+            -0.12107236975398128,
+            -0.47901185087344245,
+            1.9917854743018675
+          ],
+          [
+            0.11750008627909192,
+            -0.14681911384408114,
+            2.375712963982029
+          ]
+        ]
+      },
+      "R97_Cataphract_R83_Full_Original_Torso": {
+        "vertices": 5994,
+        "faces": 8187,
+        "evaluated_vertices": 5994,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "parent_bone": "",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.6257381909723064e-20
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -4.153754447564645e-18
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.7435726541698994e-18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+        ],
+        "modifiers": [
+          {
+            "name": "Original full armor fitted to native body",
+            "type": "ARMATURE",
+            "on": true,
+            "render": true
+          }
+        ],
+        "groups": {
+          "spine_01": 2656,
+          "pelvis": 2433,
+          "spine_02": 2397,
+          "thigh_r": 1644,
+          "thigh_l": 1287,
+          "lowerarm_r": 404,
+          "hand_r": 150,
+          "spine_03": 1681,
+          "neck_01": 608,
+          "calf_r": 219,
+          "calf_l": 218,
+          "upperarm_l": 594,
+          "lowerarm_l": 345,
+          "hand_l": 131,
+          "upperarm_r": 595
+        },
+        "bounds": [
+          [
+            -0.4038974642753601,
+            -0.6292557120323181,
+            0.9097927212715149
+          ],
+          [
+            0.40057793259620667,
+            -0.09634731709957123,
+            2.074090003967285
+          ]
+        ]
+      }
+    },
+    "visible": [
+      {
+        "name": "CC0_Eyebrows",
+        "vertices": 646,
+        "faces": 984,
+        "collision": false
+      },
+      {
+        "name": "CC0_Eyes",
+        "vertices": 556,
+        "faces": 768,
+        "collision": false
+      },
+      {
+        "name": "Byzantine_Mail_Front_Slit_Liner",
+        "vertices": 24,
+        "faces": 14,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "vertices": 7422,
+        "faces": 13443,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Sphere",
+        "vertices": 553,
+        "faces": 960,
+        "collision": false
+      },
+      {
+        "name": "Kenchoo_Sphere.001",
+        "vertices": 553,
+        "faces": 960,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_Mace",
+        "vertices": 7766,
+        "faces": 14948,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_Varangian_Gloved_Hands_R2",
+        "vertices": 3315,
+        "faces": 5338,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Front_Quarter_Armor",
+        "vertices": 4274,
+        "faces": 3086,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Original_Straps_Stirrups",
+        "vertices": 56,
+        "faces": 48,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Team_Saddle_Blanket",
+        "vertices": 1225,
+        "faces": 1152,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Saddle_Seat",
+        "vertices": 1026,
+        "faces": 1088,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Pommel",
+        "vertices": 738,
+        "faces": 736,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Cantle",
+        "vertices": 738,
+        "faces": 736,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Leather_Flap_R",
+        "vertices": 74,
+        "faces": 39,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R6_Curved_Leather_Flap_L",
+        "vertices": 74,
+        "faces": 39,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R7_Hind_Quarter_Armor",
+        "vertices": 4257,
+        "faces": 3086,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "vertices": 1323,
+        "faces": 1096,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+        "vertices": 4838,
+        "faces": 4406,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Eye_Blinder_L",
+        "vertices": 779,
+        "faces": 720,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Eye_Blinder_R",
+        "vertices": 779,
+        "faces": 720,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Team_Leather_Bridle",
+        "vertices": 5013,
+        "faces": 4416,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Leather_Reins",
+        "vertices": 564,
+        "faces": 280,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R10_Hind_Leather_Hem",
+        "vertices": 486,
+        "faces": 320,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "vertices": 630,
+        "faces": 528,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "vertices": 1330,
+        "faces": 1242,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "vertices": 295,
+        "faces": 232,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R15_Split_Front_Leather_Hem",
+        "vertices": 162,
+        "faces": 104,
+        "collision": false
+      },
+      {
+        "name": "Cataphract_R15_Open_Front_Seam_Leather",
+        "vertices": 350,
+        "faces": 272,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_R83_Full_Original_Torso",
+        "vertices": 5994,
+        "faces": 8187,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_R83_Full_Original_boots",
+        "vertices": 5686,
+        "faces": 7520,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Native_Cloth_Cloak_R1",
+        "vertices": 285,
+        "faces": 252,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Cloak_Brooch",
+        "vertices": 32,
+        "faces": 18,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Helmet",
+        "vertices": 2206,
+        "faces": 1992,
+        "collision": false
+      },
+      {
+        "name": "R97_Cataphract_Plume",
+        "vertices": 52,
+        "faces": 60,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_00",
+        "vertices": 211,
+        "faces": 292,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_01",
+        "vertices": 195,
+        "faces": 390,
+        "collision": false
+      },
+      {
+        "name": "R97_R72_10_02",
+        "vertices": 77,
+        "faces": 140,
+        "collision": false
+      }
+    ],
+    "actions": [
+      "Byzantine_Spear_Guard_Idle",
+      "Byzantine_Spear_Underarm_Thrust",
+      "Byzantine_Walk_Carry",
+      "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+      "Cataphract_Native_Cloth_Cloak_R1_mesh.002Action",
+      "Idle_Loop_Shared_Retargeted",
+      "Idle_Loop_Shared_Soldier",
+      "Idle_Loop_Shared_Upright",
+      "Native_cloak_collider_Horse_barding_saddle_meshAction",
+      "Native_cloak_collider_Rider_torso_helmet_limbs_meshAction",
+      "Native_cloak_collider_Shield_meshAction",
+      "Native_cloak_collider_Weapon_reins_meshAction",
+      "R72_Round_Shared_Ground_ContactAction",
+      "R97_head_shake_Exact_Approved_Horse",
+      "R97_head_shake_Protected_Rider_With_R81_Shield",
+      "Sol_Outfit_Idle_UAL2_Upright",
+      "Walk_Loop_Shared_Retargeted",
+      "Walk_Loop_Shared_Upright"
+    ],
+    "period": 144
+  }
+}

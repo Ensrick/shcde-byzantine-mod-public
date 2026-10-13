@@ -1,0 +1,32 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "raw_endpoint_difference_m": 1.1878304018105426
+    },
+    {
+      "cycle": 2,
+      "raw_endpoint_difference_m": 0.38764619958251967
+    },
+    {
+      "cycle": 3,
+      "raw_endpoint_difference_m": 0.547926014204089
+    },
+    {
+      "cycle": 4,
+      "raw_endpoint_difference_m": 0.6004377214213065
+    },
+    {
+      "cycle": 5,
+      "raw_endpoint_difference_m": 0.3406803273296143
+    }
+  ],
+  "actual_frames": 721,
+  "two_converged_cycles": false,
+  "last_seam_m": 0.3406803273296143,
+  "elapsed_seconds": 536.311999999918,
+  "cache_version": "I",
+  "solver": "Blender4.4 native Cloth with actual physical-pattern/Basis-index0 comparison, verified original cage UV/topology/weights and pins. Identity Decimate ratio1 preserves rest-coordinate layer. No output fitting.",
+  "physical_pattern_sha256": "3a4d80b47dc36a790d8d517b9b9eb811ce4e058d4ef8acfae1f27e21c1720adc",
+  "output": "Unmodified raw native samples; no fitting, smoothing or frame blending."
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_setup_sha256": "3edfcfdb92efef1915deaef45b4ea78c61554f2cfcda81cee10d81a338785ff0",
+  "physical_pattern_sha256": "3a4d80b47dc36a790d8d517b9b9eb811ce4e058d4ef8acfae1f27e21c1720adc",
+  "baseline_None_assignment_actual_readback": "Tailored_flat_rest_pattern",
+  "selections": [
+    {
+      "physical_pattern_on": true,
+      "actual_key": "Tailored_flat_rest_pattern",
+      "actual_index": 1
+    },
+    {
+      "physical_pattern_on": false,
+      "actual_key": "Basis",
+      "actual_index": 0
+    }
+  ],
+  "native_frames_each": 5,
+  "actual_pattern_on_off_difference_m": 0.0,
+  "actual_pinned15_error_m": 9.735180972469948e-08,
+  "original_weights_sha256": "092d4dfc85bd65ba35b9766aef6c17dd7fa770b58b86ce5d4175cae40080718e",
+  "topology_uv_readback": "Native Triangulate min_vertices1000; every original face is a quad so none are changed. Actual vertex/polygon/UV readback exact.",
+  "result": "FAILED; long bake blocked",
+  "source_references": [
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/makesrna/intern/rna_key.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/cloth.cc"
+  ],
+  "scope": "Actual cold native physics baseline with selected-index readback. Whole settling, contact and visual review remain separate."
+}

@@ -1,0 +1,90 @@
+{
+  "reviewer": "Codex",
+  "date": "2026-10-13",
+  "status": "SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "method": "Actual decoded native multi-angle frames and closeups inspected; agent review only.",
+  "native_frames": 440,
+  "decoded_composite_frames": 144,
+  "camera_specific_motion_views": 432,
+  "rider_closeups": 8,
+  "source_seam_diagnostic_views": 8,
+  "coverage": {
+    "head_turn": {
+      "native_half_phases": 289,
+      "protected_counts": {
+        "meshes": 103,
+        "materials": 98,
+        "images": 85,
+        "actions": 18,
+        "rests": 2
+      },
+      "candidate_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e",
+      "media": {
+        "head_turn_all_angles.mp4": "825d107965dcf9ed83cc6918a330e454c19e921c706e153bad5d45cdc11f28ab",
+        "head_turn_closeups.jpg": "081d4545b357c558e6990079a0a4d67e788b6f608de68def1191799f629de14b"
+      },
+      "review": "head_turn_agent_review_N.json",
+      "original_sewn_torso_pairs_max": 193,
+      "free_current_kit_contact_maxima": {
+        "R97_Cataphract_R83_Full_Original_Torso": 0,
+        "R97_Cataphract_R83_Full_Original_boots": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 0,
+        "Cataphract_R6_Curved_Saddle_Seat": 0,
+        "Cataphract_R6_Curved_Pommel": 0,
+        "Cataphract_R6_Curved_Cantle": 0,
+        "Cataphract_Varangian_Gloved_Hands_R2": 0,
+        "R97_R72_10_00": 0,
+        "R97_R72_10_01": 0,
+        "R97_R72_10_02": 0,
+        "R97_Cataphract_Helmet": 0,
+        "Cataphract_Mace": 0,
+        "Cataphract_R10_Leather_Reins": 0
+      }
+    },
+    "head_shake": {
+      "native_half_phases": 289,
+      "protected_counts": {
+        "meshes": 103,
+        "materials": 98,
+        "images": 85,
+        "actions": 18,
+        "rests": 2
+      },
+      "candidate_sha256": "5fa9619d482275036ca8a9bc4c25af3159a5e8d56bccebc827278c0ccf597315",
+      "media": {
+        "head_shake_all_angles.mp4": "3dd0016cf85a7f66450570a15d98b37a03ad97cf089c0633609e8853a2f11670",
+        "head_shake_closeups.jpg": "75bd39f2ae1137e34793a9092f6b4944be3cbc7c850f56a7833769c17694d25f"
+      },
+      "review": "head_shake_agent_review_N.json",
+      "original_sewn_torso_pairs_max": 193,
+      "free_current_kit_contact_maxima": {
+        "R97_Cataphract_R83_Full_Original_Torso": 0,
+        "R97_Cataphract_R83_Full_Original_boots": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 0,
+        "Cataphract_R6_Curved_Saddle_Seat": 0,
+        "Cataphract_R6_Curved_Pommel": 0,
+        "Cataphract_R6_Curved_Cantle": 0,
+        "Cataphract_Varangian_Gloved_Hands_R2": 0,
+        "R97_R72_10_00": 0,
+        "R97_R72_10_01": 0,
+        "R97_R72_10_02": 0,
+        "R97_Cataphract_Helmet": 0,
+        "Cataphract_Mace": 0,
+        "Cataphract_R10_Leather_Reins": 0
+      }
+    }
+  },
+  "limits": [
+    "One steel/scale/mace/small-round/Black outfit; other combinations not certified.",
+    "Retained source motion and adapted original cape cache, not a new converged cloth simulation.",
+    "Sewn shoulder fold contacts remain; finite triangle checks and agent pixels do not establish continuous collision, all anatomy, or author/game acceptance.",
+    "20fps review sampling from40fps native source; export/routing/game acceptance remain open."
+  ],
+  "installed": false
+}

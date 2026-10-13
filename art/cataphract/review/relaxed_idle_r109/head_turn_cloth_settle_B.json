@@ -1,0 +1,23 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "raw_endpoint_difference_m": 0.7512276606137833
+    },
+    {
+      "cycle": 2,
+      "raw_endpoint_difference_m": 0.7361391446929401
+    },
+    {
+      "cycle": 3,
+      "raw_endpoint_difference_m": 0.4861696302786236
+    }
+  ],
+  "actual_frames": 433,
+  "two_converged_cycles": false,
+  "last_seam_m": 0.4861696302786236,
+  "elapsed_seconds": 577.8589999999967,
+  "cache_version": "B",
+  "solver": "Blender4.4 native Cloth with same actual collider geometry and keyed input. Air damping5, quality8, collision4; presentation meshes disabled in simulation only. No post-bake fitting.",
+  "output": "Unmodified raw native samples; no fitting, smoothing or frame blending."
+}

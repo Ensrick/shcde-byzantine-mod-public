@@ -1,0 +1,52 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "raw_endpoint_difference_m": 1.4380798703501678
+    },
+    {
+      "cycle": 2,
+      "raw_endpoint_difference_m": 0.36813680006326327
+    },
+    {
+      "cycle": 3,
+      "raw_endpoint_difference_m": 0.1369667185804167
+    },
+    {
+      "cycle": 4,
+      "raw_endpoint_difference_m": 0.13983368982438413
+    },
+    {
+      "cycle": 5,
+      "raw_endpoint_difference_m": 0.11002312573965226
+    },
+    {
+      "cycle": 6,
+      "raw_endpoint_difference_m": 0.09672316820659657
+    },
+    {
+      "cycle": 7,
+      "raw_endpoint_difference_m": 0.14487516968746586
+    },
+    {
+      "cycle": 8,
+      "raw_endpoint_difference_m": 0.16881162355473242
+    },
+    {
+      "cycle": 9,
+      "raw_endpoint_difference_m": 0.19365716233406252
+    },
+    {
+      "cycle": 10,
+      "raw_endpoint_difference_m": 0.4594032641832632
+    }
+  ],
+  "actual_frames": 1441,
+  "two_converged_cycles": false,
+  "last_seam_m": 0.4594032641832632,
+  "elapsed_seconds": 291.219000000041,
+  "cache_version": "M",
+  "solver": "Blender4.4 native Cloth: R90 approved rest-drape parameters,15 actual fixed collar pins only, original physical flat rest key, current sampled exterior fields and native cantle. No wind/no noise, no output fitting. R90 initial back/top/cantle exterior placement restored before simulation; original15 collar pins and physical pattern exact. Never fit simulated output.",
+  "physical_pattern_sha256": "3a4d80b47dc36a790d8d517b9b9eb811ce4e058d4ef8acfae1f27e21c1720adc",
+  "output": "Unmodified raw native samples; no fitting, smoothing or frame blending."
+}

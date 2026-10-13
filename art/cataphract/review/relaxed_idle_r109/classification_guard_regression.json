@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "actual_native_baseline": "f87292648108ed89eebdb13f644fc9606f59f2bbca023427489c3da56981b5ed",
+  "cases": [
+    {
+      "case": "actual_native",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "missing_phase",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "missing_target",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "new_horse_contact",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "source_topology_mismatch",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "scope": "Actual completed native observations reused; four corrupt/missing/contact report cases refused. This validates report guards, not live graphics or new anatomy."
+}

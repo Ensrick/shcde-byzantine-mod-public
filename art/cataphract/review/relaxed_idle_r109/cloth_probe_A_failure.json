@@ -1,0 +1,39 @@
+{
+  "status": "STOPPED UNCONVERGED PROBE",
+  "observed_cycle_gaps_m": [
+    1.4028660818055634,
+    0.3288008128580828
+  ],
+  "scope": "Only owned Blender pid9800 stopped after exact command-line identity check. Source/setup files and logs preserved. No accepted native export produced; partial raw samples unavailable because this recipe saved only at completion.",
+  "proposed_correction": "Native simulation damping/efficiency only: additional air damping, lower collision substeps with same actual meshes, skip unused scene mesh evaluation, checkpoint each cycle. No post-bake correction or rig/geometry changes.",
+  "evidence": [
+    {
+      "file": "simulate_cloth.py",
+      "sha256": "50a925c5603fe7510668677370b2e33157871f19343fc0ded04341e0db8a1358"
+    },
+    {
+      "file": "setup_cloth.py",
+      "sha256": "0632b650992355e938961fb1e514277b592102d53083f1c54191109dcfc9d39a"
+    },
+    {
+      "file": "native.py",
+      "sha256": "ab153f7eaabd6ff8d19dab17c8cac909c451bae1ae9f74cd091465e6241dd7fd"
+    },
+    {
+      "file": "head_turn_setup_receipt.json",
+      "sha256": "1bbdd6b57d64588184c74f3fc854f7f7fcce7a4b68569fe30c403a1bd7abfe79"
+    },
+    {
+      "file": "simulate_turn_a.log",
+      "sha256": "de91b1ae69b89254d9b8b9aa5a3512763e0ed1a49784d8e7ba346f5bd1387a36"
+    },
+    {
+      "file": "simulate_turn_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "job.json",
+      "sha256": "50b3560b90e9c383e7a918e6fa3372a23b6d4ac0553ac8e17010dd5d504a15c1"
+    }
+  ]
+}

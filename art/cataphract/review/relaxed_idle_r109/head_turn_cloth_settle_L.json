@@ -1,0 +1,52 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "raw_endpoint_difference_m": 1.359102099354458
+    },
+    {
+      "cycle": 2,
+      "raw_endpoint_difference_m": 0.5101405624817009
+    },
+    {
+      "cycle": 3,
+      "raw_endpoint_difference_m": 0.36339268271328096
+    },
+    {
+      "cycle": 4,
+      "raw_endpoint_difference_m": 0.3370683047387441
+    },
+    {
+      "cycle": 5,
+      "raw_endpoint_difference_m": 0.5452757483277761
+    },
+    {
+      "cycle": 6,
+      "raw_endpoint_difference_m": 0.9355271747427915
+    },
+    {
+      "cycle": 7,
+      "raw_endpoint_difference_m": 0.20068336541550394
+    },
+    {
+      "cycle": 8,
+      "raw_endpoint_difference_m": 0.09315982293999027
+    },
+    {
+      "cycle": 9,
+      "raw_endpoint_difference_m": 0.12162331640774891
+    },
+    {
+      "cycle": 10,
+      "raw_endpoint_difference_m": 0.08135617388388745
+    }
+  ],
+  "actual_frames": 1441,
+  "two_converged_cycles": false,
+  "last_seam_m": 0.08135617388388745,
+  "elapsed_seconds": 208.40599999995902,
+  "cache_version": "L",
+  "solver": "Blender4.4 native Cloth: R90 approved rest-drape parameters,15 actual fixed collar pins only, original physical flat rest key, current sampled exterior fields and native cantle. No wind/no noise, no output fitting.",
+  "physical_pattern_sha256": "3a4d80b47dc36a790d8d517b9b9eb811ce4e058d4ef8acfae1f27e21c1720adc",
+  "output": "Unmodified raw native samples; no fitting, smoothing or frame blending."
+}

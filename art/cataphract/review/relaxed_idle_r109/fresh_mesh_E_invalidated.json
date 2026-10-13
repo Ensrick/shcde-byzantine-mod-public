@@ -1,0 +1,6 @@
+{
+  "status": "INVALIDATED before full bake",
+  "reason": "The weight-copy loop ran before ob.data was switched to the fresh mesh. Object.vertex_groups.add therefore targeted the old mesh, leaving the fresh cage without its pin weights. E changed output by0.1065m, but the short comparison is confounded by missing pins and does not prove the physical pattern works.",
+  "actual_artifact": "_work/head_turn_Native_Setup_E.blend and _work/fresh_mesh_E_first5.npz retained unchanged",
+  "next": "Fresh F: transfer and verify all original weights on new data, preserve exact UV/topology, save cold frame0 and compare first5 frames with/without flat pattern, including hard-pin readback."
+}

@@ -1,0 +1,6 @@
+{
+  "status": "FAILED unconverged and bunched native cloak",
+  "cause_observed_in_recipe": "setup_cloth.py cleared the preserved Tailored_flat_rest_pattern and explicitly selected rest_shape_key=None. R90/R97 native methods retain the tailoring pattern because compressed folds are not cloth rest lengths. B damping did not correct this.",
+  "raw_evidence": "_work/head_turn_native_cloth_B_cycle_01.npz through cycle_03.npz retained; completed cycle checkpoints, setup_B and logs unchanged.",
+  "correction_scope": "Restore the exact existing R97 flat tailoring pattern on a separate simulated clone; compare its original edge lengths and UV/topology. Retain native input actions and approved original assets. No post-bake reshape."
+}

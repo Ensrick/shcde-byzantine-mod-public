@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex, agent self-review",
+  "date": "2026-10-13",
+  "status": "SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "candidate_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e",
+  "coverage": {
+    "decoded_frames": 72,
+    "complete_fixed_cameras": 3,
+    "rider_closeup_angles": 4,
+    "source_seam_diagnostic_views": 8,
+    "native_half_phases": 289
+  },
+  "actual_pages_inspected": [
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_000.jpg",
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_012.jpg",
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_024.jpg",
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_036.jpg",
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_048.jpg",
+    "art/cataphract/review/relaxed_idle_r109/_work/audit/head_turn/decoded_060.jpg"
+  ],
+  "observations": [
+    "Entire horse and rider remain framed throughout all three cameras.",
+    "Original rest pose, forearm shield, mitten hands, weapon support and armor attachments remain stable.",
+    "Cape hangs on the back/rear armor with gentle source motion and no observed torso poke-through or raised bunching.",
+    "Original gentle horse head turn, body tempo and quiet recovery remain; no visible loop snap.",
+    "Approved textured helmet sheen and original deep team cloth/pattern/materials remain."
+  ],
+  "limits": [
+    "Actual sewn torso contacts remain reported; no zero-contact or continuous collision claim.",
+    "One scale/steel/mace/small-round/Black assembly only.",
+    "Agent review, not independent reviewer or author/game approval."
+  ]
+}

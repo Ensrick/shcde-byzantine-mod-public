@@ -1,0 +1,43 @@
+{
+  "case": "cataphract-current-relaxed-idle-r109",
+  "status": "IN PROGRESS; no author or game approval",
+  "request": "Finish current-outfit gentle rest and separate rare horse lift/head shake; retain approved helmet tone and native complete motion.",
+  "sources": {
+    "head_turn": {
+      "scene": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_turn_R97B.blend",
+      "sha256": "b62e8a3adf06a22a9b455008271c97cfaea498ad788887cbfdf619795022bfa3"
+    },
+    "head_shake": {
+      "scene": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_shake_R97B.blend",
+      "sha256": "c849aa69516a5039fd720571c5d31b8f5e2eae31ba05621e41a104f84f8e078b"
+    }
+  },
+  "approved_helmet": {
+    "scene": "art/cataphract/review/helmet_steel_r108/_work/Cataphract_Helmet_Steel_R108B.blend",
+    "sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+    "scope": "Shown R108 brighter textured steel helmet only. Same helmet shown on both steel armor options. No new approval of motion, all loadouts, export or game installation."
+  },
+  "allowed_changes": [
+    "New current-outfit cape secondary motion",
+    "Idle plume secondary motion with fixed native roots",
+    "Approved R108 material assignment to helmet"
+  ],
+  "protected": [
+    "Original fists and meshes/UVs/weights",
+    "All native limb poses, horse/rider actions and rest rigs",
+    "Original shield/equipment attachments and horse armor",
+    "Original materials/images except declared helmet slots"
+  ],
+  "verification": [
+    "Saved-native asset, attachment and visibility preservation",
+    "145 original rig poses and 289 integer/half-phase anatomical/contact checks",
+    "N: approved static drape fit retaining full original chest-local secondary displacement; no new simulation or convergence claim",
+    "Complete native fixed-camera playback, all decoded frames and closeups visually inspected"
+  ],
+  "method_change": "Fresh native cloth A-M trials preserved and rejected. N adapts the existing approved idle secondary cache to R90 drape; actual action fitting/contact/visual review remains required.",
+  "boundaries": [
+    "One steel scale outfit",
+    "Other loadouts, shapes, gold, export and installation remain open",
+    "Triangle pair checks do not prove continuous contact or general anatomy"
+  ]
+}

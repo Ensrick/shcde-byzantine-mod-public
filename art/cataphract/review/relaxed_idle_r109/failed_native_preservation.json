@@ -1,0 +1,330 @@
+{
+  "status": "Preserved local inputs/failures, not final backup payload",
+  "files": [
+    {
+      "path": "_work/fresh_mesh_E_first5.npz",
+      "sha256": "8257597fc892ebac81645f7d2bf95d3950d6f2b7e7ff234eb34fb7028f03a465",
+      "bytes": 37315
+    },
+    {
+      "path": "_work/fresh_mesh_F_first5.npz",
+      "sha256": "1b9e1ef76b6bab76ccfbc93f57c51e90e5e1abda4c5ea9feeb849624527de547",
+      "bytes": 37116
+    },
+    {
+      "path": "_work/fresh_solver_D_first5.npz",
+      "sha256": "e1a4dd218f6bbb65a0222f2bdfeacb5ce254a34c1675570dd067ca7ea4762c3a",
+      "bytes": 37136
+    },
+    {
+      "path": "_work/head_shake_cape_inventory.npz",
+      "sha256": "d9b28a95ba3f87c3846159b7d8494e10144cd0b8c53e472c645e4495ba3b87ee",
+      "bytes": 186856
+    },
+    {
+      "path": "_work/head_shake_plume_inventory.npz",
+      "sha256": "12fa256b4fa908a4a3836c3ffd1ca649e27f13fa06fc8db6813e583037865c43",
+      "bytes": 2828
+    },
+    {
+      "path": "_work/head_turn_cape_inventory.npz",
+      "sha256": "d9b28a95ba3f87c3846159b7d8494e10144cd0b8c53e472c645e4495ba3b87ee",
+      "bytes": 186856
+    },
+    {
+      "path": "_work/head_turn_exterior_back_J.npz",
+      "sha256": "55110f8a8ccf2ff15fe9411be762bc6558d2d200dbb9d1be6763c3187e6499be",
+      "bytes": 2403655
+    },
+    {
+      "path": "_work/head_turn_exterior_top_J.npz",
+      "sha256": "edbdc509d8835dbb4d69ea308499125ee53ab225518bbb7b2d51837bcd0b4a68",
+      "bytes": 3585163
+    },
+    {
+      "path": "_work/head_turn_input_M.npz",
+      "sha256": "1612343cc48282080d9d5a465911bad14050611d2afa80dafe68f6c63c81dcac",
+      "bytes": 1015860
+    },
+    {
+      "path": "_work/head_turn_native_cloth_B_cycle_01.npz",
+      "sha256": "901a70de5764373e84d97b45a103f9631531f24400813b9f80f81797e1da66f8",
+      "bytes": 1041490
+    },
+    {
+      "path": "_work/head_turn_native_cloth_B_cycle_02.npz",
+      "sha256": "faf79ed631f7c2f6b523ecbd06910709909a159f577713d3bcb1115fbc399679",
+      "bytes": 1552907
+    },
+    {
+      "path": "_work/head_turn_native_cloth_B_cycle_03.npz",
+      "sha256": "90aebcfff3b5b10a777854d8a8644872f80b06b450e1661c193b4743060c100a",
+      "bytes": 2044460
+    },
+    {
+      "path": "_work/head_turn_native_cloth_C_cycle_01.npz",
+      "sha256": "901a70de5764373e84d97b45a103f9631531f24400813b9f80f81797e1da66f8",
+      "bytes": 1041490
+    },
+    {
+      "path": "_work/head_turn_native_cloth_I_cycle_01.npz",
+      "sha256": "081d08b3dd0b302854ce6b14173172e2d71530debf49e7693859f08078d337d2",
+      "bytes": 1030266
+    },
+    {
+      "path": "_work/head_turn_native_cloth_I_cycle_02.npz",
+      "sha256": "ca9d9bbdfe64d28dd87f6af45189f2069ea1448bb70a9860c736c005de5b14db",
+      "bytes": 1529293
+    },
+    {
+      "path": "_work/head_turn_native_cloth_I_cycle_03.npz",
+      "sha256": "6ccb9ce9bb2de6e318b3f41bd681fbd911065e55ae694526888791b913eab3ec",
+      "bytes": 2032435
+    },
+    {
+      "path": "_work/head_turn_native_cloth_I_cycle_04.npz",
+      "sha256": "e21f14246649c0a08f7b045cbab69a597cbd094cde2dc56097838e1da887b863",
+      "bytes": 2537960
+    },
+    {
+      "path": "_work/head_turn_native_cloth_I_cycle_05.npz",
+      "sha256": "233be76952b7ed8db7a8cb13908a9e2fb7a6cc2cb72b2ff4b2f6278a5ed803c6",
+      "bytes": 3042282
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_01.npz",
+      "sha256": "de4c9e036a249abd7aa37d2faff185fa2c9eafa9e9d7d150ddd7cb697adde0ad",
+      "bytes": 1033052
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_02.npz",
+      "sha256": "4dac75dd75f507f0ebbb99e4054f3f97a7437e5e19c2906c2ac08a8df8328e9b",
+      "bytes": 1541299
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_03.npz",
+      "sha256": "f6918ce127f1a737e0f1f9bf30b5fb381af6a68fdb8e08b91902842ec699a4d0",
+      "bytes": 2049815
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_04.npz",
+      "sha256": "6d0dffe01012da1fbac133d160064bee5884776df09d4a7198a41f4c84486915",
+      "bytes": 2564261
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_05.npz",
+      "sha256": "8983c9b258a06277fd977f223e52e02bbf890ed2059350f409426abdf410ec65",
+      "bytes": 3070921
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_06.npz",
+      "sha256": "b873d7929a443fa06e13846ad6fc84ecbbfbec0cc8e5fb5c78a273eb403be2cb",
+      "bytes": 3579662
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_07.npz",
+      "sha256": "40e598c609cdb83dd0045b189706916bdc562109c80608ad528decfe8ae53fe9",
+      "bytes": 4094104
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_08.npz",
+      "sha256": "0280f553274b0d8046db0c6fb7b0663628d362d37d68c7c8fe468a1816806d79",
+      "bytes": 4597139
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_09.npz",
+      "sha256": "1ff4e1ec5b9e49d66071b6a34f759dff1afe1821bcc597e72365074d66f828c7",
+      "bytes": 5097027
+    },
+    {
+      "path": "_work/head_turn_native_cloth_K_cycle_10.npz",
+      "sha256": "c4d80f44386de7693e0a8bbe2f1dfbfd6e3b61afacbdd8f550e396a4733102ef",
+      "bytes": 5616992
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_01.npz",
+      "sha256": "0e631072cf23a920c168979a8d2996ef0da21f2b4ac3a1b0bf1bb25fea900de2",
+      "bytes": 1037226
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_02.npz",
+      "sha256": "982fdf33ca8cd1de7605b174ad8f44eb334d6bdb77215d77047abfc7cfa8b2a3",
+      "bytes": 1553855
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_03.npz",
+      "sha256": "3f136fb10b1e156e436eafd2d30b51f68cfd167fdf4e4de0eab2543dce0d8315",
+      "bytes": 2070233
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_04.npz",
+      "sha256": "44b1753cdb86930ef5d80a59e6ca30ea4af7995f696db63ac253fc8072688d8c",
+      "bytes": 2583638
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_05.npz",
+      "sha256": "ffec202dd70fe699fdcb83821dec8126981ee83ffbafb41823925269e4baff40",
+      "bytes": 3100075
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_06.npz",
+      "sha256": "40e90b0c5944b29af03bc56070739dfc74117f12d0dabab05df88fc1de99801b",
+      "bytes": 3618513
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_07.npz",
+      "sha256": "5559282441b93edc6a2816948a94eec3af7ae78d83b79b3913554de7e8151093",
+      "bytes": 4134448
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_08.npz",
+      "sha256": "cd0177849803e4a6a2b2cdacb427ecdb1d255f1afbd76c933b0e6ac6c6836907",
+      "bytes": 4649706
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_09.npz",
+      "sha256": "11f5f5f83beafdddeded88b71229811920f60b26f77e11402f5c8bb236690cf6",
+      "bytes": 5163256
+    },
+    {
+      "path": "_work/head_turn_native_cloth_L_cycle_10.npz",
+      "sha256": "98aadb2580fac91f472409d82a94c51b4ce0e4984891929d92ceac3d4cbb8f9d",
+      "bytes": 5677635
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_01.npz",
+      "sha256": "109ddc72d6aea37db0ef3da8131545ba0f08dc45b2ed83aef4ab638336043c8b",
+      "bytes": 1035210
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_02.npz",
+      "sha256": "c5ae9d847d8a3ef152db41f8973f1b59f0bfd71a8f12acd2db4a5f4bcf4f7b1b",
+      "bytes": 1547477
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_03.npz",
+      "sha256": "9d4f86dfd1cebb61731153161fcff662d08807a708c74d823e9e465b38c98f3a",
+      "bytes": 2059934
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_04.npz",
+      "sha256": "dff92fae5b0e7d7e5014ab80ca5ae48377f3a98f2f78f6decce20e9102095508",
+      "bytes": 2572532
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_05.npz",
+      "sha256": "d55c708fb61abaf192f3c053d2227800becb637447d996d45ae0aa45d2d9e4aa",
+      "bytes": 3085629
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_06.npz",
+      "sha256": "f470dc193be5ddf20473c9eda32d1a4aad03471a2773938a6ee77162ebb66422",
+      "bytes": 3598550
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_07.npz",
+      "sha256": "9a624b8cec95e33392ed0fa8a6fe0f53c46a37e9929d65825e6faf19c48d970c",
+      "bytes": 4111616
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_08.npz",
+      "sha256": "3d615ca8afe7a271a8e57a3bbf91d5afe88a18c7b275f31bcaadfbf35336961e",
+      "bytes": 4623924
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_09.npz",
+      "sha256": "f2d04ed8b33cba7dec8542b4c17f52abb5ffa80a4ff285205b57821e5fb1d075",
+      "bytes": 5136563
+    },
+    {
+      "path": "_work/head_turn_native_cloth_M_cycle_10.npz",
+      "sha256": "77c8575fa61f3fec64b56c430946aa27cb538ee5f4adb91532dac78f63663f4c",
+      "bytes": 5651102
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_A.blend",
+      "sha256": "38d7ec26fdc2b3682307fedfc50b81749aefcac1318c27064247785d07cb71c2",
+      "bytes": 125698370
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_B.blend",
+      "sha256": "b1fbdcb604e801e4209facd9405f285e888b11dfc4d3d0e05832b5a79e2c9606",
+      "bytes": 125248170
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_C.blend",
+      "sha256": "e206d70610bee6e18c1d45216f993d182be7a0b147e67d2f9c3154d939a907af",
+      "bytes": 125256946
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_D.blend",
+      "sha256": "8a453513e29dea7c66c6edeab23650d99881cbdb3c0d1c2e3fbd0b2d331b2821",
+      "bytes": 125247940
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_E.blend",
+      "sha256": "41bd28f7dcc8088765a302fa9cb6f7a86ac35fb1029860960ddfd5215466f508",
+      "bytes": 125226130
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_F.blend",
+      "sha256": "566388da9b6e4cbe63fd27e9b1343cc61f27178a5d0283f03036eaddfc36fd19",
+      "bytes": 125225871
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_G.blend",
+      "sha256": "87176b3741a6550881695a485ee181bfe42ddb4cdc567154c4588572de4eb7d0",
+      "bytes": 125229118
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_H.blend",
+      "sha256": "3edfcfdb92efef1915deaef45b4ea78c61554f2cfcda81cee10d81a338785ff0",
+      "bytes": 125225254
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_I.blend",
+      "sha256": "89e79c1a4be79f8c2ee8ddda542393905251a503b66fd9b7e2e43ba9d3079535",
+      "bytes": 125231493
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_J.blend",
+      "sha256": "0a25be4740652be0a9a7489b2652c8a5abb563dc806b3a6bcd302f27cbcb225a",
+      "bytes": 126129006
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_K.blend",
+      "sha256": "c3bd33cd643e0606fed99724c508d27e49408c873ddd39be6f8812cf2e599df1",
+      "bytes": 126130330
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_L.blend",
+      "sha256": "1a925cd686b9fe82eaa31516bbc830a82a5719553aabffe3df1164120432facb",
+      "bytes": 126133499
+    },
+    {
+      "path": "_work/head_turn_Native_Setup_M.blend",
+      "sha256": "4e6ab7e0280530f7138dd7ecb1f9a295534a78330b97e65367e86f45417f9e48",
+      "bytes": 126130468
+    },
+    {
+      "path": "_work/head_turn_plume_inventory.npz",
+      "sha256": "12fa256b4fa908a4a3836c3ffd1ca649e27f13fa06fc8db6813e583037865c43",
+      "bytes": 2828
+    },
+    {
+      "path": "_work/rest_mesh_G_first5.npz",
+      "sha256": "1b9e1ef76b6bab76ccfbc93f57c51e90e5e1abda4c5ea9feeb849624527de547",
+      "bytes": 37116
+    },
+    {
+      "path": "_work/rest_passthrough_I_first5.npz",
+      "sha256": "8b21ecde3b576d085985843ced2516bb47170a8725fba992de3e5e2b163357ad",
+      "bytes": 37104
+    },
+    {
+      "path": "_work/rest_readback_H_first5.npz",
+      "sha256": "1b9e1ef76b6bab76ccfbc93f57c51e90e5e1abda4c5ea9feeb849624527de547",
+      "bytes": 37116
+    }
+  ]
+}

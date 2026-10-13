@@ -1,0 +1,1457 @@
+{
+  "candidate_sha256": "5fa9619d482275036ca8a9bc4c25af3159a5e8d56bccebc827278c0ccf597315",
+  "native_phases": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142
+  ],
+  "duration_seconds": 3.6,
+  "fps": 20,
+  "cameras": {
+    "quarter": {
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "target": [
+        -0.06287820985669512,
+        -0.29790303448872235,
+        1.1092778282385014
+      ],
+      "ortho": 2.6794170159811874
+    },
+    "side": {
+      "direction": [
+        1,
+        0,
+        -0.18
+      ],
+      "target": [
+        0.03511608857227644,
+        -0.3586531721153878,
+        1.1669818911900576
+      ],
+      "ortho": 2.668650413756955
+    },
+    "rear": {
+      "direction": [
+        0.65,
+        -1,
+        -0.35
+      ],
+      "target": [
+        -0.03155050736947467,
+        -0.3460999270778893,
+        1.075964087741631
+      ],
+      "ortho": 2.8598655289567683
+    }
+  },
+  "native_views": [
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p000.png",
+      "sha256": "fda5e038579e327509b74f818de032da8edaa872a8189c0453200bd57bbb8a5e",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p002.png",
+      "sha256": "6185d9e11195be80d2881a197e196682cb78d4bca36ea2d3f9a17bb8610ae658",
+      "frame": 2.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p004.png",
+      "sha256": "99bc234895c72e43355ead40b70edd1ea78cb4d37923f05f18959e72a0ed3af1",
+      "frame": 4.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p006.png",
+      "sha256": "839b0797f008c190bf5b0abbbb5e08cd46645b8f7a79b664418be7f2404cd753",
+      "frame": 6.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p008.png",
+      "sha256": "10bfaf1d62c67b12240e4f73316de070c64282df25ec935f337fc79dcedbfdf6",
+      "frame": 8.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p010.png",
+      "sha256": "b0f1f34de470fa9b8f9b36daeee60a88d9d3a5f6b7d5f41dc3c9fa091fb77201",
+      "frame": 10.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p012.png",
+      "sha256": "19492a5f4d194772331acc40ada138d7b8fb3309a2cdff47fc4ba7da770fb747",
+      "frame": 12.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p014.png",
+      "sha256": "10ca31733d4ecdbe7f470e5679fa0fb0724e6b4538c1f607ddd3413fd0dbd85f",
+      "frame": 14.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p016.png",
+      "sha256": "87ff53487583c297e35fb4edff23da5229b5ea54a140a57d5fdb7a4f8b9d848d",
+      "frame": 16.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p018.png",
+      "sha256": "531845a26e17d4ba27b76fd25804919effe7cfe359ee5115377d9056ca43cec9",
+      "frame": 18.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p020.png",
+      "sha256": "b8fedeff8aadafb4a81443b797db8f172a23ad5e603d8bd736575298fed2a71c",
+      "frame": 20.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p022.png",
+      "sha256": "5b232fb9eb560195fc6e1e0fcb40380659b5cd6b87838a7d703dd24fb4772f64",
+      "frame": 22.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p024.png",
+      "sha256": "cb88c6665ab11c4791837d2c3f946dc392efe7a9705b05f6abded64f58ea1c6b",
+      "frame": 24.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p026.png",
+      "sha256": "d2a25c038d3e2d70c5e1229e1e233ed5488e4663a87f0b55b98b76b6ef9f7c48",
+      "frame": 26.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p028.png",
+      "sha256": "5a94093e98c8addef5d7145dbc90d7e9b65a056d9cab706d9e93616a78efe930",
+      "frame": 28.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p030.png",
+      "sha256": "330ba6fdd0d294ee6b4aa44070026ebc846b5ea90c9329b0a6156c796e5657de",
+      "frame": 30.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p032.png",
+      "sha256": "81b88639b9d2b820a6700916d52c63245421d254d57eba9c177c9ac268dd45ca",
+      "frame": 32.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p034.png",
+      "sha256": "ac36365374652f4941a7623b3766b55946b9d34c14029e3c34a18d689953dc7c",
+      "frame": 34.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p036.png",
+      "sha256": "6a5cd939358f6c23f6b73c416c316d9caaa6987a373fadd0645dea618a15d188",
+      "frame": 36.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p038.png",
+      "sha256": "bbcf5b9346909c785297d9de301711a49ad9a8a3bb1f70f6a3b5b791f296cac5",
+      "frame": 38.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p040.png",
+      "sha256": "957a7cb6ba1d60d4fe4074e17ef42087b292f6914ee93f2e031c4a127c4ee238",
+      "frame": 40.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p042.png",
+      "sha256": "696fdcb760ef067c183fd10ca81009163db944a0a4d9421120f18ba34759e0ff",
+      "frame": 42.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p044.png",
+      "sha256": "fd2088e5f7c8481fc56aa76009d0a362cc054025bb0b8fda72bb9f1e12689d4e",
+      "frame": 44.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p046.png",
+      "sha256": "804a1cf932d9524187a08bfa6667c66f540287616163f8bf03a9e1c267f5264f",
+      "frame": 46.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p048.png",
+      "sha256": "09342cd435e86d1bc9eef4c741a5dcddcd397744aeb92e39a6aa0867bc1f1eff",
+      "frame": 48.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p050.png",
+      "sha256": "cf0dcff7cfbe4c9a813927ee8629fdade3b7564e243986c6fd64659b64586465",
+      "frame": 50.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p052.png",
+      "sha256": "4d5dee9bb2bd3dfb3873bd11ddb48f5308dcc8debe0d39d0b7de927ad751d71f",
+      "frame": 52.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p054.png",
+      "sha256": "aeb35dc4a2b87bb08d932865a98a1f2215cd329f8712b600926e241db6e1ef1e",
+      "frame": 54.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p056.png",
+      "sha256": "47f9a9a491346cd6b30a9a14ec6cdeecb60eea8b984ddbfe256df435f378e262",
+      "frame": 56.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p058.png",
+      "sha256": "fd2dfcce40db71fc20ee851b3edf6f6c819b362fa284a5e5d63067de077a272d",
+      "frame": 58.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p060.png",
+      "sha256": "79bea411e2e1b61093cfbe007c0a1c2c5becce932b507deddb10c9586eb4bab5",
+      "frame": 60.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p062.png",
+      "sha256": "9630f6d18b25fd7c2f86b84fd35c582325c863c8e9c4b42e13a2a762275e1ba7",
+      "frame": 62.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p064.png",
+      "sha256": "cd2021ffd11382b0d22b5cc3db7e073b4876bb871cbbbc199f001f06a0d223b5",
+      "frame": 64.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p066.png",
+      "sha256": "ff5641c5893466a90980602b54bd15da592d9d8d221222c51231139d6490ba3a",
+      "frame": 66.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p068.png",
+      "sha256": "096834369e7f83353412b79d15774ae098df7e195999f2e19d961cc87ccbc55b",
+      "frame": 68.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p070.png",
+      "sha256": "3070f4f89d0f9ac48295f3facfbeb412941b104985ed0f1c645ab68b11764fd1",
+      "frame": 70.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p072.png",
+      "sha256": "ca458d922c8e2442bf2fba3521178ada0570d32536753fd38274968a1e000e3e",
+      "frame": 72.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p074.png",
+      "sha256": "d8cde948d8296b38541d96e272b03e35c63181cb9f406ddb3abea968a96ee9ed",
+      "frame": 74.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p076.png",
+      "sha256": "13dc83c496923fc93b41091ba6eee4d2d35d02d888bb776fc0317f07ab5aaeb7",
+      "frame": 76.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p078.png",
+      "sha256": "3b0b18f7bc15c71cab058ed7738abd6a979b260feb990ffe40b56e53c0027028",
+      "frame": 78.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p080.png",
+      "sha256": "fa5cb873277861c221e6f8f262cca243366c3314352e62d4d4d925564ee96e3c",
+      "frame": 80.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p082.png",
+      "sha256": "f753aba5009ce847e4d88be0827c79a00f2b0450c1ae9f161f3daa0cceee906b",
+      "frame": 82.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p084.png",
+      "sha256": "a3ec2ccc4a3edac69e558fa387fe754556895e839d94d7f796939aba82b2d8ac",
+      "frame": 84.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p086.png",
+      "sha256": "68cf25e269bb6f0a52f2b883ee7a4ed2613a19026db008f16999aebbd5b1b217",
+      "frame": 86.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p088.png",
+      "sha256": "5fac830d71a05a6751f17d6fd1993802709540cae84dc56e53d39c2777249cee",
+      "frame": 88.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p090.png",
+      "sha256": "ee9633a6f01b057c9159734b58cc3a7b4a5bba025f38e54e39818d6d5889ceb8",
+      "frame": 90.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p092.png",
+      "sha256": "6f96508f37fd538a1b1d4bb8df14901b170a5b74a7b0da14406be5be38a12b68",
+      "frame": 92.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p094.png",
+      "sha256": "83941daa1da06becbda3fc7e58387e82759a34ad1a6cedcb7dc0d3950bb1e401",
+      "frame": 94.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p096.png",
+      "sha256": "ed3fd6c2ccef33c16d211f66208ba39b19657a72a64af643ac20349b34787b79",
+      "frame": 96.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p098.png",
+      "sha256": "ca3cc33c16811c651ffeb7f0e8eb85f741513508a91d628b1c8019f2c4a19b94",
+      "frame": 98.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p100.png",
+      "sha256": "3ea6eafd0fc98cb7db87ee5fe333691cc06077cc39b5b9afb5c6c746c42c5e7b",
+      "frame": 100.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p102.png",
+      "sha256": "d7771939d5d259c8067e28c09f7b1f33d14a6d7bf43134a5038a74dba4d90e26",
+      "frame": 102.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p104.png",
+      "sha256": "c420b890419c5ed81f0872d28d59e44bff00d5b41aa6fe43ccf489de88a70a5d",
+      "frame": 104.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p106.png",
+      "sha256": "0621443adfdaff260f13506581b2699c9a4ee4e3a7f275942ed70c217f93f3d6",
+      "frame": 106.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p108.png",
+      "sha256": "41d976e3d5f5da04de2fd7328d640191d9687d5ec339e348648a7974881b5902",
+      "frame": 108.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p110.png",
+      "sha256": "42234ec23c170339aada0418898817f3c6cc92ce806543cb11e1a7a72a33820f",
+      "frame": 110.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p112.png",
+      "sha256": "9abc548063b72504ffd2af322f467b23fb96d3e147863373ed80cd062323e182",
+      "frame": 112.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p114.png",
+      "sha256": "2a5bad322cc6a5d87cc58b1b83fb694b3473e585213a7f068b86a97c3ef18eba",
+      "frame": 114.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p116.png",
+      "sha256": "a815e14175122a198daa8ef1372c7b9d16a24062b2d9fb68244556ffc3075d9f",
+      "frame": 116.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p118.png",
+      "sha256": "5729f7002ba22eb4e1592452f2aa28d70ce9f20b2c089234b7ae3aad49110362",
+      "frame": 118.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p120.png",
+      "sha256": "777270cb6b56fa3db4443fc44a7d92a162f387db8d610ae6a4034e0c26130c29",
+      "frame": 120.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p122.png",
+      "sha256": "abeeeba906d484d7e779ac4fd46dbb90ac413bdd28f1540c3d19f926bc6295e1",
+      "frame": 122.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p124.png",
+      "sha256": "6a7198132ca8e99f34bd9b5f2dccf126a92e24e9b53f073e5ecffe36e950662e",
+      "frame": 124.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p126.png",
+      "sha256": "c4ea3b00814547a031ae4ab1da9d794d79ac81470d3b84740c249854816225d2",
+      "frame": 126.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p128.png",
+      "sha256": "7e00886daddfa5b6640c74a147c6e17cca3d58f0c33eeaadf7835c925e9892f1",
+      "frame": 128.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p130.png",
+      "sha256": "f19176bcfb6e63a3d53deee42328730711e234f3d9da817218abc237c25b6b59",
+      "frame": 130.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p132.png",
+      "sha256": "9e6594e93059c1b083d7bd3c3e43fb05d760da140ddfd4f799a833f6e161399f",
+      "frame": 132.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p134.png",
+      "sha256": "fdf7235d87f5fe99fa6621e8be7841393a2bec9ffce84ece57d929b8bf6d059c",
+      "frame": 134.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p136.png",
+      "sha256": "6b4f3e665d0ec4de4b3c254dd3526ba2b7a4bd28d9055f319f0d160538b42a45",
+      "frame": 136.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p138.png",
+      "sha256": "e94eedad3c3ba34d3631c7c7f28d961a55483ca7e60167eb555afacec34318fe",
+      "frame": 138.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p140.png",
+      "sha256": "c606e324e3888e1331b3ca96e03a87c517c522d1806895b13cb2a9a50dc076d6",
+      "frame": 140.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/quarter/p142.png",
+      "sha256": "b0bebe8f6b3ea1d2fa78a24ab621408577c504ed4ab8592281a7ce57e8f59630",
+      "frame": 142.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p000.png",
+      "sha256": "383210c3a956be40a307e9a9f7eea64699003fed45452a0d075936946ad85fab",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p002.png",
+      "sha256": "d205424d2d12ba50a9af139220a70cd06420a2d7e4f62d6c049532811e785daa",
+      "frame": 2.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p004.png",
+      "sha256": "02381cee01d0a3d98a14a616556358f798fd899d949fd303cd292dc2e7d1a448",
+      "frame": 4.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p006.png",
+      "sha256": "641b26d794b263d276eac1aa28d1ec6654f849dacd14c73459d2ba7e5035aa17",
+      "frame": 6.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p008.png",
+      "sha256": "46624874214e1d65ff2e5c1e852c0902a28944c0810a4aa8add953d19865fe3a",
+      "frame": 8.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p010.png",
+      "sha256": "d9ded57c0474d340bbcbb4754ba11dcc000cb832fbdee0d3a4cbbe6794b9eb91",
+      "frame": 10.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p012.png",
+      "sha256": "bc9696d940d8ae588ef6691aa6dad7dca61479660a447b05d3c65a456624a064",
+      "frame": 12.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p014.png",
+      "sha256": "bf46f6878ad7d141b92e86b3b7c857f7a334ccb3b702c44134a48bcabe4e09dc",
+      "frame": 14.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p016.png",
+      "sha256": "341bf7beff2255d85006c181ec130913461147c68db0e7c1e76430ccd3254a3c",
+      "frame": 16.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p018.png",
+      "sha256": "95af053756b4e2588bac5b3457b8904be6b32956241f88234623b1d6874be7fd",
+      "frame": 18.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p020.png",
+      "sha256": "71d06ee10d507eb6724a5a94cffaea0ba115a731540c1dd65da7beb7f0967242",
+      "frame": 20.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p022.png",
+      "sha256": "d97a849275ccb5d670f796f66322ee03e0288d6fc1f4eb395c4a9cad59dc773b",
+      "frame": 22.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p024.png",
+      "sha256": "417f3d86e0cccecc4412a8b4c12bfea8173095ef417c2a9adbf692862d428445",
+      "frame": 24.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p026.png",
+      "sha256": "66806878678fc9ef2037c2aee11fd6b8b53ddcad7578452e74436a33d02edcca",
+      "frame": 26.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p028.png",
+      "sha256": "35da8d25aea0efa481089de9b3566b3c300d30507b3940b495a408ddec9f8271",
+      "frame": 28.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p030.png",
+      "sha256": "035df39189a2a09240d419780035fc3102fe84f99056bddd410684d80f927675",
+      "frame": 30.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p032.png",
+      "sha256": "8e0ac8baefbd0424ae28eed3abd97a3c48501d3fa03c73c220d99874aba44773",
+      "frame": 32.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p034.png",
+      "sha256": "2a2054dfb0f4b9b4c5df8adc0d3b76cbd6cb7d0ba0824c2a7b06f298978c85fa",
+      "frame": 34.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p036.png",
+      "sha256": "0c5dcbd2d68e3821a00280bb183fdff4252c42ce82e6977efc965614a8e41379",
+      "frame": 36.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p038.png",
+      "sha256": "62ef750f4fd5e2830346a2dcb784bd2b43e12d219dde21097cd56f21ccaba711",
+      "frame": 38.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p040.png",
+      "sha256": "e1eaf1331b5fe39ca086ff1f97676fc6d28cd5b72fe85bf250ab0f3992d7d482",
+      "frame": 40.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p042.png",
+      "sha256": "f77f28f50452d441758a68744d366188f42d25f6bb94f4c4a25764c103d5ebe9",
+      "frame": 42.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p044.png",
+      "sha256": "944825fae1a73b20958640de934164f6dd5662115d80cb793ac9633ecd90da54",
+      "frame": 44.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p046.png",
+      "sha256": "feb471dfaec64d3d4531acc822a31f4c7ae50203369fdd14d8578466aa4ba01d",
+      "frame": 46.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p048.png",
+      "sha256": "583aa07862fe2f291471476679177ad38645ef6e81a0caa216f4ed952e243ad1",
+      "frame": 48.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p050.png",
+      "sha256": "1ad1a17859ae77b81f5bb136c0d30517c9c39f9c89fe23a1973d95a81ab9a1f6",
+      "frame": 50.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p052.png",
+      "sha256": "84d980a9888c92a2e6e02bc1e567837ec49c5eebc19608d6a426fe7026c95481",
+      "frame": 52.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p054.png",
+      "sha256": "d5124d42f8ea67666776a002cf3db84409e1344cfeb973b7621385bca61a2643",
+      "frame": 54.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p056.png",
+      "sha256": "b88a7486e5d25f022f0e12d06b38d6972ecfdcd2675706a42dc49b2f760ad249",
+      "frame": 56.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p058.png",
+      "sha256": "cd0497bdf00b45c5a1461626dd682091dceaa5861b8c8e05eb195d57f46c07d8",
+      "frame": 58.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p060.png",
+      "sha256": "e30f5124414abe1f9faeded17a2274305b0b83bc20ce28668d4c9390d263f397",
+      "frame": 60.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p062.png",
+      "sha256": "beb088864c17eaa2f26985395f850a9675997b354ae5c96af958a75516f5d099",
+      "frame": 62.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p064.png",
+      "sha256": "89e151b9d50433de602f29e613d3a01582e823ef4fd0b341698d61bc0887ee68",
+      "frame": 64.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p066.png",
+      "sha256": "37bdb2afd080ad3969419e04660dd437f1d460d5d8fc6528efb5019752d7daa9",
+      "frame": 66.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p068.png",
+      "sha256": "3452da89813bb85a6cf7f3fb2c7aef504c688dac5dcd1a07897594d90ba10d5d",
+      "frame": 68.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p070.png",
+      "sha256": "997d577d1903a72c7c45d1952617dc5a430bea264e088850b72a453ac58eb873",
+      "frame": 70.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p072.png",
+      "sha256": "adcf0706d218c109b2e11915504858a45fcfd54ddd448b6c836a22b8adb70426",
+      "frame": 72.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p074.png",
+      "sha256": "bbac02c83785859fc3a83251eb08c6e4c30979334496fb4c883809fe5029f517",
+      "frame": 74.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p076.png",
+      "sha256": "4877b8da8ae32f7771a270df78bc068a7accadcb8a19e3272b9cdc0f7a4be0ee",
+      "frame": 76.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p078.png",
+      "sha256": "7d7c310491fca03b9c3d765495648ee36e9c849408851e995bb26f1baa6c26d7",
+      "frame": 78.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p080.png",
+      "sha256": "4dfdfa38f307adc245606c8d46de6d47a019edd66970d194acac626cac6a7d9c",
+      "frame": 80.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p082.png",
+      "sha256": "9bb551d41460a50b7d2fde5d0a1f3fea0ee4000ba19bbf55d0b891389fe3d84d",
+      "frame": 82.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p084.png",
+      "sha256": "88bd8aef41283668013b9ef6266dc598530e02b326f82b41590b83a115d5faee",
+      "frame": 84.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p086.png",
+      "sha256": "95974cb36baeb66e51fce93e27e8446c24fcb80e00dc04f08858c461b72b1806",
+      "frame": 86.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p088.png",
+      "sha256": "787e2a1077ad944e158dbc6d04ea3e1e411f925018b6da67b1fdae2479018d97",
+      "frame": 88.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p090.png",
+      "sha256": "9798bdf64b8dfb2e0de78d572ac776ba9ad3f27f318ce9da40cf4ab9dd660264",
+      "frame": 90.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p092.png",
+      "sha256": "9914f87d199caedf08514461b4128a4f54bd7f9896117c2d460c599c1685308b",
+      "frame": 92.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p094.png",
+      "sha256": "1df25bfdfee5226db48f4b30ee5cd344fb7be534cee379984d5043f142051d2f",
+      "frame": 94.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p096.png",
+      "sha256": "f994d72f1166675ef6a18937fbd2ef6479e9dbb4ecae233af72599c1c93c81e0",
+      "frame": 96.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p098.png",
+      "sha256": "6bad0527c8786ea73797535cf56149ace1132f0df5676e0271f49ab5e9356c78",
+      "frame": 98.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p100.png",
+      "sha256": "fcfef4740584ded41d5068db0fe3b9515c61fdd4f25b303cf825fcfd785f2d7c",
+      "frame": 100.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p102.png",
+      "sha256": "84f7f5c48131464db4935655c3b0ec0ef0ff1931d45d3463247aa18460cf88d9",
+      "frame": 102.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p104.png",
+      "sha256": "8ca3145de2716e2680359b285a69dc19993c3d7c66b3ffd4dcb592bfbb3f79d6",
+      "frame": 104.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p106.png",
+      "sha256": "7fe5870fb4fe9e05e2d9e12be77019fdfc16aa7d033f23d3f8b4ed6837c919e7",
+      "frame": 106.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p108.png",
+      "sha256": "ac6f413d3c063d444b49d087acf06fb93eee5a327129ac5585fa3664c0ab151d",
+      "frame": 108.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p110.png",
+      "sha256": "d13ae52b33a821d8a62a854a81e9845c4efc21c2ba8e2654e86f6f654426e283",
+      "frame": 110.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p112.png",
+      "sha256": "1b885a5793deabc8152ef7039df1fa7d93dd15c0319aa6fbb820dacfafdf2791",
+      "frame": 112.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p114.png",
+      "sha256": "e33694ea21b6d002a6b760dc9eb4ee814fc49aeddeb10f6fd82f71df87e0a689",
+      "frame": 114.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p116.png",
+      "sha256": "9f7161ad969ee6325bde72baf250f8969383823be2f936bc1d1b7715ee85839a",
+      "frame": 116.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p118.png",
+      "sha256": "9a6941965c89b0cbb7ce2dd7b38a90033f16b3abaa307ccd703e3f569a465c42",
+      "frame": 118.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p120.png",
+      "sha256": "c42eed437ac714493231724356f00570b2e57c9872aa603d96eaf8cb7bef984d",
+      "frame": 120.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p122.png",
+      "sha256": "90bebfc151d6c24c37fb5f6956e55c8409d7490a6b2ac7d62dc2c6dd83c792cc",
+      "frame": 122.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p124.png",
+      "sha256": "3899550d270d1b879c190cfcdc07e129e52b3b462ea991054b6ee6d454297c5c",
+      "frame": 124.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p126.png",
+      "sha256": "af216aec03b9c8b7402c8c75ffeb5ef2b117e034a9b1ea5cd5a1a123b4c178b1",
+      "frame": 126.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p128.png",
+      "sha256": "78faafc9f3d849560a1e1950b948743126b1858d065b81afbf70243a329e5082",
+      "frame": 128.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p130.png",
+      "sha256": "941884e2e101c82d9ea0619ed4662fa85115af4797168e5be0c3ac2f8639551e",
+      "frame": 130.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p132.png",
+      "sha256": "3116237046f22174004f2152f1f5184143ba4c700cd637e58e64c4eb7424b2c6",
+      "frame": 132.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p134.png",
+      "sha256": "b6caa6ffaa04a1c2cc6468fbd69375a70f03d054762e41966fcdf495a71c1439",
+      "frame": 134.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p136.png",
+      "sha256": "31f799fd8e7d90a34067c05e784564d12807acbb2e48c84e24fd8d05fd9c4d81",
+      "frame": 136.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p138.png",
+      "sha256": "6d71002c1b9ecad8e961ee52c1d75ae1d54c1600ad7ed79c47f429f32f3d5c23",
+      "frame": 138.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p140.png",
+      "sha256": "da052c2f7f4416350c969ada4dcf223bf98538b01c8d3b21514dd74af14683b1",
+      "frame": 140.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/side/p142.png",
+      "sha256": "b1aace677b11ab18776228910dff4588f9caf7a21aa21302d7e2487ceff64c26",
+      "frame": 142.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p000.png",
+      "sha256": "0a145fb5bed3402c3fe51358084e15f56edd4e1a4fda63b50c72fa0aa311cb8e",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p002.png",
+      "sha256": "b3427a5a72ea2aeb8e274a942ca036a2e6f3dc10c07c1f7aa4da0b46bb89f5f4",
+      "frame": 2.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p004.png",
+      "sha256": "92285b6844f056460881a845b143ccaec63cdfe864fd219b059101163fb79db2",
+      "frame": 4.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p006.png",
+      "sha256": "befcfc839989887d707bf8eb16ad9c10d963bd3f75e8d261a2b8409a269fd571",
+      "frame": 6.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p008.png",
+      "sha256": "5cb55f7c440fa7b04227f4a2a7ef197137c91982b87a9aace03bbc9327e07812",
+      "frame": 8.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p010.png",
+      "sha256": "1e719b6296608118f6f780d9ef19c3b53502735789ba3f53f56b98ea0b0f420d",
+      "frame": 10.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p012.png",
+      "sha256": "0490107139d180664e860a3ddea5a05024a1ea0c7091af242e54c50b0e274f27",
+      "frame": 12.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p014.png",
+      "sha256": "15b002fdc8d051f5d1e72d89c604b9696d610a7a6a7683b7a91c4c375dedd243",
+      "frame": 14.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p016.png",
+      "sha256": "0485c4c046110419adf4468f83c44a4947344e7a8814324c8b51c734d3b32abd",
+      "frame": 16.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p018.png",
+      "sha256": "066e4d5c4092dbd9ef1d98f634a543d31bf5e293c705402565ebef8d3bbb4ec2",
+      "frame": 18.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p020.png",
+      "sha256": "f799740bb014b5a8ecbc17f8ea08c21a3f1ad9cd960fde9aaab6bc8a386e587e",
+      "frame": 20.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p022.png",
+      "sha256": "2378092cf2fac8a118ad04da7209f59ddc1b8fe338142b11f1b673466001707c",
+      "frame": 22.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p024.png",
+      "sha256": "54fda6e8b00da240649e1fd4f6e303c4245862ae3a24d4f946e764ef4b8dcd04",
+      "frame": 24.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p026.png",
+      "sha256": "93c5581e3d661df466705ce2e52e32b1bf9da1b9722f6773c1fc33f5a1cb31c3",
+      "frame": 26.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p028.png",
+      "sha256": "3b669ef583ea0b08cd96f8477af7880952fab542cf2dc342a38e11305243d6f7",
+      "frame": 28.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p030.png",
+      "sha256": "93d79bfbf12839e85d82b66f15824374d3b01005f48c015d32e66e8ce657c0ef",
+      "frame": 30.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p032.png",
+      "sha256": "a22d26172d1ca206b4a139753bbb175b776a753836cbc39993ea6cbceb032ac4",
+      "frame": 32.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p034.png",
+      "sha256": "9b5c8668fa625f55f609983f8fa29f7aa3a744c03f06b6f8901c44a04ff53d74",
+      "frame": 34.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p036.png",
+      "sha256": "e30584bdeeac202e0f7223bad8eeb821936ce45ba8d676374fa1cbd0da62f4b6",
+      "frame": 36.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p038.png",
+      "sha256": "19b842e7e1f107fd2a02e652a33b8b7f26c3afdbb5a3164e5be9e9906df1c199",
+      "frame": 38.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p040.png",
+      "sha256": "a352213f516e87292fbd9b1f0478eac7f1a77657463418ea88b51f99f21f2d9e",
+      "frame": 40.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p042.png",
+      "sha256": "7a148a624228c47f85e7abe1885edd093b4f77ff55fa54a86f83602a5c6ef1df",
+      "frame": 42.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p044.png",
+      "sha256": "ddecce3bcfa283b3030ae04c1c056ba531de793b14347b991636b5f6858df145",
+      "frame": 44.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p046.png",
+      "sha256": "4caa2d12510528a23e67ce02931ffd3cdd44726036000e54b7914a4a89afe674",
+      "frame": 46.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p048.png",
+      "sha256": "88e523ceefd5b40b2b1b44cafd28a1ecaa0b3ff89fdc7ea7868d5a5f1373bc04",
+      "frame": 48.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p050.png",
+      "sha256": "aee1eb95f2a18e7771f0728aade091f822f5716295eda817752cbc7ca8375fda",
+      "frame": 50.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p052.png",
+      "sha256": "80d2c55c99b10ee7f489233bd94e579148f2211ac00af08013c9a83aacbc0ffb",
+      "frame": 52.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p054.png",
+      "sha256": "30ae82b36c7d47165513faa8a285519e63a864898560e69a948b56f0edd2b313",
+      "frame": 54.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p056.png",
+      "sha256": "94b3583b210d76a4bff1ae73e6d6a5be9d4406001262e5a9b6e15433b4c454ed",
+      "frame": 56.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p058.png",
+      "sha256": "392e4b57fe0c9e358c08deb41cc1981a96dbece37c9a596f1e5d653f02289577",
+      "frame": 58.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p060.png",
+      "sha256": "664af2a28bb49590f2c0b10c52f048fb8cdfa1c4c2a190341dd732e8471ef97f",
+      "frame": 60.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p062.png",
+      "sha256": "8d5983e5f1cbeccf84dd0816a4cc08e9a32a365251013d93f94a9d9fd52caa99",
+      "frame": 62.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p064.png",
+      "sha256": "76852776f9533ed7a83bbf289b9067645eca8320abd45db8e42456c96ec3eab3",
+      "frame": 64.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p066.png",
+      "sha256": "502514df80ee71fa877c84f6b12ed8817414a36a1605e8b8cebe7ba7710c3e36",
+      "frame": 66.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p068.png",
+      "sha256": "6d396fe2bca5eca8db23dda03e4e1ab875b1beab221feb7648523837e0f17416",
+      "frame": 68.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p070.png",
+      "sha256": "54f9945c2a975a63fad9ca7b8fd2ac1d79574a774f72568fc2c1223ed6db0a6d",
+      "frame": 70.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p072.png",
+      "sha256": "4ba1483bc4c83c8a67912c378e077871abe43d63848b72a2b512576f47dd9109",
+      "frame": 72.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p074.png",
+      "sha256": "32db1a20681cfaf81d47e1f90a3bbbabf747446cbc206410c004783ec4132646",
+      "frame": 74.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p076.png",
+      "sha256": "de55e8a307fdb11dd853245c137cbfb7fa321c16c5b0e6e8ce6192b7e68d8de1",
+      "frame": 76.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p078.png",
+      "sha256": "b6188c47db3a481db43aeb347cb6162e083ed47e25acf1f49b3c0d00557a29e8",
+      "frame": 78.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p080.png",
+      "sha256": "37526aecfa5513b2f9c5edef8e6c3b29cd65239bd018301596035fb2c9f3eacf",
+      "frame": 80.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p082.png",
+      "sha256": "a7175da791becda9f550673602e98ac317d8bb693a3194a9f8cb00792bb86d06",
+      "frame": 82.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p084.png",
+      "sha256": "b986f35dd52fa554fed97889fb2d69c7f2707b902e194363903274e424f2f324",
+      "frame": 84.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p086.png",
+      "sha256": "e83efacbe1c87da7565d8b30cc16fe0e62b733a2e268a15d474e6738c839c7ad",
+      "frame": 86.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p088.png",
+      "sha256": "851887eaecee51a0e26173c3de79eb26a4a164e46ea2882a100c9666bee44e15",
+      "frame": 88.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p090.png",
+      "sha256": "4ae6633e6c9ce8f59a8acd566d676f1b69c7421640008b8e3144bd7dbc9dd178",
+      "frame": 90.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p092.png",
+      "sha256": "bd540451f686978d62084fc33e54ed5556129bccebb8c0d675aa15913d24a413",
+      "frame": 92.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p094.png",
+      "sha256": "16394add00d9e4234a9416e447d7e619861d17cc65a850ac70145461f158ae60",
+      "frame": 94.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p096.png",
+      "sha256": "0f3d0fc513b6f663aa96597e28f005a9e98d354900d2a428d4b3216a1840297a",
+      "frame": 96.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p098.png",
+      "sha256": "b4249219562d2c20cc914ddd8612e0b560f5da5a887c75df894f988df6a0dcc4",
+      "frame": 98.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p100.png",
+      "sha256": "7278bf61bb8732435e4c4bf0c0aa53547b0afcc48d431a330524892d577850c9",
+      "frame": 100.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p102.png",
+      "sha256": "3a41055686bbea13963f01156330e6fde335fcd05e1d8d87b664038be25cef55",
+      "frame": 102.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p104.png",
+      "sha256": "b06408d64316b3ffb566c5656c6eb0fc5d46a0aa91b54332c11cddd839eb2f14",
+      "frame": 104.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p106.png",
+      "sha256": "386b9d926eb481ca586b9f70d6d2cf4e536a3732c80180011806f56c62e4d4b3",
+      "frame": 106.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p108.png",
+      "sha256": "97b5b6036773bf005f4ddb045e00ad14fdd6be2604457c4ee9877be87c995ce4",
+      "frame": 108.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p110.png",
+      "sha256": "444ab1af2eb280392da43fb0d5f505fcf299da2d96a6ba286dcc973e79ffd321",
+      "frame": 110.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p112.png",
+      "sha256": "2c6869f087bbd9721aec164f1625ea1e3d18d99f3044b5eaee5ec50f3cfc345f",
+      "frame": 112.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p114.png",
+      "sha256": "a883cdc8bc22532177ffe1e58cc7831ec2621dfdc1713ca1a661d37616c21475",
+      "frame": 114.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p116.png",
+      "sha256": "72ec3543fb226259ace6f588ac8e5c4c5f795e296c4c91e864ff0115a6a069d4",
+      "frame": 116.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p118.png",
+      "sha256": "f476e41ce21f6eeea3ccc3d5a8951a16869ebd16093bba11d288b103ce4b10aa",
+      "frame": 118.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p120.png",
+      "sha256": "b5e7b76f531faeec33b29b2d7f83b8a14fb58bff38aecdd1af42a0164a3ed3b7",
+      "frame": 120.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p122.png",
+      "sha256": "4aa2318c24b51b099ea0aee96353d3e9d95a1f11411a7fb0a00fdde850ab988f",
+      "frame": 122.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p124.png",
+      "sha256": "c465ebbf3ee17e1d89f7d3d80c071f634ee19995a5a69f74b0c4cf9e274adea2",
+      "frame": 124.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p126.png",
+      "sha256": "76b8383b7775a7ab7aad2852b648047f0f0c57db77d48249ed58b67a996708e9",
+      "frame": 126.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p128.png",
+      "sha256": "d3801b863bdf54bfa1e9aab008801c2c037f152221347f5458486fe6d4fa4052",
+      "frame": 128.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p130.png",
+      "sha256": "5ee460669480b2194adc9145e15a618c6c8080e8ac637d81d96926bf818b8bdb",
+      "frame": 130.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p132.png",
+      "sha256": "7a8c399dd1ab31b39880ecf353fd19bdfc4c5685dd26a05516b1c52c6b8a8aa7",
+      "frame": 132.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p134.png",
+      "sha256": "bc3a6d1ab8913bd9d1df3d361dfeb2aab9e856c1366cf1fcaeec93c29a58f36e",
+      "frame": 134.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p136.png",
+      "sha256": "6f013fbf8e6bb01374d4666a94984b46a6882dafabff6cda1e03187ba895d7c1",
+      "frame": 136.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p138.png",
+      "sha256": "3b34e34669de0191bb71460e10c9a4bc937986b7ccbb8150e00992168e5db048",
+      "frame": 138.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p140.png",
+      "sha256": "d9b81a0a21685ad49ba36e15bc2ef46f283ea62c2530bf8e33d59f8fde5a7a24",
+      "frame": 140.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/rear/p142.png",
+      "sha256": "388c6b7f056d4fd45f4900508426e653bb92ab5b9a01cce5168057c4dc74848b",
+      "frame": 142.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/close/front.png",
+      "sha256": "00c4c8a3ba2df4a6af33cd2c7ea2d98a5911abcb195e8a6aa7b7ab0654df6098",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/close/right.png",
+      "sha256": "e10c387f9d59d900d24d54031d4f406b6aebde7f19acd6b3bd333ebb4ac0cf33",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/close/left.png",
+      "sha256": "1d494e7b4611a17bc6ad4b74d2e0f6d2b58e37a61fe97263498b12e030f49d10",
+      "frame": 0.0
+    },
+    {
+      "path": "art/cataphract/review/relaxed_idle_r109/_work/renders/head_shake/close/back.png",
+      "sha256": "400f70b6ac6d7795f61aad2fd806b1765b3fb7a9ff983d8833dc4c71283ab4de",
+      "frame": 0.0
+    }
+  ],
+  "lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "method": "Native saved candidate, fixed-camera Cycles16/OptiX with established sprite lights. One steel finish; full recovery/loop. No hierarchy facing rotation, scene rewrite or sprite edits."
+}

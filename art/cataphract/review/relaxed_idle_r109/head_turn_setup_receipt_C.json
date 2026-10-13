@@ -1,0 +1,34 @@
+{
+  "source": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_turn_R97B.blend",
+  "source_sha256": "b62e8a3adf06a22a9b455008271c97cfaea498ad788887cbfdf619795022bfa3",
+  "setup": "art/cataphract/review/relaxed_idle_r109/_work/head_turn_Native_Setup_C.blend",
+  "setup_sha256": "e206d70610bee6e18c1d45216f993d182be7a0b147e67d2f9c3154d939a907af",
+  "helmet_approval": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+  "cloth_solver": "Blender4.4 native Cloth with exact preserved flat tailoring rest pattern. Otherwise probe B settings/input/colliders unchanged. No post-bake output fitting.",
+  "colliders": [
+    "R97_Cataphract_R83_Full_Original_Torso",
+    "R97_Cataphract_R83_Full_Original_boots",
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+    "Cataphract_R13_Arched_Tail_Opening_Leather",
+    "Cataphract_R6_Curved_Saddle_Seat",
+    "Cataphract_R6_Curved_Pommel",
+    "Cataphract_R6_Curved_Cantle",
+    "Cataphract_Varangian_Gloved_Hands_R2",
+    "R97_R72_10_00",
+    "R97_R72_10_01",
+    "R97_R72_10_02"
+  ],
+  "goal_support": {
+    "collar15": 1,
+    "transition15": 0.55,
+    "free255": 0.1
+  },
+  "period_frames": 144,
+  "maximum_cycles": 10,
+  "scope": "Idle cloth candidate; original complete actions retained. No author/production/game approval.",
+  "cache_version": "C",
+  "preserved": "Mass, tension/shear/bending stiffness, wind/noise, original mesh/UV and pin support unchanged from probe A.",
+  "physical_pattern_sha256": "3a4d80b47dc36a790d8d517b9b9eb811ce4e058d4ef8acfae1f27e21c1720adc"
+}
