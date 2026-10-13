@@ -1,0 +1,89 @@
+== 19:06 (21519866) LogOutput.log sha256=215198668d55c7435e6c7987a8ccc3edb1487746681d0f30c3b33a04bb912324 lines=1704
+  [must be 0 (U-36)] 'declares no GUID': 0
+  [must be 0 (D2-01)] 'conflict at RVA': 0
+  [must be 0 (D2-01)] '[HYBRID] startup inactive': 0
+  [must be 0 (D2-01)] '[HYBRID] failed closed': 0
+  [must be 0 (D1-02)] 'Path is empty': 0
+  [must be 0 (D1-02)] 'Armorer UI startup failed': 0
+  [must be 0 (D1-02)] 'Medium goods startup failed': 0
+  [must be 0 (D1-02)] 'Fish Market extension disabled': 0
+  [must be 0 (D1-02)] 'Fish market disabled': 0
+  [must be 0 (D1-02)] 'Medium native market integration disabled': 0
+  [must be 0 (D1-02)] 'Armorer native controls unavailable': 0
+  [expected (positive)] '[HYBRID] loaded version=0.1.4': 1 at [995]
+  [expected (positive)] '[HYBRID] controller coexistence': 1 at [997]
+  [expected (positive)] '[HYBRID] controller-installed version=0.1.4': 1 at [998]
+  [expected (positive)] '[HYBRID] Border Rider exact identity owner ready': 1 at [1190]
+  [expected (positive)] 'Loading [Border Rider approved action bank 0.1.1]': 1 at [973]
+  [expected (positive)] '[BR_R138] startup refused': 1 at [974]
+  [expected (positive)] 'Armorer native GUI ready': 1 at [869]
+  [expected (positive)] 'Medium market attached to native mode 57': 1 at [1177]
+  [expected (positive)] 'medium_goods stage=hooks': 1 at [992]
+  [expected (positive)] 'medium_goods stage=scenario_ui': 1 at [1178]
+  [expected (positive)] 'Fishing Wharf runtime enabled': 1 at [1025]
+  [expected (positive)] 'Fish entry attached to native Market': 1 at [1172]
+  [expected (positive)] 'Mod has no info.json': 3 at [32, 33, 34]
+  [expected (positive)] 'Mod has no sprite logo': 16
+  [expected (positive)] 'ABI guard: all 29': 1 at [868]
+  [use-time (play evidence)] '[HYBRID] melee-decision': 0
+  [use-time (play evidence)] '[HYBRID] native-melee-observed': 0
+  [use-time (play evidence)] '[HYBRID] melee-path': 0
+  [use-time (play evidence)] 'Armorer panel shown': 0
+  [use-time (play evidence)] 'Medium native trade panel requested': 0
+  [use-time (play evidence)] 'Medium native trade panel bound': 0
+  [use-time (play evidence)] 'THEME_MAP_BEGIN': 1 at [1218]
+  [use-time (play evidence)] 'placed in the editor': 23
+  last line naming Border Rider or [HYBRID]: 1190
+  editor placements by unit (Byzantine units plugin): {'FireSiphoner': 7, 'Vanguard': 16}
+  folders without info.json: ['ByzantineCombatAudio', 'ByzantineHopliteBalance', 'ByzantineTeamHeraldry']
+== 20:43 (0ADBC14B) LogOutput.log sha256=0adbc14bc6f3cb78b5b0fbe3d6052d0c995f2b61803c78eda2f0ffbaabac6413 lines=5937
+  [must be 0 (U-36)] 'declares no GUID': 0
+  [must be 0 (D2-01)] 'conflict at RVA': 0
+  [must be 0 (D2-01)] '[HYBRID] startup inactive': 0
+  [must be 0 (D2-01)] '[HYBRID] failed closed': 0
+  [must be 0 (D1-02)] 'Path is empty': 0
+  [must be 0 (D1-02)] 'Armorer UI startup failed': 0
+  [must be 0 (D1-02)] 'Medium goods startup failed': 0
+  [must be 0 (D1-02)] 'Fish Market extension disabled': 0
+  [must be 0 (D1-02)] 'Fish market disabled': 0
+  [must be 0 (D1-02)] 'Medium native market integration disabled': 0
+  [must be 0 (D1-02)] 'Armorer native controls unavailable': 0
+  [expected (positive)] '[HYBRID] loaded version=0.1.4': 1 at [995]
+  [expected (positive)] '[HYBRID] controller coexistence': 1 at [997]
+  [expected (positive)] '[HYBRID] controller-installed version=0.1.4': 1 at [998]
+  [expected (positive)] '[HYBRID] Border Rider exact identity owner ready': 1 at [1190]
+  [expected (positive)] 'Loading [Border Rider approved action bank 0.1.1]': 1 at [973]
+  [expected (positive)] '[BR_R138] startup refused': 1 at [974]
+  [expected (positive)] 'Armorer native GUI ready': 1 at [869]
+  [expected (positive)] 'Medium market attached to native mode 57': 1 at [1177]
+  [expected (positive)] 'medium_goods stage=hooks': 1 at [993]
+  [expected (positive)] 'medium_goods stage=scenario_ui': 1 at [1178]
+  [expected (positive)] 'Fishing Wharf runtime enabled': 1 at [1025]
+  [expected (positive)] 'Fish entry attached to native Market': 1 at [1172]
+  [expected (positive)] 'Mod has no info.json': 3 at [32, 33, 34]
+  [expected (positive)] 'Mod has no sprite logo': 16
+  [expected (positive)] 'ABI guard: all 29': 1 at [868]
+  [use-time (play evidence)] '[HYBRID] melee-decision': 0
+  [use-time (play evidence)] '[HYBRID] native-melee-observed': 0
+  [use-time (play evidence)] '[HYBRID] melee-path': 0
+  [use-time (play evidence)] 'Armorer panel shown': 0
+  [use-time (play evidence)] 'Medium native trade panel requested': 0
+  [use-time (play evidence)] 'Medium native trade panel bound': 0
+  [use-time (play evidence)] 'THEME_MAP_BEGIN': 1 at [1337]
+  [use-time (play evidence)] 'placed in the editor': 112
+  last line naming Border Rider or [HYBRID]: 1190
+  editor placements by unit (Byzantine units plugin): {'Vanguard': 16, 'Sentinel': 7, 'IconBearer': 2, 'FireSiphoner': 20, 'Varangian (sword_shield)': 5, 'Varangian (danish_axe)': 62}
+  folders without info.json: ['ByzantineCombatAudio', 'ByzantineHopliteBalance', 'ByzantineTeamHeraldry']
+== installed bytes vs receipts (read-only)
+  ByzantineMountedHybrid/ByzantineMountedHybrid.dll: 4CDCF064 MATCH
+  ByzantineMountedHybrid/info.json: 4E9C1E0E MATCH
+  ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll: CCC69AA4 MATCH
+  ByzantineBorderRiderActions/info.json: 4C5F6785 MATCH
+  ByzantineArmorerUI/ByzantineArmorerUI.dll: BE1DE023 MATCH
+  ByzantineArmorerUI/info.json: 9FE5A37E MATCH
+  ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll: E39ABDD2 MATCH
+  ByzantineGoodsIntegration/info.json: 867CE5D6 MATCH
+  ByzantineNaval/ByzantineNaval.dll: A8CDE536 MATCH
+  ByzantineNaval/info.json: 9D4A434D MATCH
+  Assembly-CSharp.dll: bc8b6a39 (pin bc8b6a39)
+  journal lines=411; lines after 327 naming one of the five folders: []

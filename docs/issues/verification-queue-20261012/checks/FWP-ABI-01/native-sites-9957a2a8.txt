@@ -1,0 +1,37 @@
+PASS AbiCheck --native exit 0 on the fixture (every shape links)
+FAIL summary line does not say 12 plugin native sites: Native: 1 SE byte patterns, 1 located in CrusaderDE.dll (F883C5CEFDAE); 4 plugin native sites checked.
+FAIL ArmorerFromRva: 0 sites (expected 2); warnings []; errors [] (ldc.i4; conv.i8; ldc.i4.0; call FromRva(uint64,int32))
+FAIL GuardRva: 0 sites (expected 1); warnings []; errors [] (ldc.i4 into int rva of a plugin guard)
+FAIL BaseRva: 0 sites (expected 1); warnings []; errors [] (ldc.i4 into int baseRva)
+PASS ConstRva: 1 site(s), 1 SE overlap(s) (const int SiteRva)
+PASS Pattern: 1 site(s), 1 SE overlap(s) (ldstr byte pattern)
+PASS LegacyFromRva: 1 site(s), 1 SE overlap(s) (ldc.i8 into a one-argument FromRva(uint64 rva))
+FAIL FromRvaOffset: 0 sites (expected 1); warnings []; errors [] (FromRva(0x1FF0, 16): the hook lands on rva + offset)
+FAIL FromRvaUnsigned: 0 sites (expected 1); warnings []; errors [] (ldc.i4; conv.u8)
+FAIL InstanceGuard: 0 sites (expected 1); warnings []; errors [] (callvirt instance Check(int rva): the receiver is not an argument)
+FAIL CtorGuard: 0 sites (expected 1); warnings []; errors [] (newobj Guard(int rva))
+FAIL InitSetterAfterRva: 0 sites (expected 1); warnings []; errors [] (ldc.i4 rva, then new Holder { X = 5 } with an init-only setter)
+FAIL OffsetIsNotRva: 1 sites (expected 0); warnings [Fixture.Install:FromRva [0x2000,+16) overlaps the SE hook pattern at 0x2000 (+15)]; errors [] (FromRva(parameter, 0x2000): the old scanner read the offset as the RVA)
+PASS OffsetNotConstant: 0 site(s), 0 SE overlap(s) (FromRva(0x2000, parameter): the hooked address is unknown)
+PASS Local: 0 site(s), 0 SE overlap(s) (RVA stored in a local first)
+PASS Arithmetic: 0 site(s), 0 SE overlap(s) (rva computed as 0x1FF0 + 16)
+PASS BranchJoin: 0 site(s), 0 SE overlap(s) (rva chosen by a branch (cond ? 0x2000 : 0x2004))
+PASS Dup: 0 site(s), 0 SE overlap(s) (rva taken from dup)
+PASS NotAnRvaName: 0 site(s), 0 SE overlap(s) (parameters named rvaCount and count)
+PASS DataSection: 0 site(s), 0 SE overlap(s) (FromRva(0x5004): data, not code)
+PASS InitSetter: 0 site(s), 0 SE overlap(s) (rva from a parameter, then a constant and an init-only setter)
+PASS with a baseline SE lacking the hook, AbiCheck exits 2
+FAIL ArmorerFromRva: baseline errors [], expected 1
+FAIL GuardRva: baseline errors [], expected 1
+FAIL BaseRva: baseline errors [], expected 1
+PASS ConstRva: NEW conflict reported as ERROR against the baseline SE
+PASS Pattern: NEW conflict reported as ERROR against the baseline SE
+PASS LegacyFromRva: NEW conflict reported as ERROR against the baseline SE
+FAIL FromRvaOffset: baseline errors [], expected 1
+FAIL FromRvaUnsigned: baseline errors [], expected 1
+FAIL InstanceGuard: baseline errors [], expected 1
+FAIL CtorGuard: baseline errors [], expected 1
+FAIL InitSetterAfterRva: baseline errors [], expected 1
+FAIL OffsetIsNotRva: baseline errors [Fixture.Install:FromRva [0x2000,+16) overlaps the SE hook pattern at 0x2000 (+15): NEW with this SE], expected 0
+FAIL a non-site shape was flagged against the baseline SE
+20 FAILED, 16 passed (native-sites)

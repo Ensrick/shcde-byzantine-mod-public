@@ -1,0 +1,37 @@
+PASS AbiCheck --native exit 0 on the fixture (every shape links)
+PASS summary line: 12 plugin native sites checked
+PASS ArmorerFromRva: 2 site(s), 1 SE overlap(s) (ldc.i4; conv.i8; ldc.i4.0; call FromRva(uint64,int32))
+PASS GuardRva: 1 site(s), 1 SE overlap(s) (ldc.i4 into int rva of a plugin guard)
+PASS BaseRva: 1 site(s), 1 SE overlap(s) (ldc.i4 into int baseRva)
+PASS ConstRva: 1 site(s), 1 SE overlap(s) (const int SiteRva)
+PASS Pattern: 1 site(s), 1 SE overlap(s) (ldstr byte pattern)
+PASS LegacyFromRva: 1 site(s), 1 SE overlap(s) (ldc.i8 into a one-argument FromRva(uint64 rva))
+PASS FromRvaOffset: 1 site(s), 1 SE overlap(s) (FromRva(0x1FF0, 16): the hook lands on rva + offset)
+PASS FromRvaUnsigned: 1 site(s), 1 SE overlap(s) (ldc.i4; conv.u8)
+PASS InstanceGuard: 1 site(s), 1 SE overlap(s) (callvirt instance Check(int rva): the receiver is not an argument)
+PASS CtorGuard: 1 site(s), 1 SE overlap(s) (newobj Guard(int rva))
+PASS InitSetterAfterRva: 1 site(s), 1 SE overlap(s) (ldc.i4 rva, then new Holder { X = 5 } with an init-only setter)
+PASS OffsetIsNotRva: 0 site(s), 0 SE overlap(s) (FromRva(parameter, 0x2000): the old scanner read the offset as the RVA)
+PASS OffsetNotConstant: 0 site(s), 0 SE overlap(s) (FromRva(0x2000, parameter): the hooked address is unknown)
+PASS Local: 0 site(s), 0 SE overlap(s) (RVA stored in a local first)
+PASS Arithmetic: 0 site(s), 0 SE overlap(s) (rva computed as 0x1FF0 + 16)
+PASS BranchJoin: 0 site(s), 0 SE overlap(s) (rva chosen by a branch (cond ? 0x2000 : 0x2004))
+PASS Dup: 0 site(s), 0 SE overlap(s) (rva taken from dup)
+PASS NotAnRvaName: 0 site(s), 0 SE overlap(s) (parameters named rvaCount and count)
+PASS DataSection: 0 site(s), 0 SE overlap(s) (FromRva(0x5004): data, not code)
+PASS InitSetter: 0 site(s), 0 SE overlap(s) (rva from a parameter, then a constant and an init-only setter)
+PASS with a baseline SE lacking the hook, AbiCheck exits 2
+PASS ArmorerFromRva: NEW conflict reported as ERROR against the baseline SE
+PASS GuardRva: NEW conflict reported as ERROR against the baseline SE
+PASS BaseRva: NEW conflict reported as ERROR against the baseline SE
+PASS ConstRva: NEW conflict reported as ERROR against the baseline SE
+PASS Pattern: NEW conflict reported as ERROR against the baseline SE
+PASS LegacyFromRva: NEW conflict reported as ERROR against the baseline SE
+PASS FromRvaOffset: NEW conflict reported as ERROR against the baseline SE
+PASS FromRvaUnsigned: NEW conflict reported as ERROR against the baseline SE
+PASS InstanceGuard: NEW conflict reported as ERROR against the baseline SE
+PASS CtorGuard: NEW conflict reported as ERROR against the baseline SE
+PASS InitSetterAfterRva: NEW conflict reported as ERROR against the baseline SE
+PASS every non-site shape stays OK against the baseline SE (no false conflict)
+ALL 35 CHECKS PASSED (native-sites)
+exit=0
