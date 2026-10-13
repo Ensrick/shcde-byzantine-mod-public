@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-12",
+  "issue": "X-ORDERS-03",
+  "state": "REJECTED RUN GARMENTS",
+  "author_report": "The mantle is clipping with the shield and the model's shoulder's clip through the mantle.",
+  "author_clarification": "the run preview, I didn't look at the alert",
+  "source_commit": "495a655791",
+  "failed_scene": {
+    "path": "../../../AppData/Local/Temp/hospitaller-mantle-head-r23-20261011/run_a/inspection_frozen.blend",
+    "sha256": "7838321c98551a4ece7057c37de07abe23226a48cbb1fa9ad73b81df875df5e8"
+  },
+  "failed_video": {
+    "path": "../../../Downloads/Crusader_Sword_Shield_Run_R23.mp4",
+    "sha256": "7f1bc21a209725703602bbe86e681b0e1da35baae1a46ea200eaf6ec51e64f0c",
+    "bytes": 1131747
+  },
+  "scope": "Run mantle/shoulder/shield failure only; R23 alert remains unreviewed, no approval or rejection inferred.",
+  "protected": "Exact raised-head R23 run motion, equipment, native colour, wind and old media; no deployment.",
+  "red_result": {
+    "samples": 9,
+    "collision_mask": {
+      "group": "Clothed review fixed neckline exclusion",
+      "vertices": 456,
+      "hard_pins": 150
+    },
+    "maximum_left_pairs": 366,
+    "maximum_right_pairs": 295,
+    "maximum_shield_pairs": 402
+  },
+  "evidence": [
+    {
+      "path": "D:/SHCDE_Art_Review/hospitaller-run-mantle-r24-20261012/baseline.json",
+      "sha256": "f27d17dcbcf450bbe61bd9ae3d0fd72c24ac50f146b8ffbbca43776d1f7dfd44"
+    },
+    {
+      "path": "D:/SHCDE_Art_Review/hospitaller-run-mantle-r24-20261012/baseline_job/completed.json",
+      "sha256": "f9f92651370826f3fdbac1bd5eb9e9bc62ce3ecf9dedeb27e71e66166ac5d7f0"
+    },
+    {
+      "path": "D:/SHCDE_Art_Review/hospitaller-run-mantle-r24-20261012/baseline_job/producer.log",
+      "sha256": "9dcc7c014e1baec0f0f1d02178200ac3aafb19e361213165b183154521622108"
+    }
+  ],
+  "installation": "Not applicable; source-preview correction only. No game/install/log changes.",
+  "candidate_status": "Fresh native run mantle is an unverified trial; do not promote from the alert result."
+}

@@ -39,7 +39,21 @@ Hospitaller route, so current explicit action records select the source.
 Large new artifacts belong on D:/SHCDE_Art_Review/hospitaller-run-mantle-r24-20261012;
 C: has approximately1.25GiB free. Do not delete/move other sessions' output.
 
-Observed: author's run review is FAILED. Reproduced cause and candidate status
-are not yet known. No installation or game log collection applies to this
+Observed: author's run review is FAILED. The actual R23 run surfaces reproduce
+both upper-arm/shoulder and shield crossings across nine phases121..151. Right
+contacts108..295 all belong to inherited collision-excluded triangles; most
+left contacts are excluded too. Shield/equipment crossings range48..402 and
+the actual closed board also contains mantle vertices. These are independent
+run measurements, not the alert's narrow coordinate-window result.
+
+`diagnose.py` selects actual source-weighted Shoulder/Arm triangles on BOTH
+sides, checks all visible shield parts, and separately records signed-nearest
+board containment. The source is RED before changing it. `build.py` tests the
+R23 alert's corrected exclusion, closed source-tracked inputs and bounded seed
+fit on the run, with the original run action restored after verified240-frame
+settling. This is a hypothesis for this moving loadout, not inherited approval.
+The helper's internal R23 mantle names remain explicit in the R24 receipt.
+
+No installation or game log collection applies to this
 source-preview rejection. Numeric/visual review is self-review, not independent
 or author acceptance. Whole-bank, other combinations and game work remain open.
