@@ -1,0 +1,374 @@
+# tools/selftest/RunnerLib.ps1
+#
+# PURPOSE: The pure, file-level helpers of tools/selftest/run_headless.ps1, dot-sourced by it and by
+#          tools/selftest/test_runner_lib.ps1 (offline tests on a fixture folder, never the game):
+#          file signatures (SHA-256 or length+time), before-copies, the ATTRIBUTED restore of the game folder
+#          (only what the run itself changed is put back), crash-dump preservation, the BepInEx load-order
+#          comparison, Unity exception scanning, allowlists, AbiCheck output parsing, the job memory cap, the
+#          WORK_LOG claim, build provenance and the run-state file.
+#
+# RULES: nothing here deletes anything. A file the run created is MOVED into the run folder; a file the run
+#        changed is copied into the run folder and then put back from its before-copy; a file someone else
+#        changed (outside the game's lifetime) is never touched, only reported.
+
+function ConvertTo-RelPath([string]$root, [string]$full) {
+    $r = [IO.Path]::GetFullPath($root).TrimEnd('\', '/')
+    $f = [IO.Path]::GetFullPath($full)
+    if (-not $f.StartsWith($r + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "path '$full' is not under '$root'" }
+    return $f.Substring($r.Length + 1).Replace('\', '/')
+}
+
+function Get-FileSha256([string]$path) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $s = [IO.File]::Open($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+        try { return ([BitConverter]::ToString($sha.ComputeHash($s))).Replace('-', '').ToLowerInvariant() } finally { $s.Dispose() }
+    }
+    finally { $sha.Dispose() }
+}
+
+<#
+  Signatures of every file under $root\$sub (recursive), keyed by the path relative to $root ('/' separators).
+  -Mode Hash: SHA-256 ; -Mode Listing: "<length>|<LastWriteTimeUtc ticks>".
+  -Exclude: relative-path wildcards (-like, case-insensitive) skipped entirely.
+#>
+function Get-ZoneSignatures {
+    param([string]$Root, [string[]]$Sub = @(''), [ValidateSet('Hash', 'Listing')][string]$Mode = 'Hash', [string[]]$Exclude = @(), [switch]$TopOnly)
+    $map = [ordered]@{}
+    foreach ($s in $Sub) {
+        $dir = if ($s) { Join-Path $Root $s } else { $Root }
+        if (-not (Test-Path -LiteralPath $dir)) { continue }
+        $files = if ($TopOnly) { @(Get-ChildItem -LiteralPath $dir -File -Force -ErrorAction SilentlyContinue) } else { @(Get-ChildItem -LiteralPath $dir -File -Recurse -Force -ErrorAction SilentlyContinue) }
+        foreach ($f in ($files | Sort-Object FullName)) {
+            $rel = ConvertTo-RelPath $Root $f.FullName
+            if (Test-Allowlisted $rel $Exclude) { continue }
+            $map[$rel] = if ($Mode -eq 'Hash') { Get-FileSha256 $f.FullName } else { '{0}|{1}' -f $f.Length, $f.LastWriteTimeUtc.Ticks }
+        }
+    }
+    return $map
+}
+
+function Test-Allowlisted([string]$rel, [string[]]$patterns) {
+    if (-not $patterns) { return $false }
+    foreach ($p in $patterns) { if ($p -and ($rel -like $p.Replace('\', '/'))) { return $true } }
+    return $false
+}
+
+function Format-Signatures($map) { ($map.Keys | ForEach-Object { "$($map[$_])  $_" }) -join "`n" }
+
+<# Differences between two signature maps, one [pscustomobject]@{ Rel; Kind = created|changed|removed } per
+   difference, written to the pipeline one by one (callers wrap the call in @()). #>
+function Compare-Signatures($before, $after) {
+    $out = New-Object System.Collections.Generic.List[object]
+    foreach ($k in $before.Keys) {
+        if (-not $after.Contains($k)) { $out.Add([pscustomobject]@{ Rel = $k; Kind = 'removed' }) }
+        elseif ($after[$k] -ne $before[$k]) { $out.Add([pscustomobject]@{ Rel = $k; Kind = 'changed' }) }
+    }
+    foreach ($k in $after.Keys) { if (-not $before.Contains($k)) { $out.Add([pscustomobject]@{ Rel = $k; Kind = 'created' }) } }
+    return $out.ToArray()
+}
+
+<# The LastWriteTimeUtc of a listing signature "<length>|<ticks>", or $null. #>
+function Get-SignatureTimeUtc([string]$sig) {
+    if (-not $sig) { return $null }
+    $parts = $sig.Split('|')
+    if ($parts.Count -ne 2) { return $null }
+    $t = [long]0
+    if (-not [long]::TryParse($parts[1], [ref]$t)) { return $null }
+    return [datetime]::new($t, [DateTimeKind]::Utc)
+}
+
+<# Copies the listed files (relative to $Root) into $BackupDir with the same relative layout. Returns the count. #>
+function Backup-Files([string]$Root, [string[]]$Rels, [string]$BackupDir) {
+    $n = 0
+    foreach ($rel in @($Rels)) {
+        if (-not $rel) { continue }
+        $src = Join-Path $Root $rel
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { continue }
+        $dst = Join-Path $BackupDir $rel
+        New-Item -ItemType Directory -Path (Split-Path -Parent $dst) -Force | Out-Null
+        Copy-Item -LiteralPath $src -Destination $dst -Force
+        $n++
+    }
+    return $n
+}
+
+<# Relative paths under $Root\$Sub (recursive) whose extension is text-like and size at most $MaxBytes. #>
+function Get-SmallTextFiles([string]$Root, [string]$Sub, [long]$MaxBytes = 4MB) {
+    $ext = @('.log', '.txt', '.json', '.jsonl', '.cfg', '.toml', '.ini', '.xml', '.csv', '.yaml', '.yml', '.md', '.tsv')
+    $dir = Join-Path $Root $Sub
+    if (-not (Test-Path -LiteralPath $dir)) { return @() }
+    return @(Get-ChildItem -LiteralPath $dir -File -Recurse -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Length -le $MaxBytes -and ($ext -contains $_.Extension.ToLowerInvariant()) } |
+            ForEach-Object { ConvertTo-RelPath $Root $_.FullName })
+}
+
+<#
+  Which differences the RUN made (review 2026-10-12: an author's config edit during the window must never be
+  reverted). Inputs are listing signatures ("<length>|<ticks>"):
+    $AtLaunch  the whole zone right before the game started (before-copies were refreshed against it);
+    $AtExit    the whole zone right after the game exited, or $null when unknown (recovery after the runner died);
+    $Now       the whole zone now, at restore time.
+  For every path that differs between $AtLaunch and $Now, one record { Rel; Kind = created|changed|removed;
+  Attribution = run|outside; Reason }:
+    with $AtExit: run      = it changed during the game's lifetime ($AtLaunch != $AtExit) and not since ($AtExit == $Now);
+                  outside  = it changed only after the game exited, or again after it.
+    without:      run      = its LastWriteTimeUtc now lies inside [$WindowStartUtc, $WindowEndUtc] (the game's lifetime);
+                  outside  = written outside that window, or removed at an unknown time.
+#>
+function Get-RestorePlan {
+    param($AtLaunch, $AtExit, $Now, [Nullable[datetime]]$WindowStartUtc = $null, [Nullable[datetime]]$WindowEndUtc = $null)
+    $out = New-Object System.Collections.Generic.List[object]
+    foreach ($d in @(Compare-Signatures $AtLaunch $Now)) {
+        $rel = $d.Rel
+        $l1 = if ($AtLaunch.Contains($rel)) { $AtLaunch[$rel] } else { $null }
+        $nw = if ($Now.Contains($rel)) { $Now[$rel] } else { $null }
+        $attr = 'outside'; $reason = ''
+        if ($null -ne $AtExit) {
+            $l2 = if ($AtExit.Contains($rel)) { $AtExit[$rel] } else { $null }
+            if ($l1 -eq $l2) { $reason = 'changed after the game exited' }
+            elseif ($l2 -ne $nw) { $reason = 'changed by the game and again after it exited' }
+            else { $attr = 'run'; $reason = 'changed during the game''s lifetime' }
+        }
+        elseif ($d.Kind -eq 'removed') { $reason = 'removed at an unknown time (no exit snapshot)' }
+        else {
+            $t = Get-SignatureTimeUtc $nw
+            if ($null -ne $t -and $null -ne $WindowStartUtc -and $null -ne $WindowEndUtc -and $t -ge ([datetime]$WindowStartUtc).AddSeconds(-2) -and $t -le ([datetime]$WindowEndUtc).AddSeconds(2)) {
+                $attr = 'run'; $reason = "written $($t.ToString('o')) inside the game's lifetime"
+            }
+            else { $reason = "written $(if ($t) { $t.ToString('o') } else { 'at an unknown time' }), outside the game's lifetime $(if ($WindowStartUtc) { ([datetime]$WindowStartUtc).ToString('o') }) .. $(if ($WindowEndUtc) { ([datetime]$WindowEndUtc).ToString('o') })" }
+        }
+        $out.Add([pscustomobject]@{ Rel = $rel; Kind = $d.Kind; Attribution = $attr; Reason = $reason })
+    }
+    return $out.ToArray()
+}
+
+<#
+  Carries out a restore plan:
+    run, created  -> moved into $CreatedDir\<rel>                         (never deleted)
+    run, changed  -> run version copied into $AfterDir\<rel>, then the before-copy put back (FAIL if none)
+    run, removed  -> the before-copy put back                             (FAIL if none)
+    outside       -> left in place, reported (Outside = $true)
+    allowlisted   -> left in place, reported
+  One action record per plan entry: { Rel; Kind; Attribution; Action; Ok; Outside }.
+#>
+function Invoke-RestorePlan {
+    param([string]$Root, $Plan, [string]$BackupDir, [string]$AfterDir, [string]$CreatedDir, [string[]]$Allowlist = @())
+    $actions = New-Object System.Collections.Generic.List[object]
+    foreach ($d in @($Plan)) {
+        $rel = $d.Rel
+        $live = Join-Path $Root $rel
+        $rec = [pscustomobject]@{ Rel = $rel; Kind = $d.Kind; Attribution = $d.Attribution; Action = ''; Ok = $true; Outside = $false }
+        if (Test-Allowlisted $rel $Allowlist) { $rec.Action = 'allowlisted: left as it is'; $actions.Add($rec); continue }
+        if ($d.Attribution -ne 'run') { $rec.Action = "changed outside the run ($($d.Reason)): left in place"; $rec.Outside = $true; $actions.Add($rec); continue }
+        try {
+            if ($d.Kind -eq 'created') {
+                $dst = Join-Path $CreatedDir $rel
+                New-Item -ItemType Directory -Path (Split-Path -Parent $dst) -Force | Out-Null
+                Move-Item -LiteralPath $live -Destination $dst -Force
+                $rec.Action = "moved to $dst"
+                $actions.Add($rec); continue
+            }
+            $copy = Join-Path $BackupDir $rel
+            if (-not (Test-Path -LiteralPath $copy -PathType Leaf)) {
+                $rec.Action = 'no before-copy: left as it is'; $rec.Ok = $false
+                $actions.Add($rec); continue
+            }
+            if ($d.Kind -eq 'changed') {
+                $dst = Join-Path $AfterDir $rel
+                New-Item -ItemType Directory -Path (Split-Path -Parent $dst) -Force | Out-Null
+                Copy-Item -LiteralPath $live -Destination $dst -Force
+            }
+            New-Item -ItemType Directory -Path (Split-Path -Parent $live) -Force | Out-Null
+            Copy-Item -LiteralPath $copy -Destination $live -Force
+            # Keep the before time stamp, so a listing (length|time) signature matches again.
+            (Get-Item -LiteralPath $live).LastWriteTimeUtc = (Get-Item -LiteralPath $copy).LastWriteTimeUtc
+            $rec.Action = 'put back from the before-copy'
+        }
+        catch { $rec.Action = "FAILED: $($_.Exception.Message)"; $rec.Ok = $false }
+        $actions.Add($rec)
+    }
+    return $actions.ToArray()
+}
+
+<# Re-copies every before-copy whose source changed since it was copied (length|time of the copy differs). #>
+function Sync-BeforeCopies([string]$Root, [string[]]$Rels, [string]$BackupDir, $AtLaunch) {
+    $n = 0
+    foreach ($rel in @($Rels)) {
+        if (-not $rel -or -not $AtLaunch.Contains($rel)) { continue }
+        $copy = Join-Path $BackupDir $rel
+        $sig = if (Test-Path -LiteralPath $copy -PathType Leaf) { $i = Get-Item -LiteralPath $copy; '{0}|{1}' -f $i.Length, $i.LastWriteTimeUtc.Ticks } else { '' }
+        if ($sig -ne $AtLaunch[$rel]) { $n += Backup-Files $Root @($rel) $BackupDir }
+    }
+    return $n
+}
+
+<# A hard link (same volume: no extra disk) to $Target at $Path, else a copy. Returns 'hardlink' or 'copy'. #>
+function New-HardLinkOrCopy([string]$Path, [string]$Target) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $Path) -Force | Out-Null
+    try { New-Item -ItemType HardLink -Path $Path -Target $Target -ErrorAction Stop | Out-Null; return 'hardlink' }
+    catch { Copy-Item -LiteralPath $Target -Destination $Path -Force; return 'copy' }
+}
+
+<#
+  The Script Extender deletes the oldest files of BepInEx\crashdumps at every start-up down to
+  MaxNativeCrashDumpFiles (SHCDESE 2.14.1 NativeCrashHandler.TrimCrashDumps; "Deleted 4 old native crash-handler
+  file(s)" in the author's 20:43 log). Before the launch every file is hard-linked (or copied) into $KeepDir.
+  Afterwards: the run's own new files (*-pid<run pid>-*) are moved into $RunDumpDir, other new files are left,
+  and every file that existed before and is gone now is put back from $KeepDir.
+  Returns { Own; Other; Restored; Failed } (name lists).
+#>
+function Save-CrashDumps([string]$CrashDir, [string]$KeepDir) {
+    $kept = [ordered]@{}
+    foreach ($f in @(Get-ChildItem -LiteralPath $CrashDir -File -Force -ErrorAction SilentlyContinue | Sort-Object Name)) {
+        $kept[$f.Name] = @{ Sig = ('{0}|{1}' -f $f.Length, $f.LastWriteTimeUtc.Ticks); How = (New-HardLinkOrCopy (Join-Path $KeepDir $f.Name) $f.FullName) }
+    }
+    return $kept
+}
+
+function Restore-CrashDumps([string]$CrashDir, [string]$KeepDir, $Kept, [int]$RunPid, [string]$RunDumpDir) {
+    $r = [pscustomobject]@{ Own = @(); Other = @(); Restored = @(); Failed = @() }
+    $now = @(Get-ChildItem -LiteralPath $CrashDir -File -Force -ErrorAction SilentlyContinue)
+    foreach ($f in $now) {
+        if ($Kept.Contains($f.Name)) { continue }
+        if ($RunPid -gt 0 -and $f.Name -like "*-pid$RunPid-*") {
+            New-Item -ItemType Directory -Path $RunDumpDir -Force | Out-Null
+            Move-Item -LiteralPath $f.FullName -Destination $RunDumpDir
+            $r.Own += $f.Name
+        }
+        else { $r.Other += $f.Name }
+    }
+    $names = @($now | ForEach-Object Name)
+    foreach ($name in $Kept.Keys) {
+        if ($names -contains $name) { continue }
+        try { New-HardLinkOrCopy (Join-Path $CrashDir $name) (Join-Path $KeepDir $name) | Out-Null; $r.Restored += $name }
+        catch { $r.Failed += "$name ($($_.Exception.Message))" }
+    }
+    return $r
+}
+
+<# Plugin names in BepInEx's "Loading [<name> <version>]" order (LogOutput.log lines). #>
+function Get-LoadOrder([string[]]$Lines) {
+    $names = New-Object System.Collections.Generic.List[string]
+    foreach ($l in @($Lines)) {
+        if ($l -match '^\[Info\s*:\s*BepInEx\]\s+Loading \[(?<n>.+?) (?<v>[0-9][^ \]]*)\]\s*$') { $names.Add($Matches['n']) }
+    }
+    return , $names.ToArray()
+}
+
+<#
+  Compares the relative order of the plugins both logs loaded (the run's extra harness excluded).
+  { Same; Common; Detail }: Same is $null when either log has no "Loading [" line.
+#>
+function Compare-LoadOrder([string[]]$Author, [string[]]$Run, [string[]]$Ignore = @()) {
+    $a = @($Author | Where-Object { $Ignore -notcontains $_ })
+    $b = @($Run | Where-Object { $Ignore -notcontains $_ })
+    if ($a.Count -eq 0 -or $b.Count -eq 0) { return [pscustomobject]@{ Same = $null; Common = 0; Detail = "no 'Loading [' line in the $(if ($a.Count -eq 0) { 'author''s' } else { 'run''s' }) log" } }
+    $ca = @($a | Where-Object { $b -contains $_ })
+    $cb = @($b | Where-Object { $a -contains $_ })
+    $onlyA = @($a | Where-Object { $b -notcontains $_ })
+    $onlyB = @($b | Where-Object { $a -notcontains $_ })
+    $same = ($ca -join "`n") -eq ($cb -join "`n")
+    $detail = if ($same) { "$($ca.Count) common plugins in the same order" } else {
+        $i = 0; while ($i -lt $ca.Count -and $ca[$i] -eq $cb[$i]) { $i++ }
+        "order differs from position $($i + 1): author $($ca[$i..([Math]::Min($i + 4, $ca.Count - 1))] -join ' > ') | run $($cb[$i..([Math]::Min($i + 4, $cb.Count - 1))] -join ' > ')"
+    }
+    if ($onlyA.Count) { $detail += "; only in the author's log: $($onlyA -join ', ')" }
+    if ($onlyB.Count) { $detail += "; only in the run's log: $($onlyB -join ', ')" }
+    return [pscustomobject]@{ Same = $same; Common = $ca.Count; Detail = $detail }
+}
+
+<#
+  Exception blocks of a Unity player log (-logFile) with a stack frame or message naming a Byzantine/companion
+  assembly: a line naming an exception type, followed by its stack lines, up to a blank line. One record per
+  block: { Line; Text } (Text capped at 1500 characters).
+#>
+function Find-UnityExceptions([string[]]$Lines, [string]$Pattern = 'Byzantin|StrongholdStaticPreview|HospitallerTest|Landscape') {
+    $out = New-Object System.Collections.Generic.List[object]
+    $i = 0
+    $n = @($Lines).Count
+    while ($i -lt $n) {
+        $l = $Lines[$i]
+        if ($l -match '(^|\s)([A-Za-z_][\w.]*Exception)(:|\s|$)') {
+            $start = $i
+            $sb = New-Object System.Text.StringBuilder
+            [void]$sb.AppendLine($l)
+            $i++
+            while ($i -lt $n -and $Lines[$i].Trim().Length -gt 0 -and ($Lines[$i] -match '^\s' -or $Lines[$i] -match '^[\w.<>`+\[\],]+[:.][\w<>`.]+\s*\(' -or $Lines[$i] -match '^\s*at ' -or $Lines[$i] -match '^Rethrow as ')) {
+                [void]$sb.AppendLine($Lines[$i]); $i++
+            }
+            $text = $sb.ToString()
+            if ($text -match $Pattern) { $out.Add([pscustomobject]@{ Line = $start + 1; Text = $(if ($text.Length -gt 1500) { $text.Substring(0, 1500) + ' ...' } else { $text }) }) }
+            continue
+        }
+        $i++
+    }
+    return , $out.ToArray()
+}
+
+<# Parses AbiCheck output: @{ Ok = PASS line seen and exit 0; Line = the PASS/FAIL summary line } #>
+function Read-AbiCheckResult([string[]]$Output, [int]$ExitCode) {
+    $line = @($Output | Where-Object { $_ -match '^(PASS|FAIL)[: ]' }) | Select-Object -Last 1
+    if (-not $line) { $line = "no PASS/FAIL line (exit $ExitCode)" }
+    return [pscustomobject]@{ Ok = ($ExitCode -eq 0 -and "$line" -like 'PASS*'); Line = "$line"; Exit = $ExitCode }
+}
+
+<# The job memory cap in bytes: explicit -CapGB, else available minus the floor. 0 when that leaves nothing. #>
+function Get-JobMemoryCap([UInt64]$AvailableBytes, [double]$FloorGB, [double]$CapGB) {
+    if ($CapGB -gt 0) { return [UInt64]([Math]::Floor($CapGB * 1GB)) }
+    $cap = [double]$AvailableBytes - $FloorGB * 1GB
+    if ($cap -le 0) { return [UInt64]0 }
+    return [UInt64][Math]::Floor($cap)
+}
+
+<# True when WORK_LOG.md has a line that contains $Claim and is not struck through (~~). #>
+function Test-WorkLogClaim([string]$WorkLog, [string]$Claim) {
+    if (-not $Claim -or -not (Test-Path -LiteralPath $WorkLog)) { return $false }
+    foreach ($l in [IO.File]::ReadAllLines($WorkLog)) {
+        if ($l.Contains($Claim) -and -not $l.TrimStart().StartsWith('~~') -and -not $l.Contains('~~' + $Claim)) { return $true }
+    }
+    return $false
+}
+
+<#
+  Build provenance (AGENTS.md rule 3: never install bytes built from an uncommitted working tree).
+  The SDK writes the source commit into AssemblyInformationalVersion ("0.1.0+<sha>"). The build is from
+  committed source when: that commit exists, it contains $SourceDir, $SourceDir is identical between that
+  commit and HEAD, and git status shows no change under $SourceDir.
+#>
+function Test-BuildProvenance([string]$Repo, [string]$Dll, [string]$SourceDir) {
+    $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($Dll).ProductVersion
+    $sha = if ($info -match '\+([0-9a-f]{7,40})$') { $Matches[1] } else { $null }
+    if (-not $sha) { return [pscustomobject]@{ Ok = $false; Detail = "the DLL's informational version '$info' names no source commit" } }
+    & git -C $Repo cat-file -e "$sha^{commit}" 2>$null
+    if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; Detail = "build commit $sha is not in the repository" } }
+    $inCommit = @(& git -C $Repo ls-tree -r --name-only $sha -- $SourceDir 2>$null)
+    if ($inCommit.Count -eq 0) { return [pscustomobject]@{ Ok = $false; Detail = "build commit $sha does not contain $SourceDir (built before the harness was committed)" } }
+    & git -C $Repo diff --quiet $sha HEAD -- $SourceDir 2>$null
+    if ($LASTEXITCODE -ne 0) { return [pscustomobject]@{ Ok = $false; Detail = "$SourceDir differs between the build commit $sha and HEAD: rebuild" } }
+    $dirty = @(& git -C $Repo status --porcelain -- $SourceDir 2>$null)
+    if ($dirty.Count -gt 0) { return [pscustomobject]@{ Ok = $false; Detail = "$SourceDir has uncommitted changes: $($dirty -join '; ')" } }
+    return [pscustomobject]@{ Ok = $true; Detail = "built from commit $sha; $SourceDir unchanged since and clean" }
+}
+
+<# Writes $Object as JSON to $Path through a temporary file and a rename (never a half-written state file). #>
+function Save-JsonAtomic([string]$Path, $Object) {
+    $tmp = "$Path.tmp"
+    [IO.File]::WriteAllText($tmp, ($Object | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding($false)))
+    Move-Item -LiteralPath $tmp -Destination $Path -Force
+}
+
+<# Reads a JSON file into ordered hashtables (pwsh 7), or $null when it is missing. #>
+function Read-JsonFile([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
+    return (Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json -AsHashtable)
+}
+
+<# A signature map saved as JSON, read back as an ordered dictionary. #>
+function Read-SignatureFile([string]$Path) {
+    $h = Read-JsonFile $Path
+    if ($null -eq $h) { return $null }
+    $m = [ordered]@{}
+    foreach ($k in ($h.Keys | Sort-Object)) { $m[$k] = [string]$h[$k] }
+    return $m
+}

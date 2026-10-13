@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline unit tests of the self-test plugin's activation guard (runtime/selftest/src/SelfTestGuard.cs,
+       compiled here from the same file; it has no Unity, BepInEx or game reference).
+       Run: dotnet run (project tools/selftest/GuardTests, configuration Release); exit 0 = every case passes. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>ByzantineSelfTest.GuardTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\..\runtime\selftest\src\SelfTestGuard.cs" Link="SelfTestGuard.cs" />
+  </ItemGroup>
+</Project>

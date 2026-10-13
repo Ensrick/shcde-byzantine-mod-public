@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ==========================================================================================
+       TEST-ONLY BepInEx plugin byzantine.selftest (folder ByzantineSelfTest): the windowless
+       background verification harness of CONVENTIONS.md section 10. NEVER SHIPPED and never
+       installed by an installer: tools/selftest/run_headless.ps1 copies it into the game for one
+       run under the install lock and moves it to BepInEx\plugins_archive afterwards.
+       Inert unless the game was started with -batchmode -byz-selftest <runDir> -byz-run <id>
+       and the environment variable BYZ_SELFTEST_RUN equals <id> (src/SelfTestGuard.cs).
+       No compile-time reference to any Byzantine plugin: it reaches their installed members by
+       reflection (src/InstalledBindings.cs); a missing member gives SKIP, never PASS.
+       Build (output stays in bin/ and obj/, both git-ignored):
+         dotnet build runtime\selftest\ByzantineSelfTest.csproj -c Release
+       Guide: tools/selftest/README.md
+       ========================================================================================== -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ByzantineSelfTest</AssemblyName>
+    <RootNamespace>ByzantineSelfTest</RootNamespace>
+    <Version>0.1.0</Version>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- MSB3277: BepInEx.dll, SHCDESE.dll, 0Harmony and MonoMod reference Mono.Cecil 0.11.4.0, but the only
+         Mono.Cecil in the game is BepInEx\core\Mono.Cecil.dll 0.10.4.0 (checked 2026-10-12), which Mono binds them
+         all to at run time. The harness references that same file, so the conflict is reported, not real. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <!-- SDK candidate-file discovery can pick an old DLL from a rollback folder before HintPath
+         (runtime/icon-bearer lesson). Compile only against the declared game stack. -->
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
+    <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <None Include="info.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <!-- The Mono.Cecil BepInEx itself ships and loads (BepInEx\core): S0 reads the BepInPlugin GUIDs the
+         Byzantine DLLs on disk declare, metadata only, to find plugins BepInEx dropped without a DependencyErrors entry. -->
+    <Reference Include="Mono.Cecil"><HintPath>$(GameDir)\BepInEx\core\Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(ExtenderDir)\SHCDESE.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="R3"><HintPath>$(ExtenderDir)\R3.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(ExtenderDir)\System.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Noesis.NoesisGUI"><HintPath>$(ManagedDir)\Noesis.NoesisGUI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Script Extender not found: $(ExtenderDir)\SHCDESE.dll" />
+    <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Game assemblies not found: $(ManagedDir)" />
+  </Target>
+  <!-- Guard: the build output must never land inside the game install. -->
+  <Target Name="RefuseOutputInsideGame" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <_OutFull>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(OutputPath)'))).ToUpperInvariant())</_OutFull>
+      <_GameFull>$([System.IO.Path]::GetFullPath('$(GameDir)').TrimEnd('\').ToUpperInvariant())\</_GameFull>
+    </PropertyGroup>
+    <Error Condition="$(_OutFull.StartsWith('$(_GameFull)'))" Text="OutputPath '$(OutputPath)' is inside the game folder." />
+  </Target>
+</Project>
