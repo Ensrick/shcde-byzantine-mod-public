@@ -1,0 +1,76 @@
+# Remaining Lord action previews, R39
+
+Author request: “Keep going and track progress, I want to see a preview of all
+remaining animations we need”. This is current-model 3D review work. Sprite
+export and installation follow acceptance of the complete required actions.
+
+The accepted model/arm fit/equipped carry walk is pinned by
+[the R38 author verdict](../cape_arms_r38/AUTHOR_APPROVAL.json). The separate
+capeless actor is `C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend`,
+SHA256 `33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04`.
+Never overwrite either native checkpoint or reinterpret old failure evidence as
+approval. Meshes, weights, original fingers, neutral wrists, rig constraints,
+purple cloth, gold fittings and unrelated assets remain protected.
+
+## Preview checklist
+
+| Family | Current scope | Review state |
+|---|---|---|
+| Armed carry walk | Preserve the accepted R38 result | 3D-approved |
+| Calm walk | Whole-body gait with relaxed one-handed mace carry | New action in preparation |
+| Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | New action in preparation |
+| Inspection and held rest | Thirty native phases; planted first pose for long holds | New action in preparation |
+| Overhead | Retain approved body motion, adapt current arms/equipment and cape | Current-model integration in preparation |
+| Sweep | Retain approved body motion and sliding grip, fit current equipment/cape | Current-model integration in preparation |
+| Right diagonal | Retain approved body/head motion, fit current equipment/cape | Current-model integration in preparation |
+| Death | Retain approved complete fall, current equipment/cape and held final pose | Current-model integration in preparation |
+
+[PROGRESS.json](PROGRESS.json) records active work. Each owning subfolder keeps
+its actual frozen sources, failures, observed checks, candidates and review
+receipts. Root owns shared checklist/project-board updates and resource scheduling.
+The actor and physics jobs are separate; a body preview is labelled explicitly
+until it has its actual newly solved cape.
+
+## Source and rig findings
+
+The installed CC0 Quaternius UAL1/2 library supplies complete source motions.
+Donor names are candidates until their full movement is inspected. Original
+source audition is separate from the current Lord's production appearance.
+
+The current fitted model has a separate original Quaternius arm rig, sealed R26
+controls and R28 clavicles. Old accepted attacks used the main rig's original
+VG arm chains. Direct assignment of an old body action would leave the new
+visible arms in their carrying pose. Preserve the accepted torso/legs/head
+motion and fit actual complete arm/palm/shaft targets through the current
+bounded controls; never restore the old body or loosen limits to reach a target.
+Use actual geometric palm/handle calibration; object origin is not a grip or
+weapon centre. Read-only source inventory is at
+`D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json`.
+
+The full original Lord native slot/timing survey remains the contract. Greetings
+reuse/reverse a 48-pose bank in five orders; inspection uses 30 poses and holds
+its first pose; the three attacks play A/B/C/B. Source-time motion review and
+native stepped playback review must be explicitly distinguished. Reversed sprite
+playback is not a new continuous cloth solve through that reversed motion.
+
+## Verification and storage
+
+Initialize the guards on the untouched source before editing, verify actual
+equipped surfaces and both hands, and check the saved action between keys.
+Preserve library/body source timing and full recovery. Production previews use
+fixed cameras, lighting, materials and complete action ranges; no frame-by-frame
+autozoom, pixel repaint, speedup or filtered cloth cache. Root/independent
+reviewers inspect chronological frame sheets as well as the motion files.
+
+Fresh physics uses the accepted planar R38 garment, exact eight fastenings,
+profile and steady headwind. Each action captures its own equipped colliders and
+binding clock and solves genuine native samples. The walking cache cannot be
+attached to a different action and described as that action's cloth.
+
+Work/media is under `D:/CodexArtWork/Lord_Remaining_Actions_R39`; new native
+checkpoints are under `D:/CodexArtBackups/lord-varangian/remaining_actions_r39`.
+No desktop, game, runtime, installation or Downloads changes. Native jobs are
+headless, bounded and resource-scheduled with owned process logs. Use
+`--python-exit-code 1` and a completed-output contract; a default Blender exit0
+can conceal a Python refusal. Preserve failures in distinct cases, never overwrite
+frozen scripts or original input receipts while a job/reviewer uses them.
