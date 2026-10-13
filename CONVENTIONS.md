@@ -28,9 +28,11 @@ Precedence: the author's live instruction, then this file, then AGENTS.md, then 
 - Never run `git add -A`, `git add .`, `git commit -a`, `git stash`, `git checkout -- .`,
   `git clean` or `git reset --hard` in a shared checkout. Stage by explicit pathspec, commit by
   pathspec (`git commit -- <paths>`), and verify with `git log -1 --stat`.
-- Never run a recursive delete. Rename to `<name>.bak.v<n>` instead. Deleting tracked files from
-  the working tree without committing the deletion is also a rewrite: if media must go, commit the
-  removal in its own commit with the reason, or leave it.
+- Recursive deletes are allowed for what you created or what is plainly disposable (your build
+  output, scratch, caches; author, 2026-10-13). List the target first, and never delete another
+  session's files, tracked or untracked. Deleting tracked files from the working tree without
+  committing the deletion is also a rewrite: if media must go, commit the removal in its own commit
+  with the reason, or leave it.
 - Shared ledgers (DESIGN.md, ISSUES.md, CURRENT_STATUS.md, CREDITS.md) are row-owned, not
   file-owned: add or edit only your own rows or sections, one commit per edit, and never reorder or
   regenerate the file.
