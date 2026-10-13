@@ -24,5 +24,5 @@ check found that count overlaps Flour's native count: Hide `(421,128)-(521,156)`
 against Flour `(435,126)-(486,154)`. Version 0.1.1 moves it to
 `(488,128)-(558,156)` without changing the nine-good layout. Run
 `check_ui_clearance.py` against the installed `HUD_Buildings.xaml` to check this
-specific geometry. The 0.1.1 text fix and the nine-icon mockup are separate;
+specific geometry. The 0.1.1 text fix (retained by 0.1.2) and the nine-icon mockup are separate;
 neither is evidence that an in-game icon or world Stockpile pile works.

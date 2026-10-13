@@ -1,5 +1,9 @@
 # Byzantine Rawhide
 
+## 0.1.2 (2026-10-13)
+
+- Leave the temporary count blank while the local player ID is invalid. This avoids indexing player resources with a transient -1 ID during startup or teardown.
+
 ## 0.1.1 (2026-10-13)
 
 - Move the temporary Hide count into the free 70-pixel space right of Flour. The 0.1.0 position overlapped Flour's native count in the installed XAML geometry.

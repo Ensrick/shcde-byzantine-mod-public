@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ByzantineRawhide
 {
-    [BepInPlugin(Guid, "Byzantine Rawhide", "0.1.1")]
+    [BepInPlugin(Guid, "Byzantine Rawhide", "0.1.2")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -197,6 +197,11 @@ namespace ByzantineRawhide
                 }
                 if (count == null || stockpilePanel.Visibility != Visibility.Visible) return;
                 int owner = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+                if (owner < 1 || owner > 8)
+                {
+                    count.Text = string.Empty;
+                    return;
+                }
                 int amount;
                 lock (simulationLock) amount = GamePlayerManagerAPI.Instance.GetGoodAmount(owner, Hide);
                 count.Text = "Hide " + amount;
