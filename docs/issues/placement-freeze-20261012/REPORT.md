@@ -18,6 +18,30 @@ strings in info.json and the log disagree, so cite the hash.
   Bearer heartbeat (fires once 10 s have passed, main thread) shows a further gap of at least 0.587 s at 19:10:47.9,
   after the cap.
 
+## Second author session (2026-10-12 20:43-21:33 CDT, same installed bytes)
+
+Preserved: `_work/critical-20261012/evidence-2043/` (LogOutput.log sha256 0ADBC14B..., Player.log C72A940D...; clean
+quit 21:33:37, no game crash dump). Units 178aedb3 and Preview 4f4908f8 unchanged since the 19:06 session. Editor
+placements logged: Varangian 67, Fire Siphoner 20, Vanguard 16, Sentinel 7, Icon Bearer 2, plus Hoplites (Preview).
+
+| Art realized on the main thread (log line) | elapsed_ms | Total |
+|---|---|---|
+| Vanguard page 0, 6 shield banks (1492-1577) | 1463, 1330, 1417, 1394, 1600, 1392 | 8,596 |
+| Vanguard page 1, 3 banks (1596-1609) | 384, 358, 326 | 1,068 |
+| Sentinel pages 2, 21, 1, 0, 18, 17 (1655-1676) | 890, 878, 794, 816, 839, 799 | 5,016 |
+| Icon Bearer page 0 (1181) | 748 | 748 |
+| Hoplite (Preview) body page 0, 6 banks (1850-1901) | 1274, 1238, 1109, 1327, 1399, 1367 | 7,714 |
+| Hoplite alert/rest/run pages (1852-1916) | 93-167 each | - |
+
+- Each Vanguard page 0 took 1.33-1.60 s here against 0.83-0.91 s at 19:06 on the same bytes; the cause of the
+  difference is not established.
+- PERF-02 is not Vanguard-only: Sentinel, Icon Bearer and Preview's Hoplite stall the same way.
+- Both notice caps were hit (Units and Preview each stop after 16, `reads=32`), so later realizations are unlogged.
+- Decoded art kept resident, as each plugin estimates it after its 16 logged pages: Units 1,845,493,760 bytes, Preview
+  957,087,744 bytes. A Vanguard page 0 adds about 131.6 MB.
+- Diagnostic gaps: the label leaves out the bank (all Vanguard shield banks log as `Vanguard_body_skirmisher_page0`),
+  realization lines carry no timestamp, and there is no per-stage split.
+
 ## Mechanism (from installed code)
 
 Units 0.1.70 (installed 2026-10-12 14:01, PERF-01 startup fix, commit 2acfd54b "Defer troop artwork allocation until
