@@ -1,5 +1,10 @@
 # Byzantine Rawhide
 
+## 0.1.1 (2026-10-13)
+
+- Move the temporary Hide count into the free 70-pixel space right of Flour. The 0.1.0 position overlapped Flour's native count in the installed XAML geometry.
+- Keep the experimental nine-icon preview separate from the installed UI until the author reviews it.
+
 ## 0.1.0 (2026-10-11)
 
 - Use the game's saved `STORED_COW_HIDES` good (ID 5) as Rawhide in Stockpile storage.

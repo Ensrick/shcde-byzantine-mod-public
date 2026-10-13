@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace ByzantineRawhide
 {
-    [BepInPlugin(Guid, "Byzantine Rawhide", "0.1.0")]
+    [BepInPlugin(Guid, "Byzantine Rawhide", "0.1.1")]
     [BepInDependency("000shcdese")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -188,10 +188,10 @@ namespace ByzantineRawhide
                     stockpilePanel = hud.FindName("StockpilePanel") as Grid;
                     if (stockpilePanel == null) throw new MissingMemberException("StockpilePanel");
                     count = new TextBlock { Name = "ByzantineRawhideCount", FontSize = 18,
-                        Width = 100, Height = 28, TextAlignment = TextAlignment.Center,
+                        Width = 70, Height = 28, TextAlignment = TextAlignment.Center,
                         HorizontalAlignment = HorizontalAlignment.Left,
                         VerticalAlignment = VerticalAlignment.Bottom,
-                        Margin = new Thickness(421, 0, 0, 14) };
+                        Margin = new Thickness(488, 0, 0, 14) };
                     Grid.SetColumnSpan(count, 2);
                     stockpilePanel.Children.Add(count);
                 }
