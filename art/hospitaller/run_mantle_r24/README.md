@@ -54,6 +54,32 @@ fit on the run, with the original run action restored after verified240-frame
 settling. This is a hypothesis for this moving loadout, not inherited approval.
 The helper's internal R23 mantle names remain explicit in the R24 receipt.
 
+Trial A completes but FAILS the unchanged full241 half-frame regression:
+right upper-arm/shoulder contacts0, left peak233, shield/equipment peak199,
+and conservative signed-nearest interior indications peak38. Its frozen SHA is
+13d35d1c7d2621658aec82f4b0258a57a92905ee452dfc26ff8fdcbe2530a14b.
+`input_gap.py` finds contacted skin face samples beyond the old closed-input
+outer margins, maximum0.073744 in four inspected poses. Contacted straps are
+R6 Strap and R9 Strap0; actual board crossings also remain. Ray-parity checks
+show that some negative-nearest indications are external, but actual board
+containment at140 is independently reproduced. All raw counts remain recorded.
+This is not a passed run and is not published as one.
+
+Trial B tests a local LeftShoulder/LeftArm source-vertex bridge and closed inputs
+for those two straps, without enlarging the visible body or shield, changing
+motion/wind, widening the initial-fit guard or fitting native output. Full input,
+contact and render checks are still required. Trial A and its producer/contact/
+gap evidence remain immutable; its adapter code is retained at9ae05de6cd.
+
+B stops BEFORE baking: the bridge's0.065 outer margin requires an initial
+mantle shift0.200627, exceeding the unchanged0.2 guard. No candidate scene or
+native samples were produced. Preserve seed_failed.json, warmup_check.json and
+the explicit failed producer log. This is a failed input-fit trial, not cloth
+output. The largest point is911 on the added left bridge; repeated local fitting
+still moves57 points when stopped. C tests the same bridge/straps with the
+original0.035 body outer margin on that added bridge only. Do not widen the
+fit guard or change the original motion, sewing weights, colours or wind.
+
 No installation or game log collection applies to this
 source-preview rejection. Numeric/visual review is self-review, not independent
 or author acceptance. Whole-bank, other combinations and game work remain open.
