@@ -1,0 +1,7848 @@
+{
+  "source": {
+    "Male_Peasant_Arms": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Covered_arm_underlayer_only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Covered_arm_underlayer_only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "MI_Regular_Male"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "MI_Regular_Male"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Body": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "Byzantine_Brown_Padded_Linen"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "Byzantine_Brown_Padded_Linen"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Feet": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Legs": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ]
+      }
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow shared rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow shared rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Plain pewter buckle"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Plain pewter buckle"
+          ]
+        ]
+      }
+    },
+    "CC0_Eyebrows": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "CC0_Eyes": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "CC0_Head_Only": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "Ground": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Ground"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Ground"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Padded_Sleeve_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_L"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_L"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Padded_Sleeve_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_R"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_R"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Quilted_Cuirass": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "armor_leather"
+          ],
+          [
+            "DATA",
+            "armor_edge"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "armor_leather"
+          ],
+          [
+            "DATA",
+            "armor_edge"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Mail_Gorget": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Mail_Front_Slit_Liner": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Right_Hand_Spear": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "spear_iron"
+          ],
+          [
+            "DATA",
+            "spear_wood"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "spear_iron"
+          ],
+          [
+            "DATA",
+            "spear_wood"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Left_Forearm_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "team_colour"
+          ],
+          [
+            "DATA",
+            "shield_rim"
+          ],
+          [
+            "DATA",
+            "shield_boss_iron"
+          ],
+          [
+            "DATA",
+            "shield_back_wood"
+          ],
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "team_colour"
+          ],
+          [
+            "DATA",
+            "shield_rim"
+          ],
+          [
+            "DATA",
+            "shield_boss_iron"
+          ],
+          [
+            "DATA",
+            "shield_back_wood"
+          ],
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Fitted_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Cataphract_Helmet"
+          ],
+          [
+            "DATA",
+            "mail.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Cataphract_Helmet"
+          ],
+          [
+            "DATA",
+            "mail.001"
+          ]
+        ]
+      }
+    },
+    "Shield_Leather_Forearm_Band": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ]
+      }
+    },
+    "Shield_Band_lower_Rivet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ]
+      }
+    },
+    "Shield_Band_upper_Rivet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ]
+      }
+    },
+    "Sol_Lamellar_Coat": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Lamellar_Undercoat"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Lamellar_Undercoat"
+          ]
+        ]
+      }
+    },
+    "Sol_Lamellar_Plates": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Lamellar_Light"
+          ],
+          [
+            "DATA",
+            "Sol_Lamellar_Dark"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Lamellar_Light"
+          ],
+          [
+            "DATA",
+            "Sol_Lamellar_Dark"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Body_CC0_Gaits_PROOF": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "KenchooCoat_Black"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "KenchooCoat_Black"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Sphere": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Material"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Sphere.001": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Material.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Material.001"
+          ]
+        ]
+      }
+    },
+    "BR_Tack": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Barding": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Barding_Collider": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "defaultMat"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "defaultMat"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Skirt": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Mace": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Ornate_Mace_Dark_Steel_R2"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Ornate_Mace_Dark_Steel_R2"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Lance": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_wood"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_wood"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Pennant": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Pennant_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Pennant_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Reins": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_strap"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_strap"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Helmet_Steel_Worn_Steel_R33"
+          ],
+          [
+            "DATA",
+            "Cataphract_Helmet_Scales_Worn_Steel_R33"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Helmet_Steel_Worn_Steel_R33"
+          ],
+          [
+            "DATA",
+            "Cataphract_Helmet_Scales_Worn_Steel_R33"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Plume": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Cloak": {
+      "modifiers": {
+        "source_record": [
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Cloak_Brooch": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Full_Neck_Scale_Hood": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Torso_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Cataphract_shared_skeleton",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Cataphract_shared_skeleton",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "varangian_armour_torso_gold_trim"
+          ],
+          [
+            "DATA",
+            "Varangian_Padded_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "varangian_armour_torso_gold_trim"
+          ],
+          [
+            "DATA",
+            "Varangian_Padded_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Blender_Cloth_no_wind",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Blender_Cloth_no_wind",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Rider_torso_helmet_limbs": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Horse_barding_saddle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Shield": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Weapon_reins": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "varangian_armour_bg"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "varangian_armour_bg"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Gloved_Hands_R2": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Varangian_Armour_Shown_Only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Varangian_Armour_Shown_Only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ],
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ],
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R5_Front_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R5_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Original_Straps_Stirrups": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Team_Saddle_Blanket": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Blanket_Padded_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Blanket_Padded_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Team_Blanket_Cloth"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Team_Blanket_Cloth"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Saddle_Seat": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Pommel": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Cantle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Leather_Flap_R": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Leather_Flap_L": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R7_Rear_Leading_Edge_Trim",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R7_Rear_Leading_Edge_Trim",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R8_Poll_Cheek_Face_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_original_horse_weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_original_horse_weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_neck"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_neck"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Joined_Poll_Face_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original_Horse_Head_Weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original_Horse_Head_Weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Eye_Blinder_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Eye_Blinder_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Team_Leather_Bridle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Team_Leather_Bridle"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Team_Leather_Bridle"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Leather_Reins": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Front_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Hind_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R7_Hind_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R7_Hind_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R12_Paired_Front_Leather_Seam": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R12_Leather_Tail_Parting_Edges": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "R13_Upper_Binding_Replaced_By_Arch",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "R13_Upper_Binding_Replaced_By_Arch",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R13_Arched_Tail_Opening_Leather": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_White_Chevrons_R14": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Chevron_Painted_White_R14"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Chevron_Painted_White_R14"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Unthickened_Front_Driver": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Split_Front_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Open_Front_Seam_Leather": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Hoplite_chi_rho_R19": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Chi_Rho_Paint_R19"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Chi_Rho_Paint_R19"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Hoplite_cross_bs_R19": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_No_Boss_Shield_R20": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R20_Remove_Central_Steel_Boss",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R20_Remove_Central_Steel_Boss",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001_No_Boss_R20"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001_No_Boss_R20"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Cross_Bs_R22": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Cross_Bs_R23": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Four_Discs_R24": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Four_Discs_R25": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Variant_Board": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R21_Emblem_Boss_Removal",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R21_Emblem_Boss_Removal",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Back_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Back_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Variant_Paint": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_board_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_rim_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_grip_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_R83_Full_Original_Torso": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_R83_Full_Original_boots": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original fists retained; donor gloves stored intact",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original fists retained; donor gloves stored intact",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Native_Cloth_Cloak_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Cloak_Brooch": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          ],
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          ],
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Plume": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather.001"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_00": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11.002"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_01": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_02": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ]
+      }
+    },
+    "R109_Current_Idle_Cloth": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ]
+      }
+    },
+    "R109_Current_Idle_Plume": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "Shared_Humanoid_CC0_Rig": {
+      "action": {
+        "source_record": "R97_head_turn_Protected_Rider_With_R81_Shield",
+        "native_value": "R110_Coordinated_Rider_Rest_Gain3"
+      }
+    },
+    "Male_Peasant_Arms": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Covered_arm_underlayer_only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Covered_arm_underlayer_only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "MI_Regular_Male"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "MI_Regular_Male"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Body": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "Byzantine_Brown_Padded_Linen"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ],
+          [
+            "DATA",
+            "Byzantine_Brown_Padded_Linen"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Feet": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ]
+      }
+    },
+    "Male_Peasant_Legs": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "MI_Peasant"
+          ]
+        ]
+      }
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow shared rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow shared rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Plain pewter buckle"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Plain pewter buckle"
+          ]
+        ]
+      }
+    },
+    "CC0_Eyebrows": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "CC0_Eyes": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "CC0_Head_Only": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Coif"
+          ]
+        ]
+      }
+    },
+    "Ground": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Ground"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Ground"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Padded_Sleeve_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_L"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_L"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Padded_Sleeve_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_R"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Byzantine dark quilted padding"
+          ],
+          [
+            "DATA",
+            "Sol_Cataphract_Shoulder_R"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Quilted_Cuirass": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "armor_leather"
+          ],
+          [
+            "DATA",
+            "armor_edge"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "armor_leather"
+          ],
+          [
+            "DATA",
+            "armor_edge"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Mail_Gorget": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Mail_Front_Slit_Liner": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "mail"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Right_Hand_Spear": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "spear_iron"
+          ],
+          [
+            "DATA",
+            "spear_wood"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "spear_iron"
+          ],
+          [
+            "DATA",
+            "spear_wood"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Left_Forearm_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "team_colour"
+          ],
+          [
+            "DATA",
+            "shield_rim"
+          ],
+          [
+            "DATA",
+            "shield_boss_iron"
+          ],
+          [
+            "DATA",
+            "shield_back_wood"
+          ],
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "team_colour"
+          ],
+          [
+            "DATA",
+            "shield_rim"
+          ],
+          [
+            "DATA",
+            "shield_boss_iron"
+          ],
+          [
+            "DATA",
+            "shield_back_wood"
+          ],
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ]
+      }
+    },
+    "Byzantine_Fitted_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Cataphract_Helmet"
+          ],
+          [
+            "DATA",
+            "mail.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Cataphract_Helmet"
+          ],
+          [
+            "DATA",
+            "mail.001"
+          ]
+        ]
+      }
+    },
+    "Shield_Leather_Forearm_Band": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "belt_leather"
+          ]
+        ]
+      }
+    },
+    "Shield_Band_lower_Rivet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ]
+      }
+    },
+    "Shield_Band_upper_Rivet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "shield_boss_iron"
+          ]
+        ]
+      }
+    },
+    "Sol_Lamellar_Coat": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Lamellar_Undercoat"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Lamellar_Undercoat"
+          ]
+        ]
+      }
+    },
+    "Sol_Lamellar_Plates": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sol_Lamellar_Light"
+          ],
+          [
+            "DATA",
+            "Sol_Lamellar_Dark"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sol_Lamellar_Light"
+          ],
+          [
+            "DATA",
+            "Sol_Lamellar_Dark"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Body_CC0_Gaits_PROOF": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "KenchooCoat_Black"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "KenchooCoat_Black"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Sphere": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Material"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Sphere.001": {
+      "modifiers": {
+        "source_record": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Material.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Material.001"
+          ]
+        ]
+      }
+    },
+    "BR_Tack": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Barding": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ]
+      }
+    },
+    "Kenchoo_Barding_Collider": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Armature",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "defaultMat"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "defaultMat"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Skirt": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Kenchoo_Room_Resolve",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "cat_barding_0"
+          ],
+          [
+            "DATA",
+            "cat_barding_1"
+          ],
+          [
+            "DATA",
+            "cat_barding_2"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Mace": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Ornate_Mace_Dark_Steel_R2"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Ornate_Mace_Dark_Steel_R2"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Lance": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_wood"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_wood"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Pennant": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Pennant_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Pennant_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Reins": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_strap"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_strap"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Helmet_Steel_Worn_Steel_R33"
+          ],
+          [
+            "DATA",
+            "Cataphract_Helmet_Scales_Worn_Steel_R33"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Helmet_Steel_Worn_Steel_R33"
+          ],
+          [
+            "DATA",
+            "Cataphract_Helmet_Scales_Worn_Steel_R33"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Plume": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Cloak": {
+      "modifiers": {
+        "source_record": [
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Cloak_Brooch": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Full_Neck_Scale_Hood": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Torso_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Cataphract_shared_skeleton",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Cataphract_shared_skeleton",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "varangian_armour_torso_gold_trim"
+          ],
+          [
+            "DATA",
+            "Varangian_Padded_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "varangian_armour_torso_gold_trim"
+          ],
+          [
+            "DATA",
+            "Varangian_Padded_Team"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Blender_Cloth_no_wind",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Blender_Cloth_no_wind",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team"
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Rider_torso_helmet_limbs": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Horse_barding_saddle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Shield": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Native_cloak_collider_Weapon_reins": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ],
+        "native_value": [
+          [
+            "Enabled_native_cloak_collision",
+            "COLLISION",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "varangian_armour_bg"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "varangian_armour_bg"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Varangian_Gloved_Hands_R2": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Varangian_Armour_Shown_Only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Varangian_Armour_Shown_Only",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Cataphract_native_shared_rig_R2",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ],
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ],
+          [
+            "OBJECT",
+            "Varangian_Armour_Glove"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R5_Front_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R5_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Saddle_Gap_Fixed_Rest_Selection",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Original_Straps_Stirrups": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "br_leather"
+          ],
+          [
+            "DATA",
+            "br_felt"
+          ],
+          [
+            "DATA",
+            "br_iron"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Team_Saddle_Blanket": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Blanket_Padded_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Blanket_Padded_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Team_Blanket_Cloth"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Team_Blanket_Cloth"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Saddle_Seat": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Pommel": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Cantle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rounded_Leather_Edges",
+            "BEVEL",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Leather_Flap_R": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R6_Curved_Leather_Flap_L": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R6_Saddle_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R7_Rear_Leading_Edge_Trim",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R7_Rear_Leading_Edge_Trim",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R8_Poll_Cheek_Face_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_original_horse_weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_original_horse_weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_neck_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_neck_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ],
+          [
+            "Armor_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_neck"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_R91_Matching_Scale_neck"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Joined_Poll_Face_Armor": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original_Horse_Head_Weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original_Horse_Head_Weights",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_skin_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Steel_shell_thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Varangian_Steel_Lamellae_R4_head"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Eye_Blinder_L": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Eye_Blinder_R": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Rigid_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Blinder_Steel_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Team_Leather_Bridle": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Head_Binding",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Team_Leather_Bridle"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Team_Leather_Bridle"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Leather_Reins": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Worn_Brown_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Front_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R10_Hind_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R7_Hind_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R7_Hind_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R12_Paired_Front_Leather_Seam": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R6_Front_Quarter_Armor",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R12_Leather_Tail_Parting_Edges": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "R13_Upper_Binding_Replaced_By_Arch",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "R13_Upper_Binding_Replaced_By_Arch",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R91_Matching_Scale_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R13_Arched_Tail_Opening_Leather": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Native_Horse_Leather_Edge_Skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_White_Chevrons_R14": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Chevron_Painted_White_R14"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Chevron_Painted_White_R14"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Unthickened_Front_Driver": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R6_Curved_Saddle_Opening",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Follow_verified_horse_skin",
+            "ARMATURE",
+            true,
+            true
+          ],
+          [
+            "Dense_upper_fit",
+            "SUBSURF",
+            true,
+            true
+          ],
+          [
+            "Evaluated_upper_surface_fit",
+            "SHRINKWRAP",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Split_Front_Leather_Hem": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_R15_Open_Front_Seam_Leather": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Follow_Cataphract_R15_Unthickened_Front_Driver",
+            "SURFACE_DEFORM",
+            true,
+            true
+          ],
+          [
+            "Leather_Thickness",
+            "SOLIDIFY",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R10_Rider_Matching_Hem_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Hoplite_chi_rho_R19": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Chi_Rho_Paint_R19"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Chi_Rho_Paint_R19"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Hoplite_cross_bs_R19": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_No_Boss_Shield_R20": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R20_Remove_Central_Steel_Boss",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R20_Remove_Central_Steel_Boss",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001_No_Boss_R20"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001_No_Boss_R20"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Cross_Bs_R22": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Cross_Bs_R23": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Four_Discs_R24": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_long_kite_Four_Discs_R25": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Variant_Board": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R21_Emblem_Boss_Removal",
+            "MASK",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R21_Emblem_Boss_Removal",
+            "MASK",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Back_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Back_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21"
+          ],
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Variant_Paint": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_board_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_rim_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ]
+      }
+    },
+    "Cataphract_Round_flower_border_grip_R40": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_R83_Full_Original_Torso": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_R83_Full_Original_boots": {
+      "modifiers": {
+        "source_record": [
+          [
+            "Original fists retained; donor gloves stored intact",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "Original fists retained; donor gloves stored intact",
+            "MASK",
+            true,
+            true
+          ],
+          [
+            "Original full armor fitted to native body",
+            "ARMATURE",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Native_Cloth_Cloak_R1": {
+      "modifiers": {
+        "source_record": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Cloak_Brooch": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Brooch_Gold.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Helmet": {
+      "materials": {
+        "source_record": [
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          ],
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          ],
+          [
+            "OBJECT",
+            "R108_R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Plume": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ]
+      }
+    },
+    "R97_Cataphract_Shield": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Shield_Team.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Steel.001"
+          ],
+          [
+            "DATA",
+            "Cataphract_Shield_Leather.001"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_00": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Team_Paint_R9.002"
+          ],
+          [
+            "DATA",
+            "Sentinel_Shield_Pattern_R11.002"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_01": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ]
+      }
+    },
+    "R97_R72_10_02": {
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Sentinel_Alt_Round_R8_Source_Material.002"
+          ]
+        ]
+      }
+    },
+    "R109_Current_Idle_Cloth": {
+      "hide_render": {
+        "source_record": false,
+        "native_value": true
+      },
+      "modifiers": {
+        "source_record": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ],
+        "native_value": [
+          [
+            "R90 Native Static Drape No Wind No Noise",
+            "CLOTH",
+            false,
+            false
+          ],
+          [
+            "Wool_thickness_after_physics",
+            "SOLIDIFY",
+            true,
+            true
+          ],
+          [
+            "Cloak_surface_smoothing",
+            "SUBSURF",
+            true,
+            true
+          ]
+        ]
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Cloak_Team.001"
+          ]
+        ]
+      }
+    },
+    "R109_Current_Idle_Plume": {
+      "hide_render": {
+        "source_record": false,
+        "native_value": true
+      },
+      "materials": {
+        "source_record": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ],
+        "native_value": [
+          [
+            "DATA",
+            "Cataphract_Plume_Team.001"
+          ]
+        ]
+      }
+    }
+  }
+}

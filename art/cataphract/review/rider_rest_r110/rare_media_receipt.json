@@ -1,0 +1,28 @@
+{
+  "candidate_sha256": "728c46e777855805f1f56148e252fcfeb298161faee93063ef112116b10dbc45",
+  "source_sha256": "5fa9619d482275036ca8a9bc4c25af3159a5e8d56bccebc827278c0ccf597315",
+  "original_and_new_native_frames_hash_checked": true,
+  "media": {
+    "rare_rest_all_angles.mp4": {
+      "sha256": "38bbb99afe7b2eadd6f85238fee81326ce5f4922f48907ea7d48c3362f066b78",
+      "decoded_frames": 72,
+      "duration_seconds": 3.6,
+      "size_bytes": 1141637,
+      "audit_pages": [
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_000.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_012.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_024.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_036.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_048.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rare_rest_all_angles/decoded_060.jpg"
+      ]
+    },
+    "rare_rider_closeups.jpg": {
+      "sha256": "d82760e87240ea5dc2ba2124c9ca5e82db9586ccaa121fdb98bdd1e417c2a972",
+      "size_bytes": 496505
+    }
+  },
+  "visual_review": "SELF-REVIEWED; AUTHOR VERDICT PENDING. Actual inspected artifacts in agent_visual_review.json and whole native coverage in self_review.json.",
+  "composition": "Only neutral backing, labels and layout; native unchanged camera bank. No painted/model-generated frames.",
+  "rider_and_camera_reference_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e"
+}

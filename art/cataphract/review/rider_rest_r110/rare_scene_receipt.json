@@ -1,0 +1,25 @@
+{
+  "source": "art/cataphract/review/relaxed_idle_r109/_work/Cataphract_Relaxed_head_shake_R109N.blend",
+  "source_sha256": "5fa9619d482275036ca8a9bc4c25af3159a5e8d56bccebc827278c0ccf597315",
+  "scene": "art/cataphract/review/rider_rest_r110/_work/Cataphract_Rider_Rare_Rest_R110A.blend",
+  "scene_sha256": "728c46e777855805f1f56148e252fcfeb298161faee93063ef112116b10dbc45",
+  "axial_gain": 3.0,
+  "changed_bones": [
+    "spine_01",
+    "spine_02",
+    "spine_03"
+  ],
+  "period_frames": 144,
+  "fps": 40,
+  "original_rare_horse_timing_preserved": true,
+  "shared_source_rider_max_errors": {
+    "bases": 0.0,
+    "worlds": 0.0,
+    "chests": 0.0,
+    "heads": 0.0,
+    "cape": 0.0,
+    "plume": 0.0
+  },
+  "shared_rider_expected_input_sha256": "1f807e66e1ab5f299e39557757483347f3f8408f86e5d2d1bf3a2da0af2ade94",
+  "status": "PROPOSED AUTHOR REVIEW; saved complete-action checks and actual multi-angle agent review completed. No sprite export/install or author/game acceptance."
+}

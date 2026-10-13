@@ -1,0 +1,29 @@
+{
+  "source_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e",
+  "source_relative_axial_ranges": {
+    "spine_01": {
+      "source_rotation_extent_deg": 0.7863340659341804,
+      "source_translation_extent_m": 3.6258000952884686e-07
+    },
+    "spine_02": {
+      "source_rotation_extent_deg": 0.9168451071513726,
+      "source_translation_extent_m": 1.7201003211917007e-07
+    },
+    "spine_03": {
+      "source_rotation_extent_deg": 0.9159910133400037,
+      "source_translation_extent_m": 2.3560870704084234e-07
+    },
+    "neck_01": {
+      "source_rotation_extent_deg": 5.000596215438367,
+      "source_translation_extent_m": 4.5546151452065846e-07
+    },
+    "Head": {
+      "source_rotation_extent_deg": 5.000752882902455,
+      "source_translation_extent_m": 5.908241983807831e-07
+    }
+  },
+  "full_source_joint_count": 70,
+  "samples": 145,
+  "rider_world_travel_m": 0.007603106680958815,
+  "plan": "Amplify existing coupled axial deltas only; keep native horse/seat, lower body and limb bases, original shape/material/constraints and fixed native fists. Transport original cape/plume relative secondary motion via measured current chest/helmet frames. Not new cloth physics."
+}

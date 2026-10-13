@@ -1,0 +1,48 @@
+{
+  "candidate_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+  "source_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e",
+  "original_and_new_native_frames_hash_checked": true,
+  "media": {
+    "rest_all_angles.mp4": {
+      "sha256": "dbbb1d10bb2a41b3f89f9fcc6d66b09290de377edc75d3b8a3d732c9da511f5d",
+      "decoded_frames": 72,
+      "duration_seconds": 3.6,
+      "size_bytes": 1134925,
+      "audit_pages": [
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_000.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_012.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_024.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_036.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_048.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_all_angles/decoded_060.jpg"
+      ]
+    },
+    "rest_before_after.mp4": {
+      "sha256": "f7c0b196d7adad93b73246c39b04f8b0a3b1ca7537f61c9a51b089e29787cb52",
+      "decoded_frames": 72,
+      "duration_seconds": 3.6,
+      "size_bytes": 2205648,
+      "audit_pages": [
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_000.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_006.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_012.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_018.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_024.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_030.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_036.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_042.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_048.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_054.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_060.jpg",
+        "art/cataphract/review/rider_rest_r110/_work/audit/rest_before_after/decoded_066.jpg"
+      ]
+    },
+    "rider_closeups.jpg": {
+      "sha256": "8fb5a2ebe4612d20043ea2d64f97ee141be6a2a9c08dcd648132317eac503d45",
+      "size_bytes": 496460
+    }
+  },
+  "visual_review": "SELF-REVIEWED; AUTHOR VERDICT PENDING. Actual inspected artifacts in agent_visual_review.json and whole native coverage in self_review.json.",
+  "composition": "Only neutral backing, labels and layout; native unchanged camera bank. No painted/model-generated frames.",
+  "rider_and_camera_reference_sha256": "5705f5b0ed8885b74275c045b8b80da022cb162a71818f132042b414f0e0d23e"
+}

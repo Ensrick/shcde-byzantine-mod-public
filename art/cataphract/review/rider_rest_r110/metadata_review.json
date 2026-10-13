@@ -1,0 +1,8 @@
+{
+  "scope": "Rare media source provenance label correction only; all native scenes, frames and clips unchanged.",
+  "initial_snapshot_retained": "C:/CodexArtBackups/cataphract/rider_rest_r110/7fc3909292e98215/native_and_review.zip",
+  "initial_archive_sha256": "0f52a8c570ac0efdf1d5708fef5b11b0473f0fd20980a72aa25072550ce080b0",
+  "original_receipt_preserved": "_work/rare_media_receipt_camera_source_label.json",
+  "cause": "Rare media reused the gentle rider/camera reference. Its source_sha256 label named that reference instead of the actual native rare horse source. Both hashes now have separate explicit fields.",
+  "regression": "finish.py now requires each media source hash to equal its actual scene source hash before backup."
+}
