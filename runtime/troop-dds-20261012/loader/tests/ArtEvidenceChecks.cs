@@ -28,11 +28,12 @@ internal static class ArtEvidenceChecks
     private static void Check(bool value,string label){checks++;if(!value)throw new InvalidOperationException("CHECK FAILED: "+label);}
     private static string Hash(byte[] data){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
     private static ArtEvidenceSession Session(CheckClock clock,List<string> lines,string mode="PerUnit")
-    {return new ArtEvidenceSession("checks.plugin","checks+actual",new string('a',64),false,true,(line,warn)=>lines.Add(line),clock,()=>mode){Tick=()=>123,TickContextReady=true};}
+    {return new ArtEvidenceSession("checks.plugin","checks+actual",new string('a',64),false,true,(line,warn)=>lines.Add(line),clock,()=>mode){Tick=()=>123,TickContextReady=true,TickContextReason=ArtTimeCapability.Capability};}
     public static void Main(string[] args)
     {
         root=args[0];Directory.CreateDirectory(root);
-        ClockNesting();Faults();Volume();Escaping();DdsPhases();Bootstrap();StartStamp();OwnerContext();SummaryGate();
+        ArtTimeCapability.Ready();
+        ClockNesting();Faults();Volume();Escaping();DdsPhases();Bootstrap();StartStamp();OwnerContext();SummaryGate();TimeConsumer();
         Console.WriteLine("ART EVIDENCE CHECKS PASS: "+checks+"; actual sources; named managed BepInEx/SE/Unity doubles; native wiring pending");
     }
     private static void ClockNesting()
@@ -143,14 +144,16 @@ internal static class ArtEvidenceChecks
         SHCDESE.API.LowLevel.CrusaderLibrary.Instance.Loaded=true;int reads=SHCDESE.API.GameTimeManagerAPI.InstanceReads;
         Check(!ArtEvidence.Bootstrap(false)&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==reads,"no native time initialization before explicit ready context");
         SHCDESE.API.LowLevel.CrusaderLibrary.Instance.Loaded=false;
-        Check(!ArtEvidence.Bootstrap(true)&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==reads,"public unloaded-library check keeps native time untouched");
+        ArtTimeCapability.ContractAccepted=false;
+        Check(!ArtEvidence.Bootstrap(true)&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==reads,"unavailable guarded capability keeps creating getter untouched regardless of loaded flag");
+        ArtTimeCapability.Ready();
         SHCDESE.API.LowLevel.CrusaderLibrary.Instance.Loaded=true;
         if(library)
         {
             source=(ManualLogSource)Logger.Sources.Single();source.Observe=(line,warn)=>lines.Add("["+(warn?"Warning":"Info")+" : "+source.SourceName+"] "+line);
             Check(Logger.Created==1,"explicit library own source only");
         }
-        Check(ArtEvidence.Bootstrap(true)&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==reads+1,"ready art bootstrap binds captured public tick API");
+        Check(ArtEvidence.Bootstrap(true)&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==reads,"original art context binds noncreating capability without Instance getter");
         Check(Logger.Created==(library?1:0),"no duplicate plugin/library logger fallback");
         ArtEvidence.Summary("identity");string summary=lines.Last();
         Check(summary.Contains("ver=art-checks+runtime-attribute")&&summary.Contains("sha256="+Hash(File.ReadAllBytes(typeof(DdsTexture).Assembly.Location))),"actual runtime version attribute and computed actual DLL hash");
@@ -178,6 +181,67 @@ internal static class ArtEvidenceChecks
         File.WriteAllText(Path.Combine(root,"identity.json"),"{\"schema\":\"troop_art_log_expected/1\",\"providers\":[{\"plugin\":\""+(library?"ByzantineTeamHeraldry":"actual.guid")+"\",\"ver\":\"art-checks+runtime-attribute\",\"sha256\":\""+Hash(File.ReadAllBytes(typeof(DdsTexture).Assembly.Location))+"\",\"source_name\":\""+(library?"ByzantineTeamHeraldry":"Actual friendly name")+"\",\"owner_kind\":\""+(library?"library":"plugin")+"\",\"required_stages\":[\"read\",\"hash\",\"upload_call\",\"upload\"],\"realizations\":[\"gate-page\"]}]}");
     }
 
+    private static void TimeConsumer()
+    {
+        var clock=new CheckClock();var lines=new List<string>();
+        var owner=Session(clock,lines);owner.Tick=null;owner.TickContextReady=false;
+        owner.TickContextReason="original-art-context-unobserved";
+        SHCDESE.API.GameTimeManagerAPI.ResetCold();ArtTimeCapability.ContractAccepted=true;ArtTimeCapability.Queries=0;
+        ArtEvidence.SetChecksSession(owner);
+        using(var op=ArtEvidence.Begin("material-create","untrusted-stage")){op.Complete();}
+        Check(ArtTimeCapability.Queries==0,"generic material-looking Begin never grants time context");
+        using(var fault=ArtEvidence.Begin("diagnostic-guard-fault","explicit-test-boundary")){fault.Fail(new IOException("controlled fault emitter"));}
+        Check(ArtTimeCapability.Queries==0,"fault emission never grants original-art time context");
+        ArtEvidence.ObserveOriginalArtContext();
+        Check(ArtTimeCapability.Queries==1&&!owner.TickContextReady&&SHCDESE.API.GameTimeManagerAPI.Constructors==0&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==0,"explicit cold original context is noncreating");
+        using(var parent=ArtEvidence.Begin("metadata","nested-context"))
+        {ArtEvidence.ObserveOriginalArtContext();parent.Complete();}
+        Check(ArtTimeCapability.Queries==1,"nested original contexts cannot become a retry loop");
+        ArtTimeCapability.Ready();ArtEvidence.ObserveOriginalArtContext();
+        Check(owner.TickContextReady&&ArtTimeCapability.Queries==2&&SHCDESE.API.GameTimeManagerAPI.InstanceReads==0,"later distinct original request may bind an existing constructed provider");
+        ArtEvidence.ObserveOriginalArtContext();
+        Check(ArtTimeCapability.Queries==2,"bound original context never requeries metadata");
+        Check(lines.Any(line=>line.Contains("event=art-tick-ready")&&line.Contains("subscriber_completion_verified=0")&&line.Contains("tick_capability=")),"one narrow capability transition with subscriber false");
+        Check(lines.Where(line=>line.Contains("asset=untrusted-stage")).All(line=>line.Contains("tick_capability=unknown")&&line.Contains("phase=preinit")),"buffered early context never relabels its capability");
+        owner=Session(clock,lines);owner.Tick=null;owner.TickContextReady=false;ArtEvidence.SetChecksSession(owner);
+        ArtEvidence.ObserveOriginalArtContext();lines.Clear();
+        int publish=0;SHCDESE.API.GameTimeManagerAPI.Throw=true;
+        using(var op=ArtEvidence.Begin("realization","callback-throw")){publish++;op.Complete();}
+        Check(publish==1&&ArtEvidence.GetStatistics().Completed==1&&ArtEvidence.GetStatistics().TickUnknown==1,"later capture exception counts unknown and preserves original operation publication");
+        Check(lines.Single().Contains("tick=unknown")&&lines.Single().Contains("tick-capture-error:InvalidOperationException")&&lines.Single().Contains("subscriber_completion_verified=0"),"actual consumer preserves bounded returned-delegate failure reason");
+        ArtEvidence.Summary("callback-fault;guard_faults=0;guard_unreported=0");
+        Check(lines.Last().Contains("state=faulted")&&lines.Last().Contains("full_art_tick_coverage=0"),"future capture failure never claims full coverage");
+        ArtTimeCapability.Ready();owner=Session(clock,lines);owner.Tick=null;owner.TickContextReady=false;ArtEvidence.SetChecksSession(owner);
+        ArtEvidence.ObserveOriginalArtContext();lines.Clear();SHCDESE.API.GameTimeManagerAPI.Throw=true;
+        ArtEvidence.Summary("summary-first-capture-fault;guard_faults=0;guard_unreported=0");
+        Check(ArtEvidence.GetStatistics().TickUnknown==1&&lines.Single().Contains("tick_unknown=1")&&lines.Single().Contains("tick=unknown")&&lines.Single().Contains("state=faulted")&&lines.Single().Contains("full_art_tick_coverage=0"),"Summary-only first delegate failure is counted before terminal verdict");
+        ArtTimeCapability.Ready();owner=Session(clock,lines,"Summary");owner.Tick=null;owner.TickContextReady=false;ArtEvidence.SetChecksSession(owner);
+        ArtEvidence.ObserveOriginalArtContext();lines.Clear();SHCDESE.API.GameTimeManagerAPI.Throw=true;
+        int completedWork=0;
+        using(var op=ArtEvidence.Begin("hash","summary-fast-tick-fault")){SHCDESE.API.GameTimeManagerAPI.Throw=false;completedWork++;op.Complete();}
+        Check(completedWork==1&&ArtEvidence.GetStatistics().Completed==1&&ArtEvidence.GetStatistics().Failed==0&&ArtEvidence.GetStatistics().TickUnknown==1&&ArtEvidence.GetStatistics().Suppressed==0,"Summary cannot sample a fast capturedtick failure after delegate recovery");
+        Check(lines.Single().Contains("tick=unknown")&&lines.Single().Contains("tick-capture-error:InvalidOperationException")&&lines.Single().Contains("tick_capability=")&&lines.Single().Contains("subscriber_completion_verified=0"),"Summary retains actual failed stamp and narrow capability after recovery");
+        using(var op=ArtEvidence.Begin("hash","summary-fast-known")){op.Complete();}
+        Check(ArtEvidence.GetStatistics().Suppressed==1&&ArtEvidence.GetStatistics().SampleStops==1,"known fast hash retains original Summary sampling policy");
+        ArtTimeCapability.Ready();owner=Session(clock,lines);owner.Tick=null;owner.TickContextReady=false;ArtEvidence.SetChecksSession(owner);lines.Clear();
+        ArtTimeCapability.ContractAccepted=false;ArtTimeCapability.FailureReason=new string('r',500);
+        ArtEvidence.ObserveOriginalArtContext();
+        Check(owner.TickContextReason.Length==128&&!owner.TickContextReady,"capability refusal reason is bounded scalar state");
+        ArtTimeCapability.Throw=true;ArtEvidence.ObserveOriginalArtContext();
+        Check(owner.TickContextReason=="time-capability-error:InvalidOperationException"&&!owner.TickContextReady,"capability boundary exception is unknown and cannot escape original art");
+        ArtTimeCapability.Ready();SHCDESE.API.GameTimeManagerAPI.Tick=0;ArtEvidence.ObserveOriginalArtContext();
+        using(var op=ArtEvidence.Begin("sprite-create","zero-is-real")){op.Complete();}
+        Check(lines.Last().Contains("tick=0 ")&&lines.Last().Contains("subscriber_completion_verified=0"),"actual captured tick zero remains valid without broad readiness claim");
+        SHCDESE.API.GameTimeManagerAPI.Tick=123;
+        owner=Session(clock,lines);owner.Tick=null;owner.TickContextReady=false;ArtEvidence.SetChecksSession(owner);lines.Clear();
+        SHCDESE.API.GameTimeManagerAPI.ResetCold();ArtTimeCapability.Queries=0;
+        byte[] bytes=Dds();string path=Path.Combine(root,"context-factory.dds");File.WriteAllBytes(path,bytes);
+        var texture=DdsTexture.Load(path,Hash(bytes),4,4,"cold-factory");
+        Check(ArtTimeCapability.Queries==1&&SHCDESE.API.GameTimeManagerAPI.Constructors==0&&ArtEvidence.GetStatistics().Completed==5,"actual Load entry observes once; nested Upload remains noncreating and preserves original completion");
+        UnityEngine.Object.Destroy(texture);
+        ArtTimeCapability.Ready();
+    }
+
     private static void StartStamp()
     {
         var clock=new CheckClock();var lines=new List<string>();var target=Session(clock,lines);int tick=12;target.Tick=()=>tick;ArtEvidence.SetChecksSession(target);
@@ -187,9 +251,10 @@ internal static class ArtEvidenceChecks
             tick=99;clock.Wall=clock.Wall.AddDays(1);parent.Complete();
         }
         Check(lines.All(line=>line.Contains("tick=12 ")&&line.Contains("utc=2026-10-13T01:02:03.0000000Z")),"buffered operations retain actual tick and UTC from their own start");
-        lines.Clear();target=Session(clock,lines);target.Tick=null;target.TickContextReady=false;ArtEvidence.SetChecksSession(target);
-        using(var op=ArtEvidence.Begin("read","preinit-start")){target.Tick=()=>99;target.TickContextReady=true;op.Complete();}
+        lines.Clear();target=Session(clock,lines);target.Tick=null;target.TickContextReady=false;target.TickContextReason="early-actual-refusal";ArtEvidence.SetChecksSession(target);
+        using(var op=ArtEvidence.Begin("read","preinit-start")){target.Tick=()=>99;target.TickContextReady=true;target.TickContextReason="later-actual-binding";op.Complete();}
         Check(lines.Single().Contains("phase=preinit")&&lines.Single().Contains("tick=unknown"),"later readiness cannot relabel an earlier preinit operation");
+        Check(lines.Single().Contains("tick_capability=unknown")&&lines.Single().Contains("early-actual-refusal")&&!lines.Single().Contains("later-actual-binding"),"buffered earlier capability and reason remain immutable");
         Check(ArtEvidence.GetStatistics().PreinitOperations==1&&ArtEvidence.GetStatistics().PreinitTicks==1,"preinit operation and unknown tick counts reconcile");
         lines.Clear();target=Session(clock,lines,"Summary");target.Tick=null;target.TickContextReady=false;ArtEvidence.SetChecksSession(target);
         using(var op=ArtEvidence.Begin("read","preinit-summary-mode")){op.Complete();}

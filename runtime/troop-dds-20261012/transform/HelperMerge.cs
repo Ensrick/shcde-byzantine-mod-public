@@ -1,7 +1,7 @@
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
-internal sealed class HelperMerge
+internal sealed class HelperMerge : IDisposable
 {
     private readonly ModuleDefinition target;
     private readonly ModuleDefinition source;
@@ -12,10 +12,28 @@ internal sealed class HelperMerge
     private readonly Dictionary<FieldDefinition, FieldDefinition> fields = new();
     private readonly Dictionary<GenericParameter, GenericParameter> generics = new();
     private readonly Dictionary<string, TypeDefinition> original;
-    public HelperMerge(ModuleDefinition target, ModuleDefinition source) { this.target = target; this.source = source; original = Program.Types(target.Types).ToDictionary(t => t.FullName); }
+    private readonly (AssemblyNameReference Reference,Version Version,string Culture,byte[] PublicKeyToken,AssemblyAttributes Attributes)[] sourceReferences;
+    public HelperMerge(ModuleDefinition target, ModuleDefinition source)
+    {
+        this.target=target;this.source=source;original=Program.Types(target.Types).ToDictionary(t=>t.FullName);
+        sourceReferences=source.AssemblyReferences.Select(r=>(r,r.Version,r.Culture,r.PublicKeyToken.ToArray(),r.Attributes)).ToArray();
+    }
+    public void Dispose()
+    {
+        // Existing import normalization is temporary for the complete Apply,
+        // including templates. The exact compiled source is reused by Verify
+        // and refusal controls; never leave its AssemblyRef identity changed.
+        Program.Require(source.AssemblyReferences.SequenceEqual(sourceReferences.Select(r=>r.Reference)),"Helper source reference inventory changed during merge");
+        foreach(var saved in sourceReferences)
+        {
+            Program.Require(!target.AssemblyReferences.Any(r=>ReferenceEquals(r,saved.Reference)),"Imported target must not share mutable helper source references");
+            saved.Reference.Version=saved.Version;saved.Reference.Culture=saved.Culture;saved.Reference.PublicKeyToken=saved.PublicKeyToken;saved.Reference.Attributes=saved.Attributes;
+        }
+    }
 
     public void Copy()
     {
+        ValidateTimeCapability(source);
         ValidateArtGuard(source);
         var natives = Program.Types(source.Types).SelectMany(t => t.Methods).Where(m => m.HasPInvokeInfo).ToArray();
         if (natives.Length > 0) ValidateCrypto(source);
@@ -118,6 +136,7 @@ internal sealed class HelperMerge
         Program.Require(guard.Fields.Count==2&&guard.Fields.Select(f=>f.Name).OrderBy(n=>n,StringComparer.Ordinal).SequenceEqual(new[]{"faults","unreported"})&&guard.Fields.All(f=>f.FieldType.FullName=="System.Int64"&&f.Attributes==(FieldAttributes.Private|FieldAttributes.Static)&&!f.HasConstant&&!f.HasMarshalInfo&&!f.HasCustomAttributes&&(f.InitialValue==null||f.InitialValue.Length==0)&&f.Offset==-1),"Only the two reviewed private static Int64 guard counters permitted");
         string[] publicSignatures={
             "ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::Begin(System.String,System.String)",
+            "ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(System.String,System.String)",
             "System.Void ByzantineTroopDds.ArtScopeGuard::Complete(ByzantineTroopDds.ArtOperation,System.Int64,System.Int64)",
             "System.Void ByzantineTroopDds.ArtScopeGuard::Fail(ByzantineTroopDds.ArtOperation,System.Exception)",
             "System.Void ByzantineTroopDds.ArtScopeGuard::Dispose(ByzantineTroopDds.ArtOperation)",
@@ -148,6 +167,48 @@ internal sealed class HelperMerge
         // calls, never invoke itself or another guard wrapper recursively.
         var fault=guard.Methods.Single(m=>m.Name=="RecordFault");
         Program.Require(!fault.Body.Instructions.Any(i=>i.Operand is MethodReference m&&m.DeclaringType.FullName==guard.FullName),"Recursive/wrapped guard-fault reporting forbidden");
+        var context=guard.Methods.Single(m=>m.Name=="BeginOriginalContext");
+        var calls=context.Body.Instructions.Where(i=>i.Operand is MethodReference).ToArray();
+        string[] expectedCalls={"System.Void ByzantineTroopDds.ArtEvidence::ObserveOriginalArtContext()","ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtEvidence::Begin(System.String,System.String)","System.Void ByzantineTroopDds.ArtScopeGuard::RecordFault(System.String,System.Exception)"};
+        Program.Require(calls.Length==expectedCalls.Length&&calls.Select(i=>((MethodReference)i.Operand).FullName).SequenceEqual(expectedCalls)&&calls.All(i=>i.OpCode==OpCodes.Call),"Original-context guard must directly observe then Begin with the existing terminal fault path");
+        Program.Require(context.Body.ExceptionHandlers.Count==1&&context.Body.ExceptionHandlers[0].HandlerType==ExceptionHandlerType.Catch&&context.Body.ExceptionHandlers[0].CatchType.FullName=="System.Exception","Original-context guard requires one bounded Exception catch");
+        var handler=context.Body.ExceptionHandlers[0];var body=context.Body.Instructions;
+        int At(Instruction i)=>i==null?body.Count:body.IndexOf(i);
+        Program.Require(At(handler.TryStart)<=At(calls[0])&&At(calls[0])<At(calls[1])&&At(calls[1])<At(handler.TryEnd)&&At(handler.HandlerStart)<=At(calls[2])&&At(calls[2])<At(handler.HandlerEnd),"Original-context observation and fault handling must stay in their declared try/catch");
+        Program.Require(context.Body.Variables.Count==2&&context.Body.Variables.Select(v=>v.VariableType.FullName).OrderBy(v=>v,StringComparer.Ordinal).SequenceEqual(new[]{"ByzantineTroopDds.ArtOperation","System.Exception"})&&body.Where(i=>i.OpCode==OpCodes.Ldstr).Select(i=>(string)i.Operand).SequenceEqual(new[]{"begin-original-context"})&&!body.Any(i=>i.Operand is FieldReference||i.OpCode==OpCodes.Newobj||i.OpCode==OpCodes.Jmp||i.OpCode==OpCodes.Callvirt),"Original-context guard cannot retain state, allocate, dispatch by stage or bypass its direct calls");
+        Program.Require(!body.Any(i=>i.Operand is Instruction jump&&At(jump)<=At(i)),"Original-context guard cannot retry or loop");
+        foreach(var method in guard.Methods.Where(m=>m!=context))
+            Program.Require(!method.Body.Instructions.Any(i=>i.Operand is MethodReference m&&(m.FullName==expectedCalls[0]||m.DeclaringType.FullName is "ByzantineTroopDds.ArtTimeCapability" or "ByzantineTroopDds.RuntimeArtTimeMetadata")),"Generic/fault guard paths cannot observe or initialize time");
+    }
+
+    internal static void ValidateTimeCapability(ModuleDefinition source)
+    {
+        // Exact four reviewed types and complete metadata/IL fingerprints from the
+        // unchanged capability source (plain-helper5753197d). This names the sole
+        // private-field reflection exception; it never grants a generic bypass.
+        var contracts=new Dictionary<string,string>(StringComparer.Ordinal){
+            ["ByzantineTroopDds.IArtTimeMetadata"]="1509ba80755b7c0f114661d009e67d962313a03a11d042c034abbf65938a012b",
+            ["ByzantineTroopDds.ArtTimeCapability"]="c4d6bc4f63a23b2819b6ec95b502045afbc3fb6fb76de56c77ab217d8b8d211e",
+            ["ByzantineTroopDds.ArtTimeCapability/<>c__DisplayClass4_0"]="e18beb299dcd2d353e525a23c53d6447fabd9d2b924bb239e4bb5b85edf9d139",
+            ["ByzantineTroopDds.RuntimeArtTimeMetadata"]="043ba239b8d2c393ed50bb84c21f8e2109167ec79de0fd30dd1200675820b8f3",
+        };
+        var types=Program.Types(source.Types).Where(t=>t.FullName.StartsWith("ByzantineTroopDds.IArtTimeMetadata",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata",StringComparison.Ordinal)).ToArray();
+        Program.Require(types.Length==contracts.Count&&types.All(t=>contracts.ContainsKey(t.FullName)),"Exact four named time capability types required");
+        string Hash(string value)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
+        foreach(var type in types)
+        {
+            string shape=Metadata.TypeSig(type)+"\n"+string.Join("\n",type.Methods.Select(m=>Metadata.MethodSig(m)+"\n"+Metadata.Body(m)));
+            Program.Require(Hash(shape)==contracts[type.FullName],"Reviewed time type metadata/IL contract differs: "+type.FullName);
+        }
+        foreach(var method in Program.Types(source.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody))
+            foreach(var instruction in method.Body.Instructions.Where(i=>i.Operand is MethodReference))
+            {
+                var call=(MethodReference)instruction.Operand;
+                Program.Require(!(call.DeclaringType.Namespace=="System.Reflection"&&call.Name=="Invoke"),"Reflection invocation is never permitted in art helpers");
+                if((call.DeclaringType.FullName=="System.Type"&&call.Name=="GetField")||(call.DeclaringType.FullName=="System.Reflection.FieldInfo"&&call.Name=="GetValue"))
+                    Program.Require(method.DeclaringType.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata","Private reflection is limited to the exact reviewed RuntimeArtTimeMetadata type");
+                Program.Require(call.DeclaringType.FullName!="SHCDESE.API.GameTimeManagerAPI"||call.Name!="get_Instance","Art helpers must not call the creating time Instance getter");
+            }
     }
 
     public void ReplaceBody(MethodDefinition destination, string templateFullName)

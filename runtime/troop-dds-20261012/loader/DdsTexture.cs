@@ -61,6 +61,7 @@ namespace ByzantineTroopDds
 
         public static Texture2D Load(string path, string expectedHash, int width, int height, string name)
         {
+            ArtEvidence.ObserveOriginalArtContext();
             using (ArtOperation operation = ArtEvidence.Begin("texture-load", path))
             {
                 try
@@ -87,6 +88,7 @@ namespace ByzantineTroopDds
         // Unity calls remain on the original loader's captured metadata owner thread.
         public static Texture2D Upload(byte[] data, int width, int height, string name)
         {
+            ArtEvidence.ObserveOriginalArtContext();
             Texture2D texture = null;
             using (ArtOperation operation = ArtEvidence.Begin("upload", name))
             {

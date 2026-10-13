@@ -63,10 +63,15 @@ namespace SHCDESE.API
     public struct GameTimeStamp {public int CapturedGameTick {get;set;} }
     public sealed class GameTimeManagerAPI
     {
-        private static readonly GameTimeManagerAPI time=new GameTimeManagerAPI();
-        public static int InstanceReads,TickReads,Tick=123;
+        private static Lazy<GameTimeManagerAPI> lazy=new Lazy<GameTimeManagerAPI>(()=>new GameTimeManagerAPI());
+        public static int InstanceReads,TickReads,Constructors,Tick=123;
+        public int Attempt=1;
         public static bool Throw;
-        public static GameTimeManagerAPI Instance {get{InstanceReads++;return time;}}
+        private GameTimeManagerAPI(){Constructors++;}
+        public static GameTimeManagerAPI Instance {get{InstanceReads++;return lazy.Value;}}
+        public static GameTimeManagerAPI PeekExisting(){return lazy.IsValueCreated?lazy.Value:null;}
+        public static void PrepareExisting(){var value=lazy.Value;value.Attempt=1;}
+        public static void ResetCold(){lazy=new Lazy<GameTimeManagerAPI>(()=>new GameTimeManagerAPI());InstanceReads=TickReads=Constructors=0;Throw=false;}
         public GameTimeStamp CaptureTimeStamp(){TickReads++;if(Throw)throw new InvalidOperationException("tick boundary unavailable");return new GameTimeStamp{CapturedGameTick=Tick};}
     }
 }

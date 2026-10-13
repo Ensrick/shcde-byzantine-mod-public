@@ -16,6 +16,7 @@ internal static class DelayedRegistryChecks
         Chainloader.PluginInfos.Add(plugin.Info.Metadata.GUID,plugin.Info);
         Logger.Sources.Add(new ManualLogSource(plugin.Info.Metadata.Name));
         SHCDESE.API.LowLevel.CrusaderLibrary.Instance.Loaded=true;
+        ArtTimeCapability.Ready();
         bool early=ArtEvidence.Bootstrap(false);
         plugin.Info.Instance=plugin;
         bool recovered=ArtEvidence.Bootstrap(true);

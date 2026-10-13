@@ -48,7 +48,7 @@ def run(command,log):
 def source_hashes():
     files=[HERE/name for name in ('Program.cs','Metadata.cs','HelperMerge.cs','Tool.csproj','Templates.csproj','release.py','asset_gate.py','header_controls.py')]
     files += [HERE/'Templates'/f'{provider}.cs' for provider in PROVIDERS]
-    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','ArtEvidence.cs','Helpers.csproj')]
+    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','ArtEvidence.cs','ArtTimeCapability.cs','Helpers.csproj')]
     files += [HERE.parent/'design'/name for name in ('ASSET_CENSUS.json','MANIFEST_REGISTRY_AUDIT.json','METHOD_MIGRATION_SITES.json','PROVIDER_BASELINES.json')]
     files += [REPO/'runtime/startup-hash-20261012/FastHash.cs']
     files += [HERE.parent/'release'/'capture_stack.py']

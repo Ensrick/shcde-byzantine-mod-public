@@ -12,7 +12,7 @@
     <OutputPath>$(HelperWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="DdsHeader.cs" /><Compile Include="DdsTexture.cs" /><Compile Include="ArtEvidence.cs" />
+    <Compile Include="DdsHeader.cs" /><Compile Include="DdsTexture.cs" /><Compile Include="ArtEvidence.cs" /><Compile Include="ArtTimeCapability.cs" />
     <Compile Include="../../startup-hash-20261012/FastHash.cs" />
     <Reference Include="SHCDESE"><HintPath>$(StackPath)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>$(StackPath)/BepInEx/core/BepInEx.dll</HintPath><Private>false</Private></Reference>

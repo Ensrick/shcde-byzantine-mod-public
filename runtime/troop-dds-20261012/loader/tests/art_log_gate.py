@@ -16,6 +16,7 @@ FAULTS = ("unbound", "identity_failures", "tick_unknown", "sink_failures", "recu
 PREINIT_STAGES = frozenset(("metadata", "read", "hash", "frame-parse"))
 GUARD_SUFFIX = re.compile(r";guard_faults=([0-9]+);guard_unreported=([0-9]+)$")
 INT64_MAX = 9223372036854775807
+TIME_CAPABILITY = "existing-constructed-time-provider;initialization-attempt-observed"
 
 
 def parse(line):
@@ -101,6 +102,14 @@ def validate(lines, expected, policy="full"):
         if source != want["source_name"] or source == "Console":
             raise ValueError("wrong own source channel")
         phase = fields.get("phase")
+        if fields.get("subscriber_completion_verified") != "0":
+            raise ValueError("subscriber completion must remain explicitly unverified")
+        expected_capability = TIME_CAPABILITY if phase == "ready" else "unknown"
+        if fields.get("tick_capability") != expected_capability:
+            raise ValueError("narrow tick capability/phase mismatch")
+        tick_reason = fields.get("tick_context_reason", "")
+        if not isinstance(tick_reason, str) or not tick_reason or len(tick_reason) > 128:
+            raise ValueError("bounded actual tick reason required")
         if phase == "preinit":
             if policy != "partial-preinit" or fields.get("tick") != "unknown" or level != "Warning":
                 raise ValueError("preinit tick requires explicit partial-preinit policy and Warning")

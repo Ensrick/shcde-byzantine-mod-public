@@ -156,6 +156,41 @@ internal static class Program
         Add("ByzantineTeamHeraldry.StandingPreview::Apply","call",211,211,"material-create");
         return result.ToArray();
     }
+    // Complete fixed original provider/module/method/token/body/index/kind/asset/byte
+    // tuples approved by TIME_CONTEXT_ALLOCATION_286ef. Stage text alone never binds.
+    private const string OriginalContextAllocationSHA256="82923dcddf794fb477099913815e992d3253ee22aaf4bebf1719b86681f2b1b9";
+    private static readonly OriginalArtContext[] OriginalContexts={
+        new("ByzantineBorderRiderActions","ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",new("ByzantineBorderRiderActions.ArtBank/Loaded ByzantineBorderRiderActions.ArtBank::Get(System.String)",100663307,"8c665078cddc0787a68c8cf56b61be250249fdf9cc9ad198f995e727107044d8","region",12,226,"bank-realization","argument-0","none")),
+        new("ByzantineBorderRiderActions","ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",new("ByzantineBorderRiderActions.ArtBank/Loaded ByzantineBorderRiderActions.ArtBank::Get(System.String)",100663307,"8c665078cddc0787a68c8cf56b61be250249fdf9cc9ad198f995e727107044d8","call",124,124,"material-create","argument-0","none")),
+        new("ByzantineBorderRiderActions","ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",new("UnityEngine.Sprite ByzantineBorderRiderActions.ArtBank::Make(UnityEngine.Texture2D,ByzantineBorderRiderActions.Row,UnityEngine.Vector2)",100663309,"03265b2216118a328aa8fd53867a1fb253d1e934276f0a24b42069d9bf2d3c3b","call",37,37,"sprite-create","method","none")),
+        new("ByzantineIconBearerController","e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",new("System.Void ByzantineIconBearer.AttackArt::.ctor(System.String,System.String,System.Int32)",100663314,"9db0254c0ac2e028be31822a3bbb581baf8f4c7ace58df0c4121372fe5f7e17e","region",5,437,"bank-realization","argument-0","none")),
+        new("ByzantineIconBearerController","e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",new("System.Void ByzantineIconBearer.AttackArt::.ctor(System.String,System.String,System.Int32)",100663314,"9db0254c0ac2e028be31822a3bbb581baf8f4c7ace58df0c4121372fe5f7e17e","call",126,126,"material-create","argument-0","none")),
+        new("ByzantineIconBearerController","e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",new("System.Void ByzantineIconBearer.AttackArt::.ctor(System.String,System.String,System.Int32)",100663314,"9db0254c0ac2e028be31822a3bbb581baf8f4c7ace58df0c4121372fe5f7e17e","call",383,383,"sprite-create","argument-0","none")),
+        new("ByzantinePreview","4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100663870,"02d721695b91bc77a5ae293d0207ad28229cbbc61e82d3a58e9230bb5ba4cc4d","region",59,80,"realization","frame-name","none")),
+        new("ByzantinePreview","4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100663870,"02d721695b91bc77a5ae293d0207ad28229cbbc61e82d3a58e9230bb5ba4cc4d","region",91,265,"realization","frame-name","none")),
+        new("ByzantinePreview","4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100663870,"02d721695b91bc77a5ae293d0207ad28229cbbc61e82d3a58e9230bb5ba4cc4d","call",146,146,"material-create","frame-name","none")),
+        new("ByzantinePreview","4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",new("UnityEngine.Sprite ByzantineStartupArt.DeferredArt::MakeSprite(ByzantineStartupArt.DeferredArt/Frame,UnityEngine.Texture2D)",100663872,"f0098304a403cec46cb50f3fa500829d297ea79c081ad99472761a4a61c58105","call",25,25,"sprite-create","frame-name","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("UnityEngine.Sprite ByzantineTeamHeraldry.SpriteArtwork::Resolve(UnityEngine.Color,UnityEngine.Sprite)",100663308,"6534113af18d05339a32515b3786ab09bd32315d4a7392ec83dc9236ec81b1e3","region",43,96,"companion-sprite","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("UnityEngine.Sprite ByzantineTeamHeraldry.SpriteArtwork::Resolve(UnityEngine.Color,UnityEngine.Sprite)",100663308,"6534113af18d05339a32515b3786ab09bd32315d4a7392ec83dc9236ec81b1e3","call",70,70,"sprite-create","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("System.Void ByzantineTeamHeraldry.StandingPreview::Ready(ByzantineTeamHeraldry.StandingPreview/Page)",100663321,"e2d122337af84f5c78897cdf0939d433d660497b2e7978eca4ed8ccb9cef5eff","region",6,108,"texture-pair","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("System.Void ByzantineTeamHeraldry.StandingPreview::Apply(UnityEngine.SpriteRenderer)",100663323,"12115371f849edec22cfda7715205121e78f9ef8d294771910ecea5689e8070e","region",127,250,"standing-realization","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("System.Void ByzantineTeamHeraldry.StandingPreview::Apply(UnityEngine.SpriteRenderer)",100663323,"12115371f849edec22cfda7715205121e78f9ef8d294771910ecea5689e8070e","call",153,153,"sprite-create","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("System.Void ByzantineTeamHeraldry.StandingPreview::Apply(UnityEngine.SpriteRenderer)",100663323,"12115371f849edec22cfda7715205121e78f9ef8d294771910ecea5689e8070e","region",210,238,"standing-material","method","none")),
+        new("ByzantineTeamHeraldry","cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",new("System.Void ByzantineTeamHeraldry.StandingPreview::Apply(UnityEngine.SpriteRenderer)",100663323,"12115371f849edec22cfda7715205121e78f9ef8d294771910ecea5689e8070e","call",211,211,"material-create","method","none")),
+        new("ByzantineUnits","178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100664202,"50af2e579cead664ebf8ca3d5b7fc419b273e5c1f809b628674f71c4cc28ad9d","region",59,80,"realization","frame-name","none")),
+        new("ByzantineUnits","178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100664202,"50af2e579cead664ebf8ca3d5b7fc419b273e5c1f809b628674f71c4cc28ad9d","region",91,265,"realization","frame-name","none")),
+        new("ByzantineUnits","178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",new("System.Void ByzantineStartupArt.DeferredArt::EnsureFrame(ByzantineStartupArt.DeferredArt/Frame)",100664202,"50af2e579cead664ebf8ca3d5b7fc419b273e5c1f809b628674f71c4cc28ad9d","call",146,146,"material-create","frame-name","none")),
+        new("ByzantineUnits","178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",new("UnityEngine.Sprite ByzantineStartupArt.DeferredArt::MakeSprite(ByzantineStartupArt.DeferredArt/Frame,UnityEngine.Texture2D)",100664204,"feaf788f64d94d7ef31409de98e057ff9c0020cfec49b5980ece4cdfd6409024","call",25,25,"sprite-create","frame-name","none")),
+    };
+    private static bool IsOriginalContext(string provider,string moduleSHA256,ArtDiagnostic declaration)=>OriginalContexts.Any(x=>x.Provider==provider&&x.ModuleSHA256==moduleSHA256&&x.Diagnostic==declaration);
+    private static bool IsOriginalContext(ArtDiagnostic declaration)=>IsOriginalContext(recipe.Provider,recipe.BeforeSHA256,declaration);
+    private static void ValidateOriginalContexts(ModuleDefinition module)
+    {
+        Require(OriginalContexts.Length==21&&OriginalContexts.Distinct().Count()==21,"Exact original art time-context allocation differs");
+        var allocated=OriginalContexts.Where(x=>x.Provider==module.Assembly.Name.Name).ToArray();
+        Require(allocated.Length>0&&allocated.All(x=>x.ModuleSHA256==recipe.BeforeSHA256&&recipe.ArtDiagnostics.Contains(x.Diagnostic)),"Original art context requires the full frozen module/diagnostic tuple");
+        Require(recipe.ArtDiagnostics.Count(IsOriginalContext)==allocated.Length,"Original art context count differs");
+    }
     private static ArtBootstrap[] BootstrapPlans(ModuleDefinition module)
     {
         if(!OwnerAwake.TryGetValue(module.Assembly.Name.Name,out var full))return Array.Empty<ArtBootstrap>();
@@ -172,6 +207,7 @@ internal static class Program
             Require(recipe.ArtDiagnostics.Length==0&&recipe.ArtBootstraps.Length==0&&!recipe.AddBepInExReference,"Art evidence declarations require the explicit integration gate");return;
         }
         Require(recipe.ArtDiagnostics.SequenceEqual(DiagnosticPlans(module))&&recipe.ArtBootstraps.SequenceEqual(BootstrapPlans(module)),"Exact reviewed art diagnostics/bootstrap declaration differs");
+        ValidateOriginalContexts(module);
         Require(recipe.AddBepInExReference==(recipe.Provider=="ByzantineTeamHeraldry"),"Only Heraldry may add the reviewed BepInEx reference");
         Require((string)InformationalVersion(module).ConstructorArguments[0].Value==ArtInformation[recipe.Provider]&&recipe.BeforeInformationalVersion==ArtInformation[recipe.Provider],"Exact original informational version differs");
         string after=recipe.VersionKind=="library"?"0.1.1+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
@@ -497,7 +533,7 @@ internal static class Program
             string path=Within(arguments[1],"BepInEx/core/BepInEx.dll");Require(Hash(path)=="8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70","Approved Heraldry BepInEx bytes differ");
             using var bep=ModuleDefinition.ReadModule(path,read);module.AssemblyReferences.Add(AssemblyNameReference.Parse(bep.Assembly.Name.FullName));
         }
-        var merge = new HelperMerge(module, compiled); merge.Copy();
+        using var merge = new HelperMerge(module, compiled); merge.Copy();
         if(recipe.VersionKind=="plugin") RequireSeMinimum(module);
         foreach (var change in recipe.Edits)
         {
@@ -587,7 +623,7 @@ internal static class Program
             var first=original[d.BeginIndex];var last=original[d.CompleteIndex];
             if(d.Kind=="call")Require(first==last&&first.Operand is MethodReference&&first.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj,"Art call scope is not an original call");
             else Require(d.Kind is "region" or "metadata","Undeclared art scope kind");
-            var begin=new List<Instruction>{Instruction.Create(OpCodes.Ldstr,d.Stage)};begin.AddRange(Asset(method,d));begin.Add(Instruction.Create(OpCodes.Call,Guard(module,"Begin")));begin.Add(Instruction.Create(OpCodes.Stloc,ops[d]));
+            var begin=new List<Instruction>{Instruction.Create(OpCodes.Ldstr,d.Stage)};begin.AddRange(Asset(method,d));begin.Add(Instruction.Create(OpCodes.Call,Guard(module,IsOriginalContext(d)?"BeginOriginalContext":"Begin")));begin.Add(Instruction.Create(OpCodes.Stloc,ops[d]));
             if(d.Bytes is "array-argument" or "stream-argument")
             {begin.InsertRange(0,new[]{Instruction.Create(OpCodes.Dup),Instruction.Create(OpCodes.Call,Guard(module,d.Bytes=="array-argument"?"Bytes":"StreamBytes")),Instruction.Create(OpCodes.Stloc,byteCounts[d])});}
             InsertBefore(method,first,begin);
@@ -731,7 +767,7 @@ internal static class Program
         Require(!candidate.AssemblyReferences.Any(r=>r.Name==compiled.Assembly.Name.Name), "Helper assembly dependency escaped injection");
         if(report)
         {
-            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,allowedArtDiagnostics=recipe.ArtDiagnostics,allowedOwnerBootstraps=recipe.ArtBootstraps,diagnosticTickReadiness=false,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.1":null,heraldrySeReferenceAdded=recipe.AddSeReference,heraldryBepInExReferenceAdded=recipe.AddBepInExReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"||recipe.ArtEvidenceIntegration?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySeBepInEx=true,originalStaticInitializersAndGameNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
+            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,allowedArtDiagnostics=recipe.ArtDiagnostics,allowedOriginalArtTimeContexts=recipe.ArtDiagnostics.Where(IsOriginalContext).ToArray(),originalArtTimeContextAllocationSHA256=OriginalContextAllocationSHA256,allowedOwnerBootstraps=recipe.ArtBootstraps,diagnosticTickReadiness=false,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.1":null,heraldrySeReferenceAdded=recipe.AddSeReference,heraldryBepInExReferenceAdded=recipe.AddBepInExReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"||recipe.ArtEvidenceIntegration?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySeBepInEx=true,originalStaticInitializersAndGameNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
             Console.WriteLine($"PASS {recipe.Provider}: {changed} approved original methods; {preserved} preserved methods; exact injected/reused helper source and original metadata/tokens/resources/native hooks protected");
         }
     }
@@ -809,6 +845,41 @@ internal static class Program
         if(recipe.ArtEvidenceIntegration)
         {
             var diagnostics=recipe.ArtDiagnostics;var bootstraps=recipe.ArtBootstraps;
+            foreach(var d in diagnostics.Where(IsOriginalContext))
+            {
+                Require(IsOriginalContext(recipe.Provider,recipe.BeforeSHA256,d),"Approved original context not selected");
+                var mutations=new[]{d with{Method=d.Method+"/unapproved"},d with{Token=d.Token+1},d with{BeforeBodySHA256=new string('0',64)},d with{Kind=d.Kind=="call"?"region":"call"},d with{BeginIndex=d.BeginIndex+1},d with{CompleteIndex=d.CompleteIndex+1},d with{Stage="material-looking-unapproved"},d with{Asset="unapproved"},d with{Bytes="unapproved"}};
+                Require(mutations.All(x=>!IsOriginalContext(recipe.Provider,recipe.BeforeSHA256,x))&&!IsOriginalContext("foreign-provider",recipe.BeforeSHA256,d)&&!IsOriginalContext(recipe.Provider,new string('0',64),d),"Time context selected an incomplete/unapproved original tuple");
+            }
+            Require(diagnostics.Where(d=>!IsOriginalContext(d)).All(d=>!IsOriginalContext(recipe.Provider,recipe.BeforeSHA256,d)),"Ordinary metadata/keep/hash scope granted time context");
+            Console.WriteLine("PASS exact-original-art-context-tuples");
+            using(var omittedContext=ModuleDefinition.ReadModule(arguments[3],read))
+            {
+                var call=Types(omittedContext.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody&&m.DeclaringType.Namespace!="ByzantineTroopDds").SelectMany(m=>m.Body.Instructions).First(i=>i.Operand is MethodReference mr&&mr.FullName=="ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(System.String,System.String)");
+                call.Operand=Guard(omittedContext,"Begin");Reject(omittedContext,"original-context-omitted");
+            }
+            using(var arbitraryContext=ModuleDefinition.ReadModule(arguments[3],read))
+            {
+                var call=Types(arbitraryContext.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody&&m.DeclaringType.Namespace!="ByzantineTroopDds").SelectMany(m=>m.Body.Instructions).First(i=>i.Operand is MethodReference mr&&mr.FullName=="ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::Begin(System.String,System.String)");
+                call.Operand=Guard(arbitraryContext,"BeginOriginalContext");Reject(arbitraryContext,"original-context-unallocated");
+            }
+            foreach(string fault in new[]{"time-type-extra-state","time-type-extra-nested","time-body","time-private-field","time-generic-context","time-guard-observation"})
+            {
+                using var helper=ModuleDefinition.ReadModule(arguments[4],read);
+                var guard=Types(helper.Types).Single(t=>t.FullName=="ByzantineTroopDds.ArtScopeGuard");
+                var time=Types(helper.Types).Single(t=>t.FullName=="ByzantineTroopDds.ArtTimeCapability");
+                var metadata=Types(helper.Types).Single(t=>t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata");
+                var context=guard.Methods.Single(m=>m.Name=="BeginOriginalContext");
+                if(fault=="time-type-extra-state")time.Fields.Add(new FieldDefinition("unexpected",FieldAttributes.Private|FieldAttributes.Static,helper.TypeSystem.Int64));
+                if(fault=="time-type-extra-nested")Types(helper.Types).Single(t=>t.FullName=="ByzantineTroopDds.IArtTimeMetadata").NestedTypes.Add(new TypeDefinition("","Unapproved",TypeAttributes.NestedPrivate,helper.TypeSystem.Object));
+                if(fault=="time-body")time.Methods.Single(m=>m.Name=="TryBindCore").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));
+                if(fault=="time-private-field")metadata.Methods.Single(m=>m.Name=="Validate").Body.Instructions.First(i=>i.OpCode==OpCodes.Ldstr&&(string)i.Operand=="_lazy").Operand="_unapproved";
+                if(fault=="time-generic-context")guard.Methods.Single(m=>m.Name=="Begin").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,context.Body.Instructions.First(i=>i.Operand is MethodReference mr&&mr.Name=="ObserveOriginalArtContext").Operand as MethodReference));
+                if(fault=="time-guard-observation"){var call=context.Body.Instructions.First(i=>i.Operand is MethodReference mr&&mr.Name=="ObserveOriginalArtContext");call.OpCode=OpCodes.Nop;call.Operand=null;}
+                refused=false;try{HelperMerge.ValidateTimeCapability(helper);HelperMerge.ValidateArtGuard(helper);}catch(InvalidDataException){refused=true;}
+                Require(refused,"Accepted original-context/time helper mutation: "+fault);Console.WriteLine("PASS rejects "+fault);
+            }
+
             foreach(string fault in new[]{"scope-index","scope-stage","scope-original-body","missing-scope","tick-readiness","undeclared-managed-reference","informational-version"})
             {
                 bool savedBep=recipe.AddBepInExReference;string savedInfo=recipe.AfterInformationalVersion;refused=false;
@@ -896,6 +967,7 @@ internal static class Program
     private sealed record Edit(string Method,int Token,int Index,int Offset,string OpCode,string Before,string Kind,string After);
     private sealed record BodyChange(string Method,int Token,string BeforeBodySHA256,string TemplateMethod);
     private sealed record ArtDiagnostic(string Method,int Token,string BeforeBodySHA256,string Kind,int BeginIndex,int CompleteIndex,string Stage,string Asset,string Bytes);
+    private sealed record OriginalArtContext(string Provider,string ModuleSHA256,ArtDiagnostic Diagnostic);
     private sealed record ArtBootstrap(string Method,int Token,string BeforeBodySHA256,int Index,bool Ready);
 }
 

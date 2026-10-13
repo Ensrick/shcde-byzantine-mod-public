@@ -126,6 +126,12 @@ def gate_controls(gate, lines, identity):
         "bootstrap pixel claim": [line.replace("pixels_observed=0", "pixels_observed=1") if i == 0 else line for i, line in enumerate(lines)],
         "diagnostic sink failure": [line.replace("sink_failures=0", "sink_failures=1") for line in lines],
         "missing realization": [line.replace("asset=gate-page", "asset=wrong-page") for line in lines],
+        "subscriber completion claim": [line.replace("subscriber_completion_verified=0", "subscriber_completion_verified=1") for line in lines],
+        "broad SE capability claim": [line.replace("existing-constructed-time-provider;initialization-attempt-observed", "SE-initialization-complete") for line in lines],
+        "unknown ready capability": [re.sub(r' tick_capability=("(?:\\.|[^"\\])*"|[^\s"]+)', ' tick_capability=unknown', line) for line in lines],
+        "tick reason missing": [re.sub(r' tick_context_reason=("(?:\\.|[^"\\])*"|[^\s"]+)', '', line) for line in lines],
+        "tick reason unbounded": [re.sub(r' tick_context_reason=("(?:\\.|[^"\\])*"|[^\s"]+)', ' tick_context_reason='+('x'*129), line) for line in lines],
+        "tick reason duplicated": [line+' tick_context_reason=duplicate' for line in lines],
         "truncated after 16": [line for line in lines if not any("asset=additional" + str(i) + " " in line for i in range(16, 20))],
     }
     for name, mutated in mutations.items():
@@ -205,6 +211,7 @@ def main():
     parser.add_argument("--cecil", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--old-art", type=Path, help="Preserved fe9638 helper for same-input delayed registry RED/GREEN.")
+    parser.add_argument("--old-time-art", type=Path, help="Preserved18610 helper for creating tick consumer RED/GREEN.")
     args = parser.parse_args()
     source, stack, cecil, out = map(plain, (args.source, args.stack, args.cecil, args.out))
     if plain(__file__) != source / "tests/art_evidence_checks.py":
@@ -222,11 +229,15 @@ def main():
     names = ("ArtEvidence.cs", "DdsTexture.cs", "DdsHeader.cs", "Helpers.csproj", "ART_EVIDENCE.md",
              "tests/BoundaryStubs.cs", "tests/ArtEvidenceBoundaryStubs.cs", "tests/ArtEvidenceChecks.cs",
              "tests/ArtEvidenceChecks.csproj", "tests/ArtEvidenceApiChecks.cs", "tests/ArtEvidenceApiChecks.csproj",
-             "tests/art_log_gate.py", "tests/art_evidence_checks.py", "tests/DelayedRegistryChecks.cs", "tests/DelayedRegistryChecks.csproj")
+             "tests/art_log_gate.py", "tests/art_evidence_checks.py", "tests/DelayedRegistryChecks.cs", "tests/DelayedRegistryChecks.csproj",
+             "ArtTimeCapability.cs", "tests/art_time_contract.json", "tests/ArtTimeCapabilityBoundaryStub.cs",
+             "tests/TimeConsumerRedGreen.cs", "tests/TimeConsumerRedGreen.csproj", "tests/ArtIdentityBoundaryStub.cs")
     inputs = {"source/" + name: plain(source / name) for name in names}
     inputs["source/FastHash.cs"] = plain(source.parents[1] / "startup-hash-20261012/FastHash.cs")
     old_art = plain(args.old_art or repo / "_work/bc7-dds-20261012/review/loader/art-evidence-checks-5/source-snapshot/runtime/troop-dds-20261012/loader/ArtEvidence.cs")
     inputs["source/archived_ArtEvidence.cs"] = old_art
+    old_time_art = plain(args.old_time_art or repo / "_work/bc7-dds-20261012/review/loader/time-consumer-before-85fff/ArtEvidence.cs")
+    inputs["source/archived_TimeArtEvidence.cs"] = old_time_art
     managed = stack / "Stronghold Crusader Definitive Edition_Data/Managed"
     for name, path in {"bepinex": stack / "BepInEx/core/BepInEx.dll",
                        "se": stack / "BepInEx/plugins/000shcdese/SHCDESE.dll",
@@ -238,6 +249,7 @@ def main():
     pins = {"dependency/bepinex": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
             "dependency/se": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"}
     pins["source/archived_ArtEvidence.cs"] = "fe9638b61ab4afad2460c750384ffe1e78a0848ed2084371ba56c502c24335d0"
+    pins["source/archived_TimeArtEvidence.cs"] = "18610af64b03683d9b759b4eec2b2b84bed01ca9811058aa5809f2d4b36478a4"
     if any(initial[name] != digest for name, digest in pins.items()):
         raise ValueError("captured public API identity changed")
     out.mkdir()
@@ -248,7 +260,9 @@ def main():
     snapshot_inputs = {}
     for name, path in inputs.items():
         if name.startswith("source/"):
-            target = snapshot_repo / path.relative_to(repo)
+            # Explicit historical source inputs are hash-pinned and may be
+            # outside an immutable committed archive export.
+            target = snapshot_repo / path.relative_to(repo) if path.is_relative_to(repo) else snapshot_repo / "archived" / name.removeprefix("source/")
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
             if sha(target) != initial[name]:
@@ -267,7 +281,7 @@ def main():
     api_dll = api / "bin/ArtEvidenceApiChecks.dll"
     api_hash = sha(api_dll)
     executed_modules[str(api_dll)] = api_hash
-    api_receipt = json.loads(run(["dotnet", str(api_dll), str(helper_dll), str(stack)], out / "api-checks.log"))
+    api_receipt = json.loads(run(["dotnet", str(api_dll), str(helper_dll), str(stack), str(frozen_source / "tests/art_time_contract.json")], out / "api-checks.log"))
     if sha(api_dll) != api_hash or sha(helper_dll) != helper_hash or not api_receipt["passed"]:
         raise ValueError("metadata checker/helper module changed or failed")
     spec = importlib.util.spec_from_file_location("owned_art_log_gate", frozen_source / "tests/art_log_gate.py")
@@ -322,6 +336,33 @@ def main():
             raise ValueError("delayed registry replay result/module changed")
         delayed.append({"label": label, "art_source_sha256": sha(art), "actual_exit": expected,
                         "module_sha256_before_and_after": digest, "same_control_source_sha256": sha(frozen_source / "tests/DelayedRegistryChecks.cs")})
+    time_consumers = []
+    for label, art, define, expected in (("old-RED", snapshot_inputs["source/archived_TimeArtEvidence.cs"], "OLD_TIME_CONSUMER", 17),
+                                        ("new-GREEN", frozen_source / "ArtEvidence.cs", "NEW_TIME_CONSUMER", 0)):
+        work = out / ("time-consumer-" + label)
+        run(["dotnet", "build", str(frozen_source / "tests/TimeConsumerRedGreen.csproj"), "-c", "Release", "--nologo",
+             f"-p:TestWork={work}", f"-p:ArtSource={art}", f"-p:ConsumerDefine={define}"], out / ("time-consumer-" + label + "-build.log"))
+        module = work / "bin/ByzantineUnits.dll";digest = sha(module);executed_modules[str(module)] = digest
+        result = run(["dotnet", str(module), str(work / "fixtures")], out / ("time-consumer-" + label + ".log"), expected)
+        if sha(module) != digest or "TIME_CONSUMER noncreating=" + ("False" if expected else "True") not in result:
+            raise ValueError("creating tick consumer RED/GREEN or exact module differs")
+        if not expected and "returned_delegate_unknown=True original_publication=True" not in result:
+            raise ValueError("actual returned-delegate consumer failure boundary missing")
+        callback_gate_refused = False
+        if not expected:
+            fault_lines = (work / "fixtures/callback-throw.log").read_text().splitlines()
+            fault_identity = {"schema":"troop_art_log_expected/1","providers":[{"plugin":"time.guid","ver":"time-consumer-source-control",
+                              "sha256":digest,"source_name":"time friendly","owner_kind":"plugin","required_stages":["realization"],"realizations":["returned-delegate-throw"]}]}
+            try:
+                gate.validate(fault_lines, fault_identity)
+            except ValueError:
+                callback_gate_refused = True
+            if not callback_gate_refused:
+                raise ValueError("strict full gate accepted actual returned-delegate capture fault")
+        time_consumers.append({"label": label, "art_source_sha256": sha(art), "actual_exit": expected,
+                               "module_sha256_before_and_after": digest, "same_control_source_sha256": sha(frozen_source / "tests/TimeConsumerRedGreen.cs"),
+                               "actual_callback_fault_strict_gate_refused": callback_gate_refused,
+                               "original_publication_boundary": "owned scalar double; actual ArtEvidence Capture consumer, no native pixels"})
     final = {name: sha(path) for name, path in inputs.items()}
     snapshot_final = {name: sha(path) for name, path in snapshot_inputs.items()}
     if initial != final or any(snapshot_final[name] != initial[name] for name in snapshot_final):
@@ -335,7 +376,7 @@ def main():
                "exact_source_snapshot_used_for_compilation_and_gate": True, "snapshot_sha256": snapshot_final,
                "helper_sha256_before_and_after": helper_hash, "api_checker_sha256_before_and_after": api_hash,
                "executed_module_sha256_before": executed_modules, "executed_module_sha256_after": final_modules,
-               "runs": runs, "delayed_registry_red_green": delayed,
+               "runs": runs, "delayed_registry_red_green": delayed, "time_consumer_red_green": time_consumers,
                "managed_doubles": "named BepInEx/SE/Unity boundaries; no game/native helper invoked",
                "provider_integration": False, "native_pixel_frame_profile_acceptance": False}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

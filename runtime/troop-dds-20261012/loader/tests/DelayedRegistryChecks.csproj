@@ -8,9 +8,9 @@
     <OutputPath>$(TestWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(ArtSource)"/><Compile Include="../DdsTexture.cs"/><Compile Include="../DdsHeader.cs"/>
+    <Compile Include="$(ArtSource)"/><Compile Include="ArtIdentityBoundaryStub.cs"/>
     <Compile Include="../../../startup-hash-20261012/FastHash.cs"/>
-    <Compile Include="BoundaryStubs.cs"/><Compile Include="ArtEvidenceBoundaryStubs.cs"/><Compile Include="DelayedRegistryChecks.cs"/>
+    <Compile Include="ArtEvidenceBoundaryStubs.cs"/><Compile Include="ArtTimeCapabilityBoundaryStub.cs"/><Compile Include="DelayedRegistryChecks.cs"/>
   </ItemGroup>
   <Target Name="Inputs" BeforeTargets="BeforeBuild"><Error Condition="'$(TestWork)'=='' or '$(ArtSource)'==''" Text="Explicit isolated TestWork and ArtSource required."/></Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

@@ -1,8 +1,10 @@
 # Isolated noncreating time adapter, proposed
 
-`ArtTimeCapability.cs` implements only the reviewed named time capability. It is
-not yet included in ArtEvidence, either helper project, any provider template or
-the IL transform. No game installation, event or worker is added.
+`ArtTimeCapability.cs` implements only the reviewed named time capability. Its
+production source remains unchanged. The proposed consumer candidate includes
+it in Helpers/Templates projects and uses it from ArtEvidence.BindTick at the
+separately reviewed original-art contexts. It is not installed. No event,
+worker, timer, native game call or broader initialization claim is added.
 
 The capability label is
 `existing-constructed-time-provider;initialization-attempt-observed`.
@@ -37,7 +39,10 @@ On success the delegate reads the existing manager's public CaptureTimeStamp
 and actual CapturedGameTick. Their guarded code reads managed provider fields.
 A later capture exception deliberately remains visible to the diagnostic
 consumer, which must catch it, count unknown tick and preserve original art.
-The future ArtEvidence integration must test this boundary before it ships.
+The proposed actual ArtEvidence consumer tests this boundary with a returned
+delegate from an explicit capability double, counts unknown/error reason, keeps
+original art completion and fails strict full coverage. That consumer proof is
+separate from the actual copied-Mono adapter proof and native/live acceptance.
 The adapter does not create a synthetic tick or replace an actual failure with0.
 
 Metadata/hash validation is cached only after complete success. Lazy creation

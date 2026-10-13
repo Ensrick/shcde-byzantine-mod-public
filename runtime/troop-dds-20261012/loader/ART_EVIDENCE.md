@@ -1,7 +1,8 @@
 # Art-only DDS evidence helper
 
-This source is a proposed art-loader diagnostic addition. It has no provider
-integration yet and is not installed. It changes no stat/profile/movement writer,
+This source is a proposed art-loader diagnostic candidate, with reviewed managed
+time-consumer wiring and separately allocated provider scopes. It is not installed.
+It changes no stat/profile/movement writer,
 native hook, frame loop, placement or recruitment path.
 
 `ArtEvidence.BootstrapOwner(owner, provenReadyContext)` binds an explicit public
@@ -13,30 +14,46 @@ name and registered DLL location. The no-argument-owner Bootstrap(bool) fallback
 treats a missing registry instance as pending and retries later. Pending attempts
 are counted; art performed without a bound source remains incomplete evidence.
 
-The true context argument must be justified by the independently reviewed
-original caller after SE initialization. The additional captured public
-`CrusaderLibrary.IsLibraryLoaded` check proves a load context, not completion of
-initialization subscribers. Only then does the helper bind public
-`GameTimeManagerAPI.CaptureTimeStamp().CapturedGameTick`. A false context or failed
-tick read emits `tick=unknown`, counts incomplete evidence and fails the default
-full-coverage log gate.
-The future integration review must establish the actual bootstrap call order.
-Bootstrap's return value means binding/context readiness, not a session PASS;
-earlier missing/faulted evidence remains counted. The captured SE has no public
-IsInitialized or non-creating GameTimeManagerAPI lookup; its private flag, mutable
-reactive constructor fields, loaded flag and unconditional initialization-done
-log must not be used as readiness substitutes.
+The true context argument means an allocated original art context was observed.
+The helper uses the unchanged reviewed ArtTimeCapability.TryBind contract,
+never IsLibraryLoaded or the creating GameTimeManagerAPI.Instance getter.
+The contract verifies exact captured SE/corelib hashes/MVID/metadata/IL, checks
+Lazy.IsValueCreated before Value and requires the Int32 attempt flag1. It can
+only use an already constructed manager. That flag precedes subscriber completion.
+The literal capability is only
+`existing-constructed-time-provider;initialization-attempt-observed` and
+`subscriber_completion_verified=0` is mandatory. `phase=ready` means managed
+tick capture is available; it does not claim complete SE initialization,
+successful subscribers, simulation progress, renderer success or pixels.
+A false context or failed capture retains unknown tick and fails strict full
+coverage. Bootstrap's return value is not a session PASS. No loaded flag,
+shader or unconditional initialization log is a readiness substitute.
 
-UTC, simulation tick and ready/preinit phase are captured when each operation
+UTC, simulation tick, bounded binding/capture reason and ready/preinit phase are captured when each operation
 starts, before its measured monotonic interval. Deferred child dispatch cannot
 replace them with a later tick/UTC or relabel an earlier preinit operation.
 Bootstrap, transition, sample-stop and summary records capture their own current
 context. A later successful binding emits one explicit art-tick-ready transition.
+Summary retains the original recursion/no-sink refusals, then captures before
+reading counters. A first tick failure on Summary itself therefore reports
+unknown count/fault/full=false in that same terminal record without recapture.
+Every stamp retains its original capability/phase/reason; a later transition
+cannot relabel buffered unknown observations. Returned capture exceptions are
+counted and bounded as tick-capture-error:<type>, never a synthetic tick0.
+
+Generic Begin(stage,asset) never binds time, including material-looking text.
+Only explicit BeginOriginalContext wrappers on21 exact original method/token/
+body/instruction tuples, and the actual owned DdsTexture Load/Upload factory
+entries, observe original art context. They require already bound own identity/
+sink. Nested scopes skip another query; a later distinct existing root request
+may observe availability without a timer, event, Update, polling loop or worker.
+Early BootstrapOwner(this,false) remains false. Metadata/read/hash/fault scopes
+cannot grant context. Arbitrary stage strings cannot expand the fixed allocation.
 
 Four plugin helpers require the exact public registered owner Info (or one later
 registered instance from their executing assembly), its runtime metadata friendly
 name and its unique existing own
-ManualLogSource. There is no private-field access/reflection and no duplicate
+ManualLogSource. Owner binding has no private-field access/reflection or duplicate
 source fallback. The shared Heraldry library instead creates one explicitly
 approved source named ByzantineTeamHeraldry and labels `owner_kind=library`.
 Any pre-owned name refuses binding. Library identity is never attributed to a
@@ -109,16 +126,27 @@ identities bound. `--old-art` may specify that exact archived helper; the defaul
 is the preserved checks-5 source snapshot. The original freeze and independent
 Core replay remain historical evidence for a complete late owner context.
 Metadata checks reject
-native/static bootstrap, event subscriptions, private reflection, Console fallback,
+native/static bootstrap, event subscriptions, private reflection outside the exact
+reviewed four time types/two-field/fourteen-body contract, reflection Invoke, Console fallback,
 atlas/native-art fields and unexpected managed dependencies. Test-only reset
 seams are compiled out of the linked helper.
+The same TimeConsumerRedGreen.cs scenario compiles preserved18610 creating
+consumer source (RED: cold manager creation) and this noncreating consumer
+(GREEN: cold refusal, existing-provider binding and later returned-delegate
+unknown while controlled original publication completes). Its DdsTexture identity
+and BepInEx/SE classes are named doubles; no native game/pixels execute. The
+actual DdsTexture source is separately tested, including Load's parent scope
+skipping nested Upload observation. Unchanged production ArtTimeCapability has
+its separate actual copied-Mono/metadata proof. `--old-time-art` may supply only
+the exact preserved18610 source. Source snapshots/failed checks remain historical.
 
 `tests/art_log_gate.py --log <preserved_log> --identity <expected_json>` validates
 only art evidence. The expected contract schema is troop_art_log_expected/1 with
 providers listing plugin, ver, sha256, source_name, owner_kind, required_stages
 and realizations. Derive identities from the exact installed release and the
 required author's exercise. The gate fails unknown identity/tick/UTC, wrong channel,
-duplicate fields/operations, dropped records, diagnostic faults, missing measured
+duplicate fields/operations, broad capability/subscriber completion claims,
+missing or unbounded reasons, dropped records, diagnostic faults, missing measured
 stages/completions and incomplete accounting. Preserve log/identity hashes.
 
 The default `--policy full` refuses every preinit/unknown tick. An explicitly

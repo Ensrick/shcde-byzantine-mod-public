@@ -111,6 +111,8 @@ namespace ByzantineTroopDds
         }
         public static ArtOperation Begin(string stage,string asset)
         { try { return ArtEvidence.Begin(stage,asset); } catch(Exception error) { RecordFault("begin",error);return null; } }
+        public static ArtOperation BeginOriginalContext(string stage,string asset)
+        { try { ArtEvidence.ObserveOriginalArtContext(); return ArtEvidence.Begin(stage,asset); } catch(Exception error) { RecordFault("begin-original-context",error);return null; } }
         public static void Complete(ArtOperation operation,long bytes,long payloadBytes)
         { try { if(operation!=null)operation.Complete(bytes,payloadBytes); } catch(Exception error) { RecordFault("complete",error); } }
         public static void Fail(ArtOperation operation,Exception error)

@@ -12,8 +12,6 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using ByzantineStartupHash;
-using SHCDESE.API;
-using SHCDESE.API.LowLevel;
 
 namespace ByzantineTroopDds
 {
@@ -54,10 +52,8 @@ namespace ByzantineTroopDds
         [ThreadStatic] private static bool emitting;
         [ThreadStatic] private static bool capturing;
 
-        // A true argument requires a proven original art context after SE
-        // initialization. IsLibraryLoaded is only an additional public check,
-        // never a subscriber-initialization proof. False binds managed identity
-        // while leaving native time untouched and marking preinit unknowns.
+        // True means an allocated original art context was observed. It never
+        // claims initialization/subscriber success. False binds only identity.
         public static bool Bootstrap(bool originalArtContextReady)
         { return BootstrapCore(null, originalArtContextReady); }
 
@@ -222,14 +218,35 @@ namespace ByzantineTroopDds
             if (!originalArtContextReady) return;
             try
             {
-                if (!CrusaderLibrary.Instance.IsLibraryLoaded()) return;
-                // CaptureTimeStamp reads the SE frame provider's actual tick.
-                // No callback, Update or direct native address read is introduced.
-                GameTimeManagerAPI time = GameTimeManagerAPI.Instance;
-                target.Tick = () => time.CaptureTimeStamp().CapturedGameTick;
-                target.TickContextReady = true;
+                Func<int> tick; string reason;
+                bool known = ArtTimeCapability.TryBind(out tick, out reason);
+                target.Tick = known ? tick : null;
+                target.TickContextReady = known && tick != null;
+                target.TickContextReason = TickReason(reason);
             }
-            catch (Exception) { target.Tick = null; target.TickContextReady = false; }
+            catch (Exception error) { target.Tick = null; target.TickContextReady = false; target.TickContextReason = TickReason("time-capability-error:" + error.GetType().Name); }
+        }
+
+        // Only the reviewed explicit original-art wrappers and DDS factories
+        // call this. Generic Begin and metadata/hash/fault scopes never do.
+        internal static void ObserveOriginalArtContext()
+        {
+            if (current != null || capturing || emitting) return;
+            lock (bindingGate)
+            {
+                var owner = session;
+                if (owner == null || !owner.IdentityKnown || owner.Sink == null || owner.TickContextReady) return;
+                BindTick(owner, true);
+                if (owner.TickContextReady)
+                    Emit(owner, "summary", false, "event", "art-tick-ready", "tick_context_ready", true,
+                        "frame_observed", false, "pixels_observed", false);
+            }
+        }
+
+        private static string TickReason(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "time-contract-unknown";
+            return value.Length <= 128 ? value : value.Substring(0, 128);
         }
 
         public static ArtOperation Begin(string stage, string asset)
@@ -283,7 +300,8 @@ namespace ByzantineTroopDds
                 Interlocked.Increment(ref configFailures);
                 Emit(target, "fault", true, "event", "art-config", "state", "faulted", "mode", mode);
             }
-            else if (record.Success && record.ValidClock && !record.Slow && record.Stage != "realization" && mode == "Summary" && record.Stamp.Phase == "ready")
+            else if (record.Success && record.ValidClock && !record.Slow && record.Stage != "realization" && mode == "Summary" && record.Stamp.Phase == "ready" &&
+                     record.Stamp.Tick != "unknown" && record.Stamp.Utc != "unknown")
             {
                 Interlocked.Increment(ref suppressed);
                 if (Interlocked.Exchange(ref target.SampleStop, 1) == 0)
@@ -323,18 +341,18 @@ namespace ByzantineTroopDds
             {
                 Interlocked.Increment(ref recursiveDrops);
                 Interlocked.Increment(ref tickUnknown);
-                return new ArtStamp(phase, "unknown", "unknown");
+                return new ArtStamp(phase, "unknown", "unknown", "time-capture-recursion");
             }
             capturing = true;
             try
             {
-                string tick = "unknown", utc;
+                string tick = "unknown", utc, reason = owner == null ? "time-owner-unbound" : owner.TickContextReason;
                 if (owner != null)
                 {
                     if (phase == "ready" && owner.Tick != null)
                     {
                         try { tick = owner.Tick().ToString(CultureInfo.InvariantCulture); }
-                        catch (Exception) { Interlocked.Increment(ref tickUnknown); }
+                        catch (Exception error) { Interlocked.Increment(ref tickUnknown); reason = TickReason("tick-capture-error:" + error.GetType().Name); }
                     }
                     else
                     {
@@ -345,7 +363,7 @@ namespace ByzantineTroopDds
                 }
                 try { utc = Clock(owner).Utc.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffffffZ", CultureInfo.InvariantCulture); }
                 catch (Exception) { utc = "unknown"; Interlocked.Increment(ref clockFailures); }
-                return new ArtStamp(phase, tick, utc);
+                return new ArtStamp(phase, tick, utc, TickReason(reason));
             }
             finally { capturing = false; }
         }
@@ -368,6 +386,9 @@ namespace ByzantineTroopDds
                     .Append(" plugin=").Append(Quote(owner.Plugin)).Append(" ver=").Append(Quote(owner.Version))
                     .Append(" sha256=").Append(owner.Digest).Append(" tick=").Append(stamp.Tick).Append(" utc=").Append(stamp.Utc)
                     .Append(" phase=").Append(stamp.Phase)
+                    .Append(" tick_capability=").Append(Quote(stamp.Phase == "ready" ? ArtTimeCapability.Capability : "unknown"))
+                    .Append(" subscriber_completion_verified=0")
+                    .Append(" tick_context_reason=").Append(Quote(stamp.TickReason))
                     .Append(" owner_kind=").Append(owner.Library ? "library" : "plugin")
                     .Append(" identity_known=").Append(owner.IdentityKnown ? "1" : "0");
                 for (int index = 0; index < fields.Length; index += 2)
@@ -381,12 +402,18 @@ namespace ByzantineTroopDds
 
         public static void Summary(string context)
         {
+            var owner = session;
+            if (owner == null) { Interlocked.Increment(ref unbound); return; }
+            if (owner.Sink == null) { Interlocked.Increment(ref unbound); return; }
+            if (emitting || capturing) { Interlocked.Increment(ref recursiveDrops); return; }
+            // This summary's capture can be the first unavailable tick. Count
+            // it before computing fault/full coverage, and never recapture it.
+            ArtStamp stamp = Capture(owner, false);
             var value = GetStatistics();
-            if (session == null) { Interlocked.Increment(ref unbound); return; }
             bool fault = value.IdentityFailures != 0 || value.TickUnknown != value.PreinitTicks || value.SinkFailures != 0 ||
                 value.RecursiveDrops != 0 || value.ClockFailures != 0 || value.ConfigFailures != 0 || value.Unbound != 0 ||
                 value.RecordDrops != 0 || value.TextTruncations != 0 || value.DetailFailures != 0;
-            Emit(session, "summary", fault, "event", "art-summary", "context", context,
+            EmitAt(owner, stamp, "summary", fault, "event", "art-summary", "context", context,
                 "state", fault ? "faulted" : (value.PreinitTicks != 0 ? "partial-preinit" : "observed"), "started", value.Started, "completed", value.Completed,
                 "failed", value.Failed, "slow", value.Slow, "emitted", value.Emitted,
                 "suppressed", value.Suppressed, "sample_stops", value.SampleStops,
@@ -470,8 +497,8 @@ namespace ByzantineTroopDds
 
     internal sealed class ArtStamp
     {
-        internal readonly string Phase, Tick, Utc;
-        internal ArtStamp(string phase,string tick,string utc) { Phase=phase;Tick=tick;Utc=utc; }
+        internal readonly string Phase, Tick, Utc, TickReason;
+        internal ArtStamp(string phase,string tick,string utc,string reason) { Phase=phase;Tick=tick;Utc=utc;TickReason=reason; }
     }
 
     internal sealed class ArtEvidenceSession
@@ -483,6 +510,7 @@ namespace ByzantineTroopDds
         internal readonly Func<string> Mode;
         internal Func<int> Tick;
         internal bool TickContextReady;
+        internal string TickContextReason = "original-art-context-unobserved";
         internal int SampleStop;
         internal ArtEvidenceSession(string plugin, string version, string digest, bool library, bool identityKnown,
             Action<string, bool> sink, IArtClock clock, Func<string> mode)
