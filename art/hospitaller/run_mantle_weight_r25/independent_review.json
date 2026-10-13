@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-13",
+  "reviewer": "/root/run_cloth_review",
+  "scope": "Read-only independent comparison of exact pre-bake E/R25 native stages; no appearance acceptance",
+  "completed": true,
+  "exit_code": 0,
+  "blender": "5.2 fbe6228777e7",
+  "before_sha256": "8d4875719bd726c8647e0e377fd0ae0d7878a2903f3ed024e7b35531b2342d16",
+  "after_sha256": "5052701462a05b9b59559353aea6766645728c3a43d2ce8a7cbbf16449cc60b9",
+  "writable_rna_differences": [
+    {
+      "category": "ClothSettings",
+      "property": "mass",
+      "before": 0.30000001192092896,
+      "after": 0.6000000238418579
+    }
+  ],
+  "semantic_asset_differences": [],
+  "collider_rna_modifier_flags_visibility_equal": true,
+  "wind_field_and_matrix_equal": true,
+  "native_modifier_flags_equal": true,
+  "action_before_and_after": "R23 | verified source cycle for cloth warm-up",
+  "source_frame_before_and_after": 1,
+  "helpers": {
+    "combat_ready_slash_r17/common_r17.py": "ec3615d87839ec5dec1cfc145aa149a6a698017b007726a748673233bdb16bac",
+    "cloth_colour_r15/build.py": "e59b9d57de7572c74ae14b3641854566208fe39bb58db4a2c7474cc14db887cc",
+    "run_mantle_weight_r25/build.py": "430236c3389fc22a1d2ba484409d074de2767a5431ea9de9fedcaab8ea3e1336",
+    "run_mantle_weight_r25/settings.py": "31358986eaf01dcf73cc8d1214d7bea4424ed67a6cf545dc1a5c1262ff82cf1e"
+  },
+  "findings": [
+    "Pre-bake replay genuinely isolates mass. The new output sample serialization is separate from the native recipe.",
+    "Inherited garment.native_settings.mass metadata remains baseline0.3; preserve the initial receipt and reconcile only after actual final settings readback.",
+    "Legacy settings helper requires bake.json even for native snapshot. Do not run it before producer completion."
+  ],
+  "limitations": [
+    "Attached hard pins and zero crossings do not prove shoulder coverage.",
+    "No physical cause, corrected appearance, source-input clearance, release or game acceptance is inferred."
+  ]
+}

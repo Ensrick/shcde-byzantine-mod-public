@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-13",
+  "reviewer": "/root/run_cloth_review",
+  "read_only": true,
+  "geometry_findings": {
+    "E_zero_edges": 3,
+    "E_degenerate_triangles": 6,
+    "E_disjoint_self_crossings": 78,
+    "E_fully_hard_crossing_pairs": 4,
+    "E_self_collision_exclusion_empty": true,
+    "collapsed_interior_vertices": [200, 229, 741, 798],
+    "clean_reference": "R12 | native mantle",
+    "reference_topology_and_uv_equal": true,
+    "reference_zero_edges_degenerate_triangles_self_crossings": [0, 0, 0],
+    "reference_bind_mapping_required": true
+  },
+  "initial_preparer_findings": [
+    "Cloth disabled too late before pose sampling; first preparer stopped and preserved.",
+    "Actual source241 endpoint and evaluated half-frame source fidelity required.",
+    "Old repeat-success metadata invalid for a deliberately different relaxed startup."
+  ],
+  "corrected_source_review": {
+    "new_blocking_errors_found": false,
+    "early_cloth_disable_and_cache_free_verified_in_code": true,
+    "inclusive_endpoint_mapping_verified_in_code": true,
+    "capture_samples": 481,
+    "measured_maximum_body_and_gear_world_drift": 0.0000015497207641601562,
+    "unchanged_tolerance": 0.000002,
+    "input_capture_maps_source1_241_to_native241_481": true,
+    "relative_input_index_range": [481, 961],
+    "clean_settings_requires_specific_chart_uv_material_weights_and_physics": true
+  },
+  "remaining_limits": [
+    "Starting contact gate covers body and board only, not all worn objects or containment.",
+    "The preparer's future restoration boolean is intent, not evidence; final audit is required.",
+    "Completed checks do not establish visual fit, global contacts, author acceptance or release readiness."
+  ]
+}
