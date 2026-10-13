@@ -1,0 +1,27 @@
+HEAD e54ed7a9
+status: MM DESIGN.md | MM WORK_LOG.md |  M runtime/BYZANTINE_BALANCE_CANDIDATE.md | ?? runtime/BYZANTINE_BALANCE_PROPOSAL_2026-10-02.md
+HEAD DESIGN.md lines 1333
+  HEAD DESIGN.md:86 **Firm so far (author, 2026-09-26):** only the Hoplite's, the Cataphract's and the Border Rider's
+  HEAD DESIGN.md:87 weapon and armour costs. The other units' costs below are provisional until the author decides them.
+  HEAD DESIGN.md:91 | Hoplite | **Spear + leather armour** (confirmed firm by author, 2026-09-26) |
+  HEAD DESIGN.md:92 | Vanguard | **Gold + sword** from the armoury (author, 2026-09-26; replaces the earlier "no weapon requirements, gold"). |
+  HEAD DESIGN.md:93 | Cataphract | **Mace + heavy armour** (author, 2026-09-26; replaces "no armour") **+ horse**. The horse comes from the stables, like Knights. No bow 
+  HEAD DESIGN.md:94 | Sentinel | **Bow + gold** (author, 2026-09-24) |
+  HEAD DESIGN.md:95 | Border Rider | **Spear + bow** from the armoury, no armour (author, 2026-09-26; replaces "gold only") |
+  HEAD DESIGN.md:96 | Icon Bearer | **Sword** from the armoury (author, 2026-09-24; replaces the tentative gold-only cost) |
+  HEAD DESIGN.md:97 | Varangian | Gold only |
+  HEAD DESIGN.md:98 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
+  HEAD DESIGN.md:207 ## Open
+  HEAD DESIGN.md:209 - Gold prices and exact stats for every unit.
+git log -S 'Latest firm decisions' -- DESIGN.md: no commit
+git log -S 'Horse valuation' -- DESIGN.md: no commit
+git log -S '80 additional gold' -- DESIGN.md: no commit
+  WORKING DESIGN.md:201 **Latest firm decisions (author, 2026-10-02):** retain Hoplite spear/leather,
+  WORKING DESIGN.md:211 | Cataphract | **Mace + medium armour + native stable horse** (author, 2026-10-02; replaces the heavy-armour requirement). No bow (removed by author, 
+  WORKING DESIGN.md:213 | Border Rider | Latest author cost example: **spear + leather** (2026-10-02). Bow consumption and a cheaper horse/Rouncy Stable remain under review. 
+  WORKING DESIGN.md:214 | Icon Bearer | **Sword + medium armour** (author, 2026-10-02), plus a very expensive gold fee. |
+  WORKING DESIGN.md:215 | Varangian | **Gold only for every loadout**, confirmed by author 2026-10-02; no weapon or armour requirement. |
+  WORKING DESIGN.md:218 **Horse valuation for balance comparisons (author, 2026-10-02):** count each
+  WORKING DESIGN.md:223 It is a comparison value, not an extra recruitment payment. Apply it to Knights
+HEAD WORK_LOG.md lines with '20gold+bow+leather': [468, 507]
+  HEAD WORK_LOG.md:468 2026-10-08 Sol claims Sentinel R78: failed R77 inter-shot normal-stance flash; preserve .57 bytes/log/source in D:/CodexArtReviews/sentinel_game_ready_r78/failed_baseline. Own new R78 incident/selector/build/install and Sentinel U-SEN-07/10 evidence. Author re

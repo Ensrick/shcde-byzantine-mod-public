@@ -1,0 +1,187 @@
+{
+ "tsv_sha256": "BAF914E6FA5F0BFF54F62980E5836D6472FA01CF109E00E2153651C181A0B51C",
+ "normal": 64624,
+ "alt": 1792,
+ "dup_slot_rows": 0,
+ "pages_in_manifest": 27,
+ "page_files_hash_ok": 54,
+ "page_files_bad": [],
+ "pages_referenced_by_rows": [
+  0,
+  26,
+  27
+ ],
+ "installed_slotblock_slots": 1623,
+ "bank0_missing_blockslots": 0,
+ "bank0_missing_alt_0_255": 0,
+ "bank0_missing_extra_1752_1895": 0,
+ "bank1_missing_blockslots": 0,
+ "bank1_missing_alt_0_255": 0,
+ "bank1_missing_extra_1752_1895": 0,
+ "bank2_missing_blockslots": 0,
+ "bank2_missing_alt_0_255": 0,
+ "bank2_missing_extra_1752_1895": 0,
+ "bank3_missing_blockslots": 0,
+ "bank3_missing_alt_0_255": 0,
+ "bank3_missing_extra_1752_1895": 0,
+ "bank4_missing_blockslots": 0,
+ "bank4_missing_alt_0_255": 0,
+ "bank4_missing_extra_1752_1895": 0,
+ "bank5_missing_blockslots": 0,
+ "bank5_missing_alt_0_255": 0,
+ "bank5_missing_extra_1752_1895": 0,
+ "bank6_missing_blockslots": 0,
+ "bank6_missing_alt_0_255": 0,
+ "bank6_missing_extra_1752_1895": 0,
+ "dense_missing_counts": {
+  "0": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "1": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "2": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "3": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "4": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "5": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  },
+  "6": {
+   "chop": 0,
+   "sweep": 0,
+   "c2s": 0,
+   "s2c": 0,
+   "dig": 0,
+   "ranged": [
+    0,
+    0,
+    0
+   ],
+   "alert": 0,
+   "relaxed": 0
+  }
+ },
+ "normal_hist": {
+  "0-14335 banks": 13272,
+  "14336-28671 (R70)": 10304,
+  "28672-43007 melee/dig": 12544,
+  "43008+ ranged/idle": 28504
+ },
+ "legacy_min_max": [
+  14336,
+  28095
+ ],
+ "alias_984_1047_vs_1368+f": {
+  "same": 448
+ },
+ "alias_840_863_vs_792+f": {
+  "diff": 168
+ },
+ "alias_328_383_vs_320+f": {
+  "same": 392
+ },
+ "alias_1056_1175_vs_1048+f": {
+  "same": 840
+ },
+ "death_1560_1751_vs_1368_1559": {
+  "same": 1229,
+  "diff": 115
+ },
+ "relaxed_1752_1766_vs_704_718": {
+  "same": 101,
+  "diff": 4
+ },
+ "death_diff_by_phase(phase:count over 7 banks x 8 facings)": {
+  "1": 4,
+  "2": 4,
+  "3": 2,
+  "4": 10,
+  "5": 2,
+  "8": 3,
+  "9": 8,
+  "10": 1,
+  "11": 1,
+  "12": 1,
+  "13": 4,
+  "15": 4,
+  "16": 2,
+  "17": 1,
+  "19": 2,
+  "20": 3,
+  "22": 7,
+  "23": 56
+ },
+ "bank0_840_887_unique_vs_792_839": 48
+}

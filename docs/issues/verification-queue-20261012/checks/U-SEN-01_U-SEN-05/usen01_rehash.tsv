@@ -1,0 +1,34 @@
+row	record	expected8	actual8	result	file
+walk R48	art/sentinel/review/walk_free_swing_r48/approval.json	279b0708	279b0708	MATCH	D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend
+walk R48 preview	art/sentinel/review/walk_free_swing_r48/approval.json	beacd72c	beacd72c	MATCH	D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_r48.gif
+sprint R45	art/sentinel/review/sprint_smooth_swing_r45/approval.json	c3d9703e	c3d9703e	MATCH	D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend
+sprint R45 preview	art/sentinel/review/sprint_smooth_swing_r45/approval.json	dd6c4a99	dd6c4a99	MATCH	D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif
+shoot up R31	art/sentinel/review/direct_up_r31/approval.json	0c4e6a27	0c4e6a27	MATCH	review/direct_up_r31/Sentinel_Direct_Up_Bow_R31.blend
+shoot up R31 bow recipe	art/sentinel/review/direct_up_r31/approval.json	219d3514	219d3514	MATCH	art/sentinel/review/recurve_unwind_r29/bow.py
+shoot down R31	art/sentinel/review/direct_down_r31/approval.json	357fddab	357fddab	MATCH	review/direct_down_r31/Sentinel_Direct_Down_Bow_R31.blend
+bow R29	art/sentinel/review/recurve_unwind_r29/approval.json	f0060472	f0060472	MATCH	review/recurve_unwind_r29/Sentinel_Recurve_Opening_R29.blend
+bow R29 recipe	art/sentinel/review/recurve_unwind_r29/approval.json	219d3514	219d3514	MATCH	art/sentinel/review/recurve_unwind_r29/bow.py
+axe chop R51	art/sentinel/review/axe_chop_r51/approval.json	ef4bcafa	ef4bcafa	MATCH	D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend
+axe chop R51 preview	art/sentinel/review/axe_chop_r51/approval.json	3e9e21f7	3e9e21f7	MATCH	D:/CodexArtReviews/sentinel_axe_chop_r51/sentinel_axe_chop_r51.gif
+axe sweep R53	art/sentinel/review/axe_sweep_r53/approval.json	83daa247	83daa247	MATCH	D:/CodexArtReviews/sentinel_axe_sweep_r53/Sentinel_Axe_Sweep_R53.blend
+axe sweep R53 preview	art/sentinel/review/axe_sweep_r53/approval.json	f38b86cb	f38b86cb	MATCH	D:/CodexArtReviews/sentinel_axe_sweep_r53/sentinel_axe_sweep_r53.gif
+overhead R69	art/sentinel/review/axe_varangian_r69/approval.json	bc40dff0	bc40dff0	MATCH	D:\CodexArtReviews\sentinel_axe_varangian_r69\Sentinel_Varangian_Overhead_R69.blend
+overhead R69 preview	art/sentinel/review/axe_varangian_r69/approval.json	a3ea8c64	a3ea8c64	MATCH	D:\CodexArtReviews\sentinel_axe_varangian_r69\sentinel_varangian_overhead_40fps.gif
+horizontal R71 (path from README.md:12-14)	art/sentinel/review/axe_acceleration_r71/approval.json	68159ae5	68159ae5	MATCH	D:/CodexArtReviews/sentinel_axe_acceleration_r71/Sentinel_Accelerating_Horizontal_R71.blend
+horizontal R71 preview	art/sentinel/review/axe_acceleration_r71/approval.json	240384d4	240384d4	MATCH	D:/CodexArtReviews/sentinel_axe_acceleration_r71/overhead_horizontal_comparison_40fps.gif
+dig/fill R81 v3	art/sentinel/review/dig_belt_axe_r81/approval.json	98481637	98481637	MATCH	art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend
+team depth R65	art/sentinel/review/team_depth_r65/approval.json	f5a6b85e	f5a6b85e	MATCH	D:/CodexArtReviews/sentinel_team_depth_r65/Sentinel_Team_Depth_R65_v4.blend
+celebrate R54 preview	art/sentinel/review/celebrate_r54/approval.json	d867177e	d867177e	MATCH	D:/CodexArtReviews/sentinel_celebrate_r54/sentinel_celebrate_r54.gif
+chained shots R76 media0	art/sentinel/review/chained_shots_r76/approval.json	f026b51b	f026b51b	MATCH	D:\CodexArtReviews\sentinel_chained_shots_r76\two_chained_shots_40fps.gif
+chained shots R76 media1	art/sentinel/review/chained_shots_r76/approval.json	b576f26c	b576f26c	MATCH	D:\CodexArtReviews\sentinel_chained_shots_r76\shot_join_40fps.gif
+level shot R27 (CURRENT_REVIEW only)	art/sentinel/CURRENT_REVIEW.json#approved_level_shooting	ba2227ad	ba2227ad	MATCH	review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend
+alert idle R38 (CURRENT_REVIEW only)	art/sentinel/CURRENT_REVIEW.json#approved_alert_idle	2f233630	2f233630	MATCH	D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend
+relaxed idle R39 (CURRENT_REVIEW only)	art/sentinel/CURRENT_REVIEW.json#approved_relaxed_idle	17ec090b	17ec090b	MATCH	D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend
+celebrate R54	83ff7198:art/sentinel/review/celebrate_r54/fitted.json (LFS oid)	4d90934e	4d90934e	MATCH	frozen game_ready_r66=same game_ready_r72=same
+ladder up R56	ced0249c:art/sentinel/review/ladder_hoplite_r56/fitted.json (LFS oid)	88304ee6	88304ee6	MATCH	frozen game_ready_r66=same game_ready_r72=same
+arrow death R57	e5095ba0:art/sentinel/review/deaths_r57/fitted_arrow.json (LFS oid)	5d1637e8	5d1637e8	MATCH	frozen game_ready_r66=same game_ready_r72=same
+melee death R57 'Good, C'	116184b7:art/sentinel/review/deaths_r57/fitted_melee.json (LFS oid)	3dc31f20	3dc31f20	MATCH	frozen game_ready_r66=same game_ready_r72=same
+melee death R57 pre-C (must differ)	e5095ba0:art/sentinel/review/deaths_r57/fitted_melee.json (LFS oid)	39408332	3dc31f20	DIFFERS	frozen game_ready_r66=differs game_ready_r72=differs
+frozen inputs	art/sentinel/game_ready_r66/export_inputs.json			MATCH=91 MISMATCH=0 MISSING=0 image_skipped=0	differing: none
+frozen inputs	art/sentinel/game_ready_r72/review_inputs.json			MATCH=246 MISMATCH=0 MISSING=0 image_skipped=17929	differing: none
+frozen inputs	art/sentinel/game_ready_r70/review_inputs.json			MATCH=241 MISMATCH=6 MISSING=0 image_skipped=0	differing: runtime/units/src/UnitSprites.cs, runtime/units/src/SentinelMeleeAnimation.cs, runtime/units/checks/FireStreamChecks.cs, runtime/units/checks/fire_siphoner_native_harness.py, runtime/units/checks/Program.cs, runtime/units/checks/UnitsChecks.csproj

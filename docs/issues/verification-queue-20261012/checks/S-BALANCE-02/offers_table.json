@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "unit": "Hoplite",
+   "gold": 50,
+   "goods": [
+    "spear",
+    "leather"
+   ],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 45,
+   "horse_equiv": 0,
+   "total": 95
+  },
+  {
+   "unit": "Sentinel",
+   "gold": 20,
+   "goods": [
+    "bow",
+    "leather"
+   ],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 56,
+   "horse_equiv": 0,
+   "total": 76
+  },
+  {
+   "unit": "Vanguard",
+   "gold": 80,
+   "goods": [
+    "sword"
+   ],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 58,
+   "horse_equiv": 0,
+   "total": 138
+  },
+  {
+   "unit": "Border Rider",
+   "gold": 140,
+   "goods": [
+    "spear",
+    "bow"
+   ],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 51,
+   "horse_equiv": 0,
+   "total": 191
+  },
+  {
+   "unit": "Cataphract",
+   "gold": 45,
+   "goods": [
+    "mace"
+   ],
+   "medium": 1,
+   "horse": true,
+   "equipment_equiv": 88,
+   "horse_equiv": 80,
+   "total": 213
+  },
+  {
+   "unit": "Varangian",
+   "gold": 250,
+   "goods": [],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 0,
+   "horse_equiv": 0,
+   "total": 250
+  },
+  {
+   "unit": "Icon Bearer",
+   "gold": 180,
+   "goods": [
+    "sword"
+   ],
+   "medium": 1,
+   "horse": false,
+   "equipment_equiv": 88,
+   "horse_equiv": 0,
+   "total": 268
+  },
+  {
+   "unit": "Fire Siphoner",
+   "gold": 350,
+   "goods": [
+    "pitch"
+   ],
+   "medium": 0,
+   "horse": false,
+   "equipment_equiv": 20,
+   "horse_equiv": 0,
+   "total": 370
+  }
+ ],
+ "native": {
+  "Knight": 236,
+  "Swordsman": 156,
+  "Maceman": 103,
+  "Crossbowman": 103,
+  "Pikeman": 114,
+  "Archer": 43,
+  "Spearman": 28
+ },
+ "buy_per_item": {
+  "spear": 20,
+  "bow": 31,
+  "leather": 25,
+  "sword": 58,
+  "mace": 58,
+  "heavy": 58,
+  "pitch": 20,
+  "medium": 30
+ },
+ "horse": 80
+}

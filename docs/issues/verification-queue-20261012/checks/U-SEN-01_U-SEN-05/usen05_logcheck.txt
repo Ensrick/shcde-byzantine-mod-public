@@ -1,0 +1,17 @@
+== _work/critical-20261012/evidence-1906/LogOutput.log sha256 21519866 lines 1704
+Sentinel editor placements: 0 (first line [])
+'no frame for' lines: 0 (last at None; cap 40 per session); body_archer: 0
+== _work/critical-20261012/evidence-2043/LogOutput.log sha256 0ADBC14B lines 5937
+Sentinel editor placements: 7 (first line [1651])
+  :1656 first draw native 0 art 6144 -> banked bank 3 slot 0
+  :1658 sentinel-r77:alert-idle nativeAI 8 native 690 art 73728 -> idle dense pattern 3 alert offset 0
+  :1675 sentinel-r77:relaxed-idle nativeAI 11 native 688 art 74244 -> idle dense pattern 3 relaxed offset 4
+  :3654 sentinel-r78:legacy-archery-fallback nativeAI 4 native 688 art 2736 -> banked bank 1 slot 688
+  :3655 sentinel-r77:draw nativeAI 4 native 258 art 51202 -> ranged dense pattern 1 height 0 offset 2
+  :3670 sentinel-r78:retained-image nativeAI 5 native 314 art 51650 -> ranged dense pattern 1 height 0 offset 450
+  :3671 sentinel-r77:aim nativeAI 5 native 323 art 51657 -> ranged dense pattern 1 height 0 offset 457
+  :3672 sentinel-r77:release nativeAI 6 native 384 art 51664 -> ranged dense pattern 1 height 0 offset 464
+  :3695 sentinel-r78:decision-wait nativeAI 0 native 441 art 75777 -> ranged dense pattern 4 height 0 offset 1
+  :3701 sentinel-r77:ready nativeAI 8 native 688 art 67588 -> ranged dense pattern 3 height 0 offset 4
+  :5401 sentinel-r77:melee nativeAI 106 native 794 art 40962 -> melee/dig dense pattern 6 offset 2
+'no frame for' lines: 40 (last at 1832; cap 40 per session); body_archer: 0

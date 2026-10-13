@@ -180,7 +180,7 @@
           "title": "Approved current-look source set",
           "status": "staged",
           "required": true,
-          "evidence": "Checklist records current source approvals, including both deaths and climb up.",
+          "evidence": "Checklist records current source approvals, including both deaths and climb up. Offline check (Claude, 2026-10-12, read-only): PARTIAL, 0 hash failures. 11 approval.json scenes plus R27/R38/R39 (approved only in CURRENT_REVIEW.json) re-hash to MATCH, as do 9 previews and bow recipe 219d3514. Frozen inputs R66 91/91 and R72 246/246 match. Celebrate R54, ladder R56 and deaths R57 have no native scene (APPROVALS.md:33,35,36); their LFS oids at approval commits 83ff7198, ced0249c, e5095ba0, 116184b7 (4d90934e, 88304ee6, 5d1637e8, 3dc31f20) equal working and frozen copies. Open: R71 approval has no path (README.md:12-14 only); ANIMATION_CHECKLIST.json melee_swing (:106,117,122) and work_state stale; no checklist row for the installed bloodless death at 1560-1751; R77 dense idles traced to R38/R39 only in prose (game_ready_r77/README.md:13-14); no single frozen source manifest. Evidence docs/issues/verification-queue-20261012/checks/U-SEN-01_U-SEN-05/.",
           "acceptance": "Freeze approved source hashes/current outfit; retain approvals and omit ladder down, which the author did not require."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Complete current sprites and native routing",
           "status": "QA",
           "required": true,
-          "evidence": "0.1.57/R77 installed from committed scoped delta over actual 0.1.56 predecessor snapshot, all 62,832 Sentinel entries verified. 28,504 chained-shot/idle entries plus staged R72 melee; every R70 legacy row/page preserved, production staged/installed checks pass. Actual predecessor is recorded in build plan. Dig/fill remains authorized placeholder; live acceptance pending. R80 dig/fill now INSTALLED0.1.60.3:3584 dense entries appended,66416 total. All previous rows/pages/actions retained; art/sentinel/game_ready_r80/install_receipt.json. Live acceptance pending. R82 approved axe-attached dig/reverse-fill bank replaces all3584 existing dense entries in art package0.1.66.1;66416 total unchanged. All62832 other rows/25 texture pairs and runtime DLL preserved. Latest: art/sentinel/game_ready_r82/install_receipt.json; author live QA pending.",
+          "evidence": "0.1.57/R77 installed from committed scoped delta over actual 0.1.56 predecessor snapshot, all 62,832 Sentinel entries verified. 28,504 chained-shot/idle entries plus staged R72 melee; every R70 legacy row/page preserved, production staged/installed checks pass. Actual predecessor is recorded in build plan. Dig/fill remains authorized placeholder; live acceptance pending. R80 dig/fill now INSTALLED0.1.60.3:3584 dense entries appended,66416 total. All previous rows/pages/actions retained; art/sentinel/game_ready_r80/install_receipt.json. Live acceptance pending. R82 approved axe-attached dig/reverse-fill bank replaces all3584 existing dense entries in art package0.1.66.1;66416 total unchanged. All62832 other rows/25 texture pairs and runtime DLL preserved. Latest: art/sentinel/game_ready_r82/install_receipt.json; author live QA pending. Offline check (Claude, 2026-10-12, read-only, installed bytes): PASS on coverage, author live verdict pending. frames.tsv baf914e6 and manifest 439c5992 equal game_ready_r82/install_receipt.json, 54/54 pages hash-match, 64,624 normal plus 1,792 in-between rows. All 1,623 Archer table slots of Units 178aedb3, all 256 in-betweens and every dense melee/dig/ranged/idle range exist in all 7 banks: 0 stock fallbacks. 10,304 R70 rows (14336-28095) are unreachable. Ladder fall 984-1047 holds the melee death's first frame (author-excluded). 20:43 log 0ADBC14B: 7 editor-placed Sentinels; draws from bank 3 (:1656), dense idles (:1658, :1675), ranged (:3655-3672), melee (:5401); one sentinel-r78:legacy-archery-fallback (:3654, AI 4, banked slot 688); 0 body_archer no-frame lines before the 40-line cap (:1832). Evidence docs/issues/verification-queue-20261012/checks/U-SEN-01_U-SEN-05/.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -1357,9 +1357,9 @@
         {
           "id": "S-BALANCE-02",
           "title": "Gold/equipment/horse equivalence",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "Native weapon buy values/horse comparison discussed; current bills with recruitment owner.",
+          "evidence": "Native weapon buy values/horse comparison discussed; current bills with recruitment owner. Offline check (Claude, 2026-10-12, read-only, installed bytes): PARTIAL. Garrison 0.5.5.3 (6E40723B) prices all 8, Preview holds no prices: Hoplite 50+spear+leather, Sentinel 20+bow+leather, Vanguard 80+sword, Border Rider 140+spear+bow, Cataphract 45+mace+Medium+horse, Varangian 250, Icon Bearer 180+sword+Medium, Fire Siphoner 350+eGoods 8; SDK ED3B4AF6 charges exactly these. Comparison totals 95/76/138/191/213/250/268/370 (Knight 236). Mismatches: Fire Siphoner bills refined pitch (8), DESIGN.md:98 wants stockpile pitch (raw 7 in SDK); Border Rider takes a bow, not the latest spear+leather example; Sentinel leather only in WORK_LOG.md:468; 2026-10-02 costs and 80-gold horse uncommitted; 7 fees from the untracked proposal; gold fees Open (DESIGN.md:209). No paid receipt in 21519866 or 0ADBC14B. Evidence docs/issues/verification-queue-20261012/checks/S-BALANCE-02/.",
           "acceptance": "Align selected supplies, medium armor, actual horse entitlements and gold with agreed cost comparisons."
         },
         {
