@@ -26,7 +26,7 @@ GOODS = [
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--native", type=Path, required=True, help="read-only native GUI crop directory")
-    p.add_argument("--out", type=Path, default=Path(__file__).with_name("stockpile_rawhide_v6.png"))
+    p.add_argument("--out", type=Path, default=Path(__file__).with_name("stockpile_rawhide_v8.png"))
     args = p.parse_args()
     source = Path(__file__).with_name("rawhide_icon_source_v3.png")
     background = Image.open(args.native / "UI-HUD_000.png").convert("RGBA")
@@ -47,19 +47,25 @@ def main():
             icon = ImageEnhance.Color(icon).enhance(0.86)
             icon = icon.resize((100, 100), Image.Resampling.LANCZOS)
             icon = icon.filter(ImageFilter.UnsharpMask(radius=1.0, percent=95, threshold=2))
-            # Discard low-alpha AI specks, then cast a soft half-pixel shadow at
-            # display scale. Unlike v2, this does not stroke the full silhouette.
+            # Discard low-alpha AI specks. Use a soft one-display-pixel edge:
+            # narrower/lighter than v2's 3-source-pixel opaque perimeter,
+            # but visible around the whole hide unlike v6's offset-only shadow.
             alpha = icon.getchannel("A").point(lambda value: 0 if value < 32 else value)
             icon.putalpha(alpha)
-            shadow_alpha = alpha.filter(ImageFilter.MedianFilter(5)).point(
-                lambda value: 255 if value >= 128 else 0).filter(ImageFilter.GaussianBlur(1.0))
+            silhouette = alpha.filter(ImageFilter.MedianFilter(5)).point(
+                lambda value: 255 if value >= 128 else 0)
+            shadow_alpha = silhouette.filter(ImageFilter.GaussianBlur(1.0))
             shadow_alpha = ImageChops.offset(shadow_alpha, 1, 1)
-            shadow_alpha = shadow_alpha.point(lambda value: round(value * 0.45))
+            shadow_alpha = shadow_alpha.point(lambda value: round(value * 0.38))
             shadow = Image.new("RGBA", icon.size, (34, 25, 18, 0))
             shadow.putalpha(shadow_alpha)
+            rim_alpha = ImageChops.subtract(silhouette.filter(ImageFilter.MaxFilter(5)), silhouette)
+            rim = Image.new("RGBA", icon.size, (46, 31, 20, 0))
+            rim.putalpha(rim_alpha.point(lambda value: round(value * 0.75)))
+            shadow.alpha_composite(rim)
             shadow.alpha_composite(icon)
             icon = shadow
-            icon.save(Path(__file__).with_name("rawhide_icon_native_size_v6.png"))
+            icon.save(Path(__file__).with_name("rawhide_icon_native_size_v8.png"))
         if icon.size != (100, 100):
             raise ValueError(f"{name} native crop has changed: {icon.size}")
         canvas.alpha_composite(icon, (x, 84))
