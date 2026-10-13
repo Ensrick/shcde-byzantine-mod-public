@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<profile>\source\repos\shcde-byzantine-mod\art\border_rider\review\soft_sling_shot_r156\build_B.py", line 16, in <module>
+    originals={o.name:preserve.mesh_digest(o) for o in sc.objects if o.type=='MESH'};hosts={n:host(bpy.data.objects[n]) for n in originals};mats={n:material(m) for n,m in bpy.data.materials.items()};actions=preserve.actions();visible=[o.name for o in sc.objects if o.type=='MESH' and not o.hide_render and o.visible_camera];samples={}
+                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<profile>\source\repos\shcde-byzantine-mod\art\border_rider\review\soft_sling_shot_r156\build_B.py", line 16, in <dictcomp>
+    originals={o.name:preserve.mesh_digest(o) for o in sc.objects if o.type=='MESH'};hosts={n:host(bpy.data.objects[n]) for n in originals};mats={n:material(m) for n,m in bpy.data.materials.items()};actions=preserve.actions();visible=[o.name for o in sc.objects if o.type=='MESH' and not o.hide_render and o.visible_camera];samples={}
+                                                                                                                                                    ^^^^^^^^^^^
+  File "<profile>\source\repos\shcde-byzantine-mod\art\border_rider\review\right_shoulder_carry_r150\preservation_contract_g.py", line 24, in material
+    if path.is_file():row['image']['sha256']=read.sha(path)
+                                             ^^^^^^^^^^^^^^
+  File "<profile>\source\repos\shcde-byzantine-mod\art\border_rider\review\stowed_lance_r144\inspect_fitting.py", line 7, in <lambda>
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1051, in read_bytes
+    return f.read()
+           ^^^^^^^^
+MemoryError
+
+Error: script failed, file: 'art/border_rider/review/soft_sling_shot_r156/build_B.py', exiting.

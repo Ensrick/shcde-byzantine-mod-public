@@ -1,0 +1,26 @@
+{
+  "baseline_source": "74638d7a72fb5fbbdaf603fd88b854b6aa902cc221328413a7bee09b4da1bc67",
+  "observed": "Integer phases are clear, but interpolation crosses original torso/arm at 755.5, 782.5,785.5. Do not accept A.",
+  "cause": "Pole choices were guarded only at integer source phases, not between them.",
+  "severity": "Visible source geometry defect",
+  "preserved_files": {
+    "build.py": "b5cb561f95a0f6daea9938f70ee844c08b77a60bc2d5528103fb484ab991efd0",
+    "audit.py": "1a4c961e18dabdc6f4e7d2b5b1c2f238dfd72eed052a56f8d67b9c5e8f5df91c",
+    "render.py": "35bb715536415277163a4b79b670c8059b20945935b67dbb23869aced0738532",
+    "compose.py": "7f4010ae0de04213d833671739dd46d2c0e654259ca8d251b2411c73e0958118",
+    "build_A.json": "c6e467c3a77bdfaa8efdd3a919db71d5f411fc5132f881b0d93c1daface676d2",
+    "saved_audit.json": "d8056da9b6d7c23292b70db9d4ea32f7cf699ff474c9928870e799d359912819",
+    "native_render.json": "f4c11177748eeeb4560d8110c77b83f497859dcb0191bea7d9b1b06a00baca63",
+    "forward_shoot_close.gif": "d8ae18faa52272a824dd30441ce700324a7e39536315251d667c71483fc8d81a",
+    "forward_shoot_full.gif": "8763143c9fa54d37c1d7e44d2a04ef31cf45adb41ef48a6ad249d54c5a00ffb4",
+    "forward_front_quarter_close_decoded.jpg": "833e36cc423422d367eaea646660830089f604ffc404993c88788b002e644271",
+    "forward_front_quarter_full_decoded.jpg": "06dd8069b6f4bf1563405b0d53c8f9e27be730b1823180e50eca1d2b48baa999",
+    "forward_rear_close_decoded.jpg": "2c426c7b55eaae10ee9f01d4652d5a99cf69370344f70d845374727e50370e43",
+    "forward_rear_full_decoded.jpg": "ebf1cf7d28d7ddb52deb954347f7380de16d48a1eea987afd2e30268b13147c7",
+    "forward_right_close_decoded.jpg": "153f3610dd9441e03a9f76ee0b6ae735ecec58349473699b8b5affec2db55e18",
+    "forward_right_full_decoded.jpg": "081fe12c0b385d27474612bd824c9c1dec65aeaea710b5825872c33fc534645c",
+    "forward_shoot_close_phases.jpg": "95959f14bdd196205cdad4aa9c1d53877c97c326a99d44ead7a5f0c918d6abf0"
+  },
+  "correction": "Half-frame source equipment sampling, adjacent quarter-phase hard-body guard, 2mm BVH margin, explicit matching absolute-key times. Same full saved-source audit plus quarter phases throughout.",
+  "scope": "One stationary forward shot; no actor/horse/fist/cape/material edits; no game or install."
+}

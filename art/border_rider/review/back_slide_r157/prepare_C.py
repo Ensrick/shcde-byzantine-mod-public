@@ -1,0 +1,13 @@
+"""Clip reset is not an authored pose. Preserve B and exclude it from fitting."""
+import json,hashlib
+from pathlib import Path
+O=Path(__file__).resolve().parent;d=json.loads((O/'clock_diagnostic.json').read_bytes());assert d['largest_step_samples'][0]['clock']==595 and d['largest_step_samples'][-1]['clock']==0
+(O/'RESET_KEY_FINDING.json').write_text(json.dumps({'source_sha256':d['source_sha256'],'observed':'Original eval_time falls1190->0 on frame810->811; fractional reset plays the entire shot backwards. Frame811 is a reset sentinel, not an authored forward-shot pose.','proof':'clock_diagnostic.json','production_window':'120 valid integer poses691..810. Evaluate477 quarter phases within this window plus direct integer last->first join.','correction':'Capture239 half phases ending810; smooth valid action only. Preserve all original actors and their animation records. No runtime change.'},indent=2)+'\n',encoding='utf-8')
+s=(O/'build_B.py').read_text(encoding='utf-8').replace('range(241)','range(239)').replace('==241','==239').replace('captured_gear_B.npz','captured_gear_C.npz').replace('approved_sling_reference_B.npz','approved_sling_reference_C.npz').replace('Border_Rider_Back_Slide_R157B.blend','Border_Rider_Back_Slide_R157C.blend').replace('build_B.json','build_C.json').replace('back_support_recipe_B.json','back_support_recipe_C.json').replace("'frame_range':[691,811]","'frame_range':[691,810]").replace('sc.frame_end=811','sc.frame_end=810')
+s=s.replace('Smooth body-surface support path with fixed right saddle-side bottom and continuous globally filtered sliding across the back. No elbow-driven per-pose alternate axes. Fitted geometric contact, not free native physical simulation.','Anatomical torso back slide with preserved right saddle-side bearing; lower extra length pivots along right flank at original height. Valid239 half-phase action capture excludes source reset sentinel. No elbow/cape drives the shaft, no per-pose alternate-axis selection. Geometric fitted contact, not free native physics.')
+(O/'build_C.py').write_text(s,encoding='utf-8')
+for filename in ('audit','render','compose'):
+ s=(O/(filename+'_B.py')).read_text(encoding='utf-8').replace('build_B.json','build_C.json').replace('saved_audit_B.json','saved_audit_C.json').replace('native_render_B.json','native_render_C.json').replace('render_B','render_C').replace('_B.gif','_C.gif').replace('_decoded_B.jpg','_decoded_C.jpg').replace('_phases_B.jpg','_phases_C.jpg').replace('back_support_recipe_B.json','back_support_recipe_C.json')
+ if filename=='audit':s=s.replace('range(481)','range(477)')
+ (O/(filename+'_C.py')).write_text(s,encoding='utf-8')
+print('Reset sentinel frozen/diagnosed; C captures only actual forward-shot poses.')

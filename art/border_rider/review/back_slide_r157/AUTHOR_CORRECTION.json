@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-13",
+  "author": "It should naturally slide along his back rather than move out of the way of his elbow robotically",
+  "failed_source": "art/border_rider/review/soft_sling_shot_r156/_work/Border_Rider_Forward_Soft_Sling_R156B.blend",
+  "failure": "Per-phase discrete pole-angle clearance choices produce abrupt recovery shifts and three quarter-phase body contacts. Exact source clocks agree; this is a path/attachment defect, not animation-clock drift.",
+  "evidence": {
+    "art/border_rider/review/soft_sling_shot_r156/_work/Border_Rider_Forward_Soft_Sling_R156B.blend": "05bfd25b2a9a8856819cd5d68713d96c76206ace520e90eee48b43dfa93acbdf",
+    "art/border_rider/review/soft_sling_shot_r156/saved_audit_B.json": "7d10b1b567188049ba3ba5c277262e699d52385393330aef51cefaf74dc77b5b",
+    "art/border_rider/review/soft_sling_shot_r156/actual_clock_probe_B.json": "31866398d2aa2242177252b8f21f71cc9eb5d9ca75fbea72c23596cac6f843a4",
+    "art/border_rider/review/soft_sling_shot_r156/forward_shoot_close_B.gif": "643d46d104586557115ad1103fe5981ab7eb79be72e918c8961709cb6224d54b"
+  },
+  "scope": "Author latest narrow isolated carried-lance source correction only; Claude remains general Border Rider owner. Original R147 actors/actions preserved; no unit bank/runtime/exports/install/game/desktop changes."
+}

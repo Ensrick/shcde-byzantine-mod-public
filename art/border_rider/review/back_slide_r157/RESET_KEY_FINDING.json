@@ -1,0 +1,7 @@
+{
+  "source_sha256": "1a91717f2c90b8d00e484a3bb842317cb619f546125675dcafc318bea514f1e5",
+  "observed": "Original eval_time falls1190->0 on frame810->811; fractional reset plays the entire shot backwards. Frame811 is a reset sentinel, not an authored forward-shot pose.",
+  "proof": "clock_diagnostic.json",
+  "production_window": "120 valid integer poses691..810. Evaluate477 quarter phases within this window plus direct integer last->first join.",
+  "correction": "Capture239 half phases ending810; smooth valid action only. Preserve all original actors and their animation records. No runtime change."
+}

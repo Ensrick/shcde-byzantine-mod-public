@@ -1,0 +1,5630 @@
+{
+  "source_sha256": "2fcf7e39503051773b5437c9c69aeca7caaf6337214c2cf33bab5e14e183d210",
+  "sample_count": 481,
+  "original_preservation": true,
+  "original_meshes": 209,
+  "original_materials": 80,
+  "original_action_records": 35,
+  "evaluated_actor_poses": 9,
+  "evaluated_actor_meshes_per_pose": 26,
+  "original_cape_visible": true,
+  "complete_hard_guard_meshes": [
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Warrior_Part_Leg_L",
+    "BR_R89_Display_Warrior_Part_Leg_R",
+    "BR_R89_Display_Warrior_Part_Skirt_L",
+    "BR_R89_Display_Warrior_Part_Skirt_R",
+    "BR_R89_Display_Warrior_Part_Upper"
+  ],
+  "hard_lance_body_horse_hits": [],
+  "contacts": {
+    "R157_Carried_Lance": [],
+    "R157_Soft_Rifle_Sling": [
+      {
+        "frame": 695.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 696.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 696.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 696.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 696.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 697.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 4
+          }
+        ]
+      },
+      {
+        "frame": 708.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 709.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 709.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 709.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 709.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 710.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 710.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 710.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 710.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 711.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 711.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 711.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 711.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 712.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 712.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 712.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 712.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 713.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 713.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 713.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 713.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 714.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 714.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 714.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 714.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 715.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 715.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 715.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 715.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 716.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 716.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 716.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 716.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 717.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 717.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 717.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 717.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 718.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 718.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 718.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 718.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 719.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 719.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 719.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 719.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 720.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 720.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 20
+          }
+        ]
+      },
+      {
+        "frame": 720.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 20
+          }
+        ]
+      },
+      {
+        "frame": 720.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 721.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 721.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 721.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 721.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 722.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 722.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 722.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 722.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 723.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 723.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 723.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 723.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 724.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 724.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 724.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 724.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 725.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 725.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 725.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 725.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          }
+        ]
+      },
+      {
+        "frame": 726.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 726.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 726.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 726.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      },
+      {
+        "frame": 727.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 727.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      },
+      {
+        "frame": 727.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 8
+          }
+        ]
+      },
+      {
+        "frame": 727.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 20
+          }
+        ]
+      },
+      {
+        "frame": 728.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 24
+          }
+        ]
+      },
+      {
+        "frame": 728.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 728.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 62
+          }
+        ]
+      },
+      {
+        "frame": 728.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 74
+          }
+        ]
+      },
+      {
+        "frame": 729.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 90
+          }
+        ]
+      },
+      {
+        "frame": 729.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 96
+          }
+        ]
+      },
+      {
+        "frame": 729.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 110
+          }
+        ]
+      },
+      {
+        "frame": 729.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 730.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 118
+          }
+        ]
+      },
+      {
+        "frame": 730.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 130
+          }
+        ]
+      },
+      {
+        "frame": 730.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 130
+          }
+        ]
+      },
+      {
+        "frame": 730.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 136
+          }
+        ]
+      },
+      {
+        "frame": 731.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 134
+          }
+        ]
+      },
+      {
+        "frame": 731.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 731.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 731.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 132
+          }
+        ]
+      },
+      {
+        "frame": 732.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 122
+          }
+        ]
+      },
+      {
+        "frame": 732.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 732.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 732.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 128
+          }
+        ]
+      },
+      {
+        "frame": 733.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 733.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 122
+          }
+        ]
+      },
+      {
+        "frame": 733.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 733.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 734.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 734.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 124
+          }
+        ]
+      },
+      {
+        "frame": 734.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 734.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 122
+          }
+        ]
+      },
+      {
+        "frame": 735.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 118
+          }
+        ]
+      },
+      {
+        "frame": 735.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 735.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 34
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 735.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 736.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 116
+          }
+        ]
+      },
+      {
+        "frame": 736.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 114
+          }
+        ]
+      },
+      {
+        "frame": 736.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 108
+          }
+        ]
+      },
+      {
+        "frame": 736.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 110
+          }
+        ]
+      },
+      {
+        "frame": 737.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 34
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 114
+          }
+        ]
+      },
+      {
+        "frame": 737.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 106
+          }
+        ]
+      },
+      {
+        "frame": 737.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 104
+          }
+        ]
+      },
+      {
+        "frame": 737.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 104
+          }
+        ]
+      },
+      {
+        "frame": 738.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 100
+          }
+        ]
+      },
+      {
+        "frame": 738.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 36
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 106
+          }
+        ]
+      },
+      {
+        "frame": 738.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 36
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 98
+          }
+        ]
+      },
+      {
+        "frame": 738.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 36
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 96
+          }
+        ]
+      },
+      {
+        "frame": 739.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 36
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 96
+          }
+        ]
+      },
+      {
+        "frame": 739.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 739.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 94
+          }
+        ]
+      },
+      {
+        "frame": 739.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 94
+          }
+        ]
+      },
+      {
+        "frame": 740.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 740.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 90
+          }
+        ]
+      },
+      {
+        "frame": 740.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 34
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 88
+          }
+        ]
+      },
+      {
+        "frame": 740.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 34
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 82
+          }
+        ]
+      },
+      {
+        "frame": 741.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 84
+          }
+        ]
+      },
+      {
+        "frame": 741.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 84
+          }
+        ]
+      },
+      {
+        "frame": 741.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 86
+          }
+        ]
+      },
+      {
+        "frame": 741.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 82
+          }
+        ]
+      },
+      {
+        "frame": 742.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 80
+          }
+        ]
+      },
+      {
+        "frame": 742.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 82
+          }
+        ]
+      },
+      {
+        "frame": 742.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 84
+          }
+        ]
+      },
+      {
+        "frame": 742.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 86
+          }
+        ]
+      },
+      {
+        "frame": 743.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 86
+          }
+        ]
+      },
+      {
+        "frame": 743.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 82
+          }
+        ]
+      },
+      {
+        "frame": 743.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 82
+          }
+        ]
+      },
+      {
+        "frame": 743.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 78
+          }
+        ]
+      },
+      {
+        "frame": 744.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 76
+          }
+        ]
+      },
+      {
+        "frame": 744.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 78
+          }
+        ]
+      },
+      {
+        "frame": 744.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 744.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 70
+          }
+        ]
+      },
+      {
+        "frame": 745.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 31
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 745.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 70
+          }
+        ]
+      },
+      {
+        "frame": 745.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 68
+          }
+        ]
+      },
+      {
+        "frame": 745.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 74
+          }
+        ]
+      },
+      {
+        "frame": 746.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 74
+          }
+        ]
+      },
+      {
+        "frame": 746.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 70
+          }
+        ]
+      },
+      {
+        "frame": 746.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 68
+          }
+        ]
+      },
+      {
+        "frame": 746.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 747.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 68
+          }
+        ]
+      },
+      {
+        "frame": 747.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 747.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 70
+          }
+        ]
+      },
+      {
+        "frame": 747.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 748.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 748.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 748.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 748.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 749.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 749.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 72
+          }
+        ]
+      },
+      {
+        "frame": 749.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 749.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 29
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 750.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 29
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 750.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 750.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 750.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 751.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 68
+          }
+        ]
+      },
+      {
+        "frame": 751.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 751.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 751.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 66
+          }
+        ]
+      },
+      {
+        "frame": 752.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 65
+          }
+        ]
+      },
+      {
+        "frame": 752.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 752.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 752.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 70
+          }
+        ]
+      },
+      {
+        "frame": 753.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 60
+          }
+        ]
+      },
+      {
+        "frame": 753.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 24
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 58
+          }
+        ]
+      },
+      {
+        "frame": 753.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 50
+          }
+        ]
+      },
+      {
+        "frame": 753.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 44
+          }
+        ]
+      },
+      {
+        "frame": 754.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 42
+          }
+        ]
+      },
+      {
+        "frame": 754.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 42
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 40
+          }
+        ]
+      },
+      {
+        "frame": 754.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 73
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 40
+          }
+        ]
+      },
+      {
+        "frame": 754.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 88
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 38
+          }
+        ]
+      },
+      {
+        "frame": 755.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 92
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 755.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 86
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 755.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 106
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 755.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 112
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 38
+          }
+        ]
+      },
+      {
+        "frame": 756.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 111
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 756.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 109
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 756.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 103
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 756.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 106
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 757.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 107
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 757.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 110
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 757.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 108
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 757.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 109
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 758.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 758.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 112
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 758.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 112
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 758.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 112
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 759.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 111
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 759.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 759.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 115
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 759.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 119
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 760.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 122
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 760.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 122
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 760.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 127
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 760.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 123
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 761.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 123
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 761.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 122
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 761.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 123
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 761.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 129
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 38
+          }
+        ]
+      },
+      {
+        "frame": 762.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 141
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 762.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 146
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 762.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 148
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 762.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 145
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 763.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 143
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 763.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 149
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 763.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 153
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 763.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 154
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 764.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 156
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 764.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 157
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 764.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 157
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 764.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 153
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 765.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 154
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 765.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 159
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 765.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 159
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 765.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 156
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 766.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 158
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 766.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 162
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 766.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 164
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 766.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 168
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 767.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 161
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 767.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 164
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 767.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 155
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 767.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 150
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 768.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 140
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 768.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 122
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 768.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 118
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 768.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 117
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 769.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 769.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 769.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 116
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 769.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 38
+          }
+        ]
+      },
+      {
+        "frame": 770.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 111
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 770.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 111
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 770.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 113
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 770.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 115
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 771.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 107
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 771.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 110
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 771.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 122
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 771.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 121
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 772.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 135
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 772.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 123
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 772.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 117
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 772.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 91
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 773.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 62
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 773.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 59
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 773.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 56
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 773.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 56
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 774.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 52
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 30
+          }
+        ]
+      },
+      {
+        "frame": 774.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 40
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 774.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 42
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 32
+          }
+        ]
+      },
+      {
+        "frame": 774.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 41
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 775.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 43
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 775.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 47
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 775.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 47
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 775.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 51
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 776.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 51
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 776.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 56
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 34
+          }
+        ]
+      },
+      {
+        "frame": 776.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 58
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 38
+          }
+        ]
+      },
+      {
+        "frame": 776.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 60
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 36
+          }
+        ]
+      },
+      {
+        "frame": 777.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Male_Peasant_Arms",
+            "triangle_pairs": 14
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 60
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 777.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Male_Peasant_Arms",
+            "triangle_pairs": 4
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 62
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 57
+          }
+        ]
+      },
+      {
+        "frame": 777.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 64
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 63
+          }
+        ]
+      },
+      {
+        "frame": 777.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 72
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 93
+          }
+        ]
+      },
+      {
+        "frame": 778.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 70
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 106
+          }
+        ]
+      },
+      {
+        "frame": 778.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 78
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 98
+          }
+        ]
+      },
+      {
+        "frame": 778.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 54
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 108
+          }
+        ]
+      },
+      {
+        "frame": 778.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 74
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 102
+          }
+        ]
+      },
+      {
+        "frame": 779.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 82
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 105
+          }
+        ]
+      },
+      {
+        "frame": 779.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 54
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 115
+          }
+        ]
+      },
+      {
+        "frame": 779.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 46
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 120
+          }
+        ]
+      },
+      {
+        "frame": 779.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 50
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 116
+          }
+        ]
+      },
+      {
+        "frame": 780.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 54
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 780.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 52
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 780.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 60
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 98
+          }
+        ]
+      },
+      {
+        "frame": 780.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 60
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 118
+          }
+        ]
+      },
+      {
+        "frame": 781.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 54
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 126
+          }
+        ]
+      },
+      {
+        "frame": 781.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 42
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 118
+          }
+        ]
+      },
+      {
+        "frame": 781.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 110
+          }
+        ]
+      },
+      {
+        "frame": 781.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 16
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 94
+          }
+        ]
+      },
+      {
+        "frame": 782.0,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 782.25,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 90
+          }
+        ]
+      },
+      {
+        "frame": 782.5,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 122
+          }
+        ]
+      },
+      {
+        "frame": 782.75,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 140
+          }
+        ]
+      },
+      {
+        "frame": 783.0,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 140
+          }
+        ]
+      },
+      {
+        "frame": 783.25,
+        "hits": [
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 52
+          }
+        ]
+      },
+      {
+        "frame": 810.25,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 52
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 810.5,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 28
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 64
+          }
+        ]
+      },
+      {
+        "frame": 810.75,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 22
+          }
+        ]
+      }
+    ],
+    "R157_Shaft_Cuffs": []
+  },
+  "max_bottom_anchor_error_m": 3.992664453633071e-08,
+  "rigidity_error_m": 1.0714406751266559e-06,
+  "right_side_bearing_x_range": [
+    -0.2616372556641407,
+    -0.26163722807888123
+  ],
+  "largest_sample_axis_step_deg": 5.655028848684183,
+  "max_sling_centerline_bend_deg": 24.996379591480572,
+  "numeric_carry_pass": true,
+  "strict_contact_pass": false,
+  "author_review": "pending",
+  "installed": false,
+  "limits": "Complete stationary forward source clock only. Original cape contacts remain explicit. No independent gait clocks, other aims, coats/shields/layers/export/runtime/live QA acceptance. Sling is fitted geometric drape, not free native physics.",
+  "back_contact_samples": [
+    {
+      "frame": 691.0,
+      "nearest_upper_back_centerline_gap_m": 0.1427483856678009
+    },
+    {
+      "frame": 691.25,
+      "nearest_upper_back_centerline_gap_m": 0.14211037755012512
+    },
+    {
+      "frame": 691.5,
+      "nearest_upper_back_centerline_gap_m": 0.1414634883403778
+    },
+    {
+      "frame": 691.75,
+      "nearest_upper_back_centerline_gap_m": 0.14106306433677673
+    },
+    {
+      "frame": 692.0,
+      "nearest_upper_back_centerline_gap_m": 0.14065541326999664
+    },
+    {
+      "frame": 692.25,
+      "nearest_upper_back_centerline_gap_m": 0.13946349918842316
+    },
+    {
+      "frame": 692.5,
+      "nearest_upper_back_centerline_gap_m": 0.1382751315832138
+    },
+    {
+      "frame": 692.75,
+      "nearest_upper_back_centerline_gap_m": 0.13773547112941742
+    },
+    {
+      "frame": 693.0,
+      "nearest_upper_back_centerline_gap_m": 0.13719727098941803
+    },
+    {
+      "frame": 693.25,
+      "nearest_upper_back_centerline_gap_m": 0.13556799292564392
+    },
+    {
+      "frame": 693.5,
+      "nearest_upper_back_centerline_gap_m": 0.13389064371585846
+    },
+    {
+      "frame": 693.75,
+      "nearest_upper_back_centerline_gap_m": 0.13266918063163757
+    },
+    {
+      "frame": 694.0,
+      "nearest_upper_back_centerline_gap_m": 0.13132108747959137
+    },
+    {
+      "frame": 694.25,
+      "nearest_upper_back_centerline_gap_m": 0.13009455800056458
+    },
+    {
+      "frame": 694.5,
+      "nearest_upper_back_centerline_gap_m": 0.12884241342544556
+    },
+    {
+      "frame": 694.75,
+      "nearest_upper_back_centerline_gap_m": 0.12768740952014923
+    },
+    {
+      "frame": 695.0,
+      "nearest_upper_back_centerline_gap_m": 0.12628978490829468
+    },
+    {
+      "frame": 695.25,
+      "nearest_upper_back_centerline_gap_m": 0.12643249332904816
+    },
+    {
+      "frame": 695.5,
+      "nearest_upper_back_centerline_gap_m": 0.1266682744026184
+    },
+    {
+      "frame": 695.75,
+      "nearest_upper_back_centerline_gap_m": 0.12699271738529205
+    },
+    {
+      "frame": 696.0,
+      "nearest_upper_back_centerline_gap_m": 0.127390518784523
+    },
+    {
+      "frame": 696.25,
+      "nearest_upper_back_centerline_gap_m": 0.12854290008544922
+    },
+    {
+      "frame": 696.5,
+      "nearest_upper_back_centerline_gap_m": 0.12977705895900726
+    },
+    {
+      "frame": 696.75,
+      "nearest_upper_back_centerline_gap_m": 0.1308494508266449
+    },
+    {
+      "frame": 697.0,
+      "nearest_upper_back_centerline_gap_m": 0.13200412690639496
+    },
+    {
+      "frame": 697.25,
+      "nearest_upper_back_centerline_gap_m": 0.1335829347372055
+    },
+    {
+      "frame": 697.5,
+      "nearest_upper_back_centerline_gap_m": 0.13523517549037933
+    },
+    {
+      "frame": 697.75,
+      "nearest_upper_back_centerline_gap_m": 0.1366203874349594
+    },
+    {
+      "frame": 698.0,
+      "nearest_upper_back_centerline_gap_m": 0.1381068378686905
+    },
+    {
+      "frame": 698.25,
+      "nearest_upper_back_centerline_gap_m": 0.1395728886127472
+    },
+    {
+      "frame": 698.5,
+      "nearest_upper_back_centerline_gap_m": 0.14106686413288116
+    },
+    {
+      "frame": 698.75,
+      "nearest_upper_back_centerline_gap_m": 0.14217336475849152
+    },
+    {
+      "frame": 699.0,
+      "nearest_upper_back_centerline_gap_m": 0.14328977465629578
+    },
+    {
+      "frame": 699.25,
+      "nearest_upper_back_centerline_gap_m": 0.1439821720123291
+    },
+    {
+      "frame": 699.5,
+      "nearest_upper_back_centerline_gap_m": 0.14468485116958618
+    },
+    {
+      "frame": 699.75,
+      "nearest_upper_back_centerline_gap_m": 0.14471285045146942
+    },
+    {
+      "frame": 700.0,
+      "nearest_upper_back_centerline_gap_m": 0.14467591047286987
+    },
+    {
+      "frame": 700.25,
+      "nearest_upper_back_centerline_gap_m": 0.1451781988143921
+    },
+    {
+      "frame": 700.5,
+      "nearest_upper_back_centerline_gap_m": 0.14535042643547058
+    },
+    {
+      "frame": 700.75,
+      "nearest_upper_back_centerline_gap_m": 0.14518514275550842
+    },
+    {
+      "frame": 701.0,
+      "nearest_upper_back_centerline_gap_m": 0.14475248754024506
+    },
+    {
+      "frame": 701.25,
+      "nearest_upper_back_centerline_gap_m": 0.1449481099843979
+    },
+    {
+      "frame": 701.5,
+      "nearest_upper_back_centerline_gap_m": 0.14497004449367523
+    },
+    {
+      "frame": 701.75,
+      "nearest_upper_back_centerline_gap_m": 0.1428724229335785
+    },
+    {
+      "frame": 702.0,
+      "nearest_upper_back_centerline_gap_m": 0.14073576033115387
+    },
+    {
+      "frame": 702.25,
+      "nearest_upper_back_centerline_gap_m": 0.1408594846725464
+    },
+    {
+      "frame": 702.5,
+      "nearest_upper_back_centerline_gap_m": 0.14071078598499298
+    },
+    {
+      "frame": 702.75,
+      "nearest_upper_back_centerline_gap_m": 0.1401212066411972
+    },
+    {
+      "frame": 703.0,
+      "nearest_upper_back_centerline_gap_m": 0.1395455300807953
+    },
+    {
+      "frame": 703.25,
+      "nearest_upper_back_centerline_gap_m": 0.14072588086128235
+    },
+    {
+      "frame": 703.5,
+      "nearest_upper_back_centerline_gap_m": 0.14192871749401093
+    },
+    {
+      "frame": 703.75,
+      "nearest_upper_back_centerline_gap_m": 0.1430567353963852
+    },
+    {
+      "frame": 704.0,
+      "nearest_upper_back_centerline_gap_m": 0.1442069560289383
+    },
+    {
+      "frame": 704.25,
+      "nearest_upper_back_centerline_gap_m": 0.14550286531448364
+    },
+    {
+      "frame": 704.5,
+      "nearest_upper_back_centerline_gap_m": 0.14678670465946198
+    },
+    {
+      "frame": 704.75,
+      "nearest_upper_back_centerline_gap_m": 0.14790375530719757
+    },
+    {
+      "frame": 705.0,
+      "nearest_upper_back_centerline_gap_m": 0.1490505188703537
+    },
+    {
+      "frame": 705.25,
+      "nearest_upper_back_centerline_gap_m": 0.150008887052536
+    },
+    {
+      "frame": 705.5,
+      "nearest_upper_back_centerline_gap_m": 0.1509973555803299
+    },
+    {
+      "frame": 705.75,
+      "nearest_upper_back_centerline_gap_m": 0.15203441679477692
+    },
+    {
+      "frame": 706.0,
+      "nearest_upper_back_centerline_gap_m": 0.1531001627445221
+    },
+    {
+      "frame": 706.25,
+      "nearest_upper_back_centerline_gap_m": 0.1541590392589569
+    },
+    {
+      "frame": 706.5,
+      "nearest_upper_back_centerline_gap_m": 0.1552683562040329
+    },
+    {
+      "frame": 706.75,
+      "nearest_upper_back_centerline_gap_m": 0.15650665760040283
+    },
+    {
+      "frame": 707.0,
+      "nearest_upper_back_centerline_gap_m": 0.15779262781143188
+    },
+    {
+      "frame": 707.25,
+      "nearest_upper_back_centerline_gap_m": 0.15911613404750824
+    },
+    {
+      "frame": 707.5,
+      "nearest_upper_back_centerline_gap_m": 0.16045024991035461
+    },
+    {
+      "frame": 707.75,
+      "nearest_upper_back_centerline_gap_m": 0.16196589171886444
+    },
+    {
+      "frame": 708.0,
+      "nearest_upper_back_centerline_gap_m": 0.16351546347141266
+    },
+    {
+      "frame": 708.25,
+      "nearest_upper_back_centerline_gap_m": 0.1646093726158142
+    },
+    {
+      "frame": 708.5,
+      "nearest_upper_back_centerline_gap_m": 0.16572356224060059
+    },
+    {
+      "frame": 708.75,
+      "nearest_upper_back_centerline_gap_m": 0.16707386076450348
+    },
+    {
+      "frame": 709.0,
+      "nearest_upper_back_centerline_gap_m": 0.1683521270751953
+    },
+    {
+      "frame": 709.25,
+      "nearest_upper_back_centerline_gap_m": 0.16944661736488342
+    },
+    {
+      "frame": 709.5,
+      "nearest_upper_back_centerline_gap_m": 0.17054487764835358
+    },
+    {
+      "frame": 709.75,
+      "nearest_upper_back_centerline_gap_m": 0.1719413548707962
+    },
+    {
+      "frame": 710.0,
+      "nearest_upper_back_centerline_gap_m": 0.17334501445293427
+    },
+    {
+      "frame": 710.25,
+      "nearest_upper_back_centerline_gap_m": 0.1743776798248291
+    },
+    {
+      "frame": 710.5,
+      "nearest_upper_back_centerline_gap_m": 0.1754271686077118
+    },
+    {
+      "frame": 710.75,
+      "nearest_upper_back_centerline_gap_m": 0.17678916454315186
+    },
+    {
+      "frame": 711.0,
+      "nearest_upper_back_centerline_gap_m": 0.17816419899463654
+    },
+    {
+      "frame": 711.25,
+      "nearest_upper_back_centerline_gap_m": 0.17848896980285645
+    },
+    {
+      "frame": 711.5,
+      "nearest_upper_back_centerline_gap_m": 0.1788523942232132
+    },
+    {
+      "frame": 711.75,
+      "nearest_upper_back_centerline_gap_m": 0.17948801815509796
+    },
+    {
+      "frame": 712.0,
+      "nearest_upper_back_centerline_gap_m": 0.1801573634147644
+    },
+    {
+      "frame": 712.25,
+      "nearest_upper_back_centerline_gap_m": 0.18013060092926025
+    },
+    {
+      "frame": 712.5,
+      "nearest_upper_back_centerline_gap_m": 0.18017543852329254
+    },
+    {
+      "frame": 712.75,
+      "nearest_upper_back_centerline_gap_m": 0.18041478097438812
+    },
+    {
+      "frame": 713.0,
+      "nearest_upper_back_centerline_gap_m": 0.18072156608104706
+    },
+    {
+      "frame": 713.25,
+      "nearest_upper_back_centerline_gap_m": 0.18167243897914886
+    },
+    {
+      "frame": 713.5,
+      "nearest_upper_back_centerline_gap_m": 0.18276090919971466
+    },
+    {
+      "frame": 713.75,
+      "nearest_upper_back_centerline_gap_m": 0.18399642407894135
+    },
+    {
+      "frame": 714.0,
+      "nearest_upper_back_centerline_gap_m": 0.18536385893821716
+    },
+    {
+      "frame": 714.25,
+      "nearest_upper_back_centerline_gap_m": 0.18786799907684326
+    },
+    {
+      "frame": 714.5,
+      "nearest_upper_back_centerline_gap_m": 0.19035479426383972
+    },
+    {
+      "frame": 714.75,
+      "nearest_upper_back_centerline_gap_m": 0.19292564690113068
+    },
+    {
+      "frame": 715.0,
+      "nearest_upper_back_centerline_gap_m": 0.19436664879322052
+    },
+    {
+      "frame": 715.25,
+      "nearest_upper_back_centerline_gap_m": 0.1961096227169037
+    },
+    {
+      "frame": 715.5,
+      "nearest_upper_back_centerline_gap_m": 0.19796638190746307
+    },
+    {
+      "frame": 715.75,
+      "nearest_upper_back_centerline_gap_m": 0.19984318315982819
+    },
+    {
+      "frame": 716.0,
+      "nearest_upper_back_centerline_gap_m": 0.20168183743953705
+    },
+    {
+      "frame": 716.25,
+      "nearest_upper_back_centerline_gap_m": 0.20388050377368927
+    },
+    {
+      "frame": 716.5,
+      "nearest_upper_back_centerline_gap_m": 0.20611821115016937
+    },
+    {
+      "frame": 716.75,
+      "nearest_upper_back_centerline_gap_m": 0.20830512046813965
+    },
+    {
+      "frame": 717.0,
+      "nearest_upper_back_centerline_gap_m": 0.21036291122436523
+    },
+    {
+      "frame": 717.25,
+      "nearest_upper_back_centerline_gap_m": 0.21206767857074738
+    },
+    {
+      "frame": 717.5,
+      "nearest_upper_back_centerline_gap_m": 0.2134840041399002
+    },
+    {
+      "frame": 717.75,
+      "nearest_upper_back_centerline_gap_m": 0.21478867530822754
+    },
+    {
+      "frame": 718.0,
+      "nearest_upper_back_centerline_gap_m": 0.2159518599510193
+    },
+    {
+      "frame": 718.25,
+      "nearest_upper_back_centerline_gap_m": 0.21665385365486145
+    },
+    {
+      "frame": 718.5,
+      "nearest_upper_back_centerline_gap_m": 0.21736972033977509
+    },
+    {
+      "frame": 718.75,
+      "nearest_upper_back_centerline_gap_m": 0.2180711328983307
+    },
+    {
+      "frame": 719.0,
+      "nearest_upper_back_centerline_gap_m": 0.21878641843795776
+    },
+    {
+      "frame": 719.25,
+      "nearest_upper_back_centerline_gap_m": 0.21964438259601593
+    },
+    {
+      "frame": 719.5,
+      "nearest_upper_back_centerline_gap_m": 0.22051559388637543
+    },
+    {
+      "frame": 719.75,
+      "nearest_upper_back_centerline_gap_m": 0.22141221165657043
+    },
+    {
+      "frame": 720.0,
+      "nearest_upper_back_centerline_gap_m": 0.22232146561145782
+    },
+    {
+      "frame": 720.25,
+      "nearest_upper_back_centerline_gap_m": 0.2234227955341339
+    },
+    {
+      "frame": 720.5,
+      "nearest_upper_back_centerline_gap_m": 0.22453375160694122
+    },
+    {
+      "frame": 720.75,
+      "nearest_upper_back_centerline_gap_m": 0.2256772518157959
+    },
+    {
+      "frame": 721.0,
+      "nearest_upper_back_centerline_gap_m": 0.2268296331167221
+    },
+    {
+      "frame": 721.25,
+      "nearest_upper_back_centerline_gap_m": 0.2281973958015442
+    },
+    {
+      "frame": 721.5,
+      "nearest_upper_back_centerline_gap_m": 0.22957289218902588
+    },
+    {
+      "frame": 721.75,
+      "nearest_upper_back_centerline_gap_m": 0.2309674322605133
+    },
+    {
+      "frame": 722.0,
+      "nearest_upper_back_centerline_gap_m": 0.2323693037033081
+    },
+    {
+      "frame": 722.25,
+      "nearest_upper_back_centerline_gap_m": 0.23375609517097473
+    },
+    {
+      "frame": 722.5,
+      "nearest_upper_back_centerline_gap_m": 0.2351485937833786
+    },
+    {
+      "frame": 722.75,
+      "nearest_upper_back_centerline_gap_m": 0.23654653131961823
+    },
+    {
+      "frame": 723.0,
+      "nearest_upper_back_centerline_gap_m": 0.23794995248317719
+    },
+    {
+      "frame": 723.25,
+      "nearest_upper_back_centerline_gap_m": 0.2385752946138382
+    },
+    {
+      "frame": 723.5,
+      "nearest_upper_back_centerline_gap_m": 0.23920415341854095
+    },
+    {
+      "frame": 723.75,
+      "nearest_upper_back_centerline_gap_m": 0.23982983827590942
+    },
+    {
+      "frame": 724.0,
+      "nearest_upper_back_centerline_gap_m": 0.24045902490615845
+    },
+    {
+      "frame": 724.25,
+      "nearest_upper_back_centerline_gap_m": 0.24137885868549347
+    },
+    {
+      "frame": 724.5,
+      "nearest_upper_back_centerline_gap_m": 0.2423018366098404
+    },
+    {
+      "frame": 724.75,
+      "nearest_upper_back_centerline_gap_m": 0.2432151585817337
+    },
+    {
+      "frame": 725.0,
+      "nearest_upper_back_centerline_gap_m": 0.24413180351257324
+    },
+    {
+      "frame": 725.25,
+      "nearest_upper_back_centerline_gap_m": 0.24565067887306213
+    },
+    {
+      "frame": 725.5,
+      "nearest_upper_back_centerline_gap_m": 0.24717609584331512
+    },
+    {
+      "frame": 725.75,
+      "nearest_upper_back_centerline_gap_m": 0.24869342148303986
+    },
+    {
+      "frame": 726.0,
+      "nearest_upper_back_centerline_gap_m": 0.25021737813949585
+    },
+    {
+      "frame": 726.25,
+      "nearest_upper_back_centerline_gap_m": 0.25098446011543274
+    },
+    {
+      "frame": 726.5,
+      "nearest_upper_back_centerline_gap_m": 0.2517547607421875
+    },
+    {
+      "frame": 726.75,
+      "nearest_upper_back_centerline_gap_m": 0.25251495838165283
+    },
+    {
+      "frame": 727.0,
+      "nearest_upper_back_centerline_gap_m": 0.25327855348587036
+    },
+    {
+      "frame": 727.25,
+      "nearest_upper_back_centerline_gap_m": 0.25408798456192017
+    },
+    {
+      "frame": 727.5,
+      "nearest_upper_back_centerline_gap_m": 0.2548881471157074
+    },
+    {
+      "frame": 727.75,
+      "nearest_upper_back_centerline_gap_m": 0.25567105412483215
+    },
+    {
+      "frame": 728.0,
+      "nearest_upper_back_centerline_gap_m": 0.2564578950405121
+    },
+    {
+      "frame": 728.25,
+      "nearest_upper_back_centerline_gap_m": 0.25757092237472534
+    },
+    {
+      "frame": 728.5,
+      "nearest_upper_back_centerline_gap_m": 0.2586887776851654
+    },
+    {
+      "frame": 728.75,
+      "nearest_upper_back_centerline_gap_m": 0.25978338718414307
+    },
+    {
+      "frame": 729.0,
+      "nearest_upper_back_centerline_gap_m": 0.2608829438686371
+    },
+    {
+      "frame": 729.25,
+      "nearest_upper_back_centerline_gap_m": 0.26139041781425476
+    },
+    {
+      "frame": 729.5,
+      "nearest_upper_back_centerline_gap_m": 0.2619057893753052
+    },
+    {
+      "frame": 729.75,
+      "nearest_upper_back_centerline_gap_m": 0.2624110281467438
+    },
+    {
+      "frame": 730.0,
+      "nearest_upper_back_centerline_gap_m": 0.26292410492897034
+    },
+    {
+      "frame": 730.25,
+      "nearest_upper_back_centerline_gap_m": 0.26409128308296204
+    },
+    {
+      "frame": 730.5,
+      "nearest_upper_back_centerline_gap_m": 0.265266090631485
+    },
+    {
+      "frame": 730.75,
+      "nearest_upper_back_centerline_gap_m": 0.26644468307495117
+    },
+    {
+      "frame": 731.0,
+      "nearest_upper_back_centerline_gap_m": 0.2676301598548889
+    },
+    {
+      "frame": 731.25,
+      "nearest_upper_back_centerline_gap_m": 0.26902273297309875
+    },
+    {
+      "frame": 731.5,
+      "nearest_upper_back_centerline_gap_m": 0.2704189717769623
+    },
+    {
+      "frame": 731.75,
+      "nearest_upper_back_centerline_gap_m": 0.2718158960342407
+    },
+    {
+      "frame": 732.0,
+      "nearest_upper_back_centerline_gap_m": 0.27321657538414
+    },
+    {
+      "frame": 732.25,
+      "nearest_upper_back_centerline_gap_m": 0.2739321291446686
+    },
+    {
+      "frame": 732.5,
+      "nearest_upper_back_centerline_gap_m": 0.2746261954307556
+    },
+    {
+      "frame": 732.75,
+      "nearest_upper_back_centerline_gap_m": 0.2752898931503296
+    },
+    {
+      "frame": 733.0,
+      "nearest_upper_back_centerline_gap_m": 0.27595803141593933
+    },
+    {
+      "frame": 733.25,
+      "nearest_upper_back_centerline_gap_m": 0.27669718861579895
+    },
+    {
+      "frame": 733.5,
+      "nearest_upper_back_centerline_gap_m": 0.2774403393268585
+    },
+    {
+      "frame": 733.75,
+      "nearest_upper_back_centerline_gap_m": 0.2781875729560852
+    },
+    {
+      "frame": 734.0,
+      "nearest_upper_back_centerline_gap_m": 0.2789386510848999
+    },
+    {
+      "frame": 734.25,
+      "nearest_upper_back_centerline_gap_m": 0.2793603241443634
+    },
+    {
+      "frame": 734.5,
+      "nearest_upper_back_centerline_gap_m": 0.2797834575176239
+    },
+    {
+      "frame": 734.75,
+      "nearest_upper_back_centerline_gap_m": 0.28022071719169617
+    },
+    {
+      "frame": 735.0,
+      "nearest_upper_back_centerline_gap_m": 0.2806594967842102
+    },
+    {
+      "frame": 735.25,
+      "nearest_upper_back_centerline_gap_m": 0.28093868494033813
+    },
+    {
+      "frame": 735.5,
+      "nearest_upper_back_centerline_gap_m": 0.28122270107269287
+    },
+    {
+      "frame": 735.75,
+      "nearest_upper_back_centerline_gap_m": 0.28152701258659363
+    },
+    {
+      "frame": 736.0,
+      "nearest_upper_back_centerline_gap_m": 0.2818361222743988
+    },
+    {
+      "frame": 736.25,
+      "nearest_upper_back_centerline_gap_m": 0.2826317548751831
+    },
+    {
+      "frame": 736.5,
+      "nearest_upper_back_centerline_gap_m": 0.2834304869174957
+    },
+    {
+      "frame": 736.75,
+      "nearest_upper_back_centerline_gap_m": 0.2842380106449127
+    },
+    {
+      "frame": 737.0,
+      "nearest_upper_back_centerline_gap_m": 0.2850484549999237
+    },
+    {
+      "frame": 737.25,
+      "nearest_upper_back_centerline_gap_m": 0.2858625054359436
+    },
+    {
+      "frame": 737.5,
+      "nearest_upper_back_centerline_gap_m": 0.28666025400161743
+    },
+    {
+      "frame": 737.75,
+      "nearest_upper_back_centerline_gap_m": 0.287432998418808
+    },
+    {
+      "frame": 738.0,
+      "nearest_upper_back_centerline_gap_m": 0.288188636302948
+    },
+    {
+      "frame": 738.25,
+      "nearest_upper_back_centerline_gap_m": 0.28863269090652466
+    },
+    {
+      "frame": 738.5,
+      "nearest_upper_back_centerline_gap_m": 0.2890787720680237
+    },
+    {
+      "frame": 738.75,
+      "nearest_upper_back_centerline_gap_m": 0.2895101010799408
+    },
+    {
+      "frame": 739.0,
+      "nearest_upper_back_centerline_gap_m": 0.289943665266037
+    },
+    {
+      "frame": 739.25,
+      "nearest_upper_back_centerline_gap_m": 0.29006344079971313
+    },
+    {
+      "frame": 739.5,
+      "nearest_upper_back_centerline_gap_m": 0.2900959849357605
+    },
+    {
+      "frame": 739.75,
+      "nearest_upper_back_centerline_gap_m": 0.2900346517562866
+    },
+    {
+      "frame": 740.0,
+      "nearest_upper_back_centerline_gap_m": 0.2899669110774994
+    },
+    {
+      "frame": 740.25,
+      "nearest_upper_back_centerline_gap_m": 0.2906216084957123
+    },
+    {
+      "frame": 740.5,
+      "nearest_upper_back_centerline_gap_m": 0.2912331521511078
+    },
+    {
+      "frame": 740.75,
+      "nearest_upper_back_centerline_gap_m": 0.2915855646133423
+    },
+    {
+      "frame": 741.0,
+      "nearest_upper_back_centerline_gap_m": 0.29194003343582153
+    },
+    {
+      "frame": 741.25,
+      "nearest_upper_back_centerline_gap_m": 0.29260003566741943
+    },
+    {
+      "frame": 741.5,
+      "nearest_upper_back_centerline_gap_m": 0.29326102137565613
+    },
+    {
+      "frame": 741.75,
+      "nearest_upper_back_centerline_gap_m": 0.29391974210739136
+    },
+    {
+      "frame": 742.0,
+      "nearest_upper_back_centerline_gap_m": 0.29457947611808777
+    },
+    {
+      "frame": 742.25,
+      "nearest_upper_back_centerline_gap_m": 0.29496508836746216
+    },
+    {
+      "frame": 742.5,
+      "nearest_upper_back_centerline_gap_m": 0.2953524589538574
+    },
+    {
+      "frame": 742.75,
+      "nearest_upper_back_centerline_gap_m": 0.29574713110923767
+    },
+    {
+      "frame": 743.0,
+      "nearest_upper_back_centerline_gap_m": 0.2961435616016388
+    },
+    {
+      "frame": 743.25,
+      "nearest_upper_back_centerline_gap_m": 0.29678598046302795
+    },
+    {
+      "frame": 743.5,
+      "nearest_upper_back_centerline_gap_m": 0.2973962724208832
+    },
+    {
+      "frame": 743.75,
+      "nearest_upper_back_centerline_gap_m": 0.2980134189128876
+    },
+    {
+      "frame": 744.0,
+      "nearest_upper_back_centerline_gap_m": 0.2986317276954651
+    },
+    {
+      "frame": 744.25,
+      "nearest_upper_back_centerline_gap_m": 0.2994714081287384
+    },
+    {
+      "frame": 744.5,
+      "nearest_upper_back_centerline_gap_m": 0.3003127872943878
+    },
+    {
+      "frame": 744.75,
+      "nearest_upper_back_centerline_gap_m": 0.30115801095962524
+    },
+    {
+      "frame": 745.0,
+      "nearest_upper_back_centerline_gap_m": 0.30200475454330444
+    },
+    {
+      "frame": 745.25,
+      "nearest_upper_back_centerline_gap_m": 0.3026832044124603
+    },
+    {
+      "frame": 745.5,
+      "nearest_upper_back_centerline_gap_m": 0.3033635914325714
+    },
+    {
+      "frame": 745.75,
+      "nearest_upper_back_centerline_gap_m": 0.30404630303382874
+    },
+    {
+      "frame": 746.0,
+      "nearest_upper_back_centerline_gap_m": 0.30473098158836365
+    },
+    {
+      "frame": 746.25,
+      "nearest_upper_back_centerline_gap_m": 0.3055078089237213
+    },
+    {
+      "frame": 746.5,
+      "nearest_upper_back_centerline_gap_m": 0.30628538131713867
+    },
+    {
+      "frame": 746.75,
+      "nearest_upper_back_centerline_gap_m": 0.3070623576641083
+    },
+    {
+      "frame": 747.0,
+      "nearest_upper_back_centerline_gap_m": 0.30784013867378235
+    },
+    {
+      "frame": 747.25,
+      "nearest_upper_back_centerline_gap_m": 0.30890896916389465
+    },
+    {
+      "frame": 747.5,
+      "nearest_upper_back_centerline_gap_m": 0.30997955799102783
+    },
+    {
+      "frame": 747.75,
+      "nearest_upper_back_centerline_gap_m": 0.3110472559928894
+    },
+    {
+      "frame": 748.0,
+      "nearest_upper_back_centerline_gap_m": 0.3121166229248047
+    },
+    {
+      "frame": 748.25,
+      "nearest_upper_back_centerline_gap_m": 0.3127368688583374
+    },
+    {
+      "frame": 748.5,
+      "nearest_upper_back_centerline_gap_m": 0.31336018443107605
+    },
+    {
+      "frame": 748.75,
+      "nearest_upper_back_centerline_gap_m": 0.3139837980270386
+    },
+    {
+      "frame": 749.0,
+      "nearest_upper_back_centerline_gap_m": 0.31461063027381897
+    },
+    {
+      "frame": 749.25,
+      "nearest_upper_back_centerline_gap_m": 0.31591135263442993
+    },
+    {
+      "frame": 749.5,
+      "nearest_upper_back_centerline_gap_m": 0.3171142041683197
+    },
+    {
+      "frame": 749.75,
+      "nearest_upper_back_centerline_gap_m": 0.31823402643203735
+    },
+    {
+      "frame": 750.0,
+      "nearest_upper_back_centerline_gap_m": 0.319356769323349
+    },
+    {
+      "frame": 750.25,
+      "nearest_upper_back_centerline_gap_m": 0.32051166892051697
+    },
+    {
+      "frame": 750.5,
+      "nearest_upper_back_centerline_gap_m": 0.3216697871685028
+    },
+    {
+      "frame": 750.75,
+      "nearest_upper_back_centerline_gap_m": 0.3228490948677063
+    },
+    {
+      "frame": 751.0,
+      "nearest_upper_back_centerline_gap_m": 0.3239409625530243
+    },
+    {
+      "frame": 751.25,
+      "nearest_upper_back_centerline_gap_m": 0.32488033175468445
+    },
+    {
+      "frame": 751.5,
+      "nearest_upper_back_centerline_gap_m": 0.3258229196071625
+    },
+    {
+      "frame": 751.75,
+      "nearest_upper_back_centerline_gap_m": 0.3267990052700043
+    },
+    {
+      "frame": 752.0,
+      "nearest_upper_back_centerline_gap_m": 0.32777827978134155
+    },
+    {
+      "frame": 752.25,
+      "nearest_upper_back_centerline_gap_m": 0.3286978006362915
+    },
+    {
+      "frame": 752.5,
+      "nearest_upper_back_centerline_gap_m": 0.32963261008262634
+    },
+    {
+      "frame": 752.75,
+      "nearest_upper_back_centerline_gap_m": 0.3305889070034027
+    },
+    {
+      "frame": 753.0,
+      "nearest_upper_back_centerline_gap_m": 0.3315098285675049
+    },
+    {
+      "frame": 753.25,
+      "nearest_upper_back_centerline_gap_m": 0.33183321356773376
+    },
+    {
+      "frame": 753.5,
+      "nearest_upper_back_centerline_gap_m": 0.3321096897125244
+    },
+    {
+      "frame": 753.75,
+      "nearest_upper_back_centerline_gap_m": 0.33236071467399597
+    },
+    {
+      "frame": 754.0,
+      "nearest_upper_back_centerline_gap_m": 0.33249086141586304
+    },
+    {
+      "frame": 754.25,
+      "nearest_upper_back_centerline_gap_m": 0.3330640196800232
+    },
+    {
+      "frame": 754.5,
+      "nearest_upper_back_centerline_gap_m": 0.3336428701877594
+    },
+    {
+      "frame": 754.75,
+      "nearest_upper_back_centerline_gap_m": 0.3341868817806244
+    },
+    {
+      "frame": 755.0,
+      "nearest_upper_back_centerline_gap_m": 0.3346292972564697
+    },
+    {
+      "frame": 755.25,
+      "nearest_upper_back_centerline_gap_m": 0.33479899168014526
+    },
+    {
+      "frame": 755.5,
+      "nearest_upper_back_centerline_gap_m": 0.33497339487075806
+    },
+    {
+      "frame": 755.75,
+      "nearest_upper_back_centerline_gap_m": 0.33512404561042786
+    },
+    {
+      "frame": 756.0,
+      "nearest_upper_back_centerline_gap_m": 0.3352798819541931
+    },
+    {
+      "frame": 756.25,
+      "nearest_upper_back_centerline_gap_m": 0.33564382791519165
+    },
+    {
+      "frame": 756.5,
+      "nearest_upper_back_centerline_gap_m": 0.33601129055023193
+    },
+    {
+      "frame": 756.75,
+      "nearest_upper_back_centerline_gap_m": 0.3363787531852722
+    },
+    {
+      "frame": 757.0,
+      "nearest_upper_back_centerline_gap_m": 0.336748868227005
+    },
+    {
+      "frame": 757.25,
+      "nearest_upper_back_centerline_gap_m": 0.3367137610912323
+    },
+    {
+      "frame": 757.5,
+      "nearest_upper_back_centerline_gap_m": 0.3366318345069885
+    },
+    {
+      "frame": 757.75,
+      "nearest_upper_back_centerline_gap_m": 0.3364664316177368
+    },
+    {
+      "frame": 758.0,
+      "nearest_upper_back_centerline_gap_m": 0.3362257480621338
+    },
+    {
+      "frame": 758.25,
+      "nearest_upper_back_centerline_gap_m": 0.33598968386650085
+    },
+    {
+      "frame": 758.5,
+      "nearest_upper_back_centerline_gap_m": 0.3357580900192261
+    },
+    {
+      "frame": 758.75,
+      "nearest_upper_back_centerline_gap_m": 0.3355454206466675
+    },
+    {
+      "frame": 759.0,
+      "nearest_upper_back_centerline_gap_m": 0.33533698320388794
+    },
+    {
+      "frame": 759.25,
+      "nearest_upper_back_centerline_gap_m": 0.3348824977874756
+    },
+    {
+      "frame": 759.5,
+      "nearest_upper_back_centerline_gap_m": 0.3344319462776184
+    },
+    {
+      "frame": 759.75,
+      "nearest_upper_back_centerline_gap_m": 0.3339895009994507
+    },
+    {
+      "frame": 760.0,
+      "nearest_upper_back_centerline_gap_m": 0.3335510492324829
+    },
+    {
+      "frame": 760.25,
+      "nearest_upper_back_centerline_gap_m": 0.33396658301353455
+    },
+    {
+      "frame": 760.5,
+      "nearest_upper_back_centerline_gap_m": 0.33438214659690857
+    },
+    {
+      "frame": 760.75,
+      "nearest_upper_back_centerline_gap_m": 0.33479607105255127
+    },
+    {
+      "frame": 761.0,
+      "nearest_upper_back_centerline_gap_m": 0.3352116346359253
+    },
+    {
+      "frame": 761.25,
+      "nearest_upper_back_centerline_gap_m": 0.3351462185382843
+    },
+    {
+      "frame": 761.5,
+      "nearest_upper_back_centerline_gap_m": 0.33508750796318054
+    },
+    {
+      "frame": 761.75,
+      "nearest_upper_back_centerline_gap_m": 0.3350285589694977
+    },
+    {
+      "frame": 762.0,
+      "nearest_upper_back_centerline_gap_m": 0.3349761366844177
+    },
+    {
+      "frame": 762.25,
+      "nearest_upper_back_centerline_gap_m": 0.33522355556488037
+    },
+    {
+      "frame": 762.5,
+      "nearest_upper_back_centerline_gap_m": 0.3354724645614624
+    },
+    {
+      "frame": 762.75,
+      "nearest_upper_back_centerline_gap_m": 0.33571475744247437
+    },
+    {
+      "frame": 763.0,
+      "nearest_upper_back_centerline_gap_m": 0.3359585106372833
+    },
+    {
+      "frame": 763.25,
+      "nearest_upper_back_centerline_gap_m": 0.3358299136161804
+    },
+    {
+      "frame": 763.5,
+      "nearest_upper_back_centerline_gap_m": 0.3357025384902954
+    },
+    {
+      "frame": 763.75,
+      "nearest_upper_back_centerline_gap_m": 0.33548420667648315
+    },
+    {
+      "frame": 764.0,
+      "nearest_upper_back_centerline_gap_m": 0.33519357442855835
+    },
+    {
+      "frame": 764.25,
+      "nearest_upper_back_centerline_gap_m": 0.33556070923805237
+    },
+    {
+      "frame": 764.5,
+      "nearest_upper_back_centerline_gap_m": 0.3359219431877136
+    },
+    {
+      "frame": 764.75,
+      "nearest_upper_back_centerline_gap_m": 0.3362770080566406
+    },
+    {
+      "frame": 765.0,
+      "nearest_upper_back_centerline_gap_m": 0.3366263806819916
+    },
+    {
+      "frame": 765.25,
+      "nearest_upper_back_centerline_gap_m": 0.3368893563747406
+    },
+    {
+      "frame": 765.5,
+      "nearest_upper_back_centerline_gap_m": 0.3371516466140747
+    },
+    {
+      "frame": 765.75,
+      "nearest_upper_back_centerline_gap_m": 0.3374103605747223
+    },
+    {
+      "frame": 766.0,
+      "nearest_upper_back_centerline_gap_m": 0.3376683294773102
+    },
+    {
+      "frame": 766.25,
+      "nearest_upper_back_centerline_gap_m": 0.3371809720993042
+    },
+    {
+      "frame": 766.5,
+      "nearest_upper_back_centerline_gap_m": 0.3366833031177521
+    },
+    {
+      "frame": 766.75,
+      "nearest_upper_back_centerline_gap_m": 0.33618247509002686
+    },
+    {
+      "frame": 767.0,
+      "nearest_upper_back_centerline_gap_m": 0.33568257093429565
+    },
+    {
+      "frame": 767.25,
+      "nearest_upper_back_centerline_gap_m": 0.33602720499038696
+    },
+    {
+      "frame": 767.5,
+      "nearest_upper_back_centerline_gap_m": 0.3363720178604126
+    },
+    {
+      "frame": 767.75,
+      "nearest_upper_back_centerline_gap_m": 0.3367278277873993
+    },
+    {
+      "frame": 768.0,
+      "nearest_upper_back_centerline_gap_m": 0.33708372712135315
+    },
+    {
+      "frame": 768.25,
+      "nearest_upper_back_centerline_gap_m": 0.33683958649635315
+    },
+    {
+      "frame": 768.5,
+      "nearest_upper_back_centerline_gap_m": 0.3365967571735382
+    },
+    {
+      "frame": 768.75,
+      "nearest_upper_back_centerline_gap_m": 0.3363925814628601
+    },
+    {
+      "frame": 769.0,
+      "nearest_upper_back_centerline_gap_m": 0.33618444204330444
+    },
+    {
+      "frame": 769.25,
+      "nearest_upper_back_centerline_gap_m": 0.33536243438720703
+    },
+    {
+      "frame": 769.5,
+      "nearest_upper_back_centerline_gap_m": 0.3345412611961365
+    },
+    {
+      "frame": 769.75,
+      "nearest_upper_back_centerline_gap_m": 0.33377519249916077
+    },
+    {
+      "frame": 770.0,
+      "nearest_upper_back_centerline_gap_m": 0.3330102264881134
+    },
+    {
+      "frame": 770.25,
+      "nearest_upper_back_centerline_gap_m": 0.3321685492992401
+    },
+    {
+      "frame": 770.5,
+      "nearest_upper_back_centerline_gap_m": 0.33133015036582947
+    },
+    {
+      "frame": 770.75,
+      "nearest_upper_back_centerline_gap_m": 0.33054086565971375
+    },
+    {
+      "frame": 771.0,
+      "nearest_upper_back_centerline_gap_m": 0.3297560214996338
+    },
+    {
+      "frame": 771.25,
+      "nearest_upper_back_centerline_gap_m": 0.32964131236076355
+    },
+    {
+      "frame": 771.5,
+      "nearest_upper_back_centerline_gap_m": 0.3292697072029114
+    },
+    {
+      "frame": 771.75,
+      "nearest_upper_back_centerline_gap_m": 0.32869043946266174
+    },
+    {
+      "frame": 772.0,
+      "nearest_upper_back_centerline_gap_m": 0.32812467217445374
+    },
+    {
+      "frame": 772.25,
+      "nearest_upper_back_centerline_gap_m": 0.32793495059013367
+    },
+    {
+      "frame": 772.5,
+      "nearest_upper_back_centerline_gap_m": 0.3277287185192108
+    },
+    {
+      "frame": 772.75,
+      "nearest_upper_back_centerline_gap_m": 0.32751384377479553
+    },
+    {
+      "frame": 773.0,
+      "nearest_upper_back_centerline_gap_m": 0.32730910181999207
+    },
+    {
+      "frame": 773.25,
+      "nearest_upper_back_centerline_gap_m": 0.3271547257900238
+    },
+    {
+      "frame": 773.5,
+      "nearest_upper_back_centerline_gap_m": 0.3270021975040436
+    },
+    {
+      "frame": 773.75,
+      "nearest_upper_back_centerline_gap_m": 0.32681185007095337
+    },
+    {
+      "frame": 774.0,
+      "nearest_upper_back_centerline_gap_m": 0.32662278413772583
+    },
+    {
+      "frame": 774.25,
+      "nearest_upper_back_centerline_gap_m": 0.3257545232772827
+    },
+    {
+      "frame": 774.5,
+      "nearest_upper_back_centerline_gap_m": 0.32489004731178284
+    },
+    {
+      "frame": 774.75,
+      "nearest_upper_back_centerline_gap_m": 0.3239865005016327
+    },
+    {
+      "frame": 775.0,
+      "nearest_upper_back_centerline_gap_m": 0.32308635115623474
+    },
+    {
+      "frame": 775.25,
+      "nearest_upper_back_centerline_gap_m": 0.3222101628780365
+    },
+    {
+      "frame": 775.5,
+      "nearest_upper_back_centerline_gap_m": 0.3213476538658142
+    },
+    {
+      "frame": 775.75,
+      "nearest_upper_back_centerline_gap_m": 0.32036304473876953
+    },
+    {
+      "frame": 776.0,
+      "nearest_upper_back_centerline_gap_m": 0.31928589940071106
+    },
+    {
+      "frame": 776.25,
+      "nearest_upper_back_centerline_gap_m": 0.31800147891044617
+    },
+    {
+      "frame": 776.5,
+      "nearest_upper_back_centerline_gap_m": 0.31673216819763184
+    },
+    {
+      "frame": 776.75,
+      "nearest_upper_back_centerline_gap_m": 0.3154700994491577
+    },
+    {
+      "frame": 777.0,
+      "nearest_upper_back_centerline_gap_m": 0.31422314047813416
+    },
+    {
+      "frame": 777.25,
+      "nearest_upper_back_centerline_gap_m": 0.31203317642211914
+    },
+    {
+      "frame": 777.5,
+      "nearest_upper_back_centerline_gap_m": 0.3098510503768921
+    },
+    {
+      "frame": 777.75,
+      "nearest_upper_back_centerline_gap_m": 0.307674765586853
+    },
+    {
+      "frame": 778.0,
+      "nearest_upper_back_centerline_gap_m": 0.30550670623779297
+    },
+    {
+      "frame": 778.25,
+      "nearest_upper_back_centerline_gap_m": 0.30380678176879883
+    },
+    {
+      "frame": 778.5,
+      "nearest_upper_back_centerline_gap_m": 0.30211561918258667
+    },
+    {
+      "frame": 778.75,
+      "nearest_upper_back_centerline_gap_m": 0.30041664838790894
+    },
+    {
+      "frame": 779.0,
+      "nearest_upper_back_centerline_gap_m": 0.2987064719200134
+    },
+    {
+      "frame": 779.25,
+      "nearest_upper_back_centerline_gap_m": 0.2968162000179291
+    },
+    {
+      "frame": 779.5,
+      "nearest_upper_back_centerline_gap_m": 0.29489749670028687
+    },
+    {
+      "frame": 779.75,
+      "nearest_upper_back_centerline_gap_m": 0.2929205596446991
+    },
+    {
+      "frame": 780.0,
+      "nearest_upper_back_centerline_gap_m": 0.2908431589603424
+    },
+    {
+      "frame": 780.25,
+      "nearest_upper_back_centerline_gap_m": 0.28892451524734497
+    },
+    {
+      "frame": 780.5,
+      "nearest_upper_back_centerline_gap_m": 0.2869018018245697
+    },
+    {
+      "frame": 780.75,
+      "nearest_upper_back_centerline_gap_m": 0.28479260206222534
+    },
+    {
+      "frame": 781.0,
+      "nearest_upper_back_centerline_gap_m": 0.28253695368766785
+    },
+    {
+      "frame": 781.25,
+      "nearest_upper_back_centerline_gap_m": 0.2796030640602112
+    },
+    {
+      "frame": 781.5,
+      "nearest_upper_back_centerline_gap_m": 0.2764819860458374
+    },
+    {
+      "frame": 781.75,
+      "nearest_upper_back_centerline_gap_m": 0.2733372151851654
+    },
+    {
+      "frame": 782.0,
+      "nearest_upper_back_centerline_gap_m": 0.27021634578704834
+    },
+    {
+      "frame": 782.25,
+      "nearest_upper_back_centerline_gap_m": 0.2658712565898895
+    },
+    {
+      "frame": 782.5,
+      "nearest_upper_back_centerline_gap_m": 0.2613143026828766
+    },
+    {
+      "frame": 782.75,
+      "nearest_upper_back_centerline_gap_m": 0.25659939646720886
+    },
+    {
+      "frame": 783.0,
+      "nearest_upper_back_centerline_gap_m": 0.2519303262233734
+    },
+    {
+      "frame": 783.25,
+      "nearest_upper_back_centerline_gap_m": 0.24797450006008148
+    },
+    {
+      "frame": 783.5,
+      "nearest_upper_back_centerline_gap_m": 0.2440732717514038
+    },
+    {
+      "frame": 783.75,
+      "nearest_upper_back_centerline_gap_m": 0.2402079999446869
+    },
+    {
+      "frame": 784.0,
+      "nearest_upper_back_centerline_gap_m": 0.23640237748622894
+    },
+    {
+      "frame": 784.25,
+      "nearest_upper_back_centerline_gap_m": 0.2319672852754593
+    },
+    {
+      "frame": 784.5,
+      "nearest_upper_back_centerline_gap_m": 0.22760388255119324
+    },
+    {
+      "frame": 784.75,
+      "nearest_upper_back_centerline_gap_m": 0.22331549227237701
+    },
+    {
+      "frame": 785.0,
+      "nearest_upper_back_centerline_gap_m": 0.21910738945007324
+    },
+    {
+      "frame": 785.25,
+      "nearest_upper_back_centerline_gap_m": 0.21552805602550507
+    },
+    {
+      "frame": 785.5,
+      "nearest_upper_back_centerline_gap_m": 0.2120124101638794
+    },
+    {
+      "frame": 785.75,
+      "nearest_upper_back_centerline_gap_m": 0.20802584290504456
+    },
+    {
+      "frame": 786.0,
+      "nearest_upper_back_centerline_gap_m": 0.20309919118881226
+    },
+    {
+      "frame": 786.25,
+      "nearest_upper_back_centerline_gap_m": 0.19858092069625854
+    },
+    {
+      "frame": 786.5,
+      "nearest_upper_back_centerline_gap_m": 0.19411450624465942
+    },
+    {
+      "frame": 786.75,
+      "nearest_upper_back_centerline_gap_m": 0.1896030157804489
+    },
+    {
+      "frame": 787.0,
+      "nearest_upper_back_centerline_gap_m": 0.1851462721824646
+    },
+    {
+      "frame": 787.25,
+      "nearest_upper_back_centerline_gap_m": 0.18129989504814148
+    },
+    {
+      "frame": 787.5,
+      "nearest_upper_back_centerline_gap_m": 0.17754119634628296
+    },
+    {
+      "frame": 787.75,
+      "nearest_upper_back_centerline_gap_m": 0.1737108677625656
+    },
+    {
+      "frame": 788.0,
+      "nearest_upper_back_centerline_gap_m": 0.1699714958667755
+    },
+    {
+      "frame": 788.25,
+      "nearest_upper_back_centerline_gap_m": 0.16669398546218872
+    },
+    {
+      "frame": 788.5,
+      "nearest_upper_back_centerline_gap_m": 0.16355878114700317
+    },
+    {
+      "frame": 788.75,
+      "nearest_upper_back_centerline_gap_m": 0.1603953093290329
+    },
+    {
+      "frame": 789.0,
+      "nearest_upper_back_centerline_gap_m": 0.15738102793693542
+    },
+    {
+      "frame": 789.25,
+      "nearest_upper_back_centerline_gap_m": 0.15548303723335266
+    },
+    {
+      "frame": 789.5,
+      "nearest_upper_back_centerline_gap_m": 0.15360130369663239
+    },
+    {
+      "frame": 789.75,
+      "nearest_upper_back_centerline_gap_m": 0.15159271657466888
+    },
+    {
+      "frame": 790.0,
+      "nearest_upper_back_centerline_gap_m": 0.14952728152275085
+    },
+    {
+      "frame": 790.25,
+      "nearest_upper_back_centerline_gap_m": 0.14773428440093994
+    },
+    {
+      "frame": 790.5,
+      "nearest_upper_back_centerline_gap_m": 0.14594228565692902
+    },
+    {
+      "frame": 790.75,
+      "nearest_upper_back_centerline_gap_m": 0.14428627490997314
+    },
+    {
+      "frame": 791.0,
+      "nearest_upper_back_centerline_gap_m": 0.14280924201011658
+    },
+    {
+      "frame": 791.25,
+      "nearest_upper_back_centerline_gap_m": 0.14243638515472412
+    },
+    {
+      "frame": 791.5,
+      "nearest_upper_back_centerline_gap_m": 0.1421087384223938
+    },
+    {
+      "frame": 791.75,
+      "nearest_upper_back_centerline_gap_m": 0.14210548996925354
+    },
+    {
+      "frame": 792.0,
+      "nearest_upper_back_centerline_gap_m": 0.14236220717430115
+    },
+    {
+      "frame": 792.25,
+      "nearest_upper_back_centerline_gap_m": 0.14183247089385986
+    },
+    {
+      "frame": 792.5,
+      "nearest_upper_back_centerline_gap_m": 0.1414431929588318
+    },
+    {
+      "frame": 792.75,
+      "nearest_upper_back_centerline_gap_m": 0.1411937177181244
+    },
+    {
+      "frame": 793.0,
+      "nearest_upper_back_centerline_gap_m": 0.1408539116382599
+    },
+    {
+      "frame": 793.25,
+      "nearest_upper_back_centerline_gap_m": 0.14134085178375244
+    },
+    {
+      "frame": 793.5,
+      "nearest_upper_back_centerline_gap_m": 0.14147508144378662
+    },
+    {
+      "frame": 793.75,
+      "nearest_upper_back_centerline_gap_m": 0.14121881127357483
+    },
+    {
+      "frame": 794.0,
+      "nearest_upper_back_centerline_gap_m": 0.14058446884155273
+    },
+    {
+      "frame": 794.25,
+      "nearest_upper_back_centerline_gap_m": 0.14050310850143433
+    },
+    {
+      "frame": 794.5,
+      "nearest_upper_back_centerline_gap_m": 0.14027926325798035
+    },
+    {
+      "frame": 794.75,
+      "nearest_upper_back_centerline_gap_m": 0.1399417370557785
+    },
+    {
+      "frame": 795.0,
+      "nearest_upper_back_centerline_gap_m": 0.13944199681282043
+    },
+    {
+      "frame": 795.25,
+      "nearest_upper_back_centerline_gap_m": 0.1397281140089035
+    },
+    {
+      "frame": 795.5,
+      "nearest_upper_back_centerline_gap_m": 0.13991521298885345
+    },
+    {
+      "frame": 795.75,
+      "nearest_upper_back_centerline_gap_m": 0.1400795578956604
+    },
+    {
+      "frame": 796.0,
+      "nearest_upper_back_centerline_gap_m": 0.14011555910110474
+    },
+    {
+      "frame": 796.25,
+      "nearest_upper_back_centerline_gap_m": 0.14017008244991302
+    },
+    {
+      "frame": 796.5,
+      "nearest_upper_back_centerline_gap_m": 0.1401323825120926
+    },
+    {
+      "frame": 796.75,
+      "nearest_upper_back_centerline_gap_m": 0.14019028842449188
+    },
+    {
+      "frame": 797.0,
+      "nearest_upper_back_centerline_gap_m": 0.14018532633781433
+    },
+    {
+      "frame": 797.25,
+      "nearest_upper_back_centerline_gap_m": 0.13967111706733704
+    },
+    {
+      "frame": 797.5,
+      "nearest_upper_back_centerline_gap_m": 0.13916434347629547
+    },
+    {
+      "frame": 797.75,
+      "nearest_upper_back_centerline_gap_m": 0.1389356553554535
+    },
+    {
+      "frame": 798.0,
+      "nearest_upper_back_centerline_gap_m": 0.13871532678604126
+    },
+    {
+      "frame": 798.25,
+      "nearest_upper_back_centerline_gap_m": 0.1384899914264679
+    },
+    {
+      "frame": 798.5,
+      "nearest_upper_back_centerline_gap_m": 0.13827455043792725
+    },
+    {
+      "frame": 798.75,
+      "nearest_upper_back_centerline_gap_m": 0.13827115297317505
+    },
+    {
+      "frame": 799.0,
+      "nearest_upper_back_centerline_gap_m": 0.13828080892562866
+    },
+    {
+      "frame": 799.25,
+      "nearest_upper_back_centerline_gap_m": 0.13840699195861816
+    },
+    {
+      "frame": 799.5,
+      "nearest_upper_back_centerline_gap_m": 0.13853290677070618
+    },
+    {
+      "frame": 799.75,
+      "nearest_upper_back_centerline_gap_m": 0.13875506818294525
+    },
+    {
+      "frame": 800.0,
+      "nearest_upper_back_centerline_gap_m": 0.13897523283958435
+    },
+    {
+      "frame": 800.25,
+      "nearest_upper_back_centerline_gap_m": 0.1394689530134201
+    },
+    {
+      "frame": 800.5,
+      "nearest_upper_back_centerline_gap_m": 0.1399526447057724
+    },
+    {
+      "frame": 800.75,
+      "nearest_upper_back_centerline_gap_m": 0.14046098291873932
+    },
+    {
+      "frame": 801.0,
+      "nearest_upper_back_centerline_gap_m": 0.14095954596996307
+    },
+    {
+      "frame": 801.25,
+      "nearest_upper_back_centerline_gap_m": 0.14032498002052307
+    },
+    {
+      "frame": 801.5,
+      "nearest_upper_back_centerline_gap_m": 0.13969027996063232
+    },
+    {
+      "frame": 801.75,
+      "nearest_upper_back_centerline_gap_m": 0.13907907903194427
+    },
+    {
+      "frame": 802.0,
+      "nearest_upper_back_centerline_gap_m": 0.1384679675102234
+    },
+    {
+      "frame": 802.25,
+      "nearest_upper_back_centerline_gap_m": 0.1384476274251938
+    },
+    {
+      "frame": 802.5,
+      "nearest_upper_back_centerline_gap_m": 0.13842137157917023
+    },
+    {
+      "frame": 802.75,
+      "nearest_upper_back_centerline_gap_m": 0.13842149078845978
+    },
+    {
+      "frame": 803.0,
+      "nearest_upper_back_centerline_gap_m": 0.13841566443443298
+    },
+    {
+      "frame": 803.25,
+      "nearest_upper_back_centerline_gap_m": 0.13812729716300964
+    },
+    {
+      "frame": 803.5,
+      "nearest_upper_back_centerline_gap_m": 0.13783428072929382
+    },
+    {
+      "frame": 803.75,
+      "nearest_upper_back_centerline_gap_m": 0.13755863904953003
+    },
+    {
+      "frame": 804.0,
+      "nearest_upper_back_centerline_gap_m": 0.1372782289981842
+    },
+    {
+      "frame": 804.25,
+      "nearest_upper_back_centerline_gap_m": 0.13685943186283112
+    },
+    {
+      "frame": 804.5,
+      "nearest_upper_back_centerline_gap_m": 0.13643984496593475
+    },
+    {
+      "frame": 804.75,
+      "nearest_upper_back_centerline_gap_m": 0.13601306080818176
+    },
+    {
+      "frame": 805.0,
+      "nearest_upper_back_centerline_gap_m": 0.13558560609817505
+    },
+    {
+      "frame": 805.25,
+      "nearest_upper_back_centerline_gap_m": 0.13517393171787262
+    },
+    {
+      "frame": 805.5,
+      "nearest_upper_back_centerline_gap_m": 0.13476476073265076
+    },
+    {
+      "frame": 805.75,
+      "nearest_upper_back_centerline_gap_m": 0.13439075648784637
+    },
+    {
+      "frame": 806.0,
+      "nearest_upper_back_centerline_gap_m": 0.13401919603347778
+    },
+    {
+      "frame": 806.25,
+      "nearest_upper_back_centerline_gap_m": 0.1337253302335739
+    },
+    {
+      "frame": 806.5,
+      "nearest_upper_back_centerline_gap_m": 0.13343733549118042
+    },
+    {
+      "frame": 806.75,
+      "nearest_upper_back_centerline_gap_m": 0.13323548436164856
+    },
+    {
+      "frame": 807.0,
+      "nearest_upper_back_centerline_gap_m": 0.13303939998149872
+    },
+    {
+      "frame": 807.25,
+      "nearest_upper_back_centerline_gap_m": 0.13366444408893585
+    },
+    {
+      "frame": 807.5,
+      "nearest_upper_back_centerline_gap_m": 0.13429045677185059
+    },
+    {
+      "frame": 807.75,
+      "nearest_upper_back_centerline_gap_m": 0.13512909412384033
+    },
+    {
+      "frame": 808.0,
+      "nearest_upper_back_centerline_gap_m": 0.1359681338071823
+    },
+    {
+      "frame": 808.25,
+      "nearest_upper_back_centerline_gap_m": 0.13697974383831024
+    },
+    {
+      "frame": 808.5,
+      "nearest_upper_back_centerline_gap_m": 0.13799351453781128
+    },
+    {
+      "frame": 808.75,
+      "nearest_upper_back_centerline_gap_m": 0.13916853070259094
+    },
+    {
+      "frame": 809.0,
+      "nearest_upper_back_centerline_gap_m": 0.14034606516361237
+    },
+    {
+      "frame": 809.25,
+      "nearest_upper_back_centerline_gap_m": 0.14128993451595306
+    },
+    {
+      "frame": 809.5,
+      "nearest_upper_back_centerline_gap_m": 0.1422131061553955
+    },
+    {
+      "frame": 809.75,
+      "nearest_upper_back_centerline_gap_m": 0.14287614822387695
+    },
+    {
+      "frame": 810.0,
+      "nearest_upper_back_centerline_gap_m": 0.14352047443389893
+    },
+    {
+      "frame": 810.25,
+      "nearest_upper_back_centerline_gap_m": 0.28892451524734497
+    },
+    {
+      "frame": 810.5,
+      "nearest_upper_back_centerline_gap_m": 0.3216697871685028
+    },
+    {
+      "frame": 810.75,
+      "nearest_upper_back_centerline_gap_m": 0.2256772518157959
+    },
+    {
+      "frame": 811.0,
+      "nearest_upper_back_centerline_gap_m": 0.1427483856678009
+    }
+  ],
+  "largest_nearest_upper_back_centerline_gap_m": 0.3376683294773102,
+  "median_nearest_upper_back_centerline_gap_m": 0.24045902490615845
+}
