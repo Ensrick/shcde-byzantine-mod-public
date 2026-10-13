@@ -164,12 +164,101 @@ internal static class Program
 
     private static void ValidateDependencies(Recipe value)
     {
-        string index=Path.Combine(Path.GetDirectoryName(Path.GetFullPath(arguments[1])),"index.json");
-        Require(Hash(index)==BaselineIndexHash,"Frozen full-stack index differs");
-        using var document=JsonDocument.Parse(File.ReadAllText(index));
-        var frozen=document.RootElement.GetProperty("records").EnumerateArray().Where(r=>r.GetProperty("copy").GetString().StartsWith("stack/",StringComparison.Ordinal)).ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString());
-        Require(frozen.Count==value.Dependencies.Count && frozen.All(r=>value.Dependencies.TryGetValue(r.Key,out var hash)&&hash==r.Value),"Exact captured stack binding set differs");
-        foreach(var pair in value.Dependencies)Require(Hash(Within(arguments[1],pair.Key))==pair.Value,"Pinned dependency differs: "+pair.Key);
+        string root=Path.GetDirectoryName(Path.GetFullPath(arguments[1]));
+        bool explicitContext=value.OriginalArtBaselinePath.Length+value.OriginalArtBaselineIndexSHA256.Length+value.InstallationStackBaselinePath.Length+value.InstallationStackBaselineIndexSHA256.Length+value.InstallationStackBaselineSchema.Length>0;
+        string original=explicitContext?value.OriginalArtBaselinePath:root;
+        if(explicitContext)
+        {
+            Require(Path.IsPathFullyQualified(original)&&Path.IsPathFullyQualified(value.InstallationStackBaselinePath),"Explicit absolute baseline roots required");
+            Require(value.OriginalArtBaselineIndexSHA256==BaselineIndexHash,"Original art baseline hard pin differs");
+            Require(Path.GetFullPath(value.InstallationStackBaselinePath)==root&&Path.GetFullPath(arguments[1])==Path.Combine(root,"stack"),"Current stack/source context root differs");
+        }
+        ContextNoReparse(original);ContextNoReparse(root);
+        string originalIndex=Path.Combine(original,"index.json");
+        Require(Hash(originalIndex)==BaselineIndexHash,"Original art baseline index differs");
+        using var historical=JsonDocument.Parse(File.ReadAllText(originalIndex));
+        var old=historical.RootElement;
+        Require(old.GetProperty("schema").GetString()=="troop_dds_baseline/1"&&old.GetProperty("complete").GetBoolean(),"Incomplete original context");
+        var oldStack=ContextInventory(original,"executable-stack.json",old.GetProperty("executableStackSHA256").GetString());
+        var oldProtected=ContextInventory(original,"protected-inventory.json",old.GetProperty("protectedInventorySHA256").GetString());
+        string artFile=Within(original,"art-inventory.json");ContextNoReparse(artFile);Require(Hash(artFile)==old.GetProperty("artInventorySHA256").GetString(),"Original art inventory binding differs");
+        using var art=JsonDocument.Parse(File.ReadAllText(artFile));
+        var frozen=old.GetProperty("records").EnumerateArray().Where(r=>r.GetProperty("copy").GetString().StartsWith("stack/",StringComparison.Ordinal)).ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString(),StringComparer.Ordinal);
+        Require(ContextEqual(frozen,oldStack)&&oldStack.Count==old.GetProperty("executableFiles").GetInt32(),"Original stack index/table differs");
+        string index=Path.Combine(root,"index.json");ContextNoReparse(index);
+        string selectedHash=explicitContext?value.InstallationStackBaselineIndexSHA256:BaselineIndexHash;
+        Require(ContextHash(selectedHash)&&Hash(index)==selectedHash,"Selected stack index pin differs");
+        using var document=JsonDocument.Parse(File.ReadAllText(index));var selected=document.RootElement;
+        string schema=selected.GetProperty("schema").GetString();
+        Require(!explicitContext||schema==value.InstallationStackBaselineSchema,"Selected stack schema differs");
+        if(schema=="troop_dds_installation_stack_baseline/1")
+        {
+            Require(explicitContext&&selected.GetProperty("complete").GetBoolean()&&selected.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash,"Incomplete/unbound current stack context");
+            Require(selected.GetProperty("game").GetString()==old.GetProperty("game").GetString()&&selected.GetProperty("artCopyFiles").GetInt32()==0,"Current game/no-art-copy contract differs");
+            Require(selected.GetProperty("sourceAndInventoriesStable").GetBoolean()&&selected.GetProperty("sourceBindingsBefore").GetRawText()==selected.GetProperty("sourceBindingsAfter").GetRawText(),"Unstable current capture evidence");
+            string stateFile=Within(root,"capture-state.json");ContextNoReparse(stateFile);using var state=JsonDocument.Parse(File.ReadAllText(stateFile));
+            Require(state.RootElement.GetProperty("schema").GetString()=="troop_dds_stack_capture_state/1"&&state.RootElement.GetProperty("state").GetString()=="COMPLETE"&&state.RootElement.GetProperty("indexSHA256").GetString()==selectedHash,"Partial/failed current capture");
+            frozen=ContextInventory(root,"executable-stack.json",selected.GetProperty("executableStackSHA256").GetString());
+            var protectedFiles=ContextInventory(root,"protected-inventory.json",selected.GetProperty("protectedInventorySHA256").GetString());
+            Require(frozen.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(oldStack.Keys)&&protectedFiles.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(oldProtected.Keys),"Current native/protected path set differs");
+            Require(frozen.Count==selected.GetProperty("executableFiles").GetInt32()&&protectedFiles.Count==selected.GetProperty("protectedFiles").GetInt32(),"Current inventory counts differ");
+            foreach(var asset in art.RootElement.EnumerateObject())Require(protectedFiles.TryGetValue(asset.Name,out string digest)&&digest==asset.Value.GetProperty("sha256").GetString(),"Original troop art drift: "+asset.Name);
+            const string authorizationHash="beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6";
+            const string receiptHash="9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968";
+            Require(selected.GetProperty("reviewedAuthorizationSHA256").GetString()==authorizationHash&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Unreviewed current drift evidence");
+            foreach(var binding in new[]{("reviewed-unowned-stack-delta.json",authorizationHash),("source-receipt.json",receiptHash),("journal.jsonl",selected.GetProperty("journalSHA256").GetString()),("drift.json",selected.GetProperty("driftSHA256").GetString()),("original-owned-identity.json",selected.GetProperty("originalOwnedIdentitySHA256").GetString())})
+            {string path=Within(root,binding.Item1);ContextNoReparse(path);Require(ContextHash(binding.Item2)&&Hash(path)==binding.Item2,"Current context provenance differs: "+binding.Item1);}
+            using var owned=JsonDocument.Parse(File.ReadAllText(Within(root,"original-owned-identity.json")));var identity=owned.RootElement;
+            Require(identity.GetProperty("schema").GetString()=="troop_dds_original_owned_identity/1"&&identity.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&identity.GetProperty("originalArtInventorySHA256").GetString()==old.GetProperty("artInventorySHA256").GetString()&&identity.GetProperty("allOriginalOwnedInputsUnchanged").GetBoolean(),"Original-owned identity context differs");
+            Require(identity.GetProperty("sourcePNGHashes").EnumerateObject().Count()==983&&identity.GetProperty("sourceMetadataHashes").EnumerateObject().Count()==168&&identity.GetProperty("targetDLLHashes").EnumerateObject().Count()==5&&identity.GetProperty("originalArtFilesUnchanged").GetInt32()==art.RootElement.EnumerateObject().Count(),"Original983/168/5 identity counts differ");
+            foreach(var item in identity.GetProperty("sourcePNGHashes").EnumerateObject().Concat(identity.GetProperty("sourceMetadataHashes").EnumerateObject()))Require(art.RootElement.GetProperty(item.Name).GetProperty("sha256").GetString()==item.Value.GetString()&&protectedFiles[item.Name]==item.Value.GetString(),"Original PNG/metadata identity differs: "+item.Name);
+            foreach(var item in identity.GetProperty("targetDLLHashes").EnumerateObject())Require(Releases[Path.GetFileNameWithoutExtension(item.Name)].Hash==item.Value.GetString()&&frozen[item.Name]==item.Value.GetString(),"Original target identity differs");
+            var design=identity.GetProperty("designHashes");Require(design.EnumerateObject().Count()==3&&design.GetProperty("ASSET_CENSUS.json").GetString()=="ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197"&&design.GetProperty("MANIFEST_REGISTRY_AUDIT.json").GetString()=="a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9"&&design.GetProperty("PROVIDER_BASELINES.json").GetString()=="5e056926826e706e482156636aef1300c7172ce318155df89fbf1df21313a8d6","Original design source bindings differ");
+            using var authorization=JsonDocument.Parse(File.ReadAllText(Within(root,"reviewed-unowned-stack-delta.json")));
+            var allowed=authorization.RootElement.GetProperty("allowedChanges").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>(Before:r.GetProperty("beforeSHA256").GetString(),After:r.GetProperty("afterSHA256").GetString()),StringComparer.Ordinal);
+            Require(authorization.RootElement.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/1"&&authorization.RootElement.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&allowed.Count==19,"Reviewed delta schema/path count differs");
+            foreach(var pair in allowed)Require(pair.Key.StartsWith("BepInEx/plugins/LandscapeAnimals/",StringComparison.Ordinal)&&oldProtected[pair.Key]==pair.Value.Before&&protectedFiles[pair.Key]==pair.Value.After,"Reviewed current before/after hash differs: "+pair.Key);
+            var changed=protectedFiles.Where(p=>oldProtected[p.Key]!=p.Value).Select(p=>p.Key).ToHashSet(StringComparer.Ordinal);
+            Require(changed.SetEquals(allowed.Where(p=>p.Value.Before!=p.Value.After).Select(p=>p.Key)),"Unlisted current protected drift");
+            foreach(var pair in frozen)Require(pair.Value==(allowed.TryGetValue(pair.Key,out var delta)?delta.After:oldStack[pair.Key]),"Unlisted current native dependency drift: "+pair.Key);
+            var records=selected.GetProperty("records").EnumerateArray().ToArray();
+            Require(records.Length==frozen.Count&&ContextEqual(records.ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString(),StringComparer.Ordinal),frozen),"Incomplete/duplicate current native records");
+            foreach(var row in records)Require(row.GetProperty("copy").GetString()=="stack/"+row.GetProperty("source").GetString()&&row.GetProperty("stableDuringCopy").GetBoolean()&&row.GetProperty("copyMatchesSource").GetBoolean()&&row.GetProperty("sourceSha256Before").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceSha256After").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceStatBefore").GetRawText()==row.GetProperty("sourceStatAfter").GetRawText(),"Unstable native copy record");
+        }
+        else Require(schema=="troop_dds_baseline/1"&&selectedHash==BaselineIndexHash&&Path.GetFullPath(original)==root,"Unexpected legacy/current context schema");
+        foreach(var release in Releases)Require(frozen.Single(p=>Path.GetFileNameWithoutExtension(p.Key)==release.Key).Value==release.Value.Hash,"Original five-provider hard pin differs");
+        Require(frozen.TryGetValue("BepInEx/plugins/000shcdese/SHCDESE.dll",out string se)&&se=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780","Approved current SE dependency differs");
+        Require(ContextEqual(frozen,value.Dependencies),"Exact selected stack dependency binding set differs");
+        Require(ContextFiles(arguments[1]).SetEquals(frozen.Keys),"Selected copied executable/native path set differs");
+        Require(Path.GetFullPath(arguments[2])==Path.GetFullPath(Within(arguments[1],value.Target)),"Provider input is outside the selected source context");
+        foreach(var pair in value.Dependencies){string path=Within(arguments[1],pair.Key);ContextNoReparse(path);Require(Hash(path)==pair.Value,"Pinned dependency differs: "+pair.Key);}
+        Require(Hash(index)==selectedHash&&Hash(originalIndex)==BaselineIndexHash,"Selected/original context index churned");
+    }
+
+    private static bool ContextHash(string value)=>value!=null&&value.Length==64&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
+    private static bool ContextEqual(Dictionary<string,string> left,Dictionary<string,string> right)=>left.Count==right.Count&&left.All(p=>right.TryGetValue(p.Key,out string value)&&value==p.Value);
+    private static Dictionary<string,string> ContextInventory(string root,string relative,string expected)
+    {
+        string path=Within(root,relative);ContextNoReparse(path);Require(ContextHash(expected)&&Hash(path)==expected,"Context inventory binding differs: "+relative);
+        using var document=JsonDocument.Parse(File.ReadAllText(path));var result=document.RootElement.EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString(),StringComparer.Ordinal);
+        Require(result.Keys.Distinct(StringComparer.OrdinalIgnoreCase).Count()==result.Count,"Case-colliding dependency paths");
+        foreach(var pair in result){Within(root,pair.Key);Require(!pair.Key.Contains('\\')&&!pair.Key.Contains(':')&&ContextHash(pair.Value),"Invalid context relative path/hash");}
+        return result;
+    }
+    private static void ContextNoReparse(string path)
+    {
+        for(string current=Path.GetFullPath(path);current!=null;current=Path.GetDirectoryName(current))
+        {
+            try{Require((File.GetAttributes(current)&FileAttributes.ReparsePoint)==0,"Reparse/symlink context ancestry refused: "+current);}
+            catch(FileNotFoundException){}catch(DirectoryNotFoundException){}
+        }
+    }
+    private static HashSet<string> ContextFiles(string root)
+    {
+        var result=new HashSet<string>(StringComparer.Ordinal);var pending=new Stack<string>();pending.Push(root);
+        while(pending.Count>0)foreach(string path in Directory.GetFileSystemEntries(pending.Pop()))
+        {ContextNoReparse(path);if(Directory.Exists(path))pending.Push(path);else Require(result.Add(Path.GetRelativePath(root,path).Replace('\\','/')),"Duplicate captured dependency path");}
+        Require(result.Distinct(StringComparer.OrdinalIgnoreCase).Count()==result.Count,"Case-colliding copied dependencies");return result;
     }
 
     private static void Apply(ModuleDefinition module)
@@ -316,6 +405,13 @@ internal static class Program
         }
         string prior=recipe.AssetContractSHA256;recipe.AssetContractSHA256=new string('0',64);bool refused=false;try{ValidateAssetContract(recipe);}catch{refused=true;}finally{recipe.AssetContractSHA256=prior;}Require(refused,"Accepted altered asset contract");Console.WriteLine("PASS rejects asset-contract");
         var dependency=recipe.Dependencies.Keys.First();string originalDependency=recipe.Dependencies[dependency];recipe.Dependencies[dependency]=new string('0',64);refused=false;try{ValidateDependencies(recipe);}catch{refused=true;}finally{recipe.Dependencies[dependency]=originalDependency;}Require(refused,"Accepted unexpected pinned dependency");Console.WriteLine("PASS rejects pinned-dependency");
+        var contextMutations=new(string Name,Func<string> Get,Action<string> Set,string Bad)[]{
+            ("original-context-pin",()=>recipe.OriginalArtBaselineIndexSHA256,v=>recipe.OriginalArtBaselineIndexSHA256=v,new string('0',64)),
+            ("installation-context-pin",()=>recipe.InstallationStackBaselineIndexSHA256,v=>recipe.InstallationStackBaselineIndexSHA256=v,new string('0',64)),
+            ("installation-context-schema",()=>recipe.InstallationStackBaselineSchema,v=>recipe.InstallationStackBaselineSchema=v,"unexpected/1"),
+            ("installation-context-root",()=>recipe.InstallationStackBaselinePath,v=>recipe.InstallationStackBaselinePath=v,Path.GetTempPath())};
+        foreach(var mutation in contextMutations){string saved=mutation.Get();refused=false;try{mutation.Set(mutation.Bad);ValidateDependencies(recipe);}catch{refused=true;}finally{mutation.Set(saved);}Require(refused,"Accepted "+mutation.Name);Console.WriteLine("PASS rejects "+mutation.Name);}
+        var missing=recipe.Dependencies.Keys.First();string savedDependency=recipe.Dependencies[missing];recipe.Dependencies.Remove(missing);refused=false;try{ValidateDependencies(recipe);}catch{refused=true;}finally{recipe.Dependencies.Add(missing,savedDependency);}Require(refused,"Accepted missing dependency path");Console.WriteLine("PASS rejects dependency-path-set");
         string schema=recipe.AssetContractSchema;recipe.AssetContractSchema="unexpected/1";refused=false;try{ValidateAssetContract(recipe);}catch{refused=true;}finally{recipe.AssetContractSchema=schema;}Require(refused,"Accepted asset schema mutation");Console.WriteLine("PASS rejects asset-schema");
         if(recipe.Provider=="ByzantineBorderRiderActions")
         {
@@ -347,6 +443,7 @@ internal static class Program
     private static void Write(string path,object value){Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));File.WriteAllText(path,JsonSerializer.Serialize(value,Json)+"\n");}
     private sealed class Recipe
     {
+        public string OriginalArtBaselinePath{get;set;}="";public string OriginalArtBaselineIndexSHA256{get;set;}="";public string InstallationStackBaselinePath{get;set;}="";public string InstallationStackBaselineIndexSHA256{get;set;}="";public string InstallationStackBaselineSchema{get;set;}="";
         public string Schema{get;set;}="";public bool AddSeReference{get;set;} public string VersionKind{get;set;}="plugin";public string BeforeInformationalVersion{get;set;}="";public string AfterInformationalVersion{get;set;}="";public string Provider{get;set;}="";public string BeforeSHA256{get;set;}="";public string BeforeVersion{get;set;}="";public string AfterVersion{get;set;}="";public string Target{get;set;}="";public string HelperSHA256{get;set;}="";public string HelperAssemblyName{get;set;}="";public Dictionary<string,string> Dependencies{get;set;}=new();public string AssetContractPath{get;set;}="";public string AssetContractSHA256{get;set;}="";public string AssetContractSchema{get;set;}="";public Edit[] Edits{get;set;}=Array.Empty<Edit>();public BodyChange[] Bodies{get;set;}=Array.Empty<BodyChange>();
     }
     private sealed record Edit(string Method,int Token,int Index,int Offset,string OpCode,string Before,string Kind,string After);

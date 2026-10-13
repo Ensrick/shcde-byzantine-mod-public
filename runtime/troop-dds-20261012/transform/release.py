@@ -10,6 +10,8 @@ from asset_gate import validate as validate_assets
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+sys.path.insert(0,str(HERE.parent/'release'))
+from capture_stack import canonical, validate_context
 PROVIDERS = {
     'ByzantinePreview': ('0.1.12', '0.1.13'),
     'ByzantineUnits': ('0.1.71', '0.1.72'),
@@ -49,12 +51,15 @@ def source_hashes():
     files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','Helpers.csproj')]
     files += [HERE.parent/'design'/name for name in ('ASSET_CENSUS.json','MANIFEST_REGISTRY_AUDIT.json','METHOD_MIGRATION_SITES.json','PROVIDER_BASELINES.json')]
     files += [REPO/'runtime/startup-hash-20261012/FastHash.cs']
+    files += [HERE.parent/'release'/'capture_stack.py']
     return {p.relative_to(REPO).as_posix():sha(p) for p in sorted(files)}
 
 def main():
     if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
     ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['prepare','check','build']);ap.add_argument('--baseline',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,required=True);ap.add_argument('--mapping',type=pathlib.Path)
-    args=ap.parse_args();baseline=args.baseline.resolve();out=args.out.resolve();stack=baseline/'stack'
+    ap.add_argument('--installation-stack-baseline',type=pathlib.Path);ap.add_argument('--installation-stack-sha')
+    args=ap.parse_args();baseline=canonical(args.baseline.absolute());out=canonical(args.out.absolute())
+    assert (args.installation_stack_baseline is None)==(args.installation_stack_sha is None),'Current stack root and SHA must be explicitly supplied together'
     assert sha(baseline/'index.json')==BASELINE_HASH,'Frozen baseline index differs'
     # The committed source may be an export checkout; the immutable baseline's
     # sibling transform workspace is the explicitly assigned output location.
@@ -62,15 +67,13 @@ def main():
     assert out.is_relative_to(baseline.parent/'transform'),'Output outside owned private transform root'
     assert not out.is_relative_to(HERE),'Generated outputs cannot become source inputs'
     index=json.loads((baseline/'index.json').read_text());assert index['complete'] and index['schema']=='troop_dds_baseline/1'
-    records={r['source']:r for r in index['records']};dependencies={}
-    for name,row in records.items():
-        if row['copy'].startswith('stack/'):
-            assert sha(baseline/row['copy'])==row['sha256'],name
-            dependencies[name]=row['sha256']
+    stack,dependencies,source_context=validate_context(baseline,args.installation_stack_baseline,args.installation_stack_sha)
+    original_binding={'path':str(baseline),'indexSHA256':BASELINE_HASH,'schema':'troop_dds_baseline/1'}
+    installation_binding={'path':source_context['installationStackBaseline'],'indexSHA256':source_context['installationStackBaselineIndexSHA256'],'schema':source_context['installationStackBaselineSchema']}
     managed=next(stack.glob('*_Data/Managed'))
     tool=out/'tool/TroopDdsTransform.dll'
     run(['dotnet','build',HERE/'Tool.csproj','-c','Release','-nologo','-v','q',f'-p:BaseIntermediateOutputPath={out}/tool-obj/',f'-p:OutputPath={out}/tool/'],out/'tool-build.log')
-    contract={'schema':'troop_dds_prepare_contract/1','baselineIndexSHA256':BASELINE_HASH,'deployable':False,'sourceHashes':source_hashes()}
+    contract={'schema':'troop_dds_prepare_contract/1','baselineIndexSHA256':BASELINE_HASH,'originalArtBaseline':original_binding,'installationStackBaseline':installation_binding,'deployable':False,'sourceHashes':source_hashes()}
     if args.mode=='build':
         assert args.mapping is not None,'Real converted asset mapping required'
         contract=json.loads(args.mapping.read_text());assert contract['schema']=='troop_dds_conversion/1'
@@ -82,6 +85,7 @@ def main():
         before=stack/target;work=out/provider;work.mkdir(parents=True,exist_ok=True)
         audit=work/'audit.json';run(['dotnet',tool,'audit',stack,before,audit],work/'audit.log');data=json.loads(audit.read_text())
         recipe={'schema':'troop_dds_transform/1','provider':provider,'beforeSHA256':dependencies[target],'beforeVersion':old,'afterVersion':new,'target':target,'versionKind':'library' if provider=='ByzantineTeamHeraldry' else 'plugin','addSeReference':provider=='ByzantineTeamHeraldry','helperSHA256':'','helperAssemblyName':'ByzantineTroopDds.Helpers','dependencies':dependencies,'assetContractPath':'asset-contract.json','assetContractSHA256':sha(out/'asset-contract.json'),'assetContractSchema':contract['schema'],'edits':[],'bodies':[]}
+        recipe.update(originalArtBaselinePath=str(baseline),originalArtBaselineIndexSHA256=BASELINE_HASH,installationStackBaselinePath=source_context['installationStackBaseline'],installationStackBaselineIndexSHA256=source_context['installationStackBaselineIndexSHA256'],installationStackBaselineSchema=source_context['installationStackBaselineSchema'])
         if provider=='ByzantineTeamHeraldry':recipe.update(beforeInformationalVersion='0.1.0+b2764241ce0b2effe2da3f0dbdac77876c5b056f',afterInformationalVersion='0.1.1+troop-dds-20261012')
         for m in data['methods']:
             match=next((value for key,value in BODY_NAMES[provider].items() if key+'(' in m['method']),None)
@@ -114,6 +118,7 @@ def main():
             run(['dotnet',tool,'test',stack,before,candidate,helper,recipepath,scope],work/'negative-controls.log')
             receipts.append({'target':target,'beforeSHA256':sha(before),'afterSHA256':sha(candidate),'recipeSHA256':sha(recipepath),'helperSHA256':sha(helper),'scopeSHA256':sha(scope)})
         print(provider,'prepared' if args.mode=='prepare' else 'verified',flush=True)
-    write(out/'receipt.json',{'schema':'troop_dds_transform_release/1','mode':args.mode,'deployable':args.mode=='build','baselineIndexSHA256':BASELINE_HASH,'assetContractSHA256':sha(out/'asset-contract.json'),'sourceHashes':source_hashes(),'providers':receipts,'authorAcceptance':'PENDING'})
+    validate_context(baseline,args.installation_stack_baseline,args.installation_stack_sha)
+    write(out/'receipt.json',{'schema':'troop_dds_transform_release/1','mode':args.mode,'deployable':args.mode=='build','baselineIndexSHA256':BASELINE_HASH,'originalArtBaseline':original_binding,'installationStackBaseline':installation_binding,'assetContractSHA256':sha(out/'asset-contract.json'),'sourceHashes':source_hashes(),'providers':receipts,'authorAcceptance':'PENDING'})
 
 if __name__=='__main__':main()
