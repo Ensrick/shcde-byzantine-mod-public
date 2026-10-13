@@ -59,6 +59,16 @@ Other chats may be working in this checkout. Inspect current changes, keep edits
 scoped, and preserve unrelated work. Do not launch the game or control the desktop
 without the user's explicit request; Blender work is headless by default.
 
+Downloads space (author, 2026-10-13): do not use the user's Downloads folder as
+the default render, frame, GIF, video or ZIP scratch directory. Keep temporary
+previews in an owned, ignored work area and reuse that area's paths for revisions
+instead of accumulating numbered copies. Export to Downloads only when the author
+asks for a file there or needs a particular review package; put final review
+media there, not duplicate Blender scenes, source scripts and every intermediate
+frame. Preserve source scenes in their proper project/backup location. Before a
+large export, estimate its size and available space. Never sweep unrelated
+Downloads or another chat's active outputs as a cleanup shortcut.
+
 Game testing preference (user, 2026-10-03): use programmatic tests that do not
 interfere with the user's work. Offline source checks, isolated native-code
 harnesses and reading existing logs are appropriate. If live testing cannot run
