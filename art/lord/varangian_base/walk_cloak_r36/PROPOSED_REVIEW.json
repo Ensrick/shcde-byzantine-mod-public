@@ -1,0 +1,187 @@
+{
+  "schema": "Lord R36 fixed native cape review checkpoint v1",
+  "status": "PROPOSED FOR AUTHOR 3D REVIEW; LOOP OPEN; NO EXPORT OR INSTALL",
+  "created_utc": "2026-10-13T04:17:05.211169+00:00",
+  "date_local": "2026-10-12",
+  "source": {
+    "path": "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend",
+    "sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "bytes": 171912703
+  },
+  "candidate": {
+    "path": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/native_bilinear_fixed_v1/Lord_R36_Cloaked_Walk.blend",
+    "sha256": "fb749b778d48cf8c948c6b1c5685f78acd9d6e4d88e246431b157098a6faef7f",
+    "bytes": 177741410
+  },
+  "allowed_change": "Only a new continuous equipped cape, with fixed native triangle connectivity and exact recorded cloth replay.",
+  "preserved": "Approved R34 actor, carry motion, fists, purple cloth, gold fittings, original geometry/rig/actions/materials and hidden old cape assets.",
+  "native_motion": {
+    "recorded_samples": 799,
+    "recorded_range": [
+      0,
+      798
+    ],
+    "selected_native_range": [
+      600,
+      720
+    ],
+    "saved_actor_range": [
+      240,
+      360
+    ],
+    "synthetic_closure": false,
+    "fixed_base_triangles": 8496,
+    "attachment_pins": 8,
+    "headwind_strength": 2,
+    "wind_noise": 0
+  },
+  "focused_saved_audit": {
+    "result": "PASS WITH BOUNDED COVERAGE",
+    "receipt": {
+      "path": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/bilinear_fixed_saved_v1/audit.json",
+      "sha256": "86e86d4d38e604ce95cadd150b74625206e2ae3ed1b54784f392bef31d17a1e0",
+      "bytes": 22810
+    },
+    "original_actor_integer_phases": 121,
+    "replay_integer_phases": 121,
+    "replay_half_phases": 120,
+    "actual_shell_triangles": 17516,
+    "actual_equipped_collision_targets": 34,
+    "body_contact_integer_phases": 121,
+    "exact_crossing_pairs": 0,
+    "excluded_collision_targets": 0,
+    "excluded_pins_or_neckline_regions": 0,
+    "cloth_self_contacts_checked": false,
+    "half_frame_body_contacts_checked": false,
+    "continuous_body_contacts_checked": false
+  },
+  "original_static_audit": {
+    "result": "PASS FOR FROZEN COLLECTOR SCHEMAS",
+    "receipt": {
+      "path": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/bilinear_fixed_static_v1/STATIC_AUDIT.json",
+      "sha256": "c5edaab742935f7b698cc6b77d1d9854c07e359026b0ec80c7541430410583db",
+      "bytes": 4681
+    },
+    "limits": "Captured original IDs, geometry, mesh/rig bindings, actions, materials and supplemental controls; not every conceivable Blender property. Four new garment IDs isolated only in disposable memory."
+  },
+  "complete_media": {
+    "folder": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed",
+    "four_angle_mp4": {
+      "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/all_angles_walk.mp4",
+      "sha256": "2807bf0b93be504b4f1fc836dc2066e5548fc2cfd80c0c042fe2339da962922e",
+      "bytes": 1016602
+    },
+    "views": [
+      "quarter",
+      "right_side",
+      "rear_quarter",
+      "rear"
+    ],
+    "component_frames": 240,
+    "fps": 30,
+    "seconds": 2,
+    "stills": 5,
+    "transport_receipt": {
+      "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/MEDIA.json",
+      "sha256": "0909fdf09a17ad13f67fa0119516cf65e1d25ef022938c755119eced1f31e011",
+      "bytes": 57880
+    },
+    "overview_receipt": {
+      "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/OVERVIEW.json",
+      "sha256": "b70fb7623568c638883b93fb8470d690598e6fdad8fc12b86046f671ef0eb9d2",
+      "bytes": 28361
+    },
+    "recipe_freeze": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/walk_cloak_r36/media_bilinear_fixed_v1/FREEZE.json",
+      "sha256": "b96b1a1753f51b79c3ef41975dd8f2821818b53b51f39888a8c5ef599fb9c5d7",
+      "bytes": 10623
+    }
+  },
+  "root_visual_review": {
+    "status": "COMPLETE ACTUAL COMPONENT FRAME REVIEW; AUTHOR VERDICT PENDING",
+    "coverage": {
+      "decoded_component_frames": 240,
+      "component_sheets": 12,
+      "stills": 5,
+      "overview_frames_personally_inspected": [
+        0,
+        30,
+        59
+      ],
+      "prior_matched_diagnostics": 3
+    },
+    "method": "Root inspected every component frame via 12 contact sheets and five full-size stills. Contact-sheet display was downscaled by the image viewer; this is complete frame coverage, not microscopic full-resolution clearance certification.",
+    "observed": [
+      "No black/missing actor frames, disappearing torso, gross face snag or visible purple/gold material loss in inspected frames.",
+      "Cape hangs down the back and folds change through the actual walking cycle.",
+      "Broad shoulder shelf and relatively flat central upper back persist.",
+      "Small projecting front/clasp lip remains and becomes more upright late in the cycle.",
+      "Red and blue cloak preview tints retain the original actor material slots."
+    ],
+    "not_certified": [
+      "Natural drape or author acceptance",
+      "Self or arbitrary subframe clearance",
+      "Seamless repetition",
+      "Other Lord actions or in-game appearance"
+    ]
+  },
+  "loop": {
+    "status": "OPEN",
+    "maximum_gap_mm": 169.46409892716085,
+    "rms_gap_mm": 32.075,
+    "reason": "Native cloth did not converge to a repeating cycle within the solve cap. The actual endpoint reset is retained, not hidden by a synthetic closing sample.",
+    "diagnostics": {
+      "path": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/fixed_loop_diagnostics_v1/LOOP_DIAGNOSTICS.json",
+      "sha256": "707d713a84356254ce832ded88ffb7145f76e2c97292601d08580d60a2ac8ee0",
+      "bytes": 1029225
+    },
+    "next_test_plan": {
+      "path": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/fixed_loop_diagnostics_v1/FINDINGS_AND_TEST_PLAN.md",
+      "sha256": "f2d9fb39e2058b75d9a3ea32aefe8cbed9c6610df8c58a11c3e440f5c88c4cbf",
+      "bytes": 4866
+    }
+  },
+  "storage": {
+    "new_gifs": 0,
+    "new_zip_copies": 0,
+    "media_work_root": "D:/CodexArtWork/Lord_Cloak_Walk_R36_Fixed",
+    "historical_trials_and_authority_preserved": true,
+    "unrelated_files_removed": false
+  },
+  "author_verdict": "PENDING",
+  "sprites_exported": false,
+  "installed": false,
+  "all_lord_actions_complete": false,
+  "process_hardening": "Native input, every recorded step and saved integer/half replay now require identical oriented triangle connectivity. Negative fixtures reject changed diagonals, reversed winding and missing triangles; harmless triangle ordering is accepted. Pixel guards reject nearly black but valid-file images. Historical failed receipts remain immutable.",
+  "independent_complete_visual_review": {
+    "status": "COMPLETE ACTUAL FRAME COVERAGE; AUTHOR PENDING",
+    "native_source_frames": 240,
+    "decoded_component_frames": 240,
+    "native_neck_shoulder_crops": 240,
+    "decoded_overview_frames": 60,
+    "stills": 5,
+    "receipts": [
+      {
+        "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/PIXEL_REVIEW.json",
+        "sha256": "74ea51db7da70464ce3364dac409d63d04a445341ace27dfe35704a938fe76f4",
+        "bytes": 30259
+      },
+      {
+        "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/PACKAGE_NOTES.json",
+        "sha256": "17f8c60c774572607b9afca774ac0dbe0e8c6b6f14004e393872b0aa284d906f",
+        "bytes": 3842
+      },
+      {
+        "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/REVIEW_NOTES.txt",
+        "sha256": "788895c26dc47d00e739f0773e4197604d3a5201cd2256d0cb950c31f36d29f6",
+        "bytes": 1164
+      },
+      {
+        "path": "C:/Users/danjo/Downloads/Lord_Cloak_Walk_R36_Fixed/DELIVERY_FREEZE.json",
+        "sha256": "faf418526b2e865f27897026dea8087df3fed50d5f39bdde6e794ba0caa19f6f",
+        "bytes": 8274
+      }
+    ],
+    "remaining": "Broad shoulder shelf/front clasp lip and native cloth loop reset remain open."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN FIXED BILINEAR AUDIT READY; NATIVE/SAVED AUDIT PENDING",
+  "files": {
+    "audit_focused_bilinear_fixed.py": "88c2edc8b7dc1c88ffb3c3697ca6aa1307519c7f92397632ef9b6a623633f701",
+    "fixed_triangle_connectivity.py": "77c0c89c413988d79b8a52bed7859137fdbf5ee425408a9ececfeacc122627eb",
+    "FIXED_CONNECTIVITY_HELPER_FREEZE.json": "86e8bec5adf3fb39b1570dbd6a751e75490bf57b3eae62e4e2d8db7c74e719da",
+    "prepare_fixed_audit.py": "3fc0c25d97e9e6a4994fc240b3bfa6e7d16d702ab77f1c6e0967847693355f62",
+    "freeze_fixed_audit.py": "c6626d41280e31b8f6414f59c10018e9824a67c5f5db9c09dbf44dda99e98f58"
+  },
+  "preserved_bilinear_freeze_sha256": "d1e8fd6aee49d265c468787ca72e2c550a42fa93b16323d6d29c9d345d0abadc",
+  "preserved_old_helpers_exact": true,
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "input_sha256": "07f65358650d365c91b73161e111fa4d855a00bcc0d4d1a43ee186e33682f864",
+  "input_oriented_connectivity": {
+    "status": "EXACT ORIENTED FIXED0_TO2",
+    "triangles": 8496,
+    "triangle_connectivity_sha256": "357a54ff6454825771915903784ecb4c89118ee387d036632d5048f11c3f735b",
+    "policy": "Cyclic triangle vertex rotation and triangle list ordering are ignored; diagonal, vertex IDs, multiplicity and winding are exact"
+  },
+  "native_raw_byte_oriented_connectivity_sha256": "caef13facef5dc68b1123dfde67c629d0933eff303383a5fc1d3a5be06ce60b5",
+  "native_digest_codec": "sha256 contiguous cyclic-min-rotated and lexsorted Nx3 int64 bytes; winding retained; no dtype/shape prefix",
+  "required_native_npz_fields": {
+    "triangles": "Actual first evaluated native connectivity",
+    "triangle_connectivity_sha256": "Unicode SHA strings for every actual recorded native sample",
+    "triangle_frames": "arange(native_steps)"
+  },
+  "required_source_setup_field": "triangulate_modifier=modifier_metadata_v3.rna(native_fixed,'R36/Triangulate') recorded before solve",
+  "modifier_policy": "Exactly TRIANGULATE(name R36 fixed native fabric diagonals,quad FIXED,ngon CLIP,keep_custom_normalsFalse,min_vertices4) followed by unchanged source2mmSolidify; all source-before-solve writable Triangulate RNA exact",
+  "saved_replay_connectivity": "Mandatory prescribed oriented0-to2 connectivity at all121 integer+120 half phases",
+  "actual_shell_connectivity": "Both triangulated sheet layers fixed with opposing winding at all121 phases; all16992 sheet+524 rim triangles checked against every34 targets",
+  "native_runs": 0,
+  "native_saves": 0,
+  "limits": "Input orientation/probe and static recipe checks only. Actual native241 replay/shell audit not run; full broad static preservation OPEN; no loop closure/naturalness/author acceptance claim."
+}

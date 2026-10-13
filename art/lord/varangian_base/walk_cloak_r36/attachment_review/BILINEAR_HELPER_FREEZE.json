@@ -1,0 +1,73 @@
+{
+  "status": "FROZEN BILINEAR60x73 GATE/AUDIT READY; ACTUAL34 INPUT PASS; SAVED NATIVE AUDIT PENDING",
+  "files": {
+    "contact_gate_bilinear.py": "9a1b9e80d970affd33a489fcb38f0ce7c4e6ca7fefda16632ad39d6876ac219b",
+    "audit_focused_bilinear.py": "cd66c10aad33139f5f5c593e6987f99ab6b4a3d4e4b607530a30673a82e3fb66",
+    "test_contact_gate_bilinear.py": "c499435b5f3be1a10359c36fdd36e7f4fe42b8ab56e0e2b7b8717045c9d90943",
+    "BILINEAR_GUARD_PROBES.json": "3a0d0f31351927761969be2fe2e43379399149d3dfcf8198e2661b29bd232e1e",
+    "BILINEAR_ACTUAL_INPUT_GATE.json": "5b4309c50d7307a60708592beaef684fb283c4442540f317c47a5e9737ae9ffb",
+    "BILINEAR_CLAIM.json": "09488009936228dc45e2061d75d7018d7210487b679bbdae1f36549d38a66751",
+    "prepare_bilinear_helpers.py": "38fbc0a8c647f4c3b5d9494db79bf0438c5bbaa610808865f6a2d3f1f225e5c6",
+    "freeze_bilinear_helpers.py": "921a782bcf721d5ee124c0d594548368e25e1d66b0d46cf2463e489fac26c50a"
+  },
+  "preserved_old_helpers": {
+    "contact_gate.py": "1855abb4ddb3ef31e912c29ca582bfedb836e57f936f4c29b891c4ea606c148b",
+    "contact_gate_dense.py": "4fb3184855adc8040bc8cad1a043c0ba13db43218e8bb8a3162746278a01eb57",
+    "contact_gate_dense18.py": "161158c9eb64a429fabb19f24431c47231e821004e1c7bed55c78de9abec2918",
+    "audit_focused.py": "4bce1e289b3827713231a21d7ded04f9195de3ced42e8f1b04ff6717d27a00bf",
+    "audit_focused_dense18.py": "85e1a6951f2f1f956d62d1f17a4f8757d1a9cdf2a11d190171908b7199e0433a"
+  },
+  "dependencies": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\elbow_fit_r32\\audit_join\\triangle_contact.py": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_v1\\pin_binding.npz": "21faaca3d4e85ffc125669248efa8a2712b770e671b677fb5cff47a81c1cc725",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_v1\\source_actor_phases.json": "6524b1074c9106693813469186f6a77a31f3384e791323400a704b8cea805161",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\attachment_review\\saved_v2\\source_state.json": "7aeca9acbe09dd5a90801b93e3ad3856f3023e00b738bc1e19fc8f5343ddd4a7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\boot_gold_r34\\SAVED_MOTION.json": "35e0c61368f18a84e2343a3e89eab9c7bf30740f08e3b5660f6aadb3ec4d1976",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\guard.py": "775ea0290a5926068923025d2f75ec543c39ffd1170000ff24c90c7646e6572c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\native_capture.py": "9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\replay_v2.py": "86d6ffbd4b0cff45e066d5d35adb53775831d36a7baf37c286fdef5d763f618c"
+  },
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "input_sha256": "07f65358650d365c91b73161e111fa4d855a00bcc0d4d1a43ee186e33682f864",
+  "inventory_sha256": "4174304524b2991d46429fdbfc0867a99efb86760b15667b22325cfc60ed467b",
+  "grid": [
+    60,
+    73
+  ],
+  "upper_intervals": 36,
+  "lower_intervals": 23,
+  "vertices": 4380,
+  "quads": 4248,
+  "triangles": 8496,
+  "upper_strip_and_boundary_triangles": 5328,
+  "actual2mm_shell_vertices": 8760,
+  "actual2mm_shell_triangles": 17516,
+  "original_reference_pin_ids": [
+    0,
+    1,
+    17,
+    18,
+    19,
+    20,
+    35,
+    36
+  ],
+  "bilinear_pin_ids": [
+    0,
+    2,
+    34,
+    36,
+    38,
+    40,
+    70,
+    72
+  ],
+  "pin_policy": "Exact source anchor positions indexed by reference pins; exact source bone-local coordinates,121 transforms and121 targets; only declared new indices differ",
+  "inventory_policy": "Exactly all34 frozen equipped source names; no neck/clasp/pin-adjacent contact exemption",
+  "regression": "12 negative guards PASS; row36-to37 actual synthetic crossing remains RED; current initial input0pairs/34 surfaces",
+  "native_runs": 0,
+  "native_saves": 0,
+  "old_helper_edits": 0,
+  "limits": "Focused saved audit preserves old source authority and original121 actor phases; full static preservation remains OPEN. Initial contact/guard passes do not establish native motion, continuous collision, seamless wrap, natural drape or author acceptance."
+}

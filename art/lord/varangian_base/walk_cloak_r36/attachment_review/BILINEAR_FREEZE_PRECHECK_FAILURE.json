@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED PURE FREEZE PRECHECK FAILURE; NO MANIFEST OR NATIVE OUTPUT WRITTEN",
+  "failure": "Attempted to list nonexistent audit_focused_dense.py among preserved old filenames",
+  "correction": "List the actual existing old audit_focused.py and audit_focused_dense18.py explicitly; gate, audit and probe bytes unchanged",
+  "native_runs": 0,
+  "native_saves": 0,
+  "old_helper_edits": 0
+}

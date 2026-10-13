@@ -90,3 +90,17 @@ Evidence: [R34 proposal](boot_gold_r34/PROPOSED_REVIEW.json), [repeatable materi
 - [ ] Author full-walk cloak verdict, remaining action cloth, final sprites and installation.
 
 Evidence: [R35 review](walk_cloak_r35/PROPOSED_REVIEW.json), [next correction](walk_cloak_r35/NEXT_CLOAK_FIX.md).
+## R36 equipped cape review checkpoint (2026-10-12)
+
+- [x] Exact author-approved R34 actor, fists, carry walk, purple cloth, gold and all original assets protected.
+- [x] New continuous fitted native cape; fixed oriented triangles across input, every native step and saved replay.
+- [x] 799 actual native samples retained; full600..720 cloth window replays at actor240..360 without invented closure.
+- [x] Saved121 complete actor phases and241 integer/half replay samples match; full captured original static inventory matches.
+- [x] Actual2mm shell against all34 equipped surfaces has zero crossing pairs at121 integer walking phases; no region exemptions.
+- [x] Four complete60-frame MP4 views, all240 component frames and five stills inspected; four-angle video delivered, frozen transport verified.
+- [x] Failed diagonal/contact/render evidence retained; actual regression refusals and narrower check limits documented.
+- [ ] Author neck/shoulder drape verdict; broad shoulder shelf and front clasp lip remain visible.
+- [ ] Cloth temporal reset:169.464mm maximum/32.075mm RMS. No seamless/export-ready claim.
+- [ ] Self/subframe/continuous clearance, other-action cloth and final sprites/install remain open.
+
+Evidence: [R36 proposal](walk_cloak_r36/PROPOSED_REVIEW.json), [finished native and visual checks](walk_cloak_r36/FIXED_NATIVE_RESULTS.md), [remaining correction](walk_cloak_r36/NEXT_CLOAK_FIX.md).

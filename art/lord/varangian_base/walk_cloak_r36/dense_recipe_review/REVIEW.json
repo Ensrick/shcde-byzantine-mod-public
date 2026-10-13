@@ -1,0 +1,114 @@
+{
+  "status": "PASS ACTUAL DENSE12/DENSE18 UV ARRAY REVIEW; NATIVE/PHYSICS/CONTACT/VISUAL ACCEPTANCE PENDING",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "source_uv_capture": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\input_v2\\input.npz",
+  "source_uv_capture_sha256": "315109345e1d4a74ee300553dc2e270be450d971015a02107157bf63b5a21448",
+  "original_rows_columns": [
+    29,
+    37
+  ],
+  "original_row_and_column_UV_edges": "EXACT COINCIDENCE; NO ACTUAL SOURCE SEAM SMEARED",
+  "observations": [
+    {
+      "input": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\input_dense_v1",
+      "upper_intervals": 12,
+      "lower_intervals": 23,
+      "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+      "input_sha256": "38f235f44516ffd9183d6be5a8ebd0a1ae7a3e83e3e5ea232d7783f92dd2967a",
+      "fit_receipt_sha256": "876fefb240407c66cdc7d2770790c523bde602d211139c7f2358039feb4dd0f3",
+      "array_shapes": {
+        "positions": [
+          1332,
+          3
+        ],
+        "faces": [
+          1260,
+          4
+        ],
+        "triangles": [
+          2520,
+          3
+        ],
+        "uv": [
+          5040,
+          2
+        ]
+      },
+      "lower23_original_four_corner_UV": "EXACT",
+      "lower23_maximum_UV_error": 0.0,
+      "upper_independent_piecewise_sampling_native_float32": "EXACT",
+      "upper_maximum_float64_UV_error": 1.1102230246251565e-16,
+      "executed_prepare_recipe_sha256": "66c2af67058e055dee0c3dd1c4f4b4fbe13606c37529a85cbcb66bca7a960895",
+      "executed_fit_recipe_sha256": "a92b93c665a8822c81446f9dbc381e242a68b2364fcfcf477051686fe56ca858",
+      "current_recipe_sha256": {
+        "prepare_input_dense.py": "66c2af67058e055dee0c3dd1c4f4b4fbe13606c37529a85cbcb66bca7a960895",
+        "fit_pattern_dense.py": "a92b93c665a8822c81446f9dbc381e242a68b2364fcfcf477051686fe56ca858",
+        "build_native_dense.py": "89c86ace4b2fb14666434e86a9ef2cb99c0dbdfe6763ca169f8f5873fe0aef1f"
+      }
+    },
+    {
+      "input": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\input_dense18_v1",
+      "upper_intervals": 18,
+      "lower_intervals": 23,
+      "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+      "input_sha256": "988fcded208ac9a3a560c647b5018c5653747b35858d93a21f2ef624067e0e5b",
+      "fit_receipt_sha256": "0ce9467bca5c78b75531b750972daf132580fbcb1ccebd261972ecbe40190487",
+      "array_shapes": {
+        "positions": [
+          1554,
+          3
+        ],
+        "faces": [
+          1476,
+          4
+        ],
+        "triangles": [
+          2952,
+          3
+        ],
+        "uv": [
+          5904,
+          2
+        ]
+      },
+      "lower23_original_four_corner_UV": "EXACT",
+      "lower23_maximum_UV_error": 0.0,
+      "upper_independent_piecewise_sampling_native_float32": "EXACT",
+      "upper_maximum_float64_UV_error": 1.1102230246251565e-16,
+      "executed_prepare_recipe_sha256": "f010c5c9411eea9a4964cc27ab16c79d2f95934ef696d577a202401ae84d3395",
+      "executed_fit_recipe_sha256": "1a73df34644b7c3e832291109b70156418e90be611ea613a0e2791e2fb7e716e",
+      "current_recipe_sha256": {
+        "prepare_input_dense18.py": "f010c5c9411eea9a4964cc27ab16c79d2f95934ef696d577a202401ae84d3395",
+        "fit_pattern_dense18.py": "1a73df34644b7c3e832291109b70156418e90be611ea613a0e2791e2fb7e716e",
+        "build_native_dense18.py": "d5492a64e5389b9ebbddc9c4c499361b8608b0b3dcb97923000cec05fa808230"
+      }
+    }
+  ],
+  "native_build_observations": {
+    "build_native_dense.py": {
+      "recipe_sha256": "89c86ace4b2fb14666434e86a9ef2cb99c0dbdfe6763ca169f8f5873fe0aef1f",
+      "cap_after_pin_verification": false,
+      "cap_after_completed_cycle_bookkeeping": false,
+      "observed_source_restore": "Reopens immutable R34 source and compares all121 integer actor phase hashes before replay save",
+      "observed_replay_fidelity": "Selected121 raw native coordinates saved unchanged; no projected, filtered or invented closure samples",
+      "normal_cap_selection": "Latest complete multiple120 cycle retained; incomplete trailing samples excluded from replay",
+      "review_limits": "Static recipe inspection only; no new solver, saved native, contacts or visual acceptance tested"
+    },
+    "build_native_dense18.py": {
+      "recipe_sha256": "d5492a64e5389b9ebbddc9c4c499361b8608b0b3dcb97923000cec05fa808230",
+      "cap_after_pin_verification": true,
+      "cap_after_completed_cycle_bookkeeping": true,
+      "observed_source_restore": "Reopens immutable R34 source and compares all121 integer actor phase hashes before replay save",
+      "observed_replay_fidelity": "Selected121 raw native coordinates saved unchanged; no projected, filtered or invented closure samples",
+      "normal_cap_selection": "Latest complete multiple120 cycle retained; incomplete trailing samples excluded from replay",
+      "review_limits": "Static recipe inspection only; no new solver, saved native, contacts or visual acceptance tested"
+    }
+  },
+  "initial_build_gap": "Cap branch previously preceded periodic pin verification/checkpoint and completed-cycle bookkeeping. Exact-cycle-boundary cap retained samples but omitted endpoint check/diagnostic row.",
+  "root_stated_correction": "Move cap after pin/cycle/periodic checkpoint; verify all8 pins every frame before cap. Current recipe state is recorded above without presuming planned changes are complete.",
+  "recovery_scope": "Frozen recover_recorded.py is explicitly unsupported for dense inputs: old native_v1/input_v2 paths and361x1073x3 assumption. Root will add generic recorded recovery if needed; normal bounded-stop save does not use that old recovery.",
+  "native_runs": 0,
+  "model_changes": 0,
+  "root_recipe_edits": 0,
+  "no_acceptance_claim": "UV and static-save checks do not establish physical drape, cloth loop closure, collision clearance or author acceptance."
+}

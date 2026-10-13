@@ -1,0 +1,183 @@
+{
+  "schema": "R36 dense18 media recipe FINAL FREEZE v1",
+  "created_utc": "2026-10-13T03:04:42.077581+00:00",
+  "status": "FINAL FREEZE: no production/regression/module edits after this receipt or dispatch",
+  "production_recipe_count": 8,
+  "production_recipes": {
+    "media_common.py": "c1f7674d913db71111f8c3964423efdbf2f604b717f245c00fe8f009791c6d5e",
+    "cloth_preview.py": "7ccdce2a6116fe95abb574eb7606df7cf8e78ee017717b2f4bf9b40589b6c38d",
+    "render.py": "c5f5dc853d3d620012cbd544f6fef68d53795bfbb34cf0458f052258c70a3d3c",
+    "video_io.py": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+    "package_video.py": "219fd052e8742e351605110f2b246b72de9c6c2568b511851092bd2f083c77e8",
+    "compose_overview.py": "8c6f1bbd85b58d9d5f894f36be0af6637b744ab0a60993b755e6839b27becaaa",
+    "DEPENDENCIES.json": "3cfecaf5733fef8f9d16d3639c3c956c597993cc766b9b52701370b17177f26a",
+    "pixel_guard.py": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd"
+  },
+  "upstream_frozen_gpu_v2_recipes": {
+    "media_common.py": "d7a82355da494c3b9aa63aaccbef23b75430bb6504fd01ea7035264230edc330",
+    "cloth_preview.py": "7ccdce2a6116fe95abb574eb7606df7cf8e78ee017717b2f4bf9b40589b6c38d",
+    "render.py": "19005a26043a2fcdce3e863b2382f6c6577892465b6487a914fcd8a9fa25711b",
+    "video_io.py": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+    "package_video.py": "c82729b51f245550cda7a71f39b05039c3161d74cb849e7075948582c6b51646",
+    "compose_overview.py": "56a64d910147846cbfa7f2d9e2efa7fcf14b5cfd6a98eb986a2dd2a327a9712b",
+    "DEPENDENCIES.json": "d9b144465d7236347f0bd24612d0a5fe9669ad924a6bf084cd69d5429b5a5854"
+  },
+  "unchanged_upstream_modules": [
+    "cloth_preview.py",
+    "video_io.py"
+  ],
+  "regression_script": {
+    "name": "check_pixel_guard.py",
+    "sha256": "ac4d3f6df3dc9c2a4a4754bb88feaa4c10fc5af7ad9f6a40a51d99eb6c868de7",
+    "scope": "Authorized image-only background Blender4.4 test; no candidate scene open/render/save/solve"
+  },
+  "readme_sha256": "e1ff5103a8bec22b19309441db08626c3380874bd2cfe053b935f0cd7621b095",
+  "regression_receipts": {
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\pixel_guard_dense18_v1\\BLENDER_PIXEL_GUARD.json": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\pixel_guard_dense18_v1\\PYTHON_PIXEL_GUARD.json": "30e2b4bf0183e76a5ccf33c0635fdf80f29372d7a8a5a5d739da225fa8a6f0e1"
+  },
+  "actual_native_inputs": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\Lord_R36_Cloaked_Walk.blend",
+    "source_sha256": "9e39ac33462566ebcc9eec0c523df6d717d4d0a0e103d5d2f8771ebd7f09af2d",
+    "actor_source": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+    "actor_source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "build_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\build.json",
+    "build_sha256": "5c5297af910b8ab5fd0e3437738b9eb683824cfdb7358e2321032af0a43589a6",
+    "native_samples": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\native_samples.npz",
+    "native_samples_sha256": "eac9999b7226ebfd9590e72bc815aed4e57482927054c8b977546ed576c5d622",
+    "native_review_frames": [
+      480,
+      600
+    ],
+    "native_steps": 601,
+    "native_wrap_gap_m": 0.039502003658024525,
+    "synthetic_closure": false,
+    "native_setup_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\setup.json",
+    "native_setup_sha256": "5c0133b35ee9946caa8e9f73dc084767aff5181ccc694468e72c0bfebc10b14b",
+    "native_profile": {
+      "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+      "input_sha256": "988fcded208ac9a3a560c647b5018c5653747b35858d93a21f2ef624067e0e5b",
+      "input_gate_sha256": "13ce2fe459ea492211658917fb5a7fe1b5159d5816b847250812659f20b5a469",
+      "pins": [
+        0,
+        1,
+        17,
+        18,
+        19,
+        20,
+        35,
+        36
+      ],
+      "rest": "Exact fitted input, shaped3D metric; no mean-row flattening",
+      "quality": 16,
+      "mass_per_vertex_kg": 0.0017261904761904762,
+      "aggregate_vertex_mass_kg": 2.6825,
+      "mass_limit": "Native vertex-mass tuning, not a measured wool density; full motion review required",
+      "wind": {
+        "strength": 2,
+        "noise": 0,
+        "flow": 0,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "colliders": [
+        "CC0_Head_Only",
+        "Chest clasp boss",
+        "Chest clasp disk",
+        "Chest clasp inset",
+        "Lord_Helmet_Circle",
+        "Lord_Helmet_Cylinder",
+        "Lord_Helmet_Cylinder.001",
+        "Lord_Helmet_Plane",
+        "Lord_Helmet_Sphere",
+        "Lord_Helmet_Sphere.001",
+        "Lord_Helmet_Sphere.002",
+        "Lord_R12_Articulated_Lamellar_Skirt",
+        "Lord_R14_Belt",
+        "Lord_R14_Buckle",
+        "Lord_R14_Lamellar_Torso",
+        "Lord_R14_Waist_Cushion",
+        "Lord_R17_Neck_and_Upper_Chest_Guard",
+        "Lord_R26_Rigid_Bracer_l",
+        "Lord_R26_Rigid_Bracer_r",
+        "Lord_R30_Original_Closed_Hands",
+        "Lord_R30_Proximal_Shoulder_Underlay_l",
+        "Lord_R30_Proximal_Shoulder_Underlay_r",
+        "Lord_R30_Scale_lower_l",
+        "Lord_R30_Scale_lower_r",
+        "Lord_R30_Scale_shoulder_l",
+        "Lord_R30_Scale_shoulder_r",
+        "Lord_R30_Scale_upper_l",
+        "Lord_R30_Scale_upper_r",
+        "Lord_R32_Elbow_Underlay_l",
+        "Lord_R32_Elbow_Underlay_r",
+        "Male_Peasant_Body",
+        "Male_Peasant_Legs",
+        "Varangian_Armour_BG",
+        "Varangian_Armour_Throat"
+      ],
+      "recipe_sha256": "89607d5dce2a285d22ba1ddf527bccf133a1c97d7e15dd55904e46340ff58ec3",
+      "phase_mapping": "native f -> source240+(f modulo120)",
+      "native_subframe_limit": "temporary actor clocks are linear integer samples; original actor reopened for candidate"
+    },
+    "native_actor_phase_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\source_actor_phases.json",
+    "native_actor_phase_sha256": "6524b1074c9106693813469186f6a77a31f3384e791323400a704b8cea805161",
+    "native_vertices": 1554,
+    "native_quads": 1476,
+    "native_phases": 121
+  },
+  "native_candidate_contact_status": "Root independent audit in progress; no render dispatch by this reviewer",
+  "native_loop_status": "OPEN",
+  "native_loop_seam_mm": 39.50200365802453,
+  "pixel_refusal_coverage": {
+    "system_Python_Pillow": "Same RED/GREEN plus all240 original/repaired frame images and five stills accepted",
+    "capture": "Pending PNG guarded before image receipt/final publication; bad PNG and unique diagnostic preserved",
+    "resume": "Guard partial pending/final images and all completed view frames/stills",
+    "packaging": "Guard all native input frame/still pixels and every decoded component frame",
+    "overview": "Guard every decoded quadrant/component pair; whole-bank hashes/probe verification unchanged",
+    "actual_Blender_image_pixels": "Preserved real black REFUSED; actual native354 repair ACCEPTED; source hashes and image datablock cleanup verified"
+  },
+  "runtime_profile": {
+    "native": {
+      "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+      "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+      "numpy_version": "1.26.4",
+      "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+      "pillow_available": false,
+      "native_pixel_backend": "bpy image.pixels",
+      "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+    },
+    "packaging": {
+      "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "numpy": {
+        "version": "2.5.1",
+        "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+      },
+      "PIL": {
+        "version": "12.2.0",
+        "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+      }
+    },
+    "Blender_sha256": "fd21f4b9f9e7ae317d5bb7f27eada83aab3952cb27e245d0e3f8ab810eb277b5",
+    "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "ffprobe_sha256": "ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec"
+  },
+  "defaults": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\native_dense18_v2\\Lord_R36_Cloaked_Walk.blend",
+    "bank": "media_dense18_v1",
+    "out": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Walk_R36_Dense18",
+    "frame_samples": 8,
+    "still_samples": 16,
+    "frame_count_per_view": 60,
+    "fps": 30,
+    "seconds": 2,
+    "native_replay_actor_frames": [
+      240,
+      360
+    ]
+  },
+  "limits": "Actual image-loader/refusal/input contract is verified. Dense-candidate renderer capture/resume/stills/full MP4s have not run. Pixel refusal and transport do not certify fit, cloth contact, naturality, loop closure, player playback or author acceptance. Root dispatch only after its gate; source and old GPU/repair recipes/banks unchanged."
+}

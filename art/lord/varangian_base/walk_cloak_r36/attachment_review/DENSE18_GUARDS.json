@@ -1,0 +1,530 @@
+{
+  "status": "PASS",
+  "grid": [
+    42,
+    37
+  ],
+  "vertices": 1554,
+  "triangles": 2952,
+  "upper_triangles": 1368,
+  "synthetic_clear": {
+    "status": "PASS",
+    "frame": null,
+    "scope": "Complete base-sheet contacts including all upper rows0..18 plus row18-to19 boundary",
+    "positions_sha256": "727ddbf4c2f45ecbd8334c09291d5829a70329bae0ebe1de82c7cc1114372365",
+    "triangles_sha256": "8d49392d486a363c1d85b832c2b0751b18ea60dbaf1e2e620b47a68b23840880",
+    "crossing_helper_sha256": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+    "cloth_vertices": 1554,
+    "cloth_triangles": 2952,
+    "upper_strip_triangles": 1368,
+    "surface_names": [
+      "Synthetic remote triangle"
+    ],
+    "surface_count": 1,
+    "total_contact_pairs": 0,
+    "total_upper_strip_pairs": 0,
+    "objects": {
+      "Synthetic remote triangle": {
+        "body_vertices": 3,
+        "body_triangles": 1,
+        "body_positions_sha256": "713b8757ca13f95a8afd26341fc6a46bd9cae7dc564ff9bbe3a37926378c931a",
+        "body_triangles_sha256": "362143098f3a2c6ddf9d6766ce40396722773fcf88f6d1a50114ae458f861dd5",
+        "broadphase_pairs_tested": 0,
+        "contact_pairs": 0,
+        "upper_strip_pairs": 0,
+        "lower_only_pairs": 0,
+        "pairs": [],
+        "upper_pairs": [],
+        "cloth_vertex_ids": [],
+        "grid_rows": [],
+        "grid_columns": []
+      }
+    },
+    "pin_binding": {
+      "pin_ids": [
+        0,
+        1,
+        17,
+        18,
+        19,
+        20,
+        35,
+        36
+      ],
+      "initial_world_positions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.01,
+          0.0,
+          0.0
+        ],
+        [
+          0.17,
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0,
+          0.0
+        ],
+        [
+          0.35000000000000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.36,
+          0.0,
+          0.0
+        ]
+      ],
+      "initial_world_positions_sha256": "f825619c3aa3eb215126de67c884fac2e945a1261a0ce4de3105bb27699e5d40",
+      "scope": "New garment only; original actor and hidden source garment must remain immutable"
+    },
+    "limits": "Inclusive two-sided segment/triangle contact; no coplanar or closed-volume certificate. Base sheet only unless thickness surfaces are checked separately. Sampled phases are not continuous collision proof. No visual or author approval is inferred."
+  },
+  "synthetic_upper_boundary": {
+    "status": "REJECT",
+    "frame": null,
+    "scope": "Complete base-sheet contacts including all upper rows0..18 plus row18-to19 boundary",
+    "positions_sha256": "727ddbf4c2f45ecbd8334c09291d5829a70329bae0ebe1de82c7cc1114372365",
+    "triangles_sha256": "8d49392d486a363c1d85b832c2b0751b18ea60dbaf1e2e620b47a68b23840880",
+    "crossing_helper_sha256": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+    "cloth_vertices": 1554,
+    "cloth_triangles": 2952,
+    "upper_strip_triangles": 1368,
+    "surface_names": [
+      "Synthetic row18-to19 boundary"
+    ],
+    "surface_count": 1,
+    "total_contact_pairs": 1,
+    "total_upper_strip_pairs": 1,
+    "objects": {
+      "Synthetic row18-to19 boundary": {
+        "body_vertices": 3,
+        "body_triangles": 1,
+        "body_positions_sha256": "073c9b07550a5be3ffce9ce23c52760eb6b84f38d2d5f5a23d1eb21b33f5a39f",
+        "body_triangles_sha256": "362143098f3a2c6ddf9d6766ce40396722773fcf88f6d1a50114ae458f861dd5",
+        "broadphase_pairs_tested": 2,
+        "contact_pairs": 1,
+        "upper_strip_pairs": 1,
+        "lower_only_pairs": 0,
+        "pairs": [
+          [
+            1317,
+            0
+          ]
+        ],
+        "upper_pairs": [
+          [
+            1317,
+            0
+          ]
+        ],
+        "cloth_vertex_ids": [
+          676,
+          713,
+          714
+        ],
+        "grid_rows": [
+          18,
+          19
+        ],
+        "grid_columns": [
+          10,
+          11
+        ]
+      }
+    },
+    "pin_binding": {
+      "pin_ids": [
+        0,
+        1,
+        17,
+        18,
+        19,
+        20,
+        35,
+        36
+      ],
+      "initial_world_positions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.01,
+          0.0,
+          0.0
+        ],
+        [
+          0.17,
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0,
+          0.0
+        ],
+        [
+          0.35000000000000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.36,
+          0.0,
+          0.0
+        ]
+      ],
+      "initial_world_positions_sha256": "f825619c3aa3eb215126de67c884fac2e945a1261a0ce4de3105bb27699e5d40",
+      "scope": "New garment only; original actor and hidden source garment must remain immutable"
+    },
+    "limits": "Inclusive two-sided segment/triangle contact; no coplanar or closed-volume certificate. Base sheet only unless thickness surfaces are checked separately. Sampled phases are not continuous collision proof. No visual or author approval is inferred."
+  },
+  "synthetic_lower_contact": {
+    "status": "REJECT",
+    "frame": null,
+    "scope": "Complete base-sheet contacts including all upper rows0..18 plus row18-to19 boundary",
+    "positions_sha256": "727ddbf4c2f45ecbd8334c09291d5829a70329bae0ebe1de82c7cc1114372365",
+    "triangles_sha256": "8d49392d486a363c1d85b832c2b0751b18ea60dbaf1e2e620b47a68b23840880",
+    "crossing_helper_sha256": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+    "cloth_vertices": 1554,
+    "cloth_triangles": 2952,
+    "upper_strip_triangles": 1368,
+    "surface_names": [
+      "Synthetic lower row19-to20"
+    ],
+    "surface_count": 1,
+    "total_contact_pairs": 1,
+    "total_upper_strip_pairs": 0,
+    "objects": {
+      "Synthetic lower row19-to20": {
+        "body_vertices": 3,
+        "body_triangles": 1,
+        "body_positions_sha256": "f12ff3db0e2d8cd738f52907daa89e6ec285c7b39d9cb69adbae3dc331cece22",
+        "body_triangles_sha256": "362143098f3a2c6ddf9d6766ce40396722773fcf88f6d1a50114ae458f861dd5",
+        "broadphase_pairs_tested": 2,
+        "contact_pairs": 1,
+        "upper_strip_pairs": 0,
+        "lower_only_pairs": 1,
+        "pairs": [
+          [
+            1389,
+            0
+          ]
+        ],
+        "upper_pairs": [],
+        "cloth_vertex_ids": [
+          713,
+          750,
+          751
+        ],
+        "grid_rows": [
+          19,
+          20
+        ],
+        "grid_columns": [
+          10,
+          11
+        ]
+      }
+    },
+    "pin_binding": {
+      "pin_ids": [
+        0,
+        1,
+        17,
+        18,
+        19,
+        20,
+        35,
+        36
+      ],
+      "initial_world_positions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.01,
+          0.0,
+          0.0
+        ],
+        [
+          0.17,
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0,
+          0.0
+        ],
+        [
+          0.35000000000000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.36,
+          0.0,
+          0.0
+        ]
+      ],
+      "initial_world_positions_sha256": "f825619c3aa3eb215126de67c884fac2e945a1261a0ce4de3105bb27699e5d40",
+      "scope": "New garment only; original actor and hidden source garment must remain immutable"
+    },
+    "limits": "Inclusive two-sided segment/triangle contact; no coplanar or closed-volume certificate. Base sheet only unless thickness surfaces are checked separately. Sampled phases are not continuous collision proof. No visual or author approval is inferred."
+  },
+  "binding_positive": {
+    "status": "PASS",
+    "new_garment": true,
+    "garment_name": "Lord_R36_Native_Cloth_Solver",
+    "grid": [
+      42,
+      37
+    ],
+    "upper_intervals": 18,
+    "reference_binding_sha256": "21faaca3d4e85ffc125669248efa8a2712b770e671b677fb5cff47a81c1cc725",
+    "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "bone": "spine_03",
+    "pin_ids": [
+      0,
+      1,
+      17,
+      18,
+      19,
+      20,
+      35,
+      36
+    ],
+    "initial_pin_positions_sha256": "c4133beba5a95e609087866c395ab23d1a2c72fffe4b5a2d1a3c76b3cb2c91b4",
+    "bone_local_coordinates": [
+      [
+        -0.01767808385193348,
+        0.15080499649047852,
+        0.16419999301433563
+      ],
+      [
+        -0.042268525809049606,
+        0.15482383966445923,
+        0.150514155626297
+      ],
+      [
+        -0.01817416027188301,
+        0.24807213246822357,
+        -0.14577850699424744
+      ],
+      [
+        0.0073406994342803955,
+        0.24819152057170868,
+        -0.14814254641532898
+      ],
+      [
+        0.032851286232471466,
+        0.24801655113697052,
+        -0.1457362323999405
+      ],
+      [
+        0.05740362033247948,
+        0.24755628407001495,
+        -0.1386903077363968
+      ],
+      [
+        0.056254107505083084,
+        0.15490126609802246,
+        0.14760147035121918
+      ],
+      [
+        0.031638577580451965,
+        0.1513671576976776,
+        0.1542598456144333
+      ]
+    ],
+    "bone_local_coordinates_sha256": "6b0fba43689cb158581cb4c95402cb3b922b900dbe812c5cb5b5c3ba269fd1f7",
+    "spine_transforms_sha256": "03f0318bb12ea48638482796b6618e99e5252d784ed563ff3a6098442d7a0441",
+    "pin_targets_sha256": "b0e9401a9a5c665fe9165fe398507185151cde3f915c83e85cc2b9fd72ace977",
+    "sample_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "native_samples_checked": 121,
+    "maximum_target_error_m": 6.640671209358554e-08,
+    "maximum_initial_binding_error_m": 1.296848871803464e-07,
+    "tolerance_m": 1e-06,
+    "original_body_immutable": true,
+    "old_cloth_immutable": true,
+    "limits": "Target arithmetic only; protected actor source and actual saved replay preservation are separate checks."
+  },
+  "refusal_probes": {
+    "missing_triangle": "Full sheet triangle selection is incomplete",
+    "missing_cell": "Full sheet triangle selection is incomplete",
+    "duplicate_cell": "Missing/duplicated grid cell triangles",
+    "wrong_eight_pins": "Invalid/changed eight-pin selection",
+    "nonfinite_cloth": "cloth: empty/nonfinite positions"
+  },
+  "elapsed_seconds": 0.062000000034458935,
+  "tooling_sha256": {
+    "contact_gate_dense18.py": "2419f2a2f6d06037b8a0928b4cc285781920e980bd22425ebaf6e1acdbe57f26",
+    "test_contact_gate_dense.py": "9bc28f425d83c207af4aa1f488bada95c829fafb726661537bcf464736dc0104"
+  },
+  "limits": "Focused synthetic42x37 guards only; no repeated legacy reproduction, no native scene/solve/render, no actual dense fitted-input or motion acceptance."
+}

@@ -1,0 +1,398 @@
+{
+  "status": "PASS 12 NARROW NEGATIVE GUARDS AND ACTUAL34 INPUT",
+  "grid": [
+    60,
+    73
+  ],
+  "upper_intervals": 36,
+  "lower_intervals": 23,
+  "pin_ids": [
+    0,
+    2,
+    34,
+    36,
+    38,
+    40,
+    70,
+    72
+  ],
+  "reference_pin_ids": [
+    0,
+    1,
+    17,
+    18,
+    19,
+    20,
+    35,
+    36
+  ],
+  "pin_id_mapping": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      17,
+      34
+    ],
+    [
+      18,
+      36
+    ],
+    [
+      19,
+      38
+    ],
+    [
+      20,
+      40
+    ],
+    [
+      35,
+      70
+    ],
+    [
+      36,
+      72
+    ]
+  ],
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "input_sha256": "07f65358650d365c91b73161e111fa4d855a00bcc0d4d1a43ee186e33682f864",
+  "reference_binding_sha256": "21faaca3d4e85ffc125669248efa8a2712b770e671b677fb5cff47a81c1cc725",
+  "positive_binding": {
+    "status": "PASS",
+    "new_garment": true,
+    "garment_name": "Lord_R36_Native_Cloth_Solver",
+    "grid": [
+      60,
+      73
+    ],
+    "upper_intervals": 36,
+    "reference_binding_sha256": "21faaca3d4e85ffc125669248efa8a2712b770e671b677fb5cff47a81c1cc725",
+    "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "bone": "spine_03",
+    "pin_ids": [
+      0,
+      2,
+      34,
+      36,
+      38,
+      40,
+      70,
+      72
+    ],
+    "reference_pin_ids": [
+      0,
+      1,
+      17,
+      18,
+      19,
+      20,
+      35,
+      36
+    ],
+    "pin_id_mapping": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        17,
+        34
+      ],
+      [
+        18,
+        36
+      ],
+      [
+        19,
+        38
+      ],
+      [
+        20,
+        40
+      ],
+      [
+        35,
+        70
+      ],
+      [
+        36,
+        72
+      ]
+    ],
+    "original121_targets": "EXACT",
+    "initial_pin_positions_sha256": "c4133beba5a95e609087866c395ab23d1a2c72fffe4b5a2d1a3c76b3cb2c91b4",
+    "bone_local_coordinates": [
+      [
+        -0.01767808385193348,
+        0.15080499649047852,
+        0.16419999301433563
+      ],
+      [
+        -0.042268525809049606,
+        0.15482383966445923,
+        0.150514155626297
+      ],
+      [
+        -0.01817416027188301,
+        0.24807213246822357,
+        -0.14577850699424744
+      ],
+      [
+        0.0073406994342803955,
+        0.24819152057170868,
+        -0.14814254641532898
+      ],
+      [
+        0.032851286232471466,
+        0.24801655113697052,
+        -0.1457362323999405
+      ],
+      [
+        0.05740362033247948,
+        0.24755628407001495,
+        -0.1386903077363968
+      ],
+      [
+        0.056254107505083084,
+        0.15490126609802246,
+        0.14760147035121918
+      ],
+      [
+        0.031638577580451965,
+        0.1513671576976776,
+        0.1542598456144333
+      ]
+    ],
+    "bone_local_coordinates_sha256": "6b0fba43689cb158581cb4c95402cb3b922b900dbe812c5cb5b5c3ba269fd1f7",
+    "spine_transforms_sha256": "03f0318bb12ea48638482796b6618e99e5252d784ed563ff3a6098442d7a0441",
+    "pin_targets_sha256": "b0e9401a9a5c665fe9165fe398507185151cde3f915c83e85cc2b9fd72ace977",
+    "sample_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "native_samples_checked": 121,
+    "maximum_target_error_m": 6.640671209358554e-08,
+    "maximum_initial_binding_error_m": 1.296848871803464e-07,
+    "tolerance_m": 1e-06,
+    "original_body_immutable": true,
+    "old_cloth_immutable": true,
+    "limits": "Target arithmetic only; protected actor source and actual saved replay preservation are separate checks."
+  },
+  "negative_probes": [
+    {
+      "name": "old_source_pin_IDs_used_as_new_bilinear_pins",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Invalid/changed eight-pin selection"
+    },
+    {
+      "name": "wrong_single_new_remap",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Invalid/changed binding eight-pin IDs"
+    },
+    {
+      "name": "new_pin_IDs_used_to_index_old_reference_grid",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Wrong original source pin IDs for bilinear remap"
+    },
+    {
+      "name": "missing_source_pins_in_anchor_comparison",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Source anchor comparison needs original positions and original pin IDs"
+    },
+    {
+      "name": "moved_original_anchor",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Original eight attachment anchors were relocated"
+    },
+    {
+      "name": "incomplete_bilinear_sheet",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Full sheet triangle selection is incomplete"
+    },
+    {
+      "name": "duplicate_cell_and_missing_cell",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Missing/duplicated grid cell triangles"
+    },
+    {
+      "name": "old_dense18_vertex_grid",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "cloth: triangle index outside mesh"
+    },
+    {
+      "name": "altered_original121_pin_target",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Original121 attachment target coordinates changed"
+    },
+    {
+      "name": "incomplete121_target_sequence",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Empty/nonfinite spine transforms"
+    },
+    {
+      "name": "wrong_expected_body_inventory",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Actual body inventory differs from expected surfaces"
+    },
+    {
+      "name": "old_binding_declared_without_explicit_remap",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Binding declaration is absent/stale for the selected pins"
+    }
+  ],
+  "upper_boundary_contact": {
+    "status": "REJECT",
+    "upper_pairs": 1,
+    "grid_rows": [
+      36,
+      37
+    ]
+  },
+  "actual_input": {
+    "status": "PASS",
+    "surface_count": 34,
+    "cloth_vertices": 4380,
+    "cloth_triangles": 8496,
+    "upper_strip_triangles": 5328,
+    "total_contact_pairs": 0,
+    "positions_sha256": "1b10d86ff514be2fa4d26e09f7a2bb5451bfcac0150c3aa23e81fadacfe9b516"
+  },
+  "files": {
+    "contact_gate_bilinear.py": "9a1b9e80d970affd33a489fcb38f0ce7c4e6ca7fefda16632ad39d6876ac219b",
+    "audit_focused_bilinear.py": "cd66c10aad33139f5f5c593e6987f99ab6b4a3d4e4b607530a30673a82e3fb66",
+    "test_contact_gate_bilinear.py": "c499435b5f3be1a10359c36fdd36e7f4fe42b8ab56e0e2b7b8717045c9d90943"
+  },
+  "elapsed_seconds": 0.6410000000032596,
+  "native_runs": 0,
+  "native_saves": 0,
+  "limits": "Actual initial input only. Native cloth, saved replay/shell contacts, loop continuity, broad static preservation and author acceptance remain pending."
+}

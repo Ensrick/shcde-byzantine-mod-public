@@ -1,0 +1,41 @@
+{
+  "status": "PASS ORIENTED FIXED INPUT/ORDER/ROTATION AND4 NEGATIVE PROBES",
+  "actual_input_sha256": "07f65358650d365c91b73161e111fa4d855a00bcc0d4d1a43ee186e33682f864",
+  "connectivity": {
+    "status": "EXACT ORIENTED FIXED0_TO2",
+    "triangles": 8496,
+    "triangle_connectivity_sha256": "357a54ff6454825771915903784ecb4c89118ee387d036632d5048f11c3f735b",
+    "policy": "Cyclic triangle vertex rotation and triangle list ordering are ignored; diagonal, vertex IDs, multiplicity and winding are exact"
+  },
+  "positive_grouped_half_order": "EXACT",
+  "positive_cyclic_rotations_and_reverse_list": "EXACT",
+  "negative_probes": [
+    {
+      "name": "one_quad_diagonal_flip",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "one_quad_diagonal_flip: triangle connectivity/winding differs from fixed0-to2 input"
+    },
+    {
+      "name": "one_triangle_reversed_winding",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "one_triangle_reversed_winding: triangle connectivity/winding differs from fixed0-to2 input"
+    },
+    {
+      "name": "incomplete_fixed_triangle_selection",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "incomplete_fixed_triangle_selection: triangle connectivity/winding differs from fixed0-to2 input"
+    },
+    {
+      "name": "duplicate_and_missing_fixed_triangle",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "duplicate_and_missing_fixed_triangle: triangle connectivity/winding differs from fixed0-to2 input"
+    }
+  ],
+  "files": {
+    "fixed_triangle_connectivity.py": "77c0c89c413988d79b8a52bed7859137fdbf5ee425408a9ececfeacc122627eb",
+    "test_fixed_triangle_connectivity.py": "97456ebb04bf61047ba0448376eafa753270b629bb6fe357efed81ca0da1501e"
+  },
+  "native_runs": 0,
+  "native_saves": 0,
+  "limits": "Input connectivity only; actual native/saved241 connectivity and shell contacts remain pending."
+}
