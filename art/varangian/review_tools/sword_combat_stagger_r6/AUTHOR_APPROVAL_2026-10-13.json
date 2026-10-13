@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-10-13T20:50:20.602367+00:00",
+  "author_quote": "Good, next?",
+  "state": "3D-APPROVED_DISPLAYED_COMPLETE_SWORD_SHIELD_COMBAT_IDLE_R6",
+  "candidate": "art/varangian/review/sword_combat_stagger_r6/candidate_a.blend",
+  "candidate_sha256": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+  "videos": {
+    "game": {
+      "candidate_sha256": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+      "file": "combat_game_a.mp4",
+      "sha256": "6309db122654acf3f061010813aa1c91683f2c3a719cedec0da19c75ea421773",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    },
+    "quarter": {
+      "candidate_sha256": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+      "file": "combat_quarter_a.mp4",
+      "sha256": "46090d53f70a61b398ecce45331f9304a90aecb20bdfd19f11632a98beb2f585",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    },
+    "side": {
+      "candidate_sha256": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+      "file": "combat_side_a.mp4",
+      "sha256": "d9921fae24baf4fb9fa7b25e9dff14d4617cc6fd009a2ab286ed51b1e5388e3c",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    }
+  },
+  "preparation_receipt_sha256": "3255bd2492bd91975cb51d584cd3461138454215e1f94b73f07092ea70c78ee7",
+  "prepared_files_verified_unchanged": 91,
+  "scope": "Displayed complete3-second sword/shield combat guard quiet loop: right leg forward, left leg back, accepted R5 sword pose and original hands/grips retained. Other scoped relaxed/fidget/outfit/action approvals retained.",
+  "motion_approval_count": "9/9 displayed sword/shield required actions; fitting remains open",
+  "remaining_open": [
+    "Walking pommel/backing and shield/armor physical fitting",
+    "Inherited walking cloak fitting notes",
+    "All-loadout completion and complete-unit sprite export/install/in-game acceptance",
+    "One-handed axe complete combat guard/attacks/celebration/deaths/climb",
+    "Danish held-axe climb and remaining fitting/blood reviews"
+  ],
+  "next_unapproved_action": "One-handed axe/shield combat-ready idle; carry forward corrected normal hands/forearm shield support and accepted stance, audit axe-specific grasp/edge/clearance before full native review.",
+  "deployment": "No sprite export/install/runtime/game/desktop or automatic unit acceptance"
+}
