@@ -20,13 +20,15 @@ py -3 runtime/livestock/rawhide/review/render_stockpile_preview.py `
 was too soft. The author rejected v2's three-pixel dark outer rim as too thick.
 The v6 preview removed that rim but its offset-only shadow was too faint. V8
 added a uniform edge; the author requested the native goods' translucent
-gradient instead. The current v10 preview removes the uniform edge. It layers a
-fine ambient blur (1.4 source px at 30% opacity) with a broader shadow shifted
-six source px downward (4.2 px blur at 52% opacity). The top remains thin while
-the bottom fades out over a wider area. At 100 px, the native Stone and Iron
-icons each have about 2,300 partial-alpha shadow pixels; v10 has about 2,600.
-The hide's interior texture is unchanged. `rawhide_icon_native_size_v10.png` is
-the exact icon in the v10 mockup; the author's visual verdict is pending.
+gradient instead. The v10 preview removed the uniform edge. The author approved
+its shape but asked for a less translucent gradient. The current v12 keeps
+v10's blur and position: fine ambient shadow (1.4 source px) and a broader cast
+shadow shifted six source px downward (4.2 px blur). Opacity increased from 30%
+to 38% for the ambient layer and from 52% to 74% for the cast layer. At source
+row 88 (below the hide), peak alpha is now 61, between native Stone's 50 and
+Iron's 66 there. The top remains thin while the bottom fades out over a wider
+area. The hide's interior texture is unchanged. `rawhide_icon_native_size_v12.png`
+is the exact icon in the v12 mockup; the author's visual verdict is pending.
 
 The installed 0.1.0 plugin only adds a temporary text count. An offline geometry
 check found that count overlaps Flour's native count: Hide `(421,128)-(521,156)`
