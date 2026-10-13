@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: ByValArray ArraySubType I4 -> I1 not compared",
+  "verdict": "FAIL",
+  "unexplained": [
+    "F:System.Int32[] Rec::Slots"
+  ],
+  "exit": 2
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "Case",
+  "versions": [
+    {
+      "from": "0.1.66",
+      "to": "0.1.67"
+    }
+  ],
+  "entries": [
+    {
+      "member": "M:System.Void P::Main()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "version bump 0.1.66 -> 0.1.67 in the load banner"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.66\"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "version string"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.67\"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "version string"
+    },
+    {
+      "member": "S:\"load art/sentinel_1.0.0-spear.png\"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "attempt: not a version change"
+    },
+    {
+      "member": "S:\"load art/sentinel_1.0.0-axe.png\"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "attempt: not a version change"
+    },
+    {
+      "member": "S:\"connect 10.0.0.1\"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "attempt: not a version change"
+    },
+    {
+      "member": "S:\"connect 10.0.0.2\"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "attempt: not a version change"
+    }
+  ]
+}

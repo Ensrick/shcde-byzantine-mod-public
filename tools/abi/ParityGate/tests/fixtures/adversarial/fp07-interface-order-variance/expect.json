@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: interface implementation order sorted away (variant dispatch)",
+  "verdict": "FAIL",
+  "unexplained": [
+    "T:C"
+  ],
+  "exit": 2
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "Case",
+  "entries": [
+    {
+      "member": "M:System.Void SlotTable::.cctor()",
+      "kind": "method-body",
+      "class": "A4",
+      "reason": "W1 constants"
+    }
+  ]
+}

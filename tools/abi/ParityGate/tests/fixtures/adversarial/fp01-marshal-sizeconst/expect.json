@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: MarshalInfo rendered by NativeType only (ByValTStr SizeConst 16 -> 64)",
+  "verdict": "FAIL",
+  "unexplained": [
+    "F:System.String Rec::Name"
+  ],
+  "exit": 2
+}

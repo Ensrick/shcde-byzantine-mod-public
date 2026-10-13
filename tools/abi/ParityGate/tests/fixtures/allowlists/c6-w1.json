@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test c6: A4 is refused outside ByzantineHopliteBalance even for a constant-only table change.",
+  "entries": [
+    {
+      "member": "M:System.Void ParityFixture.Profile::.cctor()",
+      "kind": "method-body",
+      "class": "A4",
+      "reason": "W1-style stat table constants outside ByzantineHopliteBalance"
+    }
+  ]
+}

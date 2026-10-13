@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: A4 (W1) covers ByzantineStats.StatProfile..cctor in ByzantineHopliteBalance only (CLASS-MISMATCH expected).",
+  "entries": [
+    {
+      "member": "M:System.Int32 ParityFixture.Alpha::Scale(System.Int32)",
+      "kind": "method-body",
+      "class": "A4",
+      "reason": "attempt to use W1 outside a static constructor"
+    }
+  ]
+}

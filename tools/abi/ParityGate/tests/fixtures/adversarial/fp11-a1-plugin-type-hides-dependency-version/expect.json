@@ -1,0 +1,16 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass major: one A1 entry on the plugin type also excused a BepInDependency minimum version change",
+  "verdict": "FAIL",
+  "unexplained": [
+    "T:UnitsPlugin"
+  ],
+  "status": {
+    "T:UnitsPlugin|custom-attribute": "CLASS-MISMATCH"
+  },
+  "refs": [
+    "BepInEx"
+  ],
+  "exit": 2
+}

@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: custom-attribute order sorted away",
+  "verdict": "FAIL",
+  "unexplained": [
+    "T:Pipeline"
+  ],
+  "exit": 2
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: an A1 (version) entry must not excuse a changed multiplier (CLASS-MISMATCH expected).",
+  "versions": [
+    {
+      "from": "1.2.3",
+      "to": "1.2.4"
+    }
+  ],
+  "entries": [
+    {
+      "member": "M:System.Int32 ParityFixture.Alpha::Scale(System.Int32)",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "attempt to waive a constant change as a version change"
+    }
+  ]
+}

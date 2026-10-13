@@ -1,0 +1,19 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a5 negative.",
+  "entries": [
+    {
+      "member": "M:System.Void ParityFixture.Beta::add_Changed(System.EventHandler)",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "attempt: an event accessor is not a property accessor"
+    },
+    {
+      "member": "F:System.Int32[] ParityFixture.Alpha::Table",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "attempt: a static readonly field is not a backing field"
+    }
+  ]
+}

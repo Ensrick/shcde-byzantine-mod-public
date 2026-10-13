@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test c7: an A4 entry must not excuse a changed string in the static constructor (CLASS-MISMATCH expected).",
+  "entries": [
+    {
+      "member": "M:System.Void ParityFixture.Profile::.cctor()",
+      "kind": "method-body",
+      "class": "A4",
+      "reason": "attempt to waive a non-constant change"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ParityGate self-test helper. Built only by tests/selftest.py into its work folder. It rewrites a copy
+       of a built DLL with Mono.Cecil to produce the IL shapes the repository's IL injectors leave behind
+       (heraldry graft, quiet recipe, startup-art/hash copies) and the metadata changes C# cannot express. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+</Project>

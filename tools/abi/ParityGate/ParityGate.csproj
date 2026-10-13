@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ParityGate: static parity gate (G1) for the source re-baseline,
+       docs/issues/rebaseline-20261012/PLAN.md section 2. See README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RollForward>Major</RollForward>
+    <AssemblyName>ParityGate</AssemblyName>
+    <RootNamespace>ParityGate</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The self-test fixtures are separate projects; never compile them into the tool. -->
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+    <EmbeddedResource Remove="tests/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Same package and version as tools/abi/AbiCheck. -->
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+</Project>

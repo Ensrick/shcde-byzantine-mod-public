@@ -1,0 +1,24 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "Case",
+  "versions": [
+    {
+      "from": "0.1.66",
+      "to": "0.1.67"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version bump"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "assembly version attributes"
+    }
+  ]
+}

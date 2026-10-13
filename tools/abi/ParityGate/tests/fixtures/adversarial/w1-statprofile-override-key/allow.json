@@ -1,0 +1,12 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineHopliteBalance",
+  "entries": [
+    {
+      "member": "M:System.Void ByzantineStats.StatProfile::.cctor()",
+      "kind": "method-body",
+      "class": "A4",
+      "reason": "W1: Hoplite StatProfile table is dead code; Roster owns Hoplite HP"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: A4 accepted any .cctor of any plugin and any ldc change (newarr length here)",
+  "verdict": "FAIL",
+  "unexplained": [
+    "M:System.Void SlotTable::.cctor()"
+  ],
+  "status": {
+    "M:System.Void SlotTable::.cctor()|method-body": "CLASS-MISMATCH"
+  },
+  "exit": 2
+}

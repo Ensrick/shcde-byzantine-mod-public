@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass major: A3 accepted any body difference with exit 0 (hp > 0 -> hp >= 0)",
+  "verdict": "REVIEW",
+  "exit": 3,
+  "needsReview": [
+    "M:System.Boolean Gate::Allow(System.Int32)"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass major: one A:assembly entry excused both the identity version and AssemblyMetadata(\"MinimumScriptExtender\")",
+  "verdict": "FAIL",
+  "unexplained": [
+    "A:assembly"
+  ],
+  "status": {
+    "A:assembly|assembly-identity": "ALLOWED",
+    "A:assembly|custom-attribute": "CLASS-MISMATCH"
+  },
+  "exit": 2
+}

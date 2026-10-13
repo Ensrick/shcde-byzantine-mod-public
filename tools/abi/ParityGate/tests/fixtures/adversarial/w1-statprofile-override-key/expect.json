@@ -1,0 +1,13 @@
+{
+  "assembly": "ByzantineHopliteBalance",
+  "target": "library",
+  "finding": "A4 negative: a melee-override dictionary key (enum) is not a stat number",
+  "verdict": "FAIL",
+  "exit": 2,
+  "unexplained": [
+    "M:System.Void ByzantineStats.StatProfile::.cctor()"
+  ],
+  "status": {
+    "M:System.Void ByzantineStats.StatProfile::.cctor()|method-body": "CLASS-MISMATCH"
+  }
+}

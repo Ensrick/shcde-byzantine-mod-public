@@ -1,0 +1,14 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "notes": "Self-test b-units: the da5e9f37 recipe rebuilt with another SourceRevisionId, PathMap and compile order.",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion carries the SourceRevisionId"
+    }
+  ],
+  "baselineSha256": "da5e9f37d73a7f6fddf15bedfc0cf4c86d665a4b9c26064d57b750b479c2c363"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: wildcards are rejected when the allowlist is loaded (exit 1).",
+  "entries": [
+    {
+      "member": "M:* ParityFixture.Alpha::*",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "wildcard"
+    }
+  ]
+}

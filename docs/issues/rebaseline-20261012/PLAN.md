@@ -2,7 +2,7 @@
 
 2026-10-12. Repo shcde-byzantine-mod HEAD 756ea49e (main). Read-only investigation (Claude workflow: three tracers plus a synthesizer that re-ran the key checks); nothing was installed and the game was not launched. Tracer output: [TRACES.json](TRACES.json); scripts: [scripts/](scripts/).
 
-**Status: PROPOSED.** Steps A1 (author go), A2 (agreement with Sol on troop-DDS order) and A3 (parking other sessions' dirty copies) come first. Step G (ParityGate tooling, Claude-owned, no install) may start now.
+**Status: PROPOSED.** Steps A1 (author go), A2 (agreement with Sol on troop-DDS order) and A3 (parking other sessions' dirty copies) come first. Step G is done: `tools/abi/ParityGate` (schema 2, self-test 80/80, 2026-10-13); section 2 lists what changed from the first draft.
 
 Goal: every installed Units, Preview and speed-writer DLL rebuilds from committed source (`tools/abi/build_plugin_from_commit.py`, git archive) with installed behaviour preserved. After that, the fixes for PERF-02, V-15 and P-12 land as ordinary source diffs.
 
@@ -53,15 +53,19 @@ Out of scope:
   - Custom attributes equal except version attributes.
   - String literal set equal except version strings.
   - Deliverable: an ilspycmd decompile diff stored in `_work/rebaseline-<date>/`.
-- Every residual difference must match one allowlist entry (member + reason, no wildcards). Allowed classes:
-  - A1: version strings and attributes.
-  - A2: `public` -> `internal` on linked helper types, only if a build needs it (the Preview tracer did this; the reason is [unverified]).
-  - A3: algebraically equal owner expressions at listed sites. AbiMigrate R1/R2 shapes vs source `(byte)x.r_ControllableForPlayerId` / `x.r_ControllableForPlayerId`.
-  - A4: W1, the `StatProfile..cctor` constants in ByzantineHopliteBalance only. Hoplite cfg has Health/Melee/ArrowBolt=false (0adbc14b:983), and Roster owns Hoplite HP (:1032).
-- Self-test before first use:
-  - da5e9f37 vs the repro: PASS.
-  - A single planted constant change: FAIL.
-  - Ported-HEAD 87b56848 vs 178aedb3: FAIL with the known 31-type gap.
+- Every residual difference must match one allowlist entry (member + difference kind + reason, no wildcards; one entry covers one difference). The classes as built (allowlist schema 2; the tool's README is authoritative):
+  - A1: declared version changes only (`versions: [{from, to}]`), at the known places: assembly identity, AssemblyVersion/FileVersion/InformationalVersion, the BepInPlugin version argument, and exact tokens in literals. A changed BepInDependency minimum or TFM is not A1.
+  - A2: `public` -> `internal` on named types, only if a build needs it (the Preview tracer did this; the reason is [unverified]). The tool cannot prove a type is only a linked helper.
+  - A3: AbiMigrate R1/R2 owner shapes, machine-checked. Any other body under A3 gives verdict REVIEW (exit 3) unless the entry pins the reviewed diff by `reviewedDiffSha256`.
+  - A4: W1, ByzantineHopliteBalance `StatProfile..cctor` only, numeric stat arguments only (not array sizes, indexes or enum arguments). Hoplite cfg has Health/Melee/ArrowBolt=false (0adbc14b:983), and Roster owns Hoplite HP (:1032).
+  - A5 (new): leftovers of the IL injectors: unreferenced `*.CompilerMetadata` support types, and `[CompilerGenerated]`/InitOnly on one side of an accessor whose body is equal. `<*PrivateImplementationDetails>` classes are merged by content with no entry.
+  - A6 (new): patch shapes no C# reproduces (dead loads + pops; `dup` instead of a reloaded local), compared as expression trees with side-effect order kept.
+- Fold builds pin SDK 9.0.311 with a `global.json` (rollForward disable): SDK 9.0.102 already changes iterator Dispose codegen in Units. The report records the compiler from the PDB and the host SDK; the r135 base builds without a PDB, so the fold receipt records `dotnet --version`.
+- Self-test (`tools/abi/ParityGate/tests/selftest.py`, 80/80, re-run 2026-10-13 00:30 from a fresh folder):
+  - da5e9f37 vs the repro: PASS; the attribution of every installed layer pair (L1-L7, Preview R50 to FastHash) matches [TRACES.json](TRACES.json).
+  - Planted changes (constant, literal, call target, added method, swapped branch, marshalling, CLASS vs VALUETYPE, attribute order, type forwarders): FAIL.
+  - Ported HEAD (rebuilt with port214.py) vs 178aedb3: FAIL with the 31-type gap (the only added type is the GoodsMatch display class).
+  - A review fold of L1+L2 from committed sources against eb57a0a5 differs only in Drive and passes with one A6 entry, which settles the QuietPageTransition question below.
 
 **G2, ABI.** `tools/abi` AbiCheck against SE 2.14.1 (SHCDESE B170F163) must PASS, with warnings a subset of the installed DLL's (Units has 2 shared-site warnings).
 
@@ -78,7 +82,9 @@ Out of scope:
 
 **G4, release.** Build with `build_plugin_from_commit.py`, which gives a byte-reproducible hash. The receipt's sourceCommit is the fold commit. Do a rollback dry run (`tools/abi/rollback_abi_migration.py`) before the install.
 
-Fallback for any layer that fails G1 twice (for example, the QuietUI helper 07e57985 came from an uncommitted plan output, and whether the committed QuietPageTransition.cs compiles to it is [unverified]): commit the ilspycmd decompile of that installed member as its source, then re-run G1. It is our own assembly.
+Fallback for any layer that fails G1 twice: commit the ilspycmd decompile of that installed member as its source, then re-run G1. It is our own assembly. The fallback does not help the A6 shapes (recompiling the decompile does not give the patch's loads + pops or `dup`). The committed QuietPageTransition.cs does compile to the installed helper (ParityGate review fold, above).
+
+Per-step entries the gate run showed (README "Shapes and classes per step"): step 9 one A6 entry for `VanguardPitchScoop::Drive`; steps 12 and 18 A6 for the heraldry graft methods, writing a site with an effectful sprite value through a local first; steps 13 and 19 A5 for the FrameArt getters, their backing fields and the `ByzantineStartupArt.CompilerMetadata` types, and A2 for DeferredArt/DemandLoader; steps 14 and 20 A5 for the `ByzantineStartupHash.CompilerMetadata` types. Folding L1 needs `#pragma warning disable CS0649, CS0169` in SentinelGameplay (no IL change). `tools/abi/build_plugin_from_commit.py` does not pin the SDK yet; that is part of step 8.
 
 ## 3. Steps, in order (solo, sequential)
 
@@ -102,7 +108,7 @@ Fallback for any layer that fails G1 twice (for example, the QuietUI helper 07e5
    - Commit by pathspec through `tools/git/rowcommit.py`. Never use `git add -A`.
 
 **G. Gate tooling**
-4. Write ParityGate and the allowlist format, then run its self-test. This is 2 steps.
+4. Write ParityGate and the allowlist format, then run its self-test. Done 2026-10-13 (80/80).
 
 **B. Speed writers (unblocks P-12)**
 5. Roster commit 1: commit the untracked project and the three working-tree shared/stats files (5a008561, 048d12be, 09559f6b) as they are. Commit 2: fold the R78 constants and 0.1.4. Then G1 vs 754c3a81, which should leave A1 only.

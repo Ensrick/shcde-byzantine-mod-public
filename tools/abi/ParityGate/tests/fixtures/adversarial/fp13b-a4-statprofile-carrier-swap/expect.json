@@ -1,0 +1,13 @@
+{
+  "assembly": "ByzantineHopliteBalance",
+  "target": "library",
+  "finding": "false-pass minor: A4 accepted an enum carrier change (PIKEMAN -> ARCHER) in the StatProfile table",
+  "verdict": "FAIL",
+  "exit": 2,
+  "unexplained": [
+    "M:System.Void ByzantineStats.StatProfile::.cctor()"
+  ],
+  "status": {
+    "M:System.Void ByzantineStats.StatProfile::.cctor()|method-body": "CLASS-MISMATCH"
+  }
+}

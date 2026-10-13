@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: CLASS vs VALUETYPE encoding of a member reference not compared",
+  "verdict": "FAIL",
+  "unexplained": [
+    "A:typeref [mscorlib]System.DateTime"
+  ],
+  "exit": 2
+}

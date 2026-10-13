@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: ExportedTypes (type forwarders) not inventoried",
+  "verdict": "FAIL",
+  "unexplained": [
+    "R:exported System.Uri"
+  ],
+  "exit": 2
+}

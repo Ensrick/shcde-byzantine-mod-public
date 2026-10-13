@@ -1,0 +1,12 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "Case",
+  "entries": [
+    {
+      "member": "M:System.Boolean Gate::Allow(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "algebraically equal owner expression"
+    }
+  ]
+}

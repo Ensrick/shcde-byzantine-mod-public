@@ -1,0 +1,19 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a5: unreferenced CompilerMetadata attribute classes removed by a source build.",
+  "entries": [
+    {
+      "member": "T:ParityFixture.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector copy of a compiler-support attribute"
+    },
+    {
+      "member": "T:ParityFixture.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector copy of a compiler-support attribute"
+    }
+  ]
+}

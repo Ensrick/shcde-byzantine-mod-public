@@ -1,0 +1,7 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: an empty or partial baselineSha256 pins nothing and is rejected (exit 1).",
+  "entries": [],
+  "baselineSha256": ""
+}

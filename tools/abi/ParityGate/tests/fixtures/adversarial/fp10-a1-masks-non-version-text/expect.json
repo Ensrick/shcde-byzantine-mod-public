@@ -1,0 +1,20 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass major: A1 masked any dotted triple and any -suffix (\"-spear.png\" -> \"-axe.png\", 10.0.0.1 -> 10.0.0.2)",
+  "verdict": "FAIL",
+  "unexplained": [
+    "M:System.Void P::Main()",
+    "S:\"load art/sentinel_1.0.0-spear.png\"",
+    "S:\"load art/sentinel_1.0.0-axe.png\"",
+    "S:\"connect 10.0.0.1\"",
+    "S:\"connect 10.0.0.2\""
+  ],
+  "status": {
+    "M:System.Void P::Main()|method-body": "CLASS-MISMATCH",
+    "S:\"Byzantine units 0.1.66\"|string-literal-removed": "ALLOWED",
+    "S:\"Byzantine units 0.1.67\"|string-literal-added": "ALLOWED",
+    "S:\"connect 10.0.0.1\"|string-literal-removed": "CLASS-MISMATCH"
+  },
+  "exit": 2
+}

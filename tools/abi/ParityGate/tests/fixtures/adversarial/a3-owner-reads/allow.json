@@ -1,0 +1,18 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityOwner",
+  "entries": [
+    {
+      "member": "M:System.Boolean ParityOwner.Owners::Mine(SHCDESE.Interop.GameUnit*,System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "R1 owner read vs plain C# read"
+    },
+    {
+      "member": "M:System.Int32 ParityOwner.Owners::High(SHCDESE.Interop.GameUnit*)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "R2 owner high byte vs C# >> 8"
+    }
+  ]
+}

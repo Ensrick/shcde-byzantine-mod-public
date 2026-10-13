@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: an entry that matches nothing is reported as unused (a warning), and does not change PASS.",
+  "entries": [
+    {
+      "member": "M:System.Void ParityFixture.Alpha::DoesNotExist()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "deliberately unused"
+    }
+  ]
+}

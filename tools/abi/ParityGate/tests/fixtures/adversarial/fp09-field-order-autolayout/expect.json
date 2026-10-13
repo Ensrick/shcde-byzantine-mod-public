@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "not a false pass in the review: swapping initialized fields reorders the constructor stores, which FAIL; kept as a regression",
+  "verdict": "FAIL",
+  "exit": 2,
+  "unexplained": [
+    "M:System.Void Settings::.ctor()"
+  ]
+}

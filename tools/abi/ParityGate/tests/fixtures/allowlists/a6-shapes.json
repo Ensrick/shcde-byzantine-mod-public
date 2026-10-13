@@ -1,0 +1,43 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a6: the patched shapes against the natural C# folds.",
+  "entries": [
+    {
+      "member": "M:System.Void ParityFixture.Shapes::Paint(ParityFixture.SpriteRenderer,System.String)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "Graft.cs sprite shape (stloc tmp; dup; get_Color; ldloc tmp; Resolve)"
+    },
+    {
+      "member": "M:System.Void ParityFixture.Shapes::PaintNext(ParityFixture.SpriteRenderer)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "Graft.cs sprite shape, value with an effect"
+    },
+    {
+      "member": "M:System.Void ParityFixture.Shapes::Dress(ParityFixture.SpriteRenderer,System.Object)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "Graft.cs standing shape (dup; stloc renderer; castclass)"
+    },
+    {
+      "member": "M:System.Void ParityFixture.Shapes::Drive(ParityFixture.Unit*,System.Boolean)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call: loads and pops left"
+    },
+    {
+      "member": "M:System.Void ParityFixture.Shapes::DriveEffect(ParityFixture.Unit*,System.Boolean)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call, one argument with an effect"
+    },
+    {
+      "member": "M:System.Void ParityFixture.Shapes::PaintMade(System.String)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "Graft.cs sprite shape on a computed renderer"
+    }
+  ]
+}

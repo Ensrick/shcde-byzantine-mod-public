@@ -1,0 +1,49 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a1: version 1.2.3 -> 1.2.4 in the csproj and the const. Every touched difference has its own entry.",
+  "versions": [
+    {
+      "from": "1.2.3",
+      "to": "1.2.4"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "AssemblyVersion 1.2.3 -> 1.2.4"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyFileVersion and AssemblyInformationalVersion"
+    },
+    {
+      "member": "F:System.String ParityFixture.Alpha::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "const Version"
+    },
+    {
+      "member": "M:System.String ParityFixture.Alpha::Describe(System.Int32)",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "const Version folded into the log literal"
+    },
+    {
+      "member": "S:\" v1.2.3\"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "folded version literal (old)"
+    },
+    {
+      "member": "S:\" v1.2.4\"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "folded version literal (new)"
+    }
+  ]
+}

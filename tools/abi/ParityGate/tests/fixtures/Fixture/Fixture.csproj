@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ParityGate self-test fixture. Built only by tests/selftest.py, from a copy under %TEMP%.
+       net481 like the plugins (installed targeting pack, no package download).
+       FixtureOrder=reverse compiles the same files in the opposite order (different metadata order and,
+       through the partial class Gamma, different lambda ordinals). -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ParityFixture</AssemblyName>
+    <RootNamespace>ParityFixture</RootNamespace>
+    <Version>1.2.3</Version>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <FixtureOrder Condition="'$(FixtureOrder)' == ''">forward</FixtureOrder>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(FixtureOrder)' == 'forward'">
+    <Compile Include="src\Alpha.cs" />
+    <Compile Include="src\Beta.cs" />
+    <Compile Include="src\Delta.cs" />
+    <Compile Include="src\Gamma.Part1.cs" />
+    <Compile Include="src\Gamma.Part2.cs" />
+    <Compile Include="src\Profile.cs" />
+    <Compile Include="src\Shapes.cs" />
+    <Compile Include="src\Leftovers.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(FixtureOrder)' == 'reverse'">
+    <Compile Include="src\Leftovers.cs" />
+    <Compile Include="src\Shapes.cs" />
+    <Compile Include="src\Profile.cs" />
+    <Compile Include="src\Gamma.Part2.cs" />
+    <Compile Include="src\Gamma.Part1.cs" />
+    <Compile Include="src\Delta.cs" />
+    <Compile Include="src\Beta.cs" />
+    <Compile Include="src\Alpha.cs" />
+  </ItemGroup>
+</Project>

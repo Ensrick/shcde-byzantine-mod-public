@@ -1,0 +1,14 @@
+{
+  "assembly": "ParityOwner",
+  "target": "library",
+  "refs": [
+    "SHCDESE"
+  ],
+  "verdict": "PASS",
+  "exit": 0,
+  "finding": "A3 positive: R1 conv.u1 and R2 shr.un/conv.u1 shapes are machine-verified",
+  "status": {
+    "M:System.Boolean ParityOwner.Owners::Mine(SHCDESE.Interop.GameUnit*,System.Int32)|method-body": "ALLOWED",
+    "M:System.Int32 ParityOwner.Owners::High(SHCDESE.Interop.GameUnit*)|method-body": "ALLOWED"
+  }
+}

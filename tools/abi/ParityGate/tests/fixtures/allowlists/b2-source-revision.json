@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test b2: same source, different -p:SourceRevisionId. Only the +revision suffix of AssemblyInformationalVersion differs.",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion carries the SourceRevisionId"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a5: accessor [CompilerGenerated] and backing-field InitOnly.",
+  "entries": [
+    {
+      "member": "M:System.Int32 ParityFixture.Frame::get_Slot()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "patched getter kept [CompilerGenerated]"
+    },
+    {
+      "member": "F:System.Int32 ParityFixture.Frame::<Slot>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "patched backing field kept InitOnly"
+    }
+  ]
+}

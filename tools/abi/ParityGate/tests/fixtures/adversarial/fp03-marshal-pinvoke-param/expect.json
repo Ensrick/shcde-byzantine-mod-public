@@ -1,0 +1,10 @@
+{
+  "assembly": "Case",
+  "target": "exe",
+  "finding": "false-pass minor: P/Invoke LPArray SizeConst 10 -> 260 not compared",
+  "verdict": "FAIL",
+  "unexplained": [
+    "M:System.UInt32 P::GetCurrentDirectoryW(System.UInt32,System.Char[])"
+  ],
+  "exit": 2
+}

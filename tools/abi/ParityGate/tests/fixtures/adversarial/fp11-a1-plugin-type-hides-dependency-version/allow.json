@@ -1,0 +1,18 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "Case",
+  "versions": [
+    {
+      "from": "0.1.66",
+      "to": "0.1.67"
+    }
+  ],
+  "entries": [
+    {
+      "member": "T:UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.66 -> 0.1.67"
+    }
+  ]
+}
