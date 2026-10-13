@@ -1,0 +1,15 @@
+{
+  "reviewer": "Sol (ChatGPT Codex), static self-inspection",
+  "date": "2026-10-13",
+  "inspected": ["arm_side.png", "arm_oblique.png", "grip_detail.png"],
+  "coverage": "Current saved R99 attentive pose at frame 1, three static cameras only",
+  "observations": [
+    "Side and oblique images show shoulder, elbow, forearm, wrist and the actual saber mount.",
+    "Tight image exposes the existing fist, wrist, grip, guard and pommel without modifying or concealing them.",
+    "Head/horse may be cropped intentionally in these arm-specific views; full-model review remains in R99."
+  ],
+  "native_source_and_pose_unchanged": true,
+  "evidence": "receipt.json",
+  "author_review": "pending",
+  "not_a_new_motion_approval": true
+}

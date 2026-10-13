@@ -1,0 +1,3 @@
+- Render the current R99 right saber arm and hand at frame 1 from three close camera views.
+- Preserve the actual saved pose, original model and material graphs, and weapon/shield mounts; verify the native source remains unchanged.
+- This is static inspection only; R99 motion approval remains pending.
