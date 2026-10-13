@@ -1,0 +1,5 @@
+{
+  "status": "PREIMAGE REFUSAL; no pixels/native writes",
+  "reason": "Read/write-text port changed invariant checker line endings; expected frozen source byte digest880aa did not match",
+  "fix": "Copy unchanged checker/tint/pixel/codec modules as exact bytes before any recipe freeze. No checker semantics loosened."
+}

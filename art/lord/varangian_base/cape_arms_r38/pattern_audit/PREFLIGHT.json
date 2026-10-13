@@ -1,0 +1,31 @@
+{
+  "status": "GENERIC CONNECTIVITY AND PAIRED PREDICATE PREFLIGHT PASS",
+  "vertices": 1413,
+  "triangles": 2629,
+  "actual_input_triangle_sha256": "8294d1d103ee8409c9aae64f527aa46351f0a16fc73c0b19ad9207eb6fb4153d",
+  "cyclic_reorder": "ACCEPTED",
+  "negative_connectivity_probes": [
+    {
+      "probe": "reversed winding",
+      "status": "REJECTED"
+    },
+    {
+      "probe": "missing triangle",
+      "status": "REJECTED"
+    },
+    {
+      "probe": "duplicate replacing original",
+      "status": "REJECTED"
+    },
+    {
+      "probe": "out-of-range vertex",
+      "status": "REJECTED"
+    }
+  ],
+  "paired_predicate_fixtures": 64,
+  "paired_vs_original_boolean_results": "EXACT",
+  "original_predicate_sha256": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+  "native_solves": 0,
+  "native_saves": 0,
+  "limits": "Synthetic predicate/actual input contract only; saved shell contacts/self samples remain pending."
+}

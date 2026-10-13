@@ -1,0 +1,71 @@
+{
+  "status": "DIAGNOSTIC TRIPLET COMPLETE; full bank withheld pending root review",
+  "native_saves": 0,
+  "native_solves": 0,
+  "candidate_sha256": "5987786297939fe6318f79a9be88ae485013f03b4082a16a89e875db6f73e62a",
+  "media_freeze_sha256": "da40af514080647c34f1e77237b4a8a474d2abed57e784027f53153a6cff29f2",
+  "images": [
+    {
+      "view": "rear",
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\pattern_media\\media_pattern_v1_diagnostics\\review__rear\\rear_scene240.png",
+      "sha256": "fa6c784cb6e318a240e200355be799638a9687089b8f16fde452bd0bd9b41f79",
+      "receipt_sha256": "be657423dd95d195c78728c03b2e63cdefd1b8db325f329cf9d0409c1216e0c6",
+      "stills_receipt_sha256": "6552a07620781f3f94805a27f7ed199a14dc919569c67ef14fa7199633023e1d",
+      "scene_frame": 240,
+      "actual_raw_native_frame": 480,
+      "dimensions": [
+        640,
+        720
+      ]
+    },
+    {
+      "view": "right_side",
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\pattern_media\\media_pattern_v1_diagnostics\\review__right_side\\right_side_scene240.png",
+      "sha256": "9ac6131043f7f20371a7adfaeae88a233736d123e3bfe17c0db7ad1f955c07de",
+      "receipt_sha256": "29571a1f28f76a6f0b95056df424cc19d7aed3685ac51fa549038f067335e58d",
+      "stills_receipt_sha256": "e405c257720f368431a1d62d02a31e7fdc1b731e1584aa38ff642cb317365f89",
+      "scene_frame": 240,
+      "actual_raw_native_frame": 480,
+      "dimensions": [
+        640,
+        720
+      ]
+    },
+    {
+      "view": "rear_quarter",
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\pattern_media\\media_pattern_v1_diagnostics\\review__rear_quarter\\rear_quarter_scene300.png",
+      "sha256": "e753598f72fbfe2c5148677c74be7645aa149da2a5b9c8b2cf738bd695286290",
+      "receipt_sha256": "ea8487cb22889ad9a4e4bfdc05653a35e133e2d959eae80498b2d30fcc9189c6",
+      "stills_receipt_sha256": "ebc2ebdcaa31373841b06cac8826c5d12d7cb100aaa5be96fb01dcfd5b51bbc7",
+      "scene_frame": 300,
+      "actual_raw_native_frame": 540,
+      "dimensions": [
+        640,
+        720
+      ]
+    }
+  ],
+  "saved_replay_coverage": {
+    "source_actor_integer_phases": 121,
+    "cape_integer_phases": 121,
+    "cape_half_phases": 120,
+    "fittedUV": true,
+    "original_fixed_purple_gold_slots": true
+  },
+  "personal_pixel_review": {
+    "reviewer": "cape media agent",
+    "images_viewed": 3,
+    "observations": [
+      "Cape has larger vertical/back folds than R37, but broad central section is still fairly flat.",
+      "Front mantle has pulled into a narrow scarf-like strip across the shoulder with drooping front wing.",
+      "Rear and rear-quarter show pronounced inward boundary notches near the arms/waist and raised top corners.",
+      "Body purple/gold and arm scale remain visible/intact in these sampled views."
+    ],
+    "interpretation": "Cannot judge full motion, stiffness, weight, clipping or naturality from three stills. Root should inspect before full bank; no fixed/accepted claim."
+  },
+  "scope_limits": [
+    "No body/cape/arm-scale contact certification from media task.",
+    "No complete action review, seamless loop or author acceptance.",
+    "Measured raw loop gap49.698mm remains open."
+  ]
+}

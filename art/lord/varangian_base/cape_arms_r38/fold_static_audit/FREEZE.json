@@ -1,0 +1,62 @@
+{
+  "status": "FROZEN BEFORE INDEPENDENT FOLD002 CANDIDATE STATIC AUDIT",
+  "scripts_sha256": {
+    "audit.py": "726a199e087ec6ec426e310c5c63fc5a4f0e8003a8ebd947b966b989bcfb2249",
+    "prepare.py": "a310b10ca9ffc990fd38f1ae4f482e49a554c63aabe7f00673f955cecd6c214f",
+    "CLAIM.json": "e146b0dad7b972bcc5e85505c16dbbd163765b72d9e220f9ab68e250c7aacc7f"
+  },
+  "reference_recipe_sha256": "229737c1457f8673f25a6b8b311587227e001fe34d93951cb7a722efd0546edf",
+  "prior_full_audit_freeze_sha256": "eb5588668e7fc843b7a4729d995b6a325293d8a125ab78d4ae1a7b3e7e0afc9e",
+  "inputs_sha256": {
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_fold002_v1\\Lord_R38_Tailored_Cape_Walk.blend": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_fold002_v1\\build.json": "2fed90302f7057e29ef13df66e8a87bdac52a679aaffb0cc3478bdf774da0361",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_fold_trial.py": "6ff963adeccbdd221057876f7689df7e32e8e9877974d55555e260c35cd8167f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\FOLD002_V1_FREEZE.json": "9cf3841209426dc788ffff1bc6950eaeb748ca01177b74d2f2758b6891a2bd43",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\local_plan_v4\\PLAN.json": "1fb1fe540d4639f7529472be01e1424fa49948aeede7b5ee0d3141839e9acfc4",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\full_static_audit\\saved_v1\\STATIC_AUDIT.json": "38f712d2b93c365e94b601d29d1192ff2d9cc4a12a0e80ca07521c20ca2e6dc1",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\build.json": "db7cb2c4aad370e26c911d2798288a4e8e55f2761514041c5ef72a83c4409c5e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\build.py": "e2598badc091f6e5a0a3eabdf23dac6d65a03a24526371110b29517282e76e7d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\FREEZE.json": "a5c00fe85e26ba08f3d6ad711a3072660e223f6c8a21596b88d93796e806e0f6",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\attachment_review\\saved_v2\\source_state.json": "7aeca9acbe09dd5a90801b93e3ad3856f3023e00b738bc1e19fc8f5343ddd4a7",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\attachment_review\\saved_v2\\source_compact_controls.json": "1d8efea38c1bd4bffcab3a424fbab1a3956431bb933da80d34ac60d2a37ae391",
+    "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4"
+  },
+  "collectors_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r36\\attachment_review\\audit_saved.py": "b164aebc1daf05e233bf3e57d5ec840689b1a0914f0dde4cd704a6db8a8ff345",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\native_capture.py": "9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\guard.py": "775ea0290a5926068923025d2f75ec543c39ffd1170000ff24c90c7646e6572c"
+  },
+  "coordinate_exceptions": {
+    "Lord_R30_Proximal_Shoulder_Underlay_l": [
+      140,
+      36,
+      0.025
+    ],
+    "Lord_R30_Proximal_Shoulder_Underlay_r": [
+      140,
+      36,
+      0.025
+    ],
+    "Lord_R32_Elbow_Underlay_l": [
+      297,
+      64,
+      0.015
+    ],
+    "Lord_R32_Elbow_Underlay_r": [
+      320,
+      103,
+      0.015
+    ]
+  },
+  "garment_exception": "Exactly one linked new object/mesh/key/action after1413vertices/2629polygons/Basis+121replay-key and121action-curve validation; no other ID addition/removal allowed",
+  "source_original_typed_digest": "95411a882d90e3ab6feba16ea557c0c2fb25d5984e643552b62004a11f1f7a2d",
+  "source_supplemental_typed_digest": "9b4a61f82c2b09d136275c06d67e4dfc90f016176852098517fdf893991c9979",
+  "native_solves": 0,
+  "native_saves": 0,
+  "source_recaptures": 0,
+  "threads": 2,
+  "internal_seconds": 300,
+  "external_seconds": 600,
+  "scope": "Frozen collector schemas only. Audit-only source coordinate restoration and new garment removal are never saved; final candidate reopened. Motion/contact/cloth/visual/author acceptance remain separate."
+}

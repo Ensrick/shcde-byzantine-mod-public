@@ -1,0 +1,21 @@
+{
+  "scope": "Read-only first-cycle matched raw R37/R38 120,150,180,210, exact eight pins/fitted UV/topology and R34 actor. No native solve/save/filter/closed loop/Downloads/game claim. 16 static stills maximum.",
+  "repo_files": {
+    "art/lord/varangian_base/cape_arms_r38/probe_media/render_probe.py": "09859ef16ff5de3253b7aa3e271bdf0bde1dd515c32fb574cc7379f5065e768e",
+    "art/lord/varangian_base/cape_arms_r38/probe_media/cloth_preview.py": "dd58bd37ab382c87e8524cb1be9b150b5c41aee5ce32d94a9a1f4c61d5f1cc3d",
+    "art/lord/varangian_base/walk_cloak_r37/media_uniform_v1/cloth_preview.py": "52f9e0a0e65dc7ff6597a381bd0e78115de4cbab565657f3ed5ad4868e9ab1d9",
+    "art/lord/varangian_base/walk_cloak_r37/media_uniform_v1/media_common.py": "d15641ed4ea29895a9a52891617405beaf004bd55cab15db70f93ec3259a37eb",
+    "art/lord/varangian_base/walk_cloak_r37/media_uniform_v1/pixel_guard.py": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962",
+    "art/lord/varangian_base/walk_cloak_r37/uniform_input_v1/fixed_triangle_connectivity.py": "644ef8a542b8eba798ecc92210bb30fedcfb36d1477625584977165919d3ef1f",
+    "art/lord/varangian_base/walk_cloak_r37/uniform_input_v1/contact_gate_uniform.py": "6d191f57d193567fc79f6e90134e94842f376d1aad7ab2b20af3ad630fcddd3d",
+    "art/lord/varangian_base/cape_arms_r38/probe_media/render_probe_v2.py": "321f5bc992b17e59b76582e332e668cc783a0f9d39056a99cb0da062c31a94ff",
+    "art/lord/varangian_base/cape_arms_r38/probe_media/render_probe_v3.py": "567902cdcd1f6ce44d681ec30f8da3f9858575064e86db12303c361f1b382566"
+  },
+  "inherited_cloth_tint_source_sha256": "52f9e0a0e65dc7ff6597a381bd0e78115de4cbab565657f3ed5ad4868e9ab1d9",
+  "preceding_recipe_freeze_sha256": "f607a2f114153adca983d134a91d0455c0a6532409dc6b2346ede9c7b662ddf8",
+  "change": "Correctly compare raw native per-step bare SHA256 to bare canonical triangle bytes; checker digest includes dtype/shape prefix. Both enforce same exact oriented connectivity. v2 refused before render."
+}

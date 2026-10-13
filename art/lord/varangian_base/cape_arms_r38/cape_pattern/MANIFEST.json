@@ -1,0 +1,202 @@
+{
+  "status": "PROPOSED ARRAYS; NO NATIVE SOLVE OR VISUAL APPROVAL",
+  "source_actor_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "source_input": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\input_uniform_v1\\input.npz",
+  "source_input_sha256": "ec0f9e65202df47ae39ec071723ed5028d44d6b8747189948f1838469979913f",
+  "source_binding": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\pin_binding.npz",
+  "source_binding_sha256": "b6280c718c74847502d4abf3be31963d79bf8eb51c75dbddfbbbb53ddb0a0eac",
+  "recipe_sha256": "82e9f9b795df4e473e8263a287795f532032fba70ad3b8a1dba23841cad32c7a",
+  "output": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\cape_pattern\\candidate_v5\\input.npz",
+  "output_sha256": "cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a",
+  "vertices": 1413,
+  "triangles": 2629,
+  "edges": 4041,
+  "boundary_edges": 195,
+  "rest_area_m2": 1.1516173991867804,
+  "rest_dimensions_m": [
+    0.8245,
+    1.685,
+    0.0
+  ],
+  "initial_area_m2": 1.1512213330540455,
+  "initial_dimensions_m": [
+    0.8245,
+    0.7599395355720142,
+    1.065743441963599
+  ],
+  "flat_rest_triangle_flips": 0,
+  "flat_rest_degenerate_triangles": 0,
+  "boundary_self_crossings": 0,
+  "triangulated_area_matches_explicit_simple_boundary": true,
+  "euler_characteristic": 1,
+  "minimum_rest_angle_degrees": 23.153861455622692,
+  "edge_length_m": {
+    "min": 0.013305757843972896,
+    "p05": 0.029981694173378263,
+    "median": 0.03200000000000003,
+    "p95": 0.03202702463317983,
+    "p99": 0.042563511833542955,
+    "max": 0.05001973790443436
+  },
+  "signed_initial_edge_prestrain": {
+    "min": -0.018256153586860946,
+    "p05": -0.0019288917319406629,
+    "median": 0.0,
+    "p95": 7.184031147744463e-12,
+    "p99": 9.538148049159645e-12,
+    "max": 0.012263029313915874
+  },
+  "absolute_initial_edge_prestrain": {
+    "min": 0.0,
+    "p05": 0.0,
+    "median": 7.099876242477876e-13,
+    "p95": 0.0019288917319406629,
+    "p99": 0.0026588795440244395,
+    "max": 0.018256153586860946
+  },
+  "signed_initial_triangle_area_prestrain": {
+    "min": -0.02442709513694752,
+    "p05": -0.002958971809208344,
+    "median": -6.291633880550762e-13,
+    "p95": 1.0525136318051409e-11,
+    "p99": 1.2717382702476243e-11,
+    "max": 0.0017207103007002011
+  },
+  "prestrain_convention": "initial3D_length / flat_rest_length -1; triangle area uses same convention",
+  "pin_remap": [
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      19,
+      25
+    ],
+    [
+      20,
+      26
+    ],
+    [
+      35,
+      42
+    ],
+    [
+      36,
+      43
+    ]
+  ],
+  "pin_positions_exact_source_array": true,
+  "bound_targets_transforms_exact_source_arrays": true,
+  "binding_math_maximum_error_m": 6.640671209358554e-08,
+  "phase0_anchor_vs_frozen_target_maximum_error_m": 1.7671994925130254e-07,
+  "uv": "Per triangle corner [0,1] analytic cut-sheet UV; same winding as triangles. New UVs require material-scale visual review.",
+  "parameterization": {
+    "grid_spacing_m": 0.032,
+    "neck_radius_m": 0.16,
+    "neck_front_gap_rad": 0.29288580019925625,
+    "outer_control_points_m": [
+      [
+        -0.053,
+        -0.335
+      ],
+      [
+        -0.3,
+        -0.3
+      ],
+      [
+        -0.46,
+        0.1
+      ],
+      [
+        -0.485,
+        0.35
+      ],
+      [
+        -0.425,
+        1.35
+      ],
+      [
+        0.425,
+        1.35
+      ],
+      [
+        0.485,
+        0.35
+      ],
+      [
+        0.46,
+        0.1
+      ],
+      [
+        0.3,
+        -0.3
+      ],
+      [
+        0.053,
+        -0.335
+      ]
+    ],
+    "rest_axes": "X cross-grain; Y neck/front-to-longback; Z=0. Initial world +Y rear, +Z up.",
+    "outer_control_points_x_scale": 0.85,
+    "neckline_cut_controls_m": [
+      [
+        -0.024653883414454986,
+        -0.1671463241928117
+      ],
+      [
+        -0.049260020008834095,
+        -0.15285121356802886
+      ],
+      [
+        -0.02551274635014076,
+        0.15753974305396445
+      ],
+      [
+        -1.9081958235744878e-17,
+        0.15999999999999998
+      ],
+      [
+        0.025512746350140725,
+        0.15753974305396445
+      ],
+      [
+        0.05007139621802323,
+        0.15029310427727768
+      ],
+      [
+        0.049260020008834046,
+        -0.14976269023457542
+      ],
+      [
+        0.024653883414455048,
+        -0.15685124641463336
+      ]
+    ],
+    "neckline_angular_radius_interpolation": "Linear between8source-derivedcutcontrols; nooriginalsurfaceflattening",
+    "neckline_world_inverse_mapping": "restX=sourceX-.015; restY=.160+((sourceY-.080)-.160)/cos(.240)",
+    "placement": "Front rigidtilt0.240rad isometric; smooth cylindricalbackfold beyondrestY=.16 terminalangle1.45rad. Exact8sourceanchors have onlysmallZresiduals26mmcompactfit."
+  },
+  "recommended_native_mass_per_vertex_kg": 0.0018984430290162775,
+  "recommended_native_air_damping": 1.099787685774947,
+  "original34_static_gate": "PASS",
+  "original34_crossing_pairs": 0,
+  "limits": [
+    "This is a new tailored cape design, not an author-approved silhouette.",
+    "Loose initial3D is not a drape; actual nativewarmup/carry required on correctedarmorv2.",
+    "Static gate uses original34equipped surfaces only, not updatedarms. No solver run or saved scene.",
+    "Original cape material/PBR/teamcolor must be reused by import, then visually reviewed.",
+    "No body, originalcape, game, desktop, source scene or other candidate modifications."
+  ]
+}

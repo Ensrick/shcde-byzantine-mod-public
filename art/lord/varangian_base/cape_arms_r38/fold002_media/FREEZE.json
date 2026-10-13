@@ -1,0 +1,107 @@
+{
+  "schema": "R38 fold002 diagnostic-only media recipe freeze v1",
+  "created_utc": "2026-10-13T19:27:29.415660+00:00",
+  "status": "RECIPE FROZEN BEFORE PIXELS; ACTUAL COMPLETED NATIVE BINDING REQUIRED",
+  "production_recipes": {
+    "media_common.py": "cb368aa8b670115ac45c46bf58de0b25cc8f8121a8a2525dd8cde70a1969d05e",
+    "cloth_preview.py": "18f41083e83ed7df091d30c0168562e59cc8a58f2cd9fc671a256e2002ca09a8",
+    "render.py": "e8ac023ba51a6d969c37ecbdca15ecdad5f222669e0bcab0710dd3af19d19dd5",
+    "DEPENDENCIES.json": "ab43b5d528ea84993b7e3673b20d6b57c75eda8add5a983e662f6450ab7686a1",
+    "pixel_guard.py": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+    "fixed_triangle_connectivity.py": "880aa30b71d97adaf13070c57335c308035f5f084f50e4daee25e99619ba2330",
+    "bind_candidate.py": "d0ef41ccfb3d160cfc1df73c671941ee22204f62512f890d6eb062bd9cb6cdc6"
+  },
+  "dependencies": {
+    "repo_files": {
+      "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+      "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+      "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+      "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962",
+      "art/lord/varangian_base/cape_arms_r38/MASS4_V1_FREEZE.json": "7d18756c03dbaf3dc8c01ede12b29bc6649b345fdf16350f133677b53b50e055",
+      "art/lord/varangian_base/cape_arms_r38/build_pattern_mass_trial.py": "68f4d472a1602ef68a1c9767c94179f7ecd44ff57f750d5e66e4620e914e90fd",
+      "art/lord/varangian_base/cape_arms_r38/MASS_TRIAL_DERIVATION.json": "27e35010c1ebf5116aac57b19c1fb4dc841eedd6a0a5ef85ed49f2cae862eb0a",
+      "art/lord/varangian_base/cape_arms_r38/fold002_media/fixed_triangle_connectivity.py": "880aa30b71d97adaf13070c57335c308035f5f084f50e4daee25e99619ba2330",
+      "art/lord/varangian_base/cape_arms_r38/FOLD002_V1_FREEZE.json": "9cf3841209426dc788ffff1bc6950eaeb748ca01177b74d2f2758b6891a2bd43",
+      "art/lord/varangian_base/cape_arms_r38/build_pattern_fold_trial.py": "6ff963adeccbdd221057876f7689df7e32e8e9877974d55555e260c35cd8167f",
+      "art/lord/varangian_base/cape_arms_r38/mass_recipe_guard.py": "2397500e3aa2604e482bf021bc1cefe8b3ac114be3e3fd13be1497d2c34974aa"
+    },
+    "package_runtime": {
+      "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "numpy": {
+        "version": "2.5.1",
+        "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+      },
+      "PIL": {
+        "version": "12.2.0",
+        "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+      }
+    },
+    "render_runtime": {
+      "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+      "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+      "numpy_version": "1.26.4",
+      "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+      "pillow_available": false,
+      "native_pixel_backend": "bpy image.pixels",
+      "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+    }
+  },
+  "package_runtime": {
+    "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy": {
+      "version": "2.5.1",
+      "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+    },
+    "PIL": {
+      "version": "12.2.0",
+      "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    }
+  },
+  "readme_sha256": "e84c90bca49b5671ab6d1976c44c8279b98f4efbd1b2bbac9229aa871584ba6c",
+  "preparation_helpers_sha256": {
+    "prepare_port.py": "17a00f96ab2201254f66ad30b10fc3bc7f55fa1b895ea2ab0b1c03fe78d09939",
+    "freeze_recipe.py": "1ad0db552c4e6d441e475f5eb539c247e26d828897e009768b6d29d611d57a05"
+  },
+  "upstream_provenance_sha256": "bc80c6849ca447d5c49b2035a2b215ed72dbef5173b7887ea99d4dfb17a085dd",
+  "native_dispatch_freeze": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\FOLD002_V1_FREEZE.json",
+  "native_dispatch_freeze_sha256": "9cf3841209426dc788ffff1bc6950eaeb748ca01177b74d2f2758b6891a2bd43",
+  "intended_candidate": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_fold002_v1\\Lord_R38_Tailored_Cape_Walk.blend",
+  "native_binding_before_pixels": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_media\\NATIVE_INPUTS.json",
+  "actor_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "pattern_input_sha256": "cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a",
+  "baseline_setup_sha256": "37afc0a1a095ee8d71b0a800b9a7b358182f12bb162816bf14aea82387d5f7a9",
+  "changed_solver_parameter": {
+    "parent": "mass4_v1",
+    "bending_damping_old": 0.02,
+    "bending_damping_new": 0.002
+  },
+  "baseline_proof_dependencies_restored": 13,
+  "inverse_exact_native_recipe_parity_verified": true,
+  "runtime_executable_sha256": {
+    "Blender4.4": "fd21f4b9f9e7ae317d5bb7f27eada83aab3952cb27e245d0e3f8ab810eb277b5"
+  },
+  "diagnostics": {
+    "rear": 240,
+    "right_side": 240,
+    "rear_quarter": 300,
+    "dimensions": [
+      640,
+      720
+    ],
+    "cycles_samples": 16,
+    "full_bank_allowed": false
+  },
+  "saved_scene_opening_observation_required": [
+    "use_gravity",
+    "gravity",
+    "render.frame_map_old",
+    "render.frame_map_new"
+  ],
+  "pixel_guard_sha256": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+  "preimage_check_coverage": "Actual runtime/dependencies/source/input/gate/native freeze and baseline setup hashes; unchanged upstream modules; Python AST syntax. Completed native data binding and actual saved actor/replay/UV/material/pixel checks are pending until candidate exists.",
+  "storage": {
+    "estimated_three_stills_receipts_upper_bound_bytes": 20000000,
+    "D_free_bytes": 153900548096
+  },
+  "limits": "Three diagnostic stills only. No complete motion, contact, loop/naturalness/author acceptance or physical mass calibration claim. No native solve/save, model/source changes, Downloads scratch or game/Desktop."
+}

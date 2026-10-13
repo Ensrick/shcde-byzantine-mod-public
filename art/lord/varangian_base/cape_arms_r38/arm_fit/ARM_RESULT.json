@@ -1,0 +1,91 @@
+{
+  "status": "PROPOSED V2 ARM SUPPORT FIT; NARROW SAVED AND TWO-ANGLE PROOF CHECKS PASS; FULL TYPED/MOVING/AUTHOR REVIEW PENDING",
+  "candidate": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+  "candidate_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "evidence": {
+    "v2_build": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\build.json",
+      "sha256": "db7cb2c4aad370e26c911d2798288a4e8e55f2761514041c5ef72a83c4409c5e"
+    },
+    "v2_audit": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_audit_v2\\AUDIT.json",
+      "sha256": "f8106af2b30084c8f54cbf08e874e573a09a9d1acfc82a4f3a7f86068cc1fd64"
+    },
+    "v2_coverage": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_coverage_v2\\COVERAGE.json",
+      "sha256": "72b16049cbc817319a212fdb243e8f276c47bdba22813657e0af6599ad9485a8"
+    },
+    "v2_witness": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_witness_v2\\WITNESS_RESULT.json",
+      "sha256": "b9e266926155fa8b55b39e86131145ff7e631e67020bc48b584d8c337892ae35"
+    },
+    "v2_plan": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\local_plan_v4\\PLAN.json",
+      "sha256": "1fb1fe540d4639f7529472be01e1424fa49948aeede7b5ee0d3141839e9acfc4"
+    },
+    "v2_proof": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_proof_v2\\candidate\\render.json",
+      "sha256": "72720745e29c19c0d0181fef15082415825eca6b2fa840bedc31385966158fe7"
+    },
+    "source_proof": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_proof_v1\\source\\render.json",
+      "sha256": "046e80ef0438363ad349f28d3bde1a254c58f279c87401fbe40116afcb6e7cc0"
+    },
+    "v1_audit": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_audit_v1\\AUDIT.json",
+      "sha256": "7f80583993f0162ab03adb0be89b0e7f04a5eb6cf3b45cb49fc51e4af041c135"
+    },
+    "v1_coverage": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_coverage_v1\\COVERAGE.json",
+      "sha256": "6d3f5bcf724e26ee9ad3ed7746803197a6a022a9a9159ae22cde69fd9c75e29b"
+    },
+    "refused_radial_plan": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\local_plan_v2\\PLAN.json",
+      "sha256": "8d13ffa67bc6ea4c0145a5ec8eb66b1383aec516c1b95f9c5292abebc465e1b2"
+    },
+    "refused_broad_plane_plan": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\local_plan_v3\\PLAN.json",
+      "sha256": "0f577e209abf1504eff5ea7a4d4ab39119a7052ce58723a73446fc6e72f7aeb8"
+    },
+    "native_response": {
+      "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\response_v1\\RESPONSE.json",
+      "sha256": "3b5e2dc7ed61fc07d321667769f0bc8aaa509e1102df5a62fa18a68caaceadb6"
+    }
+  },
+  "original_protected_visible_meshes": 37,
+  "full_rigs": 4,
+  "motion_phases": {
+    "integer": 121,
+    "half": 120,
+    "total": 241
+  },
+  "changed_coordinate_counts": {
+    "shoulder_left": 36,
+    "shoulder_right": 36,
+    "elbow_left": 64,
+    "elbow_right": 103
+  },
+  "maximum_source_displacements_m": {
+    "shoulder": 0.018596586686114133,
+    "elbow": 0.012202063891049723
+  },
+  "source_caps_m": {
+    "shoulder": 0.025,
+    "elbow": 0.015
+  },
+  "decorated_metal_witnesses": {
+    "actual_saved_points": 240,
+    "original_r34_outside": 240,
+    "minimum_native_inward_clearance_m": 0.0014998977575725221
+  },
+  "joint_sectors_lost": 0,
+  "personally_opened_v2_proofs": [
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_proof_v2\\candidate\\front_240.png",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_proof_v2\\candidate\\right_side_301.png"
+  ],
+  "observations": "Broad purple shoulder/neckguard and upper-scale overlays absent in these two proof stills. Small purple support inside actual bent-elbow opening retained. Rear shoulder connection opening held. No palette/grip/metal/body change visible.",
+  "remaining": "Full original typed RNA inventory, complete equipped multi-angle moving review, cape resimulation/contact review and author acceptance remain root-owned. Compact signatures and sampled ring/witness checks are bounded; no zero-all-contact, other-action, sprite or game-ready claim.",
+  "native_source_overwrites": 0,
+  "runtime_game_desktop_changes": 0
+}

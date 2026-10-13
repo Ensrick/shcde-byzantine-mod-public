@@ -1,0 +1,84 @@
+{
+  "status": "RUNNING",
+  "process_id": 17808,
+  "stages": [
+    {
+      "stage": "started",
+      "elapsed_seconds": 0.2339999999385327
+    },
+    {
+      "stage": "raw/header/fixed topology/UV/saved keys and original8 authority validated",
+      "elapsed_seconds": 56.34399999992456,
+      "native_samples": 481,
+      "selected": [
+        360,
+        480
+      ]
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 56.64099999994505,
+      "completed_integer_phases": 1
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 113.84399999992456,
+      "completed_integer_phases": 21
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 338.39099999994505,
+      "completed_integer_phases": 41
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 438.8279999999795,
+      "completed_integer_phases": 61
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 444.31299999996554,
+      "completed_integer_phases": 81
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 447.43799999996554,
+      "completed_integer_phases": 101
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 450.155999999959,
+      "completed_integer_phases": 121
+    },
+    {
+      "stage": "all121 sourceArmv2 actor/fullrig phases exact",
+      "elapsed_seconds": 450.1720000000205,
+      "visible_meshes": 41,
+      "rigs": 4
+    },
+    {
+      "stage": "all241 raw/fixed replay and8 original binding targets exact",
+      "elapsed_seconds": 466.625,
+      "maximum_replay_error_m": 1.2644054553268208e-07
+    },
+    {
+      "stage": "actual full shell contact progress",
+      "elapsed_seconds": 467.76599999994505,
+      "integer_phases": 1,
+      "baked_pairs": 0,
+      "extra_pairs": 0
+    },
+    {
+      "stage": "actual full shell contact progress",
+      "elapsed_seconds": 487.780999999959,
+      "integer_phases": 21,
+      "baked_pairs": 0,
+      "extra_pairs": 0
+    }
+  ],
+  "native_saves": 0,
+  "native_solves": 0,
+  "source_recaptures": 0,
+  "static_preservation": "SEPARATE CERTIFIED ARM-V2 FULL TYPED RECEIPT; NOT RE-RUN HERE",
+  "limits": "Sampled actor/replay/shell/bindings only; no continuous/coplanar/containment/author/loop or other-action certificate."
+}

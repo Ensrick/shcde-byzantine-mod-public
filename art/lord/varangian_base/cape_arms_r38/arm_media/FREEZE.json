@@ -1,0 +1,73 @@
+{
+  "status": "FROZEN ArmV2 capeless carry review; no cape/source/physics edits",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend",
+  "source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "actor_phase_receipt": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_v5_native_v2\\source_actor_phases.json",
+  "actor_phase_sha256": "7883ee5e1fc886bbff829e2037338275dede12def5ceb673aa6eb3506ed31929",
+  "repo_files": {
+    "art/lord/varangian_base/cape_arms_r38/arm_media/media_common.py": "6d74b7fc0e8c91bcb00a47cc7de2304432811151cd6e745bd35567ae05fa0cb3",
+    "art/lord/varangian_base/cape_arms_r38/arm_media/package.py": "477be1deb00235cc3f74548dad39b4c402abdc4826d839d05dc3eedc6b7a6a60",
+    "art/lord/varangian_base/cape_arms_r38/arm_media/pixel_guard.py": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+    "art/lord/varangian_base/cape_arms_r38/arm_media/render.py": "b6afd92112994232ffa793bdf44b597a045d7afde60556134d9b341ec00cb513",
+    "art/lord/varangian_base/cape_arms_r38/arm_media/video_io.py": "26a9531b399e5a6edb74442d8ab9aa37b5609db5ddfb5dd87d572abe00442975",
+    "art/lord/varangian_base/cape_arms_r38/pattern_media/media_common.py": "ce9d25c6b12b62e1b07644bce1db198411735e59ae045c2d845648f477b21c9d",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962"
+  },
+  "executables": {
+    "C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe": "fd21f4b9f9e7ae317d5bb7f27eada83aab3952cb27e245d0e3f8ab810eb277b5",
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\youtube-dl-gui\\resources\\app.asar.unpacked\\binaries\\ffprobe.exe": "ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec"
+  },
+  "package_runtime": {
+    "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy": {
+      "version": "2.5.1",
+      "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+    },
+    "PIL": {
+      "version": "12.2.0",
+      "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    }
+  },
+  "render_runtime": {
+    "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+    "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+    "numpy_version": "1.26.4",
+    "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+    "pillow_available": false,
+    "native_pixel_backend": "bpy image.pixels",
+    "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+  },
+  "views": {
+    "front": [
+      0,
+      -4,
+      0.1
+    ],
+    "right_quarter": [
+      -3,
+      -4,
+      0.1
+    ],
+    "rear_quarter": [
+      -3,
+      4,
+      0.1
+    ]
+  },
+  "frames_each": 60,
+  "fps": 30,
+  "duration_seconds": 2,
+  "dimensions": [
+    480,
+    576
+  ],
+  "samples": 8,
+  "source_pose_validation": "Exact source phase at every rendered image; all121source-phase proof required before packaging",
+  "output": "D:/CodexArtWork/Lord_Cape_Arms_R38/arm_media",
+  "native_saves": 0,
+  "native_solves": 0
+}

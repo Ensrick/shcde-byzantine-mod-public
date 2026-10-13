@@ -117,3 +117,18 @@ Evidence: [R36 proposal](walk_cloak_r36/PROPOSED_REVIEW.json), [finished native 
 - [ ] Self/continuous/half-frame body contacts, other action cloth, sprites/export/install/game.
 
 Evidence: [R37 proposal](walk_cloak_r37/PROPOSED_REVIEW.json), [review and reproducible correction method](walk_cloak_r37/WEIGHT_REVIEW.md).
+## R38 arm fit and partial cape correction (2026-10-13)
+
+- [x] R37 stiffness/arm-clipping rejection recorded; all original sources and failed trials retained.
+- [x] Exact239 support-cloth coordinates fitted beneath scales;658 complement vertices, coverage, rig/fists/materials/weights and armor retained.
+- [x] Full captured-static and241-phase actor/motion checks; inherited rear shadow opening separately verified.
+- [x] Three complete arm-fit views and two complete cape views at unchanged carry speed, all300 decoded component frames independently inspected.
+- [x] Selected genuine481-sample cape; full121 integer2mm-shell walk scan,4719 observations against39 nonempty surfaces, no measured crossing pairs.
+- [x] Five sampled self-contact phases clear; empty donor IDs and untested temporal/contact limits explicitly documented.
+- [x] Independent original captured-static digests exact after four declared support-cloth coordinate exceptions and validated additive cape IDs.
+- [ ] Author arm-fit verdict; prior model/action approvals remain valid.
+- [ ] Natural cape: raised front collar/wing and angular upper/waist folds remain visible.
+- [ ] Loop visual/velocity continuity; measured endpoint gap11.140mm maximum/1.706mm RMS within positional ceiling, not forced closed.
+- [ ] Full self/subframe/continuous clearance, other-action cloth, sprites/export/install/game.
+
+Evidence: [R38 exact sources/results/media/limits](cape_arms_r38/PROPOSED_REVIEW.json), [reproducible correction and failure prevention](cape_arms_r38/README.md).

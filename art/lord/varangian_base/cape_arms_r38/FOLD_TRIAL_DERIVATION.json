@@ -1,0 +1,13 @@
+{
+  "parent_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_mass_trial.py",
+  "parent_sha256": "68f4d472a1602ef68a1c9767c94179f7ecd44ff57f750d5e66e4620e914e90fd",
+  "new_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_fold_trial.py",
+  "new_sha256": "6ff963adeccbdd221057876f7689df7e32e8e9877974d55555e260c35cd8167f",
+  "replacement": [
+    "cs.bending_stiffness=.006; cs.bending_damping=.02;",
+    "cs.bending_stiffness=.006; cs.bending_damping=.002;"
+  ],
+  "baseline_build_sha256": "3cca157738fda09cdea3dbf077596d2e7cbbd9dec70da689678b6a0bbc932694",
+  "restored_baseline_evidence_guards": true,
+  "new_dependency_count": 16
+}

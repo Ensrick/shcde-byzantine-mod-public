@@ -1,0 +1,29 @@
+{
+  "repo_files": {
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962",
+    "art/lord/varangian_base/cape_arms_r38/pattern_media/fixed_triangle_connectivity.py": "880aa30b71d97adaf13070c57335c308035f5f084f50e4daee25e99619ba2330"
+  },
+  "package_runtime": {
+    "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy": {
+      "version": "2.5.1",
+      "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+    },
+    "PIL": {
+      "version": "12.2.0",
+      "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    }
+  },
+  "render_runtime": {
+    "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+    "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+    "numpy_version": "1.26.4",
+    "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+    "pillow_available": false,
+    "native_pixel_backend": "bpy image.pixels",
+    "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+  }
+}

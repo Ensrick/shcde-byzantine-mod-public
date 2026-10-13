@@ -1,0 +1,220 @@
+{
+  "status": "INHERITED DARK REAR SLOT CONFIRMED IN BOUNDED SOURCE240 CAMERA COMPARISON; NOT CAUSED OR WIDENED IN THE CITED CORE BY ARM V2",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "candidate_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "actual_native_files_unchanged": true,
+  "comparison": {
+    "path": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\rear_review_v1\\REAR_COMPARISON.json",
+    "sha256": "9c7c7759485dcf87a2fb715591fc00bb6f4a066fc2dc91506ab6f634fa37db3d"
+  },
+  "recipe": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\rear_review\\check.py",
+    "sha256": "5b67a192832e31cd8e8c47e6789f83e1617bee96b833d8431524249699d50007"
+  },
+  "media_png_sha256": "fb2ad8dee93567fdedf01e319362f08c681a969336f1078a82064bcce6b7b220",
+  "core_pixel_roi_exclusive": [
+    232,
+    210,
+    249,
+    252
+  ],
+  "core_rays": 714,
+  "core_owner_or_world_point_changes": 0,
+  "core_missing_surface_rays": 0,
+  "core_owner_counts": {
+    "Lord_R14_Lamellar_Torso": 404,
+    "Lord_R17_Neck_and_Upper_Chest_Guard": 4,
+    "Lord_R30_Scale_shoulder_r": 160,
+    "Lord_R30_Proximal_Shoulder_Underlay_r": 96,
+    "Male_Peasant_Body": 50
+  },
+  "interpretation": "The dark cited slot lies behind an unchanged shoulder/cuirass armor-shell opening. All714 rays hit unchanged support cloth, inner torso, armor or body in both R34 and V2; dark examples have actual candidate RGB near0.004. It is principally an inherited shadowed inner-surface view, not loss of arm geometry.",
+  "wider_roi_exclusive": [
+    218,
+    195,
+    273,
+    271
+  ],
+  "wider_source_cloth_to_empty_rays": 28,
+  "wider_change_pixel_bounds_inclusive": [
+    263,
+    209,
+    272,
+    221
+  ],
+  "wider_interpretation": "These28 changed rays lie at the outside/front shoulder silhouette, outside the cited dark slot. The removal of protruding source cloth changes that outline; do not claim the entire rear projection or all rear cloth coordinates are unchanged.",
+  "examples": [
+    {
+      "pixel": [
+        237,
+        225
+      ],
+      "source": {
+        "object": "Lord_R30_Proximal_Shoulder_Underlay_r",
+        "native_triangle": 181,
+        "native_polygon": 181,
+        "world": [
+          -0.12946271896362305,
+          0.1474461555480957,
+          1.2470364570617676
+        ],
+        "distance": 4.768870830535889
+      },
+      "candidate": {
+        "object": "Lord_R30_Proximal_Shoulder_Underlay_r",
+        "native_triangle": 181,
+        "native_polygon": 181,
+        "world": [
+          -0.12946271896362305,
+          0.1474461555480957,
+          1.2470364570617676
+        ],
+        "distance": 4.768870830535889
+      },
+      "changed": false,
+      "actual_candidate_rgb": [
+        0.003921568859368563,
+        0.0,
+        0.003921568859368563
+      ]
+    },
+    {
+      "pixel": [
+        233,
+        230
+      ],
+      "source": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 26,
+        "native_polygon": 26,
+        "world": [
+          -0.1748206615447998,
+          0.23165059089660645,
+          1.2311292886734009
+        ],
+        "distance": 4.6746296882629395
+      },
+      "candidate": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 26,
+        "native_polygon": 26,
+        "world": [
+          -0.1748206615447998,
+          0.23165059089660645,
+          1.2311292886734009
+        ],
+        "distance": 4.6746296882629395
+      },
+      "changed": false,
+      "actual_candidate_rgb": [
+        0.250980406999588,
+        0.21568629145622253,
+        0.16470588743686676
+      ]
+    },
+    {
+      "pixel": [
+        239,
+        232
+      ],
+      "source": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 1649,
+        "native_polygon": 1649,
+        "world": [
+          -0.005865335464477539,
+          -0.029213428497314453,
+          1.217808485031128
+        ],
+        "distance": 4.984898567199707
+      },
+      "candidate": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 1649,
+        "native_polygon": 1649,
+        "world": [
+          -0.005865335464477539,
+          -0.029213428497314453,
+          1.217808485031128
+        ],
+        "distance": 4.984898567199707
+      },
+      "changed": false,
+      "actual_candidate_rgb": [
+        0.003921568859368563,
+        0.003921568859368563,
+        0.003921568859368563
+      ]
+    },
+    {
+      "pixel": [
+        240,
+        242
+      ],
+      "source": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 1576,
+        "native_polygon": 1576,
+        "world": [
+          -0.003186464309692383,
+          -0.038717031478881836,
+          1.1820268630981445
+        ],
+        "distance": 4.9948225021362305
+      },
+      "candidate": {
+        "object": "Lord_R14_Lamellar_Torso",
+        "native_triangle": 1576,
+        "native_polygon": 1576,
+        "world": [
+          -0.003186464309692383,
+          -0.038717031478881836,
+          1.1820268630981445
+        ],
+        "distance": 4.9948225021362305
+      },
+      "changed": false,
+      "actual_candidate_rgb": [
+        0.003921568859368563,
+        0.003921568859368563,
+        0.0
+      ]
+    },
+    {
+      "pixel": [
+        244,
+        251
+      ],
+      "source": {
+        "object": "Male_Peasant_Body",
+        "native_triangle": 143,
+        "native_polygon": 143,
+        "world": [
+          -0.1561269760131836,
+          0.14147663116455078,
+          1.154707670211792
+        ],
+        "distance": 4.759496688842773
+      },
+      "candidate": {
+        "object": "Male_Peasant_Body",
+        "native_triangle": 143,
+        "native_polygon": 143,
+        "world": [
+          -0.1561269760131836,
+          0.14147663116455078,
+          1.154707670211792
+        ],
+        "distance": 4.759496688842773
+      },
+      "changed": false,
+      "actual_candidate_rgb": [
+        0.011764707043766975,
+        0.007843137718737125,
+        0.003921568859368563
+      ]
+    }
+  ],
+  "limits": "One explicit source240 view; geometry rays use the declared19 relevant torso/arm surfaces. No new render/GPU job, no shading equivalence claim, no whole-model closure/contact proof or all-phase rear approval. The older rear connection opening remains a known model review boundary.",
+  "preflight_failure": "Initial check.py dispatch failed to parse a missing space in and210 before any execution; no native file/model/diagnostic output existed. Corrected to and 210, AST parse passed, then the6.15s read-only query passed. Production frozen helpers unchanged."
+}

@@ -1,0 +1,90 @@
+{
+  "status": "FIVE ACTUAL CONTACT PHASES COMPLETE; NO OTHER CONTACT/CLOAK QUALITY VERDICT",
+  "process_id": 61612,
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_fold002_v1\\Lord_R38_Tailored_Cape_Walk.blend",
+  "candidate_sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+  "completed_frames": [
+    240,
+    270,
+    300,
+    330,
+    360
+  ],
+  "work_seconds": 31.51500000001397,
+  "scene_controls": {
+    "Scene.use_gravity": true,
+    "render.frame_map_old": 100,
+    "render.frame_map_new": 100
+  },
+  "actual_five_phase_shell_bounds_m": {
+    "minimum": [
+      -0.37763968110084534,
+      -0.20659998059272766,
+      0.2055492252111435
+    ],
+    "maximum": [
+      0.39878103137016296,
+      0.5080003142356873,
+      1.4679851531982422
+    ]
+  },
+  "next_full_check_scope": "Not run: all121 integers plus120 replay half phases, full actual2mm shell/body integer contacts, raw/header/scene controls and loop positions/velocities; empty extras explicit.",
+  "native_colliders": [
+    "CC0_Head_Only",
+    "Chest clasp boss",
+    "Chest clasp disk",
+    "Chest clasp inset",
+    "Lord_Helmet_Circle",
+    "Lord_Helmet_Cylinder",
+    "Lord_Helmet_Cylinder.001",
+    "Lord_Helmet_Plane",
+    "Lord_Helmet_Sphere",
+    "Lord_Helmet_Sphere.001",
+    "Lord_Helmet_Sphere.002",
+    "Lord_R12_Articulated_Lamellar_Skirt",
+    "Lord_R14_Belt",
+    "Lord_R14_Buckle",
+    "Lord_R14_Lamellar_Torso",
+    "Lord_R14_Waist_Cushion",
+    "Lord_R17_Neck_and_Upper_Chest_Guard",
+    "Lord_R26_Rigid_Bracer_l",
+    "Lord_R26_Rigid_Bracer_r",
+    "Lord_R30_Original_Closed_Hands",
+    "Lord_R30_Proximal_Shoulder_Underlay_l",
+    "Lord_R30_Proximal_Shoulder_Underlay_r",
+    "Lord_R30_Scale_lower_l",
+    "Lord_R30_Scale_lower_r",
+    "Lord_R30_Scale_shoulder_l",
+    "Lord_R30_Scale_shoulder_r",
+    "Lord_R30_Scale_upper_l",
+    "Lord_R30_Scale_upper_r",
+    "Lord_R32_Elbow_Underlay_l",
+    "Lord_R32_Elbow_Underlay_r",
+    "Male_Peasant_Body",
+    "Male_Peasant_Legs",
+    "Varangian_Armour_BG",
+    "Varangian_Armour_Throat"
+  ],
+  "additional_visible_surfaces": [
+    "CC0_Eyebrows",
+    "CC0_Eyes",
+    "Ground",
+    "Lord_Helmet_Lips_Jan_27",
+    "Lord_Mace",
+    "Male_Peasant_Feet",
+    "Varangian_Armour_Torso"
+  ],
+  "total_body_crossing_pairs": 0,
+  "total_sampled_self_crossing_pairs": 0,
+  "phase_receipts_sha256": {
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_audit\\saved_v1\\FRAME_240.json": "9009673a729f8e012852990833fdc7dd2efc03bed5a6b820a7ef5a9dff54bfa2",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_audit\\saved_v1\\FRAME_270.json": "c940a5d15c92454a7231e6642a46708a4d2a989e703ba5dd77e7edf782bd43fe",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_audit\\saved_v1\\FRAME_300.json": "288564cf2f037d9967c0563e5cd8d517b5513c820712a670544650125fb0936d",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_audit\\saved_v1\\FRAME_330.json": "0d43174f6b6de05beff39018ae2897d2dbaeff8a9d49505d204eb3afca19c84d",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\fold002_audit\\saved_v1\\FRAME_360.json": "1a4c59b4a69f8067d4d391e1d052dadb6993dd659964cadaa825d418c44e51d6"
+  },
+  "native_saves": 0,
+  "native_solves": 0,
+  "source_recaptures": 0,
+  "limits": "Five integer phases only, actual2mm shell/source actor surfaces, inclusive noncoplanar edge/face contacts. Self shared-source-vertex adjacency excluded. No continuous/half/other-phase/inside-volume/copanar or natural-drape/author acceptance certificate."
+}

@@ -1,0 +1,98 @@
+{
+  "status": "INCOMPLETE: parent-directed replacement after excessive observer latency under low memory",
+  "stopped_at": "2026-10-13T14:50:06.7999616-05:00",
+  "verified_process_id": 17808,
+  "verified_process_name": "blender.exe",
+  "verified_creation_date": "2026-10-13T14:41:02.907616-05:00",
+  "verified_command_line": "\"C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe\" --background -t 2 --factory-startup --python-exit-code 1 \"C:/CodexArtBackups/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend\" --python \"art/lord/varangian_base/cape_arms_r38/fold002_audit/full121/audit.py\" -- --out D:/CodexArtWork/Lord_Cape_Arms_R38/fold002_audit/full121/saved_v1 --candidate-sha e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53 --build-sha 2fed90302f7057e29ef13df66e8a87bdac52a679aaffb0cc3478bdf774da0361 --setup-sha 0df26221afea32ec5a4fa417a98a5a6e9a78cf8604b2eaa8fe5483e9b33c0a9c --raw-sha 7008361136f0c5975f4727f6a64ee9afe861becd0c3fa51b7abbbaf1afdb632a --self-contact",
+  "cpu_seconds": 89.328125,
+  "working_set_bytes": 1064177664,
+  "last_durable_stages": [
+    {
+      "stage": "started",
+      "elapsed_seconds": 0.2339999999385327
+    },
+    {
+      "stage": "raw/header/fixed topology/UV/saved keys and original8 authority validated",
+      "elapsed_seconds": 56.34399999992456,
+      "native_samples": 481,
+      "selected": [
+        360,
+        480
+      ]
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 56.64099999994505,
+      "completed_integer_phases": 1
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 113.84399999992456,
+      "completed_integer_phases": 21
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 338.39099999994505,
+      "completed_integer_phases": 41
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 438.8279999999795,
+      "completed_integer_phases": 61
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 444.31299999996554,
+      "completed_integer_phases": 81
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 447.43799999996554,
+      "completed_integer_phases": 101
+    },
+    {
+      "stage": "source actor progress",
+      "elapsed_seconds": 450.155999999959,
+      "completed_integer_phases": 121
+    },
+    {
+      "stage": "all121 sourceArmv2 actor/fullrig phases exact",
+      "elapsed_seconds": 450.1720000000205,
+      "visible_meshes": 41,
+      "rigs": 4
+    },
+    {
+      "stage": "all241 raw/fixed replay and8 original binding targets exact",
+      "elapsed_seconds": 466.625,
+      "maximum_replay_error_m": 1.2644054553268208E-07
+    },
+    {
+      "stage": "actual full shell contact progress",
+      "elapsed_seconds": 467.76599999994505,
+      "integer_phases": 1,
+      "baked_pairs": 0,
+      "extra_pairs": 0
+    },
+    {
+      "stage": "actual full shell contact progress",
+      "elapsed_seconds": 487.780999999959,
+      "integer_phases": 21,
+      "baked_pairs": 0,
+      "extra_pairs": 0
+    }
+  ],
+  "contacts_not_started": false,
+  "replacement": "single_pass_v2, frozen separately; await memory/GPU capacity",
+  "candidate_not_saved": true,
+  "source_not_recaptured": true,
+  "full121_contacts_not_completed": true,
+  "durable_contact_frame_count": 27,
+  "last_durable_contact_frame": 266,
+  "all121_actor_phases_completed": true,
+  "all241_raw_replay_phases_completed": true,
+  "actual_last_checkpoint_time_seconds": 487.781,
+  "actor_receipt_sha256": "80398a0cd29186d8d2fa14756bbd554dc3a0bd690197f9a91db0f96b691dbd0d",
+  "replay_receipt_sha256": "408cd9067d496e6905296dd7ef5d5f70eded9d2746cc6068d62cb740409ab30d",
+  "correction": "Latest stop-time evidence supersedes earlier frame260-only observation; the contact scan was partial, not absent"
+}

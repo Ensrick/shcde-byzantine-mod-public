@@ -1,0 +1,97 @@
+{
+  "schema": "R38 mass4 diagnostic-only media recipe freeze v1",
+  "created_utc": "2026-10-13T19:06:56.378333+00:00",
+  "status": "RECIPE FROZEN BEFORE PIXELS; ACTUAL COMPLETED NATIVE BINDING REQUIRED",
+  "production_recipes": {
+    "media_common.py": "579d1787e25afa09bb7e087d1bfa14db4dee333d857c34a44fb6be6e5a865898",
+    "cloth_preview.py": "18f41083e83ed7df091d30c0168562e59cc8a58f2cd9fc671a256e2002ca09a8",
+    "render.py": "62447be2085e4c31a6260edd9524e92ba8bf84fa5e15b8d53d82bed59b39699e",
+    "DEPENDENCIES.json": "c501080a72001f028bbdd5d9f194d084906cd408a973236921728b9dce0f3955",
+    "pixel_guard.py": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+    "fixed_triangle_connectivity.py": "880aa30b71d97adaf13070c57335c308035f5f084f50e4daee25e99619ba2330",
+    "bind_candidate.py": "b8204f000f8624b2f1eae538d20c5e4e0b681aabe2bebf8aa5f987e0d5894b92"
+  },
+  "dependencies": {
+    "repo_files": {
+      "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+      "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+      "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+      "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962",
+      "art/lord/varangian_base/cape_arms_r38/mass4_media/fixed_triangle_connectivity.py": "880aa30b71d97adaf13070c57335c308035f5f084f50e4daee25e99619ba2330",
+      "art/lord/varangian_base/cape_arms_r38/MASS4_V1_FREEZE.json": "7d18756c03dbaf3dc8c01ede12b29bc6649b345fdf16350f133677b53b50e055",
+      "art/lord/varangian_base/cape_arms_r38/build_pattern_mass_trial.py": "68f4d472a1602ef68a1c9767c94179f7ecd44ff57f750d5e66e4620e914e90fd",
+      "art/lord/varangian_base/cape_arms_r38/MASS_TRIAL_DERIVATION.json": "27e35010c1ebf5116aac57b19c1fb4dc841eedd6a0a5ef85ed49f2cae862eb0a"
+    },
+    "package_runtime": {
+      "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "numpy": {
+        "version": "2.5.1",
+        "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+      },
+      "PIL": {
+        "version": "12.2.0",
+        "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+      }
+    },
+    "render_runtime": {
+      "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+      "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+      "numpy_version": "1.26.4",
+      "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+      "pillow_available": false,
+      "native_pixel_backend": "bpy image.pixels",
+      "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+    }
+  },
+  "package_runtime": {
+    "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy": {
+      "version": "2.5.1",
+      "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+    },
+    "PIL": {
+      "version": "12.2.0",
+      "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    }
+  },
+  "readme_sha256": "c4ea1a242d0940978c60989ecf20ec896bd1f6a0752f87050c17579cbcee4bad",
+  "preparation_helpers_sha256": {
+    "prepare_port.py": "49062fe535091bfc964a176fa208c85392d287d220db92cb789434cbd433ea51",
+    "freeze_recipe.py": "5ad37b3c42a778cb707710e59bcdeb4421336c312233c617e6fcdfcca7236a96"
+  },
+  "upstream_provenance_sha256": "865b9a7e2d8bfa1326af7eb6e89c445875240be9050dde7a2cde565ef7a9622e",
+  "native_dispatch_freeze": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\MASS4_V1_FREEZE.json",
+  "native_dispatch_freeze_sha256": "7d18756c03dbaf3dc8c01ede12b29bc6649b345fdf16350f133677b53b50e055",
+  "intended_candidate": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_mass4_v1\\Lord_R38_Tailored_Cape_Walk.blend",
+  "native_binding_before_pixels": "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\mass4_media\\NATIVE_INPUTS.json",
+  "actor_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "pattern_input_sha256": "cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a",
+  "baseline_setup_sha256": "80b64c079e687f968864f78484d17222fe588fcdac7724c1fc120091b1c62113",
+  "runtime_executable_sha256": {
+    "Blender4.4": "fd21f4b9f9e7ae317d5bb7f27eada83aab3952cb27e245d0e3f8ab810eb277b5"
+  },
+  "diagnostics": {
+    "rear": 240,
+    "right_side": 240,
+    "rear_quarter": 300,
+    "dimensions": [
+      640,
+      720
+    ],
+    "cycles_samples": 16,
+    "full_bank_allowed": false
+  },
+  "saved_scene_opening_observation_required": [
+    "use_gravity",
+    "gravity",
+    "render.frame_map_old",
+    "render.frame_map_new"
+  ],
+  "pixel_guard_sha256": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+  "preimage_check_coverage": "Actual runtime/dependencies/source/input/gate/native freeze and baseline setup hashes; unchanged upstream modules; Python AST syntax. Completed native data binding and actual saved actor/replay/UV/material/pixel checks are pending until candidate exists.",
+  "storage": {
+    "estimated_three_stills_receipts_upper_bound_bytes": 20000000,
+    "D_free_bytes": 193744338944
+  },
+  "limits": "Three diagnostic stills only. No complete motion, contact, loop/naturalness/author acceptance or physical mass calibration claim. No native solve/save, model/source changes, Downloads scratch or game/Desktop."
+}

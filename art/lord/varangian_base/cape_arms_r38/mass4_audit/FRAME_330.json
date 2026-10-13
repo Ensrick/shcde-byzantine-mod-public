@@ -1,0 +1,450 @@
+{
+  "frame": 330,
+  "actor_source_exact": true,
+  "scene_controls": {
+    "Scene.use_gravity": true,
+    "render.frame_map_old": 100,
+    "render.frame_map_new": 100
+  },
+  "shell_mapping_error_m": 7.450580596923828e-09,
+  "vertices": 2826,
+  "triangles": 5648,
+  "targets": {
+    "CC0_Eyebrows": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 646,
+      "triangles": 984,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Additional visible actor surface"
+    },
+    "CC0_Eyes": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 556,
+      "triangles": 768,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Additional visible actor surface"
+    },
+    "CC0_Head_Only": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1520,
+      "triangles": 2654,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Chest clasp boss": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 114,
+      "triangles": 224,
+      "pairs": 0,
+      "broadphase_tested": 448,
+      "role": "Native baked collider"
+    },
+    "Chest clasp disk": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 114,
+      "triangles": 224,
+      "pairs": 0,
+      "broadphase_tested": 26,
+      "role": "Native baked collider"
+    },
+    "Chest clasp inset": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 114,
+      "triangles": 224,
+      "pairs": 0,
+      "broadphase_tested": 310,
+      "role": "Native baked collider"
+    },
+    "Ground": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 4,
+      "triangles": 2,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Additional visible actor surface"
+    },
+    "Lord_Helmet_Circle": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1348,
+      "triangles": 2688,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Cylinder": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 525,
+      "triangles": 593,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Cylinder.001": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 990,
+      "triangles": 1616,
+      "pairs": 0,
+      "broadphase_tested": 110,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Lips_Jan_27": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 20000,
+      "triangles": 39996,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Additional visible actor surface"
+    },
+    "Lord_Helmet_Plane": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1503,
+      "triangles": 2687,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Sphere": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1614,
+      "triangles": 2177,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Sphere.001": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 548,
+      "triangles": 768,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Helmet_Sphere.002": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 263,
+      "triangles": 416,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_Mace": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 7766,
+      "triangles": 15528,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Additional visible actor surface"
+    },
+    "Lord_R12_Articulated_Lamellar_Skirt": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 2182,
+      "triangles": 2648,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R14_Belt": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 428,
+      "triangles": 628,
+      "pairs": 0,
+      "broadphase_tested": 117,
+      "role": "Native baked collider"
+    },
+    "Lord_R14_Buckle": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 242,
+      "triangles": 320,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R14_Lamellar_Torso": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1474,
+      "triangles": 2788,
+      "pairs": 0,
+      "broadphase_tested": 626,
+      "role": "Native baked collider"
+    },
+    "Lord_R14_Waist_Cushion": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 463,
+      "triangles": 804,
+      "pairs": 0,
+      "broadphase_tested": 3,
+      "role": "Native baked collider"
+    },
+    "Lord_R17_Neck_and_Upper_Chest_Guard": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 2496,
+      "triangles": 4992,
+      "pairs": 0,
+      "broadphase_tested": 2201,
+      "role": "Native baked collider"
+    },
+    "Lord_R26_Rigid_Bracer_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1288,
+      "triangles": 1202,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R26_Rigid_Bracer_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 1291,
+      "triangles": 1201,
+      "pairs": 0,
+      "broadphase_tested": 88,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Original_Closed_Hands": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 2272,
+      "triangles": 3510,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 140,
+      "triangles": 194,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 140,
+      "triangles": 194,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_lower_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 177,
+      "triangles": 279,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_lower_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 177,
+      "triangles": 279,
+      "pairs": 0,
+      "broadphase_tested": 20,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_shoulder_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 280,
+      "triangles": 428,
+      "pairs": 0,
+      "broadphase_tested": 148,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_shoulder_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 280,
+      "triangles": 428,
+      "pairs": 0,
+      "broadphase_tested": 166,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_upper_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 127,
+      "triangles": 203,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R30_Scale_upper_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 129,
+      "triangles": 205,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R32_Elbow_Underlay_l": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 297,
+      "triangles": 483,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 320,
+      "triangles": 525,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Male_Peasant_Body": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 184,
+      "triangles": 240,
+      "pairs": 0,
+      "broadphase_tested": 29,
+      "role": "Native baked collider"
+    },
+    "Male_Peasant_Feet": {
+      "status": "NOT CHECKED: empty evaluated original extra surface",
+      "vertices": 0,
+      "triangles": 0,
+      "role": "Additional actor ID hashed for preservation; not a physical worn surface or clearance pass"
+    },
+    "Male_Peasant_Legs": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 656,
+      "triangles": 1112,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Varangian_Armour_BG": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 2876,
+      "triangles": 3832,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Varangian_Armour_Throat": {
+      "status": "ACTUALLY MEASURED",
+      "vertices": 66,
+      "triangles": 100,
+      "pairs": 0,
+      "broadphase_tested": 0,
+      "role": "Native baked collider"
+    },
+    "Varangian_Armour_Torso": {
+      "status": "NOT CHECKED: empty evaluated original extra surface",
+      "vertices": 0,
+      "triangles": 0,
+      "role": "Additional actor ID hashed for preservation; not a physical worn surface or clearance pass"
+    }
+  },
+  "contacts": [],
+  "self_contact": {
+    "status": "MEASURED",
+    "nonadjacent_bvh_pairs": 4,
+    "pairs": [
+      {
+        "cloth_triangle_a": 1801,
+        "cloth_triangle_b": 5388,
+        "cloth_original_vertex_ids_a": [
+          888,
+          153,
+          864
+        ],
+        "cloth_original_vertex_ids_b": [
+          155,
+          154,
+          154
+        ],
+        "world_intersection_points_m": [
+          [
+            -0.2505442119978569,
+            0.35091363801913417,
+            0.8784988757833022
+          ],
+          [
+            -0.250449793605755,
+            0.3508085210612676,
+            0.8785922418329072
+          ]
+        ]
+      },
+      {
+        "cloth_triangle_a": 1801,
+        "cloth_triangle_b": 5389,
+        "cloth_original_vertex_ids_a": [
+          888,
+          153,
+          864
+        ],
+        "cloth_original_vertex_ids_b": [
+          155,
+          154,
+          155
+        ],
+        "world_intersection_points_m": [
+          [
+            -0.250449793605755,
+            0.3508085210612676,
+            0.8785922418329072
+          ],
+          [
+            -0.2504370526209631,
+            0.3507931504127637,
+            0.878604315338067
+          ]
+        ]
+      },
+      {
+        "cloth_triangle_a": 4430,
+        "cloth_triangle_b": 5388,
+        "cloth_original_vertex_ids_a": [
+          888,
+          864,
+          153
+        ],
+        "cloth_original_vertex_ids_b": [
+          155,
+          154,
+          154
+        ],
+        "world_intersection_points_m": [
+          [
+            -0.25189293712113897,
+            0.35082675338470787,
+            0.879152344872092
+          ],
+          [
+            -0.25028303560269394,
+            0.34906867712065426,
+            0.8807014639101328
+          ]
+        ]
+      },
+      {
+        "cloth_triangle_a": 4430,
+        "cloth_triangle_b": 5389,
+        "cloth_original_vertex_ids_a": [
+          888,
+          864,
+          153
+        ],
+        "cloth_original_vertex_ids_b": [
+          155,
+          154,
+          155
+        ],
+        "world_intersection_points_m": [
+          [
+            -0.25028303560269394,
+            0.34906867712065426,
+            0.8807014639101328
+          ],
+          [
+            -0.25007061816048104,
+            0.3488161960710834,
+            0.8808979621079067
+          ]
+        ]
+      }
+    ],
+    "adjacency_exclusion": "Triangles sharing any original fabric vertex, including their opposite sheets/rim, excluded; all other candidates tested."
+  }
+}

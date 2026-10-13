@@ -1,0 +1,48 @@
+{
+  "status": "FROZEN BEFORE INDEPENDENT SAVED FULL TYPED AUDIT",
+  "audit_recipe_sha256": "22e65bb6716fcba72e8bd566a0a74c750cbf5cf6d2a417320cd5fff43ca3db0a",
+  "inputs_sha256": {
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\build.json": "db7cb2c4aad370e26c911d2798288a4e8e55f2761514041c5ef72a83c4409c5e",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\local_plan_v4\\PLAN.json": "1fb1fe540d4639f7529472be01e1424fa49948aeede7b5ee0d3141839e9acfc4",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\build.py": "e2598badc091f6e5a0a3eabdf23dac6d65a03a24526371110b29517282e76e7d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\FREEZE.json": "a5c00fe85e26ba08f3d6ad711a3072660e223f6c8a21596b88d93796e806e0f6",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\attachment_review\\saved_v2\\source_state.json": "7aeca9acbe09dd5a90801b93e3ad3856f3023e00b738bc1e19fc8f5343ddd4a7",
+    "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\attachment_review\\saved_v2\\source_compact_controls.json": "1d8efea38c1bd4bffcab3a424fbab1a3956431bb933da80d34ac60d2a37ae391",
+    "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4"
+  },
+  "collectors_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r36\\attachment_review\\audit_saved.py": "b164aebc1daf05e233bf3e57d5ec840689b1a0914f0dde4cd704a6db8a8ff345",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\native_capture.py": "9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\guard.py": "775ea0290a5926068923025d2f75ec543c39ffd1170000ff24c90c7646e6572c"
+  },
+  "coordinate_exceptions": {
+    "Lord_R30_Proximal_Shoulder_Underlay_l": [
+      140,
+      36,
+      0.025
+    ],
+    "Lord_R30_Proximal_Shoulder_Underlay_r": [
+      140,
+      36,
+      0.025
+    ],
+    "Lord_R32_Elbow_Underlay_l": [
+      297,
+      64,
+      0.015
+    ],
+    "Lord_R32_Elbow_Underlay_r": [
+      320,
+      103,
+      0.015
+    ]
+  },
+  "actual_saved_targets_and_original_full_co_hash_required": true,
+  "audit_only_coordinate_restore": true,
+  "source_recaptures": 0,
+  "native_solves": 0,
+  "native_saves": 0,
+  "external_cap_seconds": 240,
+  "limits": "Prepared recipe only. Full source captured-schema proof pending; motion/collision/coverage/cape/author acceptance not inferred."
+}

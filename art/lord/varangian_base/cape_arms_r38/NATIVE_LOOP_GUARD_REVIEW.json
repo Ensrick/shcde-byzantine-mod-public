@@ -1,0 +1,30 @@
+{
+  "status": "False positive reproduced on approved R34 and fitted R38; V2 restores unchanged R37 visible-mesh seam check, not weaker fitting/motion limits",
+  "source_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_native.py",
+  "source_recipe_sha256": "70656fefc744d29d7422b07366f7d86ec26ae832ea7bd443393ba4f2c5311b55",
+  "new_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_native_v2.py",
+  "new_recipe_sha256": "0d2f93aa5fd34cc1e11b4df3c2ff0f0c56e6b37c6d69a9da133ecc17b1a0fc0c",
+  "edits": [
+    [
+      "    rig=bpy.data.objects['Shared_Humanoid_CC0_Rig']; expected=[]; transforms=[]",
+      "    loop_start={name:gk.world_mesh(bpy.data.objects[name])[0] for name in actor_names}\n    rig=bpy.data.objects['Shared_Humanoid_CC0_Rig']; expected=[]; transforms=[]"
+    ],
+    [
+      "    assert expected[0]==expected[-1], 'Protected actor loop differs'",
+      "    actor_loop=max(float(np.linalg.norm(gk.world_mesh(bpy.data.objects[name])[0]-loop_start[name],axis=1).max()) for name in actor_names if len(loop_start[name]))\n    assert actor_loop<1e-5, ('Protected visible actor loop differs',actor_loop)\n    print('R38 original visible actor seam',actor_loop,'existing limit',1e-5,flush=True)"
+    ],
+    [
+      "'hashes':expected},indent=2)",
+      "'hashes':expected,'maximum_surface_cycle_seam_m':actor_loop,'limit_m':1e-5},indent=2)"
+    ]
+  ],
+  "baseline_reports": {
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\loop_guard\\R34.json": "516277473565490a8773b00309824dc7e9d99bc22e3b5409276cc76b6df2128c",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\loop_guard\\R38.json": "dbc872794b67ae0408c810e13b84768cddf9f357426db8ff5207826fd785e993"
+  },
+  "actual_source_visible_loop_m": 2.4027400458748785e-07,
+  "existing_limit_m": 1e-05,
+  "negative_1mm_seam_refused": true,
+  "old_native_solver_runs": 0,
+  "body_or_source_edits": 0
+}

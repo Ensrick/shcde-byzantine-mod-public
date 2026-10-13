@@ -1,0 +1,49 @@
+{
+  "status": "PASS_COMPLETED_NATIVE_MASS_ONLY_DERIVATION; ORIGINAL_EVIDENCE_GUARD_OMISSION_EXPLICIT",
+  "collection_utc": "2026-10-13T19:14:33.850990+00:00",
+  "stage": "final_post_completion_read_only",
+  "during_review_sha256": "6a88167461c96ae8a20982d4d7fa4c727cd11e7531fdb5ae272d70d3d0967204",
+  "after_review_sha256": "bfc61969579bb424a8beb83358af47a09a8fa4264cf609eb421bf7db66acf375",
+  "native_mass_only_text_AST_exact": true,
+  "actual_mass_scale": 4,
+  "recorded_nonmass_setup_and_binding_clock_exact": true,
+  "all_during_after_recipe_and_record_signatures_equal": true,
+  "current_rechecked_signatures": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\prepare_mass_trial.py": "acf15dc479878d563fc2294be53cd86a7a83d1a4071b11a04f66ae57e8681a1e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\run_mass_trial.py": "42e2324a2950e3d8a44aaa1088d2a2789b1ef6221fc0c3993c9254804b0ecb42",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\MASS_TRIAL_DERIVATION.json": "27e35010c1ebf5116aac57b19c1fb4dc841eedd6a0a5ef85ed49f2cae862eb0a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\MASS4_V1_FREEZE.json": "7d18756c03dbaf3dc8c01ede12b29bc6649b345fdf16350f133677b53b50e055",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\PATTERN_NATIVE_FREEZE_V2.json": "4bdcae5002b0e130d6a8486df5893a9c0ca4d54caca8cde6b8c498da88a258ea",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_native_v2.py": "0d2f93aa5fd34cc1e11b4df3c2ff0f0c56e6b37c6d69a9da133ecc17b1a0fc0c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_mass_trial.py": "68f4d472a1602ef68a1c9767c94179f7ecd44ff57f750d5e66e4620e914e90fd",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\dispatch_mass4_v1\\STARTED.json": "614d0b85a5d31337022c1b36726f130c71d16f3e0248e002a235242600f1ce9a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\checks\\compare_preservation.py": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\donor_arms_r30\\stable_signature.py": "8547ad77ed868f2bbaee1b03b79f14b5cfbdd67d2b564e8a224d216c0416ad5a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\skirt_restore_r29\\model_signature.py": "2bc2c1859be57ac2649e277c1a26326b2c787cd1ff3aff19f1fa57d281903e47",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\cape_pattern\\FREEZE.json": "1914d9f38d1895ee32eee6544bb00bd3fefcd03ee3a623da90baca8d56bd0e95",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\cape_pattern\\SELECTED.json": "6316bc162c98a3e7a8296ec9dd0b1388308f0639f6bff4a58ffc6a7bd27c1088",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\FREEZE.json": "a5c00fe85e26ba08f3d6ad711a3072660e223f6c8a21596b88d93796e806e0f6",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_audit_v2\\AUDIT.json": "f8106af2b30084c8f54cbf08e874e573a09a9d1acfc82a4f3a7f86068cc1fd64",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_coverage_v2\\COVERAGE.json": "72b16049cbc817319a212fdb243e8f276c47bdba22813657e0af6599ad9485a8",
+    "D:\\CodexArtWork\\Lord_Cape_Arms_R38\\arm_diagnosis\\fit_witness_v2\\WITNESS_RESULT.json": "b9e266926155fa8b55b39e86131145ff7e631e67020bc48b584d8c337892ae35"
+  },
+  "original_missing_baseline_guard_count": 3,
+  "original_guard_omission_fact": "The original mass4 dispatch dependency map omitted the three fit evidence receipts. All three match their baseline expected signatures during and after completion. Supplemental verification does not retroactively install omitted guards.",
+  "saved_result": {
+    "candidate_path": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\pattern_mass4_v1\\Lord_R38_Tailored_Cape_Walk.blend",
+    "candidate_sha256_verified": "48a17bb7d19b54ff79c5eed3bf10ffa7efc32eec2268e84d497da9a8f59befe0",
+    "native_samples_sha256_verified": "37f6a074280a7e5defbe6e4663853af9e46f230e1b878f9b1875e79ca2c71b88",
+    "build_sha256": "3cca157738fda09cdea3dbf077596d2e7cbbd9dec70da689678b6a0bbc932694",
+    "setup_sha256": "37afc0a1a095ee8d71b0a800b9a7b358182f12bb162816bf14aea82387d5f7a9",
+    "completion_sha256": "234aa2b73002614b0eb0eda7a7462bc5a04bb09f3df6822cbaa6a5554451f15e",
+    "actual_steps": 601,
+    "actual_selected": [
+      480,
+      600
+    ],
+    "synthetic_closure": false,
+    "exit_code": 0
+  },
+  "coverage_limit": "Read-only source/manifest/setup/evidence and output byte-signature checks. Does not certify saved geometry/contact clearance, motion quality, pixels, natural heaviness or author approval. No native/source/production changes and no Blender, solver or process-control actions."
+}

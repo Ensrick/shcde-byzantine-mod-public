@@ -1,0 +1,10 @@
+Initial reviewer-only assertion failed before any receipt was written.
+AssertionError: {'bending_damping': [0.019999999552965164, 0.0020000000949949026]}
+
+Cause: the reviewer expected Python float64 literals .02/.002 while Blender
+RNA records the exact float32 encodings. The observed values are precisely
+the requested assigned float32 values. The reviewer now requires exact
+struct.pack/unpack float32 values, rather than using a tolerance.
+
+This changed only the new analysis script before freezing any result.
+The native fold recipe, freeze, guard, input, job and source were untouched.

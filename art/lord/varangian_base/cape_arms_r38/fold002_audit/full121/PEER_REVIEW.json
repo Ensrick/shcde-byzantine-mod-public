@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/cape_weight_audit_r37/full121_probe_review",
+  "status": "No immediate material coverage or preservation blocker found",
+  "audit_sha256": "d057cd7ad63653cbc704936f1c3de8280e39049df524ad3f28e552cb42038400",
+  "prepare_sha256": "ec207653c47de736500e848e744cb8155924116558e6535a6a7976afbda36cf4",
+  "freeze_sha256": "5ba9d3713208019fc8bfb86a342b71d63c9bd1d33ca7aa2d2417d4d8ea50e39f",
+  "frozen_hashes": "All scripts and inputs matched",
+  "coverage": "121 actual full2mm integer shell contacts against39nonempty surfaces plus2explicit empty donor IDs;120 replay-only half phases;self restricted to5key phases;raw/fixed/UV/pin checks retained",
+  "mutations": "No save, solver or source recapture path found",
+  "limits": "External run_blender.ps1 enforces1500second startup-plus-work cap;1200second internal cap is cooperative at phase boundaries. Full typed proof certifies ArmV2 source separately, not all fields of the newly clothed candidate. This review is not execution evidence or visual approval."
+}

@@ -1,0 +1,41 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\build_native_uniform.py",
+  "source_sha256": "bbe1db7f4c82cd44397ca56c88ae2bb93d26de38d2d5ee2a646aeb177adcdd96",
+  "recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\cape_arms_r38\\cape_probe\\build_probe.py",
+  "recipe_sha256": "9cce74ebecc86d1c60284a9f7552f0eb53b2d483fcc1bfe5d90d3951ffaec0cf",
+  "changes": [
+    [
+      "OWN=Path(__file__).resolve().parent; REPO=OWN.parents[3]",
+      "OWN=Path(__file__).resolve().parent; REPO=OWN.parents[4]; BASE=OWN.parent.parent/\"walk_cloak_r37\""
+    ],
+    [
+      "str(OWN/'uniform_input_v1')",
+      "str(BASE/'uniform_input_v1')"
+    ],
+    [
+      "(OWN/'UNIFORM_NATIVE_DEPENDENCIES.json')",
+      "(BASE/'UNIFORM_NATIVE_DEPENDENCIES.json')"
+    ],
+    [
+      "cs.bending_damping=.1",
+      "cs.bending_damping=.02"
+    ],
+    [
+      "cloth.point_cache.frame_end=960",
+      "cloth.point_cache.frame_end=240"
+    ],
+    [
+      "s.frame_end=960",
+      "s.frame_end=240"
+    ],
+    [
+      "'maximum_native_steps':961",
+      "'maximum_native_steps':241"
+    ],
+    [
+      "for f in range(961):",
+      "for f in range(241):"
+    ]
+  ],
+  "scope": "Original241 native steps/cloth only. Diagnostic; no native scene save or accepted result."
+}

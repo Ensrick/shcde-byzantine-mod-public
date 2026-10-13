@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-13",
+  "created_utc": "2026-10-13T20:15:59.966687+00:00",
+  "status": "ARM FIT PROPOSED FOR AUTHOR REVIEW; CAPE PARTIALLY IMPROVED, NATURALNESS NOT APPROVED",
+  "user_report": "Too stiff now, I'm seeing a lot of clipping around the arms on the scale",
+  "source_authority": {
+    "path": "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend",
+    "sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "bytes": 171912703
+  },
+  "arm_candidate": {
+    "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+    "sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "bytes": 171889660
+  },
+  "cape_candidate": {
+    "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend",
+    "sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+    "bytes": 173804592
+  },
+  "media": {
+    "arm_three_views": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/arm_media/all_angles_carry_walk.mp4",
+      "sha256": "562a39b55703ed9ed3fb561d12d10e22045eed66f1c6d759fe644aee3bb3d004",
+      "bytes": 839723
+    },
+    "cape_right_side": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/fold_walk_media/review_v3/right_side/right_side_walk.mp4",
+      "sha256": "52db5e02d9f3eb0b8d3e2aa298f6c54f6a952df7b0fda63c04f1a6995c0ecdc4",
+      "bytes": 354522
+    },
+    "cape_rear_quarter": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/fold_walk_media/review_v3/rear_quarter/rear_quarter_walk.mp4",
+      "sha256": "77f0e11099ef806b521a043c744cdc9f417979c41d7a95a51c8d33971bad2793",
+      "bytes": 221010
+    },
+    "contract": "Each view 60 output frames, 30fps, two seconds at original carry speed; arm composite1440x576, cape480x576. No GIF or image repaint."
+  },
+  "evidence": {
+    "arm_fit": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/arm_fit/ARM_RESULT.json",
+      "sha256": "e01d8b71f06844ac2be5c005108c0b6a33b64ca2f211cf1ac2cdc68926b55d9b",
+      "bytes": 4569
+    },
+    "arm_full_captured_static": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/full_static_audit/RESULTS.json",
+      "sha256": "b22f92a21c76ff6578d0721f66c0a5c1b24d4da7b723d6acc65284b6772447e6",
+      "bytes": 7916
+    },
+    "arm_pixels": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/arm_media/PIXEL_REVIEW.json",
+      "sha256": "311953a62e4ad5ae929ca631882eebdb32022593871eca36eb16bc5252d7efb0",
+      "bytes": 13109
+    },
+    "rear_shadow_comparison": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/arm_fit/rear_review/REAR_REVIEW.json",
+      "sha256": "0a4cf73a432c26efaa474eefc6550a1fb984145dd1dfbf958a0271668fd9acdb",
+      "bytes": 6942
+    },
+    "cape_full_captured_static": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/fold_static_audit/saved_v1/STATIC_AUDIT.json",
+      "sha256": "b209a7f9649d27d7b62481db34caa2eb199a2f4c26a80a31fb4961e7391c2476",
+      "bytes": 11831
+    },
+    "cape_full_integer_contacts": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/fold002_audit/full121/single_pass_v3/RESULTS.json",
+      "sha256": "6021f254681117250626f48e8dc0edbc90d237db77d83643ff113cc1feef849b",
+      "bytes": 26358
+    },
+    "cape_pixels": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/lord/varangian_base/cape_arms_r38/fold_walk_media/PIXEL_REVIEW.json",
+      "sha256": "05ac8bbf1f8b7213cfaf29e5c6de785cfb6a03cb170765ff7793849f395285e1",
+      "bytes": 9019
+    }
+  },
+  "arm_change": {
+    "scope": "239 original coordinates across four support-cloth subsets only: shoulderL36, shoulderR36, elbowL64, elbowR103. Complement658 vertices protected.",
+    "method": "Native per-vertex deformation response, feathered local metal-plane fit. No whole-arm shrinking, rig/finger/weight/topology/material edits.",
+    "motion": "All37 other visible meshes and four full rigs exact across241 integer/half walk phases. Joint-sector coverage retained;240 selected native metal witnesses at least1.499898mm inward.",
+    "static": "Full captured R34 schemas match after exact prescribed coordinate exceptions are restored in disposable audit memory. No recapture or source save.",
+    "rear_opening": "714 core camera rays match R34 surface/world positions. Dark rear slot is inherited opening/shadow;28 outer rays differ at deliberately trimmed silhouette, so whole projection is not unchanged."
+  },
+  "cape_change": {
+    "scope": "Separate planar textile rest,1413 vertices/2629 triangles, eight exact original fastenings, heavier nominal mass and angular damping0.002. Steady headwind, no noise.",
+    "simulation": "481 genuine native samples; selected360..480 replayed against actor240..360. No filtering, projection or artificial endpoint closure.",
+    "loop_max_mm": 11.139885759,
+    "loop_rms_mm": 1.706266426,
+    "endpoint_velocity_disagreement_mm_per_native_frame": 16.304380389,
+    "loop_limit": "Within existing12mm maximum/4mm RMS position selection ceiling, but endpoints differ. Position limit does not approve visual or derivative continuity.",
+    "contacts": "Actual2mm shell at all121 integer phases against39 nonempty physical surfaces:4719 observations, zero measured crossing pairs. Two empty donor IDs explicitly not checked as contact surfaces.",
+    "self_contacts": "Only240/270/300/330/360 checked; zero measured self triangle crossings at those five phases.",
+    "static": "Original captured typed and supplemental R34 digests exactly match after validated four cloth coordinate exceptions and four linked additive cape IDs. Captured schemas are not every possible Blender property."
+  },
+  "root_visual_review": {
+    "scope": "Root personally inspected all120 decoded cape frames on six chronological sheets, resized from2400x2384 to1578x1568 for viewing. Independent media reviewer inspected full-resolution sheets and original samples. All180 capeless decoded frames inspected by media reviewer; root inspected front/rear and arm proof stills.",
+    "verdict": "Arm fitting is a convincing review correction. Lower cape moves/trails more freely with visible folds; no large body or palette loss seen. Raised front collar strip/wing and hard upper/waist folds persist throughout side view. Natural drape is still WIP.",
+    "limits": "Static contact observations do not prove continuous, coplanar or containment clearance. Full self/subframe body contact, other-action cloth, seamless export, author acceptance and game behavior remain open."
+  },
+  "next_change": "Refine upper collar/front wing and waist pattern/attachment distribution without changing the approved actor or compounding on a filtered cache. Re-solve and verify exact source/state/contact/motion before showing a new proposal.",
+  "preserved_failures": "R37 author rejection, old-rest damping/flattening probes, V5/mass4 visual rejections, incomplete bounded observers and media metadata refusals are retained. See README and INCIDENT.",
+  "scope_exclusions": [
+    "No game/desktop control",
+    "No runtime/sprites/export/install",
+    "No change to original walk/rig/fists/weights/UVs/materials/metal/skirt/waist",
+    "No author approval inferred"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS actual1413point/V5triangles and6negativeguards",
+  "input_sha256": "cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a",
+  "actual": {
+    "status": "EXACT ORIENTED PRESCRIBED FABRIC",
+    "triangles": 2629,
+    "triangle_connectivity_sha256": "8294d1d103ee8409c9aae64f527aa46351f0a16fc73c0b19ad9207eb6fb4153d",
+    "policy": "Cyclic corner start and triangle-list order ignored; IDs/multiplicity/winding/diagonal exact. Digest uses bare canonical int64 bytes, matching native builder."
+  },
+  "refusals": [
+    "missing_triangle",
+    "duplicate_triangle",
+    "reversed_winding",
+    "repeated_vertex",
+    "negative_vertex",
+    "alternate_quad_diagonal"
+  ],
+  "native_solves": 0,
+  "native_saves": 0
+}
