@@ -1,0 +1,18 @@
+{
+  "user_report": "The cape is too bouncy, lacks weight",
+  "status": "R36 FAILED AUTHOR MOTION REVIEW; R37 ACTIVE",
+  "source": "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "failed_candidate": "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/native_bilinear_fixed_v1/Lord_R36_Cloaked_Walk.blend",
+  "failed_candidate_sha256": "fb749b778d48cf8c948c6b1c5685f78acd9d6e4d88e246431b157098a6faef7f",
+  "failed_recipe_commit": "b2cc12b20aa73268f65f9123ed583945c47b6839",
+  "allowed_change": "New native cape motion only, internal cloth damping trial; preserve exact fitted rest, topology, pins, UVs, wind and original actor.",
+  "forbidden": "No original body/rig/fist/action/material/equipment changes, no edited raw replay, no desktop/game/sprites/install. Preserve all R36 evidence.",
+  "acceptance": [
+    "Less springy cape motion across the complete unchanged carry walk at same timing/cameras.",
+    "Cloth retains drape and wind response; no rigid blanket.",
+    "Reopened original actor/static preservation and fixed connectivity/pins/replay verified.",
+    "Actual shell/contact checks and full-frame multi-angle pixels; author verdict remains required."
+  ],
+  "remaining": "Loop closure and other Lord action cloth remain separate open requirements."
+}
