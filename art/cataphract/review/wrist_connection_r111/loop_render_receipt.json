@@ -1,0 +1,3021 @@
+{
+  "source_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+  "candidate_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+  "fps": 20,
+  "duration_seconds": 3.6,
+  "native_phases": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142
+  ],
+  "body_camera_bank": {
+    "quarter": {
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "target": [
+        -0.047352983521666,
+        -0.2697362576192804,
+        1.1048304586088202
+      ],
+      "ortho": 2.6794170159811874
+    },
+    "side": {
+      "direction": [
+        1,
+        0,
+        -0.18
+      ],
+      "target": [
+        0.0351160874215804,
+        -0.3726861362834804,
+        1.166981889523826
+      ],
+      "ortho": 2.668650413756955
+    },
+    "rear": {
+      "direction": [
+        0.65,
+        -1,
+        -0.35
+      ],
+      "target": [
+        -0.027130695571787766,
+        -0.300847858730031,
+        1.0863912941051088
+      ],
+      "ortho": 2.8598655289567683
+    }
+  },
+  "wrist_camera": [
+    [
+      -0.3046899139881134,
+      -0.49750053882598877,
+      1.7227649688720703
+    ],
+    [
+      1,
+      0,
+      -0.1
+    ],
+    0.27,
+    [
+      640,
+      640
+    ]
+  ],
+  "native_frames": [
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 0,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p000.png",
+      "sha256": "b412b96d014b12b24bc082891feda25ac28327c99a44aee811364543d61bbb17",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 2,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p002.png",
+      "sha256": "93e8830349c15a98423a369f1135d43e7f73c3d7004cab2d86b3b03bd973a32b",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 4,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p004.png",
+      "sha256": "8189f631a47dee230ab7bb7fb1f22b559015f22d11f1c79c4a1c74975eb730c4",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 6,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p006.png",
+      "sha256": "9b60e872c23aa712528e4f16ec8dde083063032d0731d0917309892e13919a0d",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 8,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p008.png",
+      "sha256": "440e4fac8bc92ed85268c82de23c817083a24a0c6e7feabb0ab79d7d8bc74cd5",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 10,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p010.png",
+      "sha256": "85957a540d7ddec3e1e23fcf4d54ebc87772ace1c86f59d42c634a40dbb2d57f",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 12,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p012.png",
+      "sha256": "1b79d47ee628e3dcf1b3f24208419e0caba1504c78c41e0426344fc1b53967bb",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 14,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p014.png",
+      "sha256": "24663c7abb85c070e66b82bd69ebfe7fc07f544346a09b0e22f11e5f16cc4ac1",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 16,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p016.png",
+      "sha256": "3a3791ae4548d0f1e3f4cd10789f1994d3b922cd5c06322fd61447e3d13bb9c9",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 18,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p018.png",
+      "sha256": "f684c865896d4bc2cbd7ffcfcb0dd5c665ab2c45ffc26dfa99f6855e094ccc87",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 20,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p020.png",
+      "sha256": "6303bf1a1b5ef55c3f41640f216b78dcb45884feb7553f2927b296fa9c9bf6b3",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 22,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p022.png",
+      "sha256": "dbc0c2f56b9f173dac9532020dc67a1b61b7d02bcbe594acb18e1d3ff02a8cfa",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 24,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p024.png",
+      "sha256": "80b3be73824a57f687c422d7e4fa8bc1e108677d6e0932267e16a1f5f98dd9e4",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 26,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p026.png",
+      "sha256": "ab17c2dadf7d114339a5e80978a53dffaacb8d6d0b4c96a3087994a04f6ab5bf",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 28,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p028.png",
+      "sha256": "7131e46844c75fa3fde8986c700dd426e393b1b81748dc19d1b06f2f248c4d61",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 30,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p030.png",
+      "sha256": "469e3dfa5769edcffeac3485e89e16bc90ff7ff49931b41b9cf18d9130bec36e",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 32,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p032.png",
+      "sha256": "d7b5c66bce748950c45b2b3db7b48b4768a7d2569e9f833e2d6c9fa2573cf6a0",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 34,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p034.png",
+      "sha256": "8bee8da1dc57ee1d0c7e26ec42764cf10f7f87d570612b8aebc97dbb13626f38",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 36,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p036.png",
+      "sha256": "7dbed54ce721c16b9e34f5a2d430e8785cdfb34502a3735f7ec7738022c95b60",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 38,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p038.png",
+      "sha256": "4098b2e099ffcd02ef2cc725e821bf628fee592024a4d60833537244cea386c9",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 40,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p040.png",
+      "sha256": "0c29f9c290ea97929f172f3796c7cb7c3b348733c74cac98c7228810379fb05f",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 42,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p042.png",
+      "sha256": "c1d4ccf053ab91d5393252c598c7ea53fbe824ed29e1d1a890551d51240bbaf5",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 44,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p044.png",
+      "sha256": "af2cb59bf516467563f91ed800952f995f45478c1f9c02f786de8ac50460179a",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 46,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p046.png",
+      "sha256": "361e1fbebecc8a131056075b02c96f3b8173a891a20eefb058251da410ccb279",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 48,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p048.png",
+      "sha256": "8b815ef9e5aaf6b0df6c675533795c75515bf436556779f992a096c34ad224f1",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 50,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p050.png",
+      "sha256": "9e622646456e25876689cd6f49597f278886e0364c6dc6a7ddde1690b0b64582",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 52,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p052.png",
+      "sha256": "83e3a6c886c573c3296e2b509940b90115fc557cbc308a6a1c97d51c95ead6ec",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 54,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p054.png",
+      "sha256": "b72221786f6d8eaa86a3bfd194744be02a2db4fa430db557416fad6122b6871d",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 56,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p056.png",
+      "sha256": "83be38b88c3cbd6297fd10122e83df4b36cb00ffe18c324ee294f330573ad89b",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 58,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p058.png",
+      "sha256": "a0c12e6e2f56d9275662e492deccd52c5966c43553ad7f4e28649eb949351a04",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 60,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p060.png",
+      "sha256": "bac3a50f4b79a2aa598511ce6382acacf80fd9af366bda5a04773217f827c185",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 62,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p062.png",
+      "sha256": "25931afb84e9111ac9ed9738373dca5bd15f6083a04e30651a1b10fbfbb54c5d",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 64,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p064.png",
+      "sha256": "903248f2ee5a060204962d06df1c9a7535d0f675c77bc0c1069e4198e09410c5",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 66,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p066.png",
+      "sha256": "b58914c5e22b781b267d6ff7a507ab3f6c7821dc254f267998cbafe65b35cf28",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 68,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p068.png",
+      "sha256": "3dc01af83cf4e440bd802f859f591ae31234aab41a7cd2aa54d49ff70ae91ed3",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 70,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p070.png",
+      "sha256": "d0b622495b2b97a737c02c35f15da96d2aa9437f62673a5c4e52e372ce2ad258",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 72,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p072.png",
+      "sha256": "3acdd684bcecbfa58ea5ca0fd45c39490641c98ab5f200bd40226c98822e6967",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 74,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p074.png",
+      "sha256": "179556e125b297907eb467bba680aa5440258ed1a8ca51af6d3c406ed5a4022f",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 76,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p076.png",
+      "sha256": "88115650b55fadb0e3a6419b54ccd8fe29ee61941f1c520fd096de6c8234abc5",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 78,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p078.png",
+      "sha256": "913ac0fab6f3226fd25476b4a148e0c945bce84589d17bb95984eba0dd7781c5",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 80,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p080.png",
+      "sha256": "e606095633cec1c47acf5e2bf2b38a1231fe847a5f314ad056dc28c2c7ce6da8",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 82,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p082.png",
+      "sha256": "8c6f44cdf2339935b97fee794b1fce77ffa4d254122fb5ee4b7661eee2f4db70",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 84,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p084.png",
+      "sha256": "588c8fcd5bddc20eae2c28edece8d4457bc9f279b0489958d9d0b559ea1d38a3",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 86,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p086.png",
+      "sha256": "80845a79ef0c77c9e8956c68d780af51c2ff311f3edebb87742a258497a3c204",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 88,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p088.png",
+      "sha256": "93d2a09434d990be7cb3ae62a2d84794f7beabe0b2c20f188723be76e1b87c84",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 90,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p090.png",
+      "sha256": "6e1db35c1fa7100a492be488a60a38194135018816c52ec0f54d81ef8588a2e4",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 92,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p092.png",
+      "sha256": "3b18944af7c81022c8d3c9dde92bdc6caae19c70bd5b9afdcf4650b6a9ab37b6",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 94,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p094.png",
+      "sha256": "f6cce551b65adf98e4ec891386fd3d75c230fad66dc8aa978a4ec688bbf19b28",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 96,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p096.png",
+      "sha256": "9b56f2a1ab5b089839ebc1dc2a6874b58a922b0fdd65516dd9fd79275faaa22f",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 98,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p098.png",
+      "sha256": "0186490c46651cc8900c2a9b52bbe198713ee5fccc0ac69c59e005ee0ad4ffca",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 100,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p100.png",
+      "sha256": "7108eb6310a3869bf67658c82f8b51a39c7e89eaf7e5cc2ff0479a8d904bc13c",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 102,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p102.png",
+      "sha256": "77160cdebb8a154055a56f7c9cc46166bf797ecb7813f37b3dcb9868b43bd716",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 104,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p104.png",
+      "sha256": "3501d38c88f19e283f2eb9420ce23bd16ce2c70a324efa5c1a6485298b7dfde4",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 106,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p106.png",
+      "sha256": "e81f75960f06a877d25a5d5d702b2840c0cc2090dcc1f18f4f18a23ffcd76ff6",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 108,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p108.png",
+      "sha256": "dbbd58dfd5e5515261171a673317d70883b7ab4c706033e02ca836d0891304d8",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 110,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p110.png",
+      "sha256": "15dede3563c32a67096c16af748953e0d28ab4d09ccdd75383da31bff62b4ae6",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 112,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p112.png",
+      "sha256": "917da7d60092cac814484bda6fce25a15d96e58deff4c346dfcb1fb25ad1cd73",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 114,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p114.png",
+      "sha256": "4dff4e9fa32c62388adb8da3f869753b6f76366c36a1d2fa08dbc581880008ec",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 116,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p116.png",
+      "sha256": "04a620c7be0eb07cfd9d6b981c1003ba9951d440306f9833e39dd0eaccbcd5fc",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 118,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p118.png",
+      "sha256": "25f4af8e31436dda70fe78d29640508f1d56a43da95fd8c17fcd9bc2fb1e8d6f",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 120,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p120.png",
+      "sha256": "949b0d9d3dc44d6860c00a440bbda82d6e5d2af80ec3aa6d4e2cbc8f9505c078",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 122,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p122.png",
+      "sha256": "d73b1ed6d573df35a4ac468efd5fc3ead3725b48c03de25693839cd722e66903",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 124,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p124.png",
+      "sha256": "bcbfd143456a1b416ff1e198c3da49ff0fe0a561dbc27141de46b107852189c1",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 126,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p126.png",
+      "sha256": "23ad910bc4b0f347a41a6df79f24765d1229c4f61622d042ecf1eb89051b4d52",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 128,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p128.png",
+      "sha256": "46290a954dbe532fca976380234c2680b27da8c61b7c9b624236cc81ed02e4f2",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 130,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p130.png",
+      "sha256": "5a51886fd3bbbe7cbffcb78ad89c8548f47b29d86ba06e6c765ba6b3cb7a73ed",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 132,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p132.png",
+      "sha256": "2f78474e82043bd37fb25c753d120f0d73816b80fe7e1929909df867f55a251d",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 134,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p134.png",
+      "sha256": "599889dc20cea2f6e52481091d2cc87167402d524e58cad79de60a31cf5ad3fb",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 136,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p136.png",
+      "sha256": "9af79dc9e586836e36d1a4d60ee67d55c69182d684889150671b18ebccdcc54c",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 138,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p138.png",
+      "sha256": "dc0ca63d81c8edbe4d02351f530d172891c2067a7f19f595bf08b6b36040b3bd",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 140,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p140.png",
+      "sha256": "ffeebb5a535b278b138c4b899db4727de53cbfe289ce8643cde11278be2e293b",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist",
+      "frame": 142,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/before/wrist/p142.png",
+      "sha256": "c915f7cdd2511df23dec55558a930c384c8ee0fad1b87dd3a257f0acf0eb9222",
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 0,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p000.png",
+      "sha256": "7dbb05aac8efa9d2b07a45ef7d3b4f06cef9109671da3d3f37711bdc50fb4d50",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 2,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p002.png",
+      "sha256": "a9d0a8b9ef05d22b55e6ea340bfaec73b1c91e8489751da1e404db4b054edf48",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 4,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p004.png",
+      "sha256": "4fde66fce5bd6821f840bf8935c39a791ae7add6832bef9ec6c0141719f8f7f1",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 6,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p006.png",
+      "sha256": "65da60391d049a38306d856fcd41de4c35038dc2666999fd1dfb795357972763",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 8,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p008.png",
+      "sha256": "b6d8be9e001c81e51823398ef1bcab0278627ba61a026a1ef021cdd1716d7b15",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 10,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p010.png",
+      "sha256": "bc88aedbdb0ccbe9264680878e51afc45f2ef705388e7ce5d03daff52c2b7833",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 12,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p012.png",
+      "sha256": "c83bd4888ffa758e52e0e2ae6ca05ca9b19c143cad477e5a1f747046d62d986a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 14,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p014.png",
+      "sha256": "f61536bf2f22281965f977c56b4f8144c843e970bdb9082e8cd5aaad2b7393eb",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 16,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p016.png",
+      "sha256": "4657d810fe1ac1bf78441fd9192ba08443395e77d6dc283b12e3238b39d73a3f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 18,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p018.png",
+      "sha256": "62b07c8d64c4688cb52f86881872af2322fafd710441d2b7b4cd425072f70581",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 20,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p020.png",
+      "sha256": "0daa3d40ee7ffa744ed1c0939c59597a5f64ebc1c69491a42a5141d9f4db8327",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 22,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p022.png",
+      "sha256": "fae2bc59ceb5a1bf2de5b9a483d453425c49e82c47a775ef1ec83dd9979582a3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 24,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p024.png",
+      "sha256": "e7c7630f116f0c4c3acd8232abe8053094170ef0a3b5143248134f82b7b0793d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 26,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p026.png",
+      "sha256": "f60e354c5938bacc928641dc1643d724758ca8c9c49ed77e32362a4a2dea27cd",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 28,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p028.png",
+      "sha256": "9224d197049d3858241417bf2cd7dfe6a3d683427ca1d36a585b0e979e949cc1",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 30,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p030.png",
+      "sha256": "3238896c4398bb59cba862dbfddb5700fdcc8ca5307a2acf2761b2fd4b8721fc",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 32,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p032.png",
+      "sha256": "14df338f47287e21230735fb81dff392ddfff6079b3305c02d9755aaf6242403",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 34,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p034.png",
+      "sha256": "37f033bd0264873c3a0396f2956cf525af205bdf287a13e9421421e697b1d98e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 36,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p036.png",
+      "sha256": "d3313893e33204c07bca4130a48afd3cf7623cc3b2c1565ba0ad98dc56414e50",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 38,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p038.png",
+      "sha256": "b41d0c69369cf84c81b9d8718be92dd7d1d9e6b3d5ac510bf1b1cb64ed0197af",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 40,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p040.png",
+      "sha256": "20a8abe2b32fa9e1133978661bcc7abb6aa59ea8eaf75e7a8e34c7ab5622d863",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 42,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p042.png",
+      "sha256": "d8cdff6c015916ec0404f007fbb6171b9f0b780fa3e8df4a90fc1b02ad29290e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 44,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p044.png",
+      "sha256": "9ad20f9d4909f8f1beab3def15411b64a5dfecfc2b03ee7cd01738129729e58d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 46,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p046.png",
+      "sha256": "e1876b3d1429c32ef24a29c4683b1a64f7b7502d460950d30b690832d644fb40",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 48,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p048.png",
+      "sha256": "20b8029010bf7702dee6b73f0c5d26b92ee51d4ac5ab49c284c29aa9bebe3982",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 50,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p050.png",
+      "sha256": "ddf46786eca430d97932e2fb1ef714993212d3e5ec90071bdae391c1cdbb0c3a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 52,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p052.png",
+      "sha256": "21a9f37bc3d057cb501db60ba4c23a6f6c8806b8332bb9419b5fb59978cd72f4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 54,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p054.png",
+      "sha256": "f1267eea1885376871e97e67a0896cf58513bb423ca900b9cbdc81b10660de28",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 56,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p056.png",
+      "sha256": "fd039bfcd63c27537f3176080772fa2f16b40e5b51c403c67000a49853890774",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 58,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p058.png",
+      "sha256": "7dc6baf530bdf168027daeb8974a32f3d4266323a049fb0a9ed7070aaed55902",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 60,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p060.png",
+      "sha256": "253131457f645d027c746d0d983d697c22916c7f667f422640156b2b6426d522",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 62,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p062.png",
+      "sha256": "a6099a7ddbe8eef4cc090fd27da081291142726c84e476c8a6b95f86423066a8",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 64,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p064.png",
+      "sha256": "001db9f053a7f1dff61bf105457419e0d076ee4386b1f41a51a956ebce69e905",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 66,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p066.png",
+      "sha256": "fc977192fad3482fb80a3d75c67e0407e4f18504aed767cb0c4c71ce8deb59bd",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 68,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p068.png",
+      "sha256": "2e0a6e020ed0169a38d6d1c7674e9e03bf2881a81265e1a4e73b4935750b2ba5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 70,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p070.png",
+      "sha256": "7d157ec7f31787f842114889236f55776c3e02fed2c8284213e5b73fc7eb3474",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 72,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p072.png",
+      "sha256": "4a00c6355699805fd6eaf8acc6a8e1dcd502ab380b6df85822d79edcedbb4cf2",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 74,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p074.png",
+      "sha256": "801df493bb3eca6ec7d470b5dc14bccc68fb4fe966b0107cc5dc01bf0ab2b901",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 76,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p076.png",
+      "sha256": "54539ae58027e0f4b9e2c0bc8c1791b26b38ce7e519df25c8b31bdb35ee1d8f3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 78,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p078.png",
+      "sha256": "c67c36e31b9778ecb1b52b2c74d2256953d0a6d2991a98196e3e0acd48e1cb49",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 80,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p080.png",
+      "sha256": "cf2cf66dff2ec477078971e98bab51efe3df860c24ed8d7398f8594a2d47a3e8",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 82,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p082.png",
+      "sha256": "f20137134e13fb521d0b9920dcca47ad5597104e0f329463510191b844a8acb2",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 84,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p084.png",
+      "sha256": "a0c2fe1492fea6603b58d2f52f21e3e05ed420b7706b8cdfa9d2458c4dd223f7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 86,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p086.png",
+      "sha256": "0ff7108e3d9e0e6e0faceac2ddaaaaa2ff7e5ca8b0f3ec4995a33e8c6e2b6fec",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 88,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p088.png",
+      "sha256": "a0dd477bf644129defe3927fd0cfa7d402bde03678f9cb05b6bbad62797c4464",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 90,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p090.png",
+      "sha256": "adf3daeee9b0eaab4e25bee6df16f058bb4f220bbee886cdac18216e8b7404df",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 92,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p092.png",
+      "sha256": "5500eb3a86fa0d3379ff187dd024f1705f259fea6caf20d1a629907180b7a53e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 94,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p094.png",
+      "sha256": "898c96df1faeab55fe18da0c2dddbed5bc1858a9e1b73f269c2d0ab19ca02820",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 96,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p096.png",
+      "sha256": "477f1c5cd41ee6a5ac0f087aa7eb283f13ddcf03ddb77210d3436ea3a45855ba",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 98,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p098.png",
+      "sha256": "517dd34e4ed5dda5782170f89d7b3595fdd071e4cd9fb68bbc96618be8c6d6c6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 100,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p100.png",
+      "sha256": "d84ca6e10169fe044846133b06d5221b120e2ac5ed46207fe98e5810d2343a28",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 102,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p102.png",
+      "sha256": "405d04e79902a69d0546a6354746ee43c69aff1d11da609c1bd909c23d754271",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 104,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p104.png",
+      "sha256": "7b7675670dea1f29314445911ce58ae0f9f8e7e4fc723669bd8c492932900e74",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 106,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p106.png",
+      "sha256": "9cae496d34201c9c1d2fa077ccbbd3af76c2d60ef685670e5783fff19f035a44",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 108,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p108.png",
+      "sha256": "13023cf6e253b547971813d94e672ff56b0ad260a5de04965d482ade48aedb25",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 110,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p110.png",
+      "sha256": "95b66893c549ee0b7bbe7478ac8371da4d4c39aa53d614899b0d5a8281c9c6c7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 112,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p112.png",
+      "sha256": "525b5f2e361bb24acaf54a9baa41b2a5883349df0f92f1c1c52bd4b37de23a43",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 114,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p114.png",
+      "sha256": "8d52bb6b6399263dc99ff86b00ef702b380ad325ad263685f19c4d97c3ac37a6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 116,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p116.png",
+      "sha256": "40995616cfa44b2d1117825a9afea67d76708225ec6a7980dc162015223b3a28",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 118,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p118.png",
+      "sha256": "5b3408dad3458e383dd82c8f514fe88dd94eabc189d3cda84e5f1437873128e6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 120,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p120.png",
+      "sha256": "d7f562e6cbd9b7ba0537c2e50e060a50d8593ef2978f773d62f9705e8910d611",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 122,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p122.png",
+      "sha256": "e7cad873b94ac75c49d89a86f86760808a2add300bac10de7b0be4fb54fd4226",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 124,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p124.png",
+      "sha256": "3b1ed049f66f60e108a67ad8535db91253657259903b88e99dee27761a3e1481",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 126,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p126.png",
+      "sha256": "5064a7220b871f0afcfb8d5816e6d2da2393dad540f76d096d586d3eb6cfe888",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 128,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p128.png",
+      "sha256": "d579b75f185784489daf9717cd656e2d029b9e75823fe10349ba710912f9a2d9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 130,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p130.png",
+      "sha256": "23dee5743512b40c0a365a46a031c92aad090e88dcfaac5e389eacab810f9128",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 132,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p132.png",
+      "sha256": "a711f1470ecd928afaa3091068effd64d6a84d4de7bcf1c8317d02f3049753af",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 134,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p134.png",
+      "sha256": "47588e8add9de0ca41558837d16140decf07cc98ebd66df334af8acfb96bde76",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 136,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p136.png",
+      "sha256": "d9c719eb7067c6769b820b95642bf60cf4c8937795c0282e9738b99f0f3048e0",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 138,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p138.png",
+      "sha256": "37538d5e7d0be58a361927bbca65161c471b3bc6e8612ad61448591947154046",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 140,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p140.png",
+      "sha256": "80980acf32becb846c337dfe67367df07fdb219756bc0dbc68b3214fb9166310",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist",
+      "frame": 142,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/wrist/p142.png",
+      "sha256": "ed58e9005191204189244a4b0332309d6ebf96ae0c6f84cff1409351e684b8c7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p000.png",
+      "sha256": "6a8225c7dc6ad4f4683feda1f832de7b470b196395946d7782a38072ae32c89e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 2,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p002.png",
+      "sha256": "3667e67be6209a8cc90dae8e06944877a9dd182b59af70127e2441fc27a55495",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 4,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p004.png",
+      "sha256": "56eb97d95348125ded6840495eff56899b91885de45390d2e2c37e15f4addeaf",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 6,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p006.png",
+      "sha256": "8915fb801a966a704c294b34c0f9726ec3659cfbe6f739242859df0af11592a5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 8,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p008.png",
+      "sha256": "29435b6a53109be1596139d2bdc3913454037d62c1f36635388299b1a1142d1f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 10,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p010.png",
+      "sha256": "f78dc2769a45a79f65253730c5768a2b69d762c503baca1e32dc59050b85eea4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 12,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p012.png",
+      "sha256": "1fb0f36e9b9f2023398d822fcc0378b1aa34b009c4e51d9e49ecdf2eb894dc39",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 14,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p014.png",
+      "sha256": "4345de32884ae6664204177c7ec55bb7ad453d43a333dfb01d7c9010b9cac42a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 16,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p016.png",
+      "sha256": "a8ebfaf4b93f6a84ae30d9b51f171b0b6c79adc1d0ee59031cd9159f6962c453",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 18,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p018.png",
+      "sha256": "33faf94183eb2599982a3b35333fdedae0a596d44eb2ad74ceef7411072de333",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 20,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p020.png",
+      "sha256": "52b87ed1c4c91112479ba5f5b803d088a2a784ba1917a52c5faa6fd5d860a20c",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 22,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p022.png",
+      "sha256": "c95b69381e8171ceba8ed0adfee1f676de28d96a82fadfbd890045174020ba2d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 24,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p024.png",
+      "sha256": "b8053ce158fec00d178d7813c7b050011ff753f6c09dbf880f4f83a8ba75d989",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 26,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p026.png",
+      "sha256": "df9f30726ee2583839a32fc3274a7a20bc0a4a51b9279dbd20b6d6f14fd6407f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 28,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p028.png",
+      "sha256": "52d783c90fbb221c9b64f580a7b71d4125e447a2a919926938d584fe8610c069",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 30,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p030.png",
+      "sha256": "8a8a60b5878af05fe707d53861df44b3742e52f4e7b025dd068d9980b64bac68",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 32,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p032.png",
+      "sha256": "babf32f171979a1696b7f1270599eb4be106ac705bd6f022a5885ee32d0abac4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 34,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p034.png",
+      "sha256": "9e74a5ddb1553c2d54f9cb4f5c0f5ea73629eed6a8fe0f88ef0ce31ba8f1c5c6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 36,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p036.png",
+      "sha256": "4cbe039f7d87c68a5294b2460570bc767b7c429a2b3068948292b8b77d13fa40",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 38,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p038.png",
+      "sha256": "ee62d3c9fc7931d7fd332d2abf72692e34dc79e39ea98f2ce998fb9d203a3d05",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 40,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p040.png",
+      "sha256": "a4cef08e7a1751bb7c329bbc37228a684ce5d528073bddfaf223439d27dc9308",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 42,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p042.png",
+      "sha256": "30e13492f77a10bd038ef904138dd9224290b47768b621a9ecfbe81fc21a6eb1",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 44,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p044.png",
+      "sha256": "f4183fa1d1f59d334d45c346cc06e194849450f92050ec04ce71f36f039323eb",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 46,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p046.png",
+      "sha256": "5394a7a6c91374b9a669675332063c70bd21eadf8905d82aa2b1998faea4c665",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 48,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p048.png",
+      "sha256": "6dd32160b10aa999b4e89b2fd7cac9b986c3831e7d8e2b233bf2795893c22d8e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 50,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p050.png",
+      "sha256": "0a055522f4ff190ace89e8630671c3cddd4fcf6aca0537ac66221f506b82b889",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 52,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p052.png",
+      "sha256": "a688ec697653934d1deeab342ab90d1ebe41d33b1cc4d368ede6914190b38283",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 54,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p054.png",
+      "sha256": "9f6e62eb2d06307c577c63ff58460ddcdf6334c1968db3d324641b32cfe7663a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 56,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p056.png",
+      "sha256": "6ef989ac4145fcbad330c369c8c37ed9d538c7743d4d77e6ae78136b38a97ff3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 58,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p058.png",
+      "sha256": "69815a6dcf137321add26f90f7b47ad1486000e2500a6713b97a406e25dbd7c1",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 60,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p060.png",
+      "sha256": "2fb4a0930764f84cd27cfcd3d28879ef18a225cb5f8b3b8a9eedddf4aab4bffe",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 62,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p062.png",
+      "sha256": "81e46492c0fc31e24e022e883a700c03e095b8aeb3fd690f29e95d907cd7a4b4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 64,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p064.png",
+      "sha256": "8755079d79fba1ab8058bf92d518592318470d592dcd71c011de8eb7e8eb1ea5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 66,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p066.png",
+      "sha256": "34f95c1a505658af971049466e5b9460e6598443842003ab4a5e11907086cc92",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 68,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p068.png",
+      "sha256": "91dd51e14749746becc3b66e263a1dd8106717fa5cce385889fe3802429b4efa",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 70,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p070.png",
+      "sha256": "4a8be586738b36171c6fb0dd98e22800f2c9d3321eeefc611c763c2d0e3b59d6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 72,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p072.png",
+      "sha256": "609f395bea32e23ac4595ef82e6bd470e1f5707b40dbec3f3bfe3a5d9b70d305",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 74,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p074.png",
+      "sha256": "0978b755b6b53101e7f0a616c1b9b70dddf2003f96cc19b6df6616ba3d5c0f3a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 76,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p076.png",
+      "sha256": "f1b9d3d8f62e146e82865e721b81dccdc80129f69725fb8566ace3c3fb129d9d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 78,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p078.png",
+      "sha256": "d54e99e2f4aa0743f35cebdbec7e3e57f90866e34fc49b01bb7148b0cebd594e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 80,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p080.png",
+      "sha256": "e2ea43ac71d46fee1b033c555b2c55ff418b478a876c2330647bb478b40a9ecf",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 82,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p082.png",
+      "sha256": "eaaf1fd5722f84e002f2e5892bf476a544f4260b8c0bff3194213285a2699d8b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 84,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p084.png",
+      "sha256": "3814e56da1ecc6d23807e29c8cab68fba6af198448c4caf539a2aeb46d805eea",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 86,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p086.png",
+      "sha256": "5272d39979bd18bff0a45787217da231f7414540e6974d8140ea433cda14c2c5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 88,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p088.png",
+      "sha256": "88cd52e19459ad980dbed3f4f80cac06daa75c74b519f41d01d1e4c90a2f8d15",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 90,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p090.png",
+      "sha256": "e76f365b0892c62daad02843bf28a662de98373e57a2bf6c8481a362891a09a7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 92,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p092.png",
+      "sha256": "cb42c21a04d6b9b73551774f44c1015865ee13e3555ceb5f665f009b6a421cc4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 94,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p094.png",
+      "sha256": "4d5f2fb30951983ea716c7e12973b9656cd3abba7768d65941ea5ebe7356a035",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 96,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p096.png",
+      "sha256": "92409d47cbde44bc4254d7f48df5b2a0825673be505775bafa5ec48fa50a5de3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 98,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p098.png",
+      "sha256": "6294c4d0d4441f8ff8f6ca17888bca7b23ba7cf628ce7f37ce3f4362fb02535b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 100,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p100.png",
+      "sha256": "d1336345fa8263ffdf0540b0cdcf03d21724a639893a3b8051fa79d3b5ca8dc7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 102,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p102.png",
+      "sha256": "a4871af311eae9eff01ed997494afffa1175de1fc91008e0e8fc5330d7d1455a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 104,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p104.png",
+      "sha256": "ebf8d27169204556406e28dbb94dc9e87cd5bfe1a481a279f67fa2269d0df8ac",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 106,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p106.png",
+      "sha256": "5e4fab74515c3ed870f6dd632a564aea92d39528baa994a7cb4f29ebf90dfbaf",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 108,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p108.png",
+      "sha256": "fcef4a5d7c01e3a114c69c3e5a2b1dd7db6e1aa4e42f09673be3ef194fdcafc5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 110,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p110.png",
+      "sha256": "890966cdb025421d7d73484ba9f5bce5c5b40628002ef3c5efa731778f471ebf",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 112,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p112.png",
+      "sha256": "85407051a54dc8ebfecd6ed170d10db41e988dce7b8db2f1df382aebc1c90fdc",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 114,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p114.png",
+      "sha256": "cbd376b983fb9454cdbaa9cede2096615afd40cd56c7cae2ef897eb3b1998b00",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 116,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p116.png",
+      "sha256": "64881a0464212ab3c8a23a422d8e1261b36274e9c960b2c809bbe1e955777220",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 118,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p118.png",
+      "sha256": "173562bc50de7e502c7468aa4daa7ed2283863ae6c68cefaa51847abb535383d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 120,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p120.png",
+      "sha256": "15ad08a98f5a61b14d35772c37885e146a96d3cf37eb5ab13993ec6c6bf3480f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 122,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p122.png",
+      "sha256": "a7e5869d4846c650aaf7eaaa53286164a459155cf3e65bc089707e91766ec2ef",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 124,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p124.png",
+      "sha256": "39485d652c915955b7602ae240b1ad0b3cddd8b27a870898aaa239ea8f501453",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 126,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p126.png",
+      "sha256": "9f6917697e733e936d417b3af12fbde0f9fa29cba658fb6fa81edaa964ee9d00",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 128,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p128.png",
+      "sha256": "1c130e69eb6c0476e7e3a96b099b8200f86b5fd2e030c9b9accf874c9077fa02",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 130,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p130.png",
+      "sha256": "0152be25460ece6f096005400ceeb7e8f383cb4633a9ba4baf718a31254d341d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 132,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p132.png",
+      "sha256": "8e82351d390000d58b192b0791f4bf8d149d27cc62f062fcfb7be6cefe9dbf21",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 134,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p134.png",
+      "sha256": "59f5bff780c793d537e27a967459332aab0c746c114b77d97818f048e36ab59e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 136,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p136.png",
+      "sha256": "7c032da0ed60eb5ded36e141057cb11fa27f58bfcf1e2c26fc82b617ec98b28a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 138,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p138.png",
+      "sha256": "c6b66f347f3a2fb6c874df1b7b640ecfa72f71f016a8e11c171ff1fd162e7f17",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 140,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p140.png",
+      "sha256": "b67d87887c29893ec32fe4af86029d234502f426a190be7ac7362779b310f18c",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "quarter",
+      "frame": 142,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/quarter/p142.png",
+      "sha256": "2ece18a1f98c885104da30bbf619429204b1520b405d5bc766ad896266a5a6ff",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 0,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p000.png",
+      "sha256": "d129f62e572a9b7d587477756e74500d66cf681ef0bc2d5874e53cb2848b4a0e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 2,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p002.png",
+      "sha256": "7d67b57db256ee75103c0aa1ac313aef3eb1ef18ec841b073b96556a31127505",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 4,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p004.png",
+      "sha256": "393ae613580359a068b31580354d97660492dbfd6607a7988cd9a85d83b26101",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 6,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p006.png",
+      "sha256": "269f4032ebb24492f604255283ad954dec098b48c954f5be959a18ff932a21b0",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 8,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p008.png",
+      "sha256": "b71c3463ade8962add88336bfb91cf6fa2e9a244c58ff82298f8413257a31f4c",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 10,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p010.png",
+      "sha256": "00d9c09058efc536ed0912ef5a4f830911eb51c1a8609229f018eac2ffcdcf82",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 12,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p012.png",
+      "sha256": "41b71898a0a9598b5bea9c6c5e8c03a4014fb9f2db0e571e32304e92da7b93a9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 14,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p014.png",
+      "sha256": "06696f83456675c6e762982af4988a290a2164539179c14ab5715a58dd508c20",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 16,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p016.png",
+      "sha256": "e9f16a033cdb8da1767e6386f1412f9f605f57481ee41f265b0a90b378b1a075",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 18,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p018.png",
+      "sha256": "f03aca47e851fa890f144f9672328e01be6a7fc3bf70c2d81eaeff9f80c3ba93",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 20,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p020.png",
+      "sha256": "80084ab10dcf157eb8b4fdb24f6e1ee45cec6cf621796a5d449735d69fe0fa6d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 22,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p022.png",
+      "sha256": "f47857ca94c7cd0f093c64980fb6d43cd3c8fff28022a9c783ac449bb67a2153",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 24,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p024.png",
+      "sha256": "5897b0918fb2ac084bafead4d3e526a551031b71454b29451a1691e2eb5abb03",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 26,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p026.png",
+      "sha256": "7934890b4ffea52a6f41f5c2812ccdc362aed96ec211d7dcf91577a8b4933dff",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 28,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p028.png",
+      "sha256": "7874d6ad6fee1d46876efe48d2afff2bc308230c58501a053c4f23f125697eea",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 30,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p030.png",
+      "sha256": "eec26eaf0a2d464610c48677c6bafa42bcaf2f47651d5d227697d591ae8c2be0",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 32,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p032.png",
+      "sha256": "d641cf12de3cd0947416431e2e22a60b4711204e9368f14520dcbeb06f60314c",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 34,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p034.png",
+      "sha256": "9ad59f058facb424b90ee3459dd0596c92218b47172e00f95cb7b1ccf1f99c58",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 36,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p036.png",
+      "sha256": "38d11f1a6d5f5e0b8d5be428305d086c8650f075d6777c3ee2952929a4da540d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 38,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p038.png",
+      "sha256": "5b44b86cfa7d7e0359e05becd982091e97ffd7292eb067f375f9b43490abb219",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 40,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p040.png",
+      "sha256": "854ac968dd14a0dda3b6d9c0fae7f142a4ee6c19f266159ed31bb7dabff1a693",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 42,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p042.png",
+      "sha256": "58f3e9a755abce4459cdcbf0b210f80e946ccdd3074a37eba626ee1da16debc9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 44,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p044.png",
+      "sha256": "dbda9f2d73bdf306efc39840869284db71f06e282bd2c3b556818220d0f0636e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 46,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p046.png",
+      "sha256": "7995a14c56b84f2350de68ab50632f7eb6d7bfb5cf4df96cdb3f0bab73f196fb",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 48,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p048.png",
+      "sha256": "959309836ddb6140ade1786c05b34ab141839b0971d12e5d63215bb17ea05c41",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 50,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p050.png",
+      "sha256": "ecfd6fe4cc01e4f8f005f5efe8305aefeba7553b385ffe56259e70ec89cc5f51",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 52,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p052.png",
+      "sha256": "018dff762a873b9335810e0d0e2756ecd925c82b6891f7ac409c73bb6df0d943",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 54,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p054.png",
+      "sha256": "7b5194cef1c8f3b75eee14339ffc66c46d53817200434db49c1bbd87b618b900",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 56,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p056.png",
+      "sha256": "16487b89ac1d032e219ae3314f7e8ee49bd88f8c5f478d86ea2fd73027f25b2b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 58,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p058.png",
+      "sha256": "ce7c40b28b8d1edd5ad85a431aaa7e05c2533f73059cfd464e209e64853e0b7d",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 60,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p060.png",
+      "sha256": "e5ec5cb2a54920a71f0910a265590b4d22935bb40952665780eca39bb1a23192",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 62,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p062.png",
+      "sha256": "819600cade6f23ee52f4a274c147020c5f87799475c8c31c08c0df217c662a55",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 64,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p064.png",
+      "sha256": "e6c92ab26da428a0be68a74419aa1272be2d0fba2e71a16911947167acf51581",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 66,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p066.png",
+      "sha256": "87102712ebffa335ebf34f0d569dc8097202068d8b99d50f2cb8c7602de04980",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 68,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p068.png",
+      "sha256": "b574dab446979c8030d040c55a419212596e22d0499b61684552322aeebda0a5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 70,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p070.png",
+      "sha256": "a0385bfafc56ac342745b3facdca4e6e3370505e8a199ca1805140eda6a14974",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 72,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p072.png",
+      "sha256": "867ef570720b4399139904682b6c746e68129c867adc3b4f1aa8040d944d4417",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 74,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p074.png",
+      "sha256": "d48d7f8089f71e1c5dfa8d271c6caef100a7c354abceff6e58e3939ee599a034",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 76,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p076.png",
+      "sha256": "59ff630e3818d75d8c69c6d0953e4e0deaf565dffac6dff0d946fde4860b8975",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 78,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p078.png",
+      "sha256": "e2bf6aef05ca332a4e13433d7f192bec89920d1073bcde71606702e76b01f73b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 80,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p080.png",
+      "sha256": "6db64125dd268561ac060f3ef16423a011ae80ce97b997c541f239d83e6f487e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 82,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p082.png",
+      "sha256": "b2a12684d8ae7fe793f79935e4a33fb328928c69d0bf8f4bcb232a62486320b6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 84,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p084.png",
+      "sha256": "e0bf92525b6642a02fc0aabad38c3535a05da2325bd1c1e116dde5a7ef3c6fbe",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 86,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p086.png",
+      "sha256": "96eebf2cacc73665e2199f1c2b5c851613093f6fd381389bea1c88af16252a65",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 88,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p088.png",
+      "sha256": "889820fa5f91376963a514b00ee43178de5a7b22b8fcb688506651080f096246",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 90,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p090.png",
+      "sha256": "0b3c9dc79af68588e1fd71f8b6a1a56e9f9d4859e3db22d0b3e0835f77374fb2",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 92,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p092.png",
+      "sha256": "302551789f4064cbfebe0c794ed99fe2c0b1ee8610ae061457a7caf3dcfaa956",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 94,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p094.png",
+      "sha256": "171c7eacc5b831506369bccaf17402629fb1c1b7a823b7a53cf58fcc516e80ef",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 96,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p096.png",
+      "sha256": "bd9a07ba86d9361953b03d04e07787f22ab2b19fa5923b6da7cdb66d1bf37cbd",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 98,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p098.png",
+      "sha256": "e472df8f715dcb9c8a401f0bdce83f2bf2eb8a8c05b7199501e639049fb1e124",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 100,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p100.png",
+      "sha256": "2d373266bd11fd946b163c8d66f4137f6408310a5b337f862b573e03ba9e82d3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 102,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p102.png",
+      "sha256": "540d05352f0b4e4718cac2ed6f4ac3bad33537a07b2115e3835a2906d95531df",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 104,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p104.png",
+      "sha256": "de95b10f42e7a25499e3276e3c214a204682ceb89eeb3586e7ae1b724db25ff7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 106,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p106.png",
+      "sha256": "a31e1fda3eae66f34cbf482b9ba5b9e1cdd69d5d86030d0d7e3d2992ac529228",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 108,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p108.png",
+      "sha256": "2fd774dc92d095ec663c0a44483232e3bd33bebe48e324ec81becd85480729d7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 110,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p110.png",
+      "sha256": "8dcf0b4b6b4d5b764d490ecfa501ed9cc70b9c340b690e05ec43e4928c87a6ef",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 112,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p112.png",
+      "sha256": "b5a1243fcb2ffc808f2f014aa0a39cf67aaa7f45bb8dcc1f2f5e8f6deda3ed5e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 114,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p114.png",
+      "sha256": "9b2413560bd26d89de5630424912e6fd9212560f350bd3ec428eaaeb5ae41b2a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 116,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p116.png",
+      "sha256": "fe78697472989a280112bb4b6899dda7ad6012677408fbc6161b0514743c3d25",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 118,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p118.png",
+      "sha256": "97c078c15e8b5bed8643e23ca44b8972b7c1b493dd656a9f668ccdd0dd5d27dc",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 120,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p120.png",
+      "sha256": "a39b518d47a286f4c52b83af1a6ddd85f4820dacc0ed8c222934254bff477fe7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 122,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p122.png",
+      "sha256": "e306e53c9abc2c63ff61f42ea38e3d4f0d925a7800e4fa37e5cf07eddf86b1e5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 124,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p124.png",
+      "sha256": "185f1155c79eea54c660aaf2f1faed46d91fc83fc8d4d783e9ef6c9fe69e5696",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 126,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p126.png",
+      "sha256": "3e9ae10a6812d04bdff4e7c515937d47a835fdc3345f1cbb77fe07385a76deb6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 128,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p128.png",
+      "sha256": "93260ae04d4c602d02a5dd0e7a0b893c21834ff2a2f4057b87318502c7021509",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 130,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p130.png",
+      "sha256": "2cd1a7425d0c3e74ff52fab1c248e5fcd7d3d9e37f527defbf6339efa29a0629",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 132,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p132.png",
+      "sha256": "e688bca365612233b23919a564be4b691871ffbf22a4a9aa7e41b7109041ac79",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 134,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p134.png",
+      "sha256": "699d5904804436d0be76d718006c0946418f1feb0591349eb28024b7ab34841a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 136,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p136.png",
+      "sha256": "2794d0d5f8e6ff2b054eac9198723eb31c0ee1dfa6eaf0854fef72dfd0cae01f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 138,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p138.png",
+      "sha256": "176b698aa03fe1872dad7cb93930fbd5ce12eeeb18d6e50e252e2781a6befe80",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 140,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p140.png",
+      "sha256": "a136d58a0c670b245571be2507492ca65faee56a4a65cfeef7fd2984cfae8df0",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "side",
+      "frame": 142,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/side/p142.png",
+      "sha256": "16208a54f572c6fe89edd6def11b600ec92c2623ce3c3ce10f10bbab643182f6",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p000.png",
+      "sha256": "10b35173c86592517b93fdac5363f6336b18c3ab7b3638d8d85d16f2688547ef",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 2,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p002.png",
+      "sha256": "a8e44c956963417849c019a4e5cca8fd7a49af1bc70ff278d78d178a65c5a380",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 4,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p004.png",
+      "sha256": "2b1f66974e98ebdcfb992fdb14e068e3b01099fa6df627c75e15e6da067e9ef7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 6,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p006.png",
+      "sha256": "ad293d1ad301f25c662b66765b7e4ca5869152b993b0b317144db12ed80e6992",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 8,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p008.png",
+      "sha256": "85a1699df2937e5d9d714b2a69c4af217a28ccd723f1aeade395ecb638c8dc44",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 10,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p010.png",
+      "sha256": "bd9a430b56fce7307afb8bef3e8bced42e01ef59620367cb0ccf37753c7c1025",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 12,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p012.png",
+      "sha256": "75d4cbb8f350101ec57707c219ba960b64394cb1fbbedaa636a0cde26494d077",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 14,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p014.png",
+      "sha256": "06db77a8cdd7a4c4234b468ec49db26ea5419cda353a922b6636a3f07e2b1eaa",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 16,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p016.png",
+      "sha256": "0f59dc975f45f2db672f8144a246e25b2955acc98b035375bf856e1e0a2e2ea3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 18,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p018.png",
+      "sha256": "03a881135aeae5d93bfb0935b1719d68baaf7e00bd53eac3fe71a18d365be694",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 20,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p020.png",
+      "sha256": "9eb3028083982b4f4405146f5236d1ed89600c26c4cc7f2ffa3d8bab49db3646",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 22,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p022.png",
+      "sha256": "6126d4e7f6699bfd45215faa3c71318587551ee6529b7f260802d7367ae7d996",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 24,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p024.png",
+      "sha256": "5594ce3315976bbe987772e9c59ea923168318b58b3e6785b7e67f6d02c64378",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 26,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p026.png",
+      "sha256": "d502d8ba07475c75a322d7d172850d576bb3743ec35777af5fda7132fb20ad02",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 28,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p028.png",
+      "sha256": "5be126a82952b72f7b78f2d09ffd841aae8f2c6abd47264b12cbb6bcf9f1d2d3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 30,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p030.png",
+      "sha256": "2e02af08274a6eb325b4a5e747b00df8f9abb260740f1aeb28652b8e0f88f89e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 32,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p032.png",
+      "sha256": "c9a9a070bb691f8a2f1b49624df0c4e136968c588446d86a079a4c0ded7d5e13",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 34,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p034.png",
+      "sha256": "b4c0d0a5b36004218c7c220a274c556325110e77b09139f41be92fa74514a906",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 36,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p036.png",
+      "sha256": "6e15f7ca2bbfc9da000984e34bb01b8746594b08c7355a9e61829c7c29bffc52",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 38,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p038.png",
+      "sha256": "474f75dab0af64092d8e9b0eb7410e7764d0bad803beda99782953d8d1cbca89",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 40,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p040.png",
+      "sha256": "7dcc3b27e0163d0f378cacb097909b4ba1577a26cb921dde152a2a9ee19bcc60",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 42,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p042.png",
+      "sha256": "99911216769aa5a44a23ed31d973c1adb0c81423853c30ffc942cad911a198f4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 44,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p044.png",
+      "sha256": "1aebf5b18032e13cbe07685ed3eb98e614d963fdba1ee3e6a936cc6b69b733c4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 46,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p046.png",
+      "sha256": "e75badd6d676f07601969bf15eb86a21717c49e9f5441d6f86adf58ba0884114",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 48,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p048.png",
+      "sha256": "93ac8ca0c9849becc8e9a4a9e57e60edbcce2453c01f1c462d22e940596eda83",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 50,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p050.png",
+      "sha256": "bc205d09152af3fb9dccfffbf8182589cca752d17f3bdfaad62d60d527d49b3e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 52,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p052.png",
+      "sha256": "b59f8761efe307544a2b3ffde52ccd61c41d4c369af6da53b7eaa3c2ba462019",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 54,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p054.png",
+      "sha256": "4c1bacee138355453a37931f7b153149839729a8312a5348961e6f65a93ead19",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 56,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p056.png",
+      "sha256": "e7799d9c508b5fcd0882302fa680e0e3461802059344f4d6e4832d4abf267116",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 58,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p058.png",
+      "sha256": "18f56f3a5671c50f5a62dffc64613a9380976ec6f2f275233579682483145d3a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 60,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p060.png",
+      "sha256": "216d43dc292461a14573e047ff67054d994e27a29fd02f1aa34c5ac77b343936",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 62,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p062.png",
+      "sha256": "99ac2077b19048f3c00cbfd1cfb2c7cd9604e0dadaad6d3e3de13b1495d8668a",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 64,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p064.png",
+      "sha256": "eb1ec36f7f1d4f01c5744335084f2284f06802d0216b6d6af0ca49fc20929aae",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 66,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p066.png",
+      "sha256": "2c73402f0229714593d8bd37f6d8bf87e2cf428c3d58323de52b7f72db2189a2",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 68,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p068.png",
+      "sha256": "5eecb8b955c2ca697db5264733ba0f957b86da9def879199f3c13c42bfa26a94",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 70,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p070.png",
+      "sha256": "92d481a20338655ddf456f2924994199b343a731aeea3bd76be49c11cd6d5610",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 72,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p072.png",
+      "sha256": "eecbdf172bd556e48265167c48c10cd95a4958e9c90d7bb5535dfdfbad67f716",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 74,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p074.png",
+      "sha256": "c454ecbc12496a4434792e63160f55ecd764d9651fbb3b76931ce528709f00ed",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 76,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p076.png",
+      "sha256": "11875df9a4838e145d861445c58aeb8532e4f8526851e4493e926f739bccda04",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 78,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p078.png",
+      "sha256": "fd19d41adbe778165e6bbddde53d9dd24d4c2df4edcd1a8e09022efd6bb9e80e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 80,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p080.png",
+      "sha256": "acfc27375ae81369b9bbd6c9b4dc3240d3c0dbf56841532c42b084412df96eed",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 82,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p082.png",
+      "sha256": "be857de58bba3559a95db1830bd00dc947a951885f9e68965db10be97f4ea468",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 84,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p084.png",
+      "sha256": "bc6f135d128d11a9d24f82718097725bd35cb6c6ee2381d6fb1c4e5f32f2c6a8",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 86,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p086.png",
+      "sha256": "bdf01de2344b35fb9d441433a2461256a9cb0374c5f537c7dcbb82966eaf540b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 88,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p088.png",
+      "sha256": "3b31fc8c8f04e39024e454249dd9e48504794db5285e9ffe78d972ad980ba2d2",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 90,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p090.png",
+      "sha256": "4a9c2014bfb457d78d8939341a77d6b6c6b3651e00b68418c96de66291c6cfd9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 92,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p092.png",
+      "sha256": "44416901426a99aaca43577559ada50ae488b4c67b75af19d5f653ab71bade5c",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 94,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p094.png",
+      "sha256": "b0434b9a6d72b4016cb541f8a4487b2abd743bf210bc66bf90947062ee2da15b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 96,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p096.png",
+      "sha256": "e5ee6b37bfab4479da84c3f4f527caf87b202ce21997c92a3a61cf50cf864e79",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 98,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p098.png",
+      "sha256": "3e16798c22ad8e53109e9e80a5df5599728d2f54c25a9309e5dfdaa5489193ce",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 100,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p100.png",
+      "sha256": "f354f6d1c83c0a67e76d310f6d01fd45bd2e210cda43df56a5604afab26023b3",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 102,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p102.png",
+      "sha256": "abeb5becfa5c253941cbb8ddfa4a2f271eef568c4c1b3e84f37d4d80b0e4a1fd",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 104,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p104.png",
+      "sha256": "7212b53c1bd63a7c1365c428104bc23021a949e39f15366bba7ab941a6d2dced",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 106,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p106.png",
+      "sha256": "cf027caae02f834050693f9faad02fda095f5a6f5afe292cf0f0f32bc539ad38",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 108,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p108.png",
+      "sha256": "79ee58e625d567c9c3e1f79b04e0dfd413b7ab7c0441f4820c905fc4d97acda7",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 110,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p110.png",
+      "sha256": "b2cf4def539df6f021623e23a60a0c1630979ea83e2423238bfc366e03fa90e9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 112,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p112.png",
+      "sha256": "e200dcd29eb67f3d9ed17f79185d9c01e4930c358857472e13947b812933a535",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 114,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p114.png",
+      "sha256": "df461bcacac777a7f880f9ea9b69e06e20597e22a4b124e484512ea73469b43f",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 116,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p116.png",
+      "sha256": "681d0c9ca64508b9aeaf59eb1e323e5b4284fcbc083ded5960666bb5b10d69da",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 118,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p118.png",
+      "sha256": "01a034f644b1f7caa177cf1494c790b0c7fab78472c2a178a77c468a649ec7a9",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 120,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p120.png",
+      "sha256": "9fbb2cb7e7607934a699e17b5123c2e266a98f14c7c4eb1a9a8cacef8a67c16e",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 122,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p122.png",
+      "sha256": "c03388ac3bf23550c1f06eb8c5f8dfc208e6bda7ac428fd030b4d14c954c6652",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 124,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p124.png",
+      "sha256": "32d87145fed17ea12764efd6ece5d15979c6ffd36cc57891f52b3091bd36bc7b",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 126,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p126.png",
+      "sha256": "a6ae9b70b855cb7099c3c723781f081834fe394e8d0e3d208071345beeefbe88",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 128,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p128.png",
+      "sha256": "9d622bb4209bac6827e9381c4825db19b2d4b1a7bc1cece208a578acc0c0f0dc",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 130,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p130.png",
+      "sha256": "6a23a2f1e090a61aafa44ca485148ed5c3949a992446278665ddaebcf8b3be15",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 132,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p132.png",
+      "sha256": "cf4408d3b64056dda8e9d8e711a9ee3dc27e946ffd70aee0e95d8b2c9ba44bd4",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 134,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p134.png",
+      "sha256": "99465ee93c25a97ad2cb37f6a32411b39a90cf92782f8a8c4f96d24858706f37",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 136,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p136.png",
+      "sha256": "4146b4b2d5cbf824b433e00b9a6f7384b02570e75e70fd5873cd2f948f4022f5",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 138,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p138.png",
+      "sha256": "75be1234253967bb931d6300f56bca0d2c0143d170dfd63cf61f7bfc189dfc83",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 140,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p140.png",
+      "sha256": "71be2e8ca11a440c0e8ff3b3c86a99b6a2f9118880e2027434354fb53f86d977",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "rear",
+      "frame": 142,
+      "path": "art/cataphract/review/wrist_connection_r111/_work/loop/after/rear/p142.png",
+      "sha256": "504512bf26b7a1ccae1e25d1e16d87a102fdc1d98b1f47f10412bdf32f3a8faa",
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    }
+  ],
+  "method": "Actual saved native source/candidate, identical fixed wrist camera and preserved R110 body camera bank, native40fps sampled at20fps. Cycles16, exact Hoplite lighting/material flags; no posing/cache/mesh changes."
+}

@@ -1,0 +1,28 @@
+{
+  "test": "Actual original wrist visibility and outer cuff proximity, separately from fist crossings and source preservation.",
+  "source_RED": {
+    "gentle_rest": 0.045607153326272964,
+    "rare_horse_idle": 0.04560720548033714
+  },
+  "candidate_finite_native_PASS": {
+    "gentle_rest": {
+      "candidate_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+      "source_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+      "saved_native_half_phases": 289,
+      "maximum_rim_wrist_distance_m": 0.006409947294741869,
+      "maximum_fist_crossings": 0,
+      "source_frame0_rim_distance_max_m": 0.045607153326272964
+    },
+    "rare_horse_idle": {
+      "candidate_sha256": "7375dc6ef93f5537d7fb2033c4c2455e66518e05df44e90e32e6769afd7387bd",
+      "source_sha256": "728c46e777855805f1f56148e252fcfeb298161faee93063ef112116b10dbc45",
+      "saved_native_half_phases": 289,
+      "maximum_rim_wrist_distance_m": 0.0064099738374352455,
+      "maximum_fist_crossings": 0,
+      "source_frame0_rim_distance_max_m": 0.04560720548033714
+    }
+  },
+  "maximum_fit_distance_m": 0.01,
+  "source_and_candidate_same_surface_test": true,
+  "author_acceptance": "PENDING"
+}

@@ -1,0 +1,79 @@
+{
+  "source": "art/cataphract/review/rider_rest_r110/_work/Cataphract_Rider_Rest_R110A.blend",
+  "source_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+  "reference_approved_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r101\\Mameluke_R101_Scale_Attentive_Saber_Fitted_Wrist.blend",
+  "reference_approved_scene_sha256": "bf35b8ce4d1e64da83b0bdea26b005b9ee7dad2a6b91b84ca15f33305bfcb686",
+  "reference_current_review_sha256": "44b66b0e77a608f4afe365a091f0591576a0ef80eea26d66236a5d2d9a0c5521",
+  "reference_patch_sha256": "edb48402c21dbcce38785c7abe5ad7f7cac80eee6e1a315100248bd289074462",
+  "mapping": {
+    "Mameluke_R88_Cataphract_R83_Full_Original_Torso": "R97_Cataphract_R83_Full_Original_Torso",
+    "Mameluke_R88_Cataphract_R83_Full_Original_boots": "R97_Cataphract_R83_Full_Original_boots"
+  },
+  "identified_regions": {
+    "R97_Cataphract_R83_Full_Original_Torso": {
+      "vertices": 5994,
+      "reference_vertices": 5994,
+      "changed_source_coordinate_error_m": 0.0,
+      "material_slots": [
+        "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+      ],
+      "right_lower_arm_group_count": 289,
+      "native_twist_group_present": false,
+      "modifiers": [
+        [
+          "Original full armor fitted to native body",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    "R97_Cataphract_R83_Full_Original_boots": {
+      "vertices": 5686,
+      "reference_vertices": 5686,
+      "changed_source_coordinate_error_m": 0.0,
+      "material_slots": [
+        "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+      ],
+      "right_lower_arm_group_count": 981,
+      "native_twist_group_present": false,
+      "modifiers": [
+        [
+          "Original fists retained; donor gloves stored intact",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Original full armor fitted to native body",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    "hand": {
+      "object": "Cataphract_Varangian_Gloved_Hands_R2",
+      "vertices": 3315,
+      "mask_group": "Varangian_Armour_Shown",
+      "restorable_reference_vertices": 80,
+      "old_mask_weight_error": 0,
+      "mask_modifiers": [
+        [
+          "Varangian_Armour_Shown_Only",
+          "Varangian_Armour_Shown",
+          false,
+          true,
+          true
+        ]
+      ],
+      "native_wrist_world": [
+        -0.3046899139881134,
+        -0.49750053882598877,
+        1.7227649688720703
+      ]
+    }
+  },
+  "raw_patch_candidate_compatible": true,
+  "limits": "Source coordinate and visibility compatibility only. Complete donor topology/UV/bind match and actual native cuff fit are still required."
+}

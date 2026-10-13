@@ -1,0 +1,243 @@
+{
+  "candidate_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+  "source_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+  "native_phases": [
+    0
+  ],
+  "camera_bank": {
+    "wrist_front": [
+      [
+        -0.3046899139881134,
+        -0.49750053882598877,
+        1.7227649688720703
+      ],
+      [
+        0,
+        1,
+        -0.1
+      ],
+      0.27,
+      [
+        640,
+        640
+      ]
+    ],
+    "wrist_side": [
+      [
+        -0.3046899139881134,
+        -0.49750053882598877,
+        1.7227649688720703
+      ],
+      [
+        1,
+        0,
+        -0.1
+      ],
+      0.27,
+      [
+        640,
+        640
+      ]
+    ],
+    "wrist_quarter": [
+      [
+        -0.3046899139881134,
+        -0.49750053882598877,
+        1.7227649688720703
+      ],
+      [
+        1,
+        1,
+        -0.12
+      ],
+      0.27,
+      [
+        640,
+        640
+      ]
+    ],
+    "arm_front": [
+      [
+        -0.254510760307312,
+        -0.3392258882522583,
+        1.8191478252410889
+      ],
+      [
+        0,
+        1,
+        -0.15
+      ],
+      0.82,
+      [
+        640,
+        800
+      ]
+    ],
+    "arm_side": [
+      [
+        -0.254510760307312,
+        -0.3392258882522583,
+        1.8191478252410889
+      ],
+      [
+        1,
+        0,
+        -0.15
+      ],
+      0.82,
+      [
+        640,
+        800
+      ]
+    ],
+    "arm_quarter": [
+      [
+        -0.254510760307312,
+        -0.3392258882522583,
+        1.8191478252410889
+      ],
+      [
+        1,
+        1,
+        -0.15
+      ],
+      0.82,
+      [
+        640,
+        800
+      ]
+    ],
+    "arm_unobstructed": [
+      [
+        -0.254510760307312,
+        -0.3392258882522583,
+        1.8191478252410889
+      ],
+      [
+        1,
+        1,
+        -0.15
+      ],
+      0.82,
+      [
+        640,
+        800
+      ]
+    ]
+  },
+  "images": [
+    {
+      "stage": "before",
+      "view": "wrist_front",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/wrist_front.png",
+      "sha256": "265ff363187b216813e7dde767a964e6de6e98f60c952506cef0bd8af9445ef7",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist_side",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/wrist_side.png",
+      "sha256": "05738e42525187827492fc00701c667ec06db3ccf53b14cb20005786c337c913",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "wrist_quarter",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/wrist_quarter.png",
+      "sha256": "aba2e122137e97c527df78f35961bbd599006eb1cb47d2806fcde45f868b2185",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "arm_front",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/arm_front.png",
+      "sha256": "e38de0956821dd329bfd267374e91f233342e6b01d930d7557b44df42c15a687",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "arm_side",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/arm_side.png",
+      "sha256": "4c674ed6908318b4c805b0451d5c334cab5c1db19957bee42385475052b264b5",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "arm_quarter",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/arm_quarter.png",
+      "sha256": "750cb752628fe4e83ae222a94aa94c0c0f5925b20c1d43983fea578708fbe4d4",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "before",
+      "view": "arm_unobstructed",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/before/arm_unobstructed.png",
+      "sha256": "01f34586a7595b032b3e10c5ad72a11cc3e31abee6661af2ac2c2531388c914f",
+      "frame": 0,
+      "scene_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a"
+    },
+    {
+      "stage": "after",
+      "view": "wrist_front",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/wrist_front.png",
+      "sha256": "687c3706dd433d74af559dc91ab589aaab3250a09027d5984428e647bdb4d062",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist_side",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/wrist_side.png",
+      "sha256": "09a54592e06064df4307ee1b2e308bfbe13270e62e1965d599ddcafe4b439ee3",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "wrist_quarter",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/wrist_quarter.png",
+      "sha256": "8e14e49767f801680468b1397203760975e3b55e4e68d939e27a6ab13779065e",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "arm_front",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/arm_front.png",
+      "sha256": "ba18a64a9d809b8030a75bbe5bf71b8446cb5875904fc29084022723269d3f20",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "arm_side",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/arm_side.png",
+      "sha256": "d6d58f4bcdeeb6a25c20c39db750c28b4a1c9c2006211b090518683fc4153184",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "arm_quarter",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/arm_quarter.png",
+      "sha256": "7ae1f024c3119f15b379db49e6ffe5510caa6b5f9145ef02634809989cecf9f0",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    },
+    {
+      "stage": "after",
+      "view": "arm_unobstructed",
+      "path": "art/cataphract/review/wrist_connection_r111/_work/proof_B/after/arm_unobstructed.png",
+      "sha256": "b77193cbe431b55706ea3b69b45a62ddbdf2c5977a14816fc5a83d02d225faea",
+      "frame": 0,
+      "scene_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d"
+    }
+  ],
+  "method": "Native Cycles24, actual Hoplite lights/material flags; matched fixed cameras. Shield/cape hidden for the single unsaved unobstructed diagnostic only. No hand posing or image repair."
+}

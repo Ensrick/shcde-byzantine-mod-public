@@ -1,0 +1,42 @@
+{
+  "reviewer": "Codex",
+  "date": "2026-10-13",
+  "status": "SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "inspection_record": "agent_visual_review.json",
+  "native_motion_frames": 360,
+  "native_quick_proof_B_views": 14,
+  "decoded_composite_frames": 144,
+  "coverage": {
+    "gentle_rest": {
+      "candidate_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+      "source_sha256": "7fc3909292e98215df0ceb00cd316129a82b1b73251dbfdc1619b7068245451a",
+      "saved_native_half_phases": 289,
+      "maximum_rim_wrist_distance_m": 0.006409947294741869,
+      "maximum_fist_crossings": 0,
+      "source_frame0_rim_distance_max_m": 0.045607153326272964
+    },
+    "rare_horse_idle": {
+      "candidate_sha256": "7375dc6ef93f5537d7fb2033c4c2455e66518e05df44e90e32e6769afd7387bd",
+      "source_sha256": "728c46e777855805f1f56148e252fcfeb298161faee93063ef112116b10dbc45",
+      "saved_native_half_phases": 289,
+      "maximum_rim_wrist_distance_m": 0.0064099738374352455,
+      "maximum_fist_crossings": 0,
+      "source_frame0_rim_distance_max_m": 0.04560720548033714
+    }
+  },
+  "media": {
+    "rest_fitted_wrist.mp4": "bf840598f6cdacfea6e7d35be5a73f130b4eb242cdb9c3807912845f97c4a7d6",
+    "wrist_before_after.mp4": "b5c10fc37e2a3e7e759bb50ff960ae8f1714e4624faedab4583aa81ca008b291",
+    "wrist_comparison.jpg": "01492d2954d2f83379fac4d21cadbb268b86726b7082b28048894b10ede0cef1",
+    "arm_comparison.jpg": "443de147ba8204dcc311f7842f1d83d1c60738f765366be9f836f65dcd46f626",
+    "wrist_before_after.jpg": "6ec1d7512c42d2c612fcd088851b487784762417663d7838fd31ba84ad7a03f9"
+  },
+  "protected": "Original fist coordinates, topology/UVs/deform weights, finger/joint poses, stronger rider action, horse/seat, mounts, other vertices/meshes, shaders/images/actions/rest binds and source secondary caches.",
+  "limits": [
+    "Finite actual native wrist/cuff tests and complete gentle-loop playback; author review remains pending.",
+    "Rare idle has complete saved native source/candidate pose and wrist checks; distinct horse action retained, no separate new motion preview this round.",
+    "Shown scale/steel/mace/small-round/Black outfit only. Other actions/outfits/loadouts require separate fitting checks.",
+    "No sprites, runtime, game installation or acceptance."
+  ],
+  "installed": false
+}
