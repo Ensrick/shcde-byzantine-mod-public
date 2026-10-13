@@ -1,0 +1,78 @@
+{
+  "request": "Do it: scale-mail attentive saber idle first, native multi-angle full-loop review before the next action.",
+  "appearance": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r97\\Mameluke_R97_Leather_Straps_Armor_Center_Gold_Rim.blend",
+  "appearance_sha256": "f48380a990c80770163d35c78e03682a51df7096fa641c78b1f8a9dbaae9af87",
+  "motion": {
+    "author_quote": "Excellent! Next?",
+    "date": "2026-10-10",
+    "source_commit": "80566f5ba8dced595c87eb3b097d5b43b7633b07",
+    "scope": "Shown R78 attentive mounted saber idle, representative ruddy armor/gold trim native appearance only. Other palettes/loadouts, sprites/runtime and game acceptance are not inferred. R74 relaxed and R76 gallop approvals preserved.",
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r78\\Mameluke_R78_Alert_Saber_Review.blend",
+    "scene_sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+    "media": [
+      {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r78\\mameluke_alert_saber_r78.gif",
+        "sha256": "eab16bb8129d416d2759e9003e191f7a4c7d7c38d253b2f79f006b82607c3c86",
+        "bytes": 4574299,
+        "duration_ms": 3600,
+        "frames": 72,
+        "resolution": [
+          960,
+          340
+        ]
+      },
+      {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r78\\mameluke_relaxed_vs_alert_r78.gif",
+        "sha256": "cd97ae9f18b73355a18e376bb7334516e5ca4aec838e96c9cb13b5a5451d8d33",
+        "bytes": 3267804,
+        "duration_ms": 3600,
+        "frames": 72,
+        "resolution": [
+          1080,
+          570
+        ]
+      }
+    ],
+    "author_native_approval": true,
+    "installed": false
+  },
+  "relaxed_reference": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+    "sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+    "frames": [
+      1.0,
+      145.0
+    ],
+    "sample_count": 289,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013713954016566277,
+      "spine_02": 0.015996595844626427,
+      "spine_03": 0.015996528789401054,
+      "neck_01": 0.08279476030054411,
+      "Head": 0.08645394304403453
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\idle_source.npz",
+    "cache_sha256": "dd940a5eda6cdf1a31f986e264e29b9f4eacd4a0ba55bd15191cd4abf46e752e",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R74_Relaxed_saber_Shared_Humanoid_CC0_Rig",
+      "Mameluke_R74_Relaxed_saber_AnimalArmature"
+    ]
+  },
+  "recipe_sources": {
+    "motion.py": "12df4e46837b997fb957f5403ada8177264e44320fb55f04ed3398cd8767d2c4",
+    "build.py": "987491c9b22aef654bb63f785346727d91c10a59b01b23da9c5ddbc424c3d378",
+    "capture.py": "32506a2f85c4981ed6a4caecd98ef6ecab1e681f38217efaba833b57b36e4f89",
+    "contacts.py": "b3a8ee49aad461762bb1124d34738991f0ae0e9fbfe56681329455ad21462491",
+    "render.py": "a1cf8263511f179058733fd346384bb3c02fd60db6dddaeb5fbc7dd8a48bf82c",
+    "compose.py": "89fcfb917179f76886fef1ee2f72457b392252f717e4ea6abe3eb7ee372bc87d",
+    "native_dependencies.py": "9263a0e27a76d3368f0f791c00f9f536de1a724e21726aeda7a2c2c2f5819b3b",
+    "verify_appearances.py": "3531074170b19b33541535262c5e4064236cdb29f2e6adad084073bf0f9c7a91",
+    "appearance.py": "61aac62cc14bf3200337301555782891914b22b62177106814c54386e64e0a77",
+    "package_review.py": "a23745dc3ba66c2ca980f52314b897ab5258fb7a83d0ffae1b9b3ac34f9cd4f3",
+    "decode_review.py": "4ae9bf723eaebf8d0ac3b7b995bc50c13b4a3968482c7a333df4203898707087"
+  },
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,73 @@
+{
+  "failure": "Windows default cp1252 decoding failed during recipe copying, before any Blender job. Partial copied scripts preserved. No source/model/installed bytes changed. Correct by reading every source recipe explicitly as UTF-8; do not reuse mojibake.",
+  "preserved_partials": [
+    {
+      "file": ".gitignore",
+      "sha256": "b3dd4f0a2575fc111df9f4249ca16e38ceab34da77615d2eaf35f40200f5e882"
+    },
+    {
+      "file": "appearance.py",
+      "sha256": "1543395e068dc5bdefb9b37313fde1beede50ee4b91bee150449b9e97db26b9c"
+    },
+    {
+      "file": "build.py",
+      "sha256": "f600c7f9a33a9ed8b9e575f6c714175e96a6b95e79308d90e223dac843237a2d"
+    },
+    {
+      "file": "capture.py",
+      "sha256": "711ad0fd6f216881792879486fdc29a819f64a7d1cc1449b51f9994202005a6c"
+    },
+    {
+      "file": "compose.py",
+      "sha256": "3cfe947ada669c72a3a75e24f5bd70aea7c71f6dadda44f78085679fb6db6cfd"
+    },
+    {
+      "file": "contacts.py",
+      "sha256": "ea7149e69a42375a52e2ca4e720e6fc943a4f7501aa7f1209a3e73ade619d1aa"
+    },
+    {
+      "file": "CONTRACT.json",
+      "sha256": "2f34dd16b55a1991e59b5399c1ea03ac1363abb1052b61993f3638545527de73"
+    },
+    {
+      "file": "decode_review.py",
+      "sha256": "dd38720ddf1d0a2816fcb653e604a6cdc3ab3d05cbb74e2629a8044d7177f301"
+    },
+    {
+      "file": "intake.json",
+      "sha256": "840bd48475b1d937ffbcbd0fc73c1749666c8ea90ddc2e64202ef941608e6e00"
+    },
+    {
+      "file": "motion.py",
+      "sha256": "86edf37ea6ff6cf72ff88b7c154db255df154f1a56709f633955b0927c145c44"
+    },
+    {
+      "file": "native_dependencies.py",
+      "sha256": "c4b1fd579e55288002cf1372e749b6e1c77d81a54c7dd281d52acdb52f971689"
+    },
+    {
+      "file": "package_review.py",
+      "sha256": "c872d9e706819d148f1c0162cffcf82602ba0f2d8819505dcc6725925dd01c9c"
+    },
+    {
+      "file": "README.md",
+      "sha256": "e468f250992e94dc9985a37321d429169a7c9419fe9e150d15e86ddd37d5e016"
+    },
+    {
+      "file": "render.py",
+      "sha256": "c5d0f13fc9e1d148666ce59ca963db15a73ea912e623b37618fefffc7dc34e87"
+    },
+    {
+      "file": "verify_appearances.py",
+      "sha256": "bf1f82804dffd88d8447fc676719e0631d4372a6f80b627b93bb37336c476b5e"
+    }
+  ],
+  "actual_source_regression": [
+    {
+      "preserved_partial": "compose.py",
+      "old_default_cp1252_read": "RED 'charmap' codec can't decode byte 0x9d in position 4748: character maps to <undefined>",
+      "explicit_utf8_read": "GREEN"
+    }
+  ],
+  "cause": "Initial sources were copied with platform-default cp1252 decoding and written as UTF-8. A subsequent reread of the newly written package recipe failed under cp1252; explicit UTF-8 is required for both original sources and generated scripts. All partial copies are frozen, and no native/model was created."
+}

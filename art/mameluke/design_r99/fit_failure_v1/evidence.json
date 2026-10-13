@@ -1,0 +1,15 @@
+{
+  "earliest_stage": "pose transfer at first phase",
+  "failure": "KeyError: MAM_R19_ARM_L_Hinge absent from actual fitted R97 assembly",
+  "observed": "Builder stopped before saving any new native. Fitted scale skeleton retains compatible deform bones but names its calibrated left-arm controls differently. Need actual rest-axis/parent/profile mapping; do not bypass original limits.",
+  "preserved": {
+    "build.py": "f600c7f9a33a9ed8b9e575f6c714175e96a6b95e79308d90e223dac843237a2d",
+    "build_v1.err": "145835cb6a49c7d3f81de8a98865f0cf8d7c652e8aaae45037d4c9df11dbe6ae",
+    "build_v1.log": "10769b43167a2cccbfbe76707fd68a3e13309df6260ffa57204cae83b7341fff",
+    "CONTRACT.json": "2f34dd16b55a1991e59b5399c1ea03ac1363abb1052b61993f3638545527de73",
+    "intake.json": "840bd48475b1d937ffbcbd0fc73c1749666c8ea90ddc2e64202ef941608e6e00",
+    "motion.py": "b8d8789dabdccc347b05e39b206e6ef8ca83b35a04895b461e3769dc92a13528",
+    "queue_fit.json": "106a5fe99ddcc763a69b0cc9b956c0df1302d81a3fb3ed9a8149fca150771e7e"
+  },
+  "installed": false
+}

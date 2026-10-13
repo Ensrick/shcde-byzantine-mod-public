@@ -1,0 +1,19 @@
+{
+  "allowed": [
+    "approved R78 complete torso and native elbow-hinge rotation deltas relative to approved relaxed source",
+    "existing complete horse motion and saddle transport",
+    "new independently baked candidate actions"
+  ],
+  "protected": [
+    "all original mesh/UV/weights/material/image/action signatures",
+    "original rest rig/constraints/modes and finger bases",
+    "all joint translations/scales",
+    "accepted R93 head/neck fit and R95 shield attitude",
+    "original saber palm and shield forearm relative mounts",
+    "R97 appearance and R98 review files"
+  ],
+  "action": "attentive saber idle only",
+  "source_period_seconds": 3.6,
+  "author_review": "pending",
+  "installed": false
+}

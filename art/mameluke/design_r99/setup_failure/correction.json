@@ -1,0 +1,50 @@
+{
+  "recipe_copy_rollback": "Exact inverse of known cp1252-to-UTF8 setup pass; inserted ASCII edits retained; first partials frozen. All future reads explicitly UTF-8.",
+  "actual_corrected_script_checks": [
+    {
+      "file": "appearance.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "build.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "capture.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "compose.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "contacts.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "decode_review.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "motion.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "native_dependencies.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "package_review.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "render.py",
+      "explicit_utf8_read_compile": true
+    },
+    {
+      "file": "verify_appearances.py",
+      "explicit_utf8_read_compile": true
+    }
+  ],
+  "no_native_or_source_asset_changed": true
+}

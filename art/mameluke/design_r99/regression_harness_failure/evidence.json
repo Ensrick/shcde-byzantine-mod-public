@@ -1,0 +1,5 @@
+{
+  "failure": "Archived module loaded from its evidence subdirectory changes __file__-relative helper resolution; missing guard before any source/native loading.",
+  "correction": "Execute exact frozen production text with original live recipe file location as __file__, retaining archived compile filename. This restores original dependency/case context without changing frozen source or mocking controls.",
+  "native_created": false
+}
