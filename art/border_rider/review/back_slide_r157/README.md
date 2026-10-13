@@ -5,7 +5,9 @@ of the way of his elbow robotically”. Isolated3D source correction only. Claud
 remains general Border Rider owner. No active input, sprite, runtime, installation,
 game or desktop change.
 
-The selected candidate is **C**, author review pending. Its original R147 rider,
+The selected candidate is **C**. On 2026-10-13 the author approved the shown
+complete forward-shot lance motion: "Good, that's right". approval.json binds
+the exact source and shown GIF; cape/sling/gear contacts remain open. Its original R147 rider,
 fists, horse, cape, bow, shield, model/UVs/materials and action clocks are retained.
 The full2.76m rigid shaft stays supported at the R155 anatomical RIGHT saddle-side
 bearing. Its extra lower length pivots along the right flank at the same lower
@@ -68,7 +70,7 @@ log tags and two threads. Existing output paths refuse replacement.
 
 Keep original source approval and the R155 shown saddle-side placement separate
 from approval of this changed full action. Do not install or propagate this trial
-until its source verdict and remaining fitting coverage are resolved.
+until remaining fitting and wider action/variant coverage are resolved.
 
 Process lessons: resolve contact on the anatomical torso, not loose cloth; a
 straight shaft needs a support/tangent line, not merely a point near a shoulder;

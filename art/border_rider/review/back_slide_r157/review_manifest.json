@@ -1,6 +1,6 @@
 {
   "round": "R157C",
-  "status": "Complete forward back-slide source preview; author verdict pending",
+  "status": "3D-APPROVED shown forward-shot lance motion only",
   "candidate": "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend",
   "candidate_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
   "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_0_Bow_Invisible_R147.blend",
@@ -81,8 +81,9 @@
   "free_native_physics": false,
   "scope": "One complete stationary forward shot. Torso-only back contact, fixed actual RIGHT saddle-side bearing; extra shaft pivots along flank. All original actors and animation records preserved.",
   "remaining": [
-    "Author source verdict",
     "Recorded cloth/gear contacts",
     "Other aims/riding/independent clocks/coats/shields/facings/layers/joins/export/runtime/install/live QA"
-  ]
+  ],
+  "author_approval": "art/border_rider/review/back_slide_r157/approval.json",
+  "author_approval_sha256": "81085f64d6a1378d81278251b049b05d3fe685051d582f1adc2ea99e62425936"
 }

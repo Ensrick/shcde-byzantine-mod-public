@@ -1,0 +1,88 @@
+{
+  "round": "R157C",
+  "status": "Complete forward back-slide source preview; author verdict pending",
+  "candidate": "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend",
+  "candidate_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+  "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_0_Bow_Invisible_R147.blend",
+  "protected_source_sha256": "58747104722382dc5a80700898b18eb336f07cde8bcc50efb8e75d37653577cd",
+  "backup": "C:\\CodexArtBackups\\border-rider\\back_slide_r157\\Border_Rider_Back_Slide_R157C.blend",
+  "backup_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+  "valid_frame_range": [
+    691,
+    810
+  ],
+  "pose_count": 120,
+  "quarter_phase_count": 477,
+  "source_reset_sentinel_excluded": true,
+  "numeric_carry_pass": true,
+  "original_preservation": true,
+  "largest_quarter_axis_step_deg": 0.37644179268916256,
+  "largest_nearest_torso_centerline_gap_m": 0.040884554386138916,
+  "strict_contact_pass": false,
+  "contacts": {
+    "R157_Carried_Lance": [
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+      "BR_R89_Display_BR_Tack",
+      "BR_R89_Loop_Fitted_Cloth"
+    ],
+    "R157_Soft_Rifle_Sling": [
+      "BR_R89_Display_BR_Tack",
+      "BR_R89_Display_Male_Peasant_Arms",
+      "BR_R89_Display_Warrior_Part_Upper",
+      "BR_R89_Loop_Fitted_Cloth"
+    ],
+    "R157_Shaft_Cuffs": [
+      "BR_R89_Loop_Fitted_Cloth"
+    ]
+  },
+  "media": [
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_shoot_full_C.gif",
+      "sha256": "8824b6459b6c41f8a0e863f046e2ad9b33181b8a7060846436e5348214fe6e60",
+      "frames": 40
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_right_full_decoded_C.jpg",
+      "sha256": "017d1000bfca273d2820f5f25e5077bb148102b0d413093e0f28919a13817688"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_rear_full_decoded_C.jpg",
+      "sha256": "4289c2242fade040365586b09d5e3f4c73816284578e019ec4a8bd0be758d120"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_front_quarter_full_decoded_C.jpg",
+      "sha256": "38e326aa729cb4ccde2bbae98191bfc443f709fd13072db0e66765fc587188b5"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_shoot_close_C.gif",
+      "sha256": "feb5e2ecba386ce41365b262909694e2d1fdbe9909c2a9a9caf3b26d73d2e392",
+      "frames": 40
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_right_close_decoded_C.jpg",
+      "sha256": "e9e858567cacff6b6b796187b315de7fcd1afffddfc8a6a32cdd8be02f51fd34"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_rear_close_decoded_C.jpg",
+      "sha256": "2932b2b5e72b7acb4b049ffbfaef71098fee27ba9b41677b4f43baf2b45a579f"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_front_quarter_close_decoded_C.jpg",
+      "sha256": "d7d5e3a02014e291ab117dfdabe8e012ccffd83b6c71e2a49f499ef9f569f306"
+    },
+    {
+      "file": "art/border_rider/review/back_slide_r157/forward_shoot_close_phases_C.jpg",
+      "sha256": "494c25f77d062592e65a6f72cd2fbf0f0a388a761ea78cca268ddb85b67bab54"
+    }
+  ],
+  "audit_sha256": "9c1cef077a36d32ad3a5674bb4f01aec0342df0e85927e1fe70dc0c990f1ff82",
+  "active_source": false,
+  "installed": false,
+  "free_native_physics": false,
+  "scope": "One complete stationary forward shot. Torso-only back contact, fixed actual RIGHT saddle-side bearing; extra shaft pivots along flank. All original actors and animation records preserved.",
+  "remaining": [
+    "Author source verdict",
+    "Recorded cloth/gear contacts",
+    "Other aims/riding/independent clocks/coats/shields/facings/layers/joins/export/runtime/install/live QA"
+  ]
+}
