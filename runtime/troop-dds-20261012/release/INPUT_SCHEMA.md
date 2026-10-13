@@ -116,6 +116,9 @@ mapping, raw reports, sorted case-unique operations and `operationsSHA256`.
 The digest is SHA-256 of JSON with sorted object keys and compact separators.
 All adds pair with exact captured PNG archives; metadata replacements equal
 the committed mutable registry set; five DLL replacements match final fixtures.
+The strict DX10 Texture2D reader permits unused `dwDepth` values 0 and 1 only,
+while retaining the existing prohibition of `DDSD_DEPTH`, volume caps and other
+resource dimensions. Official encoded headers/payloads are preserved as written.
 
 The builder writes `troop_dds_loader_release_evidence/1` after copying actual
 receipts. Its sourceCommit, baselineIndexSHA256, conversionMappingSHA256 and

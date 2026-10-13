@@ -47,6 +47,10 @@ candidate hashes. BC1 cannot discard fractional alpha. BC4/BC5 and sRGB are
 refused. Every DDS is a reviewed DX10 2D texture, one mip, one array element,
 unknown or straight alpha, and dimensions rounded to four-pixel block boundaries.
 Its original logical dimensions and frame geometry are preserved.
+For this 2D contract, unused `dwDepth` may be 0 or 1. Official pinned texconv
+sets 1 while omitting `DDSD_DEPTH`; volume caps, the depth flag, depth values
+above 1 and non-Texture2D DX10 dimensions remain refused. No header or payload
+normalization is performed.
 
 The 168 mutable metadata files are 163 manifests, two inventories and three
 Heraldry registries. `standing-frames.tsv` remains byte-identical. Frame quality
@@ -171,6 +175,14 @@ states, real shared lock, Script Extender currency and native ABI are explicit
 test stubs; its DDS payloads and reports are nondeployable fixtures. Test receipts
 bind the exact three executing source files. No real installation is tested by
 these fixtures.
+
+`test_transaction.py --canonical-headers` additionally compares the actual
+frozen original and corrected readers against all 983 mapped canonical headers.
+It binds their source hashes, the exact partial-map hash, every header hash and
+stable file size/mtime before and after. This is an original RED/corrected GREEN
+header inventory, not full payload verification or runtime acceptance. The mode
+requires `--original-reader`, `--candidate-reader`, `--mapping`, `--art`,
+`--map-sha` and a fresh private `--out`; it never modifies canonical art.
 
 ## Remaining gates
 

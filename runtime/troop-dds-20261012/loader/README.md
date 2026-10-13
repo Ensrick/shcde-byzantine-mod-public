@@ -42,8 +42,12 @@ The public API is:
   are not resident GPU, driver, private-process or working-set memory.
 
 Accepted formats are legacy DXT1/DXT5 and DX10 BC1_UNORM, BC3_UNORM or BC7_UNORM.
-The strict package contract is one mip, nonarray 2D, noncube, no depth, positive
+The strict package contract is one mip, nonarray 2D, noncube, no volume, positive
 dimensions divisible by four, exact base linear size and exact payload length.
+The unused 2D `dwDepth` field may be zero or one; the pinned DirectXTex encoder
+writes one. The DDS depth flag, volume/cube caps, DX10 non-2D dimension, arrays and
+mip chains remain forbidden, and depth values above one are refused. Header and
+compressed payload bytes are preserved rather than normalized.
 Typeless, sRGB-tagged, premultiplied-alpha and unsupported DXGI formats are refused.
 Unknown/straight/opaque DX10 alpha declarations are accepted; the conversion gate
 proves the original alpha interpretation. Partial native resources are destroyed
@@ -75,3 +79,10 @@ compressed byte identity, source-adapter transactions and resource ownership. Th
 do not establish actual installed IL wiring, Pfim decoding, GPU pixels or destruction
 timing, visual quality, live memory or startup improvement. Those remain separate
 release and author acceptance gates.
+
+`tests/depth_header_checks.py` compiles the exact archived original header reader
+and the corrected reader against one declared `TextureFormat` enum boundary. It
+uses captured encoder headers and file lengths for an original RED/corrected GREEN
+control, checks the unchanged bytes returned by `ReadPrefix`, and tests forbidden
+depth/volume/cube/dimension/array/mip layouts. It reads no compressed payload and
+does not establish pixel quality, native upload behavior or final package acceptance.

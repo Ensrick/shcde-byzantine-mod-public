@@ -297,10 +297,94 @@ def fixture(root, number):
     return game, stage, base, operations, protected, plan, mapping
 
 
+def canonical_header_census(args):
+    """Actual old/corrected check_dds functions; only headers/stat are read."""
+    required = ('original_reader', 'candidate_reader', 'mapping', 'art', 'map_sha')
+    if any(not getattr(args, name) for name in required):
+        raise RuntimeError('Canonical header census requires explicit readers/map/art/hash')
+    original, candidate, mapping_path, art = map(t.canonical_absolute,
+        (args.original_reader, args.candidate_reader, args.mapping, args.art))
+    out = t.canonical_absolute(args.out)
+    if out.exists() or any(out.is_relative_to(p) or p.is_relative_to(out) for p in (original, candidate, mapping_path, art)):
+        raise RuntimeError('Fresh census output must be outside immutable reader/map/art inputs')
+    sources = {str(p): t.sha(p) for p in (original, candidate, Path(__file__).resolve())}
+    map_stat = mapping_path.stat()
+    if t.sha(mapping_path) != args.map_sha:
+        raise RuntimeError('Canonical partial map differs from exact census pin')
+    mapping = t.read(mapping_path)
+    rows = mapping['files']
+    if len(rows) != 983 or len({r['target'].casefold() for r in rows}) != len(rows):
+        raise RuntimeError('Canonical header corpus must contain exactly983 distinct mapped paths')
+    def actual_reader(path, name):
+        module = types.ModuleType(name)
+        module.__file__ = str(path)
+        # Compile actual frozen source without producing bytecode in that tree.
+        exec(compile(path.read_bytes(), str(path), 'exec'), module.__dict__)
+        return module
+    old, new = actual_reader(original, 'original_dds_reader'), actual_reader(candidate, 'corrected_dds_reader')
+    records, combinations = [], {}
+    for row in rows:
+        path = t.secure(art, row['target'])
+        before = path.stat()
+        with path.open('rb') as stream:
+            header = stream.read(148)
+        if len(header) != 148:
+            raise RuntimeError('Truncated canonical header')
+        error = None
+        try:
+            old.check_dds(path, row)
+        except RuntimeError as failure:
+            error = str(failure)
+        if error != 'DDS compressed 2D flags/caps/reserved data invalid':
+            raise RuntimeError('Original canonical depth rejection differs: ' + str(error))
+        new.check_dds(path, row)
+        depth = struct.unpack_from('<I', header, 24)[0]
+        flags = struct.unpack_from('<I', header, 8)[0]
+        dimension = struct.unpack_from('<I', header, 132)[0]
+        array = struct.unpack_from('<I', header, 140)[0]
+        caps2 = struct.unpack_from('<I', header, 112)[0]
+        combo = str((row['format'], depth, hex(flags), dimension, array, caps2))
+        combinations[combo] = combinations.get(combo, 0) + 1
+        if depth != 1 or flags & 0x800000 or caps2 or dimension != 3 or array != 1:
+            raise RuntimeError('Canonical unused2D depth/header contract differs')
+        records.append({'target': row['target'], 'format': row['format'], 'bytes': before.st_size,
+            'mtimeNs': before.st_mtime_ns, 'headerSHA256': t.hashlib.sha256(header).hexdigest(),
+            'mappedPayloadFileSHA256NotRecomputed': row['newSHA256'], 'originalRED': error, 'correctedGREEN': True})
+    for row in records:
+        path = t.secure(art, row['target'])
+        state = path.stat()
+        with path.open('rb') as stream:
+            header = stream.read(148)
+        if ((state.st_size, state.st_mtime_ns) != (row['bytes'], row['mtimeNs'])
+                or t.hashlib.sha256(header).hexdigest() != row['headerSHA256']):
+            raise RuntimeError('Canonical header/file stat changed during census')
+    final_stat = mapping_path.stat()
+    if ((map_stat.st_size, map_stat.st_mtime_ns) != (final_stat.st_size, final_stat.st_mtime_ns)
+            or t.sha(mapping_path) != args.map_sha or any(t.sha(Path(p)) != fingerprint for p, fingerprint in sources.items())):
+        raise RuntimeError('Reader source or pinned canonical map changed during census')
+    out.mkdir(parents=True, exist_ok=False)
+    report = {'schema': 'troop_dds_canonical_header_census/1', 'result': 'PASS', 'headers': 983,
+        'originalREDCount': 983, 'correctedGREENCount': 983, 'inputSources': sources,
+        'mapSHA256Before': args.map_sha, 'mapSHA256After': t.sha(mapping_path),
+        'mapAndFileStatStable': True, 'headerBytesBeforeAfterStable': True,
+        'mappingComplete': mapping.get('complete'), 'combinations': combinations, 'records': records,
+        'boundaries': ['Actual old and corrected release readers; no rewritten validator',
+            'Only148-byte headers and file stats read; mapped full DDS payload SHA256 values are not independently recomputed',
+            'No loader, Pfim, Unity, GPU, native ABI or game execution; no canonical artifact mutation'], 'realGameWrites': False}
+    t.write(out / 'header-census.json', report)
+    print('PASS:983 canonical headers originalRED/correctedGREEN; preserved no-volume guards; header/stat-only boundary')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
+    ap.add_argument('--canonical-headers', action='store_true')
+    for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha'):
+        ap.add_argument('--' + name)
     a = ap.parse_args()
+    if a.canonical_headers:
+        canonical_header_census(a)
+        return
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     test_source_inputs = {name: t.sha(Path(__file__).with_name(name)) for name in
@@ -408,17 +492,23 @@ def main():
 
     item = mapping['files'][0]
     page = stage / 'bundle' / item['target']
+    for depth in (0, 1):
+        valid = bytearray(dds())
+        struct.pack_into('<I', valid, 24, depth)
+        t.check_dds(put(stage, 'dds-2d-depth-' + str(depth) + '.dds', valid), item)
     for offset, value, marker in ((28, 2, 'header geometry'), (28, 0, 'header geometry'),
                                   (128, 99, 'Unsupported DDS'), (128, 80, 'Unsupported DDS'),
                                   (128, 83, 'Unsupported DDS'), (16, 5, 'header geometry'),
                                   (140, 2, 'Unsupported DDS'), (16, 8, 'dimensions/payload'),
                                   (8, 0x1007, 'flags/caps'), (112, 0x200, 'flags/caps'),
-                                  (32, 1, 'flags/caps'), (80, 0, 'flags/caps'), (20, 32, 'dimensions/payload')):
+                                  (32, 1, 'flags/caps'), (80, 0, 'flags/caps'), (20, 32, 'dimensions/payload'),
+                                  (24, 2, 'flags/caps'), (8, 0x881007, 'flags/caps'),
+                                  (112, 0x200000, 'flags/caps'), (132, 4, 'Unsupported DDS')):
         corrupt = bytearray(dds())
         struct.pack_into('<I', corrupt, offset, value)
         wrong = put(stage, 'dds-negative-' + str(offset) + '.dds', corrupt)
         refused(lambda: t.check_dds(wrong, item), marker)
-    results.append('DDS mip/format/array/dimensions negative controls: PASS')
+    results.append('DDS2D unused depth0/1 accepted; depth2/DEPTHflag/volume caps/3D plus mip/format/array negatives: PASS')
 
     review = put(stage, 'review.md', ('Result: **PASS**\nSource commit: `' + 'a' * 40 + '`\n'
         'Plan SHA-256: `' + 'b' * 64 + '`\nOperations SHA-256: `' + plan['operationsSHA256'] + '`\n').encode())

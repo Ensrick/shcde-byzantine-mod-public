@@ -132,7 +132,7 @@ def check_dds(path, row):
     flags = struct.unpack_from('<I', header, 8)[0]
     pixel_flags = struct.unpack_from('<I', header, 80)[0]
     if (flags & 0x81007 != 0x81007 or flags & ~0xA1007 or pixel_flags not in (4, 5)
-            or struct.unpack_from('<I', header, 24)[0] != 0
+            or struct.unpack_from('<I', header, 24)[0] not in (0, 1)
             or any(struct.unpack_from('<I', header, n)[0] for n in range(32, 76, 4))
             or any(struct.unpack_from('<I', header, n)[0] for n in range(88, 108, 4))
             or struct.unpack_from('<I', header, 108)[0] != 0x1000

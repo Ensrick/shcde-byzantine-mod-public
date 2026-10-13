@@ -37,7 +37,7 @@ internal static class LoaderChecks
         var bytes=new byte[header+payload];
         U32(bytes,0,0x20534444);U32(bytes,4,124);U32(bytes,8,0x81007);
         U32(bytes,12,(uint)height);U32(bytes,16,(uint)width);U32(bytes,20,(uint)payload);
-        U32(bytes,28,1);U32(bytes,76,32);U32(bytes,80,4);U32(bytes,84,fourCC);U32(bytes,108,0x1000);
+        U32(bytes,24,1);U32(bytes,28,1);U32(bytes,76,32);U32(bytes,80,4);U32(bytes,84,fourCC);U32(bytes,108,0x1000);
         if(dx10) { U32(bytes,128,dxgi);U32(bytes,132,3);U32(bytes,140,1);U32(bytes,144,1); }
         // Asymmetric bottom/top block rows and fractional alpha endpoints. These are
         // structural fixture blocks; no GPU pixel decode is claimed by the stubs.
@@ -124,7 +124,7 @@ internal static class LoaderChecks
         foreach(uint code in new uint[]{0x31545844,0x35545844})
         { byte[] bytes=Dds(fourCC:code);Check(DdsHeader.Validate(bytes,bytes.Length,"legacy").HeaderBytes==128,"legacy supported header "+code); }
         var cases=new Dictionary<int,uint> {
-            {0,0},{4,123},{8,0x1007},{12,0},{16,7},{20,1},{24,1},{28,2},{32,1},{76,31},
+            {0,0},{4,123},{8,0x1007},{12,0},{16,7},{20,1},{24,2},{28,2},{32,1},{76,31},
             {80,0x40},{84,0x33545844},{88,32},{92,255},{108,0x401008},{112,0x200},{116,1},
             {120,1},{124,1},{128,99},{132,4},{136,4},{140,2},{144,2}
         };
@@ -132,6 +132,17 @@ internal static class LoaderChecks
         {
             byte[] bytes=Dds();U32(bytes,item.Key,item.Value);
             Check(Error(()=>DdsHeader.Validate(bytes,bytes.Length,"bad")) is InvalidDataException,"reject header mutation offset "+item.Key);
+        }
+        foreach(uint depth in new uint[]{0,1})
+        {
+            byte[] bytes=Dds();U32(bytes,24,depth);
+            Check(DdsHeader.Validate(bytes,bytes.Length,"2D depth").Width==8,"unused 2D depth accepted: "+depth);
+            foreach(var forbidden in new[]{new KeyValuePair<int,uint>(8,0x881007),new KeyValuePair<int,uint>(112,0x200000)})
+            {
+                byte[] invalid=(byte[])bytes.Clone();U32(invalid,forbidden.Key,forbidden.Value);
+                Check(Error(()=>DdsHeader.Validate(invalid,invalid.Length,"3D layout")) is InvalidDataException,
+                    "2D depth never permits depth flag or volume caps: "+depth+"/"+forbidden.Key);
+            }
         }
         byte[] good=Dds();
         Check(Error(()=>DdsHeader.Validate(null,0,"null")) is InvalidDataException,"null DDS refused");

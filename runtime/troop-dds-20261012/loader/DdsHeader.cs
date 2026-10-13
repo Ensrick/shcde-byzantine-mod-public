@@ -84,7 +84,9 @@ namespace ByzantineTroopDds
             if (width < 4 || height < 4 || width > 32768 || height > 32768 || (width & 3) != 0 || (height & 3) != 0)
                 throw Invalid(name, "physical dimensions must be positive multiples of four within bounds");
             uint mips = U32(data, 28);
-            if (U32(data, 24) != 0 || mips > 1 || ((flags & 0x20000) != 0 && mips != 1))
+            // dwDepth is unused for 2D DDS; the pinned DirectXTex encoder writes one.
+            // The flags, caps and DX10 layout checks independently forbid 3D data.
+            if (U32(data, 24) > 1 || mips > 1 || ((flags & 0x20000) != 0 && mips != 1))
                 throw Invalid(name, "only one 2D mip level is allowed");
             for (int offset = 32; offset < 76; offset += 4)
                 if (U32(data, offset) != 0) throw Invalid(name, "reserved header data is nonzero");
