@@ -26,7 +26,7 @@ outputs are isolated from source; the binding lists only explicit source files.
 Example (repository root, explicit Python 3.13):
 
 ```powershell
-C:/Users/danjo/AppData/Local/Programs/Python/Python313/python.exe runtime/troop-dds-20261012/transform/release.py check --baseline _work/bc7-dds-20261012/baseline --out _work/bc7-dds-20261012/transform/check
+python runtime/troop-dds-20261012/transform/release.py check --baseline _work/bc7-dds-20261012/baseline --out _work/bc7-dds-20261012/transform/check
 ```
 
 The recipes bind full frozen-stack hashes, exact provider bytes, versions,

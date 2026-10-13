@@ -141,7 +141,7 @@ Example source check command (use the exact raw hashes of the source being
 reviewed, including export line endings):
 
 ```powershell
-& 'C:/Users/danjo/AppData/Local/Programs/Python/Python313/python.exe' <source>/colour_repair_checks.py --root <evidence-root> --out <evidence-root>/conversion/colour-source-checks/<fresh-name> --runner-sha <raw-runner-sha> --producer-sha <raw-producer-sha> --codec-sha <raw-codec-sha>
+python <source>/colour_repair_checks.py --root <evidence-root> --out <evidence-root>/conversion/colour-source-checks/<fresh-name> --runner-sha <raw-runner-sha> --producer-sha <raw-producer-sha> --codec-sha <raw-codec-sha>
 ```
 
 The parent releases only after independent source review, commit/export,
