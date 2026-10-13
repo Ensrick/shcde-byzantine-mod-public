@@ -1,0 +1,153 @@
+{
+  "candidate_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+  "native_frames": [
+    {
+      "view": "arm_front",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_front/p000.png",
+      "sha256": "cd6e820ed4dce1e3d66d9d0347b0663d15b1eed63d94c0de9ac3876dc0cd07b8"
+    },
+    {
+      "view": "arm_front",
+      "phase": 64,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_front/p064.png",
+      "sha256": "22b756dc6c91dff4d81b2e3efbee52a3bf819475d5ecee63701b473a70965e34"
+    },
+    {
+      "view": "arm_front",
+      "phase": 126,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_front/p126.png",
+      "sha256": "0da6976d9fff0701e1b2ad7204b62c3551b09ccc3fa83d12258224ba3ca2d8a2"
+    },
+    {
+      "view": "arm_side",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_side/p000.png",
+      "sha256": "270bf61c488152f3b4afc5ca95721c90c9728fe6e5a9bbe81bc2087b77caa15b"
+    },
+    {
+      "view": "arm_side",
+      "phase": 64,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_side/p064.png",
+      "sha256": "d3e4d8aa65ccbb854fda8b891a0fffd090cf18e3458b0ea6071094aec125b8f5"
+    },
+    {
+      "view": "arm_side",
+      "phase": 126,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_side/p126.png",
+      "sha256": "4e03e9bbe1ab31a8acc5eb267afbde58ecfb0b79983f8453e7cb9ca66fe3d7b8"
+    },
+    {
+      "view": "arm_quarter",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_quarter/p000.png",
+      "sha256": "608e5cfe5aef18a55eca3daa2dcaedd2aabed5f525fcdcac1596b8376af38fec"
+    },
+    {
+      "view": "arm_quarter",
+      "phase": 64,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_quarter/p064.png",
+      "sha256": "c0d69c0db41bdbb490477bf541d6e9de0dee542eabe49b984f91b956dc1629c0"
+    },
+    {
+      "view": "arm_quarter",
+      "phase": 126,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_quarter/p126.png",
+      "sha256": "eef282ae28ede6ceb969b7aa9e1dd8799e3a8f4ec3810def06f67bc149577f8f"
+    },
+    {
+      "view": "arm_unobstructed",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_unobstructed/p000.png",
+      "sha256": "3e996d521fefd6b2ba89f374b7e85e9c507d57b7eea8984e2e132b2c4d302fad"
+    },
+    {
+      "view": "arm_unobstructed",
+      "phase": 64,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_unobstructed/p064.png",
+      "sha256": "51964d906e8a16164e5417dade9461aaf174a0758163b9c4930bdf15ca5ca619"
+    },
+    {
+      "view": "arm_unobstructed",
+      "phase": 126,
+      "path": "art/cataphract/review/lance_walk_r112/_work/arm_proof_A/arm_unobstructed/p126.png",
+      "sha256": "17231ca0bfdc0b7924c6a0c7a213d6909ba14ef47b8eaa1860d870edead01200"
+    }
+  ],
+  "native_phases": [
+    0,
+    64,
+    126
+  ],
+  "camera_bank": {
+    "arm_front": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        0,
+        1,
+        -0.12
+      ],
+      "ortho": 0.92,
+      "size": [
+        620,
+        760
+      ]
+    },
+    "arm_side": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        1,
+        0,
+        -0.12
+      ],
+      "ortho": 0.92,
+      "size": [
+        620,
+        760
+      ]
+    },
+    "arm_quarter": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        1,
+        0.6,
+        -0.12
+      ],
+      "ortho": 0.92,
+      "size": [
+        620,
+        760
+      ]
+    },
+    "arm_unobstructed": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        1,
+        0.6,
+        -0.12
+      ],
+      "ortho": 0.92,
+      "size": [
+        620,
+        760
+      ]
+    }
+  },
+  "method": "Native Cycles24/Hoplite lights and production materials, one steel finish. No geometry repair in post. Unsaved unobstructed arm diagnostic separately labeled."
+}

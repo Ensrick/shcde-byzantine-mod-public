@@ -1,6 +1,8 @@
 # CAT-WRIST-R111 — right hand and sleeve connection
 
-Status: **OPEN — FAILED AUTHOR 3D REVIEW**, 2026-10-13.
+Current status: **shown R111 native wrist/cuff fitting 3D-APPROVED**, 2026-10-13.
+Other-action/loadout propagation and game acceptance remain **OPEN**.
+The original failed R110 author review is preserved below.
 
 Author: “The right hand/sleeve is not connected properly just like the issue we
 had and fixed on the mameluke.” Failed shown source: R110 stronger rider rest,

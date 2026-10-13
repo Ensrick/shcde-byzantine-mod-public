@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex",
+  "date": "2026-10-13",
+  "status": "SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "native_candidate_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+  "actual_inspection": "agent_visual_review.json",
+  "whole_action_phases": 257,
+  "native_motion_images": 320,
+  "native_proof_images": 20,
+  "decoded_composite_frames": 192,
+  "maximum_fitted_rim_distance_m": 0.0064100828021764755,
+  "maximum_fist_or_lance_crossings": 0,
+  "full_rider_horse_pose_error": 0,
+  "grip_error_m": 2.6151431761360534e-07,
+  "protected_secondary_geometry_error_m": 0,
+  "limitations": [
+    "Finite integer/half-phase native surface and source-relative guard checks, not continuous containment or universal human limits. Shaft/finger contact is intentional; explicit source-approved palm station/direction and native closeups check that grasp. Source128frame/four-stride cloth timing preserved; single-gait export cadence, other loadouts and game acceptance remain pending.",
+    "Shown scale/steel/lance/small-round/Black only. Other shields/coats/outfits/finishes and lance canter/rest still need source-specific checks.",
+    "No sprite export, runtime changes, game installation or acceptance."
+  ],
+  "installed": false
+}

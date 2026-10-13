@@ -3,7 +3,7 @@
 Use one steel finish for each motion review. A different metal color is not a new
 animation. Keep separate static material/team checks when their output changes.
 
-## Next useful 3D work
+## Original pilot next steps (October11; current checkpoint below)
 
 Fit the approved gentle head-turn rest (R46) and rarer lift/lower head-shake rest
 (R48) to the current full-scale outfit. `rest_source_preflight.json` verifies
@@ -82,3 +82,21 @@ dependency, identity, save migration and install gates in the root instructions.
 Do not install the pilot as a unit. Finish the approved source coverage and full
 bank first, commit exact inputs, then use the normal build/installation receipt
 and author game-review process. Keep U-CAT acceptance open until that review.
+# Current source checkpoint — 2026-10-13
+
+The original pilot and eleven-action manifest remain frozen. Current rest wrist
+fitting has advanced through R111: the author approved the shown native wrist/
+cuff correction; see `../wrist_connection_r111/author_approval.json`. This does
+not add an unshown rare-rest or all-loadout approval. R110's failed cuff review
+and all original R46/R48 motion remain recorded.
+
+The missing **upright-carry lance walk** is now being reviewed in
+`../lance_walk_r112`: original approved R92 complete rider/horse gait, approved
+R93 proportional palm-relative lance mount, source-matched R111 wrist/cuffs and
+exact approved R108 helmet shaders. Saved native checks cover257 half phases;
+the native cape/plume and barding are unchanged. **Author verdict pending; no
+sprite promotion or install.** Separate lance canter/rest, remaining loadout
+coverage and the32-frame gait versus128-frame cloth export cadence remain OPEN.
+Do not rework approved horse motion or truncate secondary motion to solve export
+ordering. Resolve those remaining items one native action at a time.
+

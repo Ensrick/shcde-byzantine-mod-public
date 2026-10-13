@@ -1,0 +1,195 @@
+{
+  "candidate_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+  "native_frames": [
+    {
+      "view": "quarter",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/quarter/p000.png",
+      "sha256": "717a20d8ecea055d655a3a2ebe1705ae2b2229d22b0b08b6ef8aa76f91401295"
+    },
+    {
+      "view": "right",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/right/p000.png",
+      "sha256": "d1bf6c3cc78ffb3b082a3c75419843f4bd11e35b983bf208b69fc1c0929acc02"
+    },
+    {
+      "view": "rear",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/rear/p000.png",
+      "sha256": "c9fdf9d91152a5b1a2227b20fe54e1f652f89f5a4a769aa5ddfe72ee02a0fbfb"
+    },
+    {
+      "view": "front",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/front/p000.png",
+      "sha256": "308ae73a3fbdaa549ab54b78f4023209ee1a006842394f7ed9a13f1446898e1d"
+    },
+    {
+      "view": "left",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/left/p000.png",
+      "sha256": "26d048c85581ec8fe584f387990635a341a198365bd49455426b0c5441315b0f"
+    },
+    {
+      "view": "wrist",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/wrist/p000.png",
+      "sha256": "2a61d0d080e2fdee3e2281f0d5f035a4f7042a5a6bb1c511456b3cd83bf66b7c"
+    },
+    {
+      "view": "arm",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/arm/p000.png",
+      "sha256": "9d4438c7b8ea242752a9eaf3f07bf68bcab8cf6fcf9ba0ca9997df3c86a0242f"
+    },
+    {
+      "view": "arm_unobstructed",
+      "phase": 0,
+      "path": "art/cataphract/review/lance_walk_r112/_work/proof_A/arm_unobstructed/p000.png",
+      "sha256": "3f90b45430cacad49e6d047790b5331a745f5de3cdcc216d11dbb22f8ede3467"
+    }
+  ],
+  "native_phases": [
+    0
+  ],
+  "camera_bank": {
+    "quarter": {
+      "center": [
+        0.10177798476626537,
+        -0.3687126064391128,
+        1.396346396642262
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.3219957417952792,
+      "size": [
+        560,
+        680
+      ]
+    },
+    "right": {
+      "center": [
+        0.05541889016665899,
+        -0.30753845826721415,
+        1.6079623012388307
+      ],
+      "direction": [
+        1,
+        0,
+        -0.18
+      ],
+      "ortho": 3.650531909878364,
+      "size": [
+        560,
+        680
+      ]
+    },
+    "rear": {
+      "center": [
+        -0.10674890163370007,
+        -0.4765648080641627,
+        1.5080689079551957
+      ],
+      "direction": [
+        -0.7,
+        -0.7,
+        -0.32
+      ],
+      "ortho": 3.99112513983629,
+      "size": [
+        560,
+        680
+      ]
+    },
+    "front": {
+      "center": [
+        -0.06865333455928851,
+        -0.36104534188692056,
+        1.4236297201997636
+      ],
+      "direction": [
+        0,
+        1,
+        -0.22
+      ],
+      "ortho": 3.425720115347799,
+      "size": [
+        560,
+        680
+      ]
+    },
+    "left": {
+      "center": [
+        -0.16302727152496294,
+        -0.3075384794673928,
+        1.5468076789747398
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.18
+      ],
+      "ortho": 3.5589524632587617,
+      "size": [
+        560,
+        680
+      ]
+    },
+    "wrist": {
+      "center": [
+        -0.2869614362716675,
+        -0.4176081120967865,
+        1.6473453044891357
+      ],
+      "direction": [
+        1,
+        1,
+        -0.1
+      ],
+      "ortho": 0.33,
+      "size": [
+        600,
+        600
+      ]
+    },
+    "arm": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        1,
+        0.6,
+        -0.12
+      ],
+      "ortho": 0.9,
+      "size": [
+        620,
+        760
+      ]
+    },
+    "arm_unobstructed": {
+      "center": [
+        -0.235759899020195,
+        -0.25507980585098267,
+        1.7357845306396484
+      ],
+      "direction": [
+        1,
+        0.6,
+        -0.12
+      ],
+      "ortho": 0.9,
+      "size": [
+        620,
+        760
+      ]
+    }
+  },
+  "method": "Native Cycles24/Hoplite lights and production materials, one steel finish. No geometry repair in post. Unsaved unobstructed arm diagnostic separately labeled."
+}

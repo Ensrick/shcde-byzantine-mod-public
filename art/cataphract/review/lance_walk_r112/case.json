@@ -1,0 +1,47 @@
+{
+  "unit": "cataphract",
+  "action": "lance walking",
+  "date": "2026-10-13",
+  "stage": "NATIVE SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "requested_work": "Continue the tracked process after the shown R111 wrist correction was approved. Resolve the missing lance gait source one reviewable action at a time.",
+  "before_edit_claim": "WORK_LOG.md 2026-10-13 Codex CLAIM Cataphract R112; commit f80f6d3cb6",
+  "scope_authority": "art/cataphract/review/sprite_pilot_r96/NEXT_ACTIONS.md",
+  "sources": {
+    "walk": {
+      "path": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+      "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe"
+    },
+    "lance": {
+      "path": "art/cataphract/review/scale_lance_r93/_work/Cataphract_Scale_Medium_Lance_R93.blend",
+      "sha256": "c020c7b7c876992a68cf5cf08f3c5ed7455f636092455dd9ee2879899d3d01e6"
+    },
+    "helmet": {
+      "path": "art/cataphract/review/helmet_steel_r108/_work/Cataphract_Helmet_Steel_R108B.blend",
+      "sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab"
+    }
+  },
+  "wrist_authority": "art/cataphract/review/wrist_connection_r111/author_approval.json",
+  "allowed_changes": [
+    "Rigid existing lance carry with its source-approved palm-relative proportional grip; hide the mace.",
+    "Exact source-compatible original wrist visibility/cuff fitting.",
+    "Exact two approved brighter textured helmet OBJECT-slot graphs."
+  ],
+  "protected": [
+    "Complete rider/horse motion, original fists/finger poses/rest bind/UVs/deform weights.",
+    "Shield arm and mount, seat and saddle support, all other meshes/shaders/actions.",
+    "Full native cape/plume and barding secondary motion/cycle."
+  ],
+  "native_candidate": "art/cataphract/review/lance_walk_r112/_work/Cataphract_Scale_Lance_Walk_R112A.blend",
+  "candidate_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+  "period_frames": 128,
+  "fps": 40,
+  "checks": "saved_checks_A.json",
+  "actual_visual_review": "agent_visual_review.json",
+  "media": "media_receipt.json",
+  "next": [
+    "Author native walk verdict.",
+    "Separate lance canter/rest sources.",
+    "Remaining loadouts/variants and preserved single-gait secondary-motion export cadence.",
+    "Complete frozen atlas/native routing and author in-game acceptance."
+  ]
+}
