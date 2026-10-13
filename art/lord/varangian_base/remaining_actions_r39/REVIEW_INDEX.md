@@ -8,13 +8,13 @@ drafts until the author accepts the complete motion and cape.
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
 | Building inspection and held rest | V6 saved; all 271 saved poses, soles, grips, original assets and final holds checked | Three-angle body movie rendering; arm/armor contact witness, fresh quiet cape |
-| Rest | Current actor saved; all 181 source/body/arm phases checked before keys | Saved/contact checks, movie and fresh quiet cape |
-| Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked | Movie, fresh moving cape and complete visual/loop review |
+| Rest | Current actor saved; full181-phase saved source/body/arm/grasp audit and exact terminal holds checked | Decorative contact pixel assessment, movie and fresh quiet cape |
+| Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front body movie inspected | Other angles, fresh moving cape and complete visual/loop review |
 | Greeting troops | Complete source audition and five native orders defined | Correct right forearm contact, saved actor, forward movie and five stepped orders, fresh quiet cape |
 | Overhead attack | V8 actual15-phase diagnostic refused weapon matrix mismatch at7.5; no saved actor | Resolve exact mismatch, complete contact checks, actor, movie and fresh attack cape |
 | Sweep attack | Complete177-phase fit with precise grip; actual rigid helmet/collar gate clear | Full native geometry checks, saved actor, movie and fresh attack cape |
-| Right diagonal attack | Complete fit rejected because the mace crosses the current helmet | Correct windup path, native checks, actor, movie and fresh attack cape |
-| Death and held final pose | Complete approved fall and measured source release chronology retained | Current-arm/weapon release, saved fall/hold checks, movie and fresh cape with real floor collision |
+| Right diagonal attack | Rejected old adapted path preserved; corrected current curve clears actual rigid helmet/collar over181 phases | Full native checks, actor, source-path visual comparison, movie and fresh attack cape |
+| Death and held final pose | Complete325-phase bounded current-arm path, measured split release and exact source weapon drop prepared | Native equipment/floor and saved checks, movie and fresh cape with real floor collision |
 
 The live state is [PROGRESS.json](PROGRESS.json). No source-time preview is a
 claim of final game timing. Greetings use one 48-pose bank in five different
@@ -24,6 +24,15 @@ walk phase 5; the separate rest review does not silently create a new native
 animation slot. Death has a held final corpse, with genuine cloth settling.
 
 ## Actual review assets
+
+The complete front-quarter calm-walk body movie is available at
+`D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/completed_view_front_quarter/calm_walk_source_front_quarter.mp4`.
+It is a complete two-second loop with60 decoded output frames. All decoded
+frames were compared to native PNGs. Root inspected all three chronological
+sheets: purple cloth, red trim, gold fittings and the one-handed carrying grip
+remain present throughout the complete stride, without obvious large geometry
+loss in this angle. This body-only view leaves specific shoulder attachment
+assessment, remaining angles, fresh cape and author verdict open.
 
 The complete front-quarter inspection body movie is available at
 `D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4`.

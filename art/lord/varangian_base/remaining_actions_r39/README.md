@@ -17,9 +17,10 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Family | Current scope | Review state |
 |---|---|---|
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
-| Calm walk | Whole-body gait with relaxed one-handed mace carry | New action in preparation |
+| Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase native/reopened checks, movies/cape pending |
 | Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | New action in preparation |
-| Inspection and held rest | Thirty native phases; planted first pose for long holds | New action in preparation |
+| Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit and complete front body movie, other views/cape pending |
+| Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; actual native held-guard view pending |
 | Overhead | Retain approved body motion, adapt current arms/equipment and cape | Current-model integration in preparation |
 | Sweep | Retain approved body motion and sliding grip, fit current equipment/cape | Current-model integration in preparation |
 | Right diagonal | Retain approved body/head motion, fit current equipment/cape | Current-model integration in preparation |
@@ -61,6 +62,17 @@ Preserve library/body source timing and full recovery. Production previews use
 fixed cameras, lighting, materials and complete action ranges; no frame-by-frame
 autozoom, pixel repaint, speedup or filtered cloth cache. Root/independent
 reviewers inspect chronological frame sheets as well as the motion files.
+
+For contact localization, a separate **UNACCEPTED PREVIEW ONLY** diagnostic
+actor may be saved after the complete native original-body, joint-limit,
+neutral-wrist, original-fist, calibrated-grip and critical weapon/head/body
+checks pass. Exact arm/armor face, material and joint-local witnesses remain
+disclosed when their seam classification needs rendered views. This does not
+waive an intersection or make the actor eligible for cloth/export/promotion.
+The strict production refusal and original frozen source remain unchanged;
+missing checks or unexplained weapon-plan mismatch still block that diagnostic.
+Review images are evidence for classification, not a substitute for the
+protected model and anatomical checks.
 
 Fresh physics uses the accepted planar R38 garment, exact eight fastenings,
 profile and steady headwind. Each action captures its own equipped colliders and
