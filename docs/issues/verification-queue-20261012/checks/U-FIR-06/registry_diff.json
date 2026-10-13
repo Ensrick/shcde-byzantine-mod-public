@@ -1,0 +1,766 @@
+{
+ "check": "U-FIR-06 registry vs installed manifest",
+ "inputs": {
+  "installed_manifest_sha256": "a33678a6903d0365542024b742ca048a933a5d1d30f05a20c55cc2368803174f",
+  "installed_frames_tsv_sha256": "7e02f66e36c0d63165e30b050afbc065320341bbefb85602c96ed10c9b149514",
+  "finish_r1_receipt_sha256": "4ec13ac88d8878f52ed5922c80708163eacafa8a70a1c60b53c7e70daf97e73e",
+  "r3_receipt_sha256": "e07ea7118fb6742862d71c4c4d953dd7ca9e29833addd577a3ba67e2ac0272f4",
+  "r3_approval": {
+   "status": "approved",
+   "date": "2026-10-03",
+   "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+   "evidence": "User: Excellent, that will do! What else do we need?",
+   "scope": "Shown R3 right-foot-back-first entry and recovery, retaining the previously approved source plume motion as the art baseline.",
+   "limitations": [
+    "New plume simulation trials failed and are not integrated; this approval does not certify those experiments.",
+    "R3 sprite export, runtime transition routing, deployment and in-game review remain outstanding."
+   ],
+   "installed": false
+  },
+  "export_mapping_checks_sha256": "fcbefdff106a0ec156831fcd77f3f3440b469bf1089390ceffe6361042d54146",
+  "stats_tsv_sha256": "dbd19d1a34b01b208c2ae49b95861868542104fa50275fee92b258162ab74c6f"
+ },
+ "installed_source_blend_sha256": [
+  "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697"
+ ],
+ "finish_r1_blend_sha256": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+ "r3_blend_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+ "installed_frames": 3496,
+ "installed_primary": 3368,
+ "installed_alternate": 128,
+ "planned_equals_installed": true,
+ "extra_installed": [],
+ "missing_installed": [],
+ "mapping_checks_blocks_match": {
+  "walk": [
+   256,
+   256
+  ],
+  "melee": [
+   256,
+   256
+  ],
+  "aim": [
+   256,
+   256
+  ],
+  "idle": [
+   40,
+   40
+  ],
+  "death_arrow": [
+   192,
+   192
+  ],
+  "death_back": [
+   192,
+   192
+  ],
+  "death_forward": [
+   192,
+   192
+  ],
+  "private_ready": [
+   256,
+   256
+  ],
+  "private_rest": [
+   320,
+   320
+  ],
+  "private_inspection": [
+   384,
+   384
+  ],
+  "private_run": [
+   128,
+   128
+  ],
+  "private_vertical": [
+   256,
+   256
+  ],
+  "private_cheer": [
+   256,
+   256
+  ],
+  "private_aim_low": [
+   256,
+   256
+  ],
+  "private_aim_high": [
+   256,
+   256
+  ]
+ },
+ "manifest_actions": [
+  "aim",
+  "aim_high",
+  "aim_high_to_ready",
+  "aim_low",
+  "aim_low_to_ready",
+  "aim_to_ready",
+  "cheer",
+  "death_arrow",
+  "death_forward",
+  "diagonal",
+  "inspection",
+  "ready",
+  "ready_to_aim",
+  "ready_to_aim_high",
+  "ready_to_aim_low",
+  "rest",
+  "run",
+  "vertical",
+  "walk"
+ ],
+ "installed_label_frames": {
+  "walk": 256,
+  "diagonal": 256,
+  "ready_to_aim": 64,
+  "aim": 128,
+  "aim_to_ready": 64,
+  "ready": 271,
+  "rest": 345,
+  "death_arrow": 192,
+  "death_forward": 384,
+  "inspection": 384,
+  "run": 128,
+  "vertical": 256,
+  "cheer": 256,
+  "ready_to_aim_low": 64,
+  "aim_low": 128,
+  "aim_low_to_ready": 64,
+  "ready_to_aim_high": 64,
+  "aim_high": 128,
+  "aim_high_to_ready": 64
+ },
+ "registry_labels_finish_r1": 39,
+ "registry_labels_r3": 39,
+ "approved_labels_not_exported": [
+  "rest_to_ready",
+  "ready_to_rest",
+  "rest_to_aim",
+  "aim_to_rest",
+  "rest_to_walk",
+  "walk_to_rest",
+  "walk_to_run",
+  "run_to_walk",
+  "rest_to_run",
+  "run_to_rest",
+  "ready_to_vertical",
+  "vertical_to_ready",
+  "ready_to_diagonal",
+  "diagonal_to_ready",
+  "rest_to_cheer",
+  "cheer_to_rest",
+  "rest_to_aim_low",
+  "aim_low_to_rest",
+  "rest_to_aim_high",
+  "aim_high_to_rest"
+ ],
+ "labels_changed_after_install_r3_vs_installed": {
+  "rest_to_ready": {
+   "installed_body": "FS_Polish_Rest_To_Ready_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Rest_To_Ready_R3",
+   "installed_frames": 0
+  },
+  "ready_to_rest": {
+   "installed_body": "FS_Polish_Ready_To_Rest_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Ready_To_Rest_R3",
+   "installed_frames": 0
+  },
+  "rest_to_aim": {
+   "installed_body": "FS_Polish_Rest_To_Aim_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Rest_To_Aim_R3",
+   "installed_frames": 0
+  },
+  "aim_to_rest": {
+   "installed_body": "FS_Polish_Aim_To_Rest_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Aim_To_Rest_R3",
+   "installed_frames": 0
+  },
+  "ready_to_aim": {
+   "installed_body": "FS_Polish_Ready_To_Aim_R1",
+   "approved_r3_body": "FS_Firing_Step_Ready_To_Aim_R2",
+   "installed_frames": 64
+  },
+  "aim_to_ready": {
+   "installed_body": "FS_Polish_Aim_To_Ready_R1",
+   "approved_r3_body": "FS_Firing_Step_Aim_To_Ready_R2",
+   "installed_frames": 64
+  },
+  "aim_low": {
+   "installed_body": "FS_Hipfire_Aim_Low_Finish_R1",
+   "approved_r3_body": "FS_Firing_Aim_Low_R2",
+   "installed_frames": 128
+  },
+  "rest_to_aim_low": {
+   "installed_body": "FS_Finish_Rest_To_Aim_Low_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Rest_To_Aim_Low_R3",
+   "installed_frames": 0
+  },
+  "aim_low_to_rest": {
+   "installed_body": "FS_Finish_Aim_Low_To_Rest_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Aim_Low_To_Rest_R3",
+   "installed_frames": 0
+  },
+  "ready_to_aim_low": {
+   "installed_body": "FS_Finish_Ready_To_Aim_Low_R1",
+   "approved_r3_body": "FS_Firing_Ready_To_Aim_Low_R2",
+   "installed_frames": 64
+  },
+  "aim_low_to_ready": {
+   "installed_body": "FS_Finish_Aim_Low_To_Ready_R1",
+   "approved_r3_body": "FS_Firing_Aim_Low_To_Ready_R2",
+   "installed_frames": 64
+  },
+  "aim_high": {
+   "installed_body": "FS_Hipfire_Aim_High_Finish_R1",
+   "approved_r3_body": "FS_Firing_Aim_High_R2",
+   "installed_frames": 128
+  },
+  "rest_to_aim_high": {
+   "installed_body": "FS_Finish_Rest_To_Aim_High_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Rest_To_Aim_High_R3",
+   "installed_frames": 0
+  },
+  "aim_high_to_rest": {
+   "installed_body": "FS_Finish_Aim_High_To_Rest_R1",
+   "approved_r3_body": "FS_Firing_RightFirst_Aim_High_To_Rest_R3",
+   "installed_frames": 0
+  },
+  "ready_to_aim_high": {
+   "installed_body": "FS_Finish_Ready_To_Aim_High_R1",
+   "approved_r3_body": "FS_Firing_Ready_To_Aim_High_R2",
+   "installed_frames": 64
+  },
+  "aim_high_to_ready": {
+   "installed_body": "FS_Finish_Aim_High_To_Ready_R1",
+   "approved_r3_body": "FS_Firing_Aim_High_To_Ready_R2",
+   "installed_frames": 64
+  }
+ },
+ "installed_frames_from_superseded_actions": 640,
+ "blocks": {
+  "walk": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "walk": 256
+   },
+   "slots": "0-127",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 226,
+   "team_red_px_median": 306,
+   "team_red_px_per_facing": {
+    "0": 10572,
+    "1": 9653,
+    "2": 9740,
+    "3": 8265,
+    "4": 7690,
+    "5": 9369,
+    "6": 12024,
+    "7": 11767
+   },
+   "max_red_value": 194
+  },
+  "melee": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "diagonal": 256
+   },
+   "slots": "128-383",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 269,
+   "team_red_px_median": 333,
+   "team_red_px_per_facing": {
+    "0": 10055,
+    "1": 12216,
+    "2": 11248,
+    "3": 9120,
+    "4": 10131,
+    "5": 13348,
+    "6": 12371,
+    "7": 9935
+   },
+   "max_red_value": 194
+  },
+  "aim": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "ready_to_aim": 64,
+    "aim": 128,
+    "aim_to_ready": 64
+   },
+   "slots": "384-639",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 271,
+   "team_red_px_median": 343,
+   "team_red_px_per_facing": {
+    "0": 10044,
+    "1": 12301,
+    "2": 11160,
+    "3": 8823,
+    "4": 10384,
+    "5": 13167,
+    "6": 12148,
+    "7": 9977
+   },
+   "max_red_value": 194
+  },
+  "idle": {
+   "frames": 40,
+   "facings": [
+    3
+   ],
+   "labels": {
+    "ready": 15,
+    "rest": 25
+   },
+   "slots": "640-679",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 262,
+   "team_red_px_median": 267,
+   "team_red_px_per_facing": {
+    "3": 10757
+   },
+   "max_red_value": 194
+  },
+  "death_arrow": {
+   "frames": 192,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "death_arrow": 192
+   },
+   "slots": "680-871",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 205,
+   "team_red_px_median": 308,
+   "team_red_px_per_facing": {
+    "0": 7224,
+    "1": 7958,
+    "2": 7552,
+    "3": 6992,
+    "4": 7676,
+    "5": 8313,
+    "6": 7731,
+    "7": 6879
+   },
+   "max_red_value": 194
+  },
+  "death_back": {
+   "frames": 192,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "death_forward": 192
+   },
+   "slots": "872-1063",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 129,
+   "team_red_px_median": 280,
+   "team_red_px_per_facing": {
+    "0": 6962,
+    "1": 7482,
+    "2": 6898,
+    "3": 5579,
+    "4": 6133,
+    "5": 7003,
+    "6": 6617,
+    "7": 5747
+   },
+   "max_red_value": 194
+  },
+  "death_forward": {
+   "frames": 192,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "death_forward": 192
+   },
+   "slots": "1064-1255",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 129,
+   "team_red_px_median": 280,
+   "team_red_px_per_facing": {
+    "0": 6962,
+    "1": 7482,
+    "2": 6898,
+    "3": 5579,
+    "4": 6133,
+    "5": 7003,
+    "6": 6617,
+    "7": 5747
+   },
+   "max_red_value": 194
+  },
+  "private_ready": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "ready": 256
+   },
+   "slots": "1256-1511",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 270,
+   "team_red_px_median": 345,
+   "team_red_px_per_facing": {
+    "0": 10073,
+    "1": 12268,
+    "2": 11193,
+    "3": 8785,
+    "4": 10515,
+    "5": 13309,
+    "6": 12421,
+    "7": 9922
+   },
+   "max_red_value": 194
+  },
+  "private_rest": {
+   "frames": 320,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "rest": 320
+   },
+   "slots": "1512-1831",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 235,
+   "team_red_px_median": 311,
+   "team_red_px_per_facing": {
+    "0": 13409,
+    "1": 12524,
+    "2": 12397,
+    "3": 10612,
+    "4": 9473,
+    "5": 11913,
+    "6": 15485,
+    "7": 15576
+   },
+   "max_red_value": 194
+  },
+  "private_inspection": {
+   "frames": 384,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "inspection": 384
+   },
+   "slots": "1832-2215",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 222,
+   "team_red_px_median": 314,
+   "team_red_px_per_facing": {
+    "0": 15898,
+    "1": 15179,
+    "2": 14965,
+    "3": 12990,
+    "4": 11270,
+    "5": 14327,
+    "6": 18643,
+    "7": 18532
+   },
+   "max_red_value": 194
+  },
+  "private_run": {
+   "frames": 128,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "run": 128
+   },
+   "slots": "2216-2343",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 211,
+   "team_red_px_median": 320,
+   "team_red_px_per_facing": {
+    "0": 5260,
+    "1": 4445,
+    "2": 4876,
+    "3": 3616,
+    "4": 4387,
+    "5": 5645,
+    "6": 6635,
+    "7": 5625
+   },
+   "max_red_value": 194
+  },
+  "private_vertical": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "vertical": 256
+   },
+   "slots": "2344-2599",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 258,
+   "team_red_px_median": 332,
+   "team_red_px_per_facing": {
+    "0": 10179,
+    "1": 11679,
+    "2": 11097,
+    "3": 9109,
+    "4": 10213,
+    "5": 12941,
+    "6": 12640,
+    "7": 10133
+   },
+   "max_red_value": 194
+  },
+  "private_cheer": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "cheer": 256
+   },
+   "slots": "2600-2855",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 256,
+   "team_red_px_median": 330,
+   "team_red_px_per_facing": {
+    "0": 10305,
+    "1": 11691,
+    "2": 9768,
+    "3": 9200,
+    "4": 10527,
+    "5": 12770,
+    "6": 11935,
+    "7": 10315
+   },
+   "max_red_value": 194
+  },
+  "private_aim_low": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "ready_to_aim_low": 64,
+    "aim_low": 128,
+    "aim_low_to_ready": 64
+   },
+   "slots": "2856-3111",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 271,
+   "team_red_px_median": 343,
+   "team_red_px_per_facing": {
+    "0": 10026,
+    "1": 12334,
+    "2": 11159,
+    "3": 8863,
+    "4": 10366,
+    "5": 13246,
+    "6": 12184,
+    "7": 9977
+   },
+   "max_red_value": 194
+  },
+  "private_aim_high": {
+   "frames": 256,
+   "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "labels": {
+    "ready_to_aim_high": 64,
+    "aim_high": 128,
+    "aim_high_to_ready": 64
+   },
+   "slots": "3112-3367",
+   "missing_frames": 0,
+   "empty_colour_frames": 0,
+   "zero_team_mask_frames": 0,
+   "zero_team_mask_slots": [],
+   "zero_green_ramp_frames": 0,
+   "team_red_px_min": 271,
+   "team_red_px_median": 343,
+   "team_red_px_per_facing": {
+    "0": 10046,
+    "1": 12206,
+    "2": 11146,
+    "3": 8826,
+    "4": 10308,
+    "5": 13128,
+    "6": 12088,
+    "7": 9977
+   },
+   "max_red_value": 194
+  }
+ },
+ "team_mask_red_pixels_total": 1133982
+}

@@ -935,7 +935,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Older installations do not certify every current source action.",
+          "evidence": "Older installations do not certify every current source action. Offline check (Claude, 2026-10-12, read-only, installed bytes): FAIL. Atlas manifest a33678a6 (game_r1/install_receipt.json:27): 3,496 frames, all from finish_r1 blend 11969ba1, fill all 1,256 native + 128 in-between slots and 8 private banks; team-red 1,133,982 px = manifest; no Fire Siphoner stock fallback in logs 21519866, 0ADBC14B. Gaps: 640 frames (throw phases 1-8 and 25-32, low/high aim banks) use superseded actions, incl. 6-degree low/high aims against the approved 18 (firing r3 749f979e, installed false); the 8 R3-approved rest entries and recoveries are neither exported nor routed; no bloodless disease death (DESIGN.md:818); deaths compress 1-90 evenly (unit_fire_siphoner_final.py:40), not the pause cut the author asked for 2026-10-02. Evidence: docs/issues/verification-queue-20261012/checks/U-FIR-06/",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {

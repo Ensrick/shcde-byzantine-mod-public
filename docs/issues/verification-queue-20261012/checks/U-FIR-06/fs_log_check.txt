@@ -1,0 +1,52 @@
+# source of this check
+"""U-FIR-06: Fire Siphoner load lines and stock-frame fallbacks in BepInEx logs (read-only).
+
+Usage: py -3 -I fs_log_check.py <LogOutput.log> [...] > fs_log_check.txt
+Prints this source first so the output file is self-describing.
+"""
+import collections
+import hashlib
+import re
+import sys
+
+KEYS = ("Loading [Byzantine units", "FireSiphoner:", "Fire Siphoner private animation banks",
+        "Fire Siphoner flame", "flame preview unavailable", "refusing mismatched")
+NOFRAME = re.compile(r"\]\s*([A-Za-z]+): no frame for (\S+) slot (\d+)")
+
+
+def main():
+    print("# source of this check")
+    print(open(__file__, encoding="utf-8").read())
+    print("# results")
+    for path in sys.argv[1:]:
+        data = open(path, "rb").read()
+        sha = hashlib.sha256(data).hexdigest()[:8].upper()
+        print(f"log sha256 {sha} ({len(data.splitlines())} lines)")
+        noframe = collections.Counter()
+        for i, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
+            if any(k in line for k in KEYS):
+                print(f"  {i}: {line[:200]}")
+            m = NOFRAME.search(line)
+            if m:
+                noframe[(m.group(1), m.group(2))] += 1
+        print(f"  'no frame for' lines by unit/carrier: {dict(noframe) or 'none'}")
+
+
+if __name__ == "__main__":
+    main()
+
+# results
+log sha256 21519866 (1704 lines)
+  918: [Info   :   BepInEx] Loading [Byzantine units 0.1.71]
+  925: [Info   :Byzantine units] FireSiphoner: 3368 frames and 128 in-between frames loaded for body_arab_grenadier (manifest and SHA-256 verified; team colour: source mask red attenuated). Slots without a f
+  954: [Info   :Byzantine units] Fire Siphoner private animation banks present: directional alert/rest/inspection, reserve run, second bash, cheer and low/high aim. Flames are separate.
+  1293: [Info   :Byzantine units] FireSiphoner: first frame drawn over the Arabian grenadier (Fire Thrower) (body_arab_grenadier native slot 0, art slot 0).
+  1631: [Info   :Byzantine units] Fire Siphoner flame: first native 2D stream drawn, displayed art slot 533, global 11. Stream combat/occlusion require author QA.
+  'no frame for' lines by unit/carrier: none
+log sha256 0ADBC14B (5937 lines)
+  918: [Info   :   BepInEx] Loading [Byzantine units 0.1.71]
+  925: [Info   :Byzantine units] FireSiphoner: 3368 frames and 128 in-between frames loaded for body_arab_grenadier (manifest and SHA-256 verified; team colour: source mask red attenuated). Slots without a f
+  954: [Info   :Byzantine units] Fire Siphoner private animation banks present: directional alert/rest/inspection, reserve run, second bash, cheer and low/high aim. Flames are separate.
+  2450: [Info   :Byzantine units] FireSiphoner: first frame drawn over the Arabian grenadier (Fire Thrower) (body_arab_grenadier native slot 0, art slot 0).
+  3976: [Info   :Byzantine units] Fire Siphoner flame: first native 2D stream drawn, displayed art slot 540, global 142. Stream combat/occlusion require author QA.
+  'no frame for' lines by unit/carrier: {('IconBearer', 'body_bedouin_healer'): 40}
