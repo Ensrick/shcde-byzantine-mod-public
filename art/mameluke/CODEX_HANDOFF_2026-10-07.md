@@ -1,5 +1,21 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current: R101 wrist fit, 2026-10-13
+
+The author REJECTS R100's large open cuff. Do not use it as the current accepted fit.
+R101 starts again from immutable R99 and restores original local masked wrist faces,
+then fits the existing outer bracer and inner padding to that complete native wrist.
+No hand-coordinate/finger/pose/weapon edit, generated tube or new material. Read
+`design_r101/INCIDENT.md`, `README.md`, `scene_receipt.json` and `CURRENT_REVIEW.json`.
+Native author review remains pending; do not promote appearance authority or adopt
+the fit into other actions until it is reviewed and checked there separately.
+
+The false flat-section and filtered-edge trials remain excluded. The latter confused
+13 anatomical filter edges with true mesh edges; the full mesh audit supplies the
+actual boundary. Both early fits still left a visible hole. R101's final approach
+uses the original continuous wrist surface instead, without changing deform weights.
+The R100 entry below is preserved history, superseded by this rejection/correction.
+
 ## R100 scale wrist clipping — 2026-10-13
 
 Current authority is `design_r100/CURRENT_REVIEW.json`, not the highest numbered lining trial. Selected native `8396d370fea895679e96ba229c10e3b1b52a3a712bd498d1fee6fb852d46ada8` is the trim-only cuff fit on R99.131 scale-suit and159 additional-gauntlet vertices moved; actual source contacts29 to0 over289 half phases and saved reopen. All other coordinates, topology/UV/weights, original hands/pose/gear,28 actions, material graphs and packed images retained. Seven native close-up/phase images are self-inspected. Gallery `C:/Users/danjo/Downloads/Mameluke_R100_Cuff_Review/index.html`; verified native backup in `design_r100/backup_receipt.json` when packaged.

@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-13",
+  "state": "PROPOSED: fitted original wrist and scale sleeve, native review pending",
+  "scene_receipt": "scene_receipt.json",
+  "scene_sha256": "bf35b8ce4d1e64da83b0bdea26b005b9ee7dad2a6b91b84ca15f33305bfcb686",
+  "source": "Immutable R99 attentive saber idle; R100 is author-rejected and preserved",
+  "selected": "Existing hand's local wrist visibility restored; both existing armor cuffs fitted to complete native wrist. No invented tube or extra glove.",
+  "excluded": ["R100 trim-only", "R100 added lining trials", "R101 flat partial section", "R101 filtered edge fit", "R101 irregular global edge fit", "R101 whole-mask-off diagnostic", "R101 1.5mm and 3mm clearance trials"],
+  "protected": "Hand coordinates/topology/UVs/deform weights, all finger/joint poses, original sword/shield mounts, materials, textures, original actions and unrelated model parts",
+  "coverage": "289 original source/candidate half phases plus 289 actual saved/reopened phases; attentive saber idle only",
+  "review": "C:/Users/danjo/Downloads/Mameluke_R101_Sleeve_Fit_Review/final_review/index.html",
+  "author_review": "pending",
+  "appearance_registry_promoted": false,
+  "installed": false
+}

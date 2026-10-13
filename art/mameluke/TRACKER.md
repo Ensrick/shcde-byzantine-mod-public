@@ -1,5 +1,17 @@
 # Mameluke tracker
 
+## Current correction: R101 fitted wrist, 2026-10-13
+
+R100 is AUTHOR REJECTED: “The hand is still leaving a gaping hole in the sleeve and it's not on”.
+The immutable R99 attentive saber idle is the correction baseline. R101 restores only
+the original local wrist faces hidden by the hand visibility mask, and fits both
+existing cuff layers to the actual complete wrist. Original hand coordinates, fingers,
+joint poses, sword mount, material graphs and deform weights remain protected.
+Current native/complete-check/media authority: `design_r101/scene_receipt.json` and
+`design_r101/CURRENT_REVIEW.json` when complete. Review pending; other actions,
+appearance registry, sprites and game integration stay open. Earlier R100 numeric
+passes are historical and do not override the author's rejection.
+
 Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md`.
 
 | Item | Status | Round |

@@ -1,0 +1,16 @@
+{
+  "reviewer": "Sol, authoring agent; self-review",
+  "date": "2026-10-13",
+  "state": "PROPOSED for author native review",
+  "scene_sha256": "bf35b8ce4d1e64da83b0bdea26b005b9ee7dad2a6b91b84ca15f33305bfcb686",
+  "all_native_images_inspected": true,
+  "native_images": 7,
+  "inspection": "R100/R101 same-camera close comparison, source-matched whole-arm side and oblique renders, and the five actual wrist-phase images in the labelled 480px-per-phase sheet. Static native inspection; no new full-loop playback claim.",
+  "observed": "Large exposed hollow at wrist is removed. Original continuous glove wrist meets the newly fitted cuff; fist and saber grip shape are preserved. Inner fabric stays behind the opening; a little original padding remains visible at the side of the armor. No replacement tube or added glove mesh.",
+  "checks": "289 actual original-source/candidate phases and 289 saved/reopened phases; checked local cuffs have zero hand crossings. Original hand surface/coordinates/UV/topology/deform weights, all source pose and equipment matrices, material graphs, packed images and actions retained.",
+  "rejected_trials": ["partial flat wrist section", "filtered-edge scoop", "irregular global-edge scoop", "whole-mask-off diagnostic as final", "1.5mm and3mm clearance"],
+  "limits": "Only attentive saber idle and shown palette. Other action/loadout geometry, requested full variant gallery, sprite export and game acceptance remain open.",
+  "author_review": "pending",
+  "independent_review": false,
+  "installed": false
+}
