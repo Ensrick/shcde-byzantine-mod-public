@@ -1,0 +1,277 @@
+{
+  "issue3_speed": {
+    "proposed_record": {
+      "local_id": "P-12 (next free in the balance-profile series; ISSUES.md uses P-01..P-11). Add a `<!-- byzantine-defect: P-12 -->` block plus docs/issues/unit-speed-20261012/REPORT.md and EVIDENCE.md, following the two untracked drafts from this workflow: docs/issues/placement-freeze-20261012/REPORT.md (PERF-02) and docs/issues/vanguard-legacy-art-20261012/REPORT.md (V-15). Check the ID is still free when writing; the ledgers are being edited live.",
+      "github_title": "Byzantine unit speeds wrong in game (6 words; the global rule allows at most 8)",
+      "github_body_rule": "About 150 words, empirical data only, sections Symptom/Evidence/Fix/Refs (global CLAUDE.md). Cross-reference #7-#14 (unit parents), #21 S-BALANCE (child S-BALANCE-03, ISSUES.md:269 'Multiple movement/roster/economy owners'), #60 PERF-01 and the PERF-02/V-15 issues once they are filed.",
+      "existing_tracking_ids": [
+        "P-01 umbrella 'Final per-unit health, armor, speed ... exact-ID application' (ISSUES.md WC:533)",
+        "Vanguard: U-VAN, U-VAN-07, U-VAN-09, P-09, GitHub #9; V-15 drafted (legacy art, includes gait)",
+        "Sentinel: U-SEN, U-SEN-07, S-03, P-05, GitHub #8",
+        "Icon Bearer: U-ICO, U-ICO-02, I-06, GitHub #13",
+        "Hoplite: U-HOP, U-HOP-06, U-HOP-09, H-05, P-03, GitHub #7",
+        "Varangian: U-VAR, U-VAR-08, P-04, GitHub #12",
+        "Cataphract: U-CAT, U-CAT-04, P-07, GitHub #11",
+        "Border Rider: U-BOR, U-BOR-08, B-05, P-06, GitHub #10",
+        "Fire Siphoner: U-FIR, U-FIR-08, GitHub #14",
+        "Cross-unit: S-BALANCE, S-BALANCE-03, GitHub #21"
+      ],
+      "no_dedicated_issue_evidence": "There is no cross-unit speed or stat-application row in ISSUES.md (HEAD 8e45b9ed or the working tree). In GitHub Ensrick/shcde-byzantine-mod-builds, issues are #1-#60: 'gh issue list --search \"speed OR freeze OR logging OR diagnostics\"' returns only the unit parents #7-#16 and #60, and #60 is the newest (checked 2026-10-12 ~20:35 CDT).",
+      "line_citation_caveat": "ISSUES.md, WORK_LOG.md and DESIGN.md have uncommitted edits from other sessions (git status: ' M ISSUES.md', 'MM WORK_LOG.md', 'MM DESIGN.md'). The discovery reports cite working-copy (WC) lines. ISSUES.md@HEAD is 1-14 lines lower, e.g. U-VAN-09 WC:97 = HEAD:98, I-06 WC:511 = HEAD:497, PERF-01 WC:572 = HEAD:558. WORK_LOG.md has 1,390 lines in WC against 974 at HEAD, so most cited WORK_LOG claim rows are uncommitted."
+    },
+    "triggering_session": "The only preserved session after R139 is 2026-10-12 19:06-19:11 CDT (LogOutput sha256 215198668d55..., unchanged in the game folder at 19:11:14; copy in _work/critical-20261012/evidence-1906/ with Player.log 318a2be1... and Player-prev.log a7e5b5f3...). Only Vanguard (16 'Vanguard placed in the editor' lines, 16 'Exact byzantine:vanguard HP' lines at 1343-1610) and Fire Siphoner (7 placements, 7 HP lines from 1290) were placed. The 2026-10-12 directive names no unit, so this session's speed evidence covers the Vanguard only. The Fire Siphoner has no speed writer.",
+    "units": [
+      {
+        "unit": "Vanguard (Skirmisher carrier)",
+        "required": "Crossbowman pace, walking by default; run only at faster edited speeds. Sources:\n- ISSUES.md@HEAD:98 U-VAN-09 'Oct9 author: Crossbowman pace, default walk, sprint only at faster stat-editor speeds' (ledger paraphrase; the verbatim message was not found)\n- verbatim author 2026-10-04 (fdf5422a) in art/sentinel/ANIMATION_CHECKLIST.json:85: 'only walk will be used in-game unless using my unit stat editor ... these troops will use run if set to a higher speed than crossbowmen'\n- Codex 2026-10-02T17:52Z: 'Vanguard are suposed to be the same speed as crossbowmen'",
+        "current": "Two writers:\n- Roster 0.1.4 (754c3a81) writes Skirmisher delay 1->2 to +0x348/+0x346. It does this only in states 2/101/105/123/124/125 with path flags 2/4, and restores the native value otherwise.\n- The R139 selector in Units 0.1.71 (178aedb3) shows run art when r_CurrentSpeed < live Crossbowman delay, in states 2/101/105/122-125.\nNothing sets the walk flag +0x408 or the speed bonus. The native Skirmisher runs on every plain move order, with speed bonus 1 (art/hoplite/CARRIER_SKIRMISHER.md:60,91-93).",
+        "status": "FAILED. R138 failed on 2026-10-11 ('Default run', art/vanguard/game_ready_r138/QA.md:3; AUDIT.md:3,10,17). R139 had no verdict until the 2026-10-12 directive.",
+        "log_evidence": "Partial and self-contradicting. There are 30 VANGUARD_ROUTE lines (22 at delay 1, 8 at delay 2, all crossbowDelay 2), but each is the first record per (action, owner, gait, reuse, alternate) key, capped at 64 (VanguardGait.cs:28-49). They are not time samples.\n- Inside the selector (owner 101), gait follows delay exactly: delay 2 gives walk (1447, 1450), delay 1 gives run (1454 global 22, 1461 global 16). Global 16 appears at both delays (1450, 1461).\n- Outside the selector, native slots pass through: run at delay 2 for owner 106 (1622, 1626) and owner 4 (1651, 1664); walk at delay 1 for owners 8/11/4 (1345, 1480, 1595).\n- All 16 Vanguards have HP records, so the HP gate did not block speed.\n- No line records path flags, +0x346, speed bonus, +0x408, the writer, or distance travelled.",
+        "ids": "U-VAN-09, U-VAN-07, P-09, V-15 (draft), #9"
+      },
+      {
+        "unit": "Sentinel (Archer carrier)",
+        "required": "Walk at Crossbowman speed; run only at faster edited speeds. Sources: DESIGN.md@HEAD:966-972 'Sentinel in-game correction R67 - author, 2026-10-07 ... It must WALK at Crossbowman speed' (the same text is duplicated at :1000-1006; not marked as a quote), and verbatim ANIMATION_CHECKLIST.json:85.",
+        "current": "Two writers:\n- Units SentinelGameplay, in the Archer update detour (RVA 0x13F540), sets +0x408=1 and base = live Crossbowman default in states 2/101/105/122-125 (decompiled installed 0.1.71, 8875-8883, 8968-8974).\n- Roster 1->2, which also edits +0x346.\nNative Archer: base 0x81 with +1 bonus unless +0x408/+0x2B8 is set (art/hoplite/CARRIER_ARCHER.md:92-93).",
+        "status": "INSTALLED since R67 (Units 0.1.48, 2026-10-07 16:40, f033dc8b), carried to 0.1.71. Pace verdict pending (U-SEN-07). Not placed in the triggering session.",
+        "log_evidence": "Startup only: LogOutput:955 'Sentinel gameplay ready: WALK at live Crossbowman base'. No per-unit line in any preserved log.",
+        "ids": "U-SEN-07, S-03, #8"
+      },
+      {
+        "unit": "Icon Bearer (Healer carrier, Swordsman fighter FSM)",
+        "required": "DESIGN.md@HEAD:904-908 'Icon Bearer movement and combat (author, 2026-10-07): Walk at Crossbowman speed by default. The approved R88 sprint is reserved for a faster edited speed.' Also I-06 (ISSUES.md@HEAD:497).",
+        "current": "Two writers:\n- IconBearerController 0.1.8 (e3b90f33) EnsureSpeed: base = carrier + crossbow - 1, and +delta on +0x346. It runs before and after the native Swordsman fighter() in every state outside 108-116. Its own comment says 'path reinitialization can restore the native baseline' (runtime/icon-bearer/src/IconBearerController.cs:61-72,162-166).\n- Roster 1->2.\nThe controller also rewrites states 7/2 to 0 (lead: this moves units out of the roster window).\nOpen question: the native Healer runs on an ordinary state-101 move with bonus +1 (CARRIER_BEDOUIN_HEALER.md:81-84), but movement goes through the Swordsman FSM, so whether it travels in walk or run mode is unknown (lead).",
+        "status": "0.1.0 and 0.1.1 FAILED on 2026-10-07 (INCIDENT_2026-10-07.md:8-9,148). The 0.1.2 verdict 'Better' was about size and attacks, not pace. Default-pace verdict still required (I-06). Not placed in the triggering session (0 paint rows).",
+        "log_evidence": "Partial. IBDIAG paint rows show delay at draw time only: 4,013 rows in the plugin's diagnostics/session-*.log, all speed=2 carrier=1 crossbow=2, with 1,327 state=101 rows all bank=walk. They also appear in at least 6 preserved LogOutput copies (e.g. 2,537 in runtime/border-rider-actions/_work/incident_20261009_capture/LogOutput.log). No +0x346, speed bonus, +0x408 or travel.\nThe audit script runtime/icon-bearer/checks/audit_session.py:16-54 checks bank against delay only.",
+        "ids": "I-06, U-ICO-02, #13"
+      },
+      {
+        "unit": "Hoplite (Pikeman carrier)",
+        "required": "CONFLICT; needs an author ruling recorded in committed DESIGN.md.\n- Latest verbatim author target, 2026-10-04T20:42Z (Codex 01a0fa84): 'the same damage/speed as a spearman'.\n- APPROVALS.md:637 paraphrases it as live stock Spearman.\n- DESIGN.md@HEAD:112 still says 'Medium speed, not slow'.\n- Uncommitted DESIGN.md WC:240 says 'between Crossbowman and Maceman'.\n- The target moved 4 times between 09-26 and 10-04.",
+        "current": "Hoplite balance 0.3.0 (52242c82, installed 2026-10-03 11:14). On OnTick it sets base = live Spearman delay (1) in states 101/105/122, only when the current value equals the Pikeman or Spearman default. It leaves +0x346 and the speed bonus native on purpose (HopliteMovementRuntime.cs:50-67; checks/Program.cs:117-119 'native run modifier retained'). The roster Hoplite key has movement off (LogOutput:1032).",
+        "status": "Verdict pending (U-HOP-06, ISSUES.md@HEAD:57). Not placed in the triggering session.",
+        "log_evidence": "Startup only: LogOutput:985 'carrier delay=2, target delay=1'. The SpeedApplications counter cannot print: HopliteBalancePlugin.cs:82 requires combat!=null && HealthApplications!=0, while the cfg sets Health/Melee/ArrowBolt=false (LogOutput:983). The Preview MovementTrace is false (ByzantinePreview.cfg:23) and has never produced a TSV.",
+        "ids": "U-HOP-06, U-HOP-09, H-05 (stale 3/2 text, HEAD:449), P-03 (stale), #7"
+      },
+      {
+        "unit": "Varangian x3 (Swordsman carrier)",
+        "required": "'about the same speed as crossbowmen on foot' (Codex 2026-09-28T02:44Z). DESIGN.md@HEAD:117 'medium speed, better melee' is older. The Crossbowman-pace summary exists only in uncommitted WC DESIGN.md:239.",
+        "current": "Roster delay 4->2 in its movement window. It has been active since roster 0.1.0, installed 2026-10-02 16:46, not 10-04 as one report said (backups/20261002-170259-572/0.bak decompiled lines 569-581; cfg 'Movement = true'). No gait or art selector. Lead: Swordsman ordinary moves walk (CARRIER_SWORDSMAN.md describes only walk cadence, with a -1 bonus edge case at :82), so delay 2 plausibly equals Crossbowman walking pace, but this is unmeasured.",
+        "status": "Never reviewed for speed. P-04 'Source-only' is stale (ISSUES.md@HEAD:522). Codex keeps Varangian unit development, but the speed writer is the shared roster.",
+        "log_evidence": "None. 16 Varangian HP lines in preserved logs, 0 movement lines.",
+        "ids": "U-VAR-08, P-04, #12"
+      },
+      {
+        "unit": "Cataphract (Knight carrier)",
+        "required": "Knight pace (ISSUES.md@HEAD:131 U-CAT-04 'Reviewed roster direction: Knight pace').",
+        "current": "Native Knight; the roster profile is a no-op (1->1). Lead: MountedHybrid writes AI state 101 during melee approach (runtime/mounted-hybrid/src/HybridController.cs:100,236,259).",
+        "status": "Never reviewed for speed. Codex keeps the unit.",
+        "log_evidence": "None.",
+        "ids": "U-CAT-04, #11"
+      },
+      {
+        "unit": "Border Rider (Horse Archer carrier)",
+        "required": "'the same speed as arab horsemen' (Codex 2026-09-28T02:50Z).",
+        "current": "Native Horse Archer; the roster profile is a no-op (1->1). MountedHybrid is shared with the Mameluke.",
+        "status": "Never reviewed for speed (U-BOR-08 QA, B-05).",
+        "log_evidence": "None.",
+        "ids": "U-BOR-08, B-05, #10"
+      },
+      {
+        "unit": "Fire Siphoner (Arab Grenadier / Fire Thrower carrier)",
+        "required": "The Crossbowman-pace and 'do not make running the default gait or silently increase unit speed' text exists only in uncommitted WC DESIGN.md:239 and :1445-1448 (git log -S --all finds no commit). No committed speed target was found.",
+        "current": "Native delay 2; the roster profile is a no-op (2->2). State 105 adds bonus +1 (CARRIER_FIRE_THROWER.md:85).",
+        "status": "No speed writer, no complaint, no review. Placed 7 times in the triggering session.",
+        "log_evidence": "HP only (LogOutput:1290...).",
+        "ids": "U-FIR-08, #14"
+      }
+    ],
+    "attempts": {
+      "count": "14 change rounds touching speed or gait, 2026-09-27 to 2026-10-11, across 5 units (Vanguard, Sentinel, Icon Bearer, Hoplite, and Varangian through the roster):\n- 8 rounds wrote native delay or the walk flag (A2, A4, A5, A6, A7, A8, A9, A10); the roster round A5 alone was 5 installs.\n- 6 rounds were visual or gait-art only (A1, A3, A11, A12, A13, A14).\nNot one round has a log line proving per-unit application, and none measured travel. Rounds explicitly FAILED by the author: A7, A9, A13, then the 2026-10-12 directive. Rounds ACCEPTED: none.",
+      "list": [
+        {"id": "A1", "date": "2026-09-27 20:56", "unit": "Sentinel", "change": "S-03 double-cadence jog art; 'travel speed remain unchanged'", "kind": "visual", "verdict": "none after install (trigger: 'look like they hop', Codex 2026-09-28T01:05Z)", "log_evidence": "n/a", "cite": "ISSUES.md@HEAD:476"},
+        {"id": "A2", "date": "2026-09-27 23:09", "unit": "Vanguard", "change": "Legacy ByzantineVanguardBalance 0.1.0, delay tier 2", "kind": "delay write", "verdict": "none; now loaded with enabled=False", "log_evidence": "no", "cite": "6bee277d; runtime/balance/VanguardBalancePlugin.cs:36-56; LogOutput:1043; P-09 HEAD:527 (stale 19,200 HP)"},
+        {"id": "A3", "date": "2026-10-01 20:44 / 22:25", "unit": "Hoplite", "change": "R1 fixed run playback, then R2 displacement-paced gait; 'no speed/gameplay writes'", "kind": "visual", "verdict": "before R2: 'the run animation is so fast, it looks like he's running in-place' (Codex 2026-10-02T02:54Z); no verdict on R2", "log_evidence": "n/a", "cite": "74874d9b, b3938b45; art/hoplite/review/runtime_feedback_20261001/FIX_R2.md:7-18"},
+        {"id": "A4", "date": "2026-10-01 23:36 (0.1.0) and 10-02 (0.2.0)", "unit": "Hoplite", "change": "3/2 walk cadence (shorter alternate waits)", "kind": "delay write", "verdict": "'pretty fast, about as fast as spearmen. It should be between spearmen and crossbowmen' (2026-10-02T04:41Z; lead: may describe the session before the trial); then superseded", "log_evidence": "no", "cite": "e9d347b0; DLLs 16a9fc68 and 61e4eff8; H-05 HEAD:449"},
+        {"id": "A5", "date": "2026-10-02 16:46 (0.1.0), 17:03 (0.1.1); 10-04 15:39 (0.1.2), 16:49 (0.1.3); 10-08 16:10 (0.1.4, IL profile delta)", "unit": "Sentinel, Vanguard, Varangian x3, Icon Bearer", "change": "Roster delay tiers on +0x348/+0x346 inside IsMoving (states 2/101/105/123/124/125, path flags 2/4), restored otherwise; speed bonus and walk flag untouched", "kind": "delay write", "verdict": "none direct; every later complaint came while it was active", "log_evidence": "no (startup 'armed movement=True' LogOutput:1034,1036; MovementAdjustments never logged)", "cite": "runtime/roster-balance/backups/20261002-164637-888, 20261002-170259-572, 20261004-153957-130, 20261004-164935-467; installed.json (754c3a81); decompiled ExactUnitStatsRuntime 290-335"},
+        {"id": "A6", "date": "2026-10-03 11:14", "unit": "Hoplite", "change": "0.3.0: base = live Spearman delay in 101/105/122", "kind": "delay write", "verdict": "pending (U-HOP-06)", "log_evidence": "startup only (LogOutput:985); counter unreachable", "cite": "52242c82; art/hoplite/speed_scale_r1/installation.json; HopliteMovementRuntime.cs:50-67"},
+        {"id": "A7", "date": "2026-10-07 14:04", "unit": "Icon Bearer", "change": "Controller 0.1.0 EnsureSpeed plus walk/sprint bank", "kind": "delay write", "verdict": "FAILED: 'Changes did not take place'; 'why he still runs'", "log_evidence": "no (no ready line)", "cite": "c7baa498; runtime/icon-bearer/INCIDENT_2026-10-07.md:8-12"},
+        {"id": "A8", "date": "2026-10-07 16:40", "unit": "Sentinel", "change": "R67: +0x408 walk flag and Crossbowman base in travel states (Units 0.1.48)", "kind": "travel-mode write (the only one)", "verdict": "pending (U-SEN-07; receipt native_timing_review 'pending author')", "log_evidence": "startup only (LogOutput:955)", "cite": "f033dc8b; art/sentinel/game_ready_r67/install_receipt.json; runtime/units/src/SentinelGameplay.cs:77-110"},
+        {"id": "A9", "date": "2026-10-07 17:36", "unit": "Icon Bearer", "change": "0.1.1, same rule plus IBDIAG diagnostics", "kind": "delay write", "verdict": "FAILED: 'Wait, live verification pending? Nothing worked then.' (missing System.Runtime.Serialization)", "log_evidence": "no", "cite": "d414e3b9; INCIDENT_2026-10-07.md:148-150"},
+        {"id": "A10", "date": "2026-10-07 18:48 (0.1.2), through 0.1.8 on 10-12 01:46", "unit": "Icon Bearer", "change": "Speed rule unchanged; later size, attack and colour work", "kind": "delay write", "verdict": "'Better, they look to big in-game and the attacks are too slow' (not a pace verdict); I-06 still OPEN", "log_evidence": "partial (IBDIAG delay at paint time, no travel)", "cite": "2bd8453b; CHANGELOG.md:72-73; ISSUES.md@HEAD:497 (eb6d5714 calls it 'the working speed/gait rule')"},
+        {"id": "A11", "date": "2026-10-08", "unit": "Vanguard", "change": "R123/R124 walk and sprint banks (Units 0.1.60); the native carrier still runs on plain moves", "kind": "visual", "verdict": "led to the Oct 9 directive (ISSUES.md@HEAD:98)", "log_evidence": "n/a", "cite": "WORK_LOG WC:648 (713eaa5c)"},
+        {"id": "A12", "date": "2026-10-09", "unit": "Vanguard", "change": "R125 delay-aware selector", "kind": "visual", "verdict": "never installed ('NOT INSTALLED')", "log_evidence": "n/a", "cite": "WORK_LOG WC:726,741; art/vanguard/appearance_r125/VanguardMovement.cs:5-22"},
+        {"id": "A13", "date": "2026-10-10 19:57", "unit": "Vanguard", "change": "R138 full unit (Units 0.1.66); the selector has no speed input, yet QA.md:32 told the author 'Move at default speed: he should walk'", "kind": "visual", "verdict": "FAILED 2026-10-11 'Default run'", "log_evidence": "lost (AUDIT.md:26-41)", "cite": "journal:182; art/vanguard/game_ready_r138/QA.md:3,32; game_ready_r139/AUDIT.md:47 (V139-01)"},
+        {"id": "A14", "date": "2026-10-11 13:10 (0.1.67), carried to 0.1.71", "unit": "Vanguard", "change": "R139 gait-only selector; 'Actual tile speed/stat changes are not part of this correction'", "kind": "visual", "verdict": "2026-10-12 directive: speed still incorrect in game", "log_evidence": "partial (VANGUARD_ROUTE, contradictory)", "cite": "84ecbb54 (DLL 9773471b); AUDIT.md:135-137; WORK_LOG WC:1261 (claims 'normal base speed selects walk', contradicted by LogOutput:1454,1461)"}
+      ]
+    },
+    "recurring_failure_patterns": {
+      "engineering": [
+        "Speed is the only applied stat with no per-unit log line. HP is logged per unit (ExactUnitStatsRuntime.cs:277; 266 HP lines across logs), but:\n- the roster counter MovementAdjustments is never read (ExactUnitStatsRuntime.cs:172,348)\n- the Hoplite counter is gated off (HopliteBalancePlugin.cs:82)\n- Sentinel and Hoplite print only a 'ready' line",
+        "Skips are silent: bare `continue` at ExactUnitStatsRuntime.cs:262,280 when the HP record is missing or MaxHealth differs. Faults are one-shot and then silent (warnedTick at :303-308; Hoplite permanent fault at HopliteMovementRuntime.cs:71-75).",
+        "The traces that do exist cannot judge pace. They read the delay at draw time only, with no +0x346, speed bonus, +0x408, path flags or writer. They are deduplicated or capped (VANGUARD_ROUTE first-of-key with 64 cap; IBDIAG 32 units/3000 records). No travel measurement exists anywhere in the Byzantine plugins.",
+        "Version self-reports are stale (LogOutput 876/917, 918/972, 986/987; Units info.json 0.1.69/0.1.68 against 0.1.71 loaded). Receipts are stale too (Icon installed.json names 0.1.7/9919B7D9 while e3b90f33 is installed; HEAD Hoplite receipt names the 3/2 DLL 16a9fc68). Log lines therefore cannot identify the build that wrote them.",
+        "Failed-session evidence is lost: the R138 failure log was never preserved (AUDIT.md:26-41). The 19:06 session is preserved in _work/critical-20261012/evidence-1906/, but that folder is gitignored and local only."
+      ],
+      "architecture": [
+        "Four plugins write the same native fields, each with its own model:\n- roster: carrier + offset; treats +0x346 as additive; OnTick; no state 122\n- Hoplite: absolute Spearman delay; leaves +0x346; OnTick; 101/105/122\n- Sentinel: absolute Crossbowman delay plus +0x408; Archer detour\n- Icon: carrier + crossbow - 1, +delta on +0x346; Healer detour, every non-death state\nThe Sentinel and the Icon Bearer each have two writers. The repo's own native notes say +0x348 is copied into +0x346 on every step (art/hoplite/CARRIER_LORD.md:147), which contradicts the additive model.",
+        "Delay is mistaken for gait. On a plain move the Skirmisher (Vanguard) and the Healer run with +1 bonus (CARRIER_SKIRMISHER.md:91-93; CARRIER_BEDOUIN_HEALER.md:82), and so does the Archer (CARRIER_ARCHER.md:92-93). Only Sentinel R67 forces walk via +0x408. Vanguard fixes changed the delay or the art, never the travel mode. Serpens's measurements: 'Nur die sichtbare Geschwindigkeit oder nur die Animation anzupassen reicht daher nicht aus' (SpeedTestResults.md:216-219).",
+        "Timing coupling (lead). OnTick writers (roster, Hoplite) run once per sim tick, while native path re-initialisation can restore +0x348 between ticks (IconBearerController.cs:66-67, Sol's own comment). The Vanguard selector reads +0x348 inside the native per-unit update. This would explain global 16 reading delay 2 at :1450 and delay 1 at :1461. Competing explanation: the roster's restore when path flags are not 2/4 (ExactUnitStatsRuntime.cs:323-333). Path flags are not logged, so the two cannot be told apart.",
+        "Absolute and offset formulas diverge once the live speed table changes. SE 2.14.1 clears overrides on map unload (GameUnitManagerAPI.cs:243-260 at tag v2.14.1), and CDT re-applies on load (438ae66). Nothing logs the table."
+      ],
+      "standards_or_docs": [
+        "Targets drift and are not committed. The Hoplite target changed 4 times. The cross-unit pace summary (WC DESIGN.md:238-240) and the Fire Siphoner gait rule (WC :1445-1448) were never committed (git log -S --all returns nothing). H-05/P-03 still describe the 3/2 trial, P-04 says 'Source-only', P-09 says 19,200 HP/legacy plugin, and the roster README promises 'Crossbowman pace' while the code uses carrier offsets.",
+        "There is no cross-unit speed issue, so attempts were tracked as per-unit art rounds. The nearest cross-unit item, S-BALANCE-03/#21, says 'isolation evidence' only.",
+        "Standards contradict each other or have gaps:\n- ENGINEERING_REVIEW.md:81 limits 'effective speed' capture to behavior failures, yet the Vanguard has been a behavior failure since 10-11.\n- ENGINEERING_REVIEW.md:6-7 and FAILED_CHANGE_REVIEW.md:3-6 each say they supplement the other.\n- CONVENTIONS §4 assumes builds from a commit, but Units/Preview since 0.1.70 and roster 0.1.4 are IL transforms of installed DLLs."
+      ],
+      "instructions_not_followed_supported": [
+        "Roster 0.1.2/0.1.3 (2026-10-04 15:39/16:49) were installed after CONVENTIONS.md:76-79 (a036b5c7, 2026-10-04 01:44) required installs from a commit. Evidence:\n- runtime/roster-balance is untracked, with no history\n- ExactUnitStatsRuntime.cs was written at 16:49:05, 30 s before the backup\n- install.ps1 has no git check\n- there is no WORK_LOG claim row\nThe 10-02 installs predate the rule. 0.1.4 is an arguable case.",
+        "Release claims went beyond the evidence:\n- R138 QA.md:32 'he should walk' for a selector with no speed input, after the 10-04 and 10-09 directives\n- WORK_LOG WC:1261 R139 'normal base speed selects walk', contradicted by LogOutput:1454,1461\n- ISSUES I-06 'working speed/gait rule' (eb6d5714) resting on a size and attack verdict"
+      ],
+      "refuted_do_not_use": [
+        "Hoplite 0.3.0 as an uncommitted-install violation. It was installed 2026-10-03 11:14, before CONVENTIONS §4 (10-04 01:44) and AGENTS rule 3 (10-08 08:12), and built from a frozen snapshot.",
+        "'Offline counts presented as live acceptance'. Each cited record kept live acceptance pending.",
+        "The claim that the Varangian roster tier began 10-04. It began 10-02 16:46."
+      ]
+    },
+    "acceptance_criteria": {
+      "preconditions": [
+        "The author's target for each unit is recorded with date and words in committed DESIGN.md. This needs: a Hoplite ruling (Spearman vs medium vs between Crossbowman and Maceman); confirmation of the uncommitted WC:238-240 summary; Fire Siphoner pace; whether 'Crossbowman pace' means matching a walking Crossbowman's tiles per second.",
+        "One declared speed owner per unit key and field, or a declared composition order. The startup registry line (logging_standard L2) must show zero undeclared writers.",
+        "Every evidence session cites installed DLL SHA-256s matching the receipts (journal plus AbiTests plugin-graph). Version strings are not accepted as identity."
+      ],
+      "per_session_log_requirements_all_units": [
+        "CONFIGURED: one startup BZSTAT profile line per key from the running assembly, giving:\n- key, carrier, target rule, intended travel mode\n- live carrier and reference defaults (Crossbowman, Spearman, Knight, Horse Archer)\n- computed target delay\n- writer(s), plugin version and DLL SHA\nRe-emitted after OnStartMap, OnLoadSave and OnUnloadMap.",
+        "NATIVE READBACK: for every placed unit, a first-sight line (global, key, source, record created or skip reason). Then movement samples from SE OnUnitMovement Post, covering at least 30 samples per key across at least 3 units, each with:\n- AI state and path flags\n- +0x348, +0x346, +0x2BA speed bonus, +0x408, +0x2B8\n- expected values and the last writer\nPass: mismatch=0 outside declared transition frames. Transition frames are counted and reported, not hidden.",
+        "OBSERVED MOVEMENT: per key, at least 3 straight flat runs of 10 or more tiles, logged as ticks per tile next to the stock reference unit measured in the same session. Pass: ratio within ±10% (tolerance to be confirmed by the author). Also logged: one formation (state 122) case, one mixed-group case, one slope case.",
+        "GAIT CONSISTENCY: in each sample, art bank = walk iff travel mode is walk (bonus 0 or a walk flag set). Run art appears only when the configured delay is below the reference.",
+        "An offline log gate (pattern: runtime/units/checks/fire_session_gate.py, runtime/icon-bearer/checks/audit_session.py) PASSes on the author's preserved session log, with its hash recorded. The author's in-game verdict is quoted against P-12. Neither alone closes the issue (CONVENTIONS §3 ACCEPTED; AGENTS rule 6)."
+      ],
+      "per_unit": [
+        {"unit": "Vanguard", "reference": "stock Crossbowman walking", "expected": "delay = live Crossbowman default; travel walk (bonus 0 or +0x408); walk bank 0-255 on default moves in 2/101/123/105/122; edited-faster case shows run bank and run travel", "extra": "Covers native-passthrough states 4/8/11/106 seen at LogOutput:1345,1480,1595,1622,1626,1651,1664. The edited-speed case needs CDT or an equivalent per-identity lever installed through the gate."},
+        {"unit": "Sentinel", "reference": "stock Crossbowman walking", "expected": "+0x408=1 and delay = Crossbowman default in 2/101/105/122-125; tiles per tick matches", "extra": "Log both writers (SentinelGameplay and roster) and show they agree."},
+        {"unit": "Icon Bearer", "reference": "stock Crossbowman walking", "expected": "delay 2 (current table), walk travel mode, walk bank; sprint only when edited faster", "extra": "Log which FSM drives state 101 and the speed bonus it sets. Log the 7/2->0 state rewrites."},
+        {"unit": "Varangian (each of 3 loadouts separately)", "reference": "stock Crossbowman walking", "expected": "delay = Crossbowman default in every movement state, including 122 (the roster skips 122 today)", "extra": "Codex keeps unit development; the speed evidence belongs to the stat owner."},
+        {"unit": "Hoplite", "reference": "stock Spearman (pending ruling)", "expected": "delay = live Spearman default; log the Spearman's own speed bonus and travel mode next to the Hoplite's (Hoplite keeps the Pikeman bonus)", "extra": "Ungate the SpeedApplications counter."},
+        {"unit": "Cataphract", "reference": "stock Knight", "expected": "native Knight delay, bonus and ratio about 1.0, including the MountedHybrid state-101 approach phase", "extra": "Log the no-op profile explicitly."},
+        {"unit": "Border Rider", "reference": "stock Horse Archer ('arab horsemen')", "expected": "ratio about 1.0", "extra": "Log MountedHybrid state writes."},
+        {"unit": "Fire Siphoner", "reference": "stock Crossbowman (if the WC target is confirmed), otherwise native Arab Grenadier", "expected": "no default run; log the state-105 +1 bonus cases", "extra": ""}
+      ]
+    }
+  },
+  "logging_standard": {
+    "scope_statement": "Mandatory for every plugin that writes or depends on Byzantine unit stats (HP, armour, melee, projectile, speed or movement, cost) during development. 'Comprehensive' means every write and every skip is observable. Volume is bounded by a sampling switch, never by silence.",
+    "requirements": [
+      {"id": "L1 format", "req": "One prefix and grammar for all stat lines: `BZSTAT schema=1 kind=<profile|registry|sight|move|travel|counter|fault|summary> k=v...`.\n- Emit through the owning plugin's ManualLogSource at Info or Warning, never Console.WriteLine (60 Console-attributed lines today: STARTUP_ART, startup-art, standing-color-r4, startup-hash).\n- Every line carries: plugin, assembly InformationalVersion, DLL SHA-256 computed at load (no hard-coded version strings, which are stale at LogOutput:917,972,987), session id, sim tick, and UTC.\n- Placement and art-realization lines must also carry timestamps; today they have none, which is why the freeze could not be timed."},
+      {"id": "L2 writer registry", "req": "At startup, one line per writer, naming the field set and the unit keys it writes (+0x348, +0x346, +0x2BA, +0x408, +0x2B8, r_AIState), its hook point, its state set and its formula. Known writers:\n- ExactUnitStatsRuntime.ApplySpeed, 2 movement instances (Vanguard save key and roster save key; the 'armed' lines at LogOutput:1034,1036 do not say which is which)\n- HopliteMovementRuntime (OnTick)\n- SentinelGameplay (Archer detour 0x13F540)\n- IconBearerController.EnsureSpeed and its state-7/2->0 rewrite (Healer detour)\n- VanguardPitchScoop r_SpeedBonus=0\n- MountedHybrid state 101\n- legacy ByzantineVanguardBalance (disabled)\n- CrusaderDETweaker SetDefaultSpeed (when installed)\n- LandscapeAnimals SetSpeed and naval ShipController (non-troop, still listed)\nLog a WARN conflict=true line when two or more writers share a key and field (today: Sentinel, Icon Bearer)."},
+      {"id": "L3 profile dump", "req": "Per key, from the running assembly: configured and native HP, speed, melee, arrow/bolt and cost values; live GetDefaultSpeed and GetDefaultHealth for the carrier and every reference type; the computed target; config flags; the save key.\n- Emit at startup and after OnStartMap, OnLoadSave and OnUnloadMap (SE 2.14.1 ClearOverrides).\n- Needed because source does not match the installed build: source Sentinel 15000 HP and roster 0.1.3, installed 17000 and 0.1.4."},
+      {"id": "L4 first sight", "req": "One line per exact unit when its record is created. Fields: global, unit, key, carrier, source (editor, Garrison or save), the values written, and a re-read after the write.\nEvery skip names its reason: MaxHealth!=native, identity not ready, multiplayer, carrier mismatch. These replace the silent `continue`s at ExactUnitStatsRuntime.cs:262,280. Save and load lines name the save key and the count."},
+      {"id": "L5 movement readback", "req": "Subscribe to SE UnitR3EventHooks.OnUnitMovement Pre/Post. The hook is prepared at LogOutput:490 and is in tag v2.14.1 BulkUnitDetours.cs:1531,1539, but nothing subscribes to it today.\n- Per exact unit, sample the first N moves, then every Mth.\n- Fields: AI state, path flags, +0x348, +0x346, +0x2BA, +0x408, +0x2B8, the expected value per field, the last writer and its tick, and the art bank chosen.\n- WARN mismatch on deviation.\n- Caps apply per unit, not as first-of-key: VANGUARD_ROUTE's 64-key cap cannot show frequency."},
+      {"id": "L6 observed travel", "req": "Measure world X/Y per tick and ticks per tile on straight segments for at most 8 units per key, plus the stock reference units in the same session. Report the ratio as OK or WARN. Reuse runtime/preview/src/HopliteMovementTrace.cs:98-117 (off: ByzantinePreview.cfg MovementTrace=false; it has never produced a TSV) and the CrusaderDETweaker HeadlessSelfTest 10-tile timed-walk pattern (83f0a76, on feature branches, not on the checked-out main)."},
+      {"id": "L7 counters", "req": "Every 400 ticks, one line per key: applied, skipped by reason, overwritten since the last write, restored on stop. This makes the roster's MovementAdjustments visible. Remove the gate at HopliteBalancePlugin.cs:82."},
+      {"id": "L8 failure policy", "req": "On a fault, log ERROR once, then a periodic `BZSTAT kind=fault state=faulted` line. Never go silent. This replaces the one-shot warnedTick, warnedMelee and warnedProjectile flags and the silent permanent Hoplite fault."},
+      {"id": "L9 switch and levels", "req": "Every stat plugin has the same setting, [Diagnostics] StatEvidence=Summary|PerUnit|Trace, defaulting to PerUnit during development. Never use LogDebug: BepInEx.cfg:99 keeps Debug off disk. An end-of-session summary per key gives units, records, applications, mismatches, and median ticks per tile against expected."},
+      {"id": "L10 combat and cost", "req": "Per-pair sampled hit lines (attacker key, victim key, native row, reference row, applied damage) alongside the existing aggregates (LogOutput:1570). A per-purchase line with gold and goods charged and a read-back of the treasury change; no such line exists today."},
+      {"id": "L11 preservation", "req": "BepInEx.cfg:87 AppendLog=false, so the next launch overwrites the log. Before that launch, copy LogOutput.log and Player.log with their SHA-256 into _work/<topic>/ (AGENTS rule 8), as was done for _work/critical-20261012/evidence-1906/. Commit sanitized excerpts and hashes (ENGINEERING_REVIEW.md:84-85)."},
+      {"id": "L12 log gate and release record", "req": "Each stat plugin ships an offline gate script that FAILs when a required BZSTAT line is missing or shows a mismatch. Patterns: fire_session_gate.py, audit_session.py. Every INSTALLED record lists the BZSTAT lines a session must show. Every ACCEPTED record cites gate output and log line numbers from the author's session."}
+    ],
+    "code_paths_to_instrument": [
+      "runtime/shared/ExactUnitStatsRuntime.cs (untracked/uncommitted; installed bytes are roster 0.1.4 754c3a81): ApplySpeed :311-349, HP gate :255-280, save/load :449-495",
+      "runtime/roster-balance/src/RosterBalancePlugin.cs:76-130 (instances; Diagnostics)",
+      "runtime/hoplite-balance/src/HopliteMovementRuntime.cs:48-75; HopliteBalancePlugin.cs:49-85",
+      "runtime/units/src/SentinelGameplay.cs:77-110; art/vanguard/game_ready_r139/src/VanguardGait.cs:11-49 (installed as IL in Units 0.1.71); runtime/units/src/VanguardPitchScoop.cs:255",
+      "runtime/icon-bearer/src/IconBearerController.cs:61-72,150-175; Diagnostics.cs:63-80",
+      "runtime/mounted-hybrid/src/HybridController.cs:100,236,259",
+      "runtime/startup-art-20261012/DeferredArt.cs:194-266,396 (realization notices capped at 16) for the freeze side"
+    ],
+    "where_to_write_so_every_session_is_bound": [
+      "AGENTS.md Non-negotiables: a new row 9 (the table has rows 1-8 at AGENTS.md:8-17). Codex reads AGENTS.md directly; Claude imports it through CLAUDE.md '@AGENTS.md'. OWNERS.md:38 gives AGENTS.md, CLAUDE.md and art/AGENTS.md to Codex, so that row must be reassigned first (see ownership).",
+      "CONVENTIONS.md: a new '## 9. Evidence of applied stats and comprehensive diagnostics (author, 2026-10-12)' quoting the directive verbatim. CONVENTIONS outranks AGENTS (CONVENTIONS.md:9) and binds every companion repo (CONVENTIONS.md:1-8). Owner: Claude lead (OWNERS.md:37).",
+      "CONVENTIONS.md §3 table (:57-72): the INSTALLED evidence for runtime stat or movement changes adds 'startup BZSTAT profile and registry lines observed'; ACCEPTED adds 'log-gate PASS on the author's preserved session plus the author's words'.",
+      "ENGINEERING_REVIEW.md:81-83: remove 'For behavior failures,' so capturing identity, native state, effective speed, baseline and output observation is always required in development. Resolve the circular 'supplements' (ENGINEERING_REVIEW.md:6-7 against FAILED_CHANGE_REVIEW.md:3-6).",
+      "The companion repos (shcde-naval-mod/AGENTS.md:3-6, shcde-landscape-themes/AGENTS.md:18-22) already route to the main CONVENTIONS and AGENTS, so no separate edit is needed there; they are bound through those files.",
+      "A shared implementation home, the BZSTAT emitter in runtime/shared. Its owner row OWNERS.md:49 'unknown (Codex)' must move with the reassignment.",
+      "User-level persistence (global CLAUDE.md: docs and memory in the same response): a feedback memory 'stat application must be log-evidenced (BZSTAT)' plus an index line in MEMORY.md; update the shcde-byzantine-mod row of repos/CLAUDE.md, which still says the checkout is shared live with Sol/Astra on everything."
+    ]
+  },
+  "ownership": {
+    "directive": "Verbatim, Claude transcript 872640a3, 2026-10-13T00:17:55.934Z: \"I've taken ChatGPT Codex off of every task except developing some of the units that I need like the Cataphract, Knight, Lord, Mameluke, Varangians, and other experimental features like Navy, new animals and landscape. The main task it focuses on right now is optimization via DDS in-game instead of raw PNGs\". 'like' makes the list examples (lead), so the rows below marked 'author ruling' must not be decided by an agent.",
+    "record_rule": "OWNERS.md:55 'A unit changes owner only by an author decision, recorded here with the date.' Each changed row gets Since=2026-10-12, Status 'AUTHOR DECISION 2026-10-12', and the directive quoted in Evidence. TRACKING.md:43 open item 8 ('confirm each DRAFT row') is partly answered by this decision and should say so.",
+    "keep_codex": [
+      "OWNERS.md:15 Lord (HANDED OFF, not DRAFT)",
+      "OWNERS.md:16 Hospitaller + Mameluke (Mameluke named; Hospitaller lead: 'Knight' most likely means the Hospitaller/order knight, Codex thread 'SHCDE - Knight' 01a0defc with on-foot sword+shield/mantle/sprint messages 10-10/11, WORK_LOG WC:1286)",
+      "OWNERS.md:19 Cataphract",
+      "OWNERS.md:22 Varangian",
+      "OWNERS.md:28 Naval",
+      "OWNERS.md:29 Landscape themes",
+      "OWNERS.md:46 LandscapeAnimals ('new animals')",
+      "OWNERS.md:30 Military orders (if Knight = orders; author ruling)"
+    ],
+    "add_codex_row": "New row: 'Troop art compression, DDS (PERF-01 sub-work; runtime/troop-dds-20261012, _work/bc7-dds-20261012)', owner Sol (Codex), Since 2026-10-12, citing author messages 2026-10-12T22:37:16Z/22:40:57Z/23:08:31Z (Codex 01a0fa84) plus the directive. The row must name the scoped write permission it needs in plugins whose rows leave Codex: loader surfaces only of Preview 0.1.13, Units 0.1.72, BorderRiderActions 0.1.2, IconBearerController 0.1.9 and TeamHeraldry 0.1.1.0 (troop-dds CHANGELOG.md:1-30). The DDS is an author-directed task, so this is a recorded scope, not an exception to argue.",
+    "move_off_codex_new_owner_claude_unless_author_names_another": [
+      "OWNERS.md:13 Hoplite",
+      "OWNERS.md:14 Border Rider",
+      "OWNERS.md:17 Vanguard",
+      "OWNERS.md:18 Sentinel",
+      "OWNERS.md:20 Icon Bearer",
+      "OWNERS.md:21 Fire Siphoner",
+      "OWNERS.md:23 Imperial Garrison/recruitment/buildings (stronghold-static-preview)",
+      "OWNERS.md:24 ByzantineUnits plugin",
+      "OWNERS.md:25 ByzantinePreview (status CONFIRMED by the 2026-09-26 split; the new decision supersedes it and must say so)",
+      "OWNERS.md:26 Hoplite balance, roster balance, economy, stats, combat audio",
+      "OWNERS.md:31 SE fork / Garrison SDK extension (preserve branch preserve/garrison-sdk-extension-2.12-fork)",
+      "OWNERS.md:36 CURRENT_STATUS.md",
+      "OWNERS.md:38 AGENTS.md, CLAUDE.md, art/AGENTS.md, art/reference_workflow (resolves the TRACKING.md:16 'the lead' contradiction; must happen before the logging row is added)",
+      "OWNERS.md:42 ArmorerUI / Medium goods",
+      "OWNERS.md:43 BorderRiderActions",
+      "OWNERS.md:47 IconBearerController",
+      "OWNERS.md:49 Shared stat runtime"
+    ],
+    "split_or_author_ruling": [
+      "OWNERS.md:41 MountedHybrid: shared by Border Rider (leaves Codex) and Mameluke (stays); check whether the Cataphract uses it",
+      "OWNERS.md:44 Rawhide (Astra) and :45 Livestock economy (Sol): 'new animals' may cover them; Codex 'SHCDE - Butcher' 01a12c50 was active until 18:16 today",
+      "Varangian boundary: unit development stays with Codex, but Varangian speed and stats are produced by the roster and shared runtime (rows 26/49), which move to Claude"
+    ],
+    "rows_missing_entirely_add_with_owner": [
+      "Unit stat application, speed (P-12) and the BZSTAT logging standard: Claude (new)",
+      "Team heraldry (runtime/team-heraldry; Sol R4 installed, WORK_LOG WC:1379): leaves Codex unless the author keeps it",
+      "Alexios AI lord (runtime/ai/alexios, WORK_LOG WC:1348): author ruling, possibly under 'Lord'",
+      "HospitallerTest plugin, ordnance depot (S-DEPOT), loose ByzantineVanguardLiveSliceProbe and legacy ByzantineVanguardBalance DLLs",
+      "Placement freeze PERF-02 (draft): Claude, with the DDS row as a dependency"
+    ],
+    "work_log_actions": "CONVENTIONS §1 makes rows row-owned. Do not edit Sol's rows; append one dated lead row: 'Author directive 2026-10-12: Codex released from <subjects>; open Codex claims below are released'. List the open (not struck-through) Codex claims on subjects that leave Codex:\n- Vanguard WC:1243, 1260\n- Garrison/SDK WC:1329, 1351, 1353, 1374\n- heraldry WC:1272, 1285, 1291, 1313, 1379\n- Sentinel WC:1346\n- Hoplite WC:1256, 1266, 1268\n- Alexios WC:1348\n- Border Rider WC:937, 965\nNot claims: 957 (REVIEW), 972 (REVIEW), 986 (APPROVED), 1376 (INSTALLED). These are working-copy lines; much of WORK_LOG is uncommitted.",
+    "relay_status": "Not relayed. A scan of Codex rollouts modified in the last 4 h (to 20:32 CDT) found no author or user message after 00:17Z in any SHCDE thread; only Skyrim 01a07965 goal continuations.\nActive SHCDE threads since 17:39 CDT:\n- Gameplay 01a0fa84 (DDS; subagents 01a13162-*, 01a1316a, 01a12d29, 01a132d7, fork 01a1326c), still writing at 20:32\n- Mamluke 01a0fde9 (19:07)\n- Landscape 01a0fdff (18:33)\n- Knight 01a0defc (18:29)\n- Butcher 01a12c50 (18:16)\n- Research 01a0f509 (17:39)\nThreads holding work that leaves Codex (Vanguard, Sentinel, Hoplite, Border Rider, Icon Bearer, Fire Siphoner, Garrison, heraldry, Alexios) need the message. Agents cannot send it as the author; it must come from the author or be pasted by him.",
+    "companion_repos": "shcde-naval-mod/AGENTS.md:7 and shcde-landscape-themes/AGENTS.md:22 name Sol and stay unchanged. shcde-military-orders follows the Knight ruling."
+  },
+  "dds_and_freeze": {
+    "freeze_proven": [
+      "Author report, verbatim, 2026-10-13T00:15:21Z (Claude 872640a3); first sent 00:12:22Z to Codex 01a0fa7e, where the turn was aborted: 'Placing certain units such as the Vanguard causes a massive freeze and delay that lasts for a couple seconds.'",
+      "Since Units 0.1.70 / Preview 0.1.11 (journal 2026-10-12T14:01:48; record commit 9313e3f4), troop pages are read, SHA-256-hashed and LoadImage-decoded at first use on the owner (main) thread. Seven materials are created per page (DeferredArt.cs:194-266, 356-361). Before 0.1.70, all 520 PNG references were decoded at startup (INCIDENT.md:39-40).",
+      "19:06 session timings:\n- each of the first 7 Vanguard placements (LogOutput:1340, 1360, 1376, 1394, 1407, 1420, 1495) is followed by a page0 realization of 832, 910, 840, 840, 834, 874 and 869 ms (5,999 ms total)\n- six page1 realizations took 251-334 ms, four of them back to back at :1453-1458\n- Fire Siphoner: 514 ms (:1292) and 711 ms (:1313)\n- Icon Bearer: page0 695 ms (:1181); attack art about 0.9 s (:1183-1184)\n- resident RGBA estimate reached 1,534,459,904 bytes",
+      "18 Vanguard shield banks are installed. A page0 pair is 4096x4016, 14,883,739 + 6,040,901 bytes of PNG.",
+      "Correction to the ownership-standards-dds report: page-realized notices are capped at 16 (DeferredArt.cs:396 `if (readyNotices++ >= 16) return;`), and exactly 16 appear, the last at :1510. 'The last 9 placements loaded no page' is therefore unproven: those loads are unlogged, not absent."
+    ],
+    "freeze_leads": [
+      "First-use PNG work causes the multi-second freeze. Strong lead, not proven: elapsed_ms lumps read, SHA, decode, material and capture time together; GPU upload lies outside the stopwatch; placement lines have no timestamps.",
+      "The IBDIAG 10-s heartbeat bounds some stalls. :1337 (00:09:37.906Z) to :1415 (00:09:47.917Z) contains 4,256 ms of page loads. The :1544->:1596 gap of 10.587 s implies a further stall of about 0.58 s after the notice cap.",
+      "TeamHeraldry captures and hashes each texture again (SpriteArtwork.cs:104-121; PERF-02 draft). BorderRiderActions ArtBank evicts above 768 MiB and re-decodes (ArtBank.cs:59-102).",
+      "DDS should shorten each first-use stall but not remove it. It keeps demand loading, full-file reads and SHA-256, with larger files (about 32.9 MB per BC7+BC3 page0 pair vs 20.9 MB PNG; NATIVE_AND_LOADER_AUDIT.md:137-144 warns that hashing and I/O can increase). The DDS acceptance table has no placement-latency target (troop-dds README.md:41-49)."
+    ],
+    "dds_status": "PROPOSED, not installed.\n- Claim: WORK_LOG WC:1389 (e5a70cb8, 18:09 CDT, Sol, Codex 'SHCDE - Gameplay' 01a0fa84), started by the author's go at 23:08:31Z 'convert the troop atlases to BC7 DDS and the masks to the matching native format ... measure the memory and loading improvements'.\n- 14 commits since the claim: 090ac9e4, f4f87ad9, 7a6d97f2, e3f839a3, 24a97bcd, 19123fb3, 332c5a62, ce5af5dc, f4d49d78, 5c737bf8, 8dea9504, d7845075, a1477443, 8e45b9ed (last 20:28).\n- Work is on main in runtime/troop-dds-20261012; no branch or worktree.\n- 0 .dds files in BepInEx/plugins. The install journal's last entry is 2026-10-12T15:59:41 (Preview 0.1.12 / Units 0.1.71). CHANGELOG says 'Nothing from this release is installed yet'.\n- Commit-format drift continues after the directive: d7845075 and a1477443 have no area prefix (CONVENTIONS.md:42-52).",
+    "tracking_ids": "DDS is tracked only as PERF-01 (ISSUES.md@HEAD:552-558, WC:566-572) and GitHub #60 'Game startup takes approximately three minutes'. There is no DDS-specific ID. The placement freeze is drafted as PERF-02 in untracked docs/issues/placement-freeze-20261012/REPORT.md; it is not yet in ISSUES.md or on GitHub. PERF-02 should name the DDS row as a dependency with a placement-latency acceptance target, for example no main-thread stall over 100 ms per placement, logged with UTC."
+  },
+  "gaps": [
+    "Root cause of the Vanguard delay-1 readings is unresolved. Three candidates: (1) the roster restores when path flags are not 2/4; (2) native path re-init restores +0x348 between OnTick writes; (3) first-of-key dedup captures transition frames. Distinguishing them needs path flags, writer and tick in the log (L5). The ordering of OnTick against unit updates can be read from shcde-script-extender tag v2.14.1 BulkTimeDetours.cs and the native loop; nobody has done it yet.",
+    "Travel mode is unmeasured for every unit. Native research (M-level) says the Skirmisher, Archer and Healer run on plain moves with +1 bonus. Only the Sentinel forces walk. Icon Bearer travel via the Swordsman FSM and Varangian/Swordsman 'walk' are leads. No tool has ever measured tiles per tick.",
+    "Speed targets are not committed in one place:\n- The cross-unit pace summary (DESIGN.md WC:238-240) and the Fire Siphoner rule (WC:1445-1448) exist only in another session's uncommitted 4,111-line DESIGN.md (HEAD has 1,332 lines; git log -S --all finds nothing).\n- Committed sources: DESIGN.md@HEAD:112 (Hoplite medium), :117 (Varangian medium), :904-908 (Icon), :966-972 (Sentinel, duplicated at :1000-1006), ISSUES U-VAN-09/U-CAT-04.\n- The Hoplite target conflicts and needs an author ruling.",
+    "The verbatim author message for the R138 Vanguard failure (10-11) and the 10-09 'Crossbowman pace, default walk' directive were not found in Codex or Claude transcripts. The ledgers paraphrase them.",
+    "The edited-speed test lever is missing. CrusaderDETweaker is not installed (no plugin folder, 0 log lines; Units.toml all Speed=-1). It edits speed carrier-wide (SetDefaultSpeed), so it would also move stock Skirmishers, Archers and Healers, and Byzantine identities have no rows in it. Installing it is a shared-install change that needs the author's go and the install lock. The HeadlessSelfTest travel harness exists only on CDT feature branches (83f0a76); the local CDT checkout is on main at bf54c77.",
+    "Provenance: roster source is untracked, and installed roster 0.1.4, Units 0.1.70/0.1.71 and Preview 0.1.11/0.1.12 are IL transforms of installed DLLs. Repo source is not the installed code (Sentinel 15000 vs 17000 HP). CONVENTIONS §4 has no rule naming the source of truth for patched installs. Evidence must cite DLL SHA and decompiles: scratchpad/decomp (ilspycmd 9.1) of roster 754c3a81, Units 178aedb3, Icon e3b90f33, Hoplite 52242c82.",
+    "Ledger citation drift: ISSUES.md, WORK_LOG.md and DESIGN.md line numbers in all three reports are working-copy lines from other sessions' uncommitted edits. Re-anchor to HEAD before publishing (mapping in issue3_speed.proposed_record.line_citation_caveat).",
+    "Not yet surveyed: preserved logs outside the repo. At least 41 LogOutput copies exist (27 in the repo, 3 in C:\\CodexArtWork, 11 in D:\\CodexArtReviews); one grep of D:\\CodexArtReviews timed out inconclusive. No copy found so far holds a roster, Sentinel or Hoplite per-unit movement line.",
+    "Not yet checked: whether native per-unit updates for the Skirmisher (0x178350), Archer, Swordsman and Healer rewrite +0x348 from the type table on state entry, as LordUpdate does (CARRIER_LORD.md:145-147).",
+    "The Codex reassignment has not been relayed and the open Codex claims are unreleased (see ownership). The DDS thread is actively committing into plugins whose rows are leaving Codex, so the scoped DDS row should be recorded before the next DDS install.",
+    "PERF-02 and V-15 exist only as untracked drafts (docs/issues/*-20261012). P-12 should cross-reference V-15, since Vanguard gait and art share the same selector and the same failed R138/R139 rounds, and PERF-02, since the same 19:06 session is evidence for both.",
+    "Evidence preservation is done locally: _work/critical-20261012/evidence-1906/ holds LogOutput 215198668d55..., Player.log 318a2be1... and Player-prev.log a7e5b5f3.... It is gitignored, so the issue should commit hashes plus sanitized excerpts (ENGINEERING_REVIEW.md:84-85). The live game log was still unchanged at the last check (19:11:14 mtime)."
+  ]
+}

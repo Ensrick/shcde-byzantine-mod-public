@@ -23,6 +23,11 @@ Use exactly these, in every ledger and report: PROPOSED, 3D-APPROVED, FINAL, REN
 ACCEPTED, and for the backlog: open, staged, QA, accepted, later, moot. Definitions in
 [CONVENTIONS.md](CONVENTIONS.md) section 3. An issue is complete only at ACCEPTED (the author in game).
 
+Priority: there is no priority column. An issue the author names critical starts its Issue cell with
+`**CRITICAL (author, <date>)**` and keeps an ordinary state word; its GitHub issue in the builds repo carries the
+`0-critical` label. Only the author makes an issue critical or removes the mark (introduced 2026-10-12 for
+PERF-02, V-15 and P-12).
+
 ## Items waiting on the author
 
 Every item waiting on the author carries, in its ISSUES.md row: the question in one sentence, the

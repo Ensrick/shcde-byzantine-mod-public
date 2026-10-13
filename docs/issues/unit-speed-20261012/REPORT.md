@@ -1,0 +1,67 @@
+<!-- byzantine-defect: P-12 -->
+## Report
+
+**CRITICAL (author, 2026-10-12).** "Open an issue for unit speed being incorrect in-game despite numerous attempts to fix
+it as well. Proper application of unit stats must be verified with evidence in the log while we're in development. I want
+to make sure we include extremely comprehensive logging and diagnostics. We're failing to maintain coherent and
+consistent standards."
+
+## Evidence
+
+Full cited evidence base: [EVIDENCE.json](EVIDENCE.json) (read-only workflow, 2026-10-12: decompiles of the installed
+DLLs, 25 preserved logs, receipts, git history, Codex/Claude transcripts; adversarially verified).
+
+- **No log has ever proven a Byzantine unit's speed.** 24 preserved LogOutput copies plus the author's 2026-10-12 19:06
+  session contain 0 movement-application lines (HP is logged per unit: 266 lines). The roster's MovementAdjustments
+  counter is never logged; the Hoplite speed counter is gated off (HopliteBalancePlugin.cs:82); Sentinel and Hoplite
+  print only a startup "ready" line. No tool has ever measured travel (tiles per tick).
+- **14 change rounds, 2026-09-27 to 2026-10-11, 5 units; 0 accepted.** 8 wrote the native delay or walk flag, 6 changed
+  art/gait only. Author FAILED: Icon Bearer 0.1.0/0.1.1 ("why he still runs"), Vanguard R138 ("Default run"), and this
+  report against R139 (Units 0.1.67-0.1.71).
+- **The 19:06 session contradicts the R139 claim.** VANGUARD_ROUTE lines show state-101 Vanguards at delay 2 drawn as
+  walk (1447, 1450) and at delay 1 drawn as run (1454, 1461); native run frames pass through in states 4/8/11/106.
+
+## Why it keeps failing
+
+- **Delay mistaken for gait.** The Vanguard's Skirmisher carrier, the Archer and the Healer run on a plain move with a
+  +1 run bonus (art/hoplite/CARRIER_SKIRMISHER.md:91-93, CARRIER_ARCHER.md:92-93, CARRIER_BEDOUIN_HEALER.md:82). Only
+  Sentinel R67 forces walk (+0x408). Vanguard rounds changed the delay or the art, never the travel mode.
+- **Four writers, four models, no owner.** Roster 0.1.4 (carrier + offset, treats +0x346 as additive, OnTick, restores
+  outside its state window), Hoplite 0.3.0 (absolute Spearman delay), Units SentinelGameplay (absolute Crossbowman +
+  walk flag), IconBearerController (carrier + crossbow - 1). Sentinel and Icon Bearer each have two writers.
+- **Silent skips and one-shot faults** (ExactUnitStatsRuntime.cs:262,280,303-308); traces read the delay at draw time
+  only, first-of-key, capped.
+- **Targets drift and are uncommitted.** Hoplite target changed 4 times (Spearman vs medium vs between Crossbowman and
+  Maceman); the cross-unit pace summary exists only in uncommitted DESIGN.md edits.
+- **Unbacked release claims.** R138 QA.md:32 "he should walk" for a selector with no speed input; R139 WORK_LOG
+  "normal base speed selects walk" contradicted by the 19:06 log.
+- **Provenance.** Roster source is untracked; installed roster/Units/Preview are IL transforms of installed DLLs; version
+  strings in logs and info.json are stale (cite DLL SHA-256).
+
+## Required per unit (author targets to be confirmed in committed DESIGN.md)
+
+| Unit | Reference | Status |
+|---|---|---|
+| Vanguard | Crossbowman pace, walk by default, run only when edited faster | FAILED |
+| Sentinel | walk at Crossbowman speed | installed R67, pace unverified |
+| Icon Bearer | walk at Crossbowman speed, sprint only when edited faster | FAILED 0.1.0/0.1.1, open |
+| Hoplite | CONFLICT: needs the author's ruling | unverified |
+| Varangian x3 (Codex unit, Claude stat writer) | about Crossbowman speed | never reviewed |
+| Cataphract (Codex) | Knight | never reviewed |
+| Border Rider | Arab horsemen (Horse Archer) | never reviewed |
+| Fire Siphoner | not committed | never reviewed |
+
+## Acceptance
+
+1. Each unit's target recorded in committed DESIGN.md with the author's words and date; one declared speed owner per
+   unit and field, or a declared composition order.
+2. The BZSTAT evidence standard (CONVENTIONS.md section 9) implemented for every speed writer: startup writer registry
+   and profile lines (re-emitted after map/save load), first-sight lines with re-read, sampled movement readback via SE
+   OnUnitMovement (AI state, path flags, +0x348, +0x346, +0x2BA, +0x408, +0x2B8, expected, last writer, art bank),
+   mismatch WARNs, counters, no silent faults.
+3. Observed travel per unit: 3+ straight 10-tile runs logged as ticks per tile next to the stock reference unit in the
+   same session; ratio within +/-10% (tolerance to be confirmed by the author); gait art = travel mode.
+4. An offline log gate PASSes on the author's preserved session (hash recorded).
+5. The author's in-game verdict per unit. Closes only at ACCEPTED.
+
+Related: U-VAN-09, U-SEN-07, I-06/U-ICO-02, U-HOP-06, U-VAR-08, U-CAT-04, U-BOR-08, U-FIR-08, S-BALANCE-03, V-15, PERF-02.

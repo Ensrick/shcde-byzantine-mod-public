@@ -147,6 +147,63 @@ Never close an issue unless the fix is verified against all in-scope requirement
 For visible/gameplay changes, the corrected installed version needs the author's
 in-game confirmation. Compilation and offline tests alone cannot establish that.
 
+## 9. Evidence of applied stats and comprehensive diagnostics (author, 2026-10-12)
+
+The author: "Proper application of unit stats must be verified with evidence in the log while we're in
+development. I want to make sure we include extremely comprehensive logging and diagnostics. We're failing to
+maintain coherent and consistent standards." Context: unit speed stayed wrong through 14 rounds with no log line
+ever proving the value the game used ([P-12](docs/issues/unit-speed-20261012/REPORT.md)).
+
+Binding on every plugin that writes or depends on Byzantine unit stats (HP, armour, melee, projectile, speed or
+movement, cost) and on any per-unit art, placement or recruitment path:
+
+1. **One grammar.** Stat evidence lines are `BZSTAT schema=1 kind=<profile|registry|sight|move|travel|counter|fault|summary> k=v ...`
+   through the plugin's own ManualLogSource at Info or Warning (never LogDebug: BepInEx.cfg keeps Debug off disk;
+   never Console.WriteLine). Every line carries plugin, InformationalVersion, the DLL SHA-256 computed at load (no
+   hard-coded version strings), sim tick and UTC.
+2. **Writer registry.** At startup, one line per writer: fields written (e.g. +0x348, +0x346, +0x2BA, +0x408,
+   +0x2B8, r_AIState), unit keys, hook point, state set, formula. Two writers on one key and field log
+   `WARN conflict=true`; a unit and field has one declared owner or a declared composition order.
+3. **Profile dump.** Per unit key: configured and native values, live carrier and reference defaults
+   (Crossbowman, Spearman, Knight, Horse Archer), computed target, config flags. At startup and again after
+   OnStartMap, OnLoadSave and OnUnloadMap.
+4. **First sight.** One line per exact unit when its record is created: global id, key, source (editor,
+   Garrison, save), values written and a re-read after the write. Every skip names its reason; no silent
+   `continue`.
+5. **Readback, not intent.** Sampled per-unit movement/stat readback (SE `UnitR3EventHooks.OnUnitMovement`
+   Pre/Post for movement) with expected value, last writer and tick; `WARN mismatch` on deviation. Caps are per
+   unit and counted, never first-of-key only, and a capped stream logs that it stopped.
+6. **Observed outcome.** Speed is proven by measured travel (ticks per tile on straight runs) next to the stock
+   reference unit in the same session; gait art must match the travel mode. Damage and cost are proven by
+   sampled hit lines and treasury read-backs.
+7. **Counters and faults.** Every 400 ticks one counter line per key (applied, skipped by reason, overwritten,
+   restored). A fault logs ERROR once and then a periodic `state=faulted` line: never silent.
+8. **Timing.** Placement, recruitment and art-realization lines carry UTC and elapsed milliseconds; a frame
+   logger reports every frame over 100 ms with its cause when known
+   ([PERF-02](docs/issues/placement-freeze-20261012/REPORT.md)).
+9. **Switch.** Every such plugin has `[Diagnostics] StatEvidence=Summary|PerUnit|Trace`, default PerUnit while
+   in development. Volume is bounded by sampling, never by silence.
+10. **Gate.** Each stat or art plugin ships an offline log gate (pattern: runtime/units/checks/fire_session_gate.py)
+    that FAILs when a required line is missing or shows a mismatch. INSTALLED for a runtime stat, movement or art
+    change additionally requires the startup registry and profile lines observed in a session log; ACCEPTED
+    additionally requires the gate's PASS on the author's preserved session (hash recorded) plus the author's
+    words.
+11. **Preserve.** BepInEx.cfg AppendLog=false: copy LogOutput.log and Player.log with SHA-256 into
+    `_work/<topic>/` before the next launch, and commit sanitized excerpts and hashes.
+
+A report, receipt or ISSUES row that says a stat "applies" without citing the BZSTAT lines that show it is
+incomplete.
+
+## 10. Silent background game runs (author, 2026-10-12)
+
+The author: "For things you can verify by running the game without having it pop up in my face while I'm doing
+other things, keep it silent and run it in the background." Agents may launch the game for verification only:
+windowless (private desktop and `-batchmode`, the pattern in CrusaderDEHandicap `scripts/HiddenDesktopProcess.cs`),
+never on the author's desktop, never while the author or another session has the game running, only while holding
+the install lock and a WORK_LOG claim, after preserving the current logs (section 9.11), with a RAM check (a batch
+run commits about 30 GB), and with any self-test driver inert unless explicitly activated for that run. A
+background run is evidence for log-checkable facts; visual and feel verdicts stay with the author.
+
 ## Runtime incident evidence and test gates
 
 The author's 2026-10-07 no-op requirement also mandates the explicit lifecycle,

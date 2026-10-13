@@ -78,9 +78,9 @@ ready, controller installed and output observed. A silent retry loop is not an
 acceptable readiness strategy. Delayed prerequisites may recover; terminal
 errors must identify the failed stage and fail closed.
 
-For behavior failures, capture exact unit/global identity, native state,
-effective speed, relevant live baseline, selected bank/slot and final output
-observation. Rate-limit logs and cap records/tracked units. Log observation
+Always (not only after a behavior failure; author 2026-10-12, CONVENTIONS.md
+section 9), capture exact unit/global identity, native state, effective speed,
+relevant live baseline, selected bank/slot and final output observation. Rate-limit logs and cap records/tracked units. Log observation
 coverage: absence of a camera sample is unknown, not a successful draw. Keep
 raw personal-path logs local and ignored; commit sanitized evidence and hashes.
 Diagnostics must not send input, take focus, or mutate unrelated units.
