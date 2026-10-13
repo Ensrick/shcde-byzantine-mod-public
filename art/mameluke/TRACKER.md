@@ -1,5 +1,13 @@
 # Mameluke tracker
 
+**Current next-step summary:** [CURRENT_CHECKLIST.md](CURRENT_CHECKLIST.md).
+R101 shown scale wrist fit and R102 shown lamellar appearance are author approved.
+Next is the remaining local lamellar cuff/underarm-layer fit, then corrected-model
+adoption across the existing animation bank. Original source slow walks/gallops,
+idles, saber cuts, deaths and cheers have approval records; do not redo them because
+an older dated summary still says pending. Bow clocks/layers, complete variant/solid
+horse-color gallery, sprites and separate-unit game integration remain open.
+
 ## Current preview: R102 lamellar, 2026-10-13
 
 Author approves the shown R101 wrist/cuff fit: “That's good, let's see it in lamellar armor”.
@@ -7,7 +15,7 @@ Exact approval is in `design_r101/AUTHOR_APPROVAL_2026-10-13.json`; source nativ
 immutable. R102 restores original approved R41 ruddy/gold lamellar body and horse
 shaders on this same actor, with source mesh/shader identity, all weighted bind frames,
 and nine source/saved-reopen pose/hand/kit phases checked. Five native appearance
-views in Downloads/Mameluke_R102_Lamellar_Review. R102 author verdict pending; small
+views in Downloads/Mameluke_R102_Lamellar_Review. R102 shown appearance now author approved; small
 lamellar cuff/glove edge and original underarm opening remain review items. Full
 lamellar contact/motion/variants/sprites/game remain open. Current authority R102's
 `CURRENT_REVIEW.json`; earlier pending R101 text below is superseded by its approval.
@@ -28,7 +36,8 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 
 | Item | Status | Round |
 |---|---|---|
-| Right scale cuffs intersect the wrist/hand | PROPOSED native trim ready for author review:131 scale-suit and159 gauntlet vertices pulled back; actual crossings29 to0 at289 saved/reopened half phases. Original hand/pose/gear/materials intact; seven native close views/phase images inspected. Original padded opening now looser/exposed and explicitly needs QA. Added lining trials are excluded; current authority design_r100/CURRENT_REVIEW.json. Other actions/appearances/game remain pending | R100 |
+| Right scale sleeve/wrist fit | Shown R101 native repair AUTHOR APPROVED 2026-10-13. Original local wrist visibility restored and both cuff layers fitted, intact fist/pose/grip/materials. R100 trim is rejected historical evidence. Other-action adoption and game checks remain open | R101 |
+| Lamellar outfit on corrected hand and pose | Shown R102 appearance AUTHOR APPROVED 2026-10-13. Original R41 suit/bind/materials and protected R101 hand/pose retained. Small cuff/glove edge, underarm-layer fit and full action/variant checks remain open | R102 |
 | Approved scale appearance on attentive saber idle | READY FOR AUTHOR NATIVE REVIEW: complete R78 cycle fitted to R97 with original anatomical bend plane, fists, head/neck fit and source data preserved. 289 saved/reopened half phases; contacts37, forearm/chest37; ten finish bindings, twenty probes,144 full-loop images and72 decoded GIF frames self-inspected. Dark Downloads gallery and portable native backup in design_r99 receipts; author verdict pending. Other scale actions/coats/gallery/bow/sprites/game remain open | R99 |
 | Armour finishes (5 x gold/silver trim), team colour on cloth only | Approved | R41, R43-R44 |
 | Scale-mail armor style, leather straps, armor-colored chest center with gold rim | Author approved 2026-10-11: “Great, I like it, it looks good. Let's proceed with this as a variant”. Retained alongside lamellar; two standard armor styles and twenty finish/trim appearances registered in appearances/approved.json. Exact native/media approval in design_r97/AUTHOR_APPROVAL_2026-10-11.json | R97 |
@@ -49,7 +58,7 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Lance ornaments re-simulated with the lance on the back | Back-carry physics not requested; R59 hidden lance superseded by approved R62 rigid diagonal carry. Held-lance actions remain separate | R59 direction |
 | Eight bow aims, standing and riding | R58 motion 3D-approved; R59 blanket hide superseded by approved R62 diagonal under-shield carry. Approved full-body bow motion preserved. No sprites or deployment | R57–R62 |
 | Bow case closer to horse flank | R60 author-approved: "Also the bow sheath distance is looking pretty good". Case/lip 60 mm inward, suspension endpoints refitted; angle/shape/materials/motion retained. Preserve this placement in R62 and later rounds. No export or deployment | R60 |
-| Melee (sabre, lance), idle, deaths, walk | Open | - |
+| Updated outfit/hand across complete motion bank | Open: preserve existing approved source idles, gaits, saber cuts, deaths and cheers; adopt/check both current armor styles and loadouts. See CURRENT_CHECKLIST.md for actual source approvals and pending lance/bow coverage | R69–R102 |
 | Sabre melee using complete approved Cataphract mace actions | R63b upswing author-approved on 2026-10-08 and preserved. R64 descending candidate is historical, superseded by provisionally approved R65. Historical R64 checks: lower descending finish; 72 clearance/grip/preservation checks pass, 30 upswing PNGs pixel-identical, actual approved scene and all 73 save/reopen samples verified. Protects approved frames 42–71 and original grip/fingers/gear. Previous R63/R63b receipts and backup retained. No export/deployment | R63/R63b → R64 |
 | Single continuous downward saber cut | R65 provisionally author-approved in native 3D on 2026-10-08: one descending cut continues into the low upswing setup, then tucked recovery. 103 native samples clear, preserved fists/grip/mesh hashes and approved upswing scene. First extrapolated bridge rejected (16 failed samples); corrected complete-pose bridge passes 21 local samples. Exact quote/hashes in design_r65/AUTHOR_APPROVAL_2026-10-08.json. In-game translation/acceptance deferred; no deployment | R65 |
 | Medium mounted lance thrust | Native candidate ready for author review: complete 2.5-second thrust/recovery from sealed Cataphract R66; original fists/left shield controls and gear preserved. 201 procedural checks clear; 201 saved/reopened matrices and 201 saved geometry samples verified. Four views/200 native frames inspected, source-relative fixed grip and attachment RED/GREEN retained. Original saber actions unchanged. No export/deployment | R66 |
@@ -133,9 +142,9 @@ R80 mounted LANCE cheer AUTHOR NATIVE APPROVED 2026-10-10: "That's good. What's 
 | Step | Current state |
 |---|---|
 | Lance slow walk | Shown representative native action author approved, R82 |
-| Saber slow walk | Complete native candidate ready; author verdict pending, R83 |
+| Saber slow walk | Original shown native action author approved, R83; current outfit adoption open |
 | Lance full-speed gait | Shown native action author approved, R76 |
-| Saber full-speed gait | Open; next native action after R83 verdict |
+| Saber full-speed gait | Original shown native action author approved, R84; current outfit adoption open |
 | All appearance / trim / horse / loadout / team combinations, eight facings | Open; requested local review gallery |
 | Mounted bow, independent aim / horse phase / layer ownership | Open; Mameluke-specific audit against recent Border Rider defects |
 | Freeze, sprite export, runtime integration and author in-game QA | Not started; depends on requested native reviews |
@@ -151,7 +160,7 @@ R80 mounted LANCE cheer AUTHOR NATIVE APPROVED 2026-10-10: "That's good. What's 
 | Lance slow walk | Shown representative native action author approved, R82 |
 | Saber slow walk | Shown representative native action author approved, R83 |
 | Lance full-speed gait | Shown native action author approved, R76 |
-| Saber full-speed gait | Complete native candidate ready; author verdict pending, R84 |
+| Saber full-speed gait | Original shown native action author approved, R84; current outfit adoption open |
 | All appearance / trim / horse / loadout / team combinations, eight facings | Open; requested local review gallery |
 | Mounted bow, independent aim / horse phase / layer ownership | Open; Mameluke-specific audit against recent Border Rider defects |
 | Freeze, sprite export, runtime integration and author in-game QA | Not started; depends on requested native reviews |

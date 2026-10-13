@@ -1,0 +1,66 @@
+# Mameluke — current work, 2026-10-13
+
+This is the current summary. `TRACKER.md` retains detailed history; dated receipts
+and approval records remain the authority for each source/action. Parent work item:
+`X-MAMELUKE-01` in the shared project board. It stays open until game acceptance.
+
+## Approved appearance and recent fixes
+
+- [x] Lamellar and full scale-mail styles retained, with five armor finishes and
+  gold/silver trim. R97 approves the scale look; original lamellar sources are R41.
+- [x] Shown scale sleeve/wrist repair: R101. Original wrist faces restored without
+  deforming the fist or changing its grip. Author approval recorded 2026-10-13.
+- [x] Shown lamellar outfit on the same corrected actor/pose: R102. Author: “Good,
+  what's next? We're tracking what needs doing right?” This approves the shown
+  appearance; known local fit checks and full motion/game validation remain open.
+
+## Next, one reviewable change at a time
+
+1. **Local lamellar fit:** tidy the small exposed glove edge at the right cuff;
+   inspect the original side underarm opening/layers. Protect the approved fist,
+   pose, texture/trim and outfit silhouette. Native close/multi-angle review first.
+2. **Current-model animation bank:** carry the corrected hand and latest outfit
+   setup through both styles and saber/lance loadouts. Start with rest/alert idles
+   and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
+   approved complete source motion; do not recreate already approved clips.
+3. **Mounted bow audit:** stationary and riding, all eight relative aims and eight
+   horse facings (64 combinations per firing bank). Check independent aim/gait
+   clocks, body-to-seat connection, hands/string, shield/armor clearance, retrieval
+   and recovery, layer occlusion and conditional diagonal stowed lance. Apply the
+   recent Border Rider lessons in `design_r98/NEXT_BOW_AUDIT.md`.
+4. **Full variant gallery:** both armor styles, all five finishes, gold/silver trim,
+   saber/lance, every team color and eight facings. Five allowed solid horse coats:
+   white, chestnut, dark brown, black and grey. Implement/check these actual coats;
+   the inherited demonstration horse is not the final palette. Preserve the R45
+   rare fire-gilded source separately; no new spawn weights are implied.
+5. **Final export:** freeze approved inputs; render unit atlases, team masks and
+   shadows; validate directions, pivots, frame/event timing, upper/lower bow layers
+   and silhouettes. Prepare recruitment/editor/selection icons from the model.
+6. **Separate-unit game integration:** unique mod identity; Arabic recruitment and
+   native editor placement/preview; weapon switching; balanced costs/stats/damage
+   and resistances; voices/bow/saber/lance effects; variant selection; AI/config
+   support. Target remains heavy Arabian cavalry, strong against camels/crossbows,
+   near the Knight in melee and stronger than the Cataphract. Preserve vanilla units.
+7. **Deployment and author QA:** committed version, rollback and install receipt;
+   author reviews the actual in-game results. No Mameluke sprites/runtime install yet.
+
+## Existing source clips — preserve this work
+
+These native source approvals are not certification of the updated outfit on every
+action. They prevent stale summary rows from sending us back to redo good motion.
+
+| Source family | Existing record | Current-model adoption |
+|---|---|---|
+| Saber/lance relaxed idles | R74 approved | Open; R98 scale saber carrier preserved |
+| Saber/lance attentive idles | R77/R78 approved | Open; R99/R101/R102 saber carrier preserved |
+| Saber/lance slow walk | R82/R83 approved | Open; R98 scale saber carrier preserved |
+| Saber/lance full-speed riding | R76/R84 approved | Open |
+| Saber descending/upward cuts | R69 approved | Open |
+| Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | Approval evidence/review and adoption remain open |
+| Ordinary/arrow death, saber/lance | R70–R73 approved | Open |
+| Saber/lance cheer | R79/R80 approved | Open |
+| Standing/riding bow aims and back gear | R58/R62 source review | Current bow/layer bank audit open |
+| Lance ornaments | R46/R47 approved; R48 tassel pending | Compatibility/review open |
+
+Every approval is scoped to its exact shown native source. An outfit approval,
+numeric pass or retained animation is not an exported bank or game acceptance.

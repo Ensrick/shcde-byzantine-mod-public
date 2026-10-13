@@ -1,5 +1,17 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current next steps reconciled, 2026-10-13
+
+Read `CURRENT_CHECKLIST.md` first. Author approves the shown R102 lamellar appearance;
+approval quote/native/image evidence is in its new approval record. R101 shown wrist
+fit also approved. Keep the remaining local lamellar cuff/glove edge and underarm-layer
+checks open, then adopt both current armor styles and corrected hand across the existing
+source motion bank. R83 saber walk and R84 saber gallop already have author approval;
+dated pending rows below are history. Do not recreate approved source actions.
+Independent mounted-bow aim/gait/layers, full variants/team/eight-facing gallery,
+five actual solid horse coats, sprite export and separate-unit game integration remain
+open. Native demonstration horse coat is not final palette approval. No game install.
+
 ## Current: R102 lamellar review, 2026-10-13
 
 Author approves the shown R101 wrist fit and requests the lamellar outfit. Approval
@@ -11,7 +23,7 @@ object-to-rig bind are preserved on compatible rest frames. Original corrected h
 head, original complete idle and kit remain protected.
 
 Read `design_r102/CURRENT_REVIEW.json`, `scene_receipt.json`, `bind_audit.json` and
-`SELF_REVIEW.json`. Five actual native views; author verdict pending. The original
+`SELF_REVIEW.json`. Five actual native views; shown appearance author approved. The original
 lamellar gauntlet exposes a small glove edge, and original underarm opening is visible;
 keep those local fitting checks open. Nine preserved-pose phases are not full contact
 or motion certification. No registry promotion, sprites, game install or desktop use.
