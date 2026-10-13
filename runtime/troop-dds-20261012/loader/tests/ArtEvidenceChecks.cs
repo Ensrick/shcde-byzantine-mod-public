@@ -172,7 +172,9 @@ internal static class ArtEvidenceChecks
         string path=Path.Combine(root,"page.dds");byte[] bytes=Dds();File.WriteAllBytes(path,bytes);
         using(var page=ArtEvidence.Begin("realization","gate-page")){var texture=DdsTexture.Load(path,Hash(bytes),4,4,"gate-page");page.Complete();UnityEngine.Object.Destroy(texture);}
         for(int i=0;i<20;i++)using(var page=ArtEvidence.Begin("realization","additional"+i)){page.Complete();}
-        ArtEvidence.Summary("gate-end");File.WriteAllLines(Path.Combine(root,"good.log"),lines);
+        // Direct Core fixtures explicitly supply the caller-owned Guard contract;
+        // these logs do not prove execution of the separate Guard implementation.
+        ArtEvidence.Summary("gate-end;guard_faults=0;guard_unreported=0");File.WriteAllLines(Path.Combine(root,"good.log"),lines);
         File.WriteAllText(Path.Combine(root,"identity.json"),"{\"schema\":\"troop_art_log_expected/1\",\"providers\":[{\"plugin\":\""+(library?"ByzantineTeamHeraldry":"actual.guid")+"\",\"ver\":\"art-checks+runtime-attribute\",\"sha256\":\""+Hash(File.ReadAllBytes(typeof(DdsTexture).Assembly.Location))+"\",\"source_name\":\""+(library?"ByzantineTeamHeraldry":"Actual friendly name")+"\",\"owner_kind\":\""+(library?"library":"plugin")+"\",\"required_stages\":[\"read\",\"hash\",\"upload_call\",\"upload\"],\"realizations\":[\"gate-page\"]}]}");
     }
 
@@ -211,7 +213,7 @@ internal static class ArtEvidenceChecks
             Check(ArtEvidence.Bootstrap(true)&&Logger.Created==1&&ArtEvidence.GetStatistics().IdentityReads==1,"later library readiness reuses its one source and DLL identity");
             string libraryPath=Path.Combine(root,"page.dds");byte[] libraryBytes=Dds();File.WriteAllBytes(libraryPath,libraryBytes);
             using(var page=ArtEvidence.Begin("realization","gate-page")){var texture=DdsTexture.Load(libraryPath,Hash(libraryBytes),4,4,"gate-page");page.Complete();UnityEngine.Object.Destroy(texture);}
-            ArtEvidence.Summary("partial-preinit-end");File.WriteAllLines(Path.Combine(root,"partial.log"),libraryLines);WritePartialIdentity();
+            ArtEvidence.Summary("partial-preinit-end;guard_faults=0;guard_unreported=0");File.WriteAllLines(Path.Combine(root,"partial.log"),libraryLines);WritePartialIdentity();
             Check(libraryLines.Last().Contains("full_art_tick_coverage=0"),"library preinit metadata stays explicitly partial");
             return;
         }
@@ -234,7 +236,7 @@ internal static class ArtEvidenceChecks
         Check(lines.Count(line=>line.Contains("event=art-tick-ready"))==1&&lines.Where(line=>line.Contains("asset=early-")).All(line=>line.Contains("phase=preinit")&&line.Contains("tick=unknown")),"explicit ready transition does not relabel buffered early metadata");
         string path=Path.Combine(root,"page.dds");byte[] bytes=Dds();File.WriteAllBytes(path,bytes);
         using(var page=ArtEvidence.Begin("realization","gate-page")){var texture=DdsTexture.Load(path,Hash(bytes),4,4,"gate-page");page.Complete();UnityEngine.Object.Destroy(texture);}
-        ArtEvidence.Summary("partial-preinit-end");
+        ArtEvidence.Summary("partial-preinit-end;guard_faults=0;guard_unreported=0");
         Check(lines.Last().Contains("state=partial-preinit")&&lines.Last().Contains("full_art_tick_coverage=0"),"partial preinit evidence cannot claim full coverage");
         File.WriteAllLines(Path.Combine(root,"partial.log"),lines);
         WritePartialIdentity();
@@ -262,7 +264,7 @@ internal static class ArtEvidenceChecks
         Check(ArtEvidence.BootstrapOwner(plugin,true),"Summary fixture uses actual public owner identity/config binding");
         using(var page=ArtEvidence.Begin("realization","summary-page"))
         {using(var read=ArtEvidence.Begin("read","summary-read")){read.Complete();}using(var hash=ArtEvidence.Begin("hash","summary-hash")){hash.Complete();}page.Complete();}
-        ArtEvidence.Summary("summary-end");File.WriteAllLines(Path.Combine(root,"summary.log"),lines);
+        ArtEvidence.Summary("summary-end;guard_faults=0;guard_unreported=0");File.WriteAllLines(Path.Combine(root,"summary.log"),lines);
         Check(ArtEvidence.GetStatistics().Suppressed==2&&ArtEvidence.GetStatistics().SampleStops==1,"Summary fixture retains explicit sample stop and reconciled scalar counters");
         string contract=File.ReadAllText(Path.Combine(root,"identity.json")).Replace("[\"read\",\"hash\",\"upload_call\",\"upload\"]","[]").Replace("gate-page","summary-page");File.WriteAllText(Path.Combine(root,"summary-identity.json"),contract);
     }

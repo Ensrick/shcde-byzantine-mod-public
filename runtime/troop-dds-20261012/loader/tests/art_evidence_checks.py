@@ -45,6 +45,66 @@ def run(command, log, expected=0):
     return result.stdout
 
 
+def guard_gate_controls(gate, lines, identity, policy="full"):
+    """Parser controls on caller-contract logs; not actual Guard execution proof."""
+    suffix = ";guard_faults=0;guard_unreported=0"
+    terminal = len(lines) - 1
+    parsed = gate.parse(lines[terminal])
+    if parsed is None or parsed[2].get("event") != "art-summary":
+        raise ValueError("guard controls require an existing terminal Core summary")
+    context = parsed[2].get("context", "")
+    if not context.endswith(suffix):
+        raise ValueError("guard controls require explicit zero-count caller contract")
+    prefix = context[:-len(suffix)]
+
+    def summary_context(value):
+        changed = lines[:]
+        changed[terminal] = re.sub(r'context=("(?:\\.|[^"\\])*"|[^\s"]+)',
+                                   lambda unused: "context=" + json.dumps(value), lines[terminal], count=1)
+        return changed
+
+    result = [{"name": "ready terminal Summary guard counts zero", "policy": policy,
+               "passed": bool(gate.validate(lines, identity, policy)), "actual_guard_execution": False}]
+    escaped = 'caller;prefix="quoted"\\path\nnext' + suffix
+    if not gate.validate(summary_context(escaped), identity, policy):
+        raise ValueError("guard suffix rejected preserved escaped caller prefix")
+    result.append({"name": "guard suffix preserves escaped caller prefix", "passed": True})
+    contexts = {
+        "guard suffix missing": prefix,
+        "guard fault nonzero": prefix + ";guard_faults=1;guard_unreported=0",
+        "guard unreported nonzero": prefix + ";guard_faults=0;guard_unreported=1",
+        "guard suffix duplicated": context + suffix,
+        "guard faults field duplicated": prefix + ";guard_faults=0" + suffix,
+        "guard unreported field duplicated": prefix + ";guard_unreported=0" + suffix,
+        "guard faults negative": prefix + ";guard_faults=-1;guard_unreported=0",
+        "guard unreported negative": prefix + ";guard_faults=0;guard_unreported=-1",
+        "guard faults signed plus": prefix + ";guard_faults=+0;guard_unreported=0",
+        "guard faults nondecimal": prefix + ";guard_faults=0.0;guard_unreported=0",
+        "guard unreported nondecimal": prefix + ";guard_faults=0;guard_unreported=zero",
+        "guard faults Unicode digit": prefix + ";guard_faults=\u0660;guard_unreported=0",
+        "guard unreported Unicode digit": prefix + ";guard_faults=0;guard_unreported=\uff10",
+        "guard faults Int64 overflow": prefix + ";guard_faults=9223372036854775808;guard_unreported=0",
+        "guard unreported Int64 overflow": prefix + ";guard_faults=0;guard_unreported=9223372036854775808",
+        "guard enormous decimal overflow": prefix + ";guard_faults=" + "9" * 5000 + ";guard_unreported=0",
+        "guard faults empty": prefix + ";guard_faults=;guard_unreported=0",
+        "guard unreported missing": prefix + ";guard_faults=0",
+        "guard suffix reversed": prefix + ";guard_unreported=0;guard_faults=0",
+        "guard suffix trailing text": context + ";tail=0",
+        "guard suffix trailing newline": context + "\n",
+    }
+    mutations = {name: summary_context(value) for name, value in contexts.items()}
+    mutations.update({"helper unavailable leaves no stream": [],
+                      "helper unavailable leaves ready stream without summary": lines[:-1]})
+    for name, mutated in mutations.items():
+        try:
+            gate.validate(mutated, identity, policy)
+        except (ValueError, KeyError, TypeError) as error:
+            result.append({"name": name, "policy": policy, "refused": True, "reason": str(error)})
+        else:
+            raise ValueError("guard gate control unexpectedly passed: " + name)
+    return result
+
+
 def gate_controls(gate, lines, identity):
     result = [{"name": "exact runtime fixture log", "passed": bool(gate.validate(lines, identity))}]
     phase = next(i for i, line in enumerate(lines) if "event=art-phase" in line)
@@ -79,6 +139,7 @@ def gate_controls(gate, lines, identity):
     if not gate.validate(mixed, identity):
         raise ValueError("other owner's profile stream interfered with art scope")
     result.append({"name": "unrelated owner profile coexistence", "passed": True})
+    result.extend(guard_gate_controls(gate, lines, identity))
     return result
 
 
@@ -113,6 +174,7 @@ def partial_gate_controls(gate, lines, identity):
             result.append({"name": name, "refused": True, "reason": str(error)})
         else:
             raise ValueError("partial gate negative control unexpectedly passed: " + name)
+    result.extend(guard_gate_controls(gate, lines, identity, "partial-preinit"))
     return result
 
 
@@ -131,6 +193,7 @@ def summary_gate_controls(gate, lines, identity):
             result.append({"name": name, "refused": True, "reason": str(error)})
         else:
             raise ValueError("Summary gate control unexpectedly passed: " + name)
+    result.extend(guard_gate_controls(gate, lines, identity))
     return result
 
 

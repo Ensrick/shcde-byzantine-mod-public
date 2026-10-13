@@ -24,6 +24,18 @@ internal static class Program
         "ByzantineTeamHeraldry.SpriteArtwork::White", "ByzantineTeamHeraldry.SpriteArtwork::Load", "ByzantineTeamHeraldry.SpriteArtwork::LoadRegistry",
         "ByzantineTeamHeraldry.StandingPreview::Texture", "ByzantineTeamHeraldry.StandingPreview::Ready", "ByzantineTeamHeraldry.StandingPreview::Load"
     };
+    // Explicit exceptions approved by ART_EVIDENCE_INTEGRATION_PLAN.md. No
+    // gameplay callbacks, native forwarding methods or static initializers.
+    private static readonly HashSet<string> ArtMethods = new(StringComparer.Ordinal) {
+        "ByzantineStartupArt.DeferredArt::EnsureFrame", "ByzantineStartupArt.DeferredArt::MakeSprite", "ByzantineStartupArt.DeferredArt::FailureNotice",
+        "ByzantineBorderRiderActions.ArtBank::Make", "ByzantineBorderRiderActions.AssetContract::VerifyHashes",
+        "ByzantineIconBearer.AttackArt::Verified", "ByzantineTeamHeraldry.SpriteArtwork::Hash", "ByzantineTeamHeraldry.SpriteArtwork::CaptureFile",
+        "ByzantineTeamHeraldry.SpriteArtwork::CaptureBytes", "ByzantineTeamHeraldry.SpriteArtwork::Resolve", "ByzantineTeamHeraldry.StandingPreview::Normal", "ByzantineTeamHeraldry.StandingPreview::Apply"
+    };
+    private static readonly Dictionary<string,string> OwnerAwake = new(StringComparer.Ordinal) {
+        ["ByzantinePreview"]="System.Void ByzantinePreview.PreviewPlugin::Awake()", ["ByzantineUnits"]="System.Void ByzantineUnits.UnitsPlugin::Awake()",
+        ["ByzantineBorderRiderActions"]="System.Void ByzantineBorderRiderActions.Plugin::Awake()", ["ByzantineIconBearerController"]="System.Void ByzantineIconBearer.Plugin::Awake()"
+    };
     private static ReaderParameters read;
     private static ModuleDefinition compiled;
     private static Recipe recipe;
@@ -93,6 +105,78 @@ internal static class Program
         Require(recipe.Bodies.Select(x => x.Method).Distinct().Count() == recipe.Bodies.Length && !recipe.Bodies.Any(b => recipe.Edits.Any(e => e.Method == b.Method)), "Duplicate/overlapping body operation");
         foreach (var operation in recipe.Edits.Select(e => e.Method).Concat(recipe.Bodies.Select(e => e.Method))) CheckAllowed(Method(module, operation));
         Require(recipe.AddSeReference == (recipe.Provider == "ByzantineTeamHeraldry"), "Only Heraldry may add the expressly approved SE reference");
+        ValidateArtDeclaration(module);
+    }
+
+    private static ArtDiagnostic[] DiagnosticPlans(ModuleDefinition module)
+    {
+        var result=new List<ArtDiagnostic>();
+        void Add(string key,string kind,int first,int last,string stage,string asset="method",string bytes="none")
+        {
+            var m=Types(module.Types).SelectMany(t=>t.Methods).SingleOrDefault(m=>m.DeclaringType.FullName+"::"+m.Name==key);
+            if(m!=null)result.Add(new ArtDiagnostic(m.FullName,m.MetadataToken.ToInt32(),BodyHash(m),kind,first,last,stage,asset,bytes));
+        }
+        Add("ByzantineStartupArt.DeferredArt::EnsureFrame","region",59,80,"realization","frame-name");
+        Add("ByzantineStartupArt.DeferredArt::EnsureFrame","region",91,265,"realization","frame-name");
+        Add("ByzantineStartupArt.DeferredArt::EnsureFrame","call",146,146,"material-create","frame-name");
+        Add("ByzantineStartupArt.DeferredArt::EnsureFrame","call",185,185,"keep","frame-name");
+        Add("ByzantineStartupArt.DeferredArt::MakeSprite","call",25,25,"sprite-create","frame-name");
+        Add("ByzantineStartupArt.DeferredArt::MakeSprite","call",49,49,"keep","frame-name");
+        if(module.Assembly.Name.Name=="ByzantinePreview")Add("ByzantineStartupArt.DemandLoader::Load","metadata",0,338,"metadata","argument-0");
+        if(module.Assembly.Name.Name=="ByzantineUnits")Add("ByzantineStartupArt.DemandLoader::Load","metadata",0,462,"metadata","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","region",12,226,"bank-realization","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","call",124,124,"material-create","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","call",82,82,"keep","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","call",97,97,"keep","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","call",153,153,"keep","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Get","call",206,206,"keep","argument-0");
+        Add("ByzantineBorderRiderActions.ArtBank::Make","call",37,37,"sprite-create");
+        Add("ByzantineBorderRiderActions.AssetContract::VerifyHashes","call",64,64,"hash","argument-0","stream-argument");
+        Add("ByzantineIconBearer.AttackArt::.ctor","region",5,437,"bank-realization","argument-0");
+        Add("ByzantineIconBearer.AttackArt::.ctor","call",126,126,"material-create","argument-0");
+        Add("ByzantineIconBearer.AttackArt::.ctor","call",127,127,"keep","argument-0");
+        Add("ByzantineIconBearer.AttackArt::.ctor","call",383,383,"sprite-create","argument-0");
+        Add("ByzantineIconBearer.AttackArt::.ctor","call",384,384,"keep","argument-0");
+        Add("ByzantineIconBearer.AttackArt::Verified","call",14,14,"read","argument-1","array-result");
+        Add("ByzantineIconBearer.AttackArt::Verified","call",20,20,"hash","argument-1","array-argument");
+        Add("ByzantineTeamHeraldry.SpriteArtwork::Hash","call",4,4,"hash","method","array-argument");
+        Add("ByzantineTeamHeraldry.SpriteArtwork::CaptureFile","call",5,5,"read","argument-1","array-result");
+        Add("ByzantineTeamHeraldry.SpriteArtwork::CaptureFile","call",6,6,"capture","argument-1");
+        // CaptureBytes may legitimately have no registered companion pair; its
+        // returned texture still completes registration/capture, never realization.
+        Add("ByzantineTeamHeraldry.SpriteArtwork::CaptureBytes","region",7,35,"capture");
+        Add("ByzantineTeamHeraldry.SpriteArtwork::Resolve","region",43,96,"companion-sprite");
+        Add("ByzantineTeamHeraldry.SpriteArtwork::Resolve","call",70,70,"sprite-create");
+        Add("ByzantineTeamHeraldry.StandingPreview::Ready","region",6,108,"texture-pair");
+        Add("ByzantineTeamHeraldry.StandingPreview::Ready","call",100,100,"read","method","array-result");
+        Add("ByzantineTeamHeraldry.StandingPreview::Ready","call",101,101,"capture");
+        Add("ByzantineTeamHeraldry.StandingPreview::Apply","region",127,250,"standing-realization");
+        Add("ByzantineTeamHeraldry.StandingPreview::Apply","call",153,153,"sprite-create");
+        Add("ByzantineTeamHeraldry.StandingPreview::Apply","region",210,238,"standing-material");
+        Add("ByzantineTeamHeraldry.StandingPreview::Apply","call",211,211,"material-create");
+        return result.ToArray();
+    }
+    private static ArtBootstrap[] BootstrapPlans(ModuleDefinition module)
+    {
+        if(!OwnerAwake.TryGetValue(module.Assembly.Name.Name,out var full))return Array.Empty<ArtBootstrap>();
+        var m=Method(module,full);
+        return new[]{new ArtBootstrap(full,m.MetadataToken.ToInt32(),BodyHash(m),module.Assembly.Name.Name=="ByzantineBorderRiderActions"?2:3,false)};
+    }
+    private static readonly Dictionary<string,string> ArtInformation = new(StringComparer.Ordinal) {
+        ["ByzantinePreview"]="0.1.10",["ByzantineUnits"]="0.1.69",["ByzantineBorderRiderActions"]="0.1.1+3f796398512596b4a1e601870a7e5715cfc0dade",["ByzantineIconBearerController"]="0.1.8",["ByzantineTeamHeraldry"]="0.1.0+b2764241ce0b2effe2da3f0dbdac77876c5b056f"
+    };
+    private static void ValidateArtDeclaration(ModuleDefinition module)
+    {
+        if(!recipe.ArtEvidenceIntegration)
+        {
+            Require(recipe.ArtDiagnostics.Length==0&&recipe.ArtBootstraps.Length==0&&!recipe.AddBepInExReference,"Art evidence declarations require the explicit integration gate");return;
+        }
+        Require(recipe.ArtDiagnostics.SequenceEqual(DiagnosticPlans(module))&&recipe.ArtBootstraps.SequenceEqual(BootstrapPlans(module)),"Exact reviewed art diagnostics/bootstrap declaration differs");
+        Require(recipe.AddBepInExReference==(recipe.Provider=="ByzantineTeamHeraldry"),"Only Heraldry may add the reviewed BepInEx reference");
+        Require((string)InformationalVersion(module).ConstructorArguments[0].Value==ArtInformation[recipe.Provider]&&recipe.BeforeInformationalVersion==ArtInformation[recipe.Provider],"Exact original informational version differs");
+        string after=recipe.VersionKind=="library"?"0.1.1+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
+        Require(recipe.AfterInformationalVersion==after,"Exact five-provider art informational version differs");
+        Require(recipe.ArtDiagnostics.All(d=>!recipe.Bodies.Any(b=>b.Method==d.Method)),"Diagnostic insertion may not target a replacement body");
     }
 
     private static void WritePreservingTokens(ModuleDefinition candidate,string output)
@@ -146,7 +230,7 @@ internal static class Program
 
     private static void CheckAllowed(MethodDefinition method)
     {
-        Require(Methods.Contains(method.DeclaringType.FullName + "::" + method.Name) && method.HasBody && !method.HasPInvokeInfo && method.Name != ".cctor", "Method is outside the explicit DDS metadata/texture scope: " + method.FullName);
+        Require((Methods.Contains(method.DeclaringType.FullName + "::" + method.Name) || ArtMethods.Contains(method.DeclaringType.FullName + "::" + method.Name)) && method.HasBody && !method.HasPInvokeInfo && method.Name != ".cctor", "Method is outside the explicit DDS metadata/texture/art-evidence scope: " + method.FullName);
     }
 
     private static void ValidateAssetContract(Recipe value)
@@ -389,12 +473,29 @@ internal static class Program
 
     private static void Apply(ModuleDefinition module)
     {
+        // Capture original object identities before any operand/body or Border
+        // ownership moves; declared indices always address frozen instructions.
+        var artOriginals=recipe.ArtDiagnostics.Select(d=>d.Method).Concat(recipe.ArtBootstraps.Select(d=>d.Method)).Distinct().ToDictionary(s=>s,s=>Method(module,s).Body.Instructions.ToArray());
+        foreach(var declaration in recipe.ArtDiagnostics)
+        {
+            var m=Method(module,declaration.Method);Require(m.MetadataToken.ToInt32()==declaration.Token&&BodyHash(m)==declaration.BeforeBodySHA256,"Art scope original token/body changed");
+        }
+        foreach(var declaration in recipe.ArtBootstraps)
+        {
+            var m=Method(module,declaration.Method);Require(m.MetadataToken.ToInt32()==declaration.Token&&BodyHash(m)==declaration.BeforeBodySHA256,"Owner bootstrap original token/body changed");
+        }
         if(recipe.AddSeReference)
         {
             Require(!module.AssemblyReferences.Any(r=>r.Name=="SHCDESE"), "Heraldry already has unexpected SE reference");
             using var se=ModuleDefinition.ReadModule(Within(arguments[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"),read);
             Require(se.Assembly.Name.Version.ToString()=="2.14.1.0" && Hash(Within(arguments[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"))=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780", "Approved Heraldry SE reference differs");
             module.AssemblyReferences.Add(AssemblyNameReference.Parse(se.Assembly.Name.FullName));
+        }
+        if(recipe.AddBepInExReference)
+        {
+            Require(recipe.ArtEvidenceIntegration&&recipe.Provider=="ByzantineTeamHeraldry"&&!module.AssemblyReferences.Any(r=>r.Name=="BepInEx"),"Only Heraldry's declared art identity may add BepInEx");
+            string path=Within(arguments[1],"BepInEx/core/BepInEx.dll");Require(Hash(path)=="8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70","Approved Heraldry BepInEx bytes differ");
+            using var bep=ModuleDefinition.ReadModule(path,read);module.AssemblyReferences.Add(AssemblyNameReference.Parse(bep.Assembly.Name.FullName));
         }
         var merge = new HelperMerge(module, compiled); merge.Copy();
         if(recipe.VersionKind=="plugin") RequireSeMinimum(module);
@@ -426,22 +527,186 @@ internal static class Program
             merge.ReplaceBody(method, body.TemplateMethod);
         }
         if(recipe.Provider=="ByzantineBorderRiderActions"){MaterialOwnership(module);CompressedBudget(module);}
+        foreach(var group in recipe.ArtDiagnostics.GroupBy(d=>d.Method))ApplyArtScopes(module,Method(module,group.Key),artOriginals[group.Key],group.ToArray());
+        foreach(var bootstrap in recipe.ArtBootstraps)
+        {
+            var m=Method(module,bootstrap.Method);var anchor=artOriginals[bootstrap.Method][bootstrap.Index];
+            InsertBefore(m,anchor,new[]{Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldc_I4_0),Instruction.Create(OpCodes.Call,Guard(module,"BootstrapOwner"))});
+        }
         Version(module).ConstructorArguments[VersionIndex] = new CustomAttributeArgument(module.TypeSystem.String, recipe.AfterVersion);
-        if(recipe.VersionKind == "library") InformationalVersion(module).ConstructorArguments[0] = new CustomAttributeArgument(module.TypeSystem.String, recipe.AfterInformationalVersion);
+        if(recipe.VersionKind == "library"||recipe.ArtEvidenceIntegration) InformationalVersion(module).ConstructorArguments[0] = new CustomAttributeArgument(module.TypeSystem.String, recipe.AfterInformationalVersion);
+    }
+
+    private static MethodDefinition Guard(ModuleDefinition module,string name)=>Types(module.Types).Single(t=>t.FullName=="ByzantineTroopDds.ArtScopeGuard").Methods.Single(m=>m.Name==name);
+    private static void InsertBefore(MethodDefinition method,Instruction anchor,IEnumerable<Instruction> added)
+    {
+        var values=added.ToArray();Require(values.Length>0,"Empty diagnostic insertion");var il=method.Body.GetILProcessor();
+        foreach(var i in values)il.InsertBefore(anchor,i);
+        // Every path that previously entered the original boundary now includes
+        // its guarded instrumentation. No new gameplay branch is introduced.
+        foreach(var i in method.Body.Instructions)
+        {
+            if(i.Operand is Instruction target&&target==anchor)i.Operand=values[0];
+            if(i.Operand is Instruction[] targets)for(int n=0;n<targets.Length;n++)if(targets[n]==anchor)targets[n]=values[0];
+        }
+        foreach(var e in method.Body.ExceptionHandlers)
+        {
+            if(e.TryStart==anchor)e.TryStart=values[0];if(e.TryEnd==anchor)e.TryEnd=values[0];
+            if(e.HandlerStart==anchor)e.HandlerStart=values[0];if(e.HandlerEnd==anchor)e.HandlerEnd=values[0];if(e.FilterStart==anchor)e.FilterStart=values[0];
+        }
+    }
+    private static void InsertAfter(MethodDefinition method,Instruction anchor,IEnumerable<Instruction> added)
+    {var il=method.Body.GetILProcessor();foreach(var i in added){il.InsertAfter(anchor,i);anchor=i;}}
+    private static IEnumerable<Instruction> Asset(MethodDefinition method,ArtDiagnostic d)
+    {
+        if(d.Asset=="method")return new[]{Instruction.Create(OpCodes.Ldstr,method.FullName)};
+        if(d.Asset.StartsWith("argument-",StringComparison.Ordinal))
+        {
+            int index=int.Parse(d.Asset.Substring(9),System.Globalization.CultureInfo.InvariantCulture);
+            Require(index>=0&&index<method.Parameters.Count&&method.Parameters[index].ParameterType.FullName=="System.String","Art asset must use an original string argument");
+            return new[]{Instruction.Create(OpCodes.Ldarg,method.Parameters[index])};
+        }
+        Require(d.Asset=="frame-name"&&method.Parameters[0].ParameterType.FullName=="ByzantineStartupArt.DeferredArt/Frame","Undeclared art identity source");
+        var frame=Types(method.Module.Types).Single(t=>t.FullName=="ByzantineStartupArt.DeferredArt/Frame");
+        return new[]{Instruction.Create(OpCodes.Ldarg,method.Parameters[0]),Instruction.Create(OpCodes.Ldfld,frame.Fields.Single(f=>f.Name=="Name"&&f.FieldType.FullName=="System.String"))};
+    }
+    private static void ApplyArtScopes(ModuleDefinition module,MethodDefinition method,Instruction[] original,ArtDiagnostic[] declarations)
+    {
+        Require(method.HasBody&&!method.Body.ExceptionHandlers.Any(e=>e.HandlerType==ExceptionHandlerType.Filter),"Scoped art requires the audited filter-free body");
+        var body=method.Body;var il=body.GetILProcessor();var handlers=body.ExceptionHandlers.ToArray();
+        var protectedInstructions=body.Instructions.ToDictionary(i=>i,i=>(i.OpCode,i.Operand));
+        var protectedVariables=body.Variables.ToArray();
+        var protectedHandlers=handlers.ToDictionary(e=>e,e=>(e.HandlerType,e.CatchType,e.TryStart,e.TryEnd,e.HandlerStart,e.HandlerEnd,e.FilterStart));
+        var opType=Guard(module,"Begin").ReturnType;
+        var ops=declarations.ToDictionary(d=>d,d=>{var v=new VariableDefinition(opType);body.Variables.Add(v);return v;});
+        var byteCounts=declarations.ToDictionary(d=>d,d=>{var v=new VariableDefinition(module.TypeSystem.Int64);body.Variables.Add(v);return v;});
+        var exceptionType=Guard(module,"Fail").Parameters[1].ParameterType;var error=new VariableDefinition(exceptionType);body.Variables.Add(error);
+        foreach(var d in declarations)
+        {
+            Require(d.BeginIndex>=0&&d.CompleteIndex>=d.BeginIndex&&d.CompleteIndex<original.Length,"Art instruction index outside frozen body");
+            var first=original[d.BeginIndex];var last=original[d.CompleteIndex];
+            if(d.Kind=="call")Require(first==last&&first.Operand is MethodReference&&first.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj,"Art call scope is not an original call");
+            else Require(d.Kind is "region" or "metadata","Undeclared art scope kind");
+            var begin=new List<Instruction>{Instruction.Create(OpCodes.Ldstr,d.Stage)};begin.AddRange(Asset(method,d));begin.Add(Instruction.Create(OpCodes.Call,Guard(module,"Begin")));begin.Add(Instruction.Create(OpCodes.Stloc,ops[d]));
+            if(d.Bytes is "array-argument" or "stream-argument")
+            {begin.InsertRange(0,new[]{Instruction.Create(OpCodes.Dup),Instruction.Create(OpCodes.Call,Guard(module,d.Bytes=="array-argument"?"Bytes":"StreamBytes")),Instruction.Create(OpCodes.Stloc,byteCounts[d])});}
+            InsertBefore(method,first,begin);
+            var complete=new List<Instruction>();
+            if(d.Bytes=="array-result")complete.AddRange(new[]{Instruction.Create(OpCodes.Dup),Instruction.Create(OpCodes.Call,Guard(module,"Bytes")),Instruction.Create(OpCodes.Stloc,byteCounts[d])});
+            else Require(d.Bytes is "none" or "array-argument" or "stream-argument","Undeclared art byte source");
+            complete.AddRange(new[]{Instruction.Create(OpCodes.Ldloc,ops[d]),Instruction.Create(OpCodes.Ldloc,byteCounts[d]),Instruction.Create(OpCodes.Ldc_I8,0L),Instruction.Create(OpCodes.Call,Guard(module,"Complete")),Instruction.Create(OpCodes.Ldloc,ops[d]),Instruction.Create(OpCodes.Call,Guard(module,"Dispose")),Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Stloc,ops[d])});
+            InsertAfter(method,last,complete);
+            if(d.Kind=="metadata")ReplaceMetadataNotice(module,method,original,d.CompleteIndex+1);
+        }
+        // Report an original caught failure before its existing cleanup/rethrow.
+        // The original exception remains at the same handler-stack position.
+        foreach(var e in handlers.Where(e=>e.HandlerType==ExceptionHandlerType.Catch&&body.ExceptionHandlers.Contains(e)))
+        {
+            var fail=new List<Instruction>{Instruction.Create(OpCodes.Dup),Instruction.Create(OpCodes.Isinst,exceptionType),Instruction.Create(OpCodes.Stloc,error)};
+            foreach(var d in declarations.Reverse())fail.AddRange(new[]{Instruction.Create(OpCodes.Ldloc,ops[d]),Instruction.Create(OpCodes.Ldloc,error),Instruction.Create(OpCodes.Call,Guard(module,"Fail"))});
+            InsertBefore(method,e.HandlerStart,fail);
+        }
+        // Enclose the actual original body. Original inner finally/catch regions
+        // remain nested and run first; return values survive in an added local.
+        var start=method.Name==".ctor"?original[5]:original[0];
+        // Earlier Begin/bootstrap insertions at that original anchor belong in
+        // the outer region; constructors keep their original base init outside.
+        if(method.Name!=".ctor")start=body.Instructions[0];
+        else while(start.Previous!=null&&start.Previous!=original[4])start=start.Previous;
+        // Some original leaf methods have InitLocals=false. Initialize only
+        // added diagnostic locals, preserving that original method-header flag
+        // and every original local's initialization semantics.
+        var initialize=new List<Instruction>();
+        foreach(var d in declarations){initialize.Add(Instruction.Create(OpCodes.Ldnull));initialize.Add(Instruction.Create(OpCodes.Stloc,ops[d]));initialize.Add(Instruction.Create(OpCodes.Ldc_I8,0L));initialize.Add(Instruction.Create(OpCodes.Stloc,byteCounts[d]));}
+        InsertBefore(method,start,initialize);
+        start=initialize[0];
+        VariableDefinition result=null;if(method.ReturnType.FullName!="System.Void"){result=new VariableDefinition(method.ReturnType);body.Variables.Add(result);}
+        var finish=Instruction.Create(OpCodes.Nop);var catchStart=Instruction.Create(OpCodes.Stloc,error);var finallyStart=Instruction.Create(OpCodes.Nop);var end=Instruction.Create(OpCodes.Nop);
+        foreach(var ret in original.Where(i=>i.OpCode==OpCodes.Ret))
+        {
+            if(result!=null){ret.OpCode=OpCodes.Stloc;ret.Operand=result;il.InsertAfter(ret,Instruction.Create(OpCodes.Leave,finish));}
+            else{ret.OpCode=OpCodes.Leave;ret.Operand=finish;}
+        }
+        // Null old EH ends mean old end-of-method, not our appended handlers.
+        foreach(var e in body.ExceptionHandlers){if(e.TryEnd==null)e.TryEnd=catchStart;if(e.HandlerEnd==null)e.HandlerEnd=catchStart;}
+        il.Append(catchStart);foreach(var d in declarations.Reverse()){il.Append(Instruction.Create(OpCodes.Ldloc,ops[d]));il.Append(Instruction.Create(OpCodes.Ldloc,error));il.Append(Instruction.Create(OpCodes.Call,Guard(module,"Fail")));}il.Append(Instruction.Create(OpCodes.Rethrow));
+        il.Append(finallyStart);foreach(var d in declarations.Reverse()){il.Append(Instruction.Create(OpCodes.Ldloc,ops[d]));il.Append(Instruction.Create(OpCodes.Call,Guard(module,"Dispose")));}il.Append(Instruction.Create(OpCodes.Endfinally));
+        il.Append(end);il.Append(finish);if(result!=null)il.Append(Instruction.Create(OpCodes.Ldloc,result));il.Append(Instruction.Create(OpCodes.Ret));
+        body.ExceptionHandlers.Add(new ExceptionHandler(ExceptionHandlerType.Catch){CatchType=exceptionType,TryStart=start,TryEnd=catchStart,HandlerStart=catchStart,HandlerEnd=finallyStart});
+        body.ExceptionHandlers.Add(new ExceptionHandler(ExceptionHandlerType.Finally){TryStart=start,TryEnd=finallyStart,HandlerStart=finallyStart,HandlerEnd=end});
+        body.MaxStackSize=Math.Max(body.MaxStackSize,12);
+        // Every original short branch may now cross instrumentation. Widen only
+        // its encoding, retaining the exact original branch target and condition.
+        foreach(var i in body.Instructions)i.OpCode=i.OpCode.Code switch {Code.Br_S=>OpCodes.Br,Code.Brfalse_S=>OpCodes.Brfalse,Code.Brtrue_S=>OpCodes.Brtrue,Code.Beq_S=>OpCodes.Beq,Code.Bge_S=>OpCodes.Bge,Code.Bge_Un_S=>OpCodes.Bge_Un,Code.Bgt_S=>OpCodes.Bgt,Code.Bgt_Un_S=>OpCodes.Bgt_Un,Code.Ble_S=>OpCodes.Ble,Code.Ble_Un_S=>OpCodes.Ble_Un,Code.Blt_S=>OpCodes.Blt,Code.Blt_Un_S=>OpCodes.Blt_Un,Code.Bne_Un_S=>OpCodes.Bne_Un,Code.Leave_S=>OpCodes.Leave,_=>i.OpCode};
+        if(recipe.Provider=="ByzantineTeamHeraldry")InsertBefore(method,start,new[]{Instruction.Create(OpCodes.Ldc_I4_0),Instruction.Create(OpCodes.Call,Guard(module,"Bootstrap"))});
+        AssertProtectedArtProjection(method,original,declarations,protectedInstructions,protectedVariables,protectedHandlers,catchStart);
+    }
+    private static string BranchEncoding(OpCode value)=>value.Name.EndsWith(".s",StringComparison.Ordinal)&&value.OperandType==OperandType.ShortInlineBrTarget?value.Name.Substring(0,value.Name.Length-2):value.Name;
+    private static void AssertProtectedArtProjection(MethodDefinition method,Instruction[] original,ArtDiagnostic[] declarations,Dictionary<Instruction,(OpCode OpCode,object Operand)> instructions,VariableDefinition[] variables,Dictionary<ExceptionHandler,(ExceptionHandlerType Kind,TypeReference Catch,Instruction TryStart,Instruction TryEnd,Instruction HandlerStart,Instruction HandlerEnd,Instruction Filter)> handlers,Instruction oldEnd)
+    {
+        var removed=new HashSet<Instruction>();
+        var metadata=declarations.SingleOrDefault(d=>d.Kind=="metadata");
+        if(metadata!=null)foreach(var i in original.Skip(metadata.CompleteIndex+1).Take((recipe.Provider=="ByzantinePreview"?378:503)-metadata.CompleteIndex))removed.Add(i);
+        Instruction Project(Instruction target)
+        {
+            if(target==null||target==oldEnd)return null;
+            while(target!=null&&!instructions.ContainsKey(target))target=target.Next;
+            return target;
+        }
+        Require(method.Body.Variables.Take(variables.Length).SequenceEqual(variables),"Original art locals/type/order changed");
+        foreach(var pair in instructions)
+        {
+            var i=pair.Key;var prior=pair.Value;
+            if(removed.Contains(i)){Require(!method.Body.Instructions.Contains(i),"Metadata cap/log block remained");continue;}
+            Require(method.Body.Instructions.Contains(i),"Protected original art instruction removed");
+            if(prior.OpCode==OpCodes.Ret)continue; // exactly declared common return epilogue
+            Require(BranchEncoding(prior.OpCode)==BranchEncoding(i.OpCode),"Protected art/native/renderer opcode changed");
+            if(prior.Operand is Instruction target)Require(Project(i.Operand as Instruction)==target,"Original art branch target changed");
+            else if(prior.Operand is Instruction[] targets)Require(i.Operand is Instruction[] actual&&actual.Select(Project).SequenceEqual(targets),"Original art switch routing changed");
+            else Require(ReferenceEquals(prior.Operand,i.Operand)||Equals(prior.Operand,i.Operand),"Original art/native/renderer argument or operand changed");
+        }
+        foreach(var pair in handlers)
+        {
+            var prior=pair.Value;var actual=pair.Key;
+            if(removed.Contains(prior.TryStart)){Require(!method.Body.ExceptionHandlers.Contains(actual),"Original first16-only logging handler remained");continue;}
+            Require(method.Body.ExceptionHandlers.Contains(actual)&&actual.HandlerType==prior.Kind&&actual.CatchType==prior.Catch&&Project(actual.TryStart)==prior.TryStart&&Project(actual.TryEnd)==prior.TryEnd&&Project(actual.HandlerStart)==prior.HandlerStart&&Project(actual.HandlerEnd)==prior.HandlerEnd&&Project(actual.FilterStart)==prior.Filter,"Original art cleanup/rethrow exception region changed");
+        }
+    }
+    private static void ReplaceMetadataNotice(ModuleDefinition module,MethodDefinition method,Instruction[] original,int first)
+    {
+        int last=module.Assembly.Name.Name=="ByzantinePreview"?378:503;var removed=original.Skip(first).Take(last-first+1).ToHashSet();
+        Require(original[first].Operand is FieldReference field&&field.Name=="metadataNotices"&&original[first+2].OpCode==OpCodes.Ldc_I4_S&&(sbyte)original[first+2].Operand==16,"Original metadata first16 guard differs");
+        var notice=method.Body.ExceptionHandlers.Single(e=>e.TryStart==original[first+4]&&removed.Contains(e.HandlerStart)&&e.HandlerEnd==original[last+1]);
+        method.Body.ExceptionHandlers.Remove(notice);
+        Require(!method.Body.Instructions.Where(i=>!removed.Contains(i)).Any(i=>i.Operand is Instruction t&&removed.Contains(t)||i.Operand is Instruction[] ts&&ts.Any(removed.Contains)),"Removed metadata block has an external entry");
+        Require(!method.Body.ExceptionHandlers.Any(e=>removed.Contains(e.TryStart)||removed.Contains(e.TryEnd)||removed.Contains(e.HandlerStart)||removed.Contains(e.HandlerEnd)||removed.Contains(e.FilterStart)),"Removed metadata block overlaps a protected handler");
+        InsertBefore(method,original[first],new[]{Instruction.Create(OpCodes.Ldstr,"metadata-published"),Instruction.Create(OpCodes.Call,Guard(module,"Summary"))});
+        var il=method.Body.GetILProcessor();foreach(var i in removed)il.Remove(i);
     }
 
     private static void Verify(ModuleDefinition original, ModuleDefinition candidate, bool report)
     {
         using var input = ModuleDefinition.ReadModule(arguments[2], read); Apply(input);
         using var stream = new MemoryStream(); input.Write(stream); stream.Position = 0; using var expected = ModuleDefinition.ReadModule(stream, read);
-        Require(Metadata.ModuleSig(original, recipe.VersionKind == "library") == Metadata.ModuleSig(candidate, recipe.VersionKind == "library") && Metadata.ModuleSig(expected) == Metadata.ModuleSig(candidate), "Original module/assembly identity or approved file-version metadata changed");
-        Require(expected.AssemblyReferences.Select(Metadata.AssemblySig).SequenceEqual(candidate.AssemblyReferences.Select(Metadata.AssemblySig)), "Managed reference inventory differs from original plus explicitly approved Heraldry SE reference");
+        string info=(string)InformationalVersion(candidate).ConstructorArguments[0].Value;
+        if(recipe.ArtEvidenceIntegration)
+        {
+            Require(info==recipe.AfterInformationalVersion,"Approved art informational version changed");
+            InformationalVersion(candidate).ConstructorArguments[0]=new CustomAttributeArgument(candidate.TypeSystem.String,(string)InformationalVersion(original).ConstructorArguments[0].Value);
+        }
+        bool originalModule;
+        try{originalModule=Metadata.ModuleSig(original,recipe.VersionKind=="library")==Metadata.ModuleSig(candidate,recipe.VersionKind=="library");}
+        finally{if(recipe.ArtEvidenceIntegration)InformationalVersion(candidate).ConstructorArguments[0]=new CustomAttributeArgument(candidate.TypeSystem.String,info);}
+        Require(originalModule&&Metadata.ModuleSig(expected)==Metadata.ModuleSig(candidate),"Original module/assembly identity or explicitly approved file/informational version metadata changed");
+        Require(expected.AssemblyReferences.Select(Metadata.AssemblySig).SequenceEqual(candidate.AssemblyReferences.Select(Metadata.AssemblySig)), "Managed reference inventory differs from original plus explicitly approved Heraldry SE/BepInEx references");
+        Require(original.AssemblyReferences.Select(Metadata.AssemblySig).SequenceEqual(candidate.AssemblyReferences.Take(original.AssemblyReferences.Count).Select(Metadata.AssemblySig)),"Original managed reference order/identity changed");
         Require(expected.ModuleReferences.Select(r => r.Name).SequenceEqual(candidate.ModuleReferences.Select(r => r.Name)), "Native import inventory changed");
         Require(original.Resources.Select(Metadata.ResourceSig).SequenceEqual(candidate.Resources.Select(Metadata.ResourceSig)), "Original resources changed");
         Require(original.ExportedTypes.Select(t => t.FullName + ":" + t.Attributes + ":" + t.Scope + ":" + t.Identifier).SequenceEqual(candidate.ExportedTypes.Select(t => t.FullName + ":" + t.Attributes + ":" + t.Scope + ":" + t.Identifier)), "Exported type inventory changed");
         var et = Types(expected.Types).ToArray(); var ct = Types(candidate.Types).ToArray();
         Require(et.Select(t => t.FullName).SequenceEqual(ct.Select(t => t.FullName)), "Type inventory/order changed");
         var originals = Types(original.Types).ToDictionary(t => t.FullName); int preserved=0,changed=0,injected=0;
+        var allowedChanges=recipe.Edits.Select(e=>e.Method).Concat(recipe.Bodies.Select(e=>e.Method)).Concat(recipe.ArtDiagnostics.Select(e=>e.Method)).Concat(recipe.ArtBootstraps.Select(e=>e.Method)).ToHashSet(StringComparer.Ordinal);
         foreach (var x in et)
         {
             var y = ct.Single(t => t.FullName == x.FullName);
@@ -454,17 +719,19 @@ internal static class Program
                 if (originals.TryGetValue(x.FullName, out var prior))
                 {
                     var old=prior.Methods.Single(q => q.FullName == m.FullName); Require(old.MetadataToken==a.MetadataToken && old.Parameters.Select(p=>p.MetadataToken).SequenceEqual(a.Parameters.Select(p=>p.MetadataToken)) && old.MethodReturnType.MetadataToken==a.MethodReturnType.MetadataToken, "Original method/parameter token changed");
-                    if (Metadata.Body(old)==Metadata.Body(a)) preserved++; else changed++;
+                    Require(Metadata.MethodSig(old)==Metadata.MethodSig(a),"Original method signature/API/native contract changed: "+old.FullName);
+                    if (Metadata.Body(old)==Metadata.Body(a)) preserved++;
+                    else{Require(allowedChanges.Contains(old.FullName),"Undeclared original/stat/native-hook/renderer body changed: "+old.FullName);changed++;}
                 }
                 else injected++;
             }
             if(originals.TryGetValue(x.FullName,out var oldType)) Require(oldType.MetadataToken==y.MetadataToken && oldType.Fields.Select(f=>f.MetadataToken).SequenceEqual(y.Fields.Select(f=>f.MetadataToken)) && oldType.Properties.Select(p=>p.MetadataToken).SequenceEqual(y.Properties.Select(p=>p.MetadataToken)) && oldType.Events.Select(e=>e.MetadataToken).SequenceEqual(y.Events.Select(e=>e.MetadataToken)) && Metadata.TypeSig(oldType,true)==Metadata.TypeSig(y,true), "Original type/field/property/event token/layout/API changed");
         }
-        Require(changed==recipe.Edits.Select(e=>e.Method).Concat(recipe.Bodies.Select(e=>e.Method)).Distinct().Count(), "Changed original method scope differs");
+        Require(changed==allowedChanges.Count, "Changed original method scope differs");
         Require(!candidate.AssemblyReferences.Any(r=>r.Name==compiled.Assembly.Name.Name), "Helper assembly dependency escaped injection");
         if(report)
         {
-            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.1":null,heraldrySeReferenceAdded=recipe.AddSeReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySe=true,originalStaticInitializersAndGameNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
+            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,allowedArtDiagnostics=recipe.ArtDiagnostics,allowedOwnerBootstraps=recipe.ArtBootstraps,diagnosticTickReadiness=false,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.1":null,heraldrySeReferenceAdded=recipe.AddSeReference,heraldryBepInExReferenceAdded=recipe.AddBepInExReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"||recipe.ArtEvidenceIntegration?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySeBepInEx=true,originalStaticInitializersAndGameNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
             Console.WriteLine($"PASS {recipe.Provider}: {changed} approved original methods; {preserved} preserved methods; exact injected/reused helper source and original metadata/tokens/resources/native hooks protected");
         }
     }
@@ -514,7 +781,7 @@ internal static class Program
         {
             using var candidate=ModuleDefinition.ReadModule(arguments[3],read);
             if(fault=="approved-operand") { var m=Method(candidate,recipe.Edits.Length>0?recipe.Edits[0].Method:recipe.Bodies[0].Method);m.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop)); }
-            if(fault=="unrelated-method") Types(candidate.Types).SelectMany(t=>t.Methods).First(m=>m.HasBody&&!recipe.Edits.Any(e=>e.Method==m.FullName)&&!recipe.Bodies.Any(e=>e.Method==m.FullName)&&m.DeclaringType.Namespace!="ByzantineTroopDds").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));
+            if(fault=="unrelated-method") Types(candidate.Types).SelectMany(t=>t.Methods).First(m=>m.HasBody&&!recipe.Edits.Any(e=>e.Method==m.FullName)&&!recipe.Bodies.Any(e=>e.Method==m.FullName)&&!recipe.ArtDiagnostics.Any(e=>e.Method==m.FullName)&&!recipe.ArtBootstraps.Any(e=>e.Method==m.FullName)&&m.DeclaringType.Namespace!="ByzantineTroopDds").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));
             if(fault=="static-initializer") Types(candidate.Types).SelectMany(t=>t.Methods).First(m=>m.HasBody&&m.Name==".cctor").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));
             if(fault=="original-layout") Types(candidate.Types).SelectMany(t=>t.Fields).First(f=>!f.IsLiteral).Attributes^=FieldAttributes.InitOnly;
             if(fault=="version") Version(candidate).ConstructorArguments[VersionIndex]=new CustomAttributeArgument(candidate.TypeSystem.String,"99.0.0");
@@ -539,6 +806,59 @@ internal static class Program
         foreach(var mutation in contextMutations){string saved=mutation.Get();refused=false;try{mutation.Set(mutation.Bad);ValidateDependencies(recipe);}catch{refused=true;}finally{mutation.Set(saved);}Require(refused,"Accepted "+mutation.Name);Console.WriteLine("PASS rejects "+mutation.Name);}
         var missing=recipe.Dependencies.Keys.First();string savedDependency=recipe.Dependencies[missing];recipe.Dependencies.Remove(missing);refused=false;try{ValidateDependencies(recipe);}catch{refused=true;}finally{recipe.Dependencies.Add(missing,savedDependency);}Require(refused,"Accepted missing dependency path");Console.WriteLine("PASS rejects dependency-path-set");
         string schema=recipe.AssetContractSchema;recipe.AssetContractSchema="unexpected/1";refused=false;try{ValidateAssetContract(recipe);}catch{refused=true;}finally{recipe.AssetContractSchema=schema;}Require(refused,"Accepted asset schema mutation");Console.WriteLine("PASS rejects asset-schema");
+        if(recipe.ArtEvidenceIntegration)
+        {
+            var diagnostics=recipe.ArtDiagnostics;var bootstraps=recipe.ArtBootstraps;
+            foreach(string fault in new[]{"scope-index","scope-stage","scope-original-body","missing-scope","tick-readiness","undeclared-managed-reference","informational-version"})
+            {
+                bool savedBep=recipe.AddBepInExReference;string savedInfo=recipe.AfterInformationalVersion;refused=false;
+                try
+                {
+                    if(fault=="scope-index")recipe.ArtDiagnostics=diagnostics.Select((d,n)=>n==0?d with{BeginIndex=d.BeginIndex+1}:d).ToArray();
+                    if(fault=="scope-stage")recipe.ArtDiagnostics=diagnostics.Select((d,n)=>n==0?d with{Stage="pretend-ready"}:d).ToArray();
+                    if(fault=="scope-original-body")recipe.ArtDiagnostics=diagnostics.Select((d,n)=>n==0?d with{BeforeBodySHA256=new string('0',64)}:d).ToArray();
+                    if(fault=="missing-scope")recipe.ArtDiagnostics=diagnostics.Skip(1).ToArray();
+                    if(fault=="tick-readiness")
+                    {
+                        if(bootstraps.Length>0)recipe.ArtBootstraps=bootstraps.Select((d,n)=>n==0?d with{Ready=true}:d).ToArray();
+                        else recipe.ArtBootstraps=new[]{new ArtBootstrap(diagnostics[0].Method,diagnostics[0].Token,diagnostics[0].BeforeBodySHA256,0,true)};
+                    }
+                    if(fault=="undeclared-managed-reference")recipe.AddBepInExReference=!savedBep;
+                    if(fault=="informational-version")recipe.AfterInformationalVersion="99+unreviewed";
+                    ValidateArtDeclaration(baseline);
+                }
+                catch(InvalidDataException){refused=true;}
+                finally{recipe.ArtDiagnostics=diagnostics;recipe.ArtBootstraps=bootstraps;recipe.AddBepInExReference=savedBep;recipe.AfterInformationalVersion=savedInfo;}
+                Require(refused,"Accepted art declaration mutation: "+fault);Console.WriteLine("PASS rejects "+fault);
+            }
+            using var missingComplete=ModuleDefinition.ReadModule(arguments[3],read);
+            var completed=Method(missingComplete,diagnostics[0].Method).Body.Instructions.First(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName=="ByzantineTroopDds.ArtScopeGuard"&&mr.Name=="Complete");
+            completed.OpCode=OpCodes.Nop;completed.Operand=null;Reject(missingComplete,"missing-publication-complete");
+            using var leakedReady=ModuleDefinition.ReadModule(arguments[3],read);
+            var bootstrap=Types(leakedReady.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody).SelectMany(m=>m.Body.Instructions).First(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName=="ByzantineTroopDds.ArtScopeGuard"&&mr.Name is "Bootstrap" or "BootstrapOwner");
+            Require(bootstrap.Previous.OpCode==OpCodes.Ldc_I4_0,"Original art bootstrap readiness is not explicit false");bootstrap.Previous.OpCode=OpCodes.Ldc_I4_1;Reject(leakedReady,"unproven-live-tick-bootstrap");
+            foreach(string fault in new[]{"guard-extra-state","guard-field-type","guard-field-access","guard-field-initializer","guard-cctor","guard-extra-method","guard-writable-property","guard-getter-mutation","guard-recursive-fault-emitter"})
+            {
+                // Fresh compiled-source metadata only; neither source files nor
+                // candidate assemblies are overwritten by these controls.
+                using var helper=ModuleDefinition.ReadModule(arguments[4],read);
+                var guard=Types(helper.Types).Single(t=>t.FullName=="ByzantineTroopDds.ArtScopeGuard");
+                if(fault=="guard-extra-state")guard.Fields.Add(new FieldDefinition("unexpected",FieldAttributes.Private|FieldAttributes.Static,helper.TypeSystem.Int64));
+                if(fault=="guard-field-type")guard.Fields[0].FieldType=helper.TypeSystem.Byte;
+                if(fault=="guard-field-access")guard.Fields[0].Attributes=(guard.Fields[0].Attributes&~FieldAttributes.FieldAccessMask)|FieldAttributes.Public;
+                if(fault=="guard-field-initializer")guard.Fields[0].InitialValue=new byte[]{1};
+                if(fault is "guard-cctor" or "guard-extra-method")
+                {
+                    var m=new MethodDefinition(fault=="guard-cctor"?".cctor":"Unexpected",MethodAttributes.Private|MethodAttributes.Static|MethodAttributes.HideBySig|(fault=="guard-cctor"?MethodAttributes.SpecialName|MethodAttributes.RTSpecialName:0),helper.TypeSystem.Void);
+                    m.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));guard.Methods.Add(m);
+                }
+                if(fault=="guard-writable-property")guard.Properties[0].SetMethod=guard.Properties[0].GetMethod;
+                if(fault=="guard-getter-mutation")guard.Properties[0].GetMethod.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));
+                if(fault=="guard-recursive-fault-emitter")guard.Methods.Single(m=>m.Name=="RecordFault").Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,guard.Methods.Single(m=>m.Name=="RecordFault")));
+                refused=false;try{HelperMerge.ValidateArtGuard(helper);}catch(InvalidDataException){refused=true;}
+                Require(refused,"Accepted guard source mutation: "+fault);Console.WriteLine("PASS rejects "+fault);
+            }
+        }
         if(recipe.Provider=="ByzantineBorderRiderActions")
         {
             using var candidate=ModuleDefinition.ReadModule(arguments[3],read);var m=Method(candidate,"ByzantineBorderRiderActions.ArtBank/Loaded ByzantineBorderRiderActions.ArtBank::Get(System.String)");
@@ -552,7 +872,7 @@ internal static class Program
     private static void Audit(ModuleDefinition module,string path,string output)
     {
         var plugin = Types(module.Types).SelectMany(t=>t.CustomAttributes).SingleOrDefault(a=>a.AttributeType.FullName=="BepInEx.BepInPlugin");
-        Write(output,new {schema="troop_dds_il_audit/1",provider=module.Assembly.Name.Name,sha256=Hash(path),pluginVersion=plugin == null ? null : (string)plugin.ConstructorArguments[2].Value,dependencies=Types(module.Types).SelectMany(t=>t.CustomAttributes).Where(a=>a.AttributeType.FullName=="BepInEx.BepInDependency").Select(a=>new {constructor=a.Constructor.FullName,arguments=a.ConstructorArguments.Select(v=>new {type=v.Type.FullName,value=v.Value})}),assemblyVersion=module.Assembly.Name.Version.ToString(),assemblyVersionAttributes=module.Assembly.CustomAttributes.Where(a=>a.AttributeType.FullName.Contains("Version",StringComparison.Ordinal)).Select(a=>new {type=a.AttributeType.FullName,arguments=a.ConstructorArguments.Select(v=>v.Value)}),assemblyReferences=module.AssemblyReferences.Select(Metadata.AssemblySig),methods=Types(module.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody&&Methods.Contains(m.DeclaringType.FullName+"::"+m.Name)).Select(m=>new {method=m.FullName,token=m.MetadataToken.ToInt32(),bodySHA256=BodyHash(m),instructions=m.Body.Instructions.Select((i,index)=>new {index,offset=i.Offset,opCode=i.OpCode.Name,operand=Operand(i.Operand)}),body=Metadata.Body(m)})});
+        Write(output,new {schema="troop_dds_il_audit/1",provider=module.Assembly.Name.Name,sha256=Hash(path),pluginVersion=plugin == null ? null : (string)plugin.ConstructorArguments[2].Value,dependencies=Types(module.Types).SelectMany(t=>t.CustomAttributes).Where(a=>a.AttributeType.FullName=="BepInEx.BepInDependency").Select(a=>new {constructor=a.Constructor.FullName,arguments=a.ConstructorArguments.Select(v=>new {type=v.Type.FullName,value=v.Value})}),assemblyVersion=module.Assembly.Name.Version.ToString(),assemblyVersionAttributes=module.Assembly.CustomAttributes.Where(a=>a.AttributeType.FullName.Contains("Version",StringComparison.Ordinal)).Select(a=>new {type=a.AttributeType.FullName,arguments=a.ConstructorArguments.Select(v=>v.Value)}),assemblyReferences=module.AssemblyReferences.Select(Metadata.AssemblySig),recommendedArtDiagnostics=DiagnosticPlans(module),recommendedArtBootstraps=BootstrapPlans(module),recommendedArtNoticeBodies=Types(module.Types).SelectMany(t=>t.Methods).Where(m=>m.DeclaringType.FullName=="ByzantineStartupArt.DeferredArt"&&m.Name is "ReadyNotice" or "FailureNotice").Select(m=>new {method=m.FullName,token=m.MetadataToken.ToInt32(),beforeBodySHA256=BodyHash(m),templateName=m.Name=="ReadyNotice"?"DeferredReadyNotice":"DeferredFailureNotice"}),methods=Types(module.Types).SelectMany(t=>t.Methods).Where(m=>m.HasBody&&(Methods.Contains(m.DeclaringType.FullName+"::"+m.Name)||ArtMethods.Contains(m.DeclaringType.FullName+"::"+m.Name)||OwnerAwake.Values.Contains(m.FullName))).Select(m=>new {method=m.FullName,token=m.MetadataToken.ToInt32(),bodySHA256=BodyHash(m),instructions=m.Body.Instructions.Select((i,index)=>new {index,offset=i.Offset,opCode=i.OpCode.Name,operand=Operand(i.Operand)}),body=Metadata.Body(m)})});
         Console.WriteLine("AUDIT only: no assembly execution or changes");
     }
     internal static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> types){foreach(var t in types){yield return t;foreach(var n in Types(t.NestedTypes))yield return n;}}
@@ -569,10 +889,13 @@ internal static class Program
     private static void Write(string path,object value){Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));File.WriteAllText(path,JsonSerializer.Serialize(value,Json)+"\n");}
     private sealed class Recipe
     {
+        public bool ArtEvidenceIntegration{get;set;} public bool AddBepInExReference{get;set;} public ArtDiagnostic[] ArtDiagnostics{get;set;}=Array.Empty<ArtDiagnostic>();public ArtBootstrap[] ArtBootstraps{get;set;}=Array.Empty<ArtBootstrap>();
         public string OriginalArtBaselinePath{get;set;}="";public string OriginalArtBaselineIndexSHA256{get;set;}="";public string InstallationStackBaselinePath{get;set;}="";public string InstallationStackBaselineIndexSHA256{get;set;}="";public string InstallationStackBaselineSchema{get;set;}="";
         public string Schema{get;set;}="";public bool AddSeReference{get;set;} public string VersionKind{get;set;}="plugin";public string BeforeInformationalVersion{get;set;}="";public string AfterInformationalVersion{get;set;}="";public string Provider{get;set;}="";public string BeforeSHA256{get;set;}="";public string BeforeVersion{get;set;}="";public string AfterVersion{get;set;}="";public string Target{get;set;}="";public string HelperSHA256{get;set;}="";public string HelperAssemblyName{get;set;}="";public Dictionary<string,string> Dependencies{get;set;}=new();public string AssetContractPath{get;set;}="";public string AssetContractSHA256{get;set;}="";public string AssetContractSchema{get;set;}="";public Edit[] Edits{get;set;}=Array.Empty<Edit>();public BodyChange[] Bodies{get;set;}=Array.Empty<BodyChange>();
     }
     private sealed record Edit(string Method,int Token,int Index,int Offset,string OpCode,string Before,string Kind,string After);
     private sealed record BodyChange(string Method,int Token,string BeforeBodySHA256,string TemplateMethod);
+    private sealed record ArtDiagnostic(string Method,int Token,string BeforeBodySHA256,string Kind,int BeginIndex,int CompleteIndex,string Stage,string Asset,string Bytes);
+    private sealed record ArtBootstrap(string Method,int Token,string BeforeBodySHA256,int Index,bool Ready);
 }
 

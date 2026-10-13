@@ -14,6 +14,8 @@ TOKEN = re.compile(r'([A-Za-z_][A-Za-z_0-9]*)=("(?:\\.|[^"\\])*"|[^\s"]+)(?:\s+|
 FAULTS = ("unbound", "identity_failures", "tick_unknown", "sink_failures", "recursive_drops",
           "clock_failures", "config_failures", "record_drops", "text_truncations", "detail_failures")
 PREINIT_STAGES = frozenset(("metadata", "read", "hash", "frame-parse"))
+GUARD_SUFFIX = re.compile(r";guard_faults=([0-9]+);guard_unreported=([0-9]+)$")
+INT64_MAX = 9223372036854775807
 
 
 def parse(line):
@@ -41,6 +43,29 @@ def integer(fields, key):
     if not re.fullmatch(r"-?[0-9]+", value):
         raise ValueError("invalid integer: " + key)
     return int(value)
+
+
+def guard_counts(fields):
+    # Guard accounting is mandatory even when Summary mode samples every fast
+    # operation. The unchanged Core helper emits this caller-owned context last.
+    context = fields.get("context", "")
+    if not isinstance(context, str) or context.count(";guard_faults=") != 1 or context.count(";guard_unreported=") != 1:
+        raise ValueError("exactly one terminal guard accounting suffix required")
+    match = GUARD_SUFFIX.search(context)
+    if not match or match.end() != len(context):
+        raise ValueError("malformed terminal guard accounting suffix")
+    values = []
+    for key, text in zip(("guard_faults", "guard_unreported"), match.groups()):
+        # Bound conversion before int(): arbitrarily long decimal input remains
+        # an explicit refusal, including when Python's integer limit is disabled.
+        significant = text.lstrip("0") or "0"
+        if len(significant) > 19 or (len(significant) == 19 and significant > str(INT64_MAX)):
+            raise ValueError("guard accounting Int64 overflow: " + key)
+        value = int(significant)
+        if value != 0:
+            raise ValueError("diagnostic guard counter: " + key)
+        values.append(value)
+    return tuple(values)
 
 
 def validate(lines, expected, policy="full"):
@@ -154,6 +179,7 @@ def validate(lines, expected, policy="full"):
                 if fields.get("slow_retained") != "1" or fields.get("faults_retained") != "1" or integer(fields, "sample_limit") != 0:
                     raise ValueError("sample stream lacks retained slow/fault contract")
             elif event == "art-summary":
+                guard_counts(fields)
                 for field in FAULTS:
                     wanted = preinit_records if field == "tick_unknown" and policy == "partial-preinit" else 0
                     if integer(fields, field) != wanted:

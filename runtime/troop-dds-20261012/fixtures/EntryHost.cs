@@ -26,7 +26,7 @@ internal static class FixtureHost
 
     // Exit 1 is the required eager-loading RED for an unchanged installed input.
     // Unexpected CLR/behavior errors also return 1 and are recorded separately.
-    internal static int Run(string inputModule, string outputDirectory, string dependencyRoot,bool materialGapRed=false)
+    internal static int Run(string inputModule, string outputDirectory, string dependencyRoot,bool materialGapRed=false,bool artEvidenceMode=false,bool guardUnaccountedRed=false)
     {
         string input = Path.GetFullPath(inputModule), output = Path.TrimEndingDirectorySeparator(Path.GetFullPath(outputDirectory));
         string dependencies = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dependencyRoot));
@@ -39,30 +39,47 @@ internal static class FixtureHost
         var stages = new Dictionary<string, FixtureSnapshot>();
         var helperStages = new Dictionary<string, Dictionary<string, long>>();
         string failure = null, provider = null;
-        bool candidate = false, demandLoaded = false;
+        bool candidate = false, demandLoaded = false, diagnosticHelperPresent = false;
+        ArtEvidenceIntegration diagnostics = null;
         string fixturePath = Path.Combine(output, "NONDEPLOYABLE-" + Path.GetFileName(input));
         var retargeted = new List<string>();
+        Dictionary<string,string> originalBodies;
         using (var module = ModuleDefinition.ReadModule(input, new ReaderParameters { InMemory = true }))
         {
+            originalBodies=ArtEvidenceIntegration.BodyInventory(module);
             provider = module.Assembly.Name.Name;
             candidate = module.Types.Any(t => t.FullName == "ByzantineTroopDds.DdsHeader");
+            diagnosticHelperPresent = module.Types.Any(t => t.FullName == "ByzantineTroopDds.ArtEvidence");
             if (provider != "ByzantineUnits" && provider != "ByzantinePreview"&&provider!="ByzantineBorderRiderActions"&&provider!="ByzantineIconBearerController"&&provider!="ByzantineTeamHeraldry") throw new ArgumentException("Unsupported troop art provider.");
             var host = (AssemblyNameReference)module.ImportReference(typeof(FixtureHost)).Scope;
             foreach (TypeReference reference in module.GetTypeReferences())
             {
-                if (!BoundaryTypes.Contains(reference.FullName)) continue;
+                bool diagnosticBoundary=ArtEvidenceIntegration.BoundaryTypes.Contains(reference.FullName);
+                if (!BoundaryTypes.Contains(reference.FullName) && !diagnosticBoundary) continue;
                 if (!reference.Scope.Name.StartsWith("UnityEngine", StringComparison.Ordinal) &&
-                    reference.Scope.Name != "ByzantineTeamHeraldry" && reference.Scope.Name != "SHCDESE") continue;
+                    reference.Scope.Name != "ByzantineTeamHeraldry" && reference.Scope.Name != "SHCDESE" &&
+                    !(diagnosticBoundary && reference.Scope.Name.StartsWith("BepInEx",StringComparison.Ordinal))) continue;
                 retargeted.Add(reference.FullName);
                 reference.Scope = host;
             }
+            if(artEvidenceMode && diagnosticHelperPresent) ArtEvidenceIntegration.AddNondeployableClock(module);
             module.Write(fixturePath);
+        }
+        using(var copied=ModuleDefinition.ReadModule(fixturePath,new ReaderParameters { InMemory=true }))
+        {
+            Dictionary<string,string> copiedBodies=ArtEvidenceIntegration.BodyInventory(copied);
+            foreach(var pair in originalBodies)
+                if(!copiedBodies.TryGetValue(pair.Key,out string shape)||shape!=pair.Value)throw new InvalidDataException("Fixture changed original method body: "+pair.Key);
+            int expectedAdded=artEvidenceMode&&diagnosticHelperPresent?4:0;
+            if(copiedBodies.Count!=originalBodies.Count+expectedAdded)throw new InvalidDataException("Undeclared fixture method body addition.");
+            File.WriteAllText(Path.Combine(output,"fixture-body-preservation.json"),JsonSerializer.Serialize(new { schema="troop_dds_fixture_original_body_preservation/1",passed=true,originalMethods=originalBodies.Count,addedNondeployableClockMethods=expectedAdded,originalBodyHashes=originalBodies },new JsonSerializerOptions {WriteIndented=true})+"\n");
         }
 
         var context = new FixtureContext(dependencies);
         try
         {
             Assembly assembly = context.LoadFromAssemblyPath(fixturePath);
+            if(artEvidenceMode && diagnosticHelperPresent) diagnostics=ArtEvidenceIntegration.Start(assembly,provider,output,Check,guardUnaccountedRed);
             if(provider!="ByzantineUnits"&&provider!="ByzantinePreview")
             {
                 AncillaryAudit.Run(assembly,provider,output,Check,materialGapRed);
@@ -219,6 +236,9 @@ internal static class FixtureHost
             }
 
             Audited:
+            if(diagnostics!=null) diagnostics.Finish(Check);
+            if(guardUnaccountedRed && diagnostics!=null) Record("art-evidence/actual_guard_silent_measurement_fallback_is_unaccounted_RED",false);
+            if(artEvidenceMode && !diagnosticHelperPresent) Record("art-evidence/baseline_actual_art_entry_has_no_merged_diagnostic_records",false);
             if(context.CapturedPlatformAssembliesLoaded)throw new InvalidOperationException("Captured framework assembly escaped the host platform boundary.");
             void Record(string name, bool passed) { checks.Add(new { name, passed }); Console.WriteLine((passed ? "PASS " : "RED ") + name); }
             void Check(bool passed, string name) { Record(name, passed); if (!passed) throw new InvalidOperationException(name); }
@@ -246,20 +266,23 @@ internal static class FixtureHost
         catch (Exception error) { failure = Unwrap(error).ToString(); Console.Error.WriteLine("FAIL " + failure); }
         finally { context.Unload(); }
         bool expectedRed=!candidate&&failure!=null&&(failure.Contains("expected page",StringComparison.Ordinal)||failure.Contains("no pages",StringComparison.Ordinal)||failure.Contains("No page0.png",StringComparison.Ordinal)||failure.Contains("PNG decoding is forbidden",StringComparison.Ordinal)||failure.Contains("Incomplete/invalid Border Rider table",StringComparison.Ordinal)||failure.Contains("Expected baseline material ownership RED",StringComparison.Ordinal));
-        bool passed = candidate ? failure == null && demandLoaded : expectedRed;
+        bool expectedArtEvidenceRed=artEvidenceMode&&!diagnosticHelperPresent&&failure==null;
+        bool expectedGuardUnaccountedRed=guardUnaccountedRed&&diagnostics!=null&&failure==null;
+        expectedRed|=expectedArtEvidenceRed||expectedGuardUnaccountedRed;
+        bool passed = candidate ? failure == null && demandLoaded && !expectedArtEvidenceRed && !expectedGuardUnaccountedRed : expectedRed;
         File.WriteAllText(Path.Combine(output, "report.json"), JsonSerializer.Serialize(new
         {
-            schema = "troop_dds_actual_entrypoint_clr_fixture/1", provider, candidate, passed, expectedRed,materialGapRed, demandLoaded, behaviorPassed = failure == null, failure,
+            schema = "troop_dds_actual_entrypoint_clr_fixture/1", provider, candidate, passed, expectedRed,materialGapRed, artEvidenceMode,diagnosticHelperPresent,expectedArtEvidenceRed,guardUnaccountedRed,expectedGuardUnaccountedRed,demandLoaded, behaviorPassed = failure == null, failure,
             inputSha256 = Hash(input), fixtureSha256 = Hash(fixturePath), retargeted = retargeted.Distinct().Order().ToArray(), stages, helperStages, checks,
             finalBoundarySnapshot=UnityEngine.FixtureUnity.Snapshot(),duplicateDestroyRequests=UnityEngine.FixtureUnity.DuplicateDestroyRequests,
             loaderBodyReplacedByFixture = false, parserBodyReplacedByFixture = false, getterBodyReplacedByFixture = false, previewReleaseBodyReplacedByFixture = false,
             fixtureHostPlatform=new { hostCoreLibrary=typeof(object).Assembly.FullName, context.PlatformAssemblyNames,context.PlatformSubstitutions,context.CapturedPlatformAssembliesLoaded },
-            limits = "Nondeployable .NET CLR fixture. Only declared Unity art types, SE TextureExtensions.LoadDds and Heraldry capture types retarget to managed stubs. Synthetic DDS-only files and original input manifest/table/parser/preflight/hash/metadata/getter/cleanup bodies execute. Full hashes use the actual merged FastHash real Windows BCrypt path, not a digest stub. Captured Mono BCL is never executed inside this .NET host. This does not establish real Pfim parsing, GPU upload/pixels/native destruction timing, complete original asset/map identity, hooks/native forwarding, live startup/memory, Heraldry rendering or author acceptance. Units has no explicit runtime release owner: tests call the existing helper directly; Preview exercises actual owner Release. ResidentRgbaBytes is a historical theoretical RGBA estimate, not DDS residency; stub Decodes denotes compressed upload attempts."
+            limits = "Nondeployable .NET CLR fixture. Declared Unity art types, SE TextureExtensions.LoadDds, Heraldry capture types and named managed BepInEx/SE diagnostic identity/time types retarget to host stubs. Art evidence mode appends one nondeployable IArtClock implementation and installs an explicit controlled session through a listed private scalar-field boundary; actual merged helper and transformed provider method bodies are retained. Synthetic DDS-only files and original input manifest/table/parser/preflight/hash/metadata/getter/cleanup bodies execute. Full hashes use the actual merged FastHash real Windows BCrypt path, not a digest stub. Captured Mono BCL is never executed inside this .NET host. Actual Awake/native replay, real production time-capability success, Pfim parsing, GPU upload/pixels/native destruction timing, complete original asset/map identity, hooks/native forwarding, live startup/memory, Heraldry rendering and author acceptance are unproven. Units has no explicit runtime release owner: tests call the existing helper directly; Preview exercises actual owner Release. ResidentRgbaBytes is a historical theoretical RGBA estimate, not DDS residency; stub Decodes denotes compressed upload attempts."
         }, new JsonSerializerOptions { WriteIndented = true }) + "\n");
         return passed ? 0 : 1;
     }
 
-    private static object Load(Assembly assembly, Type loader, string directory, string provider, string key = "fixture")
+    internal static object Load(Assembly assembly, Type loader, string directory, string provider, string key = "fixture")
     {
         Type fileType = assembly.GetType(provider + ".CarrierFile", true);
         object file;
@@ -282,7 +305,7 @@ internal static class FixtureHost
         return method.Invoke(null, arguments);
     }
 
-    private static void Release(Assembly assembly, object art, Type helper, Type frameType, string provider)
+    internal static void Release(Assembly assembly, object art, Type helper, Type frameType, string provider)
     {
         if (provider == "ByzantinePreview")
         {
@@ -297,7 +320,7 @@ internal static class FixtureHost
         helper.GetMethod("ReleaseFrames", Members).Invoke(null, new object[] { owned });
     }
 
-    private static object Get(object host, string name) => host.GetType().GetProperty(name, Members).GetValue(host);
+    internal static object Get(object host, string name) => host.GetType().GetProperty(name, Members).GetValue(host);
     private static Exception Observe(Action action) { try { action();return null; } catch(Exception error) { return Unwrap(error); } }
     private static Dictionary<string, long> Statistics(Type helper)
     {
@@ -307,7 +330,7 @@ internal static class FixtureHost
     private static Exception Unwrap(Exception error) { while (error is TargetInvocationException && error.InnerException != null) error = error.InnerException; return error; }
     private static bool Rejects(Action action, Type expected) { try { action(); return false; } catch (Exception error) { return expected.IsAssignableFrom(Unwrap(error).GetType()); } }
     private static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
-    private static void WriteAtlas(string directory)
+    internal static void WriteAtlas(string directory)
     {
         Directory.CreateDirectory(directory);
         for (int i = 0; i < 2; i++)
@@ -423,6 +446,7 @@ internal static class FixtureHost
                 return host;
             }
             if(name.Name=="SHCDESE"||name.Name=="Assembly-CSharp")throw new InvalidOperationException("Undeclared game or Script Extender executable dependency: "+name.Name);
+            if(name.Name.StartsWith("BepInEx",StringComparison.Ordinal))throw new InvalidOperationException("Undeclared captured BepInEx executable dependency: "+name.Name);
             if (paths.TryGetValue(name.Name, out string path)) return LoadFromAssemblyPath(Path.GetFullPath(path));
             return null;
         }
@@ -433,6 +457,9 @@ internal sealed record FixtureSnapshot(int Textures, int Materials, int Sprites,
 
 namespace UnityEngine
 {
+    public class Component:Object { }
+    public class Behaviour:Component { }
+    public class MonoBehaviour:Behaviour { }
     public enum TextureFormat { RGBA32 = 4, DXT1=10,DXT5=12,BC7=25 }
     public enum FilterMode { Point = 0, Bilinear = 1 }
     public enum TextureWrapMode { Repeat = 0, Clamp = 1 }
@@ -453,7 +480,17 @@ namespace UnityEngine
     public class Object
     {
         public string name { get; set; }
-        public HideFlags hideFlags { get; set; }
+        private HideFlags storedHideFlags;
+        public HideFlags hideFlags
+        {
+            get=>storedHideFlags;
+            set
+            {
+                int ordinal=++FixtureUnity.KeepOrdinal;
+                if(FixtureUnity.FailKeepOrdinal==ordinal)throw new InvalidOperationException("injected Keep failure");
+                storedHideFlags=value;
+            }
+        }
         public bool Destroyed { get; private set; }
         public bool Persistent { get; private set; }
         public static void DontDestroyOnLoad(Object value) { if (!ReferenceEquals(value, null)) value.Persistent = true; }
@@ -545,9 +582,9 @@ namespace UnityEngine
     {
         internal static readonly List<Object> Objects = new();
         internal static readonly List<FixtureHeraldryCapture> Captures = new();
-        internal static int Decodes, Destroys, FailDecodeOrdinal,FailMaterialLevel=-1,FailCaptureOrdinal,DuplicateDestroyRequests,MaterialSetOrdinal;
+        internal static int Decodes, Destroys, FailDecodeOrdinal,FailMaterialLevel=-1,FailCaptureOrdinal,DuplicateDestroyRequests,MaterialSetOrdinal,KeepOrdinal,FailKeepOrdinal;
         internal static bool FailSprite,AllowPngDecode;
-        internal static void Reset() { Objects.Clear(); Captures.Clear(); Decodes = 0; Destroys = 0; FailDecodeOrdinal = 0;FailMaterialLevel=-1;FailSprite=false;FailCaptureOrdinal=0;MaterialSetOrdinal=0;AllowPngDecode=false; SystemInfo.maxTextureSize = 4096; ByzantineTeamHeraldry.StandingPreview.SetContext(null); }
+        internal static void Reset() { Objects.Clear(); Captures.Clear(); Decodes = 0; Destroys = 0; FailDecodeOrdinal = 0;FailMaterialLevel=-1;FailSprite=false;FailCaptureOrdinal=0;MaterialSetOrdinal=0;KeepOrdinal=FailKeepOrdinal=0;AllowPngDecode=false; SystemInfo.maxTextureSize = 4096; ByzantineTeamHeraldry.StandingPreview.SetContext(null); }
         internal static FixtureSnapshot Snapshot() => new(Objects.OfType<Texture2D>().Count(), Objects.OfType<Material>().Count(), Objects.OfType<Sprite>().Count(), Decodes, Destroys, Objects.Count(o => !o.Destroyed));
     }
 }
@@ -579,6 +616,7 @@ namespace SHCDESE.Extensions
         public static UnityEngine.Texture2D LoadDds(byte[] bytes)
         {
             UnityEngine.FixtureUnity.Decodes++;
+            FixtureArtClock.AdvanceUpload();
             if(UnityEngine.FixtureUnity.FailDecodeOrdinal==UnityEngine.FixtureUnity.Decodes)return null;
             uint code=BitConverter.ToUInt32(bytes,84);
             UnityEngine.TextureFormat format=code==0x31545844?UnityEngine.TextureFormat.DXT1:code==0x35545844?UnityEngine.TextureFormat.DXT5:

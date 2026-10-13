@@ -16,6 +16,7 @@ internal sealed class HelperMerge
 
     public void Copy()
     {
+        ValidateArtGuard(source);
         var natives = Program.Types(source.Types).SelectMany(t => t.Methods).Where(m => m.HasPInvokeInfo).ToArray();
         if (natives.Length > 0) ValidateCrypto(source);
         Program.Require(source.ModuleReferences.All(r => r.Name == "bcrypt.dll"), "Only reviewed Windows crypto native imports permitted");
@@ -105,6 +106,48 @@ internal sealed class HelperMerge
                 Program.Require(actual.IsPublic || actual.IsAssembly || actual.IsFamilyOrAssembly, "Illegal original private/protected field access: " + actual.FullName);
             }
         }
+    }
+
+    internal static void ValidateArtGuard(ModuleDefinition source)
+    {
+        var guard=Program.Types(source.Types).SingleOrDefault(t=>t.FullName=="ByzantineTroopDds.ArtScopeGuard");
+        if(guard==null)return;
+        // Exact scalar-only accounting exception. No arbitrary guard state,
+        // initialization, retained resources, dependency or callable surface.
+        Program.Require(guard.IsPublic&&guard.IsAbstract&&guard.IsSealed&&!guard.HasNestedTypes&&!guard.HasInterfaces&&!guard.HasEvents,"Compiled art guard type contract differs");
+        Program.Require(guard.Fields.Count==2&&guard.Fields.Select(f=>f.Name).OrderBy(n=>n,StringComparer.Ordinal).SequenceEqual(new[]{"faults","unreported"})&&guard.Fields.All(f=>f.FieldType.FullName=="System.Int64"&&f.Attributes==(FieldAttributes.Private|FieldAttributes.Static)&&!f.HasConstant&&!f.HasMarshalInfo&&!f.HasCustomAttributes&&(f.InitialValue==null||f.InitialValue.Length==0)&&f.Offset==-1),"Only the two reviewed private static Int64 guard counters permitted");
+        string[] publicSignatures={
+            "ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::Begin(System.String,System.String)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::Complete(ByzantineTroopDds.ArtOperation,System.Int64,System.Int64)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::Fail(ByzantineTroopDds.ArtOperation,System.Exception)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::Dispose(ByzantineTroopDds.ArtOperation)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::Summary(System.String)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::BootstrapOwner(BepInEx.BaseUnityPlugin,System.Boolean)",
+            "System.Void ByzantineTroopDds.ArtScopeGuard::Bootstrap(System.Boolean)",
+            "System.Int64 ByzantineTroopDds.ArtScopeGuard::Bytes(System.Byte[])",
+            "System.Int64 ByzantineTroopDds.ArtScopeGuard::StreamBytes(System.IO.Stream)",
+            "System.Int64 ByzantineTroopDds.ArtScopeGuard::DiagnosticPayloadBytes(UnityEngine.Texture2D)",
+            "System.Byte[] ByzantineTroopDds.ArtScopeGuard::ReadAll(System.String)",
+            "System.Byte[] ByzantineTroopDds.ArtScopeGuard::ReadPrefix(System.String)",
+            "System.String ByzantineTroopDds.ArtScopeGuard::HashStream(System.IO.Stream,System.String,System.Int64)",
+            "System.Int64 ByzantineTroopDds.ArtScopeGuard::get_GuardFaults()",
+            "System.Int64 ByzantineTroopDds.ArtScopeGuard::get_GuardUnreported()"
+        };
+        string[] privateSignatures={"System.Void ByzantineTroopDds.ArtScopeGuard::RecordFault(System.String,System.Exception)"};
+        Program.Require(guard.Methods.Count==publicSignatures.Length+privateSignatures.Length&&publicSignatures.All(s=>guard.Methods.Count(m=>m.FullName==s&&m.IsPublic)==1)&&privateSignatures.All(s=>guard.Methods.Count(m=>m.FullName==s&&m.IsPrivate)==1),"Exact reviewed art guard methods/access differ");
+        Program.Require(guard.Methods.All(m=>m.IsStatic&&m.HasBody&&!m.HasThis&&!m.ExplicitThis&&!m.HasGenericParameters&&!m.HasPInvokeInfo&&!m.HasSecurityDeclarations&&m.Name!=".cctor"),"Art guard may not initialize state or declare instance/native/generic methods");
+        Program.Require(guard.Properties.Count==2&&guard.Properties.Select(p=>p.Name).OrderBy(n=>n,StringComparer.Ordinal).SequenceEqual(new[]{"GuardFaults","GuardUnreported"}),"Exact two scalar guard properties required");
+        foreach(var property in guard.Properties)
+        {
+            var getter=guard.Methods.Single(m=>m.Name=="get_"+property.Name);
+            Program.Require(property.PropertyType.FullName=="System.Int64"&&property.Attributes==PropertyAttributes.None&&!property.HasConstant&&!property.HasParameters&&!property.HasOtherMethods&&!property.HasCustomAttributes&&property.GetMethod==getter&&property.SetMethod==null&&getter.IsGetter,"Guard scalar properties must remain public static getter-only");
+            var instructions=getter.Body.Instructions;
+            Program.Require(instructions.Count==3&&instructions[0].OpCode==OpCodes.Ldsflda&&instructions[0].Operand==guard.Fields.Single(f=>f.Name==(property.Name=="GuardFaults"?"faults":"unreported"))&&instructions[1].OpCode==OpCodes.Call&&instructions[1].Operand is MethodReference read&&read.FullName=="System.Int64 System.Threading.Interlocked::Read(System.Int64&)"&&instructions[2].OpCode==OpCodes.Ret,"Guard scalar getter must only atomically read its declared counter");
+        }
+        // RecordFault is the terminal emitter: it may use only direct ArtEvidence
+        // calls, never invoke itself or another guard wrapper recursively.
+        var fault=guard.Methods.Single(m=>m.Name=="RecordFault");
+        Program.Require(!fault.Body.Instructions.Any(i=>i.Operand is MethodReference m&&m.DeclaringType.FullName==guard.FullName),"Recursive/wrapped guard-fault reporting forbidden");
     }
 
     public void ReplaceBody(MethodDefinition destination, string templateFullName)

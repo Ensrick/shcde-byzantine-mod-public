@@ -48,7 +48,7 @@ def run(command,log):
 def source_hashes():
     files=[HERE/name for name in ('Program.cs','Metadata.cs','HelperMerge.cs','Tool.csproj','Templates.csproj','release.py','asset_gate.py','header_controls.py')]
     files += [HERE/'Templates'/f'{provider}.cs' for provider in PROVIDERS]
-    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','Helpers.csproj')]
+    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','ArtEvidence.cs','Helpers.csproj')]
     files += [HERE.parent/'design'/name for name in ('ASSET_CENSUS.json','MANIFEST_REGISTRY_AUDIT.json','METHOD_MIGRATION_SITES.json','PROVIDER_BASELINES.json')]
     files += [REPO/'runtime/startup-hash-20261012/FastHash.cs']
     files += [HERE.parent/'release'/'capture_stack.py']
@@ -86,9 +86,24 @@ def main():
         audit=work/'audit.json';run(['dotnet',tool,'audit',stack,before,audit],work/'audit.log');data=json.loads(audit.read_text())
         recipe={'schema':'troop_dds_transform/1','provider':provider,'beforeSHA256':dependencies[target],'beforeVersion':old,'afterVersion':new,'target':target,'versionKind':'library' if provider=='ByzantineTeamHeraldry' else 'plugin','addSeReference':provider=='ByzantineTeamHeraldry','helperSHA256':'','helperAssemblyName':'ByzantineTroopDds.Helpers','dependencies':dependencies,'assetContractPath':'asset-contract.json','assetContractSHA256':sha(out/'asset-contract.json'),'assetContractSchema':contract['schema'],'edits':[],'bodies':[]}
         recipe.update(originalArtBaselinePath=str(baseline),originalArtBaselineIndexSHA256=BASELINE_HASH,installationStackBaselinePath=source_context['installationStackBaseline'],installationStackBaselineIndexSHA256=source_context['installationStackBaselineIndexSHA256'],installationStackBaselineSchema=source_context['installationStackBaselineSchema'])
-        if provider=='ByzantineTeamHeraldry':recipe.update(beforeInformationalVersion='0.1.0+b2764241ce0b2effe2da3f0dbdac77876c5b056f',afterInformationalVersion='0.1.1+troop-dds-20261012')
+        # Exact audit recommendations are validated independently by the transform;
+        # no loaded flag supplies a true startup/time context.
+        diagnostics=data['recommendedArtDiagnostics'];bootstraps=data['recommendedArtBootstraps'];notices=data['recommendedArtNoticeBodies']
+        assert all(not row['Ready'] for row in bootstraps),'Unproven tick readiness forbidden'
+        versions=[row['arguments'][0] for row in data['assemblyVersionAttributes']
+                  if row['type']=='System.Reflection.AssemblyInformationalVersionAttribute']
+        assert len(versions)==1,'Captured provider informational-version identity must be unique'
+        recipe.update(artEvidenceIntegration=True,addBepInExReference=provider=='ByzantineTeamHeraldry',
+                      beforeInformationalVersion=versions[0],
+                      afterInformationalVersion=('0.1.1' if provider=='ByzantineTeamHeraldry' else new)+'+troop-dds-20261012',
+                      artDiagnostics=diagnostics,artBootstraps=bootstraps)
+        notice_bodies={row['method']:row for row in notices}
+        assert len(notice_bodies)==len(notices),'Duplicate art notice body recommendation'
         for m in data['methods']:
-            match=next((value for key,value in BODY_NAMES[provider].items() if key+'(' in m['method']),None)
+            notice=notice_bodies.get(m['method'])
+            if notice:
+                assert notice['token']==m['token'] and notice['beforeBodySHA256']==m['bodySHA256'],'Notice original body differs'
+            match=notice['templateName'] if notice else next((value for key,value in BODY_NAMES[provider].items() if key+'(' in m['method']),None)
             if match:
                 # Completed from compiler audit after building this exact template.
                 recipe['bodies'].append({'method':m['method'],'token':m['token'],'beforeBodySHA256':m['bodySHA256'],'templateName':match,'templateMethod':''});continue
@@ -97,8 +112,9 @@ def main():
                     recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='string',after=i['operand'].replace('.png','.dds')))
                 elif provider=='ByzantinePreview' and 'HopliteAppearanceArt::Preflight(' in m['method'] and i['operand']=='System.Byte[] ByzantineStartupHash.HeaderOnly::Read(System.String)':
                     recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='call',after='System.Byte[] ByzantineTroopDds.DdsHeader::ReadPrefix(System.String)'))
-                elif i['opCode']=='ldstr' and ('png_bytes=' in i['operand'] or i['operand']=='|decodes='):
-                    recipe['edits'].append(dict(method=m['method'],token=m['token'],index=i['index'],offset=i['offset'],opCode=i['opCode'],before=i['operand'],kind='string',after=i['operand'].replace('png_bytes=','dds_bytes=').replace('|decodes=','|upload_attempts=')))
+                # The isolated metadata Console block and capped Ready/Failure
+                # notices are replaced by owner-channel diagnostics. Their old
+                # labels therefore have no remaining operand-edit target.
         recipepath=out/(provider+'.recipe.json');write(recipepath,recipe)
         public=work/'public-ref'/before.name
         run(['dotnet',tool,'ref',stack,before,public,recipepath],work/'public-ref.log')
