@@ -21,6 +21,14 @@ DLLs, 25 preserved logs, receipts, git history, Codex/Claude transcripts; advers
 - **The 19:06 session contradicts the R139 claim.** VANGUARD_ROUTE lines show state-101 Vanguards at delay 2 drawn as
   walk (1447, 1450) and at delay 1 drawn as run (1454, 1461); native run frames pass through in states 4/8/11/106.
 
+- **The 20:43-21:33 session reproduces it on the same bytes** (Units 178aedb3; log 0ADBC14B, preserved in
+  `_work/critical-20261012/evidence-2043/`). Five state-101 VANGUARD_ROUTE lines show crossbowDelay 2 throughout:
+  - delay 2 drawn as walk at lines 1604 and 1612 (native 287 remapped to art 31);
+  - delay 1 drawn as run at lines 1616 and 1695 (art 302 and 278).
+
+  The Icon Bearer controller's 63 sampled state-101 paints all read delay 2 = crossbow 2 on the walk bank (IBDIAG).
+  This is the delay at draw time only; travel was not measured.
+
 ## Why it keeps failing
 
 - **Delay mistaken for gait.** The Vanguard's Skirmisher carrier, the Archer and the Healer run on a plain move with a
