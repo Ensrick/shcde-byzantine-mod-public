@@ -26,7 +26,8 @@ def main(args):
     out.mkdir(parents=True)
     original = REPO / '_work/bc7-dds-20261012/baseline'
     authorization = REPO / '_work/bc7-dds-20261012/reviewed-landscape-stack-delta.json'
-    source_paths = [HERE / 'capture_stack.py', HERE / 'test_capture_stack.py', HERE.parent / 'transform/Program.cs', HERE.parent / 'transform/release.py', authorization,
+    runtime_authorization = REPO / '_work/bc7-dds-20261012/reviewed-installation-stack-runtime-log-delta.json'
+    source_paths = [HERE / 'capture_stack.py', HERE / 'test_capture_stack.py', HERE.parent / 'transform/Program.cs', HERE.parent / 'transform/release.py', authorization, runtime_authorization,
                     original / 'index.json', original / 'protected-inventory.json', original / 'executable-stack.json', original / 'art-inventory.json']
     before = {str(p): c.sha(p) for p in source_paths}
     tests = []
@@ -122,6 +123,67 @@ def main(args):
         refused('current-partial-state', lambda: c.validate_context(original, fixture, seal(state='INCOMPLETE')))
         refused('wrong-current-index-SHA', lambda: c.validate_context(original, fixture, '0' * 64))
     refused('real-filesystem-rejects-missing-native-copies', lambda: c.validate_context(original, fixture, seal()))
+
+    runtime_auth, _ = c.authorization_context(REPO, runtime_authorization, c.RUNTIME_LOG_AUTHORIZATION_SHA)
+    runtime_logs = c.reviewed_runtime_logs(runtime_auth, c.RUNTIME_LOG_AUTHORIZATION_SHA)
+    logged_protected = current_protected | {r['target']: r['afterSHA256'] for r in runtime_logs}
+    def log_delta(protected=logged_protected, rows=runtime_logs):
+        return c.validate_delta(old_protected, old_stack, art, protected, current_stack, auth['allowedChanges'], rows)
+    logged_drift = log_delta()
+    assert (logged_drift['allowedInstalledTargets'], logged_drift['actualChangedFiles'], logged_drift['unchangedAuthorizedTargets'], logged_drift['runtimeLogAdditions']) == (19, 18, 1, 2)
+    passed('exact-two-runtime-log-additions-separate-from18-installed-changes', log_delta)
+    refused('historical-authorization-still-refuses-two-log-additions', lambda: delta(logged_protected))
+    for name, mutate in (
+        ('third-runtime-log', lambda d: d.update({'BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261013T9999999999999Z.log': '0' * 64})),
+        ('reviewed-log-hash-churn', lambda d: d.update({runtime_logs[0]['target']: '0' * 64})),
+        ('original-removal-with-logs', lambda d: d.pop(next(iter(old_protected)))),
+        ('log-executable-rename', lambda d: d.update({runtime_logs[0]['target'][:-4] + '.dll': d.pop(runtime_logs[0]['target'])}))):
+        changed = logged_protected.copy(); mutate(changed)
+        refused(name, lambda changed=changed: log_delta(changed))
+    for name, mutate in (
+        ('runtime-log-wildcard-grant', lambda d: d['allowedRuntimeLogAdditions'][0].update(target='BepInEx/plugins/ByzantineIconBearerController/diagnostics/*.log')),
+        ('runtime-log-size-grant', lambda d: d['allowedRuntimeLogAdditions'][0].update(bytes=1)),
+        ('runtime-log-provider-grant', lambda d: d['runtimeLogGenerator'].update(providerSHA256='0' * 64)),
+        ('runtime-log-original-approval-bytes', lambda d: d.update(originalReviewedAuthorizationUTF8=d['originalReviewedAuthorizationUTF8'] + ' '))):
+        changed = copy.deepcopy(runtime_auth); mutate(changed)
+        refused(name, lambda changed=changed: c.reviewed_runtime_logs(changed, c.RUNTIME_LOG_AUTHORIZATION_SHA))
+
+    game = Path(old_index['game'])
+    log_records = []
+    for approved in runtime_logs:
+        source = c.within(game, approved['target']); info = c.runtime_log_file(source, approved)
+        source_paths.append(source); before[str(source)] = c.sha(source)
+        copy_path = 'runtime-log-evidence/' + approved['target']
+        c.stable_copy(source, c.within(fixture, copy_path), approved['afterSHA256'])
+        stamp = {'bytes': info['bytes'], 'mtimeNs': info['mtimeNs']}
+        log_records.append({'target': approved['target'], 'copy': copy_path, 'sha256': approved['afterSHA256'], 'bytes': approved['bytes'],
+                            'sourceStatBefore': stamp, 'sourceStatAfter': stamp, 'stableDuringCopy': True, 'copyMatchesSource': True, 'strictUTF8': True})
+    log_evidence = {'schema': 'troop_dds_runtime_log_evidence/1', 'records': log_records}
+    c.write(fixture / 'runtime-log-evidence.json', log_evidence)
+    c.write(fixture / 'protected-inventory.json', logged_protected)
+    c.write(fixture / 'drift.json', logged_drift)
+    (fixture / 'reviewed-unowned-stack-delta.json').write_bytes(runtime_authorization.read_bytes())
+    logged_value = copy.deepcopy(value)
+    logged_value.update(protectedFiles=len(logged_protected), runtimeLogAdditions=2, runtimeLogEvidenceSHA256=c.sha(fixture / 'runtime-log-evidence.json'))
+    for name, field in (('protected-inventory.json', 'protectedInventorySHA256'), ('drift.json', 'driftSHA256'), ('reviewed-unowned-stack-delta.json', 'reviewedAuthorizationSHA256')):
+        logged_value[field] = c.sha(fixture / name)
+    with mock.patch.object(c, 'sha', fixture_hash), mock.patch.object(c, 'paths', fixture_paths):
+        passed('schema2-context-exact-UTF8-log-copies-controlled-native-boundary', lambda: c.validate_context(original, fixture, seal(logged_value)))
+        wrong = copy.deepcopy(logged_value); wrong['runtimeLogEvidenceSHA256'] = '0' * 64
+        refused('runtime-evidence-index-pin', lambda: c.validate_context(original, fixture, seal(wrong)))
+    bad_evidence = copy.deepcopy(log_evidence); bad_evidence['records'][0]['copy'] += '.dll'
+    c.write(fixture / 'runtime-log-evidence.json', bad_evidence)
+    wrong = copy.deepcopy(logged_value); wrong['runtimeLogEvidenceSHA256'] = c.sha(fixture / 'runtime-log-evidence.json')
+    refused('runtime-copy-executable-alias', lambda: c.validate_runtime_log_evidence(fixture, wrong, runtime_logs))
+    c.write(fixture / 'runtime-log-evidence.json', log_evidence)
+    extra = fixture / 'runtime-log-evidence/unlisted.log'; extra.write_text('unlisted')
+    refused('third-copied-runtime-log', lambda: c.validate_runtime_log_evidence(fixture, logged_value, runtime_logs))
+    extra.rename(fixture / 'unlisted-runtime-log-refusal-preserved.log')
+    invalid = out / 'invalid-utf8.log'; invalid.write_bytes(b'\xff')
+    bad_row = {'afterSHA256': c.sha(invalid), 'bytes': 1}
+    refused('strict-UTF8-decoder-real-boundary', lambda: c.runtime_log_file(invalid, bad_row))
+    changed_log = out / 'changed-runtime-log.log'; changed_log.write_bytes(b'changed')
+    refused('real-log-copy-hash-churn', lambda: c.runtime_log_file(changed_log, runtime_logs[0]))
 
     source = out / 'tiny-source.bin'; source.write_bytes(b'unchanged original source')
     target = out / 'tiny-copy.bin'

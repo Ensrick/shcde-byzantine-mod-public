@@ -17,6 +17,7 @@ import sys
 
 ORIGINAL_SHA = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
 AUTHORIZATION_SHA = 'beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6'
+RUNTIME_LOG_AUTHORIZATION_SHA = '87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8'
 RECEIPT_SHA = '9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968'
 SCHEMA = 'troop_dds_installation_stack_baseline/1'
 EXECUTABLE = {'.dll', '.exe', '.so', '.dylib'}
@@ -29,6 +30,11 @@ TARGET_HASHES = {
  'BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll':'ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559',
  'BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll':'e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2',
  'BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll':'cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f'}
+RUNTIME_LOG_ADDITIONS = [
+ {'target':'BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261013T0006342850773Z.log',
+  'beforeAbsent':True,'afterSHA256':'05e2661c6bc81bf5d29d6bf6b0b561570f8d003ea8fbb30656073585dd96a9b0','bytes':3343,'encoding':'utf-8'},
+ {'target':'BepInEx/plugins/ByzantineIconBearerController/diagnostics/session-20261013T0143481241985Z.log',
+  'beforeAbsent':True,'afterSHA256':'b04f62493072cabada559d7ade5a4bbea2609572d3f4befa3b49aa6e4d88c93a','bytes':656037,'encoding':'utf-8'}]
 
 
 def require(value, message):
@@ -169,11 +175,33 @@ def original_context(original):
     return index, protected, stack, art
 
 
+def reviewed_runtime_logs(value, expected):
+    require(value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA, 'Unreviewed authorization original context')
+    if expected == AUTHORIZATION_SHA:
+        require(value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/1'
+                and not value.get('allowedRuntimeLogAdditions'), 'Historical authorization cannot grant runtime logs')
+        return []
+    require(expected == RUNTIME_LOG_AUTHORIZATION_SHA and value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/2',
+            'Unreviewed authorization hash/schema')
+    raw = value['originalReviewedAuthorizationUTF8']
+    require(value['originalReviewedAuthorizationSHA256'] == AUTHORIZATION_SHA
+            and hashlib.sha256(raw.encode('utf-8')).hexdigest() == AUTHORIZATION_SHA, 'Original reviewed authorization bytes changed')
+    base = json.loads(raw)
+    require(base['schema'] == 'troop_dds_reviewed_unowned_stack_delta/1'
+            and base['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA
+            and value['allowedChanges'] == base['allowedChanges'] and value['sourceReceipt'] == base['sourceReceipt'],
+            'Original19 reviewed rows/source receipt changed')
+    require(value['allowedRuntimeLogAdditions'] == RUNTIME_LOG_ADDITIONS, 'Only exact two reviewed runtime logs allowed')
+    provider = value['runtimeLogGenerator']
+    require(provider['providerTarget'] == 'BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll'
+            and provider['providerSHA256'] == TARGET_HASHES[provider['providerTarget']], 'Runtime log provider identity differs')
+    return value['allowedRuntimeLogAdditions']
+
+
 def authorization_context(repo, path, expected):
-    require(expected == AUTHORIZATION_SHA and sha(path) == expected, 'Unreviewed authorization hash')
+    require(expected in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA) and sha(path) == expected, 'Unreviewed authorization hash')
     value = read(path)
-    require(value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/1'
-            and value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA, 'Unreviewed authorization schema/context')
+    reviewed_runtime_logs(value, expected)
     receipt = value['sourceReceipt']
     require(receipt['sha256'] == RECEIPT_SHA, 'Source receipt pin changed')
     receipt_path = within(repo, receipt['path'])
@@ -210,9 +238,13 @@ def owned_identity(repo, old_index, art):
             'originalArtFilesUnchanged': len(art), 'allOriginalOwnedInputsUnchanged': True}
 
 
-def validate_delta(old_protected, old_stack, art, current_protected, current_stack, allowed):
+def validate_delta(old_protected, old_stack, art, current_protected, current_stack, allowed, runtime_logs=()):
     dictionaries(current_protected); dictionaries(current_stack)
-    require(set(current_protected) == set(old_protected), 'Protected path set differs')
+    require(not runtime_logs or list(runtime_logs) == RUNTIME_LOG_ADDITIONS, 'Unreviewed runtime log paths/identity')
+    additions = {r['target']: r for r in runtime_logs}
+    require(not set(additions) & set(old_protected)
+            and set(current_protected) == set(old_protected) | set(additions), 'Protected path set differs')
+    require(all(current_protected[p] == r['afterSHA256'] for p, r in additions.items()), 'Runtime log hash changed')
     require(set(current_stack) == set(old_stack), 'Executable/native path set differs')
     require(all(current_protected.get(p) == h for p, h in art.items()), 'Original troop art drift refused')
     require(all(current_stack.get(p) == h and current_protected.get(p) == h for p, h in TARGET_HASHES.items()), 'Target DLL drift refused')
@@ -222,15 +254,51 @@ def validate_delta(old_protected, old_stack, art, current_protected, current_sta
         require(old_protected.get(path) == row['beforeSHA256'] and current_protected.get(path) == row['afterSHA256'], 'Reviewed before/current hash differs: ' + path)
         if row['beforeSHA256'] != row['afterSHA256']:
             expected[path] = {'target': path, 'beforeSHA256': row['beforeSHA256'], 'afterSHA256': row['afterSHA256']}
-    delta = {p: {'target': p, 'beforeSHA256': old_protected[p], 'afterSHA256': h}
-             for p, h in current_protected.items() if old_protected[p] != h}
+    delta = {p: {'target': p, 'beforeSHA256': h, 'afterSHA256': current_protected[p]}
+             for p, h in old_protected.items() if h != current_protected[p]}
     require(delta == expected, 'Unlisted/omitted protected drift')
     changed_executables = {p for p, h in current_stack.items() if old_stack[p] != h}
     require(changed_executables == {p for p in expected if p in old_stack}, 'Unlisted executable/native drift')
     require(all(current_stack[p] == current_protected[p] for p in current_stack if p in current_protected), 'Protected/executable hash disagreement')
-    return {'allowedInstalledTargets': len(allowed), 'actualChangedFiles': len(delta),
+    result = {'allowedInstalledTargets': len(allowed), 'actualChangedFiles': len(delta),
             'unchangedAuthorizedTargets': len(allowed) - len(delta), 'changes': [delta[p] for p in sorted(delta)],
             'originalArtFilesUnchanged': len(art), 'targetDLLsUnchanged': len(TARGET_HASHES)}
+    if runtime_logs:
+        result.update({'runtimeLogAdditions': len(runtime_logs), 'runtimeLogFiles':
+                       [{'target': r['target'], 'sha256': r['afterSHA256'], 'bytes': r['bytes']} for r in runtime_logs]})
+    return result
+
+
+def runtime_log_file(path, row):
+    first = fingerprint(path)
+    require(first['sha256'] == row['afterSHA256'] and first['bytes'] == row['bytes'], 'Exact runtime log hash/size differs')
+    data = path.read_bytes()
+    data.decode('utf-8', errors='strict')
+    require(len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['afterSHA256']
+            and fingerprint(path) == first, 'Runtime log bytes/stat churned')
+    return first
+
+
+def validate_runtime_log_evidence(root, value, runtime_logs):
+    if not runtime_logs:
+        require(not value.get('runtimeLogAdditions', 0), 'Unreviewed runtime log evidence')
+        return
+    require(value['runtimeLogAdditions'] == 2 and sha(root / 'runtime-log-evidence.json') == value['runtimeLogEvidenceSHA256'],
+            'Runtime log evidence count/binding differs')
+    evidence = read(root / 'runtime-log-evidence.json')
+    require(evidence['schema'] == 'troop_dds_runtime_log_evidence/1' and len(evidence['records']) == 2,
+            'Runtime log evidence schema/count differs')
+    rows = {r['target']: r for r in evidence['records']}
+    require(len(rows) == 2 and set(rows) == {r['target'] for r in runtime_logs}, 'Runtime log evidence paths differ')
+    for approved in runtime_logs:
+        row = rows[approved['target']]
+        require(row['copy'] == 'runtime-log-evidence/' + approved['target']
+                and row['sha256'] == approved['afterSHA256'] and row['bytes'] == approved['bytes']
+                and row['sourceStatBefore'] == row['sourceStatAfter'] and row['sourceStatBefore']['bytes'] == approved['bytes']
+                and row['stableDuringCopy'] is True and row['copyMatchesSource'] is True and row['strictUTF8'] is True,
+                'Runtime log source/copy contract differs')
+        runtime_log_file(within(root, row['copy']), approved)
+    require(paths(root / 'runtime-log-evidence') == {r['target'] for r in runtime_logs}, 'Unlisted copied runtime log evidence')
 
 
 def validate_context(original, current=None, expected=None):
@@ -258,7 +326,8 @@ def validate_context(original, current=None, expected=None):
                             ('source-receipt.json', 'sourceReceiptSHA256'), ('journal.jsonl', 'journalSHA256'),
                             ('original-owned-identity.json', 'originalOwnedIdentitySHA256')):
             require(sha(root / name) == value[field], 'Current context bound artifact changed: ' + name)
-        require(value['reviewedAuthorizationSHA256'] == AUTHORIZATION_SHA and value['sourceReceiptSHA256'] == RECEIPT_SHA, 'Unreviewed current drift evidence')
+        require(value['reviewedAuthorizationSHA256'] in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA)
+                and value['sourceReceiptSHA256'] == RECEIPT_SHA, 'Unreviewed current drift evidence')
         selected = dictionaries(read(root / 'executable-stack.json'))
         protected = dictionaries(read(root / 'protected-inventory.json'))
         identity = read(root / 'original-owned-identity.json')
@@ -267,8 +336,10 @@ def validate_context(original, current=None, expected=None):
                 and identity['targetDLLHashes'] == TARGET_HASHES and len(identity['sourcePNGHashes']) == 983
                 and len(identity['sourceMetadataHashes']) == 168 and identity['allOriginalOwnedInputsUnchanged'] is True
                 and all(art.get(p) == h == protected.get(p) for p, h in (identity['sourcePNGHashes'] | identity['sourceMetadataHashes']).items()), 'Original-owned identity attestation differs')
-        allowed = read(root / 'reviewed-unowned-stack-delta.json')['allowedChanges']
-        drift = validate_delta(old_protected, old_stack, art, protected, selected, allowed)
+        authorization = read(root / 'reviewed-unowned-stack-delta.json')
+        runtime_logs = reviewed_runtime_logs(authorization, value['reviewedAuthorizationSHA256'])
+        validate_runtime_log_evidence(root, value, runtime_logs)
+        drift = validate_delta(old_protected, old_stack, art, protected, selected, authorization['allowedChanges'], runtime_logs)
         require(read(root / 'drift.json') == drift and len(selected) == value['executableFiles']
                 and len(protected) == value['protectedFiles'], 'Current drift/count mismatch')
         records = value['records']
@@ -308,9 +379,13 @@ def capture(args):
     old_index, old_protected, old_stack, art = original_context(original)
     require(str(game) == old_index['game'], 'Current game path differs from historical baseline')
     auth, receipt = authorization_context(repo, authorization, args.authorization_sha)
+    runtime_logs = reviewed_runtime_logs(auth, args.authorization_sha)
     identity = owned_identity(repo, old_index, art)
     journal = within(game, 'BepInEx/byzantine-install-journal.jsonl')
     provenance = {str(p): fingerprint(p) for p in (authorization, receipt, journal, Path(__file__).resolve(), original / 'index.json')}
+    for row in runtime_logs:
+        log = within(game, row['target'])
+        provenance[str(log)] = runtime_log_file(log, row)
     provenance.update({str(repo / 'runtime/troop-dds-20261012/design' / name): fingerprint(repo / 'runtime/troop-dds-20261012/design' / name) for name in DESIGN_HASHES})
     guard_source = within(repo, 'tools/abi/install_abi_migration.py')
     provenance[str(guard_source)] = fingerprint(guard_source)
@@ -330,9 +405,14 @@ def capture(args):
         require(members == set(old_stack), 'Complete native executable path set changed')
         native_before = {p: fingerprint(within(game, p)) for p in sorted(members)}
         current_stack = {p: r['sha256'] for p, r in native_before.items()}
-        drift = validate_delta(old_protected, old_stack, art, current_protected, current_stack, auth['allowedChanges'])
+        drift = validate_delta(old_protected, old_stack, art, current_protected, current_stack, auth['allowedChanges'], runtime_logs)
+        for row in runtime_logs:
+            require(runtime_log_file(within(game, row['target']), row) == protected_before[row['target']], 'Runtime log initial fingerprint changed')
         required = sum(r['bytes'] for r in native_before.values())
-        require(shutil.disk_usage(out).free >= required + 1024 * 1024 * 1024, 'Insufficient stack-capture disk reserve')
+        # The two new evidence files are not native/art copies, but still require
+        # physical output capacity. Keep the production1GiB reserve unchanged.
+        capture_bytes = required + sum(r['bytes'] for r in runtime_logs) + 16 * 1024 * 1024
+        require(shutil.disk_usage(out).free >= capture_bytes + 1024 * 1024 * 1024, 'Insufficient stack-capture disk reserve')
         records = []
         def copy(path):
             info = stable_copy(within(game, path), within(out, 'stack/' + path), current_stack[path])
@@ -348,6 +428,17 @@ def capture(args):
                     print('Copied native dependencies ' + str(number) + '/' + str(len(members)), flush=True)
         for source, name in ((authorization, 'reviewed-unowned-stack-delta.json'), (receipt, 'source-receipt.json'), (journal, 'journal.jsonl')):
             stable_copy(source, out / name, provenance[str(source)]['sha256'])
+        log_records = []
+        for row in runtime_logs:
+            info = stable_copy(within(game, row['target']), within(out, 'runtime-log-evidence/' + row['target']), row['afterSHA256'])
+            require(info == protected_before[row['target']], 'Runtime log source changed before copy')
+            runtime_log_file(within(out, 'runtime-log-evidence/' + row['target']), row)
+            source_stat = {'bytes': info['bytes'], 'mtimeNs': info['mtimeNs']}
+            log_records.append({'target': row['target'], 'copy': 'runtime-log-evidence/' + row['target'],
+                                'sha256': info['sha256'], 'bytes': info['bytes'], 'sourceStatBefore': source_stat,
+                                'sourceStatAfter': source_stat, 'stableDuringCopy': True, 'copyMatchesSource': True, 'strictUTF8': True})
+        if runtime_logs:
+            write(out / 'runtime-log-evidence.json', {'schema': 'troop_dds_runtime_log_evidence/1', 'records': log_records})
         write(out / 'protected-inventory.json', current_protected)
         write(out / 'executable-stack.json', current_stack)
         write(out / 'drift.json', drift)
@@ -362,13 +453,17 @@ def capture(args):
         value = {'schema': SCHEMA, 'complete': True, 'beganAtUTC': began, 'completedAtUTC': now(),
             'game': str(game), 'originalArtBaseline': str(original), 'originalArtBaselineIndexSHA256': ORIGINAL_SHA,
             'records': records, 'executableFiles': len(records), 'protectedFiles': len(current_protected),
-            'copyBytes': required, 'artCopyFiles': 0, 'protectedInventorySHA256': sha(out / 'protected-inventory.json'),
+            'copyBytes': required, 'runtimeLogCopyBytes': sum(r['bytes'] for r in runtime_logs),
+            'metadataAllowanceBytes': 16 * 1024 * 1024, 'requiredDiskBytesIncludingReserve': capture_bytes + 1024 * 1024 * 1024,
+            'artCopyFiles': 0, 'protectedInventorySHA256': sha(out / 'protected-inventory.json'),
             'executableStackSHA256': sha(out / 'executable-stack.json'), 'driftSHA256': sha(out / 'drift.json'),
             'originalOwnedIdentitySHA256': sha(out / 'original-owned-identity.json'),
             'reviewedAuthorizationSHA256': args.authorization_sha, 'sourceReceiptSHA256': RECEIPT_SHA,
             'journalSHA256': sha(out / 'journal.jsonl'), 'collectorSourceSHA256': provenance[str(Path(__file__).resolve())]['sha256'],
             'sourceBindingsBefore': provenance, 'sourceBindingsAfter': provenance,
             'sourceAndInventoriesStable': True, 'gameStartedOrControlled': False, 'gameWrites': False}
+        if runtime_logs:
+            value.update({'runtimeLogAdditions': 2, 'runtimeLogEvidenceSHA256': sha(out / 'runtime-log-evidence.json')})
         write(out / 'index.json', value)
         digest = sha(out / 'index.json')
         write(out / 'capture-state.json', {'schema': 'troop_dds_stack_capture_state/1', 'state': 'COMPLETE', 'indexSHA256': digest, 'gameWrites': False})
