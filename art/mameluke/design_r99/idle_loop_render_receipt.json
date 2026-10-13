@@ -1,0 +1,1511 @@
+{
+  "scene_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+  "lighting_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "render_only_bow_inputs": {
+    "recurve_bow.blend": "c53850dce782b6813a3a75a712cabc8f050328a36acd0fb98eaae48fa5ba2410",
+    "recurve_bow.json": "5af6e818e02ba045498de56cf702b196db04054593af93c022a1a44bf2024d56"
+  },
+  "renderer": "Cycles CPU, production hoplite-b lighting, Standard color management, original node materials",
+  "render_threads": 1,
+  "framing_basis": "Actual evaluated polygon/curve surfaces, no stale/control curve boxes",
+  "framing": {
+    "game": {
+      "direction": [
+        -0.7,
+        1.0,
+        -0.7047458170621991
+      ],
+      "target": [
+        0.05569186061620712,
+        -0.368237167596817,
+        1.2085641622543335
+      ],
+      "ortho_m": 2.8917744893241446
+    },
+    "side": {
+      "direction": [
+        1.0,
+        0.0,
+        -0.16
+      ],
+      "target": [
+        0.014411255717277527,
+        -0.35890114307403564,
+        1.2434370517730713
+      ],
+      "ortho_m": 3.0072486763887563
+    },
+    "back": {
+      "direction": [
+        0.7,
+        -1.0,
+        -0.2
+      ],
+      "target": [
+        0.03136175125837326,
+        -0.3334696590900421,
+        1.1829761266708374
+      ],
+      "ortho_m": 3.120894177024292
+    },
+    "front": {
+      "direction": [
+        0.0,
+        1.0,
+        -0.16
+      ],
+      "target": [
+        0.01708691008388996,
+        -0.36176180839538574,
+        1.2422658205032349
+      ],
+      "ortho_m": 3.061240748794696
+    }
+  },
+  "images": [
+    {
+      "view": "game",
+      "frame": 1.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0002.png",
+      "sha256": "6cddb489c15b5105e40fc35f81ef61de69501471f2a0ef50e77642ffbe8b61d7",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9196822091748986
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 3.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0006.png",
+      "sha256": "48c0224d3e85e97345a761bdb4facdb7b554e43ebb5be788f64f3173d504d29e",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9195402551181182
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 5.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0010.png",
+      "sha256": "f5ed78cf08e3fb4e7b0af8fd5b894341285ae4bf352bbdeea7c098c66e018762",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9194000649781957
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 7.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0014.png",
+      "sha256": "06d00afa0ebb5ef98211e3394117f1eb0a4d7d9e0f49fb088e0a41104324b714",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9192613294668398
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 9.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0018.png",
+      "sha256": "bd660d9d8a7f7dc54c29ee6c6210748e84e7227d6bcdbdbe67b0400733b29b8a",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9191236315825264
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 11.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0022.png",
+      "sha256": "07c07af16e47cae3563998b0ea6d8f7edd7ed461875108db170db152931a193e",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9189861428128785
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 13.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0026.png",
+      "sha256": "e1d7f86282ff5592214b340a52943c242fbe45d4c51cb669a9280953ba421f43",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9188485553158777
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 15.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0030.png",
+      "sha256": "453bc2ab9da305d6ca7033f328ba4d205bb55c5dd1b8b7e0edab3b1b17e4035a",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9186559721125398
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 17.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0034.png",
+      "sha256": "81c0658e73102e420402e2a1ec2c9cc6c48505425fa94b6452c281e7ce9f9ad8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9184619269434713
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 19.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0038.png",
+      "sha256": "5b9fa16764a64559e27d8d6e05c95c87074248aa16275a5ec7f73946acf7d9d5",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.918266572207346
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 21.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0042.png",
+      "sha256": "b9d62979e4ac3459200183eaa23bfbb8d1e62b28ead5617e2fac9102b31709d4",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9180714131672699
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 23.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0046.png",
+      "sha256": "2961f93056834ce387c6e62c38ab66a6b5145cff0baf7c482c04c70ffdc58927",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9178763378434631
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 25.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0050.png",
+      "sha256": "26486808dadebe3fa26b055295d0eac223277200dbad8b7d7a6bef5f988d3256",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9176827459734649
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 27.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0054.png",
+      "sha256": "418285e979c091a694892c36383dfd3f565aa9d2a803235fc6fd092bc1125e8d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9174734970154319
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 29.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0058.png",
+      "sha256": "df71025a6a32930d526b0ac04086fa19967b60d6e59e7ce965a3a0193b5d2346",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9172658859946176
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 31.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0062.png",
+      "sha256": "996d852cf5fea4f500d484bf697e61edb254576562ef10339c208bde468e99ad",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9170595190321668
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 33.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0066.png",
+      "sha256": "720042e5b467c0cc2bd5ebd5f35a168fc3778d525fa589629461189fb234ab0d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.916855517854783
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 35.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0070.png",
+      "sha256": "daf3c06a9eef3204d7cdbcdf368eec60ee9523da8228c49e9a7f32dbe275d7e5",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9166534526562161
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 37.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0074.png",
+      "sha256": "ac52b7dc2246b2d7e5348275ef756849d6e538c9294de6059ba47a319f1e95c5",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9164521830811134
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 39.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0078.png",
+      "sha256": "69e3c188c82e82121fa7b0537724fc35eb6ea0c2756ec92505895e85d361077c",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9162936002894069
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 41.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0082.png",
+      "sha256": "78e66d3ef2e7f2ba3a3b3bd5b5722e102538e7ea2ff67c8f75f9298f823ca122",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9161356176768389
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 43.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0086.png",
+      "sha256": "c717f3da5c55985e2f1a60e4975313560b415af0b6ce8d0f703dd2782d06b7f7",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9159786080074921
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 45.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0090.png",
+      "sha256": "3f4e01b74fcbcb92a5f0a58b9413b377b39537e2c911e8780c27b72390f0b40d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9158226124432614
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 47.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0094.png",
+      "sha256": "731ddf3e189a8b4db9e9955e44f809d47c16f7688caaf89426436a38b45f3870",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9156666728539482
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 49.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0098.png",
+      "sha256": "130c63f604cf37c9a0a98c8e23610f177ab8e8db8881308f14f01cbbf66fef97",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9155108770919869
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 51.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0102.png",
+      "sha256": "99e5ffc4185770e08419994d1bf3b2e74922d49971750942f2043c14718f1417",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9154560703161432
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 53.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0106.png",
+      "sha256": "7c7766dd073ef45d13926563f0ea1f62e443a1a4e1d4346ca12e75d3cadd9dab",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9154016214467946
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 55.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0110.png",
+      "sha256": "04d025941ebcba1217e6622cd2e542ddb314b76496f06c2fa7290376e87882e6",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9153465903173084
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 57.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0114.png",
+      "sha256": "88b25901684c3db36352c530d8505bc42b9dd356d9b56807f20f6436ebb7360a",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9152908626009799
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 59.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0118.png",
+      "sha256": "24798ae1e0f957fd7b5a0b88983c24b4f24dfc567af244143d1cba6b3814c0c6",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.915233852890237
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 61.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0122.png",
+      "sha256": "5c0e6edb777e97386294d9e0601e440746c4c4f9852a431a928c1f6e7bb4c040",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9151754804781969
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 63.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0126.png",
+      "sha256": "027a753db14881bcbfd3a0526dacdba80f66b7c58e047d4f352a38b13b18cabd",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9152416891478456
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 65.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0130.png",
+      "sha256": "09f2d1805770e77cf0d2ed707b5f36785ddc3e9a2277ea4c2bfec5b5fe53117a",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9153085951646615
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 67.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0134.png",
+      "sha256": "b92e2327449deed4b081b5e7db47929d0a2c596fe6bf5289ba20aca9be38a5a8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9153765868606558
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 69.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0138.png",
+      "sha256": "885b7eb762a7e791ae34ec3942cbb09816a1592be351f281713d8068932723ee",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.915446239540768
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 71.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0142.png",
+      "sha256": "3577fa497963fd7691366353e23176243764a417bfb262d74a6afca2e0fd8463",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.915517901269268
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 73.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0146.png",
+      "sha256": "f4f357a3b4fcbbbbb48c9bf1e28ef7d1f9e5e7727df7663fe6e61af04f64694c",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.915591190296941
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 75.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0150.png",
+      "sha256": "0059dbc951ded2b75b394072d534cd9fed250af78f04e5111a4ce42f582631e3",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9157645810638821
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 77.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0154.png",
+      "sha256": "fc4c0c70176bcea760a00523a05be8d40b216d2b1311c7db44b11e70f77108df",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9159395297325958
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 79.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0158.png",
+      "sha256": "6c585fa02c2c7d5676e2387010fcc0c5d15ba6c0d3ef5a3671afc8d44caf109f",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9161164842590905
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 81.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0162.png",
+      "sha256": "ea4df8191a3138681fe13a381052200f4df54ec8897606b1e7addc1f5b3c74a8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9162947100848315
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 83.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0166.png",
+      "sha256": "bfb3048befe58b53abd0dbacecb7ffab2f7c2c89225d9b243b9c131a162d5100",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9164737796554673
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 85.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0170.png",
+      "sha256": "281086712a1612dafea4b9ba6a56eca68a8008faf8c0be0295cbf9885a647943",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9166532815296333
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 87.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0174.png",
+      "sha256": "0d3686c1d825bc15793cb47ac65bb0e98267eaddeef75b44134f9d283ad32377",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9168763079870265
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 89.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0178.png",
+      "sha256": "102bcf55055735934ffb8d85bd4bb7985bd252c6d3bfd223c6a2b9a03465b0e7",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9170976709473804
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 91.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0182.png",
+      "sha256": "986d3552d83d60adac22d00d6792a20b67e9f199fca9a7ea1eb34eed706921b4",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9173175977718273
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 93.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0186.png",
+      "sha256": "af893b211218c2ed694de215d98d40cf481dc271d6c1af08d525593a366214a9",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9175366156509681
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 95.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0190.png",
+      "sha256": "0c251d53d889a418dd9382df1b2951a8a10e91b18243fa332b8bfcdf6e0d27a7",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9177547624350242
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 97.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0194.png",
+      "sha256": "9905733e67c7b9fcfa1c0ab8ad6d11c2e8d1f2ce6f51f060c9cdc3394586a7ae",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9179728006966469
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 99.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0198.png",
+      "sha256": "5cbf7931202ac4162d24a875ec15da0c79d07510c2e168bc34d25195f3a1d9c0",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9181679836157456
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 101.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0202.png",
+      "sha256": "1cb8d28d36cdef311a48c6f67b2cabc260238f3e4bfedd020949389cec8af3e8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9183635316226153
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 103.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0206.png",
+      "sha256": "1c80d26e7e3cf270d29019dbd554113356ccd295a9a0c03aedbcb2f13b0a55cd",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.918559085888259
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 105.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0210.png",
+      "sha256": "c7a6cb866dc2556458c439e7af1b23d160d10505b1cd0fb538f15cfc56108466",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9187556885925712
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 107.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0214.png",
+      "sha256": "184f77ae0f76e306c94ee3808103330d69258be150288d22753e6301bc81d399",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9189533989545698
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 109.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0218.png",
+      "sha256": "78833ef6aae0dd43d7282473d4e0a1e3500318bc58c7d15109734e12b1b6fe94",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9191515667112085
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 111.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0222.png",
+      "sha256": "90ba855686bf3ce355550f155bd66a1ffa670b41d4a28a5f0c49054ce420089e",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9192737301755585
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 113.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0226.png",
+      "sha256": "0901d35d0fb1f09550174122d90049871e858674356b699f49d67bbc91abbd94",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9193967858309867
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 115.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0230.png",
+      "sha256": "56f89d257616998786f08be52f8a9f24b7e31bb7b730fcfc72969293faac16b8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9195215592947485
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 117.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0234.png",
+      "sha256": "7186e85d5fe0e98822488f044d35b2253806475493e34ee4d41e6e83b664017c",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9196485032432618
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 119.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0238.png",
+      "sha256": "3523f23e54a6d5b6e93eca628bcea6c8f53202d198cdaad7f3b32771dfc0a62d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9197767025693379
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 121.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0242.png",
+      "sha256": "ec084be24df6450d313137c180ec28c63207d8729370b4a3c9808b53869e5c2d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9199065480600022
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 123.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0246.png",
+      "sha256": "0c528b97a857abb19832a713b7722b1d731dea3498400b83f89f8bca6262b23a",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9199372033381203
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 125.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0250.png",
+      "sha256": "633a10086187b63bbefa6de88dcfdca66070e268c9e57a46c4c633aeefaf08fa",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9199689454549727
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 127.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0254.png",
+      "sha256": "d14fbd35e2127c75e7e1e8e346fc45f1704d754a9c0baeca115486d622c6a9f5",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9200002412166963
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 129.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0258.png",
+      "sha256": "9b249ead38f2d9337ac8438fc198553237c410d9890e09ef921583d568cb3035",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.920031105474417
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 131.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0262.png",
+      "sha256": "b48963c3b41884b50ad8038dd06bccd53075490a5865eca257fe71a905254950",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9200604373188438
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 133.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0266.png",
+      "sha256": "2175b23c35d8ecc6f91e3560c1c285f0693af13a0d5ac3422c23909755105ac7",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9200876808196379
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 135.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0270.png",
+      "sha256": "ed34854ac3ab0b77ace9b80e268bf5b80d8798f7dd4440ab9cb5bac3a31f69d8",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9200196394193435
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 137.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0274.png",
+      "sha256": "4f2046fd98bb90d88e8751a15480d73f028f809e105a022e763905371871e8a0",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9199509442313485
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 139.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0278.png",
+      "sha256": "63ead8e4c880b40ab3eac326c3fc1db4afeb207e8d58b77beb82121f62366945",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9198822439897423
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 141.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0282.png",
+      "sha256": "5ebdb973add38129fe899d82257c7f027bfb9ec70c4b9f5beb435145d1a8ed8d",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9198142852771785
+      ]
+    },
+    {
+      "view": "game",
+      "frame": 143.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\game_0286.png",
+      "sha256": "acfa2c0119a743033937d70060c37e883183ed06c8a84f702721ec439749f4cc",
+      "projected_bounds": [
+        0.08000024121669641,
+        0.9197474217834378
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 1.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0002.png",
+      "sha256": "4063ef89bf06ac92ed9a03b3fbac20a68b2a146b99f98489bef9a4b80544c102",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.919071562491847
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 3.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0006.png",
+      "sha256": "9a611812aa6acfdd5df1d410626fd1cf5c6d3dba41fc1893ef0a09b0940b7b07",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9191357595402967
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 5.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0010.png",
+      "sha256": "b3a0b7249c6b6a7378377bfa027e8fb718dfffb094900d9ee909fac9f5a39c34",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9191971126704964
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 7.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0014.png",
+      "sha256": "105686679acf7cf7036139860d44b36493a7133a1d15400749fb93be8068ee60",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9192518930841747
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 9.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0018.png",
+      "sha256": "06fb7f8faf94f3e95a2354c5b50937e60544e0a78c49536bf3f95535930860f9",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9192939485008658
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 11.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0022.png",
+      "sha256": "f8a37c9f76de45c43e1b7377855bc8cb386052ea42e3898b4c08379037a68946",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9193159390922876
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 13.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0026.png",
+      "sha256": "a41d2f3f653b67af8470039d49456e2ee13b2027a48f2f6ddcabcaf3bc71609c",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9193111363420376
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 15.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0030.png",
+      "sha256": "04affa3cbb02024c99169082aa3d2d6ce6e9fffc15be5c5f225298892b703b8e",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.919283638395371
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 17.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0034.png",
+      "sha256": "22f29530dcd172dc368e5fa79fa567bbaa4e97f840779607ce2a6e17e93dc5dd",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9192235909444593
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 19.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0038.png",
+      "sha256": "b6627f11a6143d03e23efbeb486e5d59bd8b3771d168c09e41bacb0da32f9ff6",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9191342503753128
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 21.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0042.png",
+      "sha256": "518773a44f29a358a9cd7f7d8f2fcf0f4d6bd65725ea401195cf8f431f2e8f81",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.919024921869577
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 23.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0046.png",
+      "sha256": "6325eb94004267050e9aeca1ea24f7af2121e5e285b9e8e9609fd5453000ed93",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9189066807221108
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 25.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0050.png",
+      "sha256": "310cb80eb984f017bf6590a9acd6a5b718bfd3da2618ea4f24eb204f364c4361",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9187931977397787
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 27.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0054.png",
+      "sha256": "effabfd8928b7f61150b4a0644f31c520693f988daaa5aa57a21658f3973c831",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9186916765699136
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 29.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0058.png",
+      "sha256": "ef2d961d60b1ead3855eea0360c2f1447a3c27f582db718d995643462603e04e",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9186149274249849
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 31.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0062.png",
+      "sha256": "1c08af7aad0344b268f5ba73b0a859e9fb8c13aa6e94198fb12fec8605bbb8af",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9185659828027702
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 33.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0066.png",
+      "sha256": "f694441da65a5e0feab024e3607a1333446550f76b80154d30be70ef3751af7d",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9185466807836313
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 35.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0070.png",
+      "sha256": "8c99a2e83d8f7fd8e13d296b3c5dee52b09e63479826787a964e09c5ffdb02f2",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9185557396943533
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 37.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0074.png",
+      "sha256": "1aab531ae52bbb749f0686908e562b3fc86cc4a82a07c58375fa639da4e099ba",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9185906683694494
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 39.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0078.png",
+      "sha256": "a110ba9246860b8355f4e92e4d200040e38597abe8c1ac97db6cd4ad99dc347c",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.918631539890354
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 41.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0082.png",
+      "sha256": "453042b6ad8e7f723ea2ecff8a32128e6eabbe3ceff55411e3242489889f9872",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9186983047796993
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 43.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0086.png",
+      "sha256": "90e1d625ab8b7b1e74d3efcf429c68deb1d45405657cf5961cb7dd2505cd7d9e",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9187925973203752
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 45.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0090.png",
+      "sha256": "dd019c493d60be9b63005ae6299b38ae3541bd435b82e47b8a091e5e47733b5a",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9189153133141914
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 47.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0094.png",
+      "sha256": "6db90d5cf09f3f2f4dd59d63961b005059d5587fe4e7ce3cc39ecbb341ab03d0",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9190648892204696
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 49.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0098.png",
+      "sha256": "36402c4ff36f6582da10530b8d19fd478863e4d536e62b2b7acba7c69ad7e0dc",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9192378507450515
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 51.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0102.png",
+      "sha256": "af1f3273af4ecabc9c2002c0a00714e1808b91ea400fd64bac31eb5111f4503f",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9193927438801582
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 53.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0106.png",
+      "sha256": "c4fbecc0514e72cd0a6b7918726a7ddb9da727801cb7d6c7d0af41d0ff26e56b",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9195514510601093
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 55.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0110.png",
+      "sha256": "988a4bd5aa7efe127603e4dcae129a8dc79405c94786945c540f7049f235326f",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9197009261279292
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 57.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0114.png",
+      "sha256": "976b35a25b06978928a02cae8572612cb401bce1b5d7799335f83cfb8275276d",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9198299921173478
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 59.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0118.png",
+      "sha256": "dd2d9dba3d938c7c3bc5a155528bd33b68bb820bb3c4bcafe198fb273f059042",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9199299291048848
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 61.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0122.png",
+      "sha256": "bbdcf548fdc77bba33558c836cc094cc53fa58ea78770ee188906453da928e2a",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9199976146376921
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 63.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0126.png",
+      "sha256": "8389c8143c5e53582b0189d4fb14db3997d0f795cfb9e5a02bcbdc98671b6a4c",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9200059303566392
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 65.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0130.png",
+      "sha256": "4927e220eacba45bef6f8882a3f89a95d7faf5f505d94bc96af3e715d30de315",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9199880530511322
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 67.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0134.png",
+      "sha256": "1f688872e77d8aafa0c987ab63ad9597164076026a6a4c70fe58c965d9931fba",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9199505615753896
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 69.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0138.png",
+      "sha256": "620063d5f8c7eab7c176a4dfd732ba229a5dccb5570da3d44fe59c3915fba0b8",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9199007309811594
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 71.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0142.png",
+      "sha256": "8e3288c7846605268ec1143fc8fb9fc373297355e081856304c0622e8620c044",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9198443478332134
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 73.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0146.png",
+      "sha256": "9d8d054f94b2bcbfba495233f3e17ac870b6ec3d9e3772ba2f47687caaac8f39",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9197846480184054
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 75.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0150.png",
+      "sha256": "39dfc625f1c410f88b3de20ead4bb9ca002bf8883462c79137e15ca9fa7940f5",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9197118396118444
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 77.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0154.png",
+      "sha256": "b9cbcf01c29fe3b9298d14aadaa169bd208bb9149f6cd29169ab7650ba46dba2",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9196356293025737
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 79.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0158.png",
+      "sha256": "cb1173d9160f53bb1d0bf6a3c4dcada82ec25c78b17f06872468fb13d97fd04d",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9195530325771049
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 81.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0162.png",
+      "sha256": "e2074e33dd1cffa99c539b9b0a141e509d64a25284f76adc7dcf1f5b64389fdd",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.919457975944685
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 83.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0166.png",
+      "sha256": "75c85c2a9c823d4adcc4e923a0ea56ddbb29c58ddf429d45a2a6e206f70c308f",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9193434412309234
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 85.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0170.png",
+      "sha256": "5f6f521e259439c2556ef847ae55ab17d21d9d25439d5a1eb4fe4c356df1ed23",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.919203002165525
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 87.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0174.png",
+      "sha256": "417897e9a050ec32b0edcd32021c44663823a1afe614011fc50c402ca7e41168",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9190466179647874
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 89.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0178.png",
+      "sha256": "82189214c86dcb2fb9a5dc546ff22821377b453d16a85b73867758eba103c46b",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9188579580802897
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 91.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0182.png",
+      "sha256": "6554e17b494a0621747e9dbeccb50222a769ecb3f8fd830a2edf8fa91f0c8632",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.918640318925521
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 93.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0186.png",
+      "sha256": "1ff6ad4f9fc0701cb6432b09c9072e14883a8e3bd69fc28eea9471c2a7a53fc3",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9184021130971565
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 95.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0190.png",
+      "sha256": "e99e84e7e35b38222ad9efa7de2e028cc41cda03723eb80d241fd343664bcb95",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9181546027337031
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 97.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0194.png",
+      "sha256": "b33cc6d4564c132907142d46e6fcc2f83d653e45c97a96199011671b275f49f7",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.917910891609155
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 99.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0198.png",
+      "sha256": "9484e819598c3a768bfed8f522458c60be60dedb4344243f676af50a3d26a9ae",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9177158104565954
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 101.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0202.png",
+      "sha256": "0cb305b00a66b0e840e297444b3c04005ceb0f607147492350ca82891c2ec089",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9175443230485212
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 103.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0206.png",
+      "sha256": "4df439f27008d6e133c60fb769685b1f43677be3d89391cdb23c640cbc763526",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9173995932461199
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 105.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0210.png",
+      "sha256": "7479a647c1a7ae2f442bdbbf50a83ce32aed32a55056f6dcf4d9f1755dd75b3d",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9172833239361096
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 107.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0214.png",
+      "sha256": "8dc970110e64dcd5c4a362d8be035d38064e50f7e97c3b8324e971e847261fcb",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9171947046622411
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 109.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0218.png",
+      "sha256": "ab26f5c039c4451888cad49bd91a57fbe1f3c3edaa05838d9b55688a747d5674",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9171318040197545
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 111.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0222.png",
+      "sha256": "12ba84e8e5d51fb9d05bf2c6c9b277b8d015c08cf8e239bbdf86dae3401d1247",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9171391361123427
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 113.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0226.png",
+      "sha256": "3fa5ad17be737429cbb2dab18cb2c0cfcbf10b1a614a6f26bed924a1d292e488",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9171726164314025
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 115.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0230.png",
+      "sha256": "ffa188fabf28d34a69e931badada9fe7c5e3682117dc70b431839f5c89b7ba60",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.91723444833366
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 117.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0234.png",
+      "sha256": "93acbcc064d0a0eba8385a460cab8b742d20ac876b8148297703cf4dbd066a1b",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.917325951030955
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 119.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0238.png",
+      "sha256": "5cd6bf6e461e7d47a4928e754f1cbaea3386828f1301cac30799ff9f5e163f63",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9174454510601187
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 121.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0242.png",
+      "sha256": "df7795afe5c98c76e8edcda836cd2941eaff860dfbb64145651d8a60dc182ea8",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9175899635964322
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 123.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0246.png",
+      "sha256": "7399ce159cb9e9a6f4ced32bdf1bba5d1d80727d3338689e5ad5b22565ddbfa8",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9177914207943565
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 125.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0250.png",
+      "sha256": "30497b96ecf6d62c232438c290c91bf4da4167084813b1ec27e47b5ea1815dce",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9179981098817049
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 127.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0254.png",
+      "sha256": "6890ed7063e1201aa780d1968a1feff183787672ff84f0aa7ca408981d2076a9",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9181961786138579
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 129.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0258.png",
+      "sha256": "2d3add15792fb71fe3bd831b252573e72122223a9423507132738408a8f0952a",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9183743918516688
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 131.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0262.png",
+      "sha256": "c797b1e6e0cdc210a4b69d067580cfe1197c54db30ec0bf8d16d643318fdb37d",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9185238135571686
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 133.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0266.png",
+      "sha256": "d161c8c3297980db42f1d44ad801576928fc5e834e0f65b06500f04042717c30",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9186407358634131
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 135.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0270.png",
+      "sha256": "1c00cbc41c29c143860553aa844a4b1a49050e0f7a5bd5e5ceb64bff37d949c9",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9187568899544194
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 137.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0274.png",
+      "sha256": "5ba1b3a410657b5363ba1d25eafcddf3d8653beb4f0c31d8a40e1075efb50339",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9188464143559703
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 139.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0278.png",
+      "sha256": "de36a6fdb4b328bc04d58027ddb18c02e1ee6af9fe33f7792ad49070eed38acc",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9189162652244582
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 141.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0282.png",
+      "sha256": "805694f27ba72137be630608b67e35413b3d8943f2f685fc60f533f50fb52fcc",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9189735200906892
+      ]
+    },
+    {
+      "view": "side",
+      "frame": 143.0,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\idle_loop\\side_0286.png",
+      "sha256": "3dd03f6a0eb1e6432b4c9fd0f4e5ece6600d121c45f2097e5870a28507b0f538",
+      "projected_bounds": [
+        0.0799999401054719,
+        0.9190239350370013
+      ]
+    }
+  ],
+  "original_sources_unchanged": true,
+  "native_pose_before_after_render_checked": true,
+  "author_review": "pending",
+  "installed": false
+}

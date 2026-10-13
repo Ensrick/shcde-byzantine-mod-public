@@ -1,0 +1,5 @@
+- Fit the approved complete R78 attentive saber idle to the approved R97 scale appearance, retaining source timing and original horse cycle.
+- Map left elbow flex onto its actual existing bend plane; preserve original fists, joints, head/neck fit, relative equipment mounts and all raw source data.
+- Verify 289 saved/reopened half phases, 37 shield and forearm/chest phases, ten finish bindings and twenty native proof images.
+- Inspect both complete loop cameras and all 72 decoded GIF phases; provide dark Downloads gallery and verified portable native backup.
+- Native candidate ready for author review only; other actions, coats, galleries, sprites and game integration remain open.

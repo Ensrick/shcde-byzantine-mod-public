@@ -1,0 +1,9 @@
+{
+  "state": "Expected existing-output refusal; no correction required",
+  "script": "progress_idle.py",
+  "observed": "Second invocation stopped at assert not dest.exists() before rewriting the existing GIF",
+  "preserved_gif": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r99\\_work\\idle_game_preview.gif",
+  "gif_sha256": "6627a5447e928c0698e0c4c3803dd9cda31b1dc5903fe10022df6f696c1e9e15",
+  "effect": "Intermediate phase sheet regenerated from the same existing PNGs; no native scene changed",
+  "author_review": "pending"
+}

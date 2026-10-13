@@ -1,0 +1,188 @@
+{
+  "date": "2026-10-12",
+  "state": "READY FOR AUTHOR NATIVE REVIEW: scale-mail attentive saber idle only",
+  "appearance_source_sha256": "f48380a990c80770163d35c78e03682a51df7096fa641c78b1f8a9dbaae9af87",
+  "motion_source": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r78\\Mameluke_R78_Alert_Saber_Review.blend",
+    "sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+    "frames": [
+      1.0,
+      145.0
+    ],
+    "sample_count": 289,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013711046427488327,
+      "spine_02": 0.016005917452275753,
+      "spine_03": 0.015943318605422974,
+      "neck_01": 0.08279482719444786,
+      "Head": 0.08645394304403453
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r99\\_work\\idle_source.npz",
+    "cache_sha256": "2e36494ffc3d65730ddf7be364cc729bf135bb9f2ca71a70aaee2d2fa7ab8a08",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R78_Alert_Saber_Rider",
+      "Mameluke_R74_Relaxed_saber_AnimalArmature"
+    ]
+  },
+  "native_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r99\\Mameluke_R99_Scale_Idle_Saber_Review_v2.blend",
+  "native_scene_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+  "captured_half_phases": 289,
+  "saved_reopened_half_phases": 289,
+  "shield_contact_phases": 37,
+  "actual_forearm_chest_phases": 37,
+  "protected_original_data": {
+    "meshes": 125,
+    "materials": 469,
+    "actions": 24,
+    "constraints": 3,
+    "rest": 3,
+    "images": 97
+  },
+  "finish_binding_checks": 10,
+  "proof_native_images": 20,
+  "complete_loop_native_images": 144,
+  "media": {
+    "kind": "idle",
+    "gif": "C:\\Users\\danjo\\Downloads\\Mameluke_R99_Scale_Attentive_Review\\idle.gif",
+    "sha256": "156f5dcc3872151e3157d770eba87da749766a9efc0b3dc40dabbbbbc5574595",
+    "source_phases": 72,
+    "decoded_gif_frames": 72,
+    "decoded_phase_timeline_verified": true,
+    "source_fps": 40,
+    "review_duration_ms": 3600,
+    "review_sampling_fps": 20,
+    "gif_bytes": 5522625,
+    "scene_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107"
+  },
+  "self_review": {
+    "reviewer": "Sol (ChatGPT Codex), self-review",
+    "date": "2026-10-12",
+    "scope": "R99 saved scale-mail attentive saber idle; representative ruddy armor with gold trim and donor review horse coat",
+    "native_review_complete": true,
+    "method": "Static complete native phase sheets and every actual decoded GIF frame, plus the previously inspected twenty production-material probes and full-size arm views. No real-time playback or independent reviewer is claimed.",
+    "coverage": {
+      "native_loop_images": 144,
+      "native_loop_views": [
+        "game",
+        "side"
+      ],
+      "native_phases_per_view": 72,
+      "native_phase_range": [
+        1,
+        143
+      ],
+      "native_phase_step": 2,
+      "native_proof_images": 20,
+      "probe_review_record": "PROBE_SELF_REVIEW.json",
+      "decoded_gif_frames": 72,
+      "decoded_sheets_inspected": [
+        "_work/idle_decoded_frames_1.jpg",
+        "_work/idle_decoded_frames_2.jpg",
+        "_work/idle_decoded_frames_3.jpg"
+      ],
+      "native_sheets_inspected": [
+        "_work/idle_game_current_phases.jpg",
+        "C:/Users/danjo/Downloads/Mameluke_R99_Scale_Attentive_Review/idle_side_phases.jpg"
+      ],
+      "review_duration_ms": 3600
+    },
+    "observations": [
+      "Attentive shield and saber posture is distinct from relaxed baseline under the same cameras and lighting.",
+      "Rider remains seated and the head/neck remain joined in both complete native phase banks; no apparent sudden equipment jump in inspected phases.",
+      "The side view retains the elbow bend and unchanged fist/weapon mount throughout the subtle source idle motion. Original hand shapes and joints are separately protected by saved replay checks.",
+      "Entire horse, rider and raised weapon remain inside the image bounds.",
+      "Ruddy scale armor, leather belts, gold chest rim and original shield attitude remain consistent across this representative motion review.",
+      "All decoded phase images preserve the native sampled phase clock and complete 3.6-second loop. Horse movement and rider saddle transport continue through the cycle."
+    ],
+    "limits": [
+      "Numeric replay/contact checks and this visual self-review do not establish author approval, real-time motion quality or in-game acceptance.",
+      "Only two full-loop cameras and four static proof directions are covered, not final eight-facing sprite export.",
+      "Ten appearance bindings were checked on the native, but full rendered finish/team/coat/loadout combinations are still open.",
+      "The five final solid horse-coat assets are queued; shown coat remains the unchanged donor review horse.",
+      "Finite triangle-crossing samples do not prove continuous clearance or all garment containment.",
+      "No runtime, sprite export, installation, game or desktop operation occurred."
+    ],
+    "author_review": "pending",
+    "installed": false
+  },
+  "dependencies": {
+    "checks": [
+      {
+        "action": "idle",
+        "scene_sha256": "c9b827d4b01775235ef4ce452ea2126facf1d5f5b0e0db75f3975552efd2f107",
+        "visible_materials": 39,
+        "actual_used_images": 38,
+        "packed_file_image_assets": [
+          "AI_Woven_Cloth_R27",
+          "Armor001_albedo.jpeg",
+          "Armor001_metallic.jpeg",
+          "Armor001_normal.png.001",
+          "Armor001_roughness.jpeg",
+          "Image",
+          "Image_1",
+          "Original_Rider_Scale_R91_albedo",
+          "Original_Rider_Scale_R91_metallic",
+          "Original_Rider_Scale_R91_normal",
+          "Original_Rider_Scale_R91_roughness",
+          "Sword_albedo.png",
+          "Sword_metallic.png",
+          "Sword_normal.png",
+          "Sword_roughness.png",
+          "T_Eye_Brown.png.001",
+          "T_Hair_1_BaseColor",
+          "T_Hair_1_Normal",
+          "T_Superhero_Male_Dark.png.001",
+          "Varangian_Gold_Trim_Albedo",
+          "VikingShield_BaseColor.png",
+          "VikingShield_Metallic.png",
+          "VikingShield_NormalOpenGL.png",
+          "VikingShield_Roughness.png",
+          "boots_albedo.jpeg",
+          "boots_metallic.jpeg",
+          "boots_normal.png",
+          "boots_roughness.jpeg",
+          "helmet Base Color.png",
+          "helmet Normal",
+          "helmet Roughness",
+          "horse",
+          "sheild-diffuse.png",
+          "sheild-mat Normal.png",
+          "sheild-mat Roughness.png",
+          "varangian_armour_torso_metallic_1024",
+          "varangian_armour_torso_normal_1024",
+          "varangian_armour_torso_roughness_1024"
+        ],
+        "unpacked_external_images": [],
+        "linked_scene_objects_or_data": [],
+        "native_scene_unchanged": true
+      }
+    ],
+    "scope": "Actual saved visible material image assets and scene-object/data library dependencies; no scene saves. Detailed render-only bow is excluded. This does not make the recipe independent of its original source trees.",
+    "author_review": "pending",
+    "installed": false
+  },
+  "recipe_sha256": {
+    "appearance.py": "1543395e068dc5bdefb9b37313fde1beede50ee4b91bee150449b9e97db26b9c",
+    "arm_contacts.py": "deff85c8d1aebf5272204f74e6374ce996294a5961148b657da3e08d5e1298bf",
+    "build.py": "f600c7f9a33a9ed8b9e575f6c714175e96a6b95e79308d90e223dac843237a2d",
+    "capture.py": "711ad0fd6f216881792879486fdc29a819f64a7d1cc1449b51f9994202005a6c",
+    "compose.py": "d52c908cd47c23be975ef6e24be61042fea71b16ac3a215f1fd9f17ea78258b3",
+    "contacts.py": "ea7149e69a42375a52e2ca4e720e6fc943a4f7501aa7f1209a3e73ade619d1aa",
+    "control_regression.py": "092a45497621e21042e83f17ce6efe1efe3001864c75e083d990d9c73f7cc1af",
+    "decode_review.py": "dd38720ddf1d0a2816fcb653e604a6cdc3ab3d05cbb74e2629a8044d7177f301",
+    "finalize_review.py": "2cc167e01f1190c6bf1fb6cda051ebfef1cffd8c922a2fb49bee536dfcedea83",
+    "inspect_controls.py": "205e60c91aa4696ff397d2ba8860d7b24523ccbce4f39312bb60e9946ecead64",
+    "motion.py": "667c1e7bfd64cba1c0509d00576f5cfe72fb16afbf6e915c4069da0e9886553f",
+    "native_dependencies.py": "c4b1fd579e55288002cf1372e749b6e1c77d81a54c7dd281d52acdb52f971689",
+    "package_review.py": "c872d9e706819d148f1c0162cffcf82602ba0f2d8819505dcc6725925dd01c9c",
+    "preview_probes.py": "7d96bb839980ae5640af4db7632213da281b23c98c7978d5262cc21f9bf97640",
+    "progress_idle.py": "373d8d64603ee0fc95350a08c2056799ac1183fb7f985d93dc85a120954648db",
+    "render.py": "4fc4e6da7f4fd11b83596e2a4f25af06f45edffc2f32fe7dd38c5c762a844e8a",
+    "verify_appearances.py": "bf1f82804dffd88d8447fc676719e0631d4372a6f80b627b93bb37336c476b5e"
+  },
+  "author_review": "pending",
+  "installed": false,
+  "remaining": "Lance and remaining fitted-scale actions/loadouts, all five solid horse coats, complete eight-facing team/appearance/gallery and independent mounted-bow checks before sprite/game integration."
+}

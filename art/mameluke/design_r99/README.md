@@ -2,7 +2,9 @@
 
 Separate native candidate from approved R97 appearance and R78 attentive saber idle; R98 relaxed/walk files remain immutable. Fit the complete saved source cycle, retain native control constraints, original geometry/shaders/actions/fists, fitted head/neck translations and palm/forearm equipment mounts. Keep source timing. Actual equipped full-action saved replay/contact checks and production multi-angle review precede any readiness claim. Original horse coat is the donor review coat; the confirmed five solid Mameluke coats remain a separate gallery gate. No sprite/runtime/install/game/desktop work.
 
-State: NATIVE BAKED AND CHECKED; complete-loop review rendering. Author review pending. The internal `idle` recipe key denotes the attentive action in this round, not R98 relaxed idle.
+State: READY FOR AUTHOR NATIVE REVIEW. The full 3.6-second attentive saber idle is rendered, decoded and self-inspected. Author review pending. The internal `idle` recipe key denotes the attentive action in this round, not R98 relaxed idle.
+
+Review: `C:/Users/danjo/Downloads/Mameluke_R99_Scale_Attentive_Review/index.html` includes the complete game/side loop, four full-size static views, all native phases and a same-camera relaxed/attentive comparison. `SELF_REVIEW.json` distinguishes static sequence inspection from real-time playback. `review_receipt.json` collates the actual evidence: 289 saved/reopened half phases, 37 shield-contact and 37 forearm/chest phases, ten finish bindings, twenty proof images, 144 complete-loop native images and all 72 decoded GIF frames. `backup_receipt.json` binds the verified Downloads zip containing the baked native, gallery and recipes. The native is packed; reproducing the recipes still needs the pinned original source trees and capture caches.
 
 ## Source and mapping
 
