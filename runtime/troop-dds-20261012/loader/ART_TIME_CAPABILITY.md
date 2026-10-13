@@ -1,0 +1,78 @@
+# Isolated noncreating time adapter, proposed
+
+`ArtTimeCapability.cs` implements only the reviewed named time capability. It is
+not yet included in ArtEvidence, either helper project, any provider template or
+the IL transform. No game installation, event or worker is added.
+
+The capability label is
+`existing-constructed-time-provider;initialization-attempt-observed`.
+`SubscriberCompletionVerified` is always false. Neither a loaded library flag,
+shader, unconditional initialization log nor this adapter establishes complete
+SE initialization, successful subscriptions, active simulation, rendered frames
+or pixels.
+
+The runtime metadata adapter verifies the actual SE and game corelib full hashes,
+assembly signatures, MVIDs, the time type's exact flags, two exact named private
+fields and their attributes/tokens, and14 exact method signatures/tokens/flags/raw
+IL hashes. The source contract is `tests/art_time_contract.json`. All expected
+values were extracted from the captured SE2.14.1 and game Mono BCL; no guessed
+native address or unnamed reverse-engineered member is used.
+
+Only the declared private static readonly `_lazy` and private instance Int32
+`_initialized` are read. Static field access may initialize the guarded scalar
+Func/Lazy wrapper; its static initializer does not evaluate the manager factory.
+The production kernel requires **IsValueCreated before Value**, then a nonnull
+exact manager type and flag exactly1. It never calls Instance, a constructor,
+InitializeSubscribers, GetFrameProvider, GetElapsedMapTicks, a native API or an
+event subscription. Missing/uncreated/faulted/partly constructed values and
+identity/metadata/reflection faults return false with a bounded reason and no
+tick delegate. There is no initialization or fallback retry loop.
+
+The exact flag is set before R3 subscription finishes. Thus flag1 attests an
+attempt, not successful completion. Constructor-in-progress is refused by Lazy;
+a later failed/incomplete subscription cannot be distinguished by this flag and
+must never be relabelled complete. A valid existing provider can return tick0.
+
+On success the delegate reads the existing manager's public CaptureTimeStamp
+and actual CapturedGameTick. Their guarded code reads managed provider fields.
+A later capture exception deliberately remains visible to the diagnostic
+consumer, which must catch it, count unknown tick and preserve original art.
+The future ArtEvidence integration must test this boundary before it ships.
+The adapter does not create a synthetic tick or replace an actual failure with0.
+
+Metadata/hash validation is cached only after complete success. Lazy creation
+and the attempt flag are checked on each query. The cached runtime image contract
+assumes the project's required closed-game installation policy; it is not a
+detector for unsupported live disk swaps or arbitrary native detours.
+
+The isolated runner:
+
+```text
+python -B tests/art_time_checks.py --source <exact-loader-source> --stack <original-captured-stack> --cecil <pinned-Mono.Cecil.dll> --fast-hash-source <frozen-FastHash.cs> --out <fresh-private-output>
+```
+
+It compiles the actual adapter against captured SE/BCL references without invoking
+them and checks the resulting IL with Cecil. It separately compiles the same
+production kernel with owned SHCDESE-namespace doubles into a tiny fixture.
+That fixture executes in the exact copied native Mono and corelib, through the
+already approved standalone Mono embedding pattern, in a separate Python console
+child. No actual SE/game/Unity/BepInEx assembly is loaded for execution.
+The fixture hash factory uses standard SHA256; production FastHash is compiled
+and metadata-inspected only. Existing crypto/CNG proofs remain separate.
+
+The bounded baseline control deliberately calls the old unsafe Instance pattern
+on a cold **double**, showing its constructor executes (RED). The new production
+kernel refuses the cold manager (GREEN). Other controls cover real copied-Mono
+Lazy factory-in-progress and fault publication, repeated refusals, missing lazy,
+contract drift, flags0/2/1, null published values, reflection/tick errors, actual
+field/signature/token/IL refusal helpers, and narrower partial-subscriber semantics.
+A test-only blocked-factory worker is explicitly released and joined. No worker
+exists in production. The actual copied corelib runtime body guard must pass;
+a .NET9 manufactured Lazy alone is not accepted as the game's implementation.
+
+Receipts bind all executed/consumed source, compiler, metadata tool and captured
+native/BCL bytes before and after, the fixture/API module hashes, raw contract
+checks and exact controlled boundaries. Failed outputs and logs are retained.
+This proves the isolated adapter and declared managed boundaries; it cannot prove
+actual provider bootstrap, live tick availability, art publication, GPU pixels,
+other plugin coexistence or the author's startup/loading acceptance.
