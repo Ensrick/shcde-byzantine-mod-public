@@ -1,0 +1,206 @@
+== ByzantineAbiGuard.cs: 0 callbacks without a reachable multiplayer test
+== ByzantineArmorerUI.cs: 6 callbacks without a reachable multiplayer test
+   ByzantineArmorerUI.cs:857 OnYield [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnCalculateBonusYield.Observable.Subscribe(OnYield));
+   ByzantineArmorerUI.cs:858 <inline> [UNGUARDED] subscriptions.Add(BuildingR3EventHooks.OnBuildingDelete.Observable.Subscribe(delegate(BuildingDeleteEventArgs a)
+   ByzantineArmorerUI.cs:882 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs a)
+   ByzantineArmorerUI.cs:1604 name [no-body] Hook hook = new Hook(typeof(MainViewModel).GetMethod(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) ?? throw new MissingM
+   ByzantineArmorerUI.cs:2870 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(delegate(UnitUnityVisualSpawnEventArgs e)
+   ByzantineArmorerUI.cs:2909 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(delegate(UnitUnityVisualRemoveEventArgs e)
+== ByzantineBorderRiderActions.cs: 0 callbacks without a reachable multiplayer test
+== ByzantineCombatAudio.cs: 3 callbacks without a reachable multiplayer test
+   ByzantineCombatAudio.cs:518 OnTargetHitSound [UNGUARDED] callback = OnTargetHitSound;
+   ByzantineCombatAudio.cs:519 callback [no-body] hook = new X64ManagedFunctionDetour<TargetHitSoundDelegate>((ulong)(module.ToInt64() + 1666352), callback);
+   ByzantineCombatAudio.cs:1113 callback [no-body] transaction.AddContextHook(handle, HookTarget.FromRva(1652588uL), callback, new ContextHookOptions
+== ByzantineGoodsIntegration.cs: 7 callbacks without a reachable multiplayer test
+   ByzantineGoodsIntegration.cs:245 Available [UNGUARDED] nativeAvailable = Attach<Availability>("IsTradeAvailable", Available, new Type[2]
+   ByzantineGoodsIntegration.cs:250 ExecuteTrade [UNGUARDED] nativeTrade = Attach<Trade>("Trade", ExecuteTrade, new Type[3]
+   ByzantineGoodsIntegration.cs:256 ExecuteConsume [UNGUARDED] nativeConsume = Attach<Consume>("ConsumeReserved", ExecuteConsume, new Type[3]
+   ByzantineGoodsIntegration.cs:262 AddGood [UNGUARDED] nativeAdd = Attach<Add>("OnAdd", AddGood, new Type[1] { typeof(AddGoodToGoodsyardEventArgs) });
+   ByzantineGoodsIntegration.cs:263 UpdateWorker [UNGUARDED] nativeWorker = Attach<Worker>("UpdateWorker", UpdateWorker, Array.Empty<Type>());
+   ByzantineGoodsIntegration.cs:274 arguments [no-body] Hook hook = new Hook(contract.Method(method, handler.Method.ReturnType, arguments), handler);
+   ByzantineGoodsIntegration.cs:1137 callback [no-body] Hook hook = new Hook(method, callback);
+== ByzantineHopliteBalance.cs: 1 callbacks without a reachable multiplayer test
+   ByzantineHopliteBalance.cs:752 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(delegate(UnitTakeDamageByProjectileEventArgs args)
+== ByzantineIconBearerController.cs: 2 callbacks without a reachable multiplayer test
+   ByzantineIconBearerController.cs:1005 callback [no-body] hook = new X64ManagedFunctionDetour<UpdateDelegate>((ulong)(module.ToInt64() + 1523968), callback);
+   ByzantineIconBearerController.cs:1011 selectionCallback [no-body] selectionHook = new X64ManagedFunctionDetour<SelectionDelegate>((ulong)(module.ToInt64() + 1665456), selectionCallback);
+== ByzantineMountedHybrid.cs: 3 callbacks without a reachable multiplayer test
+   ByzantineMountedHybrid.cs:343 OnQuery [UNGUARDED] queryCallback = OnQuery;
+   ByzantineMountedHybrid.cs:344 OnShoot [UNGUARDED] shootCallback = OnShoot;
+   ByzantineMountedHybrid.cs:1578 <inline> [UNGUARDED] using (UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(delegate(UnitMoveHereEventArgs args)
+== ByzantineNaval.cs: 17 callbacks without a reachable multiplayer test
+   ByzantineNaval.cs:627 hunterCallback [no-body] hooks.AddDetour(hunter, HookTarget.FromRva(1244272uL), hunterCallback, "hunter");
+   ByzantineNaval.cs:628 Hut [UNGUARDED] buildingCallback = Hut;
+   ByzantineNaval.cs:629 buildingCallback [no-body] hooks.AddDetour(hut, HookTarget.FromRva(714096uL), buildingCallback, "hut");
+   ByzantineNaval.cs:630 Workforce [UNGUARDED] workforceCallback = Workforce;
+   ByzantineNaval.cs:631 workforceCallback [no-body] hooks.AddDetour(workforce, HookTarget.FromRva(825504uL), workforceCallback, "workforce");
+   ByzantineNaval.cs:2706 Started [UNGUARDED] subscriptions.Add(GameMapperAPI.OnStarted.Observable.Subscribe(Started));
+   ByzantineNaval.cs:2709 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineNaval.cs:2713 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineNaval.cs:2717 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineNaval.cs:4161 Inject [UNGUARDED] hook = new Hook(typeof(EditorDirector).GetMethod("preDLLCallActions", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic), new Befor
+   ByzantineNaval.cs:7051 callback [no-body] transaction.AddDetour(handle, HookTarget.FromRva(1673088uL), callback, "handle");
+   ByzantineNaval.cs:7388 targetCallback [no-body] transaction.AddDetour(target, HookTarget.FromRva(285136uL), targetCallback, "target");
+   ByzantineNaval.cs:7389 dispatchCallback [no-body] transaction.AddDetour(dispatch, HookTarget.FromRva(574960uL), dispatchCallback, "dispatch");
+   ByzantineNaval.cs:7390 connectedCallback [no-body] transaction.AddDetour(connected, HookTarget.FromRva(927248uL), connectedCallback, "connected");
+   ByzantineNaval.cs:7391 groundCallback [no-body] transaction.AddDetour(groundRoute, HookTarget.FromRva(898640uL), groundCallback, "groundRoute");
+   ByzantineNaval.cs:8449 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(delegate(UnitUnityVisualSpawnEventArgs args)
+   ByzantineNaval.cs:8823 callback [no-body] transaction.AddDetour(handle, HookTarget.FromRva(1594784uL), callback, "handle");
+== ByzantinePreview.cs: 24 callbacks without a reachable multiplayer test
+   ByzantinePreview.cs:697 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs args)
+   ByzantinePreview.cs:722 PlaceMapperDetour [UNGUARDED] placeHook = new Hook(method2, new PlaceMapper(PlaceMapperDetour));
+   ByzantinePreview.cs:2837 PlaySpeech [UNGUARDED] managedSpeechCallback = PlaySpeech;
+   ByzantinePreview.cs:2838 managedSpeechCallback [no-body] managedSpeechHook = new Hook(method, managedSpeechCallback);
+   ByzantinePreview.cs:2842 loadClipCallback [no-body] loadClipHook = new Hook(method2, loadClipCallback);
+   ByzantinePreview.cs:2847 SelectUnit [UNGUARDED] selectCallback = SelectUnit;
+   ByzantinePreview.cs:2848 queueCallback [no-body] queueHook = new X64ManagedFunctionDetour<QueueSpeechDelegate>(num + 60912, queueCallback);
+   ByzantinePreview.cs:2849 speechCallback [no-body] speechHook = new X64ManagedFunctionDetour<SpeechDelegate>(num + 15296, speechCallback);
+   ByzantinePreview.cs:2850 selectCallback [no-body] selectHook = new X64ManagedFunctionDetour<SelectUnitDelegate>(num + 1644704, selectCallback);
+   ByzantinePreview.cs:3286 callback [no-body] hook = new X64ManagedFunctionDetour<UpdateDelegate>((ulong)(module.ToInt64() + 1331248), callback);
+   ByzantinePreview.cs:3291 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantinePreview.cs:3887 OnSharedLadder [UNGUARDED] sharedCallback = OnSharedLadder;
+   ByzantinePreview.cs:3888 sharedCallback [no-body] sharedHook = new X64ManagedFunctionDetour<SharedLadderDelegate>((ulong)(module.ToInt64() + 1682192), sharedCallback);
+   ByzantinePreview.cs:3893 OnPermission [UNGUARDED] permissionCallback = OnPermission;
+   ByzantinePreview.cs:3894 permissionCallback [no-body] permissionHook = new X64ManagedFunctionDetour<PermissionDelegate>((ulong)(module.ToInt64() + 1580544), permissionCallback);
+   ByzantinePreview.cs:4851 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(delegate(UnitCreateEventArgs args)
+   ByzantinePreview.cs:4881 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs args)
+   ByzantinePreview.cs:4905 PlaceMapperDetour [UNGUARDED] placeHook = new Hook(method2, new PlaceMapper(PlaceMapperDetour));
+   ByzantinePreview.cs:5872 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate(LoadSaveGameEventArgs args)
+   ByzantinePreview.cs:5880 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate(MapUnloadEventArgs args)
+   ByzantinePreview.cs:5895 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs args)
+   ByzantinePreview.cs:7488 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantinePreview.cs:7951 callback [no-body] hook = new X64ManagedFunctionDetour<SoundDelegate>((ulong)(module.ToInt64() + 10592), callback);
+   ByzantinePreview.cs:8542 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(delegate(UnitUnityVisualRemoveEventArgs args)
+== ByzantineRawhide.cs: 0 callbacks without a reachable multiplayer test
+== ByzantineRosterBalance.cs: 7 callbacks without a reachable multiplayer test
+   ByzantineRosterBalance.cs:768 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(delegate(UnitTakeDamageByProjectileEventArgs args)
+   ByzantineRosterBalance.cs:1235 OnDelete [UNGUARDED] subscriptions.Add(ProjectileR3EventHooks.OnProjectileDelete.Observable.Subscribe(OnDelete));
+   ByzantineRosterBalance.cs:1236 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(delegate(UnitTakeDamageByProjectileEventArgs args)
+   ByzantineRosterBalance.cs:1241 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate(MapUnloadEventArgs args)
+   ByzantineRosterBalance.cs:1248 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate(MapLoadEventArgs args)
+   ByzantineRosterBalance.cs:1255 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate(LoadSaveGameEventArgs args)
+   ByzantineRosterBalance.cs:1262 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(delegate(MapStartEventArgs args)
+== ByzantineSdk.cs: 13 callbacks without a reachable multiplayer test
+   ByzantineSdk.cs:705 RegisterBuilding [UNGUARDED] private static readonly RegisterDelegate registerCallback = RegisterBuilding;
+   ByzantineSdk.cs:740 registerCallback [no-body] registrationHook = new X64ManagedFunctionDetour<RegisterDelegate>(num + 853552, registerCallback);
+   ByzantineSdk.cs:741 euCallback [no-body] europeanRallyHook = new X64ManagedFunctionDetour<RallyDelegate>(num + 781600, euCallback);
+   ByzantineSdk.cs:742 mercCallback [no-body] mercenaryRallyHook = new X64ManagedFunctionDetour<RallyDelegate>(num + 779984, mercCallback);
+   ByzantineSdk.cs:743 bedCallback [no-body] bedouinRallyHook = new X64ManagedFunctionDetour<BedouinRallyDelegate>(num + 780832, bedCallback);
+   ByzantineSdk.cs:748 OnSpawn [UNGUARDED] subscriptions.Add(BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn));
+   ByzantineSdk.cs:749 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineSdk.cs:753 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineSdk.cs:757 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineSdk.cs:1787 OnTransition [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTransition.Observable.Subscribe(OnTransition));
+   ByzantineSdk.cs:1788 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineSdk.cs:1792 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineSdk.cs:1796 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+== ByzantineTeamHeraldry.cs: 0 callbacks without a reachable multiplayer test
+== ByzantineUnits.cs: 35 callbacks without a reachable multiplayer test
+   ByzantineUnits.cs:1063 moveCallback [no-body] moveHook = new X64ManagedFunctionDetour<MoveOrderDelegate>(num + 1662512, moveCallback);
+   ByzantineUnits.cs:1064 targetCallback [no-body] targetHook = new X64ManagedFunctionDetour<TargetOrderDelegate>(num + 1166384, targetCallback);
+   ByzantineUnits.cs:1065 buildingCallback [no-body] buildingHook = new X64ManagedFunctionDetour<RoutedOrderDelegate>(num + 1164272, buildingCallback);
+   ByzantineUnits.cs:1066 wallCallback [no-body] wallHook = new X64ManagedFunctionDetour<RoutedOrderDelegate>(num + 1164432, wallCallback);
+   ByzantineUnits.cs:4180 callback [no-body] transaction.AddContextHook(handle, HookTarget.FromRva(1647836uL), callback, new ContextHookOptions
+   ByzantineUnits.cs:4700 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(delegate(UnitTakeDamageByProjectileEventArgs a)
+   ByzantineUnits.cs:4705 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:4709 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:4713 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineUnits.cs:4717 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:5406 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:5410 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:5414 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineUnits.cs:5418 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:5964 searchCallback [no-body] transaction.AddContextHook(search, HookTarget.FromRva(1633071uL), searchCallback, new ContextHookOptions
+   ByzantineUnits.cs:5969 rangeCallback [no-body] transaction.AddDetour(range, HookTarget.FromRva(1685040uL), rangeCallback, "range");
+   ByzantineUnits.cs:5970 acquireCallback [no-body] transaction.AddDetour(acquire, HookTarget.FromRva(1632672uL), acquireCallback, "acquire");
+   ByzantineUnits.cs:5971 readyCallback [no-body] transaction.AddContextHook(ready, HookTarget.FromRva(1511497uL), readyCallback, new ContextHookOptions
+   ByzantineUnits.cs:7180 OnHitFrame [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(OnHitFrame));
+   ByzantineUnits.cs:7182 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:7186 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:7190 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineUnits.cs:7194 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:8443 callback [no-body] update = new X64ManagedFunctionDetour<UpdateDelegate>((ulong)(module.ToInt64() + 1307968), callback);
+   ByzantineUnits.cs:8448 OnMelee [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMelee));
+   ByzantineUnits.cs:10666 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs args)
+   ByzantineUnits.cs:10693 PlaceMapperDetour [UNGUARDED] placeHook = new Hook(method2, new PlaceMapper(PlaceMapperDetour));
+   ByzantineUnits.cs:11760 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(delegate(UnitUnityVisualSpawnEventArgs args)
+   ByzantineUnits.cs:11770 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualInterpolate.Observable.Subscribe(delegate(UnitUnityVisualInterpolateEventArgs args)
+   ByzantineUnits.cs:11807 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(delegate(UnitUnityVisualRemoveEventArgs args)
+   ByzantineUnits.cs:12705 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:12709 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:12713 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   ByzantineUnits.cs:12717 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(delegate
+   ByzantineUnits.cs:14617 <inline> [UNGUARDED] using (UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(delegate(UnitMoveHereEventArgs args)
+== ByzantineVanguardBalance.cs: 0 callbacks without a reachable multiplayer test
+== ByzantineVanguardLiveSliceProbe.cs: 7 callbacks without a reachable multiplayer test
+   ByzantineVanguardLiveSliceProbe.cs:225 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(delegate(UnitCreateEventArgs args)
+   ByzantineVanguardLiveSliceProbe.cs:232 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTransition.Observable.Subscribe(delegate(UnitTransitionEventArgs args)
+   ByzantineVanguardLiveSliceProbe.cs:239 OnState [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitAIStateChange.Observable.Subscribe(OnState));
+   ByzantineVanguardLiveSliceProbe.cs:240 OnSpawn [UNGUARDED] subscriptions.Add(ProjectileR3EventHooks.OnProjectileSpawn.Observable.Subscribe(OnSpawn));
+   ByzantineVanguardLiveSliceProbe.cs:241 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate(MapUnloadEventArgs args)
+   ByzantineVanguardLiveSliceProbe.cs:248 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate(MapLoadEventArgs args)
+   ByzantineVanguardLiveSliceProbe.cs:255 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate(LoadSaveGameEventArgs args)
+== CrusaderDEHandicap.cs: 4 callbacks without a reachable multiplayer test
+   CrusaderDEHandicap.cs:208 OnBuildingSpawn [UNGUARDED] BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnBuildingSpawn);
+   CrusaderDEHandicap.cs:209 OnBuildingBulldoze [UNGUARDED] BuildingR3EventHooks.OnBuildingBulldoze.Observable.Subscribe(OnBuildingBulldoze);
+   CrusaderDEHandicap.cs:210 OnBuildingDelete [UNGUARDED] BuildingR3EventHooks.OnBuildingDelete.Observable.Subscribe(OnBuildingDelete);
+   CrusaderDEHandicap.cs:433 OnUnitCreate [UNGUARDED] UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(OnUnitCreate);
+== HospitallerTest.cs: 8 callbacks without a reachable multiplayer test
+   HospitallerTest.cs:992 <inline> [UNGUARDED] events.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(delegate(UnitDeleteEventArgs a)
+   HospitallerTest.cs:1027 <inline> [UNGUARDED] events.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(delegate(UnitUnityVisualSpawnEventArgs a)
+   HospitallerTest.cs:1037 <inline> [UNGUARDED] events.Add(UnitR3EventHooks.OnUnitUnityVisualInterpolate.Observable.Subscribe(delegate(UnitUnityVisualInterpolateEventArgs a)
+   HospitallerTest.cs:1059 <inline> [UNGUARDED] events.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(delegate(UnitUnityVisualRemoveEventArgs a)
+   HospitallerTest.cs:1071 StartDetour [UNGUARDED] startHook = new Hook(typeof(EngineInterface).GetMethod("StartMapperItem", BindingFlags.Static | BindingFlags.Public), new StartMapper(StartDetour));
+   HospitallerTest.cs:1493 LoadDetour [UNGUARDED] loadHook = new Hook(method3, new Load(LoadDetour));
+   HospitallerTest.cs:1495 ResolveDetour [UNGUARDED] resolveHook = new Hook(method2, new Resolve(ResolveDetour));
+   HospitallerTest.cs:1497 HandlesDetour [UNGUARDED] handlesHook = new Hook(method, new Handles(HandlesDetour));
+== LandscapeAnimals.cs: 12 callbacks without a reachable multiplayer test
+   LandscapeAnimals.cs:499 Create [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(Create));
+   LandscapeAnimals.cs:500 Delete [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(Delete));
+   LandscapeAnimals.cs:501 Projectile [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Subscribe(Projectile));
+   LandscapeAnimals.cs:502 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(delegate(UnitUnityVisualSpawnEventArgs e)
+   LandscapeAnimals.cs:516 <inline> [UNGUARDED] subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(delegate(UnitUnityVisualRemoveEventArgs e)
+   LandscapeAnimals.cs:526 Place [UNGUARDED] originalPlace = Install<PlaceAnimal>(method, Place);
+   LandscapeAnimals.cs:527 Draw [UNGUARDED] originalBody = Install<BodyDraw>(method2, Draw);
+   LandscapeAnimals.cs:528 LoadEditor [UNGUARDED] editorLoad = Install<EditorLoad>(method3, LoadEditor);
+   LandscapeAnimals.cs:529 LoadSave [UNGUARDED] saveLoad = Install<SaveLoad>(method4, LoadSave);
+   LandscapeAnimals.cs:530 LoadPlay [UNGUARDED] playLoad = Install<PlayLoad>(method5, LoadPlay);
+   LandscapeAnimals.cs:531 CreateMap [UNGUARDED] newEditor = Install<NewEditor>(method6, CreateMap);
+   LandscapeAnimals.cs:557 replacement [no-body] Hook hook = new Hook(method, replacement);
+== LandscapeThemes.cs: 27 callbacks without a reachable multiplayer test
+   LandscapeThemes.cs:629 PlaceEditor [UNGUARDED] originalEditor = Install<EditorPlace>(type, "c_game_editor_place_vegetation_hook_impl", PlaceEditor);
+   LandscapeThemes.cs:630 Grow [UNGUARDED] originalGrowth = Install<Growth>(type2, "c_game_vegetation_growth_handler_hook_impl", Grow);
+   LandscapeThemes.cs:631 PaintEditor [UNGUARDED] originalPaint = Install<Paint>(type, "c_game_editor_brush_set_tiletype_hook_impl", PaintEditor);
+   LandscapeThemes.cs:632 ClearEditor [UNGUARDED] originalClear = Install<ClearPaint>(type, "c_game_editor_brush_set_tiletype_to_none_hook_impl", ClearEditor);
+   LandscapeThemes.cs:633 PresetEditor [UNGUARDED] originalPreset = Install<HeightPaint>(type, "c_game_editor_brush_set_height_to_preset_hook_impl", PresetEditor);
+   LandscapeThemes.cs:634 RaiseEditor [UNGUARDED] originalRaise = Install<HeightPaint>(type, "c_game_editor_brush_raise_tileheight_hook_impl", RaiseEditor);
+   LandscapeThemes.cs:635 NumberEditor [UNGUARDED] originalNumber = Install<NumberHeight>(type, "c_game_editor_brush_set_height_to_number_hook_impl", NumberEditor);
+   LandscapeThemes.cs:636 EvenEditor [UNGUARDED] originalEven = Install<ClearPaint>(type, "c_game_editor_brush_even_height_hook_impl", EvenEditor);
+   LandscapeThemes.cs:637 <inline> [UNGUARDED] subscriptions.Add(VegetationR3EventHooks.OnVegetationCreate.Observable.Subscribe(delegate(VegetationCreateEventArgs e)
+   LandscapeThemes.cs:664 <inline> [UNGUARDED] subscriptions.Add(VegetationR3EventHooks.OnVegetationDelete.Observable.Subscribe(delegate(VegetationDeleteEventArgs e)
+   LandscapeThemes.cs:672 <inline> [UNGUARDED] subscriptions.Add(BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(delegate(BuildingSpawnEventArgs e)
+   LandscapeThemes.cs:682 <inline> [UNGUARDED] subscriptions.Add(BuildingR3EventHooks.OnBuildingDelete.Observable.Subscribe(delegate(BuildingDeleteEventArgs e)
+   LandscapeThemes.cs:695 name [no-body] Hook hook = new Hook(type.GetMethod(name, BindingFlags.Static | BindingFlags.Public) ?? throw new MissingMethodException(type.FullName, name), replace
+   LandscapeThemes.cs:1369 OnRefresh [UNGUARDED] refreshCallback = OnRefresh;
+   LandscapeThemes.cs:1370 OnZeroPaint [UNGUARDED] zeroCallback = OnZeroPaint;
+   LandscapeThemes.cs:1382 refreshCallback [no-body] transaction.AddDetour(refresh, HookTarget.FromRva(889040uL), refreshCallback, "refresh");
+   LandscapeThemes.cs:1383 zeroCallback [no-body] transaction.AddContextHook(zero, HookTarget.FromRva(460763uL), zeroCallback, new ContextHookOptions
+   LandscapeThemes.cs:2058 LoadEditor [UNGUARDED] editorLoad = Install<EditorLoad>("LoadMapFile", LoadEditor);
+   LandscapeThemes.cs:2059 LoadSave [UNGUARDED] saveLoad = Install<SaveLoad>("LoadSaveFile", LoadSave);
+   LandscapeThemes.cs:2060 LoadPlay [UNGUARDED] playLoad = Install<PlayLoad>("loadMap", LoadPlay);
+   LandscapeThemes.cs:2061 CreateEditor [UNGUARDED] newEditor = Install<NewEditor>("newMapEditor", CreateEditor);
+   LandscapeThemes.cs:2066 name [no-body] Hook hook = new Hook(typeof(EngineInterface).GetMethod(name, BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic) ?? throw new MissingM
+   LandscapeThemes.cs:2366 DrawChevron [UNGUARDED] chevronHook = new Hook(typeof(SpriteMapping).GetMethod("getChevronImage", BindingFlags.Static | BindingFlags.Public), new ChevronDelegate(DrawChevron)
+   LandscapeThemes.cs:2904 DrawPixie [UNGUARDED] pixieHook = new Hook(method, new PixieDraw(DrawPixie));
+   LandscapeThemes.cs:2906 DrawBody [UNGUARDED] bodyHook = new Hook(method2, new BodyDraw(DrawBody));
+   LandscapeThemes.cs:2909 DrawFly [UNGUARDED] flyHook = new Hook(method3, new FlyDraw(DrawFly));
+   LandscapeThemes.cs:2912 DrawOrg [UNGUARDED] orgHook = new Hook(method4, new OrgDraw(DrawOrg));
+== StrongholdStaticPreview.cs: 8 callbacks without a reachable multiplayer test
+   StrongholdStaticPreview.cs:177 <inline> [UNGUARDED] lifecycle.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:181 <inline> [UNGUARDED] lifecycle.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:185 <inline> [UNGUARDED] lifecycle.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:1739 OnStarted [UNGUARDED] subscriptions.Add(GameMapperAPI.OnStarted.Observable.Subscribe(OnStarted));
+   StrongholdStaticPreview.cs:1741 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:1745 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadMap.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:1749 <inline> [UNGUARDED] subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(delegate
+   StrongholdStaticPreview.cs:3158 OnSpawn [UNGUARDED] subscription = BuildingR3EventHooks.OnBuildingSpawn.Observable.Subscribe(OnSpawn);

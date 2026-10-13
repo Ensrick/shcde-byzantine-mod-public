@@ -1,0 +1,28 @@
+troop	chimp	gm	native_update_fn	native_victory_branch	native_victory_frames	installed_dev_cheer	gap_class
+Archer	22	18	FUN_18013f540	yes (DEC:183489)	own block; mod maps 640+4k+facing/2 (640-687) while native state 7 is aac/2+0x280+4*phase (643-690, DEC:183877-183878); whether the 3-slot offset shows the right facing is unverified	YES from idle 688-703 (EditorCheerSequence.cs:42-49)	covered
+Spearman	24	39	FUN_180143400	yes (DEC:185365)	own block 480-543	YES from 544-559 and 1688-1719 (:35-40)	covered
+Pikeman	25	40	FUN_180145030	yes (DEC:186243)	own block 128-191	YES via Preview SpriteSwap.cs:747-753 (idle 192-253)	covered
+Maceman	26	43	FUN_180146a70	yes (DEC:187075)	own block 352-415	YES from 416-447 (:58-64)	covered
+Swordsman	27	42	FUN_1801483f0	yes (DEC:187795)	own block 448-511	YES from 128-223 (:51-56)	covered
+Knight	28	44	FUN_1801493e0	yes (DEC:188298)	own blocks 480-575 / 1200-1295	YES from 384-479 and 1104-1199 (:66-76)	covered
+Arabian Archer (Arab Bow)	70	190	FUN_180167d40	yes, state 7 (DEC:204490-204497, 204842-204873)	table 0x32FA38 phases 1-25, slots 876-900, no facing term; OVERLAPS the state-6 shot band slots 840-935 drawn when +0xDE2 == 1 (base 0x341, DEC:204709-204724); the high-aim reading is an interpretation	NO	victory frames UNVERIFIED (inspect GM 190 slots 876-900)
+Arabian Swordsman	75	195	FUN_18016f590	yes, state 3 (DEC:208134-208139, 208206-208233)	table 0x330500 phases 1-16, slots 304-319, one facing (no facing term, DEC:208225; which way the art faces is unverified); no other image write in FUN_18016f590 draws 304-319 (attack 128-303, idle 320-335, death from 336); movement frames outside the handler not checked	NO	UNMAPPED distinct victory block (contradicts EDITOR_CURSOR_AND_CHEER.md:47-48)
+Bedouin Camel Lancer	78	208	FUN_1801731f0	yes, state 3 (DEC:209996, 210041-210069)	idle table 0x320AB0 and idle formula	NO	no own art (replays idle)
+Bedouin Eunuch	80	210	FUN_180174f90	yes, state 3 (DEC:210966, 211056-211105)	idle tables d48/d90/e10 + reversed dd8, idle formula; no phase outside idle	NO	no own art (replays idle)
+Bedouin Skirmisher	82	212	FUN_180178350	yes, state 7 (DEC:212645)	idle loop A 0x3210B0	NO	no own art (replays idle)
+Bedouin Sapper	84	214	FUN_18017b540	yes, state 3 (DEC:214117, 214200-214227)	idle table 0x321338, idle formula	NO	no own art (replays idle)
+Bedouin Demolisher	85	215	FUN_18017cf50	yes, state 3 (DEC:214962, 215065-215113)	idle tables 520/4e8/4a0, idle formula	NO	no own art (replays idle)
+Crossbowman	23	41	FUN_180141da0	no	none	NO	no victory state
+Ladderman	29	35	FUN_18014a3f0	no	none	NO	no victory state
+Engineer	30	86	FUN_18014aed0	no	none	NO	no victory state
+Monk	37	109	FUN_180151090	no	none	NO	no victory state
+Tunneler	5	106	FUN_18012e400	no	none	NO	no victory state
+Arabian Slave	71	191	FUN_180169b70	no	none	NO	no victory state
+Arabian Slinger	72	192	FUN_18016b220	no	none	NO	no victory state
+Assassin	73	193	FUN_18016cd70	no	none	NO	no victory state
+Horse Archer	74	194/199	FUN_18016e440	no	none	NO	no victory state
+Arabian Grenadier (Fire Thrower)	76	196	FUN_180170570	no	none	NO	no victory state
+Bedouin Healer	79	209	FUN_180174100	no	none	NO	no victory state
+Bedouin Ambusher	81	211	FUN_1801768a0	no	none	NO	no victory state
+Bedouin Heavy Camel	83	213	FUN_18017a590	no	none	NO	no victory state
+Siege: Catapult/Trebuchet/Mangonel/Siege Tower/Ram/Mantlet/Ballista/Arab Ballista	39/40/41/58/59/60/61/77	62/84/83/124/123/121/120/197	see update_table.txt	no	none	NO	machines, no victory state

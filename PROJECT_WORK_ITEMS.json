@@ -1857,7 +1857,7 @@
           "title": "Future multiplayer acceptance",
           "status": "later",
           "required": false,
-          "evidence": "Current prototypes guard multiplayer or leave it unsupported.",
+          "evidence": "Current prototypes guard multiplayer or leave it unsupported. Offline pre-gate (Claude, 2026-10-12, read-only, installed bytes, SE 2.14.1): FAIL against TRIAGE.json:4409; 'prototypes guard multiplayer' is not fully true. Only GoodsIntegration declares NetworkMode (0); the other 15 family info.json omit it, so SE lists them Clientside (SHCDESE.dll b170f163, lobby list :249). Paths that can act in a multiplayer game with no per-call IsMultiplayerGame test: Preview 0.1.12 (4f4908f8) ladder OnPermission/OnSharedLadder, via Hoplite tags loaded from save or map data only; LandscapeAnimals 0.2.2 (10106983) global Hyena HP/melee writes; CombatAudio 0.2.0 (8f383ba7) melee-hurt skip of native 0x196D30, callee effects [unverified]. ArmorerUI, GoodsIntegration, Rawhide test Director.MultiplayerGame only. BepInEx plugins without info.json are still lobby-enforced (:265), so 19:06 log 21519866 lines 32-34 are log noise. Evidence: docs/issues/verification-queue-20261012/checks/X-MULTIPLAYER-01/results.annotated.tsv.",
           "acceptance": "When authorized, prove deterministic stats/variants/economy/save/network behavior before enabling support."
         }
       ]
