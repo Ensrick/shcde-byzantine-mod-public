@@ -55,6 +55,50 @@ Leads, not established: TeamHeraldry hashes each texture twice more (managed SHA
 thread is outside the stopwatch; first throw/death loads the 6-page legacy base bank; GC from 15-21 MB allocations.
 The BC7/DDS work (runtime/troop-dds-20261012) is not installed and keeps load-on-first-use.
 
+### 2026-10-13 offline cost split (read/hash only)
+
+`runtime/perf-02/ReadHashProbe.csproj` verified all 18 **installed** Vanguard
+shield-bank page-zero colour/mask pairs against their manifest SHA-256 hashes.
+The .NET 9 host ran one warmup and two measured passes (54 paired samples).
+Across the 36 measured pairs, median read was 21.36 ms, median verification
+18.30 ms, median combined 41.41 ms; the largest combined sample was 67.79 ms.
+All source hashes matched. Raw receipt:
+`_work/perf-02-read-hash-20261013.json` SHA-256
+`4A7B8783A1D6C6EEB74F1DC146C3B032FE79C2F14E7B2CCA6167EEE1F8938174`.
+
+This is a **different runtime and cache state** from the game's Mono/Unity
+session. It is not a measured component of the 1.33–1.60 s live total and is not
+proof of how much time `Texture2D.LoadImage`, heraldry capture, material/sprite
+creation, or GPU upload takes. It does establish a repeatable exact-asset
+read/hash baseline for rejecting a fix that only reduces those two stages.
+Production per-stage timing and live frame timing remain required.
+
+The installed Vanguard shield variants contain 18 manifests / 36 pages (two
+pages per variant). At RGBA32 for both colour and mask, their theoretical page
+payload is 3,121,872,896 bytes (2.907 GiB), excluding Unity object, sprite,
+driver and extra white-artwork costs. All 36 colour hashes differ; only 5 of 36
+mask hashes repeat. Sharing identical installed pages cannot remove most of
+this burden, and eagerly decoding all variants would reintroduce major startup
+and memory pressure. This is why a production candidate needs both compressed
+residency and low first-use latency, not merely a change in when loading occurs.
+
+Source audit also found a separate cold path outside the deferred page notice:
+`runtime/team-heraldry/SpriteArtwork.cs` loads and decodes the paired white
+artwork on the first displayed-yellow sprite (`White` from `Resolve`), while
+`StandingPreview.Ready` can load another colour/mask pair for standing artwork.
+These paths may contribute to stalls on selection, team-colour changes or
+movement. No isolated live timing exists yet; include all displayed teams and
+these paths in production instrumentation rather than attributing every stall
+to the one `DeferredArt` stopwatch.
+
+No silent live run was attempted for this update. The existing batch-mode
+self-test's only recorded S0 run (`_work/selftest/run-20261013-011246`) failed
+before a placement scenario and hit a 7.03 GB job peak; its summary cannot
+establish #61. At this inspection, available physical RAM was about 3.1 GiB,
+below `tools/selftest`'s 7 GiB starting floor, while other art jobs ran. Even
+a later successful batch-mode run excludes rendering/GPU upload and several
+audio hooks, so it remains a subset of the author's full game.
+
 ## Required diagnostics
 
 Uncapped realization logging; per-stage stopwatch inside EnsureFrame (read, hash, decode colour, decode mask, capture,
