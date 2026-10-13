@@ -10,6 +10,13 @@ GPU alpha weight64 supplies alpha-safe blocks, but fails R/G if used wholesale.
 game code. Source mask, paired source colour and frames are pinned to the exact
 original baseline; every official BC7 input and its encoder control are hash
 bound. All inputs must use identical straight-alpha DX10 BC7 headers/layouts.
+For2D DDS the unused `dwDepth` may be0 or1. Microsoft DirectXTex's pinned
+`mar2026` writer explicitly writes1 for2D; the tool preserves that header
+verbatim. DDSD_DEPTH, volume caps, DX10 dimension4, arrays, mip chains and
+depth2 remain refused. The first d784507562 private proof stopped before
+creating output because its strict depth0 check rejected these official bytes.
+The actual unchanged candidate header must fail that previous committed source
+and pass the corrected source; focused controls also cover malformed volumes.
 An explicit recipe order gives deterministic ties. For each physical4x4 block,
 the tool refuses candidates with any raw mask-alpha error above64, then picks
 the lowest exact integer original-colour-alpha-weighted R/G squared error.
@@ -58,6 +65,7 @@ allocation design, not an OS/GPU peak-memory measurement.
 
 ```text
 python block_select_checks.py --quality-source <exact-ce5-export>/conversion/quality.py
+python block_select_checks.py --quality-source <exact-ce5-export>/conversion/quality.py --baseline <immutable-baseline> --encodes <official-candidates.json> --colour-dds <fixed-colour.dds> --prepared-input <exact-padded-encoder-input.png> --encoder <pinned-texconv.exe> --previous-selector <exact-d784-export>/conversion/block_select.py
 python block_select.py --baseline <immutable-baseline> --quality-source <exact-ce5-export>/conversion/quality.py --encodes <official-candidates.json> --colour-dds <fixed-colour.dds> --prepared-input <exact-padded-encoder-input.png> --encoder <pinned-texconv.exe> --source-commit <full-committed-selector-source> --out <fresh-private-proof>
 ```
 

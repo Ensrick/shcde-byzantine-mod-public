@@ -5,6 +5,7 @@ sys.dont_write_bytecode=True
 import argparse
 import copy
 import json
+import importlib.util
 import os
 from pathlib import Path
 import struct
@@ -25,6 +26,8 @@ def main():
     parser.add_argument('--colour-dds',type=Path)
     parser.add_argument('--prepared-input',type=Path)
     parser.add_argument('--encoder',type=Path)
+    parser.add_argument('--previous-selector',type=Path,
+                        help='Exact d784507562 committed selector for actual-header RED/GREEN')
     args=parser.parse_args()
     quality,settings,gate_sha=b.load_quality(args.quality_source)
     count=0
@@ -110,6 +113,9 @@ def main():
         p0=root/'a.dds';p1=root/'b.dds'
         p0.write_bytes(header+payload0);p1.write_bytes(header+payload1)
         check('strict reviewed BC7 header accepted',b.dds_header(p0)[1:]==(12,8))
+        depth1=root/'depth1.dds';depth1data=bytearray(p0.read_bytes())
+        struct.pack_into('<I',depth1data,24,1);depth1.write_bytes(depth1data)
+        check('official2D unused depth1 accepted with exact bytes preserved',b.dds_header(depth1)==(bytes(depth1data[:148]),12,8))
         out=root/'selected.dds'
         native=b.native_choices(grid)
         data=b.assemble(bytes(header),payloads,native)
@@ -130,7 +136,7 @@ def main():
             mutated=bytearray(data);struct.pack_into('<I',mutated,offset,value)
             corrupt.write_bytes(mutated)
             refuse(name,lambda:b.dds_header(corrupt))
-        for name,offset,value in (('missing compressed flags',8,0x1007),('unknown flags',8,0xA1007|0x80000000),('linear size',20,95),('depth',24,1),('reserved header',32,1),('missing FOURCC PF flag',80,1),('unsupported PF flag',80,12),('unused RGB field',88,32),('exact caps',108,0x1008),('reserved caps',124,1),('mip flag inconsistent',28,0)):
+        for name,offset,value in (('missing compressed flags',8,0x1007),('unknown flags',8,0xA1007|0x80000000),('linear size',20,95),('depth2',24,2),('DEPTH flag',8,0xA1007|0x800000),('volume caps',112,0x200000),('3D dimension',132,4),('reserved header',32,1),('missing FOURCC PF flag',80,1),('unsupported PF flag',80,12),('unused RGB field',88,32),('exact caps',108,0x1008),('reserved caps',124,1),('mip flag inconsistent',28,0)):
             mutated=bytearray(data);struct.pack_into('<I',mutated,offset,value)
             corrupt.write_bytes(mutated)
             refuse('strict loader '+name+' refused',lambda:b.dds_header(corrupt))
@@ -206,7 +212,7 @@ def main():
     refuse('source role substitution refused',lambda:b.verify_control(report,bad,recipe,source_sha,gate_sha))
     check('bytecode writes disabled before decoder imports',b.sys.dont_write_bytecode)
     if args.baseline:
-        if any(v is None for v in (args.encodes,args.colour_dds,args.prepared_input,args.encoder)):
+        if any(v is None for v in (args.encodes,args.colour_dds,args.prepared_input,args.encoder,args.previous_selector)):
             raise ValueError('Real preflight controls require complete bound arguments')
         baseline=b.lexical_path(args.baseline)
         proofroot=baseline.parent/'conversion/block-proofs'
@@ -229,6 +235,19 @@ def main():
             check('refused output sentinel remains verbatim',sentinel.read_bytes()==b'protected-negative-control')
         recipe_path=b.lexical_path(args.encodes)
         original_recipe=b.json_file(recipe_path)
+        previous=b.lexical_path(args.previous_selector)
+        b.match_hash(previous,'4abd3bb6235b57b4e136b4a31add780ad96b90775e760395a6a6ff298e807608')
+        spec=importlib.util.spec_from_file_location('previous_committed_block_selector',previous)
+        old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
+        actual_row=original_recipe['encodes'][0]
+        actual=b.inside(recipe_path.parent,actual_row['path'])
+        b.match_hash(actual,actual_row['sha256'])
+        with actual.open('rb') as stream:actual_header=stream.read(148)
+        check('actual official encoder header has unused2D depth1',struct.unpack_from('<I',actual_header,24)[0]==1)
+        refuse('d784 actual unchanged official header RED',lambda:old.dds_header(actual),expected='straight-alpha DX10 BC7 2D contract')
+        accepted_header,actual_width,actual_height=b.dds_header(actual)
+        check('corrected actual unchanged official header GREEN',accepted_header==actual_header and actual_width>0 and actual_height>0)
+        check('actual official DDS SHA unchanged after RED/GREEN',b.sha(actual)==actual_row['sha256'])
         before={str(p):b.sha(p)for p in (baseline/'index.json',args.colour_dds,args.prepared_input)}
         for field in ('sourceSHA256','colourDdsSHA256'):
             modified=copy.deepcopy(original_recipe);modified[field]='f'*64

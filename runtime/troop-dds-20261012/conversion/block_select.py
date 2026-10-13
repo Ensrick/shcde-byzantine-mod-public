@@ -105,7 +105,9 @@ def dds_header(path):
     mips=struct.unpack_from('<I',header,28)[0]
     if (flags&0x81007!=0x81007 or flags&~0xA1007 or mips>1 or flags&0x20000 and mips!=1
             or struct.unpack_from('<I',header,20)[0]!=width*height
-            or struct.unpack_from('<I',header,24)[0]!=0
+            # DDS dwDepth is unused for2D; official DirectXTex writes1.
+            # Accept only0/1 behind unchanged no-DEPTH/no-volume/2D checks.
+            or struct.unpack_from('<I',header,24)[0] not in (0,1)
             or any(struct.unpack_from('<I',header,i)[0] for i in range(32,76,4))
             or struct.unpack_from('<I',header,80)[0] not in (4,5)
             or any(struct.unpack_from('<I',header,i)[0] for i in range(88,108,4))
