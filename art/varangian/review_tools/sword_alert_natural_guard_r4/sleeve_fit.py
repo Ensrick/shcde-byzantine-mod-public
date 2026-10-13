@@ -1,0 +1,29 @@
+"""Bounded right underarm mail fitting, separate from unchanged hand/rig payload."""
+import bpy,json,math
+from mathutils import Vector,Matrix
+import geometry
+NAME='R4 right underarm mail clearance'
+def smooth(x):
+ x=max(0,min(1,x));return x*x*(3-2*x)
+def install(rig,path):
+ o=bpy.data.objects['Varangian_Armour_Torso'];assert not o.data.shape_keys or NAME not in o.data.shape_keys.key_blocks
+ v,t,w=geometry.surface(o.name);elbow=rig.matrix_world@rig.pose.bones['lowerarm_r'].head;support={}
+ for i,p in enumerate(v):
+  if geometry.armweight(w[i],'r')<.08 or geometry.armweight(w[i],'l')>.001 or (p-elbow).length>=.20 or not 1.<p.z<1.255:continue
+  fade=smooth((.20-(p-elbow).length)/.055)*smooth((p.z-1.)/.035)*smooth((1.255-p.z)/.045)
+  d=.052*smooth((p.x+.245)/.095)*fade
+  if d>1e-7:support[i]=Vector((-d,0,0))
+ assert support and len(support)<500
+ if not o.data.shape_keys:o.shape_key_add(name='Basis')
+ key=o.shape_key_add(name=NAME);key.value=1;original=[p.co.copy() for p in key.data];cols={i:[] for i in support};eps=.0005
+ for a in range(3):
+  for i in support:key.data[i].co=original[i]+Vector(tuple(eps if q==a else 0 for q in range(3)))
+  o.data.update();bpy.context.view_layer.update();nv,_,_=geometry.surface(o.name)
+  for i in support:cols[i].append((nv[i]-v[i])/eps)
+  for i in support:key.data[i].co=original[i]
+  o.data.update();bpy.context.view_layer.update()
+ delta={}
+ for i,d in support.items():
+  J=Matrix(cols[i]).transposed();assert abs(J.determinant())>.02;change=J.inverted()@d;key.data[i].co=original[i]+change;delta[str(i)]=list(change)
+ o.data.update();bpy.context.view_layer.update();nv,_,_=geometry.surface(o.name);error=max((nv[i]-v[i]-d).length for i,d in support.items());maximum=max((nv[i]-v[i]).length for i in support);assert error<2e-5 and maximum<=.052001
+ r={'mesh':o.name,'new_shape_key':NAME,'local_delta':delta,'original_coordinates':{str(i):list(original[i]) for i in support},'maximum_world_displacement_m':maximum,'world_delta_error_m':error,'support_vertices':len(support),'support':{'right_arm_weight_min':.08,'left_arm_weight_max':.001,'elbow_radius_m':.20,'world_z':[1.,1.255],'maximum_world_offset_m':.052},'before_elbow_contacts':None,'after_elbow_geometry':geometry.elbow_report(rig),'limits':['One static candidate garment corrective for the quiet alert guard; no new weights/topology/wrist/fingers.','Complete sampled contact and multi-angle visual tests required; not general fitting across other animations.']};path.write_text(json.dumps(r,indent=2)+'\n');return r

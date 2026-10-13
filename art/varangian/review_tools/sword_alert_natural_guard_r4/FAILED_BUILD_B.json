@@ -1,0 +1,37 @@
+{
+  "reason": "Source receipt path changed by overbroad helper-name replacement; failed before fitting/candidate save. Original R2 only has build_receipt_a.json; source stays pinned.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_b.py": {
+      "sha256": "41f524cc2608689cf21208dd7ff2901974fec281619291e996764939f08efc57"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b_worker.json": {
+      "sha256": "b303d7449fdf899fc90b01c26b13e853bba4961616fee5dc77ada3eb447f8fcf"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b.log": {
+      "sha256": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b.err": {
+      "sha256": "560646afc096f864b58cc9cd9183ba2df97b47f97ff1de0179472848e7f01382"
+    }
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_BUILD_B_original.json",
+  "raw_archive_sha256": "2a9909ca8438cbec2dd783fa2ae33d5631d65a594d9f6c3e076a496a09c12f92",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_b.py": {
+      "sha256": "41f524cc2608689cf21208dd7ff2901974fec281619291e996764939f08efc57",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/41f524cc2608689cf21208dd7ff2901974fec281619291e996764939f08efc57.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b_worker.json": {
+      "sha256": "b303d7449fdf899fc90b01c26b13e853bba4961616fee5dc77ada3eb447f8fcf",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b.log": {
+      "sha256": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_b.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_b.err": {
+      "sha256": "560646afc096f864b58cc9cd9183ba2df97b47f97ff1de0179472848e7f01382",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_b.err"
+    }
+  }
+}

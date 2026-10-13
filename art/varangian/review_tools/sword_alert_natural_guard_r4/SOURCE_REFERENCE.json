@@ -1,0 +1,24 @@
+{
+  "state": "ACTUAL_REFERENCE_AND_NATIVE_SOURCE_INSPECTED",
+  "native_body_motion": "art/varangian/review/sword_alert_idle_r1/candidate_g.blend",
+  "native_body_sha256": "338c09b79a5854f8eae43adab93f735384ee614c7873808178f37e1129fcc4bd",
+  "normal_arm_calibration": "art/varangian/review/left_arm_connection_r1/candidate_e.blend",
+  "normal_arm_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+  "equipped_human_reference": {
+    "creator": "Motion Actor Inc / Hiroaki Tanaka",
+    "url": "https://www.youtube.com/watch?v=zK5K4fVVnYw",
+    "title": "SHIELD Jab and Slash / Motion Actor Inc / Hiroaki Tanaka",
+    "access": "Actual paused pixels viewed through hidden browser; no video download or extracted motion data.",
+    "observed": [
+      {"time": "0:00", "view": "front guard", "use": "Elbow below hand, upper arm near ribs, upright blade beside right shoulder/head; qualitative coupled relationship."},
+      {"time": "0:12", "view": "rear-quarter lunge", "use": "Not selected: attack/lunge rather than this guard."},
+      {"time": "0:25", "view": "quarter ready/backswing", "use": "Not copied: blade back across shoulder rather than author's desired point-up guard."}
+    ],
+    "limits": "Theatrical performance; uncalibrated single-camera footage/alternate takes. No clinical angle measurements, historical Byzantine guard claim, full-clip retarget, or new animation-donor claim. Screenshots observed in tools, not archived locally."
+  },
+  "supporting_technical_reference": {
+    "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/armature.html",
+    "use": "Native volume-preservation option audited in a temporary scene; did not clear the seam and was not included in the candidate."
+  },
+  "protected_author_approvals": "Prior eight complete sword/shield actions and scoped shield/fist/sword-gesture/rear-cloak approvals remain unchanged. Corrected alert guard remains author pending."
+}

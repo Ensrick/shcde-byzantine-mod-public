@@ -1,0 +1,44 @@
+{
+  "reason": "Native conversion residual24.51um; actual52.0037mm exceeded52mm bound by3.7um. Increase finite-difference precision and target just inside unchanged52mm guard. No candidate saved.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_d.py": {
+      "sha256": "031ea236cae9d22499043a49ef33d53365f3998eb9947dcd101b9829a4103253"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v2.py": {
+      "sha256": "b733af0f8983bae02e204d25743912a3ea0a92e62c7b458f1d0823e4aff55526"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d_worker.json": {
+      "sha256": "c32a6b022198e73d2cfdc7d6b75259a5500d7ed989f0d78156b9ee533fb0ed24"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d.log": {
+      "sha256": "a38261a5107a5dc27d0d345d3166b399b64c55e520ae8c3558db1cfe31fde063"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d.err": {
+      "sha256": "634df6b4203906dc386770fc10feb84d0b8ee37d1693192402868d0dd0e81fc4"
+    }
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_BUILD_D_original.json",
+  "raw_archive_sha256": "853f6a2cf06579fafb96ec5c16784049bf5a7e234a4da57e389eae06aa701b38",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_d.py": {
+      "sha256": "031ea236cae9d22499043a49ef33d53365f3998eb9947dcd101b9829a4103253",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/031ea236cae9d22499043a49ef33d53365f3998eb9947dcd101b9829a4103253.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v2.py": {
+      "sha256": "b733af0f8983bae02e204d25743912a3ea0a92e62c7b458f1d0823e4aff55526",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/b733af0f8983bae02e204d25743912a3ea0a92e62c7b458f1d0823e4aff55526.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d_worker.json": {
+      "sha256": "c32a6b022198e73d2cfdc7d6b75259a5500d7ed989f0d78156b9ee533fb0ed24",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_d_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d.log": {
+      "sha256": "a38261a5107a5dc27d0d345d3166b399b64c55e520ae8c3558db1cfe31fde063",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_d.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_d.err": {
+      "sha256": "634df6b4203906dc386770fc10feb84d0b8ee37d1693192402868d0dd0e81fc4",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_d.err"
+    }
+  }
+}

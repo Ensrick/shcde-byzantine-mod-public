@@ -1,0 +1,37 @@
+{
+  "reason": "Diagnostic helper retained final production surface gate; failed contact intentionally prevented save. Separate diagnostic must retain failed label and disclose raw pairs.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/diagnostic_a.py": {
+      "sha256": "28e1afa302f37b72a4b5080aaa246a7f91752488415e9c326d3cb3570744868c"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a_worker.json": {
+      "sha256": "3746fd4a4c5200f9c7d6665530fb1ea159b45d73a4486a7935c1c67804361aae"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.log": {
+      "sha256": "29def3cc6c6aba43cad11ef6884692d7453fb62097b731091073a2095b71a610"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.err": {
+      "sha256": "978984a5eefd3a6061c4dc1b266a4152471547368fe7984fa4e8102fcbc5a93b"
+    }
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_DIAGNOSTIC_A_original.json",
+  "raw_archive_sha256": "563091b5bdf489122043e5feb4249307f12353034af1eee7aec6ccc7508d9563",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/diagnostic_a.py": {
+      "sha256": "28e1afa302f37b72a4b5080aaa246a7f91752488415e9c326d3cb3570744868c",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/28e1afa302f37b72a4b5080aaa246a7f91752488415e9c326d3cb3570744868c.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a_worker.json": {
+      "sha256": "3746fd4a4c5200f9c7d6665530fb1ea159b45d73a4486a7935c1c67804361aae",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.log": {
+      "sha256": "29def3cc6c6aba43cad11ef6884692d7453fb62097b731091073a2095b71a610",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.err": {
+      "sha256": "978984a5eefd3a6061c4dc1b266a4152471547368fe7984fa4e8102fcbc5a93b",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/diagnostic_a.err"
+    }
+  }
+}

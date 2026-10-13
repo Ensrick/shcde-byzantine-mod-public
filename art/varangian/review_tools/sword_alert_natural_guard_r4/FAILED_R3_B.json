@@ -205,5 +205,785 @@
     "art/varangian/review_tools/sword_alert_arm_guard_r3/VISUAL_REVIEW_B.json": "bf563e0b61816ea578bd0f932b156e4a7d7d9136ef59e84ec7ddd0b114239fcc"
   },
   "existing_control_tests": "13 enforcement tests passed; they do not establish natural sword use.",
-  "game_state": "No export/install/game/desktop; native preview only."
+  "game_state": "No export/install/game/desktop; native preview only.",
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_R3_B_original.json",
+  "raw_archive_sha256": "a5f7a9f5daebf921d10daec7cff1bfcfc1f2ce7d80dbdbbb01a109b5f6007087",
+  "archived_file_pins": {
+    "art/varangian/AGENTS.md": {
+      "sha256": "e9a60f7a184b2fb6be0b2dd9543752d5b866194c3638c6d0d787afb10eef8a57",
+      "archive": "art/varangian/AGENTS.md"
+    },
+    "art/varangian/POSE_CONTROLS.md": {
+      "sha256": "bad2db59f98f6f1d911461ac3fe1683f2bf12c8e8317acc270d3f880f16a92f3",
+      "archive": "art/varangian/POSE_CONTROLS.md"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/alert_game_b.mp4": {
+      "sha256": "14545312c2d35429815894bcbab3cf6842316d7f707725243dc6dbc4f5d11ad3",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/alert_game_b.mp4"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/alert_quarter_b.mp4": {
+      "sha256": "878c6760c4fbac70734536938e96affadc9bee8842ca3a7c3039e4f2c618a8a8",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/alert_quarter_b.mp4"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/alert_side_b.mp4": {
+      "sha256": "7687ef409f737e4066c05239977494b699cb55ab43f2eb7abe0022fa8e88459e",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/alert_side_b.mp4"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/audit.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/audit.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/audit.json": {
+      "sha256": "eeb87988462b04a2941163919753e2ea8e471c9ada391788685b388bd3c0b5b3",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/audit.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/audit.log": {
+      "sha256": "eba640124e2ba691e5aaf604c22b36b9e47a3e6ed0be8aa4c73db77708011b86",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/audit.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/audit_worker.json": {
+      "sha256": "ca855d9f0f98328060645d074ddd52ec5044f1345e669c7b36beff654bf195a4",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/audit_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/build_a.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/build_a.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/build_a.log": {
+      "sha256": "e6b66febc9d3e7f9cc76e5866cd4127ce5edc1944ace33d567a76def2c2c59cd",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/build_a.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/build_a_worker.json": {
+      "sha256": "32fc3900996459c962e9a99558417ea348ec12e578a2c5233ab0df0e71e3764f",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/build_a_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/build_receipt_a.json": {
+      "sha256": "9184c173adc469a02f3b06c3e71afd960b2c6c097a73ebf8c161c1c8547de088",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/build_receipt_a.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/build_receipt_b.json": {
+      "sha256": "c93dd3885d70b737ce6bff377489121ccbff0564e7a88e763f918f7f750fb2ba",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/build_receipt_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/candidate_b.blend": {
+      "sha256": "8d0af31304bdd0d68c775850f3af412bfcfbab1e6a59274a505933ea891965bc",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/candidate_b.blend"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/changes.md": {
+      "sha256": "b95e5dfa3caccdc5618d6b1df8656b59f476717b566c4c403dd615b4b3637c3f",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/changes.md"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a.err": {
+      "sha256": "d582cc2be219a826155ee57467f38fbbb9137bdac7d6c435f54a83043d9eaff0",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_a.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a.log": {
+      "sha256": "eb8566cbe9e53672c45ef0dd401872c83ae8427f73acf5ba0d69b4cf15e62d41",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_a.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a_worker.json": {
+      "sha256": "5fcb77ab982d5057668a5c35ad2805fa2f8100c3951f4fcfbde1a210e7ddafda",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_a_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_b.log": {
+      "sha256": "2626b5cc7ca69b72130493b2c8b747c9e2846d3dcdce0ce10d462e8da2e20aa0",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/check_b_worker.json": {
+      "sha256": "53a7feb09c707a58699aa9ed48a9eb1d1028e23b63af9dbc2ec7c11f99807b91",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/check_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/cloak_contact_location.json": {
+      "sha256": "ec08e371b91607d2e03e23e46e5d2ecf7711374935468f4ebb4b93b905a276b8",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/cloak_contact_location.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe.json": {
+      "sha256": "3815261bf281e4e5e164f25136262a4d6a65b34960712b89cf7d90aed02e6070",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe2.json": {
+      "sha256": "38a7d41ede88bec4c1be3d52f6ac58ab707135768699dc2f8bb6e2c947d1b96b",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe2.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe3.json": {
+      "sha256": "2bb89c17108c3ddd3820c0add59c1602261cba91f3f67f6a5ee042b2d2487f91",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe3.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe4.json": {
+      "sha256": "db06387cc6834e4554f871aac52825531b20bed471ff8b9024c752f279ed8409",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe4.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe6.json": {
+      "sha256": "13b5f07c46d656476d504ab2ead47be9bb5b20c3fbc2d44b3adc1f387e2962dd",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe6.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe7.json": {
+      "sha256": "9e19e231d56923ce45fde6bc714baa43cd3c9c35ed55eb8683f0369fbc8a541a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe7.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/control_probe8.json": {
+      "sha256": "2bf013a1ee43ce4cc2e1e544e678fb86f480c8e61eceafdb37ecc4d2bc13f14e",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/control_probe8.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/encode_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/encode_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/encode_b.log": {
+      "sha256": "57823cd3651478dba08d4a63bd5f4b94cc1ea7e1415b47c64abc7d1776feadb6",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/encode_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/encode_b_worker.json": {
+      "sha256": "e24d4dbacf25de99dce0e96fc404fb3359a65a52d465cc608f3de570a639d00b",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/encode_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/fit_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/fit_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/fit_b.log": {
+      "sha256": "20a9ad98be0628817cbda6d4fadc869033cf809917dab69a4234329f0b78fa86",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/fit_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/fit_b_worker.json": {
+      "sha256": "34219e390c8c6490d9b2057a5bd8032e05e2c0ba7379c5592ae29901c82abfac",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/fit_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/fitting_b.json": {
+      "sha256": "28ca85451cb726af9b20143f187436dfc89f875049880457ca562dc447afac93",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/fitting_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_01.jpg": {
+      "sha256": "e58b9f30c3a394db6878abecc2b855aac70881a1bcce14d6e7ab02b9fa13e428",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_01.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_02.jpg": {
+      "sha256": "a156bc1b8dc78440f39d8123fe130380dabe599fa153c07292d7dfa6d1e8222e",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_02.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_03.jpg": {
+      "sha256": "0ef358d4c6df59dae443af29fd3fa278ab40fba753b1d7d4e5399a42d19c3924",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_03.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_04.jpg": {
+      "sha256": "806937e275cfdba00f0f3ff3f27599e32f8a2a4b36584adc44c82c9a08ec983a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_04.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_05.jpg": {
+      "sha256": "7386c35bf20b7818ea97785ebde4d509069ab4cfeacf56a36e8d09f0fdb116c7",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_05.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_06.jpg": {
+      "sha256": "d4acec4add37ae74f97b77516b74ab49db8336bfa952704b39144e880f68292d",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_06.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_07.jpg": {
+      "sha256": "cd4e74349ed76ac178b0f9c3f8924fdd0f515f082cee6601d3d6bae444bf5bfa",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_07.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/game_bank_08.jpg": {
+      "sha256": "c19c96b5e8f73be6065e364c546e39f015f32ee7614c068184c9b5244e0a4851",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/game_bank_08.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak.log": {
+      "sha256": "120e93a715e35bb744962a1c623b3eeb6858ac3b13a461592dee879fce19b1d9",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak_worker.json": {
+      "sha256": "48b5c832481fd0c76519b35306f306b7a4f3f427725d6235a945a8bf01522ece",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/locate_cloak_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/manifest_a.json": {
+      "sha256": "8ee67dd9d2d744a6885b5948e8eaa64de49a41bf27d0650f9b161278aa6187b5",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/manifest_a.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/manifest_b.json": {
+      "sha256": "ff7970ccc1ec768112f70e8825b00eae4d707d0e9f8a06f66447c9c68ba85de1",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/manifest_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/media_receipt_b.json": {
+      "sha256": "99d40ed73a9bdfc77b8c8074184bbd1c2028f6060b04a9e3840ee8a65504a1f4",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/media_receipt_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/package_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/package_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/package_b.log": {
+      "sha256": "0d0086f7e32bb7c9888373cd244caf7db4cef288396aa5742c5e750357219347",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/package_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/package_b_worker.json": {
+      "sha256": "56694a98f24b207e913ef45616b21fdfba0b02dbdd03f819b0fbcc067f40dbc9",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/package_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/prekey_a.json": {
+      "sha256": "a52f8b4aa49dd2784a187de3cea6b67c04e25d5e961ca4eb021cd40b04c5f852",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/prekey_a.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe.err": {
+      "sha256": "af1c350c020830239548bbc3d03623e8fbe8e3da060618d1ce383f8d13f2543b",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe.log": {
+      "sha256": "d0328e5db996623c736690f6bd5eec91138b7ac72f468cc85482036b8c087cd3",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe2.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe2.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe2.log": {
+      "sha256": "7ef3ee1923f5ff744cf06913cd8d09ec4c525574f9d7d659333ee20ff401e6cc",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe2.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe2_worker.json": {
+      "sha256": "088f1206ab11ee15ace788fef0bc6978a18ac7be7d6f9bd53a0d30a421c0aaee",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe2_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe3.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe3.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe3.log": {
+      "sha256": "2af136fc2194a4ffa882a04ad8512edc9fc1b9421535951c41db11f225c4c381",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe3.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe3_worker.json": {
+      "sha256": "9cea89492ca6fd7bdaed326d5b8639203bb823b646839ce7ca29d1c0a1087052",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe3_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe4.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe4.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe4.log": {
+      "sha256": "2b6855ed6ec8c5ba883d01d0bb2138a93de0fd2a07741bab4019da5ac70385ae",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe4.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe4_worker.json": {
+      "sha256": "ce7d6c017df927c5835575aa030f0ed7745d11ada4723d79cf1804b46359f827",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe4_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe5.err": {
+      "sha256": "6cb11e0a46d2013f864f034ff3f18614068df1188f69d1de76bc69a4afe55c53",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe5.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe5.log": {
+      "sha256": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe5.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe5_worker.json": {
+      "sha256": "8fdf5c701efe30ce4c216e230dc13e6721ce55166f78941b6d2cad64424b2113",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe5_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe6.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe6.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe6.log": {
+      "sha256": "ecf8c9e7d2b4fcb1b7aa120ff9338d5bc3201fefb983880f3fe1e74ea16d85d2",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe6.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe6_worker.json": {
+      "sha256": "eaf254f0643b684f98431840dce3e572186520999972140c429034df90876705",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe6_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe7.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe7.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe7.log": {
+      "sha256": "7b02a5b9b4891fd052ef334c4c54e53d93586f7acab3d43bd54c64e1c0a8af5c",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe7.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe7_worker.json": {
+      "sha256": "41149462b8ba1e74298088c839998fab005a29c2216dd7367150d3c023e0c3e3",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe7_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe8.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe8.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe8.log": {
+      "sha256": "b8014707d4c253a2cbba1d1815398028d4a50fd090ee1706eefd5137242bd62c",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe8.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe8_worker.json": {
+      "sha256": "1fa2a5d2afeeae3bdb70396d7049cbd4eb59171e7ee97c955b392d5047ba8d32",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe8_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/probe_worker.json": {
+      "sha256": "f1599e00a06bc953eca23cd21d7cb09329219c82f669f5d9526069f5659f38e5",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/probe_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/progress_b.json": {
+      "sha256": "9b960417757e37c8b4a4d6875e30198686d6bb2af71019dad5599f717565f077",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/progress_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_a.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_a.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_a.log": {
+      "sha256": "06e23127048a9af74412c7d376844d22e2911aee1178cabeab945b5946cd1014",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_a.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_a_worker.json": {
+      "sha256": "85334abbe2ea078f460135e871ad719ac6099a1e8ff13f9cccdbfbc6234f3539",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_a_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_front_000.png": {
+      "sha256": "f4e6f470e219bf012bde1a8fe0310d0ae69b3633341f90234d03832f36e0acf1",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_front_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_000.png": {
+      "sha256": "8a4a3faba1578f639f17c1cb3e4c41671b640e4c55bc7ff8fdc33fb847eacc4a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_022.png": {
+      "sha256": "37d75560da502f2cfccb36521f90f300d4f14090a75474b9e37eb2fe6eb62b9d",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_022.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_045.png": {
+      "sha256": "e4700706d626e13de71fef7b19c98b8f1fd206bf2ad246cd11b0db6fdaaa7698",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_045.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_068.png": {
+      "sha256": "03e4cdc76b8acc592f4d9becc93f0fb64e1a4af694643d1d4908498d7f96808d",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_068.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_000.png": {
+      "sha256": "4e84a8523f3e9ea872cded1db0f5127d72a97b3246228c577c0a690c83e465fe",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_022.png": {
+      "sha256": "70ba9cb73bbf643dc5fd30c2d5bf22c266ab5e5c95148cdca3e91176535a48ed",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_022.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_045.png": {
+      "sha256": "1f86da954b8f7275d51e9c6af0e15dd6bbba3ffc89c7d707cc0788995043a6c5",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_045.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_068.png": {
+      "sha256": "b91b73ab91c1e47a613c3eba57d0c98c0fbe78c9d6fb01a1cd6fe73b31ad6883",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_068.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_side_000.png": {
+      "sha256": "2d2fb3b59048bd3a653421a0f6655e92e13ab3126820726754ae88ada474a17f",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_side_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_front_000.png": {
+      "sha256": "53ccf7f4c1e0b34ba98296d05efbe2be5e267d63e2b34eeb2ee5db225bddf2b5",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_front_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_quarter_000.png": {
+      "sha256": "c8326daf1e533e115472a333590a73716c307bbb49b09ba8025b57cb944e119b",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_quarter_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_side_000.png": {
+      "sha256": "62b084e038f4658339214a197d000a17c515d6688403c1aa9e5d205b8a3fea4a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_side_000.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_true_side.png": {
+      "sha256": "50bd7d5449c4e7bb23e2b441436ea24b872d0c9c6c88eb99b166254331f34366",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_true_side.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_unobstructed.png": {
+      "sha256": "b4ed0ed108565b5ecee47465356b2c46e8dea1639334a6d42eeab029b492d593",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_unobstructed.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_inner_shield_arm.png": {
+      "sha256": "e87a65f573d6ef6c90c36561253f5f45ea2938eca226fe03fa8fc3a9ea419a64",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_inner_shield_arm.png"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b.log": {
+      "sha256": "4551ee81256676bf5511547c898347d790b90b77888a8d91873c4bf771e95e76",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b_worker.json": {
+      "sha256": "ff2569b6a254a9c0f5e477b28d401a971d5eaf804c4c481f35f683f5b6e83347",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_receipt_a.json": {
+      "sha256": "9a9c95e4ffd54feb29c7ce6d48b45f4431820dc54c8ebc1ddb6f2edbd6fc5592",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_receipt_a.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_receipt_b.json": {
+      "sha256": "cb0bb0e99246ad8d5a1dfde945e8d57497d2df4a30934a0348096314875d8184",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/proof_receipt_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_01.jpg": {
+      "sha256": "1c98c4edccc5ac71f4498b7143c272517b9fd8a92ccc732a2250adc955d5f5ef",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_01.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_02.jpg": {
+      "sha256": "5e1ff5f11920600414af1e2282dcbc1dc841601e2ddd78c12db4ada3e278d672",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_02.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_03.jpg": {
+      "sha256": "7cc5fb2b2257a8d0841b647a8217006a06613cd6b78e78bc6fd9f267a6ebf9bc",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_03.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_04.jpg": {
+      "sha256": "65cfde23a2faefc986e19e9342651617eb46f7ad406ea75a4ab6471c57fad643",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_04.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_05.jpg": {
+      "sha256": "cd77723b98f844533f1724ef99926bc349aebf1e2d3f96cf69724fad05d09a5a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_05.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_06.jpg": {
+      "sha256": "a8a1699944eb10be86daf6ae2c0bc9b3f2723949aa0c9b9d46582479c2a87cec",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_06.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_07.jpg": {
+      "sha256": "de417521b80dd62f82c52f31dd7260aeb516075daffa4c29f659263ed7f2f242",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_07.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_08.jpg": {
+      "sha256": "9ad4b34bfb40a6ffa74aee3178486d55c7192f361429c60d9d168a2b1cfefba4",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/quarter_bank_08.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/regression_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/regression_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/regression_b.json": {
+      "sha256": "37942d68c962305c6ecba7d5929c7d9a1cbeb58c01d20c9c102f9b5dc34a40c0",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/regression_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/regression_b.log": {
+      "sha256": "e329c13702021b9b86c61b678357a3c31f096faf107265dd6ad66dfe7b8551bb",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/regression_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/regression_b_worker.json": {
+      "sha256": "affad9b2db765ae9ceae9784e4cf4626ff37c0dacc33f05d7be154809b75664a",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/regression_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/render_b.err": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/render_b.err"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/render_b.log": {
+      "sha256": "52fa34b303995a4cec756c7f43adaa2cd7e56932a8afd0a04465b8a8c29359cc",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/render_b.log"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/render_b_worker.json": {
+      "sha256": "baa057cfabc64031e0a67088d8393b8650e88fdc7b6ff41a1d8f106c4e714852",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/render_b_worker.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/render_receipt_b.json": {
+      "sha256": "faefe958f6388645da8723fcaa14f9b7c7ba358554cee57df678eb2dd569ae1c",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/render_receipt_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_01.jpg": {
+      "sha256": "9f1a2b1119d35b3eef9f924e3eacdd30e13b56e86712a1f0bab622f2f82e6bff",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_01.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_02.jpg": {
+      "sha256": "40124c42776185918fdaf38bd7b618301571e1e16c1c9acbc2b3f48df0e745d8",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_02.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_03.jpg": {
+      "sha256": "c6ec4fd06de528c11a54d4180fbab6725d97a5c1a59a1d3183065b5f1c495941",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_03.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_04.jpg": {
+      "sha256": "0c34c573fc58660d9ae19d126381dd50111f419ddb436713a3ab1f77aca58763",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_04.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_05.jpg": {
+      "sha256": "fa25c87262d45beec320881329178be9e6bc8949545dd3be03b7c380a5a0f6e9",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_05.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_06.jpg": {
+      "sha256": "f13900696a4f8b6045f49bdd653d5aea285c183648a2b396283f877206479bcc",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_06.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_07.jpg": {
+      "sha256": "abe52ea0dd514b84552a680d4aa789a0e38fdec9eabedc876fde0d2df9b05c9e",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_07.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/side_bank_08.jpg": {
+      "sha256": "a21bd924317a7cdbe4639212fab7236aeb5a85d33c414b222c3887926e2be1f1",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/side_bank_08.jpg"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/source_preservation_a.json": {
+      "sha256": "b21ad28929bdabbbd77c3740a5e8112e5462a086a47e7b688816fa431f400dc0",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/source_preservation_a.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/source_preservation_b.json": {
+      "sha256": "b21ad28929bdabbbd77c3740a5e8112e5462a086a47e7b688816fa431f400dc0",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/source_preservation_b.json"
+    },
+    "art/varangian/review/sword_alert_arm_guard_r3/video_receipt_b.json": {
+      "sha256": "f48ecf2894c4f6c3bca9deb6a172a67dd35953fbe24be26aa8cc983f315a4713",
+      "archive": "art/varangian/review/sword_alert_arm_guard_r3/video_receipt_b.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/arm_controls.py": {
+      "sha256": "4cdf052c936db5fbf35cb7cd91765dc79ddc7201b5aad4bf5d6127046f64e46c",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/arm_controls.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/audit.py": {
+      "sha256": "93d32184acf0eac36e51f9b9ae25242c104dba9730b8bf84e93a8c33cd5204b1",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/audit.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/build_a.py": {
+      "sha256": "e5d85437ef02bd6e9737f964f56c43f42a713b9fc973b48ef38705a1a5884485",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/build_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/check_a.py": {
+      "sha256": "66ce62c4b5a430b9ab58b565bb16c0b0684b8cb1fbe156814025f11ccfdf9348",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/check_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/check_b.py": {
+      "sha256": "084402825b10f7c8d25df31800b917550ca03d7fee7d025fe3a6b445a9099ead",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/check_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/CONTRACT.md": {
+      "sha256": "f6b2f8057adf52d7ad139e834f6056abf9e4ab2afb887be0938d60211267a212",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/CONTRACT.md"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/DESIGN.md": {
+      "sha256": "d2a19a47485199de40eec28c1a4990d65204037946ae49aa6b790bc35bee5f70",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/DESIGN.md"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/doctor.txt": {
+      "sha256": "e70106ceb89ec432b5b394073b0df4b72ea7f6d38ba7206e43ef36f9cf0904b2",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/doctor.txt"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/encode_a.py": {
+      "sha256": "4fa492ab13eb8161c6e8a223f62ad0250be9456a5fa653fd24ffd770e749a980",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/encode_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/encode_b.py": {
+      "sha256": "e30c2b292a667cc708cfc4c9c4492237dcd42b0d5c815008b0f16d4fca5f6134",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/encode_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/arm_controls.py": {
+      "sha256": "4cdf052c936db5fbf35cb7cd91765dc79ddc7201b5aad4bf5d6127046f64e46c",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/arm_controls.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/build_a.py": {
+      "sha256": "e5d85437ef02bd6e9737f964f56c43f42a713b9fc973b48ef38705a1a5884485",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/build_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/check_a.py": {
+      "sha256": "66ce62c4b5a430b9ab58b565bb16c0b0684b8cb1fbe156814025f11ccfdf9348",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/check_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/geometry.py": {
+      "sha256": "9a5b46673007c3136bc55f42187faff5f66e10227d01252df1ac9c9f5b7336c7",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/geometry.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_A_CLOAK.json": {
+      "sha256": "45e54055d8cef3c2bc818dd7c2574b68649f01767d818b2b010c0ba1c165fe7a",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_A_CLOAK.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/arm_controls.py": {
+      "sha256": "4b35f853f72d1749fda78fa3f569bbb9bec6a1231e8d1291f69db41f188a682a",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/arm_controls.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5.py": {
+      "sha256": "75e88674f693ac31e0f4bced38e332e55abddc054e3605380e939f2cfc75c196",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5_worker.json": {
+      "sha256": "8fdf5c701efe30ce4c216e230dc13e6721ce55166f78941b6d2cad64424b2113",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5_worker.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_ANCHOR_ASSUMPTION.json": {
+      "sha256": "8986e2f0a3bfdf398c4e76afbbdfc2d647f2b716575711fca8a8f4c2db547c0e",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_ANCHOR_ASSUMPTION.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/arm_controls.py": {
+      "sha256": "a2987eecf107cd502a5ac0436a1ce86e690862a5ba1da48d464d7278e4a2ba44",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/arm_controls.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/control_probe.json": {
+      "sha256": "3815261bf281e4e5e164f25136262a4d6a65b34960712b89cf7d90aed02e6070",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/control_probe.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/probe.py": {
+      "sha256": "fc1056128b70e5320fa1ca1fa74500bbf735b2e077d26296364d3c163bbec221",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/probe.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/probe_worker.json": {
+      "sha256": "f1599e00a06bc953eca23cd21d7cb09329219c82f669f5d9526069f5659f38e5",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_driver_expression/probe_worker.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_DRIVER_EXPRESSION.json": {
+      "sha256": "8bb30a96c2e1b6fabe96107e40c434804d5777aa2fd303bf33333ace5636f4c1",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_DRIVER_EXPRESSION.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_R2_A.json": {
+      "sha256": "e1c13c3577976e65457ebf98943b0a1d2dcb2910f349dc08a7ccc7a4d56de74b",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/FAILED_R2_A.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/finalize_docs.py": {
+      "sha256": "17ad369d3e0003c29e394d62025a550a865916cc3883e4909da964eec8ea81b9",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/finalize_docs.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/finish_receipt.py": {
+      "sha256": "cfb2746b4bfce1f3f31eb3306d93f3f9036c1ce80638bdd210fa7ff66ad9ca98",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/finish_receipt.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/fit_b.py": {
+      "sha256": "a08653bf0684b4b3d16f5540a4661934cc82777f929f614561ea82d1ea54742b",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/fit_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/geometry.py": {
+      "sha256": "9a5b46673007c3136bc55f42187faff5f66e10227d01252df1ac9c9f5b7336c7",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/geometry.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/INCIDENT.md": {
+      "sha256": "5faaa62e1afa7781159487fcacfec5b0d6c431a1b16085dfd126ae2a45aff168",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/INCIDENT.md"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/launch_prepare_b.py": {
+      "sha256": "e1c62051b453645d2b2a4f85450c46eb64524918299fcd11c2dbd1e28409e235",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/launch_prepare_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/launch_render_b.py": {
+      "sha256": "81d266b8c01315435b6fcb78a23730120a95eaa6c3448018360ba9d2c1f8fb18",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/launch_render_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/live_banks_a.py": {
+      "sha256": "c600c5464a42117e1c059aab035e3dc2326840739ecc1f1ca6f5c3e5c34d75c7",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/live_banks_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/live_banks_b.py": {
+      "sha256": "7ea1ebd646bba5440f44f9341cdbed79c52183bf2749b1517db346dc4eeb5c72",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/live_banks_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/locate_cloak.py": {
+      "sha256": "e3beecffeeeed4f6dee41686836fd673efa61283c8218cd3adc6bf0a9e44a04e",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/locate_cloak.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/package_a.py": {
+      "sha256": "fd9a58b6a1126f1e27b279d2fdda609803b925cc92ed4197bfdcee9057601c6f",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/package_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/package_b.py": {
+      "sha256": "f79bd371f870c8ac9d85f57336f200762bbc05df327e528193d7aef990c88981",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/package_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/PHASE_VISUAL_B.json": {
+      "sha256": "b75572388739fabd95ff0dcaffb0cb1bb79324bbdf51a6f1a3edc55d8e60f971",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/PHASE_VISUAL_B.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare.py": {
+      "sha256": "a0d746f9838d62e366a0f589778f68fcfd8c2df8db5fbab2bc09b2e7c0c9534b",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare_b_helpers.py": {
+      "sha256": "fc287f3d0abeb0979c0ebb5cb5570ecdc96634dce9939a17ec923b47bfe9b0ac",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare_b_helpers.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare_review_helpers.py": {
+      "sha256": "6b4d2b2dfb2728db633b2580853c221713eeb34376fb44e54254b6f7b810fa40",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/prepare_review_helpers.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe.py": {
+      "sha256": "fc1056128b70e5320fa1ca1fa74500bbf735b2e077d26296364d3c163bbec221",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe2.py": {
+      "sha256": "584d321646b5a3ccb76a1dd22877f43937136a171c96b48d4a6f8c055c53d2fb",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe2.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe3.py": {
+      "sha256": "465b308dffee40ccb8fe5c142979c719e9eacb3e73e0fd905587ce7f972e8cd8",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe3.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe4.py": {
+      "sha256": "be1b30a84e005acb16074572daa926a259f3480f46647a3cd3d194ff70491677",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe4.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe5.py": {
+      "sha256": "75e88674f693ac31e0f4bced38e332e55abddc054e3605380e939f2cfc75c196",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe5.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe6.py": {
+      "sha256": "067f58fd0f2c7f83f40eed6f29855b2dcfc736be263558e39aefb8465e74d582",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe6.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe7.py": {
+      "sha256": "b5fb4cd7be335246a1f628baa0bd1ffcb7faa59c2e0795d696d719a999026e55",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe7.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/probe8.py": {
+      "sha256": "c1216c671d841ce8a226610cd031df410f48bbeb31a699658864d0a36dd849c3",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/probe8.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/PROFILE_A.json": {
+      "sha256": "ea52b5d657cc90c48de0da716f2f72d0ca74734ec755b5f276925a1661aec484",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/PROFILE_A.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/proof_a.py": {
+      "sha256": "164ac845bc7115f5efbf92ccb109c84bc6d145bdedc6c9139baa3e6b60896db7",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/proof_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/proof_b.py": {
+      "sha256": "47eb78416530a2bf2316c905189acfedc2c874e8213de946c05e40d00d786395",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/proof_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/README.md": {
+      "sha256": "4fecf5a1c6026c600a4a662bbacdfedd1f53f52046b6b77c494627601e23dcf9",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/README.md"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/record_pending.py": {
+      "sha256": "a17d4e0fff3979743b0ccf65a0cacb9a58337c6a7833fb00159a83ed17fa71f2",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/record_pending.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/regression.py": {
+      "sha256": "b320781374dafc83848dc87f19bc0ae0719074a584140923648fa5dbf0866744",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/regression.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/regression_b.py": {
+      "sha256": "7189ec052e37becef0b6eaccf01f8ebec335ec39ecbcc390ca29d78b18aac262",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/regression_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/render_a.py": {
+      "sha256": "9af0498e12becc3581dfa4738ec00209bbaf08c2927ec30fef5b976281e86567",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/render_a.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/render_b.py": {
+      "sha256": "1cdf8c065daab19eb148df9adfb5fc84570c2e31576e13d5a38576ee37d905d5",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/render_b.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/routes.txt": {
+      "sha256": "93d56bffee9a8a6edfe43a35162fe9c2dff11f3a3d2a80145b0e175e2a180d8e",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/routes.txt"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/run_stage.py": {
+      "sha256": "55c13687a736c906d3e98f462b426a8d992a8cb93573a825508e177c12d93264",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/run_stage.py"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/SOURCE_REFERENCE.json": {
+      "sha256": "b7cf79631562eb470cad325b7a51849383e6276b8d9f34bf3f40afb00eb72d3d",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/SOURCE_REFERENCE.json"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/sources.txt": {
+      "sha256": "b740ad019c9f1c4a92be5ae6ff83067133365b1638857424fa5910bf11f0982e",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/sources.txt"
+    },
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/VISUAL_REVIEW_B.json": {
+      "sha256": "bf563e0b61816ea578bd0f932b156e4a7d7d9136ef59e84ec7ddd0b114239fcc",
+      "archive": "art/varangian/review_tools/sword_alert_arm_guard_r3/VISUAL_REVIEW_B.json"
+    }
+  }
 }

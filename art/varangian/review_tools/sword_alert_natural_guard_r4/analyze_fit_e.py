@@ -1,0 +1,10 @@
+import bpy,json,sys,hashlib
+from pathlib import Path
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/sword_alert_natural_guard_r4';sys.path.insert(0,str(H));import geometry
+bpy.ops.wm.open_mainfile(filepath=str(O/'diagnostic_a.blend'),load_ui=False);bpy.context.scene.frame_set(0);bpy.data.objects['Shared_Humanoid_Height'].rotation_euler.z=0;bpy.context.view_layer.update();rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];obj=bpy.data.objects['Varangian_Armour_Torso'];fit=json.loads((O/'sleeve_fit_b.json').read_text());oldv,_,_=geometry.surface(obj.name)
+if not obj.data.shape_keys:obj.shape_key_add(name='Basis')
+k=obj.shape_key_add(name=fit['new_shape_key']);k.value=1
+for i,d in fit['local_delta'].items():k.data[int(i)].co+=Vector(d)
+obj.data.shape_keys.update_tag();obj.update_tag(refresh={'DATA'});obj.data.update();bpy.context.view_layer.update();v,t,w=geometry.surface(obj.name);e=rig.matrix_world@rig.pose.bones['lowerarm_r'].head;body=[a for a in t if max(geometry.armweight(w[i],'r')+geometry.armweight(w[i],'l') for i in a)<=.01];ids={i for i,a in enumerate(w) if a.get('upperarm_r',0)+a.get('lowerarm_r',0)>.02 and (v[i]-e).length<.15};arm=[a for a in t if all(geometry.armweight(w[i],'r')>.02 for i in a) and any(i in ids for i in a)];pairs=BVHTree.FromPolygons(v,arm,all_triangles=True).overlap(BVHTree.FromPolygons(v,body,all_triangles=True));selected={i for a,b in pairs for i in arm[a]};rows=[{'vertex':i,'before_world':list(oldv[i]),'after_world':list(v[i]),'elbow_distance_before_m':(oldv[i]-e).length,'actual_world_shift_m':(v[i]-oldv[i]).length,'right_arm_weight':geometry.armweight(w[i],'r')} for i in selected];(O/'failed_fit_e_pairs.json').write_text(json.dumps({'state':'FAILED_FIT_DIAGNOSTIC','pair_count':len(pairs),'vertices':rows},indent=2)+'\n');bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(O/'failed_fit_e.blend'),compress=True);print('RESIDUAL_FIT',len(pairs),[(r['vertex'],round(r['elbow_distance_before_m'],3),round(r['actual_world_shift_m'],4)) for r in rows],flush=True)

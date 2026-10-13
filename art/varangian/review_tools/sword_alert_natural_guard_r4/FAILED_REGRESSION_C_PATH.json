@@ -1,0 +1,34 @@
+{
+  "state": "FAILED_HELPER_INPUT_REFERENCE",
+  "reason": "Global batch rename accidentally renamed the historical R3 B baseline to nonexistent C. Actual R2 native RED ran, current C was not loaded; no scene changed.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/regression_c.py": "af9163a6c24ea59e5c2c92727d4528dab077d64a15f5acc5bc81ec62e9080b7b",
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c.err": "c90912376d7d0f708780eff14bf53661fa5675fe93c418a3a2b03fd42cee27ee",
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c.log": "59f89faf58d831bc73221b48a1b34638b5901b9934107ac024d13dc8b85304ae",
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c_worker.json": "5bacbc0b8d0947c6d03b87f0b9b98481e647ad9cbe1b8da1b88bf745a54a9d00"
+  },
+  "failed_progress_archive": {
+    "file": "art/varangian/review/sword_alert_natural_guard_r4/progress_c.failed-regression.json",
+    "sha256": "c3eca941f151671e041fb597cd47ab062f9d11b5b9de20686cab2bb48164badd"
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_REGRESSION_C_PATH_original.json",
+  "raw_archive_sha256": "8f0c8ebf078367828106bf33f82a28373dfcb5d39d9212da3d2610c2d97e535f",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/regression_c.py": {
+      "sha256": "af9163a6c24ea59e5c2c92727d4528dab077d64a15f5acc5bc81ec62e9080b7b",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/af9163a6c24ea59e5c2c92727d4528dab077d64a15f5acc5bc81ec62e9080b7b.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c.err": {
+      "sha256": "c90912376d7d0f708780eff14bf53661fa5675fe93c418a3a2b03fd42cee27ee",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/regression_c.err"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c.log": {
+      "sha256": "59f89faf58d831bc73221b48a1b34638b5901b9934107ac024d13dc8b85304ae",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/regression_c.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/regression_c_worker.json": {
+      "sha256": "5bacbc0b8d0947c6d03b87f0b9b98481e647ad9cbe1b8da1b88bf745a54a9d00",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/regression_c_worker.json"
+    }
+  }
+}

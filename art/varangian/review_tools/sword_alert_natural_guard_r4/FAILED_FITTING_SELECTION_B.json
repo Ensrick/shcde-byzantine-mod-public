@@ -1,0 +1,46 @@
+{
+  "utc": "2026-10-11T23:56:07.631487+00:00",
+  "failure": "16 BG forearm crossings against six chest-panel triangles. Their arm weights are entirely clavicle weights .063..209, not upperarm/lowerarm/hand sleeve weights. All six were incorrectly selected as sleeve.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/geometry.py": "f72b4c55a3b89147f73811dc2371aba4be569c7dc8b0aaa517869bbd979b9708",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/arm_controls.py": "3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/guard_style.py": "5224c8f8c3746b835462990ec2be96b67106fcf8a93be5ebefa85905326bd4f7",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/armpit_fit_v2.py": "08610544d60faf793531725c141841badc1dc426d956670c593970e783033b08",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_h.py": "215cf9e12a7d8678cc2bfcb37155398eee7795268e60baebabd43e7e388aeaf9",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/check_b.py": "d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec",
+    "art/varangian/review/sword_alert_natural_guard_r4/forearm_audit_b.json": "6df13cf069e0ba2b94910c0d968827b3030fd9fdb8df2729b871d9ea2baf06e3"
+  },
+  "correction": "Classify sleeve by upperarm/lowerarm/hand weights; clavicle-only region is chest panel. Same spatial support and52/45mm wardrobe bounds; unchanged arm pose/limits. Include clavicle chest in disjoint elbow surface checks.",
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_FITTING_SELECTION_B_original.json",
+  "raw_archive_sha256": "b40a313c9f796677d5b0b6ea03f3a23090aea20a43b5d70e25c0922eb74d8a65",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/geometry.py": {
+      "sha256": "f72b4c55a3b89147f73811dc2371aba4be569c7dc8b0aaa517869bbd979b9708",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/f72b4c55a3b89147f73811dc2371aba4be569c7dc8b0aaa517869bbd979b9708.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/arm_controls.py": {
+      "sha256": "3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/guard_style.py": {
+      "sha256": "5224c8f8c3746b835462990ec2be96b67106fcf8a93be5ebefa85905326bd4f7",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/5224c8f8c3746b835462990ec2be96b67106fcf8a93be5ebefa85905326bd4f7.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/armpit_fit_v2.py": {
+      "sha256": "08610544d60faf793531725c141841badc1dc426d956670c593970e783033b08",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/08610544d60faf793531725c141841badc1dc426d956670c593970e783033b08.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_h.py": {
+      "sha256": "215cf9e12a7d8678cc2bfcb37155398eee7795268e60baebabd43e7e388aeaf9",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/215cf9e12a7d8678cc2bfcb37155398eee7795268e60baebabd43e7e388aeaf9.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/check_b.py": {
+      "sha256": "d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/forearm_audit_b.json": {
+      "sha256": "6df13cf069e0ba2b94910c0d968827b3030fd9fdb8df2729b871d9ea2baf06e3",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/forearm_audit_b.json"
+    }
+  }
+}

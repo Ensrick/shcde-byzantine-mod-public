@@ -1,9 +1,37 @@
-# Natural guard R4 incident
+# R4 natural guard incident — corrected preview proposed
 
-Author R3 B rejection: "Nope, still bad, and still not a natural way to use the elbow or hold a sword."
+Author rejected R3 B: "Nope, still bad, and still not a natural way to use the elbow
+or hold a sword." Original R3 scene and194 receipt files are preserved. Source
+preview only; no installed game version/log is involved in this correction.
 
-Observed: native mechanical limits work, but the selected upward diagonal posture is visibly unnatural to the author. Previous self-review failed to catch it. R3 B shoulder swing74..75deg and twist36.7deg, elbow118..120mm outward and79..80deg flex; these numerical bounds are not an ergonomic sword guard. Frozen194 source/media/helper/receipt entries in FAILED_R3_B.json.
+Reproduced control limitation: lowering the coupled arm without independent
+forearm axial rotation leaves blade13..32 degrees. Shoulder-only aiming created
+an excessive outward/forward upper arm despite valid mechanical hinge/cone
+bounds. Previous numerical and visual review did not establish an ergonomic
+equipped guard. C adds a measured-axis bounded forearm control while preserving
+original wrists/fingers/grip and native source body/left-arm channels.
 
-Audit: right upper arm was posed strongly forward/outward; resulting grip and blade cross the face silhouette. Guard clearance was optimized as a numeric endpoint, without an actual equipped human guard comparison. New review must assess arm position relative to torso and blade, not hinge angle alone. Hypothesis: excessive shoulder elevation/axial turn and mismatched forearm/weapon orientation drive the awkward appearance; inspect actual guarded native transforms before selecting a replacement.
+Native guard regression uses actual saved R2/R3 failures and candidate mutations;
+23 tests pass. The source scene, hierarchy/bind, local hands/fists, props,
+materials/UV/weights/old garment keys and source motion remain protected at181
+saved half-frame poses. All named nonlayered contacts, floor and loop gates pass.
 
-New candidate only, unchanged source normal fists/local wrists and sword palm mount, left-arm/body source motion, original gear/materials and scoped gesture/cloak/action approvals. Existing mechanical bounds cannot be widened merely to accommodate a trial. Original equipped human reference and complete native multi-angle loop before author review. Author verdict pending; no sprite/game/runtime/install/desktop.
+Wardrobe failures were preserved before each repair. The saved B checker rejected
+16 BG forearm crossings through six chest triangles. Exact primitive audit found
+clavicle-only chest weights were incorrectly selected as sleeve. C separates
+deform-arm sleeve from chest support with the same52/45mm fitting caps. Native
+forearm contact rejection remains unchanged; mixed elbow/chest partition is
+stricter and includes that clavicle margin. One366-vertex armpit corrective;
+original model payload retained. Helper input-path failure also preserved.
+
+Complete270 native frames in24 three-view banks and16 phase/diagnostic images
+actually self-inspected. All native/media/inspection hashes are pinned; no stale
+B frames are presented as C. Compact MP4s show two exact30fps native cycles.
+Prior R3/R2/G receipts and scoped approved native/media hashes reverified.
+
+Self-audit against ENGINEERING_REVIEW/FAILED_CHANGE_REVIEW: failed evidence and
+earliest source/control/wardrobe causes reproduced, bounded native RED/GREEN
+checks and actual saved/rendered paths covered. Author quality verdict remains
+pending; no independent review, continuous/containment collision or clinical
+certificate is claimed. Kinematic cloak/source left-arm limits remain. No sprites,
+export/install/runtime/game/desktop interaction; unit acceptance stays open.

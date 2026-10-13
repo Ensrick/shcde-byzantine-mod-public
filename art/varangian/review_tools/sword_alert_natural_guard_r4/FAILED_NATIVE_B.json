@@ -1,0 +1,60 @@
+{
+  "state": "FROZEN_FAILED_NATIVE_CHECK",
+  "utc": "2026-10-11T23:54:06.355247+00:00",
+  "failure": [
+    "Contact increase /forearm_true_body/r"
+  ],
+  "candidate_sha256": "e213f040a8b1fae4d5e7a5104e46e6e3adc6ebd0cc270dcb7cc8fd65586e3b83",
+  "files": {
+    "art/varangian/review/sword_alert_natural_guard_r4/candidate_b.blend": "e213f040a8b1fae4d5e7a5104e46e6e3adc6ebd0cc270dcb7cc8fd65586e3b83",
+    "art/varangian/review/sword_alert_natural_guard_r4/manifest_b.json": "008df82ce58c64c7219d78d2c83b2edf972623abba24cc60516eb64fe4c4b419",
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b.log": "9ef646a56a2afadb859760cf29961c87015d1b4ed0aaadf535bb8cf087ac5a2f",
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b.err": "78bb0b879f8c4670405f10f49bebc496a7da5beb284cd33e9f835ea0614eb4c2",
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b_worker.json": "dcf41044298f00ee4f8988f384bc85555b258cd608074bb8a3667fdd3a3eb58b",
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/check_b.py": "d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec",
+    "art/varangian/review/sword_alert_natural_guard_r4/source_preservation_b.json": "b21ad28929bdabbbd77c3740a5e8112e5462a086a47e7b688816fa431f400dc0",
+    "art/varangian/review/sword_alert_natural_guard_r4/build_receipt_b.json": "e5e695574766e7e722d9f927d84107ab46cf1a131069b1bf9231608ff3beb510",
+    "art/varangian/review/sword_alert_natural_guard_r4/armpit_fit_h.json": "50a08f81a302d9ad746a413ae79c7b9091b159875bd1a22589069553e6570e72"
+  },
+  "raw_logs": "Local ignored review folder; unchanged originals retained.",
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_NATIVE_B_original.json",
+  "raw_archive_sha256": "fcae574d1812fdab3f09be5fd5a9d0cfad5655573b8d424640f259a5606b7869",
+  "archived_file_pins": {
+    "art/varangian/review/sword_alert_natural_guard_r4/candidate_b.blend": {
+      "sha256": "e213f040a8b1fae4d5e7a5104e46e6e3adc6ebd0cc270dcb7cc8fd65586e3b83",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/candidate_b.blend"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/manifest_b.json": {
+      "sha256": "008df82ce58c64c7219d78d2c83b2edf972623abba24cc60516eb64fe4c4b419",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/manifest_b.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b.log": {
+      "sha256": "9ef646a56a2afadb859760cf29961c87015d1b4ed0aaadf535bb8cf087ac5a2f",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/check_b.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b.err": {
+      "sha256": "78bb0b879f8c4670405f10f49bebc496a7da5beb284cd33e9f835ea0614eb4c2",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/check_b.err"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/check_b_worker.json": {
+      "sha256": "dcf41044298f00ee4f8988f384bc85555b258cd608074bb8a3667fdd3a3eb58b",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/check_b_worker.json"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/check_b.py": {
+      "sha256": "d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/d7dc83a7c7c81e850f363f9fee574eec3ed5971e129d94eecc95d243fa775aec.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/source_preservation_b.json": {
+      "sha256": "b21ad28929bdabbbd77c3740a5e8112e5462a086a47e7b688816fa431f400dc0",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/source_preservation_b.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_receipt_b.json": {
+      "sha256": "e5e695574766e7e722d9f927d84107ab46cf1a131069b1bf9231608ff3beb510",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_receipt_b.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/armpit_fit_h.json": {
+      "sha256": "50a08f81a302d9ad746a413ae79c7b9091b159875bd1a22589069553e6570e72",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/armpit_fit_h.json"
+    }
+  }
+}

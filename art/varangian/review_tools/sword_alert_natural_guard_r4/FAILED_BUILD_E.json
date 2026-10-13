@@ -1,0 +1,51 @@
+{
+  "reason": "Conversion precision now passes; native torso check still has25 pairs. Original radially tapered support under-corrects the innermost sleeve vertices furthest from elbow. Inspect actual residual pairs before repair.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_e.py": {
+      "sha256": "7e04aa4212a0eb5ca3084b879ea881898f136804319cfdfc4c840ca171f3ae78"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v3.py": {
+      "sha256": "a4483baa3b9356c1568b647035553bc58c87accb42046c5005fc927861562d60"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e_worker.json": {
+      "sha256": "187ca363d2d7e893cb208ee6d7c943c8f0a634c64747d537dd95814507aeb0dc"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e.log": {
+      "sha256": "e6ea53f6fe7f3319d4189acf2fed91dba2c1a60129934ee06dd27acfba2c014d"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e.err": {
+      "sha256": "b89e3e2b0d7e95bc9e5f58c5dd5bf6a391ee94f98b523a424afcb2c3cf285160"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_b.json": {
+      "sha256": "70a25a5af70af2eb09e1de46fcf0b541d1f68ff2fdeea6004c119e9ec64ed194"
+    }
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_BUILD_E_original.json",
+  "raw_archive_sha256": "ff4ca828bad381686c09e696b8d483b5ad13ec84ae76e16ce568ef07935a6b35",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_e.py": {
+      "sha256": "7e04aa4212a0eb5ca3084b879ea881898f136804319cfdfc4c840ca171f3ae78",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/7e04aa4212a0eb5ca3084b879ea881898f136804319cfdfc4c840ca171f3ae78.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v3.py": {
+      "sha256": "a4483baa3b9356c1568b647035553bc58c87accb42046c5005fc927861562d60",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/a4483baa3b9356c1568b647035553bc58c87accb42046c5005fc927861562d60.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e_worker.json": {
+      "sha256": "187ca363d2d7e893cb208ee6d7c943c8f0a634c64747d537dd95814507aeb0dc",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_e_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e.log": {
+      "sha256": "e6ea53f6fe7f3319d4189acf2fed91dba2c1a60129934ee06dd27acfba2c014d",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_e.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_e.err": {
+      "sha256": "b89e3e2b0d7e95bc9e5f58c5dd5bf6a391ee94f98b523a424afcb2c3cf285160",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_e.err"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_b.json": {
+      "sha256": "70a25a5af70af2eb09e1de46fcf0b541d1f68ff2fdeea6004c119e9ec64ed194",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_b.json"
+    }
+  }
+}

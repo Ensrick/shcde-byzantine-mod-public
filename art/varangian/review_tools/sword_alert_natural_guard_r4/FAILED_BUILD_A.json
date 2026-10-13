@@ -1,0 +1,60 @@
+{
+  "state": "FAILED_PREKEY_NO_CANDIDATE_SAVED",
+  "reason": "Actual mixed elbow/chest contact refused before candidate save. Bounds unchanged.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_a.py": {
+      "sha256": "631c393535747dfad988eab8cdba58009e9cdff8f4c6e6e57b915f03b5ecab45"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/arm_controls.py": {
+      "sha256": "3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/PROFILE_A.json": {
+      "sha256": "60ad128c3d613e4a8aa6b40ef0da6fbefa246a1fd5e2060db71c7760defe5233"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a_worker.json": {
+      "sha256": "e6229aac8b18225020e01cdb9daf11d2bd734d118fe90a0f0a6dea8dea677bb0"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a.log": {
+      "sha256": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a.err": {
+      "sha256": "4a3eda5486684de4abff61874196c4a969f34e4c1a447c7da73da70b060e99ed"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/control_study.json": {
+      "sha256": "312cb583360855f8c7a5fcb03d32e050242f1e2cfacade6dfac8c5f733da0655"
+    }
+  },
+  "next": "Choose a lower-arm relationship with actual disjoint torso clearance; no bound relaxation.",
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_BUILD_A_original.json",
+  "raw_archive_sha256": "db109689f7f86cbcfeece6448154ab6f8a91b21c347ddc369f01d1aedd79dc4f",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_a.py": {
+      "sha256": "631c393535747dfad988eab8cdba58009e9cdff8f4c6e6e57b915f03b5ecab45",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/631c393535747dfad988eab8cdba58009e9cdff8f4c6e6e57b915f03b5ecab45.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/arm_controls.py": {
+      "sha256": "3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/3e7c8b635838280f0aa95b981a8861a55f94f63690474e4de0b23805e6df4456.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/PROFILE_A.json": {
+      "sha256": "60ad128c3d613e4a8aa6b40ef0da6fbefa246a1fd5e2060db71c7760defe5233",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/60ad128c3d613e4a8aa6b40ef0da6fbefa246a1fd5e2060db71c7760defe5233.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a_worker.json": {
+      "sha256": "e6229aac8b18225020e01cdb9daf11d2bd734d118fe90a0f0a6dea8dea677bb0",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_a_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a.log": {
+      "sha256": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_a.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_a.err": {
+      "sha256": "4a3eda5486684de4abff61874196c4a969f34e4c1a447c7da73da70b060e99ed",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_a.err"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/control_study.json": {
+      "sha256": "312cb583360855f8c7a5fcb03d32e050242f1e2cfacade6dfac8c5f733da0655",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/control_study.json"
+    }
+  }
+}

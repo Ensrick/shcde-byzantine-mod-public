@@ -1,0 +1,31 @@
+{
+  "state": "FAILED_RESUME_HELPER_HEADER",
+  "reason": "Resume-only helper referenced H without defining it; failed before opening a scene, no media/candidate mutation.",
+  "utc": "2026-10-13T01:45:43.674371+00:00",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/proof_d.py": "6ca8e8f8d78dc378c2111122624ca6469db31d5a37d986d4f92a1b2a469b9934",
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d_worker.json": "17d6963774f6cd5bce9cdcfa56ff68bb6097f77c740d4ef3108408d98241c8da",
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d.log": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d.err": "4c574b159cdd180d4a647c0275570cda1f566c1a19997c07e3a863a92e160bf6"
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_PROOF_D_HEADER_original.json",
+  "raw_archive_sha256": "64c8be35db7e24510367db2c58214a7cf32dc435f656c8ffb3d251fd93a5a554",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/proof_d.py": {
+      "sha256": "6ca8e8f8d78dc378c2111122624ca6469db31d5a37d986d4f92a1b2a469b9934",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/6ca8e8f8d78dc378c2111122624ca6469db31d5a37d986d4f92a1b2a469b9934.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d_worker.json": {
+      "sha256": "17d6963774f6cd5bce9cdcfa56ff68bb6097f77c740d4ef3108408d98241c8da",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/proof_d_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d.log": {
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/proof_d.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/proof_d.err": {
+      "sha256": "4c574b159cdd180d4a647c0275570cda1f566c1a19997c07e3a863a92e160bf6",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/proof_d.err"
+    }
+  }
+}

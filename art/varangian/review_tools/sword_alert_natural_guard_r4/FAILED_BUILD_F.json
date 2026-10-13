@@ -1,0 +1,51 @@
+{
+  "reason": "Sleeve-only fit rejected with11 native armpit crossings. Preserve and change wardrobe approach to fit both panels, not increase arm/joint bounds.",
+  "files": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_f.py": {
+      "sha256": "634979cc9b7e1ca917193a8b83ce82b5c02f252587594272a9ce23d33727d5b6"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v4.py": {
+      "sha256": "a904f15cdfc858e6a87a0522d5c7cbb7a8d9fd8ff32d3db631da9bd824418e47"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f_worker.json": {
+      "sha256": "ffc1a1796e0dcbf6df7af4b30b8c94d5b950d33c889662ff6cd6d3f21298e71e"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f.log": {
+      "sha256": "e72b867cf10f65955aab1aad2658302204d29eca8d3b6e204e278074623823b3"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f.err": {
+      "sha256": "993f878d177b0bc98baba3494fe2ba47459b1605e0fcdf90981a6f88e470ea97"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_f.json": {
+      "sha256": "e346e633801d3029268ebc4e69c7291026770e57d30f40d1062f16799c3425b6"
+    }
+  },
+  "raw_archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/FAILED_BUILD_F_original.json",
+  "raw_archive_sha256": "1a7e6f8c7bc3ada4f8dd8f28189ef40187589dff151cdfa0f9656c51de62ebb2",
+  "archived_file_pins": {
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/build_f.py": {
+      "sha256": "634979cc9b7e1ca917193a8b83ce82b5c02f252587594272a9ce23d33727d5b6",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/634979cc9b7e1ca917193a8b83ce82b5c02f252587594272a9ce23d33727d5b6.py"
+    },
+    "art/varangian/review_tools/sword_alert_natural_guard_r4/sleeve_fit_v4.py": {
+      "sha256": "a904f15cdfc858e6a87a0522d5c7cbb7a8d9fd8ff32d3db631da9bd824418e47",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/failed_inputs/a904f15cdfc858e6a87a0522d5c7cbb7a8d9fd8ff32d3db631da9bd824418e47.py"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f_worker.json": {
+      "sha256": "ffc1a1796e0dcbf6df7af4b30b8c94d5b950d33c889662ff6cd6d3f21298e71e",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_f_worker.json"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f.log": {
+      "sha256": "e72b867cf10f65955aab1aad2658302204d29eca8d3b6e204e278074623823b3",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_f.log"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/build_f.err": {
+      "sha256": "993f878d177b0bc98baba3494fe2ba47459b1605e0fcdf90981a6f88e470ea97",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/build_f.err"
+    },
+    "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_f.json": {
+      "sha256": "e346e633801d3029268ebc4e69c7291026770e57d30f40d1062f16799c3425b6",
+      "archive": "art/varangian/review/sword_alert_natural_guard_r4/sleeve_fit_f.json"
+    }
+  }
+}
