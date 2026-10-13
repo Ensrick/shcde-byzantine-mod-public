@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-13",
+  "user_report": "Too stiff now, I'm seeing a lot of clipping around the arms on the scale",
+  "status": "R37 FAILED AUTHOR REVIEW; R38 INVESTIGATION ACTIVE",
+  "failed_commit": "3d5ec8a1c9",
+  "failed_candidate": "C:/CodexArtBackups/lord-varangian/walk_cloak_r37/uniform_v1/Lord_R37_Cloaked_Walk.blend",
+  "failed_candidate_sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+  "body_authority": "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend",
+  "body_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "scope": ["Diagnose and correct visible scale/arm clothing clipping across the carry walk", "Restore soft natural cape motion with weight, retaining steady headwind and no noise"],
+  "protect": ["Original body geometry/rig/fists/walk/action timing", "Purple/gold/team materials/UVs and unrelated equipment", "Original skirt/waist behavior", "All previous failed/approved evidence"],
+  "edit_boundary": "Identify exact arm outfit fitting field/region before any model edit. Cloth depends on corrected equipped geometry; never reuse a cape solved for different armor.",
+  "acceptance": ["Compare actual old/new arm surfaces and full motion at fixed cameras", "Prove protected data and motion with declared narrow edit scope", "Review all rendered walk frames and cloak drape at unchanged speed", "Author review pending; loop and other actions remain open"],
+  "forbidden": "No desktop/game/runtime/sprite/install or shared environment changes. No filtering of native cloth, anatomy shortcuts, source recapture or weakening guards."
+}
