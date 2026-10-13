@@ -1,0 +1,303 @@
+"""Freeze an exact committed DDS plan from explicitly pinned offline artifacts.
+
+This tool creates only a fresh private stage. It never writes to the game, changes
+an input, installs, deletes output, runs the game, or grants live acceptance.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+import zipfile
+
+import transaction as t
+
+
+def canonical(path):
+    path = Path(path)
+    if not path.is_absolute():
+        raise RuntimeError('An explicit absolute artifact/root path is required')
+    # Inspect the given ancestry before resolve can hide a junction.
+    t.secure(Path(path.anchor), path.relative_to(path.anchor).as_posix())
+    return path.resolve()
+
+
+def pinned(row):
+    path = canonical(row['path'])
+    if not path.is_file() or t.sha(path) != row['sha256']:
+        raise RuntimeError('Pinned input file differs: ' + str(path))
+    return path
+
+
+def git_blob(repo, commit, relative):
+    return subprocess.check_output(['git', '-C', str(repo), 'show', commit + ':' + relative])
+
+
+def git_export(repo, commit, required):
+    """Use archive bytes and retain exact blob/export identity separately."""
+    archive = subprocess.check_output(['git', '-C', str(repo), 'archive', '--format=zip', commit, '--', *sorted(required)])
+    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+        files = [entry for entry in zipped.infolist() if not entry.is_dir()]
+        if (len(files) != len(required) or {entry.filename for entry in files} != required
+                or len({entry.filename.casefold() for entry in files}) != len(files)):
+            raise RuntimeError('Archive export source inventory differs from exact committed text paths')
+        exported = {}
+        for entry in files:
+            mode = entry.external_attr >> 16
+            if stat.S_ISLNK(mode) or (stat.S_IFMT(mode) and not stat.S_ISREG(mode)):
+                raise RuntimeError('Archive export contains nonregular source')
+            exported[entry.filename] = zipped.read(entry)
+    return exported
+
+
+def stable_copy(source, target, fingerprint):
+    source = canonical(source)
+    before = source.stat()
+    if t.sha(source) != fingerprint:
+        raise RuntimeError('Source hash differs before stage copy')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with source.open('rb') as src, target.open('xb') as out:
+        shutil.copyfileobj(src, out, length=1024 * 1024)
+    after = source.stat()
+    if (t.sha(target) != fingerprint or t.sha(source) != fingerprint
+            or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)):
+        raise RuntimeError('Input changed during independent stage copy')
+
+
+def can_link(source, output, immutable_root):
+    source = canonical(source)
+    if (not source.is_relative_to(immutable_root)
+            or source.stat().st_dev != output.stat().st_dev
+            or not getattr(source.stat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_READONLY):
+        raise RuntimeError('Hardlinks require read-only immutable input on the same volume')
+    if os.name != 'nt':
+        raise RuntimeError('Hardlink preparation is restricted to reviewed NTFS inputs')
+    import ctypes
+    from ctypes import wintypes
+    volume, filesystem = ctypes.create_unicode_buffer(32768), ctypes.create_unicode_buffer(256)
+    kernel = ctypes.windll.kernel32
+    kernel.GetVolumePathNameW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
+    kernel.GetVolumePathNameW.restype = wintypes.BOOL
+    kernel.GetVolumeInformationW.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD),
+        wintypes.LPWSTR, wintypes.DWORD)
+    kernel.GetVolumeInformationW.restype = wintypes.BOOL
+    if not kernel.GetVolumePathNameW(str(source), volume, len(volume)):
+        raise RuntimeError('Cannot identify immutable input volume')
+    if not kernel.GetVolumeInformationW(volume.value, None, 0, None, None, None, filesystem, len(filesystem)):
+        raise RuntimeError('Cannot identify immutable input filesystem')
+    if filesystem.value.upper() != 'NTFS':
+        raise RuntimeError('Reviewed artifact hardlinks require NTFS')
+
+
+def stable_link(source, target, fingerprint, immutable_root, output):
+    can_link(source, output, immutable_root)
+    before = source.stat()
+    if t.sha(source) != fingerprint:
+        raise RuntimeError('Immutable source differs before hardlink')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    os.link(source, target)
+    after = source.stat()
+    if (not os.path.samefile(source, target) or t.sha(target) != fingerprint
+            or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)):
+        raise RuntimeError('Immutable source changed during hardlink preparation')
+
+
+def prepare(repo, inputs_path, output, link_dds=False):
+    repo, inputs_path, output = map(canonical, (repo, inputs_path, output))
+    inputs = t.read(inputs_path)
+    if inputs.get('schema') != 'troop_dds_release_inputs/1':
+        raise RuntimeError('Explicit pinned DDS release inputs required')
+    commit = inputs['sourceCommit']
+    if len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit):
+        raise RuntimeError('Exact source commit required')
+    required = t.required_source_paths(repo, commit)
+    own = git_blob(repo, commit, t.REL + '/release/build_plan.py')
+    if Path(__file__).read_bytes().replace(b'\r\n', b'\n') != own.replace(b'\r\n', b'\n'):
+        raise RuntimeError('Execute the committed plan builder')
+    baseline = canonical(inputs['baseline'])
+    index = t.read(baseline / 'index.json')
+    if index.get('complete') is not True or t.sha(baseline / 'index.json') != inputs['baselineIndexSHA256']:
+        raise RuntimeError('Canonical captured baseline index differs/incomplete')
+    game = canonical(index['game'])
+    conversion_root, transform_root = map(canonical, (inputs['conversionRoot'], inputs['transformRoot']))
+    if output.exists() or output.is_relative_to(game):
+        raise RuntimeError('Use a fresh private stage outside the game')
+    for root in (baseline, conversion_root, transform_root):
+        if root.is_relative_to(game) or output.is_relative_to(root):
+            raise RuntimeError('Artifacts/output must be outside the game and distinct')
+    conversion_path, transform_path = pinned(inputs['conversion']), pinned(inputs['transform'])
+    if conversion_path != conversion_root / 'mapping.json' or transform_path != transform_root / 'receipt.json':
+        raise RuntimeError('Mapping/transform receipt must be at the explicit final root')
+    mapping, transform = t.read(conversion_path), t.read(transform_path)
+    if mapping.get('complete') is not True or transform.get('deployable') is not True or transform.get('mode') != 'build':
+        raise RuntimeError('Partial conversion or nondeployable transform cannot be staged')
+    if transform['assetContractSHA256'] != inputs['conversion']['sha256']:
+        raise RuntimeError('Transform was not built against this exact final conversion mapping')
+    artifacts = []
+    operations, scopes = [], []
+    for row in mapping['files']:
+        source = t.secure(conversion_root / 'art', row['target'])
+        artifacts.append((source, 'bundle/' + row['target'], row['newSHA256'], True))
+        operations.extend([
+            {'kind': 'archive', 'target': row['source'], 'before': row['oldSHA256'], 'after': None, 'source': None},
+            {'kind': 'add', 'target': row['target'], 'before': None, 'after': row['newSHA256'], 'source': row['target']}])
+        if row.get('codecException'):
+            for control in ('failedControl', 'successfulControl'):
+                receipt = row['codecException'][control]
+                artifacts.append((t.secure(conversion_root, receipt['source']), receipt['source'], receipt['sha256'], False))
+    for row in mapping['metadata']:
+        artifacts.append((t.secure(conversion_root / 'art', row['target']), 'bundle/' + row['target'], row['newSHA256'], False))
+        operations.append({'kind': 'replace', 'target': row['target'], 'before': row['oldSHA256'],
+                           'after': row['newSHA256'], 'source': row['target']})
+    for provider in transform['providers']:
+        target, name = provider['target'], Path(provider['target']).stem
+        recipe_path = t.secure(transform_root, name + '.recipe.json')
+        if t.sha(recipe_path) != provider['recipeSHA256']:
+            raise RuntimeError('Transform recipe differs from exact build receipt')
+        recipe = t.read(recipe_path)
+        artifacts.append((t.secure(transform_root, name + '/candidate/' + name + '.dll'),
+                          'bundle/' + target, provider['afterSHA256'], False))
+        operations.append({'kind': 'replace', 'target': target, 'before': provider['beforeSHA256'],
+                           'after': provider['afterSHA256'], 'source': target, 'version': recipe['afterVersion']})
+        relative = 'evidence/scopes/' + name + '.json'
+        artifacts.append((t.secure(transform_root, name + '/scope.json'), relative, provider['scopeSHA256'], False))
+        scopes.append({'target': target, 'source': relative, 'sha256': provider['scopeSHA256']})
+        artifacts.append((recipe_path, 'evidence/recipes/' + name + '.json', provider['recipeSHA256'], False))
+    operations.sort(key=lambda r: r['target'])
+    entrypoint_path = pinned(inputs['entrypoints'])
+    entrypoint_receipt = t.read(entrypoint_path)
+    entrypoints = {'source': 'evidence/entrypoints/receipt.json', 'sha256': inputs['entrypoints']['sha256']}
+    artifacts.append((entrypoint_path, entrypoints['source'], entrypoints['sha256'], False))
+    for run in entrypoint_receipt['runs']:
+        artifacts.append((t.secure(entrypoint_path.parent, run['report']),
+                          'evidence/entrypoints/' + run['report'], run['report_sha256'], False))
+    corpus_path = pinned(inputs['corpus'])
+    corpus_receipt = t.read(corpus_path)
+    corpus = {'source': 'evidence/corpus/receipt.json', 'sha256': inputs['corpus']['sha256']}
+    artifacts.append((corpus_path, corpus['source'], corpus['sha256'], False))
+    for run in corpus_receipt['runs']:
+        artifacts.append((t.secure(corpus_path.parent, run['report']),
+                          'evidence/corpus/' + run['report'], run['report_sha256'], False))
+    mask_path = pinned(inputs['maskChannels'])
+    mask_receipt = t.read(mask_path)
+    mask_binding = {'source': 'evidence/mask-channels/receipt.json', 'sha256': inputs['maskChannels']['sha256']}
+    artifacts.append((mask_path, mask_binding['source'], mask_binding['sha256'], False))
+    failure = mask_receipt['failureEvidence']
+    artifacts.append((t.secure(mask_path.parent, failure['source']),
+                      'evidence/mask-channels/' + failure['source'], failure['sha256'], False))
+    for name, row in (('transform', inputs['transform']), ('adapter', inputs['adapter']), ('measurement', inputs['measurement'])):
+        artifacts.append((pinned(row), 'evidence/' + name + '.json', row['sha256'], False))
+    artifacts.append((conversion_path, 'mapping.json', inputs['conversion']['sha256'], False))
+    reports = {}
+    for name in t.CONVERSION_REPORTS:
+        path = t.secure(conversion_root, name)
+        row = inputs['conversionReports'][name]
+        if pinned(row) != path:
+            raise RuntimeError('Quality report must belong to the explicit final conversion root')
+        relative = 'evidence/conversion/' + name
+        artifacts.append((path, relative, row['sha256'], False))
+        reports[name] = {'source': relative, 'sha256': row['sha256']}
+    unique = {}
+    for source, target, fingerprint, is_dds in artifacts:
+        if target in unique and unique[target] != (source, fingerprint, is_dds):
+            raise RuntimeError('Artifact stage target collision')
+        unique[target] = (source, fingerprint, is_dds)
+    blobs = {relative: git_blob(repo, commit, relative) for relative in sorted(required)}
+    exports = git_export(repo, commit, required)
+    if any(b'\0' in b for b in (*blobs.values(), *exports.values())):
+        raise RuntimeError('Source export inventory must contain text only')
+    if any(blobs[p].replace(b'\r\n', b'\n') != exports[p].replace(b'\r\n', b'\n') for p in required):
+        raise RuntimeError('Archive export substituted committed source beyond CRLF/LF normalization')
+    parent = output.parent
+    while not parent.exists():
+        parent = parent.parent
+    required_bytes = sum(len(exported) for exported in exports.values()) + inputs_path.stat().st_size
+    required_bytes += sum(source.stat().st_size for source, _, is_dds in unique.values() if not (link_dds and is_dds))
+    required_bytes += 1024 * 1024  # bounded plan/aggregate/state JSON allowance
+    budget = t.ensure_space(parent, required_bytes, 'committed source and exact artifact stage')
+    print('Stage disk budget:', json.dumps(budget), flush=True)
+    if link_dds:
+        if not inputs.get('immutableConversionArtifactRoot') or canonical(inputs['immutableConversionArtifactRoot']) != conversion_root:
+            raise RuntimeError('Hardlink mode requires the explicit immutable conversion root declaration')
+        for source, _, is_dds in unique.values():
+            if is_dds:
+                can_link(source, parent, conversion_root)
+    output.mkdir(parents=True, exist_ok=False)
+    t.write(output / 'build-state.json', {'schema': 'troop_dds_plan_build_state/1', 'state': 'INCOMPLETE',
+            'sourceCommit': commit, 'inputsSHA256': t.sha(inputs_path), 'gameWrites': False})
+    try:
+        source_bindings = {}
+        for relative, exported in exports.items():
+            path = t.secure(output / 'src', relative)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open('xb') as stream:
+                stream.write(exported)
+            source_bindings[relative] = {'blobSHA256': hashlib.sha256(blobs[relative]).hexdigest(),
+                                         'exportSHA256': hashlib.sha256(exported).hexdigest()}
+        stable_copy(inputs_path, output / 'build-inputs.json', t.sha(inputs_path))
+        print('Frozen committed sources:', len(source_bindings), '; exact artifact files:', len(unique), flush=True)
+        for number, (target, (source, fingerprint, is_dds)) in enumerate(sorted(unique.items()), 1):
+            dest = t.secure(output, target)
+            if link_dds and is_dds:
+                stable_link(source, dest, fingerprint, conversion_root, output)
+            else:
+                t.ensure_space(output, source.stat().st_size, 'independent artifact copy')
+                stable_copy(source, dest, fingerprint)
+            if number % 50 == 0 or number == len(unique):
+                print('Verified stage artifacts:', number, '/', len(unique), flush=True)
+        loader = {'schema': 'troop_dds_loader_release_evidence/1', 'sourceCommit': commit,
+            'baselineIndexSHA256': inputs['baselineIndexSHA256'], 'conversionMappingSHA256': inputs['conversion']['sha256'],
+            'operationsSHA256': t.digest(operations), 'transform': {'source': 'evidence/transform.json', 'sha256': inputs['transform']['sha256']},
+            'adapter': {'source': 'evidence/adapter.json', 'sha256': inputs['adapter']['sha256']},
+            'scopes': scopes, 'entrypoints': entrypoints, 'corpus': corpus,
+            'claims': {'exactTransformScopes': True, 'loaderAdapterChecks': True,
+                       'productionFiveProviderEntryPoints': True, 'completeMetadataCorpus': True},
+            'nativeGameExecution': False, 'liveAcceptance': 'PENDING',
+            'boundaries': ['Production five-provider CLR fixtures retain declared managed native/Unity boundaries',
+                           'No GPU pixels, shader execution, native hooks/coexistence or author gameplay acceptance claimed']}
+        t.write(output / 'evidence/loader.json', loader)
+        conversion_binding = {'source': 'mapping.json', 'sha256': inputs['conversion']['sha256']}
+        plan = {'schema': 'troop_dds_install_plan/1', 'promotable': True, 'sourceCommit': commit,
+                'baselineIndexSHA256': inputs['baselineIndexSHA256'], 'operations': operations,
+                'operationsSHA256': t.digest(operations), 'sourceBindings': source_bindings,
+                'conversionReports': reports,
+                'conversionMapping': conversion_binding, 'evidence': {'conversion': conversion_binding,
+                    'loader': {'source': 'evidence/loader.json', 'sha256': t.sha(output / 'evidence/loader.json')},
+                    'maskChannels': mask_binding,
+                    'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']}}}
+        print('Validating complete candidate scope, hashes, raw quality and offline evidence', flush=True)
+        t.check_assets(output, plan, baseline)
+        if t.sha(inputs_path) != t.sha(output / 'build-inputs.json'):
+            raise RuntimeError('Release input pins changed during preparation')
+        t.write(output / 'plan.json', plan)
+        t.write(output / 'build-state.json', {'schema': 'troop_dds_plan_build_state/1', 'state': 'COMPLETE',
+                'sourceCommit': commit, 'inputsSHA256': t.sha(inputs_path), 'planSHA256': t.sha(output / 'plan.json'),
+                'operationsSHA256': plan['operationsSHA256'], 'stageDiskBudget': budget,
+                'ddsHardlinks': link_dds, 'gameWrites': False,
+                'remainingGates': 'Exact independent plan review, fresh SE currency, candidate/whole native ABI, closed-game guarded install, author live acceptance'})
+        return plan
+    except BaseException as error:
+        t.write(output / 'build-failure.json', {'schema': 'troop_dds_plan_build_failure/1', 'state': 'FAILED',
+                'error': str(error), 'sourceCommit': commit, 'gameWrites': False, 'outputsRetained': True})
+        raise
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--repo', required=True)
+    ap.add_argument('--inputs', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--hardlink-dds', action='store_true')
+    args = ap.parse_args()
+    plan = prepare(args.repo, args.inputs, args.out, args.hardlink_dds)
+    print(json.dumps({'result': 'STAGED', 'operations': len(plan['operations']),
+                      'operationsSHA256': plan['operationsSHA256'], 'gameWrites': False}))
+
+
+if __name__ == '__main__':
+    main()

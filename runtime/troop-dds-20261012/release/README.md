@@ -1,0 +1,184 @@
+# Troop DDS capture and transaction
+
+PROPOSED tooling. No DDS files or loader changes have been installed by this
+work. The root session owns committed exports, independent review and promotion.
+
+`capture.py` preserves the actual deployed six Byzantine troop provider trees
+without executing the game. The current immutable baseline is indexed by SHA-256
+`43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064`.
+It contains 1,481 non-executable provider files, 344 executable/native dependency
+files, 4,965 complete plugin/config fingerprints and the current logs/provenance.
+Every copied source before/copy/after hash and stat agreed; complete plugin/config
+fingerprints and executable membership/hash were checked again at the end.
+An independent final ancestry check covered every copied and live indexed path.
+
+The first attempt refused a destination containment check and remains unchanged
+as a named failed capture. The refusal was `Path escapes root: art/BepInEx/plugins/
+ByzantineBorderRiderActions/art/death/lower/page0.png`. The same 153-character path
+resolved within the canonical root when inspected after the refusal; the precise
+transient Windows resolver condition was not captured. The successful attempt
+used lexical containment against canonical roots. Explicit symlink/reparse
+ancestry checks were added afterwards and independently applied to that capture
+before consumers were notified. Current collector source includes those checks.
+No staged file from the failed attempt was reused.
+
+Art scope is the deployed eight Byzantine units, their Icon Bearer and Border
+Rider supplements and troop heraldry. The existing active custom Lord atlas pair
+is included because the shared Preview loader uses it. Portraits, UI icons and
+unrelated troop art remain unchanged. Hospitaller, naval and landscape files are
+fingerprinted for preservation and are not converted by this scope.
+
+## Exact plan preparation
+
+`build_plan.py` creates a fresh private stage from the committed source and
+explicit hash-pinned offline artifacts. Its input contract is documented in
+[INPUT_SCHEMA.md](INPUT_SCHEMA.md). It exports the committed archive, copies only the
+declared candidate files and reports, builds the aggregate receipt, and validates
+the whole scope before writing `plan.json`. Sources use actual Git archive zip
+bytes with separate Git-blob and exported-byte hashes; only CRLF/LF normalization
+may differ. Report source hashes bind the exact exported bytes. An incomplete stage retains a
+failure record and cannot serve as an installation plan.
+
+The current corpus has 983 atlas assets: 547 colour/white BC7 pages and 436 mask
+pages. BC3 is the default for the captured masks, which all have fractional
+alpha. A mask BC7 exception requires the same captured source, unchanged strict
+gates, a failed BC3 control and a successful BC7 control, plus exact settings and
+candidate hashes. BC1 cannot discard fractional alpha. BC4/BC5 and sRGB are
+refused. Every DDS is a reviewed DX10 2D texture, one mip, one array element,
+unknown or straight alpha, and dimensions rounded to four-pixel block boundaries.
+Its original logical dimensions and frame geometry are preserved.
+
+The 168 mutable metadata files are 163 manifests, two inventories and three
+Heraldry registries. `standing-frames.tsv` remains byte-identical. Frame quality
+coverage binds every captured `frames.tsv`, including private banks without
+manifests: 296,442 rectangles, plus 111 normal/white pairs, 888 standing facings
+and eight white facings per pair. Identities and counts must match the captured
+registries. The five raw quality reports, literal committed gate settings,
+official encoder pin, committed asset census and registry audit are required.
+
+The supplemental `troop_dds_mask_channels/1` receipt is required. It binds the
+final mapping, original raw reports, exact frozen quality source, committed
+checker/census, every captured identity/table and original/candidate mask page.
+Visible A/B use the existing weighted MAE 3 and p99 24 limits; each page's raw
+alpha uses max 64, MAE 2 and p99 24. Zero failures and empty hash-bound failure
+evidence are required. This separate check does not change the production
+converter or encoded bytes, recompute recorded pixels, or claim shader execution.
+
+The builder reserves the independent-copy budget plus 1 GiB before it creates
+output. Optional DDS hardlinks require explicit immutable conversion-root
+declaration, actual read-only input attributes, the same NTFS volume and stable
+verified bytes. It never marks a source read-only or changes linked bytes. The
+default is independent copies. Installation always copies candidate bytes
+independently, even when preparation used hardlinks.
+
+## Offline evidence
+
+The aggregate `troop_dds_loader_release_evidence/1` records each checked claim
+and binds the transform, scope, source-adapter, five-provider entrypoint and
+metadata corpus receipts. Subordinate reports use their actual schemas; a
+generic `PASS` assertion is insufficient. All source inputs must match the
+committed export, including FastHash, DeferredArt and the shared guard tools.
+
+Primary CLR fixtures require captured original RED and shipping candidate GREEN
+for Preview, Units, Border Rider, Icon Bearer and Heraldry. The additional Border
+material-setter original RED must show its live-resource regression witness;
+the candidate must clean up the matching fault path. GREEN requires zero live
+owned stub resources. Already-dead Destroy requests remain disclosed and are
+not treated as evidence of a second native release.
+
+The metadata corpus requires 16 serial fresh-process runs: one uncontrolled and
+three warm-requested samples for each original/candidate Preview and Units pair.
+It compares 123 Preview banks and 34 Units banks, their order, carrier metadata,
+sparse counts and aliases; exact repeated file/hash accounting; the actual
+merged BCrypt route; every visited captured/candidate asset hash and byte size;
+and zero art allocation/decode/upload calls. Its timing/memory remains a managed
+fixture measurement with named file/hash observation and platform boundaries.
+It does not establish the live default startup subset or startup improvement.
+
+Offline texture measurement separately binds the exact mapping, complete byte
+accounting, measurement source files and its no-game/pending-acceptance boundary.
+All-page compressed payload totals are hypothetical residency totals. Worker
+process memory and CPU preparation cannot be reported as live Unity/GPU memory.
+
+## Guarded transaction
+
+The conversion mapping has schema `troop_dds_conversion/1`. Its `files` rows bind
+each source PNG and target DDS with before/after SHA-256, logical dimensions,
+stored dimensions, format, role and payload bytes. Its `metadata` rows bind each
+updated manifest/hash table. Loader rows separately bind actual deployed DLLs
+to their reviewed candidates and new versions.
+
+The install plan has schema `troop_dds_install_plan/1`, a committed source export,
+the immutable baseline index hash, the exact conversion mapping hash, exact
+candidate/evidence hashes, and a sorted `operations` array. Each operation has:
+
+| Kind | Target before | Target after | Candidate source |
+| --- | --- | --- | --- |
+| add | absent | exact DDS hash | bundle-relative file |
+| replace | exact deployed DLL/metadata hash | exact candidate hash | bundle-relative file |
+| archive | exact replaced PNG hash | absent | none |
+
+All DDS additions must pair exactly with archived source PNGs in the conversion
+mapping. Metadata replacements must match that mapping. DLL replacements must
+belong to the six provider roots and the captured executable stack. A reviewed
+complete target digest binds every file; the installer cannot pick extra files
+from a directory or consume an unrelated migration receipt.
+
+The guard requires a fresh official Script Extender gate, all frozen source/tool
+bindings, exact live baseline and complete executable/native stack, candidate
+whole native ABI and independently reviewed exact plan. A single shared lock
+covers dry-run, copy/move, whole-install verification and any restoration.
+It checks process closure under the lock and immediately before each operation.
+All post-acquisition setup is protected by `finally`, including gate-directory
+creation. Canonical absolute root ancestry is checked before resolving paths.
+The game path must be the captured installation. Unknown source or target bytes,
+traversal, symlinks/reparse ancestry and baseline
+churn refuse promotion.
+
+Backup and withdrawn PNGs live under a unique `BepInEx/plugins_archive/troop-dds-`
+transaction directory, outside scanning and art manifest paths. Source PNGs are
+moved there, never deleted. DDS additions are preserved outside scanning during
+rollback; exact previous manifests and loaders are restored with PNGs. Recovery
+preflights the complete owned target set and refuses any unexpected foreign file.
+Before any live operation, the complete original set is copied and verified,
+and a `BACKED_UP` intent receipt is saved privately and in the transaction archive.
+The unique gate directory, journal and receipts retain the exact plan/source,
+review and owned file hashes. Success changes the intent to `INSTALLED` only
+after whole verification. No unreviewed installer discovers its own targets.
+
+Installation budgets original backups, live independent candidate copies,
+retained failed replacements, the largest restoration copy and a 1 GiB reserve.
+Every copy also checks the remaining space. Whole native ABI and the protected
+full-stack inventory must pass after either
+installation or restoration. An incomplete recovery stays an error.
+
+Explicit rollback accepts only the same reviewed plan and its `BACKED_UP` or
+`INSTALLED` receipt in the reserved archive namespace. A partial rollback may
+resume only exact known before/after bytes; unknown owned bytes or changed
+unrelated files refuse restoration. If a game opens during writes, recovery
+refuses further live changes and records the incomplete state; the durable
+intent permits a later guarded rollback with the game closed. Every attempted
+live write has a post-write ABI attempt and an honest failure journal.
+
+## Verification boundary
+
+`test_transaction.py` runs retained fake game directories only. It tests actual
+file operations, exclusive additions, backup/rollback/resume, every interruption
+boundary, hardlink preparation, isolated committed exports, extra file/path/hash
+refusals, strict DDS headers, source-quality binding, corpus receipt mutations,
+disk reserves and top-level CLI install/recovery/receipt/journal paths. Process
+states, real shared lock, Script Extender currency and native ABI are explicit
+test stubs; its DDS payloads and reports are nondeployable fixtures. Test receipts
+bind the exact three executing source files. No real installation is tested by
+these fixtures.
+
+## Remaining gates
+
+The final production mapping, supplemental mask gate, final committed-export
+transform/fixtures/measurement, exact independent plan review, fresh SE currency,
+candidate and whole-install native ABI, closed-game guarded installation and
+author live acceptance are distinct gates. Offline receipts do not claim GPU
+pixels, shader execution, live native coexistence or the author's verdict.
+Author startup, artwork and gameplay acceptance remains pending until the author
+tests the corrected installed release. This tooling does not launch the game or
+send game input.

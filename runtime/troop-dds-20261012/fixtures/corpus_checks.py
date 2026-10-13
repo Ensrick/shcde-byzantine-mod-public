@@ -22,6 +22,10 @@ def invoke(command, log):
         raise RuntimeError(f"Corpus exit {result.returncode}; see {log}")
 
 
+def source_inventory(source):
+    return {path.relative_to(source).as_posix(): sha(path) for path in sorted(source.rglob("*")) if path.is_file()}
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ["source", "stack", "baseline", "converted", "candidates", "mapping", "out"]:
@@ -29,6 +33,8 @@ def main():
     args = parser.parse_args()
     source, stack, baseline, converted, candidates, mapping, out = (
         getattr(args, name).resolve() for name in ["source", "stack", "baseline", "converted", "candidates", "mapping", "out"])
+    if Path(__file__).resolve() != source / "corpus_checks.py":
+        raise RuntimeError("Execute the runner from the exact exported fixture source directory")
     index = baseline / "index.json"
     baseline_index = json.loads(index.read_text())
     if not baseline_index["complete"]:
@@ -37,11 +43,12 @@ def main():
         raise RuntimeError("Complete final conversion map/art required")
     index_identity, mapping_identity = sha(index), sha(mapping)
     out.mkdir(parents=True, exist_ok=True)
+    source_inputs = source_inventory(source)
     host_work = out / "host"
     invoke(["dotnet", "build", str(source / "Corpus.csproj"), "-c", "Release", "--nologo",
             f"-p:FixtureWork={host_work}"], out / "build.log")
     host = host_work / "bin/TroopDdsCorpus.dll"
-    runs, reports, signatures = [], {}, {}
+    runs, reports, signatures, module_inputs = [], {}, {}, {}
     # No forced cache clearing or OS cache inspection. Each run is a fresh serial
     # process; the three repetitions merely request warmth from preceding reads.
     for sample in range(4):
@@ -53,12 +60,17 @@ def main():
             original = originals[0]
             candidate = candidates / provider / "candidate" / (provider + ".dll")
             for label, module, art in [("original", original, baseline / "art"), ("candidate", candidate, converted)]:
+                module_identity = sha(module)
+                module_key = provider, label
+                if module_key in module_inputs and module_inputs[module_key] != (module, module_identity):
+                    raise RuntimeError("Original/candidate module changed between serial samples")
+                module_inputs[module_key] = module, module_identity
                 work = out / f"sample-{sample}" / provider / label
                 work.mkdir(parents=True, exist_ok=True)
                 invoke(["dotnet", str(host), str(module), str(work), str(stack), str(art)], work / "checks.log")
                 report_path = work / "report.json"
                 report = json.loads(report_path.read_text())
-                if not report["passed"] or report["input_sha256"] != sha(module):
+                if not report["passed"] or report["input_sha256"] != module_identity or sha(module) != module_identity:
                     raise RuntimeError("Corpus failed or provider identity changed: " + str(work))
                 if not report["trace_observation_controls_passed"]:
                     raise RuntimeError("File/hash observation controls did not pass")
@@ -83,7 +95,7 @@ def main():
                 reports[key] = {"trace_signature": stable_trace, "report": report}
                 runs.append({"provider": provider, "outcome": label, "sample": sample, "cache_request": cache,
                              "passed": True, "target": original.relative_to(stack).as_posix(),
-                             "input_sha256": sha(module), "report": report_path.relative_to(out).as_posix(),
+                             "input_sha256": module_identity, "report": report_path.relative_to(out).as_posix(),
                              "report_sha256": sha(report_path), "elapsed_us": report["elapsed_us"],
                              "coverage_banks": required, "trace_totals": report["trace_totals"], "memory": report["memory"]})
     # Bind every observed real asset after measurements. These independent reads
@@ -108,6 +120,10 @@ def main():
                     raise RuntimeError("Observed real hash differs from full file length/independent digest")
     if sha(index) != index_identity or sha(mapping) != mapping_identity:
         raise RuntimeError("Frozen baseline index or final conversion map changed during the corpus run")
+    if source_inventory(source) != source_inputs:
+        raise RuntimeError("Exported fixture source inventory changed after build or during corpus execution")
+    if any(sha(module) != identity for module, identity in module_inputs.values()):
+        raise RuntimeError("Original/candidate module changed after its measured execution")
     frozen_art = {record["source"]: record for record in baseline_index["records"]
                   if record["copy"].startswith("art/")}
     for path, identity in asset_inputs["original"].items():
@@ -122,10 +138,11 @@ def main():
         summaries.append({"provider": provider, "warm_requested_median_us": medians,
                           "original_over_candidate_time_ratio": medians["original"] / medians["candidate"]})
     receipt = {"schema": "troop_dds_metadata_corpus_checks/1", "passed": True, "runs": runs,
-               "source_inputs": {path.relative_to(source).as_posix(): sha(path) for path in source.rglob("*") if path.is_file()},
+               "source_inputs": source_inputs,
                "host_dll_sha256": sha(host), "baseline_index_sha256": index_identity, "mapping_sha256": mapping_identity,
                "asset_inputs": asset_inputs, "summary": summaries,
                "full_file_hash_length_and_independent_digest_checks_passed": True,
+               "source_and_module_identities_stable": True,
                "declared_call_order": "Per fresh serial process: Preview real HopliteAppearanceArt.Load including outer inventory hash,14 ordered appearance preflights and112 internal banks; seven explicit root private Hoplite tracks; available actual Preview catalog entries with declared Lord/Border completeness flags. Units eight actual UnitCatalog.Variants in catalog order, then all other Cataphract and Vanguard manifest banks in ordinal path order. Only missing captured Preview catalog banks are explicitly skipped.",
                "flags_order": ["requireCompleteAlert", "requireCompleteRest", "requireCompleteDig", "requireCompleteLadder", "requireCompleteLord", "requireCompleteBorderHorse", "requireCompleteBorderRider"],
                "cache_policy": "One uncontrolled then three warm-requested repetitions; fresh processes, serial provider/original/candidate ordering; no OS cache eviction or assertion that requested warmth was achieved. Asset integrity binding reads run after all measurements.",
