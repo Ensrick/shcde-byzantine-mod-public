@@ -1,0 +1,7 @@
+**Symptom:** The selected-unit bar and selection grouping treat different custom units that share a vanilla carrier as one vanilla unit. The author's example is stock Swordsmen, Varangians, and Knight Champions all appearing/grouping as Swordsmen. This hides the actual composition of a selected army and may affect commands addressed through the group. The command effect needs separate verification.
+
+**Investigation:** The current Byzantine unit runtime keeps the vanilla carrier but tags each custom unit by exact global ID (`runtime/units/src/UnitPlacement.cs`). Inspect the native selected-unit summary, icons, counts, portrait, and group-command paths; establish whether each reads only the carrier type. Check equivalent units from the Expansion mod as well. Do not infer the cause solely from visual art swapping.
+
+**Acceptance:** With stock Swordsmen, each Varangian loadout, and Knight Champions selected alone and in mixed groups, show each correct unit icon and count; preserve unit-specific command/selection behavior and normal stock Swordsman behavior. Verify the same after save/load, recruitment, and editor placement. Do not merge separate identities merely because they use the same donor. Close only after the author's in-game confirmation.
+
+**Related:** #2 covers the separate before-placement cursor preview; #20 tracks the broader editor/HUD work. Local triage: `docs/issues/unit-runtime-20261013/TRIAGE.md`.
