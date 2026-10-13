@@ -1,0 +1,14 @@
+{
+  "status": "V2 import boundary failed before fitting/physics; V3 explicit owned-helper search path",
+  "native_source_unchanged": true,
+  "candidate_saved": false,
+  "fix": "Checked entry exec does not add model recipe parent to sys.path; explicitly include OWN before importing fit_input. Full local dependency closure now preflighted and hashed.",
+  "files": {
+    "art/lord/varangian_base/walk_cloak_r35/build_cloth_v3.py": "6a846074641ea4531e0a5e2bfafb3c7da76ce7854437a52cf6ea11ba91e90ff0",
+    "art/lord/varangian_base/walk_cloak_r35/fit_input.py": "0a7d26ce6106a375b06231873bacc785facc8cefccc49a973e0e91f77ca7a0b3",
+    "art/lord/varangian_base/walk_cloak_r35/material_review/inspect_cloth_shader.py": "f9aa1edd0af222a22752dfabee0edfc4bb39076d7b93de834eb5b7985449c394",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/reference_workflow/checks/compare_preservation.py": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb"
+  },
+  "failed_log": "art/varangian/_scratch/logs/r35-native-cloth-v2.err"
+}

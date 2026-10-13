@@ -1,0 +1,53 @@
+{
+  "status": "IMPLEMENTED attachment preflight; current V6 REJECTED; seven regression probes PASS",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "files": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_gate_review\\attachment_gate.py",
+      "sha256": "1c4968ca6e2ec14695da236a685b581b10b1b0650ec228abd09eb74a6e3dbc97",
+      "bytes": 14546
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_gate_review\\test_attachment_gate.py",
+      "sha256": "5869750a076a0a4e57af5357964ba43636d99ac5ded114208d561c4caeff9b37",
+      "bytes": 6123
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_gate_review\\README.md",
+      "sha256": "418713c421ca65ffabab8dd1347a28e2f1b8e2ff571277651fcb36c4e6b4bbc8",
+      "bytes": 5524
+    }
+  ],
+  "actual_cli_exit": 2,
+  "receipts": [
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_gate_review\\tests_v2\\receipt.json",
+      "sha256": "a51512170c7de77f749607edb8fae510381ba644b5b76fafe52fc2613fc1920e",
+      "bytes": 2716
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_gate_review\\tests_v2\\actual_v6_gate.json",
+      "sha256": "68daf62963b05ab42b0465adf998f68929ba47b74aca2f48682fbac9b29fc336",
+      "bytes": 31589
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_gate_review\\tests_v2\\unchanged_source_gate.json",
+      "sha256": "ed5743dc37e0caa036d8ff440c740e21467a7c19035a558d01f3f5f72a7c5c45",
+      "bytes": 2537
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_gate_review\\cli_v1\\receipt.json",
+      "sha256": "cee96361819f31271e4ae01b8ab4d4c93edf800c3930336e67bc6c145103f8bc",
+      "bytes": 1558
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_gate_review\\cli_v1\\actual_v6_gate.json",
+      "sha256": "68daf62963b05ab42b0465adf998f68929ba47b74aca2f48682fbac9b29fc336",
+      "bytes": 31589
+    }
+  ],
+  "current_prototype": "Recovered R35 full-walk candidate is prototype only; new attachment contacts and approximately28.3cm loop seam unfinished, per root review status. Gate does not certify it for export.",
+  "ordinary_new_binding": "Existing cloak-fit authorization covers declared new-garment pin fitting; no new technical-permission prompt. Original body/old cloth immutable. Exact new pin binding audited; real attachment clearance required.",
+  "covered_exception": "Only read a preexisting explicit author-approved exact covered-attachment review record. No such record exists for V6.",
+  "scope": "Only input_gate_review files authored. Pure reads/array tests; no Blender/native solve/model/geometry/current-recipe/shared-doc/runtime/Git mutation. Ownership released."
+}

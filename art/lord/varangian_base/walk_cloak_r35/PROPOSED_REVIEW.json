@@ -1,0 +1,76 @@
+{
+  "status": "FULL WALK PREVIEW READY; CLOAK FIT/LOOP OPEN; AUTHOR PENDING",
+  "decision": "REVIEWABLE PROTOTYPE; NECKLINE AND LOOP OPEN",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\recovered_v1\\Lord_R35_Cloaked_Walk.blend",
+  "candidate_sha256": "eac7823027eadad99c377feda3860da3e38decb05b52c5a2c97c9152f0fadbec",
+  "build_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\recovered_v1\\build.json",
+  "build_sha256": "33e267165d3ddfe87215daa9dc1045d6adca690e6ab114b73e9eaa8280804285",
+  "native_cloth": {
+    "actual_steps": 301,
+    "warmup_frames": 120,
+    "simulation_window": [
+      120,
+      240
+    ],
+    "display_window": [
+      240,
+      360
+    ],
+    "raw_samples_sha256": "88328faeb9e36f67223e0c0fd4f6299a024902a7c318b649e0ff45e2767964a0",
+    "loop_gap_m": 0.28337280915677726,
+    "synthetic_closure": false
+  },
+  "saved_native_audit": "PRESERVATION/REPLAY CHECKS COMPLETE ACROSS CHECKED RUN AND CONTINUATION; CLOAK QUALITY REJECTED/UNFINISHED",
+  "audit_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\audit_review\\combined_review_v1\\audit.json",
+  "audit_sha256": "7433d79bde4518b0c0f60d61d2dafab804a65b15040027aefc53b7d574011739",
+  "actor_motion_limit": {
+    "phases": 241,
+    "phase_step": 0.5,
+    "frames": [
+      240,
+      360
+    ],
+    "visible_meshes": 41,
+    "rigs": 4,
+    "equality": "Original immutable protect_motion returned before replay artifact creation in the frozen dispatched recipe.",
+    "actual_phase_hashes_persisted": false,
+    "recaptured_in_continuation": false,
+    "limits": "Successful native equality is retained as checked frozen-recipe control-flow evidence; no standalone actual actor_motion.json survived the timeout."
+  },
+  "post_sampling": "Full source state, ID inventory, constraints, rig and clocks exact in separate checked continuation. Exact saved raw replay also checked independently.",
+  "visual_review": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "visual_review_sha256": "6b0c6f527edf00bd90eae75de6d6e6a45b8358e65dd7e3b48ff268a500818a88",
+  "media": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Walk_R35",
+  "media_receipt_sha256": "ef25e1fb23c4249592844aa7715ea90d2d2008a8d286a9edb5b6c87c2e0e29e3",
+  "overview": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Walk_R35\\all_angles_walk.mp4",
+  "overview_review_sha256": "26df9896069f9113e700b2e7d4f680ab1f08b3e8504902a4581136a5022dcd0b",
+  "complete_walk_views": [
+    "quarter",
+    "right_side",
+    "rear_quarter",
+    "rear"
+  ],
+  "decoded_frames_reviewed": 240,
+  "team_color": "Original procedural wool-PBR preserved, scoped red/blue preview cloak; purple and gold source pieces remain exact.",
+  "next_correction": "Fit the entire new upper attachment strip outside current armor using the actual gate, preserving old garment/body. Then continuous longer native warmup and phase-matched loop review; no invented frames or unreviewed geometry blend.",
+  "quality": "New neck/chest/body crossings, upper bunching and283mm cycle reset are unresolved. This model is retained only as a full-motion prototype, not a final sprite source.",
+  "hardening": [
+    "Actual bad attachment rejected by seven input-gate regressions",
+    "Partial renders inherited only after frozen-provenance/metadata/probe checks",
+    "Private material OBJECT override cleared before returning to DATA",
+    "Failed native audit continued by stage instead of falsely labeled complete"
+  ],
+  "storage": {
+    "new_native_scenes": 1,
+    "new_native_zip": false,
+    "owned_pngs_pruned": 240,
+    "bytes_reclaimed": 82223311,
+    "cleanup_sha256": "7dff3e2b7b55547bf5f06562909f0ad9fc5161e3e484e2a7f0f34ba80a704f99"
+  },
+  "author_approval_of_new_cloak": false,
+  "export_ready": false,
+  "installed": false,
+  "desktop_or_game_used": false
+}

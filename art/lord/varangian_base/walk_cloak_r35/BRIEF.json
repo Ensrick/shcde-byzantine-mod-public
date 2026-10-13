@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-11",
+  "request": "Good, let's get his cloak back on and see the full walk animation from multiple angles, with cloth physics working. His cloak is the primary way we perceive team color.",
+  "source": "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "source_commit": "91e47a1ba2e965a13d7d28aec7ab38f3498b78d8",
+  "author_approval": "2026-10-11 Good: current R34 gold and R33 purple model accepted for next equipped cloak review. Does not approve all actions or installation.",
+  "allowed": "New cloak simulation/setup, source-derived garment fitting if necessary, new simulation collider copies, steady headwind and explicit native-replay cache. Preserve old cape sources hidden and immutable. Use original team cloth material unless visual review identifies specific defect.",
+  "protected": "All R34 existing raw geometry/topology/skin/UV/material slots/images/modifiers/bindings/rig/actions/weapon matrices and complete carry motion. No new bone/finger poses.",
+  "review": "Complete current carry, front-quarter, side, rear-quarter and rear views, production lighting/team tint; native bake samples and saved replay compared; actual visible colliders and full-action contacts measured.",
+  "storage": "Reuse approved sources, one compressed candidate, MP4, no duplicate ZIP. Retain failed evidence; prune only new own verified render intermediates after complete review.",
+  "status": "FULL WALK PREVIEW READY; CLOAK FIT/LOOP OPEN; AUTHOR PENDING"
+}

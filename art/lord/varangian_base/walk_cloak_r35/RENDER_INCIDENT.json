@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-11",
+  "status": "ORIGINAL FAILURES PRESERVED; BOUNDED RESUME CORRECTION",
+  "original_completion": "C:/CodexArtBackups/lord-varangian/walk_cloak_r35/ORIGINAL_RENDER_COMPLETION.json",
+  "failures": {
+    "quarter_right_side_rear_quarter": "Original fifteen-minute runner bound expired after complete partial PNGs. These files and dispatch snapshots are retained.",
+    "rear": "All60 red frames completed; preview material cleanup failed before blue/receipt. The OBJECT override still referenced its clone after switching the slot back to DATA."
+  },
+  "actual_ownership_evidence": "Right-side resumed cleanup: source fake user true, copied preview fake user false, zero real users only after replacing the OBJECT override before returning the slot to DATA. Fake-user inheritance was an unconfirmed hypothesis and was not reproduced.",
+  "correction": "Separate immutable resume helper restores OBJECT ownership before DATA binding, rejects unexpected real owners and clears only a known private clone fake user if present. No source materials or native bytes are changed. Original helper/recipes remain frozen.",
+  "partial_frame_protection": "Exact source/build/dispatch/original recipe and dependency hashes; PNG CRC/dimensions/source/Frame/Camera/samples; inherited000 rerender; inherited hashes remain exact; only absent frames rendered.",
+  "probe_precision": {
+    "right_side": "RGBA pixel exact",
+    "quarter_rear_quarter_rear": "Original resume probes differed by exactly1/255 in only9,8,1 channels of1105920 respectively. A separate v2 permits at most64 such channels, bounded mean and exact alpha. Cycles/OIDN quantization is an inference; no pixels are changed."
+  },
+  "native_audit_timeout": "First full paired audit completed protected241 actor phases, exact121 native plus120 half cape samples and121 contact frames; timed out during final full post-state/inventory checks. Partial receipt retained and one separate continuation performs only remaining checks. Do not label the initial timeout a complete pass.",
+  "hardening": "Resume from verified stage artifacts rather than restarting full renders. Flush audit stage markers before expensive captures. Keep graphics review separate from export acceptance; new neckline contacts and283mm loop seam remain unresolved.",
+  "deployment": "None; no desktop or game use."
+}

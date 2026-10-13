@@ -1,0 +1,95 @@
+{
+  "status": "DIAGNOSIS COMPLETE; V6 new neckline contacts unresolved pending actual simulated action and visual review",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "native_capture": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_fit_review\\diagnostic_v1\\source_surfaces.npz",
+    "sha256": "1df97af0279ece43543fec48406796fd943f56a555f00c22910ff97bfbf6ff04",
+    "bytes": 612415
+  },
+  "receipts": [
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_fit_review\\arrays_v2\\diagnostic.json",
+      "sha256": "8243f2dcaf320143eb3b399e134985ffb06dbb484f27a50a5453f057c4076b93",
+      "bytes": 348245
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_fit_review\\arrays_v3\\diagnostic.json",
+      "sha256": "df1f033dc97609c6f04b272cf26eeb064b88d384681fd9cb8e4f0c87d5c4e98b",
+      "bytes": 347836
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_fit_review\\posterior_requirement_v1\\receipt.json",
+      "sha256": "27d3f9d2dfaec460eb7f6082e6ad9b89ae7e1e923c5de1eb12b6e8b98157d39a",
+      "bytes": 63939
+    },
+    {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r35\\input_fit_review\\v6_contacts_v1\\receipt.json",
+      "sha256": "76dd611f703522d5441137c1d80e11ea5d76c93ca251ea22575c6584b79db416",
+      "bytes": 512574
+    }
+  ],
+  "review_files": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\localize.py",
+      "sha256": "c0f9189bbccd99ab227d2825b02e96b00893a8a7458087792855fad44499c1cf",
+      "bytes": 7916
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\analyze_rearward_v2.py",
+      "sha256": "4f3fb4c8317bbdc39fd2a360e61e5f7df29dcd3971063deebe31a2f59a4084be",
+      "bytes": 9404
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\analyze_arrays.py",
+      "sha256": "86d1a170c292acd29da7934c776f80289ff71ff80d8c1227c529c3183d501c19",
+      "bytes": 9302
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\posterior_requirement.py",
+      "sha256": "f229ff76388ed17fd09c6f57c9a771004012dbaad480931595875c07935c252b",
+      "bytes": 5277
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\review_v6_contacts.py",
+      "sha256": "4c6073552942050fb47f2e03b349269287526c91566582b7c689d31123f4275d",
+      "bytes": 3720
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\input_fit_review\\README.md",
+      "sha256": "bd28b508081dfb61af4fc01e76ca36081b4de87c0fc43129fbfa2faab4de4edf",
+      "bytes": 5071
+    }
+  ],
+  "native_root_trial_counts": {
+    "v3_radial_at_105mm": {
+      "left_shoulder": 38,
+      "left_upper": 46
+    },
+    "v4_rearward_at_105mm": {
+      "left_shoulder": 36,
+      "left_lower": 16
+    },
+    "v5_rearward_outward_at_105mm": {
+      "left_shoulder": 52,
+      "left_upper": 23
+    }
+  },
+  "v6_actual_initial_input": {
+    "max_offset_m": 0.2887006304562092,
+    "pin_count_exact": 37,
+    "free_remote_contacts_in_reviewed_objects": 0,
+    "new_pin_adjacent_contacts": {
+      "Lord_R14_Lamellar_Torso": 94,
+      "Male_Peasant_Body": 24,
+      "Varangian_Armour_Throat": 1,
+      "Lord_R17_Neck_and_Upper_Chest_Guard": 244,
+      "Lord_Helmet_Cylinder.001": 146
+    },
+    "contact_rows": [
+      0,
+      1
+    ],
+    "review_verdict": "Numerically clear free sheet but newly generated neckline-strip penetrations; no simulated/visual acceptance inferred."
+  },
+  "scope": "One headless source read-only capture; later pure arrays only. No Blender save, body edit, simulation/render/runtime/Git/shared-doc mutation. Root owns integrated solve/review and publication. Scoped input-fit review ownership released."
+}

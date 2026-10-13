@@ -80,3 +80,13 @@ Evidence: [R33 source/material/motion/video review](purple_r33/PROPOSED_REVIEW.j
 - [ ] Author gold/purple palette verdict; equipped cape/other actions/export/install remain open.
 
 Evidence: [R34 proposal](boot_gold_r34/PROPOSED_REVIEW.json), [repeatable material method](boot_gold_r34/README.md).
+## R35 equipped cloak walk review (2026-10-11)
+
+- [x] Author accepts current purple/gold R34 as the protected equipped source.
+- [x] One new native-physics cape; exact recorded simulation replay, original wool shader and scoped team tint.
+- [x] Four complete walk MP4s, all240 decoded frames reviewed; single four-angle video and blue cloak still.
+- [x] Failed input fits/interrupted solve retained; actual attachment regression rejected by new gate.
+- [ ] Correct upper attachment strip and283mm cycle reset; R35 is a prototype, not a seamless export.
+- [ ] Author full-walk cloak verdict, remaining action cloth, final sprites and installation.
+
+Evidence: [R35 review](walk_cloak_r35/PROPOSED_REVIEW.json), [next correction](walk_cloak_r35/NEXT_CLOAK_FIX.md).

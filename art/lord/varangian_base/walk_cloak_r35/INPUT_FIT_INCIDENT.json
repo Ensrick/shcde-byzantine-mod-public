@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-11",
+  "status": "V3/V4/V5 REJECTED; V6 RECORDED PHYSICS PROTOTYPE; NEW NECKLINE INPUT REJECTED BY REGRESSION GATE",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "frozen_recipe_sha256": "50c7dd79f3207a5c50d1b588f34d285683a3047238b17eaf1b9d37c7e8c05e8a",
+  "cause": "R25 starting cape belonged to older arms; current R30 left scale shells/R32 elbow underlay intersect its free sheet. Current no-cape R34 body remains unchanged.",
+  "baseline_red": {
+    "Lord_R30_Proximal_Shoulder_Underlay_l": 9,
+    "Lord_R30_Scale_lower_l": 39,
+    "Lord_R30_Scale_shoulder_l": 84,
+    "Lord_R30_Scale_shoulder_r": 8,
+    "Lord_R30_Scale_upper_l": 33,
+    "Lord_R32_Elbow_Underlay_l": 25
+  },
+  "stopped_own_pid": 38680,
+  "native_saved": false,
+  "installed": false,
+  "evidence": "external native_v1 INITIAL_CONTACTS.json, initial.npz, SOURCE_CLOTH_SHADER.json and checked recipe/log retained.",
+  "correction_contract": "Fit source-derived new garment input only, protect all37 original neckline pins and UV/topology, bound local source-input offset, require zero free arm/torso/waist/leg crossings before solve. Do not project/smooth native physics frames or alter body. Pin/covered neckline contacts separately measured.",
+  "reviewer": "Root Sol self-review",
+  "limits": "Triangle crossings do not certify positive volume separation or full-action fit; native solve and visual review still required.",
+  "radial_fit_trial": {
+    "status": "REJECTED before cloth/candidate save",
+    "frozen_recipe": "build_cloth_v3.py",
+    "fit_helper": "fit_input.py",
+    "bound_m": 0.105,
+    "remaining_free_contacts_at_bound": {
+      "Lord_R30_Scale_shoulder_l": 38,
+      "Lord_R30_Scale_upper_l": 46
+    },
+    "hypothesis": "Front-side garment vertices with Y<.09 are pushed forward by radial XY direction, potentially through left armor instead of behind it. Native read-only localization pending.",
+    "preserved": "native_v3 shader receipt and exact checked dispatch/log; approved source unchanged"
+  },
+  "rearward_v4": {
+    "status": "REJECTED before cloth/candidate save",
+    "remaining_at_105mm": {"Lord_R30_Scale_shoulder_l": 36, "Lord_R30_Scale_lower_l": 16}
+  },
+  "rearward_outward_v5": {
+    "status": "REJECTED before cloth/candidate save",
+    "remaining_at_105mm": {"Lord_R30_Scale_shoulder_l": 52, "Lord_R30_Scale_upper_l": 23}
+  },
+  "measured_v6": {
+    "status": "Recovered actual301-step checkpoint; one native full-cycle review candidate saved; neckline/loop unfinished",
+    "independent_requirement_m": 0.15128644050393059,
+    "cause": "Original105mm trial guard is smaller than the measured posterior shoulder requirement, so other guessed directions do not justify clearance.",
+    "fit": "Actual armor triangle X/Z footprint posterior envelope +14mm; original input X/Z, all37 pins, UV and topology exact;288.701mm maximum posterior input displacement.",
+    "free_sheet_contacts_after": 0,
+    "new_row0_to1_contacts": {"torso": 94, "body": 24, "throat": 1, "neck_guard": 244, "helmet": 146},
+    "limits": "New neckline-strip intersections are unresolved; do not label them retained contacts or claim full clearance. Independent exact rows and counts in input_fit_review/v6_contacts_v1 receipt. Actual final native and visual review required. No raw physics geometry is projected/smoothed.",
+    "input_visual": "Root inspected four native input stills. Broad red mantle, small front shoulder/collar folds requiring full physics review; no remote free-sheet holes evident. This does not approve final animation."
+  }
+}

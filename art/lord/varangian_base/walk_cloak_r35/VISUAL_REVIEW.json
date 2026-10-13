@@ -1,0 +1,57 @@
+{
+  "status": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "decision": "REVIEWABLE PROTOTYPE; NECKLINE AND LOOP OPEN",
+  "reviewer": "Root Sol; independent native audit reported separately",
+  "inspection": "Actually inspected all12 chronological decoded contact sheets and5 native stills with view_image. Sheets displayed1578x1568, stills640x720; no claim of having played video through desktop controls.",
+  "candidate_sha256": "eac7823027eadad99c377feda3860da3e38decb05b52c5a2c97c9152f0fadbec",
+  "actor_source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "media_sha256": "ef25e1fb23c4249592844aa7715ea90d2d2008a8d286a9edb5b6c87c2e0e29e3",
+  "decoded_frames_inspected": 240,
+  "views_inspected": 4,
+  "sheets_inspected": 12,
+  "native_frames": {
+    "first": 240,
+    "last": 358,
+    "step": 2
+  },
+  "cloth_simulation_frames": {
+    "first": 120,
+    "last": 238,
+    "step": 2
+  },
+  "inspected_file_sha256": {
+    "quarter.png": "c5f21a28bf56a6466deb764d786815284625c0f880feff054ce6a9c57ae9741e",
+    "right_side.png": "98ed00b7fdf01f8bb1050a7c8356c05e8720ef14ebb854600c69822a18fa2354",
+    "rear_quarter.png": "59badad6e707c5ef0f481043b3708de003ad4da3590a43f04563793537627f50",
+    "rear.png": "044661d059b8db5a016bd58ad3cf8f2c2d8967afbab986f6bbb3b2adeff2c1d3",
+    "rear_blue.png": "98ed5cc354e18253610cb7890b991b33a69678a498981fd8389c7f3ecc3843f2",
+    "quarter_frames_1.jpg": "91ea68c132e931b710bc698830eca7fd4524f1c3a2dc17ae10ac6d8320b226fe",
+    "quarter_frames_2.jpg": "65ba9c6358d1bb06cbca9e93a180dc8d9665ba3521da644132feb2a2e11b3ae0",
+    "quarter_frames_3.jpg": "19cf89f4d54012048729e457116f2df8de0b68a53b83217f2cf5dc82b746e502",
+    "right_side_frames_1.jpg": "ca4a978d75326a2befb6108905c8bfe2ca2cfb15a7c1aeb97337c5d2523ec872",
+    "right_side_frames_2.jpg": "57a8e7d834066b20207bf3b3de6d40a1028d582ef5155f321c00e22a7d4b027c",
+    "right_side_frames_3.jpg": "d1836d043a86a431da2602c34755ea06e65aea0f5d14f70df1a8d63bb14cdd03",
+    "rear_quarter_frames_1.jpg": "53a8096409be4a44182cf88eeaadef0422884a4856de9e01d8f7fbf4651d4ccb",
+    "rear_quarter_frames_2.jpg": "40cfe60490d43746055739694e33f30a8098345d33e4ba71e62c371aa80cc738",
+    "rear_quarter_frames_3.jpg": "505e5ce43a595ede4b1c67ad0f3a2120e72e1b3f4b856866edcee7a4d6b38c37",
+    "rear_frames_1.jpg": "e90134b2c839ccf44c9bfa722fd7771a43662d27d094cd41f3e5258fc21a7fb0",
+    "rear_frames_2.jpg": "920b2eaefb90676ad9a50b0c8f6c3e0dd3a592f0aa4fdcb07dffb157961b4ffc",
+    "rear_frames_3.jpg": "7b244235e09f93669272831cb35157fb1bb37531d046c53a1bdb63c0a714adf6"
+  },
+  "observations": {
+    "quarter": "Full figure/weapon remain in frame throughout. Compact closed-fist carry retained. Purple cloth and gold fittings stable. Cape sweeps behind legs; angular front neckline corners and upper folds require correction.",
+    "right_side": "Full stride and carry visible throughout. Cape descends behind shoulder, varies with stride and wind. Upper mantle forms a rigid-looking ledge near the neck; do not call this a finished fit.",
+    "rear_quarter": "Large red team-color surface, moving folds and lower hem. Dense upper-back wrinkles and angular hem remain. Original armor/boots stay visible as the garment moves.",
+    "rear": "Continuous visible red sheet across complete walk; lower sweep changes over the cycle, without an obvious rendered open hole. Visible upper bunching remains. Discrete native contact checks are stronger evidence of crossings than this covered view.",
+    "blue": "Same shape/light/cloth-PBR with scoped blue cape; preserved non-cape pieces remain red deliberately. This is a cloak color proof, not all-eight game acceptance."
+  },
+  "unresolved": [
+    "Actual upper cape intersects torso/neck/chest armor, including new attachment-strip contacts.",
+    "End-to-start cape gap283.373mm: incomplete loop with a visible reset expected.",
+    "Upper folds and angular hem are still a prototype; native physics is not proof of natural cloth quality.",
+    "Other Lord actions, sprites, game installation and author acceptance remain open."
+  ],
+  "native_saves_during_media": 0,
+  "export_ready": false,
+  "installed": false
+}
