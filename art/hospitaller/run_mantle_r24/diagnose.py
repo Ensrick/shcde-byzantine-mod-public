@@ -18,18 +18,23 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--mantle', default='R21 | frozen native mantle')
-    p.add_argument('--native', default='R21 | native mantle')
+    p.add_argument('--mantle', required=True)
+    p.add_argument('--native', required=True)
     p.add_argument('--step', type=float)
     p.add_argument('--frames', type=float, nargs='+', default=[121, 124, 128, 132, 136, 140, 144, 148, 151])
     a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     assert a.step is None or 0 < a.step <= 1
     bpy.ops.wm.open_mainfile(filepath=str(a.source), load_ui=False, use_scripts=False)
+    recipe=json.loads(a.source.with_name('bake.json').read_text())
+    assert recipe['candidate_sha256']==sha(a.source)
+    garment=next(g for g in recipe['garments'] if g['role']=='mantle')
+    assert (a.mantle,a.native)==(garment['display'],garment['object']),'Wrong garment identity for source recipe'
     visible = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render]
     for o in visible:
         o.hide_viewport = False
         o.hide_set(False)
     mantle = bpy.data.objects[a.mantle]
+    assert mantle in visible,'Selected mantle is not the rendered garment'
     body = bpy.data.objects['Foot R1 | body']
     groups = {g.index: g.name for g in body.vertex_groups}
     selections = {}
@@ -82,7 +87,7 @@ def main():
             shield=shield, shield_signed_inside=inside))
         print('R24 CONTACT',float(phase),'upper', {s: v['pairs'] for s,v in sides.items()},
             'shield',sum(v['pairs'] for v in shield.values()),'signed-inside',len(inside),flush=True)
-    result = dict(source=str(a.source), source_sha256=sha(a.source), mantle=a.mantle,
+    result = dict(source=str(a.source), source_sha256=sha(a.source), mantle=a.mantle,native=a.native,garment_identity_verified=True,
         collision_mask=dict(group=mask_name, vertices=len(excluded), hard_pins=len(hard)),
         body_selections={s:len(v) for s,v in selections.items()}, rows=rows,
         contacts_clear=all(not x['body_pairs'] and all(not v['pairs'] for v in x['shield'].values()) for x in rows),

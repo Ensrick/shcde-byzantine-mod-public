@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-13",
+  "reviewer": "Authorized independent agent /root/run_cloth_review",
+  "scope": "Read-only E setup and cheap unsaved Blender diagnostics; F input-clock code inspection. Not selected F/G bake or author acceptance.",
+  "writes": false,
+  "diagnostic_jobs_completed": true,
+  "findings": [
+    {
+      "severity": "P2",
+      "source": "input_audit.py",
+      "finding": "E fails unchanged 2e-6 source-input gate at frame213; do not weaken or suppress it.",
+      "evaluated_versus_expected": 0.0000027359309942,
+      "stored_versus_expected": 0.00000011682122869,
+      "evaluated_versus_stored": 0.0000026226043701,
+      "original_versus_warmup_source_bone_padding_drift_at_213": 0,
+      "isolation": "Absolute shape-key playback, not differing source action or mesh-coordinate storage. ShapeKey.frame is read-only; native retime changes nothing."
+    },
+    {
+      "severity": "Coverage",
+      "finding": "E sampled shoulder/shield clearance is not global cloth clearance. Residual body crossings peak131 across62 poses and mantle/cloak peak734. Seed fit remains bounded but 13 points still move at iteration59."
+    },
+    {
+      "severity": "Coverage",
+      "finding": "Retain raw conservative diagnostic False. Separate ray checks resolve670 nearest-normal flags; actual board at121 is one connected closed component,1430 vertices/2856 triangles,0 boundary/nonmanifold edges and positive volume0.3020895217. Coplanar, continuous-time and other geometry limits remain."
+    }
+  ],
+  "relative_input_test": {
+    "unsaved_only": true,
+    "stored_coordinates_unchanged": true,
+    "integer_half_samples": 961,
+    "range": [1, 481],
+    "maximum_linear_sample_error": 0.0000002384185791,
+    "f_code_review": "No concrete defect found in input_clock.relative_tracks or builder hook; saved-animation/source-coverage/native-output gates still required."
+  },
+  "visual_coverage": "Opened E front000/030/060, rear030/right030/left030 and matched R23 right030. No obvious detachment in those low-resolution samples, but inherited collar folds remain and shield obscures left shoulder. Close-up/unobstructed review required.",
+  "follow_up": {
+    "f_failure_claim_at_this_stage": "WITHDRAWN: E/F raw divergence alone does not prove failure; original G/H contact batch sampled hidden R21, not the visible candidate.",
+    "initial_fitted_e_f_seed_world_drift": 0,
+    "collision_copies_compared": 14,
+    "collision_sample_frames": [1, 121, 241, 481],
+    "collision_e_f_world_drift_at_these_samples": 0,
+    "raw_e_f_difference_at_cache_241": {"maximum": 0.68358, "point_rms": 0.28373},
+    "conclusion": "Native warm-up output diverged before capture, not in G serialization. No simple code/API defect identified. Divergence is real but is not by itself rejection evidence; solver sensitivity is unproven.",
+    "corrected_independent_selection": {
+      "visible_mantle": "R23 | frozen native mantle",
+      "native_mantle": "R23 | native mantle",
+      "recorded_role_and_visibility_verified": true,
+      "frames": [121, 140, 241],
+      "f_and_g_left_right_shoulder_arm_pairs": 0,
+      "f_and_g_all_nine_shield_part_pairs": 0,
+      "coverage": "Three poses only. Parent reruns full241 selected-role checks; wrong hidden-garment counts cannot reject F/G."
+    },
+    "preview_boundary": "E raw-output-only H serialization may be inspected only with source precision/coverage failures explicit and fresh contact/scope/pixel checks. No full proxy-envelope or release acceptance.",
+    "all_follow_up_diagnostic_jobs_completed": true
+  },
+  "fastening_review": {
+    "frames": [121, 186, 241],
+    "hard_anchors": 150,
+    "maximum_hard_anchor_goal_error": 0.00000073,
+    "hard_anchor_detachment_demonstrated": false,
+    "frame_186_free_vertices": 936,
+    "frame_186_free_vertices_with_positive_world_z_change_over_005": 924,
+    "comparison": "Native output versus transformed initial cloth mesh; does not require free fabric to retain its rest pose.",
+    "recommendation": "Measurements do not justify pin-stiffness increase as the primary remedy. Cause of widespread free-panel rolling remains unresolved.",
+    "state": "H visually incomplete despite sampled target contacts0. No finished or release claim.",
+    "all_diagnostic_jobs_completed": true
+  },
+  "provenance_limit": "This records the independent agent's reported read-only results. It is not a saved diagnostic-script receipt or independent acceptance of the selected final candidate."
+}

@@ -19,6 +19,10 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--bridge-left', action='store_true')
     p.add_argument('--closed-straps', action='store_true')
+    p.add_argument('--bridge-margin', type=float, default=.065)
+    p.add_argument('--actual-body', action='store_true')
+    p.add_argument('--left-margin', type=float, default=.035)
+    p.add_argument('--relative-inputs', action='store_true')
     args = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     assert shutil.disk_usage(args.out.parent).free > 4*1024**3, 'Insufficient output drive space'
@@ -26,15 +30,29 @@ def main():
     spec = importlib.util.spec_from_file_location('r23_run_mantle_implementation', implementation)
     r23 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(r23)
-    if args.bridge_left or args.closed_straps:
+    if args.bridge_left or args.closed_straps or args.actual_body or args.left_margin != .035 or args.relative_inputs:
         extra_spec = importlib.util.spec_from_file_location('r24_extra_inputs', HERE/'extra_inputs.py')
         extra = importlib.util.module_from_spec(extra_spec)
         extra_spec.loader.exec_module(extra)
         import collision_input
+        if args.relative_inputs:
+            clock_spec = importlib.util.spec_from_file_location('r24_exact_input_clock', HERE/'input_clock.py')
+            clock = importlib.util.module_from_spec(clock_spec)
+            clock_spec.loader.exec_module(clock)
+            collision_input.key_tracks = clock.relative_tracks
         original_body_builder = r23.closed_body
+        if args.actual_body:
+            assert not args.bridge_left
+            surface_spec=importlib.util.spec_from_file_location('r24_surface_body',HERE/'surface_body.py')
+            surface=importlib.util.module_from_spec(surface_spec)
+            surface_spec.loader.exec_module(surface)
 
         def augmented_body(fit, frame, prior, end, collection, **kwargs):
-            objects, receipts = original_body_builder(fit, frame, prior, end, collection, **kwargs)
+            objects, receipts = (surface.closed_surface(fit,frame,prior,end,collection) if args.actual_body
+                else original_body_builder(fit, frame, prior, end, collection, **kwargs))
+            for obj in objects:
+                if obj.name.endswith(('mixamorig:LeftArm','mixamorig:LeftShoulder')):
+                    obj.collision.thickness_outer=args.left_margin
             if args.bridge_left:
                 body = bpy.data.objects['Foot R1 | body']
                 groups = {g.index:g.name for g in body.vertex_groups}
@@ -42,7 +60,7 @@ def main():
                     ('mixamorig:LeftShoulder','mixamorig:LeftArm') and g.weight>.05 for g in v.groups)]
                 assert ids
                 obj, info = extra.closed_selection(body,ids,'R24 | source-tracked left shoulder arm bridge',
-                    end,collection,fit,frame,prior,collision_input.key_tracks,.020,.065)
+                    end,collection,fit,frame,prior,collision_input.key_tracks,.020,args.bridge_margin)
                 objects.append(obj)
                 receipts.append(info)
             if args.closed_straps:
@@ -71,6 +89,12 @@ def main():
         implementation_sha256=r23.sha(implementation),
         collision_helper_sha256=r23.sha(implementation.with_name('collision_input.py')))
     report['run_specific_inputs'] = dict(left_bridge=args.bridge_left,closed_straps=args.closed_straps,
+        left_bridge_margin=args.bridge_margin,
+        actual_body_surface=args.actual_body,
+        left_arm_shoulder_margin=args.left_margin,
+        relative_collision_inputs=args.relative_inputs,
+        input_clock_sha256=r23.sha(HERE/'input_clock.py') if args.relative_inputs else None,
+        surface_body_sha256=r23.sha(HERE/'surface_body.py') if args.actual_body else None,
         adapter_sha256=r23.sha(Path(__file__)),
         extra_inputs_sha256=r23.sha(HERE/'extra_inputs.py') if args.bridge_left or args.closed_straps else None)
     recipe = SimpleNamespace(source=args.source, out=args.out, warmup=240,

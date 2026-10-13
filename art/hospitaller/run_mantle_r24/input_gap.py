@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
@@ -16,6 +17,7 @@ p = argparse.ArgumentParser()
 p.add_argument('--source', type=Path, required=True)
 p.add_argument('--out', type=Path, required=True)
 p.add_argument('--frames', type=int, nargs='+', default=[121, 122, 140, 148])
+p.add_argument('--step', type=float)
 a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
 r = json.loads(a.source.with_name('bake.json').read_text())
 assert sha(a.source) == r['candidate_sha256']
@@ -30,8 +32,8 @@ groups = {g.index:g.name for g in body.vertex_groups}
 left = {v.index for v in body.data.vertices if any(groups[g.group] in
     ('mixamorig:LeftShoulder', 'mixamorig:LeftArm') and g.weight>.05 for g in v.groups)}
 rows = []
-for phase in a.frames:
-    frame(phase)
+for phase in np.arange(121,241.001,a.step) if a.step else a.frames:
+    frame(float(phase))
     shell = fit.evaluated(mantle)
     skin = fit.evaluated(body)
     pairs = fit.crossings(*shell, *skin)
@@ -72,7 +74,7 @@ for phase in a.frames:
         contained.append(dict(vertex=vertex, signed_nearest=signed, ray_hits=hits, ray_inside=bool(hits%2),point=list(point)))
     shield = {o.name:len(fit.crossings(*shell,*fit.evaluated(o))) for o in bpy.context.scene.objects
         if o.type=='MESH' and not o.hide_render and o.name.startswith(('R9 board |','R9 support |','R6 shield |'))}
-    rows.append(dict(frame=phase, contacted_left_body_faces=len(ids),
+    rows.append(dict(frame=float(phase), contacted_left_body_faces=len(ids),
         maximum_beyond_outer_margin=max((x['beyond_input_outer_margin'] for x in outside),default=None),
         samples_beyond_outer_margin=sum(x['beyond_input_outer_margin']>0 for x in outside),samples=outside,
         shield=shield,negative_nearest_points=contained,ray_inside=sum(x['ray_inside'] for x in contained)))
