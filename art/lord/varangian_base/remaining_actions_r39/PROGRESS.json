@@ -10,23 +10,32 @@
     },
     {
       "action": "Calm walk",
-      "state": "preparing source-guided relaxed carry adaptation",
+      "state": "V5 complete 121-pose, actual-surface-guided relaxed carry fit ready; native 241 half-phase build and audit queued; fresh cape and media pending",
       "owner": "lord_calm_walk_r39"
     },
     {
       "action": "Greeting troops",
-      "state": "preparing source audition/native playback variants",
+      "state": "Original complete source and five native 48-pose playback orders reviewed. V5 native build refused at phase 6 for one added right forearm/torso crossing; no candidate saved. Collision correction in preparation; fresh cape and media pending",
       "owner": "lord_greeting_r39"
     },
     {
       "action": "Building inspection and held rest",
-      "state": "preparing full-body source audition",
-      "owner": "lord_inspection_r39"
+      "state": "V6 saved with all 271 actual soles fixed within 2 micrometres. Reopened original asset check passed. First saved audit reached all 271 poses but memory reserve stopped it before final receipt; cached-tree V7 repeats identical checks with durable phase checkpoints and terminal holds. No visual or cape approval yet",
+      "owner": "lord_inspection_r39",
+      "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/body_v6/Lord_R39_Building_Inspection.blend",
+      "candidate_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050"
+    },
+    {
+      "action": "Rest and keep-door guard pose",
+      "state": "Current rest actor saved. All 181 pre-key phases pass original arm guards and exact approved body equivalence; current arm and mace controls unchanged. Saved/contact audit, fresh quiet cape and three-angle visual review pending",
+      "owner": "lord_existing_actions_r39",
+      "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/existing_actions/rest_actor_v1/Lord_R39_Current_Rest_Actor.blend",
+      "candidate_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6"
     },
     {
       "action": "Overhead attack",
-      "state": "body approved; mapping current equipped arm rig, cloth pending",
-      "owner": "lord_existing_actions_r39"
+      "state": "Approved full-body source retained. Complete reachable V7 current-arm path and source-derived axial weapon slide planned; mathematical grasp closes, actual native grip/helmet/body clearance and visual motion remain unverified; cape pending",
+      "owner": "lord_remaining_review_r38"
     },
     {
       "action": "Sweeping attack",
@@ -35,16 +44,21 @@
     },
     {
       "action": "Right diagonal attack",
-      "state": "body approved; mapping current equipped arm rig, cloth pending",
+      "state": "Approved full-body and head motion retained; adapting current arm grips, equipment and cape",
       "owner": "lord_existing_actions_r39"
     },
     {
       "action": "Death and held final pose",
-      "state": "body approved; mapping current equipped arm rig, cloth pending",
-      "owner": "lord_existing_actions_r39"
+      "state": "Approved complete fall source and separate left/right weapon-release chronology assigned for current-arm adaptation; original model/fists/limits preserved; native body, grounded cape and held final pose pending",
+      "owner": "lord_inspection_r39"
     }
   ],
   "common_inventory": "D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json",
   "resource_rule": "One headless Blender job at a time; preserve memory reserve and source hashes. Read-only preparation can proceed in parallel.",
-  "author_review": "Every new complete action pending; previous approvals retained."
+  "author_review": "Every new complete action pending; previous approvals retained.",
+  "updated_utc": "2026-10-13T22:26:13.317355+00:00",
+  "failure_record": "Metadata and donor cleanup refusals, calm carry contact probes, greeting phase-6 forearm/torso crossing and inspection memory abort remain archived. No failed result saved or represented as accepted.",
+  "native_queue": "Inspection cached V7 saved audit; first inspection body-only production media; calm walk V5; rest saved audit; greeting geometry observer; fresh inspection cape. Offline overhead/sweep/diagonal/death preparation runs independently",
+  "resource_state": "One owned native job at a time. Lightweight body builds/audits: 4 GiB launch floor, measured 1.477 GiB peak, live 0.5-second memory monitor stops only its owned child below 2 GiB reserve, BelowNormal priority. Physics and PBR retain 5 GiB floor",
+  "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike"
 }
