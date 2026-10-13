@@ -1,0 +1,270 @@
+{
+  "current": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r101\\Mameluke_R101_Scale_Attentive_Saber_Fitted_Wrist.blend",
+    "sha256": "bf35b8ce4d1e64da83b0bdea26b005b9ee7dad2a6b91b84ca15f33305bfcb686"
+  },
+  "target_actor": "Mameluke_R92_Cataphract_Assembly_Rig",
+  "lamellar": [
+    {
+      "object": "Mameluke_Dark_Metal_Lamellar_R8",
+      "geometry_signature": "b8ca4efee906588e6fe354ba6c08fffa97d0eabe518566a45b21f0f72858563a",
+      "vertices": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "object": "Shared_Humanoid_CC0_Rig",
+          "vertex_group": "",
+          "show_render": true,
+          "show_viewport": true
+        },
+        {
+          "name": "Replace_waist_belt_with_cloth_wrap",
+          "type": "MASK",
+          "object": null,
+          "vertex_group": "Mameluke_Preserve_Armor_Without_Waist_Belt",
+          "show_render": true,
+          "show_viewport": true
+        },
+        {
+          "name": "Remove_Front_Back_Shoulder_Belt_And_Fittings_R5",
+          "type": "MASK",
+          "object": null,
+          "vertex_group": "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5",
+          "show_render": true,
+          "show_viewport": true
+        }
+      ],
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "hide_render": true,
+      "hide_set": true,
+      "materials": [
+        "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31",
+        "Varangian_Padded_Team",
+        "Mameluke_R85b_Scale_Mail_Original_Gold_Perimeter"
+      ],
+      "world": [
+        [
+          1.0,
+          -1.4155343563970746e-14,
+          -1.8166106639794233e-12,
+          -6.260589269224681e-12
+        ],
+        [
+          1.4155343563970746e-14,
+          1.0,
+          4.656613983300417e-10,
+          3.744270227201696e-09
+        ],
+        [
+          1.8166106639794233e-12,
+          -4.656613983300417e-10,
+          1.0,
+          8.92011797759551e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "skin_bind_relative": [
+        [
+          1.0,
+          1.1074849802833994e-24,
+          6.591595506281939e-24,
+          1.6257381909723064e-20
+        ],
+        [
+          1.1074849802833994e-24,
+          1.0,
+          0.0,
+          -4.153754447564645e-18
+        ],
+        [
+          6.591595506281939e-24,
+          0.0,
+          1.0,
+          1.7435726541698994e-18
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "weighted_rest_max_error": 2.980232238769531e-07
+    },
+    {
+      "object": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "geometry_signature": "8ef7f756ce61d80493e2c76b40d340f1f3435c8d07d9dba883390e38a5d9fd43",
+      "vertices": 5455,
+      "modifiers": [
+        {
+          "name": "Cataphract_native_shared_rig_R2",
+          "type": "ARMATURE",
+          "object": "Shared_Humanoid_CC0_Rig",
+          "vertex_group": "",
+          "show_render": true,
+          "show_viewport": true
+        }
+      ],
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "hide_render": true,
+      "hide_set": true,
+      "materials": [
+        "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb"
+      ],
+      "world": [
+        [
+          1.0,
+          -1.4155343563970746e-14,
+          -1.8166106639794233e-12,
+          -6.260589269224681e-12
+        ],
+        [
+          1.4155343563970746e-14,
+          1.0,
+          4.656613983300417e-10,
+          3.744270227201696e-09
+        ],
+        [
+          1.8166106639794233e-12,
+          -4.656613983300417e-10,
+          1.0,
+          8.92011797759551e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "skin_bind_relative": [
+        [
+          1.0,
+          1.1074849802833994e-24,
+          6.591595506281939e-24,
+          1.6257381909723064e-20
+        ],
+        [
+          1.1074849802833994e-24,
+          1.0,
+          0.0,
+          -4.153754447564645e-18
+        ],
+        [
+          6.591595506281939e-24,
+          0.0,
+          1.0,
+          1.7435726541698994e-18
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "weighted_rest_max_error": 2.980232238769531e-07
+    },
+    {
+      "object": "Byzantine_Mail_Front_Slit_Liner",
+      "geometry_signature": "c59dd0a9e02591aee422e6766a7da292cce29dce9681a2dc479e8443c666aef7",
+      "vertices": 24,
+      "modifiers": [
+        {
+          "name": "Shared humanoid skin",
+          "type": "ARMATURE",
+          "object": "Shared_Humanoid_CC0_Rig",
+          "vertex_group": "",
+          "show_render": true,
+          "show_viewport": true
+        },
+        {
+          "name": "Hide_mail_covered_by_waist_sash_R26",
+          "type": "MASK",
+          "object": null,
+          "vertex_group": "Keep_visible_lower_mail_R26",
+          "show_render": true,
+          "show_viewport": true
+        }
+      ],
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "hide_render": true,
+      "hide_set": true,
+      "materials": [
+        "mail"
+      ],
+      "world": [
+        [
+          1.0,
+          -1.4155343563970746e-14,
+          -1.8166106639794233e-12,
+          -6.260589269224681e-12
+        ],
+        [
+          1.4155343563970746e-14,
+          1.0,
+          4.656613983300417e-10,
+          3.744270227201696e-09
+        ],
+        [
+          1.8166106639794233e-12,
+          -4.656613983300417e-10,
+          1.0,
+          8.92011797759551e-09
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "skin_bind_relative": [
+        [
+          1.0,
+          1.1074849802833994e-24,
+          6.591595506281939e-24,
+          1.6257381909723064e-20
+        ],
+        [
+          1.1074849802833994e-24,
+          1.0,
+          0.0,
+          -4.153754447564645e-18
+        ],
+        [
+          6.591595506281939e-24,
+          0.0,
+          1.0,
+          1.7435726541698994e-18
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "weighted_rest_max_error": 0.0
+    }
+  ],
+  "approved_appearance": {
+    "id": "mameluke/lamellar/ruddy_gold",
+    "armor_style": "lamellar",
+    "finish": "ruddy",
+    "trim": "gold",
+    "palette_key": "ruddy_gold",
+    "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r41\\Mameluke_ruddy_gold_Matched_Kit_Isolated_Hilt_R41.blend",
+    "scene_sha256": "d32a2a8dfe091e2a5d3ddf5089abd6327598d449fdbaa9e599a42719f2c243b0",
+    "appearance_status": "author-approved",
+    "approval_reference": "TRACKER.md: existing R41 appearance approval",
+    "motion_fit_validated_on_this_static_scene": false,
+    "installed": false
+  }
+}

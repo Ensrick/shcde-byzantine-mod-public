@@ -1,5 +1,17 @@
 # Mameluke tracker
 
+## Current preview: R102 lamellar, 2026-10-13
+
+Author approves the shown R101 wrist/cuff fit: “That's good, let's see it in lamellar armor”.
+Exact approval is in `design_r101/AUTHOR_APPROVAL_2026-10-13.json`; source native remains
+immutable. R102 restores original approved R41 ruddy/gold lamellar body and horse
+shaders on this same actor, with source mesh/shader identity, all weighted bind frames,
+and nine source/saved-reopen pose/hand/kit phases checked. Five native appearance
+views in Downloads/Mameluke_R102_Lamellar_Review. R102 author verdict pending; small
+lamellar cuff/glove edge and original underarm opening remain review items. Full
+lamellar contact/motion/variants/sprites/game remain open. Current authority R102's
+`CURRENT_REVIEW.json`; earlier pending R101 text below is superseded by its approval.
+
 ## Current correction: R101 fitted wrist, 2026-10-13
 
 R100 is AUTHOR REJECTED: “The hand is still leaving a gaping hole in the sleeve and it's not on”.

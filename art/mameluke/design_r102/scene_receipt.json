@@ -1,0 +1,202 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r102\\Mameluke_R102_Lamellar_Original_Wrist_Preview.blend",
+  "scene_sha256": "c43263d29827824d6be45b887de439e7e8d506e5a98a136f67e53665effbc2cc",
+  "current_source": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r101\\Mameluke_R101_Scale_Attentive_Saber_Fitted_Wrist.blend",
+    "sha256": "bf35b8ce4d1e64da83b0bdea26b005b9ee7dad2a6b91b84ca15f33305bfcb686"
+  },
+  "approved_lamellar_source": {
+    "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r41\\Mameluke_ruddy_gold_Matched_Kit_Isolated_Hilt_R41.blend",
+    "sha256": "d32a2a8dfe091e2a5d3ddf5089abd6327598d449fdbaa9e599a42719f2c243b0",
+    "palette": "ruddy_gold"
+  },
+  "lamellar_body": [
+    {
+      "object": "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8",
+      "source_object": "Mameluke_Dark_Metal_Lamellar_R8",
+      "original_donor_geometry_sha": "b8e3b05cd19417545ac2cc24a647fb3d2aae16f9fd18247a3fa5e998bc00f532",
+      "weighted_rest_error": 2.980232238769531e-07,
+      "materials": [
+        "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31.001",
+        "Varangian_Padded_Team.001"
+      ]
+    },
+    {
+      "object": "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo",
+      "source_object": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "original_donor_geometry_sha": "8ef7f756ce61d80493e2c76b40d340f1f3435c8d07d9dba883390e38a5d9fd43",
+      "weighted_rest_error": 2.980232238769531e-07,
+      "materials": [
+        "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb.001"
+      ]
+    },
+    {
+      "object": "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner",
+      "source_object": "Byzantine_Mail_Front_Slit_Liner",
+      "original_donor_geometry_sha": "c59dd0a9e02591aee422e6766a7da292cce29dce9681a2dc479e8443c666aef7",
+      "weighted_rest_error": 0.0,
+      "materials": [
+        "mail.002"
+      ]
+    }
+  ],
+  "horse_material_bindings": [
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003"
+    },
+    {
+      "object": "Cataphract_R7_Hind_Quarter_Armor",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003"
+    },
+    {
+      "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.004"
+    },
+    {
+      "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.001",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.005"
+    },
+    {
+      "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003"
+    },
+    {
+      "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "source_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003"
+    }
+  ],
+  "hidden_scale_meshes": [
+    "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+    "Mameluke_R88_Cataphract_R83_Full_Original_boots"
+  ],
+  "all_original_protected_data": {
+    "meshes": 125,
+    "materials": 469,
+    "actions": 28,
+    "constraints": 3,
+    "rest": 3,
+    "images": 97
+  },
+  "source_vs_candidate_phases": [
+    {
+      "frame": 1,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 19,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 37,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 55,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 73,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 91,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 109,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 127,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 145,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    }
+  ],
+  "saved_reopened_phases": [
+    {
+      "frame": 1,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 19,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 37,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 55,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 73,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 91,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 109,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 127,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    },
+    {
+      "frame": 145,
+      "pose_error": 0.0,
+      "gear_error": 0.0,
+      "original_hand_surface_error": 0.0
+    }
+  ],
+  "coverage": "Static lamellar appearance preview on complete original R101 idle carrier; nine source/gear/hand comparison phases, not a full lamellar contact/motion certification.",
+  "author_review": "pending",
+  "installed": false
+}

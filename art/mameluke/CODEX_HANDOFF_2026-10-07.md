@@ -1,5 +1,21 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current: R102 lamellar review, 2026-10-13
+
+Author approves the shown R101 wrist fit and requests the lamellar outfit. Approval
+quote/hash are in R101's new record; its native source is unchanged. R102 imports the
+actual approved R41 ruddy/gold lamellar meshes/materials into the protected R101
+actor. Do not simply unhide old objects called lamellar: the retained R8 has a later
+R85 scale material overlay. Original R41 source geometry/UVs/weights/shaders and
+object-to-rig bind are preserved on compatible rest frames. Original corrected hand,
+head, original complete idle and kit remain protected.
+
+Read `design_r102/CURRENT_REVIEW.json`, `scene_receipt.json`, `bind_audit.json` and
+`SELF_REVIEW.json`. Five actual native views; author verdict pending. The original
+lamellar gauntlet exposes a small glove edge, and original underarm opening is visible;
+keep those local fitting checks open. Nine preserved-pose phases are not full contact
+or motion certification. No registry promotion, sprites, game install or desktop use.
+
 ## Current: R101 wrist fit, 2026-10-13
 
 The author REJECTS R100's large open cuff. Do not use it as the current accepted fit.
