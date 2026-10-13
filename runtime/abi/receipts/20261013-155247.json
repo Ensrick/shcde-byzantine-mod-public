@@ -1,0 +1,153 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-13T15:53:39.696838-05:00",
+  "toolsCommit": "e29b436ddc5c2449df1d9f5fc9a74739c6dadd07",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261013-155247",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll",
+      "sha256": "AA2B3CDBE8C8875E98B37A9E138C5A8BF4C741EC24DF48AA7A2C68CD5C94BD9E",
+      "inputSha256": "101069831CEA3BFE6EE9FD961746D7E25E25E8930D468A7A6A366CA0FD2C8F08",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/info.json",
+      "sha256": "4624E4F0BD784ABA170971EB5548AF423FAE72709FC5A86C34246B77550192D3",
+      "inputSha256": "6A648156A5CDC3C1D9CF0F35A989BF99B55C90E082BE7D43A9394CCD09D6B688",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/README.md",
+      "sha256": "3968CBC4AAD696A7E7F4CF58558013BCF41B318792CA343E32B3312712467EB1",
+      "inputSha256": "5435211523DC8741B342E3EA85BFCC943670AA955FFF6D75CD6DC3178B3AE89A",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/CHANGELOG.md",
+      "sha256": "05E69B920866404D3911982709D052FF9A2342087FE87B618A2388EBFEAF7CFB",
+      "inputSha256": "08AF47E159CB03023A0A8BDE78373AB71330C41395F0EBCDE1522D32C6D6F9F0",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_00.png",
+      "sha256": "18B866DA6B8BAFC452461934B26C50AF4CE0FA8564298E06CA2D856509366751",
+      "inputSha256": "A7D0B3CEDD2660193D03D25445941D758C67210F1A7FF02A28C15EB25B8BA31F",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_01.png",
+      "sha256": "2973C2434C5B85DC73FDE2C29B656803367C2C4715F94ECADC7441B9913C8989",
+      "inputSha256": "FCCEFDC1CBF9C2E8D447B7713884FEFB71F66A8FA9FCE1CF06CB35FEA230969C",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_02.png",
+      "sha256": "6546AEA40242111E3A23F97D110E739968845EBBE86B7EC3DBA052D215806B5B",
+      "inputSha256": "3B881FBA32B33BEF064BB26786A6AEA5C097743D7265D0D0473EE5977EC9FECC",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_03.png",
+      "sha256": "BB64E6B2B08CDD1D4C5D01DF07E616CE54CADA5A5D2828E067FA1467017643CF",
+      "inputSha256": "6DB97C0718B67FF506E86AC961125E8EAB818DA44A582627DEE8D41E03A1A3A5",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_04.png",
+      "sha256": "F9EA5BB64CCD8DE294E0F90CF82774CE892E060F98EE1ECD7730910521C850EB",
+      "inputSha256": "284AA2EB1A4C032CCCA820745BCBF6D8C972E0D0849BF68223B8F745B9C476D5",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_05.png",
+      "sha256": "7A5EFD2BFF4BFD589D373AC862B4064E4AF5D311771C6CEDF153C7CBF35FDF3C",
+      "inputSha256": "5AC474CA4CA742C162A4BFAF35982E7E16F7DFCB24A7A8F841EA7C429B9F8B01",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_06.png",
+      "sha256": "6B0119C2EA2F2DAE089624680FD49392FF73F7928AD2E4736C1C6FC34AAB8AF0",
+      "inputSha256": "0E46D7E549D6035DB95A6D64CFB05373CB0C279E1CBDA914FF45FDB9CF1A85CA",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_07.png",
+      "sha256": "4A7CD0C62B2ED7D8623040AF928271404DA9F7510D8DCF3E9487D9C6F7B04BBD",
+      "inputSha256": "50DE6DA48568844C5DA9AE881CC1CA00871A2B5CC570B96885F03C4D3CA59616",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_08.png",
+      "sha256": "959CFF6461EDBCECD2083C8D7A052FA49D3335C373F349B160DF78DEF7660D74",
+      "inputSha256": "BD2DBE9188769A90B59388C252DF60AA234BEA4BDF0CB5F35E93D8BFFF772A07",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_09.png",
+      "sha256": "0B9B8E637070FEDBD884E378E99B9894A94A77AF9C3025A27FDE46624FE65A18",
+      "inputSha256": "7E4C88A1929C26CC6C916ED9976CCA99FD4B860B40BF55E505E9C35A4FF51518",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/animals_10.png",
+      "sha256": "FE0E7C2932AA40CE3A5CAFE09143A61E7A321E81995C4E1759C5E065163D5722",
+      "inputSha256": "677BFF741CC5496ED3A286099383C98F4904B456F3C7FD7279BE5506743DAB73",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/frames.tsv",
+      "sha256": "5787C26477B25B09B8B25D30303B42EF2157CBD28F4766FD927B8BB789DC8DBB",
+      "inputSha256": "5787C26477B25B09B8B25D30303B42EF2157CBD28F4766FD927B8BB789DC8DBB",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeAnimals/animals/export.json",
+      "sha256": "65E3B2F936D5A04ADC8D6DF67F36A891793CA5701D3B22F9530E10A115DF30DB",
+      "inputSha256": "19D1AF3C134AEEF4BF429DA8B9275961354F04E46B8892241C12E27125BA2A54",
+      "sourceCommit": "abfb7d063e1fec54e92667874089870f6b0d8337",
+      "version": "0.2.3",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 4950,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}
