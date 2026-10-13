@@ -69,5 +69,6 @@
   "rollbackRequires": "game closed, shared install lock, current owned file hashes and whole-install ABI check",
   "gameLaunched": false,
   "liveAcceptance": "PENDING: native/Unity/Noesis behavior and layout require author verification",
-  "remaining": "Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives/triggers, AI/auto-trade/multiplayer and full game-surface acceptance remain OPEN."
+  "remaining": "Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives/triggers, AI/auto-trade/multiplayer and full game-surface acceptance remain OPEN.",
+  "correction_20261013": "Correction 2026-10-13 (Claude, offline): this receipt is superseded. Installed ByzantineGoodsIntegration is 0.1.1: DLL E39ABDD2836312D83332E55FBA4A2A46657EB4053FF5D9A46CA26779EA8AB4E0 and info.json 867CE5D6D489EC57F61886D2CC7AAAC3AB985CC118ED1B3EE1439F33D847E47E, installed 2026-10-11 22:41 from f4412781 over the 0.1.0 files recorded here (runtime/abi/receipts/20261011-224110.json). Logs 21519866 and 0ADBC14B line 991 load 0.1.1. The ArmorerUI dependency pin 6da4346c (0.2.4.1) is also superseded by ArmorerUI 0.2.5 BE1DE023 (runtime/abi/receipts/20261011-224158.json)."
 }

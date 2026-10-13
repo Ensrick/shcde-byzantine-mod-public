@@ -1,0 +1,215 @@
+{
+ "corrections": [
+  {
+   "id": "H-06",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): 'Staged, disabled' and 'current install does not enable climbing' are stale. Live BepInEx/config/ByzantinePreview.cfg:28 reads LadderMode = Enabled (default Off, :27), and installed Preview 0.1.12 (4f4908f8) installs the ladder route for any mode other than Off. Both 2026-10-12 author logs (21519866, 0ADBC14B) show line 904 'complete 96-frame private ladder atlas loaded' and line 913 'Hoplite ladder route Enabled: exact global-ID guard'. The 20:43 log has 9 'macro path mode changed from exclude-ladders to include-all' lines (first :1847) and no 'permission granted', 'native climb reached' or 'private sprite selected' line, so no exact-Hoplite ladder climb was logged in either session. Climb QA stays with U-HOP-05; the 192-frame ladder-destruction fall has no installed bank (only the 96-frame climb atlas loads). Not an in-game verdict.",
+   "evidence": "Row at HEAD ISSUES.md:450 (WC :451, same text; table '| ID | Issue | State and acceptance |' at :443). ByzantinePreview.cfg:1 (v0.1.12), :25-28. Preview 4f4908f8 decompile (scratch item14-corrections/decomp/ByzantinePreview): bind :7176 default 'Off'; install unless Off :7529-7546; 'Hoplite ladder route ' :4018; milestones via LogOnce :4323-4328: :4057 'private sprite selected', :4095 'permission granted', :4139 'native climb reached' (Enabled mode only, after the Trace branch :4132-4138), :4278 path mode. Logs evidence-1906 and evidence-2043 LogOutput.log :903-904, :913; evidence-2043 :1847 (9 lines); 0 milestone lines in both. Fall: art/hoplite/actions/b6_rest_relaxed/README.md:28-29 ('ladder-destruction fall is not authored', 2026-09-30). U-HOP-05 PWI evidence already says 'older disabled notes and later installs disagree'."
+  },
+  {
+   "id": "H-08",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): 'this DLL is not installed' is stale. Installed Preview 0.1.12 (4f4908f8) EditorMenuBridge.Cheer calls ByzantineUnits.ByzantineCheerApi.Start when BroadCheer is on, that API exists in installed Units 0.1.71 (178aedb3), and live ByzantinePreview.cfg:9 reads BroadCheer = true (default false). Logs 21519866 and 0ADBC14B line 1090: 'Hoplite, Border Rider, and Hoplite Cheer connected to the unified Byzantine editor menu.' The native-menu Cheer runs only when HopliteReady(), in the editor and while the menu is active. Every Cheer start logs 'Developer Cheer preview started', and neither log has such a line, so no Cheer press was logged; timing and the audition remain unverified. Unmapped stock victory frames stay under E-02.",
+   "evidence": "Row at HEAD ISSUES.md:452 (WC :453, same). Preview decompile (scratch item14-corrections/decomp/ByzantinePreview) class EditorMenuBridge :1789, Cheer :2002-2022 (guard :2004, PreviewHopliteCelebrate, broadCheerEnabled :2009, Invoke ByzantineCheerApi.Start, warning :2019), BroadCheer bind :7177 default false, passed to the bridge :7668-7670; PreviewHopliteCelebrate logs 'Developer Cheer preview started for idle Hoplites and ordinary Pikemen.' :9133. Units 178aedb3 decompile (scratch item14-corrections/decomp/ByzantineUnits) :2782-2786 ByzantineCheerApi.Start -> UnitSprites.StartCheer, which logs 'Developer Cheer preview started for idle Archers, ...' :12301. ByzantinePreview.cfg:6-9. Logs :876 'Loading [Byzantine animation preview 0.1.12]', :1090; 0 lines for 'Developer Cheer' and 'Native-menu Cheer' in both logs. Same finding recorded as follow-up in OFFLINE_RESULTS_20261012.md:138 but never appended to the row."
+  },
+  {
+   "id": "E-02",
+   "owner": "claude",
+   "verdict": "already-corrected",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "",
+   "evidence": "HEAD ISSUES.md:436 (WC :437) already carries 'Offline check (Claude, 2026-10-12 ...): PARTIAL. Preview 0.1.12 (4f4908f8) carries the native-menu Cheer callback and the live cfg has BroadCheer = true, so 'not installed' is stale.' (commit 7b9dfe5a). Re-checked: ByzantinePreview.cfg:9 BroadCheer = true; Preview decompile :2002-2022."
+  },
+  {
+   "id": "P-03",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): the 20,000 HP, 1,100/1,450 arrow/bolt and 3/2 walk-cadence figures no longer run. Live ByzantineHopliteBalance.cfg sets Health, Melee and ArrowBoltResistance = false (:16, :21, :26) and Movement = true (:31); logs 21519866/0ADBC14B line 983 'standalone HP=False, melee=False, projectiles=False; live Spearman movement=True', line 985 'carrier delay=2, target delay=1'. Hoplite HP, arrow/bolt resistance and melee now come from RosterBalance 0.1.4 (754c3a81, art/sentinel/game_ready_r78/install_receipt.json:21-24; ByzantineRosterBalance.cfg Health, Melee and ArrowBoltResistance = true at :16, :26, :31): 50,000 -> 15,000 HP, 500/1,000 arrow/bolt taken, Maceman hits scaled by 45/75. Outgoing melee is still read from the live Spearman row (the profile's melee source is the Spearman), so the Spearman-column part still applies, now through RosterBalance (logs line 1039 'default melee=True'). 20,000 is used only to migrate old saved records. 20:43 log 0ADBC14B :1848 'Exact byzantine:hoplite HP: unit=25, global=80, max=50000->15000, current=15000' (9 Hoplites). The Pikeman-beats-Hoplite duel (S-BALANCE-01) and the movement part (P-12) remain unverified.",
+   "evidence": "Row at HEAD ISSUES.md:522 (WC :536, same; table header :492). ByzantineHopliteBalance.cfg header v0.3.0, :16/:21/:26/:31 (its own text: standalone profile now 12,500 HP :13 and 500/1,000 :23, both off). ByzantineRosterBalance.cfg header v0.1.4, :16, :26, :31. Roster 754c3a81 decompile (scratch item14-corrections/decomp/ByzantineRosterBalance): :634 StatProfile('byzantine:hoplite', carrier 25, 50000, 15000, 1000, 500, 3000, 1000, 20, 20, 20, 20, 2, 2, meleeSource (eChimps)24, ..., defenceRow 26, 100, incomingMaceman 45, legacyHp 20000); ctor :552; melee source used :1097; Maceman scale Scale(damage, 45, 75) :714; legacy HP only for schema-1 records :1228-1229; legacy key ByzantineHopliteBalance.ExactStats :262. eChimps 24 = Spearman: HopliteBalance 52242c82 decompile (scratch item14-corrections/decomp/ByzantineHopliteBalance) :198 'target delay=' GetDefaultSpeed((eChimps)24) in the 'Spearman-speed ready' line; runtime/roster-balance/README.md:6-11 ('Spearman outgoing damage', '45-damage Maceman exception (40% below its normal 75-damage hit)'). Logs :983, :985, :1039 (both); 0ADBC14B :1848. TRIAGE.json P-03 already called it superseded but the row was never appended."
+  },
+  {
+   "id": "P-05",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): 'Source-only' and 18,000 HP, 1,500/4,500 are stale. RosterBalance 0.1.4 (754c3a81, installed 2026-10-08 16:10 with Sentinel R78, art/sentinel/game_ready_r78/install_receipt.json:6, :21-24) gives the Sentinel 10,000 -> 17,000 HP, 1,000/3,000 arrow/bolt taken and light/heavy melee 16/14; 18,000 is used only to migrate old saved records. 20:43 log 0ADBC14B :1653 'Exact byzantine:sentinel HP: unit=12, global=45, max=10000->17000, current=17000' (7 Sentinels). Slower shooting is not implemented: live ByzantineRosterBalance.cfg:33-36 RangedAttack = true applies the 75% bow-damage fallback with native cadence (author question D16). The Spearman duel and per-hit values remain unverified.",
+   "evidence": "Row at HEAD ISSUES.md:524 (WC :538, same). Roster decompile :635 ('byzantine:sentinel', 22, 10000, 17000, 2000, 1000, 15000, 3000, 10, 16, 10, 14, ..., legacyHp 18000). art/sentinel/game_ready_r78/companion_table_delta.json (0.1.3 -> 0.1.4: hp 15000 -> 17000, light 14 -> 16, heavy 12 -> 14). runtime/roster-balance/installed.json:24 sentinel 17000 (untracked); runtime/roster-balance/sentinel-r78-installed.json:1302-1305 stats hp 17000, lightMelee 16, heavyMelee 14. ByzantineRosterBalance.cfg header v0.1.4, :33 ('Native cadence/ammunition retained'), :36. QUEUE.md:340 (D16). Log 0ADBC14B :1653 (7 distinct global IDs)."
+  },
+  {
+   "id": "P-06",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): 'Candidate only' and 12,000 HP, 750/7,000 are stale. Installed RosterBalance 0.1.4 (754c3a81) carries a Border Rider profile of 10,000 -> 14,000 HP with 700/4,500 arrow/bolt taken; 12,000 is used only to migrate old saved records, and RangedAttack = true applies the 75% bow-damage fallback (ByzantineRosterBalance.cfg:33-36). Neither 2026-10-12 log has a Border Rider HP line (0 in 21519866 and 0ADBC14B), so the profile has not been observed in game. Slower bow, camel bonuses, no walls and the Maceman duel remain open.",
+   "evidence": "Row at HEAD ISSUES.md:525 (WC :539, same). Roster decompile :637 ('byzantine:border_rider', 74, 10000, 14000, 1250, 700, 8000, 4500, ..., legacyHp 12000); runtime/roster-balance/README.md:27 (Border Rider 14,000, 700/4,500). grep 'Exact byzantine:border' = 0 in both logs."
+  },
+  {
+   "id": "P-09",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 2,
+   "append": "Correction 2026-10-13 (Claude, offline): the VanguardBalance profile (19,200 HP, 350/8,500) is not active. Live ByzantineVanguardBalance.cfg:9 reads Enabled = false and logs 21519866/0ADBC14B line 1043 read 'Byzantine Vanguard balance 0.1.0: waiting for CrusaderDE library; enabled=False.' RosterBalance 0.1.4 (754c3a81) owns the Vanguard: 15,000 -> 18,000 HP, 400/1,200 arrow/bolt taken; 19,200 is used only to migrate VanguardBalance save records. Logs 21519866 :1343 and 0ADBC14B :1490 'Exact byzantine:vanguard HP: ... max=15000->18000, current=18000' (16 Vanguards each). Per-hit melee, javelin and arrow/bolt values, the ammo ledger and speed (P-12) remain unverified.",
+   "evidence": "Row at HEAD ISSUES.md:528 (WC :542, same). ByzantineVanguardBalance.cfg:9; Roster decompile :636 ('byzantine:vanguard', 82, 15000, 18000, 2500, 400, 12000, 1200, ..., legacyHp 19200), legacy key ByzantineVanguardBalance.ExactStats :263, RequireNoOldCombat('ByzantineVanguardBalance') :258. Logs :1042-1043 both; 21519866 :1343, 0ADBC14B :1490 (16 distinct global IDs each)."
+  },
+  {
+   "id": "U-FIR",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "Correction 2026-10-13 (Claude, offline): '0.1.58 FAILED startup at planner 196280' describes an earlier install, not the current one. Installed Units is 0.1.71 (178aedb3; logs 21519866 and 0ADBC14B line 918 'Loading [Byzantine units 0.1.71]'), and both logs show line 962 'fire_planner route=SE.BulkUnitDetours... hook_installed=true'. The DLL-hash session gate (58ebdabd) passes both sessions: 19:06 observed startup, release and contact, 20:43 also approach, each with 0 runtime errors (runtime/units/review-evidence/fire-units-178aedb3/session-1906-startup.json, session-2043-startup.json). The author said on 0.1.68 that stream combat works (U-FIR-02, 2026-10-11). The remaining-work text about rebasing the .59 repair predates the 0.1.68 to 0.1.71 installs. Still open: U-FIR-06 FAIL, F-04..F-07 and author QA on 0.1.71.",
+   "evidence": "Append to the parent's current_parts field (parents have no evidence field); rendered at HEAD ISSUES.md:23. PWI HEAD = WC for U-FIR. Logs :918, :962 both. session-1906-startup.json: gatePassed true, approach false, runtimeErrors 0; session-2043-startup.json: gatePassed true, all four capabilities true, runtimeErrors 0; both pluginSha256 178AEDB3... (tracked). Commit 58ebdabd message. U-FIR-02 evidence 'AUTHOR 2026-10-11 on units 0.1.68: ... it worked good, it's effective'. U-FIR-06 evidence 'Offline check ... FAIL'. QUEUE.md:58 flags this parent as stale."
+  },
+  {
+   "id": "S-BALANCE",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "Correction 2026-10-13 (Claude, offline): 'Roster 0.1.3 installed' is stale. RosterBalance 0.1.4 (754c3a81) was installed 2026-10-08 16:10 with Sentinel R78 (art/sentinel/game_ready_r78/install_receipt.json:6, :21-24; live cfg header v0.1.4); logs 21519866 and 0ADBC14B line 1031 'Loading [Byzantine roster balance 0.1.4]'. 0.1.4 is a Sentinel profile-table delta over 0.1.3: 17,000 HP, 16/14 melee. HP readbacks in 0ADBC14B: Vanguard 15000->18000 (:1490), Sentinel 10000->17000 (:1653), Icon Bearer 14000->25000 (:1757), Hoplite 50000->15000 (:1848), Fire Siphoner 7000->16000 (:2448), Varangian sword_shield 25000->30000 (:3554) and danish_axe 25000->30000 (:5548); no Border Rider or Cataphract line. The listed sources runtime/roster-balance/README.md and installed.json are untracked; the whole runtime/roster-balance folder has no tracked file.",
+   "evidence": "Append to current_parts; rendered HEAD ISSUES.md:30. ByzantineRosterBalance.cfg:1. Log :1031 both. runtime/roster-balance/installed.json:3-4, :8, :24, :51 ('Committed R78 guarded Sentinel profile-table delta over exact installed0.1.3'); art/sentinel/game_ready_r78/companion_table_delta.json (tracked, a37dcd6c era). Roster decompile :634-656. 'git ls-files runtime/roster-balance' = 0 files and 'git log --all -- runtime/roster-balance' is empty."
+  },
+  {
+   "id": "S-ARMOR-05",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "Correction 2026-10-13 (Claude, offline): installed goods integration is 0.1.1, not 0.1.0. ByzantineGoodsIntegration.dll E39ABDD2 and info.json 867CE5D6 were installed 2026-10-11 22:41 from f4412781 over the 0.1.0 files (tracked receipt runtime/abi/receipts/20261011-224110.json, AbiCheck after PASS 28/5). Logs 21519866 and 0ADBC14B line 991 'Loading [Byzantine Medium goods integration 0.1.1]', 'medium_goods stage=hooks' (19:06 :992, 20:43 :993) and line 1178 'stage=scenario_ui', 0 'Path is empty'. runtime/economy/goods-integration/installed.json still records 0.1.0 (73C1ADF5). No trade-switch, direct-buy or Medium-counter use is logged; author GUI and gameplay acceptance remain pending.",
+   "evidence": "Append to evidence. Installed sha256 e39abdd2836312d8... (DLL), 867ce5d6d489ec57... (info.json), recomputed 2026-10-13. Receipt 20261011-224110.json newFiles[0..1] (version 0.1.1, inputSha256 73c1adf5/e6102960, sourceCommit f4412781). ByzantineMediumGoods.cfg header v0.1.1. Only medium_goods lines in each log are :992/:993 and :1178."
+  },
+  {
+   "id": "ARM-GOODS-01",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "issues-hand-row",
+   "file": "ISSUES.md",
+   "col": 3,
+   "append": "Correction 2026-10-13 (Claude, offline): the State cell's 'INSTALLED0.1.0' and receipt 20261008-173630 are superseded. Goods integration 0.1.1 (DLL E39ABDD2, info.json 867CE5D6) was installed 2026-10-11 22:41 from f4412781 (runtime/abi/receipts/20261011-224110.json); logs 21519866 and 0ADBC14B line 991 load 0.1.1 and line 1178 attaches the scenario UI. Scoring/history, frontend overrides, starting goods, objectives, AI/auto-trade/multiplayer and author acceptance remain open.",
+   "evidence": "Row at HEAD ISSUES.md:552 (WC :566, same); table header :550 '| ID | Requirement | State | Evidence / next verification |', so col 3 (0-based, as for the other rows) is the evidence cell. Same scope as S-ARMOR-05 (TRIAGE.json). The neighbouring FWP-D1-02 row (HEAD :553) already records 'goods 0.1.1' at 22:41."
+  },
+  {
+   "id": "runtime/economy/goods-integration/installed.json",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "other-file",
+   "file": "runtime/economy/goods-integration/installed.json",
+   "append": "Correction 2026-10-13 (Claude, offline): this receipt is superseded. Installed ByzantineGoodsIntegration is 0.1.1: DLL E39ABDD2836312D83332E55FBA4A2A46657EB4053FF5D9A46CA26779EA8AB4E0 and info.json 867CE5D6D489EC57F61886D2CC7AAAC3AB985CC118ED1B3EE1439F33D847E47E, installed 2026-10-11 22:41 from f4412781 over the 0.1.0 files recorded here (runtime/abi/receipts/20261011-224110.json). Logs 21519866 and 0ADBC14B line 991 load 0.1.1. The ArmorerUI dependency pin 6da4346c (0.2.4.1) is also superseded by ArmorerUI 0.2.5 BE1DE023 (runtime/abi/receipts/20261011-224158.json).",
+   "otherFileEdit": "Append a new last top-level key; existing keys unchanged. Before the file's final closing brace insert: ,\\n  \"correction_20261013\": \"<append text above>\" (the file uses CRLF line endings; keep them).",
+   "evidence": "Tracked file, HEAD = WC (last commit 0dad0fb4): :3-4 state INSTALLED version 0.1.0, :11 DLL 73C1ADF5, :18 info.json E6102960, :28 ArmorerUI dependency 6da4346c. Installed hashes recomputed 2026-10-13. Receipts 20261011-224110.json and 20261011-224158.json tracked. D-01 row (HEAD ISSUES.md:424) already lists 'goods-integration 0.1.0' as lagging, but the file itself carries no note."
+  },
+  {
+   "id": "runtime/economy/armorer_ui_installed.json",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "other-file",
+   "file": "runtime/economy/armorer_ui_installed.json",
+   "append": "Correction 2026-10-13 (Claude, offline): this 0.2.4 receipt is superseded twice. DLL ccfdff66 was patched to 0.2.4.1 6DA4346C by ABI migration 20261008-072807 (runtime/abi/receipts/20261008-072807.json:14-18), then replaced by 0.2.5, DLL BE1DE02329243E16B4508ECCE2C065F1D29DB85193B1B49E9F43122B8774FD67 and info.json 9FE5A37EACE8C642EC3FF1C7893003D7632C9FB6DB883E08A111F1210BFAB3F3, from 1d70ac2a on 2026-10-11 22:42 (runtime/abi/receipts/20261011-224158.json, AbiCheck after PASS 28/5). Logs 21519866 and 0ADBC14B line 863 'Loading [Byzantine Armorer and Medium armor 0.2.5]'. Keep this file as the historical 0.2.4 record only.",
+   "otherFileEdit": "Append a new last top-level key after \"rollback\" (:201); existing keys unchanged: ,\\n  \"correction_20261013\": \"<append text above>\" (CRLF line endings; the file has no final newline). The file is untracked (git status ??); commit it by pathspec with the note.",
+   "evidence": "runtime/economy/armorer_ui_installed.json:4 version 0.2.4, :12 DLL ccfdff66, :18 info.json 7caee4af, :201 rollback (untracked, not ignored). Installed ByzantineArmorerUI.dll be1de023..., info.json 9fe5a37e... (recomputed); ByzantineArmorerUI.cfg header v0.2.5; receipts tracked."
+  },
+  {
+   "id": "OWNERS.md:13,:26",
+   "owner": "claude",
+   "verdict": "already-corrected",
+   "where": "other-file",
+   "file": "OWNERS.md",
+   "append": "",
+   "evidence": "The cited lines are from OWNERS.md at 0b80873b (:13 Hoplite = Sol (Codex); :26 Hoplite balance, roster balance, economy, stats, combat audio = Codex). Commit 1c2588bd (2026-10-12 20:48, before QUEUE dd1b2e30 at 20:55) added the 'Author decision 2026-10-12' section (:11-30) and rewrote both rows: HEAD :36 'Hoplite ... Claude (author decision 2026-10-12; was: Sol (Codex))', :49 '... Claude (author decision 2026-10-12; was: Codex)'; Garrison :46 is Claude too. WC = HEAD. QUEUE.md:509 ('OWNERS.md still lists Sol for Hoplite and Garrison') is itself stale."
+  },
+  {
+   "id": "OWNERS.md:44",
+   "owner": "claude",
+   "verdict": "already-corrected",
+   "where": "other-file",
+   "file": "OWNERS.md",
+   "append": "",
+   "evidence": "At 0b80873b :44 was the Rawhide row (Astra (Codex)); TRIAGE.json:3560 says it predates the 2026-10-12 split. HEAD :67 now reads 'Astra (Codex) ... NEEDS AUTHOR RULING under the 2026-10-12 decision'. That is the correct record until the author answers HC-0 D13 (QUEUE.md:337); changing the owner without his ruling would break OWNERS.md:78 ('A unit changes owner only by an author decision')."
+  },
+  {
+   "id": "U-HOP-11",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "Correction 2026-10-13 (Claude, offline): depends_on lists U-HOP-01..U-HOP-10 and omits U-HOP-12 (Yellow-team shield and standard artwork), which is required: true and open. Add \"U-HOP-12\" to depends_on, then run tools/project_work_items.py --render and the validator, so the whole-unit item cannot be accepted ahead of the heraldry child.",
+   "evidence": "Append to evidence AND append \"U-HOP-12\" as the last depends_on entry (PROJECT_WORK_ITEMS.json HEAD :116-127; U-HOP-12 at :21, required true, status open). HEAD = WC. tools/project_work_items.py:56-60 requires listed dependencies to be accepted or moot only for an accepted node, so the addition is safe while U-HOP-11 is open."
+  },
+  {
+   "id": "S-AUDIO-02",
+   "owner": "claude",
+   "verdict": "already-corrected",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "",
+   "evidence": "HEAD PWI evidence (rendered ISSUES.md:278) already says 'Varangian_Recruit1 is present (2.08 s, recorded 90300cba, mastered 85054ce3), so 'missing Varangian recruit' is stale' (commit 3a638124). Re-checked: logs 21519866 and 0ADBC14B line 965 'Varangian voice ready: 20 recordings'; Units 178aedb3 decompile :14996 accepts only 19 or 20 clips, :15011 rejects any name outside the allowed set (:14888, Required plus Varangian_Recruit1) and any duplicate, and the loop after it requires every Required name, so 20 clips means Recruit1 is present."
+  },
+  {
+   "id": "U-VAR-05",
+   "owner": "codex",
+   "verdict": "skip-codex",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "",
+   "evidence": "Varangian is Codex scope (OWNERS.md:17-19 author decision 2026-10-12, :45). Claim is stale but not edited: PWI evidence 'APPROVALS explicitly leaves Recruit1 missing despite deployed voices' and art/varangian/APPROVALS.md:13 'Varangian_Recruit1 still to be recorded' (HEAD). Installed facts: logs :965 '20 recordings' (both); Units decompile :14876 Recruit const, :14888 allowed set, :14996 '19 or 20 clips', :15011 IsExpected; 0ADBC14B has 11 'Varangian recruitment bark previewed on exact editor placement' lines (first :3555). Already passed to the owner in OFFLINE_RESULTS_20261012.md:123 and :163."
+  },
+  {
+   "id": "runtime/roster-balance/README.md:25",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "other-file",
+   "file": "runtime/roster-balance/README.md",
+   "append": "Correction 2026-10-13 (Claude, offline): this README describes 0.1.3. Installed is RosterBalance 0.1.4 (754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887), installed 2026-10-08 16:10 with Sentinel R78 as a Sentinel profile-table delta over 0.1.3 (installed.json:3-4, :8, :51; art/sentinel/game_ready_r78/install_receipt.json:6, :21-24). The Sentinel row above is out of date: installed HP is 17,000, not 15,000 (installed.json:24), with light/heavy melee 16/14; arrow/bolt 1,000/3,000 is unchanged. The other nine rows match the installed profiles. The 20:43 author log 0ADBC14B :1653 reads 'Exact byzantine:sentinel HP: unit=12, global=45, max=10000->17000, current=17000'.",
+   "otherFileEdit": "Insert after README.md:33 (end of the HP table), preceded by a blank line, as a new paragraph; :5, :18 and :25 stay as written.",
+   "evidence": "runtime/roster-balance/README.md:5 'Installed **v0.1.3**', :18, :22-33 table with :25 'Sentinel | 15,000 | 1,000 / 3,000' (file untracked; whole folder untracked). Roster 754c3a81 decompile :634-656: Hoplite 15000 500/1000, Sentinel 17000 1000/3000, Vanguard 18000 400/1200, Border Rider 14000 700/4500, Cataphract 18000 250/2250, Varangian 30000 x3 (sword_shield 500/5000, one_hand_axe 550/5000, danish_axe 750/6000), Icon Bearer 25000 450/2500, Fire Siphoner 16000 400/1400; all match README :24, :26-33. art/sentinel/game_ready_r78/companion_table_delta.json (old hp 15000/14/12 -> new 17000/16/14). Owner: OWNERS.md:49."
+  },
+  {
+   "id": "ANIMATION_CHECKLIST melee_swing",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "other-file",
+   "file": "art/sentinel/ANIMATION_CHECKLIST.json",
+   "append": "Correction 2026-10-13 (Claude, offline): status 'sources_approved_r72_staged_waiting_game_close', vertical_replacement.installed=false and current_correction 'gated installation ... pending' are stale. R70 (exported overhead Sentinel_Varangian_Original_Fingers_R70, scene bcc10e45, finger-restored from approved R69 bc40dff0; game_ready_r70/fitted.json:345-349) was installed in Units 0.1.50 (game_ready_r70/install_receipt.json:2-4, 2026-10-07 19:04). The approved accelerated R72 horizontal (R71 source 68159ae5 at D:/CodexArtReviews/sentinel_axe_acceleration_r71/Sentinel_Accelerating_Horizontal_R71.blend, review/axe_acceleration_r71/README.md:13-15) and the R4 overhead were installed in Units 0.1.57 with R77 (game_ready_r77/CHANGELOG.md:9-10, README.md:15, install_receipt.json:3-4, 2026-10-08 08:44). R51 and R53 are historical approvals only. The installed atlas (manifest 439c5992 = game_ready_r82/install_receipt.json) has complete dense chop and sweep banks for all 7 patterns (docs/issues/verification-queue-20261012/checks/U-SEN-01_U-SEN-05/result.json). Author in-game acceptance of both swings is still pending.",
+   "otherFileEdit": "In the melee_swing object (HEAD :102-144), after :143 \"current_integration_correction\": \"game_ready_r77/README.md\" add a comma and a new key: \"correction_20261013\": \"<append text above>\". Existing keys unchanged.",
+   "evidence": "HEAD art/sentinel/ANIMATION_CHECKLIST.json:103-143 (WC unmodified; only ANIMATION_CHECKLIST.md and APPROVALS.md are modified by other sessions). :106 status, :121-122 installed false, :140-142. R70 receipt :3 version 0.1.50, :4 at 2026-10-07T19:04; fitted.json :348 candidate_sha256 bcc10e45, :349 protected_motion_source R69 approval. R77 install_receipt.json:3 version 0.1.57, :4 2026-10-08T08:44 (tracked); CHANGELOG.md:9-10 'Include the approved accelerated R72 horizontal axe swing and Varangian R4 overhead'. R71 approval.json:2 'author_approved_source_preview', :5 candidate_sha256 68159ae5..., :13 'pending author test'. result.json :13, :15, :43. Same follow-up in OFFLINE_RESULTS_20261012.md:95. Owner: OWNERS.md:41."
+  },
+  {
+   "id": "S-GARRISON-04",
+   "owner": "claude",
+   "verdict": "stale-confirmed",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "Correction 2026-10-13 (Claude, offline): the 'success tick' half is withdrawn, not pending. The author deferred the recruitment tick on 2026-10-09 (AUD-20: 'Do not reactivate or implement this cue without explicit reopening'), so 'Successful purchase ticks once' is not an acceptance clause until he reopens it. The 0.5.5 tick call and rally code are not in the installed plugins: installed Garrison 0.5.5.3 (6E40723B) has no explicit sound call (its QuietPageTransition only replays the HUD Swish storyboards) and no GarrisonRally type, and Sdk 1.0.0.3 (ED3B4AF6) has no sound call. Whether the native purchase routine that the SDK calls plays a tick by itself is unverified (quarantine README: 'Native purchase/mapper behavior remains native'). The eight per-slot rally points exist only in the sibling ../stronghold-static-preview/src/GarrisonRally.cs (folder not in git), which also plays FX_BUILDING_PLACEMENT_SMALL at :62; that non-dialogue cue must be removed before any install unless the author reopens it (2026-10-09 sound quarantine). State 'staged' stays.",
+   "evidence": "Append to evidence; status unchanged (not provably wrong under CONVENTIONS.md section 3: the rally code is built only in the untracked sibling tree, bin 112894ae never installed, TRACES.json:225; TRIAGE.json:2971 records 'Garrison 0.5.5.3, no rally code'). Garrison decompile (scratch item14-corrections/decomp/StrongholdStaticPreview): BepInPlugin 0.5.5.3 :4781, QuietPageTransition :4960-4975 (sets scrollPosition, begins Swish1/Swish2 storyboard), 0 matches for 'rally'; docs/issues/rebaseline-20261012/TRACES.json:225 'The installed DLL has no GarrisonRally type.' Sdk decompile (scratch item14-corrections/decomp/ByzantineSdk): BepInPlugin 1.0.0.3 :433, 0 matches for Sound/SFX/Audio/FX_; recruitment Execute :1854 calls the native purchase delegate inside WithCosts :1888. AUD-20 PWI evidence (also: 'native recruitment SDK route document FX_BUILD_UNIT dispatch'). runtime/combat-audio/quarantine/README.md:29 (HEAD). AGENTS.md 'Sound quarantine (author, 2026-10-09)'. GarrisonRally.cs:59-62 read in the sibling tree (not a git repository)."
+  },
+  {
+   "id": "C-NAVAL-01",
+   "owner": "codex",
+   "verdict": "skip-codex",
+   "where": "json-item",
+   "file": "PROJECT_WORK_ITEMS.json",
+   "append": "",
+   "evidence": "Naval is Codex scope (OWNERS.md:17-19, :51). Claim is stale but not edited: status 'accepted', author_acceptance 'All seems to work!', evidence 'BRIEF records 0.1.6 movement acceptance' (rendered ISSUES.md:333). Installed naval is 0.2.8: logs 21519866 and 0ADBC14B :1001 'Loading [Byzantine naval and Fishing Wharf 0.2.8]', ByzantineNaval.dll a8cde536... (= shcde-naval-mod runtime/installed.json:15; OFFLINE_RESULTS_20261012.md:272). QUEUE.md:31 already records that the 0.1.6 verdict does not cover 0.2.8."
+  }
+ ],
+ "notes": "I checked all 22 stale entries in QUEUE.md item 14 (lines 171-184): 16 are stale-confirmed with appends drafted, 4 were already corrected (E-02, S-AUDIO-02, OWNERS.md:13/:26, OWNERS.md:44) and 2 are Codex rows (U-VAR-05, C-NAVAL-01). No status changes are proposed.\n\nVersions read:\n- HEAD is now 71cf5d77; the two commits after e29b436d touch only AGENTS.md and runtime/troop-dds-20261012, so every cited HEAD line in ISSUES.md, PROJECT_WORK_ITEMS.json, OWNERS.md and the queue files is unchanged.\n- For every target row, the ISSUES.md working copy has the same text as HEAD; only line numbers shift. Every target item in PROJECT_WORK_ITEMS.json is identical in both. HEAD lines are cited.\n- ANIMATION_CHECKLIST.json is unmodified. runtime/roster-balance and armorer_ui_installed.json are untracked.\n\nInstalled bytes and evidence:\n- Installed DLLs checked by SHA-256: Preview 4f4908f8, Units 178aedb3, Roster 754c3a81, HopliteBalance 52242c82, GoodsIntegration e39abdd2, ArmorerUI be1de023, Garrison 6e40723b, Sdk ed3b4af6, Naval a8cde536.\n- Decompile line numbers refer to <scratch>/leads-20261013/item14-corrections/decomp/. A fresh decompile of the same installed DLLs in .../verify-corrections/decomp/ has the same code, but line numbers differ by reference set.\n- Log hashes re-verified: evidence-1906 = 215198668d55..., evidence-2043 = 0adbc14bc6f3....\n\nFindings outside item 14:\n1. QUEUE.md R1 (line 243) expects 'Sentinel 15000->17000' in the max=A->B readback. The native value A is 10000: Roster decompile :635 and 0ADBC14B :1653. 15000 was the 0.1.3 profile value (companion_table_delta.json).\n2. Three other whole-unit items also leave required children out of depends_on:\n   - U-SEN-09 lacks U-SEN-11 and U-SEN-12.\n   - U-VAN-11 lacks U-VAN-14 and U-VAN-15.\n   - U-ICO-08 lacks U-ICO-12.\n3. runtime/roster-balance has never been committed: 0 tracked files on any branch. That includes runtime/roster-balance/src, the base source of 0.1.3. The 0.1.4 change itself is a committed recipe: guarded table edits over the deployed 0.1.3 bytes (art/sentinel/game_ready_r78/companion_table_delta.json, README.md:19-21, source a37dcd6c). AGENTS.md Non-negotiable 3 asks for owned code to be committed; the base source is the gap.\n4. OWNERS.md:69 says LandscapeAnimals is 'installed 0.2.1'. 0.2.2 is installed: info.json, cfg header and 0ADBC14B :1072, files dated 2026-10-12 20:40; the 19:06 log :1072 still showed 0.2.1. This is a Codex row and was not edited.\n5. The 20:43 log has Varangian HP lines: sword_shield 25000->30000 at :3554 (5 units) and danish_axe at :5548 (62 units). A search pattern without colons in the unit key misses them.\n6. DESIGN.md's note that the 'prior 20,000-HP playtest is superseded' exists only in the uncommitted working copy (:251), so it is not cited.\n7. ArmorerUI 0.2.5 hashes and AbiCheck 28/5 come from tracked receipt 20261011-224158.json.\n\n[unverified]:\n- Whether the native purchase routine that the SDK calls plays the success tick (FX_BUILD_UNIT) by itself. The installed Garrison and Sdk contain no explicit sound call, and AUD-20 records a native FX_BUILD_UNIT dispatch only as documented, not observed.\n- In-game results of any kind.\n\nThe appends to the untracked files (Roster README, armorer_ui_installed.json) need a pathspec commit by the owner session."
+}

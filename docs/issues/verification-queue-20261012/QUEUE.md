@@ -240,7 +240,7 @@ All of these wait on R0 passing and on HC-0 D1.
   - Rows: CRIT-FREEZE timings, U-HOP-10, U-HOP-09 HP, U-SEN-08, U-SEN-07 HP, U-VAN-10, U-VAN-09 stock Skirmisher readback, U-BOR-09 (with coat readback), U-BOR-08 HP, U-ICO-07, U-ICO-06 HP, U-FIR-09, D-02, S-RELEASE-02, S-BALANCE-03, P-01/P-05/P-06/P-09 HP, S-EDITOR-03 post-fix check.
   - Evidence: `Exact byzantine:<key> HP: unit=, global=, max=A->B` (ExactUnitStatsRuntime.cs:277). Expected values:
     - Hoplite 50000->15000
-    - Sentinel 15000->17000
+    - Sentinel 10000->17000 (corrected 2026-10-13: the native Archer default is 10000, Roster 754c3a81 profile and 0ADBC14B :1653; 15000 was the 0.1.3 value)
     - Vanguard 15000->18000
     - Border Rider 10000->14000
     - Icon Bearer 14000->25000
