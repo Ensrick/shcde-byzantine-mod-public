@@ -1,0 +1,13 @@
+{
+  "state": "RED_BASELINE_REPRODUCED_GREEN_SCOPED_RECOVERY",
+  "fixture": "Isolated native Git repo using exact preserved rowcommit source and exact owned reconciliation helper",
+  "red_exit": 1,
+  "red_evidence": "HEAD changed while shared index/working ledger remained old under controlled lock; foreign stage preserved",
+  "red_stderr": "git update-index --add --cacheinfo 100644,ddf5d0615b0b6ec48365e9848d16e75e10ddf0ab,own.json failed: fatal: Unable to create '[isolated-fixture]/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n\n",
+  "green_stdout": "OWNED_APPROVAL_ROWS_RECONCILED 1\n",
+  "foreign_stage_retained": true,
+  "limits": [
+    "Scoped reconciliation demonstrated; shared rowcommit implementation remains unchanged and non-atomic after HEAD advancement.",
+    "Isolated controlled lock test does not prove universal concurrent Git transaction safety."
+  ]
+}

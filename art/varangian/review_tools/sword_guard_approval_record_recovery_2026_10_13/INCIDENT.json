@@ -1,0 +1,32 @@
+{
+  "utc": "2026-10-13T20:52:50.692089+00:00",
+  "issue": "R6 approval recording shared-index lock",
+  "failed_commit": "58aaac5f",
+  "author_quote": "Good, next?",
+  "contract": "Record author approval without sweeping or reverting foreign staged/working rows. Preserve prepared native evidence.",
+  "observed": "rowcommit moved HEAD then first shared update-index failed because .git/index.lock existed. No shared-index or working-row synchronization occurred. New approved AUTHOR JSON exists locally and in HEAD; absent from shared index.",
+  "failure_log": "git update-index --add --cacheinfo100644,82c29ae59fa24ce380c4c730af1d55cf570911e6,art/varangian/review_tools/sword_combat_stagger_r6/AUTHOR_APPROVAL_2026-10-13.json failed: fatal: Unable to create .git/index.lock: File exists. CalledProcessError exit1.",
+  "source_tool_sha256": "908e0895b9af1b080b92892e8cac168aa75f8881c5e579ff15acb0bd0ec3f921",
+  "lock_ownership": "Concurrent Git processes observed; lock later absent. No process killed or other-session lock removed. Exact lock holder at failure unknown.",
+  "review": "ENGINEERING_REVIEW.md and FAILED_CHANGE_REVIEW.md read before recovery. Self-audit; no independent reviewer.",
+  "recovery_plan": "Acquire our own standard index lock exclusively; copy current shared index into private index and apply only original owned blobs/rows idempotently. Verify HEAD did not move; atomically replace shared index. Reconcile only corresponding working rows. Preserve exact foreign bytes/entries and freeze prior receipt.",
+  "remaining_limits": [
+    "Shared Git helper remains unchanged; this scoped recovery does not fix general rowcommit post-HEAD atomicity.",
+    "No runtime/install/author-visible art failure occurred; author approval remains valid."
+  ],
+  "recovery_state": "OWNED_ROWS_RECONCILED; shared helper general atomicity remains open",
+  "verification": {
+    "actual_foreign_index_entries_unchanged": 27747,
+    "actual_committed_author_record": "58aaac5f",
+    "red_green": "Exact preserved shared source fails under controlled isolated index lock after HEAD advancement; scoped recovery restores owned rows and preserves foreign stage",
+    "prepared_R6_files_unchanged": 91,
+    "reviewer": "Sol self-audit"
+  },
+  "finding": {
+    "severity": "P2",
+    "location": "tools/git/rowcommit.py: post-update-ref shared update-index loop",
+    "fact": "HEAD advances before staged/working rows are synchronized; a later index-lock failure leaves owned committed rows vulnerable to a subsequent staged reversion",
+    "scope": "Recovered owned author rows only; shared tool fix deferred, tool unchanged"
+  },
+  "exact_source_archive_sha256": "7a843b273f2f8fbcdbcf77d236679f007379b16b7410e71840f77c4f5b66be1f"
+}

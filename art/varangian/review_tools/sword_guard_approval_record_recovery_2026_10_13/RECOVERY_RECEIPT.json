@@ -1,0 +1,17 @@
+{
+  "state": "OWNED_APPROVAL_INDEX_WORKTREE_RECONCILED",
+  "utc": "2026-10-13T20:54:08.885068+00:00",
+  "head": "58aaac5f35131a5a13805b01ce72c87ae01d4278",
+  "owned_paths": [
+    "PROJECT_WORK_ITEMS.json",
+    "WORK_LOG.md",
+    "art/varangian/APPROVALS.md",
+    "art/varangian/CHECKLIST_SWORD_SHIELD.md",
+    "art/varangian/review_tools/sword_combat_stagger_r6/AUTHOR_APPROVAL_2026-10-13.json"
+  ],
+  "foreign_staged_entries_verified_unchanged": 27747,
+  "working_rows": "Only exact original approval replacements/appends; current foreign working bytes preserved",
+  "lock": "Created exclusively for transaction; no existing foreign lock removed",
+  "source_tool": "Shared rowcommit.py unchanged",
+  "self_audit": true
+}
