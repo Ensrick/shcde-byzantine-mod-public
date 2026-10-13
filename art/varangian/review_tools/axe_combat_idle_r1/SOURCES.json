@@ -1,0 +1,25 @@
+{
+  "state": "FROZEN_INPUTS",
+  "author_request": "Do it: one-handed axe combat-ready idle using approved R6 stance/normal hands/forearm shield fitting",
+  "source_approval": "art/varangian/review_tools/sword_combat_stagger_r6/AUTHOR_APPROVAL_2026-10-13.json",
+  "R6_prepared_files_verified": 91,
+  "asset_source": {
+    "title": "axe",
+    "author": "Cyril43",
+    "file": "axe(1).zip (source/axe.fbx)",
+    "licence": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768"
+  },
+  "files": {
+    "art/varangian/review/sword_combat_stagger_r6/candidate_a.blend": "245dfe360d6cf296c8e720e7783e3de6d173385e78a419adbe69ae821329ecf4",
+    "art/varangian/gear/_source/prepared/hand_axe.blend": "58062fb4c3d8289097ac8614de3a7e478dd27737a3d076d5fd148a85f0a52329",
+    "art/varangian/gear/_source/prepared/hand_axe.json": "0650ee5a946a5233605f5791068d67c8938932ad3cf15ec8fbd1b2de6bf1b773",
+    "art/tools/grip_enclosure.py": "f04a54acc9050430a8d79a2c94d920f5ca824c2bfd3e573da0bc628879e06a7b",
+    "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art/varangian/composite_review/render.py": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "art/varangian/review/danish_straight_legs_r5/controls.py": "c4ff235043570e31791d78464f875bd1677efe8b96a560e821ba090b67209157"
+  },
+  "human_reference": "Retained original Quaternius Sword_Idle body/stance references inspected in R5 at three sparse phases/five views; no new direct retarget or full axe combat donor claim.",
+  "operation": "Rigid weapon-only fitting; preserve exact complete source rig/props/cloak motion. No finger or wrist correction to fit thicker shaft.",
+  "space_budget": "Under0.2GiB; doctor reports109.76GiB free; project review work area, no Downloads outputs."
+}

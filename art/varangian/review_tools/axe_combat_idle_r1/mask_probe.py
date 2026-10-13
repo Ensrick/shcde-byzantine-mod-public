@@ -1,0 +1,6 @@
+"""Native source mask/topology diagnosis; no scene saves or body changes."""
+import bpy,json,sys
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/axe_combat_idle_r1'
+bpy.ops.wm.open_mainfile(filepath=str(R/'art/varangian/review/sword_combat_stagger_r6/candidate_a.blend'),load_ui=False);bpy.context.scene.frame_set(0);bpy.context.view_layer.update();o=bpy.data.objects['Male_Peasant_Arms'];dg=bpy.context.evaluated_depsgraph_get();e=o.evaluated_get(dg);m=e.to_mesh(preserve_all_data_layers=True,depsgraph=dg)
+x={'original_vertices':len(o.data.vertices),'evaluated_vertices':len(m.vertices),'original_shape_keys':[k.name for k in o.data.shape_keys.key_blocks] if o.data.shape_keys else [],'modifiers':[{'name':q.name,'type':q.type,'render':q.show_render,'viewport':q.show_viewport,'vertex_group':getattr(q,'vertex_group',None),'invert':getattr(q,'invert_vertex_group',None),'preserve_volume':getattr(q,'use_deform_preserve_volume',None)} for q in o.modifiers],'evaluated_attributes':[{'name':a.name,'type':a.data_type,'domain':a.domain,'size':len(a.data)} for a in m.attributes]};e.to_mesh_clear();(O/'mask_probe.json').write_text(json.dumps(x,indent=2)+'\n');print('ACTUAL_MASK_TOPOLOGY',json.dumps(x),flush=True)

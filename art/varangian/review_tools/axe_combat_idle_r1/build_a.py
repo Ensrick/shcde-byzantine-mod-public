@@ -1,0 +1,19 @@
+"""Weapon-only loadout on the exact approved complete R6 guard, native bone parent."""
+import bpy,json,sys,hashlib
+from pathlib import Path
+from mathutils import Matrix,Vector
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_combat_idle_r1';sys.path.insert(0,str(H));sys.path.insert(0,str(R/'art/tools'))
+import axe_mount,arm_controls as arm,geometry,grip_enclosure as ge
+from grip_proxy import displayed_hand
+sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();sources=json.loads((H/'SOURCES.json').read_text())
+for n,d in sources['files'].items():assert sha(R/n)==d,n
+S=R/'art/varangian/review/sword_combat_stagger_r6/candidate_a.blend';C=O/'candidate_a.blend';assert not C.exists();old=json.loads((S.parent/'build_receipt_a.json').read_text());profile=old['profile']
+bpy.ops.wm.open_mainfile(filepath=str(S),load_ui=False);sc=bpy.context.scene;sc.frame_set(0);bpy.data.objects['Shared_Humanoid_Height'].rotation_euler.z=0;bpy.context.view_layer.update();rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];sword=bpy.data.objects['Varangian_Core_sword_shield_Weapon'];axe=bpy.data.objects['Varangian_Core_one_hand_axe_Weapon'];arms=bpy.data.objects['Male_Peasant_Arms'];mount=Matrix(json.loads((O/'fit_study_4.json').read_text())['mount_hand_local'])
+body_before={p.name:p.matrix_basis.copy() for p in rig.pose.bones};desired=(rig.matrix_world@rig.pose.bones['hand_r'].matrix)@mount;axe.animation_data_clear();axe.parent=rig;axe.parent_type='BONE';axe.parent_bone='hand_r';axe.matrix_parent_inverse=Matrix.Identity(4);axe.matrix_basis=Matrix.Identity(4);bpy.context.view_layer.update();parent=axe.matrix_world.copy();axe.matrix_basis=parent.inverted()@desired;sword.hide_render=True;axe.hide_render=False;axe.hide_viewport=False;bpy.context.view_layer.update()
+assert max(abs(a-b) for ar,br in zip(axe.matrix_world,desired) for a,b in zip(ar,br))<2e-6
+with displayed_hand(arms) as (visible,proof):grip=ge.check_enclosure(rig,visible,axe,grip_center_local_m=(0,0,0),shaft_axis_local=(0,0,1),grip_half_span_m=.07)
+assert grip['passes_enclosure_gate'],grip['criteria'];assert max(max(abs(a-b) for ar,br in zip(body_before[p.name],p.matrix_basis) for a,b in zip(ar,br)) for p in rig.pose.bones)==0
+arm.validate(rig,profile,geometry.elbow_report(rig));old_action=rig.animation_data.action;new=old_action.copy();new.name='Varangian one-handed axe combat-ready idle R1';rig.animation_data.action=new;sc.frame_start=0;sc.frame_end=90;sc.render.fps=30
+assert 'AXE_R1_DIAGNOSTIC_ORIGINAL_ID' not in arms.data.attributes and 'AXE_R1_GRIP_DIAGNOSTIC_ONLY' not in bpy.data.objects;assert sha(S)==sources['files'][S.relative_to(R).as_posix()];bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(C),compress=True)
+x={**old,'state':'PROPOSED_SAVED_CHECK_PENDING','source':S.relative_to(R).as_posix(),'source_sha256':sha(S),'candidate':C.name,'candidate_sha256':sha(C),'profile':profile,'allowed_pose_changes':[],'allowed_translation_changes':[],'weapon_name':axe.name,'source_weapon_name':sword.name,'weapon_mount_hand_local':[list(r) for r in mount],'weapon_local_axis':[0,0,1],'local_hilt_end':[0,0,-.1099],'local_tip':[0,0,.6569],'blade_edge_local_axis':[0,1,0],'allowed_visibility':{sword.name:True,axe.name:False},'source_action':'Exact approved R6 complete quiet loop; action copied and renamed without editing any curves. Existing axe bone-parented to original right hand.','author_review':'PENDING axe-specific complete guard','grip_prekey':grip,'grip_proxy_native_equivalence':proof,'source_shader_and_asset_payload':'All existing meshes/materials/images retained unchanged, no new gear data; only sword/axe visibility and axe parent/transform change.'}
+(O/'build_receipt_a.json').write_text(json.dumps(x,indent=2)+'\n');(O/'inherited_fit.json').write_bytes((S.parent/'inherited_fit.json').read_bytes());print('AXE_IDLE_SAVED',sha(C),flush=True)

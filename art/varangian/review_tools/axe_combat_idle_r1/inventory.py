@@ -1,0 +1,13 @@
+"""Read actual source scene and native axe; never run old unit builders."""
+import bpy,json,hashlib,sys
+from pathlib import Path
+from mathutils import Vector
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_combat_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+sources=json.loads((H/'SOURCES.json').read_text())
+for n,d in sources['files'].items():assert sha(R/n)==d,n
+S=R/'art/varangian/review/sword_combat_stagger_r6/candidate_a.blend';b=json.loads((S.parent/'build_receipt_a.json').read_text());bpy.ops.wm.open_mainfile(filepath=str(S),load_ui=False);sc=bpy.context.scene;sc.frame_set(0);bpy.data.objects['Shared_Humanoid_Height'].rotation_euler.z=0;bpy.context.view_layer.update();rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];weapon=bpy.data.objects['Varangian_Core_sword_shield_Weapon']
+meshes={o.name:{'mesh':o.data.name,'vertices':len(o.data.vertices),'hide_render':o.hide_render,'hide_viewport':o.hide_viewport,'materials':[m.name if m else None for m in o.data.materials],'matrix_world':[list(r) for r in o.matrix_world]} for o in bpy.data.objects if o.type=='MESH'}
+hands={s:{'matrix_world':[list(r) for r in rig.matrix_world@rig.pose.bones['hand_'+s].matrix],'fingers':{p.name:list(p.rotation_quaternion) if p.rotation_mode=='QUATERNION' else list(p.rotation_euler) for p in rig.pose.bones if p.name.endswith('_'+s) and p.name.startswith(('thumb','index','middle','ring','pinky'))}} for s in 'lr'}
+x={'source_sha256':sha(S),'meshes':meshes,'hands':hands,'original_weapon_mount':[list(r) for r in (rig.matrix_world@rig.pose.bones['hand_r'].matrix).inverted()@weapon.matrix_world],'weapon_local_axis':b['weapon_local_axis'],'original_hilt_end':b['local_hilt_end'],'original_tip':b['local_tip'],'source_weapon_bounds_local':[[min(v.co[i] for v in weapon.data.vertices),max(v.co[i] for v in weapon.data.vertices)] for i in range(3)],'rig_actions':rig.animation_data.action.name,'profile':b['profile']}
+A=R/'art/varangian/gear/_source/prepared/hand_axe.blend';bpy.ops.wm.open_mainfile(filepath=str(A),load_ui=False);x['prepared_axe']={o.name:{'mesh':o.data.name,'vertices':len(o.data.vertices),'faces':len(o.data.polygons),'matrix_world':[list(r) for r in o.matrix_world],'bounds_local':[[min(v.co[i] for v in o.data.vertices),max(v.co[i] for v in o.data.vertices)] for i in range(3)],'materials':[m.name if m else None for m in o.data.materials]} for o in bpy.data.objects if o.type=='MESH'}
+(O/'inventory.json').write_text(json.dumps(x,indent=2)+'\n');print('AXE_SOURCE_INVENTORY',json.dumps({'axe_objects':[n for n in meshes if 'axe' in n.lower()],'weapon_axis':x['weapon_local_axis'],'prepared':list(x['prepared_axe'])}),flush=True)
