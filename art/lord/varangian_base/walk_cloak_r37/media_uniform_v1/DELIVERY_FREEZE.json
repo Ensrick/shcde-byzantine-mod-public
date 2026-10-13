@@ -1,0 +1,207 @@
+{
+  "created_utc": "2026-10-13T06:19:27.800127+00:00",
+  "status": "FINAL IMMUTABLE REVIEW DELIVERY FREEZE; AUTHOR WEIGHT REVIEW OPEN",
+  "production_freeze": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\FREEZE.json",
+    "sha256": "9ec33422e1578bbaa5673dac53337b41bf04967b9f853e07093a0933ff9f27ff"
+  },
+  "production_recipes": {
+    "media_common.py": "d15641ed4ea29895a9a52891617405beaf004bd55cab15db70f93ec3259a37eb",
+    "cloth_preview.py": "52f9e0a0e65dc7ff6597a381bd0e78115de4cbab565657f3ed5ad4868e9ab1d9",
+    "render.py": "649a96a6e35501f3fde395f3543fbe947997b3cd1517df108bcdf01fa5b5622f",
+    "video_io.py": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+    "package_video.py": "00e4c66b29a3ff8983b4116efb1283a1f5ca22640c15c0ff8e6cdcfe511c85ce",
+    "compose_overview.py": "fa8e281fece41d1e6c44c99c5cba331dbb38e73e4f0397783cb84f27c392e6a7",
+    "DEPENDENCIES.json": "2792cf607a4dba77023ebb142ff2989d2de3129b43bfe03981c56063d503ae1f",
+    "pixel_guard.py": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd"
+  },
+  "comparison_recipe_sha256": "558b05dd2b6c2c28b68d42d24608af3d50ee8b8f043526bb941d498dbaf02d02",
+  "independent_pixel_review": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\PIXEL_REVIEW.json",
+    "sha256": "435e7b4ad091b024c287195f55831464014737acd7c655ff86e93a18d6fedc66"
+  },
+  "short_notes": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\NOTES.md",
+    "sha256": "9e1f87f7521bc54cfde034e0bd6b7b7b183ecb3896aee922e24a81644babfa56"
+  },
+  "extraction_recipe_sha256": "f6d6042c44dcdc6f1288a05d7579d586f64903c172c95cafc4d3c6309d140edd",
+  "native_inputs": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+    "source_sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+    "actor_source": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+    "actor_source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "build_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\build.json",
+    "build_sha256": "ecd9888f7fd4eed44d1c4b08278473429d6be72492cc7a520edc583c3f07465e",
+    "native_samples": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\native_samples.npz",
+    "native_samples_sha256": "941a2ce7ea8dca850310ffb74b31c27b3d4b35c77ea88e38699ed40baae2a2a6",
+    "native_setup_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\setup.json",
+    "native_setup_sha256": "5675f443c21de5058e3b81f863e6a95a4a545a2026f07ead7c49d61c8aab3e26",
+    "native_actor_phase_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\source_actor_phases.json",
+    "native_actor_phase_sha256": "6524b1074c9106693813469186f6a77a31f3384e791323400a704b8cea805161"
+  },
+  "delivery_files": {
+    "quarter.png": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\quarter.png",
+      "sha256": "73c2b871947ab08ad4db1c82317143f78574cca5ed44e10ee5fd657c5d611b47",
+      "bytes": 571632
+    },
+    "quarter_walk.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\quarter_walk.mp4",
+      "sha256": "b17674e00e68e302127347ff3058e80340b167ff1dcf2a502c681b007951acb7",
+      "bytes": 354495
+    },
+    "quarter_frames_1.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\quarter_frames_1.jpg",
+      "sha256": "f707a71321bb82f9d970c6c3aa31ace21d6cc6b0001204c867c1a3121b619b5f",
+      "bytes": 640002
+    },
+    "quarter_frames_2.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\quarter_frames_2.jpg",
+      "sha256": "594ae1980013171d3850b864379f715c0755d9742620a18ce66fd97dd51c60ac",
+      "bytes": 677561
+    },
+    "quarter_frames_3.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\quarter_frames_3.jpg",
+      "sha256": "28142254f500dc6bee63282f531953019c0a7492160ae92df1a842b389bb1d07",
+      "bytes": 644818
+    },
+    "right_side.png": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\right_side.png",
+      "sha256": "be7d827cd5389efbbe3a6934d345fa6618ae93e97eb327fbcb03a0204924ea1f",
+      "bytes": 563905
+    },
+    "right_side_walk.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\right_side_walk.mp4",
+      "sha256": "db3e5db21adfae4eebedbbef1e15f460af82b83cd724608418b798db85c5b90e",
+      "bytes": 312786
+    },
+    "right_side_frames_1.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\right_side_frames_1.jpg",
+      "sha256": "01fa3acc4e7e85fae0c0d20fee4b95dc50cc1aa5a448b6a16970c48f5ab4ed8b",
+      "bytes": 591624
+    },
+    "right_side_frames_2.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\right_side_frames_2.jpg",
+      "sha256": "f69342ec176966b9542d5b08cf637de390e94f9ce9f06e8e9bdbe24fc699e247",
+      "bytes": 605167
+    },
+    "right_side_frames_3.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\right_side_frames_3.jpg",
+      "sha256": "da99bb5f0aafafbe33892da8eef77d3f32d706100511db00b90768d9d750174a",
+      "bytes": 599793
+    },
+    "rear_quarter.png": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_quarter.png",
+      "sha256": "0e7d8ea769939d5dc63336307482285d042253cd944eba7fabcab4bcbd16edb3",
+      "bytes": 495813
+    },
+    "rear_quarter_walk.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_quarter_walk.mp4",
+      "sha256": "a72f78bc8c145994707e17c2276508c8cb9830cc9b2803ef0e3bb518d7191dfb",
+      "bytes": 181838
+    },
+    "rear_quarter_frames_1.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_quarter_frames_1.jpg",
+      "sha256": "00a38ff68b14575d90fcdece18440e03fd7f02b42c4944f759f9be38f9bb396f",
+      "bytes": 445588
+    },
+    "rear_quarter_frames_2.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_quarter_frames_2.jpg",
+      "sha256": "caf346a31d855aa8ba955769f0373d6ec7f1e8cb57fbcec0cc9cd41b1f9e93e5",
+      "bytes": 476651
+    },
+    "rear_quarter_frames_3.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_quarter_frames_3.jpg",
+      "sha256": "50132ce594bc33f8d87e23dde6b33f48a0dbbd16336f74000acb7c384e6f0116",
+      "bytes": 452153
+    },
+    "rear.png": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear.png",
+      "sha256": "4951fe745aed328173f4c9de60efdddc7a8d3c34d9984fe8067ed0508c1d15f8",
+      "bytes": 486126
+    },
+    "rear_blue.png": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_blue.png",
+      "sha256": "f1562a2d210a2e673128cb45ca80fa249120bf7ac355b6abce6ee788bf880a0f",
+      "bytes": 486452
+    },
+    "rear_walk.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_walk.mp4",
+      "sha256": "160c144a98ed5fc40cd8dbc4796035b1e5af9825c05b9d53dbe8ba41df5feb27",
+      "bytes": 131597
+    },
+    "rear_frames_1.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_frames_1.jpg",
+      "sha256": "44261f9a80d71d2e41b53abbe557c2de402d0be613715b11f95cb1d79d27b731",
+      "bytes": 389578
+    },
+    "rear_frames_2.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_frames_2.jpg",
+      "sha256": "e3b2f070c5bf6cfeb532c2263f638756b06d1b087d4461e4e345f89fdd061990",
+      "bytes": 402832
+    },
+    "rear_frames_3.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\rear_frames_3.jpg",
+      "sha256": "130a7c5fae98354694d6c78814d0a9319c4aa67b0d4061d5ad95d20f793a1fac",
+      "bytes": 406828
+    },
+    "all_angles_walk.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\all_angles_walk.mp4",
+      "sha256": "0f086e8f636c20391119589c35a442830991b31353576ff9ee85fd437a7ca8b8",
+      "bytes": 891567
+    },
+    "R36_R37_side_comparison.mp4": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\R36_R37_side_comparison.mp4",
+      "sha256": "59148c911a9a888e58ce5614797412d7faf5abacefa6101a1c06a699a67a5604",
+      "bytes": 609164
+    },
+    "side_comparison_frames_1.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\side_comparison_frames_1.jpg",
+      "sha256": "f0f58570fb0e89d18457bc1cb364510f16bcc7a2a7f7bc4ad010b90eb9903326",
+      "bytes": 1099232
+    },
+    "side_comparison_frames_2.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\side_comparison_frames_2.jpg",
+      "sha256": "9e32a66fcd4c7cd8b7a5c7db3597ef61b847c55fa0b738d2bf0744a6d3dfba6f",
+      "bytes": 1123429
+    },
+    "side_comparison_frames_3.jpg": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\side_comparison_frames_3.jpg",
+      "sha256": "a272276b61a9f0185efab4fadf2e96467ad0057e209919043b6f8492ab1dc980",
+      "bytes": 1110085
+    },
+    "MEDIA.json": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\MEDIA.json",
+      "sha256": "fb39f3bcb42f5e1dc4b633d53d8b32b7c5af34170d27f05c55cc11d601239981",
+      "bytes": 58870
+    },
+    "OVERVIEW.json": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\OVERVIEW.json",
+      "sha256": "dfe655aa70e53e0560043e688b35360e6c4c08fa69330a4099274c657174cae6",
+      "bytes": 28319
+    },
+    "SIDE_COMPARISON.json": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\SIDE_COMPARISON.json",
+      "sha256": "7c5ad1c68227f9c867a49581c49cead602aebdf60a8dd3880ed0d4de9a16627c",
+      "bytes": 19356
+    },
+    "PACKAGE_INTENT.json": {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\PACKAGE_INTENT.json",
+      "sha256": "5ae1c27a15a5c0f0f05ad357c340f685d2438a69a4a2a42004518446884f721d",
+      "bytes": 2540
+    }
+  },
+  "visible_model_and_timing": "Exact approvedactor source/carry/tints/rendercameras; four2second30fps60frame walks and native R36-left/R37-right comparison without changes to source bodies or playback",
+  "verified_transport": {
+    "component_decoded_frames": 240,
+    "overview_checked_quadrants": 240,
+    "comparison_checked_halves": 120,
+    "actual_source_decoded_frames_personally_sheet_inspected": 240,
+    "actual_neckline_crops_inspected": 240,
+    "actual_overview_frames_sheet_inspected": 60,
+    "actual_comparison_frames_sheet_inspected": 60,
+    "stills_inspected": 5
+  },
+  "limits": "Review delivery only. All-body bob/hem gathering remain; broad shoulder/collar/frontlip persist. Raw48.217826mm maximum8.442191mmRMS native wrap remains OPEN. Reduced shape-relative flutter is not overall world-motion reduction or author weight acceptance. No source/sprite/game/desktop changes. Original/static/contact audits belong to separate independent receipts.",
+  "after_freeze": "No further production/comparison/extraction/notes/pixel or transport receipt edits by media owner. Future corrections need a separately named version; all existing native/media evidence preserved."
+}

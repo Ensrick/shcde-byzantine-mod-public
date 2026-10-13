@@ -104,3 +104,16 @@ Evidence: [R35 review](walk_cloak_r35/PROPOSED_REVIEW.json), [next correction](w
 - [ ] Self/subframe/continuous clearance, other-action cloth and final sprites/install remain open.
 
 Evidence: [R36 proposal](walk_cloak_r36/PROPOSED_REVIEW.json), [finished native and visual checks](walk_cloak_r36/FIXED_NATIVE_RESULTS.md), [remaining correction](walk_cloak_r36/NEXT_CLOAK_FIX.md).
+## R37 cape weight review checkpoint (2026-10-13)
+
+- [x] Recorded author rejection of R36 bounce/weight; two worse native damping trials rejected with retained evidence.
+- [x] Same fitted original1554 points/UV/eight sewn targets; balanced3256 physical sampling and reference nominal drag documented.
+- [x] Complete961 actual native samples, selected840..960; original carry actor240..360 unchanged.
+- [x] Saved121 actor phases/full captured static,241 replay samples and fixed native connectivity pass.
+- [x] Actual2mm shell against34 equipped surfaces: zero crossing pairs at121 integer walk phases; narrower limits retained.
+- [x] Four full60-frame MP4 views, five stills and same-speed R36/R37 comparison; root/independent frame-sheet inspection.
+- [ ] Author weight/natural drape acceptance. Shape-relative flutter improves; world bob/hem gathering and shoulder lip persist.
+- [ ] Native loop48.218/8.442mm maximum/RMS fails12/4mm limits; no forced closure.
+- [ ] Self/continuous/half-frame body contacts, other action cloth, sprites/export/install/game.
+
+Evidence: [R37 proposal](walk_cloak_r37/PROPOSED_REVIEW.json), [review and reproducible correction method](walk_cloak_r37/WEIGHT_REVIEW.md).

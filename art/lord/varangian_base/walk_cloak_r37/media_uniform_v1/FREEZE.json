@@ -1,0 +1,286 @@
+{
+  "schema": "R37 uniform selected media FINAL FREEZE v1",
+  "created_utc": "2026-10-13T05:50:28.381262+00:00",
+  "status": "FINAL FREEZE: no production/comparison recipe edits after this receipt or dispatch",
+  "production_recipe_count": 8,
+  "production_recipes": {
+    "media_common.py": "d15641ed4ea29895a9a52891617405beaf004bd55cab15db70f93ec3259a37eb",
+    "cloth_preview.py": "52f9e0a0e65dc7ff6597a381bd0e78115de4cbab565657f3ed5ad4868e9ab1d9",
+    "render.py": "649a96a6e35501f3fde395f3543fbe947997b3cd1517df108bcdf01fa5b5622f",
+    "video_io.py": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+    "package_video.py": "00e4c66b29a3ff8983b4116efb1283a1f5ca22640c15c0ff8e6cdcfe511c85ce",
+    "compose_overview.py": "fa8e281fece41d1e6c44c99c5cba331dbb38e73e4f0397783cb84f27c392e6a7",
+    "DEPENDENCIES.json": "2792cf607a4dba77023ebb142ff2989d2de3129b43bfe03981c56063d503ae1f",
+    "pixel_guard.py": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd"
+  },
+  "comparison_recipe": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\compare_side.py",
+    "sha256": "558b05dd2b6c2c28b68d42d24608af3d50ee8b8f043526bb941d498dbaf02d02"
+  },
+  "freeze_script_sha256": "3661ff1c00d99a62ee3196945095ac02a7c82065baa504007074dbb68291ad11",
+  "readme_sha256": "62879116398db844b1cf6dc930806009061b200818baeeea85a61ed7b0b64bc6",
+  "upstream_R36_freeze_sha256": "b96b1a1753f51b79c3ef41975dd8f2821818b53b51f39888a8c5ef599fb9c5d7",
+  "native_recipe": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\build_native_uniform.py",
+    "sha256": "bbe1db7f4c82cd44397ca56c88ae2bb93d26de38d2d5ee2a646aeb177adcdd96"
+  },
+  "uniform_input_freeze": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\INPUT_FREEZE.json",
+    "sha256": "2614e0f867bf41c0396fae75ea2409347f316c8e158c7eb1d3c82265180cc0c4"
+  },
+  "native_inputs": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+    "source_sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+    "actor_source": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+    "actor_source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "build_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\build.json",
+    "build_sha256": "ecd9888f7fd4eed44d1c4b08278473429d6be72492cc7a520edc583c3f07465e",
+    "native_samples": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\native_samples.npz",
+    "native_samples_sha256": "941a2ce7ea8dca850310ffb74b31c27b3d4b35c77ea88e38699ed40baae2a2a6",
+    "native_review_frames": [
+      840,
+      960
+    ],
+    "native_steps": 961,
+    "native_wrap_gap_m": 0.048217826068865904,
+    "synthetic_closure": false,
+    "native_setup_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\setup.json",
+    "native_setup_sha256": "5675f443c21de5058e3b81f863e6a95a4a545a2026f07ead7c49d61c8aab3e26",
+    "native_profile": {
+      "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+      "input_sha256": "ec0f9e65202df47ae39ec071723ed5028d44d6b8747189948f1838469979913f",
+      "physical_grid": [
+        88,
+        37
+      ],
+      "physical_upper_intervals": 18,
+      "physical_refinement": "Bilinear fitted rest only; no recorded output projection",
+      "input_gate_sha256": "2ae761dfe06dd439fe03cace454aae8a82b789182587bb5e1c8c11319345ee51",
+      "pins": [
+        0,
+        1,
+        17,
+        18,
+        19,
+        20,
+        35,
+        36
+      ],
+      "rest": "Exact fitted input, shaped3D metric; no mean-row flattening",
+      "quality": 16,
+      "mass_per_vertex_kg": 0.0008238636363636364,
+      "aggregate_vertex_mass_kg": 2.6825,
+      "mass_limit": "Native vertex-mass tuning, not a measured wool density; full motion review required",
+      "wind": {
+        "strength": 2,
+        "noise": 0,
+        "flow": 0,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "colliders": [
+        "CC0_Head_Only",
+        "Chest clasp boss",
+        "Chest clasp disk",
+        "Chest clasp inset",
+        "Lord_Helmet_Circle",
+        "Lord_Helmet_Cylinder",
+        "Lord_Helmet_Cylinder.001",
+        "Lord_Helmet_Plane",
+        "Lord_Helmet_Sphere",
+        "Lord_Helmet_Sphere.001",
+        "Lord_Helmet_Sphere.002",
+        "Lord_R12_Articulated_Lamellar_Skirt",
+        "Lord_R14_Belt",
+        "Lord_R14_Buckle",
+        "Lord_R14_Lamellar_Torso",
+        "Lord_R14_Waist_Cushion",
+        "Lord_R17_Neck_and_Upper_Chest_Guard",
+        "Lord_R26_Rigid_Bracer_l",
+        "Lord_R26_Rigid_Bracer_r",
+        "Lord_R30_Original_Closed_Hands",
+        "Lord_R30_Proximal_Shoulder_Underlay_l",
+        "Lord_R30_Proximal_Shoulder_Underlay_r",
+        "Lord_R30_Scale_lower_l",
+        "Lord_R30_Scale_lower_r",
+        "Lord_R30_Scale_shoulder_l",
+        "Lord_R30_Scale_shoulder_r",
+        "Lord_R30_Scale_upper_l",
+        "Lord_R30_Scale_upper_r",
+        "Lord_R32_Elbow_Underlay_l",
+        "Lord_R32_Elbow_Underlay_r",
+        "Male_Peasant_Body",
+        "Male_Peasant_Legs",
+        "Varangian_Armour_BG",
+        "Varangian_Armour_Throat"
+      ],
+      "recipe_sha256": "bbe1db7f4c82cd44397ca56c88ae2bb93d26de38d2d5ee2a646aeb177adcdd96",
+      "phase_mapping": "native f -> source240+(f modulo120)",
+      "native_subframe_limit": "temporary actor clocks are linear integer samples; original actor reopened for candidate",
+      "collision_profile": {
+        "cloth_gap": 0.004,
+        "body_outer": 0.003,
+        "body_inner": 0.001,
+        "quality": 10,
+        "friction": 0.025,
+        "culling": false
+      },
+      "triangulate_modifier": {
+        "rna_type": "TriangulateModifier",
+        "writable_properties": {
+          "is_active": false,
+          "keep_custom_normals": false,
+          "min_vertices": 4,
+          "name": "R37 fixed native fabric diagonals",
+          "ngon_method": "CLIP",
+          "quad_method": "FIXED",
+          "show_expanded": true,
+          "show_in_editmode": true,
+          "show_on_cage": false,
+          "show_render": true,
+          "show_viewport": true,
+          "use_apply_on_spline": false,
+          "use_pin_to_last": false
+        },
+        "settings_containers": {},
+        "custom_properties": {},
+        "custom_property_capability": "UNSUPPORTED_ID_PROPERTIES",
+        "excluded_readonly_computed_scalars": [
+          "execution_time",
+          "is_override_data",
+          "persistent_uid",
+          "type"
+        ]
+      },
+      "maximum_native_steps": 961,
+      "triangulation": "FIXED corner0-to2 beforecloth andbeforeSolidify; no adaptive diagonal flip",
+      "physical_lower_intervals": 69,
+      "physical_controls": {
+        "mass": 0.000823863607365638,
+        "air_damping": 0.47727271914482117,
+        "tension_stiffness": 22.0,
+        "compression_stiffness": 22.0,
+        "shear_stiffness": 22.0,
+        "bending_stiffness": 0.006000000052154064,
+        "tension_damping": 3.0,
+        "compression_damping": 3.0,
+        "shear_damping": 3.0,
+        "bending_damping": 0.10000000149011612,
+        "pin_stiffness": 1.0
+      },
+      "nominal_aggregate_drag": 15.539999735355378,
+      "drag_reference": {
+        "old_particles": 1554,
+        "new_particles": 3256,
+        "all_node_convention": true,
+        "old_air": 1,
+        "nominal_old_aggregate_drag": 15.54
+      },
+      "change_from_R36": "Same original1554 fitted knots and8sewn positions; upper18/lower69 sampling balances area loads. Aggregate vertex mass stays2.6825; air normalizes nominal aggregate drag to calmer1554 reference. Original internal damping, stiffness and headwind remain.",
+      "tuning_limit": "Combined uniform-area physical sampling and original-reference macro-drag normalization. Not isolation of mass or calibrated wool."
+    },
+    "native_actor_phase_receipt": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\source_actor_phases.json",
+    "native_actor_phase_sha256": "6524b1074c9106693813469186f6a77a31f3384e791323400a704b8cea805161",
+    "native_vertices": 3256,
+    "native_quads": 3132,
+    "native_phases": 121,
+    "fixed_native_triangles_sha256": "ccc32216418f09076e76ad18e5a2dd5387d305390d5af9b6dcf6b2a70f7c1108",
+    "fixed_oriented_connectivity_sha256": "e1b59e7b0f51690b5eebe1dbb6d045a2fd270c25e25f954955ddc2c0c84b646d",
+    "fixed_native_triangle_count": 6264,
+    "fixed_connectivity_checker_sha256": "644ef8a542b8eba798ecc92210bb30fedcfb36d1477625584977165919d3ef1f"
+  },
+  "dependencies": {
+    "repo_files": {
+      "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+      "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+      "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+      "art/lord/varangian_base/game_team_tint.py": "9efc26b1b5396e0594d90e5a289af88df1c7ecc797672ce952a9130c90f1f962",
+      "art/lord/varangian_base/walk_cloak_r37/uniform_input_v1/fixed_triangle_connectivity.py": "644ef8a542b8eba798ecc92210bb30fedcfb36d1477625584977165919d3ef1f",
+      "art/lord/varangian_base/walk_cloak_r37/uniform_input_v1/contact_gate_uniform.py": "6d191f57d193567fc79f6e90134e94842f376d1aad7ab2b20af3ad630fcddd3d"
+    },
+    "package_runtime": {
+      "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "numpy": {
+        "version": "2.5.1",
+        "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+      },
+      "PIL": {
+        "version": "12.2.0",
+        "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+      }
+    },
+    "render_runtime": {
+      "python_version": "3.11.11 (main, Feb 11 2025, 07:53:58) [MSC v.1929 64 bit (AMD64)]",
+      "python_sha256": "ff3ef5281848f73547531e3634cb86851d2751595e0174c9e2ffeacd88cd1c53",
+      "numpy_version": "1.26.4",
+      "numpy_init_sha256": "0dcb6f8589b99fb1a4a6e6d5d694f6e0c2dca48762fe6a3c912f86078c09bc2f",
+      "pillow_available": false,
+      "native_pixel_backend": "bpy image.pixels",
+      "actual_profile_receipt_sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+    }
+  },
+  "package_runtime": {
+    "python_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy": {
+      "version": "2.5.1",
+      "init_sha256": "a6958cb364663b7acce81ccfd58eeb65a2b34d5376157f924777b97211a73be4"
+    },
+    "PIL": {
+      "version": "12.2.0",
+      "init_sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    }
+  },
+  "runtime_executables": {
+    "Blender": "fd21f4b9f9e7ae317d5bb7f27eada83aab3952cb27e245d0e3f8ab810eb277b5",
+    "ffmpeg": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "ffprobe": "ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec"
+  },
+  "unchanged_actual_Blender_pixel_guard_proof": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r36\\pixel_guard_dense18_v1\\BLENDER_PIXEL_GUARD.json",
+    "sha256": "00839b3e186c3f51b028d2b2ecd25b1950f00f0502c532435e4b6fb0fd6b41cb"
+  },
+  "unchanged_modules": [
+    "pixel_guard.py",
+    "video_io.py"
+  ],
+  "defaults": {
+    "source_root": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37",
+    "bank_root": "D:\\CodexArtWork\\Lord_Cloak_Weight_R37",
+    "out": "D:\\Downloads\\Lord_Cloak_Weight_R37",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+    "full_bank": "media_uniform_v1",
+    "diagnostic_bank": "media_uniform_v1_diagnostics",
+    "vertices": 3256,
+    "quads": 3132,
+    "fixed_triangles": 6264,
+    "pins": [
+      0,
+      1,
+      17,
+      18,
+      19,
+      20,
+      35,
+      36
+    ],
+    "frame_count_per_view": 60,
+    "fps": 30,
+    "duration_seconds": 2.0,
+    "size": [
+      480,
+      576
+    ],
+    "still_size": [
+      640,
+      720
+    ],
+    "frame_samples": 8,
+    "still_samples": 16
+  },
+  "dispatch_scope": "Root initially authorized only matched rear/side scene330 and rear-quarter scene282 diagnostics. Full bank requires separate root visual-review dispatch.",
+  "actual_preflight": "Selected candidate/build/setup/raw/actor/input hashes verified; exact finite961 raw samples and840..960 slice, all961 recorded fixed connectivity digests and loop receipt validated; frozen checker and all dependency/runtime hashes pass. No native save/render/simulation performed by this freeze.",
+  "limits": "Saved integer121/half120 replay connectivity and appearance render checks still pending. Independent original preservation/static/shell contacts and motion review are separate. Raw wrap48.217826mm remains OPEN; no synthetic closure, sprites/install or author acceptance."
+}

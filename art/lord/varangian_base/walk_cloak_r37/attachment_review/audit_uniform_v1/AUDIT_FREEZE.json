@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN READ-ONLY DRIVERS; SAVED AUDITS NOT YET RUN",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+  "candidate_sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+  "build_sha256": "ecd9888f7fd4eed44d1c4b08278473429d6be72492cc7a520edc583c3f07465e",
+  "setup_sha256": "5675f443c21de5058e3b81f863e6a95a4a545a2026f07ead7c49d61c8aab3e26",
+  "native_samples_sha256": "941a2ce7ea8dca850310ffb74b31c27b3d4b35c77ea88e38699ed40baae2a2a6",
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "native_root": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1",
+  "input_root": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\input_uniform_v1",
+  "candidate_selection": "Exact explicit root-selected path/hash; never latest/directory discovery",
+  "input_sha256": "ec0f9e65202df47ae39ec071723ed5028d44d6b8747189948f1838469979913f",
+  "input_fixed_connectivity": {
+    "status": "EXACT ORIENTED FIXED0_TO2",
+    "triangles": 6264,
+    "triangle_connectivity_sha256": "e1b59e7b0f51690b5eebe1dbb6d045a2fd270c25e25f954955ddc2c0c84b646d",
+    "policy": "Cyclic triangle vertex rotation and triangle list ordering are ignored; diagonal, vertex IDs, multiplicity and winding are exact"
+  },
+  "input_gate_sha256": "2ae761dfe06dd439fe03cace454aae8a82b789182587bb5e1c8c11319345ee51",
+  "input_gate_actual_source_phase240": "PASS full base/shell/rim all34 actual source readbacks",
+  "native_connectivity_sha256": "ccc32216418f09076e76ad18e5a2dd5387d305390d5af9b6dcf6b2a70f7c1108",
+  "files": {
+    "audit_focused_uniform.py": "698b298b9deeb7c52e7c80671ee064e6bf20a4303811aba745237cf49f14aaae",
+    "audit_original_static.py": "613b0cfe24cee815a47c5a3a85c7622cb23f804d133b46aa7be94ff9e9845e01",
+    "freeze_audits.py": "7600386b2d53d5af124e79c04d1738694f9fabd2eb9e9642d1fa095a9703ed28",
+    "prepare_focused.py": "7d3aea46e0c84de96f45ac6627489d989335dcef1db9b8e0118ba599f14d1ede",
+    "prepare_freeze.py": "feeb5311c8c03b3021cc1370a777f824ef9800717d6537b3070bef4c386d834d",
+    "prepare_static.py": "f963807cc80d2e23f1c6ff4446016af0dec8798c820fb8ee56120d4dd4878ae6"
+  },
+  "immutable_dependencies": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\contact_gate_uniform.py": "6d191f57d193567fc79f6e90134e94842f376d1aad7ab2b20af3ad630fcddd3d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\fixed_triangle_connectivity.py": "644ef8a542b8eba798ecc92210bb30fedcfb36d1477625584977165919d3ef1f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r36\\attachment_review\\audit_saved.py": "b164aebc1daf05e233bf3e57d5ec840689b1a0914f0dde4cd704a6db8a8ff345",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\native_capture.py": "9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\guard.py": "775ea0290a5926068923025d2f75ec543c39ffd1170000ff24c90c7646e6572c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\replay_v2.py": "86d6ffbd4b0cff45e066d5d35adb53775831d36a7baf37c286fdef5d763f618c"
+  },
+  "original_authorities": {
+    "C:/CodexArtBackups/lord-varangian/boot_gold_r34/candidate/Lord_R34_Gold_Boot_Splints.blend": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+    "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/native_v1/source_actor_phases.json": "6524b1074c9106693813469186f6a77a31f3384e791323400a704b8cea805161",
+    "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/saved_v2/source_state.json": "7aeca9acbe09dd5a90801b93e3ad3856f3023e00b738bc1e19fc8f5343ddd4a7",
+    "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/attachment_review/saved_v2/source_compact_controls.json": "1d8efea38c1bd4bffcab3a424fbab1a3956431bb933da80d34ac60d2a37ae391",
+    "C:/CodexArtBackups/lord-varangian/walk_cloak_r36/native_v1/pin_binding.npz": "21faaca3d4e85ffc125669248efa8a2712b770e671b677fb5cff47a81c1cc725"
+  },
+  "native_steps": 961,
+  "native_review_frames": [
+    840,
+    960
+  ],
+  "unchanged_source_inputs": true,
+  "native_runs": 0,
+  "saves": 0,
+  "source_recaptures": 0,
+  "planned_coverage": {
+    "focused": "Original121 integer actor phases; raw native121+linear half120 replay; all121 integer actual2mm shell/body equipped contacts; full fixed triangles/pins/UVs",
+    "static": "Frozen captured original static schemas after excluding only4 explicit new garment IDs"
+  },
+  "limits": "No actual saved audit yet. No half/continuous body-contact, self-contact, perceived weight, naturalness, loop closure, other actions or author acceptance inferred."
+}

@@ -1,0 +1,92 @@
+{
+  "status": "MEASURED REST AREA DIAGNOSTIC",
+  "source_dense18": {
+    "grid": [
+      42,
+      37
+    ],
+    "vertices": 1554,
+    "quads": 1476,
+    "fixed_triangles": 2952,
+    "area_m2": 1.1201411242572972,
+    "aggregate_solver_mass_kg": 2.6825,
+    "equal_solver_vertex_mass_kg": 0.0017261904761904762,
+    "lumped_area_m2_quantiles": {
+      "minimum": 2.8181533922108315e-05,
+      "p05": 0.00020372252407213658,
+      "p50": 0.0007698698675642241,
+      "p95": 0.0012170517347034277,
+      "maximum": 0.0024312864674143624
+    },
+    "interior_upper_vertices": 595,
+    "interior_lower_vertices": 770,
+    "interior_upper_mean_lumped_area_m2": 0.00035023748430870305,
+    "interior_lower_mean_lumped_area_m2": 0.0010752282069335572,
+    "interior_lower_to_upper_lumped_area_ratio": 3.0699975162733857,
+    "interior_upper_mean_uniform_mass_density_kg_m2": 5.336473551321653,
+    "interior_lower_mean_uniform_mass_density_kg_m2": 1.647506364638432,
+    "max_upper_rest_edge_m": 0.05224022754555736,
+    "max_lower_rest_edge_m": 0.07667674794253669,
+    "limits": "Lumped rest-triangle areas, not a calibrated cloth mass distribution; upper/lower ratio is a diagnostic. Boundary and join rows excluded from regional means."
+  },
+  "failed_r36_upper_refinement": {
+    "grid": [
+      60,
+      73
+    ],
+    "vertices": 4380,
+    "quads": 4248,
+    "fixed_triangles": 8496,
+    "area_m2": 1.1198735178664603,
+    "aggregate_solver_mass_kg": 2.6825,
+    "equal_solver_vertex_mass_kg": 0.0006124429223744293,
+    "lumped_area_m2_quantiles": {
+      "minimum": 7.045383480527285e-06,
+      "p05": 5.1091351126843214e-05,
+      "p50": 0.00010828898820554465,
+      "p95": 0.0006043957254989981,
+      "maximum": 0.0013781624880032396
+    },
+    "interior_upper_vertices": 2485,
+    "interior_lower_vertices": 1562,
+    "interior_upper_mean_lumped_area_m2": 8.70740784399579e-05,
+    "interior_lower_mean_lumped_area_m2": 0.0005384584798908407,
+    "interior_lower_to_upper_lumped_area_ratio": 6.18391247473421,
+    "interior_upper_mean_uniform_mass_density_kg_m2": 7.6401141096769365,
+    "interior_lower_mean_uniform_mass_density_kg_m2": 1.1672670092149142,
+    "max_upper_rest_edge_m": 0.026120113772778692,
+    "max_lower_rest_edge_m": 0.06633218770038897,
+    "limits": "Lumped rest-triangle areas, not a calibrated cloth mass distribution; upper/lower ratio is a diagnostic. Boundary and join rows excluded from regional means."
+  },
+  "new_uniform_lower_refinement": {
+    "grid": [
+      88,
+      37
+    ],
+    "vertices": 3256,
+    "quads": 3132,
+    "fixed_triangles": 6264,
+    "area_m2": 1.119754432011978,
+    "aggregate_solver_mass_kg": 2.6825,
+    "equal_solver_vertex_mass_kg": 0.0008238636363636364,
+    "lumped_area_m2_quantiles": {
+      "minimum": 2.8181533922108315e-05,
+      "p05": 0.0002018772859518019,
+      "p50": 0.0003569099033189256,
+      "p95": 0.0004463163662992589,
+      "maximum": 0.0009382523356720583
+    },
+    "interior_upper_vertices": 595,
+    "interior_lower_vertices": 2380,
+    "interior_upper_mean_lumped_area_m2": 0.00035023748430870305,
+    "interior_lower_mean_lumped_area_m2": 0.0003587906648862688,
+    "interior_lower_to_upper_lumped_area_ratio": 1.0244210884350313,
+    "interior_upper_mean_uniform_mass_density_kg_m2": 2.546953285858062,
+    "interior_lower_mean_uniform_mass_density_kg_m2": 2.357583420086494,
+    "max_upper_rest_edge_m": 0.05224022754555736,
+    "max_lower_rest_edge_m": 0.07667674794253669,
+    "limits": "Lumped rest-triangle areas, not a calibrated cloth mass distribution; upper/lower ratio is a diagnostic. Boundary and join rows excluded from regional means."
+  },
+  "recipe_sha256": "30d9d9b71c66a9095ee507ca37b8639316fd1acb61f572265d314bccdfbcb65a",
+  "input_sha256": "ec0f9e65202df47ae39ec071723ed5028d44d6b8747189948f1838469979913f"
+}

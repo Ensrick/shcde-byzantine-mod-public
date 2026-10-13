@@ -1,0 +1,145 @@
+{
+  "status": "PROPOSED WALK-ONLY 3D REVIEW; WEIGHT/NATURALITY AND LOOP OPEN",
+  "user_request": "The cape is too bouncy, lacks weight",
+  "date": "2026-10-13",
+  "candidate": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+    "sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+    "bytes": 176233331
+  },
+  "source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "native_steps": 961,
+  "native_selection": [
+    840,
+    960
+  ],
+  "actor_selection": [
+    240,
+    360
+  ],
+  "changing": "Cape physical sampling plus nominal aggregate drag normalization; no original actor/material/action edits or raw filtering.",
+  "checks": {
+    "actor": "BIT EXACT against recorded source actor authority",
+    "static": "ALL ORIGINAL CAPTURED STATIC FIELDS EXACT",
+    "replay": {
+      "integer_samples": 121,
+      "linear_half_samples": 120,
+      "pin_count": 8,
+      "maximum_replay_error_m": 1.2377834115800373e-07,
+      "maximum_protected_spine_target_error_m": 0.0,
+      "maximum_actual_pin_error_m": 3.725290298461914e-09,
+      "loop_seam_m": 0.048217826068865904,
+      "synthetic_closure": false,
+      "loop_status": "OPEN",
+      "oriented_triangle_connectivity_samples": 241,
+      "oriented_triangle_connectivity_sha256": "ccc32216418f09076e76ad18e5a2dd5387d305390d5af9b6dcf6b2a70f7c1108",
+      "triangle_connectivity_status": "EXACT FIXED0_TO2 all121 integers and120 replay half phases"
+    },
+    "contacts": {
+      "integer_phases": 121,
+      "targets": 34,
+      "actual_vertices": 6512,
+      "actual_triangles": 13020,
+      "fixed_sheet_triangles": 12528,
+      "rim_triangles": 492,
+      "solidify_thickness_m": 0.002,
+      "total_crossing_pairs": 0,
+      "contact_exemptions": [],
+      "limits": "Integer sampled equipped triangle crossings only; no half/continuous/self-contact, coplanar or containment certificate."
+    }
+  },
+  "review_outcome": "Shape-relative flutter reduced, but body bob/hem lift/shoulder lip persist; overall perceived weight not accepted. Author playback verdict pending.",
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\UNIFORM_PROFILE.md",
+      "sha256": "79383c736d695bda6b80fbf2e16195772c6bc4b6ccd64142bc842bf0cca377ec",
+      "bytes": 1863
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\UNIFORM_NATIVE_DEPENDENCIES.json",
+      "sha256": "7f062c7157befb20639bd47894632c33ce2e3fe16abd920a5c6f522475aed27e",
+      "bytes": 3579
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\INPUT_FREEZE.json",
+      "sha256": "2614e0f867bf41c0396fae75ea2409347f316c8e158c7eb1d3c82265180cc0c4",
+      "bytes": 14663
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\attachment_review\\audit_uniform_v1\\AUDIT_FREEZE.json",
+      "sha256": "63927b7d8eed32dcc55c80231d72896b286cec9a1f6e6025540cf947630db9b4",
+      "bytes": 4995
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\attachment_review\\audit_uniform_v1\\RESULTS.json",
+      "sha256": "7faebde063a551ed16979e1be9dd3e8a8ec9f6a94a334e90a4c717f407ac88ea",
+      "bytes": 14638
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\uniform\\FINAL_RECEIPT.json",
+      "sha256": "71511bdacbf8006cc8390ea1ea4718be3a5f714ed94eec0c7f3289d8206f3674",
+      "bytes": 864
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\uniform\\RESULTS.md",
+      "sha256": "f65e47a6f02ac6285457f6be89e51f7d76869ffbce29e064a108150b4afc726f",
+      "bytes": 4331
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\FREEZE.json",
+      "sha256": "9ec33422e1578bbaa5673dac53337b41bf04967b9f853e07093a0933ff9f27ff",
+      "bytes": 13461
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\DELIVERY_FREEZE.json",
+      "sha256": "3e147f23c865c24729da9bd21b708754b59430dffa8662eacd7a71187e644321",
+      "bytes": 11477
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\media_uniform_v1\\PIXEL_REVIEW.json",
+      "sha256": "435e7b4ad091b024c287195f55831464014737acd7c655ff86e93a18d6fedc66",
+      "bytes": 14647
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\ROOT_VISUAL_REVIEW.json",
+      "sha256": "85e8a92ac93efc8b460cc73fe2747bb938865248d6929e3387cde1b42aabeaf3",
+      "bytes": 6231
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\WEIGHT_REVIEW.md",
+      "sha256": "39160a538455e58c6b38567356341d564d92c8d4156db791e54b522dff509dd0",
+      "bytes": 5310
+    }
+  ],
+  "delivery": [
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\all_angles_walk.mp4",
+      "sha256": "0f086e8f636c20391119589c35a442830991b31353576ff9ee85fd437a7ca8b8",
+      "bytes": 891567
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\R36_R37_side_comparison.mp4",
+      "sha256": "59148c911a9a888e58ce5614797412d7faf5abacefa6101a1c06a699a67a5604",
+      "bytes": 609164
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\MEDIA.json",
+      "sha256": "fb39f3bcb42f5e1dc4b633d53d8b32b7c5af34170d27f05c55cc11d601239981",
+      "bytes": 58870
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\OVERVIEW.json",
+      "sha256": "dfe655aa70e53e0560043e688b35360e6c4c08fa69330a4099274c657174cae6",
+      "bytes": 28319
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Lord_Cloak_Weight_R37\\SIDE_COMPARISON.json",
+      "sha256": "7c5ad1c68227f9c867a49581c49cead602aebdf60a8dd3880ed0d4de9a16627c",
+      "bytes": 19356
+    }
+  ],
+  "failed_trials": "Internal damping rejected/stopped after421 actual samples; air1.5 completed and rejected. All evidence preserved separately.",
+  "limits": "Integer sampled shell crossings only, not self/half/continuous/coplanar/containment certification; static captured schemas only. Other actions/sprites/export/install/game remain open. No desktop/game used.",
+  "storage": "No new GIF/ZIP/duplicated native backup or unrelated cleanup; fresh working render banks on D:.",
+  "frozen_files_rechecked": 62
+}

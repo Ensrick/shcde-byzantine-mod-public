@@ -1,0 +1,51 @@
+{
+  "status": "Read-onlydiagnosis currentcheckpoint; new3256 native not covered yet",
+  "owned_files": {
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\AIR_PROGRESS.md": "e20e5d686bc2a8d122353ab9a3b34277e6c5b373938e72bc03292c260a4276ca",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\compare_native_candidate.py": "944262a30eeb3facb154f631891eec68297ce19b9ef97a0f3883e43f19d0b0e8",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\compare_old_dense18.py": "2bf7a15c64a26aff48ecd7497c7d023f1d1fbb4e0daf75a6f9ec9964aa8f64bd",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\DENSE18_REFERENCE.md": "476318933bebe7d4c23bec9347b76f3e0dc4ebfc3e17ec39b33b6451d62b98c3",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_air_checkpoint.py": "0500e101476f1cb3da2fc3a1e47405505cf1fc465adaa947f81047446d0124bf",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_bounce.py": "2b0a209c4c5f6add69c8354774be0bbb773b265028f16319b157a2a82dcdd7a7",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_coherent_panel.py": "5769ba931b5503c8f2c93a0a24674a157a6fc9dacc73a57bab16867b0ae484c7",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_mass_layout.py": "0c894ecabd096f2d9c0887cbba90db29d8ed8ab807ad62233e13206c613c2be8",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_running_checkpoint.py": "765170574a860ae850d78bae42382b4f7b63010e7090ef46f5961b65a0dddc96",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\measure_world_checkpoint.py": "57a40911fd3782a632a53d21fa718cad729839a7e3bb65d82ffd68ced90e65a7",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\MODE_FINDINGS.md": "62f32f67dd08c9716768dc1440968a0230087d40ae12358e88bb35e4281bacf5",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\README.md": "dc2ba744b0c44f0de804c607c04c353ea7fc51026c2caeed8f678a82f362e9c0",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\read_mode_details.py": "771f7cd7e985e1b2a9f3d52176b6511064c5d9bde189e1233df6bf363536443c",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\read_primary_controls.py": "fe6e1cfd1e37b998df2655b333093fc827ee73c3e0994903317bf6a16bc89ddc",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\read_primary_solver.py": "3962380f5529675c11ff1435851a5ac8a48fa09eb67d2fc919109bf583c73df8",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\UNIFORM_PROFILE_REVIEW.md": "dfe1750b9651f102a75473cf971f63eb136760622880f4aab3cd8cb27de96ecc",
+    "art\\lord\\varangian_base\\walk_cloak_r37\\diagnosis\\WORLD_AND_RELATIVE.md": "c6b7837ebffaeb2a84d93b876ce7cb1b9032db92673c1940960bccc7126bfc62"
+  },
+  "external_receipts": {
+    "BOUNCE_METRICS.json": "c9a647af0da9ed74405e18e4f0e5d4dd6cbd3ad8d0f0b116420b5b26a78ca66f",
+    "PRIMARY_CONTROLS.json": "99453f98b71abc796df47d410ca7544e1090f81592c119ce7b851ca4cf7949db",
+    "COMPARISON_SELF_TEST.json": "3dc40c102d70d1cc6e89c040bf1d38beb60486f4c0dc37e9fc3572698a696de6",
+    "COMPARISON_SELF_TEST_v2.json": "e61bebbe9d4832e4ce5f18fbef9ab2feb3b55a3447815d496c1a32d1c9c92c66",
+    "MASS_DISTRIBUTION.json": "ac6176c015ce75a1578690cbc83d010f1411ee752a213ff74b8b4f9e213cc11d",
+    "COMPARISON_SELF_TEST_v3.json": "ccffc1780b6d97c53ded391fde2dd33ca9e25ff521da6ff32b784609d8b30abb",
+    "PRIMARY_SOLVER.json": "d512b4e494cab3e54171cda2575935395bffbc8957a54f9ae0cc9e32f5541e08",
+    "COHERENT_PANEL.json": "3ecae0fdae70707bb433911bef1f6acdb1ff1923c4fbd3c3d74bdef92c2ca8b6",
+    "PRIMARY_MODE_DETAILS.json": "4fa2d44c523557b887efb7a3136112bbf1442b861224e6fb5089b934e0f8ee99",
+    "OLD_DENSE18_COMPARISON.json": "fa32f6b308b42f1a311697b945732ebaa7238c3e7211dfc964cd50bb77703c8c",
+    "provisional\\PROVISIONAL_FRAME_0180.json": "23bd3c7f8266fbcb9e3006df56330f813772e68edf8a58fc9751048e3c1dc570",
+    "provisional\\PROVISIONAL_FRAME_0330.json": "49d065a7041c02cad4e2771869c74f7aaad0501d1583b55fe7955b9b4d6c5823",
+    "provisional\\PROVISIONAL_FRAME_0390.json": "602eb52a70388ee4f2a5c6cc5228babaf30c3b2b166bf0b0be80503143848216",
+    "provisional_air\\PROVISIONAL_FRAME_0210.json": "17ae999064e57aea27c7802578bb4b02df4399415d864a5c312b3ca403116380",
+    "provisional_air\\PROVISIONAL_FRAME_0270.json": "aac7cf4dab1c9db8a03b11e1d45578dc6e9827efdc52d8632ab8f11e68bd8291",
+    "provisional_air\\PROVISIONAL_FRAME_0420.json": "353c49d827659738b71801626d2bb238957f2e41843b6585376ed046ae786c09",
+    "provisional_air\\PROVISIONAL_FRAME_0540.json": "3e22305e5a3791fa8505e5d141d75a3449952e2e02f40327f55a95d10f2a4cc3",
+    "provisional_air_world\\WORLD_FRAME_0390.json": "7fae110e93662206a431ca9f781b6190d498b5520ba0d8d63dadd47da259fb56",
+    "provisional_air_world\\WORLD_FRAME_0540.json": "b21357f3b501d697410dd86cb82117cf34fb864ac00a5cd02c8623745d84684e",
+    "provisional_damped_world\\WORLD_FRAME_0420.json": "cfad9939c8582366645e76806f0b8c7cd673b551d8d467b3020a19810db591c7"
+  },
+  "frozen_consumers": {
+    "compare_native_candidate.py": "944262a30eeb3facb154f631891eec68297ce19b9ef97a0f3883e43f19d0b0e8",
+    "measure_bounce.py": "2b0a209c4c5f6add69c8354774be0bbb773b265028f16319b157a2a82dcdd7a7"
+  },
+  "native_jobs_started_or_stopped_by_this_agent": 0,
+  "native_model_writes": 0,
+  "raw_disk_copies": 0
+}

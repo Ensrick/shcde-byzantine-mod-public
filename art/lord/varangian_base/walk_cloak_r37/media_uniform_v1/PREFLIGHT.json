@@ -1,0 +1,36 @@
+{
+  "status": "DRAFT UNIFORM MEDIA PREFLIGHT; NATIVE AND RENDER NOT DISPATCHED",
+  "scope": "Identity/grid/checker fork only; no source save/simulation/render/native output writes",
+  "source_fork": "art/lord/varangian_base/walk_cloak_r37/media_v1",
+  "candidate_expected": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r37\\uniform_v1\\Lord_R37_Cloaked_Walk.blend",
+  "physical_grid": [
+    88,
+    37
+  ],
+  "native_vertices": 3256,
+  "native_quads": 3132,
+  "fixed_triangle_count": 6264,
+  "native_pins": [
+    0,
+    1,
+    17,
+    18,
+    19,
+    20,
+    35,
+    36
+  ],
+  "fixed_checker": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\fixed_triangle_connectivity.py",
+    "sha256": "644ef8a542b8eba798ecc92210bb30fedcfb36d1477625584977165919d3ef1f"
+  },
+  "actual_checks": [
+    "All8 fresh Python modules parsed",
+    "All6 pinned render dependencies match hashes, including frozen new uniform gate/checker",
+    "Package Python/NumPy/Pillow and ffmpeg/ffprobe profiles checked",
+    "Actual historical R36 MEDIA/package/render/native/video hashes exact; all60 actual decoded right-side frames pixel guarded"
+  ],
+  "unchanged_pixel_guard_sha256": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd",
+  "unchanged_video_io_sha256": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+  "limits": "No saved uniform candidate currently consumed. No R37 native preservation/contact/replay, cloth-weight visual review or author acceptance is implied."
+}

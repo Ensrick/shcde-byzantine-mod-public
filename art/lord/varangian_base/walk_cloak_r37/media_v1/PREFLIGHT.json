@@ -1,0 +1,30 @@
+{
+  "status": "DRAFT MEDIA PATH/RUNTIME PREFLIGHT; NATIVE INPUTS AND RENDER NOT YET DISPATCHED",
+  "scope": "Fresh R37 media identity fork only; no native/render/game/desktop job launched",
+  "source_fork": "art/lord/varangian_base/walk_cloak_r36/media_bilinear_fixed_v1",
+  "protected_source_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "source_candidate_proposed": "C:/CodexArtBackups/lord-varangian/walk_cloak_r37/damped_v1/Lord_R37_Cloaked_Walk.blend",
+  "replay_object_confirmed_by_root": "Lord_R37_Native_Cape_Replay",
+  "maximum_actual_native_samples_confirmed_by_root": 961,
+  "media_root_resolved": "D:/CodexArtWork/Lord_Cloak_Weight_R37",
+  "downloads_resolved": "D:/Downloads/Lord_Cloak_Weight_R37",
+  "checks_actually_run": [
+    "All seven fresh Python modules parsed with ast.parse",
+    "All eight old R36 production recipe hashes exactly match old FREEZE.json",
+    "New pixel_guard.py, video_io.py and DEPENDENCIES.json are byte-identical to R36",
+    "All six pinned render dependency files match recorded hashes",
+    "System package Python executable, NumPy version/init bytes and Pillow version/init bytes match recorded profiles",
+    "Pinned ffmpeg/ffprobe executable hashes match",
+    "New declared bank and Downloads resolved ownership guards pass"
+  ],
+  "unchanged_modules": {
+    "pixel_guard.py": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd",
+    "video_io.py": "1918b5e13196d2489e6160ebd1c56c319725310d27158c3fd2697415e12bf701",
+    "DEPENDENCIES.json": "aaef4a12a3dccff0f3ccba0a4823bdf9ff206f5ae38c14e5c99b6dea35893668"
+  },
+  "fixed_checker_reused_without_edit": {
+    "path": "art/lord/varangian_base/walk_cloak_r36/attachment_review/fixed_triangle_connectivity.py",
+    "sha256": "77c0c89c413988d79b8a52bed7859137fdbf5ee425408a9ececfeacc122627eb"
+  },
+  "limits": "No R37 native input consumption, saved replay check, source preservation/contact check, GPU rendering, cloth-weight visual inspection or author acceptance has been performed by this draft media preflight. Do not use as FINAL FREEZE or a completed render receipt."
+}

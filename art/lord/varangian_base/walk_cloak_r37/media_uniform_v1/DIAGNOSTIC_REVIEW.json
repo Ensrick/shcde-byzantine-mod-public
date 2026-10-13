@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-10-13T05:54:35.029259+00:00",
+  "status": "THREE DIAGNOSTIC STILLS INSPECTED; FULL MOTION/ROOT/AUTHOR REVIEW PENDING",
+  "reviewer": "cape_weight_media_r37 agent",
+  "candidate_sha256": "cf2dbb7905a9c83be2d3a02f9ea6a91116cf0ad6ae6500388718d7589be1a092",
+  "freeze_sha256": "9ec33422e1578bbaa5673dac53337b41bf04967b9f853e07093a0933ff9f27ff",
+  "diagnostic_transport_receipt": {
+    "path": "D:\\CodexArtWork\\Lord_Cloak_Weight_R37\\media_uniform_v1_diagnostics\\DIAGNOSTIC_CHECK.json",
+    "sha256": "d4825aa37e07182eca1595a5210eba2235f7e7cb3a0ff41ec912b90e59b2948e"
+  },
+  "actual_images_opened": [
+    {
+      "image": "D:\\CodexArtWork\\Lord_Cloak_Weight_R37\\media_uniform_v1_diagnostics\\review__rear\\rear_scene330.png",
+      "sha256": "ef741d80a281aae857a82da454b64ff83be8485a7b44edb105f08c8b2d4d901e",
+      "saved_scene_frame": 330,
+      "actual_raw_simulation_frame": 930
+    },
+    {
+      "image": "D:\\CodexArtWork\\Lord_Cloak_Weight_R37\\media_uniform_v1_diagnostics\\review__right_side\\right_side_scene330.png",
+      "sha256": "651008052ad81323e0a524d8aacb3b9a51e3251aeccd6358a55080e6e910e1ed",
+      "saved_scene_frame": 330,
+      "actual_raw_simulation_frame": 930
+    },
+    {
+      "image": "D:\\CodexArtWork\\Lord_Cloak_Weight_R37\\media_uniform_v1_diagnostics\\review__rear_quarter\\rear_quarter_scene282.png",
+      "sha256": "1368037f388cd22fcd6f46fc311d70ee473775d115a39fd9388683a5f761c707",
+      "saved_scene_frame": 282,
+      "actual_raw_simulation_frame": 882
+    }
+  ],
+  "observed": [
+    "All3 production640x720 stills opened through view_image",
+    "Actor torso/legs/head/weapons present; purple cloth/gold fittings visible",
+    "Cape falls down back in these selected phases",
+    "Broad shoulder shelf/front clasp lip remains visible",
+    "Lower hem has some gathered folds"
+  ],
+  "actual_checks": [
+    "All121 integer and120half saved replay fixedconnectivity checked before render",
+    "All3PNG provenance/pixel checks pass,113 original material slots protected",
+    "Frozen candidate/input/recipe hashes reread; no native saves and no walkframes produced"
+  ],
+  "limits": "Still-only coverage cannot prove reduced bouncing, weight, full walking motion or author acceptance. Geometry/contact/static audits are separate. Full bank still undispatched; actual48.217826mm native seam remains OPEN."
+}
