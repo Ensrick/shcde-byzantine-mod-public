@@ -14,6 +14,8 @@ The JSON schema is `troop_dds_release_inputs/1`. Every binding object has
 | `sourceCommit` | Exact 40-character Git commit containing all required child/release and shared-tool source |
 | `baseline` | Absolute canonical completed capture root |
 | `baselineIndexSHA256` | Exact immutable capture index hash |
+| `installationStackBaseline` | Optional absolute completed current stack-only capture root; requires the matching hash field |
+| `installationStackBaselineIndexSHA256` | Optional exact current index hash; requires the matching root field |
 | `conversionRoot` | Absolute final conversion root containing mapping.json, art and raw quality reports |
 | `transformRoot` | Absolute deployable transform root containing receipt.json and each provider's candidate/scope/recipe |
 | `conversion` | Binding to conversionRoot/mapping.json |
@@ -57,6 +59,10 @@ offline metrics are consumed without shader execution or image changes.
 | Offline texture measurement | `troop_dds_offline_measurement/1` |
 | Mask codec exception controls | `troop_dds_mask_codec_control/1` |
 | Supplemental mask channels | `troop_dds_mask_channels/1` |
+| Portable codec provenance | `troop_dds_codec_provenance/1` |
+| Actual selected mask proof | `troop_dds_mask_block_selection_proof/1` |
+| Actual owned mask repair proof | `troop_dds_owned_block_repair_proof/1` |
+| Lossless proof DDS archive | `troop_dds_lossless_dds_archive/1` |
 
 The transformer binding must be mode `build`, deployable, and bound to the exact
 baseline and conversion mapping. Each provider row binds game-relative target,
@@ -99,6 +105,99 @@ compressed-payload byte totals. Its three measurement source hashes must match
 the committed export. The runtime/Pfim/Pillow proxy, cache and memory limits
 remain in the actual receipt. `live_acceptance` is `PENDING` and
 `game_started_or_controlled` is false.
+
+## Portable codec proof inputs
+
+A mapped `codecException` uses an explicit `kind` discriminator. Existing
+`uniform-official` (or the historical absent kind) applies only to BC7 masks
+and retains failed/success controls. New kinds are
+`official-bc7-block-selection` and `owned-bc7-block-repair`. They bind `reason`
+and `proof:{source,sha256,bytes}` to a portable package under `evidence/codec/`.
+The package binds `kind`, original `source`/`sourceSHA256`, `role`, exact
+`candidateSHA256`, original `baselineIndexSHA256`, `gateSettings` and its digest,
+and `dimensions:{logicalWidth,logicalHeight,physicalWidth,physicalHeight}`.
+
+`namedInputs` maps canonical role names to `{basis,source,sha256,bytes}`.
+`basis` is `baseline-art`, `baseline-index` (only `index.json`), `source-export`
+or `proof-evidence`. Relative paths use forward slashes with no drive, traversal,
+reserved component, alternate data stream or reparse ancestry. Proof evidence
+stays under `evidence/codec/`; equivalent roles may share one exact artifact,
+while conflicting aliases and case collisions refuse. Every declared proof file
+is copied, and undeclared/missing codec evidence refuses. Producer receipts keep
+their original private context; `producerInputs` explicitly maps each retained
+producer input role to its portable input role and unchanged uncompressed hash.
+`dependencyInputs` maps each producer/selector/archive receipt role to its complete
+original dependency-path to portable input-role correspondence. Every recorded
+Python, NumPy, Pillow, decoder/interpreter/native-library and archive-writer runtime
+file is retained by exact bytes under shared proof inputs. The private original
+path remains provenance context and is never opened by the consumer. Missing,
+changed or extra correspondence entries refuse; identical runtime files may share
+one physical evidence artifact.
+`bindingInputs` separately maps every original path in each actual producer's
+`inputs`/`bindingsBefore` inventory to a portable role. This includes prepared
+pixels, encoder executable, actual source files, recipes, controls and decoder
+dependencies; the key set must be exact. DDS archives compare the original raw
+DDS hash, and all archived/raw DDS inputs are independently streamed and verified.
+
+The selection section names `proof`, `producerSource`, `frozenQuality`,
+`encoderPin`, `recipe`, `choiceMap`, and six ordered `{id,dds,control}` candidates.
+They bind the actual committed selector, quality and encoder pin; original
+official GPU commands/settings and prepared source identities; all six complete
+official DDSs; and one byte per native block in the choice map. A selected
+shipping page needs actual page/frame/raw-alpha PASS. An owned repair may retain
+a mechanically verified historical selected base with its failed quality verdict.
+It must separately prove the final assembled page against unchanged gates.
+
+Owned packages additionally name `producerProof`, `producerSource`,
+`codecSource`, `producerRecipe`, `frameReport`, `pairedCandidate`, `base` and
+`patches`. The actual receipt's sorted unique file-relative offsets and retained
+payload hashes/hex must replay the candidate exactly. The complete 148-byte
+header and every unlisted native block stay byte-identical. Actual source,
+codec, input/dependency before/end inventory, frame results and final paired
+colour DDS must match. The current actual `block_repair.py` is mask-only and
+single-page; neither colour nor white can reuse or relabel its receipt.
+Its `producerInputs.frames` must bind the captured original bank's `frames.tsv`.
+The source filename selects `pageN_m.png`; original table geometry, unique
+identities and selected-page bounds are validated before requiring every report
+`slot`/`alternate`/`page` in exact original order and count. Report geometry is
+not invented where the frozen producer does not emit it. A repinned subset,
+duplicate, reordered or wrong-page report refuses independently of its claimed
+frame count.
+
+For a `colour` row, the same `owned-bc7-block-repair` discriminant dispatches
+only to the distinct actual `colour_repair.py` and
+`troop_dds_colour_repair/1` receipt. The package's `colour` section names
+`recipe`, `bindingsBefore`, `bindingsAfter`, `selectedProvenance`,
+`changedOffsets` and `frameReport`; `producerInputs` maps every exact original
+recipe role. The receipt binds `troop_dds_portable_inputs/3`, exact producer
+and codec export bytes, normalized original codec identity, a nonzero committed
+source identity, the recipe's exact role/source/gates/index/dependency digest,
+and complete before/end source/runtime snapshots. Validation-only or invented
+uniform/mask receipts refuse.
+
+Four whole-page official sources and four tiny 32-by-32 layouts are bound by
+the actual producer's explicit option names. The complete native choice grid
+and each selected tiny/prior/new-owned member replay every final 16-byte block;
+whole-page members use the same native offset. The header, exact changed set,
+chosen counts and selected-block provenance must match. The retained original
+manifest and all original `frames.tsv` rows bind page hashes, geometry and
+unique identities, including page1 context. The actual full-page Pillow decode,
+all full-versus-tiled strips and every selected page's original colour metric
+are required. Fixed-mask failures remain in the unchanged reports and must
+match their declared count. `combinedPairProof`, `fullCorpusProof`,
+`releaseProof` and `installed` stay false; final global quality and candidate
+fixture gates still decide staging. There is no white repair producer contract.
+
+A DDS input has `storage:raw|zip`, `ddsSHA256`, `ddsBytes`, `headerSHA256`,
+`ddsWidth` and `ddsHeight` in
+addition to its container hash/bytes. ZIP also has `member:payload.dds`, `crc32`,
+`archiveWriter` and `archiveReceipt` role names. The latter bind the exported
+`release/build_plan.py` and its actual archive receipt. Only one regular member,
+STORED or DEFLATED, exact bounded 4K BC7 page size, no extra/comment/encryption,
+correct CRC and unchanged decoded bytes are accepted. The writer exposes
+`archive_codec_dds(source,output,receipt,item,game,method)` for explicit fresh
+private proof output, keeps the raw source, budgets output plus reserve and
+verifies both streams. It is not a game installer or a new quality producer.
 
 ## Prepared output and independent review
 
@@ -148,6 +247,33 @@ mode `verify`, `install` or `rollback` and explicit absolute `--repo`, `--game`,
 `--plan`, `--baseline`, `--review` paths. Install requires a fresh private
 `--receipt` path; rollback requires the matching durable receipt. `--dry-run`
 runs the relevant gates without live operations. The game must remain closed.
+
+When a plan binds `installationStackBaseline`, pass both explicit
+`--installation-stack-baseline <absolute-root>` and
+`--installation-stack-hash <exact-index-sha256>`. A current-context plan cannot
+fall back to the original stack, and an original-context plan rejects unplanned
+current flags. The plan binding is `{indexSHA256,schema,originalArtBaselineIndexSHA256,
+reviewedAuthorizationSHA256}`. Its schema is
+`troop_dds_installation_stack_baseline/1`; original quality/art bindings stay
+unchanged. The exact exported `capture_stack.py` validates completed state, the
+current native copies, companion hashes, all 983 original PNGs, 168 metadata and
+five before-DLL identities, and the exact reviewed 18 foreign changes plus one
+authorized no-op. The reviewed schema2 authorization permits exactly two
+hash/size-bound regular UTF8 runtime logs as separate additions, with a
+`runtime-log-evidence.json` companion and exact `runtime-log-evidence/<target>`
+copies. Those files join the consumer's before/end snapshot; the actual
+collector checks their exact authorization, source/copy stability and absence
+of extra copied logs. No wildcard additions or extra binary drift are permitted.
+The actual transform receipt must bind this same current root,
+index and schema. Protected/native preservation and rollback use the selected
+current capture. Both baseline bindings are written to durable intent, installed,
+rollback and failure receipts. Context/source metadata is checked before and
+after consumption and again under the lock, before writes and after recovery.
+The helper's exact bytes are captured once with before/after read metadata,
+hashed against its exported source binding before execution, and compiled from
+that same snapshot. Final file SHA/metadata remain pinned. Hashing a file and
+then compiling a separate unbound read is not permitted.
+See [STACK_CONTEXT.md](STACK_CONTEXT.md) for the collector's actual schema.
 
 The guard owns one shared lock over fresh SE currency, exact consumer/native
 ABI, complete baseline/native stack checks, independent candidate copies,

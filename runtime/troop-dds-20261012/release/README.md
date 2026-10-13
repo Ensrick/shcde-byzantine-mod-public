@@ -52,6 +52,58 @@ sets 1 while omitting `DDSD_DEPTH`; volume caps, the depth flag, depth values
 above 1 and non-Texture2D DX10 dimensions remain refused. No header or payload
 normalization is performed.
 
+Codec provenance is dispatched for every mapped role. `uniform-official` keeps
+the existing failed-BC3/successful-BC7 mask controls. The distinct
+`official-bc7-block-selection` and `owned-bc7-block-repair` kinds require a portable
+`troop_dds_codec_provenance/1` package bound to the exact original, role, layout,
+final DDS, immutable original index and unchanged gates. Selected mask blocks
+retain all six ordered official encodes, recipes and controls, pinned texconv
+and quality source, and the complete native choice map. Each selected 16-byte
+block is checked against the same file-relative native offset in its declared
+official encode. A failed selected base remains explicitly failed and cannot
+authorize a shipping selected page.
+
+An owned mask repair additionally binds the actual committed Python/NumPy
+producer and codec, its stable source/dependency inventories, complete page
+frame report and original/final paired colour. The captured full original
+`frames.tsv` selects the exact source page and binds report identity, order and
+count; selected geometry is validated in that table. Report counts cannot
+authorize omitted, reordered or duplicated frames. Sorted unique offsets begin at
+148, followed by aligned 16-byte BC7 blocks. Replaying the retained patch bytes
+must reproduce the final DDS hash, preserve its complete header and every
+unlisted block, and match exactly the declared changed set. Owned Mode4/5 blocks
+retain their original native pixel and paired-alpha identities; official repair
+contributions retain their same-offset ensemble identity. Compiler/build pins
+are needed only if an implementation actually uses a compiled producer.
+
+The single-page mask producer does not authorize colour or white pages.
+Relabeled mask receipts refuse through the public asset validation path. The
+separate `colour_repair.py` contract binds four complete official GPU pages,
+tiny official 32-by-32 layouts and reviewed prior/new owned members. Every
+native block must equal its declared member, with the original header, exact
+changed offsets and contribution counts. Its actual assembled-page receipt
+must retain complete original bank geometry, Pillow/full-versus-tiled parity
+and every original colour metric. Recorded fixed-mask failures stay failed;
+colour-only proof grants no paired-mask or whole-corpus acceptance. A
+validation-only receipt refuses. White repair has no reviewed producer and
+refuses. Synthetic guard fixtures prove path and byte mechanics only; they
+grant no quality acceptance or permission to stage the real corpus.
+
+Large official proof DDSs may be retained in a lossless ZIP outside `bundle/`.
+Only one regular member named `payload.dds`, DEFLATED or STORED, is allowed.
+The bounded writer in `build_plan.py` retains its raw input and records the
+exact writer, Python/zipfile/zlib identities, original/archived DDS hashes,
+length, header, CRC and stable before/end inputs. Consumers bind that actual
+writer receipt to the committed export and stream at most the exact page length
+plus one overflow check, without extraction. No extra members, aliases with
+conflicting identity, traversal, reparse ancestry, unsupported compression or
+changed bytes/stat are accepted. These archives are proof evidence; the
+installed bundle remains exactly 983 DDSs, 168 metadata files and five DLLs.
+Producer, selector and archive runtime files are retained as deduplicated named
+proof inputs. Exact path-to-role correspondence covers the complete recorded
+Python/NumPy/Pillow/decoder and interpreter/native dependency inventory. Private
+historical paths are context only; consumers open the bound portable copies.
+
 The 168 mutable metadata files are 163 manifests, two inventories and three
 Heraldry registries. `standing-frames.tsv` remains byte-identical. Frame quality
 coverage binds every captured `frames.tsv`, including private banks without
@@ -105,6 +157,24 @@ All-page compressed payload totals are hypothetical residency totals. Worker
 process memory and CPU preparation cannot be reported as live Unity/GPU memory.
 
 ## Guarded transaction
+
+The original source-art capture remains immutable. When separately reviewed
+foreign files change, an explicit current stack-only capture may be supplied
+using the root/hash pair described in [STACK_CONTEXT.md](STACK_CONTEXT.md) and
+[INPUT_SCHEMA.md](INPUT_SCHEMA.md). The completed current context must prove all
+983 PNG, 168 metadata and five before-DLL inputs unchanged, with exactly the
+authorized 18 Landscape Animals changes and one unchanged authorized file.
+The separately reviewed schema2 authorization additionally binds exactly two
+regular UTF8 Icon runtime logs. Their exact copied evidence and companion
+inventory are verified before/end with the other context files; no wildcard
+log or binary drift is allowed.
+The transform binds that same selected stack. Fidelity and conversion continue
+using the historical art index; native/protected preservation, fresh dependency
+currency, backup and rollback use the current stack. Neither context is refreshed
+implicitly. Both hashes remain in the plan and durable recovery receipts.
+The context helper is compiled only from one captured byte snapshot whose SHA
+matches the exact committed export before execution. Read-time metadata and
+final disk identity are checked separately; a later read cannot substitute code.
 
 The conversion mapping has schema `troop_dds_conversion/1`. Its `files` rows bind
 each source PNG and target DDS with before/after SHA-256, logical dimensions,

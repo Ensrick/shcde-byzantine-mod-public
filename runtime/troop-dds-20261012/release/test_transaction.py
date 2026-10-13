@@ -16,6 +16,7 @@ import types
 import stat
 from unittest.mock import patch
 import zlib
+import zipfile
 
 spec = importlib.util.spec_from_file_location('transaction', Path(__file__).with_name('transaction.py'))
 t = importlib.util.module_from_spec(spec)
@@ -295,6 +296,593 @@ def fixture(root, number):
             'operationsSHA256': t.digest(operations), 'conversionMapping': {'source': 'mapping.json', 'sha256': t.sha(stage / 'mapping.json')},
             'evidence': evidence, 'sourceBindings': bindings, 'conversionReports': reports}
     return game, stage, base, operations, protected, plan, mapping
+
+
+def codec_provenance_checks(out):
+    """Synthetic compressed bytes only; no encoder/decoder/quality acceptance."""
+    root = out / 'codec-primitives'
+    stage, base = root / 'stage', root / 'baseline'
+    game = root / 'nondeployable-game'; game.mkdir(parents=True)
+    sys.modules['transaction'] = t
+    builder_spec = importlib.util.spec_from_file_location('codec_archive_builder', Path(__file__).with_name('build_plan.py'))
+    builder = importlib.util.module_from_spec(builder_spec); builder_spec.loader.exec_module(builder)
+    evidence = 'evidence/codec/fixture/'
+    png_source = 'BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page0_m.png'
+    source = put(base / 'art', png_source, png())
+    pair = put(base / 'art', png_source.replace('_m.png', '.png'), png())
+    t.write(base / 'index.json', {'complete': True, 'fixtureOnly': True})
+    header = bytearray(dds()[:148])
+    struct.pack_into('<I', header, 16, 12)
+    struct.pack_into('<I', header, 20, 48)
+    header = bytes(header)
+    item = {'source': png_source, 'target': png_source[:-4] + '.dds', 'oldSHA256': t.sha(source),
+            'logicalWidth': 12, 'logicalHeight': 4, 'width': 12, 'height': 4,
+            'format': 'BC7_UNORM', 'role': 'mask', 'payloadBytes': 48}
+    gates = {'fixtureOnly': 'No real compression quality checked'}
+    inputs, paths, dependency_inputs, dependency_artifacts = {}, {}, {}, {}
+    def bind(name, path, basis='proof-evidence', **extra):
+        anchor = {'proof-evidence': stage, 'source-export': stage / 'src', 'baseline-art': base / 'art', 'baseline-index': base}[basis]
+        paths[name] = path
+        inputs[name] = {'basis': basis, 'source': path.relative_to(anchor).as_posix(),
+                        'sha256': t.sha(path), 'bytes': path.stat().st_size, **extra}
+    def retain_dependencies(role, inventory):
+        correspondence = {}
+        for original, value in inventory['files'].items():
+            fingerprint = value if isinstance(value, str) else value['sha256']
+            if fingerprint not in dependency_artifacts:
+                name = 'dependency' + str(len(dependency_artifacts))
+                data = Path(original).read_bytes()
+                path = put(stage, evidence + 'dependencies/' + name + '.bin', data)
+                assert t.sha(path) == fingerprint
+                bind(name, path); dependency_artifacts[fingerprint] = name
+            correspondence[original] = dependency_artifacts[fingerprint]
+        dependency_inputs[role] = correspondence
+    bind('original', source, 'baseline-art')
+    bind('pairedOriginal', pair, 'baseline-art')
+    bind('baselineIndex', base / 'index.json', 'baseline-index')
+    for name, filename in [('selector', 'block_select.py'), ('quality', 'quality.py'),
+                           ('producer', 'block_repair.py'), ('codec', 'block_codec.py')]:
+        data = b'# nondeployable source identity fixture\n'
+        if name == 'producer':
+            data += ('SOURCE = ' + repr(png_source) + '\nSOURCE_SHA = ' + repr(t.sha(source)) + '\n').encode()
+        bind(name, put(stage / 'src', t.REL + '/conversion/' + filename, data), 'source-export')
+    bind('archiveWriter', put(stage / 'src', t.REL + '/release/build_plan.py', Path(builder.__file__).read_bytes()), 'source-export')
+    encoder_path = Path(__file__).parent.parent / 'conversion/encoder-pin.json'
+    bind('encoderPin', put(stage / 'src', t.REL + '/conversion/encoder-pin.json', encoder_path.read_bytes()), 'source-export')
+    encoder_sha = t.read(encoder_path)['sha256']
+    recipe = stage / (evidence + 'recipe.json')
+    t.write(recipe, {'fixtureOnly': True}); bind('recipe', recipe)
+    candidates, actual, recipe_encodes = [], [], []
+    for n in range(6):
+        data = header + bytes([n]) * 48
+        raw = put(stage, evidence + 'official-' + str(n) + '.dds', data)
+        archive_path = stage / (evidence + 'official-' + str(n) + '.zip')
+        archive_receipt = stage / (evidence + 'official-' + str(n) + '-archive.json')
+        archived = builder.archive_codec_dds(raw, archive_path, archive_receipt, item, game,
+                                             'deflated' if n % 2 == 0 else 'stored')
+        bind('archiveReceipt' + str(n), archive_receipt)
+        retain_dependencies('archiveReceipt' + str(n), archived['dependenciesBefore'])
+        descriptor = archived['output'].copy()
+        descriptor.update(archiveWriter='archiveWriter', archiveReceipt='archiveReceipt' + str(n))
+        descriptor.pop('sha256'); descriptor.pop('bytes')
+        bind('official' + str(n), archive_path, **descriptor)
+        control = stage / (evidence + 'control-' + str(n) + '.json')
+        settings = {'format': 'BC7_UNORM', 'mipLevels': 1, 'forceDx10': True, 'vflip': True,
+                    'ignoreSrgb': True, 'separateAlpha': False, 'premultiply': False, 'backend': 'gpu',
+                    'adapterIndex': 0, 'compressionBackend': 'gpu', 'alphaModeFromEncoder': 1,
+                    'headerNormalized': False, 'uniformBcWeights': False, 'singleProc': True,
+                    'blockCompressionFlags': 'x', 'extraBC7Modes': [0, 2], 'alphaWeight': n + 1}
+        bindings = {'encoder': encoder_sha, 'sourceMask': item['oldSHA256'], 'sourceColour': t.sha(pair),
+                    'frozenQuality': inputs['quality']['sha256'], 'preparedInput': 'd' * 64}
+        t.write(control, {'schema': 'troop_dds_mask_codec_control/1', 'source': item['source'],
+            'sourceSHA256': item['oldSHA256'], 'format': 'BC7_UNORM', 'candidateSHA256': t.sha(raw),
+            'settings': settings, 'gateSettings': gates, 'gateSettingsSHA256': t.digest(gates), 'bindings': bindings})
+        bind('control' + str(n), control)
+        candidates.append({'id': 'fixture-' + str(n), 'dds': 'official' + str(n), 'control': 'control' + str(n)})
+        actual.append({'id': 'fixture-' + str(n), 'sha256': t.sha(raw),
+                       'control': {'source': control.name, 'sha256': t.sha(control)}, 'settings': settings})
+        recipe_encodes.append({'id': 'fixture-' + str(n), 'sha256': t.sha(raw), 'alphaWeight': n + 1,
+                              'control': {'sha256': t.sha(control)}, 'bindingNames': {k: k for k in bindings}})
+    t.write(recipe, {'fixtureOnly': True, 'encodes': recipe_encodes, 'colourSourceSHA256': t.sha(pair),
+                     'preparedFileSHA256': 'd' * 64})
+    bind('recipe', recipe)
+    base_path = put(stage, evidence + 'selected-base.dds', header + bytes(16) + bytes([1]) * 16 + bytes(16))
+    bind('base', base_path, **t.codec_raw_binding(base_path, item))
+    choice = put(stage, evidence + 'choices.bin', bytes([0, 1, 0])); bind('choices', choice)
+    synthetic_runtime = put(root, 'synthetic-runtime.bin', b'No decoder/runtime acceptance; fixture bytes only')
+    dependencies = {'files': {str(synthetic_runtime): {'role': 'fixtureOnly', 'sha256': t.sha(synthetic_runtime)}}}
+    dependencies['inventorySHA256'] = t.digest(dependencies['files'])
+    retain_dependencies('selectionProof', dependencies)
+    retain_dependencies('producerProof', dependencies)
+    selection_proof = {'schema': 'troop_dds_mask_block_selection_proof/1', 'source': item['source'],
+        'sourceSHA256': item['oldSHA256'], 'candidateSHA256': t.sha(base_path),
+        'candidateHeaderSHA256': t.hashlib.sha256(header).hexdigest(), 'candidateEncodes': actual,
+        'selectorSHA256': inputs['selector']['sha256'], 'frozenQualitySHA256': inputs['quality']['sha256'],
+        'encoderSHA256': encoder_sha,
+        'recipeSHA256': inputs['recipe']['sha256'], 'gateSettings': gates, 'gateSettingsSHA256': t.digest(gates),
+        'chosenNativeIndicesSHA256': t.sha(choice), 'chosenCounts': {r['id']: bytes([0, 1, 0]).count(n) for n, r in enumerate(candidates)},
+        'everySelectedBlockEqualsOfficialSameNativeOffset': True, 'everyDecodedPixelEqualsSelectedOfficialBlock': True,
+        'everyBlockRawAlphaMaxAtMost64': True, 'passed': False, 'originalFailedFrames': 1,
+        'supplementalFailedFrames': 0, 'maskRawAlphaPassed': True, 'baselineIndexSHA256': t.sha(base / 'index.json'),
+        'dependencies': dependencies}
+    selection_proof['inputs'] = {str(source): inputs['original']['sha256'], str(recipe): inputs['recipe']['sha256']}
+    selection_path = stage / (evidence + 'selection-proof.json')
+    t.write(selection_path, selection_proof); bind('selectionProof', selection_path)
+    selection = {'proof': 'selectionProof', 'producerSource': 'selector', 'frozenQuality': 'quality',
+                 'recipe': 'recipe', 'encoderPin': 'encoderPin', 'choiceMap': 'choices', 'candidates': candidates}
+    payload = b'\x10' + bytes([17]) * 15
+    patch = put(stage, evidence + 'patch.bin', payload + bytes([2]) * 16); bind('patches', patch)
+    target = put(stage / 'bundle', item['target'], header + payload + bytes([2]) * 16 + bytes(16))
+    item['newSHA256'] = t.sha(target)
+    pair_target = put(stage / 'bundle', item['target'].replace('_m.dds', '.dds'), header + bytes(48))
+    pair_copy = put(stage, evidence + 'paired-final.dds', pair_target.read_bytes())
+    bind('pairedCandidate', pair_copy, **t.codec_raw_binding(pair_copy, item))
+    original_table = put(base / 'art', item['source'].rsplit('/', 1)[0] + '/frames.tsv',
+        b'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n0\t0\t0\t0\t0\t4\t4\t0.5\t0.5\t100\n1\t0\t0\t4\t0\t4\t4\t0.5\t0.5\t100\n2\t0\t0\t8\t0\t4\t4\t0.5\t0.5\t100\n')
+    bind('originalFrames', original_table, 'baseline-art')
+    frame_rows = [{'passed': True, 'supplementalFailures': [], 'slot': n, 'alternate': 0, 'page': 0} for n in range(3)]
+    report = put(stage, evidence + 'frames.jsonl', ''.join(json.dumps(r) + '\n' for r in frame_rows).encode())
+    bind('frameReport', report)
+    repair_recipe = put(stage, evidence + 'repair-recipe.json', b'{"fixtureOnly":true}')
+    bind('producerRecipe', repair_recipe)
+    replacements = [{'nativeByteOffset': 148, 'kind': 'owned', 'mode': 4, 'payloadHex': payload.hex(),
+        'blockTopDown': {'x': 0, 'y': 0},
+        'payloadSHA256': t.hashlib.sha256(payload).hexdigest(), 'oldPayloadSHA256': t.hashlib.sha256(bytes(16)).hexdigest(),
+        'sourceNativePixelSHA256': 'a' * 64, 'pairedAlphaNativeSHA256': 'b' * 64},
+        {'nativeByteOffset': 164, 'kind': 'official', 'officialId': 'fixture-2',
+         'payloadHex': bytes([2]).hex() * 16, 'blockTopDown': {'x': 1, 'y': 0},
+         'payloadSHA256': t.hashlib.sha256(bytes([2]) * 16).hexdigest(),
+         'oldPayloadSHA256': t.hashlib.sha256(bytes([1]) * 16).hexdigest()}]
+    proof = {'schema': 'troop_dds_owned_block_repair_proof/1', 'passed': True, 'nativePayloadProof': True,
+        'DIAGNOSTIC_ONLY': False, 'role': 'mask', 'source': {'path': item['source'], 'sha256': item['oldSHA256'],
+            'logicalWidth': item['logicalWidth'], 'logicalHeight': item['logicalHeight'], 'pixelSHA256': '1' * 64},
+        'dimensions': {'physicalWidth': item['width'], 'physicalHeight': item['height']},
+        'producerSHA256': inputs['producer']['sha256'], 'sourceInputsBeforeAfterStable': True,
+        'baselineIndexSHA256': t.sha(base / 'index.json'), 'gateSettings': gates, 'gateSettingsSHA256': t.digest(gates),
+        'codec': {'sha256': inputs['codec']['sha256'], 'originalFrozenSHA256': inputs['codec']['sha256']},
+        'pairedColour': {'sha256': inputs['pairedOriginal']['sha256']},
+        'base': {'sha256': t.sha(base_path), 'proofSHA256': t.sha(selection_path),
+                 'headerSHA256': inputs['base']['headerSHA256']}, 'replacements': replacements,
+        'candidate': {'sha256': item['newSHA256'], 'headerUnchanged': True, 'unlistedBlocksUnchanged': True, 'changedSetExactlyListed': True,
+                      'decodedPixelSHA256': 'c' * 64}, 'dependenciesBefore': dependencies,
+        'dependenciesAfter': dependencies,
+        'gates': {'frameCount': 3, 'originalFailures': 0, 'supplementFailures': 0, 'maskRawAlphaPassed': True},
+        'baseKind': 'official-selected', 'codecSHA256': inputs['codec']['sha256'],
+        'selectorSHA256': inputs['selector']['sha256'], 'frozenQualitySHA256': inputs['quality']['sha256'],
+        'sourceBindings': {'block_repair.py': inputs['producer']['sha256'], 'block_codec.py': inputs['codec']['sha256']},
+        'inputBindingsUnchanged': True, 'recipeSHA256': t.sha(repair_recipe),
+        'replacementPayload': {'sha256': t.sha(patch), 'length': patch.stat().st_size}, 'frameReport': {'sha256': t.sha(report)}}
+    input_map = {'baselineIndex': 'baselineIndex', 'sourceMask': 'original', 'sourceColour': 'pairedOriginal', 'frames': 'originalFrames'}
+    proof['namedInputs'] = {role: {'source': 'retained/' + role, 'sha256': inputs[name]['sha256'], 'container': 'raw'}
+                            for role, name in input_map.items()}
+    proof['bindingsBefore'] = {role: row['sha256'] for role, row in proof['namedInputs'].items()}
+    proof['bindingsAfter'] = dict(proof['bindingsBefore'])
+    proof_path = stage / (evidence + 'owned-proof.json'); t.write(proof_path, proof); bind('producerProof', proof_path)
+    package = {'schema': 'troop_dds_codec_provenance/1', 'kind': 'owned-bc7-block-repair', 'source': item['source'],
+        'sourceSHA256': item['oldSHA256'], 'role': 'mask', 'candidateSHA256': item['newSHA256'],
+        'dimensions': {'logicalWidth': 12, 'logicalHeight': 4, 'physicalWidth': 12, 'physicalHeight': 4},
+        'gateSettings': gates, 'gateSettingsSHA256': t.digest(gates), 'baselineIndexSHA256': t.sha(base / 'index.json'),
+        'producerProof': 'producerProof', 'producerSource': 'producer', 'codecSource': 'codec',
+        'producerInputs': input_map, 'producerRecipe': 'producerRecipe', 'frameReport': 'frameReport',
+        'pairedCandidate': 'pairedCandidate', 'base': 'base', 'patches': 'patches', 'selection': selection, 'namedInputs': inputs,
+        'dependencyInputs': dependency_inputs,
+        'bindingInputs': {'selectionProof': {str(source): 'original', str(recipe): 'recipe'},
+                          'producerProof': {role: name for role, name in input_map.items()}}}
+    package_path = stage / (evidence + 'package.json')
+    def repin(value, mapped=None):
+        row = copy.deepcopy(item if mapped is None else mapped)
+        t.write(package_path, value)
+        row['codecException'] = {'kind': value['kind'], 'reason': 'Synthetic file mechanics only',
+            'proof': {'source': package_path.relative_to(stage).as_posix(), 'sha256': t.sha(package_path), 'bytes': package_path.stat().st_size}}
+        return row
+    item = repin(package)
+    t.check_codec_exception(stage, base, item, gates)
+    saved_report = report.read_bytes()
+    for rows, marker in ((frame_rows[:1], 'complete page frame count'), (list(reversed(frame_rows)), 'identities/order'),
+                         ([frame_rows[0], frame_rows[0], frame_rows[2]], 'identities/order'),
+                         ([{**frame_rows[0], 'page': 1}, *frame_rows[1:]], 'identities/order')):
+        report.write_bytes(''.join(json.dumps(r) + '\n' for r in rows).encode())
+        bind('frameReport', report)
+        changed_proof = copy.deepcopy(proof); changed_proof['gates']['frameCount'] = len(rows)
+        changed_proof['frameReport']['sha256'] = t.sha(report)
+        t.write(proof_path, changed_proof); bind('producerProof', proof_path)
+        refused(lambda: t.check_codec_exception(stage, base, repin(package), gates), marker)
+    report.write_bytes(saved_report); bind('frameReport', report)
+    t.write(proof_path, proof); bind('producerProof', proof_path); item = repin(package)
+    saved_table = original_table.read_bytes()
+    original_table.write_bytes(saved_table.replace(b'\t8\t0\t4\t4\t', b'\t9\t0\t4\t4\t'))
+    refused(lambda: t.owned_mask_frame_identities(paths, inputs, package, item), 'exceeds source page')
+    original_table.write_bytes(saved_table)
+    target_binding = t.codec_raw_binding(target, item)
+    for field, wrong, marker in [('nativeByteOffset', 149, 'offsets'), ('nativeByteOffset', 148, 'offsets'),
+                                  ('oldPayloadSHA256', '0' * 64, 'payload identity')]:
+        changed = copy.deepcopy(proof)
+        changed['replacements'][1][field] = wrong
+        refused(lambda: t.check_codec_replacements(paths, inputs, package, changed, target, target_binding, item), marker)
+    changed = copy.deepcopy(proof); changed['replacements'][0]['mode'] = 3
+    refused(lambda: t.check_codec_replacements(paths, inputs, package, changed, target, target_binding, item), 'mode/prefix')
+    corrupted = put(stage, evidence + 'unlisted-change.dds', target.read_bytes()[:-1] + b'\x01')
+    refused(lambda: t.check_codec_replacements(paths, inputs, package, proof, corrupted, t.codec_raw_binding(corrupted, item), item), 'unlisted')
+    bad_header = bytearray(target.read_bytes()); struct.pack_into('<I', bad_header, 24, 1)
+    corrupted = put(stage, evidence + 'header-change.dds', bad_header)
+    refused(lambda: t.check_codec_replacements(paths, inputs, package, proof, corrupted, t.codec_raw_binding(corrupted, item), item), 'header')
+    for field, value, marker in [('storage', 'tar', 'storage'), ('member', '../payload.dds', 'member'),
+                                 ('crc32', 0, 'CRC'), ('ddsBytes', 181, 'length')]:
+        descriptor = copy.deepcopy(inputs['official0']); descriptor[field] = value
+        def consume():
+            with t.codec_dds_stream(paths['official0'], descriptor, item):
+                pass
+        refused(consume, marker)
+    repeat = stage / (evidence + 'official-repeat.zip')
+    repeat_receipt = stage / (evidence + 'official-repeat-archive.json')
+    repeated = builder.archive_codec_dds(stage / (evidence + 'official-0.dds'), repeat, repeat_receipt, item, game)
+    assert repeated['output']['sha256'] == inputs['official0']['sha256']
+    refused(lambda: builder.archive_codec_dds(stage / (evidence + 'official-0.dds'),
+        game / 'forbidden.zip', game / 'forbidden.json', item, game), 'private output')
+    assert not (game / 'forbidden.zip').exists()
+    refused(lambda: builder.archive_codec_dds(stage / (evidence + 'official-0.dds'), repeat,
+        repeat_receipt, item, game), 'private output')
+    refused(lambda: builder.archive_codec_dds(stage / (evidence + 'official-0.dds'),
+        stage / (evidence + 'forbidden-method.zip'), stage / (evidence + 'forbidden-method.json'),
+        item, game, 'bzip2'), 'DEFLATED or STORED')
+    changed = copy.deepcopy(inputs); changed['official0']['archiveReceipt'] = 'missing'
+    refused(lambda: t.check_codec_archives(paths, changed, item, package), 'writer/receipt roles')
+    changed = copy.deepcopy(inputs); changed['archiveWriter']['sha256'] = 'f' * 64
+    refused(lambda: t.check_codec_archives(paths, changed, item, package), 'writer/receipt differs')
+    changed = copy.deepcopy(package); changed['dependencyInputs']['producerProof'] = {}
+    refused(lambda: t.check_codec_dependency_inputs(paths, inputs, changed, 'producerProof', dependencies), 'correspondence incomplete')
+    changed = copy.deepcopy(inputs)
+    dependency_name = next(iter(dependency_inputs['producerProof'].values()))
+    changed[dependency_name]['sha256'] = 'f' * 64
+    refused(lambda: t.check_codec_dependency_inputs(paths, changed, package, 'producerProof', dependencies), 'dependency bytes differ')
+    # Corrupt a STORED member while preserving its central CRC. The stream must
+    # reject real CRC failure even after the external archive binding is repinned.
+    path = stage / (evidence + 'negative-crc.zip')
+    data = bytearray(paths['official1'].read_bytes())
+    with zipfile.ZipFile(paths['official1']) as archive:
+        entry = archive.infolist()[0]
+        offset = entry.header_offset + 30 + len(entry.filename.encode()) + len(entry.extra) + 148
+    data[offset] ^= 1; path.write_bytes(data)
+    descriptor = copy.deepcopy(inputs['official1']); descriptor.update(sha256=t.sha(path), bytes=path.stat().st_size)
+    def consume_crc():
+        with t.codec_dds_stream(path, descriptor, item):
+            pass
+    refused(consume_crc, 'stream/CRC invalid')
+    # A source may have equal bytes but changed stat identity during a read.
+    path = paths['official0']; original_stat = path.stat()
+    def mutate_during_stream():
+        with t.codec_dds_stream(path, inputs['official0'], item):
+            t.os.utime(path, ns=(original_stat.st_atime_ns, original_stat.st_mtime_ns + 1000000))
+    refused(mutate_during_stream, 'changed during streaming')
+    for member_name, extra_member, mode, method in [('bad.dds', False, stat.S_IFREG, zipfile.ZIP_STORED),
+        ('payload.dds', True, stat.S_IFREG, zipfile.ZIP_STORED), ('payload.dds', False, stat.S_IFLNK, zipfile.ZIP_STORED),
+        ('payload.dds', False, stat.S_IFREG, zipfile.ZIP_BZIP2)]:
+        name = f'negative-{len(list(root.rglob("negative-*")))}.zip'
+        path = stage / (evidence + name)
+        info = zipfile.ZipInfo(member_name); info.create_system = 3; info.external_attr = (mode | 0o444) << 16; info.compress_type = method
+        data = header + bytes(48)
+        with zipfile.ZipFile(path, 'x') as z:
+            z.writestr(info, data)
+            if extra_member:
+                z.writestr('extra', b'x')
+        descriptor = copy.deepcopy(inputs['official0']); descriptor.update(sha256=t.sha(path), bytes=path.stat().st_size)
+        def consume():
+            with t.codec_dds_stream(path, descriptor, item):
+                pass
+        refused(consume, 'Codec archive')
+    for value in ('../escape', '/absolute', 'folder\\escape', 'folder/name:stream', 'folder/CON', 'folder/a.', 'folder//a'):
+        refused(lambda: t.codec_relative(value), 'codec')
+    changed = copy.deepcopy(package)
+    changed['namedInputs']['conflictingAlias'] = {**inputs['official0'],
+        'source': evidence + Path(inputs['official0']['source']).name.upper()}
+    refused(lambda: t.codec_package(stage, repin(changed)), 'alias/case collision')
+    changed = copy.deepcopy(package); changed['namedInputs']['equivalentAlias'] = inputs['official0'].copy()
+    t.codec_package(stage, repin(changed))
+    alias = stage / (evidence + 'reparse')
+    subprocess.run(['cmd', '/c', 'mklink', '/J', str(alias), str(base)], check=True, capture_output=True)
+    escaped = {**inputs['baselineIndex'], 'source': evidence + 'reparse/index.json', 'basis': 'proof-evidence'}
+    refused(lambda: t.codec_ref(stage, escaped), 'Symlink/reparse')
+    for role in ('colour', 'white-companion'):
+        changed = copy.deepcopy(package); changed['role'] = role
+        mapped = copy.deepcopy(item); mapped['role'] = role
+        refused(lambda: t.check_codec_exception(stage, base, repin(changed, mapped), gates),
+                'actual committed export' if role == 'colour' else 'owned repair proof')
+    # Exercise the public asset loop too: formerly color rows bypassed mask-only checks.
+    game2, stage2, base2, rows2, original2, plan2, mapping2 = fixture(root, 1)
+    mapping2['files'][0]['codecException'] = {'kind': 'owned-bc7-block-repair', 'reason': 'Forged color row'}
+    t.write(stage2 / 'mapping.json', mapping2)
+    plan2['conversionMapping']['sha256'] = t.sha(stage2 / 'mapping.json')
+    refused(lambda: t.check_assets(stage2, plan2, base2), 'reason/proof namespace')
+    mapped = repin(package)
+    duplicate = package_path.read_text(encoding='utf-8').replace('"kind":', '"schema":"duplicate","kind":', 1)
+    package_path.write_text(duplicate, encoding='utf-8')
+    mapped['codecException']['proof'].update(sha256=t.sha(package_path), bytes=package_path.stat().st_size)
+    refused(lambda: t.codec_package(stage, mapped), 'Duplicate codec JSON')
+    changed = copy.deepcopy(package); changed['namedInputs']['producer'] = copy.deepcopy(inputs['quality'])
+    refused(lambda: t.check_codec_exception(stage, base, repin(changed), gates), 'actual committed export')
+    mapped = copy.deepcopy(item); mapped['codecException']['kind'] = 'unrecognized'
+    refused(lambda: t.check_codec_exception(stage, base, mapped, gates), 'Unknown codec')
+    # The historical selected base remains failed; it cannot become a shipping selected row.
+    changed = copy.deepcopy(package); changed.update(kind='official-bc7-block-selection', candidateSHA256=t.sha(base_path),
+                                                     producerProof='selectionProof', producerSource='selector')
+    mapped = copy.deepcopy(item); mapped['newSHA256'] = t.sha(base_path)
+    backup = target.read_bytes(); target.write_bytes(base_path.read_bytes())
+    refused(lambda: t.check_codec_exception(stage, base, repin(changed, mapped), gates), 'selection proof')
+    target.write_bytes(backup)
+    colour_codec_checks(stage, base, root, evidence, inputs, paths, bind, dependencies, dependency_inputs, gates, repin)
+
+
+def colour_codec_checks(stage, base, root, evidence, inputs, paths, bind, dependencies, dependency_inputs, gates, repin):
+    """Distinct colour schema and full/tiny/owned byte membership; no quality claim."""
+    full = ('production-aw32', 'aw1-x', 'aw4-x', 'aw32-x')
+    tiny = ('cpu-x', 'aw8-x', 'aw16-x', 'aw64-x')
+    options = list(full + tiny) + ['owned21-mode5', 'owned21-mode4', 'tail-fit-mode4-selector0', 'tail-fit-mode4-selector1', 'tail-fit-mode5']
+    colour_source = 'BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page0.png'
+    colour_original = put(base / 'art', colour_source, paths['pairedOriginal'].read_bytes())
+    bind('colourOriginal', colour_original, 'baseline-art')
+    original = inputs['colourOriginal'].copy()
+    item = {'source': original['source'], 'target': original['source'][:-4] + '.dds', 'role': 'colour',
+            'format': 'BC7_UNORM', 'logicalWidth': 16, 'logicalHeight': 4, 'width': 16, 'height': 4,
+            'payloadBytes': 64, 'oldSHA256': original['sha256']}
+    header = bytearray(dds()[:148]); struct.pack_into('<I', header, 16, 16); struct.pack_into('<I', header, 20, 64); header = bytes(header)
+    producer_data = ('# Nondeployable role-aware colour byte fixture\nSOURCE = ' + repr(item['source']) + '\nFULL_NAMES = ' + repr(full)
+                     + '\nTINY_NAMES = ' + repr(tiny) + '\n').encode()
+    producer = put(stage / 'src', t.REL + '/conversion/colour_repair.py', producer_data); bind('colourProducer', producer, 'source-export')
+    colour_mask = put(base / 'art', colour_source.replace('.png', '_m.png'), paths['original'].read_bytes())
+    bind('colourSourceMask', colour_mask, 'baseline-art')
+    named = {'sourceColour': 'colourOriginal', 'sourceMask': 'colourSourceMask', 'quality': 'quality'}
+    for n, kind in enumerate(full):
+        name = 'colourFull' + str(n); path = put(stage, evidence + kind + '.dds', header + bytes([n]) * 64)
+        bind(name, path, **t.codec_raw_binding(path, item)); named[kind + 'DDS'] = name
+    tiny_header = bytearray(header); struct.pack_into('<I', tiny_header, 12, 32); struct.pack_into('<I', tiny_header, 16, 32)
+    struct.pack_into('<I', tiny_header, 20, 1024); tiny_header = bytes(tiny_header)
+    tiny_item = {**item, 'width': 32, 'height': 32, 'payloadBytes': 1024}
+    for n, kind in enumerate(tiny):
+        name = 'colourTiny' + str(n); path = put(stage, evidence + kind + '.dds', tiny_header + bytes([7 + n]) * 1024)
+        bind(name, path, **t.codec_raw_binding(path, tiny_item)); named[kind + 'DDS'] = name
+    old_owned, new_owned = b'\x20' + bytes([20]) * 15, b'\x10' + bytes([30]) * 15
+    target = put(stage / 'bundle', item['target'], header + bytes([1]) * 16 + bytes([7]) * 16 + old_owned + new_owned)
+    item['newSHA256'] = t.sha(target)
+    def document(role, value):
+        name = 'colour' + role[0].upper() + role[1:]; path = stage / (evidence + name + '.json')
+        t.write(path, value); bind(name, path); named[role] = name; return name
+    grid_name = document('winningGrid', {'options': options, 'width': 4, 'height': 1, 'blockSize': 4,
+                                       'sourceTopLeftBlockRows': True, 'choice': [[1, 4, 8, 10]]})
+    blocks = []
+    for left, kind, member in [(4, tiny[0], {'diagnosticTopLeft': [0, 0], 'inputSHA256': inputs[named[tiny[0] + 'DDS']]['ddsSHA256']}),
+        (8, 'owned21-mode5', {'candidateIndex': 0, 'payloadHex': old_owned.hex(), 'payloadSHA256': t.hashlib.sha256(old_owned).hexdigest()}),
+        (12, 'tail-fit-mode4-selector0', {'fitCandidateLineIndex': 0, 'candidateIndex': 0, 'payloadHex': new_owned.hex(),
+                                         'payloadSHA256': t.hashlib.sha256(new_owned).hexdigest()})]:
+        blocks.append({'sourceTopLeft': [left, 0], 'nativeBottomLeft': [left, 0], 'originalDDSByteOffset': 148 + left // 4 * 16,
+            'sourcePixelsSHA256': 'a' * 64, 'proof': {'sourceKind': kind, **member}})
+    special_name = document('winningSpecial', {'blocks': blocks})
+    document('priorMode5', {'blocks': [{'sourceTopLeft': [8, 0], 'candidates': [{'payloadHex': old_owned.hex()}]}]})
+    document('priorMode4', {'blocks': []})
+    fit = put(stage, evidence + 'colour-fit.jsonl', (json.dumps({'original': {'sourceTopLeft': [12, 0]},
+                                                  'candidates': [{'payloadHex': new_owned.hex()}]}) + '\n').encode())
+    bind('colourFit', fit); named['fitCandidates'] = 'colourFit'
+    parent = item['source'].rsplit('/', 1)[0] + '/'
+    table = put(base / 'art', parent + 'frames.tsv', b'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n0\t0\t0\t0\t0\t16\t4\t0.5\t0.5\t100\n')
+    bind('colourOriginalFrames', table, 'baseline-art'); named['frames'] = 'colourOriginalFrames'
+    manifest = put(base / 'art', parent + 'manifest.json', b'{}')
+    t.write(manifest, {'frames': 1, 'normal': 1, 'alternate': 0, 'framesSha256': t.sha(table), 'pages': [
+        {'name': 'page0.png', 'mask': 'page0_m.png', 'width': 16, 'height': 4,
+         'sha256': item['oldSHA256'], 'maskSha256': inputs['colourSourceMask']['sha256']}]})
+    bind('colourOriginalManifest', manifest, 'baseline-art'); named['bankManifest'] = 'colourOriginalManifest'
+    frame = put(stage, evidence + 'colour-frame.jsonl', b'{"failures":["mask:fixture"],"passed":false,"slot":0,"alternate":0,"page":0,"x":0,"y":0,"width":16,"height":4}\n')
+    bind('colourFrames', frame); named['winningFrames'] = 'colourFrames'
+    named_rows = {role: {'source': 'retained/' + role, 'sha256': inputs[name].get('ddsSHA256', inputs[name]['sha256']),
+                         'container': 'raw'} for role, name in named.items()}
+    source_bindings = {'colour_repair.py': {'source': 'retained/colour_repair.py', 'sha256': inputs['colourProducer']['sha256']},
+                       'block_codec.py': {'source': 'retained/block_codec.py', 'sha256': inputs['codec']['sha256']}}
+    dependency_map = {role: row['sha256'] for role, row in dependencies['files'].items()}
+    recipe_name = document('colourRecipe', {'schema': 'troop_dds_colour_repair_recipe/1', 'namedInputs': named_rows,
+                                          'role': 'colour', 'baseKind': 'official_gpu_wholepage', 'source': item['source'], 'sourceCommit': 'd' * 40,
+                                          'originalArtBaselineIndexSHA256': t.sha(base / 'index.json'), 'originalCodecSHA256': inputs['codec']['sha256'],
+                                          'virtualTopDownRgbaSHA256': 'b' * 64, 'gateSettingsSHA256': t.digest(gates),
+                                          'dependencyInventorySHA256': t.digest(dependency_map),
+                                          'sourceBindings': source_bindings})
+    named.pop('colourRecipe')
+    before = {role: {'sha256': row['sha256'], 'bytes': inputs[named[role]]['bytes'], 'mtimeNs': 0} for role, row in named_rows.items()}
+    before_name = document('bindingsBefore', before); after_name = document('bindingsAfter', before)
+    named.pop('bindingsBefore'); named.pop('bindingsAfter')
+    selected = [{'sourceTopLeft': r['sourceTopLeft'], 'nativeBottomLeft': r['nativeBottomLeft'], 'offset': r['originalDDSByteOffset'],
+        'sourcePixelsSHA256': r['sourcePixelsSHA256'], 'kind': r['proof']['sourceKind'],
+        'payloadSHA256': t.hashlib.sha256(p).hexdigest()} for r, p in zip(blocks, (bytes([7]) * 16, old_owned, new_owned))]
+    selected_name = document('selectedProvenance', {'role': 'colour', 'blocks': selected}); named.pop('selectedProvenance')
+    changed_name = document('changedOffsets', {'headerBytes': 148, 'offsets': [148, 164, 180, 196]}); named.pop('changedOffsets')
+    counts = dict.fromkeys(options, 0)
+    for n in (1, 4, 8, 10): counts[options[n]] += 1
+    proof = {'schema': 'troop_dds_colour_repair/1', 'role': 'colour', 'baseKind': 'official_gpu_wholepage',
+        'source': item['source'], 'sourceSHA256': item['oldSHA256'], 'producerSHA256': inputs['colourProducer']['sha256'],
+        'sourceCommit': 'd' * 40, 'portableInputsSchema': 'troop_dds_portable_inputs/3', 'encodes': 0,
+        'codecSHA256': inputs['codec']['sha256'], 'originalCodecSHA256': inputs['codec']['sha256'],
+        'gateSettingsSHA256': t.digest(gates), 'originalArtBaselineIndexSHA256': t.sha(base / 'index.json'),
+        'target': 'page0.dds', 'targetSHA256': item['newSHA256'], 'headerSHA256': t.hashlib.sha256(header).hexdigest(),
+        'validateOnly': False, 'validatedSourceProvenance': True, 'sourceInputsDependenciesUnchanged': True,
+        'headerUnchanged': True, 'everyBlockExactReviewedMember': True, 'assembledPayloads': 1,
+        'softwareCompressedPayloadProof': True, 'colourFrameMetricProof': True, 'combinedPairProof': False,
+        'fullCorpusProof': False, 'releaseProof': False, 'installed': False, 'liveAcceptancePending': True,
+        'sourcePixelChanges': 0, 'gateChanges': 0, 'namedInputs': named_rows, 'sourceBindings': source_bindings,
+        'recipeSHA256': inputs[recipe_name]['sha256'], 'qualitySHA256': inputs['quality']['sha256'],
+        'dependencyInventory': dependency_map, 'dependencyInventorySHA256': t.digest(dependency_map),
+        'winningGridSHA256': inputs[grid_name]['sha256'], 'winningSpecialSHA256': inputs[special_name]['sha256'],
+        'expectedTopDownRgbaSHA256': 'b' * 64, 'completeOriginalBankFrames': 1, 'selectedOriginalFrames': 1, 'chosenBlockCounts': counts,
+        'changedNativeBlocks': 4, 'unchangedNativeBlocks': 0,
+        'frameProof': {'colourFailedFrames': 0, 'colourFrameMetricProof': True, 'combinedPairProof': False,
+                       'fullPagePillowDecode': True, 'topDownRgbaSHA256': 'b' * 64, 'frames': 1,
+                       'fullVersusTiledDecodeParityStrips': 1,
+                       'fixedMaskFailedFrames': 1, 'allGateFailedFrames': 1},
+        'files': {filename: inputs[name]['sha256'] for filename, name in [('bindings-before.json', before_name),
+            ('bindings-after.json', after_name), ('selected-block-provenance.json', selected_name),
+            ('changed-native-offsets.json', changed_name), ('frame-metrics.jsonl', 'colourFrames')]}}
+    proof['files']['page0.dds'] = item['newSHA256']
+    proof_path = stage / (evidence + 'colour-proof.json'); t.write(proof_path, proof); bind('colourProof', proof_path)
+    package = {'schema': 'troop_dds_codec_provenance/1', 'kind': 'owned-bc7-block-repair', 'source': item['source'],
+        'sourceSHA256': item['oldSHA256'], 'role': 'colour', 'candidateSHA256': item['newSHA256'],
+        'dimensions': {'logicalWidth': 16, 'logicalHeight': 4, 'physicalWidth': 16, 'physicalHeight': 4},
+        'gateSettings': gates, 'gateSettingsSHA256': t.digest(gates), 'baselineIndexSHA256': t.sha(base / 'index.json'),
+        'producerProof': 'colourProof', 'producerSource': 'colourProducer', 'codecSource': 'codec',
+        'producerInputs': named, 'namedInputs': inputs, 'colour': {'recipe': recipe_name, 'bindingsBefore': before_name,
+            'bindingsAfter': after_name, 'selectedProvenance': selected_name, 'changedOffsets': changed_name, 'frameReport': 'colourFrames'},
+        'dependencyInputs': {**dependency_inputs, 'colourProof': dependency_inputs['producerProof']},
+        'bindingInputs': {'colourProof': {role: name for role, name in named.items()}}}
+    package['namedInputs'] = {**inputs, 'original': original}
+    mapped = repin(package, item); t.check_codec_exception(stage, base, mapped, gates)
+    for key, value in [('validateOnly', True), ('combinedPairProof', True), ('fullCorpusProof', True), ('softwareCompressedPayloadProof', False),
+                       ('encodes', 1), ('portableInputsSchema', 'invented'), ('sourceCommit', '0' * 40)]:
+        changed = copy.deepcopy(proof); changed[key] = value
+        refused(lambda: t.check_colour_codec_proof(paths, inputs, package, changed, target, t.codec_raw_binding(target, item), item, gates),
+                'role-aware colour proof')
+    changed = copy.deepcopy(proof); changed['frameProof']['colourFailedFrames'] = 1
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, changed, target, t.codec_raw_binding(target, item), item, gates), 'role-aware colour proof')
+    changed = copy.deepcopy(proof); changed['frameProof']['fullVersusTiledDecodeParityStrips'] = 0
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, changed, target, t.codec_raw_binding(target, item), item, gates), 'role-aware colour proof')
+    changed = copy.deepcopy(proof); changed['frameProof']['fixedMaskFailedFrames'] = 0
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, changed, target, t.codec_raw_binding(target, item), item, gates), 'fixed-mask failure boundary')
+    changed = copy.deepcopy(proof); changed['chosenBlockCounts']['cpu-x'] = 2
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, changed, target, t.codec_raw_binding(target, item), item, gates), 'changed native set/counts')
+    wrong_role = {**item, 'role': 'white-companion'}
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, target, t.codec_raw_binding(target, item), wrong_role, gates), 'role-aware colour proof')
+    preserved_table = table.read_bytes()
+    table.write_bytes(preserved_table.replace(b'\t16\t4\t', b'\t17\t4\t'))
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, target, t.codec_raw_binding(target, item), item, gates), 'frame identities/bounds')
+    table.write_bytes(preserved_table)
+    table.write_bytes(preserved_table + preserved_table.splitlines(keepends=True)[1])
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, target, t.codec_raw_binding(target, item), item, gates), 'frame identities/bounds')
+    table.write_bytes(preserved_table)
+    real_read = t.codec_read
+    def mutated_special(path):
+        value = real_read(path)
+        if path == paths[special_name]:
+            value['blocks'][0]['originalDDSByteOffset'] += 16
+        return value
+    with patch.object(t, 'codec_read', mutated_special):
+        refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, target, t.codec_raw_binding(target, item), item, gates), 'native orientation/offset')
+    def missing_owned_member(path):
+        value = real_read(path)
+        if path == paths[special_name]:
+            value['blocks'][1]['proof']['candidateIndex'] = 50
+        return value
+    with patch.object(t, 'codec_read', missing_owned_member):
+        refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, target, t.codec_raw_binding(target, item), item, gates), 'owned reviewed source member')
+    wrong = put(stage, evidence + 'colour-wrong-membership.dds', target.read_bytes()[:-1] + b'\x01')
+    refused(lambda: t.check_colour_codec_proof(paths, inputs, package, proof, wrong, t.codec_raw_binding(wrong, item), item, gates), 'exact reviewed member')
+
+
+def installation_context_checks(out):
+    """Consumer integration only; current-capture validator is a declared stub."""
+    root = out / 'installation-context'; root.mkdir()
+    game, stage, original, _, _, plan, _ = fixture(root, 1)
+    current = root / 'explicit-current'; current.mkdir()
+    protected = t.read(original / 'protected-inventory.json')
+    protected['BepInEx/config/foreign.cfg'] = t.hashlib.sha256(b'Reviewed foreign update').hexdigest()
+    stack = t.read(original / 'executable-stack.json')
+    for relative in stack:
+        put(current / 'stack', relative, (original / 'stack' / relative).read_bytes())
+    log_rows = []
+    for n in range(2):
+        target = 'BepInEx/plugins/ByzantineIconBearer/fixture' + str(n) + '.log'
+        log = put(current, 'runtime-log-evidence/' + target, b'Controlled UTF8 runtime evidence\n')
+        log_rows.append({'target': target, 'copy': 'runtime-log-evidence/' + target, 'sha256': t.sha(log), 'bytes': log.stat().st_size})
+    t.write(current / 'runtime-log-evidence.json', {'schema': 'troop_dds_runtime_log_evidence/1', 'records': log_rows})
+    t.write(current / 'index.json', {'schema': 'troop_dds_installation_stack_baseline/1', 'complete': True,
+        'originalArtBaselineIndexSHA256': plan['baselineIndexSHA256'], 'reviewedAuthorizationSHA256': 'a' * 64,
+        'runtimeLogAdditions': 2, 'runtimeLogEvidenceSHA256': t.sha(current / 'runtime-log-evidence.json')})
+    for name in ('capture-state.json', 'drift.json', 'reviewed-unowned-stack-delta.json',
+                 'source-receipt.json', 'original-owned-identity.json'):
+        t.write(current / name, {'fixtureOnly': True})
+    put(current, 'journal.jsonl', b'Controlled current-context consumer fixture\n')
+    t.write(current / 'protected-inventory.json', protected)
+    t.write(current / 'executable-stack.json', stack)
+    helper_data = b'''# Controlled validator boundary; real collector has a separate exact-source suite.
+import hashlib, json
+from pathlib import Path
+def validate_context(original,current,expected):
+    value=json.loads((current/'index.json').read_text())
+    stack=json.loads((current/'executable-stack.json').read_text())
+    for name,fingerprint in stack.items():
+        if hashlib.sha256((current/'stack'/name).read_bytes()).hexdigest()!=fingerprint:
+            raise RuntimeError('Controlled current copy differs')
+    return current/'stack',stack,{'installationStackBaselineIndexSHA256':expected,
+        'installationStackBaselineSchema':value['schema'],
+        'originalArtBaselineIndexSHA256':value['originalArtBaselineIndexSHA256']}
+'''
+    helper = put(stage / 'src', t.REL + '/release/capture_stack.py', helper_data)
+    plan['sourceBindings'][t.REL + '/release/capture_stack.py'] = {
+        'blobSHA256': t.sha(helper), 'exportSHA256': t.sha(helper)}
+    context = {'schema': 'troop_dds_installation_stack_baseline/1', 'indexSHA256': t.sha(current / 'index.json'),
+               'originalArtBaselineIndexSHA256': plan['baselineIndexSHA256'], 'reviewedAuthorizationSHA256': 'a' * 64}
+    plan['installationStackBaseline'] = context
+    loader = t.bound_receipt(stage, plan['evidence']['loader'])
+    transform = t.bound_receipt(stage, loader['transform'])
+    transform['installationStackBaseline'] = {'path': str(current), 'indexSHA256': context['indexSHA256'],
+                                             'schema': context['schema']}
+    transform['originalArtBaseline'] = {'path': str(original), 'indexSHA256': plan['baselineIndexSHA256'],
+                                      'schema': 'troop_dds_baseline/1'}
+    transform_path = t.secure(stage, loader['transform']['source']); t.write(transform_path, transform)
+    loader['transform']['sha256'] = t.sha(transform_path); loader['installationStackBaseline'] = context
+    loader_path = t.secure(stage, plan['evidence']['loader']['source']); t.write(loader_path, loader)
+    plan['evidence']['loader']['sha256'] = t.sha(loader_path)
+    old_context = t.installation_context(stage, {k: v for k, v in plan.items() if k != 'installationStackBaseline'}, original)
+    assert old_context[0] == original and old_context[1] != protected
+    selected = t.installation_context(stage, plan, original, current, context['indexSHA256'])
+    assert selected == (current, protected, stack)
+    # A separate hash/read could execute substituted bytes while disk before/end
+    # remained pinned. Same-length bytes ensure the SHA, not length, refuses them.
+    import builtins
+    probe = '_troop_dds_unreviewed_helper_probe'
+    assert not hasattr(builtins, probe)
+    first_line, remainder = helper_data.split(b'\n', 1)
+    injected_line = ('import builtins; builtins.' + probe + '=True').encode()
+    assert len(injected_line) <= len(first_line)
+    substituted = injected_line.ljust(len(first_line)) + b'\n' + remainder
+    assert len(substituted) == len(helper_data)
+    real_read_bytes = Path.read_bytes
+    def intercepted_bytes(path):
+        return substituted if path == helper else real_read_bytes(path)
+    with patch.object(Path, 'read_bytes', intercepted_bytes):
+        refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'committed plan export')
+    assert not hasattr(builtins, probe)
+    reads = []
+    def second_read_substitution(path):
+        if path == helper:
+            reads.append(path)
+            return helper_data if len(reads) == 1 else substituted
+        return real_read_bytes(path)
+    with patch.object(Path, 'read_bytes', second_read_substitution):
+        assert t.installation_context(stage, plan, original, current, context['indexSHA256']) == selected
+    assert len(reads) == 1 and not hasattr(builtins, probe)
+    t.check_assets(stage, plan, original)  # art and conversion keep the original context
+    refused(lambda: t.installation_context(stage, plan, original), 'Explicit installation stack')
+    refused(lambda: t.installation_context(stage, plan, original, current, '0' * 64), 'Explicit installation stack')
+    plain = {k: v for k, v in plan.items() if k != 'installationStackBaseline'}
+    refused(lambda: t.installation_context(stage, plain, original, current, context['indexSHA256']), 'Unplanned')
+    changed = copy.deepcopy(plan); changed['installationStackBaseline']['schema'] = 'troop_dds_baseline/1'
+    refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'index/schema/context')
+    put(stage / 'src', t.REL + '/release/capture_stack.py', helper_data + b'\n# mutation')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'committed plan export')
+    helper.write_bytes(helper_data)
+    first = next(iter(stack)); saved = (current / 'stack' / first).read_bytes()
+    (current / 'stack' / first).write_bytes(b'Wrong current copy')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'current copy differs')
+    (current / 'stack' / first).write_bytes(saved)
+    changed = copy.deepcopy(plan); changed['installationStackBaseline']['reviewedAuthorizationSHA256'] = 'f' * 64
+    refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
+    log_path = current / log_rows[0]['copy']; original_log = log_path.read_bytes()
+    log_path.write_bytes(b'Changed log')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file differs')
+    log_path.write_bytes(original_log)
+    mutated_log = helper_data.replace(b"    value=json.loads", ("    (current/'" + log_rows[0]['copy'] + "').write_bytes(b'changed')\n    value=json.loads").encode())
+    helper.write_bytes(mutated_log)
+    changed = copy.deepcopy(plan); changed['sourceBindings'][t.REL + '/release/capture_stack.py']['exportSHA256'] = t.sha(helper)
+    refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
+    log_path.write_bytes(original_log)
+    # Alter a bound companion from inside the helper; before/end detection must refuse.
+    mutated = helper_data.replace(b"    value=json.loads", b"    (current/'journal.jsonl').write_bytes(b'changed')\n    value=json.loads")
+    helper.write_bytes(mutated)
+    changed = copy.deepcopy(plan); changed['sourceBindings'][t.REL + '/release/capture_stack.py']['exportSHA256'] = t.sha(helper)
+    refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
 
 
 def canonical_header_census(args):
@@ -603,6 +1191,10 @@ def main():
         bad['codecException']['successfulControl'] = {'source': path, 'sha256': t.sha(stage / path)}
         refused(lambda: t.check_mask_exception(stage, bad), 'BC7')
     results.append('BC7 mask exception binds failed BC3/success BC7 source, exact gates, settings and bytes: PASS')
+    codec_provenance_checks(out)
+    results.append('Portable codec/ZIP, six-source same-offset base, exact owned patch replay and color/white bypass refusal: PASS (synthetic bytes only)')
+    installation_context_checks(out)
+    results.append('Explicit dual-baseline consumer/source/hash/current-copy/before-end controls: PASS (capture validator stub boundary)')
 
     game, stage, base, rows, original, plan, mapping = next_fixture()
     census_path = stage / 'src' / t.REL / 'design/ASSET_CENSUS.json'

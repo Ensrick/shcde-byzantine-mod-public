@@ -12,7 +12,9 @@ from pathlib import Path
 import shutil
 import stat
 import subprocess
+import sys
 import zipfile
+import zlib
 
 import transaction as t
 
@@ -107,6 +109,69 @@ def stable_link(source, target, fingerprint, immutable_root, output):
         raise RuntimeError('Immutable source changed during hardlink preparation')
 
 
+def archive_codec_dds(source, output, receipt, item, game, method='deflated'):
+    """Retain one exact DDS in a bounded private archive; never extract/delete it."""
+    source, output, receipt, game = map(canonical, (source, output, receipt, game))
+    if (not game.is_dir() or any(p.is_relative_to(game) for p in (source, output, receipt))
+            or output == receipt or output.exists() or receipt.exists()
+            or not output.parent.is_dir() or receipt.parent != output.parent):
+        raise RuntimeError('Codec archive requires fresh paired private output outside the game')
+    if method not in ('deflated', 'stored'):
+        raise RuntimeError('Codec archive permits only DEFLATED or STORED')
+    binding = t.codec_raw_binding(source, item)
+    before = (source.stat().st_size, source.stat().st_mtime_ns, t.sha(source))
+    if item['format'] != 'BC7_UNORM' or binding['ddsBytes'] > 148 + 4096 * 4096:
+        raise RuntimeError('Codec archive input exceeds reviewed BC7 page bounds')
+    writer = Path(__file__).resolve()
+    dependency_paths = {Path(sys.executable).resolve(), Path(zipfile.__file__).resolve()}
+    zlib_file = getattr(zlib, '__file__', None)
+    if zlib_file:
+        dependency_paths.add(Path(zlib_file).resolve())
+    python_dll = Path(sys.base_prefix) / f'python{sys.version_info.major}{sys.version_info.minor}.dll'
+    if python_dll.is_file():
+        dependency_paths.add(python_dll.resolve())
+    def dependencies():
+        return {'python': sys.version, 'zlib': zlib.ZLIB_VERSION, 'zlibRuntime': zlib.ZLIB_RUNTIME_VERSION,
+                'zlibModuleOrigin': zlib.__spec__.origin,
+                'files': {str(p): t.sha(canonical(p)) for p in sorted(dependency_paths)}}
+    producer_sha, dependencies_before = t.sha(writer), dependencies()
+    t.ensure_space(output.parent, binding['ddsBytes'] + 65536 + 65536, 'bounded lossless proof archive and receipt')
+    info = zipfile.ZipInfo('payload.dds', (1980, 1, 1, 0, 0, 0))
+    info.create_system = 3
+    info.external_attr = (stat.S_IFREG | 0o444) << 16
+    info.compress_type = zipfile.ZIP_DEFLATED if method == 'deflated' else zipfile.ZIP_STORED
+    info._compresslevel = 9 if method == 'deflated' else None
+    crc = 0
+    with t.codec_dds_stream(source, binding, item) as (bounded, header):
+        with zipfile.ZipFile(output, 'x', compression=info.compress_type, compresslevel=9,
+                             allowZip64=False) as archive:
+            with archive.open(info, 'w', force_zip64=False) as target:
+                target.write(header)
+                crc = zlib.crc32(header, crc)
+                while bounded.used < binding['ddsBytes']:
+                    data = bounded.read(min(1024 * 1024, binding['ddsBytes'] - bounded.used))
+                    target.write(data)
+                    crc = zlib.crc32(data, crc)
+    archived = {**binding, 'storage': 'zip', 'sha256': t.sha(output), 'bytes': output.stat().st_size,
+                'member': 'payload.dds', 'crc32': crc, 'method': method,
+                'compressionLevel': 9 if method == 'deflated' else None}
+    with t.codec_dds_stream(output, archived, item):
+        pass
+    if (before != (source.stat().st_size, source.stat().st_mtime_ns, t.sha(source))
+            or t.sha(writer) != producer_sha or dependencies() != dependencies_before):
+        raise RuntimeError('Codec archive source/writer/dependencies changed')
+    proof = {'schema': 'troop_dds_lossless_dds_archive/1', 'passed': True,
+             'writer': {'source': t.REL + '/release/build_plan.py', 'sha256': producer_sha},
+             'input': {'sha256': binding['ddsSHA256'], 'bytes': binding['ddsBytes'],
+                       'headerSHA256': binding['headerSHA256']},
+             'output': archived, 'dimensions': {'width': item['width'], 'height': item['height']},
+             'dependenciesBefore': dependencies_before, 'dependenciesAfter': dependencies_before,
+             'sourceInputsBeforeAfterStable': True, 'sourceRetained': True,
+             'extractionPerformed': False, 'gameWrites': False}
+    t.write(receipt, proof)
+    return proof
+
+
 def prepare(repo, inputs_path, output, link_dds=False):
     repo, inputs_path, output = map(canonical, (repo, inputs_path, output))
     inputs = t.read(inputs_path)
@@ -124,10 +189,22 @@ def prepare(repo, inputs_path, output, link_dds=False):
     if index.get('complete') is not True or t.sha(baseline / 'index.json') != inputs['baselineIndexSHA256']:
         raise RuntimeError('Canonical captured baseline index differs/incomplete')
     game = canonical(index['game'])
+    current_path, current_sha = inputs.get('installationStackBaseline'), inputs.get('installationStackBaselineIndexSHA256')
+    if (current_path is None) != (current_sha is None):
+        raise RuntimeError('Installation stack root/hash must be supplied together')
+    current = canonical(current_path) if current_path is not None else None
+    installation_binding = None
+    if current is not None:
+        if t.sha(current / 'index.json') != current_sha:
+            raise RuntimeError('Explicit installation stack index hash differs')
+        current_index = t.read(current / 'index.json')
+        installation_binding = {'indexSHA256': current_sha, 'schema': current_index.get('schema'),
+            'originalArtBaselineIndexSHA256': current_index.get('originalArtBaselineIndexSHA256'),
+            'reviewedAuthorizationSHA256': current_index.get('reviewedAuthorizationSHA256')}
     conversion_root, transform_root = map(canonical, (inputs['conversionRoot'], inputs['transformRoot']))
     if output.exists() or output.is_relative_to(game):
         raise RuntimeError('Use a fresh private stage outside the game')
-    for root in (baseline, conversion_root, transform_root):
+    for root in (baseline, conversion_root, transform_root, *([current] if current is not None else [])):
         if root.is_relative_to(game) or output.is_relative_to(root):
             raise RuntimeError('Artifacts/output must be outside the game and distinct')
     conversion_path, transform_path = pinned(inputs['conversion']), pinned(inputs['transform'])
@@ -147,9 +224,21 @@ def prepare(repo, inputs_path, output, link_dds=False):
             {'kind': 'archive', 'target': row['source'], 'before': row['oldSHA256'], 'after': None, 'source': None},
             {'kind': 'add', 'target': row['target'], 'before': None, 'after': row['newSHA256'], 'source': row['target']}])
         if row.get('codecException'):
-            for control in ('failedControl', 'successfulControl'):
-                receipt = row['codecException'][control]
-                artifacts.append((t.secure(conversion_root, receipt['source']), receipt['source'], receipt['sha256'], False))
+            kind = row['codecException'].get('kind')
+            if kind in (None, 'uniform-official'):
+                for control in ('failedControl', 'successfulControl'):
+                    receipt = row['codecException'][control]
+                    artifacts.append((t.secure(conversion_root, receipt['source']), receipt['source'], receipt['sha256'], False))
+            elif kind in ('official-bc7-block-selection', 'owned-bc7-block-repair'):
+                package, paths = t.codec_package(conversion_root, row)
+                bindings = {row['codecException']['proof']['source']: row['codecException']['proof']}
+                for binding in package['namedInputs'].values():
+                    if binding['basis'] == 'proof-evidence':
+                        bindings[binding['source']] = binding
+                for relative in sorted(paths):
+                    artifacts.append((t.secure(conversion_root, relative), relative, bindings[relative]['sha256'], False))
+            else:
+                raise RuntimeError('Unknown codec provenance kind')
     for row in mapping['metadata']:
         artifacts.append((t.secure(conversion_root / 'art', row['target']), 'bundle/' + row['target'], row['newSHA256'], False))
         operations.append({'kind': 'replace', 'target': row['target'], 'before': row['oldSHA256'],
@@ -204,6 +293,7 @@ def prepare(repo, inputs_path, output, link_dds=False):
         reports[name] = {'source': relative, 'sha256': row['sha256']}
     unique = {}
     for source, target, fingerprint, is_dds in artifacts:
+        t.codec_relative(target)
         if target in unique and unique[target] != (source, fingerprint, is_dds):
             raise RuntimeError('Artifact stage target collision')
         unique[target] = (source, fingerprint, is_dds)
@@ -260,6 +350,8 @@ def prepare(repo, inputs_path, output, link_dds=False):
             'nativeGameExecution': False, 'liveAcceptance': 'PENDING',
             'boundaries': ['Production five-provider CLR fixtures retain declared managed native/Unity boundaries',
                            'No GPU pixels, shader execution, native hooks/coexistence or author gameplay acceptance claimed']}
+        if installation_binding is not None:
+            loader['installationStackBaseline'] = installation_binding
         t.write(output / 'evidence/loader.json', loader)
         conversion_binding = {'source': 'mapping.json', 'sha256': inputs['conversion']['sha256']}
         plan = {'schema': 'troop_dds_install_plan/1', 'promotable': True, 'sourceCommit': commit,
@@ -270,6 +362,9 @@ def prepare(repo, inputs_path, output, link_dds=False):
                     'loader': {'source': 'evidence/loader.json', 'sha256': t.sha(output / 'evidence/loader.json')},
                     'maskChannels': mask_binding,
                     'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']}}}
+        if installation_binding is not None:
+            plan['installationStackBaseline'] = installation_binding
+        t.installation_context(output, plan, baseline, current, current_sha)
         print('Validating complete candidate scope, hashes, raw quality and offline evidence', flush=True)
         t.check_assets(output, plan, baseline)
         if t.sha(inputs_path) != t.sha(output / 'build-inputs.json'):

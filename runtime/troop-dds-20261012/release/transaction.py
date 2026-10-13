@@ -5,9 +5,12 @@ install targets, launches the game, changes dependencies, or deletes assets.
 """
 import argparse
 import ast
+import contextlib
 import datetime
 import hashlib
+import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -16,6 +19,8 @@ import stat
 import struct
 import subprocess
 import sys
+import types
+import zipfile
 
 REL = 'runtime/troop-dds-20261012'
 PROVIDERS = {'ByzantinePreview', 'ByzantineUnits', 'ByzantineIconBearerController',
@@ -116,6 +121,77 @@ def check_stack(game, baseline, expected, substitutions=None):
             raise RuntimeError('Preserved executable stack changed: ' + relative)
         if file_hash(game, relative) != substitutions.get(relative, fingerprint):
             raise RuntimeError('Live executable/native bytes changed: ' + relative)
+
+
+def installation_context(stage, plan, original, current=None, expected=None):
+    """Select an explicitly reviewed current native/protected stack, never art."""
+    binding = plan.get('installationStackBaseline')
+    if binding is None:
+        if current is not None or expected is not None:
+            raise RuntimeError('Unplanned installation stack context supplied')
+        return original, read(original / 'protected-inventory.json'), read(original / 'executable-stack.json')
+    keys = {'indexSHA256', 'schema', 'originalArtBaselineIndexSHA256', 'reviewedAuthorizationSHA256'}
+    if (set(binding) != keys or binding.get('schema') != 'troop_dds_installation_stack_baseline/1'
+            or binding.get('originalArtBaselineIndexSHA256') != plan['baselineIndexSHA256']
+            or current is None or expected != binding.get('indexSHA256')):
+        raise RuntimeError('Explicit installation stack index/schema/context differs')
+    current = canonical_absolute(current)
+    if current == original or current.is_relative_to(original) or original.is_relative_to(current):
+        raise RuntimeError('Original art and current stack roots must remain distinct')
+    helper_path = secure(stage / 'src', REL + '/release/capture_stack.py')
+    helper_stat = helper_path.stat()
+    helper_stamp = (helper_stat.st_size, helper_stat.st_mtime_ns)
+    helper_bytes = helper_path.read_bytes()
+    helper_read_stat = helper_path.stat()
+    helper_before = hashlib.sha256(helper_bytes).hexdigest()
+    if (len(helper_bytes) != helper_stamp[0]
+            or (helper_read_stat.st_size, helper_read_stat.st_mtime_ns) != helper_stamp
+            or helper_before != plan['sourceBindings'][REL + '/release/capture_stack.py']['exportSHA256']):
+        raise RuntimeError('Installation stack helper differs from committed plan export')
+    context_names = ('index.json', 'capture-state.json', 'protected-inventory.json', 'executable-stack.json',
+                     'drift.json', 'reviewed-unowned-stack-delta.json', 'source-receipt.json',
+                     'journal.jsonl', 'original-owned-identity.json')
+    current_index = read(secure(current, 'index.json'))
+    if sha(current / 'index.json') != expected:
+        raise RuntimeError('Explicit installation stack index changed')
+    if current_index.get('runtimeLogAdditions', 0):
+        evidence_path = secure(current, 'runtime-log-evidence.json')
+        runtime_evidence = read(evidence_path)
+        records = runtime_evidence.get('records', [])
+        if (current_index.get('runtimeLogAdditions') != 2
+                or sha(evidence_path) != current_index.get('runtimeLogEvidenceSHA256')
+                or runtime_evidence.get('schema') != 'troop_dds_runtime_log_evidence/1' or len(records) != 2
+                or len({r.get('copy', '').casefold() for r in records}) != 2):
+            raise RuntimeError('Installation stack exact runtime log evidence differs')
+        for row in records:
+            codec_relative(row.get('target')); codec_relative(row.get('copy'))
+            if row['copy'] != 'runtime-log-evidence/' + row['target']:
+                raise RuntimeError('Installation stack runtime log copy path differs')
+            codec_ref(current, {'source': row['copy'], 'sha256': row['sha256'], 'bytes': row['bytes']})
+        context_names += ('runtime-log-evidence.json', *(r['copy'] for r in records))
+    context_before = {name: (sha(secure(current, name)), secure(current, name).stat().st_size,
+                            secure(current, name).stat().st_mtime_ns) for name in context_names}
+    helper = types.ModuleType('exact_committed_stack_context')
+    helper.__file__ = str(helper_path)
+    exec(compile(helper_bytes, str(helper_path), 'exec'), helper.__dict__)
+    _, stack, context = helper.validate_context(original, current, expected)
+    index = read(current / 'index.json')
+    actual = {'indexSHA256': context['installationStackBaselineIndexSHA256'],
+              'schema': context['installationStackBaselineSchema'],
+              'originalArtBaselineIndexSHA256': context['originalArtBaselineIndexSHA256'],
+              'reviewedAuthorizationSHA256': index['reviewedAuthorizationSHA256']}
+    aggregate = bound_receipt(stage, plan['evidence']['loader'])
+    transform = bound_receipt(stage, aggregate['transform'])
+    transform_context = transform.get('installationStackBaseline', {})
+    if (transform_context.get('indexSHA256') != expected or transform_context.get('schema') != binding['schema']
+            or canonical_absolute(transform_context.get('path', '')) != current):
+        raise RuntimeError('Transform did not bind the explicit current installation stack')
+    if (actual != binding or sha(helper_path) != helper_before or sha(current / 'index.json') != expected
+            or (helper_path.stat().st_size, helper_path.stat().st_mtime_ns) != helper_stamp
+            or context_before != {name: (sha(secure(current, name)), secure(current, name).stat().st_size,
+                                        secure(current, name).stat().st_mtime_ns) for name in context_names}):
+        raise RuntimeError('Installation stack exact binding/source changed')
+    return current, read(current / 'protected-inventory.json'), stack
 
 
 def check_dds(path, row):
@@ -272,8 +348,7 @@ def check_assets(stage, plan, baseline):
         if item['role'] == 'mask':
             if item['format'] == 'BC1_UNORM' and scope[source]['fractionalAlphaPixels'] != 0:
                 raise RuntimeError('BC1 mask cannot discard captured fractional alpha')
-            if item['format'] == 'BC7_UNORM':
-                check_mask_exception(stage, item, gates)
+        check_codec_exception(stage, baseline, item, gates)
         if (by_target.get(source, {}).get('kind') != 'archive'
                 or by_target.get(target, {}).get('kind') != 'add'
                 or by_target[source]['before'] != item['oldSHA256']
@@ -285,6 +360,13 @@ def check_assets(stage, plan, baseline):
     if ({r['target'] for r in rows if r['kind'] == 'archive'} != required_archives
             or {r['target'] for r in rows if r['kind'] == 'add'} != required_adds):
         raise RuntimeError('DDS/archive operation set differs from complete mapping')
+    codec_files = set()
+    for item in mapping['files']:
+        codec_files.update(codec_evidence_files(stage, item))
+    codec_root = secure(stage, 'evidence/codec')
+    actual_codec_files = {p.relative_to(stage).as_posix() for p in codec_root.rglob('*') if p.is_file()}
+    if actual_codec_files != codec_files:
+        raise RuntimeError('Codec evidence contains undeclared/missing files')
     metadata_targets = set()
     for item in mapping['metadata']:
         r = by_target.get(item['target'], {})
@@ -550,6 +632,13 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
             or transform.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
             or transform.get('assetContractSHA256') != plan['conversionMapping']['sha256']):
         raise RuntimeError('Exact loader transform build receipt required')
+    if plan.get('installationStackBaseline') is not None:
+        current = plan['installationStackBaseline']
+        if (aggregate.get('installationStackBaseline') != current
+                or transform.get('originalArtBaseline', {}).get('indexSHA256') != plan['baselineIndexSHA256']
+                or transform.get('installationStackBaseline', {}).get('indexSHA256') != current['indexSHA256']
+                or transform.get('installationStackBaseline', {}).get('schema') != current['schema']):
+            raise RuntimeError('Loader evidence original/current stack context differs')
     required_inputs = {p for p in plan['sourceBindings'] if
                        (p.startswith(REL + '/transform/') and Path(p).suffix in ('.cs', '.csproj', '.py'))
                        or (p.startswith(REL + '/loader/') and Path(p).parent.as_posix() == REL + '/loader' and Path(p).suffix == '.cs')}
@@ -788,6 +877,835 @@ def check_mask_exception(stage, item, gate_settings=None):
             or receipts[1].get('settings') != exception['settings']
             or receipts[1].get('candidateSHA256') != item['newSHA256']):
         raise RuntimeError('BC7 exception must preserve quality gates and bind actual encoder/candidate')
+
+
+def codec_relative(value):
+    if (not isinstance(value, str) or not value or '\\' in value or ':' in value or '\0' in value
+            or value.startswith('/') or any(p in ('', '.', '..') or p[-1:] in ('.', ' ')
+                                           for p in value.split('/'))):
+        raise RuntimeError('Noncanonical codec relative path')
+    if any(re.fullmatch(r'(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?', p)
+           for p in value.split('/')):
+        raise RuntimeError('Reserved codec path')
+    return value
+
+
+def codec_ref(root, row):
+    codec_relative(row.get('source'))
+    if not re.fullmatch('[0-9a-f]{64}', row.get('sha256', '')):
+        raise RuntimeError('Codec binding lacks exact SHA256')
+    if type(row.get('bytes')) is not int or row['bytes'] < 0:
+        raise RuntimeError('Codec binding lacks exact byte length')
+    path = secure(root, row['source'])
+    if not path.is_file() or path.stat().st_size != row['bytes'] or sha(path) != row['sha256']:
+        raise RuntimeError('Codec bound file differs')
+    return path
+
+
+def codec_read(path):
+    if path.stat().st_size > 64 * 1024 * 1024:
+        raise RuntimeError('Codec JSON metadata size bound exceeded')
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise RuntimeError('Duplicate codec JSON key')
+            result[key] = value
+        return result
+    return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
+
+
+def codec_package(root, item):
+    exception = item.get('codecException', {})
+    binding = exception.get('proof', {})
+    if not exception.get('reason') or not isinstance(binding.get('source'), str) or not binding['source'].startswith('evidence/codec/'):
+        raise RuntimeError('Codec provenance requires exact reason/proof namespace')
+    path = codec_ref(root, binding)
+    package = codec_read(path)
+    codec_ref(root, binding)
+    if (package.get('schema') != 'troop_dds_codec_provenance/1'
+            or package.get('kind') != exception['kind'] or package.get('source') != item['source']
+            or package.get('sourceSHA256') != item['oldSHA256'] or package.get('role') != item['role']
+            or package.get('candidateSHA256') != item['newSHA256']):
+        raise RuntimeError('Codec package differs from exact mapped row')
+    inputs = package.get('namedInputs', {})
+    if not inputs or any(not re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', name) for name in inputs):
+        raise RuntimeError('Codec named inputs missing/noncanonical')
+    evidence = [binding['source']]
+    for row in inputs.values():
+        codec_relative(row.get('source'))
+        if row.get('basis') not in ('baseline-art', 'baseline-index', 'source-export', 'proof-evidence'):
+            raise RuntimeError('Unknown codec input basis')
+        if row['basis'] == 'baseline-index' and row['source'] != 'index.json':
+            raise RuntimeError('Codec baseline-index basis is limited to index.json')
+        if row['basis'] == 'proof-evidence':
+            if not row['source'].startswith('evidence/codec/'):
+                raise RuntimeError('Codec input outside proof namespace')
+            codec_ref(root, row)
+            evidence.append(row['source'])
+    # Repeated roles may share one exact artifact; conflicting aliases cannot.
+    identities = {}
+    for row in [binding, *[r for r in inputs.values() if r['basis'] == 'proof-evidence']]:
+        key = row['source'].casefold()
+        if key in identities and identities[key] != row:
+            raise RuntimeError('Codec evidence alias/case collision')
+        identities[key] = row
+    return package, set(evidence)
+
+
+def codec_evidence_files(root, item):
+    kind = item.get('codecException', {}).get('kind')
+    if kind in ('official-bc7-block-selection', 'owned-bc7-block-repair'):
+        return codec_package(root, item)[1]
+    return set()
+
+
+def codec_inputs(stage, baseline, package):
+    result = {}
+    for name, row in package['namedInputs'].items():
+        root = {'baseline-art': baseline / 'art', 'baseline-index': baseline,
+                'source-export': stage / 'src', 'proof-evidence': stage}[row['basis']]
+        result[name] = codec_ref(root, row)
+    return result
+
+
+def check_codec_dependency_inputs(paths, inputs, package, role, inventory):
+    files = inventory.get('files', {})
+    correspondence = package.get('dependencyInputs', {}).get(role, {})
+    if not files or set(correspondence) != set(files):
+        raise RuntimeError('Codec portable dependency correspondence incomplete')
+    if 'inventorySHA256' in inventory and inventory['inventorySHA256'] != digest(files):
+        raise RuntimeError('Codec producer dependency inventory digest differs')
+    for original, name in correspondence.items():
+        fingerprint = files[original] if isinstance(files[original], str) else files[original].get('sha256')
+        if (name not in paths or inputs[name].get('basis') != 'proof-evidence'
+                or inputs[name].get('sha256') != fingerprint):
+            raise RuntimeError('Codec portable dependency bytes differ')
+
+
+def check_codec_binding_inputs(inputs, package, role, original):
+    correspondence = package.get('bindingInputs', {}).get(role, {})
+    if not original or set(correspondence) != set(original):
+        raise RuntimeError('Codec complete actual input correspondence missing')
+    for path, name in correspondence.items():
+        if name not in inputs or inputs[name].get('ddsSHA256', inputs[name]['sha256']) != original[path]:
+            raise RuntimeError('Codec actual bound input identity differs')
+
+
+def codec_input_item(binding, item):
+    width, height = binding.get('ddsWidth', item['width']), binding.get('ddsHeight', item['height'])
+    if type(width) is not int or type(height) is not int or width % 4 or height % 4:
+        raise RuntimeError('Codec input physical dimensions invalid')
+    return {**item, 'width': width, 'height': height, 'payloadBytes': width // 4 * (height // 4) * 16}
+
+
+def check_codec_archives(paths, inputs, item, package):
+    for name, binding in inputs.items():
+        dds_item = codec_input_item(binding, item)
+        if binding.get('storage') == 'raw':
+            with codec_dds_stream(paths[name], binding, dds_item):
+                pass
+            continue
+        if binding.get('storage') != 'zip':
+            continue
+        if binding.get('archiveReceipt') not in paths or binding.get('archiveWriter') not in inputs:
+            raise RuntimeError('Lossless codec archive lacks writer/receipt roles')
+        receipt = codec_read(paths[binding['archiveReceipt']])
+        writer = inputs[binding['archiveWriter']]
+        expected_input = {'sha256': binding['ddsSHA256'], 'bytes': binding['ddsBytes'],
+                          'headerSHA256': binding['headerSHA256']}
+        output = receipt.get('output', {})
+        keys = ('storage', 'sha256', 'bytes', 'ddsSHA256', 'ddsBytes', 'headerSHA256', 'member', 'crc32')
+        if (receipt.get('schema') != 'troop_dds_lossless_dds_archive/1' or receipt.get('passed') is not True
+                or writer.get('basis') != 'source-export' or writer.get('source') != REL + '/release/build_plan.py'
+                or receipt.get('writer') != {'source': writer['source'], 'sha256': writer['sha256']}
+                or receipt.get('input') != expected_input
+                or receipt.get('dimensions') != {'width': dds_item['width'], 'height': dds_item['height']}
+                or any(output.get(k) != binding.get(k) for k in keys)
+                or output.get('method') not in ('stored', 'deflated')
+                or output.get('compressionLevel') != (9 if output['method'] == 'deflated' else None)
+                or receipt.get('sourceInputsBeforeAfterStable') is not True
+                or receipt.get('sourceRetained') is not True or receipt.get('extractionPerformed') is not False
+                or receipt.get('gameWrites') is not False or not receipt.get('dependenciesBefore')
+                or receipt.get('dependenciesBefore') != receipt.get('dependenciesAfter')):
+            raise RuntimeError('Lossless codec archive actual writer/receipt differs')
+        check_codec_dependency_inputs(paths, inputs, package, binding['archiveReceipt'], receipt['dependenciesBefore'])
+        with codec_dds_stream(paths[name], binding, dds_item):
+            pass
+
+
+@contextlib.contextmanager
+def codec_dds_stream(path, binding, item):
+    """Bound raw/one-member lossless DDS; no extraction or unbounded inflate."""
+    size = 148 + item['width'] // 4 * (item['height'] // 4) * 16
+    if (item['format'] != 'BC7_UNORM' or binding.get('ddsBytes') != size
+            or not 4 <= item['width'] <= 4096 or not 4 <= item['height'] <= 4096):
+        raise RuntimeError('Codec DDS dimensions/length differ')
+    if not re.fullmatch('[0-9a-f]{64}', binding.get('ddsSHA256', '')) or not re.fullmatch('[0-9a-f]{64}', binding.get('headerSHA256', '')):
+        raise RuntimeError('Codec DDS content/header hash missing')
+    before = path.stat()
+    if before.st_size != binding['bytes'] or sha(path) != binding['sha256']:
+        raise RuntimeError('Codec DDS archive/raw binding differs')
+    storage = binding.get('storage')
+    archive = None
+    if storage == 'raw':
+        if binding['bytes'] != size or binding['sha256'] != binding['ddsSHA256']:
+            raise RuntimeError('Raw codec DDS identity differs')
+        stream = path.open('rb')
+    elif storage == 'zip':
+        if before.st_size > size + 65536 or binding.get('member') != 'payload.dds':
+            raise RuntimeError('Codec archive size/member bound differs')
+        try:
+            archive = zipfile.ZipFile(path)
+        except zipfile.BadZipFile as error:
+            raise RuntimeError('Malformed codec DDS archive') from error
+        members = archive.infolist()
+        if len(members) != 1:
+            archive.close()
+            raise RuntimeError('Codec archive requires exactly one regular member')
+        entry = members[0]
+        mode = entry.external_attr >> 16
+        if (entry.filename != 'payload.dds' or entry.is_dir() or not stat.S_ISREG(mode)
+                or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                or entry.flag_bits & ~0x800 or entry.file_size != size
+                or entry.compress_size > size + 65536 or entry.extra or entry.comment or archive.comment
+                or type(binding.get('crc32')) is not int or entry.CRC != binding['crc32']):
+            archive.close()
+            raise RuntimeError('Codec archive member/type/method/CRC/size invalid')
+        stream = archive.open(entry, 'r')
+    else:
+        raise RuntimeError('Unsupported codec DDS storage')
+    class BoundStream:
+        def __init__(self):
+            self.used = 0
+            self.hash = hashlib.sha256()
+        def read(self, count):
+            if type(count) is not int or count < 0 or count > size - self.used:
+                raise RuntimeError('Codec DDS streaming bound exceeded')
+            data = stream.read(count)
+            if len(data) != count:
+                raise RuntimeError('Truncated codec DDS stream')
+            self.used += count
+            self.hash.update(data)
+            return data
+    bound = BoundStream()
+    try:
+        header = bound.read(148)
+        class HeaderFile:
+            def open(self, _):
+                return io.BytesIO(header)
+            def stat(self):
+                return types.SimpleNamespace(st_size=size)
+        check_dds(HeaderFile(), item)
+        if hashlib.sha256(header).hexdigest() != binding['headerSHA256']:
+            raise RuntimeError('Codec DDS header hash differs')
+        yield bound, header
+        while bound.used < size:
+            bound.read(min(1024 * 1024, size - bound.used))
+        if stream.read(1) or bound.hash.hexdigest() != binding['ddsSHA256']:
+            raise RuntimeError('Codec DDS overflow/content SHA differs')
+    except (zipfile.BadZipFile, EOFError) as error:
+        raise RuntimeError('Codec DDS archive stream/CRC invalid') from error
+    finally:
+        stream.close()
+        if archive is not None:
+            archive.close()
+    after = path.stat()
+    if ((before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)
+            or sha(path) != binding['sha256']):
+        raise RuntimeError('Codec DDS input changed during streaming')
+
+
+def codec_raw_binding(path, item):
+    with path.open('rb') as stream:
+        header = stream.read(148)
+    return {'storage': 'raw', 'sha256': sha(path), 'bytes': path.stat().st_size,
+            'ddsSHA256': sha(path), 'ddsBytes': path.stat().st_size,
+            'ddsWidth': item['width'], 'ddsHeight': item['height'],
+            'headerSHA256': hashlib.sha256(header).hexdigest()}
+
+
+def check_codec_selection(paths, inputs, selection, target, target_binding, item, require_pass, gates, package):
+    proof = codec_read(paths[selection['proof']])
+    producer = inputs[selection['producerSource']]
+    quality = inputs[selection['frozenQuality']]
+    recipe = inputs[selection['recipe']]
+    encoder = inputs[selection['encoderPin']]
+    recipe_value = codec_read(paths[selection['recipe']])
+    encoder_value = codec_read(paths[selection['encoderPin']])
+    if (producer.get('basis') != 'source-export' or producer.get('source') != REL + '/conversion/block_select.py'
+            or quality.get('basis') != 'source-export' or quality.get('source') != REL + '/conversion/quality.py'
+            or encoder.get('basis') != 'source-export' or encoder.get('source') != REL + '/conversion/encoder-pin.json'
+            or proof.get('encoderSHA256') != encoder_value.get('sha256')
+            or proof.get('selectorSHA256') != producer['sha256'] or proof.get('frozenQualitySHA256') != quality['sha256']
+            or proof.get('recipeSHA256') != recipe['sha256'] or proof.get('gateSettings') != gates
+            or proof.get('gateSettingsSHA256') != digest(gates)):
+        raise RuntimeError('Official selection actual producer/quality/recipe differs')
+    if (proof.get('schema') != 'troop_dds_mask_block_selection_proof/1' or item['role'] != 'mask'
+            or proof.get('source') != item['source'] or proof.get('sourceSHA256') != item['oldSHA256']
+            or proof.get('candidateSHA256') != target_binding['ddsSHA256']
+            or proof.get('candidateHeaderSHA256') != target_binding['headerSHA256']
+            or proof.get('everySelectedBlockEqualsOfficialSameNativeOffset') is not True
+            or proof.get('everyDecodedPixelEqualsSelectedOfficialBlock') is not True
+            or proof.get('everyBlockRawAlphaMaxAtMost64') is not True
+            or (require_pass and (proof.get('passed') is not True or proof.get('originalFailedFrames') != 0
+                                 or proof.get('supplementalFailedFrames') != 0 or proof.get('maskRawAlphaPassed') is not True))):
+        raise RuntimeError('Actual official selection proof differs/failed')
+    check_codec_dependency_inputs(paths, inputs, package, selection['proof'], proof.get('dependencies', {}))
+    check_codec_binding_inputs(inputs, package, selection['proof'], proof.get('inputs', {}))
+    candidates = selection.get('candidates', [])
+    if (len(candidates) != 6 or len({r['id'] for r in candidates}) != 6
+            or len({r['dds'] for r in candidates}) != 6
+            or len(proof.get('candidateEncodes', [])) != 6):
+        raise RuntimeError('Official selection requires exact six-source ensemble')
+    choice_path = paths[selection['choiceMap']]
+    count = item['width'] // 4 * (item['height'] // 4)
+    choices = choice_path.read_bytes()
+    if len(choices) != count or any(v >= 6 for v in choices) or sha(choice_path) != proof.get('chosenNativeIndicesSHA256'):
+        raise RuntimeError('Official native choice-map count/indices/hash differ')
+    for index, (candidate, actual) in enumerate(zip(candidates, proof['candidateEncodes'])):
+        name, control_name = candidate['dds'], candidate['control']
+        descriptor = inputs[name]
+        control = codec_read(paths[control_name])
+        recipe_candidates = recipe_value.get('encodes', [])
+        if len(recipe_candidates) != 6 or recipe_candidates[index].get('id') != candidate['id']:
+            raise RuntimeError('Official selection recipe candidate order differs')
+        original = recipe_candidates[index]
+        names = original.get('bindingNames', {})
+        control_bindings = control.get('bindings', {})
+        roles = {'encoder': encoder_value['sha256'], 'sourceMask': item['oldSHA256'],
+                 'sourceColour': recipe_value.get('colourSourceSHA256'),
+                 'frozenQuality': quality['sha256'], 'preparedInput': recipe_value.get('preparedFileSHA256')}
+        settings = control.get('settings', {})
+        required_settings = {'format': 'BC7_UNORM', 'mipLevels': 1, 'forceDx10': True, 'vflip': True,
+                             'ignoreSrgb': True, 'separateAlpha': False, 'premultiply': False, 'backend': 'gpu',
+                             'adapterIndex': 0, 'compressionBackend': 'gpu', 'alphaModeFromEncoder': 1,
+                             'headerNormalized': False, 'uniformBcWeights': False, 'singleProc': True,
+                             'blockCompressionFlags': 'x', 'extraBC7Modes': [0, 2]}
+        if (candidate['id'] != actual['id'] or descriptor['ddsSHA256'] != actual['sha256']
+                or inputs[control_name]['sha256'] != actual['control']['sha256']
+                or control.get('schema') != 'troop_dds_mask_codec_control/1'
+                or control.get('source') != item['source'] or control.get('sourceSHA256') != item['oldSHA256']
+                or control.get('candidateSHA256') != descriptor['ddsSHA256']
+                or control.get('format') != 'BC7_UNORM' or control.get('settings') != actual['settings']
+                or control.get('gateSettings') != proof.get('gateSettings')
+                or control.get('gateSettingsSHA256') != digest(gates)
+                or original.get('sha256') != descriptor['ddsSHA256']
+                or original.get('control', {}).get('sha256') != inputs[control_name]['sha256']
+                or set(names) != set(roles) or any(control_bindings.get(names[k]) != v for k, v in roles.items())
+                or any(not re.fullmatch('[0-9a-f]{64}', v or '') for v in roles.values())
+                or any(settings.get(k) != v for k, v in required_settings.items())
+                or settings.get('alphaWeight') != original.get('alphaWeight')):
+            raise RuntimeError('Official selection ensemble/control identity differs')
+        with codec_dds_stream(paths[name], descriptor, item) as (official, header), \
+                codec_dds_stream(target, target_binding, item) as (selected, selected_header):
+            if header != selected_header:
+                raise RuntimeError('Official selection header/layout differs')
+            for start in range(0, count, 65536):
+                length = min(65536, count - start)
+                source_bytes, target_bytes = official.read(length * 16), selected.read(length * 16)
+                for block in range(length):
+                    if choices[start + block] == index and source_bytes[block * 16:block * 16 + 16] != target_bytes[block * 16:block * 16 + 16]:
+                        raise RuntimeError('Selected block is not official at same native offset')
+        if proof.get('chosenCounts', {}).get(candidate['id']) != choices.count(index):
+            raise RuntimeError('Official selection contribution counts differ')
+    return proof
+
+
+def check_codec_replacements(paths, inputs, package, proof, target, target_binding, item):
+    base_name, patch_name = package['base'], package['patches']
+    base_binding, base = inputs[base_name], paths[base_name]
+    records = proof.get('replacements', [])
+    offsets = [r.get('nativeByteOffset') for r in records]
+    if (not records or any(type(v) is not int for v in offsets) or offsets != sorted(set(offsets))
+            or any(v < 148 or (v - 148) % 16 or v + 16 > target_binding['ddsBytes'] for v in offsets)):
+        raise RuntimeError('Owned patch native offsets duplicate/out of range')
+    patch = paths[patch_name].read_bytes()
+    if len(patch) != len(records) * 16:
+        raise RuntimeError('Owned patch payload count/length differs')
+    by_index = {(r['nativeByteOffset'] - 148) // 16: (r, patch[n * 16:n * 16 + 16]) for n, r in enumerate(records)}
+    official_names = {r['dds'] for r in package['selection']['candidates']}
+    official_checks = {}
+    reconstructed = hashlib.sha256()
+    with codec_dds_stream(base, base_binding, item) as (original, header), \
+            codec_dds_stream(target, target_binding, item) as (final, final_header):
+        if header != final_header:
+            raise RuntimeError('Owned repair changed original header')
+        reconstructed.update(header)
+        count = item['width'] // 4 * (item['height'] // 4)
+        for start in range(0, count, 65536):
+            length = min(65536, count - start)
+            a, b = original.read(length * 16), final.read(length * 16)
+            expected = bytearray(a)
+            for n in range(length):
+                index = start + n
+                before, after = a[n * 16:n * 16 + 16], b[n * 16:n * 16 + 16]
+                if index not in by_index:
+                    if before != after:
+                        raise RuntimeError('Owned repair changed unlisted native block')
+                    continue
+                row, payload = by_index[index]
+                if (before == payload or after != payload or hashlib.sha256(before).hexdigest() != row.get('oldPayloadSHA256')
+                        or hashlib.sha256(payload).hexdigest() != row.get('payloadSHA256')
+                        or row.get('payloadHex') != payload.hex()):
+                    raise RuntimeError('Owned changed-set/payload identity differs')
+                if row.get('blockTopDown') != {'x': index % (item['width'] // 4),
+                                              'y': item['height'] // 4 - 1 - index // (item['width'] // 4)}:
+                    raise RuntimeError('Owned native offset/orientation differs')
+                if row.get('kind') == 'owned':
+                    mode = row.get('mode')
+                    if type(mode) is not int or mode not in (4, 5) or payload[0] & ((1 << (mode + 1)) - 1) != 1 << mode:
+                        raise RuntimeError('Owned BC7 mode/prefix invalid')
+                    if not re.fullmatch('[0-9a-f]{64}', row.get('sourceNativePixelSHA256', '')):
+                        raise RuntimeError('Owned patch lacks original pixel identity')
+                    if item['role'] == 'mask' and not re.fullmatch('[0-9a-f]{64}', row.get('pairedAlphaNativeSHA256', '')):
+                        raise RuntimeError('Owned mask patch lacks paired alpha identity')
+                elif row.get('kind') == 'official':
+                    name = next((r['dds'] for r in package['selection']['candidates'] if r['id'] == row.get('officialId')), None)
+                    if name not in official_names:
+                        raise RuntimeError('Official repair contribution lacks ensemble provenance')
+                    official_checks.setdefault(name, {})[index] = payload
+                else:
+                    raise RuntimeError('Unknown owned repair contribution kind')
+                expected[n * 16:n * 16 + 16] = payload
+            if bytes(expected) != b:
+                raise RuntimeError('Owned repair byte replay differs')
+            reconstructed.update(expected)
+    if reconstructed.hexdigest() != item['newSHA256']:
+        raise RuntimeError('Owned final reconstructed SHA differs')
+    for name, blocks in official_checks.items():
+        with codec_dds_stream(paths[name], inputs[name], item) as (official, header):
+            if header != final_header:
+                raise RuntimeError('Official repair contribution header differs')
+            for start in range(0, count, 65536):
+                length = min(65536, count - start)
+                data = official.read(length * 16)
+                for n in range(length):
+                    if start + n in blocks and blocks[start + n] != data[n * 16:n * 16 + 16]:
+                        raise RuntimeError('Official repair block not at same native offset')
+
+
+def check_colour_codec_proof(paths, inputs, package, proof, target, target_binding, item, gates):
+    """Actual colour assembler contract; fixed-mask RED is retained explicitly."""
+    source, codec = inputs[package['producerSource']], inputs[package['codecSource']]
+    roles = package.get('producerInputs', {})
+    output = package.get('colour', {})
+    frame_proof = proof.get('frameProof', {})
+    if (item['role'] != 'colour' or proof.get('schema') != 'troop_dds_colour_repair/1'
+            or proof.get('role') != 'colour' or proof.get('baseKind') != 'official_gpu_wholepage'
+            or proof.get('source') != item['source'] or proof.get('sourceSHA256') != item['oldSHA256']
+            or proof.get('producerSHA256') != source['sha256'] or proof.get('codecSHA256') != codec['sha256']
+            or source['source'] != REL + '/conversion/colour_repair.py' or source['basis'] != 'source-export'
+            or codec['source'] != REL + '/conversion/block_codec.py' or codec['basis'] != 'source-export'
+            or proof.get('originalCodecSHA256') != hashlib.sha256(paths[package['codecSource']].read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+            or literal_assignment(paths[package['producerSource']], 'SOURCE') != item['source']
+            or proof.get('gateSettingsSHA256') != digest(gates)
+            or proof.get('portableInputsSchema') != 'troop_dds_portable_inputs/3'
+            or not re.fullmatch('[0-9a-f]{40}', proof.get('sourceCommit', '')) or proof.get('sourceCommit') == '0' * 40
+            or proof.get('originalArtBaselineIndexSHA256') != package['baselineIndexSHA256']
+            or proof.get('targetSHA256') != item['newSHA256'] or proof.get('headerSHA256') != target_binding['headerSHA256']
+            or proof.get('validateOnly') is not False or proof.get('validatedSourceProvenance') is not True
+            or proof.get('sourceInputsDependenciesUnchanged') is not True or proof.get('headerUnchanged') is not True
+            or proof.get('everyBlockExactReviewedMember') is not True or proof.get('assembledPayloads') != 1
+            or proof.get('softwareCompressedPayloadProof') is not True or proof.get('colourFrameMetricProof') is not True
+            or any(proof.get(k) is not False for k in ('combinedPairProof', 'fullCorpusProof', 'releaseProof', 'installed'))
+            or proof.get('liveAcceptancePending') is not True or proof.get('sourcePixelChanges') != 0 or proof.get('gateChanges') != 0
+            or proof.get('encodes') != 0
+            or frame_proof.get('colourFailedFrames') != 0 or frame_proof.get('colourFrameMetricProof') is not True
+            or frame_proof.get('combinedPairProof') is not False or frame_proof.get('fullPagePillowDecode') is not True
+            or frame_proof.get('fullVersusTiledDecodeParityStrips') != (item['height'] + 127) // 128
+            or not re.fullmatch('[0-9a-f]{64}', proof.get('expectedTopDownRgbaSHA256', ''))
+            or frame_proof.get('topDownRgbaSHA256') != proof.get('expectedTopDownRgbaSHA256')):
+        raise RuntimeError('Actual role-aware colour proof is incomplete/failed or claims combined acceptance')
+    if set(roles) != set(proof.get('namedInputs', {})) or not roles:
+        raise RuntimeError('Colour portable producer roles incomplete')
+    for role, name in roles.items():
+        row = proof['namedInputs'][role]
+        codec_relative(row.get('source'))
+        if row.get('container') != 'raw' or inputs[name].get('ddsSHA256', inputs[name]['sha256']) != row.get('sha256'):
+            raise RuntimeError('Colour original named input identity differs')
+    if (inputs[roles['sourceColour']].get('basis') != 'baseline-art'
+            or inputs[roles['sourceColour']].get('source') != item['source']
+            or inputs[roles['quality']].get('basis') != 'source-export'
+            or inputs[roles['quality']].get('source') != REL + '/conversion/quality.py'
+            or inputs[roles['quality']]['sha256'] != proof.get('qualitySHA256')):
+        raise RuntimeError('Colour original art/frozen quality binding differs')
+    recipe = codec_read(paths[output['recipe']])
+    if (recipe.get('schema') != 'troop_dds_colour_repair_recipe/1' or inputs[output['recipe']]['sha256'] != proof.get('recipeSHA256')
+            or recipe.get('role') != 'colour' or recipe.get('baseKind') != proof['baseKind']
+            or recipe.get('source') != item['source'] or recipe.get('sourceCommit') != proof['sourceCommit']
+            or recipe.get('originalArtBaselineIndexSHA256') != package['baselineIndexSHA256']
+            or recipe.get('originalCodecSHA256') != proof['originalCodecSHA256']
+            or recipe.get('virtualTopDownRgbaSHA256') != proof['expectedTopDownRgbaSHA256']
+            or recipe.get('gateSettingsSHA256') != proof['gateSettingsSHA256']
+            or recipe.get('dependencyInventorySHA256') != proof.get('dependencyInventorySHA256')
+            or recipe.get('sourceBindings') != proof.get('sourceBindings') or recipe.get('namedInputs') != proof['namedInputs']):
+        raise RuntimeError('Colour actual recipe/source inventory differs')
+    if set(proof.get('sourceBindings', {})) != {'colour_repair.py', 'block_codec.py'}:
+        raise RuntimeError('Colour actual executed source set differs')
+    for filename, name in (('colour_repair.py', package['producerSource']), ('block_codec.py', package['codecSource'])):
+        row = proof['sourceBindings'][filename]
+        codec_relative(row.get('source'))
+        if row.get('sha256') != inputs[name]['sha256']:
+            raise RuntimeError('Colour actual executed source differs')
+    before, after = codec_read(paths[output['bindingsBefore']]), codec_read(paths[output['bindingsAfter']])
+    if not before or before != after:
+        raise RuntimeError('Colour actual source before/end inventory differs')
+    check_codec_binding_inputs(inputs, package, package['producerProof'], {p: r['sha256'] for p, r in before.items()})
+    dependencies = proof.get('dependencyInventory', {})
+    if digest(dependencies) != proof.get('dependencyInventorySHA256'):
+        raise RuntimeError('Colour dependency digest differs')
+    check_codec_dependency_inputs(paths, inputs, package, package['producerProof'], {'files': dependencies})
+    for filename, name in (('bindings-before.json', output['bindingsBefore']), ('bindings-after.json', output['bindingsAfter']),
+                           ('selected-block-provenance.json', output['selectedProvenance']),
+                           ('changed-native-offsets.json', output['changedOffsets']), ('frame-metrics.jsonl', output['frameReport'])):
+        if proof.get('files', {}).get(filename) != inputs[name]['sha256']:
+            raise RuntimeError('Colour actual output evidence differs')
+    if proof.get('files', {}).get(proof.get('target')) != item['newSHA256']:
+        raise RuntimeError('Colour actual output DDS inventory differs')
+    full = literal_assignment(paths[package['producerSource']], 'FULL_NAMES')
+    tiny = literal_assignment(paths[package['producerSource']], 'TINY_NAMES')
+    options = list(full) + list(tiny) + ['owned21-mode5', 'owned21-mode4', 'tail-fit-mode4-selector0', 'tail-fit-mode4-selector1', 'tail-fit-mode5']
+    if len(full) != 4 or len(tiny) != 4 or len(set(options)) != len(options):
+        raise RuntimeError('Colour actual producer option contract differs')
+    grid, special = codec_read(paths[roles['winningGrid']]), codec_read(paths[roles['winningSpecial']])
+    bw, bh = item['width'] // 4, item['height'] // 4
+    if (grid.get('options') != options or grid.get('width') != bw or grid.get('height') != bh
+            or grid.get('blockSize') != 4 or grid.get('sourceTopLeftBlockRows') is not True
+            or len(grid.get('choice', [])) != bh or any(len(r) != bw for r in grid['choice'])
+            or any(type(c) is not int or not 0 <= c < len(options) for row in grid['choice'] for c in row)
+            or inputs[roles['winningGrid']]['sha256'] != proof.get('winningGridSHA256')
+            or inputs[roles['winningSpecial']]['sha256'] != proof.get('winningSpecialSHA256')):
+        raise RuntimeError('Colour complete native choice grid differs')
+    prior = {'owned21-mode5': codec_read(paths[roles['priorMode5']])['blocks'],
+             'owned21-mode4': codec_read(paths[roles['priorMode4']])['blocks']}
+    if paths[roles['fitCandidates']].stat().st_size > 64 * 1024 * 1024:
+        raise RuntimeError('Colour fit metadata size bound exceeded')
+    with paths[roles['fitCandidates']].open(encoding='utf-8-sig') as fitted_input:
+        fitted = [json.loads(line) for line in fitted_input]
+    payloads, actual_provenance = {}, []
+    tiny_data = {}
+    for kind in tiny:
+        name = roles[kind + 'DDS']; descriptor = inputs[name]
+        tiny_item = codec_input_item(descriptor, item)
+        if (tiny_item['width'], tiny_item['height']) != (32, 32):
+            raise RuntimeError('Colour tiny official source layout differs')
+        with codec_dds_stream(paths[name], descriptor, tiny_item) as (stream, _):
+            tiny_data[kind] = stream.read(descriptor['ddsBytes'] - 148)
+    seen = set()
+    for row in sorted(special['blocks'], key=lambda r: tuple(r['sourceTopLeft'])):
+        left, top = row['sourceTopLeft']; key = (left, top)
+        if (key in seen or type(left) is not int or type(top) is not int or left % 4 or top % 4
+                or not 0 <= left < item['width'] or not 0 <= top < item['height']):
+            raise RuntimeError('Colour special native source alias/coordinates differ')
+        seen.add(key); choice = grid['choice'][top // 4][left // 4]
+        kind = row['proof']['sourceKind']
+        if kind != options[choice]:
+            raise RuntimeError('Colour selected source kind differs from native grid')
+        index = (bh - 1 - top // 4) * bw + left // 4; offset = 148 + index * 16
+        if row.get('originalDDSByteOffset') != offset or row.get('nativeBottomLeft') != [left, item['height'] - top - 4]:
+            raise RuntimeError('Colour selected native orientation/offset differs')
+        member = row['proof']
+        if kind in full:
+            actual_provenance.append({'sourceTopLeft': [left, top], 'nativeBottomLeft': row['nativeBottomLeft'],
+                'offset': offset, 'sourcePixelsSHA256': row['sourcePixelsSHA256'], 'kind': kind, 'payloadSHA256': None})
+            continue  # fullpage membership is checked for every native block below
+        if kind in tiny:
+            x, y = member['diagnosticTopLeft']
+            if type(x) is not int or type(y) is not int or x % 4 or y % 4 or not 0 <= x < 32 or not 0 <= y < 32:
+                raise RuntimeError('Colour tiny native source offset differs')
+            start = ((7 - y // 4) * 8 + x // 4) * 16
+            payload = tiny_data[kind][start:start + 16]
+            if member.get('inputSHA256') != inputs[roles[kind + 'DDS']]['ddsSHA256']:
+                raise RuntimeError('Colour tiny official DDS membership differs')
+        else:
+            if kind in prior:
+                candidates = next((r['candidates'] for r in prior[kind] if tuple(r['sourceTopLeft']) == key), None)
+            else:
+                line = member.get('fitCandidateLineIndex')
+                candidates = fitted[line]['candidates'] if type(line) is int and 0 <= line < len(fitted) else None
+                if candidates is not None and tuple(fitted[line]['original']['sourceTopLeft']) != key:
+                    candidates = None
+            n = member.get('candidateIndex')
+            if candidates is None or type(n) is not int or not 0 <= n < len(candidates):
+                raise RuntimeError('Colour owned reviewed source member missing')
+            candidate = candidates[n]; payload = bytes.fromhex(candidate['payloadHex'])
+            if len(payload) != 16 or member.get('payloadHex') != payload.hex() or member.get('payloadSHA256') != hashlib.sha256(payload).hexdigest():
+                raise RuntimeError('Colour owned intact reviewed payload differs')
+        payloads[index] = payload
+        actual_provenance.append({'sourceTopLeft': [left, top], 'nativeBottomLeft': row['nativeBottomLeft'],
+            'offset': offset, 'sourcePixelsSHA256': row['sourcePixelsSHA256'], 'kind': kind,
+            'payloadSHA256': hashlib.sha256(payload).hexdigest()})
+    counts = dict.fromkeys(options, 0); changes = []
+    full_special = {(r['offset'] - 148) // 16: r for r in actual_provenance if r['kind'] in full}
+    with contextlib.ExitStack() as opened:
+        sources = [opened.enter_context(codec_dds_stream(paths[roles[k + 'DDS']], inputs[roles[k + 'DDS']], item)) for k in full]
+        final, header = opened.enter_context(codec_dds_stream(target, target_binding, item))
+        if any(h != header for _, h in sources):
+            raise RuntimeError('Colour official base/final header differs')
+        count = bw * bh
+        for start in range(0, count, 65536):
+            length = min(65536, count - start)
+            blocks = [s.read(length * 16) for s, _ in sources]; final_blocks = final.read(length * 16)
+            for n in range(length):
+                index = start + n; choice = grid['choice'][bh - 1 - index // bw][index % bw]; kind = options[choice]
+                expected = blocks[choice][n * 16:n * 16 + 16] if choice < 4 else payloads.get(index)
+                actual = final_blocks[n * 16:n * 16 + 16]
+                if expected is None or expected != actual:
+                    raise RuntimeError('Colour native block is not its exact reviewed member')
+                if index in full_special:
+                    full_special[index]['payloadSHA256'] = hashlib.sha256(expected).hexdigest()
+                counts[kind] += 1
+                if blocks[0][n * 16:n * 16 + 16] != actual:
+                    changes.append(148 + index * 16)
+    changed = codec_read(paths[output['changedOffsets']])
+    declared = codec_read(paths[output['selectedProvenance']])
+    if declared != {'role': 'colour', 'blocks': actual_provenance}:
+        raise RuntimeError('Colour actual selected-block provenance differs')
+    if (changed != {'headerBytes': 148, 'offsets': changes} or proof.get('changedNativeBlocks') != len(changes)
+            or proof.get('unchangedNativeBlocks') != bw * bh - len(changes) or proof.get('chosenBlockCounts') != counts):
+        raise RuntimeError('Colour exact changed native set/counts differ')
+    original_frames = colour_frame_table(paths, inputs, roles, item, proof)
+    with paths[output['frameReport']].open(encoding='utf-8-sig') as actual, paths[roles['winningFrames']].open(encoding='utf-8-sig') as winning:
+        frames = mask_failed = 0
+        for line in actual:
+            row = json.loads(line); expected_line = winning.readline()
+            if (not expected_line or row != json.loads(expected_line) or any(not f.startswith('mask:') for f in row['failures'])
+                    or frames >= len(original_frames) or any(row.get(k) != v for k, v in original_frames[frames].items())
+                    or row.get('passed') is not (not bool(row['failures']))):
+                raise RuntimeError('Colour complete actual frame replay differs/failed')
+            frames += 1; mask_failed += int(bool(row['failures']))
+        if winning.readline():
+            raise RuntimeError('Colour frame report omitted winning frames')
+    if (frames <= 0 or frames != frame_proof.get('frames') or frames != proof.get('selectedOriginalFrames')
+            or mask_failed != frame_proof.get('fixedMaskFailedFrames') or mask_failed != frame_proof.get('allGateFailedFrames')):
+        raise RuntimeError('Colour full-frame/fixed-mask failure boundary differs')
+
+
+def colour_frame_table(paths, inputs, roles, item, proof):
+    """Bind complete original bank geometry before selecting this page's proof."""
+    manifest = codec_read(paths[roles['bankManifest']])
+    parent = item['source'].rsplit('/', 1)[0] + '/'
+    if (inputs[roles['frames']].get('basis') != 'baseline-art' or inputs[roles['frames']].get('source') != parent + 'frames.tsv'
+            or inputs[roles['bankManifest']].get('basis') != 'baseline-art'
+            or inputs[roles['bankManifest']].get('source') != parent + 'manifest.json'
+            or manifest.get('framesSha256', '').lower() != inputs[roles['frames']]['sha256']
+            or manifest.get('frames') != proof.get('completeOriginalBankFrames')
+            or manifest.get('frames') != manifest.get('normal', -1) + manifest.get('alternate', -1)):
+        raise RuntimeError('Colour complete original manifest/table binding differs')
+    sizes = {}
+    for page, row in enumerate(manifest.get('pages', [])):
+        names = ('sourceColour', 'sourceMask') if page == 0 else ('contextPage' + str(page) + 'Colour', 'contextPage' + str(page) + 'Mask')
+        if row.get('name') != 'page' + str(page) + '.png' or row.get('mask') != 'page' + str(page) + '_m.png':
+            raise RuntimeError('Colour original bank page naming differs')
+        for role, filename, field in zip(names, ('name', 'mask'), ('sha256', 'maskSha256')):
+            binding = inputs[roles[role]]
+            if (binding.get('basis') != 'baseline-art' or binding.get('source') != parent + row[filename]
+                    or binding.get('sha256') != row[field].lower()):
+                raise RuntimeError('Colour original bank page identity differs')
+        width, height = row.get('width'), row.get('height')
+        if type(width) is not int or type(height) is not int or not 0 < width <= 4096 or not 0 < height <= 4096:
+            raise RuntimeError('Colour original bank dimensions differ')
+        sizes[page] = (width, height)
+    if sizes.get(0) != (item['logicalWidth'], item['logicalHeight']):
+        raise RuntimeError('Colour selected original bank dimensions differ')
+    selected, seen, total = [], set(), 0
+    with paths[roles['frames']].open(encoding='utf-8-sig') as stream:
+        if stream.readline().rstrip('\r\n') != 'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu':
+            raise RuntimeError('Colour original frame table header differs')
+        for line in stream:
+            fields = line.rstrip('\r\n').split('\t')
+            if len(fields) != 10:
+                raise RuntimeError('Colour original frame table columns differ')
+            slot, alternate, page, x, y, width, height = map(int, fields[:7])
+            px, py, ppu = map(float, fields[7:])
+            if (page not in sizes or slot < 0 or alternate < 0 or (slot, alternate) in seen
+                    or x < 0 or y < 0 or width <= 0 or height <= 0
+                    or x + width > sizes[page][0] or y + height > sizes[page][1]
+                    or not all(map(math.isfinite, (px, py, ppu))) or ppu <= 0):
+                raise RuntimeError('Colour original frame identities/bounds differ')
+            seen.add((slot, alternate)); total += 1
+            if page == 0:
+                selected.append(dict(zip(('slot', 'alternate', 'page', 'x', 'y', 'width', 'height'),
+                                         (slot, alternate, page, x, y, width, height))))
+    if total != proof.get('completeOriginalBankFrames') or len(selected) != proof.get('selectedOriginalFrames'):
+        raise RuntimeError('Colour complete original frame coverage differs')
+    return selected
+
+
+def owned_mask_frame_identities(paths, inputs, package, item):
+    """Select identities from the captured full original table, never a report."""
+    name = package.get('producerInputs', {}).get('frames')
+    binding = inputs.get(name, {})
+    parent, leaf = item['source'].rsplit('/', 1)
+    page_name = re.fullmatch(r'page([0-9]+)_m\.png', leaf)
+    if (item['role'] != 'mask' or page_name is None or leaf != 'page' + str(int(page_name[1])) + '_m.png'
+            or binding.get('basis') != 'baseline-art' or binding.get('source') != parent + '/frames.tsv'):
+        raise RuntimeError('Owned mask proof requires its captured original frame table/page')
+    page_number = int(page_name[1])
+    selected, seen = [], set()
+    with paths[name].open(encoding='utf-8-sig') as stream:
+        if stream.readline().rstrip('\r\n') != 'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu':
+            raise RuntimeError('Owned mask original frame table header differs')
+        for line in stream:
+            fields = line.rstrip('\r\n').split('\t')
+            if len(fields) != 10:
+                raise RuntimeError('Owned mask original frame columns differ')
+            slot, alternate, page, x, y, width, height = map(int, fields[:7])
+            px, py, ppu = map(float, fields[7:])
+            if (min(slot, alternate, page, x, y) < 0 or (slot, alternate) in seen
+                    or width <= 0 or height <= 0 or x + width > 4096 or y + height > 4096
+                    or not all(map(math.isfinite, (px, py, ppu))) or ppu <= 0):
+                raise RuntimeError('Owned mask original frame identities/geometry differ')
+            seen.add((slot, alternate))
+            if page == page_number:
+                if x + width > item['logicalWidth'] or y + height > item['logicalHeight']:
+                    raise RuntimeError('Owned mask selected original frame exceeds source page')
+                selected.append({'slot': slot, 'alternate': alternate, 'page': page})
+    if not selected:
+        raise RuntimeError('Owned mask original table has no selected page frames')
+    return selected
+
+
+def check_codec_exception(stage, baseline, item, gates):
+    exception = item.get('codecException', {})
+    kind = exception.get('kind')
+    if kind is None or kind == 'uniform-official':
+        if item['role'] == 'mask' and item['format'] == 'BC7_UNORM':
+            check_mask_exception(stage, item, gates)
+        elif exception:
+            raise RuntimeError('Unexpected uniform exception on color/white/nonBC7 page')
+        return
+    if kind not in ('official-bc7-block-selection', 'owned-bc7-block-repair') or item['format'] != 'BC7_UNORM':
+        raise RuntimeError('Unknown codec provenance kind/format')
+    package, _ = codec_package(stage, item)
+    inputs = package['namedInputs']
+    paths = codec_inputs(stage, baseline, package)
+    check_codec_archives(paths, inputs, item, package)
+    before = {name: (sha(path), path.stat().st_size, path.stat().st_mtime_ns) for name, path in paths.items()}
+    original = inputs.get('original', {})
+    if (original.get('basis') != 'baseline-art' or original.get('source') != item['source']
+            or original.get('sha256') != item['oldSHA256']
+            or package.get('gateSettings') != gates or package.get('gateSettingsSHA256') != digest(gates)):
+        raise RuntimeError('Codec original source/gates differ')
+    dimensions = {'logicalWidth': item['logicalWidth'], 'logicalHeight': item['logicalHeight'],
+                  'physicalWidth': item['width'], 'physicalHeight': item['height']}
+    if package.get('dimensions') != dimensions:
+        raise RuntimeError('Codec original layout differs')
+    producer = codec_read(paths[package['producerProof']])
+    source = inputs[package['producerSource']]
+    source_name = ('block_select.py' if kind == 'official-bc7-block-selection' else
+                   'colour_repair.py' if item['role'] == 'colour' else 'block_repair.py')
+    if source['basis'] != 'source-export' or source['source'] != REL + '/conversion/' + source_name:
+        raise RuntimeError('Codec producer must bind actual committed export')
+    producer_baseline = (producer.get('baselineIndexSHA256') if kind == 'official-bc7-block-selection' else
+                         producer.get('originalArtBaselineIndexSHA256') if item['role'] == 'colour' else
+                         producer.get('namedInputs', {}).get('baselineIndex', {}).get('sha256'))
+    if (package.get('baselineIndexSHA256') != sha(baseline / 'index.json')
+            or producer_baseline != package['baselineIndexSHA256']):
+        raise RuntimeError('Codec proof baseline index differs')
+    target = secure(stage / 'bundle', item['target'])
+    target_binding = codec_raw_binding(target, item)
+    if target_binding['ddsSHA256'] != item['newSHA256']:
+        raise RuntimeError('Codec exact final DDS differs')
+    if kind == 'official-bc7-block-selection':
+        if source['sha256'] != producer.get('selectorSHA256') or package['selection']['proof'] != package['producerProof']:
+            raise RuntimeError('Official selector executing source differs')
+        if producer.get('gateSettings') != gates or producer.get('gateSettingsSHA256') != digest(gates):
+            raise RuntimeError('Official selection gate settings differ')
+        check_codec_selection(paths, inputs, package['selection'], target, target_binding, item, True, gates, package)
+    elif item['role'] == 'colour':
+        check_colour_codec_proof(paths, inputs, package, producer, target, target_binding, item, gates)
+    else:
+        if (producer.get('schema') != 'troop_dds_owned_block_repair_proof/1' or producer.get('passed') is not True
+                or producer.get('nativePayloadProof') is not True or producer.get('DIAGNOSTIC_ONLY') is not False
+                or producer.get('role') != item['role'] or producer.get('source', {}).get('path') != item['source']
+                or producer.get('source', {}).get('sha256') != item['oldSHA256']
+                or producer.get('producerSHA256') != source['sha256'] or producer.get('sourceInputsBeforeAfterStable') is not True
+                or producer.get('gateSettings') != gates or producer.get('gateSettingsSHA256') != digest(gates)
+                or producer.get('candidate', {}).get('sha256') != item['newSHA256']
+                or producer.get('candidate', {}).get('headerUnchanged') is not True
+                or producer.get('candidate', {}).get('unlistedBlocksUnchanged') is not True
+                or producer.get('candidate', {}).get('changedSetExactlyListed') is not True
+                or not re.fullmatch('[0-9a-f]{64}', producer.get('candidate', {}).get('decodedPixelSHA256', ''))
+                or not producer.get('dependenciesBefore') or producer.get('dependenciesBefore') != producer.get('dependenciesAfter')
+                or producer.get('gates', {}).get('originalFailures') != 0
+                or producer.get('gates', {}).get('supplementFailures') != 0):
+            raise RuntimeError('Actual owned repair proof failed/differs from final source/gates')
+        check_codec_dependency_inputs(paths, inputs, package, package['producerProof'], producer['dependenciesBefore'])
+        check_codec_binding_inputs(inputs, package, package['producerProof'], producer.get('bindingsBefore', {}))
+        codec = inputs[package['codecSource']]
+        if (codec['basis'] != 'source-export' or codec['source'] != REL + '/conversion/block_codec.py'
+                or producer.get('codec', {}).get('sha256') != codec['sha256']
+                or producer.get('codec', {}).get('originalFrozenSHA256')
+                   != hashlib.sha256(paths[package['codecSource']].read_bytes().replace(b'\r\n', b'\n')).hexdigest()):
+            raise RuntimeError('Owned Python codec export identity differs')
+        if (producer.get('codecSHA256') != codec['sha256']
+                or producer.get('sourceBindings') != {'block_repair.py': source['sha256'], 'block_codec.py': codec['sha256']}
+                or producer.get('inputBindingsUnchanged') is not True
+                or not producer.get('bindingsBefore') or producer.get('bindingsBefore') != producer.get('bindingsAfter')
+                or producer.get('baseKind') != 'official-selected'
+                or literal_assignment(paths[package['producerSource']], 'SOURCE') != item['source']
+                or literal_assignment(paths[package['producerSource']], 'SOURCE_SHA') != item['oldSHA256']):
+            raise RuntimeError('Owned actual source/before-after/base contract differs')
+        if (producer.get('source', {}).get('logicalWidth') != item['logicalWidth']
+                or producer.get('source', {}).get('logicalHeight') != item['logicalHeight']
+                or producer.get('dimensions') != {'physicalWidth': item['width'], 'physicalHeight': item['height']}
+                or not re.fullmatch('[0-9a-f]{64}', producer.get('source', {}).get('pixelSHA256', ''))
+                or producer.get('selectorSHA256') != inputs[package['selection']['producerSource']]['sha256']
+                or producer.get('frozenQualitySHA256') != inputs[package['selection']['frozenQuality']]['sha256']):
+            raise RuntimeError('Owned actual source-pixel/layout/selector identity differs')
+        correspondence = package.get('producerInputs', {})
+        if set(correspondence) != set(producer.get('namedInputs', {})) or not correspondence:
+            raise RuntimeError('Owned portable input correspondence incomplete')
+        for role, name in correspondence.items():
+            declared = producer['namedInputs'][role]
+            codec_relative(declared.get('source'))
+            fingerprint = inputs[name].get('ddsSHA256', inputs[name]['sha256'])
+            if (declared.get('container') != 'raw' or declared.get('sha256') != fingerprint
+                    or fingerprint not in producer['bindingsBefore'].values()):
+                raise RuntimeError('Owned actual input/provenance correspondence differs')
+        if (producer.get('replacementPayload', {}).get('sha256') != inputs[package['patches']]['sha256']
+                or producer.get('replacementPayload', {}).get('length') != inputs[package['patches']]['bytes']
+                or producer.get('frameReport', {}).get('sha256') != inputs[package['frameReport']]['sha256']
+                or producer.get('recipeSHA256') != inputs[package['producerRecipe']]['sha256']):
+            raise RuntimeError('Owned raw proof/patch/recipe files differ')
+        original_frames = owned_mask_frame_identities(paths, inputs, package, item)
+        frame_count = 0
+        with paths[package['frameReport']].open(encoding='utf-8-sig') as stream:
+            for line in stream:
+                frame = json.loads(line)
+                if frame.get('passed') is not True or frame.get('supplementalFailures') != []:
+                    raise RuntimeError('Owned actual frame proof has failed/missing gates')
+                if (frame_count >= len(original_frames)
+                        or any(type(frame.get(key)) is not int or frame[key] != value for key, value in original_frames[frame_count].items())):
+                    raise RuntimeError('Owned mask frame proof identities/order differ from original table')
+                frame_count += 1
+        if (type(producer['gates'].get('frameCount')) is not int or frame_count != len(original_frames)
+                or frame_count != producer['gates']['frameCount']):
+            raise RuntimeError('Owned complete page frame count differs')
+        if item['role'] == 'mask':
+            paired = inputs.get('pairedOriginal', {})
+            if (paired.get('basis') != 'baseline-art' or paired.get('sha256') != producer.get('pairedColour', {}).get('sha256')
+                    or paired.get('source') != item['source'].replace('_m.png', '.png')
+                    or producer['gates'].get('maskRawAlphaPassed') is not True):
+                raise RuntimeError('Owned mask pair/raw alpha differs')
+            paired_candidate = inputs[package['pairedCandidate']]
+            paired_target = secure(stage / 'bundle', paired['source'][:-4] + '.dds')
+            if paired_candidate.get('ddsSHA256') != sha(paired_target):
+                raise RuntimeError('Owned proof uses stale final paired color DDS')
+        base = inputs[package['base']]
+        if producer.get('base', {}).get('sha256') != base['ddsSHA256']:
+            raise RuntimeError('Owned repair base differs')
+        if (producer['base'].get('proofSHA256') != inputs[package['selection']['proof']]['sha256']
+                or producer['base'].get('headerSHA256') != base['headerSHA256']):
+            raise RuntimeError('Owned base proof/header identity differs')
+        check_codec_selection(paths, inputs, package['selection'], paths[package['base']], base, item, False, gates, package)
+        check_codec_replacements(paths, inputs, package, producer, target, target_binding, item)
+    if before != {name: (sha(path), path.stat().st_size, path.stat().st_mtime_ns) for name, path in paths.items()}:
+        raise RuntimeError('Codec bound input changed during guard')
+    if codec_package(stage, item)[0] != package or codec_inputs(stage, baseline, package) != paths:
+        raise RuntimeError('Codec package/input bindings changed during guard')
 
 
 def required_source_paths(repo, commit):
@@ -1082,6 +2000,8 @@ def main():
     ap.add_argument('--game', required=True)
     ap.add_argument('--plan', required=True)
     ap.add_argument('--baseline', required=True)
+    ap.add_argument('--installation-stack-baseline')
+    ap.add_argument('--installation-stack-hash')
     ap.add_argument('--review', required=True)
     ap.add_argument('--receipt')
     ap.add_argument('--dry-run', action='store_true')
@@ -1092,11 +2012,17 @@ def main():
     if stage.is_relative_to(game) or baseline.is_relative_to(game) or os.name != 'nt':
         raise RuntimeError('Windows promotion with staging/baseline outside game is required')
     protected, stack = check_assets(stage, plan, baseline)
+    if (a.installation_stack_baseline is None) != (a.installation_stack_hash is None):
+        raise RuntimeError('Installation stack root/hash flags must be supplied together')
     if canonical_absolute(read(baseline / 'index.json')['game']) != game:
         raise RuntimeError('Transaction game differs from captured canonical installation')
     plan_sha, review_sha = sha(planfile), sha(review)
     check_review(review, plan['sourceCommit'], plan_sha, plan['operationsSHA256'])
     check_source(repo, stage, plan)
+    install_baseline, protected, stack = installation_context(stage, plan, baseline,
+        a.installation_stack_baseline, a.installation_stack_hash)
+    if install_baseline.is_relative_to(game):
+        raise RuntimeError('Installation stack capture must remain outside the game')
     sys.path.insert(0, str(repo / 'tools/abi'))
     sys.path.insert(0, str(repo / 'tools/game_install'))
     import install_abi_migration as guard
@@ -1119,6 +2045,9 @@ def main():
         guard.game_closed()
         guard.no_other_installer()
         check_source(repo, stage, plan)
+        if installation_context(stage, plan, baseline, a.installation_stack_baseline,
+                                a.installation_stack_hash) != (install_baseline, protected, stack):
+            raise RuntimeError('Installation stack context changed under lock')
         currency_path = attempt / 'currency-promote.json'
         run(['pwsh', '-NoProfile', '-File', stage / 'src' / EXTRA[-1], '-GamePath', game,
              '-OutputPath', currency_path], attempt / 'currency-promote.log')
@@ -1150,6 +2079,7 @@ def main():
                     or receipt['operations'] != rows or canonical_absolute(receipt['game']) != game
                     or receipt.get('sourceCommit') != plan['sourceCommit']
                     or receipt.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
+                    or receipt.get('installationStackBaseline') != plan.get('installationStackBaseline')
                     or receipt.get('reviewSHA256') != review_sha
                     or receipt.get('state') not in ('BACKED_UP', 'INSTALLED')):
                 raise RuntimeError('Unexpected rollback receipt')
@@ -1158,7 +2088,7 @@ def main():
             backup = secure(game, receipt['backup'])
             if not backup.is_relative_to(game / 'BepInEx/plugins_archive'):
                 raise RuntimeError('Rollback backup outside archive')
-            check_rollback_state(game, baseline, protected, stack, rows)
+            check_rollback_state(game, install_baseline, protected, stack, rows)
             for r in rows:
                 if r['before'] is not None and file_hash(backup / 'before', r['target']) != r['before']:
                     raise RuntimeError('Rollback original backup differs')
@@ -1171,10 +2101,15 @@ def main():
             began = True
             restored = restore_files(game, backup, rows, guard)
             final_abi = abi('rollback-abi-after')
-            check_stack(game, baseline, stack)
+            if installation_context(stage, plan, baseline, a.installation_stack_baseline,
+                                    a.installation_stack_hash) != (install_baseline, protected, stack):
+                raise RuntimeError('Installation stack context changed during rollback')
+            check_stack(game, install_baseline, stack)
             if inventory(game) != protected:
                 raise RuntimeError('Rollback full protected inventory differs')
             note = {'schema': 'troop_dds_rollback_receipt/1', 'planSHA256': plan_sha,
+                    'baselineIndexSHA256': plan['baselineIndexSHA256'],
+                    'installationStackBaseline': plan.get('installationStackBaseline'),
                     'restored': restored, 'abi': final_abi, 'gateDirectory': str(attempt), 'gameStartedOrControlled': False}
             write(attempt / 'rollback-receipt.json', note)
             lock.journal(str(game), {'session': 'Sol troop DDS 20261012', 'action': 'rollback',
@@ -1183,14 +2118,17 @@ def main():
             return
         if inventory(game) != protected:
             raise RuntimeError('Full plugin/config baseline churn; replan, do not refresh implicitly')
-        check_stack(game, baseline, stack)
+        check_stack(game, install_baseline, stack)
         check_owned(game, rows)
         before_abi, candidate_abi = abi('abi-before'), abi('abi-candidate', candidate=True)
         if sha(planfile) != plan_sha or sha(review) != review_sha:
             raise RuntimeError('Plan/review changed')
         check_assets(stage, plan, baseline)
         check_source(repo, stage, plan)
-        check_stack(game, baseline, stack)
+        if installation_context(stage, plan, baseline, a.installation_stack_baseline,
+                                a.installation_stack_hash) != (install_baseline, protected, stack):
+            raise RuntimeError('Installation stack context changed during gated planning')
+        check_stack(game, install_baseline, stack)
         if inventory(game) != protected:
             raise RuntimeError('Full baseline changed during gated planning')
         if a.mode == 'verify' or a.dry_run:
@@ -1214,6 +2152,7 @@ def main():
         intent = {'schema': 'troop_dds_install_receipt/1', 'state': 'BACKED_UP',
                   'sourceCommit': plan['sourceCommit'], 'planSHA256': plan_sha, 'reviewSHA256': review_sha,
                   'baselineIndexSHA256': plan['baselineIndexSHA256'], 'game': str(game),
+                  'installationStackBaseline': plan.get('installationStackBaseline'),
                   'backup': backup.relative_to(game).as_posix(), 'operations': rows,
                   'beforeABI': before_abi, 'candidateABI': candidate_abi,
                   'gameStartedOrControlled': False, 'liveAcceptance': 'pending author startup/artwork/gameplay verdict'}
@@ -1226,7 +2165,10 @@ def main():
         install_files(game, stage, backup, rows, guard)
         check_owned(game, rows, after=True)
         final_abi = abi('abi-after')
-        check_stack(game, baseline, stack, substitutes)
+        if installation_context(stage, plan, baseline, a.installation_stack_baseline,
+                                a.installation_stack_hash) != (install_baseline, protected, stack):
+            raise RuntimeError('Installation stack context changed during installation')
+        check_stack(game, install_baseline, stack, substitutes)
         check_source(repo, stage, plan)
         if sha(planfile) != plan_sha or sha(review) != review_sha:
             raise RuntimeError('Exact reviewed plan changed during live writes')
@@ -1241,6 +2183,7 @@ def main():
                    'installedAtUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                    'sourceCommit': plan['sourceCommit'], 'planSHA256': plan_sha, 'reviewSHA256': review_sha,
                    'baselineIndexSHA256': plan['baselineIndexSHA256'], 'game': str(game),
+                   'installationStackBaseline': plan.get('installationStackBaseline'),
                    'backup': backup.relative_to(game).as_posix(), 'operations': rows,
                    'protectedFiles': len(protected) - sum(r['before'] is not None for r in rows),
                    'executableFiles': len(stack), 'dependencyCurrency': currency,
@@ -1257,6 +2200,8 @@ def main():
         if began or backup_started:
             note = {'schema': 'troop_dds_install_failure/1', 'error': str(error),
                     'sourceCommit': plan['sourceCommit'], 'planSHA256': plan_sha,
+                    'baselineIndexSHA256': plan['baselineIndexSHA256'],
+                    'installationStackBaseline': plan.get('installationStackBaseline'),
                     'backup': backup.relative_to(game).as_posix(), 'operations': rows,
                     'mode': a.mode, 'liveWriteStarted': began, 'gateDirectory': str(attempt)}
             try:
@@ -1273,8 +2218,11 @@ def main():
             # even when narrow recovery itself refused an unexpected state.
             try:
                 note['abi'] = abi('abi-restored')
+                if installation_context(stage, plan, baseline, a.installation_stack_baseline,
+                                        a.installation_stack_hash) != (install_baseline, protected, stack):
+                    raise RuntimeError('Installation stack context changed during restoration')
                 check_owned(game, rows)
-                check_stack(game, baseline, stack)
+                check_stack(game, install_baseline, stack)
                 if inventory(game) != protected:
                     raise RuntimeError('Protected full inventory differs after restoration')
                 note['state'] = 'FAILED; exact baseline verified restored'
