@@ -1,0 +1,40 @@
+Native: 370 SE byte patterns, 370 located in CrusaderDE.dll (FBCB93195FC7); 79 plugin native sites checked.
+AbiCheck: SE 2.14.1.0 (B170F163E69F) from BepInEx/plugins/000shcdese
+OK                BepInEx/plugins/ByzantineAbiGuard/ByzantineAbiGuard.dll  [ByzantineAbiGuard 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll  [ByzantineArmorerUI 0.2.5.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll  [ByzantineBorderRiderActions 0.1.1.0]  errors=0 warnings=0
+OK-WITH-WARNINGS  BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll  [ByzantineCombatAudio 0.2.0.0]  errors=0 warnings=1
+  WARN  NATIVE-SITE-SHARED: RangedHurtRoute.FunctionRva [0x192750,+16) overlaps the SE hook pattern at 0x192750 (+28)
+OK                BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll  [ByzantineGoodsIntegration 0.1.1.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll  [ByzantineHopliteBalance 0.3.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll  [ByzantineIconBearerController 0.1.8.0]  errors=0 warnings=0
+OK-WITH-WARNINGS  BepInEx/plugins/ByzantineMountedHybrid/ByzantineMountedHybrid.dll  [ByzantineMountedHybrid 0.1.4.0]  errors=0 warnings=2
+  WARN  NATIVE-SITE-SHARED: HybridController.InstallCore:HybridController.RequireCallable(rva) [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)
+  WARN  NATIVE-SITE-SHARED: HybridController.InstallCore:NativeGuard.RequireImageBytes(rva) [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)
+OK-WITH-WARNINGS  BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll  [ByzantineNaval 0.2.8.0]  errors=0 warnings=1
+  WARN  NATIVE-SITE-SHARED: ShipNativeNavigation..ctor:pattern [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)
+OK-WITH-WARNINGS  BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll  [ByzantinePreview 0.1.10.0]  errors=0 warnings=1
+  WARN  NATIVE-SITE-SHARED: HopliteAudioRuntime.Install:HopliteAudioRuntime.Guard(rva) [0xEDF0,+16) overlaps the SE hook pattern at 0xEDF0 (+14)
+OK                BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll  [ByzantineRawhide 0.1.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll  [ByzantineRosterBalance 0.1.4.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll  [ByzantineSdk 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll  [ByzantineTeamHeraldry 0.1.0.0]  errors=0 warnings=0
+OK-WITH-WARNINGS  BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll  [ByzantineUnits 0.1.69.0]  errors=0 warnings=2
+  WARN  NATIVE-SITE-SHARED: FireSiphonerCombat.IgniteRva [0x9C120,+16) overlaps the SE hook pattern at 0x9C120 (+14)
+  WARN  NATIVE-SITE-SHARED: FireSiphonerRange.PlanRva [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)
+OK                BepInEx/plugins/ByzantineVanguardBalance.dll  [ByzantineVanguardBalance 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll  [ByzantineVanguardLiveSliceProbe 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/CrusaderDEHandicap/CrusaderDEHandicap.dll  [CrusaderDEHandicap 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/CrusaderDEHandicap/Tomlyn.dll  [Tomlyn 0.19.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/HospitallerTest/HospitallerTest.dll  [HospitallerTest 0.1.3.0]  errors=0 warnings=0
+OK                BepInEx/plugins/LandscapeAnimals/LandscapeAnimals.dll  [LandscapeAnimals 0.2.2.0]  errors=0 warnings=0
+OK-WITH-WARNINGS  BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll  [LandscapeThemes 0.4.2.0]  errors=0 warnings=1
+  WARN  NATIVE-SITE-SHARED: TerrainPlacementObserver.RefreshRva [0xD90D0,+16) overlaps the SE hook pattern at 0xD90D0 (+34)
+OK                BepInEx/plugins/lorrdysubject/Assembly-CSharp.dll  [Assembly-CSharp 0.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/lorrdysubject/LorrdySubject.dll  [LorrdySubject 1.0.0.0]  errors=0 warnings=0
+OK                BepInEx/plugins/lorrdysubject/System.Buffers.dll  [System.Buffers 4.0.5.0]  errors=0 warnings=0
+OK                BepInEx/plugins/lorrdysubject/System.Memory.dll  [System.Memory 4.0.5.0]  errors=0 warnings=0
+OK                BepInEx/plugins/lorrdysubject/System.Numerics.Vectors.dll  [System.Numerics.Vectors 4.1.6.0]  errors=0 warnings=0
+OK                BepInEx/plugins/lorrdysubject/System.Runtime.CompilerServices.Unsafe.dll  [System.Runtime.CompilerServices.Unsafe 6.0.3.0]  errors=0 warnings=0
+OK                BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll  [StrongholdStaticPreview 0.5.5.0]  errors=0 warnings=0
+PASS: 29 assemblies link against SE 2.14.1.0; 8 warnings.

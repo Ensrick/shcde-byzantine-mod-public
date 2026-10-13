@@ -1,0 +1,46 @@
+# S-RELEASE-03 licence/credit coverage gap, read-only, repo HEAD e54ed7a9 (gate inputs unchanged since c969fd08; gate run at f2747909)
+
+## 1. Gate skips licence checks for failing files: git show HEAD:tools/release/build_release.ps1 | sed -n '473,474p;485,489p'
+        if (-not $entry) { $problems.Add("$key is not reviewed (SHA-256 $sha$shows); record its provenance in approved_art.json"); continue }
+        if ($sha -ne $entry.Value.sha256) { $problems.Add("$key differs from its reviewed version (SHA-256 now $sha$shows)"); continue }
+        foreach ($g in $gear) {
+            if (-not $registry.PSObject.Properties[$g.Model]) { $problems.Add("$key shows gear $($g.Path) ($($g.Model)), which third_party_models.json does not know") }
+            elseif (@($entry.Value.models) -notcontains $g.Model) { $problems.Add("$key shows '$($g.Model)' ($($g.Path)), but its review in approved_art.json does not list it") }
+        }
+        foreach ($model in @($entry.Value.models)) { if (-not $modelUse[$model]) { $modelUse[$model] = @() }; $modelUse[$model] += $key }
+
+## 2. Registry status counts: git show HEAD:tools/release/third_party_models.json
+    models 40 {'verified': 30, 'blocked': 1, 'unapproved': 3, 'unverified': 6}
+    landscape_animalmesh_boar_personal_review  blocked    Personal-use-only page terms; CC BY4.0 metadata conflict UNRESOLVED
+    kenchoo_horse                              unapproved CC BY-NC-SA
+    sid_ahearne_basemesh                       unapproved CC BY
+    den4ikk669_warrior                         unverified CGTrader Royalty Free License (No AI)
+    vegu_soldiers_sword                        unapproved CC BY-NC 4.0
+    medieval_heater_review_only                unverified not confirmed
+    crusader_nordling_sword_r4                 unverified not confirmed
+    crusader_templar_heater_r4                 unverified not confirmed
+    crusader_medieval_heater_r4                unverified not confirmed
+    sword                                      unverified not confirmed
+
+## 3. Fire Siphoner packaged atlas A33678A6 bakes in third-party meshes
+### git show HEAD:art/fire_siphoner/README.md | sed -n '44,48p'
+    The source contains nordwar's Fantasy scaled armor and ghostnoface's Procedural
+    helmet test 10. Their CC BY 4.0 attribution and modification records remain in
+    `CREDITS.md`. The old generic prepared-gear detector does not identify these
+    baked composite meshes; an empty detected list is not a claim of no third-party
+    assets. The final model hash and the existing attribution records are retained.
+### git show HEAD:art/fire_siphoner/finish_r1/final_receipt.json | grep -c (mesh names)
+    FS_Fantasy_Scaled_Torso_Skirt lines: 106  first: 2709
+    IB_Helmet10_shell lines: 2  first: 9612
+### registry hits at HEAD (fantasy scaled / helmet 10 / ghostnoface):
+    0
+### CREDITS.md hits at HEAD: 'Procedural helmet test 10' = 0; table rows naming 'Fantasy Scaled' = 0; prose line:
+    347:Actual Fantasy Scaled armor shoulders, upper arms and elbow/forearm sleeves by nordwar (CC BY4.0) fitted to the Lord. Existing Viking lamellar bracers by no
+
+## 4. Verified models without CREDITS rows at HEAD
+    CREDITS.md lines matching 'naminoff': 0
+    CREDITS.md lines matching 'monsoon': 0
+
+## 5. Working tree (uncommitted, NOT used by the gate): git status --porcelain
+     M CREDITS.md
+     M tools/release/third_party_models.json

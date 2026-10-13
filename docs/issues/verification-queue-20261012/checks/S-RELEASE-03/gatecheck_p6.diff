@@ -1,0 +1,34 @@
+95c95
+< $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+---
+> $repo = 'C:\Users\danjo\source\repos\shcde-byzantine-mod'  # GATECHECK shim 1
+218c218
+<     'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json')
+---
+>     'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json', 'art/shared_motions/data/ladder.json')  # GATECHECK shim 5
+375a376,383
+> # GATECHECK shim 2 (S-RELEASE-03): installers below target the staging root, never the game.
+> foreach ($c in @((Join-Path $src 'runtime\units\common.ps1'), (Join-Path $srcPreview 'runtime\preview\common.ps1'))) {
+>     $t = [IO.File]::ReadAllText($c)
+>     $needle = 'if (Get-Process -Name $script:GameProcess -ErrorAction SilentlyContinue) {'
+>     if (([regex]::Matches($t, [regex]::Escape($needle))).Count -ne 1) { throw "GATECHECK: anchor not found once in $c" }
+>     [IO.File]::WriteAllText($c, $t.Replace($needle, 'if ($false) { # GATECHECK: staging root only'), $Utf8NoBom)
+>     Write-Host "GATECHECK: Assert-GameClosed neutralised in scratch export $c"
+> }
+383a392,407
+> # GATECHECK shim 3 (S-RELEASE-03 pass 2): compile-time SE references from the preserved 2.12 fork bundle.
+> $se212 = Join-Path $repo '_work\dependencies\se-2.12.0-rollback-20261008-r1\BepInEx\plugins\000shcdese'
+> Get-ChildItem -LiteralPath $se212 -File | Where-Object { $_.Extension -eq '.dll' -or $_.Name -eq 'info.json' } |
+>     ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $stageExtender $_.Name) -Force }
+> Write-Host ("GATECHECK: staging SE replaced by the 2.12 fork bundle; SHCDESE.dll " + (Get-Sha (Join-Path $stageExtender 'SHCDESE.dll')))
+> 
+> # GATECHECK shim 4 (S-RELEASE-03 pass 3): HEAD units offline checks (FireStreamChecks) read the native
+> # CrusaderDE.dll, which HEAD's staging step does not copy; copy it read-only from the game into the stage.
+> $nativeRel = 'Stronghold Crusader Definitive Edition_Data\Plugins\x86_64\CrusaderDE.dll'
+> New-Item -ItemType Directory -Path (Split-Path (Join-Path $stage $nativeRel) -Parent) -Force | Out-Null
+> Copy-Item -LiteralPath (Join-Path $game $nativeRel) -Destination (Join-Path $stage $nativeRel)
+> Write-Host ('GATECHECK: staged CrusaderDE.dll ' + (Get-Sha (Join-Path $stage $nativeRel)))
+> 
+> # GATECHECK shim 6 (S-RELEASE-03 pass 6): a fresh staging root has no receipt; move the committed one aside.
+> $headReceipt = Join-Path $srcPreview 'runtime\preview\installed.json'
+> if (Test-Path -LiteralPath $headReceipt) { Move-Item -LiteralPath $headReceipt -Destination ($headReceipt + '.head-receipt'); Write-Host 'GATECHECK: export preview receipt moved aside' }

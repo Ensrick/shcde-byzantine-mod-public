@@ -1630,7 +1630,7 @@
           "title": "Reproducible inputs/versions/rollback",
           "status": "open",
           "required": true,
-          "evidence": "D-01/D-03 retain uncommitted-input/reused-version defects.",
+          "evidence": "D-01/D-03 retain uncommitted-input/reused-version defects. Offline check (Claude, 2026-10-12, read-only, installed bytes): FAIL. Of 40 installed Byzantine and companion files, 36 match their newest receipt, 0 mismatch, 4 have no install receipt (VanguardBalance.dll 3FF8A29A, CrusaderDEHandicap.dll 35CF7165 with info.json 7AB85F5E, Tomlyn.dll A7D2EA40). Versions are not unique: 10 plugins report 2 to 4 numbers across BepInPlugin, assembly, Win32, code constant and info.json, e.g. Units 0.1.71/0.1.69/0.1.68/0.1.66 (log L918, L972 in 21519866 and 0ADBC14B), Preview 0.1.12/0.1.10/0.1.8; 58ebdabd re-keyed fire_session_gate.py on the DLL hash because of this split. Units 0.1.71 and Preview 0.1.12 are recipe-pinned IL patches (a5a35016) of earlier installed bytes; HEAD runtime/units (0.1.50) does not compile against SE 2.14.1 (12 CS1061). Rollback not exercised. Evidence: docs/issues/verification-queue-20261012/checks/D-01_S-RELEASE-01_D-ABI-01/version_identity.tsv.",
           "acceptance": "Pin actual shipped inputs to sources/hashes, unique versions and tested reproducible rollback."
         },
         {
@@ -1646,7 +1646,7 @@
           "title": "Credits and redistributable inputs",
           "status": "open",
           "required": true,
-          "evidence": "Existing CREDITS/TRACKING contain unresolved source/license decisions.",
+          "evidence": "Existing CREDITS/TRACKING contain unresolved source/license decisions. Offline check (Claude, 2026-10-12, read-only, release gate at f2747909, gate inputs unchanged to e54ed7a9): FAIL. Unmodified build_release.ps1 stops before its gates on 5 breaks, first HEAD runtime/units vs SE 2.14.1 (12 CS1061). With scratch shims, step 5 over 156 working-tree package files gives 15 problems: 8 voice packs (6 unreviewed, Varangian and Hoplite changed), 5 Hoplite art files, Fire Siphoner atlas A33678A6 and Icon Bearer atlas 77C1784B. Licences were checked only for the 39 matching entries (build_release.ps1:473-474 continue before :485-489); A33678A6 is rendered from a source holding nordwar's Fantasy scaled armor and ghostnoface's helmet test 10 (art/fire_siphoner/README.md:44-48), neither registered nor credited at HEAD. Registry: 3 unapproved, 6 unverified, 1 blocked. Evidence: docs/issues/verification-queue-20261012/checks/S-RELEASE-03/gate_problems.txt.",
           "acceptance": "Record allowed shipped inputs/author decisions and pass existing provenance/credit gates."
         },
         {

@@ -1,0 +1,8 @@
+# HEAD e54ed7a9; git show HEAD:<path>; installed values from offline-checks/D-01/version_identity.tsv; dllSha256 "-" = the receipt has no top-level dllSha256 field (hashes, if any, sit in a files list)
+path	last_commit	version	installedAt	dllSha256	installed_now
+runtime/combat-audio/installed.json	349f3ec3 2026-10-04	0.2.0	2026-10-04T22:48:29.9945338-05:00	8F383BA7	ByzantineCombatAudio 0.2.0 8F383BA7
+runtime/economy/goods-integration/installed.json	0dad0fb4 2026-10-08	0.1.0	2026-10-08T17:37:03.813793-05:00	-	ByzantineGoodsIntegration 0.1.1 E39ABDD2
+runtime/hoplite-balance/installed.json	e9d347b0 2026-10-01	None	2026-10-01T23:36:47.9456198-05:00	16A9FC68	ByzantineHopliteBalance 0.3.0 52242C82
+runtime/icon-bearer/installed.json	eb1f9ac3 2026-10-09	0.1.7	None	-	ByzantineIconBearerController 0.1.8 E3B90F33
+runtime/preview/installed.json	b0d29fa1 2026-10-02	0.1.8	2026-10-02T20:37:48-05:00	-	ByzantinePreview 0.1.12 4F4908F8
+runtime/units/installed.json	eb1f9ac3 2026-10-09	0.1.34	2026-09-29T12:20:25-05:00	-	ByzantineUnits 0.1.71 178AEDB3
