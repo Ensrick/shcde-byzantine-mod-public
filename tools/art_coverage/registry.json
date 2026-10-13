@@ -1,0 +1,11 @@
+{
+  "schema": "byz-art-coverage-registry/1",
+  "note": "Every unit art root the shared installer (tools/abi/install_abi_migration.py) must gate. An install whose planned targets include any file under installRoot (case-insensitive) runs tools/art_coverage/coverage_gate.py with this manifest; a missing manifest refuses the install. Add U-BOR-06 (Border Rider) here when its manifest exists.",
+  "manifests": [
+    {
+      "unit": "byzantine:vanguard",
+      "manifest": "art/vanguard/COVERAGE.json",
+      "installRoot": "BepInEx/plugins/ByzantineUnits/units/Vanguard"
+    }
+  ]
+}

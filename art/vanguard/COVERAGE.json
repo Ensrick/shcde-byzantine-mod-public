@@ -1,0 +1,1002 @@
+{
+  "schema": "byz-art-coverage/1",
+  "unit": "byzantine:vanguard",
+  "displayName": "Vanguard",
+  "_doc": "V-15 coverage manifest (docs/issues/vanguard-legacy-art-20261012/REPORT.md acceptance 1, 2 and 4). Checked by tools/art_coverage/coverage_gate.py, which the shared installer tools/abi/install_abi_migration.py will run for every install under installRoot (tools/art_coverage/registry.json) once tools/art_coverage/installer_hook.patch is applied; until then the hook is parked (tools/art_coverage/README.md, 'Installer hook: parked') and the gate is run by hand. art/vanguard/COVERAGE.md is generated from this file plus one gate report; never edit it by hand. Provenance is bound to page BYTES (sha256) and to the ranges each current source declares it supplies, never to page numbers: a new export must register its page and mask hashes and the ranges it carries before the gate can pass. Citations: repo-relative paths, '<game>/' (the game folder), 'git:<rev>:<path>' (a committed version) or '~/' (local context, never load-bearing); no absolute paths. Decompile citations point at the committed line-preserving excerpt tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs of the decompile of the installed ByzantineUnits.dll 178aedb3 (its sidecar .json records the source hashes). Load-bearing citations (reach evidence of unrequired ranges, banks.evidence, provenance, approvals of supplied ranges, waiver quotes) must resolve or the gate refuses.",
+  "installRoot": "BepInEx/plugins/ByzantineUnits/units/Vanguard",
+  "maxSlot": 4575,
+  "maxSlotEvidence": [
+    "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:9847,12533"
+  ],
+  "resolutionModel": {
+    "_note": "Documentation only; the gate does not read this block (see gaps). The bank layout, fill and draw rules below were read from a decompile of the installed ByzantineUnits.dll. A different Units build (acceptance 3 needs one) must be re-read and banks.evidence updated before this manifest is trusted for it.",
+    "unitsDll": "<game>/BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+    "unitsDllSha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+    "decompileSha256": "92C9BEE9530CAAD08E14F78F80ABEFACDD5B55512C3380384BCB008E4F6B5554",
+    "decompileExcerpt": "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs",
+    "decompileExcerptSidecar": "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.json",
+    "decompileNote": "The full decompile (ILSpy 9.1.0.7988 output per the run log, sha256 decompileSha256, 15,949 lines) was made in session scratch and is not committed; the excerpt keeps every cited line at its own line number (other lines blank) and tools/art_coverage/make_excerpt.py --check verifies it against the full file.",
+    "committedMirrorEvidence": [
+      "art/vanguard/game_ready_r137/src/UnitsPlugin.cs:211-225",
+      "art/vanguard/game_ready_r139/src/UnitSprites.cs:38,636-638,653",
+      "art/vanguard/game_ready_r135/baseline_source/runtime/units/src/VanguardAnimation.cs:13-40"
+    ],
+    "committedMirrorNote": "These committed round sources match the decompile by reading; they are not byte-proven to be the installed build."
+  },
+  "banks": {
+    "file": "body_skirmisher",
+    "atlasUnit": "Vanguard",
+    "base": "body_skirmisher",
+    "fill": "base-into-null-overlay-slots",
+    "evidence": [
+      "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:11041,11156-11177,11724-11726,12408,9695",
+      "art/vanguard/game_ready_r137/src/UnitsPlugin.cs:211-225",
+      "art/vanguard/game_ready_r139/src/UnitSprites.cs:653"
+    ],
+    "_evidenceNote": "decompile :11041 base bank folder units/Vanguard/body_skirmisher; :11156 the nine paints; :11165-11166 kite = shields/<paint>, triangular = shields/triangular/<paint>, each /body_skirmisher; :11167-11177 every null overlay Normal[s] and Alternate[s] takes the base bank's frame; :11724-11726 exactly 18 shield banks; :12408 frame = Alternate[s] ?? Normal[s] (alternate only for a live unit with alternateFrame); :9695 HasFrameAt reads Normal, so it sees filled slots.",
+    "overlayIndexRef": "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:10242-10245",
+    "baseDrawn": {
+      "value": true,
+      "evidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:11634-11641,12323,11183-11186",
+        "art/vanguard/game_ready_r139/src/UnitSprites.cs:38"
+      ],
+      "_note": "VanguardArt returns the base bank when no shield banks loaded or global <= 0 (:11634-11641); the editor ghost passes global 0 (:12323); one failing shield bank rejects all 18 and the base bank is drawn for every Vanguard (:11183-11186)."
+    },
+    "overlayRoot": "shields",
+    "overlays": [
+      "chevrons_white",
+      "chevrons_gold",
+      "diagonal_white",
+      "diagonal_gold",
+      "cross_bs_gold",
+      "four_discs_gold",
+      "crescent_star",
+      "flower_border",
+      "chi_rho_gold",
+      "triangular/chevrons_white",
+      "triangular/chevrons_gold",
+      "triangular/diagonal_white",
+      "triangular/diagonal_gold",
+      "triangular/cross_bs_gold",
+      "triangular/four_discs_gold",
+      "triangular/crescent_star",
+      "triangular/flower_border",
+      "triangular/chi_rho_gold"
+    ],
+    "expectedOverlayCount": 18
+  },
+  "kits": {
+    "_note": "The javelin cooldown switches between two kits for movement and idle; melee, dig, climb, throw and the deaths have one block each (art/hoplite/CARRIER_SKIRMISHER.md:50-52). For the Vanguard the no-javelin kit is the sword and shield (CARRIER_SKIRMISHER.md:306-308; private idle kit index, decompile :12575).",
+    "ref": "art/hoplite/CARRIER_SKIRMISHER.md:50-52"
+  },
+  "extraBanks": [
+    {
+      "name": "projectile",
+      "path": "body_javelin",
+      "file": "body_javelin",
+      "atlasUnit": "Vanguard",
+      "maxSlot": 143,
+      "absent": "stock",
+      "drawn": {
+        "value": true,
+        "evidence": [
+          "art/hoplite/CARRIER_SKIRMISHER.md:125-129,262-266",
+          "_work/critical-20261012/evidence-1906/LogOutput.log:1553,1555,1556,1652"
+        ]
+      },
+      "_routeNote": "The game draws the javelin in flight from GM 220 body_javelin, slot = 16 x pitch + direction, 0-143, released at throw phase 20 (CARRIER_SKIRMISHER.md:125-129, 262-266, 328); the log shows Vanguards throwing. The installed Units 178aedb3 has NO route for it: its carrier list is skirmisher, archer, grenadier, swordsman, knight, bedouin healer (decompile :9900-9917), the hook returns for any GM not loaded (:12272-12275, coveredFile filled from loaded variants :11731-11739), and the decompile contains no body_javelin. No body_javelin folder exists under <game>/BepInEx/plugins (checked 2026-10-13). So every projectile slot is stock today. 'path' is a placeholder under installRoot: a bank placed there would NOT be drawn by Units 178aedb3; whoever adds a projectile route must set path/file/evidence to that route before registering projectile pages.",
+      "routeEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:9900-9917,12272-12275,11731-11739"
+      ],
+      "ranges": [
+        {
+          "name": "javelin_projectile",
+          "lo": 0,
+          "hi": 143,
+          "kit": "shared",
+          "reach": "native",
+          "required": true,
+          "action": "javelin in flight after every throw: 9 pitches x 16 directions (native body_javelin, shared by every Bedouin Skirmisher)",
+          "approval": null,
+          "appearanceVersion": null,
+          "exportReceipt": null,
+          "reachEvidence": [
+            "art/hoplite/CARRIER_SKIRMISHER.md:26,125-129,262-266,328"
+          ],
+          "notes": "Stock, required, no waiver and no interim acceptance. No approval round for projectile sprites was found. Not part of the 16,704 target (REPORT.md:21 counts 18 x 928 body slots)."
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "id": "r138-install",
+        "class": "current",
+        "appearanceVersion": "R135 appearance, R138 export",
+        "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:149",
+        "receipt": "art/vanguard/game_ready_r138/install_receipt.json",
+        "receiptSha256": "63D39E7C6F875F15FB0338BB7E5FD6D2CA32E6903EEFC87126078D7D35C0ADE2",
+        "filesField": "installedFiles",
+        "targetPrefix": "BepInEx/plugins/ByzantineUnits/units/Vanguard",
+        "targetSuffixes": [
+          ".png"
+        ],
+        "supplies": {
+          "ranges": [
+            "walk_javelin",
+            "walk_sword",
+            "run_javelin",
+            "run_sword",
+            "melee_thrust",
+            "melee_overhead",
+            "dig_fill",
+            "native_idle_javelin",
+            "native_idle_sword",
+            "passing_cut",
+            "cheer",
+            "private_alert_javelin",
+            "private_rest_javelin",
+            "private_alert_sword",
+            "private_rest_sword"
+          ],
+          "banks": "*",
+          "ref": [
+            "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:149-159",
+            "art/vanguard/game_ready_r138/install_receipt.json:1141"
+          ],
+          "_note": "EVIDENCE.md:149-159 lists the actions the R138 export drew from its own pages in all 19 banks (base pages 4/5 and each overlay's pages 0/1); install_receipt.json:1141 says the climbing, javelin-throw and death banks were retained. So climb, throw, the deaths, ladder fall and the relaxed clips are NOT supplied: a frame of theirs on these pages would classify unknown, not current."
+        },
+        "evidence": [
+          "art/vanguard/game_ready_r138/install_receipt.json:2-5,15,194,228-253",
+          "art/vanguard/game_ready_r135/RELEASE_NOTES.md:3",
+          "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:142"
+        ],
+        "_note": "Receipt committed in 81a67d45, sha256 re-checked 2026-10-13. Its installedFiles rows under units/Vanguard ending .png register base page4/page5 and each overlay's page0/page1 with their masks (and button.png, which is not a slot page). Appearance: author 'Good, install' for R134 darker team regions (game_ready_r135/RELEASE_NOTES.md:3). 'current' means these R138 bytes, not in-game acceptance: the receipt says authorGameAcceptance pending (:15) and the author's verdict on R138 was FAILED (EVIDENCE.md:142). 'supplies' (2026-10-13 review FP-2) binds the receipt's bytes to the ranges the export actually carried; registering a receipt never certifies a range by itself."
+      },
+      {
+        "id": "look2-base-pages",
+        "class": "legacy",
+        "appearanceVersion": "look 2 (2026-09-28)",
+        "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:162",
+        "pages": [
+          {
+            "sha256": "E0AC91701E00B831C0C83E6EFC53BC2CC26A4CA313AD233E7474568B7812FCF7",
+            "maskSha256": "293E43843F8FE90EC0192C54451014CCE61C3C56A103806D574105854F9990C6",
+            "note": "base page0.png / page0_m.png",
+            "installedManifestRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:14-15",
+            "ref": "art/vanguard/game_ready_r122/atlas_audit.json:7-8",
+            "pixelFingerprint": {
+              "scheme": "png-ihdr-idat-sha256/1",
+              "ihdr": "0000100000000FB00806000000",
+              "prefixSha256": "D5F7FB65F24D714385733FF75F10B230CAD138BFEC86902E3D73A5AFD2C586B3",
+              "sha256": "E9C25D1CA9C2BD075FE02BC0D081221AC54159351838918878A366FDF39151F4"
+            }
+          },
+          {
+            "sha256": "E4680E6452D262FCF5623B123D96C7EBF75759515BCE7B6441996AE96623B501",
+            "maskSha256": "5065BA8BFF748FF477392A2F5EB5850EF002AAD9208227D375D7E2DD9877AB14",
+            "note": "base page1.png / page1_m.png",
+            "installedManifestRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:22-23",
+            "ref": "art/vanguard/game_ready_r122/atlas_audit.json:9-10",
+            "pixelFingerprint": {
+              "scheme": "png-ihdr-idat-sha256/1",
+              "ihdr": "0000100000000DB80806000000",
+              "prefixSha256": "569BDAE665F87BC66841B61C40FE5F092472987D00B508DEB44FCC2751ECD30A",
+              "sha256": "158AF881B73695599A35372E2D5E1C42967A09FF8D37B8E354FEC4E739E269ED"
+            }
+          }
+        ],
+        "evidence": [
+          "art/vanguard/game_ready_r122/atlas_audit.json:4,7-10",
+          "tools/release/approved_art.json:30"
+        ],
+        "_note": "Same four hashes are the look-2 atlas of manifest 2767BBB5 (game_ready_r122/atlas_audit.json:4-10; approved_art.json:30 'Vanguard look-2 identity atlas (2026-09-28 00:13; melee and ladders from c7dfe46), with the relaxed-idle clips in slots 2428-3195'). Install record: git show 16776abc:runtime/units/installed.json lines 641-663 (pages) and 902-912 (install event 2026-09-28T00:15:12-05:00, candidateManifestSha256 2767BBB5); commit 16776abc 'Record the Vanguard follow-up art-only install'.",
+        "_fingerprintNote": "pixelFingerprint (2026-10-13 review FP-2): sha256 of IHDR plus the decompressed scanlines, computed with coverage_gate.py --fingerprint from the installed page with this sha256; the gate re-verifies it whenever that page is present and classifies any other page with the same pixels as look 2. It catches a re-save, not a re-filter, re-pack or format change (those stay unknown through supplies)."
+      }
+    ]
+  },
+  "knownUnreferencedPages": {
+    "_note": "Installed base pages 2 and 3 are listed in the base manifest but used by no frames.tsv row today. They are neither current nor look 2 and are deliberately NOT registered: any future row that resolves to them classifies 'unknown' and fails the gate.",
+    "pages": [
+      {
+        "name": "body_skirmisher/page2.png",
+        "sha256": "A1529F462D605DB3FAA429FBAC3F5121E29886E7D9869052711B8D5C57250928",
+        "maskSha256": "D886BC6800182FA4538B37B1280C3A9ADFECDE21C923DB7EEC42D177E0A865E6",
+        "ref": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:30-31"
+      },
+      {
+        "name": "body_skirmisher/page3.png",
+        "sha256": "5D945D0BC51A2F1D1058063BF474083BCE2DEA250143E4346D7FB01DB5ADBD16",
+        "maskSha256": "255CB4651EF6FA49505932864C3E034A63D8CDA654AA347A564DA8A55AEF63C4",
+        "ref": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:38-39"
+      }
+    ]
+  },
+  "drawTimeOverrides": [
+    {
+      "id": "teamheraldry-r4-standing-test",
+      "_note": "Not a bank: the ByzantineTeamHeraldry R4 standing colour test replaces the idle sprites on screen after Units picks the frame (log 'scope=idle-only', 'assigned=true'). The gate cannot see it. EVIDENCE.md:219 requires it to be adopted into this manifest or removed; that decision is open (see gaps).",
+      "ranges": "984-1239, 1240-1495, 3552-3807, 3808-4063, 4064-4319, 4320-4575",
+      "evidence": [
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1180,1348",
+        "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:161,219"
+      ]
+    }
+  ],
+  "ranges": [
+    {
+      "name": "walk_javelin",
+      "lo": 0,
+      "hi": 127,
+      "kit": "javelin",
+      "reach": "native",
+      "required": true,
+      "action": "walk with javelin in hand (states 101/2/123, 105, 122, 108; patrol and flagged moves), plus alternates 0x-127x",
+      "approval": {
+        "round": "R106 corrected-grip equipped walk, 3D-approved 2026-10-07 (\"Good next?\")",
+        "ref": "art/vanguard/APPROVALS.md:62"
+      },
+      "approvalRecords": [
+        {
+          "round": "R106",
+          "ref": "art/vanguard/animation_review/javelin_carry_r106/approval_walk.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:58,85-95",
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:14563-14581",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1345,1448-1452"
+      ]
+    },
+    {
+      "name": "walk_sword",
+      "lo": 128,
+      "hi": 255,
+      "kit": "sword",
+      "reach": "native",
+      "required": true,
+      "action": "walk without javelin (sword and shield kit), plus alternates 128x-255x",
+      "approval": {
+        "round": "R90 sword/shield walk, 3D-approved (\"Good! Next!\")",
+        "ref": "art/vanguard/APPROVALS.md:28"
+      },
+      "approvalRecords": [
+        {
+          "round": "R90",
+          "ref": "art/vanguard/animation_review/walk_r90/manifest.json:2103"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:59,90",
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:14563-14581"
+      ]
+    },
+    {
+      "name": "run_javelin",
+      "lo": 256,
+      "hi": 383,
+      "kit": "javelin",
+      "reach": "native",
+      "required": true,
+      "action": "run (the default gait) with javelin in hand, plus alternates 256x-383x",
+      "approval": {
+        "round": "R106 corrected-grip equipped sprint, 3D-approved 2026-10-07 (\"Good! Next?\")",
+        "ref": "art/vanguard/APPROVALS.md:64"
+      },
+      "approvalRecords": [
+        {
+          "round": "R106",
+          "ref": "art/vanguard/animation_review/javelin_carry_r106/approval_sprint.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:60,91",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1454,1459,1461"
+      ]
+    },
+    {
+      "name": "run_sword",
+      "lo": 384,
+      "hi": 511,
+      "kit": "sword",
+      "reach": "native",
+      "required": true,
+      "action": "run without javelin (sword and shield kit), plus alternates 384x-511x",
+      "approval": {
+        "round": "R92 sword/shield sprint, 3D-approved (\"That's good. Next animation\")",
+        "ref": "art/vanguard/APPROVALS.md:29"
+      },
+      "approvalRecords": [
+        {
+          "round": "R92",
+          "ref": "art/vanguard/animation_review/sprint_guard_r92/approval.json:2-3"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:61,91",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1653"
+      ]
+    },
+    {
+      "name": "melee_thrust",
+      "lo": 512,
+      "hi": 639,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "melee variant A thrust (state 106); also the building attack (state 107)",
+      "approval": {
+        "round": "R49 thrust, recorded approved in the game-state checklist",
+        "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:15"
+      },
+      "approvalRecords": [
+        {
+          "round": "R49: the README section 'Author review 2026-10-02' records the thrust shape as approved (agent summary, not a verbatim author quote; file is untracked in git)",
+          "ref": "art/vanguard/animation_review/approved_guard_thrust_r49/README.md:23-25"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:62-63,146-167",
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:9582-9590",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1543"
+      ],
+      "notes": "Open condition recorded with the R49 approval (README.md:25): shorten the pauses between phases at game integration so the thrust reads as one continuous movement; marked pending there and not verified for the R138 export (see gaps)."
+    },
+    {
+      "name": "melee_overhead",
+      "lo": 640,
+      "hi": 767,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "melee variant B overhead cut (state 106, counter 1; counter 2 is redrawn from passing_cut 3200-3327)",
+      "approval": {
+        "round": "R53 overhead, recorded approved in the game-state checklist",
+        "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:15"
+      },
+      "approvalRecords": [
+        {
+          "round": "R53 author approval 2026-10-02 (\"That'll do\") (file is untracked in git)",
+          "ref": "art/vanguard/animation_review/elbow_open_r53/README.md:29-31"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:62,149-152",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1577,1620"
+      ]
+    },
+    {
+      "name": "dig_fill",
+      "lo": 768,
+      "hi": 887,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "dig moat (124) and fill moat (125, reversed); also pitch scooping",
+      "approval": {
+        "round": "R136 complete dig with back shield, 3D-approved 2026-10-10 (\"Excellent. I think that covers everything now. Shall we get it in-game?\")",
+        "ref": "art/vanguard/APPROVALS.md:85"
+      },
+      "approvalRecords": [
+        {
+          "round": "R136",
+          "ref": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json:3-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:64-65,169-177",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:964"
+      ]
+    },
+    {
+      "name": "climb",
+      "lo": 888,
+      "hi": 983,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "climb a ladder up and down (state 104)",
+      "approval": {
+        "round": "look 2 ladder climb (installed, superseded appearance); current-model R94 climb 3D-approved (\"Excellent! What else do we need?\") but never exported",
+        "ref": "art/vanguard/APPROVALS.md:12,30"
+      },
+      "approvedNotExported": [
+        {
+          "round": "R94 current-model climb, 3D-approved (\"Excellent! What else do we need?\"), never exported",
+          "ref": "art/vanguard/APPROVALS.md:30"
+        },
+        {
+          "round": "R94",
+          "ref": "art/vanguard/animation_review/ladder_arm_r94/approval.json:2-3"
+        }
+      ],
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:417",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:66,179-197"
+      ],
+      "notes": "LEGACY: base page0 drawn in every shield bank through the fill. The R138 receipt states the climb was retained (install_receipt.json:1141)."
+    },
+    {
+      "name": "native_idle_javelin",
+      "lo": 984,
+      "hi": 1239,
+      "kit": "javelin",
+      "reach": "native",
+      "required": true,
+      "action": "native idle rows with javelin (states 8, 11): 984-1111 half-phase copy of the R108 alert idle, 1112-1239 of the R105 rest idle; also drawn under non-idle states and by the editor ghost (slot 984, base bank)",
+      "approval": {
+        "round": "R108 alert idle (\"Good! What's next\") and R105 rest idle (\"Ok, good, fixed it then. Next?\"), copied by the R135 packer",
+        "ref": "art/vanguard/APPROVALS.md:48,54"
+      },
+      "approvalRecords": [
+        {
+          "round": "R108",
+          "ref": "art/vanguard/animation_review/javelin_attentive_r108/approval.json:2-4"
+        },
+        {
+          "round": "R105",
+          "ref": "art/vanguard/animation_review/javelin_palm_r105/approval.json:2-4"
+        },
+        {
+          "round": "R135 copy rule (idle phases copied into the native rows)",
+          "ref": "art/vanguard/game_ready_r135/pack.py:24-25"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:67,213-227",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1446,1552,1554",
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:3464-3465,12346"
+      ],
+      "notes": "On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    },
+    {
+      "name": "native_idle_sword",
+      "lo": 1240,
+      "hi": 1495,
+      "kit": "sword",
+      "reach": "native",
+      "required": true,
+      "action": "native idle rows without javelin (states 8, 11): 1240-1367 copy of the R121 alert idle, 1368-1495 of the R37 rest idle; also drawn under non-idle states",
+      "approval": {
+        "round": "R121 alert idle (\"This one is approved\"); R37 rest idle recorded 3D-approved in the checklist but its own manifest says review pending (see gaps)",
+        "ref": "art/vanguard/APPROVALS.md:84"
+      },
+      "approvalRecords": [
+        {
+          "round": "R121",
+          "ref": "art/vanguard/animation_review/sword_attentive_r121/approval.json:2-4"
+        },
+        {
+          "round": "R37 (checklist)",
+          "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:19"
+        },
+        {
+          "round": "R37 manifest status 'author animation review pending' (file is untracked in git)",
+          "ref": "art/vanguard/animation_review/rest_idle_r37/manifest.json:133"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:68,215-217",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1694"
+      ],
+      "notes": "On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    },
+    {
+      "name": "throw",
+      "lo": 1496,
+      "hi": 1751,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "javelin throw (states 4, 5, 6; the javelin leaves the hand at phase 20)",
+      "approval": {
+        "round": "look 2 (installed, superseded appearance; author 'looks good' from the sheet 2026-09-27); R111 throw and R112/R113 reduced-count throws 3D-approved 2026-10-07 but never exported",
+        "ref": "art/vanguard/APPROVALS.md:10,19-20,60,66,68"
+      },
+      "approvedNotExported": [
+        {
+          "round": "R111 revised arm-plane throw, 3D-approved 2026-10-07 (\"Excellent! What's next?\"), never exported",
+          "ref": "art/vanguard/APPROVALS.md:60"
+        },
+        {
+          "round": "R111",
+          "ref": "art/vanguard/animation_review/javelin_arm_plane_r111/approval.json:2-4"
+        },
+        {
+          "round": "R112 two-javelin throw (no native slot of its own)",
+          "ref": "art/vanguard/animation_review/javelin_count2_r112/approval.json:2-4"
+        },
+        {
+          "round": "R113 last-javelin throw (no native slot of its own)",
+          "ref": "art/vanguard/animation_review/javelin_count1_r113/approval.json:2-4"
+        }
+      ],
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:616",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:70,112-136",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1553,1555,1556,1652"
+      ],
+      "notes": "LEGACY: base pages 0/1 drawn in every shield bank through the fill; live log baseBankReuse=true, including an alternate request (:1652). The R138 receipt states the throw was retained (install_receipt.json:1141)."
+    },
+    {
+      "name": "death_arrow_111",
+      "lo": 1752,
+      "hi": 1943,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "arrow death, backward collapse with an arrow (state 111); the corpse fade (110) holds 1936-1943",
+      "approval": {
+        "round": "look 2 (installed, superseded appearance; author 'looks good' from the sheet 2026-09-27); R95/R96/R97 arrow death 3D-approved but never exported",
+        "ref": "art/vanguard/APPROVALS.md:10,19-20,31-33"
+      },
+      "approvedNotExported": [
+        {
+          "round": "R95 arrow death, R96 final-frame blood, R97 3-javelin kit: 3D-approved, never exported",
+          "ref": "art/vanguard/APPROVALS.md:31-33"
+        },
+        {
+          "round": "R95",
+          "ref": "art/vanguard/animation_review/death_arrow_r95/approval.json:2-3"
+        },
+        {
+          "round": "R97 (\"That looks great, next\")",
+          "ref": "art/vanguard/animation_review/death_arrow_r97/approval.json:2-3"
+        }
+      ],
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:84",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:71,75,238-240,252-253",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1578,1582"
+      ],
+      "notes": "LEGACY: base pages 0/1 through the fill; live log baseBankReuse=true. The R97 3-javelin variant has no native block of its own."
+    },
+    {
+      "name": "death_backward_114_116",
+      "lo": 1944,
+      "hi": 2135,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "death without arrow, backward collapse (states 114, 115, 116: melee and, by the author's 2026-10-06 rule, the blood-free disease death); fade holds 2128-2135",
+      "approval": {
+        "round": "look 2 (installed, superseded appearance; author 'looks good' from the sheet 2026-09-27); R98/R99 melee deaths and R100 sword-kit disease death 3D-approved but never exported; R100 3-javelin disease PROPOSED",
+        "ref": "art/vanguard/APPROVALS.md:10,19-20,34-36,40"
+      },
+      "approvedNotExported": [
+        {
+          "round": "R98 sword-kit melee death (fills both non-arrow blocks), R99 3-javelin, R100 blood-free disease sword kit: 3D-approved, never exported; R100 3-javelin disease PROPOSED",
+          "ref": "art/vanguard/APPROVALS.md:34-36,40"
+        },
+        {
+          "round": "R98 (\"Good! next?\")",
+          "ref": "art/vanguard/animation_review/death_melee_r98/approval.json:2-3"
+        },
+        {
+          "round": "R100 disease, sword kit",
+          "ref": "art/vanguard/animation_review/death_disease_r100/approval_sword.json:2-3"
+        }
+      ],
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:101",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:72,242,249-251"
+      ],
+      "notes": "LEGACY: base pages 0/1 through the fill. Which cause selects which of 114-116 is inferred, not traced (CARRIER_SKIRMISHER.md:249-251)."
+    },
+    {
+      "name": "gap_2136_2171",
+      "lo": 2136,
+      "hi": 2171,
+      "kit": "none",
+      "reach": "native-unassigned",
+      "required": false,
+      "action": "none: the native asset has no sprite here and no native state formula requests it",
+      "approval": null,
+      "appearanceVersion": null,
+      "exportReceipt": null,
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:44-46,77-79,324",
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:9900,9538-9592,12553-12588,14563-14581,7975,9902-9907,3464-3465,3397-3451"
+      ],
+      "notes": "Game side: the native asset holds 0-2135 and 2172-2427 only and no state formula requests 2136-2171 (CARRIER_SKIRMISHER.md:44-46, measured static analysis of the game handler; :77-79 every other state returns without drawing). Mod side: the Units carrier omits the block (decompile :9900) and no remap emits it (SlotRemap :9538-9592, VanguardAnimation :12553-12588, VanguardGait :14563-14581, relaxed clips 2428+ :7975,:9902-9907, editor ghost 984 :3464-3465, EditorCheerSequence has no GM 212 case :3397-3451). Stock 36 slots per bank, not required; see gaps (no live trace)."
+    },
+    {
+      "name": "death_forward_113",
+      "lo": 2172,
+      "hi": 2363,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "forward-folding collapse death (state 113); fade holds 2356-2363",
+      "approval": {
+        "round": "look 2 (installed, superseded appearance; author 'looks good' from the sheet 2026-09-27); R98/R99 forward deaths 3D-approved 2026-10-07 but never exported",
+        "ref": "art/vanguard/APPROVALS.md:10,19-20,34-35"
+      },
+      "approvedNotExported": [
+        {
+          "round": "R98 sword kit and R99 3-javelin kit melee/forward deaths, 3D-approved 2026-10-07, never exported",
+          "ref": "art/vanguard/APPROVALS.md:34-35"
+        },
+        {
+          "round": "R98/R99 (checklist)",
+          "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:24"
+        }
+      ],
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:118",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:73,241",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1624"
+      ],
+      "notes": "LEGACY: base pages 0/1 through the fill; live log baseBankReuse=true."
+    },
+    {
+      "name": "ladder_fall_112",
+      "lo": 2364,
+      "hi": 2427,
+      "kit": "shared",
+      "reach": "native",
+      "required": true,
+      "action": "fall from a ladder (state 112, per static analysis); the author says the game has no such animation",
+      "approval": {
+        "round": "look 2 ladder fall (installed art); requirement WAIVED by the author 2026-10-06 (W-LADDER-FALL)",
+        "ref": "art/vanguard/APPROVALS.md:12"
+      },
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:500",
+      "reachEvidence": [
+        "art/hoplite/CARRIER_SKIRMISHER.md:74,199-211",
+        "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:168,275"
+      ],
+      "notes": "Required (reach not disproven) but covered by the permanent waiver W-LADDER-FALL in every bank. Conflict kept visible: the carrier static analysis says state 112 exists; the author says the game has none."
+    },
+    {
+      "name": "relaxed_clip_spin",
+      "lo": 2428,
+      "hi": 2555,
+      "kit": "javelin",
+      "reach": "private-relaxed",
+      "required": false,
+      "action": "relaxed idle clip 'javelin spin' (look 2 extension; 16 phases)",
+      "approval": {
+        "round": "look 2 relaxed idle clips (installed 2026-09-28)",
+        "ref": "art/vanguard/APPROVALS.md:11"
+      },
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:253",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:7975,7986,9902-9907,8211,12573-12578,12583-12587,12386,10281,9695-9696,11167-11177,12230",
+        "art/vanguard/game_ready_r139/src/UnitSprites.cs:636-638",
+        "art/hoplite/CARRIER_SKIRMISHER.md:44"
+      ],
+      "notes": "Unreachable while every slot 3552-4575 has a Normal frame in every bank: only RelaxedIdle.ArtSlot emits 2428-3195 (clip slot formula :7975,:7986; clips :9902-9907) and only for effective state 11 on idle loop B / end of pass (:8211); VanguardAnimation sends every state 8/11 idle request on 984-1495 to 3552+ when that frame exists (:12573-12578,:12583-12587) and the draw hook then passes no clip lengths because the art slot is >= 3200 (:12386); facing is always 0-7 (:10281, SE Dircs.West = 7); RemapChanged applies the same skip (:12230). Second reason for the 18 overlays: clip lengths are measured before the fill (:9695-9696 vs :11167-11177), so they are 0 there. The game itself registers only 0-2427 (CARRIER_SKIRMISHER.md:44)."
+    },
+    {
+      "name": "gap_2556_2683",
+      "lo": 2556,
+      "hi": 2683,
+      "kit": "none",
+      "reach": "private-unassigned",
+      "required": false,
+      "action": "none: spin clip phases 17-32 do not exist",
+      "approval": null,
+      "appearanceVersion": null,
+      "exportReceipt": null,
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:7975,8096,8215,12386,12573-12578,12583-12587",
+        "art/hoplite/CARRIER_SKIRMISHER.md:44"
+      ],
+      "notes": "Inside the spin clip span, but the spin measures 16 phases (log :953), ArtSlot caps the step at the measured length (:8215) and MeasureLength returns only 16 or 32 (:8096); besides, every relaxed clip is unreachable (relaxed_clip_spin). Stock 128 slots per bank, not required. The log line is supporting evidence only (a git-ignored file); the code citations carry the unreachability.",
+      "supportingEvidence": [
+        "_work/critical-20261012/evidence-1906/LogOutput.log:953"
+      ]
+    },
+    {
+      "name": "relaxed_clip_glance",
+      "lo": 2684,
+      "hi": 2939,
+      "kit": "sword",
+      "reach": "private-relaxed",
+      "required": false,
+      "action": "relaxed idle clip 'glance at the sword' (look 2 extension; 32 phases)",
+      "approval": {
+        "round": "look 2 relaxed idle clips (installed 2026-09-28)",
+        "ref": "art/vanguard/APPROVALS.md:11"
+      },
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:236",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:7975,7986,9902-9907,8211,12573-12578,12583-12587,12386,10281,9695-9696,11167-11177,12230",
+        "art/vanguard/game_ready_r139/src/UnitSprites.cs:636-638",
+        "art/hoplite/CARRIER_SKIRMISHER.md:44"
+      ],
+      "notes": "Unreachable for the same reasons as relaxed_clip_spin."
+    },
+    {
+      "name": "relaxed_clip_swing",
+      "lo": 2940,
+      "hi": 3195,
+      "kit": "sword",
+      "reach": "private-relaxed",
+      "required": false,
+      "action": "relaxed idle clip 'practice swing' (look 2 extension; 32 phases)",
+      "approval": {
+        "round": "look 2 relaxed idle clips (installed 2026-09-28)",
+        "ref": "art/vanguard/APPROVALS.md:11"
+      },
+      "appearanceVersion": "look 2 (2026-09-28)",
+      "exportReceipt": "16776abc:runtime/units/installed.json",
+      "legacyGroupRef": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:270",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:7975,7986,9902-9907,8211,12573-12578,12583-12587,12386,10281,9695-9696,11167-11177,12230",
+        "art/vanguard/game_ready_r139/src/UnitSprites.cs:636-638",
+        "art/hoplite/CARRIER_SKIRMISHER.md:44"
+      ],
+      "notes": "Unreachable for the same reasons as relaxed_clip_spin."
+    },
+    {
+      "name": "gap_3196_3199",
+      "lo": 3196,
+      "hi": 3199,
+      "kit": "none",
+      "reach": "private-unassigned",
+      "required": false,
+      "action": "none",
+      "approval": null,
+      "appearanceVersion": null,
+      "exportReceipt": null,
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:7975,9906,9538-9592,12553-12588,14563-14581,3464-3465,3397-3451",
+        "art/hoplite/CARRIER_SKIRMISHER.md:44"
+      ],
+      "notes": "No clip covers it (the last clip, swing at 2940, ends at 2940 + 255 = 3195: :7975,:9906); SlotRemap stays in native ranges (:9538-9592); VanguardAnimation emits passing cut 3200-3327, cheer 3328-3551, idles 3552-4575 or the mapped slot (:12553-12588); VanguardGait 0-511 (:14563-14581); editor ghost 984 (:3464-3465); EditorCheerSequence has no GM 212 case (:3397-3451); the game registers 0-2427. Stock 4 slots per bank, not required."
+    },
+    {
+      "name": "passing_cut",
+      "lo": 3200,
+      "hi": 3327,
+      "kit": "shared",
+      "reach": "private",
+      "required": true,
+      "action": "powered passing cut: melee variant B when the counter is 2 (state 106, native 640-767)",
+      "approval": {
+        "round": "R69 powered passing cut, recorded approved in the game-state checklist; approval records conflict (see gaps)",
+        "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:15"
+      },
+      "approvalRecords": [
+        {
+          "round": "R122 README: old CURRENT_REVIEW still says pending; 'the conversation accepts it with Great!'",
+          "ref": "art/vanguard/game_ready_r122/README.md:7-11"
+        },
+        {
+          "round": "R69 workbench case: author_review not_reviewed for candidate a097e22a (file is git-ignored)",
+          "ref": "art/reference_workflow/cases/vanguard-passing-cut-r69/case.json:364-368"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12579-12582",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1597,1629,1695"
+      ]
+    },
+    {
+      "name": "cheer",
+      "lo": 3328,
+      "hi": 3551,
+      "kit": "shared",
+      "reach": "private",
+      "required": true,
+      "action": "celebration: native celebrate (state 7) and the developer Cheer (28 phases)",
+      "approval": {
+        "round": "R119 victory with corrected shield (\"Ok, good, next?\"); R120 eight-facing check",
+        "ref": "art/vanguard/APPROVALS.md:80,82"
+      },
+      "approvalRecords": [
+        {
+          "round": "R119",
+          "ref": "art/vanguard/animation_review/victory_facings_r120/r119_approval.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12564-12572,12374",
+        "art/hoplite/CARRIER_SKIRMISHER.md:69,228-231"
+      ]
+    },
+    {
+      "name": "private_alert_javelin",
+      "lo": 3552,
+      "hi": 3807,
+      "kit": "javelin",
+      "reach": "private",
+      "required": true,
+      "action": "alert idle with javelin (AI state 8; 6.5 s, 32 phases)",
+      "approval": {
+        "round": "R108 lower attentive javelin idle, 3D-approved 2026-10-07 (\"Good! What's next\")",
+        "ref": "art/vanguard/APPROVALS.md:54"
+      },
+      "approvalRecords": [
+        {
+          "round": "R108",
+          "ref": "art/vanguard/animation_review/javelin_attentive_r108/approval.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12573-12578",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1347,1406"
+      ],
+      "notes": "On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    },
+    {
+      "name": "private_rest_javelin",
+      "lo": 3808,
+      "hi": 4063,
+      "kit": "javelin",
+      "reach": "private",
+      "required": true,
+      "action": "relaxed idle with javelin (AI state 11)",
+      "approval": {
+        "round": "R105 spare shafts in the cupped hand, 3D-approved 2026-10-07 (\"Ok, good, fixed it then. Next?\")",
+        "ref": "art/vanguard/APPROVALS.md:48"
+      },
+      "approvalRecords": [
+        {
+          "round": "R105",
+          "ref": "art/vanguard/animation_review/javelin_palm_r105/approval.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12573-12578",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1374,1400"
+      ],
+      "notes": "On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    },
+    {
+      "name": "private_alert_sword",
+      "lo": 4064,
+      "hi": 4319,
+      "kit": "sword",
+      "reach": "private",
+      "required": true,
+      "action": "alert idle, sword and shield kit (AI state 8)",
+      "approval": {
+        "round": "R121 attentive sword/shield idle, 3D-approved 2026-10-08 (\"This one is approved\")",
+        "ref": "art/vanguard/APPROVALS.md:84"
+      },
+      "approvalRecords": [
+        {
+          "round": "R121",
+          "ref": "art/vanguard/animation_review/sword_attentive_r121/approval.json:2-4"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12573-12578",
+        "_work/critical-20261012/evidence-1906/LogOutput.log:1654"
+      ],
+      "notes": "On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    },
+    {
+      "name": "private_rest_sword",
+      "lo": 4320,
+      "hi": 4575,
+      "kit": "sword",
+      "reach": "private",
+      "required": true,
+      "action": "relaxed look-around idle, sword and shield kit (AI state 11)",
+      "approval": {
+        "round": "R37 relaxed look-around idle, recorded 3D-approved in the checklist; its own manifest says review pending (see gaps)",
+        "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:19"
+      },
+      "approvalRecords": [
+        {
+          "round": "R37 manifest status 'author animation review pending' (file is untracked in git)",
+          "ref": "art/vanguard/animation_review/rest_idle_r37/manifest.json:133"
+        }
+      ],
+      "appearanceVersion": "R135 appearance, R138 export",
+      "exportReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
+      "reachEvidence": [
+        "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs:12573-12578"
+      ],
+      "notes": "No live log line for this range in the 2026-10-12 19:06 log. On screen the TeamHeraldry R4 test replaces idle sprites (drawTimeOverrides)."
+    }
+  ],
+  "waivers": [
+    {
+      "id": "W-LADDER-FALL",
+      "ranges": [
+        {
+          "range": "ladder_fall_112",
+          "lo": 2364,
+          "hi": 2427
+        }
+      ],
+      "banks": "*",
+      "classes": [
+        "legacy",
+        "stock"
+      ],
+      "quote": "Correct the documentation on death from disease being the third death animation needed for every unit, and the required \"fall from ladder\" we don't need that.",
+      "date": "2026-10-06",
+      "ref": "git:02d85c89:DESIGN.md:795-796",
+      "context": [
+        {
+          "quote": "There's no fall from a ladder animation in this game. Somewhere there must be incorrect documentation floating around because every agent is telling me about this nonsense.",
+          "date": "2026-10-06",
+          "ref": "git:02d85c89:DESIGN.md:793",
+          "transcriptRef": "~/.claude/projects/<project>/8dca09d4-61e2-4251-bfb8-1faa36e63fa3.jsonl:2674",
+          "_note": "The committed record (DESIGN.md at 02d85c89, line 793) keeps only the first sentence."
+        }
+      ],
+      "evidence": [
+        "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:25",
+        "art/hoplite/CARRIER_SKIRMISHER.md:3"
+      ],
+      "_note": "Permanent waiver, not an interim acceptance. The quote is verbatim from the author's Claude Code message of 2026-10-06 (queued 19:13:49Z; transcriptRef, a local transcript that expires). The gate checks it against the committed record: DESIGN.md at commit 02d85c89 (section 'Death and ladder requirements for every unit'), lines 795-796, which holds the same words with the inner quotation marks written as single quotes (the gate compares with quotation marks folded); the message of commit 02d85c89 records them too. The checklist cell (GAME_STATE_CHECKLIST.md:25) 'leave the legacy block as is, no review or new work' is agent wording, not the author's. The statement covers the fall-from-ladder requirement for every unit, so here exactly 2364-2427 in all 19 banks, normal and alternate requests; 'stock' is included because 'we don't need that' also covers the block having no art.",
+      "transcriptRef": "~/.claude/projects/<project>/8dca09d4-61e2-4251-bfb8-1faa36e63fa3.jsonl:2677,2682"
+    }
+  ],
+  "interimAcceptances": [],
+  "_interimAcceptancesNote": "None exist (2026-10-13). An interim acceptance needs the author's verbatim OK of the exact listed ranges, with date and path:line; the gate then passes but its first line still lists those ranges. The author's 2026-10-08 'we don't need a complete set' (EVIDENCE.md:192,197) is not one: it names no ranges and predates R138 and the CRITICAL report.",
+  "gaps": [
+    "Resolution model: the bank, fill and draw rules were read from a decompile of the installed ByzantineUnits.dll 178aedb3; the cited lines are committed as a line-preserving excerpt (tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs), the full decompile is not. The committed round sources match it by reading only. The gate does not check which ByzantineUnits.dll is installed or in a candidate, and it does not gate installs of the DLL alone (registry triggers only on units/Vanguard). A Units rebuild (acceptance 3) must be re-read and this manifest updated.",
+    "gap_2136_2171 is not required on the strength of static analysis of the game handler (art/hoplite/CARRIER_SKIRMISHER.md:9-11: no live trace). If a log ever shows 'no frame for body_skirmisher slot' in 2136-2171 (decompile :12414), set required true.",
+    "Relaxed clips 2428-3195 and gap_2556_2683 are not required only while every slot 3552-4575 has a Normal frame in every bank (decompile :12583-12587). The gate does not test this precondition by itself. Today it holds (all private idle ranges resolve current in all 19 banks), and a missing frame there makes that required range stock (RED); but a waiver or interim acceptance of stock on 3552-4575 would hide it, so any such cover must also make 2428-3195 required.",
+    "Ladder fall: the author says the game has no such animation; CARRIER_SKIRMISHER.md:199-211 (static analysis) says state 112 exists. Whether the game ever requests 2364-2427 is unknown (EVIDENCE.md:168,275). It is permanently waived either way.",
+    "Javelin projectile (body_javelin 0-143): stock, required, no approval, no waiver, and no installed runtime route (extraBanks[0]._routeNote). It keeps the gate RED (144 slots) until art plus a route exist or the author waives or interim-accepts it. body_javelin is shared by every Bedouin Skirmisher, so a Vanguard-only projectile needs a new route.",
+    "Base bank: counted because it is drawn (banks.baseDrawn). The 16,704 target is the 18-overlay scope; the 'all' scope adds the base bank (928 un-waived legacy today) and the projectile. EVIDENCE.md:215 also asks that base pages 0/1 be referenced by no reachable row; the gate reports per-page frame counts but does not enforce that separately, so legacy pages used only by waived or unrequired ranges pass.",
+    "TeamHeraldry R4 standing test replaces every idle range on screen in all 19 tracks (drawTimeOverrides; log :1180 'scope=idle-only', :1348). The gate cannot see draw-time overrides. Adopting it into this manifest or removing it (EVIDENCE.md:219) is an open decision.",
+    "R69 passing cut approval records conflict: GAME_STATE_CHECKLIST.md:15 approved; game_ready_r122/README.md:7-11 says the old review prose still says pending and 'the conversation accepts it with Great!'; reference_workflow/cases/vanguard-passing-cut-r69/case.json:364-368 author_review not_reviewed (git-ignored file). No primary author quote was located.",
+    "R37 rest sword idle (1368-1495 copy and 4320-4575): GAME_STATE_CHECKLIST.md:19 says 3D-approved; rest_idle_r37/manifest.json:133 (untracked) says author animation review pending. APPROVALS.md has no R37, R49, R53 or R69 row; the R49 and R53 author quotes are only in untracked READMEs.",
+    "Triangular shield banks: only the static white-chevron triangular shape was author-approved (APPROVALS.md:86); the R138 receipt notes the triangle team paint is brighter and needs author QA (install_receipt.json:1141). 'current' means R138 bytes, not accepted art; the author's in-game verdict on R138 was FAILED (EVIDENCE.md:142).",
+    "Approved kit variants with no native slot or route: R97 3-javelin arrow death, R99 3-javelin melee death, R112/R113 2- and 1-javelin throws, R114-R117 reduced-count idles, walk and sprint (APPROVALS.md:33,35,66-76); javelin count atlases are PROPOSED (APPROVALS.md:17). This slot model cannot represent them.",
+    "Disease death: which native state carries it is inferred only (CARRIER_SKIRMISHER.md:249-251); the R100 3-javelin disease death is PROPOSED (APPROVALS.md:40).",
+    "Legacy group provenance (look-2 frames.json per group) lives in git-ignored runtime/preview/out and the R138 group sources under C:/CodexArtWork, outside the repo; this manifest binds provenance by page hashes instead. The R138 transaction receipt named at install_receipt.json:16 (20261010-195721.json) is not in the repository; the game journal records the install (<game>/BepInEx/byzantine-install-journal.jsonl:182).",
+    "Installer hook parked (2026-10-13): no installer runs this gate yet. The hook (tools/art_coverage/installer_hook.patch) waits for the troop-dds PERF-01 transaction, which refuses while tools/abi/install_abi_migration.py is dirty and binds its bytes to a reviewed plan (runtime/troop-dds-20261012/release/transaction.py:1805-1808, :1816-1817). Until it is applied, run the gate by hand on the candidate before any install that writes Vanguard art.",
+    "Writers outside the gated installer: tools/abi/rollback_abi_migration.py, the windowless self-test restore path, and the troop-dds PERF-01 transaction (runtime/troop-dds-20261012/release/transaction.py), whose asset census lists all 84 Vanguard page files (runtime/troop-dds-20261012/design/ASSET_CENSUS.json), which maps each page to .dds (transaction.py:466-467) and imports install_abi_migration only for game_closed/no_other_installer (transaction.py:2107-2110). None of them runs this gate.",
+    "Non-slot Vanguard art (units/Vanguard/button.png, ByzantineUnits/assets/menu_vanguard.png; install_receipt.json:196,204) is outside the slot model; button.png is registered current only as a side effect of the receipt filter.",
+    "DDS pages (PERF-01): the gate mirrors the installed loader, which reads page<i>.png only; once DDS pages are installed the gate refuses every Vanguard bank (exit 3) until it has a page-format mode pinned to the Units version that loads DDS. Registering the new hashes is not enough. Coordinate with the troop-dds owner before PERF-01 promotes.",
+    "R49 thrust: the approval record carries an open condition (shorter pauses between phases at game integration; approved_guard_thrust_r49/README.md:25, untracked) that no record shows as done for the R138 export.",
+    "Pixel fingerprints of the look-2 pages detect a byte-different re-save of the same scanlines only; a re-filtered, re-packed or converted copy of look-2 frames is caught only because its source must list the ranges it supplies (an honest 'supplies' is a reviewed claim, not a pixel proof)."
+  ]
+}

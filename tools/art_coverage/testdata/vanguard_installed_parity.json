@@ -1,0 +1,506 @@
+{
+ "schema": "byz-art-coverage/1",
+ "unit": "byzantine:vanguard",
+ "displayName": "Vanguard (installed-bytes parity fixture)",
+ "purpose": "TEST FIXTURE for tools/art_coverage/test_coverage_gate.py only. It reproduces the V-15 offline audit's ranges (docs/issues/verification-queue-20261012/checks/V-15-coverage/audit_coverage_v15.py:22-50) so the gate can be checked against the installed game. It is NOT the coverage manifest: art/vanguard/COVERAGE.json is. Action texts here are the audit's range names, not approvals.",
+ "installRoot": "BepInEx/plugins/ByzantineUnits/units/Vanguard",
+ "maxSlot": 4575,
+ "maxSlotEvidence": "docs/issues/verification-queue-20261012/checks/V-15-coverage/audit_coverage_v15.py:51",
+ "banks": {
+  "file": "body_skirmisher",
+  "atlasUnit": "Vanguard",
+  "base": "body_skirmisher",
+  "fill": "base-into-null-overlay-slots",
+  "evidence": [
+   "docs/issues/verification-queue-20261012/checks/V-15-coverage/result.json:14",
+   "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:178"
+  ],
+  "baseDrawn": {
+   "value": true,
+   "evidence": "docs/issues/verification-queue-20261012/checks/V-15-coverage/result.json:45"
+  },
+  "overlayRoot": "shields",
+  "overlays": [
+   "chevrons_white",
+   "chevrons_gold",
+   "diagonal_white",
+   "diagonal_gold",
+   "cross_bs_gold",
+   "four_discs_gold",
+   "crescent_star",
+   "flower_border",
+   "chi_rho_gold",
+   "triangular/chevrons_white",
+   "triangular/chevrons_gold",
+   "triangular/diagonal_white",
+   "triangular/diagonal_gold",
+   "triangular/cross_bs_gold",
+   "triangular/four_discs_gold",
+   "triangular/crescent_star",
+   "triangular/flower_border",
+   "triangular/chi_rho_gold"
+  ],
+  "expectedOverlayCount": 18
+ },
+ "provenance": {
+  "sources": [
+   {
+    "id": "r138-install",
+    "class": "current",
+    "appearanceVersion": "R135 appearance, R138 export",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:149",
+    "receipt": "art/vanguard/game_ready_r138/install_receipt.json",
+    "receiptSha256": "63D39E7C6F875F15FB0338BB7E5FD6D2CA32E6903EEFC87126078D7D35C0ADE2",
+    "filesField": "installedFiles",
+    "targetPrefix": "BepInEx/plugins/ByzantineUnits/units/Vanguard",
+    "targetSuffixes": [
+     ".png"
+    ],
+    "supplies": {
+     "ranges": [
+      "walk_javelin",
+      "walk_sword",
+      "run_javelin",
+      "run_sword",
+      "melee_thrust",
+      "melee_overhead",
+      "dig_fill",
+      "native_idle_javelin",
+      "native_idle_sword",
+      "passing_cut",
+      "cheer",
+      "private_alert_javelin",
+      "private_rest_javelin",
+      "private_alert_sword",
+      "private_rest_sword"
+     ],
+     "banks": "*",
+     "ref": [
+      "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:149-159",
+      "art/vanguard/game_ready_r138/install_receipt.json:1141"
+     ]
+    }
+   },
+   {
+    "id": "look2-base-pages",
+    "class": "legacy",
+    "appearanceVersion": "look 2 (2026-09-28)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:162",
+    "pages": [
+     {
+      "sha256": "E0AC91701E00B831C0C83E6EFC53BC2CC26A4CA313AD233E7474568B7812FCF7",
+      "note": "base page0.png",
+      "ref": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:14"
+     },
+     {
+      "sha256": "E4680E6452D262FCF5623B123D96C7EBF75759515BCE7B6441996AE96623B501",
+      "note": "base page1.png",
+      "ref": "<game>/BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json:22"
+     }
+    ]
+   }
+  ]
+ },
+ "ranges": [
+  {
+   "name": "walk_javelin",
+   "lo": 0,
+   "hi": 127,
+   "reach": "native",
+   "required": true,
+   "action": "walk_javelin",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:150"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "walk_sword",
+   "lo": 128,
+   "hi": 255,
+   "reach": "native",
+   "required": true,
+   "action": "walk_sword",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:151"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "run_javelin",
+   "lo": 256,
+   "hi": 383,
+   "reach": "native",
+   "required": true,
+   "action": "run_javelin",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:152"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "run_sword",
+   "lo": 384,
+   "hi": 511,
+   "reach": "native",
+   "required": true,
+   "action": "run_sword",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:153"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "melee_thrust",
+   "lo": 512,
+   "hi": 639,
+   "reach": "native",
+   "required": true,
+   "action": "melee_thrust",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:154"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "melee_overhead",
+   "lo": 640,
+   "hi": 767,
+   "reach": "native",
+   "required": true,
+   "action": "melee_overhead",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:155"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "dig_fill",
+   "lo": 768,
+   "hi": 887,
+   "reach": "native",
+   "required": true,
+   "action": "dig_fill",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:157"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "climb",
+   "lo": 888,
+   "hi": 983,
+   "reach": "native",
+   "required": true,
+   "action": "climb",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "native_idle_javelin",
+   "lo": 984,
+   "hi": 1239,
+   "reach": "native",
+   "required": true,
+   "action": "native_idle_javelin",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "native_idle_sword",
+   "lo": 1240,
+   "hi": 1495,
+   "reach": "native",
+   "required": true,
+   "action": "native_idle_sword",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "throw",
+   "lo": 1496,
+   "hi": 1751,
+   "reach": "native",
+   "required": true,
+   "action": "throw",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "death_arrow_111",
+   "lo": 1752,
+   "hi": 1943,
+   "reach": "native",
+   "required": true,
+   "action": "death_arrow_111",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "death_backward_114_116",
+   "lo": 1944,
+   "hi": 2135,
+   "reach": "native",
+   "required": true,
+   "action": "death_backward_114_116",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "gap_2136_2171",
+   "lo": 2136,
+   "hi": 2171,
+   "reach": "native-unassigned",
+   "required": true,
+   "action": "no native sprite (art/hoplite/CARRIER_SKIRMISHER.md:324); reachability not established in code",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "death_forward_113",
+   "lo": 2172,
+   "hi": 2363,
+   "reach": "native",
+   "required": true,
+   "action": "death_forward_113",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "ladder_fall_112",
+   "lo": 2364,
+   "hi": 2427,
+   "reach": "native",
+   "required": true,
+   "action": "ladder_fall_112",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "relaxed_clip_spin",
+   "lo": 2428,
+   "hi": 2555,
+   "reach": "private-relaxed",
+   "required": false,
+   "action": "relaxed_clip_spin",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": [
+    "docs/issues/verification-queue-20261012/checks/V-15-coverage/result.json:44"
+   ]
+  },
+  {
+   "name": "gap_2556_2683",
+   "lo": 2556,
+   "hi": 2683,
+   "reach": "private-unassigned",
+   "required": true,
+   "action": "no Byzantine frame; reachability not established in code",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "relaxed_clip_glance",
+   "lo": 2684,
+   "hi": 2939,
+   "reach": "private-relaxed",
+   "required": false,
+   "action": "relaxed_clip_glance",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": [
+    "docs/issues/verification-queue-20261012/checks/V-15-coverage/result.json:44"
+   ]
+  },
+  {
+   "name": "relaxed_clip_swing",
+   "lo": 2940,
+   "hi": 3195,
+   "reach": "private-relaxed",
+   "required": false,
+   "action": "relaxed_clip_swing",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": [
+    "docs/issues/verification-queue-20261012/checks/V-15-coverage/result.json:44"
+   ]
+  },
+  {
+   "name": "gap_3196_3199",
+   "lo": 3196,
+   "hi": 3199,
+   "reach": "private-unassigned",
+   "required": true,
+   "action": "no Byzantine frame; reachability not established in code",
+   "approval": null,
+   "appearanceVersion": null,
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "passing_cut",
+   "lo": 3200,
+   "hi": 3327,
+   "reach": "private",
+   "required": true,
+   "action": "passing_cut",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:156"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "cheer",
+   "lo": 3328,
+   "hi": 3551,
+   "reach": "private",
+   "required": true,
+   "action": "cheer",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:158"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "private_alert_javelin",
+   "lo": 3552,
+   "hi": 3807,
+   "reach": "private",
+   "required": true,
+   "action": "private_alert_javelin",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "private_rest_javelin",
+   "lo": 3808,
+   "hi": 4063,
+   "reach": "private",
+   "required": true,
+   "action": "private_rest_javelin",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "private_alert_sword",
+   "lo": 4064,
+   "hi": 4319,
+   "reach": "private",
+   "required": true,
+   "action": "private_alert_sword",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  },
+  {
+   "name": "private_rest_sword",
+   "lo": 4320,
+   "hi": 4575,
+   "reach": "private",
+   "required": true,
+   "action": "private_rest_sword",
+   "approval": {
+    "round": "R138 export (fixture: the round EVIDENCE.md names for this action)",
+    "ref": "docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md:159"
+   },
+   "appearanceVersion": "R135 appearance, R138 export",
+   "exportReceipt": null,
+   "reachEvidence": null
+  }
+ ],
+ "waivers": [
+  {
+   "id": "W-LADDER-FALL",
+   "ranges": [
+    {
+     "range": "ladder_fall_112",
+     "lo": 2364,
+     "hi": 2427
+    }
+   ],
+   "banks": "*",
+   "classes": [
+    "legacy"
+   ],
+   "quote": "Author 2026-10-06: the game has no fall-from-ladder animation; leave the legacy block as is, no review or new work (DESIGN.md)",
+   "quoteSource": "the checklist row's record of the author's decision, copied verbatim from the cited line",
+   "date": "2026-10-06",
+   "ref": "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md:25"
+  }
+ ],
+ "interimAcceptances": [],
+ "gaps": [
+  "Test fixture: approvals point at the EVIDENCE.md action list only so that the R138 source may supply those ranges; art/vanguard/COVERAGE.json carries the real approvals, export receipts and fingerprints.",
+  "The javelin projectile (body_javelin) is not modelled in this fixture."
+ ]
+}

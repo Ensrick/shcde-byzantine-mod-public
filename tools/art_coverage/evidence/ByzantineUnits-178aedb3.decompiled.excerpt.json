@@ -1,0 +1,149 @@
+{
+ "schema": "byz-decompile-excerpt/1",
+ "excerpt": "tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs",
+ "excerptSha256": "5A6E160A82719A708F535F577D254F60CCC18BBC02CEE2ACE0C2BF394DD5AC92",
+ "lineEndings": "LF; excerptSha256 is over LF-normalized bytes",
+ "source": {
+  "what": "decompile of the installed ByzantineUnits.dll (full file not committed)",
+  "sha256": "92C9BEE9530CAAD08E14F78F80ABEFACDD5B55512C3380384BCB008E4F6B5554",
+  "lines": 15949,
+  "decompiler": "ILSpy 9.1.0.7988 (version reported in the decompile run's ilspy.log)"
+ },
+ "dll": {
+  "path": "<game>/BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+  "sha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC"
+ },
+ "context": 3,
+ "citedLines": 256,
+ "includedRanges": [
+  [
+   1138,
+   1144
+  ],
+  [
+   1177,
+   1183
+  ],
+  [
+   1345,
+   1351
+  ],
+  [
+   1649,
+   1655
+  ],
+  [
+   2104,
+   2113
+  ],
+  [
+   3394,
+   3454
+  ],
+  [
+   3461,
+   3468
+  ],
+  [
+   7972,
+   7978
+  ],
+  [
+   7983,
+   7989
+  ],
+  [
+   8093,
+   8099
+  ],
+  [
+   8208,
+   8218
+  ],
+  [
+   9535,
+   9595
+  ],
+  [
+   9692,
+   9699
+  ],
+  [
+   9844,
+   9850
+  ],
+  [
+   9897,
+   9920
+  ],
+  [
+   10239,
+   10248
+  ],
+  [
+   10278,
+   10284
+  ],
+  [
+   11038,
+   11044
+  ],
+  [
+   11153,
+   11189
+  ],
+  [
+   11631,
+   11644
+  ],
+  [
+   11721,
+   11742
+  ],
+  [
+   12227,
+   12233
+  ],
+  [
+   12269,
+   12278
+  ],
+  [
+   12320,
+   12326
+  ],
+  [
+   12343,
+   12349
+  ],
+  [
+   12371,
+   12377
+  ],
+  [
+   12383,
+   12389
+  ],
+  [
+   12405,
+   12417
+  ],
+  [
+   12530,
+   12536
+  ],
+  [
+   12550,
+   12591
+  ],
+  [
+   14560,
+   14584
+  ]
+ ],
+ "manifests": [
+  "art/vanguard/COVERAGE.json"
+ ],
+ "generatedBy": "tools/art_coverage/make_excerpt.py",
+ "note": "Line N of the excerpt is line N of the decompile; lines outside includedRanges are blank on purpose."
+}
