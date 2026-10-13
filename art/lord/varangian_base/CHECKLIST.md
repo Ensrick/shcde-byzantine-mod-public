@@ -132,3 +132,15 @@ Evidence: [R37 proposal](walk_cloak_r37/PROPOSED_REVIEW.json), [review and repro
 - [ ] Full self/subframe/continuous clearance, other-action cloth, sprites/export/install/game.
 
 Evidence: [R38 exact sources/results/media/limits](cape_arms_r38/PROPOSED_REVIEW.json), [reproducible correction and failure prevention](cape_arms_r38/README.md).
+## R38 author acceptance of shown walk (2026-10-13)
+
+- [x] Author: "Great! It looks good! What remains to be done?"
+- [x] Shown arm fitting and current cape/outfit carry-walk appearance accepted in3D; preserve exact R38 checkpoint. Earlier R38 pending visual verdict is superseded for this shown walk only.
+- [x] Rest, overhead, sweep, death and right-diagonal body-motion approvals retained. The diagonal is not an unmade body animation.
+- [ ] Create calm walk, greeting/talking, and building inspection gesture/held first pose.
+- [ ] Apply/check current outfit and native cape across all required actions, including stationary guard/rest, three attacks and death. Earlier cloth bakes do not certify the revised equipped model.
+- [ ] Production walk-loop/reset/transition/native timing checks and all eight facings.
+- [ ] Final larger Lord sprites, team colors, portrait and native routing.
+- [ ] Current ninth Lord choice, AI/player identity, save/load, stock-choice regression and whole-Lord in-game author acceptance.
+
+Authority: [scoped R38 author approval](cape_arms_r38/AUTHOR_APPROVAL.json). The historical top table and earlier WIP observations remain evidence; this latest scoped approval supersedes their pending status for the shown walk only.

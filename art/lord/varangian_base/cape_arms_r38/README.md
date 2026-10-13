@@ -181,3 +181,16 @@ U-LORD-01 retains its previous status/approvals; U-LORD-03 remains open.
 The next scoped correction is the upper collar/front wing and waist pattern,
 not further actor/joint edits. Full self/subframe clearance, loop smoothness,
 other-action cloth, sprites/export/install and author acceptance remain open.
+## Author approval of shown walk (2026-10-13)
+
+The author accepted this displayed R38 result: "Great! It looks good! What
+remains to be done?" [The scoped approval record](AUTHOR_APPROVAL.json) preserves
+the exact candidate/media and credits the current arm fit and equipped carry
+walk in3D. Earlier pending-naturalness text describes the proposal before this
+verdict; it does not keep the shown walk unapproved. Frozen observations remain.
+
+Preserve the accepted walk checkpoint. Missing motions are calm walk, troop
+greeting/talking and building inspection; right-diagonal body motion already
+has approval. Current outfit/cape must still be checked and baked per action.
+Native loop/transition/timing, eight-facing sprites/team colors/portrait/routing,
+Lord selection/player-AI/save/load and full in-game acceptance remain open.
