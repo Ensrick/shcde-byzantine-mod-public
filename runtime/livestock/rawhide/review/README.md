@@ -18,12 +18,15 @@ py -3 runtime/livestock/rawhide/review/render_stockpile_preview.py `
 
 `stockpile_rawhide_v1_game_scale.png` was the first review. At game size its edge
 was too soft. The author rejected v2's three-pixel dark outer rim as too thick.
-The v6 preview removed that rim but its offset-only shadow was too faint. The
-current v8 preview discards low-alpha specks, adds a softly blurred offset shadow
-at 38% opacity, and adds a two-source-pixel dark brown edge at 75% opacity. The
-edge becomes roughly one pixel at 50 px display size, thinner than v2. The hide's
-interior texture is unchanged. `rawhide_icon_native_size_v8.png` is the exact
-icon in the v8 mockup; the author's visual verdict is pending.
+The v6 preview removed that rim but its offset-only shadow was too faint. V8
+added a uniform edge; the author requested the native goods' translucent
+gradient instead. The current v10 preview removes the uniform edge. It layers a
+fine ambient blur (1.4 source px at 30% opacity) with a broader shadow shifted
+six source px downward (4.2 px blur at 52% opacity). The top remains thin while
+the bottom fades out over a wider area. At 100 px, the native Stone and Iron
+icons each have about 2,300 partial-alpha shadow pixels; v10 has about 2,600.
+The hide's interior texture is unchanged. `rawhide_icon_native_size_v10.png` is
+the exact icon in the v10 mockup; the author's visual verdict is pending.
 
 The installed 0.1.0 plugin only adds a temporary text count. An offline geometry
 check found that count overlaps Flour's native count: Hide `(421,128)-(521,156)`
