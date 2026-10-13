@@ -1,0 +1,66 @@
+{
+  "recorded_utc": "2026-10-13T21:58:44.773413+00:00",
+  "author_quote": "That's good, next?",
+  "state": "3D-APPROVED_DISPLAYED_COMPLETE_ONE_HAND_AXE_SHIELD_COMBAT_IDLE_R1",
+  "candidate": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+  "candidate_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+  "videos": {
+    "game": {
+      "candidate_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+      "file": "combat_game_a.mp4",
+      "sha256": "6003df69884c9c7d80b03cc09286bd0e0b1d78b7b8ecb2e58609a407a5066227",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    },
+    "quarter": {
+      "candidate_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+      "file": "combat_quarter_a.mp4",
+      "sha256": "e599746affb4388d551ac40c836e9b624d1ffd6597674fbabb4587c13026f8b9",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    },
+    "side": {
+      "candidate_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+      "file": "combat_side_a.mp4",
+      "sha256": "c2668613bad4797fbb7ca0559bb8d67af03ce1cb2a635b0e2112c9b302e0f0a4",
+      "fps": 30,
+      "frames": 180,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 6,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 90,
+      "probe_limit": "Frame count/dimensions reopened through native MovieClip;fps established by exact VSE settings."
+    }
+  },
+  "prepared_files_verified_unchanged": 182,
+  "prepared_receipt_sha256": "c5cc62665d6e7d1f504a70f4ba92521fd7cc7f19e7503e3cbe87f3b638fa1258",
+  "scope": [
+    "Complete displayed axe/shield combat-ready idle R1 A and its rigid axe fitting on approved right-leading R6 body motion.",
+    "Original normal hands/wrists, fitted forearm shield, existing outfit and kinematic cloak retained.",
+    "Historical axe rest/inspection approvals retained; sword9/9 displayed motions remain separately approved."
+  ],
+  "still_open": [
+    "One-handed axe overhead/horizontal attacks, celebration, deaths, ladder and complete shared-gait physical fitting.",
+    "Complete-unit sprites/export/install/runtime and in-game acceptance."
+  ],
+  "next_action": "One-handed axe/shield overhead chop; sword R4 approved motion is a starting reference only. Axe head trajectory/edge, new action-specific native arm bounds and complete equipped contacts need separate review."
+}
