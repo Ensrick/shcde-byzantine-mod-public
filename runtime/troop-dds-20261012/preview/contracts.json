@@ -1,0 +1,1048 @@
+{
+  "schema": "troop_dds_preview_action_contracts/1",
+  "status": "READ_ONLY_CAPTURED_RANGE_EVIDENCE_NOT_LIVE_TRACE",
+  "baselineIndexSHA256": "43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064",
+  "capturedMetadataSHA256": "82a5c14852fe76bb5d36d861e10bce019176a4a5a3412130086e129e8d9f037a",
+  "carrierSlotBlocks": [
+    {
+      "carrier": "body_skirmisher",
+      "name": "walk, javelin",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 37
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "walk, no javelin",
+      "first": 128,
+      "last": 255,
+      "constructorOffset": 60
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "run, javelin",
+      "first": 256,
+      "last": 383,
+      "constructorOffset": 83
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "run, no javelin",
+      "first": 384,
+      "last": 511,
+      "constructorOffset": 106
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "melee",
+      "first": 512,
+      "last": 767,
+      "constructorOffset": 129
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "dig/fill moat",
+      "first": 768,
+      "last": 887,
+      "constructorOffset": 152
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "climb",
+      "first": 888,
+      "last": 983,
+      "constructorOffset": 175
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "idle, javelin",
+      "first": 984,
+      "last": 1239,
+      "constructorOffset": 198
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "idle, no javelin",
+      "first": 1240,
+      "last": 1495,
+      "constructorOffset": 221
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "throw",
+      "first": 1496,
+      "last": 1751,
+      "constructorOffset": 245
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "death 111",
+      "first": 1752,
+      "last": 1943,
+      "constructorOffset": 269
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "death 114-116",
+      "first": 1944,
+      "last": 2135,
+      "constructorOffset": 293
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "death 113",
+      "first": 2172,
+      "last": 2363,
+      "constructorOffset": 317
+    },
+    {
+      "carrier": "body_skirmisher",
+      "name": "fall from ladder",
+      "first": 2364,
+      "last": 2427,
+      "constructorOffset": 341
+    },
+    {
+      "carrier": "body_archer",
+      "name": "walk",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 459
+    },
+    {
+      "carrier": "body_archer",
+      "name": "run",
+      "first": 128,
+      "last": 255,
+      "constructorOffset": 482
+    },
+    {
+      "carrier": "body_archer",
+      "name": "draw",
+      "first": 256,
+      "last": 319,
+      "constructorOffset": 505
+    },
+    {
+      "carrier": "body_archer",
+      "name": "aim, level",
+      "first": 320,
+      "last": 327,
+      "constructorOffset": 528
+    },
+    {
+      "carrier": "body_archer",
+      "name": "release, level",
+      "first": 384,
+      "last": 447,
+      "constructorOffset": 551
+    },
+    {
+      "carrier": "body_archer",
+      "name": "aim, up",
+      "first": 448,
+      "last": 479,
+      "constructorOffset": 574
+    },
+    {
+      "carrier": "body_archer",
+      "name": "release, up",
+      "first": 480,
+      "last": 543,
+      "constructorOffset": 597
+    },
+    {
+      "carrier": "body_archer",
+      "name": "aim, down",
+      "first": 544,
+      "last": 575,
+      "constructorOffset": 620
+    },
+    {
+      "carrier": "body_archer",
+      "name": "release, down",
+      "first": 576,
+      "last": 639,
+      "constructorOffset": 643
+    },
+    {
+      "carrier": "body_archer",
+      "name": "celebrate",
+      "first": 640,
+      "last": 687,
+      "constructorOffset": 667
+    },
+    {
+      "carrier": "body_archer",
+      "name": "idle",
+      "first": 688,
+      "last": 703,
+      "constructorOffset": 691
+    },
+    {
+      "carrier": "body_archer",
+      "name": "sit and rest",
+      "first": 704,
+      "last": 718,
+      "constructorOffset": 715
+    },
+    {
+      "carrier": "body_archer",
+      "name": "melee",
+      "first": 792,
+      "last": 887,
+      "constructorOffset": 739
+    },
+    {
+      "carrier": "body_archer",
+      "name": "climb",
+      "first": 888,
+      "last": 983,
+      "constructorOffset": 763
+    },
+    {
+      "carrier": "body_archer",
+      "name": "fall from ladder",
+      "first": 984,
+      "last": 1047,
+      "constructorOffset": 787
+    },
+    {
+      "carrier": "body_archer",
+      "name": "dig/fill moat",
+      "first": 1048,
+      "last": 1175,
+      "constructorOffset": 811
+    },
+    {
+      "carrier": "body_archer",
+      "name": "death, arrow",
+      "first": 1176,
+      "last": 1367,
+      "constructorOffset": 835
+    },
+    {
+      "carrier": "body_archer",
+      "name": "death, forward",
+      "first": 1368,
+      "last": 1559,
+      "constructorOffset": 859
+    },
+    {
+      "carrier": "body_archer",
+      "name": "death, backward",
+      "first": 1560,
+      "last": 1751,
+      "constructorOffset": 883
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "walk",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 935
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "melee",
+      "first": 128,
+      "last": 383,
+      "constructorOffset": 958
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "throw",
+      "first": 384,
+      "last": 639,
+      "constructorOffset": 981
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "idle",
+      "first": 640,
+      "last": 679,
+      "constructorOffset": 1004
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "death 111",
+      "first": 680,
+      "last": 871,
+      "constructorOffset": 1027
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "death 113",
+      "first": 872,
+      "last": 1063,
+      "constructorOffset": 1050
+    },
+    {
+      "carrier": "body_arab_grenadier",
+      "name": "death 112-116",
+      "first": 1064,
+      "last": 1255,
+      "constructorOffset": 1073
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "walk",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 1122
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "idle",
+      "first": 128,
+      "last": 223,
+      "constructorOffset": 1145
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "melee, chop",
+      "first": 224,
+      "last": 319,
+      "constructorOffset": 1168
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "melee, lunge",
+      "first": 320,
+      "last": 415,
+      "constructorOffset": 1191
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "celebrate",
+      "first": 448,
+      "last": 511,
+      "constructorOffset": 1214
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "death A",
+      "first": 512,
+      "last": 703,
+      "constructorOffset": 1237
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "death C",
+      "first": 704,
+      "last": 895,
+      "constructorOffset": 1260
+    },
+    {
+      "carrier": "body_swordsman",
+      "name": "death B, arrow",
+      "first": 896,
+      "last": 1087,
+      "constructorOffset": 1283
+    },
+    {
+      "carrier": "body_knight",
+      "name": "walk, mace",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 1333
+    },
+    {
+      "carrier": "body_knight",
+      "name": "gallop, mace",
+      "first": 128,
+      "last": 255,
+      "constructorOffset": 1356
+    },
+    {
+      "carrier": "body_knight",
+      "name": "idle, mace",
+      "first": 384,
+      "last": 479,
+      "constructorOffset": 1379
+    },
+    {
+      "carrier": "body_knight",
+      "name": "celebrate, mace",
+      "first": 480,
+      "last": 575,
+      "constructorOffset": 1402
+    },
+    {
+      "carrier": "body_knight",
+      "name": "melee, mace",
+      "first": 576,
+      "last": 719,
+      "constructorOffset": 1425
+    },
+    {
+      "carrier": "body_knight",
+      "name": "walk, lance",
+      "first": 720,
+      "last": 847,
+      "constructorOffset": 1448
+    },
+    {
+      "carrier": "body_knight",
+      "name": "gallop, lance",
+      "first": 848,
+      "last": 975,
+      "constructorOffset": 1471
+    },
+    {
+      "carrier": "body_knight",
+      "name": "idle, lance",
+      "first": 1104,
+      "last": 1199,
+      "constructorOffset": 1494
+    },
+    {
+      "carrier": "body_knight",
+      "name": "celebrate, lance",
+      "first": 1200,
+      "last": 1295,
+      "constructorOffset": 1517
+    },
+    {
+      "carrier": "body_knight",
+      "name": "melee, lance",
+      "first": 1296,
+      "last": 1439,
+      "constructorOffset": 1541
+    },
+    {
+      "carrier": "body_knight",
+      "name": "death A (111)",
+      "first": 1440,
+      "last": 1631,
+      "constructorOffset": 1565
+    },
+    {
+      "carrier": "body_knight",
+      "name": "death B (112-116)",
+      "first": 1632,
+      "last": 1823,
+      "constructorOffset": 1589
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "walk",
+      "first": 0,
+      "last": 127,
+      "constructorOffset": 1641
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "heal (blessing)",
+      "first": 384,
+      "last": 639,
+      "constructorOffset": 1664
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "idle",
+      "first": 640,
+      "last": 895,
+      "constructorOffset": 1687
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "death, arrow",
+      "first": 896,
+      "last": 1087,
+      "constructorOffset": 1710
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "death, doubled over A",
+      "first": 1088,
+      "last": 1279,
+      "constructorOffset": 1733
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "death, doubled over B",
+      "first": 1280,
+      "last": 1471,
+      "constructorOffset": 1756
+    },
+    {
+      "carrier": "body_bedouin_healer",
+      "name": "run",
+      "first": 1472,
+      "last": 1599,
+      "constructorOffset": 1779
+    }
+  ],
+  "compiledConstants": [
+    {
+      "Provider": "ByzantineUnits",
+      "DLLSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "Type": "ByzantineUnits.FireSiphonerAnimation",
+      "Constants": [
+        {
+          "Field": "Gm",
+          "Value": 196
+        },
+        {
+          "Field": "MaxSlot",
+          "Value": 3367
+        },
+        {
+          "Field": "ReadyFirst",
+          "Value": 1256
+        },
+        {
+          "Field": "ReadyPhases",
+          "Value": 32
+        },
+        {
+          "Field": "RestFirst",
+          "Value": 1512
+        },
+        {
+          "Field": "RestPhases",
+          "Value": 40
+        },
+        {
+          "Field": "InspectionFirst",
+          "Value": 1832
+        },
+        {
+          "Field": "InspectionPhases",
+          "Value": 48
+        },
+        {
+          "Field": "RunFirst",
+          "Value": 2216
+        },
+        {
+          "Field": "RunPhases",
+          "Value": 16
+        },
+        {
+          "Field": "VerticalFirst",
+          "Value": 2344
+        },
+        {
+          "Field": "VerticalPhases",
+          "Value": 32
+        },
+        {
+          "Field": "CheerFirst",
+          "Value": 2600
+        },
+        {
+          "Field": "CheerPhases",
+          "Value": 32
+        },
+        {
+          "Field": "AimLowFirst",
+          "Value": 2856
+        },
+        {
+          "Field": "AimHighFirst",
+          "Value": 3112
+        },
+        {
+          "Field": "AimPhases",
+          "Value": 32
+        },
+        {
+          "Field": "UpdatesPerSecond",
+          "Value": 40
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineUnits",
+      "DLLSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "Type": "ByzantineUnits.SentinelMeleeAnimation",
+      "Constants": [
+        {
+          "Field": "First",
+          "Value": 28672
+        },
+        {
+          "Field": "PatternStride",
+          "Value": 2048
+        },
+        {
+          "Field": "ChopPhases",
+          "Value": 64
+        },
+        {
+          "Field": "SweepPhases",
+          "Value": 64
+        },
+        {
+          "Field": "SweepFirst",
+          "Value": 29184
+        },
+        {
+          "Field": "JoinPhases",
+          "Value": 16
+        },
+        {
+          "Field": "ChopToSweepFirst",
+          "Value": 29696
+        },
+        {
+          "Field": "SweepToChopFirst",
+          "Value": 29824
+        },
+        {
+          "Field": "CycleUpdates",
+          "Value": 160
+        },
+        {
+          "Field": "MaxSlot",
+          "Value": 42239
+        },
+        {
+          "Field": "UpdatesPerSecond",
+          "Value": 40
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineUnits",
+      "DLLSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "Type": "ByzantineUnits.SentinelRangedAnimation",
+      "Constants": [
+        {
+          "Field": "First",
+          "Value": 43008
+        },
+        {
+          "Field": "PatternStride",
+          "Value": 8192
+        },
+        {
+          "Field": "HeightStride",
+          "Value": 2048
+        },
+        {
+          "Field": "DrawUpdates",
+          "Value": 57
+        },
+        {
+          "Field": "ReleaseUpdates",
+          "Value": 69
+        },
+        {
+          "Field": "ReleaseEvent",
+          "Value": 45
+        },
+        {
+          "Field": "AlertIdleFirst",
+          "Value": 49152
+        },
+        {
+          "Field": "RelaxedIdleFirst",
+          "Value": 49664
+        },
+        {
+          "Field": "IdlePhases",
+          "Value": 64
+        },
+        {
+          "Field": "IdleUpdates",
+          "Value": 320
+        },
+        {
+          "Field": "MaxSlot",
+          "Value": 99327
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineUnits",
+      "DLLSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "Type": "ByzantineUnits.SentinelSlots",
+      "Constants": [
+        {
+          "Field": "BankStride",
+          "Value": 2048
+        },
+        {
+          "Field": "PatternCount",
+          "Value": 7
+        },
+        {
+          "Field": "RelaxedFirst",
+          "Value": 1752
+        },
+        {
+          "Field": "DrawUpFirst",
+          "Value": 1768
+        },
+        {
+          "Field": "DrawDownFirst",
+          "Value": 1832
+        },
+        {
+          "Field": "LastLocal",
+          "Value": 1895
+        },
+        {
+          "Field": "MaxSlot",
+          "Value": 99327
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineUnits",
+      "DLLSHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+      "Type": "ByzantineUnits.UnitCatalog",
+      "Constants": [
+        {
+          "Field": "SaveKey",
+          "Value": "ByzantineUnits.Identities"
+        },
+        {
+          "Field": "DanishAxe",
+          "Value": "danish_axe"
+        },
+        {
+          "Field": "SwordShield",
+          "Value": "sword_shield"
+        },
+        {
+          "Field": "OneHandAxe",
+          "Value": "one_hand_axe"
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantinePreview",
+      "DLLSHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "Type": "ByzantinePreview.HopliteAlertSequence",
+      "Constants": [
+        {
+          "Field": "Phases",
+          "Value": 30
+        },
+        {
+          "Field": "Facings",
+          "Value": 8
+        },
+        {
+          "Field": "UpdatesPerPhase",
+          "Value": 3
+        },
+        {
+          "Field": "UpdatesPerSecond",
+          "Value": 40
+        },
+        {
+          "Field": "TotalSlots",
+          "Value": 240
+        },
+        {
+          "Field": "CycleUpdates",
+          "Value": 89
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantinePreview",
+      "DLLSHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "Type": "ByzantinePreview.HopliteAttackSequence",
+      "Constants": [
+        {
+          "Field": "Phases",
+          "Value": 32
+        },
+        {
+          "Field": "Facings",
+          "Value": 8
+        },
+        {
+          "Field": "Pitches",
+          "Value": 3
+        },
+        {
+          "Field": "Variants",
+          "Value": 3
+        },
+        {
+          "Field": "TotalSlots",
+          "Value": 2304
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantinePreview",
+      "DLLSHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "Type": "ByzantinePreview.HopliteLadderSequence",
+      "Constants": [
+        {
+          "Field": "FirstNativeSlot",
+          "Value": 888
+        },
+        {
+          "Field": "Phases",
+          "Value": 12
+        },
+        {
+          "Field": "Facings",
+          "Value": 8
+        },
+        {
+          "Field": "TotalSlots",
+          "Value": 96
+        },
+        {
+          "Field": "LastNativeSlot",
+          "Value": 983
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantinePreview",
+      "DLLSHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+      "Type": "ByzantinePreview.HopliteRunSequence",
+      "Constants": [
+        {
+          "Field": "Phases",
+          "Value": 16
+        },
+        {
+          "Field": "Facings",
+          "Value": 8
+        },
+        {
+          "Field": "TotalSlots",
+          "Value": 128
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineIconBearerController",
+      "DLLSHA256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+      "Type": "ByzantineIconBearer.AttackArt",
+      "Constants": []
+    },
+    {
+      "Provider": "ByzantineIconBearerController",
+      "DLLSHA256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+      "Type": "ByzantineIconBearer.IconBearerRule",
+      "Constants": [
+        {
+          "Field": "Carrier",
+          "Value": 79
+        },
+        {
+          "Field": "Gm",
+          "Value": 209
+        },
+        {
+          "Field": "NativeCarrierSpeed",
+          "Value": 1
+        },
+        {
+          "Field": "CutFrames",
+          "Value": 64
+        },
+        {
+          "Field": "ThrustFrames",
+          "Value": 64
+        },
+        {
+          "Field": "CutPlaybackUpdates",
+          "Value": 61
+        },
+        {
+          "Field": "ThrustPlaybackUpdates",
+          "Value": 73
+        },
+        {
+          "Field": "CutPhases",
+          "Value": 64
+        },
+        {
+          "Field": "ThrustPhases",
+          "Value": 56
+        },
+        {
+          "Field": "CutUpdates",
+          "Value": 61
+        },
+        {
+          "Field": "ThrustUpdates",
+          "Value": 64
+        }
+      ]
+    },
+    {
+      "Provider": "ByzantineBorderRiderActions",
+      "DLLSHA256": "ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",
+      "Type": "ByzantineBorderRiderActions.ActionRouter",
+      "Constants": []
+    }
+  ],
+  "selectorOperands": {
+    "iconFrameSlotPrefix": [
+      {
+        "Offset": 0,
+        "OpCode": "ldarg.3",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 1,
+        "OpCode": "brtrue.s",
+        "Operand": "IL_000a: ldc.i4.0",
+        "TargetOffset": 10
+      },
+      {
+        "Offset": 3,
+        "OpCode": "ldc.i4",
+        "Operand": "512",
+        "TargetOffset": null
+      },
+      {
+        "Offset": 8,
+        "OpCode": "br.s",
+        "Operand": "IL_000b: ldarg.1",
+        "TargetOffset": 11
+      },
+      {
+        "Offset": 10,
+        "OpCode": "ldc.i4.0",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 11,
+        "OpCode": "ldarg.1",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 12,
+        "OpCode": "ldc.i4.8",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 13,
+        "OpCode": "mul",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 14,
+        "OpCode": "add",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 15,
+        "OpCode": "ldarg.2",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 16,
+        "OpCode": "add",
+        "Operand": null,
+        "TargetOffset": null
+      },
+      {
+        "Offset": 17,
+        "OpCode": "stloc.0",
+        "Operand": null,
+        "TargetOffset": null
+      }
+    ],
+    "sentinelRangedInt32Operands": [
+      -1,
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      32,
+      57,
+      64,
+      68,
+      69,
+      256,
+      319,
+      320,
+      384,
+      448,
+      456,
+      464,
+      479,
+      480,
+      511,
+      543,
+      544,
+      575,
+      576,
+      639,
+      688,
+      718,
+      2048,
+      8192,
+      43008,
+      49152,
+      49664,
+      2147483647
+    ]
+  },
+  "documentedRouteSources": [
+    {
+      "path": "art/hoplite/CARRIER_PIKEMAN.md",
+      "sha256": "56940cb01ad825bafd343abdd34d929c8c0d296fbcc77206fa43273f4472ac2d"
+    },
+    {
+      "path": "art/hoplite/CARRIER_LORD.md",
+      "sha256": "9eb69d84e8c8e444fa237d75394bc2700057ad658f9fac1e96862ff74a261847"
+    },
+    {
+      "path": "art/hoplite/CARRIER_HORSE_ARCHER.md",
+      "sha256": "f3344ed52bde6b02621fee461102cffaebfbdd9979af4a933218b833e0bc2d1f"
+    },
+    {
+      "path": "runtime/border-rider-actions/src/ActionRouter.cs",
+      "sha256": "7260db64207dcee90e764f4556587d3d150cacbf6017215661cae6ce15b2e0ef"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAttackSequence.cs",
+      "sha256": "c40e8370d9fc83627e4697b8aca8cc954377cbe82f6f8f9fe4e912c65f5a2b57"
+    },
+    {
+      "path": "runtime/icon-bearer/src/IconBearerRule.cs",
+      "sha256": "5c88be5ce2f71806052d56d1c7ac16248cc0c57f2f2c77661878b7db76e27232"
+    }
+  ],
+  "omittedActions": {
+    "Varangian": [
+      "No separate run/climb bank in captured Swordsman carrier contract"
+    ],
+    "FireSiphoner": [
+      "No climb bank in the captured Grenadier/FireSiphoner contract"
+    ],
+    "IconBearer": [
+      "No climb bank in the captured Healer/controller contract"
+    ],
+    "Cataphract": [
+      "No climb bank in the captured Knight contract"
+    ],
+    "BorderRider": [
+      "No separate run or climb gait in documented Horse Archer/private action route"
+    ],
+    "Lord": [
+      "CARRIER_LORD documents no run gait or ladder climbing"
+    ]
+  },
+  "coveragePolicy": "Core standing has all eight numeric facings. Other core actions have numeric facings 0,3,6 at a declared middle phase. Every installed shield/beard, Sentinel pattern, Varangian loadout, Cataphract gold/coat and Border coat has a standing representative. All111 heraldry standing pages have paired normal/white representatives with a common mask and exact facing row. No game, native shader or full animation acceptance."
+}
