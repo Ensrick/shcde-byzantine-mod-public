@@ -1,0 +1,492 @@
+{
+ "harness": {
+  "summary": "A silent background harness for Byzantine issues is feasible: everything it needs already exists on this machine. The Crusader DE Handicap self-test (repo C:\\Users\\danjo\\source\\repos\\CrusaderDEHandicap, branch hc/support at 56c9488/50783d6; it is not in crusader-de-tweaker) ran the game windowless 10 times on 2026-10-12 with 0 window hits. Its launcher puts the game on a private desktop inside a kill-on-close job (no Windows crash dialog), sets SteamAppId and uses -batchmode. Its test plugin only activates with -hc-selftest plus batchmode and is installed only for the run. In those batchmode runs every Byzantine plugin loaded and initialised, including art, the SetBodySprite hooks, the SDK, Garrison providers and save handlers. The Preview drew the Lord's first frame, which requires the stock body sprite to match spriteLoader.GetGMSprite, so the sprite-replacement chain works without a visible window. No tagged Byzantine unit has yet been observed in batchmode.\n\nNo Byzantine unit self-test exists today. The companions have flag-gated batchmode tests (Static preview -stone-preview-test, ByzantineNaval -naval-*-test), but those runners use Start-Process -WindowStyle Hidden with a MainWindowHandle check. That pattern showed a game window for about 25 s on 2026-10-11, so it must not be reused. Use the private-desktop launcher instead.\n\nState now: no Stronghold process; Steam running; install lock free (last holders hc-support 14:23-14:25, Sol 15:58-15:59 installing Preview 0.1.12 / Units 0.1.71); 12.2 GB physical RAM free; 44.9 of 95.4 GB commit used; BepInEx console off. The author last launched at 19:06 (LogOutput.log written 19:11).\n\nProposed design: a separate test-only plugin, never shipped, that reflects into the installed (IL-patched) DLLs; a two-key activation guard; a runner run under the lock that preserves evidence and restores the game folder; and three scenarios for the critical issues (placement timing, speed in tiles per sim tick, and an outside-in classification of each sprite paint), plus stat readback with log evidence. Visual quality, audio, feel, HUD clicks and multiplayer still need the author.",
+  "findings": [
+   {
+    "claim": "The 2026-10-12 windowless self-test lives in C:\\Users\\danjo\\source\\repos\\CrusaderDEHandicap, branch hc/support (commits 50783d6 'Windowless in-game self-test' and 56c9488 'MainWindowHandle kill check'), with a worktree at scratchpad eae3d571.../hc-support. It is not in crusader-de-tweaker. Its files are scripts/HiddenDesktopProcess.cs, scripts/test_headless.ps1 and tests/CrusaderDEHandicap.SelfTest/{SelfTestPlugin.cs, HeadlessSelfTest.cs, .Upkeep.cs, .Costs.cs, info.json}.",
+    "kind": "fact",
+    "citations": [
+     "git -C CrusaderDEHandicap log hc/support: 56c9488, 50783d6",
+     "git worktree list: ...eae3d571.../scratchpad/hc-support 56c9488 [hc/support]"
+    ]
+   },
+   {
+    "claim": "How the launcher works. CreateDesktop names a private desktop 'HcSelfTest-<guid>' and never switches to it. A job object is created with KILL_ON_JOB_CLOSE plus DIE_ON_UNHANDLED_EXCEPTION (0x2000|0x400). The game is created suspended, below-normal priority, CREATE_NO_WINDOW and desktop WinSta0\\<name>, then assigned to the job before ResumeThread. The runner passes '-batchmode -nosound -silent-crashes -hc-selftest <result> -logFile <run>\\unity.log' with SteamAppId and SteamGameId set to 3024040. Every 250 ms it checks EnumWindows for any visible window of the job's processes and also MainWindowHandle, and kills on a hit.",
+    "kind": "fact",
+    "citations": [
+     "CrusaderDEHandicap hc/support scripts/HiddenDesktopProcess.cs:93-115",
+     "scripts/test_headless.ps1:208-232"
+    ]
+   },
+   {
+    "claim": "How the test plugin stays inert. Awake returns at once without -hc-selftest. With the flag but not Application.isBatchMode it logs an error and calls Application.Quit. The plugin folder is copied in for one run and moved to BepInEx\\plugins_archive afterwards, and user configs are restored and hash-compared. All of this runs under the Byzantine install lock (shcde-byzantine-mod/tools/game_install/install_lock.py).",
+    "kind": "fact",
+    "citations": [
+     "tests/CrusaderDEHandicap.SelfTest/SelfTestPlugin.cs:31-48",
+     "scripts/test_headless.ps1:37,154-157,186-205,259-288"
+    ]
+   },
+   {
+    "claim": "What the driver does: main menu, then a disposable editor map (createNewMap 160, BUILD), then FRONTMultiplayer.RestartSkirmishGame on the first built-in multiplayer map (ABridgeApart.map in the log) with 1 human and 1 AI. It places buildings with SE CreatePrefab, demolishes with EngineInterface.DeleteBuilding, spawns with GameUnitManagerAPI.CreateUnitLocal, recruits with EngineInterface.GameAction(MakeTroop), saves and loads into the run folder, and counts ticks via GameTimeManagerAPI.OnTick. Native calls run under EngineInterface.threadLock, except the sim-swapping ones.",
+    "kind": "fact",
+    "citations": [
+     "HeadlessSelfTest.cs:8-35,184-257,384-415",
+     "HeadlessSelfTest.Upkeep.cs:281-283,395",
+     "HeadlessSelfTest.Costs.cs:227-255,337",
+     "selftest-20261012-142309/LogOutput.log: LuaManager TryLoad ...ABridgeApart.map"
+    ]
+   },
+   {
+    "claim": "How a run ends: the driver writes result.txt (first line PASS or FAIL, then 'END PASS|FAIL') and calls Application.Quit. A batchmode quit was once seen to take 9 minutes, so the runner kills the job 60 s after the END line. Hard limits are 3000 s in the driver and 3300 s in the runner, with per-stage deadlines and a FAIL after 90 s without a sim tick.",
+    "kind": "fact",
+    "citations": [
+     "HeadlessSelfTest.cs:88-89,169-178,192-193,288-297",
+     "test_headless.ps1:39,234-238"
+    ]
+   },
+   {
+    "claim": "Run time and flakes. There were 10 runs on 2026-10-12 between 13:26 and 14:25, lasting from 1m12s to 11m57s. Only the last two passed (14:14:18-14:16:19 and 14:23:10-14:25:12, 34 PASS / 0 FAIL each). The README says a run takes 2 to 12 minutes. Harness flakes seen: 'player 1 has no keep' (runs 133108, 140504; the AI sometimes gets no keep on the 5-player A Bridge Apart and the game ends about 600 ticks in), 'no simulation tick for 90 s at stage WaitBill1' (runs 135531, 141045), 'Hovel 1 could not be placed' (132604), and one run with no result after 12 minutes (134204).",
+    "kind": "fact",
+    "citations": [
+     "hc-support/logs/selftest-20261012-*/overall.txt and result.txt",
+     "CrusaderDEHandicap scripts/README.md:29",
+     "memory reference_shcde_placement_charge_order_and_headless_runs.md"
+    ]
+   },
+   {
+    "claim": "RAM: the only figure is the memory note, about 30 GB commit per batchmode run on this 32 GB PC, with the pagefile having grown to 61 GB. No run folder records a measured peak, and the note predates the deferred-art Units 0.1.70.",
+    "kind": "absence",
+    "citations": [
+     "memory reference_c_drive_relief_junctions.md:15",
+     "memory feedback_shcde_silent_background_verification.md:21",
+     "selftest-20261012-* folders contain no memory metric"
+    ]
+   },
+   {
+    "claim": "The private desktop held every window the game created: a hidden Unity.BatchModeWindow and a Chromium child process (Vuplex WebView, Chrome_WidgetWin_0). There were 0 hits on the user's desktop in all 10 runs. By contrast, the Tweaker and ByzantineNaval runners and the Byzantine runtime/balance/smoke.ps1 (via steam.exe -applaunch) rely on -WindowStyle Hidden plus MainWindowHandle. A Tweaker run of that type showed a game window for about 25 s on 2026-10-11.",
+    "kind": "fact",
+    "citations": [
+     "selftest-20261012-142309/overall.txt line 2",
+     "crusader-de-tweaker-2.9/scripts/test_headless.ps1:159-168",
+     "shcde-naval-mod/runtime/test-headless.ps1:27,37",
+     "shcde-byzantine-mod/runtime/balance/smoke.ps1:29-51",
+     "CrusaderDEHandicap scripts/README.md:29"
+    ]
+   },
+   {
+    "claim": "In batchmode, all Byzantine plugins load and initialise. Run selftest-20261012-142309 loaded Units 0.1.70, Preview 0.1.11, SDK 1.0.0.3 and 16 others. The ABI guard reported 'all 30 plugin assemblies link against Script Extender 2.14.1.0' (the author's normal count is 29, so extra test plugins are tolerated). Units logged 'art checked and loaded in 4171 ms' and 'SetBodySprite hook installed', Garrison providers ready, Fire Siphoner combat ready, and the editor tab attached. The SDK reported ready, and the save handlers fired ('Loaded 0 Byzantine unit identities').",
+    "kind": "fact",
+    "citations": [
+     "selftest-20261012-142309/LogOutput.log:857-868,874,926-970,1156,2132",
+     "current BepInEx/LogOutput.log:868"
+    ]
+   },
+   {
+    "claim": "The sprite-replacement chain runs in batchmode. The Preview logged 'Lord: first preview frame drawn over the Lord (body_lord native slot 0, art slot 0)', and that line is only reached when renderer.sprite equals spriteLoader.GetGMSprite(file, slot, alt). So stock body banks load and the SetBodySprite hook replaces frames without rendering. A real D3D11 device exists in batchmode (unity.log shows Direct3D 11.0 on the RTX 3080 Ti).",
+    "kind": "fact",
+    "citations": [
+     "selftest-20261012-142309/LogOutput.log:1812",
+     "runtime/preview/src/SpriteSwap.cs:907-917,955-957",
+     "selftest-20261012-142309/unity.log: GfxDevice / Direct3D 11.0"
+    ]
+   },
+   {
+    "claim": "No tagged Byzantine unit has ever been spawned in a batchmode run, so tagged-unit routing, speed and stats are unobserved headless.",
+    "kind": "absence",
+    "citations": [
+     "selftest-20261012-142309/LogOutput.log:2132 'Loaded 0 Byzantine unit identities: none'",
+     "runtime/balance/smoke-logs (startup-only, 2026-09-27)"
+    ]
+   },
+   {
+    "claim": "Batchmode differs from windowed play in three ways. Audio: Units skips voice packs in batchmode, combat audio swaps are bypassed, Preview Hoplite/spear audio is silent, and -nosound is passed. Visuals: the Icon Bearer aura circle is skipped. Terrain sprites: unity.log has about 60,000 'Missing Sprite GM_SEA/GM_MACRO_LAND/GM_CLIFFS' lines, against 0 in the windowed Player.log and Player-prev.log.",
+    "kind": "fact",
+    "citations": [
+     "runtime/units/src/UnitsPlugin.cs:250-262,350",
+     "runtime/combat-audio/src/NativeSfxSwapRoute.cs:79",
+     "runtime/combat-audio/src/RangedHurtRoute.cs:44",
+     "runtime/preview/src/HopliteAudioRuntime.cs:70",
+     "runtime/preview/src/SpearImpactAudioRuntime.cs:58",
+     "hc selftest-20261012-142309/unity.log grouped counts",
+     "LocalLow/.../Stronghold Crusader Definitive Edition/Player.log: 0 Missing Sprite"
+    ]
+   },
+   {
+    "claim": "The installed Static building preview turns off the AFPSCounter overlay in batchmode even without its test flag. That prevents the known storm of one null-reference exception per frame, each producing a crash dump: the hc run had 0 crash dumps and 2 NRE lines.",
+    "kind": "fact",
+    "citations": [
+     "selftest-20261012-142309/LogOutput.log:881,1150",
+     "stronghold-static-preview/src/StoneHeadlessAudit.cs:127-147",
+     "memory reference_shcdese_crash_handler_per_nre_minidump.md"
+    ]
+   },
+   {
+    "claim": "The SE native crash handler is on (EnableNativeCrashHandler=true, MaxNativeCrashDumpFiles=5), and every game start deletes older dumps ('Deleted 6 old...' in the hc run, 'Deleted 4 old...' at the author's 19:06 start). The folder now holds 9 files (447 MB), including the author's session (pid 26040) dumps at 19:06:18 (44 MB) and 19:06:43 (179 MB): null reads in Mono-JIT code during startup. A harness launch would delete this evidence unless it is copied first.",
+    "kind": "fact",
+    "citations": [
+     "BepInEx/config/000shcdese.cfg",
+     "current LogOutput.log:38-39",
+     "BepInEx/crashdumps/SHCDESE-crash-2026-10-12-19-06-43-211-pid26040-tid3428.log"
+    ]
+   },
+   {
+    "claim": "No Byzantine unit self-test or diagnostics switched on by an env var or flag exists. What does exist: runtime/balance/smoke.ps1 (startup marker only), offline runtime/**/checks fixtures, and always-on diagnostic logs: the Vanguard live slice probe, IBDIAG movementTracing=True, STARTUP_ART schema=1 and 'startup-art|stage=page-realized', and GARRISON_LIFETIME schema=1. Companion precedents for flag-gated batchmode tests inside production DLLs: Static preview -stone-preview-test, and ByzantineNaval -naval-<scenario>-test (48 run folders: 18 PASS, 19 FAIL, 11 without a result).",
+    "kind": "absence",
+    "citations": [
+     "Grep runtime/**: GetCommandLineArgs/isBatchMode hits only audio/voice guards",
+     "runtime/icon-bearer/startup-checks/Program.cs:95 (offline env var only)",
+     "stronghold-static-preview/src/StoneHeadlessAudit.cs:36-48",
+     "shcde-naval-mod/runtime/test-headless.ps1:25; runtime/test-output"
+    ]
+   },
+   {
+    "claim": "The install lock is tools/game_install/install_lock.py, using BepInEx/byzantine-install.lock and the append-only byzantine-install-journal.jsonl (CONVENTIONS.md section 4a). Status now: 'lock: free'. Last entries: hc-support self-test 14:23-14:25, then the Sol install of Preview 0.1.12 / Units 0.1.71 at 15:59 (receipt _work/startup-followup-20261012/export-a5a3501681/install-receipts/20261012-155910.json, AbiCheck PASS for 29 assemblies, 8 warnings).",
+    "kind": "fact",
+    "citations": [
+     "tools/game_install/install_lock.py:9-17",
+     "CONVENTIONS.md:87-110",
+     "install_lock.py status output 2026-10-12"
+    ]
+   },
+   {
+    "claim": "Machine state now: no Stronghold process (Steam and steamwebhelper only); 12,219 MB free of 32,572 MB physical; 44,897 MB committed of a 95,434 MB limit; pagefile allocated 62.9 GB, peak 24.9 GB; BepInEx console Enabled=false; CrusaderDETweaker not installed; LogOutput.log last written 19:11:14 by the author's session.",
+    "kind": "fact",
+    "citations": [
+     "Get-Process / Win32_PerfFormattedData_PerfOS_Memory / Win32_PageFileUsage 2026-10-12",
+     "BepInEx/config/BepInEx.cfg [Logging.Console]"
+    ]
+   },
+   {
+    "claim": "How the routing produces an old/new mix. UnitSprites.SetBodySpriteHook calls the original, then replaces renderer.sprite only when every step succeeds. Each failed step leaves the stock frame: untagged (543-550), no art (556), slot out of range (559), art slot out of range (615), missing frame (619-626, logged under a cap), another mod's sprite already there (641-647), or an exception (669-672). The once-only logging (loggedOnce, MissingSlotLogLimit) means no per-action count exists today.",
+    "kind": "fact",
+    "citations": [
+     "runtime/units/src/UnitSprites.cs:501-674"
+    ]
+   },
+   {
+    "claim": "The installed Vanguard manifest gives per-action provenance. framesFrom lists groups such as throw 256, melee 256, death_arrow 192, walk/run javelin and sword 256 each. replacements[] records each group's source blend action, sha256 and framesJsonSha256. The scope notes r122Scope and r123Scope say 'Dig/climb/throw/deaths remain separately open'. So any drawn art slot can be traced offline to the revision that produced it.",
+    "kind": "fact",
+    "citations": [
+     "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json keys framesFrom, replacements, r122Scope, r123Scope"
+    ]
+   },
+   {
+    "claim": "Placement paths a harness can drive. Editor: UnitPlacement.Arm is internal (499-505). PlaceMapperDetour tags only when mouseState is 3 and inGameNotEditor is false, through synchronous OnUnitCreate Post (530-552). Garrison: TryTagPaidReservation (278-324). Public SDK calls: GameRecruitmentAPI.CreateSession and RequestRecruitment (GameRecruitmentAPI.cs:110,225) and GameBarracksVariantAPI TryCreateTopLeft (272). Building precedent: StoneHeadlessAudit calls EngineInterface.PlaceMapperItem under threadLock.",
+    "kind": "fact",
+    "citations": [
+     "runtime/units/src/UnitPlacement.cs:278-324,499-552",
+     "runtime/sdk/src/Api/GameRecruitmentAPI.cs:110,225",
+     "runtime/sdk/src/Api/GameBarracksVariantAPI.cs:272",
+     "stronghold-static-preview/src/StoneHeadlessAudit.cs:94-98"
+    ]
+   },
+   {
+    "claim": "Speed fields and readback. ExactUnitStatsRuntime.ApplySpeed writes r_CurrentSpeed and r_CurrentSpeed2 from GetDefaultSpeed(carrier) plus the profile difference, and only while the unit is moving. Roster balance arms four runtimes, two of them with movement=True. Hoplite balance logs 'carrier delay=2, target delay=1', and the Icon Bearer controller also writes r_CurrentSpeed. The installed SHCDESE.dll 2.14.1.0 contains r_CurrentTilePositionX, r_CurrentWorldPositionX, r_CurrentSpeed2, r_SpeedBonus, r_PathPlanStateBitFlags, CreateUnitLocal, c_game_unit_issueorder_movehere_hook_impl and GetDefaultSpeed. HP fields are r_MaxHealth, r_CurrentHealth and GetDefaultHealth.",
+    "kind": "fact",
+    "citations": [
+     "runtime/shared/ExactUnitStatsRuntime.cs:261-291,311-349",
+     "selftest-20261012-142309/LogOutput.log:981,1029-1036",
+     "runtime/icon-bearer/src/IconBearerController.cs:68-93",
+     "SHCDESE.dll string scan, FileVersion 2.14.1.0"
+    ]
+   },
+   {
+    "claim": "Placement-freeze lead (not triaged). Art is now created on first use: one Icon Bearer page took 'startup-art|stage=page-realized ... elapsed_ms=641'. Sentinel has 27 pages and Vanguard 6, so a first placement may build several pages on the main thread. The harness should time this per variant.",
+    "kind": "lead",
+    "citations": [
+     "_work/startup-observation-20261012-172857/BepInEx/LogOutput.log:1181,920-926",
+     "commit 2acfd54b 'Defer troop artwork allocation until first use'"
+    ]
+   },
+   {
+    "claim": "Installed version strings are not trustworthy. LogOutput shows 'Loading [Byzantine units 0.1.71]' but the plugin reports 'Byzantine units 0.1.68 waiting...' (the hc run showed 0.1.70 against 0.1.68, and Preview 0.1.11 against 0.1.8). Harness results must key on DLL SHA-256.",
+    "kind": "lead",
+    "citations": [
+     "current LogOutput.log:918,972",
+     "selftest-20261012-142309/LogOutput.log:923,970"
+    ]
+   },
+   {
+    "claim": "The Border Rider approved action bank refuses to start in both the batchmode run and the author's latest windowed session: '[BR_R138] startup refused; existing Border Rider kept: ... Installed Preview changed; Border Rider bridge requires a new contract check.' This is detectable headless.",
+    "kind": "lead",
+    "citations": [
+     "current LogOutput.log:974",
+     "selftest-20261012-142309/LogOutput.log:972"
+    ]
+   },
+   {
+    "claim": "Startup-performance lead (Claude owns PERF-01). Each recent launch wrote two startup crash dumps (17:26 pid 56708 and 19:06 pid 26040; 44 MB plus 179 MB). Each dump write stalls the main thread.",
+    "kind": "lead",
+    "citations": [
+     "BepInEx/crashdumps listing",
+     "memory reference_shcdese_crash_handler_per_nre_minidump.md"
+    ]
+   },
+   {
+    "claim": "The repo docs still forbid launching the game ('Never launch the game or take the desktop'). The author's 2026-10-12 instruction authorises silent background runs, but only the memory note records that so far.",
+    "kind": "fact",
+    "citations": [
+     "AGENTS.md Non-negotiables row 6",
+     "CONVENTIONS.md:84-85",
+     "memory feedback_shcde_silent_background_verification.md"
+    ]
+   }
+  ],
+  "design": "BYZANTINE SILENT VERIFICATION HARNESS (proposal; nothing built or installed)\n\nA. Parts. All Claude-owned under the 2026-10-12 split. Claim them in WORK_LOG and commit them before any install.\n1. runtime/selftest/ is a test-only BepInEx plugin, ByzantineSelfTest (GUID byzantine.selftest), with an info.json for the SE. It is never shipped. It links only against SE 2.14.1, BepInEx, MonoMod and Assembly-CSharp. It has no compile-time reference to ByzantineUnits or ByzantinePreview: it reaches their internals by reflection, as the Handicap SelfTest does, so it tests the installed IL-patched bytes rather than the source. It declares BepInDependency on ByzantineUnits, ByzantinePreview and ByzantineSdk. Every reflected member is checked at start; a missing one turns the check into a SKIP with the reason, never a PASS.\n2. tools/selftest/HiddenDesktopProcess.cs is copied from CrusaderDEHandicap hc/support 56c9488, with a provenance header. Extensions: a job memory cap (JOB_OBJECT_LIMIT_JOB_MEMORY 0x200, default 32 GB), PeakJobMemoryUsed read via QueryInformationJobObject class 9 after the run, and an optional CPU-rate cap.\n3. tools/selftest/run_headless.ps1 is the runner, with -Scenario and -Recover.\n4. tools/selftest/summarize.py joins the results with the unit manifests and the approval ledger and emits one evidence table per issue.\n\nB. Activation guard (the author's own launches stay untouched)\n- The plugin folder exists in BepInEx/plugins only during a run. Afterwards it is moved to BepInEx/plugins_archive/ByzantineSelfTest.bak.<stamp>; it is renamed, never deleted.\n- Two keys. Without '-byz-selftest <runDir>' on the command line, Awake returns before any hook. With the flag, it also requires Application.isBatchMode and the env var BYZ_SELFTEST_RUN equal to the runDir leaf. If the flag is present without batchmode, it logs an error and quits, as SelfTestPlugin.cs:36-43 does.\n- The first active log line is '[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>; NOT AN AUTHOR SESSION', so other sessions reading LogOutput.log can tell.\n- It turns off AFPSCounter itself and does not rely on the Static preview's side effect.\n\nC. Runner (one scenario group per run, at most 10 minutes, foreground; Claude background shells get reaped)\n0. -Recover first. If _work/selftest/pending.json exists, finish the previous run: move the test plugin out, restore the author's LogOutput.log, release this runner's own lock, and journal it.\n1. Preflight. Refuse, touching nothing, if any of these holds:\n   - a Stronghold process is running;\n   - Steam is not running;\n   - the BepInEx console is not Enabled=false;\n   - install_lock.py status shows the lock held;\n   - (CommitLimit - Committed) is under 40 GB, AvailableMBytes is under 8 GB, or C: has under 15 GB free;\n   - the baseline 'AbiCheck --game <game> --native' does not PASS.\n2. Run install_lock.py acquire (session byz-selftest-<stamp>, minutes = timeout + 10) and write pending.json.\n3. Preserve evidence before any write: LogOutput.log, the whole BepInEx/crashdumps folder (the SE deletes old dumps at each start), Player.log, ByzantineNaval.log, SHA-256 of every file under BepInEx/plugins/** and config/**, the game's user .cfg files and a Saves listing.\n4. Install the harness through the guarded path. Use a git-archive export of a commit, build from the export, write a receipt (sourceCommit and DLL SHA-256), compare the target against the plan, copy, and record the change in the journal with the receipt. Then run AbiCheck --native; it must PASS. The harness never touches the ByzantineUnits or Preview bytes.\n5. Launch with HiddenDesktopProcess: exe path, '-batchmode -nosound -silent-crashes -byz-selftest \"<run>\" -byz-scenario <name> -logFile \"<run>\\unity.log\"', with SteamAppId and SteamGameId set to 3024040 and BYZ_SELFTEST_RUN set. Every 250 ms, kill on any of these:\n   - a visible window of a job process on the user's desktop, or a MainWindowHandle;\n   - any Stronghold process not in the job (the author launching): kill ours, restore, report;\n   - system AvailableMBytes under 3 GB, or commit headroom under 5 GB;\n   - the scenario timeout;\n   - 60 s passing after an 'END PASS|FAIL' line.\n6. finally, always:\n   - copy unity.log, LogOutput.log, the result files and any new crash dumps into _work/selftest/<stamp>/;\n   - archive the test plugin;\n   - put the author's LogOutput.log back and journal it;\n   - compare plugin and config hashes with the before set;\n   - restore the user files;\n   - run AbiCheck --native (it must PASS);\n   - record the peak job memory;\n   - release the lock and delete pending.json.\n7. Write overall.txt with the runner checks and add a WORK_LOG result row through rowcommit. A PASS means 'machine-verified on DLL SHA X, run Y', never 'accepted'.\n\nD. Scenarios (a per-frame driver on a hidden DontDestroyOnLoad object; native calls under EngineInterface.threadLock)\nS0 Boot census, every run: a Loading-line inventory; each Byzantine DLL's SHA-256 against its receipt; the ABI guard line; timestamped startup spans (SE Awake, each plugin's ready line, main menu); STARTUP_ART and page-realized lines; every Byzantine Warning or Error (for example BR_R138); crash-dump and NRE deltas.\n\nS1 Placement timing (critical: placement freeze):\n- Setup: a disposable editor map (createNewMap 160 BUILD).\n- For each of the 10 editor choices (Vanguard, Sentinel, Fire Siphoner, Cataphract, Icon Bearer, three Varangian kits, Hoplite and Border Rider through the ByzantineEditorMenuApi external TryArm), plus each one's stock carrier as a control: arm through the same entry the button uses, then call EngineInterface.PlaceMapperItem(mapper, x, y, size, 1, false, false, 3) under the lock. This mirrors the EditorDirector troop click (UnitPlacement.cs:534).\n- Stopwatch measurements:\n  - the native call itself;\n  - OnUnitCreate Pre to Post;\n  - the time until TryReadTag succeeds;\n  - the time to the first SetBodySprite on the unit's renderer, and to its first Byzantine frame;\n  - the largest Unity frame gap (unscaledDeltaTime) in the next 5 s;\n  - page-realized elapsed_ms inside the window;\n  - GC count and heap deltas;\n  - crash-dump and NRE deltas.\n- Runs: cold (first of each variant), warm (second), and a 10-unit Shift loop.\n- Then the in-game path in a skirmish: create the Garrison, call RequestRecruitment, and time the 'Paid X reserved' line, the transform and the first paint.\n- Verdicts are MEASURE lines with numbers. FAIL when any main-thread stall exceeds the threshold agreed with the author (suggested 1000 ms).\n\nS2 Speed (critical: unit speed wrong):\n- Setup: a skirmish, preferably a 2-player map to avoid the no-keep flake. First, a probe stage checks whether units move in the editor sim; if they do, the editor path is used.\n- Units: tagged Byzantine units, plus references in the same run: each stock carrier, a Crossbowman (the author's Vanguard target pace, ISSUES U-VAN-09) and a Spearman (the Hoplite target).\n- Orders: identical straight 20-tile move orders through BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl (pattern: FireSiphonerPlanner.cs:50).\n- Sampled on every OnTick: r_CurrentWorldPositionX/Y, r_CurrentTilePositionX/Y, r_CurrentSpeed, r_CurrentSpeed2, r_SpeedBonus, GetDefaultSpeed(carrier), r_AIState, r_PathPlanStateBitFlags, and the gait group drawn (taken from S3).\n- Reported in tiles per sim tick (immune to batchmode pacing), with derived tiles/s at the nominal game speed, a ratio to the reference units, and the speed-field change series (which exposes several writers fighting: two roster runtimes with movement=True, Hoplite balance, the Icon Bearer controller, the Vanguard gait).\n- Repeated after a save/load and at the fast game speed.\n- PASS only within tolerance of the target ratio taken from the approved stats; otherwise FAIL with the series attached.\n\nS3 Sprite routing census (critical: Vanguard new/old mix):\n- Hook: the harness installs a MonoMod Hook on SpriteMapping.SetBodySprite after the Byzantine plugins' hooks, so it is the outermost wrapper.\n- After orig returns, each paint is classified:\n  - STOCK when ReferenceEquals(renderer.sprite, spriteLoader.GetGMSprite(file, image-1, alt));\n  - BYZ when the sprite belongs to the installed Byzantine frame set (a sprite to (variant, artSlot) map built once by reflection over VariantArt Normal/Alternate, falling back to the page texture label);\n  - OTHER otherwise.\n- Key: unit global, tag variant, aiState, facing, native slot, art slot, alternate.\n- Actions to drive: idle, relaxed idle, walk and run, melee against a spawned enemy, javelin throw, dig, death by arrow and by melee, cheer, and ladder where feasible.\n- Offline, summarize.py maps art slot to manifest group (framesFrom order), then to the source action and sha in replacements[], then to the approval ledger, and labels each frame CURRENT or LEGACY.\n- FAIL on any STOCK paint for a tagged unit on a covered file, or any LEGACY group where a current approval exists.\n- The same census covers the Preview units (Hoplite, Border Rider, Lord).\n\nS4 Stat application (the author's 'log evidence' rule):\n- Read r_MaxHealth and r_CurrentHealth against GetDefaultHealth and the expected profile (with the source file and its hash) right after tagging, 60 ticks later, and after a save/load.\n- Controlled melee and arrow exchanges: HP lost per hit against the matrices.\n- Unit-specific checks: Fire Siphoner 834 per 0.1 s pulse and grenade suppression; Icon Bearer -30% arrows; Vanguard pitch-scoop counts.\n\nS5 Persistence: save into the run folder (never Saves) and load through EditorDirector.loadSaveGame. Identities, coats and stats must survive, and HP must not be reapplied twice.\n\nS6 later: Garrison placement (S-GARRISON-01), payment and gold deltas, depot and armour goods, and an AI lord recruiting over N months.\n\nE. Result format\n- result.txt: first line PASS or FAIL, then lines of the form 'PASS|FAIL|SKIP|MEASURE <scenario>.<check> [<variant>]: <numbers>', ending with an END line.\n- selftest.jsonl uses schema 'byz-selftest/1' with fields run, utc, simTick, scenario, check, verdict, unit {variant, carrier, global, owner}, metrics {...}, expected {value, source, sha256} and evidence {logLine}.\n- Raw data goes to placement.csv, speed-<unit>.csv and census.csv.\n- A header record lists the harness commit and SHA, every Byzantine DLL's SHA-256, version string and receipt path, the SE and game versions, and the launch arguments.\n- overall.txt holds the runner checks: no window hits, files restored, LogOutput restored, AbiCheck before and after, peak job memory, crash-dump delta and duration.\n\nF. Cadence: one scenario per run, run serially. Never run while the author or another session is active (preflight enforces this). Record the measured peak commit per run to replace the 30 GB estimate. Check that the first S1 results match one case the author has seen before trusting their timings.",
+  "risks": [
+   "Repo docs conflict with the author's instruction. AGENTS.md row 6 and CONVENTIONS.md:84-85 still say never launch the game, and only a memory note records the 2026-10-12 permission. Codex sessions may treat runs as violations, or read a batchmode LogOutput.log as the author's session (Sol captures LogOutput for PERF-01). Update AGENTS/CONVENTIONS, claim in WORK_LOG, add a marker line, and restore the author's LogOutput.log after each run.",
+   "Each game start deletes SE crash dumps beyond 5. Without the preserve step, a run destroys the author's 19:06 dumps (pid 26040).",
+   "RAM: about 30 GB commit per run (memory note, measured before deferred art) against 12.2 GB physical free now. A job memory cap makes allocations fail and the run crash rather than page the author's PC, and C: pagefile growth (peak 24.9 GB, allocated 62.9 GB) is a known cost.",
+   "Steam treats the game as running while a test runs. If the author clicks Play, Steam may show an 'already running' dialog on the author's screen [unverified]. The runner kills on a foreign Stronghold process but cannot stop that dialog, so run only when the author is not about to play.",
+   "Batchmode is not windowed play. Terrain sprite banks are missing (about 60,000 'Missing Sprite' lines), there is no audio, frame pacing and ticks per frame differ, and textures upload but nothing is presented. Placement-stall timings may differ from what the author feels; calibrate against one observed case.",
+   "The installed ByzantineUnits after 0.1.57 is IL-patched (scoped delta), and its version strings are wrong (0.1.71 reports 0.1.68). Reflection names may not match the source. Results must key on DLL SHA-256 and SKIP on any missing member.",
+   "Arming troops by reflection skips the HUD click, so HUD-level placement bugs (buttons, tabs, cursor ghost) are not covered.",
+   "Known harness flakes: on A Bridge Apart (5 players) the AI sometimes gets no keep and the game ends about 600 ticks in; the sim stalled 90 s in 2 of 10 runs; a batchmode quit can hang up to 9 minutes. Expect several iterations: the Handicap needed 10 runs to reach 2 passes.",
+   "If the Claude shell running the runner is killed (low-RAM reaping), the finally block is skipped. KILL_ON_JOB_CLOSE prevents an orphaned game, but the test plugin, the overwritten LogOutput.log and the lock stay behind until the next -Recover. The plugin is inert without the flag, which limits the harm.",
+   "The Border Rider bank currently refuses to start (BR_R138), so Border Rider census results will show the fallback art; that is not a harness fault.",
+   "A Codex installer that planned against a hash snapshot may refuse because the test plugin folder or LogOutput.log changed during a run. The lock serialises writers but not planning.",
+   "The two-key guard depends on the plugin being archived after every run. A forgotten -Recover leaves an inert but unexpected folder in BepInEx/plugins, which AbiCheck and the ABI guard count (29 becomes 30)."
+  ],
+  "headless_checkable": [
+   "Plugin load, ABI linkage and startup errors and warnings from every Byzantine plugin (for example BR_R138 Border Rider refusal, Vanguard balance enabled=False), recorded against installed DLL SHA-256",
+   "Startup performance (PERF-01): SE Awake to ready spans, STARTUP_ART metadata and page-realized ms, startup crash dumps and NRE counts per launch",
+   "Unit placement freeze: native place-call time, OnUnitCreate, tag, first Byzantine paint, largest frame gap, page realisation, GC and crash-dump deltas per variant (cold, warm, batch), in the editor and through Garrison recruitment",
+   "Unit speed: tiles per sim tick and ratio to stock carrier, Crossbowman and Spearman references; r_CurrentSpeed and r_CurrentSpeed2 series exposing competing writers; walk vs run gait selection; persistence across save/load",
+   "Sprite routing: for every paint of a tagged unit, whether the frame is stock, Byzantine (with art slot, manifest group and source action) or another mod's, per action and AI state; CURRENT vs LEGACY classification against the approval ledger (Vanguard new/old mix; Sentinel, Fire Siphoner, Cataphract, Icon Bearer, Varangian, Hoplite, Border Rider and Lord routing coverage)",
+   "Stat application with log evidence: max and current HP vs profile, damage per hit by weapon type, Fire Siphoner pulse damage and grenade suppression, Icon Bearer aura reductions, Vanguard pitch scooping counts",
+   "Persistence: identity, coat and stat survival through a save/load into the run folder; no double HP application",
+   "Garrison: building creation and availability flags, recruitment request to paid reservation, transform and gold deltas; SDK lifetime and owner state",
+   "Multiplayer guards stay off in singleplayer (WritesAllowed and IsMultiplayerGame paths), but not actual multiplayer play",
+   "AI lords and economy over simulated months (Garrison building and recruiting, armour goods and depot counts), time-boxed"
+  ],
+  "not_headless_checkable": [
+   "Whether any art looks right: model, pose, cloak and claymation motion, team colours and yellow shield artwork, size and scale on screen, horse coats, flames (the harness can only say which frame was drawn)",
+   "All audio: voices, hurt sounds, bow release rotation, dialogue (plugins bypass audio in batchmode and the run uses -nosound)",
+   "Feel and pace judgments beyond numeric targets ('Crossbowman pace' feel, attack cadence feel, whether a stall is noticeable in normal play)",
+   "HUD and UI: editor tab layout and buttons, Garrison panel, tooltips, cursor ghost; anything that depends on real mouse clicks rather than the native call the click makes",
+   "Multiplayer (needs two clients)",
+   "Real windowed startup time and rendering-thread hitches as perceived (batchmode does not present frames, and terrain banks differ)",
+   "Terrain and landscape visuals (terrain sprite banks are missing in batchmode)",
+   "Acceptance itself: every issue closes only on the author's verdict for the installed version (AGENTS.md row 6, FAILED_CHANGE_REVIEW.md)"
+  ]
+ },
+ "harnessCheck": {
+  "reclassified": [
+   {
+    "id": "finding: batchmode differs (Missing Sprite ~60,000, terrain only)",
+    "field": "claim",
+    "from": "about 60,000 'Missing Sprite GM_SEA/GM_MACRO_LAND/GM_CLIFFS' lines; only terrain banks",
+    "to": "391,803 'Missing Sprite' lines in selftest-20261012-142309/unity.log (GM_MACRO_LAND 233,848, GM_SEA 66,256, GM_LAND 15,963 ...). Unit body banks are missing frames too: GM_BODY_PEASANT 13,889, GM_BODY_SPEARMAN 2,699, GM_BODY_MACEMAN 1,288, GM_BODY_ARAB_BOW 1,075, GM_BODY_SWORDSMAN 647, GM_BODY_ARCHER 586, GM_BODY_LORD 563. Run 141648 has GM_BODY_SPEARMAN 7,116. The windowed Player.log and Player-prev.log have 0.",
+    "why": "Stock carrier frames (Archer for Sentinel, Swordsman, Spearman, Lord) are sometimes missing in batchmode. S3 tests STOCK with ReferenceEquals(renderer.sprite, GetGMSprite), and the Units and Preview hooks skip replacement on a reference mismatch (UnitSprites.cs:638-646, SpriteSwap.cs:907-916), so both can misfire on these slots. S3 must record, per (file, slot), whether GetGMSprite returned a real sprite and mark those paints INCONCLUSIVE, not FAIL.",
+    "citations": [
+     "hc-support/logs/selftest-20261012-142309/unity.log (grep -o 'Missing Sprite GM_*' | uniq -c)",
+     "selftest-20261012-141648/unity.log",
+     "LocalLow/Firefly Studios/Stronghold Crusader Definitive Edition/Player.log:0, Player-prev.log:0"
+    ]
+   },
+   {
+    "id": "finding: sprite-replacement chain runs in batchmode",
+    "field": "scope",
+    "from": "fact: stock body banks load and SetBodySprite replacement works without a window",
+    "to": "Partial: the Preview replaced the Lord's slot 0 (LogOutput.log:1812), but the same run logged 563 GM_BODY_LORD missing-sprite lines. Stock banks load incompletely in batchmode, and the Units chain is still unobserved.",
+    "why": "Saying the banks load overstates what one Lord frame shows. It matters for any sprite verdict made headless.",
+    "citations": [
+     "selftest-20261012-142309/LogOutput.log:1812",
+     "selftest-20261012-142309/unity.log GM_BODY_LORD 563"
+    ]
+   },
+   {
+    "id": "finding: Static preview AFPSCounter guard; hc run had 0 crash dumps and 2 NRE lines",
+    "field": "claim",
+    "from": "0 crash dumps",
+    "to": "The 2 NREs are confirmed (MainViewModel.CrossThreadRolloverUpdate, unity.log:78-84). '0 crash dumps' has no evidence: no run recorded a crashdumps listing. Every later start logged 'Deleted 6 old native crash-handler file(s)': hc runs 133108 through 142309, and the author's 15:01 start right after run 142309. With the keep-5 retention shown at 19:06 (9 files, 4 deleted), that points to about 6 crash files per batchmode run, consistent with one dump pair per AV/NRE.",
+    "why": "Each dump costs about 1 s of main-thread time and 44-188 MB. That skews S1 freeze timings, uses C: space, and moves the evidence-trim arithmetic.",
+    "citations": [
+     "selftest-20261012-*/LogOutput.log:39 'Deleted 6 old ...' (9 of 10 runs)",
+     "_work/startup-followup-20261012/20261012-151142/capture/BepInEx/LogOutput.log 'Deleted 6 old'",
+     "current LogOutput.log:38 'Deleted 4 old'",
+     "memory reference_shcdese_crash_handler_per_nre_minidump.md:3-8"
+    ]
+   },
+   {
+    "id": "finding/risk: a harness launch deletes the author's 19:06 pid 26040 dumps",
+    "field": "claim",
+    "from": "the first harness start destroys the 19:06 dumps",
+    "to": "Retention keeps the 5 newest files at start. With 9 files now, the next start deletes the 4 oldest: SHCDESE-crash-...-15-02-09 (pid 24992) .log, plus the 17-26-36 .log/.dmp and 17-26-53 .log (pid 56708). The 19:06 dumps go at the start after that, which follows the run's own roughly 6 new crash files. Preserving the whole folder first is still mandatory; the target named is wrong.",
+    "why": "Accuracy of the evidence-loss claim: the author's 15:02 and 17:26 evidence goes first.",
+    "citations": [
+     "BepInEx/crashdumps listing (9 files, 468,556,203 bytes)",
+     "000shcdese.cfg:21-24",
+     "LogOutput.log:38"
+    ]
+   },
+   {
+    "id": "design C header: one scenario group per run, at most 10 minutes, foreground (background shells get reaped)",
+    "field": "execution model",
+    "from": "foreground, at most 10 min, because the reaper kills background shells",
+    "to": "The reaper premise is outdated: ~/.claude/settings.json env sets CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1 (since 2026-10-05). The real hazard is the 600 s hard cap on a foreground tool call: when it fires, the shell dies and the PowerShell finally block never runs. The test plugin stays in plugins, the lock is held until it expires and LogOutput is not restored. hc runs lasted up to 11m57s (134204), and the runner also hashes 3.3 GB / 4,736 plugin files twice, runs AbiCheck twice and copies about 447 MB of dumps. Use a background shell, or give the whole runner an internal deadline of about 8 min or less, and build before acquiring the lock.",
+    "why": "As written, the design guarantees an unrestored install whenever a scenario reaches its limit.",
+    "citations": [
+     "C:/Users/danjo/.claude/settings.json env CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP",
+     "memory reference_claude_code_bg_shell_memory_reaper.md",
+     "hc logs selftest-20261012-134204 13:42:04-13:54:01",
+     "du BepInEx/plugins 3.3G, 4736 files"
+    ]
+   },
+   {
+    "id": "design A.2: job memory cap (JOB_OBJECT_LIMIT_JOB_MEMORY), default 32 GB",
+    "field": "value",
+    "from": "32 GB cap prevents paging the author's PC",
+    "to": "This cap protects nothing: it equals total physical RAM (32,572 MB) and is about 2.7 times AvailableMBytes now (11,945). The author's apps start paging long before the cap or the 3 GB kill threshold is reached. For the first measured run, cap at preflight AvailableMBytes minus a floor (6-8 GB) and kill when Available drops below about 6 GB. Then replace the cap with the measured PeakJobMemoryUsed. The flag 0x200 and info class 9 are correct.",
+    "why": "A RAM guard is listed as a safety property, but it does not deliver one.",
+    "citations": [
+     "Win32_PerfFormattedData_PerfOS_Memory now: Avail 11945 MB, Committed 45311 / 95434 MB",
+     "Win32_ComputerSystem TotalPhysicalMemory 32572 MB",
+     "HiddenDesktopProcess.cs:44-50,98-104"
+    ]
+   },
+   {
+    "id": "risk: Steam treats the game as running [unverified]",
+    "field": "verification",
+    "from": "unverified",
+    "to": "Verified that Steam registers each run. console_log.txt shows 'Game process added : AppID 3024040 \"...exe\" -batchmode ...' for every hc run, 14:05:06 to 14:25:15. gameprocess_log.txt shows 'adding PID 53780 as a tracked process' at 14:23:11, plus 'SSGL: persona state flags' and a last-played (LCT) change. So the author's Steam library shows the game running, friends see him in-game, and playtime is recorded. Still unverified: whether a Play click gives a dialog or a Stop button. Steam Cloud is not affected: AutoCloud on exit logged 'No launch record found. Skipping looking for files added/removed' (cloud_log 13:29:44 to 14:16:22). The overlay did not attach (no 14:xx lines in gameoverlay_renderer.txt).",
+    "why": "These effects are visible to the author and his friends even with 0 window hits.",
+    "citations": [
+     "Steam/logs/console_log.txt lines 3-24",
+     "Steam/logs/gameprocess_log.txt 2026-10-12 14:23:11-14:24:20",
+     "Steam/logs/cloud_log.txt 13:29:44-14:16:22",
+     "Steam/logs/gameoverlay_renderer.txt mtime 19:11"
+    ]
+   },
+   {
+    "id": "design C.5: kill trigger 'foreign Stronghold process: kill ours, restore, report'",
+    "field": "action",
+    "from": "kill ours, then restore",
+    "to": "Kill ours, but restore nothing while the author's game runs. Writing then breaks CONVENTIONS section 4 ('Never install while the game runs'), and moving a folder whose DLL his process has loaded may fail. By then his process has already loaded the inert test plugin (the ABI guard will count 30) and trimmed crashdumps. Because our process held LogOutput.log, his BepInEx probably fell back to a numbered log [unverified], so copying the old log over LogOutput.log would hide his live session. Leave pending.json, record a journal entry, tell the author, and run -Recover only after his process exits.",
+    "why": "This branch writes into the shared install during the author's own launch.",
+    "citations": [
+     "CONVENTIONS.md:84",
+     "AGENTS.md row 1"
+    ]
+   },
+   {
+    "id": "design C.0: -Recover puts the author's LogOutput.log back",
+    "field": "guard",
+    "from": "unconditional restore",
+    "to": "Restore only if LogOutput.log still carries this run's '[ByzSelfTest] BATCHMODE SELF-TEST RUN <id>' line and matches the post-run SHA-256 saved in pending.json. If the author launched after a crashed run, his new log is the evidence and must not be overwritten (AGENTS.md row 8).",
+    "why": "An unconditional restore can destroy the author's newest log.",
+    "citations": [
+     "AGENTS.md row 8"
+    ]
+   },
+   {
+    "id": "design C.3/C.6: hash every file under BepInEx/plugins/** and config/** and compare after",
+    "field": "feasibility",
+    "from": "before and after hashes must match",
+    "to": "Every launch writes files the comparison does not account for. Inside plugins: a new ByzantineIconBearerController/diagnostics/session-*.log (7 created by hc batchmode runs 14:00-14:25, with no batchmode marker, so they cannot be told apart from author sessions; 52 files now), and ByzantineNaval/ByzantineNaval.log is rewritten. Elsewhere, every BepInEx/config/*.cfg, BepInEx/abi-guard.txt (author 19:06:21: 29 assemblies, a run writes 30), BepInEx/cache/harmony_interop_cache.dat, _Data/Plugins/x86_64/VuplexWebViewChromium/debug.log and the LocalLow Vuplex chromium-cache. The fix needs an explicit list: preserve and restore abi-guard.txt and ByzantineNaval.log, move IBDIAG files the run created into the run folder, and exclude caches.",
+    "why": "Without this the restore check always fails, and author-facing evidence files are silently replaced by test output.",
+    "citations": [
+     "Game-folder files written since 14:00 (Get-ChildItem listing)",
+     "plugins/ByzantineIconBearerController/diagnostics/session-20261012T1923541520164Z.log",
+     "BepInEx/abi-guard.txt"
+    ]
+   },
+   {
+    "id": "finding: Vanguard manifest gives per-action provenance; design S3 summarize.py maps art slot to group by framesFrom order",
+    "field": "feasibility",
+    "from": "any drawn art slot can be traced offline to the revision that produced it",
+    "to": "framesFrom is a JSON object whose keys are alphabetical (death_arrow ... walk_sword). Its counts sum to 3,544 of the manifest's 4,920 frames. Neither framesFrom nor replacements[] gives slot ranges, and frames.tsv holds only slot/alt/page/rect. Mapping a slot to its group needs the per-group frames JSON (found in the repo by framesJsonSha256) or the native body_skirmisher slot table. The other 1,376 frames have no recorded source.",
+    "why": "Slot-to-group mapping 'by framesFrom order' would give wrong CURRENT/LEGACY labels.",
+    "citations": [
+     "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json keys framesFrom, replacements, frames=4920",
+     "frames.tsv header 'slot alt page x y w h pivot_x pivot_y ppu', 4921 lines"
+    ]
+   },
+   {
+    "id": "design A.1/B: BepInDependency on ByzantineUnits, ByzantinePreview and ByzantineSdk; census hook installed after the Byzantine hooks",
+    "field": "GUIDs and hook order",
+    "from": "ByzantineSdk; hook ordering by dependency",
+    "to": "The SDK GUID is 'byzantine.sdk' (runtime/sdk/src/SdkPlugin.cs:21; the string is in the installed ByzantineSdk.dll). A hard dependency on 'ByzantineSdk' makes BepInEx skip the harness, and the run times out with no result. Units and Preview install their SetBodySprite hooks in Awake (hc LogOutput:918, 963), so dependency order does work for those two. But ByzantineBorderRiderActions, HospitallerTest, ByzantineNaval and ByzantineArmorerUI also reference SetBodySprite. Add soft dependencies on them, and sample renderer.sprite in LateUpdate as well, so the census does not rely on hook order.",
+    "why": "A wrong GUID makes the run silently do nothing, and hook order decides whether the census sees the final sprite.",
+    "citations": [
+     "runtime/sdk/src/SdkPlugin.cs:21",
+     "grep -a SetBodySprite in installed plugin DLLs",
+     "selftest-20261012-142309/LogOutput.log:918,963"
+    ]
+   },
+   {
+    "id": "design S1: PlaceMapperItem(...,3) under EngineInterface.threadLock 'mirrors the EditorDirector troop click'",
+    "field": "fidelity",
+    "from": "mirrors the click",
+    "to": "[unverified] PlaceMapperDetour takes engineLock (= EngineInterface.threadLock, UnitPlacement.cs:49-50) only around its own placementDepth/placing state, not around placeOriginal (UnitPlacement.cs:534-552). Nothing shows that EditorDirector's click holds threadLock. Holding the lock across the native call stalls the sim thread, which can create or mask the freeze being measured. Call it the way the real caller does (or measure both ways), and log lock-wait time separately.",
+    "why": "Fidelity of the timing for the critical freeze.",
+    "citations": [
+     "runtime/units/src/UnitPlacement.cs:49-50,530-552"
+    ]
+   },
+   {
+    "id": "design C ordering: lock at step 2, then build from a git-archive export at step 4",
+    "field": "ordering/policy",
+    "from": "build under the lock",
+    "to": "Build and test the harness before acquiring the lock, so the lock covers only file moves and the run. CONVENTIONS section 4 also requires every install to bump the version, add a CHANGELOG entry and leave a rollback path. A test plugin installed per run needs an explicit carve-out, written into CONVENTIONS together with the launch-rule update.",
+    "why": "Holding the shared writer lock through a build blocks other sessions, and the per-install rules would flag every run.",
+    "citations": [
+     "CONVENTIONS.md:80-83,92-99"
+    ]
+   },
+   {
+    "id": "finding: install lock last holders",
+    "field": "claim",
+    "from": "hc-support 14:23-14:25, then Sol 15:58-15:59",
+    "to": "Between them, at 14:28:36-14:28:42, 'Nexus Mod Support (Claude)' took the lock and moved the empty plugins\\CrusaderDETweaker.ModdedUnits folder to plugins_archive. The lock is free now; the released file is from Sol, token 42c9f60f...",
+    "why": "Completeness of the journal summary.",
+    "citations": [
+     "BepInEx/byzantine-install-journal.jsonl tail",
+     "BepInEx/byzantine-install.lock.released"
+    ]
+   },
+   {
+    "id": "finding: run time and flakes ('only the last two passed')",
+    "field": "wording",
+    "from": "only the last two passed",
+    "to": "2 of 10 runs passed: 141418 and 142309. Run 141648, between them, failed on the Woodcutter's hut next-price check. The flake attributions are correct: no keep in 133108 and 140504, 90 s sim stall in 135531 and 141045, Hovel placement in 132604.",
+    "why": "Minor accuracy.",
+    "citations": [
+     "hc-support/logs/selftest-20261012-*/overall.txt",
+     "result.txt greps"
+    ]
+   }
+  ],
+  "missing_rows": [
+   "Runtime disk guard: the runner should kill when BepInEx/crashdumps grows by more than N files or 1 GB, or when C: free drops below about 10 GB. C: has 25.6 GB free now, and an AFPS/NRE dump storm once wrote 32.8 GB in 5 min (memory reference_shcdese_crash_handler_per_nre_minidump.md:15). The preflight floor of 15 GB alone does not cover this.",
+   "Steam account side effects [partly unverified]: each run is a tracked Steam session (presence, playtime, last-played). Assembly-CSharp.dll references SetAchievement and StoreStats, so a skirmish run could unlock achievements on the author's account; this is unverified. Launches outside Steam may also show as in-game to Discord or other presence apps; this is unverified.",
+   "Collision with other sessions' headless games: Kohan II k2.exe ran 14:22:47-14:24:20, overlapping hc run 142309. Steam logged 'Remove 3024040 from running list' when k2 exited at 14:24:20, while our game kept running. The preflight should count other heavy game or Blender processes in its RAM decision, and Steam's running-list bookkeeping can be wrong while two apps run.",
+   "Window census blind spot: the 250 ms check enumerates only the job's processes. A Steam-owned dialog caused by the run (for example the author's Play click while ours is registered) is outside the job and would not be seen. The runner should also watch Steam's console_log.txt for 'GameAction [AppID 3024040 ...] LaunchApp' and abort and report.",
+   "Shared LocalLow state: the batchmode Vuplex Chromium child writes into LocalLow/Firefly Studios/.../Vuplex.WebView/chromium-cache (written 14:24-14:25 by hc run 142309). An author launch during a run would share that profile, and a Chromium profile-lock conflict is possible [unverified]. The runner should snapshot the folder or exclude it explicitly.",
+   "Batchmode marker for files other than LogOutput: IBDIAG session logs, ByzantineNaval.log and abi-guard.txt carry no batchmode marker, so other sessions (Sol PERF-01, Icon Bearer verification) will read test runs as author sessions unless the runner moves or restores those files.",
+   "Kill path when Steam stops the run: if the author clicks Stop in Steam, our process ends from outside. The runner must treat that as 'author wants to play', restore within seconds, and expect a race with his immediate relaunch."
+  ],
+  "confirmed": [
+   "CrusaderDEHandicap hc/support has 56c9488 (MainWindowHandle kill check) and 50783d6 (windowless self-test); worktree at scratchpad eae3d571.../hc-support; separate from crusader-de-tweaker (git log/worktree list).",
+   "HiddenDesktopProcess.cs:93-115 matches the description: private desktop 'HcSelfTest-<guid>' never switched to; job flags 0x2000|0x400; suspended, BelowNormal, CREATE_NO_WINDOW, WinSta0 desktop; assigned to the job before ResumeThread.",
+   "test_headless.ps1 matches: preflight at 110-127; lock acquire at 154 for 75 min; args and SteamAppId/SteamGameId 3024040 at 209-213; EnumWindows plus MainWindowHandle kill every 250 ms at 217-232; 60 s after END at 237-238; 3300 s at 39; plugin and configs archived or restored with hashes compared at 259-288. It does not restore LogOutput.log (it copies it before and after only).",
+   "SelfTestPlugin.cs:31-48 guard is as described (returns without the flag; logs an error and quits if the flag is present without batchmode).",
+   "HeadlessSelfTest.cs: createNewMap(160, BUILD) at 206; RestartSkirmishGame with 1 human and 1 AI at 384-415; deadlines of 3000 s and 300 s at 88-89; 90 s sim-stall FAIL at 288-297; Application.Quit after END at 169-178.",
+   "10 hc runs 13:26-14:25 lasting 1m12s to 11m57s; 141418 and 142309 PASS with 34/0; flake attributions verified in the result.txt files. README:29 gives 2 to 12 min and records the Tweaker's 25 s window on 2026-10-11.",
+   "Run 142309 had 0 window hits; on the private desktop: hidden Unity.BatchModeWindow, Chrome_WidgetWin_0 in child pid 51816, Base_PowerMessageWindow and IME windows (overall.txt).",
+   "Tweaker 2.9 (test_headless.ps1:159-168), ByzantineNaval (runtime/test-headless.ps1:27,37) and runtime/balance/smoke.ps1:29-51 (steam.exe -applaunch) rely on -WindowStyle Hidden plus MainWindowHandle.",
+   "Run 142309 LogOutput: ABI guard 30 assemblies (874); Units 0.1.70 load (924) logs 0.1.68 (970); Preview 0.1.11 (883) logs 0.1.8 (923); art in 4171 ms (941); SetBodySprite hooks installed (Preview 918, Units 963); Garrison providers (965); Fire Siphoner combat (968); BR_R138 refusal (972); Hoplite delay 2 to 1 (981); roster runtimes with movement=True at 1030 and 1032; editor tab (1156); 'Loaded 0 Byzantine unit identities' (2132); STONE_PREVIEW_TEST lines (881, 1150).",
+   "Current LogOutput.log: SE 'Deleted 4 old' and 'Native crash handler installed' (38-39); ABI guard 29 (868); Units 0.1.71 load (918) logs 0.1.68 (972); BR_R138 (974); last written 19:11:14. 000shcdese.cfg EnableNativeCrashHandler=true, MaxNativeCrashDumpFiles=5; crashdumps holds 9 files totalling 447 MB, including pid 26040 dumps of 44 MB (19:06:18) and 179 MB (19:06:43).",
+   "BepInEx.cfg [Logging.Console] Enabled=false; CrusaderDETweaker not in plugins; no Stronghold process now; Steam running; install lock free.",
+   "UnitSprites.cs:501-674 failure branches (untagged, no art, slot range, art slot range, missing frame with capped logging, conflict with another mod's sprite, exception) match. The Units hook is installed in UnitsPlugin startup before 'waiting for the Script Extender'.",
+   "UnitPlacement.cs: TryTagPaidReservation at 277-323; Arm is internal (499-505); PlaceMapperDetour tags only for mouseState 3, not in game and not constructingOnly (530-552). GameRecruitmentAPI.cs:110 and 225, and GameBarracksVariantAPI.cs:272 signatures match.",
+   "ExactUnitStatsRuntime.cs: HP transition (261-291); IsMoving and ApplySpeed write r_CurrentSpeed and r_CurrentSpeed2 only while moving (311-349). IconBearerController.cs:68-71 writes r_CurrentSpeed and r_CurrentSpeed2.",
+   "Batchmode audio and visual bypasses at UnitsPlugin.cs:250-261 and 350, NativeSfxSwapRoute.cs:79, RangedHurtRoute.cs:44, HopliteAudioRuntime.cs:70 and SpearImpactAudioRuntime.cs:58 are as cited. unity.log shows Direct3D 11.0 [level 11.1].",
+   "StoneHeadlessAudit.cs: flag-gated activation (36-48); PlaceMapperItem under engineLock (94-98); AFPSCounter batchmode guard (127-147).",
+   "Vanguard manifest has framesFrom, replacements (17 entries with source action, sha256 and framesJsonSha256), r122Scope and r123Scope; r123Scope says 'Dig/climb/throw/deaths remain separately open'.",
+   "Placement-freeze lead: page-realized elapsed_ms=641 for the Icon Bearer page; Sentinel bank has 27 pages and Vanguard 6, resources deferred (startup-observation LogOutput.log:920-926, 1181); commit 2acfd54b defers art until first use.",
+   "AGENTS.md row 6 and CONVENTIONS.md:84-85 still forbid launching; the 2026-10-12 permission is only in memory feedback_shcde_silent_background_verification.md. The 30 GB-per-run figure is only in memory reference_c_drive_relief_junctions.md:15; no run recorded a memory peak.",
+   "Memory and pagefile now: Avail 11,945 MB, commit 45,311 of 95,434 MB, pagefile allocated 62,861 MB with peak 24,888 MB; C: free 25.6 GB (consistent with the design's snapshot)."
+  ]
+ }
+}
