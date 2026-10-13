@@ -1,0 +1,26 @@
+{
+  "gatePassed": true,
+  "required": "startup",
+  "capabilities": {
+    "startup": true,
+    "release": true,
+    "contact": true,
+    "approach": true
+  },
+  "sessionVersions": [
+    "0.1.71"
+  ],
+  "staleLiteralVersions": [
+    "0.1.68"
+  ],
+  "pluginMatches": true,
+  "pluginNewerThanLog": false,
+  "failures": [],
+  "runtimeErrors": 0,
+  "visualWithoutCombat": false,
+  "limits": "Read-only evidence gate; startup/release/contact/path-request observations do not establish live gameplay acceptance or completed map traversal.",
+  "schema": "fire_session_capability_gate/1",
+  "logSha256": "0ADBC14BC6F3CB78B5B0FBE3D6052D0C995F2B61803C78EDA2F0FFBAABAC6413",
+  "pluginSha256": "178AEDB3BFCD4A1DB5BE05B9D41338410C76BCB199068BE4A69D00C672EFB3EC",
+  "expectedVersion": null
+}

@@ -52,6 +52,22 @@ class GateTests(unittest.TestCase):
         self.assertFalse(self.check(VERSION + READY + "fire_approach native_plan=1 command_preserved=0\n", "approach")["gatePassed"])
         self.assertTrue(self.check(VERSION + READY + "fire_approach native_plan=1 command_preserved=4\n", "approach")["gatePassed"])
 
+    def test_loader_line_is_identity_and_stale_literal_is_reported(self):
+        loader = "[Info   :   BepInEx] Loading [Byzantine units 0.1.71]\n"
+        stale = VERSION.replace("0.1.55", "0.1.68")
+        ok = assess(loader + stale + READY, "0.1.71", HASH, HASH, "startup")
+        self.assertTrue(ok["gatePassed"])
+        self.assertEqual(ok["staleLiteralVersions"], ["0.1.68"])
+        self.assertFalse(assess(loader + stale + READY, "0.1.70", HASH, HASH, "startup")["gatePassed"])
+
+    def test_expected_version_is_optional_bytes_still_bind(self):
+        self.assertTrue(assess(VERSION + READY, None, HASH, HASH, "startup")["gatePassed"])
+        self.assertFalse(assess(VERSION + READY, None, "B" * 64, HASH, "startup")["gatePassed"])
+        self.assertFalse(assess(READY, None, HASH, HASH, "startup")["gatePassed"])
+
+    def test_plugin_replaced_after_session_cannot_accept(self):
+        self.assertFalse(assess(VERSION + READY, "0.1.55", HASH, HASH, "startup", True)["gatePassed"])
+
     def test_per_release_fallback_rejects_session(self):
         self.assertFalse(self.check(VERSION + READY + RELEASE + "Release replacement failed; this shot retains the native attack\n", "release")["gatePassed"])
 
