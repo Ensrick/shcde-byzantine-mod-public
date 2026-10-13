@@ -43,7 +43,8 @@ for phase in np.arange(1, 241.001, .5):
         selected = actual[info['selection_indices']]
         if info.get('actual_closed_surface'):
             assert float(np.abs(expected[info['aliases']]-actual).max()) < 2e-6
-            expected = np.concatenate((expected, np.array([expected[ids].mean(axis=0) for ids in info['centroid_support']])))
+            if info['centroid_support']:
+                expected = np.concatenate((expected, np.array([expected[ids].mean(axis=0) for ids in info['centroid_support']])))
             assert [list(p.vertices) for p in obj.data.polygons] == info['topology_faces']
         else:
             radial = expected-selected.mean(axis=0)

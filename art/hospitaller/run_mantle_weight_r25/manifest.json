@@ -1,0 +1,188 @@
+{
+  "date": "2026-10-13",
+  "recorded_utc": "2026-10-13T21:05:22.162766+00:00",
+  "issue": "X-ORDERS-03",
+  "round": "R25",
+  "status": "INCOMPLETE; appearance not fixed; issue OPEN",
+  "author_request": "The mangle is falling off and bunching up around the helmet. It's turning into a loose scarf. It might need more weight.",
+  "author_accepted": false,
+  "release_allowed": false,
+  "new_corrected_preview": null,
+  "scope": "RUN mantle only; alert unchanged/unreviewed. No sprite/runtime/install/game/desktop changes.",
+  "preserved": {
+    "rejected_R24H_sha256": "45bc8a542cf0bd4342c97637c2a15127f0cc265e0a5dae0beb26e05e4067914c",
+    "original_R23_body_head_gear_cape_sha256": "7838321c98551a4ece7057c37de07abe23226a48cbb1fa9ad73b81df875df5e8",
+    "R16_colour_source_sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "owned_checkpoints": [
+      "184f4615d9",
+      "8347249143"
+    ]
+  },
+  "trials": [
+    {
+      "name": "Mass only0.3 to0.6",
+      "result": "FAILED appearance"
+    },
+    {
+      "name": "Mantle wind response0 at original mass",
+      "result": "FAILED appearance; diagnostic not final no-wind recipe"
+    },
+    {
+      "name": "Clean chart/relaxed coupled startup full bake",
+      "result": "FAILED appearance; no new final video"
+    },
+    {
+      "name": "Contact shells0.003, static31 and moving61",
+      "result": "Reduced extreme strain; FAILED initial proxy containment"
+    },
+    {
+      "name": "Actual board/bounded point-and-sample fit",
+      "result": "FAILED thin-face convergence before simulation"
+    },
+    {
+      "name": "Actual board/bounded face fit",
+      "result": "FAILED unchanged0.20 displacement guard before simulation"
+    },
+    {
+      "name": "Shield arm lowered0..40deg only in diagnostic",
+      "result": "FAILED all sampled initial fits; no saved scene/physics"
+    },
+    {
+      "name": "Earlier visible relaxed-idle mantle reference",
+      "result": "INVALID new starting reference:2self-crossings/199free hardware crossings; not a colour-approval revocation"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\clean_bake\\bake.json",
+      "sha256": "52718dc57845d2c493338b5ec967e44144773864070b8f8f586c9810da674003"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\clean_bake\\inspection_frozen.blend",
+      "sha256": "b531e56a348ef994267d1e8d8830a59ac35c72f5c100bbae1cfa7413c506c58f"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\strain.json",
+      "sha256": "9e57a633e4bb054f47579565ac4908639e25ad65e74945d327c213e1cd82f8e2"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\static_comparison.json",
+      "sha256": "b49c60da93afdd14eb049a68949ab49b5d135697da0d54c9f0a1f514d87560ce"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\collider_isolation3\\diagnostic.json",
+      "sha256": "7cbf81b2bb1126bc3a26fb01f9dd846d78b8c478f248bfdd8cccbbf23dd2b8d8"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\contact_margins.json",
+      "sha256": "7c9bf2a810921594946d9024060b386b8727b8dc5b187751c754893a60c65cd2"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\contact_shell_stage\\contact_shell.json",
+      "sha256": "7348cb752f385a77b46dca20f54964d831dabe68a34811fdaa7dcd2e09f7dd01"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\contact_shell_stage\\shell_settings.json",
+      "sha256": "b4a78380b96a433eba459a0ddc271cb47f4b7df283a30a2f050950bda710501b"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\contact_shell_stage\\moving_probe.json",
+      "sha256": "1c17031db72026b328428696216d84e6675aec443df23be1bd7362adaad8378f"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\actual_contact_stage\\initial_fit.json",
+      "sha256": "14f427dfe4c290eab8be52323e83f347f7705c63d866556b3f52fc98e8d33118"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\actual_contact_stage2\\initial_fit.json",
+      "sha256": "0638850016915fa330ded05c56984fd4f9470705c936dedf966e9be5b407baae"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\actual_contact_stage2\\fit_progress.npz",
+      "sha256": "4d11e4edd7ae05503c9b3a43360822f41b4827c57321505f347878a606df5f58"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\result_v1.json",
+      "sha256": "55069ac6cab40e4bcedfe921236d0b549d396cabc6698e86e84f6a4c23f4a1c3"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\result_actual_board_v2.json",
+      "sha256": "473e72e43fa4615a0666d996d844389094eef7607b31aa77a4aa98dd2bba79aa"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\result_loadout_v2.json",
+      "sha256": "241d46c89e910f37a69db9ea39edb5312c02d7b4ac0ac2621d0388d33fba8f3f"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\result_lower_arm_v1.json",
+      "sha256": "40c82c22a4e246e5e3133243eeffe4d8d337656863b17f1c2e670340430caca8"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\lower_arm_reconciliation_v2.json",
+      "sha256": "d667a5b98772356260e8c4e37dbad7387c21d8d19dfacf3771286e12fa9f9c34"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\r16_dressed_v1\\receipt.json",
+      "sha256": "64e8c51a2dd7d60edefaf1563d5835de15d167ebb1437aecba5ed346d4bd6336"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\reviewer_containment\\r16_dressed_v1\\reference_shape.npz",
+      "sha256": "a97cf42e54bdf7a96b30dedd23ba25dd01ae7933fe41f55cf49346de04fddd98"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\settings.json",
+      "sha256": "2df0b2d1e74abbd5af4bef2e9c9d6ca2bfc56cc244074e67498dc3d168be5d44"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\progress.json",
+      "sha256": "59e930eff74741b06c591c55ce700a84bf44e5714ed8c40a9c4098d6275da1af"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\native_samples.json",
+      "sha256": "d345913ae605f4234884691087b1416b572b79e5522c7be73246fd3d96076ddc"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\shape.json",
+      "sha256": "4c63308bc57db54217cead514439cf29655787e03367c00b24009e1b7556d90d"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\contacts.json",
+      "sha256": "12dd9ddd15066399b63d91d49750f117f147988d0bf8357533eac8f8b70fed49"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\shield_parity.json",
+      "sha256": "f1075685015dca337d9136c19b1fd08699d21f632af18508bd0edf50655157ed"
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-run-mantle-weight-r25-20261013\\checks_clean\\capture_inputs.json",
+      "sha256": "bc9ff7a63000dd17ddbc247696aca7cb17ca4574e9ddd6cbd9c5f5663e9e35ee"
+    }
+  ],
+  "facts": [
+    "Invalid inherited rest:3zero edges/6degenerate triangles/78disjoint self-crossings.",
+    "Clean raw chart alone does not fix completed native drape.",
+    "Static contact-on first-step maximum edge ratio4.505 versus1.009 with contacts off, fixed body/gear verified.",
+    "Inflated convex heater contains14free cloth vertices that are outside the actual concave board.",
+    "Actual current supports genuinely intersect starting cloth; not hidden inactive loadout parts.",
+    "Real straps and inflated closed copies are simultaneously included; redundancy observed, causal contribution unproven.",
+    "Live evaluated solver SUCCESS does not establish valid cloth shape; reopened native cache has no stale initial frames."
+  ],
+  "remaining": [
+    "Valid initial garment fit including thin-face proximity, source-specific readback and hard attachment preservation.",
+    "Fresh complete native run and saved raw/frozen fidelity; original body/gear/cape/colour preservation.",
+    "Complete native-material multi-angle appearance, garment-identity/actual contact checks, loop/join debt and author verdict.",
+    "Selected skin-envelope coverage remains failed; no threshold waiver or release inferred."
+  ],
+  "numerical_limits": {
+    "source_world_tolerance": 2e-06,
+    "initial_fit_world_guard": 0.2,
+    "fit_margin_deficit_tolerance": 1e-05,
+    "selected_skin_coverage_tolerance": 0.001
+  },
+  "review": {
+    "parent": "Sol, self-review of geometry/media and producer code",
+    "independent": "/root/run_cloth_review; explicit author authorization; read-only source/recipe/containment/loadout/feasibility reviews",
+    "original_installed_version_unchanged": true,
+    "all_new_variants_uninstalled": true
+  }
+}

@@ -127,7 +127,8 @@ def main():
             coords = points[info['source_indices']]
             if info.get('actual_closed_surface'):
                 assert float(np.abs(coords[info['aliases']] - points).max()) < 2e-6
-                coords = np.concatenate((coords, np.array([coords[ids].mean(axis=0) for ids in info['centroid_support']])))
+                if info['centroid_support']:
+                    coords = np.concatenate((coords, np.array([coords[ids].mean(axis=0) for ids in info['centroid_support']])))
             else:
                 radial = coords - points[info['selection_indices']].mean(axis=0)
                 coords = coords + info['radial_padding'] * radial / np.linalg.norm(radial, axis=1)[:, None]

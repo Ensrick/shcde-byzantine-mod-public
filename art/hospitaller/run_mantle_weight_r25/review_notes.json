@@ -1,0 +1,34 @@
+{
+  "status": "INCOMPLETE; appearance not fixed; issue OPEN",
+  "author_accepted": false,
+  "full_action_reviewed": false,
+  "corrected_appearance": false,
+  "opened_evidence": [
+    "Mass-only matched121/186/241",
+    "Wind-off matched186",
+    "Clean full-bake matched121/186/241",
+    "Static restored seed, explicitly not an animation"
+  ],
+  "findings": [
+    "Invalid inherited rest:3zero edges/6degenerate triangles/78disjoint self-crossings.",
+    "Clean raw chart alone does not fix completed native drape.",
+    "Static contact-on first-step maximum edge ratio4.505 versus1.009 with contacts off, fixed body/gear verified.",
+    "Inflated convex heater contains14free cloth vertices that are outside the actual concave board.",
+    "Actual current supports genuinely intersect starting cloth; not hidden inactive loadout parts.",
+    "Real straps and inflated closed copies are simultaneously included; redundancy observed, causal contribution unproven.",
+    "Live evaluated solver SUCCESS does not establish valid cloth shape; reopened native cache has no stale initial frames."
+  ],
+  "limits": [
+    "Valid initial garment fit including thin-face proximity, source-specific readback and hard attachment preservation.",
+    "Fresh complete native run and saved raw/frozen fidelity; original body/gear/cape/colour preservation.",
+    "Complete native-material multi-angle appearance, garment-identity/actual contact checks, loop/join debt and author verdict.",
+    "Selected skin-envelope coverage remains failed; no threshold waiver or release inferred."
+  ],
+  "no_new_media_promoted": true,
+  "independent_review": {
+    "parent": "Sol, self-review of geometry/media and producer code",
+    "independent": "/root/run_cloth_review; explicit author authorization; read-only source/recipe/containment/loadout/feasibility reviews",
+    "original_installed_version_unchanged": true,
+    "all_new_variants_uninstalled": true
+  }
+}
