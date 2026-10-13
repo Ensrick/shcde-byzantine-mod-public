@@ -316,15 +316,18 @@ def response_contract(requests, rows):
     return rows
 
 
+COORDINATE_GROUP_BLOCKS = 256
+
+
 def fit_residual(selection, coordinates, alpha_contexts, budget, fitter, codec, cache,
                  context_identity, independent_decode, maximum_blocks, wall_seconds):
     """Bounded batches; source-native-byte inputs and independent selected-block proof."""
     require(len(coordinates) <= maximum_blocks, 'Residual block budget exceeded; retain RED')
     start, improvements = time.monotonic(), 0
-    for first_block in range(0, len(coordinates), 64):
+    for first_block in range(0, len(coordinates), COORDINATE_GROUP_BLOCKS):
         require(time.monotonic() - start <= wall_seconds, 'Fit stage time cap reached; retain RED')
         group = [(bx, by, fit_request(selection, bx, by, alpha_contexts, budget, context_identity))
-                 for bx, by in coordinates[first_block:first_block + 64]]
+                 for bx, by in coordinates[first_block:first_block + COORDINATE_GROUP_BLOCKS]]
         missing_by_id = {r['id']: r for _, _, requests in group for r in requests if cache.get(r['id']) is None}
         missing = list(missing_by_id.values())
         for first in range(0, len(missing), 256):

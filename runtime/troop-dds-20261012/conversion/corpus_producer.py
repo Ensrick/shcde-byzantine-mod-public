@@ -245,6 +245,87 @@ def complete_disk_gate(output, policy, computed):
             'Complete private archive/cache/proof/final-tree disk plan does not fit; no output permitted')
 
 
+def fit_batch_limits(requests):
+    """Fixed managed JSON grammar bounds, including escaped generic ASCII IDs.
+
+    Candidate maxima are 3/27/108 for the three reviewed budgets; 138 is their
+    cumulative sum, never a single batch. No compression or memory saving is
+    inferred from these serialized byte bounds.
+    """
+    require(isinstance(requests, list) and 1 <= len(requests) <= 256, 'Bounded actual fit requests required')
+    budget = requests[0]['budget']
+    require(type(budget) is dict and set(budget) == {'configurations', 'starts', 'iterations'}
+            and type(budget['starts']) is int and type(budget['iterations']) is int
+            and type(budget['configurations']) is list
+            and all(type(row) is list and len(row) == 3 and all(type(v) is int for v in row)
+                    for row in budget['configurations'])
+            and budget in BUDGETS and all(row['budget'] == budget for row in requests),
+            'Mixed/malformed/unapproved fit budget')
+    stage = BUDGETS.index(budget)
+    candidates = (3, 27, 108)[stage]
+    # Actual Program.cs header + footer: hashes64, count<=256, bounded counters,
+    # canonical configuration arrays and two finite nonnegative double slots.
+    output_bytes = (698, 699, 773)[stage]
+    header = {'schema': 'troop_dds_fast_bc7_fit_batch/1', 'pixelOrder': 'native-bottom-up-x+4*y',
+              'records': len(requests), **budget}
+    input_bytes = len(json.dumps(header, separators=(',', ':')).encode('utf-8')) + 1
+    maximum_row, ids = 0, set()
+    for request in requests:
+        member_budget = request['budget']
+        require(type(member_budget) is dict and set(member_budget) == set(budget)
+                and type(member_budget['starts']) is int and type(member_budget['iterations']) is int
+                and type(member_budget['configurations']) is list
+                and all(type(row) is list and len(row) == 3 and all(type(v) is int for v in row)
+                        for row in member_budget['configurations']) and member_budget == budget,
+                'Every request must have the same canonical typed budget')
+        identifier, role = request['id'], request['role']
+        require(type(identifier) is str and 1 <= len(identifier) <= 240
+                and all(33 <= ord(c) <= 126 for c in identifier) and identifier not in ids,
+                'Unique bounded visible ASCII fit id required')
+        ids.add(identifier)
+        require(role in ('colour', 'mask') and type(request['originalRGBANativeHex']) is str
+                and re.fullmatch('[0-9a-f]{128}', request['originalRGBANativeHex']) is not None,
+                'Exact original native RGBA hex required')
+        alpha = request['pairedOriginalAlphaNativeHex']
+        require(role == 'colour' and alpha is None or role == 'mask' and type(alpha) is str
+                and re.fullmatch('[0-9a-f]{32}', alpha) is not None, 'Original paired-alpha role/shape differs')
+        # SHA64 IDs need no escaping; arbitrary visible ASCII may use six bytes
+        # per character under the managed default JSON encoder.
+        id_width = 64 if re.fullmatch('[0-9a-f]{64}', identifier) else 6 * len(identifier)
+        row_bytes = (202 if role == 'colour' else 264) - 64 + id_width + 452 * candidates
+        maximum_row = max(maximum_row, row_bytes)
+        output_bytes += row_bytes
+        item = {'id': identifier, 'role': role, 'rgbaHex': request['originalRGBANativeHex']}
+        if role == 'mask':
+            item['pairedAlphaHex'] = alpha
+        input_bytes += len(json.dumps(item, separators=(',', ':')).encode('utf-8')) + 1
+    require(maximum_row <= 262144 and input_bytes <= 64 * 1024 ** 2
+            and output_bytes <= 64 * 1024 ** 2, 'Fit batch grammar exceeds protocol cap')
+    return {'records': len(requests), 'maxCandidatesPerRecord': candidates, 'maximumInputBytes': input_bytes,
+            'maximumOutputBytes': output_bytes, 'maximumOutputRowBytes': maximum_row}
+
+
+def capture_fit_output(path, limits):
+    """Hash and parse the same single bounded capture, never reopened parse bytes."""
+    path = lexical(path)
+    require(path.is_file() and 0 < path.stat().st_size <= limits['maximumOutputBytes'],
+            'Fitter output exceeds budget-aware byte bound')
+    with path.open('rb') as stream:
+        data = stream.read(limits['maximumOutputBytes'] + 1)
+    require(0 < len(data) <= limits['maximumOutputBytes'] and data.endswith(b'\n') and b'\r' not in data,
+            'Bounded exact LF fitter output required')
+    lines = data.split(b'\n', limits['records'] + 2)
+    require(len(lines) == limits['records'] + 3 and lines[-1] == b''
+            and all(0 < len(line) <= 262144 for line in lines[:-1]), 'Fitter record count/line cap differs')
+    result_sha = digest(data)
+    rows = [parse(line.decode('utf-8')) for line in lines[:-1]]
+    require(all(len(line) + 1 <= limits['maximumOutputRowBytes'] for line in lines[1:-2]),
+            'Fitter output record exceeds fixed candidate grammar')
+    require(all(type(row.get('candidates')) is list and 1 <= len(row['candidates']) <= limits['maxCandidatesPerRecord']
+                for row in rows[1:-1]), 'Fitter candidate count exceeds budget-aware bound')
+    return rows, result_sha
+
+
 class FastFitter:
     """Exact FastBc7Fitter JSONL protocol; one bounded worker per multi-block batch."""
     def __init__(self, binding, folder, memory_sampler, codec):
@@ -294,11 +375,12 @@ class FastFitter:
                 check(path, expected)
 
     def fit_batch(self, requests):
-        require(1 <= len(requests) <= 256 and len({r['id'] for r in requests}) == len(requests),
-                'Bounded unique fit batch required')
+        limits = fit_batch_limits(requests)
         budget = requests[0]['budget']
-        require(budget in BUDGETS and all(row['budget'] == budget for row in requests), 'Mixed/unapproved fit budget')
+        total_start, phases = time.monotonic(), {}
+        phase_start = time.monotonic()
         self.boundary()
+        phases['boundaryBefore'] = time.monotonic() - phase_start
         folder = self.folder / ('batch-' + str(self.counter).zfill(6))
         self.counter += 1
         folder.mkdir(parents=True, exist_ok=False)
@@ -313,6 +395,7 @@ class FastFitter:
                     item['pairedAlphaHex'] = row['pairedOriginalAlphaNativeHex']
                 stream.write(json.dumps(item, separators=(',', ':')) + '\n')
         input_sha = sha(source)
+        require(source.stat().st_size == limits['maximumInputBytes'], 'Fitter input differs from serialized admission')
         command = [str(self.dotnet), 'exec', '--fx-version', '9.0.13', '--roll-forward', 'Disable',
                    str(self.worker), 'fit', '--input', str(source), '--output', str(result)]
         start, peak = time.monotonic(), {}
@@ -328,23 +411,56 @@ class FastFitter:
                     child.wait()
                     raise ValueError('Only private fitter child stopped after resource cap; retain RED')
                 time.sleep(.02)
-        require(child.returncode == 0 and result.is_file() and result.stat().st_size <= 64 * 1024 ** 2,
-                'Fitter failed or output exceeded bounded protocol')
-        rows = [parse(line) for line in result.read_text(encoding='utf-8').splitlines()]
+        phases['worker'] = time.monotonic() - start
+        require(child.returncode == 0, 'Fitter failed; retain bounded worker log')
+        phase_start = time.monotonic()
+        rows, result_sha = capture_fit_output(result, limits)
+        log_path = folder / 'worker.log'
+        require(log_path.stat().st_size <= 8192, 'Worker summary log exceeds fixed protocol')
+        with log_path.open('rb') as stream:
+            log_bytes = stream.read(8193)
+        require(len(log_bytes) <= 8192, 'Captured worker summary exceeds fixed byte cap')
+        summary_lines = log_bytes.splitlines()
+        require(len(summary_lines) == 1, 'Exactly one actual worker summary required')
+        summary = parse(summary_lines[0].decode('utf-8'))
+        require(type(summary) is dict and set(summary) == {'completed', 'candidates', 'fitSeconds', 'outputSHA256'}
+                and type(summary['completed']) is int and type(summary['candidates']) is int
+                and type(summary['fitSeconds']) in (int, float) and math.isfinite(summary['fitSeconds'])
+                and summary['fitSeconds'] >= 0
+                and summary.get('completed') == len(requests) and summary.get('outputSHA256') == result_sha
+                and summary.get('candidates') == sum(len(row['candidates']) for row in rows[1:-1]),
+                'Captured output differs from actual worker summary hash')
         output = fast_result_contract(requests, rows, input_sha, self.binding['binarySHA256'], self.binding['runtimeVersion'], self.codec)
+        phases['captureAndValidation'] = time.monotonic() - phase_start
         check(source, input_sha)
+        phase_start = time.monotonic()
         self.boundary()
-        write_json(folder / 'receipt.json', {'schema': 'troop_dds_corpus_fit_batch_receipt/1',
-                   'inputSHA256': input_sha, 'outputSHA256': sha(result), 'command': command,
+        phases['boundaryAfter'] = time.monotonic() - phase_start
+        receipt_path = folder / 'receipt.json'
+        receipt = {'schema': 'troop_dds_corpus_fit_batch_receipt/1',
+                   'inputSHA256': input_sha, 'outputSHA256': result_sha, 'command': command,
                    'elapsedSeconds': time.monotonic() - start, 'observedWorkerPeak': peak,
-                   'binding': self.binding, 'completePageProof': False})
+                   'binding': self.binding, 'completePageProof': False, 'phaseSeconds': phases}
+        expected_receipt = (json.dumps(receipt, indent=2, allow_nan=False) + '\n').encode('utf-8')
+        write_json(receipt_path, receipt)
+        require(receipt_path.stat().st_size == len(expected_receipt), 'Generated receipt byte length changed')
+        with receipt_path.open('rb') as stream:
+            receipt_bytes = stream.read(len(expected_receipt) + 1)
+        require(receipt_bytes == expected_receipt, 'Captured receipt differs from generated exact bytes')
+        receipt_sha = digest(receipt_bytes)
+        traces = {'input': {'source': source.relative_to(self.folder.parent).as_posix(), 'sha256': input_sha},
+                  'output': {'source': result.relative_to(self.folder.parent).as_posix(), 'sha256': result_sha},
+                  'receipt': {'source': receipt_path.relative_to(self.folder.parent).as_posix(), 'sha256': receipt_sha}}
         for row in output:
             row['provenance'] = {'recordId': row['id'],
-                                 'input': {'source': source.relative_to(self.folder.parent).as_posix(), 'sha256': input_sha},
-                                 'output': {'source': result.relative_to(self.folder.parent).as_posix(), 'sha256': sha(result)},
-                                 'receipt': {'source': (folder / 'receipt.json').relative_to(self.folder.parent).as_posix(),
-                                             'sha256': sha(folder / 'receipt.json')},
-                                 'pathBase': 'corpus_output'}
+                                 **copy.deepcopy(traces), 'pathBase': 'corpus_output'}
+        phase_start = time.monotonic()
+        check(source, input_sha)
+        check(result, result_sha)
+        check(receipt_path, receipt_sha)
+        check(log_path, digest(log_bytes))
+        self.last_batch_timing = {**phases, 'closingTraceVerification': time.monotonic() - phase_start,
+                                  'total': time.monotonic() - total_start}
         return output
 
 

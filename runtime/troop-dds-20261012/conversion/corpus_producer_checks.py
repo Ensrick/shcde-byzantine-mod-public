@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import struct
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 
@@ -242,6 +243,421 @@ class FitProtocolControls(unittest.TestCase):
                 engine.fit_residual(selection, [(0, 0)], [], producer.BUDGETS[0], fitter, codec, cache,
                                     'bound', lambda _: np.zeros((4, 4, 4), dtype=np.uint8), 1, 30)
             cache.close()
+
+
+def replay_requests(count=1, stage=0, role='colour'):
+    """Exact native bytes and SHA64-shaped IDs; never searches/fits a block."""
+    native = codec.decode(payload())
+    return [{'id': format(i, '064x'), 'role': role, 'originalRGBANativeHex': native.tobytes().hex(),
+             'pairedOriginalAlphaNativeHex': 'ff' * 16 if role == 'mask' else None,
+             'budget': copy.deepcopy(producer.BUDGETS[stage]), 'contextIdentity': 'manufactured-no-fit'}
+            for i in range(count)]
+
+
+def replay_worker_bytes(input_bytes, binary_sha):
+    """Manufactured legal native member replay; the child process is replaced."""
+    input_rows = [producer.parse(line) for line in input_bytes.decode('utf-8').splitlines()]
+    first, requests = input_rows[0], input_rows[1:]
+    body = payload()
+    native = codec.decode(body)
+    result = [{'schema': 'troop_dds_fast_bc7_fit_results/1', 'inputSHA256': engine.digest(input_bytes),
+               'binarySHA256': binary_sha, 'runtimeVersion': '9.0.13', 'jitPolicy': '0',
+               'records': len(requests), 'pixelOrder': first['pixelOrder'],
+               **{k: first[k] for k in ('configurations', 'starts', 'iterations')}}]
+    for request in requests:
+        source = np.frombuffer(bytes.fromhex(request['rgbaHex']), dtype=np.uint8).reshape(4, 4, 4)
+        weights = np.ones((4, 4, 4), dtype=float)
+        if request['role'] == 'colour':
+            weights[:, :, :3], weights[:, :, 3] = source[:, :, 3:4] / 255., 16.
+        else:
+            alpha = np.frombuffer(bytes.fromhex(request['pairedAlphaHex']), dtype=np.uint8).reshape(4, 4)
+            weights[:, :, :2], weights[:, :, 2], weights[:, :, 3] = (alpha[:, :, None] / 255.) ** 2, .01, .05
+        objective = float(np.sum((native.astype(float) - source.astype(float)) ** 2 * weights))
+        result.append({'id': request['id'], 'sourceRGBA_SHA256': engine.digest(source.tobytes()),
+                       'pairedAlpha_SHA256': engine.digest(bytes.fromhex(request['pairedAlphaHex']))
+                       if request['role'] == 'mask' else None,
+                       'candidates': [{'payloadHex': body.hex(), 'mode': 4, 'rotation': 0, 'indexSelector': 0,
+                                       'decodedNativeRGBAHex': native.tobytes().hex(),
+                                       'objective': objective, 'fitObjective': objective,
+                                       'hardAlpha': codec.hard_alpha(source[:, :, 3], native[:, :, 3])}]})
+    result.append({'schema': 'troop_dds_fast_bc7_batch_complete/1',
+                   'inputSHA256': engine.digest(input_bytes), 'binarySHA256': binary_sha,
+                   'completed': len(requests), 'candidates': len(requests), 'fitSeconds': 0., 'batchSeconds': 0.})
+    return b''.join((json.dumps(row, separators=(',', ':')) + '\n').encode('utf-8') for row in result)
+
+
+def private_replay_fitter(folder, module=producer):
+    """Real FastFitter provenance/boundary code over positively owned tiny files."""
+    inputs = folder / 'pinned'; inputs.mkdir()
+    source, runtime, worker = (inputs / name for name in ('source.py', 'dotnet.exe', 'worker.dll'))
+    for path, data in ((source, b'# private source fixture\n'), (runtime, b'private runtime fixture'),
+                       (worker, b'private worker fixture')):
+        path.write_bytes(data)
+    def inventory(path):
+        return {str(path): {'sha256': module.sha(path), 'bytes': path.stat().st_size}}
+    before_source, before_runtime = inventory(source), inventory(runtime)
+    receipt = inputs / 'build-receipt.json'
+    module.write_json(receipt, {'schema': 'troop_dds_fast_bc7_build/1', 'passed': True,
+                                'sourceBefore': before_source, 'sourceAfter': before_source,
+                                'toolchainBefore': before_runtime, 'toolchainAfter': before_runtime,
+                                'artifacts': inventory(worker), 'sourceAndCompilerRuntimeStable': True,
+                                'nugetDependencies': [], 'binary': str(worker), 'binarySHA256': module.sha(worker)})
+    binding = {'kind': 'reviewed_managed_fast_fitter', 'worker': str(worker), 'dotnet': str(runtime),
+               'binarySHA256': module.sha(worker), 'runtimeVersion': '9.0.13',
+               'buildReceiptSHA256': module.sha(receipt), 'buildReceipt': str(receipt)}
+    return module.FastFitter(binding, folder / 'fit-batches', lambda _: None, codec)
+
+
+class NoFitThroughputControls(unittest.TestCase):
+    """Production admission/capture/cache paths; no Python or managed fitting."""
+
+    def test_all_three_256_sha64_stage_row_file_and_input_ceilings(self):
+        # Independently derived from the fixed Program/Candidate grammar, not read from the API.
+        for stage, candidates, row, output, input_size in (
+                (0, 3, 1620, 415418, 72101), (1, 27, 12468, 3192507, 72101),
+                (2, 108, 49080, 12565253, 72174)):
+            with self.subTest(stage=stage):
+                limits = producer.fit_batch_limits(replay_requests(256, stage, 'mask'))
+                self.assertEqual(limits, {'records': 256, 'maxCandidatesPerRecord': candidates,
+                                         'maximumInputBytes': input_size, 'maximumOutputBytes': output,
+                                         'maximumOutputRowBytes': row})
+                colour = producer.fit_batch_limits(replay_requests(256, stage, 'colour'))
+                self.assertEqual(colour['maximumOutputRowBytes'], row - 62)
+                self.assertEqual(colour['maximumOutputBytes'], output - 256 * 62)
+                self.assertEqual(colour['maximumInputBytes'], input_size - 256 * 50)
+
+    def test_generic_240_ascii_escaping_is_separate_from_producer_sha64_ids(self):
+        requests = replay_requests(role='mask')
+        requests[0]['id'] = '<' * 240
+        limits = producer.fit_batch_limits(requests)
+        self.assertEqual(limits['maximumOutputRowBytes'], 2996)
+        self.assertEqual(limits['maximumOutputBytes'], 2996 + 698)
+        requests[0]['id'] = '"' * 240
+        quoted = producer.fit_batch_limits(requests)
+        self.assertGreater(quoted['maximumInputBytes'], limits['maximumInputBytes'])
+        self.assertEqual(quoted['maximumOutputRowBytes'], limits['maximumOutputRowBytes'])
+
+    def test_request_limit_unique_typed_budget_and_native_role_shape_refusals(self):
+        cases = [[], replay_requests(257), replay_requests(2)]
+        cases[-1][1]['id'] = cases[-1][0]['id']
+        for mutation in (lambda r: r.update(id='x' * 241), lambda r: r.update(id='has space'),
+                         lambda r: r.update(id='\u03c1'), lambda r: r.update(role='other'),
+                         lambda r: r.update(originalRGBANativeHex='00' * 63),
+                         lambda r: r.update(originalRGBANativeHex='FF' * 64),
+                         lambda r: r.update(pairedOriginalAlphaNativeHex='ff' * 16)):
+            requests = replay_requests(); mutation(requests[0]); cases.append(requests)
+        mask = replay_requests(role='mask'); mask[0]['pairedOriginalAlphaNativeHex'] = 'ff' * 15; cases.append(mask)
+        # True == 1 and False == 0 must not let either first or later budgets alias approved integers.
+        for member in (0, 1):
+            for key in ('starts', 'iterations', 'configuration'):
+                requests = replay_requests(2)
+                if key == 'configuration': requests[member]['budget']['configurations'][0][1] = False
+                else: requests[member]['budget'][key] = True
+                cases.append(requests)
+        mixed = replay_requests(2); mixed[1]['budget'] = copy.deepcopy(producer.BUDGETS[1]); cases.append(mixed)
+        for index, requests in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                producer.fit_batch_limits(requests)
+
+    def test_capture_accepts_exact_each_budget_file_cap_and_refuses_one_extra_byte(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'boundary.jsonl'
+            for stage in range(3):
+                with self.subTest(stage=stage):
+                    limits = producer.fit_batch_limits(replay_requests(256, stage, 'mask'))
+                    # These JSON rows prove only bounded capture grammar, not native fit semantics.
+                    lines = []
+                    for index in range(256):
+                        line = json.dumps({'id': format(index, '064x'),
+                                           'candidates': [{}] * limits['maxCandidatesPerRecord']},
+                                          separators=(',', ':')).encode()
+                        lines.append(line + b' ' * (limits['maximumOutputRowBytes'] - len(line) - 1) + b'\n')
+                    overhead = limits['maximumOutputBytes'] - sum(map(len, lines))
+                    raw = b'{}' + b' ' * (overhead - 6) + b'\n' + b''.join(lines) + b'{}\n'
+                    self.assertEqual(len(raw), limits['maximumOutputBytes'])
+                    path.write_bytes(raw)
+                    rows, captured_sha = producer.capture_fit_output(path, limits)
+                    self.assertEqual(len(rows), 258)
+                    self.assertEqual(captured_sha, hashlib.sha256(raw).hexdigest())
+                    path.write_bytes(raw + b' ')
+                    with self.assertRaisesRegex(ValueError, 'byte bound'):
+                        producer.capture_fit_output(path, limits)
+                    # Move one header-padding byte into a result row: same file length, oversized row.
+                    too_wide = b'{}' + b' ' * (overhead - 7) + b'\n' + lines[0][:-1] + b' \n' + b''.join(lines[1:]) + b'{}\n'
+                    self.assertEqual(len(too_wide), len(raw))
+                    path.write_bytes(too_wide)
+                    with self.assertRaisesRegex(ValueError, 'fixed candidate grammar'):
+                        producer.capture_fit_output(path, limits)
+
+    def test_capture_budget_candidate_cap_lf_utf8_and_exact_parse_byte_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'output.jsonl'
+            for stage, candidate_count in enumerate((3, 27, 108)):
+                limits = producer.fit_batch_limits(replay_requests(stage=stage))
+                raw = b'{}\n' + (json.dumps({'candidates': [{}] * candidate_count}) + '\n').encode() + b'{}\n'
+                path.write_bytes(raw)
+                rows, result_sha = producer.capture_fit_output(path, limits)
+                self.assertEqual(result_sha, hashlib.sha256(raw).hexdigest())
+                equivalent = raw.replace(b'{}\n', b'{} \n', 1)
+                path.write_bytes(equivalent)
+                same_rows, other_sha = producer.capture_fit_output(path, limits)
+                self.assertEqual(rows, same_rows)
+                self.assertNotEqual(result_sha, other_sha)
+                over = b'{}\n' + (json.dumps({'candidates': [{}] * (candidate_count + 1)}) + '\n').encode() + b'{}\n'
+                for bad in (over, raw[:-1], raw.replace(b'\n', b'\r\n'), raw + b'{}\n',
+                            raw.replace(b'{}\n', b'\xff\n', 1)):
+                    path.write_bytes(bad)
+                    with self.subTest(stage=stage, bad=bad[:25]), self.assertRaises(ValueError):
+                        producer.capture_fit_output(path, limits)
+
+    def _replay_child(self, fitter, seen):
+        def spawn(command, stdout, **unused):
+            self.assertEqual(command[1:6], ['exec', '--fx-version', '9.0.13', '--roll-forward', 'Disable'])
+            source, result = Path(command[-3]), Path(command[-1])
+            raw = replay_worker_bytes(source.read_bytes(), fitter.binding['binarySHA256'])
+            result.write_bytes(raw)
+            count = len(source.read_bytes().splitlines()) - 1
+            stdout.write(json.dumps({'completed': count, 'candidates': count, 'fitSeconds': 0.,
+                                     'outputSHA256': engine.digest(raw)}) + '\n')
+            stdout.flush()
+            seen.update(source=source, result=result, raw=raw)
+            return types.SimpleNamespace(returncode=0, poll=lambda: 0)
+        return spawn
+
+    def test_replayed_fast_batch_binds_actual_captured_input_output_receipt_bytes(self):
+        for stage in range(3):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as temp:
+                fitter = private_replay_fitter(Path(temp)); seen = {}
+                with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)) as child:
+                    rows = fitter.fit_batch(replay_requests(256, stage, 'mask'))
+                self.assertEqual(child.call_count, 1)
+                self.assertEqual(len(rows), 256)
+                for row in rows:
+                    for kind in ('input', 'output', 'receipt'):
+                        path = Path(temp) / row['provenance'][kind]['source']
+                        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['provenance'][kind]['sha256'])
+                    self.assertEqual(row['provenance']['recordId'], row['id'])
+                receipt = producer.read_json(Path(temp) / rows[0]['provenance']['receipt']['source'])
+                self.assertEqual(receipt['outputSHA256'], engine.digest(seen['raw']))
+                self.assertEqual(set(receipt['phaseSeconds']),
+                                 {'boundaryBefore', 'worker', 'captureAndValidation', 'boundaryAfter'})
+                self.assertGreaterEqual(fitter.last_batch_timing['total'], 0)
+
+    def test_valid_output_substitution_before_capture_refused_against_worker_summary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fitter = private_replay_fitter(Path(temp)); seen = {}
+            original_capture = producer.capture_fit_output
+            def substituted_capture(path, limits):
+                original = path.read_bytes(); substituted = original.replace(b'\n', b' \n', 1)
+                self.assertEqual([producer.parse(x) for x in original.splitlines()],
+                                 [producer.parse(x) for x in substituted.splitlines()])
+                path.write_bytes(substituted)
+                self.assertNotEqual(hashlib.sha256(original).hexdigest(), producer.sha(path))
+                return original_capture(path, limits)
+            with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                    patch.object(producer, 'capture_fit_output', side_effect=substituted_capture), \
+                    self.assertRaisesRegex(ValueError, 'actual worker summary hash'):
+                fitter.fit_batch(replay_requests())
+            self.assertFalse((seen['result'].parent / 'receipt.json').exists())
+
+    def test_output_change_after_captured_validation_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fitter = private_replay_fitter(Path(temp)); seen = {}
+            actual_contract = producer.fast_result_contract
+            def mutate_after_validation(*args):
+                rows = actual_contract(*args)
+                seen['result'].write_bytes(seen['raw'].replace(b'\n', b' \n', 1))
+                return rows
+            with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                    patch.object(producer, 'fast_result_contract', side_effect=mutate_after_validation), \
+                    self.assertRaisesRegex(ValueError, 'Exact bound input differs'):
+                fitter.fit_batch(replay_requests())
+
+    def test_exact_captured_hash_survives_disk_mutation_during_parse_and_closure_refuses_it(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fitter = private_replay_fitter(Path(temp)); seen = {}; captured = {}
+            original_capture, original_parse = producer.capture_fit_output, producer.parse
+            def mutate_during_parse(data):
+                if isinstance(data, str) and data.startswith('{"schema":"troop_dds_fast_bc7_fit_results/1"'):
+                    seen['result'].write_bytes(seen['raw'].replace(b'\n', b' \n', 1))
+                return original_parse(data)
+            def remember_capture(path, limits):
+                rows, fingerprint = original_capture(path, limits)
+                captured.update(rows=rows, sha256=fingerprint)
+                return rows, fingerprint
+            with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                    patch.object(producer, 'parse', side_effect=mutate_during_parse), \
+                    patch.object(producer, 'capture_fit_output', side_effect=remember_capture), \
+                    self.assertRaisesRegex(ValueError, 'Exact bound input differs'):
+                fitter.fit_batch(replay_requests())
+            self.assertEqual(captured['sha256'], hashlib.sha256(seen['raw']).hexdigest())
+            self.assertNotEqual(captured['sha256'], producer.sha(seen['result']))
+            self.assertEqual(captured['rows'], [original_parse(line) for line in seen['raw'].splitlines()])
+
+    def test_worker_summary_shape_boolean_counts_and_oversize_refused_before_receipt(self):
+        for bad in ('completed-bool', 'candidates-bool', 'fit-bool', 'extra', 'nan', 'oversize', 'second-line'):
+            with self.subTest(summary=bad), tempfile.TemporaryDirectory() as temp:
+                fitter = private_replay_fitter(Path(temp)); seen = {}; replay = self._replay_child(fitter, seen)
+                def malformed_summary(command, stdout, **kwargs):
+                    child = replay(command, stdout, **kwargs)
+                    summary = {'completed': 1, 'candidates': 1, 'fitSeconds': 0., 'outputSHA256': engine.digest(seen['raw'])}
+                    if bad == 'completed-bool': summary['completed'] = True
+                    elif bad == 'candidates-bool': summary['candidates'] = True
+                    elif bad == 'fit-bool': summary['fitSeconds'] = False
+                    elif bad == 'nan': summary['fitSeconds'] = float('nan')
+                    else: summary['extra'] = 'x' * 8192 if bad == 'oversize' else 1
+                    stdout.seek(0); stdout.truncate(0)
+                    stdout.write(json.dumps(summary) + '\n' + ('{}\n' if bad == 'second-line' else ''))
+                    stdout.flush()
+                    return child
+                with patch.object(producer.subprocess, 'Popen', side_effect=malformed_summary), self.assertRaises(ValueError):
+                    fitter.fit_batch(replay_requests())
+                self.assertFalse((seen['result'].parent / 'receipt.json').exists())
+
+    def test_closing_input_output_receipt_and_summary_changes_refused_after_receipt_write(self):
+        for filename in ('input.jsonl', 'output.jsonl', 'receipt.json', 'worker.log'):
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as temp:
+                fitter = private_replay_fitter(Path(temp)); seen = {}
+                original_write = producer.write_json
+                def mutate_after_receipt(path, value):
+                    original_write(path, value)
+                    if path.name == 'receipt.json':
+                        victim = path.parent / filename
+                        original = victim.read_bytes()
+                        victim.write_bytes(original + b' ')
+                        self.assertNotEqual(engine.digest(original), producer.sha(victim))
+                with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                        patch.object(producer, 'write_json', side_effect=mutate_after_receipt), self.assertRaises(ValueError):
+                    fitter.fit_batch(replay_requests())
+                self.assertTrue((seen['result'].parent / 'receipt.json').is_file())
+
+    def test_oversized_generated_receipt_is_refused_before_reading_injected_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fitter = private_replay_fitter(Path(temp)); seen = {}
+            original_write, original_open = producer.write_json, Path.open
+            def oversize_receipt(path, value):
+                original_write(path, value)
+                if path.name == 'receipt.json':
+                    with path.open('ab') as stream: stream.write(b' ' * 65536)
+            def guarded_open(path, mode='r', *args, **kwargs):
+                if path.name == 'receipt.json' and 'r' in mode:
+                    raise AssertionError('Oversized injected receipt was read')
+                return original_open(path, mode, *args, **kwargs)
+            with patch.object(producer.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                    patch.object(producer, 'write_json', side_effect=oversize_receipt), \
+                    patch.object(Path, 'open', guarded_open), \
+                    self.assertRaisesRegex(ValueError, 'receipt.*length|receipt.*size'):
+                fitter.fit_batch(replay_requests())
+
+    @staticmethod
+    def _historical_module(filename, expected_sha):
+        relative = Path('_work/bc7-dds-20261012/source-bbe27370e7/runtime/troop-dds-20261012/conversion') / filename
+        historical = next((parent / relative for parent in Path(__file__).resolve().parents
+                           if (parent / relative).is_file()), None)
+        if historical is None: raise AssertionError('Exact historical export required for no-fit regression')
+        data = historical.read_bytes()
+        if engine.digest(data) != expected_sha: raise AssertionError('Historical source changed')
+        old = types.ModuleType('historical_module_for_no_fit_checks')
+        old.__file__ = str(historical)
+        exec(compile(data, str(historical), 'exec'), old.__dict__)
+        return old
+
+    @classmethod
+    def _historical_engine(cls):
+        return cls._historical_module('corpus_engine.py', 'c2045936af83f8977625b5e8eb6bba7501b41f43c2c8c383e29873f9414b352b')
+
+    def test_historical_producer_accepts_valid_file_substitution_without_worker_summary_binding(self):
+        old = self._historical_module('corpus_producer.py', 'e9aee6565fb4cbb02f02df15d0f91c66a42b88a9a7eef2fa3f00413a4d513705')
+        with tempfile.TemporaryDirectory() as temp:
+            fitter = private_replay_fitter(Path(temp), old); seen = {}; original_read = Path.read_text
+            def substitute_before_old_parse(path, *args, **kwargs):
+                if path.name == 'output.jsonl': path.write_bytes(seen['raw'].replace(b'\n', b' \n', 1))
+                return original_read(path, *args, **kwargs)
+            with patch.object(old.subprocess, 'Popen', side_effect=self._replay_child(fitter, seen)), \
+                    patch.object(Path, 'read_text', substitute_before_old_parse):
+                accepted = fitter.fit_batch(replay_requests())
+            self.assertEqual(len(accepted), 1)
+            trace = accepted[0]['provenance']['output']
+            self.assertEqual(trace['sha256'], producer.sha(seen['result']))
+            self.assertNotEqual(trace['sha256'], engine.digest(seen['raw']))
+            summary = producer.parse((seen['result'].parent / 'worker.log').read_text())
+            self.assertEqual(summary['outputSHA256'], engine.digest(seen['raw']))
+
+    def _selection_replay(self, module, folder, role, count, stage, duplicate_last=False):
+        budget = producer.BUDGETS[stage]
+        original = np.full((4, count * 4, 4), [33, 33, 33, 255], dtype=np.uint8)
+        # Keep every uniqueness marker inside the unchanged128 matte hard bound
+        # of the flat33 replay winner; this is not permission to relax that gate.
+        for index in range(count): original[0, index * 4, :2] = (33 + index % 128, 33 + index // 128)
+        if duplicate_last: original[:, -4:] = original[:, :4]
+        selection = module.Selection(original, role, np)
+        alphas = [np.full((4, count * 4), 255, dtype=np.uint8), np.full((4, count * 4), 128, dtype=np.uint8)] if role == 'mask' else []
+        if alphas: alphas.append(alphas[0])  # Repeated alias is not a third actual fit request.
+        bodies = [payload(value=value) for value in (100, 33, 0)]
+        options = [{'payloadHex': body.hex(), 'mode': 4, 'rotation': 0, 'indexSelector': 0} for body in bodies]
+        calls = []
+        class Replay:
+            identity = {'kind': 'manufactured-no-fit-replay'}
+            def fit_batch(self, requests):
+                if not 1 <= len(requests) <= 256: raise AssertionError('Actual worker request limit exceeded')
+                if len({r['id'] for r in requests}) != len(requests): raise AssertionError('Duplicate actual request')
+                if any(r['budget'] != budget for r in requests): raise AssertionError('Replay budget differs')
+                calls.append([r['id'] for r in requests])
+                return [{'id': r['id'], 'options': copy.deepcopy(options)} for r in requests]
+        cache_path = folder / 'options.sqlite'
+        identity = {'kind': 'manufactured-cache', 'role': role}
+        cache = module.OptionCache(cache_path, identity)
+        try:
+            result = module.fit_residual(selection, [(i, 0) for i in range(count)], alphas, budget,
+                                         Replay(), codec, cache, 'shared-original-context',
+                                         lambda body: decode_top(header(4, 4) + body), count, 60)
+            expected_ids = {r['id'] for index in range(count)
+                            for r in module.fit_request(selection, index, 0, alphas, budget, 'shared-original-context')}
+            values = {key: cache.get(key) for key in expected_ids}
+        finally: cache.close()
+        reopened = module.OptionCache(cache_path, identity)
+        try: self.assertEqual({key: reopened.get(key) for key in expected_ids}, values)
+        finally: reopened.close()
+        return selection, calls, values, result
+
+    def test_256_colour_coordinates_and_cross_group_duplicates_preserve_winners_and_cache(self):
+        old = self._historical_engine()
+        self.assertEqual(engine.COORDINATE_GROUP_BLOCKS, 256)
+        prior_keys = set()
+        for stage, budget in enumerate(producer.BUDGETS):
+            with self.subTest(budget=budget), tempfile.TemporaryDirectory() as temp:
+                first, second = Path(temp) / 'old', Path(temp) / 'new'; first.mkdir(); second.mkdir()
+                a, old_calls, old_cache, old_result = self._selection_replay(old, first, 'colour', 257, stage, True)
+                b, new_calls, new_cache, new_result = self._selection_replay(engine, second, 'colour', 257, stage, True)
+                self.assertEqual([len(c) for c in old_calls], [64] * 4)
+                self.assertEqual([len(c) for c in new_calls], [256])
+                self.assertEqual([r for call in old_calls for r in call], [r for call in new_calls for r in call])
+                self.assertEqual(len(new_cache), 256)
+                self.assertEqual(old_cache, new_cache)
+                self.assertTrue(prior_keys.isdisjoint(new_cache))
+                prior_keys.update(new_cache)
+                self.assertEqual(a.assembled(header(1028, 4)), b.assembled(header(1028, 4)))
+                self.assertEqual(a.options, b.options)
+                self.assertEqual(old_result['selectionImprovements'], new_result['selectionImprovements'])
+
+    def test_distinct_mask_alpha_requests_split_actual_512_into_256_and_preserve_ordered_winner(self):
+        old = self._historical_engine()
+        prior_keys = set()
+        for stage, budget in enumerate(producer.BUDGETS):
+            with self.subTest(budget=budget), tempfile.TemporaryDirectory() as temp:
+                first, second = Path(temp) / 'old', Path(temp) / 'new'; first.mkdir(); second.mkdir()
+                a, old_calls, old_cache, old_result = self._selection_replay(old, first, 'mask', 256, stage)
+                b, new_calls, new_cache, new_result = self._selection_replay(engine, second, 'mask', 256, stage)
+                self.assertEqual([len(c) for c in old_calls], [128] * 4)
+                self.assertEqual([len(c) for c in new_calls], [256, 256])
+                self.assertEqual([r for call in old_calls for r in call], [r for call in new_calls for r in call])
+                self.assertEqual(len(new_cache), 512)
+                self.assertEqual(old_cache, new_cache)
+                self.assertTrue(prior_keys.isdisjoint(new_cache))
+                prior_keys.update(new_cache)
+                self.assertEqual(a.assembled(header(1024, 4)), b.assembled(header(1024, 4)))
+                self.assertEqual(a.options, b.options)
+                self.assertEqual(old_result['selectionImprovements'], new_result['selectionImprovements'])
 
 
 class SourceAndGateControls(unittest.TestCase):
