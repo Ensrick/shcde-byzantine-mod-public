@@ -1,0 +1,348 @@
+{
+  "schema": "troop_dds_header_depth_controls/1",
+  "result": "PASS",
+  "scope": "Header regression only; full conversion remains incomplete/failed",
+  "originalSourceSHA256": "8a77502c1de2dbd8b3995214b82a527070e7c6399f6a15d110f0daa06200b19a",
+  "originalStatementsSHA256": "0a00830ee87fbe1c8741d252fcdc3cacfe60c4baa08b839ca26ab103cdf03aad",
+  "validatorSHA256": "34053ecdd30a3d7244008f8765a660f001e9615e2e996ce66bba73d5e335a9e0",
+  "controlSourceSHA256": "00ef20f08be40f621a995c4a89ccf0c4e553d3323249de5f0f0264a07f93fbc4",
+  "declaredRunnerPath": "runtime/troop-dds-20261012/transform/header_controls.py",
+  "declaredValidatorPath": "runtime/troop-dds-20261012/transform/asset_gate.py",
+  "sourceAndInputSnapshotsBefore": {
+    "runner": {
+      "sha256": "00ef20f08be40f621a995c4a89ccf0c4e553d3323249de5f0f0264a07f93fbc4",
+      "bytes": 10297,
+      "mtimeNs": 1791855180970200800
+    },
+    "validator": {
+      "sha256": "34053ecdd30a3d7244008f8765a660f001e9615e2e996ce66bba73d5e335a9e0",
+      "bytes": 7638,
+      "mtimeNs": 1791853908134704200
+    },
+    "frozenOriginal": {
+      "sha256": "8a77502c1de2dbd8b3995214b82a527070e7c6399f6a15d110f0daa06200b19a",
+      "bytes": 7306,
+      "mtimeNs": 1791850731099976900
+    },
+    "incompleteMapping": {
+      "sha256": "e9482581562ffcdba6cdcec94621ea5df86809f99f272f52a96a920d5246d9f0",
+      "bytes": 3852732,
+      "mtimeNs": 1791851139406497700
+    },
+    "baselineIndex": {
+      "sha256": "43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064",
+      "bytes": 1505548,
+      "mtimeNs": 1791846872614575000
+    },
+    "assetCensus": {
+      "sha256": "ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197",
+      "bytes": 762048,
+      "mtimeNs": 1791847812304611600
+    },
+    "registryAudit": {
+      "sha256": "a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9",
+      "bytes": 486125,
+      "mtimeNs": 1791847812311799300
+    },
+    "dependency:argparse": {
+      "sha256": "379f97973ed3661d0036493d4ca5a4b8ad615f979043fb978b4212e2486a7ec9",
+      "bytes": 104323,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:ast": {
+      "sha256": "b1a5d789abd8fd3971fbc016d448a0d38479a51dc73988fbe874131bacf94e28",
+      "bytes": 67204,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:_hashlib": {
+      "sha256": "1430e4a2ed19eda840668a292c39ff44488b598f53e903a61739a86b779ecbfe",
+      "bytes": 69976,
+      "mtimeNs": 1749683424000000000
+    },
+    "dependency:hashlib": {
+      "sha256": "406f36c3db109c14f737a8d99e6897d3ab8620be454abdbb3a4ce09c95713388",
+      "bytes": 9701,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._bootstrap": {
+      "sha256": "ee882a8cc17eca11f72ecc2c160fcf6a27e8d587ab5d4664885ccf272b0e2fe5",
+      "bytes": 58633,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._bootstrap_external": {
+      "sha256": "7a3a464219542ac9ba0e96209dcbf88afcd90343a9df9a79438e3a4f1a2a59b1",
+      "bytes": 74970,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib": {
+      "sha256": "b9db2f9b696913507da9fd83ecfc1f73cf6215d4c5a5cf4b4848688a8c710dc0",
+      "bytes": 4903,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._abc": {
+      "sha256": "795157b91862d662ae681c0521daa1311b34b763b955e01505a27c865d848eae",
+      "bytes": 1393,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib.util": {
+      "sha256": "72a9154734c30ebb7e47315ef09eeb16235d37a0716f3e31f6c3d78279adeb04",
+      "bytes": 11473,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.scanner": {
+      "sha256": "b2577f9db9f69a0a27f251776349238b17b8b214a01128e7477b0f7d8e24a186",
+      "bytes": 2507,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.decoder": {
+      "sha256": "9c1530bb0b07f7435161f1005c14fc458b973f35f6e1802e4c175494c06891b0",
+      "bytes": 13236,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.encoder": {
+      "sha256": "955cb7cc721e3881f084c2e334eb66d6a1f0fc08457b3e06cccbea218b3819fe",
+      "bytes": 16592,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json": {
+      "sha256": "feb17670e443e5db2723f217727dcc5d5e155c40e4e6935b16061c88542f24e7",
+      "bytes": 14379,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib._abc": {
+      "sha256": "e37c70955985422905b5ea77572f2e89b5bd45465f5d83a13e35bbc409f603c2",
+      "bytes": 34495,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib._local": {
+      "sha256": "f50e14b22650d169b2a4a33d71f8cee5546a306ddc38a5179aa3ec5a41bb1983",
+      "bytes": 32273,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib": {
+      "sha256": "62b3b842bda77ca6245f8c8657b8c72540e383fb9aa70e4c3a705947cc8611fd",
+      "bytes": 308,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:struct": {
+      "sha256": "eadbcc540c3b6496e52449e712eca3694e31e1d935af0f1e26cff0e3cc370945",
+      "bytes": 272,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:textwrap": {
+      "sha256": "92df473a6da51156bc40fe0f1680c45daf91421627760e00b107a3cf2209910b",
+      "bytes": 20436,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pythonExecutable": {
+      "sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "bytes": 105816,
+      "mtimeNs": 1749683424000000000
+    },
+    "dependency:pythonRuntimeDll": {
+      "sha256": "0565965617d94274d7f2c2958d0bef33392cd9d2f346f99d8e1bedbdf264ee85",
+      "bytes": 6110416,
+      "mtimeNs": 1749683424000000000
+    }
+  },
+  "sourceAndInputSnapshotsAfter": {
+    "runner": {
+      "sha256": "00ef20f08be40f621a995c4a89ccf0c4e553d3323249de5f0f0264a07f93fbc4",
+      "bytes": 10297,
+      "mtimeNs": 1791855180970200800
+    },
+    "validator": {
+      "sha256": "34053ecdd30a3d7244008f8765a660f001e9615e2e996ce66bba73d5e335a9e0",
+      "bytes": 7638,
+      "mtimeNs": 1791853908134704200
+    },
+    "frozenOriginal": {
+      "sha256": "8a77502c1de2dbd8b3995214b82a527070e7c6399f6a15d110f0daa06200b19a",
+      "bytes": 7306,
+      "mtimeNs": 1791850731099976900
+    },
+    "incompleteMapping": {
+      "sha256": "e9482581562ffcdba6cdcec94621ea5df86809f99f272f52a96a920d5246d9f0",
+      "bytes": 3852732,
+      "mtimeNs": 1791851139406497700
+    },
+    "baselineIndex": {
+      "sha256": "43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064",
+      "bytes": 1505548,
+      "mtimeNs": 1791846872614575000
+    },
+    "assetCensus": {
+      "sha256": "ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197",
+      "bytes": 762048,
+      "mtimeNs": 1791847812304611600
+    },
+    "registryAudit": {
+      "sha256": "a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9",
+      "bytes": 486125,
+      "mtimeNs": 1791847812311799300
+    },
+    "dependency:argparse": {
+      "sha256": "379f97973ed3661d0036493d4ca5a4b8ad615f979043fb978b4212e2486a7ec9",
+      "bytes": 104323,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:ast": {
+      "sha256": "b1a5d789abd8fd3971fbc016d448a0d38479a51dc73988fbe874131bacf94e28",
+      "bytes": 67204,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:_hashlib": {
+      "sha256": "1430e4a2ed19eda840668a292c39ff44488b598f53e903a61739a86b779ecbfe",
+      "bytes": 69976,
+      "mtimeNs": 1749683424000000000
+    },
+    "dependency:hashlib": {
+      "sha256": "406f36c3db109c14f737a8d99e6897d3ab8620be454abdbb3a4ce09c95713388",
+      "bytes": 9701,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._bootstrap": {
+      "sha256": "ee882a8cc17eca11f72ecc2c160fcf6a27e8d587ab5d4664885ccf272b0e2fe5",
+      "bytes": 58633,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._bootstrap_external": {
+      "sha256": "7a3a464219542ac9ba0e96209dcbf88afcd90343a9df9a79438e3a4f1a2a59b1",
+      "bytes": 74970,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib": {
+      "sha256": "b9db2f9b696913507da9fd83ecfc1f73cf6215d4c5a5cf4b4848688a8c710dc0",
+      "bytes": 4903,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib._abc": {
+      "sha256": "795157b91862d662ae681c0521daa1311b34b763b955e01505a27c865d848eae",
+      "bytes": 1393,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:importlib.util": {
+      "sha256": "72a9154734c30ebb7e47315ef09eeb16235d37a0716f3e31f6c3d78279adeb04",
+      "bytes": 11473,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.scanner": {
+      "sha256": "b2577f9db9f69a0a27f251776349238b17b8b214a01128e7477b0f7d8e24a186",
+      "bytes": 2507,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.decoder": {
+      "sha256": "9c1530bb0b07f7435161f1005c14fc458b973f35f6e1802e4c175494c06891b0",
+      "bytes": 13236,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json.encoder": {
+      "sha256": "955cb7cc721e3881f084c2e334eb66d6a1f0fc08457b3e06cccbea218b3819fe",
+      "bytes": 16592,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:json": {
+      "sha256": "feb17670e443e5db2723f217727dcc5d5e155c40e4e6935b16061c88542f24e7",
+      "bytes": 14379,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib._abc": {
+      "sha256": "e37c70955985422905b5ea77572f2e89b5bd45465f5d83a13e35bbc409f603c2",
+      "bytes": 34495,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib._local": {
+      "sha256": "f50e14b22650d169b2a4a33d71f8cee5546a306ddc38a5179aa3ec5a41bb1983",
+      "bytes": 32273,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pathlib": {
+      "sha256": "62b3b842bda77ca6245f8c8657b8c72540e383fb9aa70e4c3a705947cc8611fd",
+      "bytes": 308,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:struct": {
+      "sha256": "eadbcc540c3b6496e52449e712eca3694e31e1d935af0f1e26cff0e3cc370945",
+      "bytes": 272,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:textwrap": {
+      "sha256": "92df473a6da51156bc40fe0f1680c45daf91421627760e00b107a3cf2209910b",
+      "bytes": 20436,
+      "mtimeNs": 1749683368000000000
+    },
+    "dependency:pythonExecutable": {
+      "sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+      "bytes": 105816,
+      "mtimeNs": 1749683424000000000
+    },
+    "dependency:pythonRuntimeDll": {
+      "sha256": "0565965617d94274d7f2c2958d0bef33392cd9d2f346f99d8e1bedbdf264ee85",
+      "bytes": 6110416,
+      "mtimeNs": 1749683424000000000
+    }
+  },
+  "capturedValidatorBytesExecuted": true,
+  "sourceAndInputsUnchanged": true,
+  "provenanceNegativeControls": [
+    {
+      "mutation": "staleRunnerPin",
+      "rejected": true
+    },
+    {
+      "mutation": "staleValidatorPin",
+      "rejected": true
+    },
+    {
+      "mutation": "midRunRunnerSource",
+      "rejected": true,
+      "privateCopyOnly": true
+    },
+    {
+      "mutation": "midRunValidatorSource",
+      "rejected": true,
+      "privateCopyOnly": true
+    }
+  ],
+  "baselineIndexSHA256": "43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064",
+  "incompleteMappingSHA256": "e9482581562ffcdba6cdcec94621ea5df86809f99f272f52a96a920d5246d9f0",
+  "actualOfficialDepth1Headers": 983,
+  "originalRED": 983,
+  "correctedGREEN": 983,
+  "depth0PositiveControls": 983,
+  "negativeControls": [
+    {
+      "mutation": "depth2",
+      "rejected": true
+    },
+    {
+      "mutation": "DDSD_DEPTH",
+      "rejected": true
+    },
+    {
+      "mutation": "DDSCAPS2_VOLUME",
+      "rejected": true
+    },
+    {
+      "mutation": "resourceDimension4",
+      "rejected": true
+    }
+  ],
+  "productionGateCallsTestedValidator": true,
+  "incompleteFailedMapRejected": true,
+  "headerNormalization": false,
+  "candidateHeaderBindingsUnchanged": true,
+  "fullDDSPayloadHashesRecomputed": false,
+  "releaseApproved": false,
+  "installed": false,
+  "liveAcceptance": "PENDING",
+  "evidence": "_work/bc7-dds-20261012/transform/header-depth-controls-4/receipt.json",
+  "evidenceSHA256": "c1de6e842826b24965f8ee8d4b92fe1b500af0706c49760ec38ce458630d126c",
+  "sourceHashes": {
+    "runtime/troop-dds-20261012/transform/asset_gate.py": "34053ecdd30a3d7244008f8765a660f001e9615e2e996ce66bba73d5e335a9e0",
+    "runtime/troop-dds-20261012/transform/header_controls.py": "00ef20f08be40f621a995c4a89ccf0c4e553d3323249de5f0f0264a07f93fbc4",
+    "runtime/troop-dds-20261012/transform/release.py": "963cf47bf1d943917d5087906c62f192a61b59fab2c346742b12ead71d6fdaef",
+    "runtime/troop-dds-20261012/transform/README.md": "f421b534e8d7b8acd03a842ce04a1598bfa0be1df9b19e9a9f975d620475746b"
+  },
+  "interpretation": "Official2D depth0/1 header correction verified against actual983 headers with initial-before-execution and final-equal source/input/dependency snapshots and refusal controls. Complete conversion remains failed/incomplete and is refused. No plugin build/install, payload normalization or quality approval."
+}

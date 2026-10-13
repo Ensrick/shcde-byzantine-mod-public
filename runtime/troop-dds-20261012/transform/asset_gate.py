@@ -12,6 +12,23 @@ def within(root,name):
 
 def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 
+def validate_dds_header(header,row,file_bytes):
+    """Exact2D DX10 header/payload contract, independently callable by controls."""
+    formats={71:('BC1_UNORM',8),77:('BC3_UNORM',16),98:('BC7_UNORM',16)}
+    assert len(header)==148 and header[:4]==b'DDS '
+    words=struct.unpack('<37I',header)
+    assert words[1]==124 and words[19]==32 and words[21]==0x30315844,'DX10 DDS header required'
+    # The official mar2026 writer emits1 in the unused2D depth field. Depth
+    # remains forbidden by flags/caps/resourceDimension; accept only0 or1.
+    assert words[2]&0x81007==0x81007 and words[2]&~0xa1007==0 and words[6] in (0,1) and words[7] in (0,1)
+    assert not any(words[8:19]) and words[20]&4==4 and words[20]&~5==0 and not any(words[22:27])
+    assert words[27]==0x1000 and not any(words[28:32]) and words[33]==3 and words[34]==0 and words[35]==1 and words[36] in (0,1,3)
+    assert words[32] in formats;format_,block=formats[words[32]]
+    assert format_==row['format'] and words[4]==row['width'] and words[3]==row['height']
+    payload=(row['width']//4)*(row['height']//4)*block
+    assert payload==row['payloadBytes']==words[5] and file_bytes==148+payload,'DDS payload differs'
+    return format_,payload
+
 def validate(mapping_path,baseline,design):
     if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
     mapping=read(mapping_path);assert mapping['schema']=='troop_dds_conversion/1' and mapping['complete'] is True
@@ -40,16 +57,7 @@ def validate(mapping_path,baseline,design):
         assert sha(within(source,row['source']))==row['oldSHA256'].lower(),'Frozen art source changed'
         file=within(art,row['target']);assert sha(file)==row['newSHA256'].lower(),'Candidate DDS hash changed'
         with file.open('rb') as stream:header=stream.read(148)
-        assert len(header)==148 and header[:4]==b'DDS '
-        words=struct.unpack('<37I',header)
-        assert words[1]==124 and words[19]==32 and words[21]==0x30315844,'DX10 DDS header required'
-        assert words[2]&0x81007==0x81007 and words[2]&~0xa1007==0 and words[6]==0 and words[7] in (0,1)
-        assert not any(words[8:19]) and words[20]&4==4 and words[20]&~5==0 and not any(words[22:27])
-        assert words[27]==0x1000 and not any(words[28:32]) and words[33]==3 and words[34]==0 and words[35]==1 and words[36] in (0,1,3)
-        assert words[32] in formats;format_,block=formats[words[32]]
-        assert format_==row['format'] and words[4]==row['width'] and words[3]==row['height']
-        payload=(row['width']//4)*(row['height']//4)*block
-        assert payload==row['payloadBytes']==words[5] and file.stat().st_size==148+payload,'DDS payload differs'
+        format_,payload=validate_dds_header(header,row,file.stat().st_size)
         if row['role']!='mask':assert format_=='BC7_UNORM','Colour/white role must use BC7'
         elif format_=='BC7_UNORM':
             exception=row['codecException'];assert exception['reason']

@@ -85,6 +85,26 @@ fractional alpha, BC3, or BC7 with exact failed-BC3 and passed-BC7 receipts usin
 the same frame gates. Conversion quality evidence is bound; this transform does
 not itself establish live appearance, native GPU behavior or memory timing.
 
+The actual2D texconv writer uses depth1 in the otherwise unused depth field.
+`validate_dds_header` accepts only depth0/1 while continuing to reject DDSD_DEPTH,
+volume/cube caps, non2D DX10 dimensions, arrays, additional mips and payload
+differences. The production asset gate calls this same validator.
+`header_controls.py` runs the frozen depth0-only gate against all983 actual
+incomplete-map headers (RED), then the corrected header gate (GREEN), positive
+depth0 controls and depth2/depth-flag/volume-cap/dimension4 refusal controls.
+It also verifies that the complete asset gate still refuses the failed,
+incomplete map. These are header controls only; they do not approve pixels,
+quality receipts, a complete release map or deployment. No header is normalized.
+The control command requires explicit `--runner-sha` and `--validator-sha` pins.
+It snapshots the exact runner and validator before executing validator bytes,
+then binds the frozen original source, baseline index, incomplete map, census,
+registry audit and declared Python dependencies before the tests. Execution uses
+the captured validator bytes at its declared path. Final snapshots must equal
+the initial hashes, sizes and timestamps. Stale source pins and mid-run changes
+to private source copies are refusal controls; canonical sources are never
+modified by these controls. The receipt records both snapshots and remains a
+header-only result. The release source inventory includes this control runner.
+
 Code checks, actual-entrypoint fixtures with declared boundaries, current managed
 and native ABI gates, committed export/source binding, guarded promotion and
 author live acceptance are distinct gates. This directory supplies the first
