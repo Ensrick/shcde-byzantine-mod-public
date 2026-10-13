@@ -1,0 +1,77 @@
+ByzantineArmorerUI_be1de023.il
+  '<>c__DisplayClass45_0'::UpdateWorker  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  '<>c__DisplayClass45_0'::UpdateWorker  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+ByzantineHopliteBalance_52242c82.il
+  '<>c'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass45_0'::OnMelee  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByMeleeEventArgs::set_Damage(int32)
+  '<>c__DisplayClass45_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  '<>c__DisplayClass45_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+ByzantineIconBearerController_e3b90f33.il
+  MeleeFlag::EnsureSpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  MeleeFlag::EnsureSpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  MeleeFlag::OnUpdate  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+ByzantineMountedHybrid_4cdcf064.il
+  '<>O'::OnUpdate  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  '<>O'::Decide  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  '<>O'::Decide  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  '<>O'::Decide  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+ByzantineNaval_a8cde536.il
+  '<>c__DisplayClass44_0'::Board  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  '<>c__DisplayClass44_0'::Disembark  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+ByzantineRosterBalance_754c3a81.il
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  '<>c__DisplayClass45_0'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass45_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass45_0'::OnMelee  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByMeleeEventArgs::set_Damage(int32)
+  '<>c__DisplayClass45_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  '<>c__DisplayClass45_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  ByzantineStats.ExactAttackerProjectileRuntime::OnHit  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+ByzantineUnits_178aedb3.il
+  RenderStop::OnFireHit  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  SearchDelegate::Acquire  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  ByzantineUnits.IconBearerAura::OnHitDamage  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  '<>c'::OnUpdate  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  Scoop::TryStart  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  Scoop::Drive  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_SpeedBonus
+  Scoop::Leave  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  Scoop::MoveTo  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+  Scoop::Reset  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_AIState
+ByzantineVanguardBalance_3ff8a29a.il
+  '<>c__DisplayClass44_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  '<>c__DisplayClass44_0'::OnTick  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  '<>c__DisplayClass44_0'::OnTick  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  '<>c__DisplayClass44_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass44_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass44_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed
+  '<>c__DisplayClass44_0'::ApplySpeed  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentSpeed2
+  '<>c__DisplayClass44_0'::OnMelee  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByMeleeEventArgs::set_Damage(int32)
+  '<>c__DisplayClass44_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  '<>c__DisplayClass44_0'::OnProjectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+HospitallerTest_2505103b.il
+  Binding::.method private hidebysig  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_MaxHealth
+  Binding::.method private hidebysig  stfld uint32 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealth
+  Binding::.method private hidebysig  stfld uint16 [SHCDESE]SHCDESE.Interop.GameUnit::r_CurrentHealthPercentage
+  Binding::.method private hidebysig  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByMeleeEventArgs::set_Damage(int32)
+LandscapeAnimals_10106983.il
+  '<>c__DisplayClass33_0'::Projectile  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Units.UnitTakeDamageByProjectileExEventArgs::set_Damage(int32)
+  '<>c__DisplayClass33_0'::Tick  callvirt instance void [SHCDESE]SHCDESE.API.GameUnitManagerAPI::SetDefaultHealth(valuetype [SHCDESE]SHCDESE.Interop.eChimps, uint32)
+  '<>c__DisplayClass33_0'::Tick  callvirt instance void [SHCDESE]SHCDESE.API.GameUnitManagerAPI::SetMeleeDamageFromTo(valuetype [SHCDESE]SHCDESE.Interop.eChimps, valuetype [SHCDESE]SHCDESE.Interop.eCh
+LorrdySubject_ba7f331f.il
+  '<>c'::OnBuildingTileTakeDamage  callvirt instance void [SHCDESE]SHCDESE.EventAPI.Buildings.BuildingTileTakeDamageEventArgs::set_Damage(int32)

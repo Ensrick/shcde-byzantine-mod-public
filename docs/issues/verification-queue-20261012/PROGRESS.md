@@ -25,3 +25,4 @@ installed-bytes check passed, never ACCEPTED.
 | 2026-10-12 22:00 | Queue item 8: fire_session_gate keyed on DLL hash | machine-verified; both sessions pass, 20:43 shows startup/release/contact/approach | 58ebdabd | none |
 | 2026-10-12 22:20 | Offline results summary | 46 author questions, follow-ups, Codex notes | OFFLINE_RESULTS_20261012.md | batch questions with HC-0 |
 | 2026-10-12 22:20 | Lead: Icon Bearer 'no frame for body_bedouin_healer slot 128-187' (40 lines, 20:43 log :1760+) | contradicts IBDIAG painting its own idle bank 640+; 3 'frame-unavailable-bank-walk-slot--1' (:1821, :3908, :3936) | 0ADBC14B | check on the harness or with the author |
+| 2026-10-12 22:40 | Build provenance (Units/Preview/speed writers) | PROPOSED re-baseline plan: 23 steps; da5e9f37 reproduced byte-identical from 940052eb | docs/issues/rebaseline-20261012/ | author go (A1), Sol agreement on DDS order (A2); ParityGate now |
