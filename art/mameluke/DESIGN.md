@@ -2,6 +2,10 @@
 
 The author approves R97 scale mail as an additional armor-style variant alongside lamellar: “Great, I like it, it looks good. Let's proceed with this as a variant”. Preserve the exact approved model and material source in `design_r97/AUTHOR_APPROVAL_2026-10-11.json`: leather straps, armor-colored chest center and gold rim. Current standard appearance sources are registered in `appearances/approved.json`; rare fire-gilded R45 remains separate and preserved. Armor style changes no unit stats or identity. Next is a separate protected scale motion-carrier candidate, with idle/walk native review, then the existing full-gallery/mounted-bow gates before export and game integration.
 
+## Horse coat palette — confirmed 2026-10-12
+
+Use only solid white, chestnut, dark brown, black and grey coats for Mameluke horses. Bay is outside this selected palette. Author confirmation: "Ok, good. Just the colors we went over. Solid coats for Mameluke." This is the current appearance requirement; it does not establish that all five coat assets or their animation variants have been rendered or verified. Keep it separate from armor finish, trim, team color and saber/lance loadout.
+
 ## Earlier direction and evidence
 
 2026-10-10: Author approved R78 attentive saber idle ("Excellent! Next?"). Continue action checklist with a complete mounted cheer, first the saber loadout; preview in native 3D before sprites/game.
