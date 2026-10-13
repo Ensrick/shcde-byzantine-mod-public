@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-11",
+  "issue": "X-ORDERS-03",
+  "author_request": "Ok, fix the mantle clipping through his shoulder and shield in the alert idle, and raise his head a bit during the run. Keep the rest as it is. It's only during the wind toward the end of the clip I see clipping",
+  "source_selection": "Exact R21 frozen alert and sprint shown in R22; explicit current correction, not newest filename or older appearance-only CURRENT pointer.",
+  "allowed_changes": ["Alert mantle native collision correction", "Small sprint Head rotation change"],
+  "protected": ["Other bone channels and body motion", "Grasps and equipment", "Frozen cloak", "Sprint frozen mantle", "Original fastening membership, weights and attachment driver; central collar seed protected, remaining bounded initial fit recorded", "Headwind", "Materials and native team RGB", "Source scenes and older previews"],
+  "acceptance": [
+    {"requirement": "Alert late-wind shoulder/shield clipping", "evidence": "Actual equipped mesh contacts and full-duration native-material close-up plus six-angle ON/OFF preview", "author_status": "Pending"},
+    {"requirement": "Sprint head slightly higher", "evidence": "Head-only copied action, half-frame baseline comparison, full six-angle ON/OFF preview", "author_status": "Pending"},
+    {"requirement": "Rest unchanged", "evidence": "Protected mesh/material/action/binding hashes, complete half-frame bone/gear/cloth comparisons and isolated wind readback", "author_status": "Pending"},
+    {"requirement": "Deterministic cloth", "evidence": "Native raw mantle samples equal frozen keys, exact absolute timestamps and all final physics disabled", "author_status": "Pending"}
+  ],
+  "out_of_scope": ["Other animations", "Appearance redesign", "Other shield combinations", "Sprite export", "Runtime changes", "Installation", "Game or desktop control"]
+}

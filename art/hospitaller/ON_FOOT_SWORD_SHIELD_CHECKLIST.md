@@ -21,10 +21,10 @@ The current action audition uses Heater1; other moving fits remain unchecked.
 | Quiet relaxed idle | R14/R16 shown | Current motion/cloth verdict and loop join |
 | Sword-inspection idle | R13 shown motion credited; R14 catch correction | Current cloth verdict and idle join |
 | Relaxed-to-ready entry | R17 complete review | Author motion verdict; reverse/exit join |
-| Combat-ready idle | R20 carry REJECTED; R21 carry/fastening preserved but author reports flicker; R22 unchanged-motion front/right close-up INSPECTION, alert_closeup_r22/manifest.json; R17 historical entry/cut preserved | Visible mantle/shield and shoulder overlaps; exact flicker cause; cloth contacts/periodic seam; entry/exit and attack joins; author verdict |
+| Combat-ready idle | R23 scoped mantle contact correction PROPOSED; R21 body/gear/wind/cloak retained, complete native close-up and six-angle ON/OFF; alert_mantle_run_head_r23/manifest.json; R17 historical entry/cut preserved | Author verdict; other cloth contacts/periodic seam; entry/exit and attack joins |
 | First cut and recovery | R17 rising cut | Author verdict; attack-bank joins |
 | Walk | R19 shown revised complete ON/OFF walk 3D-APPROVED2026-10-11; exact verdict in foot_run_alert_r20/author_verdict_r19.json | Remaining left/back cloth contacts and periodic seam; runtime travel/joins |
-| Run/sprint | R20 carry/fastening REJECTED; R21 retained Sprint_Loop, sword-side carry and paired mantle fastening; author reports head tilted too far down, R22 inspection record preserves unchanged source | Head-angle correction and author verdict; cloth contacts/periodic seam; runtime travel and joins |
+| Run/sprint | R23 Head-only small raise PROPOSED; R21 Sprint_Loop, other bone channels, gear and both frozen garments unchanged; complete six-angle ON/OFF; alert_mantle_run_head_r23/manifest.json | Author verdict; cloth contacts/periodic seam; runtime travel and joins |
 | Descending/overhead cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Opposite diagonal cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Thrust | Missing for this loadout | Preparation, drive, follow-through, recovery |
