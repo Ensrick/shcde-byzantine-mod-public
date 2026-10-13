@@ -5,12 +5,15 @@ remain actual producer evidence and the independent complete-corpus gates.
 """
 import contextlib
 import hashlib
+import io
 import json
 import math
 import re
 import struct
 import sys
 import sysconfig
+import stat
+import zipfile
 from pathlib import Path
 
 if 't' not in globals():
@@ -18,6 +21,13 @@ if 't' not in globals():
 
 KIND = 'corpus-native-bc7-repair'
 SCHEMA = 'troop_dds_corpus_native_page_proof/1'
+RESOURCE_MODE = 'allocated_stage_stored_traces'
+RESOURCE_SCHEMA = 'troop_dds_corpus_native_page_proof/2'
+BATCH_RESOURCE_SCHEMA = 'troop_dds_corpus_native_page_proof/3'
+BATCH_RESOURCE_MODE = 'allocated_batch_stored_traces'
+TRACE_MEMBERS = {'input.jsonl', 'output.jsonl', 'receipt.json', 'worker.log'}
+_resource_closure_cache = None
+_corpus_closure_cache = None
 SOURCES = {'corpus_producer.py', 'corpus_engine.py', 'corpus_repair.py', 'block_codec.py',
            'block_select.py', 'quality.py', 'pipeline.py'}
 CODEC_ORIGINAL = 'e78316766594da52ed9b393b234e15fdb96494936541b1cb107801930fa6850f'
@@ -48,16 +58,400 @@ def lines(path, maximum=64 * 1024 * 1024):
 
 
 def stamp(path):
-    value = path.stat()
-    return t.sha(path), value.st_size, value.st_mtime_ns
+    return t.codec_stamp(path)
+
+
+def resource_digest(value):
+    return hashlib.sha256((json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()).hexdigest()
+
+
+def resource_upper(logical, files, directories, unit, entry):
+    require(all(type(value) is int and 0 <= value <= 1024 ** 4 for value in (logical, files, directories))
+            and type(unit) is int and 512 <= unit <= 16 * 1024 ** 2
+            and type(entry) is int and unit <= entry <= 16 * 1024 ** 2, 'resource upper integer/range contract differs')
+    padding, entries = files * (unit - 1), (files + directories) * entry
+    return {'logicalBytes': logical, 'fileSlots': files, 'directorySlots': directories,
+            'filePaddingBytes': padding, 'entryReserveBytes': entries, 'allocatedBytes': logical + padding + entries}
+
+
+def resource_policy(policy, unit):
+    require(set(policy) == {'reserveBytes', 'temporaryBytes', 'maximumAdditionalBytes', 'finalizerReserveBytes',
+                'directoryEntryReserveBytes', 'cacheMaximumBytes', 'controlReserveBytes'}
+            and all(type(value) is int for value in policy.values()), 'exact allocated resource policy differs')
+    ranges = {'reserveBytes': (1024 ** 3, 1024 ** 4), 'temporaryBytes': (1, 2 * 1024 ** 3),
+              'maximumAdditionalBytes': (1, 1024 ** 4), 'finalizerReserveBytes': (1, 1024 ** 4),
+              'directoryEntryReserveBytes': (unit, 16 * 1024 ** 2), 'cacheMaximumBytes': (65536, 2 * 1024 ** 3),
+              'controlReserveBytes': (512 * 1024 ** 2, 1024 ** 3)}
+    require(all(low <= policy[key] <= high for key, (low, high) in ranges.items()), 'resource quota/reserve/cap range differs')
+
+
+def resource_ledger(path, recipe, expected_bindings, expected_bounds):
+    """Independent delta replay; never rehash unchanged growing payload per row."""
+    require(path.stat().st_size <= 256 * 1024 ** 2, 'allocated ledger byte cap exceeded')
+    files, directories, inventory_sha = {}, set(), None
+    active, leases, settled, header, completed = None, {}, 0, None, False
+    mutable = {}
+    prefix = hashlib.sha256(); prefix_bytes = 0
+    raw_before = stamp(path)
+    with path.open('rb') as stream:
+        for sequence, raw in enumerate(stream):
+            require(0 < len(raw) <= 4 * 1024 ** 2 and raw.endswith(b'\n') and not completed, 'ledger row/footer/size differs')
+            row = parse_bytes(raw)
+            require(raw == (json.dumps(row, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode(),
+                    'ledger serialization/prefix identity differs')
+            require(row['sequence'] == sequence and type(row['sequence']) is int, 'ledger sequence missing/duplicate/reordered')
+            if sequence == 0:
+                require(set(row) == {'event', 'schema', 'policy', 'allocationUnitBytes', 'sequence', 'policySHA256', 'bindings'}
+                        and row['event'] == 'header' and row['schema'] == 'troop_dds_allocated_stage_ledger/1', 'ledger initial header differs')
+                header = row
+                require(type(row['allocationUnitBytes']) is int and 512 <= row['allocationUnitBytes'] <= 16 * 1024 ** 2,
+                        'ledger allocation unit differs')
+                resource_policy(row['policy'], row['allocationUnitBytes'])
+                require(row['policy'] == recipe['diskPolicy'] and row['policySHA256'] == resource_digest(row['policy'])
+                        and set(row['bindings']) == {*expected_bindings, 'ownerNonce'}
+                        and all(row['bindings'][key] == value for key, value in expected_bindings.items())
+                        and re.fullmatch('[0-9a-f]{32}', row['bindings']['ownerNonce']), 'ledger source/policy/owner identity differs')
+            else:
+                require(row['policySHA256'] == header['policySHA256'] and row['bindings'] == header['bindings'], 'ledger closure identity substituted')
+                event = row['event']
+                require(event in ('admit', 'observe', 'settle', 'complete', 'mutable_open', 'mutable_close'), 'incomplete/refused/aborted ledger cannot promote')
+                if event != 'complete':
+                    phase, job, stage = row['phase'], row['job'], row['stage']
+                    require(phase in ('shared_tree', 'checkpoint', 'finalizer') and job is None and stage is None
+                            or phase in ('job_setup_official', 'page_publish') and isinstance(job, str) and re.fullmatch('[0-9a-f]{64}', job) and stage is None
+                            or phase in ('fit', 'frame_gate') and isinstance(job, str) and re.fullmatch('[0-9a-f]{64}', job)
+                                and type(stage) is int and 0 <= stage <= (2 if phase == 'fit' else 3),
+                            'ledger exact phase/job/integral stage grammar differs')
+                if event in ('mutable_open', 'mutable_close'):
+                    require(active is not None and active['phase'] == row['phase'] == 'fit'
+                            and row['job'] == active['job'] and row['stage'] == active['stage']
+                            and row['leaseId'] == active['leaseId'], 'mutable cache lacks matching active fit lease')
+                    main = 'jobs/' + active['job'] + '/owned-options.sqlite'
+                    expected_mutable = {name: {'schema': 'troop_dds_mutable_stage_file/1', 'leaseId': active['leaseId'],
+                        'maximumBytes': header['policy']['cacheMaximumBytes'] + (0 if name == main else 1024 ** 2)}
+                        for name in (main, main + '-journal', main + '-wal', main + '-shm')}
+                    if event == 'mutable_open':
+                        require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'files', 'sequence', 'policySHA256', 'bindings'}
+                                and row['schema'] == 'troop_dds_allocated_stage_ledger/1'
+                                and not mutable and row['files'] == expected_mutable, 'mutable open names/caps/ownership differ')
+                        mutable = expected_mutable
+                        prefix.update(raw); prefix_bytes += len(raw)
+                        continue
+                    require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'files', 'observed', 'sequence', 'policySHA256', 'bindings'}
+                            and mutable == expected_mutable and row['files'] == sorted(expected_mutable), 'mutable close ownership differs')
+                    mutable = {}
+                observed = row['observed']; delta = observed['inventory']
+                require(set(delta) == {'schema', 'previousInventorySHA256', 'inventorySHA256', 'changedFiles',
+                            'removedFiles', 'addedDirectories', 'removedDirectories'}
+                        and delta['schema'] == 'troop_dds_owned_allocation_delta/1'
+                        and delta['previousInventorySHA256'] == inventory_sha, 'ledger inventory chain substituted')
+                removed = delta['removedFiles']; added_dirs = delta['addedDirectories']; removed_dirs = delta['removedDirectories']
+                for names in (removed, added_dirs, removed_dirs):
+                    require(type(names) is list and names == sorted(set(names)), 'delta membership duplicate/order differs')
+                    for name in names:
+                        if name != '.': t.codec_relative(name)
+                require(set(removed) <= set(files) and not set(removed) & set(delta['changedFiles'])
+                        and set(removed_dirs) <= directories and not set(added_dirs) & directories
+                        and not set(added_dirs) & set(removed_dirs) and '.' not in removed_dirs,
+                        'delta removes missing membership or aliases additions')
+                for name in removed:
+                    require(not (name in mutable and name.endswith('/owned-options.sqlite')), 'active SQLite main removed')
+                    del files[name]
+                directories.difference_update(removed_dirs); directories.update(added_dirs)
+                require('.' in directories, 'owned root directory omitted')
+                for name, descriptor in delta['changedFiles'].items():
+                    t.codec_relative(name)
+                    require(all(type(descriptor[key]) is int and 0 <= descriptor[key] <= 1024 ** 4 for key in ('bytes', 'allocatedBytes')),
+                            'delta file allocation/length malformed')
+                    if descriptor.get('sha256') is None:
+                        require(set(descriptor) == {'bytes', 'sha256', 'allocatedBytes', 'mutableStage'}
+                                and name in mutable and descriptor['mutableStage'] == mutable[name]
+                                and descriptor['bytes'] <= mutable[name]['maximumBytes']
+                                and not name.endswith(('-wal', '-shm')), 'mutable file outside leased exact cache/cap or forbidden WAL/SHM')
+                        prior = files.get(name)
+                        require(not (name.endswith('/owned-options.sqlite') and prior is not None
+                                     and descriptor['bytes'] < prior['bytes']), 'mutable main size decrease hidden')
+                    else:
+                        require(set(descriptor) == {'bytes', 'sha256', 'allocatedBytes'}
+                                and re.fullmatch('[0-9a-f]{64}', descriptor['sha256']), 'immutable delta hash malformed')
+                    require(files.get(name) != descriptor, 'redundant delta file identity')
+                    files[name] = descriptor
+                require(len({name.casefold() for name in files}) == len(files)
+                        and len({name.casefold() for name in directories}) == len(directories)
+                        and not {name.casefold() for name in files} & {name.casefold() for name in directories},
+                        'allocation membership aliases/case/type collisions')
+                for name, descriptor in files.items():
+                    require(not name.endswith(('owned-options.sqlite-wal', 'owned-options.sqlite-shm')), 'forbidden cache WAL/SHM present')
+                    if name in mutable:
+                        require(descriptor.get('mutableStage') == mutable[name] and descriptor['sha256'] is None,
+                                'active mutable cache claims stale immutable hash')
+                    else:
+                        require('mutableStage' not in descriptor and isinstance(descriptor['sha256'], str),
+                                'mutable classification survives ownership close')
+                for name in [*files, *directories - {'.'}]:
+                    parents = [parent.as_posix() for parent in Path(name).parents]
+                    require(all(parent in directories for parent in parents), 'delta parent directory membership omitted')
+                require('RESOURCE_LEDGER.jsonl' in files and files['RESOURCE_LEDGER.jsonl']['bytes'] == prefix_bytes
+                        and files['RESOURCE_LEDGER.jsonl']['sha256'] == prefix.hexdigest(), 'ledger observed self-prefix hash/length differs')
+                inventory_sha = resource_digest({'files': files, 'directories': sorted(directories)})
+                require(delta['inventorySHA256'] == inventory_sha, 'recomputed delta inventory SHA differs')
+                unit = header['allocationUnitBytes']; policy = header['policy']
+                logical = sum(value['bytes'] for value in files.values())
+                allocated = sum(max(value['allocatedBytes'], ((value['bytes'] + unit - 1) // unit) * unit) for value in files.values())
+                entries = (len(files) + len(directories)) * policy['directoryEntryReserveBytes']
+                derived = {'logicalBytes': logical, 'fileAllocatedBytes': allocated, 'entryReserveBytes': entries,
+                           'allocatedBytes': allocated + entries, 'fileCount': len(files), 'directoryCount': len(directories),
+                           'allocationUnitBytes': unit}
+                require(set(observed) == {*derived, 'freeBytes', 'inventory'} and all(observed[key] == value and type(observed[key]) is int for key, value in derived.items())
+                        and type(observed['freeBytes']) is int and observed['freeBytes'] >= policy['reserveBytes'], 'observed allocation/membership/free scalars understate independent inventory')
+                if active is not None and event != 'admit':
+                    start, upper = active['start'], active['upperBound']
+                    for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                        require(observed[metric] - start[metric] <= upper[bound_key], 'active observed growth exceeds lease')
+                        active['maximumObserved'][metric] = max(active['maximumObserved'][metric], observed[metric])
+                    active['maximumObserved']['freeBytes'] = min(active['maximumObserved']['freeBytes'], observed['freeBytes'])
+                    require(observed['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes']
+                            and observed['freeBytes'] >= policy['reserveBytes'] + active['reservedBytes'], 'active quota/reserved free headroom depleted')
+                    if active['phase'] == 'fit' and event == 'observe':
+                        for name, descriptor in files.items():
+                            if name.endswith('/traces.zip'):
+                                parent = name.rsplit('/', 1)[0]
+                                raw_members = {leaf: files.get(parent + '/' + leaf) for leaf in TRACE_MEMBERS}
+                                if all(value is not None and value.get('sha256') is not None and 'mutableStage' not in value
+                                       for value in raw_members.values()):
+                                    seal = {'archive': {key: descriptor[key] for key in ('bytes', 'sha256')},
+                                        'members': {leaf: {'source': parent + '/' + leaf, **{key: value[key] for key in ('bytes', 'sha256')}}
+                                                    for leaf, value in raw_members.items()}}
+                                    prior = leases[active['leaseId']]['storedTraceSeals'].setdefault(name, seal)
+                                    require(prior == seal, 'stored raw/archive coexistence identity changed inside lease')
+                if event == 'mutable_close':
+                    require(all('mutableStage' not in descriptor and isinstance(descriptor['sha256'], str) for descriptor in files.values()),
+                            'mutable close did not seal closed file hashes')
+                    prefix.update(raw); prefix_bytes += len(raw)
+                    continue
+                if event == 'complete':
+                    require(set(row) == {'schema', 'event', 'passed', 'settledLeases', 'activeLease', 'observed', 'sequence', 'policySHA256', 'bindings'}
+                            and row['schema'] == 'troop_dds_allocated_stage_complete/1' and row['passed'] is True
+                            and active is None and not mutable and row['activeLease'] is None and type(row['settledLeases']) is int
+                            and row['settledLeases'] == settled > 0
+                            and observed['allocatedBytes'] + policy['controlReserveBytes'] <= policy['maximumAdditionalBytes'], 'ledger complete footer/settlement/quota differs')
+                    completed = True
+                else:
+                    key = row['phase'], row['job'], row['stage']
+                    require(key in expected_bounds and row['schema'] == 'troop_dds_allocated_stage_ledger/1', 'unallocated phase/job/stage')
+                    if event == 'admit':
+                        require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'upperBound', 'observed', 'reservedBytes', 'sequence', 'policySHA256', 'bindings'}
+                                and active is None and row['leaseId'] == header['bindings']['ownerNonce'] + ':' + str(sequence)
+                                and row['leaseId'] not in leases, 'overlapping/duplicate/foreign lease')
+                        expected = expected_bounds[key]
+                        upper = resource_upper(expected['logicalBytes'], expected['fileSlots'], expected['directorySlots'], unit, policy['directoryEntryReserveBytes'])
+                        reserved = policy['controlReserveBytes'] + (0 if row['phase'] == 'finalizer' else policy['finalizerReserveBytes'])
+                        require(row['upperBound'] == upper and all(type(value) is int for value in row['upperBound'].values())
+                                and type(row['reservedBytes']) is int and row['reservedBytes'] == reserved
+                                and observed['allocatedBytes'] + upper['allocatedBytes'] + reserved <= policy['maximumAdditionalBytes']
+                                and observed['freeBytes'] >= upper['allocatedBytes'] + reserved + policy['reserveBytes'], 'lease undercomputed or quota/free admission impossible')
+                        active = dict(row); active['start'] = observed
+                        active['maximumObserved'] = {k: observed[k] for k in ('logicalBytes', 'allocatedBytes', 'fileCount', 'directoryCount', 'freeBytes')}
+                        leases[row['leaseId']] = {'admit': row, 'settle': None, 'storedTraceSeals': {}}
+                    else:
+                        require(active is not None and row['leaseId'] == active['leaseId'] and key == (active['phase'], active['job'], active['stage']), 'observation/settle lacks matching active lease')
+                        start, upper = active['start'], active['upperBound']
+                        for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                            require(observed[metric] - start[metric] <= upper[bound_key], 'settled observed growth exceeds admitted bound')
+                            active['maximumObserved'][metric] = max(active['maximumObserved'][metric], observed[metric])
+                        active['maximumObserved']['freeBytes'] = min(active['maximumObserved']['freeBytes'], observed['freeBytes'])
+                        require(observed['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes'], 'observed allocated quota exceeded')
+                        if event == 'observe':
+                            require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'observed', 'sequence', 'policySHA256', 'bindings'}, 'observation fields differ')
+                        else:
+                            require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'upperBound', 'observed', 'reservedBytes', 'peak', 'passed', 'sequence', 'policySHA256', 'bindings'}
+                                    and not mutable and all('mutableStage' not in descriptor for descriptor in files.values())
+                                    and row['passed'] is True and row['upperBound'] == upper
+                                    and all(type(value) is int for value in row['upperBound'].values())
+                                    and type(row['reservedBytes']) is int and row['reservedBytes'] == active['reservedBytes'], 'settlement admission substituted/unclosed mutable cache')
+                            peak = row['peak']
+                            require(set(peak) == {'logicalBytes', 'allocatedBytes', 'fileCount', 'directoryCount', 'freeBytes'}
+                                    and all(type(value) is int for value in peak.values()), 'peak scalar contract differs')
+                            for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                                require(peak[metric] >= active['maximumObserved'][metric] and peak[metric] - start[metric] <= upper[bound_key], 'peak understates sealed observations or exceeds lease')
+                            require(policy['reserveBytes'] + active['reservedBytes'] <= peak['freeBytes'] <= active['maximumObserved']['freeBytes']
+                                    and peak['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes'], 'peak free/retained quota violated')
+                            leases[row['leaseId']]['settle'] = row
+                            active = None; settled += 1
+            prefix.update(raw); prefix_bytes += len(raw)
+    require(completed and raw_before == stamp(path), 'missing/changed closed ledger footer')
+    return {'header': header, 'leases': leases, 'files': files, 'directories': sorted(directories),
+            'settledLeases': settled, 'inventorySHA256': inventory_sha, 'sha256': raw_before[0], 'bytes': raw_before[1]}
+
+
+def parse_bytes(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'duplicate captured JSON key')
+            result[key] = value
+        return result
+    return json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique,
+                      parse_constant=lambda _: (_ for _ in ()).throw(RuntimeError('Nonfinite JSON')))
+
+
+def byte_lines(raw):
+    require(0 < len(raw) <= 64 * 1024 * 1024, 'captured JSONL size bound exceeded')
+    for row in raw.splitlines(keepends=True):
+        require(0 < len(row) <= 2 * 1024 * 1024, 'captured JSONL row size bound exceeded')
+        yield parse_bytes(row)
+
+
+def stored_trace(evidence, trace, binding):
+    """Replay exact closed raw bytes; never extract or follow historical paths."""
+    recipe = evidence.read('recipe')
+    require(recipe.get('schema') in ('troop_dds_corpus_repair_recipe/2', 'troop_dds_corpus_repair_recipe/3')
+            and recipe.get('resourceMode') == (BATCH_RESOURCE_MODE if recipe['schema'].endswith('/3') else RESOURCE_MODE), 'stored traces require explicit matching resource mode')
+    descriptors = [trace[k] for k in ('input', 'output', 'receipt')]
+    storage_rows = [row.get('storage') for row in descriptors]
+    storage_keys = {'schema', 'source', 'sha256', 'bytes', 'manifestSHA256', 'member'}
+    for kind, row, storage in zip(('input', 'output', 'receipt'), descriptors, storage_rows):
+        require(set(row) == {'source', 'sha256', 'bytes', 'storage'} and isinstance(storage, dict)
+                and set(storage) == storage_keys and storage['schema'] == 'troop_dds_stored_fit_trace/1'
+                and storage['member'] == kind + ('.json' if kind == 'receipt' else '.jsonl'),
+                'stored trace descriptor/mixed representation differs')
+        t.codec_relative(row['source']); t.codec_relative(storage['source'])
+        require(type(row['bytes']) is int and 0 < row['bytes'] <= 64 * 1024 * 1024
+                and re.fullmatch('[0-9a-f]{64}', row['sha256'])
+                and type(storage['bytes']) is int and 0 < storage['bytes'] <= 65 * 1024 * 1024
+                and re.fullmatch('[0-9a-f]{64}', storage['sha256'])
+                and re.fullmatch('[0-9a-f]{64}', storage['manifestSHA256']), 'stored trace byte/hash bound differs')
+    reference = {k: storage_rows[0][k] for k in storage_keys - {'member'}}
+    require(all({k: row[k] for k in storage_keys - {'member'}} == reference for row in storage_rows),
+            'stored trace container identity differs across members')
+    require(reference['source'].endswith('/traces.zip')
+            and reference['bytes'] <= sum(row['bytes'] for row in descriptors) + 8192 + 65536 + 518,
+            'stored trace outer raw/manifest/header cap exceeded before hashing')
+    _, path = evidence.output(reference['source'], reference['sha256'])
+    require(path.stat().st_size == reference['bytes'], 'stored trace archive length differs')
+    cache_key = (stamp(path), t.digest(descriptors), t.digest(recipe), t.digest(binding))
+    if evidence.stored_cache is not None and evidence.stored_cache[0] == cache_key:
+        return evidence.stored_cache[1]
+    raw_archive = path.read_bytes()
+    require(len(raw_archive) == reference['bytes'] and hashlib.sha256(raw_archive).hexdigest() == reference['sha256'],
+            'captured stored trace archive differs')
+    # No ZIP64, comments, appended data or ignored local/central alias records.
+    require(len(raw_archive) >= 22 and raw_archive[-22:-18] == b'PK\x05\x06', 'stored trace EOCD/footer absent or appended')
+    footer = struct.unpack('<4s4H2IH', raw_archive[-22:])
+    require(footer[1:5] == (0, 0, 5, 5) and footer[-1] == 0
+            and footer[5] + footer[6] + 22 == len(raw_archive), 'stored trace ZIP footer/expansion layout differs')
+    with zipfile.ZipFile(io.BytesIO(raw_archive)) as archive:
+        entries = archive.infolist()
+        require(len(entries) == 5 and {entry.filename for entry in entries} == TRACE_MEMBERS | {'manifest.json'}
+                and len({entry.filename.casefold() for entry in entries}) == 5 and archive.comment == b'',
+                'stored trace member set missing/extra/duplicate/traversal')
+        for entry in entries:
+            require(entry.filename in TRACE_MEMBERS | {'manifest.json'} and not entry.is_dir()
+                    and entry.compress_type == zipfile.ZIP_STORED and entry.compress_size == entry.file_size
+                    and entry.flag_bits == 0 and entry.extra == b'' and entry.comment == b''
+                    and entry.extract_version == 20 and entry.create_version == 20
+                    and stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG)
+                    and entry.file_size <= (65536 if entry.filename == 'manifest.json' else
+                        8192 if entry.filename == 'worker.log' else 1024 ** 2 if entry.filename == 'receipt.json' else 64 * 1024 * 1024),
+                    'stored trace method/link/flags/member expansion differs')
+        cursor = 0
+        for entry in sorted(entries, key=lambda row: row.header_offset):
+            require(entry.header_offset == cursor, 'stored trace orphan/gapped local member')
+            local = struct.unpack('<4s5H3I2H', raw_archive[cursor:cursor + 30])
+            name_length, extra_length = local[-2:]
+            require(local[0] == b'PK\x03\x04' and local[1] == 20 and local[2] == entry.flag_bits == 0
+                    and local[3] == entry.compress_type == zipfile.ZIP_STORED
+                    and local[6:9] == (entry.CRC, entry.compress_size, entry.file_size)
+                    and extra_length == 0
+                    and raw_archive[cursor + 30:cursor + 30 + name_length] == entry.filename.encode('ascii'),
+                    'stored trace local/central descriptor differs')
+            cursor += 30 + name_length + entry.compress_size
+        require(cursor == footer[6], 'stored trace hidden local bytes or descriptor gap')
+        manifest_raw = archive.read('manifest.json')
+        require(hashlib.sha256(manifest_raw).hexdigest() == reference['manifestSHA256'], 'stored trace manifest SHA differs')
+        manifest = parse_bytes(manifest_raw)
+        require(set(manifest) == {'schema', 'complete', 'leaseId', 'sourceCommit', 'recipeSHA256',
+                    'sourceBindingsSHA256', 'fitterBindingSHA256', 'ownerNonce', 'members'}
+                and manifest['schema'] == 'troop_dds_stored_fit_trace_manifest/1' and manifest['complete'] is True
+                and isinstance(manifest['leaseId'], str) and 0 < len(manifest['leaseId']) <= 128
+                and re.fullmatch('[0-9a-f]{32}', manifest['ownerNonce'])
+                and manifest['leaseId'].startswith(manifest['ownerNonce'] + ':')
+                and manifest['sourceCommit'] == recipe['sourceCommit']
+                and manifest['recipeSHA256'] == evidence.inputs[evidence.generic['recipe']]['sha256']
+                and manifest['sourceBindingsSHA256'] == resource_digest(recipe['sourceBindings'])
+                and manifest['fitterBindingSHA256'] == resource_digest(binding)
+                and set(manifest['members']) == TRACE_MEMBERS, 'stored trace source/lease/manifest seal differs')
+        resource = evidence.resource_cache
+        require(resource is not None, 'stored native selection requires verified closed resource ledger')
+        lease = resource['leases'].get(manifest['leaseId'])
+        require(lease is not None and lease['settle'] is not None
+                and manifest['ownerNonce'] == resource['header']['bindings']['ownerNonce']
+                and (lease['admit']['phase'], lease['admit']['job']) == ('fit_batch' if resource.get('mode') == BATCH_RESOURCE_MODE else 'fit', evidence.generic['jobPrefix'].split('/')[-1]),
+                'stored source/job/settled lease differs before raw parser')
+        owned_archive = resource['files'].get(reference['source'])
+        coexistence = lease['storedTraceSeals'].get(reference['source'])
+        require(owned_archive is not None and 'mutableStage' not in owned_archive
+                and {key: owned_archive[key] for key in ('sha256', 'bytes')} == {key: reference[key] for key in ('sha256', 'bytes')}
+                and coexistence == {'archive': {key: reference[key] for key in ('sha256', 'bytes')}, 'members': manifest['members']},
+                'stored trace uncharged or raw/archive coexistence not sealed by matching fit lease')
+        captured = {}
+        parents = set()
+        for name in TRACE_MEMBERS:
+            row = manifest['members'][name]
+            require(set(row) == {'source', 'sha256', 'bytes'}, 'stored raw member descriptor differs')
+            t.codec_relative(row['source']); parents.add(row['source'].rsplit('/', 1)[0])
+            require(row['source'].endswith('/' + name) and type(row['bytes']) is int and row['bytes'] > 0
+                    and archive.getinfo(name).file_size == row['bytes']
+                    and re.fullmatch('[0-9a-f]{64}', row['sha256']), 'stored raw member original path/size/hash differs')
+            data = archive.read(name)  # ZIP checks CRC; no disk extraction.
+            require(len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['sha256'],
+                    'stored raw bytes/CRC/SHA differ')
+            captured[name] = data
+        require(parents == {reference['source'].rsplit('/', 1)[0]}, 'stored raw/container original batch parent differs')
+        for row, storage in zip(descriptors, storage_rows):
+            require(manifest['members'][storage['member']] == {k: row[k] for k in ('source', 'sha256', 'bytes')},
+                    'stored trace logical/member substitution')
+    request_rows, result_rows = list(byte_lines(captured['input.jsonl'])), list(byte_lines(captured['output.jsonl']))
+    require(request_rows and result_rows, 'stored worker trace empty')
+    header, requests = request_rows[0], request_rows[1:]
+    budget = {key: header[key] for key in ('configurations', 'starts', 'iterations')}
+    require(budget in BUDGETS and type(header['records']) is int and header['records'] == len(requests)
+            and 1 <= len(requests) <= 256 and {row['role'] for row in requests} <= {'colour', 'mask'}
+            and len({row['role'] for row in requests}) == 1, 'stored bounded request/budget/role contract differs')
+    require(lease['admit']['stage'] == BUDGETS.index(budget), 'stored source stage/budget lease differs')
+    if resource.get('mode') == BATCH_RESOURCE_MODE:
+        batch_trace_lease(evidence, manifest, reference, header, requests)
+    candidate_maximum = (3, 27, 108)[BUDGETS.index(budget)]
+    require(len(captured['input.jsonl']) <= 1024 + sum(281 if row['role'] == 'mask' else 231 for row in requests)
+            and len(captured['output.jsonl']) <= 1024 + sum((264 if row['role'] == 'mask' else 202) + 452 * candidate_maximum for row in requests)
+            and all(len(row['candidates']) <= candidate_maximum for row in result_rows[1:-1]),
+            'stored raw protocol expansion exceeds recomputed budget')
+    log_rows = list(byte_lines(captured['worker.log']))
+    require(len(log_rows) == 1 and isinstance(log_rows[0], dict)
+            and set(log_rows[0]) == {'completed', 'candidates', 'fitSeconds', 'outputSHA256'}, 'stored worker log summary differs')
+    log = log_rows[0]
+    require(type(log['completed']) is int and log['completed'] == len(request_rows) - 1
+            and type(log['candidates']) is int and log['candidates'] == sum(len(row['candidates']) for row in result_rows[1:-1])
+            and type(log['fitSeconds']) in (int, float) and math.isfinite(log['fitSeconds']) and log['fitSeconds'] >= 0
+            and log['outputSHA256'] == descriptors[1]['sha256'], 'stored worker summary count/output identity differs')
+    receipt = parse_bytes(captured['receipt.json'])
+    if resource.get('mode') == BATCH_RESOURCE_MODE:
+        batch_result_contract(request_rows, result_rows, receipt, log, descriptors, binding)
+    result = request_rows, result_rows, receipt, manifest
+    evidence.stored_cache = cache_key, result
+    return result
 
 
 class Evidence:
     def __init__(self, paths, inputs, package):
         self.paths, self.inputs, self.package = paths, inputs, package
         self.generic = package['generic']
+        t.codec_resource_caps(dict(package, namedInputs=inputs), paths)
         self.before = {name: stamp(path) for name, path in paths.items()}
         self.batch_cache = None
+        self.stored_cache = None
+        self.resource_cache = None
+        self.bundle_root = None
 
     def named(self, name, fingerprint=None, raw=False):
         require(name in self.paths, 'missing portable role ' + str(name))
@@ -243,20 +637,36 @@ def check_build(evidence, proof, recipe):
 
 def check_batch(evidence, option, payload, binding):
     trace = option['fitInputTrace']; require(trace['pathBase'] == 'corpus_output', 'unknown fit path base')
-    resolved = {}
-    for kind in ('input', 'output', 'receipt'):
-        resolved[kind] = evidence.output(trace[kind]['source'], trace[kind]['sha256'])[1]
-    cache_key = tuple(stamp(resolved[k]) for k in ('input', 'output', 'receipt'))
-    if evidence.batch_cache is None or evidence.batch_cache[0] != cache_key:
-        evidence.batch_cache = (cache_key, list(lines(resolved['input'])), list(lines(resolved['output'])), t.codec_read(resolved['receipt']))
+    stored = any('storage' in trace[k] for k in ('input', 'output', 'receipt'))
+    if stored:
+        require(all('storage' in trace[k] for k in ('input', 'output', 'receipt')), 'mixed raw/stored fit trace')
+        requests, results, receipt, manifest = stored_trace(evidence, trace, binding)
+        require(evidence.resource_cache is not None, 'stored native selection requires verified closed resource ledger')
+        lease = evidence.resource_cache['leases'].get(manifest['leaseId'])
+        require(lease is not None and lease['settle'] is not None
+                and manifest['ownerNonce'] == evidence.resource_cache['header']['bindings']['ownerNonce']
+                and (lease['admit']['phase'], lease['admit']['job'], lease['admit']['stage'])
+                    == ('fit_batch' if evidence.resource_cache.get('mode') == BATCH_RESOURCE_MODE else 'fit', evidence.generic['jobPrefix'].split('/')[-1], BUDGETS.index(option['budget'])),
+                'stored worker source/job/stage/settled lease differs')
+        input_sha, output_sha = trace['input']['sha256'], trace['output']['sha256']
+        cache_key = ('stored', trace['input']['storage']['sha256'], trace['input']['storage']['manifestSHA256'])
+        evidence.batch_cache = (cache_key, requests, results, receipt)
+    else:
+        resolved = {}
+        for kind in ('input', 'output', 'receipt'):
+            resolved[kind] = evidence.output(trace[kind]['source'], trace[kind]['sha256'])[1]
+        cache_key = tuple(stamp(resolved[k]) for k in ('input', 'output', 'receipt'))
+        if evidence.batch_cache is None or evidence.batch_cache[0] != cache_key:
+            evidence.batch_cache = (cache_key, list(lines(resolved['input'])), list(lines(resolved['output'])), t.codec_read(resolved['receipt']))
+        input_sha, output_sha = t.sha(resolved['input']), t.sha(resolved['output'])
     _, request_rows, result_rows, receipt = evidence.batch_cache
     header, requests = request_rows[0], request_rows[1:]
     require(header['schema'] == 'troop_dds_fast_bc7_fit_batch/1' and header['pixelOrder'] == 'native-bottom-up-x+4*y'
             and header['records'] == len(requests) and 1 <= len(requests) <= 256, 'bounded batch input differs')
     budget = {k: header[k] for k in ('configurations', 'starts', 'iterations')}
     require(budget in BUDGETS and budget == option['budget'], 'unreviewed/mixed fit budget')
-    require(receipt['schema'] == 'troop_dds_corpus_fit_batch_receipt/1' and receipt['inputSHA256'] == t.sha(resolved['input'])
-            and receipt['outputSHA256'] == t.sha(resolved['output']) and receipt['binding'] == binding
+    require(receipt['schema'] == 'troop_dds_corpus_fit_batch_receipt/1' and receipt['inputSHA256'] == input_sha
+            and receipt['outputSHA256'] == output_sha and receipt['binding'] == binding
             and receipt['completePageProof'] is False, 'actual fit batch receipt differs')
     command = receipt['command']
     require(command[:8] == [binding['dotnet'], 'exec', '--fx-version', '9.0.13', '--roll-forward', 'Disable', binding['worker'], 'fit']
@@ -499,7 +909,10 @@ def original_pixels(evidence, proof, target, item):
 
 def source_closure(evidence, proof, recipe, gates):
     names = evidence.generic['sources']
-    require(set(names) == SOURCES and set(proof['sourceBindings']) == SOURCES and recipe['sourceBindings'] == proof['sourceBindings'], 'exact seven-source closure differs')
+    batched = recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3'
+    allocated = batched or recipe.get('schema') == 'troop_dds_corpus_repair_recipe/2'
+    sources = SOURCES | {'corpus_resource.py'} if allocated else SOURCES
+    require(set(names) == sources and set(proof['sourceBindings']) == sources and recipe['sourceBindings'] == proof['sourceBindings'], 'exact executed-source closure differs')
     for filename, name in names.items():
         row = evidence.inputs[name]
         require(row['basis'] == 'source-export' and row['source'] == t.REL + '/conversion/' + filename
@@ -508,7 +921,11 @@ def source_closure(evidence, proof, recipe, gates):
     require(proof['codecIdentity'] == {'rawSHA256': t.sha(codec), 'originalNormalizedLFSHA256': hashlib.sha256(codec.read_bytes().replace(b'\r\n', b'\n')).hexdigest()}
             and proof['codecIdentity']['originalNormalizedLFSHA256'] == CODEC_ORIGINAL, 'raw export/original codec identity differs')
     require(proof['gateSettings'] == gates and proof['gateSettingsSHA256'] == recipe['gateSettingsSHA256'] == t.digest(gates), 'quality gates changed')
-    require(recipe['schema'] == 'troop_dds_corpus_repair_recipe/1' and recipe['sourceCommit'] == proof['sourceCommit']
+    require(recipe['schema'] == ('troop_dds_corpus_repair_recipe/3' if batched else 'troop_dds_corpus_repair_recipe/2' if allocated else 'troop_dds_corpus_repair_recipe/1')
+            and (recipe.get('resourceMode') == proof.get('resourceMode') == (BATCH_RESOURCE_MODE if batched else RESOURCE_MODE) if allocated
+                 else 'resourceMode' not in recipe and 'resourceMode' not in proof)
+            and proof['schema'] == (BATCH_RESOURCE_SCHEMA if batched else RESOURCE_SCHEMA if allocated else SCHEMA)
+            and recipe['sourceCommit'] == proof['sourceCommit']
             and re.fullmatch('[0-9a-f]{40}', proof['sourceCommit']) and proof['sourceCommit'] != '0' * 40
             and recipe['budgets'] == BUDGETS and recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse')
             and recipe['maskSecondaryPolicy'] == 'raw_alpha_sse_then_original_alpha_weighted_ba_sse', 'recipe/schema/ranking/budget differs')
@@ -552,9 +969,12 @@ def source_closure(evidence, proof, recipe, gates):
     t.check_codec_binding_inputs(evidence.inputs, evidence.package, evidence.package['producerProof'], before)
 
 
-def check_page(paths, inputs, package, proof, target, item, gates, initial, final):
+def check_page(paths, inputs, package, proof, target, item, gates, initial, final, bundle_root=None, resource=None):
     """Complete portable generic page check; all global release gates still apply."""
-    require(package['kind'] == KIND and proof.get('schema') == SCHEMA and proof.get('producerScope') == 'generic_corpus', 'pilot/generic contract relabeling')
+    batched = proof.get('schema') == BATCH_RESOURCE_SCHEMA
+    allocated = batched or proof.get('schema') == RESOURCE_SCHEMA
+    require(package['kind'] == KIND and proof.get('schema') == (BATCH_RESOURCE_SCHEMA if batched else RESOURCE_SCHEMA if allocated else SCHEMA)
+            and proof.get('producerScope') == 'generic_corpus', 'pilot/generic contract relabeling')
     require(proof.get('passed') is True and proof.get('DIAGNOSTIC_ONLY') is False and proof.get('nativePayloadProof') is True
             and proof.get('sourceInputsBeforeAfterStable') is True and proof.get('liveAcceptance') == 'PENDING', 'actual native page proof incomplete')
     require(proof['source']['sha256'] == item['oldSHA256'] and proof['source']['logicalWidth'] == item['logicalWidth']
@@ -563,9 +983,17 @@ def check_page(paths, inputs, package, proof, target, item, gates, initial, fina
             and all(proof['candidate'][k] is True for k in ('headerUnchanged', 'allBlocksExactlySelected', 'changedSetExactlyListed')),
             'original layout/final candidate proof differs')
     evidence = Evidence(paths, inputs, package)
+    evidence.bundle_root = bundle_root
     require(evidence.generic['jobPrefix'] == 'jobs/' + item['oldSHA256'], 'producer job namespace differs')
     recipe = evidence.read('recipe'); require(inputs[evidence.generic['recipe']]['sha256'] == proof['recipeSHA256'], 'actual recipe binding differs')
     source_closure(evidence, proof, recipe, gates)
+    if allocated:
+        resource = resource if resource is not None else resource_package_closure(evidence, recipe, initial, final, proof)
+        evidence.resource_cache = resource
+        lease = resource['leases'].get(proof.get('resourceLeaseId'))
+        require(lease is not None and lease['settle'] is not None
+                and (lease['admit']['phase'], lease['admit']['job'], lease['admit']['stage']) == ('page_publish', item['oldSHA256'], None),
+                'native page proof lacks exact settled publication lease')
     census = evidence.read('cohorts'); alias_rows(proof, item, initial, final, census)
     require(proof['source']['path'] == proof['aliases'][0]['context']['source'], 'canonical original source alias differs')
     binding = check_build(evidence, proof, recipe)
@@ -676,11 +1104,237 @@ def expected_disk_plan(evidence, recipe, initial):
             'maximumBlocksPerStage': recipe['maximumBlocksPerStage'], 'requestCeilingPerStage': requests}
 
 
+def resource_phase_bounds(evidence, recipe, initial):
+    """Independently derive all permitted stage ceilings from captured scope."""
+    records, census = evidence.read('artInventory'), evidence.read('cohorts')
+    final_gates = t.literal_assignment(evidence.named(evidence.generic['sources']['corpus_repair.py']), 'FINAL_GATES')
+    by_sha = {}
+    for row in initial['files']:
+        by_sha.setdefault(row['oldSHA256'], []).append(row)
+    jobs = {}
+    for cohort in census['cohorts']:
+        fingerprint = cohort['sourcePNG_SHA256']; rows = sorted(by_sha[fingerprint], key=lambda row: row['target'])
+        contexts = {alias['source']: alias for alias in cohort['aliases']}
+        roles = sorted({row['role'] for row in rows}); role = 'mask' if 'mask' in roles else 'colour'
+        aliases = [{'role': row['role'], 'context': contexts[row['source']]} for row in rows]
+        paired = sorted({alias['context']['pairedOriginalColourSHA256'] for alias in aliases if role == 'mask'})
+        jobs[fingerprint] = {'source_sha256': fingerprint, 'role': role, 'alias_roles': roles,
+            'current_dds_sha256': rows[0]['newSHA256'], 'aliases': aliases, 'paired_original_colour_sha256': paired,
+            'joint_original_alpha_contexts_required': len(paired) > 1,
+            'original_alpha_equivalence': 'UNMEASURED_REQUIRES_EXACT_PIXEL_PROOF',
+            'physical_dimensions': [rows[0]['width'], rows[0]['height']], 'one_shared_output_sha256_required': True,
+            'producer_proof_schema': 'troop_dds_owned_block_repair_proof/1' if role == 'mask' else 'troop_dds_colour_repair/1',
+            'selection_policy': 'explicit_mask_policy_required' if role == 'mask' else 'hard_eligible_class_preserving_min_black_white_sse',
+            'fit_context_policy': 'original contexts individually; union candidates then jointly score', 'final_gates': final_gates}
+    frame_visits = sum(alias['context']['frameContext']['rowCount'] for job in jobs.values() for alias in job['aliases'] if alias['context']['frameContext']['kind'] == 'standing')
+    for path, descriptor in records.items():
+        if path.endswith('/frames.tsv'):
+            with evidence.original(path, descriptor['sha256']).open(encoding='utf-8-sig') as stream:
+                frame_visits += max(0, sum(1 for _ in stream) - 1)
+    paths = {row['target']: row['payloadBytes'] + 148 for row in initial['files']}
+    converted = {row['source'] for row in initial['files']}
+    paths.update({path: descriptor['bytes'] for path, descriptor in records.items() if path not in converted})
+    parents = {'art'}
+    for path in paths:
+        parents.update('art/' + parent.as_posix() for parent in Path(path).parents if parent != Path('.'))
+    event, temporary = 8 * 1024 ** 2, recipe['diskPolicy']['temporaryBytes']
+    bounds = {('shared_tree', None, None): {'logicalBytes': event + sum(paths.values()) + temporary,
+                                          'fileSlots': len(paths) + 2, 'directorySlots': len(parents)},
+              ('checkpoint', None, None): {'logicalBytes': event + len(initial['files']) * 65536 + 65536,
+                                         'fileSlots': 1, 'directorySlots': 0},
+              ('finalizer', None, None): {'logicalBytes': event + frame_visits * 16384 + len(initial['files']) * 65536 + 128 * 1024 ** 2 + temporary,
+                                        'fileSlots': 180, 'directorySlots': 0}}
+    for fingerprint, job in jobs.items():
+        width, height = job['physical_dimensions']; page = width * height; blocks = page // 16
+        contexts = max(1, len(job['paired_original_colour_sha256'])) if job['role'] == 'mask' else 1
+        frames = sum(alias['context']['frameContext']['rowCount'] for alias in job['aliases'])
+        bounds[('job_setup_official', fingerprint, None)] = {'logicalBytes': event + 6 * (page + 148)
+            + 6 * (page + page // 1000 + 65536) + page * 4 + page // 100 + 65536
+            + (contexts * page if job['role'] == 'mask' else 0) + 6 * 1024 ** 2 + temporary,
+            'fileSlots': contexts + 21, 'directorySlots': 8}
+        for stage in range(4):
+            bounds[('frame_gate', fingerprint, stage)] = {'logicalBytes': event + frames * 16384 * 2 + 65536, 'fileSlots': 2, 'directorySlots': 0}
+        count = min(recipe['maximumBlocksPerStage'], blocks)
+        requests, batches = count * contexts, ((count + 255) // 256) * contexts
+        for stage, candidates in enumerate((3, 27, 108)):
+            raw = requests * ((202 if job['role'] == 'colour' else 264) + 452 * candidates + (231 if job['role'] == 'colour' else 281))
+            raw += batches * (1024 + 238 + 1024 ** 2 + 8192)
+            bounds[('fit', fingerprint, stage)] = {'logicalBytes': event + 2 * raw + batches * (65536 + 4096 + event)
+                + 3 * recipe['diskPolicy']['cacheMaximumBytes'] + 4 * 1024 ** 2 + temporary,
+                'fileSlots': batches * 5 + 5, 'directorySlots': batches + 1}
+        bounds[('page_publish', fingerprint, None)] = {'logicalBytes': event + page + 148 + page // 4
+            + blocks * (16384 + 160 * len(job['aliases'])) * 3 + frames * 16384 + len(json.dumps(job).encode()) * 4
+            + 16 * 1024 ** 2 + temporary, 'fileSlots': 6, 'directorySlots': 0}
+    return bounds, jobs
+
+
+def common_resource_key(evidence):
+    common = ('recipe', 'initialMapping', 'finalMapping', 'artInventory', 'cohorts', 'diskPlan',
+              'corpusReceipt', 'before', 'after', 'supplemental', 'resourceLedger')
+    roles = {key: evidence.inputs[evidence.generic[key]] for key in common}
+    roles['sources'] = {key: evidence.inputs[name] for key, name in evidence.generic['sources'].items()}
+    roles['recipeInputs'] = {key: evidence.inputs[name] for key, name in evidence.generic['recipeInputs'].items()}
+    roles['outputs'] = {key: evidence.inputs[name] for key, name in evidence.generic['outputs'].items()}
+    # Roles use portable source/basis/SHA/length; actual mapped paths are also
+    # bound, since an otherwise equal role cannot switch its backing namespace.
+    names = {evidence.generic[key] for key in common} | set(evidence.generic['sources'].values())
+    names.update(evidence.generic['recipeInputs'].values()); names.update(evidence.generic['outputs'].values())
+    paths = sorted(str(evidence.paths[name]) for name in names)
+    return t.digest({'roles': roles, 'paths': paths, 'bundleRoot': str(evidence.bundle_root)})
+
+
+def resource_output_membership(evidence, resource):
+    outputs = evidence.generic['outputs']
+    expected = {name for name in resource['files'] if not name.startswith('art/')} | {'CORPUS_RECEIPT.json'}
+    require('CORPUS_RECEIPT.json' not in resource['files'] and set(outputs) == expected
+            and outputs['CORPUS_RECEIPT.json'] == evidence.generic['corpusReceipt'],
+            'resource terminal outputs missing/extra or post-footer receipt substituted')
+    for name in outputs:
+        t.codec_relative(name)
+
+
+def resource_package_closure(evidence, recipe, initial, final, proof):
+    if recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3':
+        return batch_resource_package_closure(evidence, recipe, initial, final, proof)
+    global _resource_closure_cache
+    baseline_path = evidence.named(evidence.generic['recipeInputs']['baselineIndex'])
+    captured_root = baseline_path.parent.parent
+    output_root = recipe['outputRoot'].replace('\\', '/')
+    require(recipe.get('schema') == 'troop_dds_corpus_repair_recipe/2' and recipe.get('resourceMode') == RESOURCE_MODE
+            and recipe['treeMode'] == 'copy' and (output_root == EXTERNAL or output_root == captured_root.as_posix())
+            and captured_root.name == 'bc7-dds-20261012' and captured_root.parent.name == '_work',
+            'allocated resource mode/root/shared copy not explicit')
+    require(set(evidence.generic['sources']) == SOURCES | {'corpus_resource.py'}
+            and set(recipe['sourceBindings']) == SOURCES | {'corpus_resource.py'}, 'resource helper missing from executed-source inventory')
+    require(recipe['expectedCounts'] == {'mapped_paths': 983, 'source_sha_groups': 817,
+                'failed_source_jobs': 338, 'affected_alias_paths': 407}
+            and len(final['files']) == 983 and len(final['metadata']) == 168, 'resource mode cannot shorten corpus/finalizer scope')
+    cache_key = common_resource_key(evidence)
+    active_closure = getattr(t, '_codec_closure', None)
+    if active_closure is not None and _resource_closure_cache is not None and _resource_closure_cache[0] is active_closure:
+        require(cache_key == _resource_closure_cache[1], 'common closed resource identities differ across corpus packages')
+        evidence.resource_cache = _resource_closure_cache[2]
+        return evidence.resource_cache
+    computed = evidence.read('diskPlan')
+    require(set(computed) == {'schema', 'resourceMode', 'worstCasePlan', 'sharedTreeUpperBound', 'finalizerUpperBound',
+                'policy', 'allocationUnitBytes', 'completionWithinQuotaGuaranteed', 'compressionSavingsAssumed', 'hardlinkSavingsAssumed'}
+            and computed['schema'] == 'troop_dds_corpus_disk_plan/2' and computed['resourceMode'] == RESOURCE_MODE
+            and computed['completionWithinQuotaGuaranteed'] is False and computed['compressionSavingsAssumed'] is False
+            and computed['hardlinkSavingsAssumed'] is False and computed['policy'] == recipe['diskPolicy'],
+            'allocated plan relabeling/guarantee/savings differs')
+    require(computed['worstCasePlan'] == expected_disk_plan(evidence, recipe, initial), 'resource mode discarded/reduced original worstcase scope')
+    unit = computed['allocationUnitBytes']; resource_policy(recipe['diskPolicy'], unit)
+    require(type(recipe['maximumBlocksPerStage']) is int and 1 <= recipe['maximumBlocksPerStage'] <= 1048576
+            and type(recipe['stageSeconds']) in (int, float) and 0 < recipe['stageSeconds'] <= 3600
+            and recipe['diskPolicy']['temporaryBytes'] >= computed['worstCasePlan']['peakTemporaryBytes'], 'resource work caps/reserve understate original scope')
+    bounds, jobs = resource_phase_bounds(evidence, recipe, initial)
+    for phase, field in (('shared_tree', 'sharedTreeUpperBound'), ('finalizer', 'finalizerUpperBound')):
+        raw = bounds[(phase, None, None)]
+        expected = resource_upper(raw['logicalBytes'], raw['fileSlots'], raw['directorySlots'], unit, recipe['diskPolicy']['directoryEntryReserveBytes'])
+        require(computed[field] == expected, 'resource phase plan undercomputed: ' + phase)
+    require(recipe['diskPolicy']['finalizerReserveBytes'] >= computed['finalizerUpperBound']['allocatedBytes'], 'complete finalizer reserve inadequate')
+    corpus = evidence.read('corpusReceipt'); reference = corpus['resourceLedger']
+    require(set(reference) == {'source', 'sha256', 'bytes', 'settledLeases', 'mode'} and reference['source'] == 'RESOURCE_LEDGER.jsonl'
+            and reference['mode'] == RESOURCE_MODE and type(reference['settledLeases']) is int, 'closed resource ledger descriptor differs')
+    name, ledger_path = evidence.output(reference['source'], reference['sha256'])
+    require(evidence.generic.get('resourceLedger') == name and ledger_path.stat().st_size == reference['bytes'], 'portable resource ledger identity differs')
+    expected_bindings = {'sourceCommit': recipe['sourceCommit'], 'recipeSHA256': evidence.inputs[evidence.generic['recipe']]['sha256'],
+        'sourceBindingsSHA256': resource_digest(recipe['sourceBindings']), 'fitterBindingSHA256': resource_digest(recipe['fitter'])}
+    resource = resource_ledger(ledger_path, recipe, expected_bindings, bounds)
+    resource_output_membership(evidence, resource)
+    require(resource['header']['allocationUnitBytes'] == unit and resource['settledLeases'] == reference['settledLeases'], 'resource closed unit/settled count differs')
+    admitted = [lease['admit'] for lease in resource['leases'].values()]
+    cursor = 0
+    def take(phase, job=None, stage=None):
+        nonlocal cursor
+        require(cursor < len(admitted) and (admitted[cursor]['phase'], admitted[cursor]['job'], admitted[cursor]['stage']) == (phase, job, stage),
+                'resource serial complete corpus phase/job/stage coverage differs')
+        row = admitted[cursor]; cursor += 1; return row
+    take('shared_tree')
+    for job in sorted(jobs.values(), key=lambda row: (row['role'] == 'mask', row['source_sha256'])):
+        fingerprint = job['source_sha256']
+        final_rows = [row for row in final['files'] if row['oldSHA256'] == fingerprint]
+        require(final_rows and all(row.get('corpusRepair') == final_rows[0].get('corpusRepair') for row in final_rows), 'resource job proof reference omitted/diverged')
+        declaration = final_rows[0]['corpusRepair']
+        _, path = evidence.output(declaration['proof'], declaration['proofSHA256'])
+        page = t.codec_read(path)
+        require(page.get('schema') == RESOURCE_SCHEMA and page.get('resourceMode') == RESOURCE_MODE
+                and page.get('passed') is True and page.get('nativePayloadProof') is True
+                and page['source']['sha256'] == fingerprint and page['sourceCommit'] == recipe['sourceCommit']
+                and page['recipeSHA256'] == expected_bindings['recipeSHA256'], 'resource job native proof identity/version differs')
+        stages = page['stages']
+        require(1 <= len(stages) <= 4 and all(type(stage['stage']) is int for stage in stages)
+                and [stage['stage'] for stage in stages] == list(range(len(stages)))
+                and all(stage['gates']['passed'] is (number == len(stages) - 1) for number, stage in enumerate(stages)),
+                'resource original stage/result coverage differs')
+        take('job_setup_official', fingerprint)
+        for number in range(len(stages)):
+            take('frame_gate', fingerprint, number)
+            if number < len(stages) - 1:
+                take('fit', fingerprint, number)
+        publication = take('page_publish', fingerprint)
+        require(publication['leaseId'] == page['resourceLeaseId'], 'resource proof publication lease substituted')
+        take('checkpoint')
+    take('finalizer')
+    require(cursor == len(admitted), 'resource ledger extra phase/jobs')
+    # Every immutable terminal owned file has a portable byte identity. The
+    # ledger itself binds its prior prefix; the final corpus receipt is the
+    # documented separately bound control-reserve exception.
+    art_records = evidence.read('artInventory')
+    expected_art = {row['target']: row['newSHA256'] for row in final['files']}
+    expected_metadata = {row['source']: row for row in final['metadata']}
+    require(len(expected_metadata) == 168 and all(row['target'] == path for path, row in expected_metadata.items()), 'finalized metadata identities/targets differ')
+    registry = t.codec_read(evidence.named(evidence.generic['recipeInputs']['registryAudit']))
+    metadata_scope = {row['path']: row['sha256'] for key in ('manifests', 'hashInventories') for row in registry[key]}
+    metadata_scope.update({row['path']: row['sha256'] for row in registry['heraldryRegistries'] if Path(row['path']).name != 'standing-frames.tsv'})
+    require(len(metadata_scope) == 168 and {key: row['oldSHA256'] for key, row in expected_metadata.items()} == metadata_scope,
+            'resource finalizer metadata scope changed')
+    converted = {row['source'] for row in final['files']}
+    expected_art.update({path: descriptor['sha256'] for path, descriptor in art_records.items() if path not in converted})
+    expected_art.update({path: row['newSHA256'] for path, row in expected_metadata.items()})
+    converted_targets = {row['target'] for row in final['files']}
+    for path, descriptor in resource['files'].items():
+        if path == 'RESOURCE_LEDGER.jsonl':
+            continue
+        require(descriptor['sha256'] is not None and 'mutableStage' not in descriptor, 'terminal mutable file cannot promote')
+        if path.startswith('art/'):
+            relative = path[4:]
+            require(relative in expected_art and descriptor['sha256'] == expected_art[relative], 'terminal shared tree member/hash differs')
+            if relative in converted_targets or relative in expected_metadata:
+                require(evidence.bundle_root is not None, 'resource tree closure requires actual bundle context')
+                actual = t.secure(evidence.bundle_root, relative)
+            else:
+                actual = evidence.original(relative, descriptor['sha256'])
+            require(t.codec_stamp(actual, descriptor['sha256'], descriptor['bytes'])[0] == descriptor['sha256'],
+                    'terminal shared tree allocation source bytes/length differ from actual bundle')
+        else:
+            _, retained = evidence.output(path, descriptor['sha256'])
+            require(retained.stat().st_size == descriptor['bytes'], 'terminal retained proof/cache length differs')
+    require({path[4:] for path in resource['files'] if path.startswith('art/')} == set(expected_art), 'terminal shared tree incomplete/extra')
+    evidence.resource_cache = resource
+    if active_closure is not None:
+        _resource_closure_cache = active_closure, cache_key, resource
+    return resource
+
+
 def corpus_closure(evidence, initial, final, proof):
     """Bind real receipts, complete aliases and raw-alpha reports, not PASS labels."""
+    global _corpus_closure_cache
     recipe = evidence.read('recipe'); corpus = evidence.read('corpusReceipt'); supplemental = evidence.read('supplemental')
     before, after = evidence.read('before'), evidence.read('after')
-    require(corpus['schema'] == 'troop_dds_corpus_repair_receipt/1' and corpus['passed'] is True and corpus['liveAcceptance'] == 'PENDING'
+    batched = recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3'
+    allocated = batched or recipe.get('schema') == 'troop_dds_corpus_repair_recipe/2'
+    active_closure = getattr(t, '_codec_closure', None)
+    common_key = common_resource_key(evidence) if allocated else None
+    proof_identity = {key: proof[key] for key in ('sourceCommit', 'recipeSHA256', 'gateSettingsSHA256')}
+    if allocated and active_closure is not None and _corpus_closure_cache is not None and _corpus_closure_cache[0] is active_closure:
+        require(common_key == _corpus_closure_cache[1] and proof_identity == _corpus_closure_cache[2],
+                'whole corpus common roles/source/gates substituted between page groups')
+        evidence.resource_cache = _corpus_closure_cache[3]
+        return
+    require(corpus['schema'] == ('troop_dds_corpus_repair_receipt/3' if batched else 'troop_dds_corpus_repair_receipt/2' if allocated else 'troop_dds_corpus_repair_receipt/1')
+            and (corpus.get('resourceMode') == (BATCH_RESOURCE_MODE if batched else RESOURCE_MODE) if allocated else 'resourceMode' not in corpus)
+            and corpus['passed'] is True and corpus['liveAcceptance'] == 'PENDING'
             and corpus['sourceCommit'] == proof['sourceCommit'] and corpus['recipeSHA256'] == proof['recipeSHA256']
             and corpus['mappingSHA256'] == evidence.inputs[evidence.generic['finalMapping']]['sha256']
             and corpus['allInputBindingsUnchanged'] is True and before == after and before
@@ -733,8 +1387,13 @@ def corpus_closure(evidence, initial, final, proof):
             require(0 <= metrics['max'] <= 64 and 0 <= metrics['mae'] <= 2 and 0 <= metrics['p99'] <= 24, 'raw final alpha gate RED')
     require(observed == masks and len(observed) == supplemental['uniqueActualMaskDecodes'], 'raw mask source/candidate coverage differs')
     computed = evidence.read('diskPlan')
-    require(computed == expected_disk_plan(evidence, recipe, initial), 'computed cumulative disk plan differs from original scope')
-    output_budget(recipe, computed)
+    if allocated:
+        resource_package_closure(evidence, recipe, initial, final, proof)
+        if active_closure is not None:
+            _corpus_closure_cache = active_closure, common_key, proof_identity, evidence.resource_cache
+    else:
+        require(computed == expected_disk_plan(evidence, recipe, initial), 'computed cumulative disk plan differs from original scope')
+        output_budget(recipe, computed)
 
 
 def verify_package(stage, baseline, item, gates, binding):
@@ -746,6 +1405,7 @@ def verify_package(stage, baseline, item, gates, binding):
             and package['gateSettings'] == gates and package['gateSettingsSHA256'] == t.digest(gates), 'package original context/gates differ')
     paths = t.codec_inputs(stage, baseline, package); inputs = package['namedInputs']; generic = package['generic']
     proof = t.codec_read(paths[package['producerProof']]); evidence = Evidence(paths, inputs, package)
+    evidence.bundle_root = stage / 'bundle'
     initial, final = evidence.read('initialMapping'), evidence.read('finalMapping')
     require(generic['proofRelative'] == generic['jobPrefix'] + '/receipt.json', 'actual proof output path differs')
     rows = [r for r in final['files'] if r['oldSHA256'] == item['oldSHA256']]
@@ -755,7 +1415,8 @@ def verify_package(stage, baseline, item, gates, binding):
     target = t.secure(stage / 'bundle', item['target'])
     require(t.sha(target) == item['newSHA256'], 'exact bundled DDS hash differs')
     corpus_closure(evidence, initial, final, proof)
-    result = check_page(paths, inputs, package, proof, target, item, gates, initial, final)
+    result = check_page(paths, inputs, package, proof, target, item, gates, initial, final,
+                        bundle_root=stage / 'bundle', resource=evidence.resource_cache)
     evidence.close()
     require(t.codec_package(stage, derived)[0] == package and t.codec_inputs(stage, baseline, package) == paths,
             'package declaration changed before/end')
@@ -796,3 +1457,674 @@ def aggregate(root, binding, mapping, mapping_sha):
         files.update(package_files)
     t.codec_ref(root, binding)
     return result, files
+
+
+# PRIVATE /3 PROTOTYPE. Original /1 and /2 functions above are retained.
+
+def batch_upper(policy, unit, batch=None):
+    """Independent prospective scope/batch allocation, with no saving claim."""
+    logical = 8 * 1024 ** 2 + 3 * policy['cacheMaximumBytes'] + 4 * 1024 ** 2 + policy['temporaryBytes']
+    files, directories = 5, 1
+    if batch is not None:
+        logical += 2 * (batch['inputMaximumBytes'] + batch['outputMaximumBytes'] + 1024 ** 2 + 8192) + 65536 + 518
+        files, directories = 10, 2
+    return resource_upper(logical, files, directories, unit, policy['directoryEntryReserveBytes'])
+
+
+def batch_declaration(batch, scope):
+    require(type(batch) is dict and set(batch) == {'index', 'recordCount', 'role', 'requestIdsSHA256',
+                'inputMaximumBytes', 'outputMaximumBytes'}
+            and type(batch['index']) is int and batch['index'] == scope['usedBatches']
+            and type(batch['recordCount']) is int and 1 <= batch['recordCount'] <= 256
+            and batch['role'] == scope['role'] and re.fullmatch('[0-9a-f]{64}', batch['requestIdsSHA256'])
+            and all(type(batch[k]) is int and 1 <= batch[k] <= 64 * 1024 ** 2
+                    for k in ('inputMaximumBytes', 'outputMaximumBytes'))
+            and scope['usedRequests'] + batch['recordCount'] <= scope['maximumRequests']
+            and scope['usedBatches'] < scope['maximumBatches'], 'batch request/index/byte/role/aggregate declaration differs')
+
+
+def batch_scope_event(row, active, scope, scopes, expected_scopes, header, mutable):
+    event = row['event']
+    require(active is None and row['schema'] == 'troop_dds_allocated_batch_ledger/1', 'scope transition overlaps active lease')
+    if event == 'fit_scope_begin':
+        require(set(row) == {'schema', 'event', 'stageScopeId', 'job', 'stage', 'role', 'maximumRequests',
+                    'maximumBatches', 'budget', 'sequence', 'policySHA256', 'bindings'}
+                and scope is None and not mutable and (row['job'], row['stage']) in expected_scopes
+                and type(row['stage']) is int and 0 <= row['stage'] < 3
+                and row['stageScopeId'] == header['bindings']['ownerNonce'] + ':' + str(row['sequence'])
+                and row['stageScopeId'] not in scopes, 'fit scope identity/job/stage/owner differs')
+        expected = expected_scopes[(row['job'], row['stage'])]
+        require({key: row[key] for key in ('role', 'maximumRequests', 'maximumBatches', 'budget')} == expected
+                and resource_digest(row['budget']) == resource_digest(BUDGETS[row['stage']])
+                and all(type(row[key]) is int and row[key] > 0 for key in ('maximumRequests', 'maximumBatches')),
+                'fit scope original role/budget/request bounds changed')
+        scope = dict(row, usedRequests=0, usedBatches=0, opened=False, closed=False, ended=False)
+        scopes[row['stageScopeId']] = scope
+        return scope
+    require(set(row) == {'schema', 'event', 'stageScopeId', 'job', 'stage', 'usedRequests', 'usedBatches',
+                'passed', 'sequence', 'policySHA256', 'bindings'}
+            and scope is not None and scope['closed'] and not mutable and row['passed'] is True
+            and (row['stageScopeId'], row['job'], row['stage']) == (scope['stageScopeId'], scope['job'], scope['stage'])
+            and all(type(row[key]) is int and row[key] == scope[key] for key in ('usedRequests', 'usedBatches')),
+            'fit scope ended before immutable cache closure or count differs')
+    scope['ended'] = True
+    return None
+
+
+def batch_phase_context(row, scope, mutable):
+    phase = row['phase']
+    scoped = phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close')
+    if not scoped:
+        require(phase in ('shared_tree', 'job_setup_official', 'frame_gate', 'page_publish', 'checkpoint', 'finalizer')
+                and scope is None and not mutable and row['stageScopeId'] is None and row['batch'] is None,
+                'nonfit phase inside active cache scope or hidden batch')
+        return
+    require(scope is not None and (row['stageScopeId'], row['job'], row['stage'])
+            == (scope['stageScopeId'], scope['job'], scope['stage']), 'sublease stage owner/job/stage substituted')
+    if phase == 'fit_stage_open':
+        require(not scope['opened'] and not mutable and row['batch'] is None, 'scope open duplicated/out of order')
+    elif phase == 'fit_stage_close':
+        require(scope['opened'] and not scope['closed'] and mutable and row['batch'] is None, 'scope close outside live cache')
+    else:
+        require(scope['opened'] and not scope['closed'] and mutable, 'batch lacks live admitted cache scope')
+        batch_declaration(row['batch'], scope)
+
+
+def batch_protocol_identity(header, requests):
+    """Independent exact worker /1 input and budget-aware output grammar caps."""
+    budget = {k: header[k] for k in ('configurations', 'starts', 'iterations')}
+    require(budget in BUDGETS and set(header) == {'schema', 'pixelOrder', 'records', 'configurations', 'starts', 'iterations'}
+            and all(type(budget[k]) is int for k in ('starts', 'iterations'))
+            and type(budget['configurations']) is list
+            and all(type(row) is list and len(row) == 3 and all(type(x) is int for x in row) for row in budget['configurations'])
+            and header['schema'] == 'troop_dds_fast_bc7_fit_batch/1'
+            and header['pixelOrder'] == 'native-bottom-up-x+4*y' and type(header['records']) is int
+            and header['records'] == len(requests) and 1 <= len(requests) <= 256, 'actual batch header/budget count differs')
+    stage = BUDGETS.index(budget)
+    input_size = len(json.dumps(header, separators=(',', ':')).encode()) + 1
+    output_size = (698, 699, 773)[stage]
+    identifiers, roles = [], set()
+    for request in requests:
+        role, identifier = request['role'], request['id']
+        require(role in ('colour', 'mask') and type(identifier) is str and 1 <= len(identifier) <= 240
+                and all(33 <= ord(c) <= 126 for c in identifier) and identifier not in identifiers
+                and set(request) == ({'id', 'role', 'rgbaHex'} | ({'pairedAlphaHex'} if role == 'mask' else set()))
+                and re.fullmatch('[0-9a-f]{128}', request['rgbaHex'])
+                and (role != 'mask' or re.fullmatch('[0-9a-f]{32}', request['pairedAlphaHex'])), 'actual ordered request/layout/role differs')
+        identifiers.append(identifier); roles.add(role)
+        input_size += len(json.dumps(request, separators=(',', ':')).encode()) + 1
+        width = 64 if re.fullmatch('[0-9a-f]{64}', identifier) else 6 * len(identifier)
+        output_size += (202 if role == 'colour' else 264) - 64 + width + 452 * (3, 27, 108)[stage]
+    require(len(roles) == 1 and max(input_size, output_size) <= 64 * 1024 ** 2, 'mixed/overlarge actual batch grammar')
+    return {'recordCount': len(requests), 'role': next(iter(roles)), 'requestIdsSHA256': resource_digest(identifiers),
+            'inputMaximumBytes': input_size, 'outputMaximumBytes': output_size}, stage
+
+
+def batch_trace_lease(evidence, manifest, reference, header, requests):
+    resource = evidence.resource_cache
+    require(resource is not None and resource.get('mode') == 'allocated_batch_stored_traces', 'batch trace lacks new verified ledger')
+    lease = resource['leases'].get(manifest['leaseId'])
+    require(lease is not None and lease['settle'] is not None and lease['admit']['phase'] == 'fit_batch', 'batch archive lease not settled')
+    scope = resource['scopes'].get(lease['admit']['stageScopeId'])
+    require(scope is not None and scope['ended'] and scope['closed']
+            and (scope['job'], scope['stage']) == (evidence.generic['jobPrefix'].split('/')[-1], lease['admit']['stage']),
+            'archive source/job/scope closure differs')
+    actual, stage = batch_protocol_identity(header, requests)
+    require({k: lease['admit']['batch'][k] for k in actual} == actual and stage == scope['stage']
+            and scope['budget'] == {k: header[k] for k in ('configurations', 'starts', 'iterations')},
+            'actual raw request digest/count/caps/budget differ from admitted batch')
+    owned = resource['files'].get(reference['source'])
+    seal = lease['storedTraceSeals'].get(reference['source'])
+    require(owned is not None and 'mutableStage' not in owned and {k: owned[k] for k in ('sha256', 'bytes')}
+            == {k: reference[k] for k in ('sha256', 'bytes')}
+            and seal == {'archive': {k: reference[k] for k in ('sha256', 'bytes')}, 'members': manifest['members']},
+            'batch trace charged membership/coexistence differs')
+    return lease
+
+
+def batch_candidate_decode(payload):
+    """Scalar mode4/5 replay of one retained block; no native codec or image IO."""
+    require(type(payload) is bytes and len(payload) == 16, 'retained candidate exact native payload length differs')
+    word, offset = int.from_bytes(payload, 'little'), 0
+    def get(bits):
+        nonlocal offset
+        value = (word >> offset) & ((1 << bits) - 1)
+        offset += bits
+        return value
+    mode = 0
+    while get(1) == 0:
+        mode += 1
+        require(mode <= 7, 'retained candidate reserved BC7 mode')
+    require(mode in (4, 5), 'retained candidate unsupported BC7 mode')
+    rotation = get(2)
+    selector = get(1) if mode == 4 else 0
+    cb, ab = (5, 6) if mode == 4 else (7, 8)
+    vector = [[0] * 3 for _ in range(2)]
+    for channel in range(3):
+        for endpoint in range(2):
+            vector[endpoint][channel] = get(cb)
+    scalar = [[get(ab)], [get(ab)]]
+    streams = [[get(bits - (i == 0)) for i in range(16)] for bits in (2, 3 if mode == 4 else 2)]
+    vb, sb = ((2, 3) if selector == 0 else (3, 2)) if mode == 4 else (2, 2)
+    vi, si = streams if selector == 0 else streams[::-1]
+    def palette(endpoints, precision, index_bits):
+        expanded = [[((v << (8 - precision)) | ((v << (8 - precision)) >> precision))
+                     for v in row] for row in endpoints]
+        weights = (0, 21, 43, 64) if index_bits == 2 else (0, 9, 18, 27, 37, 46, 55, 64)
+        return [[((64 - w) * a + w * b + 32) >> 6 for a, b in zip(*expanded)] for w in weights]
+    vp, sp = palette(vector, cb, vb), palette(scalar, ab, sb)
+    pixels = []
+    for i in range(16):
+        pixel = vp[vi[i]] + sp[si[i]]
+        if rotation:
+            pixel[rotation - 1], pixel[3] = pixel[3], pixel[rotation - 1]
+        pixels.extend(pixel)
+    require(offset == 128, 'retained candidate BC7 bit count differs')
+    return bytes(pixels), [mode, rotation, selector]
+
+
+def batch_result_contract(request_rows, result_rows, receipt, log, descriptors, binding):
+    """Validate all /3 retained records before cache admission, including nonwinners."""
+    header, requests = request_rows[0], request_rows[1:]
+    budget = {k: header[k] for k in ('configurations', 'starts', 'iterations')}
+    maximum = (3, 27, 108)[BUDGETS.index(budget)]
+    require(len(result_rows) == len(requests) + 2, 'retained batch result count differs')
+    first, footer = result_rows[0], result_rows[-1]
+    require(type(first) is dict and set(first) == {'schema', 'inputSHA256', 'binarySHA256', 'runtimeVersion',
+                'jitPolicy', 'records', 'pixelOrder', 'configurations', 'starts', 'iterations'}
+            and first['schema'] == 'troop_dds_fast_bc7_fit_results/1'
+            and first['inputSHA256'] == descriptors[0]['sha256'] and first['binarySHA256'] == binding['binarySHA256']
+            and first['runtimeVersion'] == '9.0.13' and first['jitPolicy'] == '0'
+            and first['pixelOrder'] == header['pixelOrder'] and type(first['records']) is int
+            and first['records'] == len(requests)
+            and resource_digest({k: first[k] for k in budget}) == resource_digest(budget),
+            'retained batch header/binary/runtime/budget differs')
+    require(type(footer) is dict and set(footer) == {'schema', 'inputSHA256', 'binarySHA256',
+                'completed', 'candidates', 'fitSeconds', 'batchSeconds'}
+            and footer['schema'] == 'troop_dds_fast_bc7_batch_complete/1'
+            and footer['inputSHA256'] == descriptors[0]['sha256'] and footer['binarySHA256'] == binding['binarySHA256']
+            and type(footer['completed']) is int and footer['completed'] == len(requests) == log['completed']
+            and type(footer['candidates']) is int and footer['candidates'] == log['candidates']
+            and all(type(footer[k]) in (int, float) and math.isfinite(footer[k]) and footer[k] >= 0
+                    for k in ('fitSeconds', 'batchSeconds'))
+            and footer['fitSeconds'] == log['fitSeconds'], 'retained footer/log count or finite timings differ')
+    require(receipt['inputSHA256'] == descriptors[0]['sha256'] and receipt['outputSHA256'] == descriptors[1]['sha256']
+            and type(receipt['elapsedSeconds']) in (int, float) and math.isfinite(receipt['elapsedSeconds'])
+            and receipt['elapsedSeconds'] >= 0, 'retained receipt identity or finite elapsed time differs')
+    candidate_count = 0
+    for request, row in zip(requests, result_rows[1:-1]):
+        source = bytes.fromhex(request['rgbaHex'])
+        paired = bytes.fromhex(request['pairedAlphaHex']) if request['role'] == 'mask' else None
+        require(type(row) is dict and set(row) == {'id', 'sourceRGBA_SHA256', 'pairedAlpha_SHA256', 'candidates'}
+                and row['id'] == request['id'] and row['sourceRGBA_SHA256'] == hashlib.sha256(source).hexdigest()
+                and row['pairedAlpha_SHA256'] == (hashlib.sha256(paired).hexdigest() if paired is not None else None),
+                'retained request/result original source or paired-alpha identity differs')
+        require(type(row['candidates']) is list and 1 <= len(row['candidates']) <= maximum,
+                'retained request candidate count outside exact budget')
+        seen = set()
+        for candidate in row['candidates']:
+            require(type(candidate) is dict and set(candidate) == {'payloadHex', 'mode', 'rotation', 'indexSelector',
+                        'decodedNativeRGBAHex', 'objective', 'fitObjective', 'hardAlpha'}
+                    and type(candidate['payloadHex']) is str and re.fullmatch('[0-9a-f]{32}', candidate['payloadHex'])
+                    and candidate['payloadHex'] not in seen
+                    and type(candidate['decodedNativeRGBAHex']) is str
+                    and re.fullmatch('[0-9a-f]{128}', candidate['decodedNativeRGBAHex'])
+                    and all(type(candidate[k]) is int for k in ('mode', 'rotation', 'indexSelector'))
+                    and [candidate[k] for k in ('mode', 'rotation', 'indexSelector')] in budget['configurations']
+                    and all(type(candidate[k]) in (int, float) and math.isfinite(candidate[k]) and candidate[k] >= 0
+                            for k in ('objective', 'fitObjective')), 'retained candidate grammar/configuration/finite metrics differ')
+            seen.add(candidate['payloadHex'])
+            decoded, config = batch_candidate_decode(bytes.fromhex(candidate['payloadHex']))
+            require(config == [candidate[k] for k in ('mode', 'rotation', 'indexSelector')]
+                    and decoded.hex() == candidate['decodedNativeRGBAHex'], 'retained candidate intact native payload/decoder differs')
+            alpha, decoded_alpha = source[3::4], decoded[3::4]
+            hard = {'alphaMax': max(abs(a - b) for a, b in zip(alpha, decoded_alpha)),
+                'clearPixelsRaisedAbove64': sum(a == 0 and b > 64 for a, b in zip(alpha, decoded_alpha)),
+                'opaquePixelsErased': sum(a >= 224 and b < 160 for a, b in zip(alpha, decoded_alpha)),
+                'alpha128ClassificationChanges': sum((a >= 128) != (b >= 128) for a, b in zip(alpha, decoded_alpha))}
+            hard['passed'] = hard['alphaMax'] <= 64 and not hard['clearPixelsRaisedAbove64'] and not hard['opaquePixelsErased']
+            require(resource_digest(candidate['hardAlpha']) == resource_digest(hard), 'retained candidate original hard-alpha metadata differs')
+            objective = 0.0
+            for i in range(16):
+                weights = [alpha[i] / 255.] * 3 + [16.] if paired is None else [(paired[i] / 255.) ** 2] * 2 + [.01, .05]
+                objective += sum((decoded[4 * i + c] - source[4 * i + c]) ** 2 * weights[c] for c in range(4))
+            require(math.isclose(objective, candidate['objective'], rel_tol=1e-9, abs_tol=1e-6),
+                    'retained candidate original weighted objective differs')
+        candidate_count += len(row['candidates'])
+    require(footer['candidates'] == candidate_count, 'retained footer candidate total differs from all rows')
+
+
+def batch_resource_ledger(path, recipe, expected_bindings, expected_bounds, expected_scopes):
+    """Independent delta replay; never rehash unchanged growing payload per row."""
+    require(recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3' and recipe.get('resourceMode') == BATCH_RESOURCE_MODE, 'explicit batch recipe/3 required')
+    require(path.stat().st_size <= 256 * 1024 ** 2, 'allocated ledger byte cap exceeded')
+    files, directories, inventory_sha = {}, set(), None
+    active, leases, settled, header, completed = None, {}, 0, None, False
+    mutable, scope, scopes = {}, None, {}
+    settled_batches = 0
+    prefix = hashlib.sha256(); prefix_bytes = 0
+    raw_before = stamp(path)
+    with path.open('rb') as stream:
+        for sequence, raw in enumerate(stream):
+            require(0 < len(raw) <= 4 * 1024 ** 2 and raw.endswith(b'\n') and not completed, 'ledger row/footer/size differs')
+            row = parse_bytes(raw)
+            require(raw == (json.dumps(row, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode(),
+                    'ledger serialization/prefix identity differs')
+            require(row['sequence'] == sequence and type(row['sequence']) is int, 'ledger sequence missing/duplicate/reordered')
+            if sequence == 0:
+                require(set(row) == {'event', 'schema', 'policy', 'allocationUnitBytes', 'sequence', 'policySHA256', 'bindings'}
+                        and row['event'] == 'header' and row['schema'] == 'troop_dds_allocated_batch_ledger/1', 'ledger initial header differs')
+                header = row
+                require(type(row['allocationUnitBytes']) is int and 512 <= row['allocationUnitBytes'] <= 16 * 1024 ** 2,
+                        'ledger allocation unit differs')
+                resource_policy(row['policy'], row['allocationUnitBytes'])
+                require(row['policy'] == recipe['diskPolicy'] and row['policySHA256'] == resource_digest(row['policy'])
+                        and set(row['bindings']) == {*expected_bindings, 'ownerNonce'}
+                        and all(row['bindings'][key] == value for key, value in expected_bindings.items())
+                        and re.fullmatch('[0-9a-f]{32}', row['bindings']['ownerNonce']), 'ledger source/policy/owner identity differs')
+            else:
+                require(row['policySHA256'] == header['policySHA256'] and row['bindings'] == header['bindings'], 'ledger closure identity substituted')
+                event = row['event']
+                if event in ('fit_scope_begin', 'fit_scope_end'):
+                    scope = batch_scope_event(row, active, scope, scopes, expected_scopes, header, mutable)
+                    prefix.update(raw); prefix_bytes += len(raw)
+                    continue
+                previous_mutable = {name: files.get(name) for name in mutable}
+                require(event in ('admit', 'observe', 'settle', 'complete', 'mutable_open', 'mutable_close'), 'incomplete/refused/aborted ledger cannot promote')
+                if event != 'complete':
+                    phase, job, stage = row['phase'], row['job'], row['stage']
+                    require(phase in ('shared_tree', 'checkpoint', 'finalizer') and job is None and stage is None
+                            or phase in ('job_setup_official', 'page_publish') and isinstance(job, str) and re.fullmatch('[0-9a-f]{64}', job) and stage is None
+                            or phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close', 'frame_gate') and isinstance(job, str) and re.fullmatch('[0-9a-f]{64}', job)
+                                and type(stage) is int and 0 <= stage <= (3 if phase == 'frame_gate' else 2),
+                            'ledger exact phase/job/integral stage grammar differs')
+                if event in ('mutable_open', 'mutable_close'):
+                    require(active is not None and scope is not None
+                            and active['phase'] == row['phase'] == ('fit_stage_open' if event == 'mutable_open' else 'fit_stage_close')
+                            and row['stageScopeId'] == scope['stageScopeId'] == active['stageScopeId']
+                            and row['job'] == active['job'] and row['stage'] == active['stage']
+                            and row['leaseId'] == active['leaseId'], 'mutable cache lacks matching active fit lease')
+                    main = 'jobs/' + active['job'] + '/owned-options.sqlite'
+                    expected_mutable = {name: {'schema': 'troop_dds_mutable_stage_file/2', 'stageScopeId': scope['stageScopeId'],
+                        'maximumBytes': header['policy']['cacheMaximumBytes'] + (0 if name == main else 1024 ** 2)}
+                        for name in (main, main + '-journal', main + '-wal', main + '-shm')}
+                    if event == 'mutable_open':
+                        require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'stageScopeId', 'files', 'sequence', 'policySHA256', 'bindings'}
+                                and row['schema'] == 'troop_dds_allocated_batch_ledger/1'
+                                and not mutable and row['files'] == expected_mutable, 'mutable open names/caps/ownership differ')
+                        mutable = expected_mutable
+                        scope['opened'] = True
+                        prefix.update(raw); prefix_bytes += len(raw)
+                        continue
+                    require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'stageScopeId', 'files', 'observed', 'sequence', 'policySHA256', 'bindings'}
+                            and mutable == expected_mutable and row['files'] == sorted(expected_mutable), 'mutable close ownership differs')
+                    mutable = {}
+                    scope['closed'] = True
+                observed = row['observed']; delta = observed['inventory']
+                require(set(delta) == {'schema', 'previousInventorySHA256', 'inventorySHA256', 'changedFiles',
+                            'removedFiles', 'addedDirectories', 'removedDirectories'}
+                        and delta['schema'] == 'troop_dds_owned_allocation_delta/1'
+                        and delta['previousInventorySHA256'] == inventory_sha, 'ledger inventory chain substituted')
+                removed = delta['removedFiles']; added_dirs = delta['addedDirectories']; removed_dirs = delta['removedDirectories']
+                for names in (removed, added_dirs, removed_dirs):
+                    require(type(names) is list and names == sorted(set(names)), 'delta membership duplicate/order differs')
+                    for name in names:
+                        if name != '.': t.codec_relative(name)
+                require(set(removed) <= set(files) and not set(removed) & set(delta['changedFiles'])
+                        and set(removed_dirs) <= directories and not set(added_dirs) & directories
+                        and not set(added_dirs) & set(removed_dirs) and '.' not in removed_dirs,
+                        'delta removes missing membership or aliases additions')
+                for name in removed:
+                    require(not (name in mutable and name.endswith('/owned-options.sqlite')), 'active SQLite main removed')
+                    del files[name]
+                directories.difference_update(removed_dirs); directories.update(added_dirs)
+                require('.' in directories, 'owned root directory omitted')
+                for name, descriptor in delta['changedFiles'].items():
+                    t.codec_relative(name)
+                    require(all(type(descriptor[key]) is int and 0 <= descriptor[key] <= 1024 ** 4 for key in ('bytes', 'allocatedBytes')),
+                            'delta file allocation/length malformed')
+                    if descriptor.get('sha256') is None:
+                        require(set(descriptor) == {'bytes', 'sha256', 'allocatedBytes', 'mutableStage', 'mutationStamp'}
+                                and name in mutable and descriptor['mutableStage'] == mutable[name]
+                                and descriptor['bytes'] <= mutable[name]['maximumBytes']
+                                and not name.endswith(('-wal', '-shm')), 'mutable file outside leased exact cache/cap or forbidden WAL/SHM')
+                        require(set(descriptor['mutationStamp']) == {'mtimeNs', 'ctimeNs', 'inode', 'device'}
+                                and all(type(v) is int and 0 <= v <= 2 ** 128 for v in descriptor['mutationStamp'].values()),
+                                'mutable stage mutation stamp malformed')
+                        prior = files.get(name)
+                        require(not (name.endswith('/owned-options.sqlite') and prior is not None
+                                     and descriptor['bytes'] < prior['bytes']), 'mutable main size decrease hidden')
+                    else:
+                        require(set(descriptor) == {'bytes', 'sha256', 'allocatedBytes'}
+                                and re.fullmatch('[0-9a-f]{64}', descriptor['sha256']), 'immutable delta hash malformed')
+                    require(files.get(name) != descriptor, 'redundant delta file identity')
+                    files[name] = descriptor
+                require(len({name.casefold() for name in files}) == len(files)
+                        and len({name.casefold() for name in directories}) == len(directories)
+                        and not {name.casefold() for name in files} & {name.casefold() for name in directories},
+                        'allocation membership aliases/case/type collisions')
+                for name, descriptor in files.items():
+                    require(not name.endswith(('owned-options.sqlite-wal', 'owned-options.sqlite-shm')), 'forbidden cache WAL/SHM present')
+                    if name in mutable:
+                        require(descriptor.get('mutableStage') == mutable[name] and descriptor['sha256'] is None,
+                                'active mutable cache claims stale immutable hash')
+                    else:
+                        require('mutableStage' not in descriptor and 'mutationStamp' not in descriptor and isinstance(descriptor['sha256'], str),
+                                'mutable classification survives ownership close')
+                for name in [*files, *directories - {'.'}]:
+                    parents = [parent.as_posix() for parent in Path(name).parents]
+                    require(all(parent in directories for parent in parents), 'delta parent directory membership omitted')
+                require('RESOURCE_LEDGER.jsonl' in files and files['RESOURCE_LEDGER.jsonl']['bytes'] == prefix_bytes
+                        and files['RESOURCE_LEDGER.jsonl']['sha256'] == prefix.hexdigest(), 'ledger observed self-prefix hash/length differs')
+                inventory_sha = resource_digest({'files': files, 'directories': sorted(directories)})
+                require(delta['inventorySHA256'] == inventory_sha, 'recomputed delta inventory SHA differs')
+                unit = header['allocationUnitBytes']; policy = header['policy']
+                logical = sum(value['bytes'] for value in files.values())
+                allocated = sum(max(value['allocatedBytes'], ((value['bytes'] + unit - 1) // unit) * unit) for value in files.values())
+                entries = (len(files) + len(directories)) * policy['directoryEntryReserveBytes']
+                derived = {'logicalBytes': logical, 'fileAllocatedBytes': allocated, 'entryReserveBytes': entries,
+                           'allocatedBytes': allocated + entries, 'fileCount': len(files), 'directoryCount': len(directories),
+                           'allocationUnitBytes': unit}
+                require(set(observed) == {*derived, 'freeBytes', 'inventory'} and all(observed[key] == value and type(observed[key]) is int for key, value in derived.items())
+                        and type(observed['freeBytes']) is int and observed['freeBytes'] >= policy['reserveBytes'], 'observed allocation/membership/free scalars understate independent inventory')
+                if active is not None and event != 'admit':
+                    start, upper = active['start'], active['upperBound']
+                    for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                        require(observed[metric] - start[metric] <= upper[bound_key], 'active observed growth exceeds lease')
+                        active['maximumObserved'][metric] = max(active['maximumObserved'][metric], observed[metric])
+                    active['maximumObserved']['freeBytes'] = min(active['maximumObserved']['freeBytes'], observed['freeBytes'])
+                    require(observed['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes']
+                            and observed['freeBytes'] >= policy['reserveBytes'] + active['reservedBytes'], 'active quota/reserved free headroom depleted')
+                    if active['phase'] == 'fit_batch' and event == 'observe':
+                        for name, descriptor in files.items():
+                            if name.endswith('/traces.zip'):
+                                parent = name.rsplit('/', 1)[0]
+                                raw_members = {leaf: files.get(parent + '/' + leaf) for leaf in TRACE_MEMBERS}
+                                if all(value is not None and value.get('sha256') is not None and 'mutableStage' not in value
+                                       for value in raw_members.values()):
+                                    seal = {'archive': {key: descriptor[key] for key in ('bytes', 'sha256')},
+                                        'members': {leaf: {'source': parent + '/' + leaf, **{key: value[key] for key in ('bytes', 'sha256')}}
+                                                    for leaf, value in raw_members.items()}}
+                                    prior = leases[active['leaseId']]['storedTraceSeals'].setdefault(name, seal)
+                                    require(prior == seal, 'stored raw/archive coexistence identity changed inside lease')
+                if event == 'mutable_close':
+                    require(all('mutableStage' not in descriptor and isinstance(descriptor['sha256'], str) for descriptor in files.values()),
+                            'mutable close did not seal closed file hashes')
+                    prefix.update(raw); prefix_bytes += len(raw)
+                    continue
+                if event == 'complete':
+                    require(set(row) == {'schema', 'event', 'passed', 'settledLeases', 'activeLease', 'activeStageScopeId', 'completedFitScopes', 'settledFitBatches', 'observed', 'sequence', 'policySHA256', 'bindings'}
+                            and row['schema'] == 'troop_dds_allocated_batch_complete/1' and row['passed'] is True
+                            and active is None and scope is None and not mutable and row['activeLease'] is None
+                            and row['activeStageScopeId'] is None
+                            and type(row['completedFitScopes']) is int and row['completedFitScopes'] == len(scopes)
+                            and all(value['ended'] for value in scopes.values())
+                            and type(row['settledFitBatches']) is int and row['settledFitBatches'] == settled_batches
+                            and type(row['settledLeases']) is int
+                            and row['settledLeases'] == settled > 0
+                            and observed['allocatedBytes'] + policy['controlReserveBytes'] <= policy['maximumAdditionalBytes'], 'ledger complete footer/settlement/quota differs')
+                    completed = True
+                else:
+                    key = row['phase'], row['job'], row['stage']
+                    require((key in expected_bounds or row['phase'] == 'fit_batch') and row['schema'] == 'troop_dds_allocated_batch_ledger/1', 'unallocated phase/job/stage')
+                    if event == 'admit':
+                        require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'stageScopeId', 'batch', 'upperBound', 'observed', 'reservedBytes', 'sequence', 'policySHA256', 'bindings'}
+                                and active is None and row['leaseId'] == header['bindings']['ownerNonce'] + ':' + str(sequence)
+                                and row['leaseId'] not in leases, 'overlapping/duplicate/foreign lease')
+                        batch_phase_context(row, scope, mutable)
+                        if mutable:
+                            require({name: files.get(name) for name in mutable} == previous_mutable,
+                                    'mutable cache changed between admitted subleases')
+                        if row['phase'] in ('fit_stage_open', 'fit_batch', 'fit_stage_close'):
+                            upper = batch_upper(policy, unit, row['batch'])
+                        else:
+                            expected = expected_bounds[key]
+                            upper = resource_upper(expected['logicalBytes'], expected['fileSlots'], expected['directorySlots'], unit, policy['directoryEntryReserveBytes'])
+                        reserved = policy['controlReserveBytes'] + (0 if row['phase'] == 'finalizer' else policy['finalizerReserveBytes'])
+                        require(row['upperBound'] == upper and all(type(value) is int for value in row['upperBound'].values())
+                                and type(row['reservedBytes']) is int and row['reservedBytes'] == reserved
+                                and observed['allocatedBytes'] + upper['allocatedBytes'] + reserved <= policy['maximumAdditionalBytes']
+                                and observed['freeBytes'] >= upper['allocatedBytes'] + reserved + policy['reserveBytes'], 'lease undercomputed or quota/free admission impossible')
+                        active = dict(row); active['start'] = observed
+                        active['maximumObserved'] = {k: observed[k] for k in ('logicalBytes', 'allocatedBytes', 'fileCount', 'directoryCount', 'freeBytes')}
+                        leases[row['leaseId']] = {'admit': row, 'settle': None, 'storedTraceSeals': {}}
+                    else:
+                        require(active is not None and row['leaseId'] == active['leaseId'] and key == (active['phase'], active['job'], active['stage'])
+                                and row['stageScopeId'] == active['stageScopeId'] and row['batch'] == active['batch'], 'observation/settle lacks matching active lease')
+                        start, upper = active['start'], active['upperBound']
+                        for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                            require(observed[metric] - start[metric] <= upper[bound_key], 'settled observed growth exceeds admitted bound')
+                            active['maximumObserved'][metric] = max(active['maximumObserved'][metric], observed[metric])
+                        active['maximumObserved']['freeBytes'] = min(active['maximumObserved']['freeBytes'], observed['freeBytes'])
+                        require(observed['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes'], 'observed allocated quota exceeded')
+                        if event == 'observe':
+                            require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'stageScopeId', 'batch', 'observed', 'sequence', 'policySHA256', 'bindings'}, 'observation fields differ')
+                        else:
+                            require(set(row) == {'schema', 'event', 'leaseId', 'phase', 'job', 'stage', 'stageScopeId', 'batch', 'upperBound', 'observed', 'reservedBytes', 'peak', 'passed', 'sequence', 'policySHA256', 'bindings'}
+                                    and (not mutable or row['phase'] in ('fit_stage_open', 'fit_batch'))
+                                    and (row['phase'] != 'fit_stage_close' or scope is not None and scope['closed'])
+                                    and (row['phase'] != 'fit_stage_open' or scope is not None and scope['opened']
+                                         and 'jobs/' + scope['job'] + '/owned-options.sqlite' in files)
+                                    and row['passed'] is True and row['upperBound'] == upper
+                                    and all(type(value) is int for value in row['upperBound'].values())
+                                    and type(row['reservedBytes']) is int and row['reservedBytes'] == active['reservedBytes'], 'settlement admission substituted/unclosed mutable cache')
+                            peak = row['peak']
+                            require(set(peak) == {'logicalBytes', 'allocatedBytes', 'fileCount', 'directoryCount', 'freeBytes'}
+                                    and all(type(value) is int for value in peak.values()), 'peak scalar contract differs')
+                            for metric, bound_key in (('logicalBytes', 'logicalBytes'), ('allocatedBytes', 'allocatedBytes'), ('fileCount', 'fileSlots'), ('directoryCount', 'directorySlots')):
+                                require(peak[metric] >= active['maximumObserved'][metric] and peak[metric] - start[metric] <= upper[bound_key], 'peak understates sealed observations or exceeds lease')
+                            require(policy['reserveBytes'] + active['reservedBytes'] <= peak['freeBytes'] <= active['maximumObserved']['freeBytes']
+                                    and peak['allocatedBytes'] + active['reservedBytes'] <= policy['maximumAdditionalBytes'], 'peak free/retained quota violated')
+                            if row['phase'] == 'fit_batch':
+                                scope['usedRequests'] += row['batch']['recordCount']
+                                scope['usedBatches'] += 1
+                                settled_batches += 1
+                            leases[row['leaseId']]['settle'] = row
+                            active = None; settled += 1
+            prefix.update(raw); prefix_bytes += len(raw)
+    require(completed and raw_before == stamp(path), 'missing/changed closed ledger footer')
+    return {'header': header, 'leases': leases, 'files': files, 'directories': sorted(directories),
+            'settledLeases': settled, 'inventorySHA256': inventory_sha, 'sha256': raw_before[0], 'bytes': raw_before[1],
+            'mode': 'allocated_batch_stored_traces', 'scopes': scopes, 'settledFitBatches': settled_batches}
+
+
+
+
+def batch_phase_bounds(evidence, recipe, initial):
+    # Original global/nonfit formulas remain exact, including publication risk.
+    bounds, jobs = resource_phase_bounds(evidence, recipe, initial)
+    bounds = {key: value for key, value in bounds.items() if key[0] != 'fit'}
+    scopes = {}
+    policy = recipe['diskPolicy']
+    logical = 8 * 1024 ** 2 + 3 * policy['cacheMaximumBytes'] + 4 * 1024 ** 2 + policy['temporaryBytes']
+    for fingerprint, job in jobs.items():
+        width, height = job['physical_dimensions']
+        blocks = min(recipe['maximumBlocksPerStage'], width * height // 16)
+        contexts = max(1, len(job['paired_original_colour_sha256'])) if job['role'] == 'mask' else 1
+        for stage in range(3):
+            for phase in ('fit_stage_open', 'fit_stage_close'):
+                bounds[(phase, fingerprint, stage)] = {'logicalBytes': logical, 'fileSlots': 5, 'directorySlots': 1}
+            scopes[(fingerprint, stage)] = {'role': job['role'], 'maximumRequests': blocks * contexts,
+                'maximumBatches': ((blocks + 255) // 256) * contexts, 'budget': BUDGETS[stage]}
+    return bounds, jobs, scopes
+
+def batch_resource_package_closure(evidence, recipe, initial, final, proof):
+    global _resource_closure_cache
+    baseline_path = evidence.named(evidence.generic['recipeInputs']['baselineIndex'])
+    captured_root = baseline_path.parent.parent
+    output_root = recipe['outputRoot'].replace('\\', '/')
+    require(recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3' and recipe.get('resourceMode') == BATCH_RESOURCE_MODE
+            and recipe['treeMode'] == 'copy' and (output_root == EXTERNAL or output_root == captured_root.as_posix())
+            and captured_root.name == 'bc7-dds-20261012' and captured_root.parent.name == '_work',
+            'allocated resource mode/root/shared copy not explicit')
+    require(set(evidence.generic['sources']) == SOURCES | {'corpus_resource.py'}
+            and set(recipe['sourceBindings']) == SOURCES | {'corpus_resource.py'}, 'resource helper missing from executed-source inventory')
+    require(recipe['expectedCounts'] == {'mapped_paths': 983, 'source_sha_groups': 817,
+                'failed_source_jobs': 338, 'affected_alias_paths': 407}
+            and len(final['files']) == 983 and len(final['metadata']) == 168, 'resource mode cannot shorten corpus/finalizer scope')
+    cache_key = common_resource_key(evidence)
+    active_closure = getattr(t, '_codec_closure', None)
+    if active_closure is not None and _resource_closure_cache is not None and _resource_closure_cache[0] is active_closure:
+        require(cache_key == _resource_closure_cache[1], 'common closed resource identities differ across corpus packages')
+        evidence.resource_cache = _resource_closure_cache[2]
+        return evidence.resource_cache
+    computed = evidence.read('diskPlan')
+    require(set(computed) == {'schema', 'resourceMode', 'worstCasePlan', 'sharedTreeUpperBound', 'finalizerUpperBound',
+                'policy', 'allocationUnitBytes', 'completionWithinQuotaGuaranteed', 'compressionSavingsAssumed', 'hardlinkSavingsAssumed'}
+            and computed['schema'] == 'troop_dds_corpus_disk_plan/3' and computed['resourceMode'] == BATCH_RESOURCE_MODE
+            and computed['completionWithinQuotaGuaranteed'] is False and computed['compressionSavingsAssumed'] is False
+            and computed['hardlinkSavingsAssumed'] is False and computed['policy'] == recipe['diskPolicy'],
+            'allocated plan relabeling/guarantee/savings differs')
+    require(computed['worstCasePlan'] == expected_disk_plan(evidence, recipe, initial), 'resource mode discarded/reduced original worstcase scope')
+    unit = computed['allocationUnitBytes']; resource_policy(recipe['diskPolicy'], unit)
+    require(type(recipe['maximumBlocksPerStage']) is int and 1 <= recipe['maximumBlocksPerStage'] <= 1048576
+            and type(recipe['stageSeconds']) in (int, float) and 0 < recipe['stageSeconds'] <= 3600
+            and recipe['diskPolicy']['temporaryBytes'] >= computed['worstCasePlan']['peakTemporaryBytes'], 'resource work caps/reserve understate original scope')
+    bounds, jobs, expected_scopes = batch_phase_bounds(evidence, recipe, initial)
+    for phase, field in (('shared_tree', 'sharedTreeUpperBound'), ('finalizer', 'finalizerUpperBound')):
+        raw = bounds[(phase, None, None)]
+        expected = resource_upper(raw['logicalBytes'], raw['fileSlots'], raw['directorySlots'], unit, recipe['diskPolicy']['directoryEntryReserveBytes'])
+        require(computed[field] == expected, 'resource phase plan undercomputed: ' + phase)
+    require(recipe['diskPolicy']['finalizerReserveBytes'] >= computed['finalizerUpperBound']['allocatedBytes'], 'complete finalizer reserve inadequate')
+    corpus = evidence.read('corpusReceipt'); reference = corpus['resourceLedger']
+    require(set(reference) == {'source', 'sha256', 'bytes', 'settledLeases', 'mode', 'completedFitScopes', 'settledFitBatches'} and reference['source'] == 'RESOURCE_LEDGER.jsonl'
+            and reference['mode'] == BATCH_RESOURCE_MODE and type(reference['settledLeases']) is int, 'closed resource ledger descriptor differs')
+    name, ledger_path = evidence.output(reference['source'], reference['sha256'])
+    require(evidence.generic.get('resourceLedger') == name and ledger_path.stat().st_size == reference['bytes'], 'portable resource ledger identity differs')
+    expected_bindings = {'sourceCommit': recipe['sourceCommit'], 'recipeSHA256': evidence.inputs[evidence.generic['recipe']]['sha256'],
+        'sourceBindingsSHA256': resource_digest(recipe['sourceBindings']), 'fitterBindingSHA256': resource_digest(recipe['fitter'])}
+    resource = batch_resource_ledger(ledger_path, recipe, expected_bindings, bounds, expected_scopes)
+    resource_output_membership(evidence, resource)
+    require(resource['header']['allocationUnitBytes'] == unit and resource['settledLeases'] == reference['settledLeases'], 'resource closed unit/settled count differs')
+    require(type(reference['completedFitScopes']) is int and reference['completedFitScopes'] == len(resource['scopes'])
+            and type(reference['settledFitBatches']) is int and reference['settledFitBatches'] == resource['settledFitBatches'],
+            'batch closed descriptor counters differ')
+    admitted = [lease['admit'] for lease in resource['leases'].values()]
+    cursor = 0
+    def take(phase, job=None, stage=None):
+        nonlocal cursor
+        require(cursor < len(admitted) and (admitted[cursor]['phase'], admitted[cursor]['job'], admitted[cursor]['stage']) == (phase, job, stage),
+                'resource serial complete corpus phase/job/stage coverage differs')
+        row = admitted[cursor]; cursor += 1; return row
+    take('shared_tree')
+    for job in sorted(jobs.values(), key=lambda row: (row['role'] == 'mask', row['source_sha256'])):
+        fingerprint = job['source_sha256']
+        final_rows = [row for row in final['files'] if row['oldSHA256'] == fingerprint]
+        require(final_rows and all(row.get('corpusRepair') == final_rows[0].get('corpusRepair') for row in final_rows), 'resource job proof reference omitted/diverged')
+        declaration = final_rows[0]['corpusRepair']
+        _, path = evidence.output(declaration['proof'], declaration['proofSHA256'])
+        page = t.codec_read(path)
+        require(page.get('schema') == BATCH_RESOURCE_SCHEMA and page.get('resourceMode') == BATCH_RESOURCE_MODE
+                and page.get('passed') is True and page.get('nativePayloadProof') is True
+                and page['source']['sha256'] == fingerprint and page['sourceCommit'] == recipe['sourceCommit']
+                and page['recipeSHA256'] == expected_bindings['recipeSHA256'], 'resource job native proof identity/version differs')
+        stages = page['stages']
+        require(1 <= len(stages) <= 4 and all(type(stage['stage']) is int for stage in stages)
+                and [stage['stage'] for stage in stages] == list(range(len(stages)))
+                and all(stage['gates']['passed'] is (number == len(stages) - 1) for number, stage in enumerate(stages)),
+                'resource original stage/result coverage differs')
+        take('job_setup_official', fingerprint)
+        for number in range(len(stages)):
+            take('frame_gate', fingerprint, number)
+            if number < len(stages) - 1:
+                opening = take('fit_stage_open', fingerprint, number)
+                owner = resource['scopes'].get(opening['stageScopeId'])
+                require(owner is not None and owner['ended'] and owner['job'] == fingerprint and owner['stage'] == number,
+                        'batch fit scope original job/stage coverage differs')
+                index, requests = 0, 0
+                while cursor < len(admitted) and admitted[cursor]['phase'] == 'fit_batch':
+                    batch = take('fit_batch', fingerprint, number)
+                    require(batch['stageScopeId'] == owner['stageScopeId'] and batch['batch']['index'] == index,
+                            'batch sequence/source scope differs')
+                    requests += batch['batch']['recordCount']; index += 1
+                closing = take('fit_stage_close', fingerprint, number)
+                require(closing['stageScopeId'] == owner['stageScopeId'] and (requests, index)
+                        == (owner['usedRequests'], owner['usedBatches']), 'fit scope aggregate/close differs')
+        publication = take('page_publish', fingerprint)
+        require(publication['leaseId'] == page['resourceLeaseId'], 'resource proof publication lease substituted')
+        take('checkpoint')
+    take('finalizer')
+    require(cursor == len(admitted), 'resource ledger extra phase/jobs')
+    verify_all_batch_traces(evidence, recipe, resource)
+    # Every immutable terminal owned file has a portable byte identity. The
+    # ledger itself binds its prior prefix; the final corpus receipt is the
+    # documented separately bound control-reserve exception.
+    art_records = evidence.read('artInventory')
+    expected_art = {row['target']: row['newSHA256'] for row in final['files']}
+    expected_metadata = {row['source']: row for row in final['metadata']}
+    require(len(expected_metadata) == 168 and all(row['target'] == path for path, row in expected_metadata.items()), 'finalized metadata identities/targets differ')
+    registry = t.codec_read(evidence.named(evidence.generic['recipeInputs']['registryAudit']))
+    metadata_scope = {row['path']: row['sha256'] for key in ('manifests', 'hashInventories') for row in registry[key]}
+    metadata_scope.update({row['path']: row['sha256'] for row in registry['heraldryRegistries'] if Path(row['path']).name != 'standing-frames.tsv'})
+    require(len(metadata_scope) == 168 and {key: row['oldSHA256'] for key, row in expected_metadata.items()} == metadata_scope,
+            'resource finalizer metadata scope changed')
+    converted = {row['source'] for row in final['files']}
+    expected_art.update({path: descriptor['sha256'] for path, descriptor in art_records.items() if path not in converted})
+    expected_art.update({path: row['newSHA256'] for path, row in expected_metadata.items()})
+    converted_targets = {row['target'] for row in final['files']}
+    for path, descriptor in resource['files'].items():
+        if path == 'RESOURCE_LEDGER.jsonl':
+            continue
+        require(descriptor['sha256'] is not None and 'mutableStage' not in descriptor, 'terminal mutable file cannot promote')
+        if path.startswith('art/'):
+            relative = path[4:]
+            require(relative in expected_art and descriptor['sha256'] == expected_art[relative], 'terminal shared tree member/hash differs')
+            if relative in converted_targets or relative in expected_metadata:
+                require(evidence.bundle_root is not None, 'resource tree closure requires actual bundle context')
+                actual = t.secure(evidence.bundle_root, relative)
+            else:
+                actual = evidence.original(relative, descriptor['sha256'])
+            require(t.codec_stamp(actual, descriptor['sha256'], descriptor['bytes'])[0] == descriptor['sha256'],
+                    'terminal shared tree allocation source bytes/length differ from actual bundle')
+        else:
+            _, retained = evidence.output(path, descriptor['sha256'])
+            require(retained.stat().st_size == descriptor['bytes'], 'terminal retained proof/cache length differs')
+    require({path[4:] for path in resource['files'] if path.startswith('art/')} == set(expected_art), 'terminal shared tree incomplete/extra')
+    evidence.resource_cache = resource
+    if active_closure is not None:
+        _resource_closure_cache = active_closure, cache_key, resource
+    return resource
+
+
+
+def verify_all_batch_traces(evidence, recipe, resource):
+    # Validate every retained batch's actual raw header/IDs/caps/footer once in
+    # the common closure, including batches that supplied no final winner.
+    evidence.resource_cache = resource
+    for lease in resource['leases'].values():
+        if lease['admit']['phase'] != 'fit_batch':
+            continue
+        require(len(lease['storedTraceSeals']) == 1, 'one admitted worker batch must retain exactly one sealed archive')
+        relative, seal = next(iter(lease['storedTraceSeals'].items()))
+        name, archive = evidence.output(relative, seal['archive']['sha256'])
+        require(archive.stat().st_size == seal['archive']['bytes'], 'retained batch length differs')
+        with zipfile.ZipFile(archive) as stored:
+            entry = stored.getinfo('manifest.json')
+            require(entry.compress_type == zipfile.ZIP_STORED and entry.compress_size == entry.file_size
+                    and 0 < entry.file_size <= 65536 and entry.flag_bits == 0,
+                    'manifest must be bounded stored bytes before any raw read')
+            manifest_raw = stored.read(entry)
+        storage = {'schema': 'troop_dds_stored_fit_trace/1', 'source': relative,
+            'sha256': seal['archive']['sha256'], 'bytes': seal['archive']['bytes'],
+            'manifestSHA256': hashlib.sha256(manifest_raw).hexdigest()}
+        trace = {'pathBase': 'corpus_output', 'recordId': 'not-yet-selected'}
+        for kind, leaf in (('input', 'input.jsonl'), ('output', 'output.jsonl'), ('receipt', 'receipt.json')):
+            trace[kind] = {**seal['members'][leaf], 'storage': {**storage, 'member': leaf}}
+        prior_job = evidence.generic['jobPrefix']
+        evidence.generic = dict(evidence.generic, jobPrefix='jobs/' + lease['admit']['job'])
+        try:
+            input_rows, output_rows, _, _ = stored_trace(evidence, trace, recipe['fitter'])
+            require(len(input_rows) >= 2 and len(output_rows) == len(input_rows) + 1,
+                    'retained worker raw count/footer differs')
+            first, returned = input_rows[1], output_rows[1]
+            require(returned['candidates'], 'retained worker candidate set empty')
+            selected = returned['candidates'][0]
+            trace['recordId'] = first['id']
+            option = {'fitInputTrace': trace, 'fitRequestSHA256': first['id'],
+                'sourceNativePixelSHA256': returned['sourceRGBA_SHA256'],
+                'originalAlphaBlockSHA256': [] if first['role'] == 'colour' else [returned['pairedAlpha_SHA256']],
+                'budget': {key: input_rows[0][key] for key in ('configurations', 'starts', 'iterations')},
+                'configuration': [selected[key] for key in ('mode', 'rotation', 'indexSelector')]}
+            check_batch(evidence, option, bytes.fromhex(selected['payloadHex']), recipe['fitter'])
+        finally:
+            evidence.generic = dict(evidence.generic, jobPrefix=prior_job)

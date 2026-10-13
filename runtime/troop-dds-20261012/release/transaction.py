@@ -6,6 +6,7 @@ install targets, launches the game, changes dependencies, or deletes assets.
 import argparse
 import ast
 import contextlib
+import ctypes
 import datetime
 import hashlib
 import io
@@ -34,6 +35,92 @@ MANIFEST_SUFFIXES = {'.json', '.tsv', '.sha256'}
 RESERVE_BYTES = 1024 * 1024 * 1024
 CONVERSION_REPORTS = ('frame-quality.jsonl', 'frame-quality-summary.json',
                       'paired-alpha-quality.jsonl', 'standing-frame-quality.jsonl', 'companion-quality-summary.json')
+_codec_closure = None
+
+
+def codec_file_identity(path):
+    """Full ordinary-file identity after lexical ancestry validation."""
+    path = canonical_absolute(path)
+    value = path.stat()
+    if not stat.S_ISREG(value.st_mode) or value.st_nlink < 1:
+        raise RuntimeError('Codec closure requires ordinary immutable files')
+    return (value.st_size, value.st_mtime_ns, value.st_ctime_ns, value.st_ino,
+            value.st_dev, value.st_nlink, getattr(value, 'st_file_attributes', 0))
+
+
+class CodecClosure:
+    """Transaction-local immutable byte bindings; no mutable-stage files."""
+    def __init__(self):
+        if os.name != 'nt':
+            raise RuntimeError('Windows immutable read-sharing closure required')
+        self.files, self.handles = {}, []
+        self.kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        self.kernel.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
+            ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+        self.kernel.CreateFileW.restype = ctypes.c_void_p
+        self.kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+        self.kernel.CloseHandle.restype = ctypes.c_int
+
+    def bind(self, path, expected=None, length=None):
+        path = canonical_absolute(path)
+        identity = codec_file_identity(path)
+        key = str(path)
+        if key in self.files:
+            fingerprint, captured = self.files[key]
+            if identity != captured:
+                raise RuntimeError('Immutable codec file identity changed during closure')
+        else:
+            if len(self.files) >= 200000:
+                raise RuntimeError('Codec closure handle inventory bound exceeded')
+            handle = self.kernel.CreateFileW(key, 0x80000000, 1, None, 3, 0x80, None)
+            if handle in (None, ctypes.c_void_p(-1).value):
+                raise RuntimeError('Immutable codec read-sharing lock refused: ' + key)
+            self.handles.append(handle)
+            fingerprint = sha(path)
+            if identity != codec_file_identity(path):
+                raise RuntimeError('Codec input changed during initial byte capture')
+            self.files[key] = fingerprint, identity
+        if expected is not None and fingerprint != expected or length is not None and identity[0] != length:
+            raise RuntimeError('Immutable codec binding SHA/length substituted')
+        return fingerprint, identity[0], identity[1]
+
+    def close(self):
+        try:
+            # Full byte and lexical/file membership closure even when the body failed.
+            for name, (fingerprint, identity) in self.files.items():
+                path = Path(name)
+                if codec_file_identity(path) != identity or sha(path) != fingerprint or codec_file_identity(path) != identity:
+                    raise RuntimeError('Immutable codec input changed at final byte closure')
+        finally:
+            for handle in reversed(self.handles):
+                self.kernel.CloseHandle(handle)
+            self.handles.clear()
+
+
+@contextlib.contextmanager
+def codec_immutable_closure():
+    global _codec_closure
+    if _codec_closure is not None:
+        raise RuntimeError('Nested codec immutable closure refused')
+    active = CodecClosure()
+    _codec_closure = active
+    try:
+        yield active
+    finally:
+        try:
+            active.close()
+        finally:
+            _codec_closure = None
+
+
+def codec_stamp(path, expected=None, length=None):
+    if _codec_closure is not None:
+        return _codec_closure.bind(path, expected, length)
+    before = codec_file_identity(path)
+    fingerprint = sha(path)
+    if before != codec_file_identity(path) or expected is not None and fingerprint != expected or length is not None and before[0] != length:
+        raise RuntimeError('Codec exact byte capture differs')
+    return fingerprint, before[0], before[1]
 
 
 def sha(path):
@@ -309,12 +396,14 @@ def corpus_native_reader(path, expected):
     module = types.ModuleType('frozen_corpus_native_guard')
     module.__file__, module.t = str(path), sys.modules[__name__]
     exec(compile(data, str(path), 'exec'), module.__dict__)
-    try:
-        yield module
-    finally:
-        end = path.stat()
-        if sha(path) != expected or identity != (end.st_size, end.st_mtime_ns):
-            raise RuntimeError('Generic native consumer source changed before/end')
+    with codec_immutable_closure():
+        codec_stamp(path, expected, len(data))
+        try:
+            yield module
+        finally:
+            end = path.stat()
+            if sha(path) != expected or identity != (end.st_size, end.st_mtime_ns):
+                raise RuntimeError('Generic native consumer source changed before/end')
 
 
 def check_assets(stage, plan, baseline):
@@ -969,15 +1058,37 @@ def codec_relative(value):
     return value
 
 
+def codec_stored_trace_cap(row):
+    # Absolute protocol envelope: 256 mask requests,108 candidates,raw
+    # receipt/log,64KiB manifest and518 fixed ZIP bytes. Validate even if the
+    # portable role's physical filename differs from logical traces.zip.
+    maximum = (1024 + 256 * 281) + (1024 + 256 * (264 + 452 * 108)) + 1024 ** 2 + 8192 + 65536 + 518
+    if type(row.get('bytes')) is not int or not 0 < row['bytes'] <= maximum:
+        raise RuntimeError('Stored worker archive exceeds absolute protocol envelope before hashing')
+
+
+def codec_resource_caps(package, paths=None):
+    if package.get('kind') == 'corpus-native-bc7-repair' or 'generic' in package:
+        for relative, role in package.get('generic', {}).get('outputs', {}).items():
+            if relative.endswith('/traces.zip'):
+                row = package['namedInputs'][role]
+                codec_stored_trace_cap(row)
+                if paths is not None and paths[role].stat().st_size != row['bytes']:
+                    raise RuntimeError('Stored worker archive length differs before hashing')
+
+
 def codec_ref(root, row):
     codec_relative(row.get('source'))
     if not re.fullmatch('[0-9a-f]{64}', row.get('sha256', '')):
         raise RuntimeError('Codec binding lacks exact SHA256')
     if type(row.get('bytes')) is not int or row['bytes'] < 0:
         raise RuntimeError('Codec binding lacks exact byte length')
+    if row['source'].rsplit('/', 1)[-1] == 'traces.zip':
+        codec_stored_trace_cap(row)
     path = secure(root, row['source'])
-    if not path.is_file() or path.stat().st_size != row['bytes'] or sha(path) != row['sha256']:
-        raise RuntimeError('Codec bound file differs')
+    if path.stat().st_size != row['bytes']:
+        raise RuntimeError('Codec bound file length differs before hashing')
+    codec_stamp(path, row['sha256'], row['bytes'])
     return path
 
 
@@ -1010,6 +1121,7 @@ def codec_package(root, item):
     inputs = package.get('namedInputs', {})
     if not inputs or any(not re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', name) for name in inputs):
         raise RuntimeError('Codec named inputs missing/noncanonical')
+    codec_resource_caps(package)
     evidence = [binding['source']]
     for row in inputs.values():
         codec_relative(row.get('source'))

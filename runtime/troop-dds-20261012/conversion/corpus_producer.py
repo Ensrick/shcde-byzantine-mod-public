@@ -26,6 +26,12 @@ import zipfile
 
 
 RECIPE_SCHEMA = 'troop_dds_corpus_repair_recipe/1'
+RESOURCE_RECIPE_SCHEMA = 'troop_dds_corpus_repair_recipe/2'
+RESOURCE_MODE = 'allocated_stage_stored_traces'
+BATCH_RECIPE_SCHEMA = 'troop_dds_corpus_repair_recipe/3'
+BATCH_MODE = 'allocated_batch_stored_traces'
+EVENT_ALLOWANCE = 8 * 1024 ** 2
+FRAME_ROW_MAXIMUM_BYTES = 16384
 FIRST_CONFIGS = [[4, 0, 0], [4, 0, 1], [5, 0, 0]]
 ALL_CONFIGS = [[4, r, s] for r in range(4) for s in (0, 1)] + [[5, r, 0] for r in range(4)]
 BUDGETS = [{'configurations': FIRST_CONFIGS, 'starts': 1, 'iterations': 1},
@@ -103,12 +109,14 @@ def read_json(path):
     return parse(lexical(path).read_text(encoding='utf-8-sig'))
 
 
-def write_json(path, value):
+def write_json(path, value, maximum_bytes=None):
     path = lexical(path)
     require(not path.exists(), 'Output overwrite refused')
-    with path.open('x', encoding='utf-8', newline='\n') as stream:
-        json.dump(value, stream, indent=2, allow_nan=False)
-        stream.write('\n')
+    data = (json.dumps(value, indent=2, allow_nan=False) + '\n').encode('utf-8')
+    if maximum_bytes is not None:
+        require(len(data) <= maximum_bytes, 'Owned metadata exceeds admitted byte bound; retain RED')
+    with path.open('xb') as stream:
+        stream.write(data)
 
 
 def stage_file(source, target, expected_sha, mode):
@@ -245,6 +253,130 @@ def complete_disk_gate(output, policy, computed):
             'Complete private archive/cache/proof/final-tree disk plan does not fit; no output permitted')
 
 
+def resource_phase_bounds(phase, state, job=None, stage=None, batch=None):
+    """Raw conservative ceilings; no compression or hardlink saving credited."""
+    recipe = state['recipe']
+    temporary = recipe['diskPolicy']['temporaryBytes']
+    logical, files, directories = EVENT_ALLOWANCE, 0, 0
+    if phase == 'shared_tree':
+        paths = {r['target']: r['payloadBytes'] + 148 for r in state['mapping']['files']}
+        converted = {r['source'] for r in state['mapping']['files']}
+        paths.update({p: (state['baseline'] / p).stat().st_size for p in state['records'] if p not in converted})
+        parents = {'art'}
+        for path in paths:
+            parents.update('art/' + p.as_posix() for p in Path(path).parents if p != Path('.'))
+        logical += sum(paths.values()) + temporary
+        files, directories = len(paths) + 2, len(parents)
+    elif phase == 'checkpoint':
+        logical += len(state['mapping']['files']) * 65536 + 65536
+        files = 1
+    elif phase == 'finalizer':
+        logical += (state['final_frame_visits'] * FRAME_ROW_MAXIMUM_BYTES
+                    + len(state['mapping']['files']) * 65536 + 128 * 1024 ** 2 + temporary)
+        files, directories = 180, 0
+    elif phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close'):
+        require(recipe.get('schema') == BATCH_RECIPE_SCHEMA and type(stage) is int and 0 <= stage < 3,
+                'Explicit per-batch recipe/canonical stage required')
+        logical += 3 * recipe['diskPolicy']['cacheMaximumBytes'] + 4 * 1024 ** 2 + temporary
+        files, directories = 5, 1
+        if phase == 'fit_batch':
+            require(type(batch) is dict, 'Bound actual batch metadata required')
+            raw = batch['inputMaximumBytes'] + batch['outputMaximumBytes'] + 1024 ** 2 + 8192
+            logical += 2 * raw + 65536 + 518
+            files, directories = 10, 2
+    else:
+        require(job is not None, 'Bound job required for resource phase')
+        width, height = job['physical_dimensions']
+        page, blocks = width * height, width * height // 16
+        contexts = max(1, len(job['paired_original_colour_sha256'])) if job['role'] == 'mask' else 1
+        frames = sum(a['context']['frameContext']['rowCount'] for a in job['aliases'])
+        if phase == 'job_setup_official':
+            logical += (6 * (page + 148) + 6 * (page + page // 1000 + 65536)
+                        + page * 4 + page // 100 + 65536
+                        + (contexts * page if job['role'] == 'mask' else 0) + 6 * 1024 ** 2 + temporary)
+            files, directories = contexts + 21, 8
+        elif phase == 'frame_gate':
+            logical += frames * FRAME_ROW_MAXIMUM_BYTES * 2 + 65536
+            files = 2
+        elif phase == 'fit':
+            require(type(stage) is int and 0 <= stage < 3, 'Canonical fit stage required')
+            count = min(recipe['maximumBlocksPerStage'], blocks)
+            requests, batches = count * contexts, math.ceil(count / 256) * contexts
+            candidates = (3, 27, 108)[stage]
+            row_max = (202 if job['role'] == 'colour' else 264) + 452 * candidates
+            input_row = 231 if job['role'] == 'colour' else 281
+            raw = requests * (row_max + input_row) + batches * (1024 + 238 + 1024 ** 2 + 8192)
+            #All four raw members AND their stored archive, SQLite main/journal/temp and ledger deltas.
+            logical += (2 * raw + batches * (65536 + 4096 + EVENT_ALLOWANCE)
+                        + 3 * recipe['diskPolicy']['cacheMaximumBytes'] + 4 * 1024 ** 2 + temporary)
+            files, directories = batches * 5 + 5, batches + 1
+        elif phase == 'page_publish':
+            owned_row = 16384 + 160 * len(job['aliases'])
+            logical += (page + 148 + page // 4 + blocks * owned_row * 3
+                        + frames * FRAME_ROW_MAXIMUM_BYTES + len(json.dumps(job).encode()) * 4
+                        + 16 * 1024 ** 2 + temporary)
+            files = 6
+        else:
+            raise ValueError('Unknown resource phase')
+    return {'logicalBytes': logical, 'fileSlots': files, 'directorySlots': directories}
+
+
+def begin_fit_scope(state, job, stage):
+    ledger = state['resource_ledger']
+    count = min(state['recipe']['maximumBlocksPerStage'], job['physical_dimensions'][0] * job['physical_dimensions'][1] // 16)
+    contexts = max(1, len(job['paired_original_colour_sha256'])) if job['role'] == 'mask' else 1
+    ledger.begin_fit_scope(job['source_sha256'], stage, job['role'], count * contexts,
+                           math.ceil(count / 256) * contexts, BUDGETS[stage])
+    admit_phase(state, 'fit_stage_open', job, stage)
+
+
+def admit_phase(state, phase, job=None, stage=None):
+    ledger = state.get('resource_ledger')
+    if ledger is not None:
+        bound = resource_phase_bounds(phase, state, job, stage)
+        ledger.admit(phase, bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'],
+                     job['source_sha256'] if job else None, stage)
+
+
+def settle_phase(state):
+    if state.get('resource_ledger') is not None:
+        state['resource_ledger'].settle()
+
+
+def close_job_cache(state, cache, stage_error):
+    """Keep the first stage cause; cleanup faults remain separate RED evidence."""
+    ledger = state.get('resource_ledger')
+    if ledger is None:
+        if cache is not None:
+            cache.close()  #The original /1 cleanup contract is unchanged.
+        return
+    first_cleanup_error, cache_closed = None, True
+    def record(scope, error):
+        nonlocal first_cleanup_error
+        if first_cleanup_error is None:
+            first_cleanup_error = error
+        rows = state.setdefault('resource_cleanup_errors', [])
+        if len(rows) < 2:
+            rows.append({'scope': scope, 'type': type(error).__name__, 'error': str(error)[:2048]})
+    if cache is not None:
+        try:
+            cache.close()
+        except BaseException as error:
+            cache_closed = False
+            record('cache.close', error)
+            for secondary in getattr(cache, 'resource_close_errors', [])[:1]:
+                rows = state.setdefault('resource_cleanup_errors', [])
+                if len(rows) < 2:
+                    rows.append({'scope': 'cache.connection.close', **secondary})
+    if ledger.mutable and cache_closed:
+        try:
+            ledger.close_mutable_cache()
+        except BaseException as error:
+            record('mutable_close', error)
+    if stage_error is None and first_cleanup_error is not None:
+        raise first_cleanup_error
+
+
 def fit_batch_limits(requests):
     """Fixed managed JSON grammar bounds, including escaped generic ASCII IDs.
 
@@ -331,6 +463,7 @@ class FastFitter:
     def __init__(self, binding, folder, memory_sampler, codec):
         self.binding, self.folder, self.memory_sampler, self.codec = binding, folder, memory_sampler, codec
         self.counter = 0
+        self.resource_ledger, self.resource_module = None, None
         required = {'kind', 'worker', 'dotnet', 'binarySHA256', 'runtimeVersion', 'buildReceiptSHA256', 'buildReceipt'}
         require(required <= set(binding) and binding['kind'] == 'reviewed_managed_fast_fitter',
                 'Complete reviewed fitter provenance required')
@@ -376,6 +509,24 @@ class FastFitter:
 
     def fit_batch(self, requests):
         limits = fit_batch_limits(requests)
+        if self.resource_ledger is not None:
+            if isinstance(self.resource_ledger, self.resource_module.BatchLedger):
+                scope = self.resource_ledger.stage_scope
+                require(scope is not None and all(r['role'] == scope['role'] for r in requests)
+                        and requests[0]['budget'] == scope['budget'], 'Fitter batch differs from live job/role/budget scope')
+                batch = {'index': scope['usedBatches'], 'recordCount': len(requests), 'role': scope['role'],
+                    'requestIdsSHA256': self.resource_module.binding_hash([r['id'] for r in requests]),
+                    'inputMaximumBytes': limits['maximumInputBytes'], 'outputMaximumBytes': limits['maximumOutputBytes']}
+                bound = resource_phase_bounds('fit_batch', self.resource_state, stage=scope['stage'], batch=batch)
+                self.resource_ledger.admit('fit_batch', bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'],
+                                           scope['job'], scope['stage'], batch)
+            else:
+                require(self.resource_ledger.active is not None and self.resource_ledger.active['phase'] == 'fit'
+                        and self.resource_ledger.active['stage'] == BUDGETS.index(requests[0]['budget']),
+                        'Fitter requires exact active canonical stage lease before batch writes')
+            self.resource_ledger.check()
+            raw_upper = (limits['maximumInputBytes'] + limits['maximumOutputBytes'] + 1024 ** 2 + 8192)
+            self.resource_ledger.ensure_write(2 * raw_upper + 65536 + 4096, 5, 1)
         budget = requests[0]['budget']
         total_start, phases = time.monotonic(), {}
         phase_start = time.monotonic()
@@ -442,7 +593,10 @@ class FastFitter:
                    'elapsedSeconds': time.monotonic() - start, 'observedWorkerPeak': peak,
                    'binding': self.binding, 'completePageProof': False, 'phaseSeconds': phases}
         expected_receipt = (json.dumps(receipt, indent=2, allow_nan=False) + '\n').encode('utf-8')
-        write_json(receipt_path, receipt)
+        if self.resource_ledger is not None:
+            write_json(receipt_path, receipt, 1024 ** 2)
+        else:
+            write_json(receipt_path, receipt)
         require(receipt_path.stat().st_size == len(expected_receipt), 'Generated receipt byte length changed')
         with receipt_path.open('rb') as stream:
             receipt_bytes = stream.read(len(expected_receipt) + 1)
@@ -451,17 +605,30 @@ class FastFitter:
         traces = {'input': {'source': source.relative_to(self.folder.parent).as_posix(), 'sha256': input_sha},
                   'output': {'source': result.relative_to(self.folder.parent).as_posix(), 'sha256': result_sha},
                   'receipt': {'source': receipt_path.relative_to(self.folder.parent).as_posix(), 'sha256': receipt_sha}}
-        for row in output:
-            row['provenance'] = {'recordId': row['id'],
-                                 **copy.deepcopy(traces), 'pathBase': 'corpus_output'}
         phase_start = time.monotonic()
         check(source, input_sha)
         check(result, result_sha)
         check(receipt_path, receipt_sha)
         check(log_path, digest(log_bytes))
+        if self.resource_ledger is not None:
+            expected = {name: {'source': path.relative_to(self.folder.parent).as_posix(),
+                              'sha256': value, 'bytes': path.stat().st_size}
+                        for name, path, value in [('input.jsonl', source, input_sha), ('output.jsonl', result, result_sha),
+                                                 ('receipt.json', receipt_path, receipt_sha),
+                                                 ('worker.log', log_path, digest(log_bytes))]}
+            traces = self.resource_module.seal_batch(self.folder.parent, folder, self.resource_ledger,
+                {'input.jsonl': limits['maximumInputBytes'], 'output.jsonl': limits['maximumOutputBytes'],
+                 'receipt.json': self.resource_module.RECEIPT_MAXIMUM_BYTES, 'worker.log': 8192}, expected)
+        for row in output:
+            row['provenance'] = {'recordId': row['id'], **copy.deepcopy(traces), 'pathBase': 'corpus_output'}
         self.last_batch_timing = {**phases, 'closingTraceVerification': time.monotonic() - phase_start,
                                   'total': time.monotonic() - total_start}
         return output
+
+    def complete_batch(self):
+        if self.resource_ledger is not None and isinstance(self.resource_ledger, self.resource_module.BatchLedger):
+            require(self.resource_ledger.can_seal_batch(), 'Engine completion requires same active batch after cache.put')
+            self.resource_ledger.settle()
 
 
 def preflight(args):
@@ -469,9 +636,13 @@ def preflight(args):
     require(root.name == 'bc7-dds-20261012' and root.parent.name == '_work', 'Isolated work root required')
     check(recipe_path, args.recipe_sha256)
     recipe = read_json(recipe_path)
-    require(recipe.get('schema') == RECIPE_SCHEMA and recipe.get('sourceCommit') == args.source_commit
+    batch_mode = recipe.get('schema') == BATCH_RECIPE_SCHEMA
+    resource_mode = recipe.get('schema') in (RESOURCE_RECIPE_SCHEMA, BATCH_RECIPE_SCHEMA)
+    require(recipe.get('schema') in (RECIPE_SCHEMA, RESOURCE_RECIPE_SCHEMA, BATCH_RECIPE_SCHEMA) and recipe.get('sourceCommit') == args.source_commit
             and re.fullmatch('[0-9a-f]{40}', args.source_commit), 'Bound committed corpus recipe required')
-    require(set(recipe['sourceBindings']) == SOURCE_NAMES, 'Complete executed source inventory required')
+    require((recipe.get('resourceMode') == (BATCH_MODE if batch_mode else RESOURCE_MODE) if resource_mode else 'resourceMode' not in recipe)
+            and set(recipe['sourceBindings']) == SOURCE_NAMES | ({'corpus_resource.py'} if resource_mode else set()),
+            'Complete explicit resource mode/source inventory required')
     require(sources == lexical(__file__).parent, 'Run the exact bound producer export')
     source_paths = {name: check(inside(sources, name), value) for name, value in recipe['sourceBindings'].items()}
     named = {key: check(inside(root, row['source']), row['sha256']) for key, row in recipe['namedInputs'].items()}
@@ -480,7 +651,7 @@ def preflight(args):
     require(candidate_root.is_relative_to(root) and candidate_root.is_dir(), 'Candidate input must stay in isolated work root')
     output_root = lexical(recipe['outputRoot'])
     require(output_root == root or output_root == lexical(EXTERNAL_ROOT), 'Only the C work root or exact authorized D namespace is allowed')
-    require(recipe['treeMode'] == ('copy' if output_root == lexical(EXTERNAL_ROOT) else 'hardlink'), 'Explicit output filesystem staging mode differs')
+    require(recipe['treeMode'] == ('copy' if resource_mode or output_root == lexical(EXTERNAL_ROOT) else 'hardlink'), 'Explicit output filesystem staging mode differs')
     namespace = output_root / 'conversion/corpus-repairs'
     require(output != namespace and output.is_relative_to(namespace) and not output.exists(), 'Fresh private corpus-repairs child required')
     for path in [*named.values(), *source_paths.values(), recipe_path]:
@@ -545,12 +716,42 @@ def preflight(args):
     final_frame_visits += sum(a['context']['frameContext']['rowCount'] for job in plan['jobs'] for a in job['aliases']
                               if a['context']['frameContext']['kind'] == 'standing')
     disk_plan = computed_disk_plan(plan['jobs'], mapping, records, baseline, recipe['maximumBlocksPerStage'], final_frame_visits)
+    resource_module = None
+    if resource_mode:
+        resource_module = load_module(source_paths['corpus_resource.py'], 'corpus_resource_bound')
+        allocation_api = resource_module.WindowsAllocation()
+        allocation_unit = allocation_api.unit(output_root)
+        resource_module.validate_policy(recipe['diskPolicy'], allocation_unit)
+        require(recipe['diskPolicy']['temporaryBytes'] >= disk_plan['peakTemporaryBytes'],
+                'Allocated-stage temporary reserve understates original bounded page work')
+        resource_state = {'recipe': recipe, 'mapping': mapping, 'records': records,
+                          'baseline': baseline, 'final_frame_visits': final_frame_visits}
+        finalizer_bound = resource_phase_bounds('finalizer', resource_state)
+        finalizer_upper = resource_module.upper_bound(finalizer_bound['logicalBytes'], finalizer_bound['fileSlots'],
+            finalizer_bound['directorySlots'], allocation_unit, recipe['diskPolicy']['directoryEntryReserveBytes'])
+        require(recipe['diskPolicy']['finalizerReserveBytes'] >= finalizer_upper['allocatedBytes'],
+                'Explicit finalizer reserve understates unchanged complete gates')
+        shared_bound = resource_phase_bounds('shared_tree', resource_state)
+        shared_upper = resource_module.upper_bound(shared_bound['logicalBytes'], shared_bound['fileSlots'],
+            shared_bound['directorySlots'], allocation_unit, recipe['diskPolicy']['directoryEntryReserveBytes'])
+        disk_plan = {'schema': ('troop_dds_corpus_disk_plan/3' if batch_mode else 'troop_dds_corpus_disk_plan/2'),
+                     'resourceMode': recipe['resourceMode'],
+                     'worstCasePlan': disk_plan, 'sharedTreeUpperBound': shared_upper,
+                     'finalizerUpperBound': finalizer_upper, 'policy': recipe['diskPolicy'],
+                     'allocationUnitBytes': allocation_unit, 'completionWithinQuotaGuaranteed': False,
+                     'compressionSavingsAssumed': False, 'hardlinkSavingsAssumed': False}
     fitter = FastFitter(recipe['fitter'], output / 'fit-batches', pipeline.process_memory, codec)
     before.update(fitter.files)
     if args.execute:
         require(recipe.get('executionApproved') is True and recipe['fitter']['kind'] == 'reviewed_managed_fast_fitter',
                 'Bulk execution needs explicit approval and reviewed fast fitter')
-        complete_disk_gate(output_root, recipe['diskPolicy'], disk_plan)
+        if resource_mode:
+            reserved = recipe['diskPolicy']['controlReserveBytes'] + recipe['diskPolicy']['finalizerReserveBytes']
+            require(shared_upper['allocatedBytes'] + reserved <= recipe['diskPolicy']['maximumAdditionalBytes']
+                    and allocation_api.free(output_root) >= shared_upper['allocatedBytes'] + reserved
+                        + recipe['diskPolicy']['reserveBytes'], 'Initial allocated shared-tree lease cannot fit; no output permitted')
+        else:
+            complete_disk_gate(output_root, recipe['diskPolicy'], disk_plan)
     return locals()
 
 
@@ -618,7 +819,11 @@ def validate_selection(selection, aliases, row, state, tree, frame_path):
                                               palettes=number in (0, len(entries) // 2, len(entries) - 1))
                 extra = selector.supplemental_failures(report) if selection.role == 'mask' else []
                 report.update(alias=context['source'], contextNumber=alias_number, frame=entry, supplementalFailures=extra)
-                stream.write(json.dumps(report, separators=(',', ':'), allow_nan=False) + '\n')
+                encoded_report = json.dumps(report, separators=(',', ':'), allow_nan=False) + '\n'
+                if state.get('resource_ledger') is not None:
+                    require(len(encoded_report.encode('utf-8')) <= FRAME_ROW_MAXIMUM_BYTES,
+                            'Frame report exceeds admitted unchanged-gate row bound; retain RED')
+                stream.write(encoded_report)
                 count += 1
                 fields = sorted(set(report['failures'] + extra))
                 if fields:
@@ -666,6 +871,7 @@ def repair_job(job, state, output, tree, fitter):
     engine, np, selector, pipeline = state['engine'], state['selector'].np, state['selector'], state['pipeline']
     rows = [state['by_path'][a['context']['source']] for a in job['aliases']]
     row = rows[0]
+    admit_phase(state, 'job_setup_official', job)
     folder = output / 'jobs' / job['source_sha256']
     folder.mkdir(parents=True, exist_ok=False)
     original, padded = original_rgba(inside(state['baseline'], row['source']), row, state)
@@ -720,12 +926,18 @@ def repair_job(job, state, output, tree, fitter):
         encoded, timing = pipeline.run_encoder(lexical(state['recipe']['encoder']['path']), input_png,
                                                folder / ('official-aw' + str(weight)), 'BC7_UNORM', 'gpu', weight)
         data = encoded.read_bytes()
+        if state.get('resource_ledger') is not None:
+            require((encoded.parent / 'encoder.log').stat().st_size <= 1024 ** 2,
+                    'Official encoder log exceeds admitted ceiling; retain RED')
+            state['resource_ledger'].check()
         actual_header, _, _ = engine.header_contract(data, row['width'], row['height'])
         require(header is None or actual_header == header, 'Official header changed across initial/weight options')
         header = actual_header
         decoded = selector.decode(encoded)
         archive_path = folder / ('official-aw' + str(weight) + '.zip')
         archived = archive_official(encoded, archive_path, state['planner'])
+        if state.get('resource_ledger') is not None:
+            state['resource_ledger'].checkpoint()
         provenance = {'kind': 'official_whole_same_offset', 'alphaWeight': weight, 'archive': archive_path.name,
                       **archived, 'encoder': state['recipe']['encoder'], 'timing': timing}
         pool.append(provenance)
@@ -735,32 +947,64 @@ def repair_job(job, state, output, tree, fitter):
         check(encoded, archived['payload_sha256'])
         encoded.unlink()
     check(input_png, physical_input_sha)
-    cache = engine.OptionCache(folder / 'owned-options.sqlite',
-                               {'job': job, 'sourceBindings': state['recipe']['sourceBindings'],
-                                'fitter': fitter.identity, 'officialPool': pool, 'alphaContexts': alpha_records,
-                                'gateSettingsSHA256': state['gate_sha'], 'dependencies': state['dependencies']['inventorySHA256']})
+    settle_phase(state)
+    cache_identity = {'job': job, 'sourceBindings': state['recipe']['sourceBindings'],
+                      'fitter': fitter.identity, 'officialPool': pool, 'alphaContexts': alpha_records,
+                      'gateSettingsSHA256': state['gate_sha'], 'dependencies': state['dependencies']['inventorySHA256']}
+    cache = (None if state.get('resource_ledger') is not None
+             else engine.OptionCache(folder / 'owned-options.sqlite', cache_identity))
     stages = []
+    stage_error = None
     try:
         for stage_number in range(4):
+            admit_phase(state, 'frame_gate', job, stage_number)
             gate, regions = validate_selection(selection, job['aliases'], row, state, tree,
                                                folder / ('stage-' + str(stage_number) + '-frames.jsonl'))
-            write_json(folder / ('stage-' + str(stage_number) + '-gates.json'), gate)
+            gate_limit = (sum(a['context']['frameContext']['rowCount'] for a in job['aliases'])
+                          * FRAME_ROW_MAXIMUM_BYTES + 65536 if state.get('resource_ledger') is not None else None)
+            write_json(folder / ('stage-' + str(stage_number) + '-gates.json'), gate, gate_limit)
+            settle_phase(state)
             stages.append({'stage': stage_number, 'gates': gate})
             if gate['passed'] or stage_number == 3:
                 break
             blocks = engine.residual_blocks(selection, regions, alpha_contexts, stage_number)
+            if state.get('batch_mode'):
+                begin_fit_scope(state, job, stage_number)
+            else:
+                admit_phase(state, 'fit', job, stage_number)
+            if state.get('resource_ledger') is not None:
+                state['resource_ledger'].open_mutable_cache(folder / 'owned-options.sqlite')
+            if cache is None:
+                cache = engine.OptionCache(folder / 'owned-options.sqlite', cache_identity,
+                    state['recipe']['diskPolicy']['cacheMaximumBytes'],
+                    state['resource_ledger'].guard_cache_write if state.get('batch_mode') else None)
+            if state.get('batch_mode'):
+                settle_phase(state)  #Constructor/identity writes are inside fit_stage_open.
             stages[-1]['fit'] = engine.fit_residual(selection, blocks, alpha_contexts, BUDGETS[stage_number],
                                                   fitter, state['codec'], cache, digest(json.dumps(job, sort_keys=True).encode()),
                                                   lambda payload: tiny_decode(header, payload, state),
                                                   state['recipe']['maximumBlocksPerStage'], state['recipe']['stageSeconds'])
+            if state.get('resource_ledger') is not None:
+                if state.get('batch_mode'):
+                    admit_phase(state, 'fit_stage_close', job, stage_number)
+                cache.close()
+                cache = None
+                state['resource_ledger'].close_mutable_cache()
+            settle_phase(state)
+            if state.get('batch_mode'):
+                state['resource_ledger'].end_fit_scope()
+    except BaseException as error:
+        stage_error = error
+        raise
     finally:
-        cache.close()
+        close_job_cache(state, cache, stage_error)
     passed = stages[-1]['gates']['passed']
     if not passed:
         write_json(folder / 'receipt.json', {'schema': 'troop_dds_corpus_page_red/1', 'passed': False,
                    'sourceSHA256': job['source_sha256'], 'role': job['role'], 'stages': stages,
                    'nativePayloadProof': False, 'publication': False})
         return None
+    admit_phase(state, 'page_publish', job)
     data = selection.assembled(header)
     candidate = folder / 'repaired.dds'
     candidate.write_bytes(data)
@@ -773,8 +1017,12 @@ def repair_job(job, state, output, tree, fitter):
             option = selection.options[int(selection.choice[by, bx])]
             if option['kind'] != 'owned_mode4_5':
                 continue
-            stream.write(json.dumps({'nativeByteOffset': engine.native_offset(int(bx), int(by), row['width'], row['height']),
-                                    'payloadHex': bytes(selection.payloads[by, bx]).hex(), **option}, separators=(',', ':')) + '\n')
+            encoded_option = json.dumps({'nativeByteOffset': engine.native_offset(int(bx), int(by), row['width'], row['height']),
+                                         'payloadHex': bytes(selection.payloads[by, bx]).hex(), **option}, separators=(',', ':')) + '\n'
+            if state.get('resource_ledger') is not None:
+                require(len(encoded_option.encode('utf-8')) <= 16384 + 160 * len(job['aliases']),
+                        'Owned option exceeds admitted all-alias provenance bound; retain RED')
+            stream.write(encoded_option)
     # Run all gates AGAIN against the actual independently decoded DDS bytes, not a virtual grid verdict.
     actual = selector.decode(candidate)
     selection.pixels = actual
@@ -787,7 +1035,9 @@ def repair_job(job, state, output, tree, fitter):
         if job['role'] == 'mask':
             check(inside(state['baseline'], context['pairedOriginalColour']), context['pairedOriginalColourSHA256'])
     require(selector.dependency_inventory() == state['dependencies'], 'Per-page decoder/dependency drift')
-    receipt = {'schema': 'troop_dds_corpus_native_page_proof/1',
+    receipt = {'schema': ('troop_dds_corpus_native_page_proof/3' if state.get('batch_mode') else
+                         'troop_dds_corpus_native_page_proof/2' if state.get('resource_ledger') is not None
+                          else 'troop_dds_corpus_native_page_proof/1'),
                'producerScope': 'generic_corpus', 'sourceCommit': state['args'].source_commit,
                'DIAGNOSTIC_ONLY': False, 'nativePayloadProof': True, 'role': job['role'],
                'source': {'path': row['source'], 'sha256': row['oldSHA256'], 'pixelSHA256': source_pixel_sha,
@@ -812,7 +1062,11 @@ def repair_job(job, state, output, tree, fitter):
                'frameReport': {'source': 'actual-native-frames.jsonl', 'sha256': sha(folder / 'actual-native-frames.jsonl')},
                'passed': True, 'liveAcceptance': 'PENDING',
                'limits': 'Actual DDS software decode and all declared alias contexts; no Unity/GPU/shader/game execution.'}
-    write_json(folder / 'receipt.json', receipt)
+    if state.get('resource_ledger') is not None:
+        receipt['resourceMode'] = state['recipe']['resourceMode']
+        receipt['resourceLeaseId'] = state['resource_ledger'].active['leaseId']
+    write_json(folder / 'receipt.json', receipt, resource_phase_bounds('page_publish', state, job)['logicalBytes']
+               if state.get('resource_ledger') is not None else None)
     for alias_row in rows:
         target = lexical(tree / alias_row['target'])
         require(target.is_relative_to(tree), 'Candidate target escape')
@@ -827,6 +1081,7 @@ def repair_job(job, state, output, tree, fitter):
                                      'settings': {'format': 'BC7_UNORM', 'straightAlpha': True, 'mipLevels': 1,
                                                   'compositionProofSHA256': sha(folder / 'receipt.json')}}
         alias_row['quality'] = pipeline.validate_page(state['baseline'] / alias_row['source'], target, alias_row['role'])
+    settle_phase(state)
     return receipt
 
 
@@ -882,27 +1137,39 @@ def run(args):
         return 0
     output = state['output']
     output.mkdir(parents=True, exist_ok=False)
-    write_json(output / 'DISK_PLAN.json', state['disk_plan'])
-    write_json(output / 'INPUT_BINDINGS_BEFORE.json', state['before'])
-    tree = output / 'art'
-    tree.mkdir()
-    state['by_path'] = {row['source']: row for row in state['mapping']['files']}
-    # Immutable input hardlinks avoid copying the corpus. No linked inode is ever written.
-    converted = set(state['by_path'])
-    for relative, fingerprint in state['records'].items():
-        if relative in converted:
-            continue
-        path = lexical(tree / relative)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        stage_file(inside(state['baseline'], relative), path, fingerprint, state['recipe']['treeMode'])
-    for row in state['mapping']['files']:
-        path = lexical(tree / row['target'])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        stage_file(inside(state['root'] / state['recipe']['candidateInput'], row['target']), path,
-                   row['newSHA256'], state['recipe']['treeMode'])
     fitter = state['fitter']
+    state['resource_ledger'] = None
     receipts, red = [], []
     try:
+        if state['resource_mode']:
+            resource = state['resource_module']
+            state['resource_ledger'] = (resource.BatchLedger if state.get('batch_mode') else resource.Ledger)(output, state['recipe']['diskPolicy'],
+                {'sourceCommit': args.source_commit, 'recipeSHA256': args.recipe_sha256,
+                 'sourceBindingsSHA256': resource.binding_hash(state['recipe']['sourceBindings']),
+                 'fitterBindingSHA256': resource.binding_hash(fitter.identity)}, state['allocation_api'])
+            fitter.resource_ledger, fitter.resource_module = state['resource_ledger'], resource
+            fitter.resource_state = state
+        admit_phase(state, 'shared_tree')
+        write_json(output / 'DISK_PLAN.json', state['disk_plan'])
+        write_json(output / 'INPUT_BINDINGS_BEFORE.json', state['before'],
+                   state['recipe']['diskPolicy']['controlReserveBytes'] // 4 if state['resource_mode'] else None)
+        tree = output / 'art'
+        tree.mkdir()
+        state['by_path'] = {row['source']: row for row in state['mapping']['files']}
+        #There is exactly one private tree; the explicit resource mode always copies it.
+        converted = set(state['by_path'])
+        for relative, fingerprint in state['records'].items():
+            if relative in converted:
+                continue
+            path = lexical(tree / relative)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            stage_file(inside(state['baseline'], relative), path, fingerprint, state['recipe']['treeMode'])
+        for row in state['mapping']['files']:
+            path = lexical(tree / row['target'])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            stage_file(inside(state['root'] / state['recipe']['candidateInput'], row['target']), path,
+                       row['newSHA256'], state['recipe']['treeMode'])
+        settle_phase(state)
         for job in state['plan']['jobs']:
             disk_gate(output, state['recipe']['diskPolicy'], state['recipe']['diskPolicy']['temporaryBytes'])
             receipt = repair_job(job, state, output, tree, fitter)
@@ -911,9 +1178,13 @@ def run(args):
             else:
                 receipts.append(receipt['candidate']['sha256'])
             # Snapshot remains incomplete until the entire finalizer passes; checkpoint is fresh each time.
+            admit_phase(state, 'checkpoint')
             write_json(output / ('mapping-checkpoint-' + str(len(receipts) + len(red)).zfill(4) + '.json'),
-                       {**state['mapping'], 'complete': False, 'corpusRepairRedSources': red})
+                       {**state['mapping'], 'complete': False, 'corpusRepairRedSources': red},
+                       resource_phase_bounds('checkpoint', state)['logicalBytes'] if state['resource_mode'] else None)
+            settle_phase(state)
         require(not red, 'Corpus has RED source cohorts; complete mapping refused')
+        admit_phase(state, 'finalizer')
         groups = {}
         for row in state['mapping']['files']:
             prior = groups.setdefault(row['oldSHA256'], row['newSHA256'])
@@ -946,15 +1217,23 @@ def run(args):
         for path, expected in state['before'].items():
             check(path, expected)
         require(state['selector'].dependency_inventory() == state['dependencies'], 'Decoder/dependency drift')
-        write_json(output / 'INPUT_BINDINGS_AFTER.json', {path: sha(path) for path in state['before']})
-        write_json(output / 'CORPUS_RECEIPT.json', {'schema': 'troop_dds_corpus_repair_receipt/1',
+        write_json(output / 'INPUT_BINDINGS_AFTER.json', {path: sha(path) for path in state['before']},
+                   state['recipe']['diskPolicy']['controlReserveBytes'] // 4 if state['resource_mode'] else None)
+        settle_phase(state)
+        ledger_binding = state['resource_ledger'].finish(True) if state['resource_mode'] else None
+        corpus_receipt = {'schema': ('troop_dds_corpus_repair_receipt/3' if state.get('batch_mode') else
+                                   'troop_dds_corpus_repair_receipt/2' if state['resource_mode']
+                                     else 'troop_dds_corpus_repair_receipt/1'),
                    'passed': True, 'mappingSHA256': sha(output / 'mapping.json'), 'sourceCommit': args.source_commit,
                    'recipeSHA256': args.recipe_sha256, 'counts': state['plan']['counts'],
                    'sharedSourceIdentityGroups': len(groups), 'allInputBindingsUnchanged': True,
                    'supplementalReceiptSHA256': sha(output / 'SUPPLEMENTAL_RECEIPT.json'),
                    'inputBindingsBeforeSHA256': sha(output / 'INPUT_BINDINGS_BEFORE.json'),
                    'inputBindingsAfterSHA256': sha(output / 'INPUT_BINDINGS_AFTER.json'),
-                   'liveAcceptance': 'PENDING'})
+                   'liveAcceptance': 'PENDING'}
+        if ledger_binding is not None:
+            corpus_receipt.update(resourceMode=state['recipe']['resourceMode'], resourceLedger=ledger_binding)
+        write_json(output / 'CORPUS_RECEIPT.json', corpus_receipt, 1024 ** 2 if state['resource_mode'] else None)
         return 0
     except Exception as error:
         # Preserve an intermediate mapping as explicitly unapproved evidence on any later gate/closure failure.
@@ -963,9 +1242,21 @@ def run(args):
             require(not unapproved.exists() and mapping_path.is_relative_to(output) and unapproved.is_relative_to(output),
                     'Unexpected failed-mapping retention hazard')
             mapping_path.rename(unapproved)
+        ledger_binding, ledger_error = None, None
+        if state['resource_mode'] and state['resource_ledger'] is None:
+            ledger_error = 'Ledger construction did not complete; partial evidence retained'
+        elif state['resource_mode'] and not state['resource_ledger'].closed:
+            try:
+                ledger_binding = state['resource_ledger'].finish(False)
+            except Exception as close_error:
+                ledger_error = str(close_error)
         write_json(output / 'CORPUS_RED.json', {'schema': 'troop_dds_corpus_repair_red/1', 'passed': False,
                    'error': str(error), 'sourceCommit': args.source_commit, 'recipeSHA256': args.recipe_sha256,
-                   'completedJobs': len(receipts), 'redSources': red, 'completeMappingApproved': False})
+                   'completedJobs': len(receipts), 'redSources': red, 'completeMappingApproved': False,
+                   **({'resourceMode': state['recipe']['resourceMode'], 'resourceLedger': ledger_binding,
+                       'resourceLedgerCloseError': ledger_error,
+                       'resourceCleanupErrors': state.get('resource_cleanup_errors', [])} if state['resource_mode'] else {})},
+                   1024 ** 2 if state['resource_mode'] else None)
         raise
 
 

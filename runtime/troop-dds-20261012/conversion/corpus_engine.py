@@ -223,16 +223,30 @@ def residual_blocks(selection, failed_regions, alpha_contexts, stage_number):
 
 class OptionCache:
     """Bounded persistent fit options; final page acceptance is never cached."""
-    def __init__(self, path, identity):
+    def __init__(self, path, identity, maximum_bytes=None, resource_guard=None):
+        self.resource_guard = resource_guard
+        if resource_guard is not None:
+            resource_guard()
         self.connection = sqlite3.connect(path)
         try:
+            self.maximum_bytes = maximum_bytes
+            if maximum_bytes is not None:
+                require(type(maximum_bytes) is int and 65536 <= maximum_bytes <= 2 * 1024 ** 3,
+                        'Explicit bounded SQLite main ceiling required')
+                page_size = self.connection.execute('PRAGMA page_size').fetchone()[0]
+                pages = maximum_bytes // page_size
+                require(self.connection.execute('PRAGMA max_page_count=' + str(pages)).fetchone()[0] == pages,
+                        'SQLite main ceiling could not be enforced')
+                self.connection.execute('PRAGMA temp_store=MEMORY')
             self._initialize(identity)
         except Exception:
             self.connection.close()
             raise
 
     def _initialize(self, identity):
-        self.connection.execute('PRAGMA journal_mode=DELETE')
+        journal = self.connection.execute('PRAGMA journal_mode=DELETE').fetchone()[0]
+        if self.maximum_bytes is not None:
+            require(journal == 'delete', 'Bounded cache requires DELETE journal mode')
         self.connection.execute('CREATE TABLE IF NOT EXISTS identity (value TEXT NOT NULL)')
         serialized = json.dumps(identity, sort_keys=True, separators=(',', ':'), allow_nan=False)
         prior = self.connection.execute('SELECT value FROM identity').fetchall()
@@ -247,12 +261,35 @@ class OptionCache:
         return json.loads(row[0]) if row else None
 
     def put(self, key, value):
+        if self.resource_guard is not None:
+            self.resource_guard()
+        serialized = json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)
+        if self.maximum_bytes is not None:
+            require(len(serialized.encode('utf-8')) <= 1024 ** 2, 'SQLite option row exceeds admitted byte cap')
         self.connection.execute('INSERT OR REPLACE INTO options VALUES (?,?)',
-                                (key, json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)))
+                                (key, serialized))
         self.connection.commit()
+        if self.resource_guard is not None:
+            self.resource_guard()
 
     def close(self):
-        self.connection.close()
+        if self.resource_guard is None:
+            self.connection.close()
+            return
+        self.resource_close_errors = []
+        guard_error = None
+        try:
+            self.resource_guard()
+        except BaseException as error:
+            guard_error = error
+        try:
+            self.connection.close()  #Release the owned handle even when the stage is already RED.
+        except BaseException as error:
+            if guard_error is None:
+                raise
+            self.resource_close_errors.append({'type': type(error).__name__, 'error': str(error)[:2048]})
+        if guard_error is not None:
+            raise guard_error
 
 
 def fit_request(selection, bx, by, alpha_contexts, budget, context_identity):
@@ -335,6 +372,8 @@ def fit_residual(selection, coordinates, alpha_contexts, budget, fitter, codec, 
             response = response_contract(batch, fitter.fit_batch(batch))
             for row in response:
                 cache.put(row['id'], {'options': row['options'], 'provenance': row.get('provenance', fitter.identity)})
+            if getattr(fitter, 'complete_batch', None) is not None:
+                fitter.complete_batch()
         for bx, by, requests in group:
             require(time.monotonic() - start <= wall_seconds, 'Fit stage time cap reached; retain RED')
             seen, winner = set(), None
