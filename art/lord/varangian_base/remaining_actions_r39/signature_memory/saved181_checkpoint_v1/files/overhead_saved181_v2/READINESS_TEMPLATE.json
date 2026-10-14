@@ -1,0 +1,53 @@
+{
+  "status": "OFFLINE CODE FROZEN; PEER REVIEW PENDING; ACTUAL CASE UNBOUND",
+  "preparation_freeze_sha256": "e9b8ef6535cdf1ddcf20100d45aa5c53ef443fc681c3f99930ff62a19723b65b",
+  "tests_sha256": "2d540a7b1bd8b4b827b94a8d6f3966a1333a0004c930db045f683dfc7aa9b39a",
+  "actual_candidate_sha256": null,
+  "actual_bank_exists": false,
+  "native_launches": 0,
+  "native_waiter": false,
+  "prepare_command_after_actual_stage_exists": [
+    "__R39_BIND_PYTHON_EXE_FWD__",
+    "-B",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\prepare_saved181.py",
+    "--pending-dir",
+    "__R39_BIND_WORK_ROOT_ESC__\\mapping_review\\native_overhead_pending_v22_r3\\output",
+    "--producer-recipe",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\stage_overhead_pending_v22.py",
+    "--producer-freeze",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\OVERHEAD_V22_FREEZE.json",
+    "--bank",
+    "overhead_saved181_r1",
+    "--expected-preparation-freeze-sha256",
+    "e9b8ef6535cdf1ddcf20100d45aa5c53ef443fc681c3f99930ff62a19723b65b"
+  ],
+  "future_audit_command_requires_actual_case_freeze_and_root_token": [
+    "__R39_BIND_PYTHON_EXE_FWD__",
+    "-B",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\run_saved181.py",
+    "--bank",
+    "overhead_saved181_r1",
+    "--attempt",
+    "1",
+    "--expected-freeze-sha256",
+    "ACTUAL_CASE_SHA_AFTER_BINDING",
+    "--resource-grant",
+    "NEW_EXCLUSIVE_ROOT_TOKEN"
+  ],
+  "blocked": [
+    {
+      "stage": "Actual private stage",
+      "evidence": "G53/G56 zero-child startup refusals; G54 stopped before keys/context/PENDING/save",
+      "missing": "Candidate bytes/SHA, PENDING and actual source context"
+    },
+    {
+      "stage": "Actual reopened audit",
+      "missing": "Bound case freeze plus root token; complete181 valid observations and clean final owned resource outcome"
+    },
+    {
+      "stage": "Overhead movies",
+      "missing": "Qualified audit/complete caller outcome, separate renderer/caller binding and peer review,273 new guardedPNG and full decoded movies"
+    }
+  ],
+  "limits": "Frozen code preparation only. Original G45 resource refusal/3619 quality RED preserved. Source/current-model/limits/materials not edited; no saved candidate, native equivalence, cloth, movies, approval or export claimed."
+}

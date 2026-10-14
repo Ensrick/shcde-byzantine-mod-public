@@ -1,0 +1,221 @@
+{
+  "schema": "lord_r39_overhead_saved181_v2_independent_readonly_review/1",
+  "utc": "2026-10-14T06:39:52.106981+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "verdict": "OFFLINE AUDIT-ONLY PREPARATION READINESS PASS",
+  "blocking_findings": [],
+  "preparation_freeze": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\PREPARATION_FREEZE.json",
+  "preparation_freeze_sha256": "e9b8ef6535cdf1ddcf20100d45aa5c53ef443fc681c3f99930ff62a19723b65b",
+  "reviewed_sha256": {
+    "audit_saved.py": "7db88ffd409ab655d3c6afbd6a1dba1b106ae399464578e6d6d6789b089e011b",
+    "phase_receipts.py": "4bd228942664f793b88a369de46a7d50ff87529d2f7d46bf641ce05d2bb9780e",
+    "audit_native.py": "db1c1310947063b18607c9538a6e85bdae45ef340f0160c6fe2174dc1893d66a",
+    "saved181_contract.py": "9518be4e13b991c573029d8461faff1a34314b091d96804c56c12fb8fe79519d",
+    "run_saved181.py": "05444b398b654076427d5793862b324d908b3f56d0f26fb9bf802b199f8f1324",
+    "prepare_saved181.py": "418a30d88bfc772d79466889ee6d39ea3653adbfeb72d83e2cfa5c437eb55bf8",
+    "test_saved181.py": "65ced0dc508e0c71edef35eea0aa5bcd1a7ca1100867efc523bc7616fe5cdfc8",
+    "README.md": "d92a8a7bae83103221257c4b6b1c67f86eb312de14f0afad837d6454128d0282"
+  },
+  "dependency_rehash": {
+    "recipes": 23,
+    "stable_authorities": 19,
+    "binaries": 3,
+    "total": 45,
+    "mismatches": []
+  },
+  "preserved_v1": {
+    "freeze_sha256": "5544d03d5612b8a41218c923808ae5ecffcbcafb94ea19767e7a384fe161277b",
+    "all23_recipe_pins_unchanged": true,
+    "blocking_retention_gap": "Original audit_saved.py239 callback could hard-refuse before OBSERVED at251. Fail-closed but violated observation-before-refusal requirement. Preserved V1 is superseded for the audit route."
+  },
+  "v2_delta": {
+    "files": [
+      "audit_saved.py",
+      "phase_receipts.py",
+      "test_saved181.py",
+      "freeze_preparation.py"
+    ],
+    "other8_top_level_python_files_byte_identical": true,
+    "actual_whole_diff_matches": true,
+    "diff_sha256": "77d53c7ee1e2290f397c370961a0c6c1b320c48a01f675764aa5c970dbf58f9a",
+    "resolution": "Production actor_snapshot catches observation Exception into fingerprint_error/None fingerprint, writes the full raw phase before comparison, and compare_expected refuses any callback error or missing/nonhex64 fingerprint before VALID. No geometry/pose/source/lifecycle guard weakened."
+  },
+  "focused_tests": {
+    "command": "py -3 -B test_saved181.py",
+    "groups": 7,
+    "negative_subcases": 52,
+    "result": "PASS",
+    "elapsed_seconds": 24.363,
+    "native_launches": 0,
+    "owner_tests_receipt_sha256": "2d540a7b1bd8b4b827b94a8d6f3966a1333a0004c930db045f683dfc7aa9b39a",
+    "scope": "Production pure phase/domain/completion/resource/prior-closure functions, actual callback AST failure snapshot, synthetic file mutations and real complete G45 archive domain. No Blender import/native processes."
+  },
+  "reviewed_contract": [
+    "prepare_saved181 binds only actual validate_pending V22 bytes, actual producer recipe/freeze/source/pre-key reference and stable inputs. Private valid pending stage never implies trusted saved181/media eligibility. No candidate/case hash is guessed.",
+    "Original full R29 signature/state collector remains unchanged. Original188 actions preserved exactly and only three declared overhead actions permitted,191 total. Complete original categories, source all-object bindings/context, all-rig rest/constraints/modes/locks, three active slots/NLA and protected scene context are compared.",
+    "Body curve/handle/interpolation source retiming is exact tuple-first float32; only12 declared arm controls and3 prop location channels with181 LINEAR keys allowed.",
+    "Every frame240..420 compares all30 actual dense world banks and exact per-phase triangle variants plus8 rigid helmet local meshes/native matrices. All73 evaluated/raw arm matrices,83 body poses,40 raw finger angles, actor worlds/prop basis/visibility/context and source R26/R28 guards must match complete archived G45 facts.",
+    "OBSERVED is durable before source guards/fingerprint validity/comparison can produce VALID. Valid records remain resource_qualifiedFalse; callback failure is OBSERVED-only. Resumed records are reread/hashed against exact candidate/source/input/validator/model/context/expected-domain binding.",
+    "Native auditor imports only observation/dependency callbacks from disabled renderer; no rendering/save/producer import. Renderer and combined runner main functions remain explicitly disabled drafts.",
+    "Exact181 canonical VALID domain and ordered summary, observation/model/expected/source/input hashes and original188/current191 proof are required. Caller first checks clean final exact original-handle exit/resource observations, then completed source/output contract, then publishes grant-bound ELIGIBLE. Standalone saved audit/phase/PENDING/eligibility data is insufficient for downstream media without completed caller binding.",
+    "Only uniquely matched prior original retained-child STARTED/COMPLETED closure with actual integer exit code, matching lock/identity/candidate/freeze/grant can archive stale AUDIT_LOCK. No PID reacquisition; failed/unknown closure refuses. Immutable prior attempt/refusal outputs remain.",
+    "Pinned reviewed original-handle monitor/CPU2 affinity and original media5.5GiB/15s/shared300s reset/fresh post-validation gate, live2GiB/.5s/600s/BelowNormal remain unchanged; recorded stops/failures/missing or nonfinite reserve observations cannot qualify even exit0."
+  ],
+  "evidence_lines": [
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\audit_saved.py",
+      "lines": [
+        58,
+        75,
+        87,
+        109,
+        115,
+        123,
+        130,
+        139,
+        149,
+        157,
+        169,
+        176,
+        183,
+        193,
+        206,
+        225,
+        230,
+        244,
+        251,
+        257,
+        258,
+        262,
+        265,
+        271,
+        272
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\phase_receipts.py",
+      "lines": [
+        8,
+        13,
+        17,
+        19,
+        30,
+        31,
+        32,
+        33,
+        38,
+        42,
+        49,
+        54,
+        56,
+        60,
+        62,
+        64
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\saved181_contract.py",
+      "lines": [
+        20,
+        29,
+        31,
+        36,
+        39,
+        44,
+        50,
+        53,
+        54,
+        63,
+        69,
+        73,
+        76,
+        81,
+        85,
+        90,
+        95
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\run_saved181.py",
+      "lines": [
+        25,
+        35,
+        37,
+        40,
+        49,
+        51,
+        52,
+        54,
+        65,
+        66,
+        67,
+        68,
+        69,
+        75,
+        79,
+        82,
+        84,
+        85,
+        86,
+        88,
+        94,
+        95
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\audit_native.py",
+      "lines": [
+        11,
+        18,
+        19,
+        20,
+        22,
+        24,
+        29,
+        31,
+        32,
+        34,
+        35,
+        38,
+        44,
+        48
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\prepare_saved181.py",
+      "lines": [
+        16,
+        18,
+        21,
+        24,
+        27,
+        28,
+        29,
+        36,
+        39,
+        47,
+        60,
+        61,
+        62
+      ]
+    }
+  ],
+  "readiness_template": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\overhead_saved181_v2\\READINESS_TEMPLATE.json",
+  "readiness_template_sha256": "d48eba8833d167b0827f9353f0d0cdf6904cfc11a2517e0b01397df8834f61e6",
+  "actual_case_state": {
+    "candidate_sha256": null,
+    "bank_bound": false,
+    "native_181_verified": false,
+    "eligibility_exists": false,
+    "renderer_launchable": false,
+    "native_launches_by_reviewer": 0,
+    "native_waiter": false
+  },
+  "limits": [
+    "Offline code preparation only. Actual private stage bytes/PENDING/source context/candidate SHA and concrete case SPEC/FREEZE need separate root review before any native grant.",
+    "G45 overall resource refusal and3,619 original quality RED records remain unchanged. All prior refusals and V1 frozen evidence preserved.",
+    "Exact native reopened181/model/pending validation and saved eligibility are unproven without the future actual candidate; pure tests do not establish installed Blender API/saved numeric equality or RAM/600s completion.",
+    "Future EEVEE renderer/caller integration,273 fresh guarded PNGs/120 output frames perview/decoded movies, author/cloth/contact/closed-volume/continuous safety/native mapping/export are not approved by this receipt.",
+    "No native/candidate/source/frozen edits or launch performed. Only this separate bounded owned review receipt was written."
+  ]
+}

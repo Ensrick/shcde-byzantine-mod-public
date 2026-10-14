@@ -1,0 +1,136 @@
+{
+  "schema": "lord_r39_prekey_replay_feasibility/1",
+  "status": "OFFLINE ONLY: EXACT PBR BLOCKED; COMPLETE38 ARCHIVED-SELECTION GEOMETRY-ONLY REPLAY STATICALLY FEASIBLE, NATIVE UNPROVEN",
+  "created_utc": "2026-10-14T05:03:01.104157+00:00",
+  "ownership": "New bounded receipt only; no replay implementation or other owner edits.",
+  "archive_root_binding": "R39_WORK/mapping_review/native_overhead_preview_v20_popen_r1",
+  "source_binding": "LORD_BACKUPS/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+  "captured_original_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "source_validation_limit": "Archive identities independently rehashed now; original scene was not reopened or rehashed by this offline assessment.",
+  "archive_inputs": {
+    "COMPLETE_PREKEY_VERIFIED.json": {
+      "sha256": "3b6da41d43b835077b9343e42e9a28073f3af1d0b7e2389e9dd27028f69dafc0",
+      "bytes": 3390
+    },
+    "output/PREKEY.json": {
+      "sha256": "3f6787b8336fdaf93b87854be209463c6424501c70027711520ab80b817bbafd",
+      "bytes": 62030686
+    },
+    "output/ACTUAL_PREKEY_SURFACES.npz": {
+      "sha256": "0c979c67bccb494d62ddb6dcf54e4c49860a173a1b4de43c704de9e36fe7970d",
+      "bytes": 83805056
+    },
+    "output/ACTUAL_PREKEY_MATRICES.json": {
+      "sha256": "4db5984975ae6ee6d7f703dcb26c8ebcd65501b2ca56c441ea95ef307712cccc",
+      "bytes": 30079071
+    },
+    "output/source_provenance/SOURCE_PROVENANCE.json": {
+      "sha256": "f8c84bca7bea2721e00ee796a2248e055bce0356d6a56cad822ece0411f3a9c8",
+      "bytes": 126472
+    },
+    "output/source_provenance/SOURCE_PROVENANCE.npz": {
+      "sha256": "9488b6b6cadea1655f445b335c3937878fed55ce891b833d8add0df36343f7dd",
+      "bytes": 3171240
+    },
+    "output/ORIGINAL_STATIC_SIGNATURE.json": {
+      "sha256": "fb5bdc3105d2feb8660e63db4eb9121c6d3f1784588a6bcefce3b8413e31f829",
+      "bytes": 461896
+    },
+    "output/POLYGON_WITNESSES.json": {
+      "sha256": "1d6c4cd1bd24c0b39f40b574d5da5299579c3907609a37b8f8513ab969b47d18",
+      "bytes": 56375
+    }
+  },
+  "actual_coverage": {
+    "source_inventory_objects": 41,
+    "nonempty_actor_surfaces": 38,
+    "dense_actual_banks": 30,
+    "actual_phases": 181,
+    "frames": [
+      240,
+      420
+    ],
+    "source_phases": [
+      0,
+      90
+    ],
+    "phase_step": 0.5,
+    "recorded_scene_fps": 60,
+    "dense_world_vertices_per_phase": 28815,
+    "dense_triangles_per_phase": 47201,
+    "rigid_helmet_parts": 8,
+    "rigid_vertices_per_phase": 26791,
+    "rigid_triangles_per_phase": 50941,
+    "total_actor_vertices": 55606,
+    "total_actor_triangles": 98142,
+    "rigid_authority": "Exact source evaluated local vertices/triangles plus actual native equipped object matrices. Production v20 rechecked rigid local identity during all181 actual observations; no fitted/predicted skin or reconstructed rig motion.",
+    "matrix_domain": "All181 rows contain exactly the same38 actor names, finite actual float32-representable equipped matrices, ordered frames240..420/source0..90.",
+    "empty_source_rows": [
+      "Male_Peasant_Feet",
+      "Varangian_Armour_Torso"
+    ],
+    "ground": "Source-only4 vertices/2 triangles captured separately, excluded from actor38 and per-phase equipped matrices.",
+    "time_limit": "Sampled actual pose replay only. No interpolation, native table mapping, keyed action, saved actor or continuous-motion identity is established."
+  },
+  "offline_checks": {
+    "authority_hashes_match_recorded": true,
+    "r26_guard_status_PASS_each181": true,
+    "source_constant_topology_matches_all25_nonvariant_dense_objects": true,
+    "polygon_boundary_variant_production_validator_PASS": {
+      "Chest clasp boss": 1,
+      "Chest clasp disk": 1,
+      "Chest clasp inset": 1,
+      "Lord_Mace": 1,
+      "Varangian_Armour_Throat": 5
+    },
+    "dense_coordinate_reconstruction": "All30x181 world arrays can be reproduced byte-identically by float32 local coordinates and recorded actual matrices using the capture NumPy transform expression.29 banks use inverse-matrix recovery; neck guard uses captured source evaluated local points, independently matches all181 with maximum component error0.",
+    "precision_caveat": "Naively writing world float64 coordinates into Blender float32 meshes loses up to1.1920904618989425e-7m. Native entry/write/readback/world-expression/triangles must therefore prove exact replay; this is offline representability, not native equivalence."
+  },
+  "pbr_blocking_missing_fields": [
+    "Evaluated per-loop UV values and loop/corner correspondence, including active/render UV layer context",
+    "Evaluated corner normals, smooth/sharp flags and tangents; derived flat face normals would be explicitly different shading",
+    "orco/generated coordinates, colour/generic shader attributes and their coordinate spaces",
+    "Serialized material/node/image closure and alpha/blend/cutout behavior: archive material slots carry names and signature carries digests, not shader content"
+  ],
+  "raw_evaluated_unknown_nonempty": [
+    "CC0_Eyebrows",
+    "CC0_Eyes",
+    "CC0_Head_Only",
+    "Lord_R17_Neck_and_Upper_Chest_Guard",
+    "Male_Peasant_Body",
+    "Varangian_Armour_BG"
+  ],
+  "render_visibility_alpha_caveats": [
+    "Archive uses viewport evaluated depsgraph and initial not-hide_render/not-hide_viewport/not-hide_get selection, not actual render-depsgraph capture. Full render modifier/simplify/adaptive-subdivision/node-context equivalence was not run for G45.",
+    "The38-surface domain is the archived selected equipped geometry. Two empty source rows were measured at frame240 only; this receipt does not elevate them to per-phase render visibility proof.",
+    "Opaque solid colour can change apparent outline/occlusion if original shaders use alpha/cutout. Original texture/colors/metal/team tint/light/floor appearance cannot be claimed.",
+    "Workbench lighting and derived flat normals would be disclosed engineering shading, not original PBR. Original camera directions/target/projection can be reused from frozen media source, but whole181 replay framing still needs verification.",
+    "Cape absent. No sprites/export/model adoption/current textured actor claim."
+  ],
+  "inherited_witness_limits": {
+    "G45_overall": "REFUSED resource wall stop; complete durable PREKEY observations only; no saved/keyed actor",
+    "original_actions": "ORIGINAL_STATIC_SIGNATURE retains all188 original action hashes and full meshes/bindings/armatures/material categories; canonical authority unchanged.",
+    "critical_contacts": 0,
+    "quality_RED_count": 3619,
+    "red_kinds": {
+      "strict_numeric_finger_refusal": 28,
+      "strict_numeric_guide_refusal": 9,
+      "unclassified_arm_body_contact": 3582
+    },
+    "quality_status": "Original strict numeric/source armor RED remain failures. Replay cannot clear them or stand in for fresh cloth, saved-actor parity, contact/continuous/author/game acceptance."
+  },
+  "memory_evidence": {
+    "dense_npz_disk_bytes": 83805056,
+    "dense_arrays_bytes": 126543406,
+    "dense_world_arrays_bytes": 125172360,
+    "source_npz_disk_bytes": 3171240,
+    "source_arrays_bytes": 14687740,
+    "rigid8_evaluated_geometry_and_ids_bytes": 1876132,
+    "dense_one_phase_float64_world_bytes": 691560,
+    "estimate": "Known whole dense+source NumPy payload about135MiB; one actor pose positions/triangle indices about2.4MiB.38 replay meshes need no original188 action banks/donors/rigs or source scene load. Parsed62MB PREKEY/30MB full matrix JSON, Blender mesh overhead, GPU context/render buffers can dominate; total process RSS and throughput are unmeasured. No startup/live policy relaxation or sub-GiB promise."
+  },
+  "next_step": "No implementation/native by this receipt. Exact PBR route stopped at missing fields. Geometry-only engineering fallback could receive a separate reviewed bounded native entry proof only under root authorization; current priority remains real current-model movies.",
+  "native_launches": 0,
+  "scene_writes": 0,
+  "recipe_edits": 0
+}

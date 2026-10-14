@@ -1,0 +1,27 @@
+{
+  "status": "PASS OFFLINE CONTRACTS ONLY; SAVED181 UNPROVEN",
+  "command": [
+    "python",
+    "-B",
+    "test_saved181.py"
+  ],
+  "exit_code": 0,
+  "test_groups": 7,
+  "negative_subcases": 52,
+  "test_seconds": 8.926,
+  "production_callback_AST_fixture": true,
+  "real_G45_archived_source_domain_checked": true,
+  "v1_frozen_recipe_hashes_unchanged": true,
+  "v1_preparation_freeze_sha256": "5544d03d5612b8a41218c923808ae5ecffcbcafb94ea19767e7a384fe161277b",
+  "preparation_freeze_sha256": "e9b8ef6535cdf1ddcf20100d45aa5c53ef443fc681c3f99930ff62a19723b65b",
+  "only_changed_files": [
+    "audit_saved.py",
+    "freeze_preparation.py",
+    "phase_receipts.py",
+    "test_saved181.py"
+  ],
+  "diff_sha256": "77d53c7ee1e2290f397c370961a0c6c1b320c48a01f675764aa5c970dbf58f9a",
+  "native_launches": 0,
+  "actual_candidate_sha256": null,
+  "limitations": "Pure synthetic contract/negative cases, actual archived G45 facts and syntax only; no native API, saved candidate181, process eligibility, pixels or adoption."
+}

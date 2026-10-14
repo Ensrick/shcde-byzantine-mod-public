@@ -1,0 +1,124 @@
+{
+  "schema": "lord_r39_actual_rest_eevee_media/1",
+  "status": "COMPLETE THREE ACTUAL REST SOURCE-TIME MOVIES; TECHNICAL/PIXEL REVIEW COMPLETE, AUTHOR REVIEW PENDING",
+  "created_utc": "2026-10-14T05:36:47.201307+00:00",
+  "resource_grant": "ROOT_G51_REST_EEVEE_MOTION_V1",
+  "source_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "original_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "bank_binding": "R39_WORK/signature_memory/rest_eevee_motion_v1",
+  "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+  "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+  "actual_lifecycle": {
+    "owned_pid": 26844,
+    "native_launches": 1,
+    "exit_code": 0,
+    "caller_exit_code": 0,
+    "elapsed_seconds": 400.094000000041,
+    "memory_samples": 785,
+    "minimum_available_ram_gib_observed": 3.0106887817382812,
+    "actual_peak_working_set_bytes": 1943363584,
+    "observed_peak_private_bytes": 3884957696,
+    "priority_readback": "BelowNormal",
+    "cpu_affinity_mask": 3,
+    "fresh_launch_available_gib": 7.229511260986328,
+    "handle_authority": "Original subprocess.Popen._handle from this CreateProcess launch; no PID reacquisition"
+  },
+  "resource_clean": true,
+  "native_lease_released": true,
+  "ordinary_package_exit_code": 0,
+  "native_saves": 0,
+  "native_solves": 0,
+  "capture": {
+    "new_pngs": 270,
+    "views": 3,
+    "actual_phase_frames_per_view": 90,
+    "source_frame_range": [
+      240,
+      418
+    ],
+    "source_phase_step": 2,
+    "source_clock_hz": 60,
+    "movie_fps": 30,
+    "movie_seconds": 3.0,
+    "dimensions": [
+      480,
+      576
+    ],
+    "render_engine": "BLENDER_EEVEE_NEXT",
+    "samples": 32,
+    "raytracing": false,
+    "actual_gpu": {
+      "renderer": "NVIDIA GeForce RTX 3080 Ti/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation",
+      "backend": "OPENGL"
+    },
+    "guarded_visible_ids_each90": 41,
+    "original_saved181_authority": "Exact protected source meshes/materials/actions/rigs/fists/wrists/body/grasp/source-preserving saved audit bound by frozen inputs; all188 original actions retained and one declared rest body action.",
+    "source_context_exact": true,
+    "render_context": "All90 native geometry/allrig fingerprints+R26/R28+exact R29 post-team-preview materials/active action-slot/clock/units before and after every render. Full original appearance setup/framing functions unchanged."
+  },
+  "render_cost_actual": {
+    "render_and_write_total_seconds": 105.73251330060884,
+    "median_seconds": 0.3571091500343755,
+    "minimum_seconds": 0.29378960002213717,
+    "maximum_seconds": 4.767165699973702,
+    "first_render_seconds": 4.767165699973702,
+    "scope": "Actual270 renders of saved rest only; total native400.094s includes preflight/evaluation/framing/guard/validation/cleanup. No universal throughput promise."
+  },
+  "proofs": {
+    "NATIVE_ENTRY.json": "fef6101acac375e93df9d9ab6b0501d57903d286eb004dfa19d36ed6aa980c3b",
+    "INTENT.json": "24085155e7432c09e0f0c22fc5fbe2479ab220bdb2e86eb884abd10f0d75adf8",
+    "RENDER.json": "e3610caff2420cf4a0be6aff8ddc076565ff6ade1fbdcefb29f8283ad78ef59d",
+    "RENDER_TIMES.jsonl": "08d35e50ce1f049557db16de07931b8f3e8efaf4163f447eeb5c093975524005",
+    "review/MEDIA.json": "4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075"
+  },
+  "completed_caller_sha256": "73366966b08416b02738f597b8acf84c7eadf26e0fca73f762ada0fc71fc7892",
+  "unchanged_frozen_inputs_rechecked": 54,
+  "movies": {
+    "front_quarter": {
+      "relative_path": "review/front_quarter/rest_eevee32_motion_review_front_quarter.mp4",
+      "sha256": "1d810886fdbb22c5cee1b7ac0eef42674f68d108661c21208d8b9c63124e2cf4",
+      "bytes": 84145,
+      "decoded_frames": 90,
+      "frame_mean_abs_rgb_error": 1.2937657669967422,
+      "worst_frame_mean_abs_rgb_error": 1.3444263599537036,
+      "sheet_count": 5
+    },
+    "rear_quarter": {
+      "relative_path": "review/rear_quarter/rest_eevee32_motion_review_rear_quarter.mp4",
+      "sha256": "b2396b3761a795ae101791d6ae10208ca5b0f7e257a6ca3d50d39f909cbf5d37",
+      "bytes": 63998,
+      "decoded_frames": 90,
+      "frame_mean_abs_rgb_error": 1.2246505942429697,
+      "worst_frame_mean_abs_rgb_error": 1.2496479552469135,
+      "sheet_count": 5
+    },
+    "right_side": {
+      "relative_path": "review/right_side/rest_eevee32_motion_review_right_side.mp4",
+      "sha256": "7d583f0f6f4a52c8e19a0e203f0b82bef9b3c10e5707b13d0a63f22b918a1188",
+      "bytes": 68251,
+      "decoded_frames": 90,
+      "frame_mean_abs_rgb_error": 1.3170035070516117,
+      "worst_frame_mean_abs_rgb_error": 1.3466230227623457,
+      "sheet_count": 5
+    }
+  },
+  "visual_review": {
+    "all270_decoded_compared_to_native_PNG": true,
+    "chronological_sheets_viewed": 15,
+    "all270_frames_shown_in_reviewed_sheets": true,
+    "native_first_front_PNG_viewed": true,
+    "findings": [
+      "Stable full current equipped silhouette, held mace/fists, planted boots and small idle body motion; no frame cropping, missing equipment or visible color flicker in the complete chronological sheets.",
+      "Gold armor, red trim and purple cloth remain recognizable; shoulder highlights, dark back armor and floor lighting differ from Cycles as declared.",
+      "Idle motion is subtle, consistent with preserving original source time/current fixed carry arms; native geometry observations vary atall90phases."
+    ],
+    "quality_limits": "Engineering body-motion preview only. Author action/fit/cloth/shading acceptance, localized armor/hand closed-volume/continuous-contact verdict and export/native idle-entry/facing mapping remain separate."
+  },
+  "cape_status": "body_only_diagnostic; cape absent",
+  "lighting_fidelity": "Different EEVEE lighting; no shading acceptance",
+  "source_time_only": true,
+  "native_idle_mapping": "OPEN",
+  "export_allowed": false,
+  "G46_original_refusal_preserved": true
+}

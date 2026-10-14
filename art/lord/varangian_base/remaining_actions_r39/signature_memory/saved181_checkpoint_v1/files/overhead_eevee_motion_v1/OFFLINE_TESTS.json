@@ -1,0 +1,25 @@
+{
+  "status": "PASS OFFLINE CONTRACTS ONLY",
+  "command": [
+    "python",
+    "-B",
+    "test_saved181.py"
+  ],
+  "exit_code": 0,
+  "test_groups": 6,
+  "negative_subcases": 50,
+  "test_seconds": 5.8,
+  "real_archived_prekey_domain_checked": true,
+  "own_python_files_syntax_checked": 12,
+  "protected_render_helper_AST_equal": [
+    "source_dependency_and_evaluation_check",
+    "visible_evaluation_parity_check",
+    "framing_check",
+    "appearance"
+  ],
+  "all_preparation_freeze_inputs_unchanged": true,
+  "preparation_freeze_sha256": "5544d03d5612b8a41218c923808ae5ecffcbcafb94ea19767e7a384fe161277b",
+  "native_launches": 0,
+  "actual_candidate_exists": false,
+  "limits": "Synthetic output/identity/resource fixtures and existing actual G45 archive only; no saved candidate/native181/model acceptance or media proof."
+}

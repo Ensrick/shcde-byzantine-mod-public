@@ -1,0 +1,93 @@
+--- v1/audit_saved.py
++++ v2/audit_saved.py
+@@ -53,6 +53,12 @@
+ def critical(row):
+     return row['kind'] in ('weapon_equipped_surface','weapon_nonpalm_hand_surface') or (
+         row['kind']=='unclassified_arm_body_contact' and row['object'].startswith('Lord_R30_Original_Closed_Hands/'))
++
++
++def actor_snapshot(observe):
++    try:return observe(None),None
++    except Exception as error:
++        return {'actual_geometry_and_rigs_sha256':None,'visible_meshes':{}},repr(error)
+ 
+ 
+ def audit_saved(spec, bank, freeze_sha, grant, observation, context):
+@@ -236,7 +242,7 @@
+         guard=clavicle=None;guard_error=None
+         try:guard=source_guard(arms,raw,reset);clavicle=check_clavicles(arms,profile)
+         except Exception as error:guard_error=repr(error)
+-        actor=observation(None)
++        actor,fingerprint_error=actor_snapshot(observation)
+         observed={'binding':binding,'frame':frame,'source_phase':index*.5,'arm_pose':{n:np.asarray(p.matrix).tolist() for n,p in evaluated.pose.bones.items()},
+              'arm_raw_basis':{n:np.asarray(p.matrix_basis).tolist() for n,p in arms.pose.bones.items()},
+              'body_pose':{p.name:np.asarray(p.matrix).tolist() for p in body.pose.bones},
+@@ -244,7 +250,7 @@
+              'world38':{name:np.asarray(bpy.data.objects[name].evaluated_get(dg).matrix_world).tolist() for name in binding['physical38']},
+              'mace_basis':np.asarray(mace.matrix_basis).tolist(),'actor_world':{name:np.asarray(bpy.data.objects[name].evaluated_get(dg).matrix_world).tolist() for name in (BODY,ARMS,MACE)},'meshes':meshes,'animation_context_sha256':digest(animation_context()),
+              'all_object_context_sha256':digest(all_context()),'source_context':context(),'r26':guard,'r28':clavicle,'guard_error':guard_error,
+-             'actor_and_rig_fingerprint':actor['actual_geometry_and_rigs_sha256'],'visible_names':sorted(actor['visible_meshes']),
++             'actor_and_rig_fingerprint':actor['actual_geometry_and_rigs_sha256'],'fingerprint_error':fingerprint_error,'visible_names':sorted(actor['visible_meshes']),
+              'physical_visibility':{name:[bpy.data.objects[name].hide_render,bpy.data.objects[name].hide_viewport,bpy.data.objects[name].hide_get()] for name in binding['physical38']},'capturing_grant':grant,
+              'status':'OBSERVED ACTUAL SAVED PHASE; NOT YET VALIDATED/RESOURCE-QUALIFIED'}
+         observed_path=folder/'observed'/f'{frame}.{run_tag}.json'
+--- v1/freeze_preparation.py
++++ v2/freeze_preparation.py
+@@ -59,7 +59,7 @@
+         launch_gate=str(R39/'media/guarded_dispatch_r1/launch_gate_media_v3.py'),affinity_source=str(OWN.parent/'lean_actor/run_authority.py'),
+         candidate_sha256=None,native_launches=0,native_saves=0,native_solves=0,renderer_launchable=False,
+         startup_policy='5.5GiB/15s/reset300s and fresh post-validation gate',live_policy='2GiB/0.5s/600s CPU2 BelowNormal original retained handle',
+-        test_groups=6,negative_fixture_subcases=50,limitations='Pure output/resource contracts and real G45 archived facts only; actual saved candidate/native181/review eligibility/media unproven.'))
++        test_groups=7,negative_fixture_subcases=52,limitations='Pure output/resource contracts and real G45 archived facts only; actual saved candidate/native181/review eligibility/media unproven.'))
+     print('PREPARATION FREEZE',c.sha(OWN/'PREPARATION_FREEZE.json'),len(recipes),len(stable))
+ 
+ 
+--- v1/phase_receipts.py
++++ v2/phase_receipts.py
+@@ -28,6 +28,9 @@
+ 
+ 
+ def compare_expected(raw,expected):
++    fingerprint=raw.get('actor_and_rig_fingerprint')
++    c.require(raw.get('fingerprint_error') is None and isinstance(fingerprint,str) and len(fingerprint)==64 and
++              all(letter in '0123456789abcdef' for letter in fingerprint),'Actual fingerprint callback failed; OBSERVED only')
+     c.require(raw.get('guard_error') is None and raw['r26']['status']=='PASS R26 source arm/rig/fist guard' and raw['r28']['status']=='PASS sealed source clavicle hinges', 'Actual source fist/wrist/limit guard refused')
+     for key,value in expected.items():c.require(raw[key]==value,'Reopened exact source phase differs '+key)
+ 
+--- v1/test_saved181.py
++++ v2/test_saved181.py
+@@ -4,6 +4,7 @@
+ the production receipt or expected contract, rather than reproducing its code.
+ """
+ import copy
++import ast
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -62,13 +63,25 @@
+         overwrite(path,value)
+         for key,replacement in [('guard_error','refused'),('r26',{'status':'FAIL'}),('r28',{'status':'FAIL'}),
+             ('body_pose',{}),('arm_raw_basis',{}),('finger_angles',{}),('meshes',{}),('source_context',{'fps':30}),
+-            ('all_object_context_sha256','x'*64),('visible_names',[])]:
++            ('all_object_context_sha256','x'*64),('visible_names',[]),('fingerprint_error','actual callback refused')]:
+             with self.subTest(raw=key):
+                 wrong=copy.deepcopy(raw);wrong[key]=replacement;overwrite(observed,wrong)
+                 wrong_valid=copy.deepcopy(value);wrong_valid['observation_sha256']=c.sha(observed);overwrite(path,wrong_valid)
+                 self.refuses(pr.valid_observation,path,self.binding,expected)
+         overwrite(observed,raw);overwrite(path,value)
+         overwrite(observed,{**raw,'unreceipted_change':True});self.refuses(pr.valid_observation,path,self.binding,expected)
++
++    def test_actual_callback_failure_snapshot_precedes_validation(self):
++        tree=ast.parse((OWN/'audit_saved.py').read_text(encoding='utf-8-sig'))
++        nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='actor_snapshot'];self.assertEqual(len(nodes),1)
++        env={};exec(compile(ast.Module(body=nodes,type_ignores=[]),'actual production actor_snapshot','exec'),env)
++        def refuse(_):raise RuntimeError('actual synthetic nonfinite callback refusal')
++        actor,error=env['actor_snapshot'](refuse)
++        raw=dict(actor_and_rig_fingerprint=actor['actual_geometry_and_rigs_sha256'],fingerprint_error=error)
++        observed=self.folder/'observed/callback_refusal.json';c.write_new(observed,raw)
++        self.assertIn('nonfinite callback refusal',c.read(observed)['fingerprint_error'])
++        self.refuses(pr.compare_expected,c.read(observed),{})
++        self.assertEqual(list((self.folder/'valid').iterdir()),[])
+ 
+     def test_exact181_domain_and_observed_without_valid(self):
+         expected=[]
