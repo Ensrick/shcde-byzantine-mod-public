@@ -28,3 +28,41 @@ candidate/output creation. Exact dispatch result is exit1 at the outer
 PowerShell invocation. ENGINEERING_REVIEW and FAILED_CHANGE_REVIEW reread.
 The wrapper's actual `render --help` lists no label flag. Use its supported
 arguments; do not change the renderer or widen any motion/contact gate.
+
+`body_a` exits1 at the existing native two-link leg reach assertion, after
+the ready hold and before a candidate save. Original recipe and console log
+are retained in that directory; no scene, cloth bake or sprite was promoted.
+The known R17 common pelvis support calculation is added before the same leg
+solver, with its unchanged20um connection/reach and original limb lengths.
+The raw pre-correction distances and first unreachable phase are recorded in
+the corrected trial; errors now preserve an explicit rejected leg scene/pose.
+The source sampler gathers all local translation channels once per sampled
+frame instead of repeating scene evaluation for each bone. Actual observed
+reference matrices can be reused only with an explicit matching file hash.
+Unsupported donor translations remain disclosed, not a fidelity PASS.
+
+`body_b` saves a complete native-guarded motion, and its121 half-frame actual
+equipment samples have no reported sword/shield/forearm intersections. The
+same saved audit exits1: maximum half-frame joint change16.775557611029324deg
+exceeds the unchanged15deg limit. Grip matrix maximum3.8147e-6, planted ankle
+1.8438e-5 and recovery world error0 are separately measured; no whole motion
+PASS. The original audit incorrectly labelled its surface-only success as
+"PASS equipped motion" before checking numeric thresholds. Its exact helper,
+JSON and exit1 log remain retained. The corrected label includes all existing
+numeric/asset/contact conditions, and a separate read-only native trace locates
+the actual offending bone/phase before any motion correction. No limit waiver.
+
+The native trace identifies exactly frame156 RightLeg at16.7755576deg, during
+early recovery. It is not an initial guard step or sword-wrist fault. Source
+order and the2s duration are retained; C redistributes the whole body's source
+time using measured maximum joint arc plus a positive time floor. The same
+native pose, grip, limb length, anatomical and saved-speed gates still apply.
+The actual failed B JSON is rejected by the new shared receipt predicate;
+finite/boundary/asset/contact cases guard the surface-only false-PASS label.
+
+The selected KayKit Chop's actual sampled local translations are pelvis and
+three IK controls, not deform-shoulder/hip offsets like the unrelated stab
+pilot. The pelvis path is scaled and supported. IK-control effects are sampled
+through evaluated deform-bone observations, not assigned as alien controls.
+The supporting left arm deliberately retains the current fitted shield guard;
+this is an equipped source-informed adaptation, not full donor fidelity.

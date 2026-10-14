@@ -25,7 +25,7 @@ The current action audition uses Heater1; other moving fits remain unchecked.
 | First cut and recovery | R17 rising cut | Author verdict; attack-bank joins |
 | Walk | R19 shown revised complete ON/OFF walk 3D-APPROVED2026-10-11; exact verdict in foot_run_alert_r20/author_verdict_r19.json | Remaining left/back cloth contacts and periodic seam; runtime travel/joins |
 | Run/sprint | R26 3D PREVIEW ACCEPTED FOR NOW2026-10-14 (author_verdict_20261014.json): R23 gait/head/gear and R16 colours protected. Exact1921 input scope and C0/M0/C1 native961/carrier1921 PASS. Final frozen481+480 readback and961 quarter actual surfaces/17 fixtures PASS, no live physics. Six-angle ON/OFF GIFs and all42 sheets reviewed by parent/reviewer; no sampled slip/bunch/snag blocker. run_cloth_r26/INCIDENT.md | Deferred loop cleanup (raw garment endpoints differ, not waived); other combinations and game joins |
-| Descending/overhead cut | Missing for this loadout | Full-body cut, supported shield, recovery |
+| Descending/overhead cut | R27 IN PROGRESS: complete human shielded Chop inspected; fitted ready/gear/limits preserved. Native B equipment surfaces clear but saved156 RightLeg speed fails15deg gate; full-body retimed C running. foot_attacks_r27/README.md | Complete saved motion/contact pass, native ON/OFF cloth/render review and author verdict; joins/game remain open |
 | Opposite diagonal cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Thrust | Missing for this loadout | Preparation, drive, follow-through, recovery |
 | Shield defense/reaction | Unassigned | Determine native routing; review if used |
