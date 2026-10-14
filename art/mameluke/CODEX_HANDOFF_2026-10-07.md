@@ -1,5 +1,17 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R105 — attentive saber idle review, 2026-10-13
+
+R104 complete relaxed saber idle is author approved: “Looks good, let's get the
+attentive idle ready next.” Exact quote/source/media authority in its new approval
+record. Preserve all historical pending receipts and the verified archive.
+R105 reviews the existing full attentive action already in the corrected R103
+native `c5a5ec5d…`, inherited from R99/R78. Do not reconstruct or retarget it again.
+Fresh read-only native replay/contact checks, matched relaxed/attentive views and
+three complete production loops precede the author's next action review. Outfit,
+hands, grips, source timing and all prior native files remain unchanged. Lining/
+underarm and wider unit gates remain open; no sprites or game installation.
+
 ## Current R104 — complete relaxed saber idle ready for review, 2026-10-13
 
 The author approved the shown R103 local cuff: “Yeah, it looks good, get started

@@ -16,6 +16,9 @@ and approval records remain the authority for each source/action. Parent work it
 - [x] Shown original lamellar wrist/bracer and lining fit: R103. Author: “Yeah,
   it looks good, get started on the next thing.” Original fist/grip and approved
   appearance are preserved. Remaining lining overlaps/underarm gap are separate.
+- [x] Complete current lamellar relaxed saber idle: R104. Author: “Looks good,
+  let's get the attentive idle ready next.” Native action only; remaining fit and
+  other banks/styles/variants/game gates remain open.
 
 ## Next, one reviewable change at a time
 
@@ -25,9 +28,10 @@ and approval records remain the authority for each source/action. Parent work it
    historical receipts are preserved.
 2. **Current-model animation bank:** carry the corrected hand and latest outfit
    setup through both styles and saber/lance loadouts. R104 complete relaxed saber
-   idle on R103 is ready for native author review: three full loops and ten stills,
-   289 source and 289 saved checks. Original geometry/colors/fingers/grips retained.
-   Its lining contacts172→175 remain an open clearance check, not a passed gate.
+   idle is author approved. R105 now prepares the existing complete attentive saber
+   idle on the same corrected R103 outfit for full-loop review. No new joint or
+   finger posing. Relaxed lining contacts172→175 remain open; attentive inherited
+   contacts also remain open separately from the original metal-cuff fit.
    Start with rest/alert idles
    and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
    approved complete source motion; do not recreate already approved clips.
@@ -59,8 +63,8 @@ action. They prevent stale summary rows from sending us back to redo good motion
 
 | Source family | Existing record | Current-model adoption |
 |---|---|---|
-| Saber/lance relaxed idles | R74 approved | R104 current lamellar saber ready for author review; R98 scale carrier preserved; remaining styles/loadout open |
-| Saber/lance attentive idles | R77/R78 approved | Open; R99/R101/R102 saber carrier preserved |
+| Saber/lance relaxed idles | R74 approved | R104 current lamellar saber author approved; remaining styles/loadout open |
+| Saber/lance attentive idles | R77/R78 approved | R105 full current lamellar saber review in progress; R99/R101/R102/R103 carrier preserved |
 | Saber/lance slow walk | R82/R83 approved | Open; R98 scale saber carrier preserved |
 | Saber/lance full-speed riding | R76/R84 approved | Open |
 | Saber descending/upward cuts | R69 approved | Open |
