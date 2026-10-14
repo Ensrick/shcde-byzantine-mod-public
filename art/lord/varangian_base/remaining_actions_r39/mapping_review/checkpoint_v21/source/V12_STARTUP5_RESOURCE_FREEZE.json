@@ -1,0 +1,56 @@
+{
+  "status": "FROZEN reviewed startup-resource calibration only; UNLAUNCHED, explicit root grant required",
+  "owner": "lord_remaining_review_r38",
+  "command": "& 'D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/run_native_overhead_v12_startup5_r3.ps1'",
+  "sha256": {
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/run_native_overhead_v12_startup5_r3.ps1": "37273f282483f08d9dc659632c8b2a53d71f7a032b0b450d827179ca9f2d85c3",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/run_native_overhead_v12.ps1": "2914cda2d7bedc41bdbb7548b79d9c80b41b31bbc00082ff51748dc54d870b16",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/run_native_overhead_v12_startup5.ps1": "6b637b65a8b88a182764f156b46661466f7febe4bf0d1e60d776444d1afc011e",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/run_native_overhead_v12_startup5_r2.ps1": "e94019093a572ee2a0d127c613ccf1cb4842333d231b713fe3d95f85a82fad14",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/test_startup5_r2.ps1": "aaa37c1507aefa8c80bf7783ccd5370548ed5412640d3923e43ca9b6abc0a0ca",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/test_startup5_r3.ps1": "5cd2f2ccddea6a6f0461e32eeeab9fe7c78f0d046767e21cfe39875220b462d4",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/V12_STARTUP5_REGRESSION.json": "88fb1b1b1abc116f3569888a7ad0300e3bd78b5786c8c4eeab1e5e9e84423028",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/V12_STARTUP5_R2_REGRESSION.json": "cad1d78c6f255c90ca5d7f212560506e6062d8a5ec126daf633f8897a74f3a10",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/V12_STARTUP5_R3_LIFECYCLE.json": "c57d73f38e3ea62729f7c17e31d5d200d090ee059a2027fd5ec1bb73b8bdaabd",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/OVERHEAD_V12_FREEZE.json": "e528921863574521db63195d82abe07a8841e85e89b8cd8cea0ec00a80279fe3",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/observe_overhead_v12.py": "c54845a38b5241dc13f301021c009663ced0ffb329843eedc5533a6fd4272e6a"
+  },
+  "source_native_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "observer_freeze_sha256": "e528921863574521db63195d82abe07a8841e85e89b8cd8cea0ec00a80279fe3",
+  "resource_contract": {
+    "startup_bytes": 5368709120,
+    "sustained_seconds": 15,
+    "fresh_final_sample": true,
+    "startup_timeout_seconds": 180,
+    "live_reserve_bytes": 2147483648,
+    "owned_walltime_seconds": 600,
+    "monotonic_gate_and_wall_clock": true,
+    "threads": 2,
+    "priority": "BelowNormal",
+    "hidden_headless": true,
+    "final_acceptance": "Exact exited retained child/owned normalized executable and PID, no termination/monitor/cleanup error, observed min available >=2GiB, startup final >=5GiB, monotonic elapsed within600, THEN completed-output. Any failed resource outcome refuses even if child exit0."
+  },
+  "memory_estimate": {
+    "measured_source": "V10 actual partial native surfaces + root reported complete181 audit peak",
+    "world_surface_count": 30,
+    "world_bytes_per_phase": 691560,
+    "world_bytes_181": 125172360,
+    "world_and_consolidation_bytes_181": 250344720,
+    "largest_compression_input_bytes": 33735504,
+    "partial_native_observed_peak_gib": 1.45,
+    "root_observed_full_audit_peak_gib": 2.3,
+    "planned_process_peak_gib_range": [
+      2.7,
+      2.9
+    ],
+    "startup5_margin_above2_reserve_gib_range": [
+      0.1,
+      0.3
+    ],
+    "limitations": "Forecast, not measured complete181 overhead peak; external spikes can still refuse/stop. Live2GiB monitor remains hard."
+  },
+  "regression": "Actual AST gate/final-resource predicates and CLI with controlled data;9 final negatives including exit0/minRAM1.9. Actual producer startup/setup/monitor/cleanup/final-record block under fake-child boundaries: R1 orphan RED reproduced; R2 stopped child GREEN; R3 durable NOT_EXITED/null-code refusal on cleanup failure + clean completion. No real OS/native process test.",
+  "independent_review": "lord_remaining_review_r38/v11_polygon_review read-only source review: R3 resolves post-spawn protection and guarded final receipt blockers; no further concrete blockers. No tests/native launched by reviewer.",
+  "preserved": "Old6GiB wrappers and unlaunched R1/R2 resource candidates remain unchanged. V12 observer/controls/source model/anatomy/fists/wrists/4e-6 quality RED/contact predicates unchanged.",
+  "remaining": "Capacity currently unavailable. No native lease is inferred. Actual full181 overhead evidence, precision analysis/current actor/movie/cape/export remain incomplete."
+}

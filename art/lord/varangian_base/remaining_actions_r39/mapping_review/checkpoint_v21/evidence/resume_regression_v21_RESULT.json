@@ -1,0 +1,33 @@
+{
+  "status": "PASS controlled regression only; no native geometry or ownership certification",
+  "actual_G45_static_snapshot": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\native_overhead_preview_v20_popen_r1\\output\\ORIGINAL_STATIC_SIGNATURE.json",
+  "snapshot_sha256": "fb5bdc3105d2feb8660e63db4eb9121c6d3f1784588a6bcefce3b8413e31f829",
+  "actual_shape_key_meshes": [
+    "Broad shoulder drape and clasp fronts",
+    "Lord_Full_Cloak",
+    "Lord_R10_Native_Free_Cloak",
+    "Lord_R10_Raw_Cloth_Replay",
+    "Lord_R11_Continuous_Cloak",
+    "Lord_R18_Idle_Native_Cloth_Replay",
+    "Lord_R19_Idle_Native_Cloth_Replay",
+    "Lord_R25_Native_Cape_Replay",
+    "R10 active collision Broad shoulder drape and clasp fronts",
+    "Varangian back mantle | Corrective bake"
+  ],
+  "old_python_equality": false,
+  "existing_canonical_digest_equal": true,
+  "real_signature_negative_cases": [
+    "meshes mutation refused",
+    "materials mutation refused"
+  ],
+  "resume_output_negative_cases": [
+    "nonzero child exit",
+    "partial keyed181 domain",
+    "missing keyed geometry identity",
+    "changed durable prekey hash",
+    "accepted label forbidden",
+    "hard hand/body contact"
+  ],
+  "builder_sha256": "30aa7ceacb9783079b3d87bc073a2b3e5c25b5e28a6ebee92cd49adbb0b14d96",
+  "dispatcher_sha256": "b0375a66f2024b7dd665ec39885721e96e8ec1b2af2086b3e9e5f81f6adcbf5a"
+}

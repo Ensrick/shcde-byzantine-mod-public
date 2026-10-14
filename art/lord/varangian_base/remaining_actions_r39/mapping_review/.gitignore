@@ -1,0 +1,5 @@
+# Live frozen recipes/receipts remain local; sanitized exact recovery copies are
+# committed under checkpoint_v21. Existing tracked historical files stay tracked.
+/*.py
+/*.json
+/*.md

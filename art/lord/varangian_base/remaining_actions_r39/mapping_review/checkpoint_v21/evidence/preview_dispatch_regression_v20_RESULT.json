@@ -1,0 +1,44 @@
+{
+  "status": "PASS review-only dispatcher completeness/critical-safety predicates; NO NATIVE",
+  "dispatcher_sha256": "11c767d55f91ebe2cbbbcc5717a3b035571cd8da0b5a290cc9d65fe2a3fd1de2",
+  "baseline": "COMPLETE181 UNACCEPTED ACTUAL MOTION DRAFT; STRICT QUALITY/ARMOR RED RETAINED; NO CLOTH/EXPORT/ACCEPTANCE",
+  "negative_cases": [
+    {
+      "case": "partial_prekey",
+      "refusal": "Incomplete/wrong-source native phase receipt"
+    },
+    {
+      "case": "partial_keyed",
+      "refusal": "Incomplete/changed keyed actual capture"
+    },
+    {
+      "case": "partial_keyed_matrices",
+      "refusal": "Incomplete/changed keyed actual capture"
+    },
+    {
+      "case": "keyed_phase_identity_missing",
+      "refusal": "Missing keyed actual geometry phase"
+    },
+    {
+      "case": "accepted_label",
+      "refusal": "Incomplete/mislabelled review-only actor result"
+    },
+    {
+      "case": "critical_weapon",
+      "refusal": "Hard physical safety violation in review actor"
+    },
+    {
+      "case": "critical_hand_body",
+      "refusal": "Hard physical safety violation in review actor"
+    },
+    {
+      "case": "candidate_hash",
+      "refusal": "Incomplete/mislabelled review-only actor result"
+    },
+    {
+      "case": "wrong_exit",
+      "refusal": "Incomplete/mislabelled review-only actor result"
+    }
+  ],
+  "limitations": "Controlled labelled fixture files/rows only; no actual geometry, process, Windows identity, Blender, model or game call. Native writer proof still pending."
+}

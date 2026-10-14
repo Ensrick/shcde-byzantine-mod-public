@@ -1,0 +1,18 @@
+{
+  "reviewer": "lord_remaining_review_r38/v11_polygon_review",
+  "status": "No concrete checkpoint blocker found; read-only independent source review",
+  "manifest_sha256": "ab74b27bbfbda67d356b90fe53dee16aa72c53e1b06cc5f4fc68c56343491c5c",
+  "helper_sha256": "39ebd4d49baeab795b410d87701fb6b7ac147493a34be2914a01b46d85ed1da2",
+  "scope": [
+    "All73 payload paths are confined to relative source/evidence text files; no absolute/traversal destinations",
+    "Slash-style markers and LF/CRLF/BOM reconstruction align with exact original SHA validation",
+    "Restoration helper is byte-identical to inspection validator; hashes checked before any optional fresh-directory writes",
+    "Sampled Git attributes disable text conversion and declare no filter/working-tree encoding",
+    "No personal repository/Python binding remains in snapshots; fixed backup/work authority references are deliberate",
+    "G45/G49 refusals, absent actor/keyed/movie and no R3 creation remain explicit"
+  ],
+  "reviewer_executed_tests": false,
+  "reviewer_native_launches": 0,
+  "reviewer_edits": 0,
+  "limitations": "Source review only; owner's separately recorded bounded recovery regression is not native/model/animation/author acceptance."
+}

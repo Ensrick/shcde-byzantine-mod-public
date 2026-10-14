@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN AND UNLAUNCHED; fresh exclusive root native grant required",
+  "owner": "lord_remaining_review_r38",
+  "inputs": {
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/dispatch_overhead_v12_popen.py": "ba5db346f786937782c9db73cc95fe1255cf6f0b64a8fd30d22709d897936182",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/test_overhead_v12_popen.py": "d321b7d074a4b0472ffccdc6200eab61fa0edb7f1084aa96d19c192aeefa5b1a",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/cloth_pipeline/dispatch_v5/owned_process.py": "8ec262d2f5b94e98a6966b57a8ab84dfd634af701ea97bdd4e2b372e83ccc800",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/observe_overhead_v12.py": "c54845a38b5241dc13f301021c009663ced0ffb329843eedc5533a6fd4272e6a",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/OVERHEAD_V12_FREEZE.json": "e528921863574521db63195d82abe07a8841e85e89b8cd8cea0ec00a80279fe3",
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/popen_dispatch_regression_r1/RESULT.json": "534abd284c3b49ac0bcd5fe15dab804b5cb37c6ce3ecf5c9fc28531fdded34bb",
+    "${REPO_FWD}/art/lord/varangian_base/remaining_actions_r39/mapping_review/INCIDENT_G36_RESOURCE_IDENTITY.md": "38403aff2078ade250b6d741b1a1676a77a86ca98fdceb202435b6abb78ac45b"
+  },
+  "expected_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "resource_policy": {
+    "startup_gib": 5,
+    "sustained_seconds": 15,
+    "maximum_startup_wait_seconds": 300,
+    "startup_dip": "Reset sustained window within original deadline, only before any child exists",
+    "post_hash_fresh_sample": true,
+    "immediate_pre_popen_fresh_sample": true,
+    "reserve_gib": 2,
+    "owned_child_wall_seconds": 600,
+    "threads": 2,
+    "priority": "BelowNormal",
+    "creation_flags": [
+      "CREATE_NO_WINDOW",
+      "BELOW_NORMAL_PRIORITY_CLASS"
+    ],
+    "identity": "QueryFullProcessImageNameW on retained original Popen handle using unchanged cleared helper",
+    "final_acceptance": "Require exited exact owned child, established identity and BelowNormal priority, clean monitor outcome, minimum observed RAM >= 2 GiB and wall time <= 600 seconds before complete output acceptance"
+  },
+  "memory_estimate": {
+    "world_bytes_per_phase": 691560,
+    "phases": 181,
+    "world_bytes_total": 125172360,
+    "with_consolidation_copy_bytes": 250344720,
+    "largest_compression_input_bytes": 33735504,
+    "prior_partial_native_peak_gib": 1.45,
+    "prior_full_rest_audit_peak_gib": 2.3,
+    "forecast_peak_gib": [
+      2.7,
+      2.9
+    ],
+    "startup_margin_above_reserve_gib": [
+      0.1,
+      0.3
+    ],
+    "limitation": "Forecast only; no actual full overhead peak yet. External memory demand may cause live reserve refusal."
+  },
+  "independent_review": {
+    "reviewer": "lord_remaining_review_r38/v11_polygon_review",
+    "outcome": "No caller source blockers; unchanged helper SHA confirmed; no native launch by reviewer",
+    "scope": "Caller startup/no-child retry, resource outcome, complete181 refusal/output checks. Package freeze was absent at review; supplied afterward."
+  },
+  "controlled_regression": "popen_dispatch_regression_r1/RESULT.json uses controlled clocks/RAM/output fixtures, not OS or Blender",
+  "native_output_contract": "Exact V12 observer; complete181 diagnostics may retain strict precision/contact RED and refuse without keys/save. No new acceptance thresholds. Actor, saved readback, current-model pixels, fresh attack cloth and author review remain pending.",
+  "prior_native_failure": {
+    "grant": "ROOT_G36_OVERHEAD_V12",
+    "pid": 28208,
+    "issue": "Immediate .NET Process.Path empty; stopped before observer load",
+    "preserved": "native_overhead_v12_startup5_r3/PROCESS.json"
+  },
+  "exact_cli": "py -3 -B art/lord/varangian_base/remaining_actions_r39/mapping_review/dispatch_overhead_v12_popen.py --resource-grant <NEW_EXCLUSIVE_ROOT_GRANT>"
+}
