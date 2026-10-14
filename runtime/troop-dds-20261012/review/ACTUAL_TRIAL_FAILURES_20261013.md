@@ -490,3 +490,39 @@ committed-export readback remain pending; the controlled fixture is not a captur
 GitHub #60 remains OPEN with closed C4 results and full production still pending.
 Remote readback receipt `34e98b4055c0c30e9442822f05831f43f5ad158d0838db4218384d22a6d18db6`.
 No game file, dependency or foreign process changed.
+
+
+### Full-run F1 entry failure and actual current capture
+
+Full-run F1 launched under root-owned session96222 with current 10.3 GiB free
+physical memory, unchanged 3 GiB job/96 GiB disk caps and exact GO08ceb145.
+It closed RED in64.485 seconds before launcher or producer execution. The actual
+entry.py line23 still read `recipe['privateTrial']['launcher']`, but the full
+recipe correctly omits the one-cohort privateTrial block. This caller oversight
+was missed by source review8808 and the prior focused container controls.
+
+The entire C1 source, GO, approvals and journals remain unchanged. Root closed
+preservation receipt is
+`c5bb141a10b96dda4c6ec802cde5be729322a9263065998b7a77053e8e94a1c6`;
+independent actual preservation and causal metadata reproduction:
+`3548d44fe3431de76fc9f98c7c20ef42271a1a3b3b4233773a2ae0dceb94b08c`.
+All4729 after-pins match, failed own-job ActiveProcesses=0, input membership
+passes and no deadline/counter/final-closure error occurred. No producer output,
+encoder or fitter started. A fresh C2 caller forwards the already-bound GO
+launcher; complete entry/admission/launcher/wrapper metadata-path verification
+is required. Production source8, quality, budgets and resource policy stay fixed.
+
+The actual read-only current installation capture did complete:99.467 seconds,
+exit0, index `9f5cebc50e9024cdb58447087baf98f6403d13b8794768348c220cfa681df921`.
+Execution `f899b1c0e11eadbcf34e98d5382588ccccc633d52a6c91c139d156a6c8b2bf0a`
+records22 input handles closed1, stable source closure and81,526,784-byte job
+peak. It copied438,314,240 native bytes and no art. Independent metadata/source
+readback `470064a7105075b8a318ea906bdfba6ed10a39b946b242a8e61263b0cfc1f1b9`
+accepts the closed capture interval:344 native declarations/4967 protected
+files, original1481 art entries/983 PNGs/168 metadata/five troop DLLs intact,
+and only the exact current authorized plugin/config/log deltas. No copied
+native/art payload rehash or live game access occurred in that review.
+Fresh locked game/currency/ABI checks remain mandatory for final deployment.
+
+No game files or foreign processes changed. Complete corpus production, final
+measurements and installation remain outstanding; GitHub#60 remains OPEN.
