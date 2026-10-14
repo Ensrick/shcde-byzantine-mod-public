@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Codex, single-agent actual visual review",
+  "status": "SELF-REVIEWED source-specific D forward cuff fitting; author verdict pending",
+  "scene_sha256": "1e99f7be4692cb29c36b94bd4cdb589e9a3a0c801c3f848af2cd485ea07140c6",
+  "actually_opened_complete_decoded_pages": [
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_whole_decoded_00.jpg",
+      "sha256": "0db1a46280c3c4eb2ffb63c0b04185443df4d68c97790f50ff2ef54b1fa5e367",
+      "view": "whole",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_whole_decoded_18.jpg",
+      "sha256": "c2bb4e8ce86c7996f708f7025c7262bc1dd97793c28dc3bf46d8f2f53e3533d2",
+      "view": "whole",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_whole_decoded_36.jpg",
+      "sha256": "6a69dc1d6dc1230fdb87b3b7182b941ceb21fac324a7b04794ef1a060c22b79b",
+      "view": "whole",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_front_arms_decoded_00.jpg",
+      "sha256": "6958b84e5f630506a0b8ea0985180497d556dec6008ac1c59da609a90deb99f0",
+      "view": "front_arms",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_front_arms_decoded_18.jpg",
+      "sha256": "2de50f4b397ad993e4eaf17f6edafa372ef6919f8bc40c243884a2ed1f9355e6",
+      "view": "front_arms",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_front_arms_decoded_36.jpg",
+      "sha256": "5a44930927cccb3f0f964594512ed452429242c708e95eb444073b2a911b61be",
+      "view": "front_arms",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_side_arm_decoded_00.jpg",
+      "sha256": "15c76a3bb3dc806d9dc65098a5b39e754108d9d33b68de98ab05bbb4a7bef96b",
+      "view": "side_arm",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_side_arm_decoded_18.jpg",
+      "sha256": "76babf8d23c50b4f9705e4c99cc271e7f5e7411f46267aa3870af6202ca8e3a9",
+      "view": "side_arm",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/forward_cuffs_D_side_arm_decoded_36.jpg",
+      "sha256": "ef2443229c13da82e1cda0e4e969cc6f1c64d28a5dbefc2ff002e88f45e6b1d4",
+      "view": "side_arm",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    }
+  ],
+  "additional_actual_views": [
+    "_work/forward_cuffs_D/comparison/after_front.png",
+    "_work/forward_cuffs_D/comparison/after_side.png",
+    "_work/forward_cuffs_D/comparison/after_quarter.png"
+  ],
+  "observed": "D retains original metal bracer silhouette and makes its opening meet the original glove; ordered full source thrust and recovery remain coherent. Matched views do not show the A transfer silhouette distortion. Original fist/UV/weights/actions retained by actual readback.",
+  "coverage": "All50 decoded source-time frames plus native endpoint in each of three views,153 inspected panels,201 half-phase wrist measurements. Arm diagnostics expose original/corrected wrists with shield hidden only for those images.",
+  "scope": "Existing scale/steel forward-thrust source only. No new motion, whole unit/other loadout approval, continuous collision proof or game installation."
+}

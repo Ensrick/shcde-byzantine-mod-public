@@ -41,3 +41,16 @@ passes; right17.96mm fails the unchanged10mm proximity gate. B is not promoted.
 Next C retains delta-only transfer and uses the wrist frame for the right-side
 displacement while keeping the left forearm mapping. The proximal surface stays
 based on its original position. Full gates and visual review remain required.
+
+C e9fb7070 is preserved and fails the unchanged right-side distance gate at
+33.41mm. Stop transporting reference deltas on the right. D uses the existing
+R114 actual-hand section/hull and harmonic cuff-fitting method on this source's
+own wrist, keeping B's checked left fit. No hand, pose, bone or weight changes.
+
+D's initial diagnostic stops before saving because the R114 rest-specific edge
+selection assumed a cuff already within20mm of the wrist. Actual source mesh
+edge inventory finds two connected loops: the upper sleeve at -218..-180mm and
+the distal mouth at -41.85..-30.97mm. The separate probe log/failed recipe remain.
+Select the unique actual distal loop within100mm; the final complete-action10mm
+fit requirement is unchanged. This changes anatomical selection, not its final
+acceptance gate, and remains limited to existing cuff geometry.

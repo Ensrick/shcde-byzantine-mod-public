@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, os, shutil, subprocess, sys
 
 H = Path(__file__).resolve().parent; R = H.parents[3]
-stage = sys.argv[1]; assert stage in ['raw', 'reviewed', 'compatibility']
+stage = sys.argv[1]; assert stage in ['raw', 'reviewed', 'compatibility', 'source_fit']
 W = H / '_work' / ('record_' + stage); W.mkdir(parents=True, exist_ok=True)
 read = lambda p: json.loads(p.read_text(encoding='utf8'))
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -20,13 +20,21 @@ elif stage == 'reviewed':
     detail = ('R114 approved rest FINISHED and SELF-REVIEWED at game size:576 poses across all8 facings, source3.6s preserved, nine complete chronological sheets actually opened. '
               'Native3D team mask/transparent art and projected shadow verified; no new pose, hand, geometry, color, outline or sharpening edit. '
               'Private raw/finished backup readback verified. Remaining action/variant/owner-color/long-loop routing, bounded resource implementation, complete package/install and author live acceptance OPEN.')
-else:
+elif stage == 'compatibility':
     rec = read(H / 'fit_transfer_preflight.json')
     good = [x['action'] for x in rec['actions'] if x['compatible']]
     bad = [x['action'] for x in rec['actions'] if not x['compatible']]
     detail = (f'Read-only native cuff transfer preflight: {len(good)} of14 sources match approved selected actual deform weights/rest bind/topology/UV and original/fitted coordinate states. '
               f'Incompatible actions: {", ".join(bad) if bad else "none"}. Preserve all original hands/actions; no blind transfer or source save. '
               'fit_transfer_preflight.json holds exact per-part differences. Complete fitting/equipped review and remaining actions/variant/runtime/install still OPEN.')
+else:
+    rec = read(H / 'forward_cuff_D_self_review.json'); backup = read(H / 'forward_cuff_backup.json')
+    assert rec['status'].startswith('SELF-REVIEWED') and backup['all_entries_read_back']
+    detail = ('Source-specific forward cuff D PROPOSED author review: native1e99f7be, original motion/hand/UV/deform weights/materials/cloth preserved. '
+              'Older nine action sources have distinct bindings and measured wrist gaps; raw rest-patch transfer forbidden. A numerical-pass/visual-fail and B/C distance failures retained. '
+              'D fits actual source hand cross-section and original cuff geometry:201 half phases left6.03/right7.61mm, actual two-file unchanged UV/topology/weights/whole hand readback. '
+              'All153 complete native source-time movie/endpoint panels and matched front/side/quarter views actually inspected; private source/failure/raw backup verified. '
+              'Author D verdict and propagation remain pending under art review process; game unchanged. Approved R114 art and completed rest export retained. Full atlases/routing/variants/bounded loading/install/live acceptance OPEN.')
 note = ' 2026-10-14 R115 ' + detail + ' art/cataphract/production/r115/README.md; IMPLEMENTATION_NEXT.md and stage receipts.'
 data = read(R / 'PROJECT_WORK_ITEMS.json'); parent = next(x for x in data['deliverables'] if x['id'] == 'U-CAT')
 versions = [data] + [json.loads(subprocess.check_output(['git', 'show', v + ':PROJECT_WORK_ITEMS.json'], cwd=R).decode('utf8')) for v in ['HEAD', '']]
