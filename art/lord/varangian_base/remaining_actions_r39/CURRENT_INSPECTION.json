@@ -1,0 +1,30 @@
+{
+  "scope": "Current 3D inspection candidate for author review; no native export or installation",
+  "actor_scene": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/head_motion_review/scan_r1/Lord_R39_Inspection_Slow_Scan_R1.blend",
+  "actor_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+  "action": "Lord_R39_Inspection_Slow_Scan_R1",
+  "frame_start": 0,
+  "frame_end": 285,
+  "fps": 60,
+  "seconds": 4.75,
+  "loop": false,
+  "gesture": "Two slow glances, two half-second pauses, exact return to initial pose",
+  "source_pose_frames": [
+    0,
+    23,
+    30.5,
+    135
+  ],
+  "rejected_actor_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
+  "rejected_source_manifest": "inspection/ACTOR_V6.json",
+  "author_review": "Pending corrected preview verdict",
+  "body_only": true,
+  "fresh_cape": "Pending",
+  "native_timing": "Open: old 2.25-second bank must not silently compress this 4.75-second review action",
+  "game_export_allowed": false,
+  "walk_source": "CURRENT_WALK.json remains unchanged",
+  "evidence": "inspection/head_motion_review/REVIEW.json",
+  "preview": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\reviews\\head_motion_review\\media\\overview_v1\\Lord_Inspection_Slow_Scan_Three_Angles.mp4",
+  "preview_sha256": "951e53f340143d9c192a6e80b67d041dc18ecbcd9356fcbb49fd1608599fa0df",
+  "media_evidence": "inspection/head_motion_review/MEDIA_REVIEW.json"
+}

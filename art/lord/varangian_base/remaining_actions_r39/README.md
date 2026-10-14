@@ -1,5 +1,11 @@
 # Remaining Lord action previews, R39
 
+**Current inspection preview:** [slow scan, three angles](D:\CodexArtWork\Lord_Remaining_Actions_R39\reviews\head_motion_review\media\overview_v1\Lord_Inspection_Slow_Scan_Three_Angles.mp4). Two paused looks and exact recovery over4.75s; original model/paired carry preserved. Body-only EEVEE32; rear output recovered after a disclosed process-close failure. Author verdict, fresh cape, native timing and export remain pending. [Current source](CURRENT_INSPECTION.json).
+
+
+**Inspection correction, 2026-10-14:** the author rejected the V6 head shake in the middle of the combined reel. That segment is superseded review evidence; the original R38 walking segment remains protected. See [head-motion case](inspection/head_motion_review/CASE.md) for the separate candidate and actual checks.
+
+
 Author request: “Keep going and track progress, I want to see a preview of all
 remaining animations we need”. This is current-model 3D review work. Sprite
 export and installation follow acceptance of the complete required actions.

@@ -30,14 +30,16 @@
     },
     {
       "action": "Building inspection and held rest",
-      "state": "V6 saved/full271-phase audit. G52clean0 complete207bank/fresh193oldimages. All3 complete98-frame movies, verified294paneloverview and3x30frame/1s heldfirstmovies complete. Rootcomplete-side-sheetreviewledtofalsegapclassification; independentoriginalPNG/decoded/storedJPEGpixelscontinuous, rootdetailverified. No modelchanged. Decorativecontacts, cape/nativeplayback andauthorverdictpending.",
+      "state": "V6 headshake AUTHOR REJECTED; separate4.75s slow scan saved571poses and complete3-view173frame preview/519panels reviewed by root and independent reviewer. Two paused glances/exact recovery, original paired grasp/fists/model/lowerbody retained. G59 rear closureFAILED/nativeexitUNKNOWN, output explicitly recovered for offline review; front/side clean. Corrected author verdict/cape/contact/nativecadence/export OPEN.",
       "owner": "lord_inspection_r39",
-      "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/body_v6/Lord_R39_Building_Inspection.blend",
-      "candidate_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
-      "preview": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4",
+      "candidate": "D:\\CodexArtBackups\\lord-varangian\\remaining_actions_r39\\inspection\\head_motion_review\\scan_r1\\Lord_R39_Inspection_Slow_Scan_R1.blend",
+      "candidate_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+      "preview": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\reviews\\head_motion_review\\media\\overview_v1\\Lord_Inspection_Slow_Scan_Three_Angles.mp4",
       "rear_preview": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4",
       "rear_preview_sha256": "0fb4c67567303cbe001bc0cdeed8606ae68b11c6b9a5370b519914343405905e",
-      "evidence": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/MEDIA.json"
+      "evidence": "inspection/head_motion_review/MEDIA_REVIEW.json",
+      "preview_sha256": "951e53f340143d9c192a6e80b67d041dc18ecbcd9356fcbb49fd1608599fa0df",
+      "manifest": "CURRENT_INSPECTION.json"
     },
     {
       "action": "Rest and keep-door guard pose",
@@ -71,10 +73,10 @@
   ],
   "common_inventory": "D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json",
   "resource_rule": "One headless Blender job at a time; preserve memory reserve and source hashes. Read-only preparation can proceed in parallel.",
-  "author_review": "Original R38 model/carry approval retained. V5 one-hand calm hold author-rejected; inspection/rest and remaining new actions still pending.",
-  "updated_utc": "2026-10-14T16:40:48.032680+00:00",
+  "author_review": "Original R38 model/carry approval retained. V5 one-hand walk and V6 inspection headshake author-rejected; corrected inspection and all remaining new actions pending. Exact approved walking source unchanged.",
+  "updated_utc": "2026-10-14T20:01:19.766242+00:00",
   "failure_record": "All failed metadata/API/donorcleanup, numerical/contact, reserve stops and strict native guide failures retained. Lean source-authority actual7.9s refused sequence/rigidbody context before0phases. Death30Hz/60Hz mismatch and current-equipped floor problems remain explicit open blockers, not hidden by old body approval.",
-  "native_queue": "NO ROOT NATIVE ACTIVE. G56zerochild startup300.260s refused free1.524\u20135.187GiB/notsustained5for15. G54liveRAM1.923stop76.345beforekeys/privatepending/scene. G55guardprobe clean0/34.266s, raisedfootunsuitable. CompetingBlendernative jobs blocklongeraction staging; originalsource/guardsintact. Next: overheadprivatepending->independentfull181saved audit->movie; greeting/sweep/rightdiag/death; peractioncape; plantedguardmapping.",
+  "native_queue": "NO ROOT NATIVE ACTIVE. G57 saved571clean; G58front/G60side captureclean. G59rear wrapperterminalfailure preserved, full output revalidated for offline review only. Current inspection author verdict pending; remaining action/cape/guard/native/export work remains OPEN.",
   "resource_state": "Original one-root-Blender/CPU2/BelowNormal/start5(orPBR5.5/cloth6)/sustained15/reset300/live2 guards retained. G53andG56zerochildstartuprefusals; G54ownedstopbelow2; G55clean34.266/min4.856. Resourcefailures remainunchanged; no otherprocessescontrolled.",
   "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike",
   "source_checkpoints": [
@@ -117,7 +119,8 @@
       "Building inspection",
       "Rest"
     ],
-    "scope": "Walking replaced with exact approved two-hand body movie. Inspection/rest unchanged. Body-only reel/cape absent; approved caped side/rear remain separate."
+    "scope": "Walking replaced with exact approved two-hand body movie. Inspection/rest unchanged. Body-only reel/cape absent; approved caped side/rear remain separate.",
+    "status": "Historical paired-walk restoration reel; middle inspectionV6 now author-rejected. Use CURRENT_INSPECTION.json for corrected inspection; walking source/media unchanged."
   },
   "coordination": {
     "status": "Human authorization requested; no message sent",
@@ -140,5 +143,7 @@
       "Rest"
     ],
     "scope": "All3views/bodyonly/capeabsent. DifferentrestEEVEElighting. 744panelbindings/657distinctPNGpaths verified. Authorapprovalpending."
-  }
+  },
+  "inspection_head_motion_case": "inspection/head_motion_review/CASE.md",
+  "current_inspection_review": "CURRENT_INSPECTION.json"
 }

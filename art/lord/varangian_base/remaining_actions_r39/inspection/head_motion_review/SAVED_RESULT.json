@@ -1,0 +1,66 @@
+{
+  "state": "Saved 3D correction; complete media and author verdict separately recorded",
+  "author_report": "What is that head shake? He's shaking his head like a nervous tick.",
+  "source_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
+  "candidate": "D:\\CodexArtBackups\\lord-varangian\\remaining_actions_r39\\inspection\\head_motion_review\\scan_r1\\Lord_R39_Inspection_Slow_Scan_R1.blend",
+  "candidate_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+  "action": "Lord_R39_Inspection_Slow_Scan_R1",
+  "frames": [
+    0,
+    285
+  ],
+  "fps": 60,
+  "source_pose_frames": [
+    0,
+    23,
+    30.5,
+    135
+  ],
+  "seconds": 4.75,
+  "saved_samples": 571,
+  "actual_sole_vertices": 81,
+  "maximum_half_frame_joint_step_deg": 0.22381166540340428,
+  "maximum_yaw_speed_deg_per_second": 17.768949217861767,
+  "temporal_baseline": {
+    "status": "RED actual rejected V6 motion fails slow scan contract",
+    "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\audit_v7\\SAVED_AUDIT.json",
+    "sha256": "8e6af22741b5f0b2e7e74de492d0989390beaf4b6b8f009122a9c799931bde5a",
+    "actor_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
+    "samples": 271,
+    "maximum_yaw_speed_deg_per_second": 162.19237379877714,
+    "significant_direction_reversals": 7,
+    "maximum_yaw_deg": 4.504319971394156,
+    "minimum_yaw_deg": -9.521321180076649
+  },
+  "temporal_candidate": {
+    "status": "GREEN actual saved571 slow scan passes scoped temporal contract; pixels/cape/author verdict separate",
+    "result_path": "D:\\CodexArtBackups\\lord-varangian\\remaining_actions_r39\\inspection\\head_motion_review\\scan_r1\\RESULT.json",
+    "result_sha256": "955cbddb796ddc0bd046a7174b42231e0d9c2b8c3ff0de417bb6a65881d5bb40",
+    "candidate_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+    "samples": 571,
+    "maximum_yaw_speed_deg_per_second": 17.768949217861767,
+    "significant_direction_reversals": 2,
+    "maximum_yaw_deg": 4.504319971394156,
+    "minimum_yaw_deg": -9.402964303128378
+  },
+  "protected_categories": [
+    "meshes",
+    "materials",
+    "bindings",
+    "armatures",
+    "all_original_actions",
+    "all_native_constraints",
+    "original_fists",
+    "static_arm_carry"
+  ],
+  "limitations": "All571 half-frame native guard, fists, two-hand relative grip, actual equipped sole and angular-continuity checks. No complete contact/containment audit or cape. 4.75s review timing is not approved native2.25s mapping. Original inspection and R38 walking assets unchanged.",
+  "native": {
+    "resource_grant": "ROOT-LORD-HEAD-SCAN-20261014-G57",
+    "owned_pid": 31180,
+    "exit_code": 0,
+    "elapsed_seconds": 441.32800000000134,
+    "minimum_available_ram_gib_observed": 3.5925979614257812,
+    "priority_readback": "BelowNormal",
+    "owned_child_exited": true
+  }
+}

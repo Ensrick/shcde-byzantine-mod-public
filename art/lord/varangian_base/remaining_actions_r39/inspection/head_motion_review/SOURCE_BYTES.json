@@ -1,0 +1,78 @@
+{
+  "scope": "Exact own recipe bytes for reproducing frozen hashes despite checkout line-ending conversion; models and external dependencies excluded",
+  "archive": "FROZEN_SOURCE_BYTES.zip",
+  "archive_sha256": "f474b199fb1ccab0417de747334191a11d8060e6b3419df888b0bd9ca8de7ffb",
+  "members": [
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/build_scan.py",
+      "sha256": "758d3c9bd4094a4b56a24258cb95d6cc497bb3f0ed9b480c309f7cded90190a7",
+      "bytes": 11240
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/check_scan.py",
+      "sha256": "d41729ac6dd0c01e708d69bef310342eb2947898650cc42614a0f0204f93049f",
+      "bytes": 3811
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/dispatch_scan.py",
+      "sha256": "87b700a04fb1c9337b9b7306508ad08481e3676aa22a568eaeddf1d9237b07ee",
+      "bytes": 4867
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/FREEZE.json",
+      "sha256": "665c2575938dea0b86f72cd68f0ea4175495e01cadcf00585a13d6d31a3c6002",
+      "bytes": 1738
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/adapter.py",
+      "sha256": "e2737e64d1c0c005a07e63437bcf6f3ecce65c0e32fe9c110020fff5d02ce717",
+      "bytes": 2529
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/package_overview.py",
+      "sha256": "13da733492c4b5e1f29e112791a66113dc390e4ebcb8ca559193b7d8e3aefaeb",
+      "bytes": 6326
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/package_scan.py",
+      "sha256": "751c380ccb99cc9d404677f761f10bbc77aff09b1bc67376716bb5b8f2226a1c",
+      "bytes": 350
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/package_scan_recovery.py",
+      "sha256": "a8abf846d0154baae48fd00ed90affd8273518d1f4297d24c657a8e1dfaf23a7",
+      "bytes": 4661
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/prepare_bank.py",
+      "sha256": "2de3fbd9ae12d935b22e040105c1bc647c51954328e741f9224aa280e3ec9219",
+      "bytes": 5345
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/render_eevee.py",
+      "sha256": "4776bc028a5dacdd84a83cc744bd3ac736ed7f9b3e26aefea077d33b524589a8",
+      "bytes": 2879
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/run_scan.py",
+      "sha256": "527225556e594c05d833d37d61d4358759b65fecc1ce1c224ccd6afda9cb2edb",
+      "bytes": 830
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/media/seal_review.py",
+      "sha256": "a6be1fa2baf0eae05f556077020324bf177ed382d8c53245df9c1dc4500a8ab2",
+      "bytes": 5783
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/terminal_grace/owned_process.py",
+      "sha256": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95",
+      "bytes": 11815
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/inspection/head_motion_review/terminal_grace/test_pre_signal.py",
+      "sha256": "3e1f6bd156befa22bca0cda7d76c831a27101d4a12816026753598ba15e3d16a",
+      "bytes": 6657
+    }
+  ],
+  "restore_note": "Restore only these case-owned relative files when exact bytes are needed; preserve unrelated work. Existing external dependency checkpoints are still required."
+}

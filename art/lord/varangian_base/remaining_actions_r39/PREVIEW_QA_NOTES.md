@@ -1,5 +1,8 @@
 # Review a displayed defect before changing the model
 
+**Inspection correction, 2026-10-14:** the author rejected the V6 head shake in the middle of the combined reel. That segment is superseded review evidence; the original R38 walking segment remains protected. See [head-motion case](inspection/head_motion_review/CASE.md) for the separate candidate and actual checks.
+
+
 ## Protect the approved equipped hold, not only mesh data
 
 The author rejected the R39 one-handed calm walk on2026-10-14. That candidate
@@ -72,3 +75,19 @@ final sample duration and exact action-to-source phase bindings. Describe a
 verified encoding-clock correction separately from changing an animation's
 speed, source poses or holds. Do not add a duplicate animation frame merely
 to make duration metadata pass.
+
+## Review the gesture at its actual playback speed
+
+The V6 inspection reused a complete `Idle_No_Loop` gesture, but the donor's
+repeated head turns read as a nervous shake. Smooth individual joints and a
+preserved grasp did not establish a suitable action. Review head movement
+relative to the chest across the complete timed clip, including its reversals
+and pauses. A source name or a few sampled poses is not semantic acceptance.
+
+The narrow correction samples four existing whole-body poses and blends every
+channel on one shared phase clock. The actual rejected path fails the scoped
+slow-inspection timing check; the saved correction passes its speed, reversal,
+pause and recovery checks. These thresholds apply to this inspection, not to
+other motions or universal anatomy. Complete multi-angle pixels and the author's
+verdict remain necessary. Native timing must be reviewed separately rather than
+silently compressing the accepted review clip back into the old bank duration.
