@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-14",
+  "author_words": "That's good, approved! What work remains?",
+  "status": "3D-APPROVED shown all-eight relative riding-shot carry comparison",
+  "scope": "Shown complete R162 eight-direction riding shots, including seven new carried-lance fits and unchanged previously approved forward shot. Original rider/horse/shot motion and prior standing approvals preserved. Does not grant independent-clock, final gear/cloth contact, sprite export, installation or live-game acceptance.",
+  "source_commit": "15127cfcd9",
+  "preview_manifest": "art/border_rider/review/all_eight_moving_back_slide_r162/review_manifest.json",
+  "preview_manifest_sha256": "c7ceaca6c915676455ffab6b1450404fdd38b2faad0915c372625b2ae253bbde",
+  "sources": [
+    {
+      "index": 0,
+      "id": "moving_aim_0",
+      "label": "Forward",
+      "candidate": "art/border_rider/review/moving_back_slide_r161/_work/Border_Rider_moving_aim_0_R161A.blend",
+      "candidate_sha256": "b0853ad07b2a965382c274e7eb1415a39886ef8d5172eb90f91505df08150789"
+    },
+    {
+      "index": 1,
+      "id": "moving_aim_1",
+      "label": "Forward right",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_1_R162A.blend",
+      "candidate_sha256": "912e9638cde42fb514f2c14002a86c30d24909e80bed39d561419248a2cf833b"
+    },
+    {
+      "index": 2,
+      "id": "moving_aim_2",
+      "label": "Right",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_2_R162A.blend",
+      "candidate_sha256": "ac83b8cbcb29a67e520812c0ffed5054df95b17a0210906e3b6adf1e680cc6b8"
+    },
+    {
+      "index": 3,
+      "id": "moving_aim_3",
+      "label": "Rear right",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_3_R162A.blend",
+      "candidate_sha256": "567ba9df6e05dd5d5dc2287acd016d7e706bb99ad93c2d0bf46b0d67817ff115"
+    },
+    {
+      "index": 4,
+      "id": "moving_aim_4",
+      "label": "Rear (left turn)",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_4_R162B.blend",
+      "candidate_sha256": "641855770407380d397544b71958bcb241be54524ebd66327227020a942bdde8"
+    },
+    {
+      "index": 5,
+      "id": "moving_aim_5",
+      "label": "Rear left",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_5_R162B.blend",
+      "candidate_sha256": "74e8e11a5ac8fc1fa73b5671a06a7125fb0f3899795fe53daaaa3e5a9cdeb11c"
+    },
+    {
+      "index": 6,
+      "id": "moving_aim_6",
+      "label": "Left",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_6_R162A.blend",
+      "candidate_sha256": "ce4185f2926e39bb6b3b685fada95a23108ac8a8f4112bf0f318bd38d9aa1e13"
+    },
+    {
+      "index": 7,
+      "id": "moving_aim_7",
+      "label": "Forward left",
+      "candidate": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_7_R162A.blend",
+      "candidate_sha256": "daaca502eb990895b25705a781bac935036767a09dc2302a1ac9dfbbd55d7e6d"
+    }
+  ],
+  "media": [
+    {
+      "file": "art/border_rider/review/all_eight_moving_back_slide_r162/eight_close_quarter.gif",
+      "sha256": "6e5bfaff37e2909489a4a61c5e1f5b7484e35bf8b583ff7879790ca1fe5fd442"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_moving_back_slide_r162/eight_close_rear.gif",
+      "sha256": "c095965bc8019b06702ecc0c976c168bacb219002fa80af590f9f82c68b1ed34"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_moving_back_slide_r162/eight_full_quarter.gif",
+      "sha256": "154abd12903f63ec8689eee59dff61d98a8a6f3b0ee8006563e8632486edfd35"
+    }
+  ],
+  "remaining": [
+    "Finish and check sling, cuffs, cape and equipment contacts/continuity.",
+    "Resolve independent horse-gait and rider-shot clocks, layer membership and seat anchors; eliminate double rider/flicker.",
+    "Export all required facings and 8-by-8 relative bow combinations, six horse coats, accepted Sentinel round-shield patterns, 3D team masks and shadows.",
+    "Wire approved states, transitions, attack/release phases, deaths and disease variant; verify native melee-first hybrid gameplay.",
+    "Committed guarded installation and author game QA: variants/pools, recruitment/editor, stock isolation, save/load, dialogue and balance."
+  ],
+  "active_source": false,
+  "installed": false
+}

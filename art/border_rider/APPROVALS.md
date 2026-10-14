@@ -24,3 +24,6 @@ Author: "That'll do. Let's continue working on animations." Approves the shown a
 ## 2026-10-14 - R161 forward moving-shot carry
 
 Author: "Good, let's see the other shooting directions while riding." Only the shown complete R161 moving-forward lance carry is 3D-approved. Exact source1fe2a94289 and native movie/scene hashes: [approval receipt](review/moving_back_slide_r161/approval.json). Its motion, scene and pixels remain unchanged in R162. New seven moving carries and combined comparison remain PROPOSED, with gear/independent-clock/variant/export/install/live gates OPEN. Claude remains general owner; no active source or installation.
+## 2026-10-14 - R162 all-eight riding-shot carries approved
+
+Author: "That's good, approved! What work remains?" Approves the shown complete eight relative riding shots and carried-lance fits. [Exact approval receipt](review/all_eight_moving_back_slide_r162/approval.json) binds all eight scenes, three shown GIFs and source commit15127cfcd9. Prior standing/forward approvals and frozen files retained. Independent clocks/layers, full gear/cloth contacts, complete variants/facings/export, runtime verification, installation and author live acceptance remain OPEN. No active source or installation; Claude general owner retained.
