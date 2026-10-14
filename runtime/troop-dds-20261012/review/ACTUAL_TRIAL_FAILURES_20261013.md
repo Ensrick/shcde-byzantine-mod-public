@@ -255,3 +255,99 @@ limit remain unchanged. Actual controlled old RED/new GREEN, unexpected-third
 file refusal and byte-overflow refusal passed. Ten runtime paths were audited;
 102 held review/composition inputs matched and all handles closed. The fresh
 actual C3 run has started; its conversion/resource result remains pending.
+
+### Actual C3 stage timeout
+
+The actual C3 run exited 1 after the copy settlement and all six official
+weight encodes succeeded. Fitting stage 0 took 921.797 seconds against its
+900-second limit. Aggregate fitting stayed below 1,200 seconds and the subject
+had elapsed 1,314.266 against its 1,800-second work limit. No final page-quality
+or native-publication acceptance was produced. Limits were not changed mid-run.
+
+The closed timing diagnostic is
+`9f0a2dea7bf7a24e55c20829f8dcdb68ea9bc4ae7103084041923dfa1b7ff77a`.
+Eighteen settled batches contain 4,288 requests and 12,864 candidates. Intrinsic
+worker fit time totals 2.273 seconds. Distinct recorded adapter phases total
+110.467: before-boundary 51.106, launch/wait 7.579, capture/validation 2.734 and
+after-boundary 49.048. The remaining 811.330 seconds are uninstrumented and
+cannot be reported as measured cache or resource cost. Receipt elapsed values
+overlap these phases and are not added a second time.
+
+The supervisor recorded 7,974 paired primary/supervisor folder samples. Its
+actual poll loop invokes the combined sampler then sleeps 50 milliseconds;
+this callback belongs to the concurrent supervisor, not the child's SQLite
+guard. That count does not establish its causal wall-time cost. A finite,
+metadata-only profile of the exact retained samplers and a fresh owned guarded
+SQLite sequence, with sampling off and on, is authorized to isolate the cost.
+Retained C3 files remain immutable. No refit or limit relaxation is authorized
+by this diagnosis. Conversion, final measurement and installation remain open.
+
+The completed preservation receipt is
+`c1d9b97bf9e8abc6ca958407644f132d8cef8ec480a30be330df806c738c3596`.
+All 5,313 final pins matched, with no final counter or input-closure error.
+The sampler total includes 5,313 per-pin admissions before the child starts,
+three tail scans and three other setup admissions. The source-supported
+remaining count is 2,655 polls while the child existed; the full 7,974 must not
+be attributed to fitting or multiplied by grown-tree timing.
+
+A read-only profile of the exact closed C3 combined sampler measured 1.968,
+1.657 and 1.734 seconds over three samples. Each inspected 1,889 entries and
+made 8,467 `lstat` calls. Source/metadata closure matched and every scan handle
+closed; receipt:
+`67e660cb638e7b6d41bdafa667469818def457119545d91aecbb1c52745b1c8a`.
+This is closed-tree cost, not historical causal attribution. The separately
+bounded SQLite/sampler off/on comparison remains pending.
+
+The small owned SQLite comparison then completed: 256 guarded writes took
+5.641 seconds without concurrent sampling and 5.609 with it. Both runs retained
+equal guard/native-query counts and the outside-lease refusal. This pair shows
+no measurable SQLite slowdown; it does not represent actual large provenance
+rows, historical ranking or grown-tree sealing. Its source/profile handoff is
+`04da94c9b9ec04c0c6070ac6d56892fd70ee16863fd05da819e99005fcc091df`.
+
+Exactly two read-only production resource measurements on the retained closed
+C3 tree took 2.755712 and 2.297930 seconds. Each covered 1,522 files and 356
+directories, with 8,478,494,720 allocated bytes including entry reserves.
+Native allocation queries consumed 1.062961 and 0.672210 seconds respectively;
+the remaining path/walk cost is not separately attributed. No payload hashes,
+ledger writes or SQLite connections occurred. Actual native file-metadata
+handles included the closed database pathname; this did not open a database
+connection or read its content. Handles closed and source/ledger metadata
+remained stable; receipt:
+`38a9455365797414db8d6a2d7737aa64fcdeeb998d8994798d83bae87710753c`.
+The 811.330-second historical bucket remains unassigned. These snapshots are
+not a basis for a causal claim, a refit, or a time-limit increase.
+
+### Actual saved-batch replay and shipping source checkpoint
+
+The bounded saved-batch replay completed in 25.859 seconds, exit 0, using
+511 actual requests and 1,533 candidates from retained batches 0 and 1.
+Cache writes took 14.965 seconds, including 11.984 seconds in nested guards;
+these clocks overlap. Decode, ranking and tiny Pillow checks together took
+about 0.62 seconds. Each selection started with an empty 4-by-4 context;
+510 controlled winners and one ineligible block do not establish historical
+full-page winners or explain the uninstrumented 811.330-second interval.
+No original SQLite connection, refit, full-page validation or game work ran.
+
+The frozen owner handoff is
+`ceaff5b7c93bbda65439d219ee5bae3b78be4c068187a7e9a01591ff87964246`.
+Independent readback verified 1,079 unchanged inputs and positive handle
+closure, without replaying the probe; receipt:
+`ed2cb81ced0e5ec145be8aa00af510af382794421d9cebabad1ef3ce126c08c2`.
+A single bounded, controlled warmed-cache sealing measurement is next.
+It denies payload hashing and explicitly does not reconstruct historical
+cache state. No atlas retry or time-limit relaxation follows from this result.
+
+The five reviewed shipping paths are committed in
+`96dc5e1645b66117a0e410c2fa472a4abe1298ae`. They add retained-art transport
+checks, mandatory same-runtime measurement evidence and the final measurement
+runner. Native conversion remains bound to its separate frozen source
+`5ac8f2d037d9d076fd19a8c7be9b365b5756c800`.
+The scoped commit moved HEAD before a concurrent index lock prevented its
+index synchronization. The lock subsequently disappeared. Exact working,
+committed and current HEAD bytes matched; only the five owned index entries
+were synchronized to their committed blobs, and their status is clean.
+The stock commit helper, foreign staging and worktree were unchanged.
+Complete-corpus conversion, final measurements, packaging, installation and
+author acceptance remain outstanding. Issue #60 stays open.
+
