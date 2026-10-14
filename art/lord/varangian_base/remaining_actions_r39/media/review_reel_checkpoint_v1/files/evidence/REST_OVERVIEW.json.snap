@@ -1,0 +1,3607 @@
+{
+  "status": "COMPLETE REST THREE-ANGLE TRANSPORT; BODY ONLY, CAPE ABSENT, DIFFERENT EEVEE LIGHTING",
+  "video": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\Lord_R39_Rest_Three_Angles.mp4",
+  "video_sha256": "3fb2d042bb45ae107b2e6f967e7da4bf380c7d0af45870185d957b5c93143c54",
+  "bytes": 191542,
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1440,
+        "height": 624,
+        "coded_width": 1440,
+        "coded_height": 624,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 31,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 46080,
+        "duration": "3.000000",
+        "bit_rate": "505605",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "90",
+        "nb_read_frames": "90",
+        "extradata_size": 48,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.100 libx264"
+        }
+      }
+    ],
+    "format": {
+      "filename": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\Lord_R39_Rest_Three_Angles.mp4",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "3.000000",
+      "size": "191542",
+      "bit_rate": "510778",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.100"
+      }
+    }
+  },
+  "decoded_frames": 90,
+  "fps": 30,
+  "duration_seconds": 3.0,
+  "panel_order": [
+    "front_quarter",
+    "rear_quarter",
+    "right_side"
+  ],
+  "native_panel_dimensions": [
+    480,
+    576
+  ],
+  "label_height": 48,
+  "source": {
+    "kind": "rest",
+    "source": {
+      "path": "__R39_BIND_BACKUP_ESC__\\lord-varangian\\remaining_actions_r39\\existing_actions\\rest_actor_v1\\Lord_R39_Current_Rest_Actor.blend",
+      "sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6"
+    },
+    "spec_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\SPEC.json",
+    "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+    "freeze_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\FREEZE.json",
+    "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+    "media_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\MEDIA.json",
+    "media_sha256": "4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075",
+    "render_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\RENDER.json",
+    "render_sha256": "e3610caff2420cf4a0be6aff8ddc076565ff6ade1fbdcefb29f8283ad78ef59d",
+    "clips": {
+      "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\front_quarter\\rest_eevee32_motion_review_front_quarter.mp4": "1d810886fdbb22c5cee1b7ac0eef42674f68d108661c21208d8b9c63124e2cf4",
+      "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\rear_quarter\\rest_eevee32_motion_review_rear_quarter.mp4": "b2396b3761a795ae101791d6ae10208ca5b0f7e257a6ca3d50d39f909cbf5d37",
+      "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\right_side\\rest_eevee32_motion_review_right_side.mp4": "7d583f0f6f4a52c8e19a0e203f0b82bef9b3c10e5707b13d0a63f22b918a1188"
+    },
+    "output_frames": 90,
+    "original_output_clock": [
+      {
+        "scene_frame": 240.0,
+        "elapsed_seconds": 0.0,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 242.0,
+        "elapsed_seconds": 0.03333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 244.0,
+        "elapsed_seconds": 0.06666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 246.0,
+        "elapsed_seconds": 0.1,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 248.0,
+        "elapsed_seconds": 0.13333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 250.0,
+        "elapsed_seconds": 0.16666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 252.0,
+        "elapsed_seconds": 0.2,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 254.0,
+        "elapsed_seconds": 0.23333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 256.0,
+        "elapsed_seconds": 0.26666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 258.0,
+        "elapsed_seconds": 0.3,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 260.0,
+        "elapsed_seconds": 0.3333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 262.0,
+        "elapsed_seconds": 0.36666666666666664,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 264.0,
+        "elapsed_seconds": 0.4,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 266.0,
+        "elapsed_seconds": 0.43333333333333335,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 268.0,
+        "elapsed_seconds": 0.4666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 270.0,
+        "elapsed_seconds": 0.5,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 272.0,
+        "elapsed_seconds": 0.5333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 274.0,
+        "elapsed_seconds": 0.5666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 276.0,
+        "elapsed_seconds": 0.6,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 278.0,
+        "elapsed_seconds": 0.6333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 280.0,
+        "elapsed_seconds": 0.6666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 282.0,
+        "elapsed_seconds": 0.7,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 284.0,
+        "elapsed_seconds": 0.7333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 286.0,
+        "elapsed_seconds": 0.7666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 288.0,
+        "elapsed_seconds": 0.8,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 290.0,
+        "elapsed_seconds": 0.8333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 292.0,
+        "elapsed_seconds": 0.8666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 294.0,
+        "elapsed_seconds": 0.9,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 296.0,
+        "elapsed_seconds": 0.9333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 298.0,
+        "elapsed_seconds": 0.9666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 300.0,
+        "elapsed_seconds": 1.0,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 302.0,
+        "elapsed_seconds": 1.0333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 304.0,
+        "elapsed_seconds": 1.0666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 306.0,
+        "elapsed_seconds": 1.1,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 308.0,
+        "elapsed_seconds": 1.1333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 310.0,
+        "elapsed_seconds": 1.1666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 312.0,
+        "elapsed_seconds": 1.2,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 314.0,
+        "elapsed_seconds": 1.2333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 316.0,
+        "elapsed_seconds": 1.2666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 318.0,
+        "elapsed_seconds": 1.3,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 320.0,
+        "elapsed_seconds": 1.3333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 322.0,
+        "elapsed_seconds": 1.3666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 324.0,
+        "elapsed_seconds": 1.4,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 326.0,
+        "elapsed_seconds": 1.4333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 328.0,
+        "elapsed_seconds": 1.4666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 330.0,
+        "elapsed_seconds": 1.5,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 332.0,
+        "elapsed_seconds": 1.5333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 334.0,
+        "elapsed_seconds": 1.5666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 336.0,
+        "elapsed_seconds": 1.6,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 338.0,
+        "elapsed_seconds": 1.6333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 340.0,
+        "elapsed_seconds": 1.6666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 342.0,
+        "elapsed_seconds": 1.7,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 344.0,
+        "elapsed_seconds": 1.7333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 346.0,
+        "elapsed_seconds": 1.7666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 348.0,
+        "elapsed_seconds": 1.8,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 350.0,
+        "elapsed_seconds": 1.8333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 352.0,
+        "elapsed_seconds": 1.8666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 354.0,
+        "elapsed_seconds": 1.9,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 356.0,
+        "elapsed_seconds": 1.9333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 358.0,
+        "elapsed_seconds": 1.9666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 360.0,
+        "elapsed_seconds": 2.0,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 362.0,
+        "elapsed_seconds": 2.033333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 364.0,
+        "elapsed_seconds": 2.066666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 366.0,
+        "elapsed_seconds": 2.1,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 368.0,
+        "elapsed_seconds": 2.1333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 370.0,
+        "elapsed_seconds": 2.1666666666666665,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 372.0,
+        "elapsed_seconds": 2.2,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 374.0,
+        "elapsed_seconds": 2.2333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 376.0,
+        "elapsed_seconds": 2.2666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 378.0,
+        "elapsed_seconds": 2.3,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 380.0,
+        "elapsed_seconds": 2.3333333333333335,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 382.0,
+        "elapsed_seconds": 2.3666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 384.0,
+        "elapsed_seconds": 2.4,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 386.0,
+        "elapsed_seconds": 2.433333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 388.0,
+        "elapsed_seconds": 2.466666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 390.0,
+        "elapsed_seconds": 2.5,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 392.0,
+        "elapsed_seconds": 2.533333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 394.0,
+        "elapsed_seconds": 2.566666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 396.0,
+        "elapsed_seconds": 2.6,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 398.0,
+        "elapsed_seconds": 2.6333333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 400.0,
+        "elapsed_seconds": 2.6666666666666665,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 402.0,
+        "elapsed_seconds": 2.7,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 404.0,
+        "elapsed_seconds": 2.7333333333333334,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 406.0,
+        "elapsed_seconds": 2.7666666666666666,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 408.0,
+        "elapsed_seconds": 2.8,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 410.0,
+        "elapsed_seconds": 2.8333333333333335,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 412.0,
+        "elapsed_seconds": 2.8666666666666667,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 414.0,
+        "elapsed_seconds": 2.9,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 416.0,
+        "elapsed_seconds": 2.933333333333333,
+        "note": "continuous original scene time"
+      },
+      {
+        "scene_frame": 418.0,
+        "elapsed_seconds": 2.966666666666667,
+        "note": "continuous original scene time"
+      }
+    ],
+    "cape_status": "body_only_diagnostic"
+  },
+  "actual_original_png_clock_bindings": [
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0000.png",
+      "sha256": "5ff1f722ad29544c4cbcece35442ac3e64d8ba2846835432f258078788e4b0f1",
+      "receipt_sha256": "3e426ea7153dbe0ca70f507b42c23cf26d625925f5ecd93306a2dcc0afe0351c",
+      "scene_frame": 240.0,
+      "source_output_index": 0,
+      "source_clock_seconds": 0.0,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0000.png",
+      "sha256": "8063b1c5605ec60b81ef313134a2fb3e270aeb24fac930f7c5ff92c67a656d2d",
+      "receipt_sha256": "90e5797f3b34914c2584ab68eb89be975e3fd8a382bc42c69ed1249eb2f2a6d4",
+      "scene_frame": 240.0,
+      "source_output_index": 0,
+      "source_clock_seconds": 0.0,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0000.png",
+      "sha256": "ac946f0c412970324d7103d2fb9bf5bf400ba588cc2bb90c51942f0493b45560",
+      "receipt_sha256": "d215fa967c88534a7d64d3f1f352ae5161e53960bb1c26555ba83e63c3442c1b",
+      "scene_frame": 240.0,
+      "source_output_index": 0,
+      "source_clock_seconds": 0.0,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0001.png",
+      "sha256": "dee3610cdc4e6ea9f9fd98065a9bb0affaaaa0c932e3d25cd3dd0e216547c9b6",
+      "receipt_sha256": "cd9d85cae4bcbd5b9d87be7f9026210ddb560ea97d80c7986a73729a5443dc4b",
+      "scene_frame": 242.0,
+      "source_output_index": 1,
+      "source_clock_seconds": 0.03333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0001.png",
+      "sha256": "9075a47468c22395e158494f75449bbfdd5344891f8c2acf438b8abd1f874740",
+      "receipt_sha256": "c9c68c8aef0c00ac761e7f15f9c8d4dde63787dcf5ae6f07351b534b81100d7d",
+      "scene_frame": 242.0,
+      "source_output_index": 1,
+      "source_clock_seconds": 0.03333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0001.png",
+      "sha256": "46c324749b65ace4b02301f93b5ca4c2c67f061ddfdfbfaa47456cc3ebff4d8b",
+      "receipt_sha256": "3d0b91902c58374e1e735ce3cfdc8b3b433e2cfd9330e3f609d902bf14bfd638",
+      "scene_frame": 242.0,
+      "source_output_index": 1,
+      "source_clock_seconds": 0.03333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0002.png",
+      "sha256": "2f1b058a62e4fb862e4f8035f31b9e27b27ca2302c984950d9ac779510c55bcb",
+      "receipt_sha256": "314c67535a0fbc842d763cd6eee4822f2800dc25fb52667b08a4e17e42047e05",
+      "scene_frame": 244.0,
+      "source_output_index": 2,
+      "source_clock_seconds": 0.06666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0002.png",
+      "sha256": "db7daf04e8c5afdd5575fb37176e891d597e04f36e39a55aa36994a17a678338",
+      "receipt_sha256": "b2a17f2bf8028d507cd369d1b99b722b5b90fe595dd9e6ed1a52a28a681eec17",
+      "scene_frame": 244.0,
+      "source_output_index": 2,
+      "source_clock_seconds": 0.06666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0002.png",
+      "sha256": "879ab054ba9697044b92245497b466acc71c844c0e7883168fc237c19bc57314",
+      "receipt_sha256": "31ce48e59457a7eb9571f8094f3aeb631357386d66c722af437b997114b98823",
+      "scene_frame": 244.0,
+      "source_output_index": 2,
+      "source_clock_seconds": 0.06666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0003.png",
+      "sha256": "8d5a3cf6ab237a72d1b8796cb2b39e12da1a6186cd7a9b80c977cefcd97111fd",
+      "receipt_sha256": "3291482cd7eeab43ab4c11ebeace973e9b429dd7d3bd7e193fa82432434e0603",
+      "scene_frame": 246.0,
+      "source_output_index": 3,
+      "source_clock_seconds": 0.1,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0003.png",
+      "sha256": "95abf364c352610efb810919542dea89fea8a5c55ed9c6ea5c1c60b13ff99b67",
+      "receipt_sha256": "a9ce35370ed26d27b426debbf808cf92afbc62abbf7fb5b192247636231e9b79",
+      "scene_frame": 246.0,
+      "source_output_index": 3,
+      "source_clock_seconds": 0.1,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0003.png",
+      "sha256": "6d4895d1bef5fb957201492cba7ff547ed97b757a8d1b879183ecd2fb52004d8",
+      "receipt_sha256": "e5454f738833dbe132d6d7dc75905f5029b7896636f61407b0523af65ef1e35d",
+      "scene_frame": 246.0,
+      "source_output_index": 3,
+      "source_clock_seconds": 0.1,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0004.png",
+      "sha256": "94ac4b696603e14b2fd543b7ef10deb16b860fecf29197ed44a95b9712f41c38",
+      "receipt_sha256": "0b4b0da117b1408bc2267c33aa313f1685bc6b313102c0ebe949e568dffee147",
+      "scene_frame": 248.0,
+      "source_output_index": 4,
+      "source_clock_seconds": 0.13333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0004.png",
+      "sha256": "d0a6b7085795a1863e9a5117985597e0527d33187472aa13149ad3552291d5ef",
+      "receipt_sha256": "23aebef41da202dc805e53784f1af7322bb5faad2723592db02e6c522f2f34da",
+      "scene_frame": 248.0,
+      "source_output_index": 4,
+      "source_clock_seconds": 0.13333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0004.png",
+      "sha256": "76e3723734adef486000f15d79b827eecb569081c411c0add5b208c6e3c4b8e9",
+      "receipt_sha256": "6548a380ef0ea018082b1ac7f2228db0a92a81e01a81df1a049bed38211c8c5e",
+      "scene_frame": 248.0,
+      "source_output_index": 4,
+      "source_clock_seconds": 0.13333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0005.png",
+      "sha256": "3f12cf493cbc06301acb198e513cb2d8e2e05505333b85aa73764d50277226c7",
+      "receipt_sha256": "59cf4d0e83fe3310686ccfafecdaaaac2848b633084878d825791b188a8a7e65",
+      "scene_frame": 250.0,
+      "source_output_index": 5,
+      "source_clock_seconds": 0.16666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0005.png",
+      "sha256": "3540a6eafafcf8cb89c0906ba9e90fd7cef118e6846d84c9e01e1de1108a2c4b",
+      "receipt_sha256": "09a182ce4cd4e074fa931a08f61eca1fa850105947d8e2264e9d1e499eb5580e",
+      "scene_frame": 250.0,
+      "source_output_index": 5,
+      "source_clock_seconds": 0.16666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0005.png",
+      "sha256": "adf068523dbe9e56867fe75b241fc866d1ab93bcc82a67180b090891a88717af",
+      "receipt_sha256": "fe66bb7f0e977a5ad3d2f926b3d99284f4dd56e99bb74565980a37f2416f7191",
+      "scene_frame": 250.0,
+      "source_output_index": 5,
+      "source_clock_seconds": 0.16666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0006.png",
+      "sha256": "5ab109d4d0b24a0e9944ab8b168e894a8f738e01f7317db901dd363895013d9a",
+      "receipt_sha256": "3116063beeb72fb41a7c872ffac129711de12d79d8316f8b4f82fc69bc8c793e",
+      "scene_frame": 252.0,
+      "source_output_index": 6,
+      "source_clock_seconds": 0.2,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0006.png",
+      "sha256": "d52f6495916768f9f3e4a9c0338182436632b833968746d992adbc213a4c1039",
+      "receipt_sha256": "d9bf5077f5eda38a5da23fa787b9ff9864630f2f3c643ae755a19e4cc953284c",
+      "scene_frame": 252.0,
+      "source_output_index": 6,
+      "source_clock_seconds": 0.2,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0006.png",
+      "sha256": "493a3cbcf1d28bc33604f8f1fe66a7729696274c42a5b8d9200c1fec2c33b32d",
+      "receipt_sha256": "47817c8c9d613256532cde2ac524b8f5a40d1f654acc341ee39db8b7410ccdc6",
+      "scene_frame": 252.0,
+      "source_output_index": 6,
+      "source_clock_seconds": 0.2,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0007.png",
+      "sha256": "522987e646ce2919202909521e918b7adde1e8d1aefcfae0b33c0dccadb586f9",
+      "receipt_sha256": "e062932de9fbcf6b71d2e0246a311f3a8ef40626d530b8c87609ffeb48682173",
+      "scene_frame": 254.0,
+      "source_output_index": 7,
+      "source_clock_seconds": 0.23333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0007.png",
+      "sha256": "ae89dc215bd9f1712c9a43d9960dce4ce18068beb8e32dcdf4c8508290b76be2",
+      "receipt_sha256": "df1a565a97c6da30124f0522159b15d980f3c69252bb904a896ff10b02659934",
+      "scene_frame": 254.0,
+      "source_output_index": 7,
+      "source_clock_seconds": 0.23333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0007.png",
+      "sha256": "dd54a5d9c0918f6a4be3a1bb52922b2b0542607bdc017e5749243c16c97514a8",
+      "receipt_sha256": "d8b12f1242add4d316d63747fbcc9cc32a8a1cf78f76a8bc3b3b1372a3428236",
+      "scene_frame": 254.0,
+      "source_output_index": 7,
+      "source_clock_seconds": 0.23333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0008.png",
+      "sha256": "31a6ad8439c71b6fdaceac4eb3f6b7e6e9e7e84607b373246d15f79ac2ca7e96",
+      "receipt_sha256": "5b660584e3e1e114306f03e89d9fb5e7d3662077a1f4c23d105d1906a86cef7a",
+      "scene_frame": 256.0,
+      "source_output_index": 8,
+      "source_clock_seconds": 0.26666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0008.png",
+      "sha256": "64a50a0d595640ddadd7429413cfd25212895890fbc4767147d3ad5937285462",
+      "receipt_sha256": "221ab1213120d58157a6c88648c8b525732f75bb06efc1e71dff6805dabb8f2d",
+      "scene_frame": 256.0,
+      "source_output_index": 8,
+      "source_clock_seconds": 0.26666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0008.png",
+      "sha256": "9955ef820761b18addd4f837168e5e634fa098cdba257377f1c7614c2949edc3",
+      "receipt_sha256": "41aa90c17162c0bc3b48a344960ca9d325b53b868566755ba0a1b607f1dcf926",
+      "scene_frame": 256.0,
+      "source_output_index": 8,
+      "source_clock_seconds": 0.26666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0009.png",
+      "sha256": "aaa12e3728d2bfb55bb31ef4391b4f62af76aede113649a6c5f1a805046770b7",
+      "receipt_sha256": "569c94bb034f57bb29ee296965dd6e41c9bff1fc4b54b22ceb8241140d499169",
+      "scene_frame": 258.0,
+      "source_output_index": 9,
+      "source_clock_seconds": 0.3,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0009.png",
+      "sha256": "d84fa649504d1a6c658ff0f44f4f64e3b096669ac6c9f24bb5e94852f77d8d08",
+      "receipt_sha256": "fd9e7133e661bc00d7d78b3edcaf074dfbc0cc993ec1f4fc9f65e1915b5b9c9e",
+      "scene_frame": 258.0,
+      "source_output_index": 9,
+      "source_clock_seconds": 0.3,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0009.png",
+      "sha256": "5ce632242f168921b34905e91cd5330ea6bc1f2b8d19a032336ae5f710181549",
+      "receipt_sha256": "76a87c5fa85b4a8ec9db2f52ed072223e2ad136d42f2175bccbd08a1a50a983e",
+      "scene_frame": 258.0,
+      "source_output_index": 9,
+      "source_clock_seconds": 0.3,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0010.png",
+      "sha256": "0fd4615e86b478513b3a816e79bb978a4e07f32b5209ac2c167a3e2bdf876f62",
+      "receipt_sha256": "07ccf80c32115142a9721751b37dc9c0b98acb810ad03a361444315f58dd1d40",
+      "scene_frame": 260.0,
+      "source_output_index": 10,
+      "source_clock_seconds": 0.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0010.png",
+      "sha256": "e427dc54a89221913f66ff144b51a13bd6f669db4c7eb632c5ef758f37da22a9",
+      "receipt_sha256": "9223ca5b19bcaa79c4a348be72de7dc6536514291b53b19edb541a426686c4b7",
+      "scene_frame": 260.0,
+      "source_output_index": 10,
+      "source_clock_seconds": 0.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0010.png",
+      "sha256": "0f55b783240a2b1497d89741f163b86e787aede38a1654dc65a756e4b864b339",
+      "receipt_sha256": "1dc96f64a3c1e0105717ebc887cf80afcb3b2af500f6ebfa7209bba824b89080",
+      "scene_frame": 260.0,
+      "source_output_index": 10,
+      "source_clock_seconds": 0.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0011.png",
+      "sha256": "0da4e0b4b1ea835989a70ecfba6d48a4b1abf2ffdbd7602d6408a0c4670c6ec8",
+      "receipt_sha256": "248fb26f204d1bd12b33dbf9eac0656a7ff1cb648594c3520d07ed7b9272d078",
+      "scene_frame": 262.0,
+      "source_output_index": 11,
+      "source_clock_seconds": 0.36666666666666664,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0011.png",
+      "sha256": "73e1bdc297f2d6c7991f1803eaf740977c500010ed2ccf629bae77a0bf947c6e",
+      "receipt_sha256": "d6fcf36b7be17cac13e5e7314aa75bfff996a16eef0920eb628d0d3f925ea333",
+      "scene_frame": 262.0,
+      "source_output_index": 11,
+      "source_clock_seconds": 0.36666666666666664,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0011.png",
+      "sha256": "fd0e0850c354faea3e3646f3858c8a2474a02518d856aef157a18c2f346796f9",
+      "receipt_sha256": "4b5d83cde374f8cc61a9ba3fc1fcea5f61829f579a2694b183503f78b91f9951",
+      "scene_frame": 262.0,
+      "source_output_index": 11,
+      "source_clock_seconds": 0.36666666666666664,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0012.png",
+      "sha256": "4a8b8aed9f836e22d60ba659802e46246cc6dec99a21933c55d9e1b96e5064e7",
+      "receipt_sha256": "d603cacc1c8451ec5e34a8655daea45e3b1755914eb97423fe45d2411e642c7f",
+      "scene_frame": 264.0,
+      "source_output_index": 12,
+      "source_clock_seconds": 0.4,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0012.png",
+      "sha256": "da6447643179f744b794e619dabc5fed9474a30890b62416479feec296f80286",
+      "receipt_sha256": "e8682ce50abaf4acd794a2897f5f99fe2c77df8c8acdfb13cefd37b044454953",
+      "scene_frame": 264.0,
+      "source_output_index": 12,
+      "source_clock_seconds": 0.4,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0012.png",
+      "sha256": "335e99cbb976dd7f287e37588c90752ff6dddd557016458fd3ead255aa9bce61",
+      "receipt_sha256": "a4243cde55d5e5957624ea55b3d563de61aacec73cd83064226e4c92352aab8b",
+      "scene_frame": 264.0,
+      "source_output_index": 12,
+      "source_clock_seconds": 0.4,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0013.png",
+      "sha256": "f28e526c5b76bf801189fec321df51037a0363b1a151b65ebb75272e3ab9a716",
+      "receipt_sha256": "6f67fd63c759d1cb6362dc6e671027ebd3477195a39a2efd1699ebd5fefaeea9",
+      "scene_frame": 266.0,
+      "source_output_index": 13,
+      "source_clock_seconds": 0.43333333333333335,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0013.png",
+      "sha256": "c5ba29f1a4453bdcfd255c6f1f287087063ba6dfb0c68f992413d7e04c314194",
+      "receipt_sha256": "18e1b59ebbf010c6c281a010bb336f14881579f64080b9755767b8cc50462c86",
+      "scene_frame": 266.0,
+      "source_output_index": 13,
+      "source_clock_seconds": 0.43333333333333335,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0013.png",
+      "sha256": "27b17b87529deddc7c0ae9e22ee7bc9e19653b2b46703730b65d960905b1a6b8",
+      "receipt_sha256": "1e40d31c068c2736bd808f8b26686e301365c57a33a9d0e48c975f41f73ac044",
+      "scene_frame": 266.0,
+      "source_output_index": 13,
+      "source_clock_seconds": 0.43333333333333335,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0014.png",
+      "sha256": "42996e245aa7a331e82fe93dac72d51b4750c396a852ab2fe30feb1cfeb50e34",
+      "receipt_sha256": "b3b8f9d3a0842827d32776ac47f3033c0f3706b9c6c7e2b28ca3d6210626d709",
+      "scene_frame": 268.0,
+      "source_output_index": 14,
+      "source_clock_seconds": 0.4666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0014.png",
+      "sha256": "60c8ccd8f254176199e7444c4438be87e00f6ccc99d415c422cfaceeebea02c8",
+      "receipt_sha256": "2f95371ba9dc5cfe86cdfeab737d98259956f2ac332d91e84de0ac19ea7376c7",
+      "scene_frame": 268.0,
+      "source_output_index": 14,
+      "source_clock_seconds": 0.4666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0014.png",
+      "sha256": "f7d77abb904b270993a9a6f61d6e59221e7cab1c86f11d45f5f339d5d7ed9d5d",
+      "receipt_sha256": "0fa9ffe698fe6027491a05e515bcdecbdaaa385dc78cb215b3e351e7a043055b",
+      "scene_frame": 268.0,
+      "source_output_index": 14,
+      "source_clock_seconds": 0.4666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0015.png",
+      "sha256": "292da92183703c964eb44a6c50fd20f490bc01d30c3186b9c0e02aad060e10ae",
+      "receipt_sha256": "e1efc2c40152a54fb977ae7c259a3caef998d0cb98ce21a1a38aa09860f54e72",
+      "scene_frame": 270.0,
+      "source_output_index": 15,
+      "source_clock_seconds": 0.5,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0015.png",
+      "sha256": "3232794724f34a90f6148046de2c2cc5de83a11bcc6737c7245f6c6870eb51a8",
+      "receipt_sha256": "aa3ad9ed83074a64ea2e106cb4f1ab167d30e8699c8270b6f3dc82d6b1f017ee",
+      "scene_frame": 270.0,
+      "source_output_index": 15,
+      "source_clock_seconds": 0.5,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0015.png",
+      "sha256": "1603c6ccda5504ca25f559a2101f2103e5967ec0915a52b1bf52f01ee70d4c51",
+      "receipt_sha256": "766c02075068f0b972d86c1243342524c56648f490cf9ee697c346d42524d270",
+      "scene_frame": 270.0,
+      "source_output_index": 15,
+      "source_clock_seconds": 0.5,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0016.png",
+      "sha256": "e05ccc715d2cafe28d3c6a9a0474391858401e099c2e1e6acaff1001cd0187ae",
+      "receipt_sha256": "6f86934f61490dfbc72a2ddef11169233e9a1aebba75e1189b934e18c0fb2a46",
+      "scene_frame": 272.0,
+      "source_output_index": 16,
+      "source_clock_seconds": 0.5333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0016.png",
+      "sha256": "a459c537ca6e7e7b9a3f88eca9dfdc1916d89ef275a064fd19ba895538bfca46",
+      "receipt_sha256": "ea856820d1a5908f6f62e048032999ed0b5f768a66372cbb375b22243aada81b",
+      "scene_frame": 272.0,
+      "source_output_index": 16,
+      "source_clock_seconds": 0.5333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0016.png",
+      "sha256": "9c5888e3707ce3c65633660e7b5de8046b109b231bac15c37f31e246c5f4ce0f",
+      "receipt_sha256": "632c6e3abe508e313b31042918d4673130056a5d7a5c5072bc6ed164ae25e861",
+      "scene_frame": 272.0,
+      "source_output_index": 16,
+      "source_clock_seconds": 0.5333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0017.png",
+      "sha256": "3537628f8fbdef4aa53c05f7a0d8d057cbc13c825e65dcc1566b1d3ea14a70ef",
+      "receipt_sha256": "d2533e5787ff13780c6560f245ec7f217955f9050b70dc51f762cfb5b828896e",
+      "scene_frame": 274.0,
+      "source_output_index": 17,
+      "source_clock_seconds": 0.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0017.png",
+      "sha256": "f8f08e87a0019d1d9285f0c5ba4e02b93e810ff505ce6fa235444e9ec5113df1",
+      "receipt_sha256": "7c2f766aa125ec9a8b80e8d1a288d49a970b44691ed2aded91c182050eb65759",
+      "scene_frame": 274.0,
+      "source_output_index": 17,
+      "source_clock_seconds": 0.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0017.png",
+      "sha256": "e473a598fa5bce6c47dea625d4b0a3e8afe7cb665718d0ac865708652049f6d0",
+      "receipt_sha256": "dfe431b4c934115fe81569ff3e07af1317c0621198e258b1243dc012657216b3",
+      "scene_frame": 274.0,
+      "source_output_index": 17,
+      "source_clock_seconds": 0.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0018.png",
+      "sha256": "ebe4b10150f63dd8abdf0767cf426967b1ae6b4e9038e403d016d59dab9cb1aa",
+      "receipt_sha256": "6e5714012232084a72f0ffee839179f6fa8b950ac0deb3137d3bf20d8d97e689",
+      "scene_frame": 276.0,
+      "source_output_index": 18,
+      "source_clock_seconds": 0.6,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0018.png",
+      "sha256": "df8ea51f3f37fd2d84d023e8cfde792ecd9acfb1829ab671ba4a30ee36115127",
+      "receipt_sha256": "30e235dc33272da4d07411118be7b55490f70a9861caf5437fec2ff7e083e082",
+      "scene_frame": 276.0,
+      "source_output_index": 18,
+      "source_clock_seconds": 0.6,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0018.png",
+      "sha256": "a206c47a6bd6f236362a1830a35f451fc00a14606fceb451c920254ac3e4116d",
+      "receipt_sha256": "dd2a060fc6fdb663e1ce1761a2406afbd39a817566adca3f34f3bb2e281d38c0",
+      "scene_frame": 276.0,
+      "source_output_index": 18,
+      "source_clock_seconds": 0.6,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0019.png",
+      "sha256": "8f11dfc801a5ff0e3422b1bc27393e326a006cf7aebe96048343d52a64733f97",
+      "receipt_sha256": "3cfe08085c6f103210d6b6326a94807a19746312afa46253f23f0112a1a2579a",
+      "scene_frame": 278.0,
+      "source_output_index": 19,
+      "source_clock_seconds": 0.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0019.png",
+      "sha256": "799ae55078deac393537fb45e2f96341eccbb2eb66c1983025b2325f334a0774",
+      "receipt_sha256": "f0fd31d15ef519cfe20bc9344a9452af3932a8537528bb3d9a228d99a54fe29e",
+      "scene_frame": 278.0,
+      "source_output_index": 19,
+      "source_clock_seconds": 0.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0019.png",
+      "sha256": "3efe04abd6dd9827bbe0522e978a41ec885f8df922b2b25c19b1115a7e95da89",
+      "receipt_sha256": "eed1622e234b6b49d8c1c88f77323be98e3db3878954fcea6585402833112d22",
+      "scene_frame": 278.0,
+      "source_output_index": 19,
+      "source_clock_seconds": 0.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0020.png",
+      "sha256": "b8da52817901266dc10d345a447fcef25749b283a57102485498b95f1a56ad5b",
+      "receipt_sha256": "5fcbacff7f4331b4ed6223e60a214af141e5a00a0a737a343190d28d92c3788c",
+      "scene_frame": 280.0,
+      "source_output_index": 20,
+      "source_clock_seconds": 0.6666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0020.png",
+      "sha256": "06217130c17d7fee875efff072e549910bc50f547fb49c4938dd8a4ba5e95e94",
+      "receipt_sha256": "cce63561099666aab4b77a95908e0fe6e85c51e631c7e4e036586afcfae6acee",
+      "scene_frame": 280.0,
+      "source_output_index": 20,
+      "source_clock_seconds": 0.6666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0020.png",
+      "sha256": "233824fde2c1955a292b0180c385707f150ebabc9213569b9875455228aa08a2",
+      "receipt_sha256": "e930a8bb6ad553a3c6e20f9b985836df3d924acc299265fc335bc21e5757accc",
+      "scene_frame": 280.0,
+      "source_output_index": 20,
+      "source_clock_seconds": 0.6666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0021.png",
+      "sha256": "f66b280f4146972bdae250dfee5f930fef5e914a751a96328f57305c3232accf",
+      "receipt_sha256": "d81bbc5400a7a1e97ae3cacaf2c068af6f9379a00dd57694623ba6369848ac77",
+      "scene_frame": 282.0,
+      "source_output_index": 21,
+      "source_clock_seconds": 0.7,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0021.png",
+      "sha256": "00099e51836c1c0166e971b141b23dec76609dc6cf65c086918e03092c8a60d1",
+      "receipt_sha256": "1f84f51a6a2f224d5b569c8484db90856db02116b99e04fb64bfd7b4adc6ad03",
+      "scene_frame": 282.0,
+      "source_output_index": 21,
+      "source_clock_seconds": 0.7,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0021.png",
+      "sha256": "2e5a6f63ed3e0164c969200784164d79a2ed1134b746ca871189e9bbb0352ca9",
+      "receipt_sha256": "136f84328b4be556ec04375cd356d4d4e6d84cad0dae42f49b067171b8712db8",
+      "scene_frame": 282.0,
+      "source_output_index": 21,
+      "source_clock_seconds": 0.7,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0022.png",
+      "sha256": "c7c7a1c4c59a365b7aebcf49ac364c68f8c7ecbbb4a03629b16a822af6bcef91",
+      "receipt_sha256": "1cfde96719f10eb9a5423458ee0731ae9ebdca364e81770d406fbf6094024f98",
+      "scene_frame": 284.0,
+      "source_output_index": 22,
+      "source_clock_seconds": 0.7333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0022.png",
+      "sha256": "b6c2506bda921e743bcfec31866a105de88f88ff107712e653d90644e18bc77d",
+      "receipt_sha256": "568cebb6e4b55d414f3dff9429a115d354e663aee8b73ab5778f30f0bd8bb3f3",
+      "scene_frame": 284.0,
+      "source_output_index": 22,
+      "source_clock_seconds": 0.7333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0022.png",
+      "sha256": "3f33221b048dbcd3d79228e3b2aabfba2f552a6b779b48e0ccc8617fc4029eba",
+      "receipt_sha256": "308df3765741775b034f25b245f272dd4a31e0c06d3af35d1f4222b3d66c5b28",
+      "scene_frame": 284.0,
+      "source_output_index": 22,
+      "source_clock_seconds": 0.7333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0023.png",
+      "sha256": "e0e16fcc285988919e06ab683255bd382bd1d8c515f240b94ba6f7acecbbf383",
+      "receipt_sha256": "73088f67e773097fe018de0ee607712841aa44bd55c69a28c6bdfd387cb48dbb",
+      "scene_frame": 286.0,
+      "source_output_index": 23,
+      "source_clock_seconds": 0.7666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0023.png",
+      "sha256": "dcbefd3325e57546cb6b074a8d6225ff4bde8e4837d33c76f4e546c7330625e1",
+      "receipt_sha256": "1a918f76c760ef113703fb057e80d041a00d196b62d3e0b21c7e7f27217c04d3",
+      "scene_frame": 286.0,
+      "source_output_index": 23,
+      "source_clock_seconds": 0.7666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0023.png",
+      "sha256": "34ee301cd7dae4e687570ef8292edc53bc5cbc0e44a79205c61788d25c7a78c0",
+      "receipt_sha256": "dbc94d85e34e1140e4ec5eed278fde65bf583d7a770b73d945060b0f1b4d4354",
+      "scene_frame": 286.0,
+      "source_output_index": 23,
+      "source_clock_seconds": 0.7666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0024.png",
+      "sha256": "f01bb02c7e256fcd01cebe77dce56fb0b4043a6807dbdbfd610afc833a52664f",
+      "receipt_sha256": "9415a8af560abfe71182f2fefecaba1f86de85acce19e85868da6cf7125ab4a5",
+      "scene_frame": 288.0,
+      "source_output_index": 24,
+      "source_clock_seconds": 0.8,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0024.png",
+      "sha256": "d3868cf19ecd6d213dbb4b2293caca4a90e35d680134c7711d8ea3422840a311",
+      "receipt_sha256": "71f04be28e23e8cef1acb1a0a7b1599b187b138f471daaafc9129361ee86acaf",
+      "scene_frame": 288.0,
+      "source_output_index": 24,
+      "source_clock_seconds": 0.8,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0024.png",
+      "sha256": "6b6d86ef10127ae20c048186dec453254c41c45da759615cc0f4259387a5cc47",
+      "receipt_sha256": "e54cefd0aed4fff547ef163b90e0bed0080fea191dfe1f0643586ea2c0974f90",
+      "scene_frame": 288.0,
+      "source_output_index": 24,
+      "source_clock_seconds": 0.8,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0025.png",
+      "sha256": "afac7097f0ebec0defbb05e310010e24558c23d1985c67ccd326a4e9c9d28e66",
+      "receipt_sha256": "05ed2439c499f2d3f19cabba670a8be03acdc929f153ed7c218d5f42fd7da2dd",
+      "scene_frame": 290.0,
+      "source_output_index": 25,
+      "source_clock_seconds": 0.8333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0025.png",
+      "sha256": "ba432a9c2aad01621dd535a387c600fedd3eb19ed058433f8097244e66d08fc4",
+      "receipt_sha256": "6978b821f9ed66de3b3a5f539ba809ea7211dbeacd5d01bfc695a6da88bc7006",
+      "scene_frame": 290.0,
+      "source_output_index": 25,
+      "source_clock_seconds": 0.8333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0025.png",
+      "sha256": "5e580cf929f8ede258dadd2547e8f70420adc0add3d84051632588835fc50c3d",
+      "receipt_sha256": "0d74cfa621ecb405a2f251baaf6312dc948964c9084ea715d6da10977e0ba10a",
+      "scene_frame": 290.0,
+      "source_output_index": 25,
+      "source_clock_seconds": 0.8333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0026.png",
+      "sha256": "fe4d31d5049d4d6f549fb3806aede19bbf2347d8b5ca05c402dd2f297c0079da",
+      "receipt_sha256": "1e03a125d0701ba7ff7086b0b83e1d7f98f48b443a5702d7cde73270eb735edd",
+      "scene_frame": 292.0,
+      "source_output_index": 26,
+      "source_clock_seconds": 0.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0026.png",
+      "sha256": "51fb5fb0705ef27c3a0be5e2994d1d72c3ad07c5a6440641e992b3999ab3bf4d",
+      "receipt_sha256": "bb383920d8fde71f103b2857e1540a63463b011c354e8cbf0c209294a593cb93",
+      "scene_frame": 292.0,
+      "source_output_index": 26,
+      "source_clock_seconds": 0.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0026.png",
+      "sha256": "88b4f7046dbcb98da25d949f3eba55775fcdf3715d5f0e9586ec215f24e725f8",
+      "receipt_sha256": "4fea1ad1bb226456408cfdcf1e09577e2045df7f79f9e005b6386459888d2abe",
+      "scene_frame": 292.0,
+      "source_output_index": 26,
+      "source_clock_seconds": 0.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0027.png",
+      "sha256": "47b8e61763ee65dbcf6b0b7a70894f6b284fa66b7e3dec00b4f9754ab6ad93fc",
+      "receipt_sha256": "5d9996300e0734f5255e27348b5944e865079fde68939a80b38dba133c0dd6c4",
+      "scene_frame": 294.0,
+      "source_output_index": 27,
+      "source_clock_seconds": 0.9,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0027.png",
+      "sha256": "84c6b186294584ff9434f9935f7a407e52faa876a51cd09cf10bdff38c24a054",
+      "receipt_sha256": "2884683542f237ed9b0d1134ab5e45ffa86e5ecddde2d556f350c6ec0e0b2c26",
+      "scene_frame": 294.0,
+      "source_output_index": 27,
+      "source_clock_seconds": 0.9,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0027.png",
+      "sha256": "bd3113edeb433049c8bb6abdd00ab06d035b29b19401b59262c1a0a31f4a1ca3",
+      "receipt_sha256": "8912d251cbc50d7cb3643f27ee4ee7e36b30e0b0091ba1d1fcae8e65dc7a8187",
+      "scene_frame": 294.0,
+      "source_output_index": 27,
+      "source_clock_seconds": 0.9,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0028.png",
+      "sha256": "51d11121c2eb686edaf313f5c9321e2f37e6bcb1693c2ce874efd918c0ab2b79",
+      "receipt_sha256": "49c892d1af345dfc654723c0138752112a3f93e05e2a32742f9185a7ae335efa",
+      "scene_frame": 296.0,
+      "source_output_index": 28,
+      "source_clock_seconds": 0.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0028.png",
+      "sha256": "f1d360df266d1d63c330326fa0763f63f611b73ba94f536d2a2c85d45d577228",
+      "receipt_sha256": "d70966e2effd24a5bfe6a21d3e69e39a44f236c41fa33c4fd37e645773f36ad8",
+      "scene_frame": 296.0,
+      "source_output_index": 28,
+      "source_clock_seconds": 0.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0028.png",
+      "sha256": "e8af08209b1436952f4ba43539037ff4cd6f7ed308e1f19126cc0ef435c89155",
+      "receipt_sha256": "6b88f1e84d3d47a3719da0bf6338ff36b604eb29f0a068e70e42d3e3f1544165",
+      "scene_frame": 296.0,
+      "source_output_index": 28,
+      "source_clock_seconds": 0.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0029.png",
+      "sha256": "09cad38d6164b4fe3210ab7c9a0c57c85c50156681b2a9d11e13c8f0b880ed0c",
+      "receipt_sha256": "34fdfc2323084f3e8a82500d463c1a0905b6ea6e9577c227317fc34191e12b7c",
+      "scene_frame": 298.0,
+      "source_output_index": 29,
+      "source_clock_seconds": 0.9666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0029.png",
+      "sha256": "cd0c53a078d8c6407020cf34a40fc7a18926cbd73c4456260a4b9fd5981e75a1",
+      "receipt_sha256": "e8ca221ce61228cb05b0c2fdd20c30b03f618b9e398111abf3892ea734ded8e8",
+      "scene_frame": 298.0,
+      "source_output_index": 29,
+      "source_clock_seconds": 0.9666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0029.png",
+      "sha256": "6495928b430e3eb9f4d351d977f2c45b9a79c4bfb5a4d97e696abdd98e0cfbde",
+      "receipt_sha256": "e31799ccc8c55d07df8b187b3ec1f8ccce837a89684e02825b68c79d2761d074",
+      "scene_frame": 298.0,
+      "source_output_index": 29,
+      "source_clock_seconds": 0.9666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0030.png",
+      "sha256": "a87f06fc8a7b8730e8ced7288168c184959baa8bcaf880b8fd9a1388e5f3ef9a",
+      "receipt_sha256": "1f25eebed4d40788c3656e63b571e6ffd9ba2a8879b5ab6429a373fe3fa44732",
+      "scene_frame": 300.0,
+      "source_output_index": 30,
+      "source_clock_seconds": 1.0,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0030.png",
+      "sha256": "a6496ac72cc0738d2d89aa9ab0e8e5e25f4c543d76b791991d9d507fe99b8783",
+      "receipt_sha256": "70997554611b3586437625e6e4aa5ff5ef4b1a91dbc3617e4945f48f5dc8e911",
+      "scene_frame": 300.0,
+      "source_output_index": 30,
+      "source_clock_seconds": 1.0,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0030.png",
+      "sha256": "7e2a3e0b1b5795c4571061bfaa2e5cd6fd7f1e168978f8b0bc6975aa6a1b44fe",
+      "receipt_sha256": "58dd56433de1aaa8eab65b8d8e446ae6bcd5e23f10d2f6b0d70169f521a57c3b",
+      "scene_frame": 300.0,
+      "source_output_index": 30,
+      "source_clock_seconds": 1.0,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0031.png",
+      "sha256": "909530ac4057a2a682f7fd7710d45cfc8e521ad6fba9438f93dd49f1d3c288e6",
+      "receipt_sha256": "81b7ff4a1196fd247f5d7188f4cb6a8abb1e624042e2272e9538b0a496d2ef2a",
+      "scene_frame": 302.0,
+      "source_output_index": 31,
+      "source_clock_seconds": 1.0333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0031.png",
+      "sha256": "6d553f9ae3f4101b5f2d9d0e86d372f00903d73a7b1b609d25535d42bc7dec0f",
+      "receipt_sha256": "600c24ef89da1d047d9168062888b6bfb7cd7a80c83149ef499f2f2d4d61eec7",
+      "scene_frame": 302.0,
+      "source_output_index": 31,
+      "source_clock_seconds": 1.0333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0031.png",
+      "sha256": "275a67fd09bf78a85994947974c824c17dbd2b3fe9388a3b28f7ef38aef8df04",
+      "receipt_sha256": "a702bd7fb1efee9854172331d8b84f35b001a88ebf13772dc8d5323d38030fd5",
+      "scene_frame": 302.0,
+      "source_output_index": 31,
+      "source_clock_seconds": 1.0333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0032.png",
+      "sha256": "66bde3cf905b549b4aabf8d500d534c762760217dc9d0d9289224680ba31d0cf",
+      "receipt_sha256": "621cf5eec67672bc2b934f34a1bd79f45a96c7cf9e97baa49754a0321a54d4ba",
+      "scene_frame": 304.0,
+      "source_output_index": 32,
+      "source_clock_seconds": 1.0666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0032.png",
+      "sha256": "92db91775a660a0135cccab2b96e6f4639c1b9a3500a4ca1389aa702c30d1268",
+      "receipt_sha256": "a00e6fdaf93ccacc751e60851b196a53c20833cba5caec9d5c7641863536eb13",
+      "scene_frame": 304.0,
+      "source_output_index": 32,
+      "source_clock_seconds": 1.0666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0032.png",
+      "sha256": "94be03fbe15772ab90f373df9cf035f21781e9a27c2bf98f65ff70ca5957f3a9",
+      "receipt_sha256": "8aa4837db6e3e89d6919091e59122715d051021d3fe30b06ed88a4c9191a0baa",
+      "scene_frame": 304.0,
+      "source_output_index": 32,
+      "source_clock_seconds": 1.0666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0033.png",
+      "sha256": "09ecf1e6b5958baabcdaa521e36a544b18edcbdd91b158b31b8c3a4f5fa521bb",
+      "receipt_sha256": "2e8bad4a7131673bd3a741b52e6e33bc3e3fc674945748f894249d688184e16a",
+      "scene_frame": 306.0,
+      "source_output_index": 33,
+      "source_clock_seconds": 1.1,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0033.png",
+      "sha256": "de3300dafb3b838578ea383669c71c0c900c28e523da64c124f9aed9199f8e0c",
+      "receipt_sha256": "157d2ef43011c382905d941de8194f8d60f56ca0170469386aa9b92d30c688b2",
+      "scene_frame": 306.0,
+      "source_output_index": 33,
+      "source_clock_seconds": 1.1,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0033.png",
+      "sha256": "096479ca1012f055a9586601a7f4fa044403bd478180de490c06e4dd6f40e3e4",
+      "receipt_sha256": "c75db5bf82f8ed4f843aa0305b08ed0fc0c38b6f991b22c926d202ce0b7388c2",
+      "scene_frame": 306.0,
+      "source_output_index": 33,
+      "source_clock_seconds": 1.1,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0034.png",
+      "sha256": "b5cac8007c0d0ff6573a75780f15eb3f37adb3b2595fad038e8c990ef09b3444",
+      "receipt_sha256": "9ccdd32196dfaf658a266c806353defce3b490f7e2108145d692c5170f48294c",
+      "scene_frame": 308.0,
+      "source_output_index": 34,
+      "source_clock_seconds": 1.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0034.png",
+      "sha256": "5f57885635bdc56c5fcf5cd1412e331603e5b181ef9b925d971291ae665d20fa",
+      "receipt_sha256": "d7cb8d302ba18ab5dcd9c4c4234a3339be065ceb4903d13b9e28407c47f5d082",
+      "scene_frame": 308.0,
+      "source_output_index": 34,
+      "source_clock_seconds": 1.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0034.png",
+      "sha256": "758b0db05b60c26fdad05059afa23e4f6d7050f5e87a1df4a8954abd6f4034d7",
+      "receipt_sha256": "d0b88e4d47080d3953f37c04824a4a8029974f506b8055b4a14036218e6e9f88",
+      "scene_frame": 308.0,
+      "source_output_index": 34,
+      "source_clock_seconds": 1.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0035.png",
+      "sha256": "a36a4ea795f493703f5f6b11a0b9c98e8d857fbeb2ea16044779d188b3cd8207",
+      "receipt_sha256": "fdb63e6655a199c65ea183d34cac6672b07fee650dd99e16abb063b33cd25bc4",
+      "scene_frame": 310.0,
+      "source_output_index": 35,
+      "source_clock_seconds": 1.1666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0035.png",
+      "sha256": "b862e7fa48eeec30154e7d741983d5442c79dc8a4db507135dae5a950b520bf9",
+      "receipt_sha256": "8c2e63c635c58925a161585215496bfb40cd47cf7ad1ae5517085b174e71e399",
+      "scene_frame": 310.0,
+      "source_output_index": 35,
+      "source_clock_seconds": 1.1666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0035.png",
+      "sha256": "84da53e9e5a0c53ac2cd1819b7e51adf750d2816e30ea128c7314f86d298dfbf",
+      "receipt_sha256": "175634da4aca0ff47f2eeb616eee15773a89740362764fcfcf2aa25e6a2632e0",
+      "scene_frame": 310.0,
+      "source_output_index": 35,
+      "source_clock_seconds": 1.1666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0036.png",
+      "sha256": "cf2c89fd6b2fda4574dc25195895ad51548f9b89c373f34507a19528c8419aa5",
+      "receipt_sha256": "37291a247e013bfc2df090bd2e9800963a821d188fecea11431fc36f6ce26080",
+      "scene_frame": 312.0,
+      "source_output_index": 36,
+      "source_clock_seconds": 1.2,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0036.png",
+      "sha256": "5ad1e1658b3343aff14e69ada42afdb922b881e55b35eb5b5a99f87b87c6f0f4",
+      "receipt_sha256": "76ee84bfb98fdfcc62f072f7c0cdcd6978901f096d167780868c265267011a7f",
+      "scene_frame": 312.0,
+      "source_output_index": 36,
+      "source_clock_seconds": 1.2,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0036.png",
+      "sha256": "e275e435a9df63add133b44196139997a436205c1ee42d4dcfcecb504a4195e9",
+      "receipt_sha256": "d467e051e9851044e1934189020040b9cc7b1b9249ef064b6202d46b9bb6ea36",
+      "scene_frame": 312.0,
+      "source_output_index": 36,
+      "source_clock_seconds": 1.2,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0037.png",
+      "sha256": "a229e3b21ff619c1a16bc49be3d70975851bad2b54d53ca1996aeee5903ae8eb",
+      "receipt_sha256": "26aa3ff76907e46737f5444babb934455a99aa69ba0c73287fce60fc3e6f9d40",
+      "scene_frame": 314.0,
+      "source_output_index": 37,
+      "source_clock_seconds": 1.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0037.png",
+      "sha256": "52148d5ca0cb9cecf039495fec4b40e040e369dba777d70dfda18a59163579a0",
+      "receipt_sha256": "787651e6eae552d3351c004e8a9fb88b588fc9bdd045405b8c9061493010fbb3",
+      "scene_frame": 314.0,
+      "source_output_index": 37,
+      "source_clock_seconds": 1.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0037.png",
+      "sha256": "8c4208e8f7b8eee38d528976e575a921e2b37bdfc93f0f47455bdea896e94ddb",
+      "receipt_sha256": "55edb9743cea7214a43128279959a2d355b2b96ee2e3fecc195c52e456474a10",
+      "scene_frame": 314.0,
+      "source_output_index": 37,
+      "source_clock_seconds": 1.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0038.png",
+      "sha256": "2b93639d33f6d22b0f545ffafae5b9ea1159f534440ae8296c7880182666a402",
+      "receipt_sha256": "25dd7f1e55aafdc672ecbd45e2023411c5c5566df527a79fb52c169e1917cf37",
+      "scene_frame": 316.0,
+      "source_output_index": 38,
+      "source_clock_seconds": 1.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0038.png",
+      "sha256": "e807d29dbe9fed4edd16beaeb7b1a7833197ca54c98df1bcad0464ef72cc3740",
+      "receipt_sha256": "394375734926a08ab186c9c9fca24ea612dbdadfe765bbb0dd6d5cab370528c2",
+      "scene_frame": 316.0,
+      "source_output_index": 38,
+      "source_clock_seconds": 1.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0038.png",
+      "sha256": "e8315618502725995fdbc546f3e7fe7c2eb35d9f1d1b1f6052620c15d2912df6",
+      "receipt_sha256": "4be3364777b108ec0e37a18f0a819d7e12c0e52f65befc40b208ff7392864ded",
+      "scene_frame": 316.0,
+      "source_output_index": 38,
+      "source_clock_seconds": 1.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0039.png",
+      "sha256": "5349bb63c9c62018720557363da1bdb69a1f792c7212b6ce4a203ec3628d5b6b",
+      "receipt_sha256": "dc929bbe07b2477cf37ebd36ba20f1b5614ce3e6623da4045d157b404f043a10",
+      "scene_frame": 318.0,
+      "source_output_index": 39,
+      "source_clock_seconds": 1.3,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0039.png",
+      "sha256": "86a467fb066c1dda7e6b54b14be962eaa32d28cb314db29183d80d4a1ea4626e",
+      "receipt_sha256": "f19a79269e6dd2cbd538341e6bfb80e43477529f36255ae0b51c1677cf864f0d",
+      "scene_frame": 318.0,
+      "source_output_index": 39,
+      "source_clock_seconds": 1.3,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0039.png",
+      "sha256": "b9590ce47d02b1a93880d4af69f68c817d29dd10ac74f156de9358da86ab1fe2",
+      "receipt_sha256": "215f017e4478932ecb785d67342c1b8fcf0c15a687a64d7f15f3add55ad0de63",
+      "scene_frame": 318.0,
+      "source_output_index": 39,
+      "source_clock_seconds": 1.3,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0040.png",
+      "sha256": "6d53f27d4f2af5006d75f05bd584bc747b5dfe768a5aa3d0209bd7b58c85759c",
+      "receipt_sha256": "d9400604bd9b954ded2a8b586c36e4e27ac274903d21ca7a6cbdaf47264b5079",
+      "scene_frame": 320.0,
+      "source_output_index": 40,
+      "source_clock_seconds": 1.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0040.png",
+      "sha256": "348a1720b7d5397811eb9ec33f470ea9edbec9f40e9b57336e90f9523914e12b",
+      "receipt_sha256": "d027f6851766e408fb991f5e43df13f76730a87c2529d0de2588d7b50e9ba730",
+      "scene_frame": 320.0,
+      "source_output_index": 40,
+      "source_clock_seconds": 1.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0040.png",
+      "sha256": "307dab39ac008ce0d3e7aace848378889090e6fbf59b995ea1d0c24dcedf6050",
+      "receipt_sha256": "dd01e956fdea850f60c0b0e65ef03b3e13c2d0f052c1e1ab9a1d5a234421753f",
+      "scene_frame": 320.0,
+      "source_output_index": 40,
+      "source_clock_seconds": 1.3333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0041.png",
+      "sha256": "3e6c76e5d3fa945bf299d3cca4020f0bcf99041d18447f08253c802f3b25b965",
+      "receipt_sha256": "97702d73ae034f950a297513dc060ecfbfd45c39bd48a9aacdfdef8e7e0dea9c",
+      "scene_frame": 322.0,
+      "source_output_index": 41,
+      "source_clock_seconds": 1.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0041.png",
+      "sha256": "c0099eaae8bc3947252532e2e8e0c5e6d1a87936fd95ef568eccfefe3375aa4a",
+      "receipt_sha256": "0ec9db6a36b59b0e188710e7d6d4686333a39109d0de0017fcb058b50f19354f",
+      "scene_frame": 322.0,
+      "source_output_index": 41,
+      "source_clock_seconds": 1.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0041.png",
+      "sha256": "62f18fc6c4f2592cb0afcfe5b4434c53b29d20cde53574752e6ba2b2a9aac3fb",
+      "receipt_sha256": "fd489a51a63013fac5d00d2f6ec34d5e0a41a7282f6fe6d09207c0707b06b163",
+      "scene_frame": 322.0,
+      "source_output_index": 41,
+      "source_clock_seconds": 1.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0042.png",
+      "sha256": "0f0f12e1f089d73a2040e5652e8fdb0b033877bbb12f5a19526a5b6e8335fae7",
+      "receipt_sha256": "ce7c0fc02000018667df0e8f04e121b7657ad5c268d4c3389d33210399493470",
+      "scene_frame": 324.0,
+      "source_output_index": 42,
+      "source_clock_seconds": 1.4,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0042.png",
+      "sha256": "48669ef23ac7947fca328e8372959af003f31409912d3eba0c7649debbbd6a8e",
+      "receipt_sha256": "a055136d78c9294c93b7c662d47afa6495c1b7b61cafe067a1586e19ac98ecd0",
+      "scene_frame": 324.0,
+      "source_output_index": 42,
+      "source_clock_seconds": 1.4,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0042.png",
+      "sha256": "317fa2c25043e71deb9b96574dfa09db4eac0d06561c5fcfcef4612bf9c7f774",
+      "receipt_sha256": "3b9f50d711261d547da429d99ce84d64ba731e4045d45f509686738f41301f8c",
+      "scene_frame": 324.0,
+      "source_output_index": 42,
+      "source_clock_seconds": 1.4,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0043.png",
+      "sha256": "768dbd019f07ade38bf206b5b5534d85ac74540f13f50b296269f66ccbc82ca1",
+      "receipt_sha256": "5bad39b0b0e57e300d7626a899bcccb5d91ea9efd7a1d577fd11c7d2c1f0cfaf",
+      "scene_frame": 326.0,
+      "source_output_index": 43,
+      "source_clock_seconds": 1.4333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0043.png",
+      "sha256": "1d625f10ad4c33d09e23cf5e5d095f4c125c9ebb6560ea770d539e10b503b341",
+      "receipt_sha256": "5973af50fc115b8970edc1980ac73b2834c8296b610fcd73cc5424e684a8e03e",
+      "scene_frame": 326.0,
+      "source_output_index": 43,
+      "source_clock_seconds": 1.4333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0043.png",
+      "sha256": "90c94f6afa35e827d17dd89c2b5a5ce1ce71899e18e7b64066658fc525a3a81d",
+      "receipt_sha256": "97035b27d3631b6e23abfb7ad8edc6afe45fd292fdf343cd56362aeb6c028158",
+      "scene_frame": 326.0,
+      "source_output_index": 43,
+      "source_clock_seconds": 1.4333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0044.png",
+      "sha256": "e8e607823dedc55f9fc9b3bc45e3026705505d967fb231f64120f97a9d1149db",
+      "receipt_sha256": "ec9407cdf12e48fd20ebe56f1323bc22608ad16828c3408db8d1c8509b093f1e",
+      "scene_frame": 328.0,
+      "source_output_index": 44,
+      "source_clock_seconds": 1.4666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0044.png",
+      "sha256": "949d92dabc6b1ff064a7bd9d82a899b168b727e1f1638da3ac9556dd4d035d47",
+      "receipt_sha256": "e749afa36fb863f6018e731feff9128224b1a5611710cafdafb24ba220d6eeb4",
+      "scene_frame": 328.0,
+      "source_output_index": 44,
+      "source_clock_seconds": 1.4666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0044.png",
+      "sha256": "7937fc495c0a2b65c28fbc94b74b3bc7cdd87aa3d22c9b7c886936e5748b5089",
+      "receipt_sha256": "d112ff7203a2e9840b8401000719da96fb19637ad3a6ef2ae13e0499695d81cb",
+      "scene_frame": 328.0,
+      "source_output_index": 44,
+      "source_clock_seconds": 1.4666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0045.png",
+      "sha256": "3c1eee695621c354c7e102e69c0d6348bfd83420d78408f5fa0488bfdd0c5e72",
+      "receipt_sha256": "10be2f0c8d0b986781fd88f3ff10d618728e0193f337a12f794d0c6c1c911daa",
+      "scene_frame": 330.0,
+      "source_output_index": 45,
+      "source_clock_seconds": 1.5,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0045.png",
+      "sha256": "d2749e49b8471dd797f29c834bdb97decba07c8b5fd4f00cff4428f7a33bf543",
+      "receipt_sha256": "06c7ff409a6725e928f123a596c9a178e072d78a50a754ebf2be24b5de0f3678",
+      "scene_frame": 330.0,
+      "source_output_index": 45,
+      "source_clock_seconds": 1.5,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0045.png",
+      "sha256": "55cfc7937ae746e17faa7ff268f62af2125320a2579a1ef275c8e594372891e2",
+      "receipt_sha256": "731c710ee562309e56ccf620c5a397d8ab6c8fe2577fab739af7e5b7ed0dfa48",
+      "scene_frame": 330.0,
+      "source_output_index": 45,
+      "source_clock_seconds": 1.5,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0046.png",
+      "sha256": "303a324b2b01635f8b8c4a1f88607592e016113fad3f9ed9d3bd6ef48b3f9a6a",
+      "receipt_sha256": "bdc71ff318fe3edb7a584f998a436ab1496873f718dc3e5aa10cb0998128389e",
+      "scene_frame": 332.0,
+      "source_output_index": 46,
+      "source_clock_seconds": 1.5333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0046.png",
+      "sha256": "5b43d02465c414d1f87748f8a4ccd77541d814e70f0fdf71f7192362c9688a56",
+      "receipt_sha256": "c2a464e7336bc3e0ad65e841eb3f7d55ab4bf656b12db232ae981b82e3e97869",
+      "scene_frame": 332.0,
+      "source_output_index": 46,
+      "source_clock_seconds": 1.5333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0046.png",
+      "sha256": "017eed378dc762b3a4a3773a7151493b7ed7ba2a92568b774cfc93d1b2fe7d2f",
+      "receipt_sha256": "4de60135bb069ee8d5246cec60d06e0e33c0e7c29f91a158f3c03ed9fefaf04a",
+      "scene_frame": 332.0,
+      "source_output_index": 46,
+      "source_clock_seconds": 1.5333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0047.png",
+      "sha256": "33bc22422a1d3f5685b8a54544b97e01a58c8f6906e88e92feb081dcc298a971",
+      "receipt_sha256": "5beaf8d03275917772c09238d229cd3f207071c2ac33303e54001c5c9922bd81",
+      "scene_frame": 334.0,
+      "source_output_index": 47,
+      "source_clock_seconds": 1.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0047.png",
+      "sha256": "e1f8d8f5b79ec0b538ad8a006839717cdb71e3f54cc35ace4c41070a1ffd1c79",
+      "receipt_sha256": "4d07fb2279335a68a4fc8adb5ce4beb4fd9218c89899b6e424a2f703a9f333fd",
+      "scene_frame": 334.0,
+      "source_output_index": 47,
+      "source_clock_seconds": 1.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0047.png",
+      "sha256": "f82444720072fe635ec3e25b912128e3242fd37a08cb6a5b40ad71c4d9193d17",
+      "receipt_sha256": "108271a0bb8071571b3682257d9f6af90cf0973648cb73d6d5fc64c3f5b62aa0",
+      "scene_frame": 334.0,
+      "source_output_index": 47,
+      "source_clock_seconds": 1.5666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0048.png",
+      "sha256": "e4369fbbd410df7b1752d4a0dfcb6418cb4c08aafedd42f67abf2cfe1a599b04",
+      "receipt_sha256": "96c219c9cd3b978e9867907673572b06f506d868c97e12148563d88c39ce42de",
+      "scene_frame": 336.0,
+      "source_output_index": 48,
+      "source_clock_seconds": 1.6,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0048.png",
+      "sha256": "aff723144ecfbe6e307efd41e3a6f3cc05705db04dad8d9738b46dc139c5dd06",
+      "receipt_sha256": "51ac4be88d2641057611cb1f49d2e6c9670736f1d04af86b78167fa188d98c0f",
+      "scene_frame": 336.0,
+      "source_output_index": 48,
+      "source_clock_seconds": 1.6,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0048.png",
+      "sha256": "5c105489ce261ff066fe5121d97d5bbeb644cac8c1e8bdb0f451c002f9cdad5c",
+      "receipt_sha256": "306065a3b95359d58e202d633590dc4fc24eb537ab88badc66ce80c784ec7622",
+      "scene_frame": 336.0,
+      "source_output_index": 48,
+      "source_clock_seconds": 1.6,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0049.png",
+      "sha256": "653f251e3f7cb1aba03b76123bf9cd371676a11f2010afa8d302cb00e1617e3d",
+      "receipt_sha256": "2fe9c5b83796e96349858c6c80af33fb42653d845335fec9482076f96c2e4f45",
+      "scene_frame": 338.0,
+      "source_output_index": 49,
+      "source_clock_seconds": 1.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0049.png",
+      "sha256": "6d74fc6981f0cf974618613b7ad920abe62fd49bf4acc7547940f1dd2640eb6e",
+      "receipt_sha256": "29f44c87b934636e48a9633ec42fa07f6baee1889621d25d8cab5def7874e8be",
+      "scene_frame": 338.0,
+      "source_output_index": 49,
+      "source_clock_seconds": 1.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0049.png",
+      "sha256": "34af2aeb32fdbdd6e32e4d8609ef6571ee5a487acb358a8c6419aafe2354e8cc",
+      "receipt_sha256": "86991f4b896e292ea20aecfc37b2fef3894c57116939be294fae534aeaa3245e",
+      "scene_frame": 338.0,
+      "source_output_index": 49,
+      "source_clock_seconds": 1.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0050.png",
+      "sha256": "719fa6f1189a73a6c1455b162179c266d96951266bcae23a1434112be8ec76b0",
+      "receipt_sha256": "53b4e7f2d8520ea17aa4166a9f9281bb3195bf3e4a3209ed34c6927d3d661d6d",
+      "scene_frame": 340.0,
+      "source_output_index": 50,
+      "source_clock_seconds": 1.6666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0050.png",
+      "sha256": "89e261bf2a41cbc284e0b192f3a3da4a67ba840c940643520733d027e480a86f",
+      "receipt_sha256": "67d0566b76f6e9b86460b74da3e821ac20cb0a85de345bd851882fe1c0119fe2",
+      "scene_frame": 340.0,
+      "source_output_index": 50,
+      "source_clock_seconds": 1.6666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0050.png",
+      "sha256": "1ebec32e5f3f8308bd02495ab2b3b454ffaf92584419f04cf8645fadaf147c42",
+      "receipt_sha256": "23d7e7cb4d30c9b49c15fdea5367abdd24a94497e0370a740a77b38b9ca29917",
+      "scene_frame": 340.0,
+      "source_output_index": 50,
+      "source_clock_seconds": 1.6666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0051.png",
+      "sha256": "df2bfa0a04a12dc3fbc92be5bfdec32be7deacc67139823da2227c64b96ec91a",
+      "receipt_sha256": "5db67339e496ffd91f12e26c09d0109472a7e10a26570b12b31e5f3c3852769f",
+      "scene_frame": 342.0,
+      "source_output_index": 51,
+      "source_clock_seconds": 1.7,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0051.png",
+      "sha256": "03a69de800b072b0b2841da3db5fa3ce9814f67a3ccbaa45db3a85be11479282",
+      "receipt_sha256": "ab7f31b9b1b47ca602047070465294e6b35bbc5410ff3457a0686152be04db53",
+      "scene_frame": 342.0,
+      "source_output_index": 51,
+      "source_clock_seconds": 1.7,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0051.png",
+      "sha256": "7451b8dfcf3510a80fe92da97340e0d73ff0c5e67aa5bb20e174d24b8aff3916",
+      "receipt_sha256": "d1bbe04ac5a28397820a5c326865d230b1bba697f7f849be0d2a1ff2ee443930",
+      "scene_frame": 342.0,
+      "source_output_index": 51,
+      "source_clock_seconds": 1.7,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0052.png",
+      "sha256": "cf682fb3491c522a11811c777cb3751c4099002da62639207764f00713f260bc",
+      "receipt_sha256": "0429fa6ef1a3a54ce278323e3eabcee10b04077c677263da594c56ea1246ca22",
+      "scene_frame": 344.0,
+      "source_output_index": 52,
+      "source_clock_seconds": 1.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0052.png",
+      "sha256": "6043ed3bed0195b724a79820f12c169c382ce180eeabb51194ebdf54d3cc389c",
+      "receipt_sha256": "50cd0bf28710f671ab6842c7506e4c46f56b17019b4e38d5f56adfec395b9461",
+      "scene_frame": 344.0,
+      "source_output_index": 52,
+      "source_clock_seconds": 1.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0052.png",
+      "sha256": "04deb11ad2fb947ac82a46fbb04906022522f627b07f6258c633cfe2b12f1153",
+      "receipt_sha256": "703a715f8813c9a5994da8a31dde57b7da6cb03a2e93dabb93712bbc092c369f",
+      "scene_frame": 344.0,
+      "source_output_index": 52,
+      "source_clock_seconds": 1.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0053.png",
+      "sha256": "bc5c274f06200cb640156a73dc442b797b46aba1dae18945c2288fb1335bb6ca",
+      "receipt_sha256": "697c08ff84f03a5902b2c0f80faa0215cc5dea905d79c0c30e1d55bae30dfe38",
+      "scene_frame": 346.0,
+      "source_output_index": 53,
+      "source_clock_seconds": 1.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0053.png",
+      "sha256": "d09ce1accd46d280ee38c5a6dda343dbe66f3b035113a0c31cc9377ed15d6ef7",
+      "receipt_sha256": "6cdadff4589fc7822b514a94675f42280c2c5f7079562372d83855fe726b6371",
+      "scene_frame": 346.0,
+      "source_output_index": 53,
+      "source_clock_seconds": 1.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0053.png",
+      "sha256": "fb2a0387a660342c4d778962a124067b94bb84b6c17eec7a394d56bdb4ffd230",
+      "receipt_sha256": "229a6b1361f9b9675c1e9e1e935e8e44589c1db83c7681586ced3deb2f89ec8d",
+      "scene_frame": 346.0,
+      "source_output_index": 53,
+      "source_clock_seconds": 1.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0054.png",
+      "sha256": "d1a373ed6e8ebc91ad4b61dc6e4561a7e06e2575d3bf2581d816c845568e87d3",
+      "receipt_sha256": "b4445265a806f0b61301d1ce8ab9d22f0aa90c90f16d48ba699e38a29fd32196",
+      "scene_frame": 348.0,
+      "source_output_index": 54,
+      "source_clock_seconds": 1.8,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0054.png",
+      "sha256": "279cd2647a4e02eea00f68d852cebe4ca4ea6c8c0acf44ee6d043cfbb1096ed7",
+      "receipt_sha256": "0ad846e87920046b69e6422bd90b20c5922b82c5ba5bd13ccdc2b3d58a49b479",
+      "scene_frame": 348.0,
+      "source_output_index": 54,
+      "source_clock_seconds": 1.8,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0054.png",
+      "sha256": "016e25af57c570aedddd624770fabd7f61a40eabb817245b4c33eb2d51c1ec30",
+      "receipt_sha256": "dddb5ae7b1310f32fcca781496e68da51e2b4903539f76e127d8949e4cc2fcc4",
+      "scene_frame": 348.0,
+      "source_output_index": 54,
+      "source_clock_seconds": 1.8,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0055.png",
+      "sha256": "9f4b384b95a3436902fa5b5f37f070ae0bd04df9666b9a4933870b2e0119a336",
+      "receipt_sha256": "d67723ee7ad1f06e20a27ad9f8ea94268e521ac7d1003386d67f8c0d03e2185a",
+      "scene_frame": 350.0,
+      "source_output_index": 55,
+      "source_clock_seconds": 1.8333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0055.png",
+      "sha256": "653bc119c3ca4e38d868000b8a361c4a12184df1866313d5bea9ccf42a2ae354",
+      "receipt_sha256": "f7e2716d74ac479701af39d50b71f5a654d146670b935a7b00cffc4b83fe9df0",
+      "scene_frame": 350.0,
+      "source_output_index": 55,
+      "source_clock_seconds": 1.8333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0055.png",
+      "sha256": "aefebc70f45dc530d5466e04fd527dde1cffa37685947d37b12b6a78d58a895f",
+      "receipt_sha256": "4fbb021e25ecccf6b26197034b721c90f1319f9c347fd3e973d5a775bb3e57cb",
+      "scene_frame": 350.0,
+      "source_output_index": 55,
+      "source_clock_seconds": 1.8333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0056.png",
+      "sha256": "4ce3b6effac0b52be821f88654b954979dec2ede64442d4f9b4485ca7180fad4",
+      "receipt_sha256": "60463db4fd2462b55938eda0f71330a720eb368e6e15c7e442809a6ab6fb0e5a",
+      "scene_frame": 352.0,
+      "source_output_index": 56,
+      "source_clock_seconds": 1.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0056.png",
+      "sha256": "3d3442d647bb289233223c8c233a35b4fc0f6d76ce36f8d98d84ccbdb72e80e3",
+      "receipt_sha256": "8f4b5f43f7141bc08af7a7d65cb8e8f73b8dd5ab98fdee61fa61a0b754b4a633",
+      "scene_frame": 352.0,
+      "source_output_index": 56,
+      "source_clock_seconds": 1.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0056.png",
+      "sha256": "41f84ba5f8660301a308d1dca5554d25da734b1f0099e759605dcaf086a10561",
+      "receipt_sha256": "9c07add13597fdeb88d177a1a4ffd66d15abb807e64494cc88907b2a1c7079da",
+      "scene_frame": 352.0,
+      "source_output_index": 56,
+      "source_clock_seconds": 1.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0057.png",
+      "sha256": "b9b5d90cb89a8eb951205dbc40a22fe110f5c79bbc7726dcd629eeb9df21d581",
+      "receipt_sha256": "eda826e80b628aa0759c78cb303eaa8f8a80a2460ba24e5afe5b659519691e9f",
+      "scene_frame": 354.0,
+      "source_output_index": 57,
+      "source_clock_seconds": 1.9,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0057.png",
+      "sha256": "4ae26217e3f0cb7a332fd8f3ca25ec5505b6586834c58951719df69061a4007a",
+      "receipt_sha256": "2cddd002d451ede1bfba3b501c7821984d85db2349c53609ce6be2663c01ca44",
+      "scene_frame": 354.0,
+      "source_output_index": 57,
+      "source_clock_seconds": 1.9,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0057.png",
+      "sha256": "d5a750e08b628866bd3f4c19e788e31d500007cc1d69d5256b2e8a4c1a266c3e",
+      "receipt_sha256": "804d44c4c24cb57f8ae5cf9af0b8049f5f95bdc1d1ff23352406a2fa462c48e8",
+      "scene_frame": 354.0,
+      "source_output_index": 57,
+      "source_clock_seconds": 1.9,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0058.png",
+      "sha256": "b6d4659ff9a832a1f3a23ca7513579b312b39df670167171680ae468464df175",
+      "receipt_sha256": "20446573bfb128008c1b1d3a8943c7eff11f5cfacd371be11de4e52bda61f6d0",
+      "scene_frame": 356.0,
+      "source_output_index": 58,
+      "source_clock_seconds": 1.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0058.png",
+      "sha256": "373b140eeb43c3d17ebb0e616f3dc3207695567d1bb20f10a41bc9ac1a8fba56",
+      "receipt_sha256": "a3c60341d5e237b213345056e773384c4cb573edc88a3702c697a0854d4df866",
+      "scene_frame": 356.0,
+      "source_output_index": 58,
+      "source_clock_seconds": 1.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0058.png",
+      "sha256": "a4165ad9bdb1f716925a8fd5d5afa991830b62a0f373c27af614b9c1be03fff4",
+      "receipt_sha256": "29bc555891f9b8e2814357029bb036998a24b29522bd5c72039718877b14f06a",
+      "scene_frame": 356.0,
+      "source_output_index": 58,
+      "source_clock_seconds": 1.9333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0059.png",
+      "sha256": "5b56554552a0e9199b0e7e6a82758145dfcae23edc8de3df9f450908c0efd214",
+      "receipt_sha256": "aa3a238505d432612d9f211a8ad9311503326dcd770dd121c51906412a994074",
+      "scene_frame": 358.0,
+      "source_output_index": 59,
+      "source_clock_seconds": 1.9666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0059.png",
+      "sha256": "7c9dfa48b6c7a8af7a47699bb5dbab2d9fe4e72749dd98e4f52493b52ef3f200",
+      "receipt_sha256": "e79aa496d2618e142739f3f16e9ac20c62a3f9a36903daab5456d45fd3ed2f91",
+      "scene_frame": 358.0,
+      "source_output_index": 59,
+      "source_clock_seconds": 1.9666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0059.png",
+      "sha256": "0105c462f665a121757acccac239e4bc58da072b96055d43a34c39c6daed729d",
+      "receipt_sha256": "2fe6bdb3d7a2400301844d0d4da23c6c69dbc160a6d795778e909f283bb4b357",
+      "scene_frame": 358.0,
+      "source_output_index": 59,
+      "source_clock_seconds": 1.9666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0060.png",
+      "sha256": "bdf7121f19954e92804632c9b3b6c3f72ddb6b80f52356e19fa280925fb6a7c3",
+      "receipt_sha256": "361635e691eb48557a1978a4d37650e77d73e941d3e26f82a82f4dbb9d39f07c",
+      "scene_frame": 360.0,
+      "source_output_index": 60,
+      "source_clock_seconds": 2.0,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0060.png",
+      "sha256": "9b055bbc4c0d6bd049d6c2611d56e75557ecb78cc5ddf9fa1e779c33335dcd47",
+      "receipt_sha256": "629f1668e7793d974f9397e825e55c1f557d65e5a2da1c6f6245fc2c6931afc7",
+      "scene_frame": 360.0,
+      "source_output_index": 60,
+      "source_clock_seconds": 2.0,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0060.png",
+      "sha256": "668c242c0a301772cc2bff517a3b6fab4d565dd31b26bcbb9db28b472e15ca71",
+      "receipt_sha256": "abd721a0bd72f7a66f2c1a1aacd260e6b9ca9c7c636b031e9e79c48ac5554b79",
+      "scene_frame": 360.0,
+      "source_output_index": 60,
+      "source_clock_seconds": 2.0,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0061.png",
+      "sha256": "707f788fe3b6eef895296e3c305d37a1828bdd041d451e723b655ca92d5a7a81",
+      "receipt_sha256": "41e3f33bb8cc794f09e43aeb534e508b84a3c8966d77bca72ff0e671220f891a",
+      "scene_frame": 362.0,
+      "source_output_index": 61,
+      "source_clock_seconds": 2.033333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0061.png",
+      "sha256": "3d29796f729f204ef8f605909b550cc22b56a19685f2fad8132c2ea1ba298a78",
+      "receipt_sha256": "fedd1673bc26ae78a0ad5fed470e35e513ee2b0c4a4a8353f0f878fa8eff1e35",
+      "scene_frame": 362.0,
+      "source_output_index": 61,
+      "source_clock_seconds": 2.033333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0061.png",
+      "sha256": "510c1a1010b2f1fb3a7346932561bedc7d85411dc3dc8058a60149970f60a4f8",
+      "receipt_sha256": "d396dbb6dce10c502529262a4161c6936a5035cbfbe996f812aa2338125d551c",
+      "scene_frame": 362.0,
+      "source_output_index": 61,
+      "source_clock_seconds": 2.033333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0062.png",
+      "sha256": "bba0b1ca9fa8a81df46a6e0b0d527488caeedf88e93473afed284deab3a92496",
+      "receipt_sha256": "c04f293c6d5fc7efa9365efa9387f710c274c3d46a490678da7f2fef40fb4144",
+      "scene_frame": 364.0,
+      "source_output_index": 62,
+      "source_clock_seconds": 2.066666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0062.png",
+      "sha256": "502462e06d147edb80a405f4eaccf45adc5c03822fea37e0dceb556d404a9d1a",
+      "receipt_sha256": "1b708f4a06d3cb4d15bff4ba40be67babdb082eb31146c6bfa8dfedde76dab1e",
+      "scene_frame": 364.0,
+      "source_output_index": 62,
+      "source_clock_seconds": 2.066666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0062.png",
+      "sha256": "0a772c3204db5c6abea33dbfeea5a8c98bba6d1e0038b14da5ba3f081977dd6b",
+      "receipt_sha256": "a3d7516aea22b71067653b8e061bc3dbaf4fbe006482aa68c580f15a98bdbe13",
+      "scene_frame": 364.0,
+      "source_output_index": 62,
+      "source_clock_seconds": 2.066666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0063.png",
+      "sha256": "e11f7fe60d0d83fceb55199d3853a5e2b1cd4fff944dcf19b3b7ab4914e7f842",
+      "receipt_sha256": "1960685af0731ccd75c4fc85401cbed3626e720b332d2a14f96d9fed6b54aaba",
+      "scene_frame": 366.0,
+      "source_output_index": 63,
+      "source_clock_seconds": 2.1,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0063.png",
+      "sha256": "4cdcba84e02263bdeceee30e2df7cbc0c6f659f95c7cdace0bf3782ee09b04a2",
+      "receipt_sha256": "204b845c52511449b3b1e9f2c38bbbf1e2076ab7cb16a765c0bfe2dd85310f81",
+      "scene_frame": 366.0,
+      "source_output_index": 63,
+      "source_clock_seconds": 2.1,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0063.png",
+      "sha256": "c74362e1e1f7c3c3e7b40193e324929d68cd1fd343dfd4c5cc290bfbfc62ae20",
+      "receipt_sha256": "7852f1e17e40c43df01a97c131703cdf0dc999c39bfdcb14f79cb399b77ecbed",
+      "scene_frame": 366.0,
+      "source_output_index": 63,
+      "source_clock_seconds": 2.1,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0064.png",
+      "sha256": "6d89b1724f4e9113efcd8a03b37b0bbe8cf6a92b90811402334074a2aa8742f0",
+      "receipt_sha256": "a34e36ecb2c5a00ed875bbaa09c410d7d91971fcebfceca2e12d57ea84cff881",
+      "scene_frame": 368.0,
+      "source_output_index": 64,
+      "source_clock_seconds": 2.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0064.png",
+      "sha256": "b36528f89289ddae875724d909a17a74b4acea50f84f7d5263031183c5ccd617",
+      "receipt_sha256": "3e8ec796b46a57a2285b7e890d6d7e8f6779f4fa264de205b781b5e6e03e99a0",
+      "scene_frame": 368.0,
+      "source_output_index": 64,
+      "source_clock_seconds": 2.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0064.png",
+      "sha256": "a68e9420f50c65683570284f3efb60ec58a541596c21a5c81f4f72fbe8bc3844",
+      "receipt_sha256": "b904ff2e6ffac4bc9d77284500e0b72f2614b5193f4a0d331e9a28fcec2a2128",
+      "scene_frame": 368.0,
+      "source_output_index": 64,
+      "source_clock_seconds": 2.1333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0065.png",
+      "sha256": "311691c59ff385130bc0bbef11707b44c3895bad1f0a1e4d0fea6b79a30603c1",
+      "receipt_sha256": "cd7d5b0eaa00fb1edea3231041f26c48b92672f264dea63b03039d41b31df26a",
+      "scene_frame": 370.0,
+      "source_output_index": 65,
+      "source_clock_seconds": 2.1666666666666665,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0065.png",
+      "sha256": "8bbffe4bb9914f24c5248f50ab93eec7f7bef8c416d8a38b2ac93dbce13e1acd",
+      "receipt_sha256": "769e62f8de07f53a73f2e5b2d9488ac239095c42098e58803c3d996366f8f423",
+      "scene_frame": 370.0,
+      "source_output_index": 65,
+      "source_clock_seconds": 2.1666666666666665,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0065.png",
+      "sha256": "8879d47f9d4fcd162ed32549f380cad0bd837bf21ec1205ecda8cab5b9a8787c",
+      "receipt_sha256": "0f2c08aec9300d968c3da4b418d74af63d1df02096647722934a7183d8a731dc",
+      "scene_frame": 370.0,
+      "source_output_index": 65,
+      "source_clock_seconds": 2.1666666666666665,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0066.png",
+      "sha256": "721e2e24532eff14653de3e64c41119e8f34d70a194e321eaab683f5a174ba3e",
+      "receipt_sha256": "8ead21e349fc3bc1a2cac6d3619683a63050ed595b4e8c87c00855516af27ebf",
+      "scene_frame": 372.0,
+      "source_output_index": 66,
+      "source_clock_seconds": 2.2,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0066.png",
+      "sha256": "57e3af16236c5592548fe140193572b70cd2f99a087aa36f8eabe3e5e71e1ec3",
+      "receipt_sha256": "6ca23ebaa336060f11b0cd4d9640f5c16002f4607a7f4d20c4288f2ea732823b",
+      "scene_frame": 372.0,
+      "source_output_index": 66,
+      "source_clock_seconds": 2.2,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0066.png",
+      "sha256": "4d849a2352fef547b83ecd0ea146af4f8f8aefde556439e52aa0ef5bf13273eb",
+      "receipt_sha256": "f94a3a4224f52e5850b2699eabb48162532c0b115e7247cd198da827e5ab7a5f",
+      "scene_frame": 372.0,
+      "source_output_index": 66,
+      "source_clock_seconds": 2.2,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0067.png",
+      "sha256": "3957269e8be493686b663f93643cc92200700d3dcd64aec49cf687886577e203",
+      "receipt_sha256": "ee7609be90af1793b2ab9063aaf1db952ee7781a43f53433a7be15d667cedd85",
+      "scene_frame": 374.0,
+      "source_output_index": 67,
+      "source_clock_seconds": 2.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0067.png",
+      "sha256": "3e9564665fa656ccd731190774730f40395fa869006191eeafa08fb469d9741d",
+      "receipt_sha256": "67a1f134fc30f364cf87710a6c74e77713820202e2458fd1c30f0c9427c0e71f",
+      "scene_frame": 374.0,
+      "source_output_index": 67,
+      "source_clock_seconds": 2.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0067.png",
+      "sha256": "dae4c5e84cbb108e926a174b706ae0c99fb1c4b3d0c5f8557a140221d30abbcd",
+      "receipt_sha256": "55f05eb3053621bdefb738247bb72d246614c0564bec70a84427f11ce73bf397",
+      "scene_frame": 374.0,
+      "source_output_index": 67,
+      "source_clock_seconds": 2.2333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0068.png",
+      "sha256": "e06e43493344197ec31024bd7221d7aff6e1c17688cf3f5d5f1cb0379051a39b",
+      "receipt_sha256": "0c94bb5b9c38b067e3993be949ee3e4ce6204029f75c1e5ba846553f6895b9a3",
+      "scene_frame": 376.0,
+      "source_output_index": 68,
+      "source_clock_seconds": 2.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0068.png",
+      "sha256": "00737dda6f970049bced2b2fe8da8193bf5a431d40e1924625f22d6e66459b38",
+      "receipt_sha256": "7f981fa9ceef3568d632a8c4e071dd7f4febcee05e31f512ed679ef19f3acb72",
+      "scene_frame": 376.0,
+      "source_output_index": 68,
+      "source_clock_seconds": 2.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0068.png",
+      "sha256": "e4b85afbc79b044ea1cad875d6d06d66435d318c0c10406eb82dd1d2131d6973",
+      "receipt_sha256": "f31fbb413ec93fa2568f5de642b6c4791b5a0d8324ba7affc3e1918ea57fb52a",
+      "scene_frame": 376.0,
+      "source_output_index": 68,
+      "source_clock_seconds": 2.2666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0069.png",
+      "sha256": "192b03da4e7d2f5132758d9c54218e0d8592f1137cafcefdf5f2539727f551bb",
+      "receipt_sha256": "8f4925b749d3fdc6b9d16fb95afbee568f2b49aeb56a86b838b12e542888a83c",
+      "scene_frame": 378.0,
+      "source_output_index": 69,
+      "source_clock_seconds": 2.3,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0069.png",
+      "sha256": "5d28e1c8e3b6b6f6b5645e7b9ba6354018ec7b58d8ad5dba0928ae513866e89c",
+      "receipt_sha256": "2ad37a7fb14121705f854d092770f498464c2ccf6e35252ac716ca9486d74df4",
+      "scene_frame": 378.0,
+      "source_output_index": 69,
+      "source_clock_seconds": 2.3,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0069.png",
+      "sha256": "06b0c465302cc52a506aff99ff837543b6f086f8cc4ab5dccf0a8b667034b8c4",
+      "receipt_sha256": "1b16796ab843ad38b11dc58d68d1d5473259cd304f9a81da535eec0072d00f64",
+      "scene_frame": 378.0,
+      "source_output_index": 69,
+      "source_clock_seconds": 2.3,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0070.png",
+      "sha256": "6b8a1b48af93e06d5db7dcde5d7408f6289460eb27f98e20d410a53e293660cf",
+      "receipt_sha256": "79de63e2f3a7aae2c5e4ad299d521366c31404a897ece62e474fcc1b0087144e",
+      "scene_frame": 380.0,
+      "source_output_index": 70,
+      "source_clock_seconds": 2.3333333333333335,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0070.png",
+      "sha256": "27bfdc59b822c67b75da55b185dfc794dee363765b956b234f53e8fbd72af117",
+      "receipt_sha256": "0da5acf9a1d0848b67d6365b747a2d0261e236cb1ce6c1b463c6728af1f31530",
+      "scene_frame": 380.0,
+      "source_output_index": 70,
+      "source_clock_seconds": 2.3333333333333335,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0070.png",
+      "sha256": "d7e5cea467cc9f9845ad5ea2a41e153950b988bda93230f30f91951e7373471d",
+      "receipt_sha256": "c38702c90c3e4c9758b382c3c57bc0f182eeec653e3c195648af33f4af2b231b",
+      "scene_frame": 380.0,
+      "source_output_index": 70,
+      "source_clock_seconds": 2.3333333333333335,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0071.png",
+      "sha256": "6bda6caa517d0c95549509866a5a3175627226352386dd0aeecd7e5464291ea9",
+      "receipt_sha256": "c630fdcbac5c01ee78a6bd617f4d79b05ab5d1ed250ed9eb77bf4b5c097cdbb4",
+      "scene_frame": 382.0,
+      "source_output_index": 71,
+      "source_clock_seconds": 2.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0071.png",
+      "sha256": "c31665c4bb89b4b5aa4b57e6a9cbb501975d07ae9388a21565637601e42315b7",
+      "receipt_sha256": "e187165d47da59c699cb5d9b53be6e2179b249f6d281aa5948939e0a0b13af49",
+      "scene_frame": 382.0,
+      "source_output_index": 71,
+      "source_clock_seconds": 2.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0071.png",
+      "sha256": "6d2ba1720e09863db1e3fbbf9332d121d21da174dd73749ac17280fc22fee12d",
+      "receipt_sha256": "825e4ff40020ac87aba9eac07d2b0029ff300851844c870f6669d17e0efe1d68",
+      "scene_frame": 382.0,
+      "source_output_index": 71,
+      "source_clock_seconds": 2.3666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0072.png",
+      "sha256": "4f8293ee300214321f7ca3fe1efe120529be98ca23d4ab14d5dad32731f84b98",
+      "receipt_sha256": "bc633ff7fa7cb9dcf60aac828b465026596b75b89299b8c3660636f96b1e2c32",
+      "scene_frame": 384.0,
+      "source_output_index": 72,
+      "source_clock_seconds": 2.4,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0072.png",
+      "sha256": "0d28d9335af05d8d6a33a5a10691be86a4f8b0582fe606b4febc83c8293d43c2",
+      "receipt_sha256": "cdeaab2df54ee2963fd1bee420733f8802ecd9e875b4bd7e4bc36208a395232d",
+      "scene_frame": 384.0,
+      "source_output_index": 72,
+      "source_clock_seconds": 2.4,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0072.png",
+      "sha256": "63c049ef4f86721505f8530af47b1c57596acf0384fa62ae05110fd1b8043f57",
+      "receipt_sha256": "df17796f5fe7266bf5da86880a59c17553e50e0c3d8a114716233b99674fe09b",
+      "scene_frame": 384.0,
+      "source_output_index": 72,
+      "source_clock_seconds": 2.4,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0073.png",
+      "sha256": "6610823f21373ea6bbd470edeaad764d0960d5f08204405dd5f4c1bf63bf8194",
+      "receipt_sha256": "81e1d330089353b34a8f7a2ca1d00264c21bb52fd91d06b209e379afb492c519",
+      "scene_frame": 386.0,
+      "source_output_index": 73,
+      "source_clock_seconds": 2.433333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0073.png",
+      "sha256": "f9f20e025d5868d3473dc01a653bab2ffa04c923863e64c44459f5ed46d251c6",
+      "receipt_sha256": "c1b5b70794b48fed2a3be5265b69a123c51e45d72a58ddfe9351922fec7317e5",
+      "scene_frame": 386.0,
+      "source_output_index": 73,
+      "source_clock_seconds": 2.433333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0073.png",
+      "sha256": "49f2fd5a7eb5426d04ab94c7897d3936d9c6e4dc926ee38068d783c085a4ef76",
+      "receipt_sha256": "649b7d2718c920163f401c27c11f781e934b159463bbe2e19805ee002650d412",
+      "scene_frame": 386.0,
+      "source_output_index": 73,
+      "source_clock_seconds": 2.433333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0074.png",
+      "sha256": "a1be9dcb5cf997906d1af786bbe77aba3b0f396992c86c5b0480c2ffde96cdbe",
+      "receipt_sha256": "52dbb59e8570ec5d420a413449d8439786336e08c3df4e42844766f94fe2fa35",
+      "scene_frame": 388.0,
+      "source_output_index": 74,
+      "source_clock_seconds": 2.466666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0074.png",
+      "sha256": "0956e7af17181885fdd4cd2cc56b41c6931eff5aea4ab26a94d1c011f51ef2fd",
+      "receipt_sha256": "325cc6d05a6e18416923482131cb35780f3062a0e92d2f4fed6feaf0e9756fb4",
+      "scene_frame": 388.0,
+      "source_output_index": 74,
+      "source_clock_seconds": 2.466666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0074.png",
+      "sha256": "4f77891407f200c79cd12fa23f60ab55920899831dc5ad631cc63d7767455df3",
+      "receipt_sha256": "767d91c9151784a1918f27185a3fb87e916c6bbedff79a4ca3e4116a252da1e4",
+      "scene_frame": 388.0,
+      "source_output_index": 74,
+      "source_clock_seconds": 2.466666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0075.png",
+      "sha256": "5079eec8fb81e6c2f4fa76ae7b8744898e5fdd5057479cd24c1edb2669a9d2a2",
+      "receipt_sha256": "077b50b203f0354f7dcba557798cf1c56d1c53f48d2f8c8a03a319e940550064",
+      "scene_frame": 390.0,
+      "source_output_index": 75,
+      "source_clock_seconds": 2.5,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0075.png",
+      "sha256": "69022b662f18d857b7b6ef1d080884f6331dcbe095a3538854037514ebf0ba92",
+      "receipt_sha256": "077a84fdad1b0269755042ebb7e6e82089778e0efca8af02c5c5bcb80fb69e5e",
+      "scene_frame": 390.0,
+      "source_output_index": 75,
+      "source_clock_seconds": 2.5,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0075.png",
+      "sha256": "4ea4c0cc96658c7584b10ff4dcaaafe91d3297e7c167e7fb9afa8c56c4e43e0e",
+      "receipt_sha256": "359c532130da5306c71edec5610df23bcfea3c89439217eaeaacb0da0b0c981d",
+      "scene_frame": 390.0,
+      "source_output_index": 75,
+      "source_clock_seconds": 2.5,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0076.png",
+      "sha256": "f8968af10cfea26a6262c5f594b865a92ba9e47078f7838f0a55f3e2dc86729b",
+      "receipt_sha256": "aedd7612b7adf5cf5dcdf093d8992d7a866f4203c9df43e92cbb331e5fde4e56",
+      "scene_frame": 392.0,
+      "source_output_index": 76,
+      "source_clock_seconds": 2.533333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0076.png",
+      "sha256": "33b186502ff7240f263fb82499d29cb8925e45cff1973d7a27185b930adb9967",
+      "receipt_sha256": "cbcb2c3b8de317d9b41f729dd617fa3286b28fe0a8d83b589d7ff4ff68b4696d",
+      "scene_frame": 392.0,
+      "source_output_index": 76,
+      "source_clock_seconds": 2.533333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0076.png",
+      "sha256": "75282984276253d5e45d11b9f8be93ec3d7a0d05fe4d83b50855903c596592d1",
+      "receipt_sha256": "e0931c9e8393e1e12c30739cd21107a6f5e55d54192b7256abcde78b59829c94",
+      "scene_frame": 392.0,
+      "source_output_index": 76,
+      "source_clock_seconds": 2.533333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0077.png",
+      "sha256": "01a2e7cd651421dd6ab24033b84514d1825ab6dc31f5f0c552a8301053a471dc",
+      "receipt_sha256": "78c353c28e577685abd6c8d2058623b855ba6a537125228fec47038c84bbf853",
+      "scene_frame": 394.0,
+      "source_output_index": 77,
+      "source_clock_seconds": 2.566666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0077.png",
+      "sha256": "255881b1b9f362125c8d9d6d1cd08fab02aa256e32730a97d4eb58da9519dfc7",
+      "receipt_sha256": "bebf7cf9edeb11d7d2abc610c82e3b7e3edc903386d05bc58d7f460d66819fc3",
+      "scene_frame": 394.0,
+      "source_output_index": 77,
+      "source_clock_seconds": 2.566666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0077.png",
+      "sha256": "1c6d309795c270a6b62ff78acb22998c7165c87b55b26057e5701cfd8b318be5",
+      "receipt_sha256": "6013ed9c486d191330c506e0f6bc4e9734fa2293fb2005b3c1ac230cbd6f185c",
+      "scene_frame": 394.0,
+      "source_output_index": 77,
+      "source_clock_seconds": 2.566666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0078.png",
+      "sha256": "c65dffde5f4aed9fe1669fc47602e7071394d24f114df1b0b2dfa7ded11e61cb",
+      "receipt_sha256": "28e7023c091b8e5ea73f36b56506f2a277defe95714660e7df2ef102d12361bf",
+      "scene_frame": 396.0,
+      "source_output_index": 78,
+      "source_clock_seconds": 2.6,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0078.png",
+      "sha256": "1a713391421dcd2a6c0274b451567df8d793fb173d25bdb69999a5a991787484",
+      "receipt_sha256": "26c088604a709d70e96a384ef09acce69b04c0d1c5f58b569d992a6b1cd4788f",
+      "scene_frame": 396.0,
+      "source_output_index": 78,
+      "source_clock_seconds": 2.6,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0078.png",
+      "sha256": "23bf05ef74f86b7516ab97f65fddf85e690ad868aa8ad7bae4e105e4bd93962d",
+      "receipt_sha256": "70a8093fa25f16b3f2d75b084e0413b21ac960082e15fe7d452ccfcaf23347eb",
+      "scene_frame": 396.0,
+      "source_output_index": 78,
+      "source_clock_seconds": 2.6,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0079.png",
+      "sha256": "4ed0790170ad5addc47166f9a903eb6c728d88e98ec80eca0e835612341ffc40",
+      "receipt_sha256": "82d5a211b78edaf7dfe9a18a43b590a48f5f1f309d2b28fdb15d8a603c2f8739",
+      "scene_frame": 398.0,
+      "source_output_index": 79,
+      "source_clock_seconds": 2.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0079.png",
+      "sha256": "6bcf4655fac0f0b78efe911b4f58dbe3793be1beb9128a3ca44c3bfe57f81ed4",
+      "receipt_sha256": "37a1002913347bfa72e06993606d7e9da3ff82427e22f40354f7fb31bd01c6ca",
+      "scene_frame": 398.0,
+      "source_output_index": 79,
+      "source_clock_seconds": 2.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0079.png",
+      "sha256": "e7d4a370aa83e467b0a1627ad38a5ce32be5e0f0576559516f2b46e0ce336854",
+      "receipt_sha256": "99dd8f64f340e9a9ada68f1f5f42b8370d24b99b01ba416167f9a8cdd720012a",
+      "scene_frame": 398.0,
+      "source_output_index": 79,
+      "source_clock_seconds": 2.6333333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0080.png",
+      "sha256": "9905f72d59eee71776e6f7d7c39a255f3f804e14311f2563b490f9fec9b24061",
+      "receipt_sha256": "dea6d87d24116db7dcea8087567978cb10f0b50cd9d791cc097d926fe3c192aa",
+      "scene_frame": 400.0,
+      "source_output_index": 80,
+      "source_clock_seconds": 2.6666666666666665,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0080.png",
+      "sha256": "dcecf49da5a20c35ede271ce469f913e4f59db2865b8a41f8a2053933f55798a",
+      "receipt_sha256": "1b03f2d8a5885c67ed513ed47c44559f643d2b177613f925ba12d2665d6f77e0",
+      "scene_frame": 400.0,
+      "source_output_index": 80,
+      "source_clock_seconds": 2.6666666666666665,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0080.png",
+      "sha256": "aa48e10d8e52cc9cc0200d7ccd2e80dffabd29c5bc512464ab0d6e479f499cf3",
+      "receipt_sha256": "ca6fe416421d806472ec305d2d6ff943e095e0b5a980cf40b522314158846db8",
+      "scene_frame": 400.0,
+      "source_output_index": 80,
+      "source_clock_seconds": 2.6666666666666665,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0081.png",
+      "sha256": "7240f343f52629059061412de80cf3230f3af4965d58e2e1f674d19149b9c8fa",
+      "receipt_sha256": "e1b7647e6396112586b7e9c637136ff242d45d99b4f67fc90a45939d1b153ce2",
+      "scene_frame": 402.0,
+      "source_output_index": 81,
+      "source_clock_seconds": 2.7,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0081.png",
+      "sha256": "eee607af0d2f36c8a269a18ce981647c38b2294abce6a8d9b1f2dc0a9a36fd92",
+      "receipt_sha256": "e90ebd8ad859fa49df4b28f43d4256e221b251289039c2dfae0ecdb759d958c2",
+      "scene_frame": 402.0,
+      "source_output_index": 81,
+      "source_clock_seconds": 2.7,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0081.png",
+      "sha256": "8fccd02900aa5f9e9b275e234dd22a14691ca9493cef0b37091c2ed2fd2ebfb2",
+      "receipt_sha256": "98d0dd75750e5fddb683b6db195ed89d4b747aebfd7c6d902be53190581bf590",
+      "scene_frame": 402.0,
+      "source_output_index": 81,
+      "source_clock_seconds": 2.7,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0082.png",
+      "sha256": "cd54d63628674df9155b1622eb55147efb9b2955617d82750002b0f14cc6a81f",
+      "receipt_sha256": "d43ea00288724e5755dc4549fbc2f64abd0e05966cde787c8a2f101582914d14",
+      "scene_frame": 404.0,
+      "source_output_index": 82,
+      "source_clock_seconds": 2.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0082.png",
+      "sha256": "7ae718bf383d4d7a12b6d358414571b37c99fbad7af328c08e07711c3a1acb38",
+      "receipt_sha256": "d1026666458ebd517138d76d265cad55a3dd6919f77fec0f9847e2d0df48ce05",
+      "scene_frame": 404.0,
+      "source_output_index": 82,
+      "source_clock_seconds": 2.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0082.png",
+      "sha256": "af7985dfb553ca1c2977772c15e38124372c621d581d88ad8cb0bd4fc04f09cb",
+      "receipt_sha256": "5229017672bf859bb10130f090cb944a73024ee5f9c9bbf5c8dd3b4ae0b557a3",
+      "scene_frame": 404.0,
+      "source_output_index": 82,
+      "source_clock_seconds": 2.7333333333333334,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0083.png",
+      "sha256": "6795273edbc8c1179117ea059c4858a99cfbc110eefa95455075b8e87f659770",
+      "receipt_sha256": "4bc7e60f4c19677f8a1e4ab9210c1ebfe50c4972aa417af85e03c9944a8644ba",
+      "scene_frame": 406.0,
+      "source_output_index": 83,
+      "source_clock_seconds": 2.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0083.png",
+      "sha256": "2d9037c5c6e3850cc5b6e2b25d39742a295f322b87c8f9be91d5497e6ad37be0",
+      "receipt_sha256": "77fbf14a1b048c2e8d88ae02682580daad4e41ebf77f0e37d960c4e550269b80",
+      "scene_frame": 406.0,
+      "source_output_index": 83,
+      "source_clock_seconds": 2.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0083.png",
+      "sha256": "f6fd7334bd1a58f0cb70f485834f67e37fba0ad56651db80da1cd4ffda0ff133",
+      "receipt_sha256": "aa51f1e52cd6259aea450abc4cc0d80e47b3a8a184146f1d420dbb6a5b8d5868",
+      "scene_frame": 406.0,
+      "source_output_index": 83,
+      "source_clock_seconds": 2.7666666666666666,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0084.png",
+      "sha256": "77d1247847ac2e144c8287a7bdd23dc3f86c7ec262aba056fce619eb95497fb2",
+      "receipt_sha256": "51ebafa8d6e4304c3a1ba3d4986114e05baa033802982db59384eae25e379418",
+      "scene_frame": 408.0,
+      "source_output_index": 84,
+      "source_clock_seconds": 2.8,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0084.png",
+      "sha256": "1dff00dbae07ae2026550d5b31aafb521cd41fcf5b5aa6ec1fac8f7e6e4ccc62",
+      "receipt_sha256": "34ae4fe8a92f0eacc8680e99d2ba126aae397aded791c4898101f1b8f53b04ac",
+      "scene_frame": 408.0,
+      "source_output_index": 84,
+      "source_clock_seconds": 2.8,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0084.png",
+      "sha256": "d38398178f99d3b1fb24fcb34669b5f5097a4c16960cd4de5ee91e94ffbd159a",
+      "receipt_sha256": "3ed3a8248eea5ebebf5f46f05026b0cf1404db2f16ae79b3500e2b32f643dc25",
+      "scene_frame": 408.0,
+      "source_output_index": 84,
+      "source_clock_seconds": 2.8,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0085.png",
+      "sha256": "979003d99a289273420d50cfe7a18cb1b901ea99f714fff95ba95299cc8dbf52",
+      "receipt_sha256": "cd390a1970325ace4ca953d8226fe10d6642a421c56b3a33430bbe11eacae4dc",
+      "scene_frame": 410.0,
+      "source_output_index": 85,
+      "source_clock_seconds": 2.8333333333333335,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0085.png",
+      "sha256": "8854d28d253607a06007bb2f86f8edc65a79ee95000fc1c4cbac762cd7666bca",
+      "receipt_sha256": "aafc1a777652d87ec8f46128b490179a8dcda07cf1888c26a7ee6d6c1196dcf5",
+      "scene_frame": 410.0,
+      "source_output_index": 85,
+      "source_clock_seconds": 2.8333333333333335,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0085.png",
+      "sha256": "32a11152fe23e72ba169ebcb61d7af86d0f8df4324a1aedbeff3ee30f33657d5",
+      "receipt_sha256": "a3ca0c043c0b951e7b6f9174d3608a746f106a5a24ad2c2867ffdb12478c5546",
+      "scene_frame": 410.0,
+      "source_output_index": 85,
+      "source_clock_seconds": 2.8333333333333335,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0086.png",
+      "sha256": "aecdbea13dbba54d909eed0e3281e9bf177ff6a48331214d13413ed53303c5f0",
+      "receipt_sha256": "8899f890890ffd5dcd0c4d45a55bd51b3e180fa30bd0c801ecd14022fdac2d59",
+      "scene_frame": 412.0,
+      "source_output_index": 86,
+      "source_clock_seconds": 2.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0086.png",
+      "sha256": "7ea42d2757a37af164239d754f7839510e09973b3cf892d05d9573cbc70e313f",
+      "receipt_sha256": "88fd495fcb5db7fb69f15993ab3a409bc87324486c387408050ba85ee726b762",
+      "scene_frame": 412.0,
+      "source_output_index": 86,
+      "source_clock_seconds": 2.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0086.png",
+      "sha256": "df237d558dec070b2010091012fc70541a1521c5c478d68f1b6ac6b7d164dff0",
+      "receipt_sha256": "6b7146f9ebefe24785b860d7d7464f29237d4b24aad989ba95e72938195eaca3",
+      "scene_frame": 412.0,
+      "source_output_index": 86,
+      "source_clock_seconds": 2.8666666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0087.png",
+      "sha256": "9c5515ec166a2f14639d1755dc7d925550f99c7a2c9001a08a521ceb06df7734",
+      "receipt_sha256": "f9c992627b4f403157003d13f7e92c85bb46ce7f948876be05914a1b41224ed0",
+      "scene_frame": 414.0,
+      "source_output_index": 87,
+      "source_clock_seconds": 2.9,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0087.png",
+      "sha256": "0de7b3ab1b012a4a9c5d57ae9d3abd0f216ac95e0bbdc2891c71f61c8b8d7531",
+      "receipt_sha256": "345c6e73c6e45c8195499d85d723e69924b2a0ac4517933cce13481da92a1920",
+      "scene_frame": 414.0,
+      "source_output_index": 87,
+      "source_clock_seconds": 2.9,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0087.png",
+      "sha256": "dc7c36a070a5d2a0a04ebd7de528029620f455ec6303261746865568affb2059",
+      "receipt_sha256": "644d2c91786eaf39707bfdb5cdbd6695c4c3ca871e101cb36df68d2a59ee1b1e",
+      "scene_frame": 414.0,
+      "source_output_index": 87,
+      "source_clock_seconds": 2.9,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0088.png",
+      "sha256": "8a97739f1bf4a4d615a35517eeeea88c5963a8d7b98977cb1b41948789827812",
+      "receipt_sha256": "f5b3cf6ff0a24697cebd857926892390070ba952d28a65cea6da5a29ba54f6de",
+      "scene_frame": 416.0,
+      "source_output_index": 88,
+      "source_clock_seconds": 2.933333333333333,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0088.png",
+      "sha256": "8b37ed4445d21254887cf60ae0abda6a321c47cfdc657a0cca1e634f4e74af3b",
+      "receipt_sha256": "dda94dda4518fec4027d2bfed00425f0b0497c8f19710a96ccd528efee424224",
+      "scene_frame": 416.0,
+      "source_output_index": 88,
+      "source_clock_seconds": 2.933333333333333,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0088.png",
+      "sha256": "e485c50c8af93be54365f4ab4be9bb6f0886d404007443e2920a15f2ca3646a0",
+      "receipt_sha256": "5b88198a2d3bcf854d8e83c672708a372edf26f2ddd3115ad38524b1fa8b785a",
+      "scene_frame": 416.0,
+      "source_output_index": 88,
+      "source_clock_seconds": 2.933333333333333,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\front_quarter\\frames\\0089.png",
+      "sha256": "43bf0ceaa798366299f9755ff8cacb6abc507b91f990b3eb5e6012bbf18ae947",
+      "receipt_sha256": "274563855cedc28f30cfe96161794f7f32fa9d10eb67d84c005d34377f14e780",
+      "scene_frame": 418.0,
+      "source_output_index": 89,
+      "source_clock_seconds": 2.966666666666667,
+      "is_declared_final_hold": false,
+      "view": "front_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\rear_quarter\\frames\\0089.png",
+      "sha256": "cd023ea5d330835299047f8413f8d3c05b92ef45ac767b87c423370e2eac30ee",
+      "receipt_sha256": "0a097c98d6516a533752e1be9cc6c6b5f53f5f4fe972a52eba8a7eb67943c161",
+      "scene_frame": 418.0,
+      "source_output_index": 89,
+      "source_clock_seconds": 2.966666666666667,
+      "is_declared_final_hold": false,
+      "view": "rear_quarter"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\right_side\\frames\\0089.png",
+      "sha256": "d0a24e0742eb8ac8acb98d6de44b38be9189a5807be46d5ad6286b0248a94d9d",
+      "receipt_sha256": "d254261127f155cd8978d7fa6c2a5d24996f93c22f18c8ecc4df9f440f707d75",
+      "scene_frame": 418.0,
+      "source_output_index": 89,
+      "source_clock_seconds": 2.966666666666667,
+      "is_declared_final_hold": false,
+      "view": "right_side"
+    }
+  ],
+  "panel_errors": {
+    "front_quarter": {
+      "checked_frames": 90,
+      "mean_abs_rgb_error": 1.3230424007630317,
+      "max_frame_mean_abs_rgb_error": 1.374338107638889,
+      "frame_mean_abs_rgb_errors": [
+        1.2939802758487655,
+        1.2956621334876544,
+        1.2998649691358024,
+        1.30072940779321,
+        1.3038387345679012,
+        1.300487075617284,
+        1.3015552662037038,
+        1.3034854841820989,
+        1.307323013117284,
+        1.3105782214506172,
+        1.3137960551697532,
+        1.3172067901234568,
+        1.3154959972993827,
+        1.3107867959104937,
+        1.3115584008487655,
+        1.3094015239197532,
+        1.3133969907407408,
+        1.3150740258487654,
+        1.3111882716049383,
+        1.3126036844135802,
+        1.3165436921296296,
+        1.3158842110339506,
+        1.3175190489969135,
+        1.319117717978395,
+        1.3188898533950617,
+        1.3187572337962963,
+        1.3192804783950618,
+        1.3201678240740742,
+        1.3212336033950618,
+        1.3168655960648148,
+        1.3193552276234568,
+        1.3224223572530864,
+        1.3252387152777778,
+        1.3222439236111112,
+        1.3243634259259258,
+        1.3248468846450616,
+        1.323269917052469,
+        1.3215723861882716,
+        1.320336612654321,
+        1.3196976273148149,
+        1.3204415027006173,
+        1.3219087577160493,
+        1.3196795428240742,
+        1.322293354552469,
+        1.3220064139660495,
+        1.3208200713734568,
+        1.3209297839506173,
+        1.322822627314815,
+        1.3228202160493827,
+        1.318846450617284,
+        1.3202003761574075,
+        1.3200303819444446,
+        1.3229335455246913,
+        1.3204740547839506,
+        1.3257776331018518,
+        1.3287229938271605,
+        1.3282323013117283,
+        1.324174141589506,
+        1.3234917534722221,
+        1.3194444444444444,
+        1.3218315972222223,
+        1.3192189911265433,
+        1.3190441743827162,
+        1.3233494888117283,
+        1.3267192322530865,
+        1.3253520447530864,
+        1.3256462191358025,
+        1.3274474344135803,
+        1.3307930652006172,
+        1.329319782021605,
+        1.3297803337191358,
+        1.3310848283179013,
+        1.3340940875771605,
+        1.3312620563271604,
+        1.3325725790895062,
+        1.3329053337191359,
+        1.3373697916666667,
+        1.339109519675926,
+        1.3433798707561728,
+        1.3408769772376543,
+        1.3410783179012347,
+        1.3366898148148147,
+        1.335767505787037,
+        1.3363160686728395,
+        1.3417160976080247,
+        1.3421489197530865,
+        1.346774932484568,
+        1.3533540702160494,
+        1.3628050250771604,
+        1.374338107638889
+      ]
+    },
+    "rear_quarter": {
+      "checked_frames": 90,
+      "mean_abs_rgb_error": 1.240129927019033,
+      "max_frame_mean_abs_rgb_error": 1.26675106095679,
+      "frame_mean_abs_rgb_errors": [
+        1.2351984471450617,
+        1.2283805941358024,
+        1.2326617959104937,
+        1.2316285686728394,
+        1.231664737654321,
+        1.2306254822530864,
+        1.2315694926697531,
+        1.2344328703703704,
+        1.2357747395833334,
+        1.2350380979938271,
+        1.2372178819444444,
+        1.2374324845679012,
+        1.2378423996913581,
+        1.2345823688271604,
+        1.2358543113425926,
+        1.2343123070987654,
+        1.2370575327932098,
+        1.2327076099537038,
+        1.2344208140432098,
+        1.2351851851851852,
+        1.2369466145833334,
+        1.2336299189814814,
+        1.23544921875,
+        1.2346727912808642,
+        1.2353117766203703,
+        1.2338939525462962,
+        1.2352961033950618,
+        1.2353672357253087,
+        1.2386007426697532,
+        1.2364703896604938,
+        1.2372612847222222,
+        1.2398738908179012,
+        1.2404742959104937,
+        1.240964988425926,
+        1.2418921199845678,
+        1.2402801890432098,
+        1.2402729552469136,
+        1.23891902970679,
+        1.2376844618055556,
+        1.2377049575617285,
+        1.2379689911265432,
+        1.2356228298611112,
+        1.2388973283179012,
+        1.237789351851852,
+        1.2384657118055555,
+        1.2364679783950616,
+        1.2374710648148148,
+        1.2369454089506173,
+        1.239039592978395,
+        1.2360785590277779,
+        1.238234230324074,
+        1.2371033468364196,
+        1.2402898341049382,
+        1.241214554398148,
+        1.241866801697531,
+        1.2430615837191359,
+        1.2439031153549382,
+        1.2420777874228395,
+        1.240401957947531,
+        1.2393494405864198,
+        1.2413049768518518,
+        1.238961226851852,
+        1.2396484375,
+        1.2389961902006172,
+        1.2434473861882716,
+        1.240189766589506,
+        1.2416859567901235,
+        1.239824459876543,
+        1.244437210648148,
+        1.2423165027006173,
+        1.2426384066358025,
+        1.2423876350308642,
+        1.2453968942901235,
+        1.24296875,
+        1.2430507330246914,
+        1.2440911940586419,
+        1.2482325424382716,
+        1.2491271219135802,
+        1.2507402584876544,
+        1.250417148919753,
+        1.249491222993827,
+        1.2482361593364197,
+        1.2476514274691357,
+        1.2474561149691359,
+        1.2501748167438271,
+        1.2496383101851851,
+        1.2519073109567902,
+        1.2544837480709876,
+        1.2592363522376544,
+        1.26675106095679
+      ]
+    },
+    "right_side": {
+      "checked_frames": 90,
+      "mean_abs_rgb_error": 1.345674189814815,
+      "max_frame_mean_abs_rgb_error": 1.373603877314815,
+      "frame_mean_abs_rgb_errors": [
+        1.3365656346450616,
+        1.33139347029321,
+        1.3347487461419754,
+        1.3346993152006172,
+        1.3370406539351851,
+        1.3321686921296296,
+        1.3363437982253086,
+        1.3365897472993826,
+        1.338744212962963,
+        1.3346691743827162,
+        1.3387225115740742,
+        1.3400692033179011,
+        1.3398992091049382,
+        1.3363341531635802,
+        1.3403272087191358,
+        1.337839988425926,
+        1.3391987364969136,
+        1.33779296875,
+        1.3399317611882715,
+        1.3390034239969135,
+        1.3394977334104938,
+        1.3401077835648147,
+        1.3428144290123456,
+        1.343846450617284,
+        1.3417076581790124,
+        1.3433461130401234,
+        1.3423032407407407,
+        1.3434702932098765,
+        1.343676456404321,
+        1.3425805362654322,
+        1.345971981095679,
+        1.3446686921296296,
+        1.3439983603395063,
+        1.3441370081018518,
+        1.3456380208333334,
+        1.3429518711419752,
+        1.3417836130401235,
+        1.3436583719135802,
+        1.341845100308642,
+        1.3417390046296296,
+        1.3440369405864196,
+        1.3457947530864198,
+        1.3456392264660493,
+        1.3467098283179013,
+        1.3442515432098765,
+        1.3480685763888889,
+        1.3467881944444444,
+        1.347192081404321,
+        1.3456814236111112,
+        1.3457356770833333,
+        1.3460467303240742,
+        1.3476634837962962,
+        1.3476249035493828,
+        1.3478660300925926,
+        1.3504991319444444,
+        1.3529176311728395,
+        1.351388888888889,
+        1.3490451388888889,
+        1.3479926215277778,
+        1.3464940200617284,
+        1.347289737654321,
+        1.3447627314814814,
+        1.3471100983796296,
+        1.3458803530092593,
+        1.3478383005401235,
+        1.3461250964506173,
+        1.3478153935185184,
+        1.3458887924382716,
+        1.3489583333333333,
+        1.3473958333333333,
+        1.3516758294753086,
+        1.3494429976851852,
+        1.3510332272376544,
+        1.3468412422839506,
+        1.3493139949845678,
+        1.3488859953703705,
+        1.3515745563271604,
+        1.351979648919753,
+        1.3545295621141975,
+        1.3528645833333333,
+        1.3524956597222222,
+        1.3526258680555556,
+        1.3524860146604938,
+        1.3524896315586419,
+        1.3571988329475309,
+        1.356763599537037,
+        1.360549286265432,
+        1.361330536265432,
+        1.3646653163580247,
+        1.373603877314815
+      ]
+    }
+  },
+  "sheets": [
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\rest_frames_001.jpg",
+      "sha256": "3ba9e5fd140bfe86218d70849aadfc8b30219a9d3c4205d72347ec9c8eaac583",
+      "bytes": 590683
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\rest_frames_002.jpg",
+      "sha256": "ce28522f05504438b3081c573a7f910497cf3bb60245ebc55650f3f953003c00",
+      "bytes": 590626
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\rest_frames_003.jpg",
+      "sha256": "823dcb53f75a3f25d6410ef2daefd7952c67af87b9bbac2e87308510e6ebc8b9",
+      "bytes": 590851
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\rest_frames_004.jpg",
+      "sha256": "69ae371643d7c5cfcf71adc27da8bce8682c8a88cb69fe1a9dd3f3252636c91f",
+      "bytes": 590410
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\rest_frames_005.jpg",
+      "sha256": "f4af9894a4afe8f8dc4c50389cc2b37e75cd02c803d80a359f38b22aa4143614",
+      "bytes": 319229
+    }
+  ],
+  "recipe_sha256": "8e857143151e641df805fcece77930eb676184038b74a59f7e54bf72d82310f2",
+  "labels_sha256": "e811672b8e0b67bf56e228dff2ba826aca919658a13bb1127201144ae80eb1d7",
+  "native_launches": 0,
+  "source_writes": 0,
+  "native_solves": 0,
+  "limits": "Original3second body review only. EEVEE32/raytracingoff has different lighting and shadows; no cape/shading/native/game/author approval."
+}

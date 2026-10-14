@@ -1,0 +1,1439 @@
+{
+  "status": "FROZEN TIMING-FIX V2; EXISTING COMPLETED BODY INPUTS; OFFLINE COMPOSITION ONLY",
+  "created_utc": "2026-10-14T06:03:15.487782+00:00",
+  "recipe": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\review_reel_v1\\timing_fix_v2\\build.py",
+  "recipe_sha256": "5d8c7a32a1cf09ff630dfac64360d78f3c58239012c7e8ea56cedb96c096d87f",
+  "freeze_helper_sha256": "972c2f2d58e4916d7b4c9a7a03d74d9f0777d3fdae19409be8aa209a929142c4",
+  "read_only_dependencies": {
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\common.py": "3c8d39bd978a9afe1b086f3cfd60127ce90f3f1cca81a48091615afc64a9f908",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\common_eevee.py": "d1800d2d1a310c03673ed211c0b8345259733743f76f2b0bf1300fc370892806",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\pixel_guard.py": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede"
+  },
+  "sources": {
+    "calm": {
+      "kind": "calm",
+      "source": {
+        "path": "__R39_BIND_BACKUP_ESC__\\lord-varangian\\remaining_actions_r39\\calm_walk\\body_v5_retry2\\Lord_R39_Calm_Walk_Body.blend",
+        "sha256": "e29d804aceb50039b1b0ee287863e7e3ce6b163bf188c346238c9b358cc50e8e"
+      },
+      "spec_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\SPEC.json",
+      "spec_sha256": "e1c0f948ad66e78c654231b4f1996aff8981e2638e3f06b40e58811c17fe51c2",
+      "freeze_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\FREEZE.json",
+      "freeze_sha256": "b551b79635dfba7919fd5e0dcaa712bdaae416646729ad93354e4e86e4327fb4",
+      "media_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\MEDIA.json",
+      "media_sha256": "618e5246af4b87ce4addc51da9bbb3c44e9e6b4e8117e1a4649e6498218d6bea",
+      "render_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\RENDER.json",
+      "render_sha256": "94dfc1d83c11a401944aad9144da467fd63f0974f9c159816e5bdf638ec6354f",
+      "clips": {
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\front_quarter\\calm_walk_source_front_quarter.mp4": "9b593fc2e201b80dde27f05a8e55196c108f9556371ce1a84cae80a4b7a7fd2b",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\rear_quarter\\calm_walk_source_rear_quarter.mp4": "43f7a86e9d55bb507c1b6c0b62051d38c2c14d16a0322bfff8edbc7f419acbf5",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\right_side\\calm_walk_source_right_side.mp4": "51a4b0d8ec62138d67add3ed8d4adb7a3849c4b07dd3844199c2f03abb6ae98b"
+      },
+      "output_frames": 60,
+      "original_output_clock": [
+        {
+          "scene_frame": 240.0,
+          "elapsed_seconds": 0.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 242.0,
+          "elapsed_seconds": 0.03333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 244.0,
+          "elapsed_seconds": 0.06666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 246.0,
+          "elapsed_seconds": 0.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 248.0,
+          "elapsed_seconds": 0.13333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 250.0,
+          "elapsed_seconds": 0.16666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 252.0,
+          "elapsed_seconds": 0.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 254.0,
+          "elapsed_seconds": 0.23333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 256.0,
+          "elapsed_seconds": 0.26666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 258.0,
+          "elapsed_seconds": 0.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 260.0,
+          "elapsed_seconds": 0.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 262.0,
+          "elapsed_seconds": 0.36666666666666664,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 264.0,
+          "elapsed_seconds": 0.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 266.0,
+          "elapsed_seconds": 0.43333333333333335,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 268.0,
+          "elapsed_seconds": 0.4666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 270.0,
+          "elapsed_seconds": 0.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 272.0,
+          "elapsed_seconds": 0.5333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 274.0,
+          "elapsed_seconds": 0.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 276.0,
+          "elapsed_seconds": 0.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 278.0,
+          "elapsed_seconds": 0.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 280.0,
+          "elapsed_seconds": 0.6666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 282.0,
+          "elapsed_seconds": 0.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 284.0,
+          "elapsed_seconds": 0.7333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 286.0,
+          "elapsed_seconds": 0.7666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 288.0,
+          "elapsed_seconds": 0.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 290.0,
+          "elapsed_seconds": 0.8333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 292.0,
+          "elapsed_seconds": 0.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 294.0,
+          "elapsed_seconds": 0.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 296.0,
+          "elapsed_seconds": 0.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 298.0,
+          "elapsed_seconds": 0.9666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 300.0,
+          "elapsed_seconds": 1.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 302.0,
+          "elapsed_seconds": 1.0333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 304.0,
+          "elapsed_seconds": 1.0666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 306.0,
+          "elapsed_seconds": 1.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 308.0,
+          "elapsed_seconds": 1.1333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 310.0,
+          "elapsed_seconds": 1.1666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 312.0,
+          "elapsed_seconds": 1.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 314.0,
+          "elapsed_seconds": 1.2333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 316.0,
+          "elapsed_seconds": 1.2666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 318.0,
+          "elapsed_seconds": 1.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 320.0,
+          "elapsed_seconds": 1.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 322.0,
+          "elapsed_seconds": 1.3666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 324.0,
+          "elapsed_seconds": 1.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 326.0,
+          "elapsed_seconds": 1.4333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 328.0,
+          "elapsed_seconds": 1.4666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 330.0,
+          "elapsed_seconds": 1.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 332.0,
+          "elapsed_seconds": 1.5333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 334.0,
+          "elapsed_seconds": 1.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 336.0,
+          "elapsed_seconds": 1.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 338.0,
+          "elapsed_seconds": 1.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 340.0,
+          "elapsed_seconds": 1.6666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 342.0,
+          "elapsed_seconds": 1.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 344.0,
+          "elapsed_seconds": 1.7333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 346.0,
+          "elapsed_seconds": 1.7666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 348.0,
+          "elapsed_seconds": 1.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 350.0,
+          "elapsed_seconds": 1.8333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 352.0,
+          "elapsed_seconds": 1.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 354.0,
+          "elapsed_seconds": 1.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 356.0,
+          "elapsed_seconds": 1.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 358.0,
+          "elapsed_seconds": 1.9666666666666666,
+          "note": "continuous original scene time"
+        }
+      ],
+      "cape_status": "body_only_diagnostic"
+    },
+    "inspection": {
+      "kind": "inspection",
+      "source": {
+        "path": "__R39_BIND_BACKUP_ESC__\\lord-varangian\\remaining_actions_r39\\inspection\\body_v6\\Lord_R39_Building_Inspection.blend",
+        "sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050"
+      },
+      "spec_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\SPEC.json",
+      "spec_sha256": "e0c428c6039deb90fe96a98a49a3a48f7b44d8899fda7797e88c442825e2c61b",
+      "freeze_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\FREEZE.json",
+      "freeze_sha256": "39a9b1ef56fe0357e2ae418e0a7b6928fc8abfd609fe8cb75a18b9565795d662",
+      "media_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\MEDIA.json",
+      "media_sha256": "736fa97a4fde800d26d661d9ce9572d26c72b79e088d13fc326a1974dda65b80",
+      "render_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\RENDER.json",
+      "render_sha256": "a03a2bda2234e5e1146f8f5088066d3441bdb9fde4e1b41c9ce6606823893658",
+      "clips": {
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\front_quarter\\inspection_source_front_quarter.mp4": "0aad9a70635163c939a5a3a028a837309f74dcfb80cb8c9309fd21fd351edf9b",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\rear_quarter\\inspection_source_rear_quarter.mp4": "0fb4c67567303cbe001bc0cdeed8606ae68b11c6b9a5370b519914343405905e",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\right_side\\inspection_source_right_side.mp4": "6f44766290ee01d5a539f9a323e9f670fe355b561343b7d70a15acbad7d02dae"
+      },
+      "output_frames": 98,
+      "original_output_clock": [
+        {
+          "scene_frame": 0.0,
+          "elapsed_seconds": 0.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 2.0,
+          "elapsed_seconds": 0.03333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 4.0,
+          "elapsed_seconds": 0.06666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 6.0,
+          "elapsed_seconds": 0.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 8.0,
+          "elapsed_seconds": 0.13333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 10.0,
+          "elapsed_seconds": 0.16666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 12.0,
+          "elapsed_seconds": 0.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 14.0,
+          "elapsed_seconds": 0.23333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 16.0,
+          "elapsed_seconds": 0.26666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 18.0,
+          "elapsed_seconds": 0.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 20.0,
+          "elapsed_seconds": 0.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 22.0,
+          "elapsed_seconds": 0.36666666666666664,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 24.0,
+          "elapsed_seconds": 0.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 26.0,
+          "elapsed_seconds": 0.43333333333333335,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 28.0,
+          "elapsed_seconds": 0.4666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 30.0,
+          "elapsed_seconds": 0.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 32.0,
+          "elapsed_seconds": 0.5333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 34.0,
+          "elapsed_seconds": 0.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 36.0,
+          "elapsed_seconds": 0.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 38.0,
+          "elapsed_seconds": 0.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 40.0,
+          "elapsed_seconds": 0.6666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 42.0,
+          "elapsed_seconds": 0.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 44.0,
+          "elapsed_seconds": 0.7333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 46.0,
+          "elapsed_seconds": 0.7666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 48.0,
+          "elapsed_seconds": 0.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 50.0,
+          "elapsed_seconds": 0.8333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 52.0,
+          "elapsed_seconds": 0.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 54.0,
+          "elapsed_seconds": 0.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 56.0,
+          "elapsed_seconds": 0.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 58.0,
+          "elapsed_seconds": 0.9666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 60.0,
+          "elapsed_seconds": 1.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 62.0,
+          "elapsed_seconds": 1.0333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 64.0,
+          "elapsed_seconds": 1.0666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 66.0,
+          "elapsed_seconds": 1.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 68.0,
+          "elapsed_seconds": 1.1333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 70.0,
+          "elapsed_seconds": 1.1666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 72.0,
+          "elapsed_seconds": 1.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 74.0,
+          "elapsed_seconds": 1.2333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 76.0,
+          "elapsed_seconds": 1.2666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 78.0,
+          "elapsed_seconds": 1.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 80.0,
+          "elapsed_seconds": 1.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 82.0,
+          "elapsed_seconds": 1.3666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 84.0,
+          "elapsed_seconds": 1.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 86.0,
+          "elapsed_seconds": 1.4333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 88.0,
+          "elapsed_seconds": 1.4666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 90.0,
+          "elapsed_seconds": 1.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 92.0,
+          "elapsed_seconds": 1.5333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 94.0,
+          "elapsed_seconds": 1.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 96.0,
+          "elapsed_seconds": 1.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 98.0,
+          "elapsed_seconds": 1.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 100.0,
+          "elapsed_seconds": 1.6666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 102.0,
+          "elapsed_seconds": 1.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 104.0,
+          "elapsed_seconds": 1.7333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 106.0,
+          "elapsed_seconds": 1.7666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 108.0,
+          "elapsed_seconds": 1.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 110.0,
+          "elapsed_seconds": 1.8333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 112.0,
+          "elapsed_seconds": 1.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 114.0,
+          "elapsed_seconds": 1.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 116.0,
+          "elapsed_seconds": 1.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 118.0,
+          "elapsed_seconds": 1.9666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 120.0,
+          "elapsed_seconds": 2.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 122.0,
+          "elapsed_seconds": 2.033333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 124.0,
+          "elapsed_seconds": 2.066666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 126.0,
+          "elapsed_seconds": 2.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 128.0,
+          "elapsed_seconds": 2.1333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 130.0,
+          "elapsed_seconds": 2.1666666666666665,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 132.0,
+          "elapsed_seconds": 2.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 134.0,
+          "elapsed_seconds": 2.2333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.2666666666666666,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.3,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.3333333333333335,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.3666666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.4,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.433333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.466666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.5,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.533333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.566666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.6,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.6333333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.6666666666666665,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.7,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.7333333333333334,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.7666666666666666,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.8,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.8333333333333335,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.8666666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.9,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.933333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 2.966666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.0,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.033333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.066666666666667,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.1,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.1333333333333333,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.1666666666666665,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.2,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        },
+        {
+          "scene_frame": 135,
+          "elapsed_seconds": 3.2333333333333334,
+          "is_final_hold": true,
+          "note": "complete action final pose held; actor/cape sample is original final"
+        }
+      ],
+      "cape_status": "body_only_diagnostic"
+    },
+    "rest": {
+      "kind": "rest",
+      "source": {
+        "path": "__R39_BIND_BACKUP_ESC__\\lord-varangian\\remaining_actions_r39\\existing_actions\\rest_actor_v1\\Lord_R39_Current_Rest_Actor.blend",
+        "sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6"
+      },
+      "spec_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\SPEC.json",
+      "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+      "freeze_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\FREEZE.json",
+      "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+      "media_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\MEDIA.json",
+      "media_sha256": "4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075",
+      "render_path": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\RENDER.json",
+      "render_sha256": "e3610caff2420cf4a0be6aff8ddc076565ff6ade1fbdcefb29f8283ad78ef59d",
+      "clips": {
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\front_quarter\\rest_eevee32_motion_review_front_quarter.mp4": "1d810886fdbb22c5cee1b7ac0eef42674f68d108661c21208d8b9c63124e2cf4",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\rear_quarter\\rest_eevee32_motion_review_rear_quarter.mp4": "b2396b3761a795ae101791d6ae10208ca5b0f7e257a6ca3d50d39f909cbf5d37",
+        "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\signature_memory\\rest_eevee_motion_v1\\review\\right_side\\rest_eevee32_motion_review_right_side.mp4": "7d583f0f6f4a52c8e19a0e203f0b82bef9b3c10e5707b13d0a63f22b918a1188"
+      },
+      "output_frames": 90,
+      "original_output_clock": [
+        {
+          "scene_frame": 240.0,
+          "elapsed_seconds": 0.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 242.0,
+          "elapsed_seconds": 0.03333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 244.0,
+          "elapsed_seconds": 0.06666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 246.0,
+          "elapsed_seconds": 0.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 248.0,
+          "elapsed_seconds": 0.13333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 250.0,
+          "elapsed_seconds": 0.16666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 252.0,
+          "elapsed_seconds": 0.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 254.0,
+          "elapsed_seconds": 0.23333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 256.0,
+          "elapsed_seconds": 0.26666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 258.0,
+          "elapsed_seconds": 0.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 260.0,
+          "elapsed_seconds": 0.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 262.0,
+          "elapsed_seconds": 0.36666666666666664,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 264.0,
+          "elapsed_seconds": 0.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 266.0,
+          "elapsed_seconds": 0.43333333333333335,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 268.0,
+          "elapsed_seconds": 0.4666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 270.0,
+          "elapsed_seconds": 0.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 272.0,
+          "elapsed_seconds": 0.5333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 274.0,
+          "elapsed_seconds": 0.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 276.0,
+          "elapsed_seconds": 0.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 278.0,
+          "elapsed_seconds": 0.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 280.0,
+          "elapsed_seconds": 0.6666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 282.0,
+          "elapsed_seconds": 0.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 284.0,
+          "elapsed_seconds": 0.7333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 286.0,
+          "elapsed_seconds": 0.7666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 288.0,
+          "elapsed_seconds": 0.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 290.0,
+          "elapsed_seconds": 0.8333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 292.0,
+          "elapsed_seconds": 0.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 294.0,
+          "elapsed_seconds": 0.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 296.0,
+          "elapsed_seconds": 0.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 298.0,
+          "elapsed_seconds": 0.9666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 300.0,
+          "elapsed_seconds": 1.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 302.0,
+          "elapsed_seconds": 1.0333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 304.0,
+          "elapsed_seconds": 1.0666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 306.0,
+          "elapsed_seconds": 1.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 308.0,
+          "elapsed_seconds": 1.1333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 310.0,
+          "elapsed_seconds": 1.1666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 312.0,
+          "elapsed_seconds": 1.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 314.0,
+          "elapsed_seconds": 1.2333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 316.0,
+          "elapsed_seconds": 1.2666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 318.0,
+          "elapsed_seconds": 1.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 320.0,
+          "elapsed_seconds": 1.3333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 322.0,
+          "elapsed_seconds": 1.3666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 324.0,
+          "elapsed_seconds": 1.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 326.0,
+          "elapsed_seconds": 1.4333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 328.0,
+          "elapsed_seconds": 1.4666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 330.0,
+          "elapsed_seconds": 1.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 332.0,
+          "elapsed_seconds": 1.5333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 334.0,
+          "elapsed_seconds": 1.5666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 336.0,
+          "elapsed_seconds": 1.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 338.0,
+          "elapsed_seconds": 1.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 340.0,
+          "elapsed_seconds": 1.6666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 342.0,
+          "elapsed_seconds": 1.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 344.0,
+          "elapsed_seconds": 1.7333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 346.0,
+          "elapsed_seconds": 1.7666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 348.0,
+          "elapsed_seconds": 1.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 350.0,
+          "elapsed_seconds": 1.8333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 352.0,
+          "elapsed_seconds": 1.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 354.0,
+          "elapsed_seconds": 1.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 356.0,
+          "elapsed_seconds": 1.9333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 358.0,
+          "elapsed_seconds": 1.9666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 360.0,
+          "elapsed_seconds": 2.0,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 362.0,
+          "elapsed_seconds": 2.033333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 364.0,
+          "elapsed_seconds": 2.066666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 366.0,
+          "elapsed_seconds": 2.1,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 368.0,
+          "elapsed_seconds": 2.1333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 370.0,
+          "elapsed_seconds": 2.1666666666666665,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 372.0,
+          "elapsed_seconds": 2.2,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 374.0,
+          "elapsed_seconds": 2.2333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 376.0,
+          "elapsed_seconds": 2.2666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 378.0,
+          "elapsed_seconds": 2.3,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 380.0,
+          "elapsed_seconds": 2.3333333333333335,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 382.0,
+          "elapsed_seconds": 2.3666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 384.0,
+          "elapsed_seconds": 2.4,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 386.0,
+          "elapsed_seconds": 2.433333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 388.0,
+          "elapsed_seconds": 2.466666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 390.0,
+          "elapsed_seconds": 2.5,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 392.0,
+          "elapsed_seconds": 2.533333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 394.0,
+          "elapsed_seconds": 2.566666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 396.0,
+          "elapsed_seconds": 2.6,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 398.0,
+          "elapsed_seconds": 2.6333333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 400.0,
+          "elapsed_seconds": 2.6666666666666665,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 402.0,
+          "elapsed_seconds": 2.7,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 404.0,
+          "elapsed_seconds": 2.7333333333333334,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 406.0,
+          "elapsed_seconds": 2.7666666666666666,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 408.0,
+          "elapsed_seconds": 2.8,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 410.0,
+          "elapsed_seconds": 2.8333333333333335,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 412.0,
+          "elapsed_seconds": 2.8666666666666667,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 414.0,
+          "elapsed_seconds": 2.9,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 416.0,
+          "elapsed_seconds": 2.933333333333333,
+          "note": "continuous original scene time"
+        },
+        {
+          "scene_frame": 418.0,
+          "elapsed_seconds": 2.966666666666667,
+          "note": "continuous original scene time"
+        }
+      ],
+      "cape_status": "body_only_diagnostic"
+    }
+  },
+  "selected_completed_overviews": {
+    "calm": {
+      "receipt": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\overview_calm_v1\\OVERVIEW.json",
+      "receipt_sha256": "38ededd7d92e8fef6312ebe78da197b0255dea5ba4deee2911b27be0f9444723",
+      "movie": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\calm_walk_body_v5_retry2_source_v1\\review\\overview_calm_v1\\Lord_R39_Calm_Walk_Three_Angles.mp4",
+      "movie_sha256": "64919604b76bc319f4d9a13675716bbdd1bdbab995281456687b87df5ee69c46"
+    },
+    "inspection": {
+      "receipt": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\overview_inspection_v1\\OVERVIEW.json",
+      "receipt_sha256": "82ee6f9a7b094aafbb3c561ee516d72d363b70945032a97af31368605cbf3300",
+      "movie": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\inspection_body_v6_source_v4\\review\\overview_inspection_v1\\inspection_v1_Three_Angles.mp4",
+      "movie_sha256": "621e665282389d5384e44b162f019271612ca80f248d0f1b32d8b3cd04775a02"
+    }
+  },
+  "font": "__R39_BIND_WINDOWS_ESC__\\Fonts\\arial.ttf",
+  "font_sha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a",
+  "codecs": {
+    "__R39_BIND_USER_ESC__\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "__R39_BIND_USER_ESC__\\AppData\\Local\\Programs\\youtube-dl-gui\\resources\\app.asar.unpacked\\binaries\\ffprobe.exe": "ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec"
+  },
+  "runtime": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "python_executable_sha256": "5341746f92483a93e44c313de830f2fba2956f0759094404a16b2fed06c9a2ed",
+    "numpy_version": "2.5.1",
+    "pillow_version": "12.2.0"
+  },
+  "exact_composition_contract": {
+    "action_order": [
+      "calm",
+      "inspection",
+      "rest"
+    ],
+    "reel_segment_start_frames": [
+      0,
+      60,
+      158
+    ],
+    "reel_segment_frame_counts": [
+      60,
+      98,
+      90
+    ],
+    "reel_frames": 248,
+    "reel_duration_seconds": 8.266666666666667,
+    "fps": 30,
+    "rest_overview_dimensions": [
+      1440,
+      624
+    ],
+    "reel_dimensions": [
+      1440,
+      688
+    ],
+    "body_panels": [
+      480,
+      576
+    ],
+    "body_panel_order": [
+      "front_quarter",
+      "rear_quarter",
+      "right_side"
+    ],
+    "reel_body_y": [
+      112,
+      688
+    ],
+    "inspection_existing_final_hold": {
+      "local_start_frame": 68,
+      "frames": 30,
+      "scene_frame": 135
+    },
+    "new_holds_added": 0,
+    "source_order_speed_changed": false,
+    "body_only_cape_absent": true,
+    "rest_different_eevee_lighting": true,
+    "inspection_diagnostic_contacts_pending": true
+  },
+  "writable_output_only": "__R39_BIND_WORK_ESC__\\Lord_Remaining_Actions_R39\\media\\review_reel_v1\\timing_fix_v2",
+  "estimated_output_mebibytes_maximum": 30,
+  "native_launches": 0,
+  "native_source_writes": 0,
+  "native_solves": 0,
+  "limits": "Existing body-motion drafts only. No newly completed animation/cape or native/game/author approval. H264 recompression is bounded pixel deviation, not bit-identical movie bytes. Native existing receipts/source scenes read/hashed only; no Blender process launched."
+}

@@ -1,0 +1,43 @@
+--- frozen_v1/build.py
++++ timing_fix_v2/build.py
+@@ -14,10 +14,11 @@
+ from PIL import Image, ImageDraw, ImageFont
+ 
+ OWN = Path(__file__).resolve().parent
+-MEDIA = OWN.parent
++MEDIA = OWN.parents[1]
+ UNIT = MEDIA.parent
+ ROOT = Path('__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39')
+-OUT = ROOT / 'media/review_reel_v1'
++OUT = ROOT / 'media/review_reel_v1/timing_fix_v2'
++REST_SOURCE = ROOT / 'media/review_reel_v1'
+ ORDER = ('front_quarter', 'rear_quarter', 'right_side')
+ PANEL = (480, 576)
+ OVERVIEW = (1440, 624)
+@@ -144,7 +145,7 @@
+ 
+ 
+ def options(count):
+-    return ['-fps_mode', 'passthrough', '-frames:v', str(count), '-an', '-c:v', 'libx264', '-threads', '2',
++    return ['-r', '30', '-enc_time_base', '1:30', '-fps_mode', 'passthrough', '-frames:v', str(count), '-an', '-c:v', 'libx264', '-threads', '2',
+             '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart']
+ 
+@@ -311,7 +312,7 @@
+         require(record['source_media_receipt_sha256'] == sha(actions[kind]['media_path']), 'Source overview/MEDIA binding drift')
+         probe(movie, OVERVIEW, COUNTS[kind])
+         overviews[kind], overview_records[kind] = movie, {'path': str(path), 'sha256': digest}
+-    rest_path = OUT / 'REST_OVERVIEW.json'
++    rest_path = REST_SOURCE / 'REST_OVERVIEW.json'
+     rest = read(rest_path)
+     overviews['rest'] = Path(rest['video'])
+     require(sha(overviews['rest']) == rest['video_sha256'] and rest['source']['media_sha256'] == EXPECTED_MEDIA['rest'],
+@@ -384,7 +385,7 @@
+     own_freeze = read(OWN / 'FREEZE.json')
+     require(own_freeze['recipe_sha256'] == sha(Path(__file__)), 'Own frozen composition recipe drift')
+     require(sha(FONT) == own_freeze['font_sha256'], 'Frozen caption font changed')
+-    require(OUT.resolve().parent == (ROOT / 'media').resolve() and not OUT.is_symlink(), 'Only assigned output root is writable')
++    require(OUT.resolve().parent == (ROOT / 'media/review_reel_v1').resolve() and not OUT.is_symlink(), 'Only assigned output root is writable')
+     for path, digest in DEPENDENCIES.items():
+         require(sha(path) == digest, 'Frozen dependency changed')
+     for path in (FF, PROBE):

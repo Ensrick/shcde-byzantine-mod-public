@@ -1,0 +1,47 @@
+"""Read-only existing source/media preflight and new owned composition freeze."""
+from datetime import datetime, timezone
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build as b
+
+actions = {kind: b.load_action(kind) for kind in ('calm', 'inspection', 'rest')}
+for path in (b.FF, b.PROBE):
+    b.require(b.sha(path) == b.common.EXPECTED_BINARIES[str(path)], 'Pinned codec changed')
+overviews = {}
+for kind, (path, digest, movie_digest) in b.EXPECTED_OVERVIEW.items():
+    b.require(b.sha(path) == digest, 'Selected source overview receipt changed')
+    record = b.read(path)
+    b.require(b.sha(record['video']) == record['video_sha256'] == movie_digest, 'Selected existing overview drift')
+    b.probe(Path(record['video']), b.OVERVIEW, b.COUNTS[kind])
+    overviews[kind] = {'receipt': str(path), 'receipt_sha256': digest,
+                       'movie': record['video'], 'movie_sha256': movie_digest}
+result = {
+    'status': 'FROZEN EXISTING COMPLETED BODY INPUTS; OFFLINE COMPOSITION ONLY',
+    'created_utc': datetime.now(timezone.utc).isoformat(),
+    'recipe': str(b.OWN / 'build.py'), 'recipe_sha256': b.sha(b.OWN / 'build.py'),
+    'freeze_helper_sha256': b.sha(Path(__file__)),
+    'read_only_dependencies': {str(path): digest for path, digest in b.DEPENDENCIES.items()},
+    'sources': {kind: b.input_summary(action) for kind, action in actions.items()},
+    'selected_completed_overviews': overviews,
+    'font': str(b.FONT), 'font_sha256': b.sha(b.FONT),
+    'codecs': {str(path): b.sha(path) for path in (b.FF, b.PROBE)},
+    'runtime': {'python': sys.version, 'python_executable_sha256': b.sha(sys.executable),
+                'numpy_version': b.np.__version__, 'pillow_version': b.Image.__version__},
+    'exact_composition_contract': {'action_order': ['calm', 'inspection', 'rest'],
+                                   'reel_segment_start_frames': [0, 60, 158],
+                                   'reel_segment_frame_counts': [60, 98, 90],
+                                   'reel_frames': 248, 'reel_duration_seconds': 248 / 30,
+                                   'fps': 30, 'rest_overview_dimensions': [1440, 624],
+                                   'reel_dimensions': [1440, 688], 'body_panels': [480, 576],
+                                   'body_panel_order': list(b.ORDER), 'reel_body_y': [112, 688],
+                                   'inspection_existing_final_hold': {'local_start_frame': 68, 'frames': 30, 'scene_frame': 135},
+                                   'new_holds_added': 0, 'source_order_speed_changed': False,
+                                   'body_only_cape_absent': True, 'rest_different_eevee_lighting': True,
+                                   'inspection_diagnostic_contacts_pending': True},
+    'writable_output_only': str(b.OUT), 'estimated_output_mebibytes_maximum': 30,
+    'native_launches': 0, 'native_source_writes': 0, 'native_solves': 0,
+    'limits': 'Existing body-motion drafts only. No newly completed animation/cape or native/game/author approval. H264 recompression is bounded pixel deviation, not bit-identical movie bytes. Native existing receipts/source scenes read/hashed only; no Blender process launched.',
+}
+b.write_new(b.OWN / 'FREEZE.json', result)
+print('EXACT INPUT/RECIPE COMPOSITION FREEZE', b.sha(b.OWN / 'FREEZE.json'), flush=True)

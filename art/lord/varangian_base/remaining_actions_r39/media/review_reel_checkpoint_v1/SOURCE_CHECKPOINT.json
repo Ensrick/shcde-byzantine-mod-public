@@ -1,0 +1,265 @@
+{
+  "status": "PREPARED EXACT REVERSIBLE R39 REEL SOURCE CHECKPOINT; AUTHOR REVIEW PENDING",
+  "archive_files": 36,
+  "payload_bytes": 1041395,
+  "originals_hash_rechecked": 36,
+  "originals_unchanged": true,
+  "archive_and_receipt_files": [
+    {
+      "path": "files/evidence/FINAL_REEL.json.snap",
+      "sha256": "9a1e4372cc0563baa0ab564c86ebb3ba593dcae37dc30ecfd6d26e2e2fa35a91",
+      "bytes": 532533
+    },
+    {
+      "path": "files/evidence/finalize.log.snap",
+      "sha256": "fb4287afd66242bb9523a23ed3a2290a936871d44644c9e122841c9e94bbc144",
+      "bytes": 253
+    },
+    {
+      "path": "files/evidence/FINALIZE_EXIT.json.snap",
+      "sha256": "d513fafa82d6306a7dbf31f5a2ccafed365f05424d3f412de9d9075c964d14c2",
+      "bytes": 202
+    },
+    {
+      "path": "files/evidence/reel_build.log.snap",
+      "sha256": "fabe6e7344d744f81b1ec070805c09a78cd47ac3fd6fedea9ffb8ea85dc0e0d5",
+      "bytes": 1757
+    },
+    {
+      "path": "files/evidence/reel_EXIT.json.snap",
+      "sha256": "05b7b03e132c85f6f67526683852cb0417c770d5aed585a1c8b09ded8aa16f4f",
+      "bytes": 221
+    },
+    {
+      "path": "files/evidence/rest_build.log.snap",
+      "sha256": "6da96b8422cbaf3c35d464bccccc93e9d6a36533fe2f35083c7d379522690eb6",
+      "bytes": 178
+    },
+    {
+      "path": "files/evidence/rest_EXIT.json.snap",
+      "sha256": "9ea8e3c23af99078903930b526380a289806d003c92f1da00161c19f49dedc7c",
+      "bytes": 221
+    },
+    {
+      "path": "files/evidence/REST_OVERVIEW.json.snap",
+      "sha256": "9cb869d373762f2828784dc789fd62245d5cd2a64a003e18b4ec8503c0ba7b16",
+      "bytes": 162453
+    },
+    {
+      "path": "files/evidence/timing_fix_v2/EXIT.json.snap",
+      "sha256": "3baf8a37521f4d18f7dd8b317721db244bfd8141619e799be3017f0b65219bfa",
+      "bytes": 202
+    },
+    {
+      "path": "files/evidence/timing_fix_v2/reel_build.log.snap",
+      "sha256": "8bd1e8b74357eb69ccc71b527ad40848a072c64908a4598171f2b4b66104d9b3",
+      "bytes": 1439
+    },
+    {
+      "path": "files/evidence/timing_fix_v3/EXIT.json.snap",
+      "sha256": "2c6740d6cca48f78b5881317159da2aea09f6082fd0eb5ab1f8c3302c34bf07a",
+      "bytes": 202
+    },
+    {
+      "path": "files/evidence/timing_fix_v3/reel_build.log.snap",
+      "sha256": "109bca2c48ba9d76ce982c529b65ef08ae043f5adb5f4320fe689f581ab6dca7",
+      "bytes": 1841
+    },
+    {
+      "path": "files/helpers/common.py.snap",
+      "sha256": "a832e7fdddb7f0f0c664aef306278b41edce936bb3744cba04adf3915f39029d",
+      "bytes": 9689
+    },
+    {
+      "path": "files/helpers/common_eevee.py.snap",
+      "sha256": "944c57001f652d31296c534781649ac4e73a063421ed6c5b55ba225a8b9c48fe",
+      "bytes": 9924
+    },
+    {
+      "path": "files/helpers/pixel_guard.py.snap",
+      "sha256": "b6dcb6ccdfeea73c0878a86fc33a902d9df08297c0f515b369de2e731420dddd",
+      "bytes": 2954
+    },
+    {
+      "path": "files/source/build.py.snap",
+      "sha256": "34e3d23b7129a6f25982b09d0bf5196e2acc8a5b28b48e72b27f7b7680857c52",
+      "bytes": 23140
+    },
+    {
+      "path": "files/source/DELIVERY_FREEZE.json.snap",
+      "sha256": "fab12e5e5f6aa4cd25f3cd014fa854fe263167005e0db0aa5d509b9609d5e0b7",
+      "bytes": 11113
+    },
+    {
+      "path": "files/source/DISPLAY_CLASSIFICATION_BINDING.json.snap",
+      "sha256": "540d3cac30265454c97a9d33788471766c857bfc2783a15c7adac04509d9450a",
+      "bytes": 893
+    },
+    {
+      "path": "files/source/finalize.py.snap",
+      "sha256": "f258c348a31b36d234b1eb344db909c74c4d3bd5916fb1999d76d9f3b00fc08c",
+      "bytes": 6728
+    },
+    {
+      "path": "files/source/FREEZE.json.snap",
+      "sha256": "b03e1c281b6416c2cb8025ebf3b1a557fc323bcfb65271dba7c852f5f7494007",
+      "bytes": 49161
+    },
+    {
+      "path": "files/source/PIXEL_REVIEW.json.snap",
+      "sha256": "e2701bd08a569683af0be2a5c2dd47fa79db05863b82dad082321dac148577bc",
+      "bytes": 13064
+    },
+    {
+      "path": "files/source/prepare_encoder_fork.py.snap",
+      "sha256": "84e9e01a2b49e156ba57d5bb66cc5c345ebfbef62eb4260e2a89023090e4bfc8",
+      "bytes": 818
+    },
+    {
+      "path": "files/source/prepare_freeze.py.snap",
+      "sha256": "04c6d00ff37aa565bda281650fa81b09d04837de1efb8ae2ecd26af5bd04d2bd",
+      "bytes": 3362
+    },
+    {
+      "path": "files/source/prepare_timing_fork.py.snap",
+      "sha256": "b961c2e42dde1c0a925466a8c14b944a5cf5f353189dc41d638b4838960d7cda",
+      "bytes": 2482
+    },
+    {
+      "path": "files/source/REEL_INDEX.md.snap",
+      "sha256": "8b279c72287d39166dcdf6e20aa2446483fd4a1e8781fc73b4a5142b49b998f7",
+      "bytes": 3270
+    },
+    {
+      "path": "files/source/seal_delivery.py.snap",
+      "sha256": "11e7311766ec1187a0d6c6915890ccf1244241ab6b641487c2cc2e2523297339",
+      "bytes": 10633
+    },
+    {
+      "path": "files/source/timing_fix_v2/build.py.snap",
+      "sha256": "bd57907af7614dcc0ac1470dacd1cf9c5d6a9f05c27a1a5f3db5cc1cc9365d5d",
+      "bytes": 23263
+    },
+    {
+      "path": "files/source/timing_fix_v2/DERIVATION.json.snap",
+      "sha256": "cfa34ab50d82707a7ee30cad7f1e0e8cce882ac27971a5a8b1e9f5508388807e",
+      "bytes": 618
+    },
+    {
+      "path": "files/source/timing_fix_v2/FREEZE.json.snap",
+      "sha256": "73aec40b08373688b690ef3ba12a8ddf5a01df0c678779cb7e8a9a53d696e0e0",
+      "bytes": 49206
+    },
+    {
+      "path": "files/source/timing_fix_v2/prepare_freeze.py.snap",
+      "sha256": "754507fa3bedeef0f907c0053c2e1939306cb7ff07484d9d3667044a4909285a",
+      "bytes": 3377
+    },
+    {
+      "path": "files/source/timing_fix_v2/V1_TO_V2.diff.snap",
+      "sha256": "baebff0fbc83c86029456591a29bcccb7ab742478295432d90c0eaaedade2b5e",
+      "bytes": 2289
+    },
+    {
+      "path": "files/source/timing_fix_v3/build.py.snap",
+      "sha256": "bace20f548302eda25f457e6b05cf64a6570bcd3c95a8d382e0c35dbf6e077fd",
+      "bytes": 23251
+    },
+    {
+      "path": "files/source/timing_fix_v3/FREEZE.json.snap",
+      "sha256": "d309fff8881c4e7da023dc20e4d7c551aff744d98eeecf51c2b26763a6299844",
+      "bytes": 49206
+    },
+    {
+      "path": "files/source/timing_fix_v3/prepare_freeze.py.snap",
+      "sha256": "784a7fa816852c6103e9c01a7baa2e6133616c88b8f63551f1f775d3c6a3c8e7",
+      "bytes": 3377
+    },
+    {
+      "path": "files/transport/probe.py.snap",
+      "sha256": "c09add753ad53a006000c9b53073b8ad8a1e0c9c8b9ac9f7485bc82a96774abc",
+      "bytes": 14003
+    },
+    {
+      "path": "files/transport/TRANSPORT_AUDIT.json.snap",
+      "sha256": "3abeefe8f7ffef5c11812fe5f40791a66c2a90ac29800fef3b09bf319f9dad53",
+      "bytes": 24072
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha256": "276a854114421e4e37049ae43a141a5f99fd5425a650e89020780b2ee64849a7",
+      "bytes": 321333
+    },
+    {
+      "path": "prepare_archive.py",
+      "sha256": "3cb422c6aa668193bb1ff750679e6c77a7a4e9b21a48ecdbf2d759dcd9abe862",
+      "bytes": 6340
+    },
+    {
+      "path": "README.md",
+      "sha256": "9564a43f68efef8f175056975efb30d1316bb2d88df90c6467fbba40c2337ea6",
+      "bytes": 4319
+    },
+    {
+      "path": "RECOVERY_TEST.json",
+      "sha256": "e71624efe1e7cd056764d82d75762a80e71d35125f6d6ccd2e81ed059e036994",
+      "bytes": 1279
+    },
+    {
+      "path": "restore.py",
+      "sha256": "b69fb09b24b557bd5402f7b7882c3c319a51f2a2e563ee935c5bff688cc7d837",
+      "bytes": 2292
+    },
+    {
+      "path": "TEST_FIXTURE_INCIDENT.json",
+      "sha256": "2b186cb5b34c11dd6471fbc6fd71feefe6c86d9ae2b0e255a3a30ab1d88ed432",
+      "bytes": 1365
+    },
+    {
+      "path": "test_restore.py",
+      "sha256": "7616f7d7d7da3973d8868ac4d8d6ef7b376b6f62d1a2dd40821b5782d0ff7b28",
+      "bytes": 4031
+    },
+    {
+      "path": "test_restore_baseline.py.snap",
+      "sha256": "8df5c8fc56930780af1e5ea9694577cd4eeda4a5104fc7831d8570db4d7d0ef8",
+      "bytes": 3726
+    }
+  ],
+  "manifest_sha256": "276a854114421e4e37049ae43a141a5f99fd5425a650e89020780b2ee64849a7",
+  "recovery_receipt_sha256": "e71624efe1e7cd056764d82d75762a80e71d35125f6d6ccd2e81ed059e036994",
+  "local_bindings_external": true,
+  "raw_media_native_assets_tracked": false,
+  "original_delivery_freeze_sha256": "42930da7ac24e3b87e7f49d46c4009fcd2edcbb7fb91e5ebb37389684ef9a70b",
+  "actual_final_reel_sha256": "dc5fdaba59eb78819852fafd107edebe1a9ec49d7d0550ffa35d360a4d7a4a24",
+  "final_reel_receipt_sha256": "331c33f4ae397e2178c80da0600c5cf24748c4fda057459f6f63c263cf9942a3",
+  "independent_transport_sha256": "ea145dfb832fcad70325f466ac2af85739f3fd29526123fc21e454075c7f62c2",
+  "independent_transport_probe_sha256": "db9e21877e5a4644a5e7b690270a4e707ef994f9ebe38299c4f5ea226b2d1494",
+  "generator_at_copy_sha256": "0a08d4823a8d1818cc4892eaf2062d6229a1e1df20b3bcfa1d27bd3702e47370",
+  "generator_current_sha256": "3cb422c6aa668193bb1ff750679e6c77a7a4e9b21a48ecdbf2d759dcd9abe862",
+  "generator_after_copy_change": "Only the optional private-data sentinel was narrowed after copying to avoid the personal-path checker flagging its own sentinel text. No source, payload, manifest, restoration or original hash changed.",
+  "recovery": {
+    "files_exact": 36,
+    "python_syntax": 14,
+    "fresh_restore": true,
+    "wrong_used_binding_refused": true,
+    "corrupt_payload_refused": true,
+    "occupied_target_refused": true,
+    "restorer_unchanged": true
+  },
+  "actual_reel": {
+    "frames": 248,
+    "fps": 30,
+    "seconds": 8.266666666666667,
+    "panel_checks": 744,
+    "distinct_png_paths": 657,
+    "original_inspection_hold_retained": true,
+    "new_action_frames_added": 0
+  },
+  "scope": "Archival source recovery, reviewed offline body media and independent transport proof; no native/cape/contacts/appearance/author/game acceptance.",
+  "privacy_check": "Owned archive user-path scan and repository tools/check_personal_paths.ps1 -Staged passed; complete exact committed diff checked during commit window.",
+  "native_launches": 0,
+  "game_launches": 0,
+  "desktop_operations": 0,
+  "original_source_writes": 0
+}

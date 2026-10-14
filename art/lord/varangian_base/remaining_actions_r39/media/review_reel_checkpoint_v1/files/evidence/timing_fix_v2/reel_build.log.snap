@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v2\build.py", line 403, in <module>
+    main()
+    ~~~~^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v2\build.py", line 399, in main
+    build_reel()
+    ~~~~~~~~~~^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v2\build.py", line 342, in build_reel
+    run(command)
+    ~~~^^^^^^^^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v2\build.py", line 99, in run
+    require(result.returncode == 0, 'Offline codec refusal: ' + result.stderr.decode(errors='replace'))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v2\build.py", line 58, in require
+    raise RuntimeError(message)
+RuntimeError: Offline codec refusal: [vost#0:0/libx264 @ 000002031cb8ccc0] One of -r/-fpsmax was specified together a non-CFR -vsync/-fps_mode. This is contradictory.
+
+Error opening output file __R39_BIND_WORK_BSL__\Lord_Remaining_Actions_R39\media\review_reel_v1\timing_fix_v2\Lord_R39_Completed_Body_Previews.mp4.
+
+Error opening output files: Invalid argument
+
+

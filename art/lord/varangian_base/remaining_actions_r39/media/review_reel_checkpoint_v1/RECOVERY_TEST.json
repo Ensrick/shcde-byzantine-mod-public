@@ -1,0 +1,39 @@
+{
+  "status": "PASS EXACT REVERSIBLE RECOVERY AND3 REFUSALS",
+  "manifest_sha256": "276a854114421e4e37049ae43a141a5f99fd5425a650e89020780b2ee64849a7",
+  "restore_sha256": "b69fb09b24b557bd5402f7b7882c3c319a51f2a2e563ee935c5bff688cc7d837",
+  "test_sha256": "7616f7d7d7da3973d8868ac4d8d6ef7b376b6f62d1a2dd40821b5782d0ff7b28",
+  "original_files_exact": 36,
+  "python_syntax_checked": 14,
+  "calls": [
+    {
+      "case": "verify_all_exact_original_bytes",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "fresh_exact_byte_restoration",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "changed_binding_rejected_before_write",
+      "status": "PASS EXPECTED REFUSAL",
+      "exit_code": 1
+    },
+    {
+      "case": "occupied_target_rejected",
+      "status": "PASS EXPECTED REFUSAL",
+      "exit_code": 1
+    },
+    {
+      "case": "changed_payload_rejected_before_write",
+      "status": "PASS EXPECTED REFUSAL",
+      "exit_code": 1
+    }
+  ],
+  "archive_unchanged": true,
+  "native_launches": 0,
+  "source_saves": 0,
+  "limits": "Exact source-byte preservation/recovery only. External native assets/dependencies, actual imports, geometry, contacts, cloth and author review remain untested."
+}

@@ -1,0 +1,15 @@
+"""Use the actually tested encoder-only30Hz correction; keep both refused branches."""
+from pathlib import Path
+import hashlib
+OWN = Path(__file__).resolve().parent
+source = OWN / 'timing_fix_v2'
+out = OWN / 'timing_fix_v3'
+assert not out.exists()
+text = (source / 'build.py').read_text()
+assert "['-r', '30', '-enc_time_base', '1:30'" in text
+text = text.replace("['-r', '30', '-enc_time_base', '1:30'", "['-enc_time_base', '1:30'")
+text = text.replace('media/review_reel_v1/timing_fix_v2', 'media/review_reel_v1/timing_fix_v3')
+out.mkdir()
+(out / 'build.py').write_text(text, encoding='utf-8')
+(out / 'prepare_freeze.py').write_text((source / 'prepare_freeze.py').read_text().replace('TIMING-FIX V2', 'TIMING-FIX V3'), encoding='utf-8')
+print(hashlib.sha256((out / 'build.py').read_bytes()).hexdigest(), flush=True)

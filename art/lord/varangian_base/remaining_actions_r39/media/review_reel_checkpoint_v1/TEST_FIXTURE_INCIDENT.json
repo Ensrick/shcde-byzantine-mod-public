@@ -1,0 +1,17 @@
+{
+  "status": "REPRODUCED ARCHIVE TEST FIXTURE DEFECT; CORRECTED FIXTURE VERIFIED",
+  "scope": "Offline source recovery tests only; no original media/source/native change",
+  "baseline": "test_restore_baseline.py.snap",
+  "baseline_sha256": "8df5c8fc56930780af1e5ea9694577cd4eeda4a5104fc7831d8570db4d7d0ef8",
+  "baseline_first_declared_binding": "__R39_BIND_BACKUP_BSL__",
+  "actual_result": "Expected wrong-binding refusal instead returned exit0 and restored36 exact originals to the new owned wrong-binding target",
+  "cause": "The fixture changed the first declared root spelling, which no payload used. Reconstructed bytes were legitimately unchanged, so the restorer hash guard correctly accepted them.",
+  "baseline_preserved": true,
+  "correction": "Select the first marker actually used by a payload; retain established restorer and all original archives/hash protection unchanged",
+  "original_source_bytes_unchanged": true,
+  "failed_test_workspace_retained_external": true,
+  "new_fixture_results": "RECOVERY_TEST.json",
+  "actual_corrected_result": "36/36 exact source restore,14 Python syntax checks,and wrong-used-binding/corrupted-payload/occupied-target refusals passed",
+  "remaining_limits": "Source-byte recovery cannot approve restored runtime dependencies, body motion, contacts, appearance, cape or game integration",
+  "native_launches": 0
+}

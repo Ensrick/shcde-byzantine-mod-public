@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v3\build.py", line 403, in <module>
+    main()
+    ~~~~^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v3\build.py", line 399, in main
+    build_reel()
+    ~~~~~~~~~~^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v3\build.py", line 343, in build_reel
+    info, segment_errors, panel_errors, bindings = probe(movie, REEL, count), {}, {}, []
+                                                   ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v3\build.py", line 108, in probe
+    require(len(result['streams']) == 1 and stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p'
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            and (stream['width'], stream['height']) == size
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+            and stream['color_space'] == 'bt709' and stream['color_range'] == 'tv',
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'Movie format/clock/frame count changed: ' + str(path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "__R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\media\review_reel_v1\timing_fix_v3\build.py", line 58, in require
+    raise RuntimeError(message)
+RuntimeError: Movie format/clock/frame count changed: __R39_BIND_WORK_BSL__\Lord_Remaining_Actions_R39\media\review_reel_v1\timing_fix_v3\Lord_R39_Completed_Body_Previews.mp4

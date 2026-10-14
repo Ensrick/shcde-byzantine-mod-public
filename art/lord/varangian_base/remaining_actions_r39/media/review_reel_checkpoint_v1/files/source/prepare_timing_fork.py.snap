@@ -1,0 +1,39 @@
+"""Preserve refused frozen concat; fork only explicit encoder clock/output paths."""
+from pathlib import Path
+import hashlib
+import json
+import difflib
+
+OWN = Path(__file__).resolve().parent
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+freeze = json.loads((OWN / 'FREEZE.json').read_text())
+assert sha(OWN / 'build.py') == freeze['recipe_sha256']
+target = OWN / 'timing_fix_v2'
+assert not target.exists()
+target.mkdir()
+before = (OWN / 'build.py').read_text()
+text = before
+changes = [
+    ('MEDIA = OWN.parent', 'MEDIA = OWN.parents[1]'),
+    ("OUT = ROOT / 'media/review_reel_v1'", "OUT = ROOT / 'media/review_reel_v1/timing_fix_v2'\nREST_SOURCE = ROOT / 'media/review_reel_v1'"),
+    ("return ['-fps_mode', 'passthrough', '-frames:v'", "return ['-r', '30', '-enc_time_base', '1:30', '-fps_mode', 'passthrough', '-frames:v'"),
+    ("rest_path = OUT / 'REST_OVERVIEW.json'", "rest_path = REST_SOURCE / 'REST_OVERVIEW.json'"),
+    ("OUT.resolve().parent == (ROOT / 'media').resolve()", "OUT.resolve().parent == (ROOT / 'media/review_reel_v1').resolve()"),
+]
+for old, new in changes:
+    assert old in text, old
+    text = text.replace(old, new)
+(target / 'build.py').write_text(text, encoding='utf-8')
+freezer = (OWN / 'prepare_freeze.py').read_text().replace(
+    'FROZEN EXISTING COMPLETED BODY INPUTS; OFFLINE COMPOSITION ONLY',
+    'FROZEN TIMING-FIX V2; EXISTING COMPLETED BODY INPUTS; OFFLINE COMPOSITION ONLY')
+(target / 'prepare_freeze.py').write_text(freezer, encoding='utf-8')
+(target / 'V1_TO_V2.diff').write_text(''.join(difflib.unified_diff(before.splitlines(True), text.splitlines(True),
+                                      fromfile='frozen_v1/build.py', tofile='timing_fix_v2/build.py')), encoding='utf-8')
+record = {'failed_frozen_recipe_sha256': freeze['recipe_sha256'], 'new_recipe_sha256': sha(target / 'build.py'),
+          'new_output': '__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/timing_fix_v2',
+          'only_clock_change': 'Explicit30Hz encoder timebase/frame-rate with passthrough; no new input frames/holds/filtering/interpolation',
+          'completed_rest_overview_reused': '__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/REST_OVERVIEW.json',
+          'old_refused_movie_log_recipe_freeze_preserved': True}
+(target / 'DERIVATION.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+print('Fresh narrow timing fork', record['new_recipe_sha256'], flush=True)

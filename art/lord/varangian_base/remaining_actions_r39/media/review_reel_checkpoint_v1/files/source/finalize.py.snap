@@ -1,0 +1,92 @@
+"""Finalize the existing ordered concat with the verified nominal encoder clock, then inspect every frame."""
+from datetime import datetime, timezone
+from pathlib import Path
+import hashlib
+import importlib.util
+import itertools
+import json
+import sys
+
+OWN = Path(__file__).resolve().parent
+module_path = OWN / 'timing_fix_v3/build.py'
+assert hashlib.sha256(module_path.read_bytes()).hexdigest() == '663d9339ecac744f02ce231a9ebecb647a9e55041d470b313eca7e8af4fc972d'
+spec = importlib.util.spec_from_file_location('r39_final_composition_basis', module_path)
+b = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = b
+spec.loader.exec_module(b)
+OUT = b.ROOT / 'media/review_reel_v1'
+source = OUT / 'timing_fix_v3/Lord_R39_Completed_Body_Previews.mp4'
+target = OUT / 'Lord_R39_Completed_Body_Previews_Final.mp4'
+b.require(source.is_file() and not target.exists() and not (OUT / 'FINAL_REEL.json').exists(),
+          'Preserve refused source and previous final output')
+source_sha = b.sha(source)
+actions = {kind: b.load_action(kind) for kind in ('calm', 'inspection', 'rest')}
+overviews = {}
+for kind in ('calm', 'inspection'):
+    path, digest, movie_digest = b.EXPECTED_OVERVIEW[kind]
+    b.require(b.sha(path) == digest, 'Existing overview receipt changed')
+    record = b.read(path)
+    movie = Path(record['video'])
+    b.require(b.sha(movie) == record['video_sha256'] == movie_digest, 'Existing overview changed')
+    b.probe(movie, b.OVERVIEW, b.COUNTS[kind])
+    overviews[kind] = movie
+rest_path = OUT / 'REST_OVERVIEW.json'
+rest = b.read(rest_path)
+overviews['rest'] = Path(rest['video'])
+b.require(b.sha(overviews['rest']) == rest['video_sha256']
+          and rest['source']['media_sha256'] == b.EXPECTED_MEDIA['rest'], 'Existing correct rest overview drift')
+command = [str(b.FF), '-hide_banner', '-loglevel', 'error', '-nostdin', '-n', '-threads', '2', '-i', str(source),
+           '-enc_time_base', '1:30', '-fps_mode', 'passthrough', '-frames:v', '248', '-an',
+           '-c:v', 'libx264', '-threads', '2', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+           '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+           '-movflags', '+faststart', str(target)]
+b.run(command)
+info = b.probe(target, b.REEL, 248)
+sequence = [(kind, local) for kind in actions for local in range(b.COUNTS[kind])]
+labels = [f'Final reel{i}; {kind}:{local}; original30fps' for i, (kind, local) in enumerate(sequence)]
+sources = itertools.chain.from_iterable(b.decode(overviews[kind], b.OVERVIEW, b.COUNTS[kind]) for kind in actions)
+overview_errors, panel_errors, bindings = {}, {}, []
+for index, (decoded, original) in enumerate(zip(b.sheet_frames(b.decode(target, b.REEL, 248), 'final_reel', labels), sources, strict=True)):
+    kind, local = sequence[index]
+    overview_errors.setdefault(kind, []).append(float(b.np.abs(decoded[64:].astype(b.np.int16) - original.astype(b.np.int16)).mean()))
+    for column, view in enumerate(b.ORDER):
+        panel = decoded[112:, column * 480:(column + 1) * 480]
+        b.guard.uint8_rgb(panel)
+        reference, binding = b.original_png(actions[kind], view, local)
+        panel_errors.setdefault(kind + ':' + view, []).append(float(b.np.abs(panel.astype(b.np.int16) - reference.astype(b.np.int16)).mean()))
+        bindings.append(dict(binding, action=kind, view=view, reel_output_index=index, reel_clock_seconds=index / 30))
+for kind in actions:
+    b.load_action(kind)
+b.require(b.sha(source) == source_sha, 'Refused source changed during finalization')
+classification_path = b.ROOT / 'reviews/keep_door_probe_review_r39/g52_sheet_display_diagnostic/RECEIPT.json'
+b.require(b.sha(classification_path) == 'c11e47643062d44f154131b1436f4e84f382e2341f6df2f8e45342e409ee2bc3',
+          'External display classification changed')
+record = {
+    'status': 'COMPLETE AVAILABLE R39 BODY REEL; CHRONOLOGICAL/ARTIST REVIEW PENDING',
+    'created_utc': datetime.now(timezone.utc).isoformat(),
+    'video': str(target), 'video_sha256': b.sha(target), 'bytes': target.stat().st_size, 'probe': info,
+    'decoded_frames': 248, 'fps': 30, 'duration_seconds': 248 / 30, 'dimensions': list(b.REEL),
+    'source_concat_preserved': {'path': str(source), 'sha256': source_sha,
+                               'status': 'All248 source timestamps existed; concat mux last-frame duration was zero, so original clock gate RED'},
+    'nominal_clock_correction': 'Re-encode existing ordered frames using actually tested1:30 encoder timebase and passthrough; no extra animation frame/hold/filtering/interpolation',
+    'source_overviews': {kind: {'path': str(movie), 'sha256': b.sha(movie)} for kind, movie in overviews.items()},
+    'source_inputs': {kind: b.input_summary(action) for kind, action in actions.items()},
+    'segments': [{'action': 'calm', 'start_frame': 0, 'frames': 60, 'seconds': 2},
+                 {'action': 'inspection', 'start_frame': 60, 'frames': 98, 'seconds': 98 / 30},
+                 {'action': 'rest', 'start_frame': 158, 'frames': 90, 'seconds': 3}],
+    'existing_inspection_final_hold': {'local_start_frame': 68, 'frames': 30, 'scene_frame': 135},
+    'new_action_frames_added': 0, 'source_order_speed_changed': False,
+    'original_body_panels': {'dimensions': [480, 576], 'order': list(b.ORDER), 'reel_y': [112, 688]},
+    'source_movie_errors': {name: b.validate_errors(values, name) for name, values in overview_errors.items()},
+    'actual_original_png_panel_errors': {name: b.validate_errors(values, name) for name, values in panel_errors.items()},
+    'actual_original_png_clock_bindings': bindings, 'panels_checked': len(bindings),
+    'sheets': b.sheet_frames.last_sheets,
+    'finalization_recipe_sha256': b.sha(Path(__file__)), 'basis_recipe_sha256': b.sha(module_path),
+    'encode_command': command, 'native_launches': 0, 'native_solves': 0, 'source_writes': 0,
+    'inspection_display_classification': {'path': str(classification_path), 'sha256': b.sha(classification_path),
+                                        'scope': 'Stored native/decoded/JPEG coverage intact; initial large erasure was a review-display discrepancy. Presentation cause unresolved; no model/pixel fix.'},
+    'labels': ['BODY ONLY / CAPE ABSENT', 'INSPECTION: CONTACTS PENDING', 'REST: DIFFERENT EEVEE LIGHTING'],
+    'limits': 'Only three currently completed body-motion families. H264 adds bounded lossy recompression, not identical pixels. Body/cape/native/game/author acceptance and all remaining greeting/attacks/death/guard are not implied.',
+}
+b.write_new(OUT / 'FINAL_REEL.json', record)
+print('FINAL R39 BODY REEL READY', target, b.sha(target), '248frames/8.266667s/744nativePNG panels verified', flush=True)

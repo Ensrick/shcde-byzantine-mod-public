@@ -1,0 +1,403 @@
+"""Offline current R39 body preview compilation; preserve all existing source clocks/pixels."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import itertools
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+OWN = Path(__file__).resolve().parent
+MEDIA = OWN.parents[1]
+UNIT = MEDIA.parent
+ROOT = Path('__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39')
+OUT = ROOT / 'media/review_reel_v1/timing_fix_v2'
+REST_SOURCE = ROOT / 'media/review_reel_v1'
+ORDER = ('front_quarter', 'rear_quarter', 'right_side')
+PANEL = (480, 576)
+OVERVIEW = (1440, 624)
+CAPTION_HEIGHT = 64
+REEL = (1440, 688)
+FPS = 30
+MAX_BYTES = 5_000_000
+FONT = Path('__R39_BIND_WINDOWS_FWD__/Fonts/arial.ttf')
+DEPENDENCIES = {
+    MEDIA / 'common.py': '3c8d39bd978a9afe1b086f3cfd60127ce90f3f1cca81a48091615afc64a9f908',
+    UNIT / 'signature_memory/rest_eevee_motion_v1/common_eevee.py': 'd1800d2d1a310c03673ed211c0b8345259733743f76f2b0bf1300fc370892806',
+    MEDIA / 'pixel_guard.py': 'bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede',
+}
+BANKS = {
+    'calm': ROOT / 'media/calm_walk_body_v5_retry2_source_v1',
+    'inspection': ROOT / 'media/inspection_body_v6_source_v4',
+    'rest': ROOT / 'signature_memory/rest_eevee_motion_v1',
+}
+EXPECTED_MEDIA = {
+    'calm': '618e5246af4b87ce4addc51da9bbb3c44e9e6b4e8117e1a4649e6498218d6bea',
+    'inspection': '736fa97a4fde800d26d661d9ce9572d26c72b79e088d13fc326a1974dda65b80',
+    'rest': '4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075',
+}
+EXPECTED_OVERVIEW = {
+    'calm': (BANKS['calm'] / 'review/overview_calm_v1/OVERVIEW.json',
+             '38ededd7d92e8fef6312ebe78da197b0255dea5ba4deee2911b27be0f9444723',
+             '64919604b76bc319f4d9a13675716bbdd1bdbab995281456687b87df5ee69c46'),
+    'inspection': (BANKS['inspection'] / 'review/overview_inspection_v1/OVERVIEW.json',
+                   '82ee6f9a7b094aafbb3c561ee516d72d363b70945032a97af31368605cbf3300',
+                   '621e665282389d5384e44b162f019271612ca80f248d0f1b32d8b3cd04775a02'),
+}
+COUNTS = {'calm': 60, 'inspection': 98, 'rest': 90}
+
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1048576), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def write_new(path, value):
+    with Path(path).open('x', encoding='utf-8') as handle:
+        json.dump(value, handle, indent=2)
+        handle.write('\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def load_module(name, path):
+    require(sha(path) == DEPENDENCIES[path], 'Frozen read-only dependency drift: ' + str(path))
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+common = load_module('r39_reel_common', MEDIA / 'common.py')
+eevee = load_module('r39_reel_eevee', UNIT / 'signature_memory/rest_eevee_motion_v1/common_eevee.py')
+guard = load_module('r39_reel_pixel_guard', MEDIA / 'pixel_guard.py')
+FF, PROBE = common.FF, common.PROBE
+CREATE_FLAGS = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
+
+
+def run(command):
+    result = subprocess.run(command, capture_output=True, timeout=180, creationflags=CREATE_FLAGS)
+    require(result.returncode == 0, 'Offline codec refusal: ' + result.stderr.decode(errors='replace'))
+    return result
+
+
+def probe(path, size, count):
+    require(Path(path).stat().st_size < MAX_BYTES, 'Movie exceeds 5 MB')
+    result = json.loads(run([str(PROBE), '-v', 'error', '-select_streams', 'v:0', '-count_frames',
+                            '-show_streams', '-show_format', '-of', 'json', str(path)]).stdout)
+    stream = result['streams'][0]
+    require(len(result['streams']) == 1 and stream['codec_name'] == 'h264' and stream['pix_fmt'] == 'yuv420p'
+            and (stream['width'], stream['height']) == size
+            and stream['r_frame_rate'] == stream['avg_frame_rate'] == '30/1'
+            and int(stream['nb_read_frames']) == count
+            and abs(float(result['format']['duration']) - count / FPS) < .0015
+            and stream['color_space'] == 'bt709' and stream['color_range'] == 'tv',
+            'Movie format/clock/frame count changed: ' + str(path))
+    timestamps = json.loads(run([str(PROBE), '-v', 'error', '-select_streams', 'v:0', '-show_frames',
+                                  '-show_entries', 'frame=best_effort_timestamp_time', '-of', 'json', str(path)]).stdout)
+    actual = [float(row['best_effort_timestamp_time']) for row in timestamps['frames']]
+    require(len(actual) == count and all(abs(value - index / FPS) <= 1e-6 for index, value in enumerate(actual)),
+            'Actual presentation timestamps do not retain 30 fps order')
+    return result
+
+
+def decode(path, size, count):
+    command = [str(FF), '-hide_banner', '-loglevel', 'error', '-nostdin', '-threads', '2', '-i', str(path),
+               '-filter_threads', '1', '-vf', 'scale=in_color_matrix=bt709:in_range=tv:out_range=full',
+               '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1']
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=CREATE_FLAGS)
+    watchdog = threading.Timer(180, process.kill)
+    watchdog.daemon = True
+    watchdog.start()
+    try:
+        for index in range(count):
+            raw = process.stdout.read(size[0] * size[1] * 3)
+            require(len(raw) == size[0] * size[1] * 3, 'Missing decoded frame ' + str(index))
+            yield np.frombuffer(raw, np.uint8).reshape(size[1], size[0], 3)
+        require(not process.stdout.read(1), 'Extra decoded frame')
+        require(process.wait(timeout=30) == 0, 'Decoder failed: ' + process.stderr.read().decode(errors='replace'))
+    finally:
+        watchdog.cancel()
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=30)
+        process.stdout.close()
+        process.stderr.close()
+
+
+def options(count):
+    return ['-r', '30', '-enc_time_base', '1:30', '-fps_mode', 'passthrough', '-frames:v', str(count), '-an', '-c:v', 'libx264', '-threads', '2',
+            '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
+            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart']
+
+
+def load_action(kind):
+    bank = BANKS[kind]
+    helper = eevee if kind == 'rest' else common
+    verified_bank, spec, freeze = helper.verify_bank(bank.name)
+    require(verified_bank.resolve() == bank.resolve(), 'Named source bank drift')
+    media_path = bank / 'review/MEDIA.json'
+    require(sha(media_path) == EXPECTED_MEDIA[kind], 'Selected completed MEDIA changed: ' + kind)
+    media = read(media_path)
+    require(media['source'] == spec['scene'] and media['spec_sha256'] == sha(bank / 'SPEC.json')
+            and media['render_sha256'] == sha(bank / 'RENDER.json')
+            and media['frames'] == spec['frames'] and media['fps'] == FPS
+            and media['cape_status'] == spec['cape_status'] == 'body_only_diagnostic'
+            and len(spec['frames']) == COUNTS[kind]
+            and abs(media['duration_seconds'] - COUNTS[kind] / FPS) < 1e-9,
+            'Actual source/body-only/frame plan drift')
+    if kind == 'rest':
+        require(media['render_engine'] == spec['render_engine'] == 'BLENDER_EEVEE_NEXT'
+                and media['samples'] == 32 and media['raytracing'] is False and media['export_allowed'] is False,
+                'Rest must retain explicit EEVEE diagnostic status')
+    render = read(bank / 'RENDER.json')
+    require(render['spec_sha256'] == media['spec_sha256'], 'Actual native PNG capture drift')
+    clips = []
+    for view in ORDER:
+        row = media['views'][view]
+        clip = Path(row['video'])
+        require(sha(clip) == row['sha256'] and row['decoded_frames'] == COUNTS[kind]
+                and row['every_decoded_frame_sheeted'], 'Incomplete/changed existing component movie')
+        probe(clip, PANEL, COUNTS[kind])
+        clips.append(clip)
+    return {'kind': kind, 'bank': bank, 'spec': spec, 'freeze': freeze, 'media': media,
+            'media_path': media_path, 'render': render, 'clips': clips, 'helper': helper}
+
+
+def original_png(action, view, index):
+    frame = action['spec']['frames'][index]
+    phase = float(frame['scene_frame'])
+    phases = common.unique_phases(action['spec'])
+    native_index = phases.index(phase)
+    capture = action['render']['views'][view][str(phase)]
+    path = Path(capture['path'])
+    receipt_path = action['bank'] / view / 'receipts' / f'{native_index:04d}.json'
+    require(sha(path) == capture['sha256'] and sha(receipt_path) == capture['receipt_sha256'],
+            'Original PNG/capture receipt changed')
+    native = read(receipt_path)
+    require(native['sha256'] == capture['sha256'] and native['contract']['view'] == view
+            and native['contract']['scene_frame'] == phase and native['pixel_guard']['passed'],
+            'Original PNG order/clock/native pixel guard differs')
+    action['helper'].validate_png(path, action['spec'], view, phase)
+    with Image.open(path) as image:
+        pixels = np.asarray(image.convert('RGB'), np.uint8)
+    guard.uint8_rgb(pixels)
+    return pixels, {'path': str(path), 'sha256': capture['sha256'], 'receipt_sha256': capture['receipt_sha256'],
+                    'scene_frame': phase, 'source_output_index': index, 'source_clock_seconds': frame['elapsed_seconds'],
+                    'is_declared_final_hold': bool(frame.get('is_final_hold'))}
+
+
+def validate_errors(values, label):
+    require(values and max(values) < 5 and float(np.mean(values)) < 3, 'Bounded codec/source deviation: ' + label)
+    return {'checked_frames': len(values), 'mean_abs_rgb_error': float(np.mean(values)),
+            'max_frame_mean_abs_rgb_error': max(values), 'frame_mean_abs_rgb_errors': values}
+
+
+def sheet_frames(frames, prefix, labels):
+    sheets = []
+    total = len(labels)
+    for index, pixels in enumerate(frames):
+        if index % 20 == 0:
+            sheet = Image.new('RGB', (3600, 1488), (42, 42, 42))
+            draw = ImageDraw.Draw(sheet)
+        x, y = (index % 20) % 5 * 720, (index % 20) // 5 * 372
+        thumbnail = Image.fromarray(pixels).resize((720, round(pixels.shape[0] / 2)), Image.Resampling.LANCZOS)
+        sheet.paste(thumbnail, (x, y))
+        thumbnail.close()
+        draw.text((x + 3, y + 347), labels[index], fill='white')
+        if index % 20 == 19 or index == total - 1:
+            path = OUT / f'{prefix}_frames_{index // 20 + 1:03d}.jpg'
+            require(not path.exists(), 'Prior review sheet preserved')
+            sheet.save(path, quality=92, optimize=True)
+            sheet.close()
+            require(path.stat().st_size < MAX_BYTES, 'Sheet exceeds 5 MB')
+            sheets.append({'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size})
+        yield pixels
+    sheet_frames.last_sheets = sheets
+
+
+def font(size):
+    require(FONT.is_file(), 'Fixed caption font unavailable')
+    return ImageFont.truetype(str(FONT), size)
+
+
+def create_caption(path, height, title, subtitle=None):
+    require(not path.exists(), 'Prior caption preserved')
+    image = Image.new('RGB', (OVERVIEW[0], height), (36, 36, 36))
+    draw = ImageDraw.Draw(image)
+    draw.text((12, 2), title, font=font(22 if height == 48 else 25), fill=(235, 235, 235))
+    if height == 48:
+        for column, label in enumerate(('Front quarter', 'Rear quarter', 'Right side')):
+            draw.text((column * 480 + 12, 27), label, font=font(16), fill=(235, 235, 235))
+    elif subtitle:
+        draw.text((12, 31), subtitle, font=font(18), fill=(235, 235, 235))
+    image.save(path)
+    image.close()
+
+
+def input_summary(action):
+    return {'kind': action['kind'], 'source': action['spec']['scene'],
+            'spec_path': str(action['bank'] / 'SPEC.json'), 'spec_sha256': sha(action['bank'] / 'SPEC.json'),
+            'freeze_path': str(action['bank'] / 'FREEZE.json'), 'freeze_sha256': sha(action['bank'] / 'FREEZE.json'),
+            'media_path': str(action['media_path']), 'media_sha256': sha(action['media_path']),
+            'render_path': str(action['bank'] / 'RENDER.json'), 'render_sha256': sha(action['bank'] / 'RENDER.json'),
+            'clips': {str(p): sha(p) for p in action['clips']}, 'output_frames': COUNTS[action['kind']],
+            'original_output_clock': action['spec']['frames'], 'cape_status': 'body_only_diagnostic'}
+
+
+def build_rest():
+    action = load_action('rest')
+    labels = OUT / 'REST_LABELS.png'
+    create_caption(labels, 48, 'REST | BODY ONLY / CAPE ABSENT | DIFFERENT EEVEE LIGHTING',
+                   'Front quarter                                   Rear quarter                                  Right side')
+    movie = OUT / 'Lord_R39_Rest_Three_Angles.mp4'
+    command = [str(FF), '-hide_banner', '-loglevel', 'error', '-nostdin', '-n']
+    for clip in action['clips']:
+        command += ['-threads', '2', '-i', str(clip)]
+    command += ['-loop', '1', '-framerate', '30', '-i', str(labels), '-filter_complex_threads', '1',
+                '-filter_complex', '[0:v][1:v][2:v]hstack=inputs=3:shortest=1[angles];[3:v]format=yuv420p[labels];[labels][angles]vstack=inputs=2:shortest=1[review]',
+                '-map', '[review]', *options(COUNTS['rest']), str(movie)]
+    run(command)
+    info, checks, bindings = probe(movie, OVERVIEW, COUNTS['rest']), {view: [] for view in ORDER}, []
+    captions = [f'Rest output{i}; scene{action["spec"]["frames"][i]["scene_frame"]}; original30fps' for i in range(COUNTS['rest'])]
+    for index, decoded in enumerate(sheet_frames(decode(movie, OVERVIEW, COUNTS['rest']), 'rest', captions)):
+        for column, view in enumerate(ORDER):
+            panel = decoded[48:, column * 480:(column + 1) * 480]
+            guard.uint8_rgb(panel)
+            reference, binding = original_png(action, view, index)
+            checks[view].append(float(np.abs(panel.astype(np.int16) - reference.astype(np.int16)).mean()))
+            bindings.append(dict(binding, view=view))
+    record = {'status': 'COMPLETE REST THREE-ANGLE TRANSPORT; BODY ONLY, CAPE ABSENT, DIFFERENT EEVEE LIGHTING',
+              'video': str(movie), 'video_sha256': sha(movie), 'bytes': movie.stat().st_size, 'probe': info,
+              'decoded_frames': COUNTS['rest'], 'fps': FPS, 'duration_seconds': COUNTS['rest'] / FPS,
+              'panel_order': list(ORDER), 'native_panel_dimensions': list(PANEL), 'label_height': 48,
+              'source': input_summary(action), 'actual_original_png_clock_bindings': bindings,
+              'panel_errors': {name: validate_errors(values, name) for name, values in checks.items()},
+              'sheets': sheet_frames.last_sheets, 'recipe_sha256': sha(Path(__file__)), 'labels_sha256': sha(labels),
+              'native_launches': 0, 'source_writes': 0, 'native_solves': 0,
+              'limits': 'Original3second body review only. EEVEE32/raytracingoff has different lighting and shadows; no cape/shading/native/game/author approval.'}
+    load_action('rest')
+    write_new(OUT / 'REST_OVERVIEW.json', record)
+    print('Rest three-angle overview complete:', movie, '90frames/270 originalPNG panels verified', flush=True)
+
+
+def build_reel():
+    actions = {kind: load_action(kind) for kind in ('calm', 'inspection', 'rest')}
+    overviews, overview_records = {}, {}
+    for kind in ('calm', 'inspection'):
+        path, digest, movie_digest = EXPECTED_OVERVIEW[kind]
+        require(sha(path) == digest, 'Selected source overview receipt changed')
+        record = read(path)
+        movie = Path(record['video'])
+        require(sha(movie) == record['video_sha256'] == movie_digest, 'Selected source overview movie changed')
+        require(record['source_media_receipt_sha256'] == sha(actions[kind]['media_path']), 'Source overview/MEDIA binding drift')
+        probe(movie, OVERVIEW, COUNTS[kind])
+        overviews[kind], overview_records[kind] = movie, {'path': str(path), 'sha256': digest}
+    rest_path = REST_SOURCE / 'REST_OVERVIEW.json'
+    rest = read(rest_path)
+    overviews['rest'] = Path(rest['video'])
+    require(sha(overviews['rest']) == rest['video_sha256'] and rest['source']['media_sha256'] == EXPECTED_MEDIA['rest'],
+            'Own completed rest overview changed')
+    overview_records['rest'] = {'path': str(rest_path), 'sha256': sha(rest_path)}
+    captions = {}
+    for kind in actions:
+        caption = OUT / (kind.upper() + '_REEL_CAPTION.png')
+        title = {'calm': 'CALM WALK | BODY ONLY / CAPE ABSENT',
+                 'inspection': 'INSPECTION | DIAGNOSTIC BODY / CAPE ABSENT / CONTACTS PENDING',
+                 'rest': 'REST | BODY ONLY / CAPE ABSENT | DIFFERENT EEVEE LIGHTING'}[kind]
+        subtitle = {'calm': 'Original source clock; unaccepted body draft; no final cloth/native/game approval.',
+                    'inspection': 'Original action plus its existing endpoint hold retained; diagnostic contacts and final cloth remain pending.',
+                    'rest': 'EEVEE32 / ray tracing off; body-motion review only. Highlights and floor shadows differ.'}[kind]
+        create_caption(caption, CAPTION_HEIGHT, title, subtitle)
+        captions[kind] = caption
+    movie = OUT / 'Lord_R39_Completed_Body_Previews.mp4'
+    command = [str(FF), '-hide_banner', '-loglevel', 'error', '-nostdin', '-n']
+    for kind in actions:
+        command += ['-threads', '2', '-i', str(overviews[kind])]
+    for kind in actions:
+        command += ['-loop', '1', '-framerate', '30', '-i', str(captions[kind])]
+    graph = ';'.join(f'[{i}:v]setpts=PTS-STARTPTS[body{i}];[{i+3}:v]format=yuv420p[title{i}];[title{i}][body{i}]vstack=inputs=2:shortest=1[s{i}]' for i in range(3))
+    graph += ';[s0][s1][s2]concat=n=3:v=1:a=0[reel]'
+    count = sum(COUNTS.values())
+    command += ['-filter_complex_threads', '1', '-filter_complex', graph, '-map', '[reel]', *options(count), str(movie)]
+    run(command)
+    info, segment_errors, panel_errors, bindings = probe(movie, REEL, count), {}, {}, []
+    source_frames = itertools.chain.from_iterable(decode(overviews[kind], OVERVIEW, COUNTS[kind]) for kind in actions)
+    sequence = [(kind, local) for kind in actions for local in range(COUNTS[kind])]
+    labels = [f'Reel{i}; {kind}:{local}; original30fps' for i, (kind, local) in enumerate(sequence)]
+    for index, (decoded, original) in enumerate(zip(sheet_frames(decode(movie, REEL, count), 'reel', labels), source_frames, strict=True)):
+        kind, local = sequence[index]
+        segment_errors.setdefault(kind, []).append(float(np.abs(decoded[64:].astype(np.int16) - original.astype(np.int16)).mean()))
+        for column, view in enumerate(ORDER):
+            panel = decoded[112:, column * 480:(column + 1) * 480]
+            guard.uint8_rgb(panel)
+            reference, binding = original_png(actions[kind], view, local)
+            panel_errors.setdefault(kind + ':' + view, []).append(float(np.abs(panel.astype(np.int16) - reference.astype(np.int16)).mean()))
+            bindings.append(dict(binding, action=kind, view=view, reel_output_index=index, reel_clock_seconds=index / FPS))
+    for kind in actions:
+        load_action(kind)
+    require(all(sha(overviews[kind]) == (rest['video_sha256'] if kind == 'rest' else EXPECTED_OVERVIEW[kind][2]) for kind in actions),
+            'Source overview changed during composition')
+    record = {'status': 'COMPLETE AVAILABLE R39 BODY PREVIEW REEL; ARTIST REVIEW PENDING', 'created_utc': datetime.now(timezone.utc).isoformat(),
+              'video': str(movie), 'video_sha256': sha(movie), 'bytes': movie.stat().st_size, 'probe': info,
+              'decoded_frames': count, 'fps': FPS, 'duration_seconds': count / FPS,
+              'segments': [{'action': kind, 'start_frame': sum(COUNTS[k] for k in list(actions)[:list(actions).index(kind)]),
+                            'frames': COUNTS[kind], 'seconds': COUNTS[kind] / FPS,
+                            'original_overview': str(overviews[kind]), 'original_overview_sha256': sha(overviews[kind]),
+                            'overview_receipt': overview_records[kind], 'source': input_summary(actions[kind])} for kind in actions],
+              'separate_caption_height': CAPTION_HEIGHT, 'original_overview_label_height': 48, 'actual_body_panel_y': [112, 688],
+              'captions': {str(path): sha(path) for path in captions.values()}, 'panel_order': list(ORDER),
+              'source_movie_errors': {name: validate_errors(values, name) for name, values in segment_errors.items()},
+              'actual_original_png_panel_errors': {name: validate_errors(values, name) for name, values in panel_errors.items()},
+              'actual_original_png_clock_bindings': bindings, 'sheets': sheet_frames.last_sheets,
+              'recipe_sha256': sha(Path(__file__)), 'native_launches': 0, 'source_writes': 0, 'native_solves': 0,
+              'source_frame_order_and_speed_preserved': True, 'no_extra_holds_or_action_frames_added': True,
+              'inspection_existing_final_hold': {'start_local_frame': 68, 'frames': 30, 'scene_frame': 135},
+              'body_only': True, 'cape_absent': True, 'rest_different_eevee_lighting': True,
+              'limits': 'Only calm/inspection/rest current body drafts are shown. Inspection contacts remain pending; initial large leg-erasure display concern was classified externally as a review-display discrepancy, with source/decoded coverage intact and no model/pixel change. Rest uses EEVEE lighting. These are source-time previews, not final native timing, cape/anatomy/appearance acceptance, all remaining animations or game-ready exports.'}
+    write_new(OUT / 'REEL.json', record)
+    print('R39 completed-body preview reel:', movie, count, 'frames,', count / FPS, 'seconds; all744 originalPNG panels checked', flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--stage', choices=('rest', 'reel'), required=True)
+    args = parser.parse_args()
+    own_freeze = read(OWN / 'FREEZE.json')
+    require(own_freeze['recipe_sha256'] == sha(Path(__file__)), 'Own frozen composition recipe drift')
+    require(sha(FONT) == own_freeze['font_sha256'], 'Frozen caption font changed')
+    require(OUT.resolve().parent == (ROOT / 'media/review_reel_v1').resolve() and not OUT.is_symlink(), 'Only assigned output root is writable')
+    for path, digest in DEPENDENCIES.items():
+        require(sha(path) == digest, 'Frozen dependency changed')
+    for path in (FF, PROBE):
+        require(sha(path) == common.EXPECTED_BINARIES[str(path)], 'Pinned offline codec binary changed')
+    OUT.mkdir(parents=True, exist_ok=True)
+    if args.stage == 'rest':
+        require(not (OUT / 'REST_OVERVIEW.json').exists(), 'Completed rest overview preserved')
+        build_rest()
+    else:
+        require(not (OUT / 'REEL.json').exists(), 'Completed reel preserved')
+        build_reel()
+
+
+if __name__ == '__main__':
+    main()

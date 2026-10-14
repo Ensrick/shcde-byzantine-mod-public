@@ -1,0 +1,147 @@
+"""Seal the reviewed offline R39 media derivative; never write to source banks."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = Path('__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1')
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def artifact(path, expected=None):
+    path = Path(path)
+    digest = sha(path)
+    if expected is not None:
+        assert digest == expected, f'Frozen artifact changed: {path}'
+    return {'path': str(path), 'sha256': digest, 'bytes': path.stat().st_size}
+
+
+def write_new(path, content):
+    with path.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(content)
+
+
+reel_path = OUT / 'FINAL_REEL.json'
+rest_path = OUT / 'REST_OVERVIEW.json'
+reel_receipt = artifact(reel_path, '331c33f4ae397e2178c80da0600c5cf24748c4fda057459f6f63c263cf9942a3')
+rest_receipt = artifact(rest_path, '1095c631b88e3d37801339b9b10d9a7ff44575f286cf780d4202c5d7dbe4d6ac')
+reel = json.loads(reel_path.read_text(encoding='utf-8'))
+rest = json.loads(rest_path.read_text(encoding='utf-8'))
+reel_movie = artifact(reel['video'], reel['video_sha256'])
+rest_movie = artifact(rest['video'], rest['video_sha256'])
+assert reel['decoded_frames'] == 248 and reel['panels_checked'] == 744
+assert rest['decoded_frames'] == 90 and len(rest['actual_original_png_clock_bindings']) == 270
+assert reel['fps'] == rest['fps'] == 30
+assert reel['new_action_frames_added'] == 0 and reel['source_order_speed_changed'] is False
+assert [segment['start_frame'] for segment in reel['segments']] == [0, 60, 158]
+assert reel['existing_inspection_final_hold'] == {'local_start_frame': 68, 'frames': 30, 'scene_frame': 135}
+assert len(reel['sheets']) == 13 and len(rest['sheets']) == 5
+for receipt in [reel, rest]:
+    for sheet in receipt['sheets']:
+        artifact(sheet['path'], sheet['sha256'])
+for source in reel['source_overviews'].values():
+    artifact(source['path'], source['sha256'])
+classification = reel['inspection_display_classification']
+classification_artifact = artifact(classification['path'], classification['sha256'])
+assert sha(HERE / 'finalize.py') == reel['finalization_recipe_sha256']
+assert sha(HERE / 'timing_fix_v3/build.py') == reel['basis_recipe_sha256']
+clock = reel['probe']['streams'][0]
+assert clock['r_frame_rate'] == clock['avg_frame_rate'] == '30/1'
+assert clock['nb_read_frames'] == '248' and clock['duration'] == '8.266667'
+
+index = '''# R39 available body previews
+
+Review media only: three completed body-motion families, nine original view movies. Cape absent in every panel. This index does not approve the model, contacts, remaining animations, cloth simulation, or game integration.
+
+[Watch the combined review reel](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
+
+| Reel interval | Original action | Review context |
+|---|---|---|
+| 0.000–2.000 seconds / frames 0–59 | Calm walk | Original speed; body only, cape absent |
+| 2.000–5.267 seconds / frames 60–157 | Inspection | Diagnostic body; contacts pending; original 30-frame endpoint hold retained |
+| 5.267–8.267 seconds / frames 158–247 | Rest | Original speed; body only; different EEVEE lighting |
+
+Every action is shown left to right as front quarter, rear quarter, right side. Caption space was added above the original overview; the 480×576 body panels were not resized, cropped, painted, or overlaid. Encoding introduces bounded H264 loss, so the pixels are not bit-identical to PNGs.
+
+Separate full overviews:
+
+- [Calm walk, three angles](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
+- [Inspection, three angles](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/overview_inspection_v1/inspection_v1_Three_Angles.mp4)
+- [Rest, three angles](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Rest_Three_Angles.mp4)
+
+Proof: final reel has 248 decoded frames at 30 Hz and a duration of 8.266667 seconds. All 248 frames were compared with the corresponding existing overview, and all 744 body panels were compared with their exact original PNG and scene-clock receipt. The rest overview has 90 frames / 3 seconds and 270 panel checks. No new animation frames or holds were added. Thirteen reel sheets and five rest sheets were inspected in chronological order; reduced contact-sheet display is not fine anatomical approval.
+
+The earlier apparent inspection leg erasure was classified as a review-display discrepancy: stored PNG, decoded video and stored JPEG pixels retain coverage. The precise presentation cause remains unresolved; no pants/model/pixel fix was made. The exact classification receipt is bound in FINAL_REEL.json.
+
+Initial concat and narrow timing attempts are preserved as failed clock evidence. Only the _Final.mp4 above passes the complete output clock/panel gate; intermediate similarly named movies are not deliverables. The successful post-step normalizes the encoded clock of the existing ordered frames, with no source/action timing edits.
+
+Remaining greeting, three attacks, death, actual keep-door guard, and cape work are open. No Blender, desktop, game or Downloads operations were performed by this media task.
+
+Receipts: [Final reel](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/FINAL_REEL.json), [Rest overview](__R39_BIND_WORK_FWD__/Lord_Remaining_Actions_R39/media/review_reel_v1/REST_OVERVIEW.json), [Visual review](__R39_BIND_REPO_FWD__/art/lord/varangian_base/remaining_actions_r39/media/review_reel_v1/PIXEL_REVIEW.json).
+'''
+write_new(HERE / 'REEL_INDEX.md', index)
+
+review = {
+    'created_utc': datetime.now(timezone.utc).isoformat(),
+    'status': 'Offline media composition and chronological sheet review complete; artist acceptance pending',
+    'reviewer': '/root/cape_weight_media_r37',
+    'reviewed_artifacts': [reel_movie, rest_movie],
+    'immutable_media_receipts': [reel_receipt, rest_receipt],
+    'reviewed_sheets': {'reel': reel['sheets'], 'rest': rest['sheets']},
+    'chronological_display_scope': {
+        'reel_frames': list(range(248)), 'rest_frames': list(range(90)),
+        'stored_sheet_dimensions': [3600, 1488], 'tool_display_dimensions': [2048, 847],
+        'method': 'All 13 final reel sheets and five rest sheets opened through view_image in chronological order. Reviewed view order, captions, body coverage, colors, transitions and retained endpoint hold at overview scale.',
+        'limitation': 'Downscaled contact sheets cannot establish fine joint/contact/appearance acceptance or temporal smoothness. Exact decoded/source PNG comparisons are separate evidence.'
+    },
+    'observations': [
+        'Calm walk occupies 0–59; inspection begins at 60; rest begins at 158; front/rear/right panels consistent throughout.',
+        'Gold armor, purple legs and colored trims remain visible at chronological overview scale; cape absent.',
+        'Inspection returns to its original held endpoint; its existing 30-frame hold is retained, not newly added.',
+        'Rest has visibly different EEVEE highlights and floor shadow, explicitly labeled as different lighting.',
+        'No new apparent body erasure observed on these full chronological overview displays. Prior inspection presentation discrepancy remains narrowly scoped to its external evidence receipt.'
+    ],
+    'actual_output_checks': {
+        'reel_frames': 248, 'fps': 30, 'duration_seconds': 248 / 30,
+        'overview_comparisons': 248, 'exact_native_png_panels': 744,
+        'rest_frames': 90, 'rest_native_png_panels': 270,
+        'native_png_max_frame_mean_abs_rgb_error': max(v['max_frame_mean_abs_rgb_error'] for v in reel['actual_original_png_panel_errors'].values()),
+        'overview_max_frame_mean_abs_rgb_error': max(v['max_frame_mean_abs_rgb_error'] for v in reel['source_movie_errors'].values()),
+        'lossy_h264': True, 'identical_pixels_claimed': False
+    },
+    'inspection_classification': classification_artifact,
+    'appearance_approved': False, 'animation_approved': False, 'cape_approved': False,
+    'production_native_approved': False, 'game_ready_claim': False,
+    'native_launches': 0, 'native_solves': 0, 'game_launches': 0, 'desktop_operations': 0,
+    'source_bank_writes': 0, 'downloads_writes': 0,
+    'remaining_actions_open': ['greeting', 'three attacks', 'death', 'actual keep-door guard', 'cape'],
+    'finalization_recipe': artifact(HERE / 'finalize.py', reel['finalization_recipe_sha256']),
+    'basis_recipe': artifact(HERE / 'timing_fix_v3/build.py', reel['basis_recipe_sha256']),
+    'source_unchanged_check': 'All source MEDIA/spec/freeze/component hashes re-read by finalizer after all-frame comparison; this seal re-read overview hashes and output receipt/sheet hashes.',
+    'historical_clock_refusals_preserved': {
+        'initial': '248 ordered frames existed; concat terminal frame had zero packet duration; clock gate RED.',
+        'v2': 'Installed FFmpeg refused contradictory -r with passthrough; no successful reel.',
+        'v3': 'Explicit encoder timebase alone still inherited concat zero final duration; clock gate RED.',
+        'final': 'Existing composed movie re-encoded with tested fixed 1:30 encoder timebase; actual 248 frames and all timestamps/panels verified.'
+    }
+}
+write_new(HERE / 'PIXEL_REVIEW.json', json.dumps(review, indent=2) + '\n')
+frozen_files = [artifact(path) for path in sorted(HERE.rglob('*')) if path.is_file() and '__pycache__' not in path.parts]
+freeze = {
+    'created_utc': datetime.now(timezone.utc).isoformat(),
+    'status': 'Immutable offline review delivery; no author/native/cape/game acceptance',
+    'source_and_review_files': frozen_files,
+    'external_deliverables': [reel_movie, rest_movie, reel_receipt, rest_receipt],
+    'sheets': reel['sheets'] + rest['sheets'],
+    'inspection_display_classification': classification_artifact,
+    'index': artifact(HERE / 'REEL_INDEX.md'),
+    'pixel_review': artifact(HERE / 'PIXEL_REVIEW.json'),
+    'output_contract': {'frames': 248, 'fps': 30, 'duration_seconds': 248 / 30, 'native_png_panel_checks': 744},
+    'further_edits_allowed': False
+}
+write_new(HERE / 'DELIVERY_FREEZE.json', json.dumps(freeze, indent=2) + '\n')
+print(json.dumps({'index': artifact(HERE / 'REEL_INDEX.md'), 'pixel_review': artifact(HERE / 'PIXEL_REVIEW.json'), 'freeze': artifact(HERE / 'DELIVERY_FREEZE.json')}, indent=2))
