@@ -1,6 +1,7 @@
 # One-handed axe horizontal cut using the approved sword R7
 
-PROPOSED complete motion preview; author review pending. This reuses the actual
+3D-APPROVED displayed complete motion, 2026-10-14: "That's good, next?".
+Exact scope: AUTHOR_APPROVAL_2026-10-14.json. Physical fitting remains open. This reuses the actual
 approved sword body-drive R7 passing step, hip/shoulder turn, preparation, fast
 delivery, followthrough and full recovery. Source frames25..70 remain at30fps.
 All46 native source review frames, including settle/closure, repeat twice in the
@@ -39,7 +40,7 @@ The source guard at entry/exit is retained; transition from the newer idle is
 not authored. The native sword source has no joint-limit constraints: immutable
 source pose equality protects this replay. The modern guarded idle rig remains
 unchanged and unused; future new motion authoring must use the guarded rig.
-Prior sword9/9 and axe2/9 approvals are retained. No author approval inferred,
+Sword9/9 and axe3/9 displayed motion approvals are retained. No unit acceptance inferred,
 sprite export, install, runtime, game, desktop or Downloads scratch changes.
 
 - [Game angle](../../review/axe_sword_horizontal_r1/horizontal_game.mp4)
