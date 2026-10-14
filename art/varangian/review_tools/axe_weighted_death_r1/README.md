@@ -1,9 +1,9 @@
 # Weighted one-handed axe and shield death
 
-PROPOSED complete preview; author review pending. Author request: "Do it" after
-selecting the weighted sword fall for axe/shield, disease without blood and melee
-with blood. The six clips preserve all163 native frames at30fps (5.433s), including
-the final corpse hold. No new author verdict or approval is recorded.
+3D-APPROVED displayed complete disease and melee falls, 2026-10-14: "Good, next?"
+Exact scope: AUTHOR_APPROVAL_2026-10-14.json. The six clips preserve all163
+native frames at30fps (5.433s), including the final corpse hold. Physical
+fitting and full-unit export/install/game acceptance remain open.
 
 | Variant | Game angle | Quarter | Side |
 |---|---|---|---|
@@ -42,7 +42,7 @@ integer actual equipped-surface samples. Protected body and continuous-cloth
 replay errors are0; no detected new axe/board, axe/cloth or board/cloth crossing
 pairs. Visibility checks cover all five blood objects in326 variant-frame states.
 These checks do not establish visual quality or author approval. Existing sword9/9
-and axe4/9 motion approvals remain frozen; no export/install/runtime/game/desktop.
+and axe6/9 displayed motion approvals remain frozen; no export/install/runtime/game/desktop.
 
 Sources/provenance: SOURCES.json. Preserved diagnostics and corrections: INCIDENT.md.
 Owned isolated headless stages run through run.py, below-normal priority,4threads.

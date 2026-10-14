@@ -1,0 +1,106 @@
+{
+  "recorded_utc": "2026-10-14T23:32:31.225649+00:00",
+  "author_date": "2026-10-14 America/Chicago",
+  "author_quote": "Good, next?",
+  "state": "3D-APPROVED_DISPLAYED_AXE_SHIELD_DISEASE_AND_MELEE_DEATH_R1",
+  "candidate": "art/varangian/review/axe_weighted_death_r1/fitted_final_candidate.blend",
+  "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+  "prepared_receipt_sha256": "2bbd8c0098d3de1ea5bc20bdb456a0511f92d94522deda94478a28a6132daeee",
+  "verified_unchanged": {
+    "files": 2157,
+    "current_helpers": 45,
+    "preserved_failure_files": 641,
+    "source_pins": 12
+  },
+  "videos": {
+    "disease/game": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "disease_game.mp4",
+      "sha256": "86b43f6650bf4949edc0cb73033797778282cac31ed33abf7698066e16569486",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "disease/quarter": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "disease_quarter.mp4",
+      "sha256": "088053f67b0b11c731071d6dbaa98aa129e2177dd7ef7e945767c6147d9d18d0",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "disease/side": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "disease_side.mp4",
+      "sha256": "f82de03d26724e904fd8cee81e447b5dc48e8ef3a91fb1cd280b5ac303a52f0d",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "melee/game": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "melee_game.mp4",
+      "sha256": "7159bbe26472fb96186bfe4957e06705394bd97f42dd7c10d906b37dee0cbfd0",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "melee/quarter": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "melee_quarter.mp4",
+      "sha256": "cdf7666e505862548c475aa4efb132d9357ac9ffc069363f57500deb38606e74",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "melee/side": {
+      "candidate_sha256": "2836938b4f026f05fffea343aa2a1a9fd280f1e11716a6ee72abb375f1824720",
+      "file": "melee_side.mp4",
+      "sha256": "de1887e25dac509159129aba446a95ad0e759b5581e220167009b96490d1df75",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    }
+  },
+  "scope": [
+    "Both displayed complete falls: disease without blood, melee with blood.",
+    "Approved R5 weighted body/R10 connected cloak replay with current normal hands, fitted forearm band and independent axe drop.",
+    "Displayed motion approval only; the fast landing board roll and declared artist fitting/physics limits remain documented."
+  ],
+  "still_open": [
+    "Arrow death and ladder climb; shared gait/shield fitting and other unit garment, boot/floor and transition fitting.",
+    "Sprite export, installation, runtime and author in-game acceptance."
+  ],
+  "next_action": "One-handed axe/shield arrow death, adapting the approved sword arrow fall with an embedded arrow and independent axe release; ladder climb follows.",
+  "approved_displayed_axe_required_motions": 6
+}
