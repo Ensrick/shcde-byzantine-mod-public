@@ -18,4 +18,3 @@ $job=Start-Process -FilePath $blender -ArgumentList @('-b','-t','2','--factory-s
 $job.WaitForExit()
 if ($job.ExitCode -ne 0) { throw ('Native job failed; retain logs: '+$job.ExitCode) }
 'Native job complete: '+$Tag
-
