@@ -1,0 +1,79 @@
+{
+  "issue": "X-MAMELUKE-01",
+  "status": "open",
+  "stage": "PROPOSED complete relaxed saber idle on current lamellar outfit; author review pending",
+  "private_commit": "cdb7b49d115f8f2e36281d9b476ae8769065cd53",
+  "r103_author_quote": "Yeah, it looks good, get started on the next thing",
+  "r103_approval": "../shcde-mameluke-design/art/mameluke/design_r103/AUTHOR_APPROVAL_2026-10-13.json",
+  "current_checklist": "../shcde-mameluke-design/art/mameluke/CURRENT_CHECKLIST.md",
+  "scene_sha256": "3199f53516f83d0856c23b13ec689131ab91c8d71861e6a547b25727c56b91f2",
+  "appearance_source": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\Mameluke_R103_Lamellar_Wrist_Join.blend",
+    "sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+    "author_approval": "../design_r103/AUTHOR_APPROVAL_2026-10-13.json"
+  },
+  "motion_source": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Idle_Saber_Review_v2.blend",
+    "sha256": "74ca7df7b5a689983cd116b0d5860889893d3efd5284f46c35e7ac4918578dc0",
+    "actions": {
+      "Mameluke_R92_Cataphract_Assembly_Rig": "Mameluke_R98_idle_Mameluke_R92_Cataphract_Assembly_Rig",
+      "AnimalArmature": "Mameluke_R98_idle_AnimalArmature",
+      "Mameluke_Sabre_Roll_Corrected_R10": "Mameluke_R98_idle_Mameluke_Sabre_Roll_Corrected_R10",
+      "Mameluke_Seljuk_Eagle_Shield_R28": "Mameluke_R98_idle_Mameluke_Seljuk_Eagle_Shield_R28"
+    },
+    "underlying_approved_source": {
+      "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+      "sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+      "frames": [
+        1.0,
+        145.0
+      ],
+      "sample_count": 289,
+      "fps": 40,
+      "moving_rider_bones": {
+        "spine_01": 0.013713954016566277,
+        "spine_02": 0.015996595844626427,
+        "spine_03": 0.015996528789401054,
+        "neck_01": 0.08279476030054411,
+        "Head": 0.08645394304403453
+      },
+      "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\idle_source.npz",
+      "cache_sha256": "dd940a5eda6cdf1a31f986e264e29b9f4eacd4a0ba55bd15191cd4abf46e752e",
+      "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+      "rider_actions": [
+        "Mameluke_R74_Relaxed_saber_Shared_Humanoid_CC0_Rig",
+        "Mameluke_R74_Relaxed_saber_AnimalArmature"
+      ]
+    },
+    "approval": "../design_r74/AUTHOR_APPROVAL_2026-10-09.json"
+  },
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r104\\review\\index.html",
+  "private_backup": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r104\\Mameluke_R104_Native_Review_Backup.zip",
+  "private_backup_sha256": "cf0027ffb7db4fe022973c5cbbdcf8aca8e076cf5292b75c576cac6e20d54b6a",
+  "checks": {
+    "source_and_saved_phases_each": 289,
+    "duration_seconds": 3.6,
+    "original_finger_bases": 40,
+    "preserved_original_data": {
+      "meshes": 128,
+      "materials": 478,
+      "actions": 28,
+      "constraints": 3,
+      "rest": 3,
+      "images": 116
+    },
+    "production_native_images": 226,
+    "decoded_GIF_phases_per_view": 72,
+    "same_pose_cuff_observations": 37,
+    "metal_cuff_crossings": 0,
+    "lining_at_phase1_original_fitted": [
+      172,
+      175
+    ],
+    "saved_bindings_visibility_modifier_parent_guard": true,
+    "backup_crc_and_member_SHA": true
+  },
+  "limits": "Lining-clearance regression NOT passed; increase in relaxed pose remains OPEN, as does original underarm opening. Complete static/decoded sequence self-review, no real-time independent playback or author acceptance. Other actions/styles/variants/bow/coats/export/game remain open.",
+  "installed": false,
+  "game_or_desktop_used": false
+}
