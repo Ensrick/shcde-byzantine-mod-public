@@ -1,0 +1,140 @@
+"""Root-approved CPU observer profile: 5 GiB sustained launch, 2 GiB reserve.
+
+Exact frozen observer V5 is unchanged. Resource failure cannot become completion
+merely because Blender reports exit zero. No candidate/curve/quality changes.
+"""
+from pathlib import Path
+import argparse,ctypes,json,subprocess,time,hashlib
+from types import SimpleNamespace
+from launch_gate_greeting_v10 import post_validation_gate
+OWN=Path(__file__).resolve().parent
+REPO=Path('@@GREETING_REPO_FORWARD@@')
+FLOOR=5*1024**3;RESERVE=2*1024**3
+def sha(p):
+    with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def write(p,value):Path(p).write_text(json.dumps(value,indent=2),encoding='utf-8')
+class Memory(ctypes.Structure):
+    _fields_=[('length',ctypes.c_ulong),('load',ctypes.c_ulong),('total_phys',ctypes.c_ulonglong),('avail_phys',ctypes.c_ulonglong),
+              ('total_page',ctypes.c_ulonglong),('avail_page',ctypes.c_ulonglong),('total_virtual',ctypes.c_ulonglong),
+              ('avail_virtual',ctypes.c_ulonglong),('extended',ctypes.c_ulonglong)]
+def available():
+    value=Memory();value.length=ctypes.sizeof(value)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(value)):raise RuntimeError('OS memory measure failed')
+    return int(value.avail_phys)
+class ProcessMemory(ctypes.Structure):
+    _fields_=[('cb',ctypes.c_ulong),('faults',ctypes.c_ulong),('peak_working',ctypes.c_size_t),('working',ctypes.c_size_t),
+              ('quota_peak_paged',ctypes.c_size_t),('quota_paged',ctypes.c_size_t),('quota_peak_nonpaged',ctypes.c_size_t),
+              ('quota_nonpaged',ctypes.c_size_t),('pagefile',ctypes.c_size_t),('peak_pagefile',ctypes.c_size_t),('private',ctypes.c_size_t)]
+def own_memory(child):
+    value=ProcessMemory();value.cb=ctypes.sizeof(value)
+    if not ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(int(child._handle)),ctypes.byref(value),value.cb):
+        raise RuntimeError('Owned child memory measure failed')
+    return dict(working=int(value.working),private=int(value.private),peak_working=int(value.peak_working))
+def completed_capture(out,expected_startup_observer_sha):
+    capture=out/'geometry'/'CAPTURE.json'
+    assert capture.is_file(),'No complete capture receipt'
+    data=json.loads(capture.read_text())
+    assert data['status'].startswith('RED') and data['frames']==565 and data['range']==[0,282] and data['step']==.5
+    assert not data['source_saved'] and not data['candidate_saved'] and not data['rendered'] and data['action_curves_created']
+    assert data['durable_actual_rows']==565
+    assert data['input']['freeze_sha256']==expected_startup_observer_sha
+    required_files=['CONTACTS.json', 'Lord_Mace.npz', 'Lord_R12_Articulated_Lamellar_Skirt.npz', 'Lord_R14_Lamellar_Torso.npz', 'Lord_R14_Waist_Cushion.npz', 'Lord_R26_Rigid_Bracer_l.npz', 'Lord_R26_Rigid_Bracer_r.npz', 'Lord_R30_Original_Closed_Hands.npz', 'Lord_R30_Scale_lower_l.npz', 'Lord_R30_Scale_lower_r.npz', 'Lord_R30_Scale_shoulder_r.npz', 'Lord_R30_Scale_upper_l.npz', 'Lord_R30_Scale_upper_r.npz', 'Male_Peasant_Legs.npz', 'ORIGINAL_SOURCE.json', 'POSES.json']
+    assert set(data['files'])==set(required_files),'Required 13 surface and 3 metadata banks are missing or unexpected'
+    for name,row in data['files'].items():assert sha(capture.parent/name)==row['sha256'],('Output byte mismatch',name)
+    assert {p.name for p in (out/'fit_checkpoints').glob('phase_*.json')}=={'phase_'+str(i).zfill(3)+'.json' for i in range(283)},'Dense checkpoint JSON phase domain differs'
+    assert {p.name for p in (out/'fit_checkpoints').glob('phase_*.npz')}=={'phase_'+str(i).zfill(3)+'.npz' for i in range(283)},'Dense checkpoint geometry phase domain differs'
+    assert (out/'ORIGINAL_SOURCE_PRE_FIT.json').is_file()
+    assert (out/'TEMPORAL_FAILURES.json').is_file() and (out/'SOURCE_FIDELITY_FAILURES.json').is_file()
+    expected_extra=set(json.loads((OWN/'LAUNCHER_ACTOR_V9_FREEZE.json').read_text())['critical_file_names'])
+    assert set(data['critical_files'])==expected_extra,'Critical surface banks differ'
+    for name,row in data['critical_files'].items():assert sha(capture.parent/name)==row['sha256']
+    assert {p.name for p in (out/'critical_checks').glob('phase_*.json')}=={'phase_'+str(i).zfill(3)+'.json' for i in range(565)}
+    prefix=json.loads((capture.parent/'COMPLETE_PREFIX.json').read_text())
+    assert prefix['observed_rows']==565 and prefix['last']==282 and prefix['step']==.5 and prefix['keyed_action_sampling']
+    actor_path=out/'ACTOR.json';actor=json.loads(actor_path.read_text())
+    assert actor['status'].startswith('UNACCEPTED') and actor['source_sha256']=='33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04'
+    assert actor['freeze_sha256']==expected_startup_observer_sha and actor['capture_sha256']==sha(capture)
+    assert actor['actual_hard_half_pose_checks']==565 and actor['original_fists_neutral_wrists_limits_held_mount'] and actor['original_geometry_materials_actions_rest_constraints_bindings_preserved']
+    candidate=Path(actor['candidate']);expected=Path('D:/CodexArtBackups/lord-varangian/remaining_actions_r39/greeting')/out.name/'Lord_R39_Greeting_UNACCEPTED.blend'
+    assert candidate.resolve()==expected.resolve() and sha(candidate)==actor['candidate_sha256']
+    assert actor['frame_range']==[0,282] and actor['fps']==60
+    assert (out/'ORIGINAL_STATIC_SIGNATURE.json').is_file() and (out/'KEYED_STATIC_SIGNATURE.json').is_file()
+    return dict(receipt=str(actor_path),sha256=sha(actor_path),candidate=str(candidate),candidate_sha256=sha(candidate),frames=565,quality='UNACCEPTED complete motion diagnostic; saved reopen/cloth/pixels/author pending')
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--resource-grant',required=True)
+    parser.add_argument('--work',type=Path,required=True);parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args();assert args.resource_grant.strip() and not args.work.exists() and not args.out.exists()
+    args.work.mkdir(parents=True,exist_ok=False)
+    profile=OWN/'LAUNCHER_ACTOR_V9_FREEZE.json';assert profile.is_file()
+    profile_data=json.loads(profile.read_text());startup_profile_sha=sha(profile);startup_runner_sha=sha(__file__)
+    assert startup_runner_sha==profile_data['runner_sha256']
+    freeze_path=OWN/'ACTOR_V8_FREEZE.json';freeze=json.loads(freeze_path.read_text())
+    startup_observer_sha=sha(freeze_path)
+    assert startup_observer_sha==profile_data['observer_freeze_sha256'],'Approved observer freeze changed'
+    startup_contracts={str(profile):startup_profile_sha,str(freeze_path):startup_observer_sha,str(Path(__file__)):startup_runner_sha}
+    gate=dict(status='RUNNING 5 GiB sustained 15-second gate',resource_grant=args.resource_grant,
+              launch_floor_bytes=FLOOR,sustain_seconds=15,monitor_seconds=.5,samples=[],child_launched=False,
+              profile_sha256=startup_profile_sha,observer_freeze_sha256=startup_observer_sha)
+    start=time.monotonic();stage='before frozen input validation'
+    helper_path=OWN/'launch_gate_greeting_v10.py'
+    assert sha(helper_path)==profile_data['gate_helper_sha256'],'Approved startup helper changed'
+    startup_contracts[str(helper_path)]=sha(helper_path)
+    gate['startup_budget_seconds']=300
+    def read_gate():
+        free=available();gate['samples'].append(dict(seconds=time.monotonic()-start,available=free,stage=stage))
+        return free/1024**3
+    api=SimpleNamespace(ram=read_gate)
+    try:
+        post_validation_gate(api,start,gate)
+        gate['pre_validation_sustained_receipt']={k:v for k,v in gate.items() if k.startswith('post_validation_') or k=='fresh_launch_available_gib'}
+        for p,h in freeze['sha256'].items():assert sha(p)==h,('Frozen input changed',p)
+        assert all(sha(p)==h for p,h in startup_contracts.items()),'Startup contract changed before launch'
+        stage='after frozen input validation'
+        final_free=int(post_validation_gate(api,start,gate)*1024**3)
+        assert all(sha(p)==h for p,h in startup_contracts.items()),'Startup contract changed at launch'
+        gate['fresh_final_available_bytes']=final_free
+    except BaseException as error:
+        gate['status']='REFUSED bounded startup gate/input';gate['error']=type(error).__name__+': '+str(error)
+        write(args.work/'GATE.json',gate);raise
+    gate['status']='PASS sustained and fresh final startup floor';write(args.work/'GATE.json',gate)
+    command=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--background','--factory-startup','-t','2',
+             'C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend',
+             '--python-exit-code','1','--python',str(OWN/'build_actor_v8.py'),'--',str(args.out)]
+    state=dict(status='RUNNING',resource_grant=args.resource_grant,command=command,launch_free_bytes=final_free,
+               launch_floor_bytes=FLOOR,live_reserve_bytes=RESERVE,monitor_seconds=.5,priority='BelowNormal',cpu_threads=2,
+               owned_bound_seconds=1200,observer_freeze_sha256=startup_observer_sha,profile_sha256=startup_profile_sha,runner_sha256=startup_runner_sha,startup_contracts=startup_contracts,
+               recorded_termination=False,resource_errors=[],minimum_available_bytes=final_free)
+    started=time.monotonic();child=None
+    with (args.work/'blender.log').open('w',encoding='utf-8') as log,(args.work/'memory.jsonl').open('w',encoding='utf-8') as metrics:
+        try:
+            child=subprocess.Popen(command,cwd=REPO,stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+            state['pid']=child.pid;write(args.work/'RUN.json',state)
+            print('Greeting observer owned Blender PID',child.pid,flush=True)
+            while child.poll() is None:
+                free=available();state['minimum_available_bytes']=min(state['minimum_available_bytes'],free)
+                row=dict(seconds=time.monotonic()-started,available=free,child=own_memory(child))
+                metrics.write(json.dumps(row)+'\n');metrics.flush()
+                if free<RESERVE:state['resource_errors'].append('Live 2 GiB reserve fell');break
+                if time.monotonic()-started>1200:state['resource_errors'].append('Owned 1200-second bound');break
+                time.sleep(.5)
+        except BaseException as error:
+            state['resource_errors'].append(type(error).__name__+': '+str(error))
+        finally:
+            if child is not None and child.poll() is None:
+                state['recorded_termination']=True;child.terminate()
+                try:child.wait(timeout=20)
+                except subprocess.TimeoutExpired:child.kill();child.wait(timeout=10)
+            state['exit_code']=child.returncode if child is not None else None
+    state['elapsed_seconds']=time.monotonic()-started
+    state['frozen_inputs_unchanged']=all(sha(p)==h for p,h in freeze['sha256'].items())
+    state['startup_contracts_unchanged']=all(sha(p)==h for p,h in startup_contracts.items())
+    resource_pass=(not state['recorded_termination'] and not state['resource_errors'] and state['minimum_available_bytes']>=RESERVE)
+    state['resource_outcome_pass']=resource_pass
+    # Verify resource outcome before reading any successful output receipt.
+    if resource_pass and state['exit_code']==0 and state['frozen_inputs_unchanged'] and state['startup_contracts_unchanged']:
+        try:state['completed_output']=completed_capture(args.out,startup_observer_sha);state['status']='COMPLETE UNACCEPTED actor diagnostic'
+        except Exception as error:state['status']='FAILED completed-output check';state['output_error']=str(error)
+    else:state['status']='FAILED resource/native/input outcome'
+    write(args.work/'COMPLETE.json',state);print(json.dumps(state),flush=True)
+    assert state['status']=='COMPLETE UNACCEPTED actor diagnostic',str(args.work/'COMPLETE.json')
+if __name__=='__main__':main()

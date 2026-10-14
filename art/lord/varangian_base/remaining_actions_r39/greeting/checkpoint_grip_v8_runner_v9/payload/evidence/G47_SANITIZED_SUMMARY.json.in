@@ -1,0 +1,31 @@
+{
+  "status": "FAILED native critical grip classifier at first keyed phase; no actor saved",
+  "resource_grant": "ROOT_G47_GREETING_ACTOR_V8",
+  "native_exit_code": 1,
+  "native_pid": 60104,
+  "elapsed_seconds": 176.18700000003446,
+  "resource_outcome_pass": true,
+  "recorded_termination": false,
+  "minimum_available_bytes": 2656743424,
+  "frozen_inputs_unchanged": true,
+  "startup_contracts_unchanged": true,
+  "complete_source_fit_checkpoints": 283,
+  "source_fidelity_failure_count": 0,
+  "temporal_quality_failure_count": 6,
+  "actual_keyed_observed_phases": [
+    0
+  ],
+  "actual_hard_all_motion_pass": false,
+  "actor_saved": false,
+  "cause_observed": "Whole-face radial typing rejects three source shaft triangles whose shared outer vertex is35.4815mm, while all four actual/source weighted-right-hand contact segments lie inside unchanged35mm grip cylinder and original hand band. No model correction or contact acceptance inferred.",
+  "source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "local_evidence_hashes": {
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_v8_run1\\COMPLETE.json": "a37179280a890a5159635cf3e8d6c44d5c2aca383e250ef0a8251870542558a9",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_v8_run1\\blender.log": "c684c1fb1a65d07114a90f94c33e13680baeb708a8f3a0a1072dbdfbadf9a7e2",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\critical_checks\\phase_000.json": "66239eac9fc5af16d054d1228e987d07a6fc3ce9468ff8fd75a8dfe3b6a5e9dd",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\G47_GRIP_CONTACT_DIAGNOSIS.json": "5b5561dd252f67f8a5eddee6815d68ee41079b5676c17ffa71eb6c8a4118a905",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\ORIGINAL_STATIC_SIGNATURE.json": "512481d68537b992caf703e28c4d602de4336e9ce77ee729c5e7daac232a042f",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\ORIGINAL_SOURCE_PRE_FIT.json": "e457531ce6bbf98a8e39861c35c4e0b1e273cc0176d64e507a8504bfdc296cf7"
+  },
+  "raw_logs": "Preserved local only; this summary contains no raw stack trace/tool output."
+}

@@ -1,0 +1,424 @@
+{
+  "schema": "lord_r39_greeting_grip_v8_runner_v9_independent_readonly_review/1",
+  "utc": "2026-10-14T04:22:42.483004+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "verdict": "OFFLINE READINESS PASS",
+  "blocking_findings": [],
+  "reviewed_sha256": {
+    "ACTOR_V8_FREEZE.json": "229dc642c9b08baac775accd2b4a23d27b99d5e98735a24001087b1292f04c3f",
+    "LAUNCHER_ACTOR_V9_FREEZE.json": "bcb9f53c96fdac88e28c2a2dc659eefc2c0b34d80106c33c39142417f964c77e",
+    "build_actor_v8.py": "b9e929a2df3b31a28bf65ed2054d36106a9dbcd99fe4c6c7d9009c805d9c45fb",
+    "greeting_critical_v8.py": "0df561fb0b786e649d42593b31a10c94089e0dcb55d1aa9303d4f695010b45fa",
+    "run_actor_v9.py": "44bfcdfc4529c853025f7c25a9e9da4292bf9d738af2e7a230ff2ef1e8c9859d",
+    "test_grip_classifier_v8.py": "f9919e671a67f491dfa9eeb205bc15e28229eb8495ac057a545595ef20b84534"
+  },
+  "actor_dependency_count": 29,
+  "actor_dependency_mismatches": [],
+  "profile_runner_actor_gate_hashes_match": true,
+  "byte_level_reverse_equivalence": {
+    "builder_v8_to_v7": true,
+    "runner_v9_to_v8": true,
+    "meaning": "Only frozen classifier/import/receipt identities changed; no motion fit/model/raw fists/wrist/source/body guard changes."
+  },
+  "retained_evidence_sha256": {
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\G47_GRIP_CONTACT_DIAGNOSIS.json": "5b5561dd252f67f8a5eddee6815d68ee41079b5676c17ffa71eb6c8a4118a905",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\critical_checks\\phase_000.json": "66239eac9fc5af16d054d1228e987d07a6fc3ce9468ff8fd75a8dfe3b6a5e9dd",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\geometry\\POSES_NATIVE.jsonl": "a12855847a64ca901e8289a84e2639e5ab891244531b88588432e1c714396aa9",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\geometry\\durable_surface_rows\\Lord_Mace.npy": "6a912290fc142a53d8d2fd0a7796e336e82aeedc26cbe3b43ce9b086dc3b3003",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\actor_native_v8_run1\\geometry\\durable_surface_rows\\Lord_R30_Original_Closed_Hands.npy": "e6fada572a70efde50f8615e3ddd0541f3e0ba817858b75e7b3dc7217c8d1905",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\grip_classifier_v8\\RESULT.json": "aedaa8318a86468d0c1e30d6118d4fc21677b311330fb9ff6664ebc5921cbf76"
+  },
+  "tests": {
+    "independent_readonly_production_AST_prefix_replay_cases": 1028,
+    "negative_cases": 11,
+    "result": "PASS",
+    "mutating_test_output_statements_excluded": true,
+    "additional_exact_helper_coplanar_triangle_cases": 2,
+    "coplanar_results": [
+      [],
+      []
+    ],
+    "native_launches": 0
+  },
+  "independent_source_contact_proofs": [
+    {
+      "mace_face": 2105,
+      "right_hand_face": 2946,
+      "min_genuine_right_hand_weight": 1.0,
+      "source_radial_max_m": 0.03497204476103204,
+      "source_axial_range_m": [
+        0.021673053555063073,
+        0.021709506545894805
+      ]
+    },
+    {
+      "mace_face": 9647,
+      "right_hand_face": 2946,
+      "min_genuine_right_hand_weight": 1.0,
+      "source_radial_max_m": 0.03497204476103204,
+      "source_axial_range_m": [
+        0.021673053555063073,
+        0.02217025767632215
+      ]
+    },
+    {
+      "mace_face": 9647,
+      "right_hand_face": 2947,
+      "min_genuine_right_hand_weight": 1.0,
+      "source_radial_max_m": 0.03480494431296307,
+      "source_axial_range_m": [
+        0.02217025767632215,
+        0.024263143315212312
+      ]
+    },
+    {
+      "mace_face": 9648,
+      "right_hand_face": 2947,
+      "min_genuine_right_hand_weight": 1.0,
+      "source_radial_max_m": 0.03425834978925342,
+      "source_axial_range_m": [
+        0.024263143315212312,
+        0.025435449901670477
+      ]
+    }
+  ],
+  "source_and_actual_phase0_boundary_loci": [
+    {
+      "kind": "original_source",
+      "mace_face": 2105,
+      "hand_face": 2946,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.4059044277825855,
+            0.17147041525256612,
+            1.914804915130152
+          ],
+          [
+            -0.40601420874132055,
+            0.17138775444756482,
+            1.9146856696559067
+          ]
+        ],
+        "maximum_segment_length_m": 0.000181945460817925,
+        "radial_min_m": 0.03493965548923319,
+        "radial_max_m": 0.03497204476103184,
+        "axial_min_m": 0.021673053555063344,
+        "axial_max_m": 0.021709506545895162,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "actual_keyed_phase0",
+      "mace_face": 2105,
+      "hand_face": 2946,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.4059027873957334,
+            0.1714659458632325,
+            1.9148026438743504
+          ],
+          [
+            -0.4060115232749789,
+            0.17138408484094414,
+            1.9146845427288153
+          ]
+        ],
+        "maximum_segment_length_m": 0.00018020155099804803,
+        "radial_min_m": 0.03493985806258635,
+        "radial_max_m": 0.03497194091790162,
+        "axial_min_m": 0.02166837193044868,
+        "axial_max_m": 0.021704465289845185,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "original_source",
+      "mace_face": 9647,
+      "hand_face": 2946,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.40601420874132055,
+            0.17138775444756482,
+            1.9146856696559067
+          ],
+          [
+            -0.40673024384127465,
+            0.1714980339322133,
+            1.9147318166350933
+          ]
+        ],
+        "maximum_segment_length_m": 0.0007259458470083466,
+        "radial_min_m": 0.03480494431296293,
+        "radial_max_m": 0.03497204476103184,
+        "axial_min_m": 0.021673053555063344,
+        "axial_max_m": 0.02217025767632251,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "actual_keyed_phase0",
+      "mace_face": 9647,
+      "hand_face": 2946,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.4060115232749789,
+            0.17138408484094414,
+            1.9146845427288153
+          ],
+          [
+            -0.40673227795242994,
+            0.1714951265906467,
+            1.9147310042407244
+          ]
+        ],
+        "maximum_segment_length_m": 0.0007307367838924114,
+        "radial_min_m": 0.034803768882884854,
+        "radial_max_m": 0.03497194091790162,
+        "axial_min_m": 0.02166837193044868,
+        "axial_max_m": 0.022168883867678024,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "original_source",
+      "mace_face": 9647,
+      "hand_face": 2947,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.4095202924287342,
+            0.1721075021091102,
+            1.9149642909878328
+          ],
+          [
+            -0.40673024384127465,
+            0.1714980339322133,
+            1.9147318166350933
+          ]
+        ],
+        "maximum_segment_length_m": 0.002865286530823197,
+        "radial_min_m": 0.03425834978925328,
+        "radial_max_m": 0.03480494431296293,
+        "axial_min_m": 0.02217025767632251,
+        "axial_max_m": 0.02426314331521267,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "actual_keyed_phase0",
+      "mace_face": 9647,
+      "hand_face": 2947,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.40951823507145824,
+            0.1721038094495212,
+            1.9149631694481506
+          ],
+          [
+            -0.40673227795242994,
+            0.1714951265906467,
+            1.9147310042407244
+          ]
+        ],
+        "maximum_segment_length_m": 0.0028611103745384073,
+        "radial_min_m": 0.03425809453650168,
+        "radial_max_m": 0.034803768882884854,
+        "axial_min_m": 0.022168883867678024,
+        "axial_max_m": 0.024258794205469857,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "original_source",
+      "mace_face": 9648,
+      "hand_face": 2947,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.4095202924287342,
+            0.1721075021091102,
+            1.9149642909878328
+          ],
+          [
+            -0.4109126048663003,
+            0.17252607034147582,
+            1.9152196159082207
+          ]
+        ],
+        "maximum_segment_length_m": 0.001476117916671293,
+        "radial_min_m": 0.03395135027757732,
+        "radial_max_m": 0.03425834978925328,
+        "axial_min_m": 0.02426314331521267,
+        "axial_max_m": 0.025435449901670834,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    },
+    {
+      "kind": "actual_keyed_phase0",
+      "mace_face": 9648,
+      "hand_face": 2947,
+      "locus": {
+        "inside_original_grip": true,
+        "nondegenerate_segment": true,
+        "intersection_count": 2,
+        "local_points": [
+          [
+            -0.40951823507145824,
+            0.1721038094495212,
+            1.9149631694481506
+          ],
+          [
+            -0.41090819330320216,
+            0.17252171786354709,
+            1.9152180742517526
+          ]
+        ],
+        "maximum_segment_length_m": 0.0014736376038245367,
+        "radial_min_m": 0.03395161663768798,
+        "radial_max_m": 0.03425809453650168,
+        "axial_min_m": 0.024258794205469857,
+        "axial_max_m": 0.02542915937839844,
+        "reason": "Entire reported segment inside original bounds"
+      }
+    }
+  ],
+  "findings": [
+    "Exactly three additional mace faces2105/9647/9648 are admitted only after four source crossings, genuine weighted right-hand faces and all shaft vertices in the unchanged axial band are proved. No head/decorative/general geometry waiver.",
+    "Every current holding overlap recomputes actual intersection coordinates using the frozen inclusive edge-face helper in both triangle directions. Every reported noncoincident segment endpoint must lie within strict35mm radial and original axial band plus unchanged1um tolerance. Convex cylinder/slab membership covers the reported segment; no centroid or chosen-point shortcut.",
+    "Nonhand/wrist/forearm, excluded mace head/decorative faces, any outside endpoint, nonfinite, empty, one-point, zero-length and coplanar helper outputs refuse. Entire Mace versus38 physical visible surfaces and genuine-hand versus body/head remain hard.",
+    "Builder changes reverse exactly to V7. Complete keyed capture range0..282 at0.5 phases retains all565 hard callbacks before saving. R26/R28/fists/feet/constraints/mount/signature checks remain hard.",
+    "RunnerV9 preserves V8 lifecycle/resource/output contract with identities only. Completion requires565 durable rows, exact critical JSON domain, prefix tail282/.5/keyed, expected banks/hashes, canonical UNACCEPTED candidate/hash/range/fps/source/freeze binding. Recorded stops/errors cannot pass on exit0."
+  ],
+  "evidence_lines": [
+    {
+      "file": "@@GREETING_REPO_WIN_ESC1@@\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\greeting_critical_v8.py",
+      "lines": [
+        25,
+        36,
+        42,
+        46,
+        52,
+        62,
+        81,
+        89,
+        102,
+        103,
+        107,
+        109,
+        117,
+        127,
+        143,
+        145,
+        147,
+        156,
+        168,
+        185,
+        186,
+        195,
+        196,
+        203,
+        207,
+        217
+      ]
+    },
+    {
+      "file": "@@GREETING_REPO_WIN_ESC1@@\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\build_actor_v8.py",
+      "lines": [
+        239,
+        245,
+        248,
+        250,
+        251,
+        253,
+        254,
+        255,
+        259,
+        268,
+        271,
+        273,
+        276,
+        278,
+        282,
+        285,
+        289,
+        296
+      ]
+    },
+    {
+      "file": "@@GREETING_REPO_WIN_ESC1@@\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\capture_contact_v7.py",
+      "lines": [
+        50,
+        75,
+        86,
+        94,
+        95,
+        118,
+        123
+      ]
+    },
+    {
+      "file": "@@GREETING_REPO_WIN_ESC1@@\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\run_actor_v9.py",
+      "lines": [
+        33,
+        37,
+        39,
+        43,
+        44,
+        45,
+        48,
+        50,
+        51,
+        53,
+        55,
+        57,
+        59,
+        60,
+        70,
+        73,
+        88,
+        90,
+        93,
+        94,
+        110,
+        123,
+        129,
+        130,
+        131,
+        134,
+        135
+      ]
+    }
+  ],
+  "limits": [
+    "G47 remains REFUSED. Retained actual phase0/source witness arrays are evidence only; no promotion or evidence edits.",
+    "No native launch, source/frozen/G47 edits, refit, geometry/model/weight/fist/wrist change or scene save by this review. Only this owned receipt was written.",
+    "Offline1028 cases concern retained actual phase0 pairs and exact predicate negatives; they do not prove future whole565 motion.",
+    "Full native565 pass, saved reopen/signature audit, native-order pixels/movie, cloth, author acceptance, closed-volume/continuous safety, export/adoption and game use remain unproved or refused."
+  ]
+}

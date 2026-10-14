@@ -1,0 +1,62 @@
+"""Narrow root-approved V7 caller derivative: native wall budget 600 -> 1200 s.
+
+The exact actor V7 recipe, startup/live resource gates, lifecycle and output
+contract remain unchanged. This does not launch Blender or extend a live job.
+"""
+from pathlib import Path
+import ast
+import hashlib
+import json
+
+OWN = Path(__file__).resolve().parent
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+old_runner = OWN / 'run_actor_v7.py'
+old_profile = OWN / 'LAUNCHER_ACTOR_V7_FREEZE.json'
+assert sha(old_runner) == 'a3203343d10a5da5dbacf331d4ce14b6004c726bccf4b34215ee1e4ce020f8ac'
+assert sha(old_profile) == '81fd93cfb9c511233adebb2d0aeed6931f6064f7f6b7f25f794972726ab66ea7'
+assert sha(OWN / 'ACTOR_V7_FREEZE.json') == '8bb21c5fb4bf6592a017b436536bd824b0d4a5653b305dbde501a0653a294e5a'
+
+text = old_runner.read_text(encoding='utf-8')
+changes = {
+    'LAUNCHER_ACTOR_V7_FREEZE.json': 'LAUNCHER_ACTOR_V8_FREEZE.json',
+    'owned_bound_seconds=600': 'owned_bound_seconds=1200',
+    'time.monotonic()-started>600': 'time.monotonic()-started>1200',
+    'Owned 600-second bound': 'Owned 1200-second bound',
+}
+expected_counts = [2, 1, 1, 1]
+for (before, after), expected in zip(changes.items(), expected_counts):
+    assert text.count(before) == expected, (before, text.count(before))
+    text = text.replace(before, after)
+ast.parse(text)
+new_runner = OWN / 'run_actor_v8.py'
+assert not new_runner.exists()
+new_runner.write_text(text, encoding='utf-8')
+
+profile = json.loads(old_profile.read_text(encoding='utf-8'))
+profile.update(
+    runner=new_runner.name,
+    runner_sha256=sha(new_runner),
+    bound_seconds=1200,
+    parent_runner_sha256=sha(old_runner),
+    derivation_edits='Root-approved wall budget only: V7 native owned bound 600 -> 1200 seconds; exact actor V7, startup/live gates, lifecycle and all565 hard checks/output contracts unchanged.',
+)
+new_profile = OWN / 'LAUNCHER_ACTOR_V8_FREEZE.json'
+assert not new_profile.exists()
+new_profile.write_text(json.dumps(profile, indent=2), encoding='utf-8')
+
+reverse = text
+for before, after in changes.items():
+    reverse = reverse.replace(after, before)
+assert reverse == old_runner.read_text(encoding='utf-8')
+print(json.dumps({
+    'runner_sha256': sha(new_runner),
+    'launcher_freeze_sha256': sha(new_profile),
+    'actor_freeze_sha256': sha(OWN / 'ACTOR_V7_FREEZE.json'),
+    'exact_reverse_equals_v7': True,
+    'native_launched': False,
+}))

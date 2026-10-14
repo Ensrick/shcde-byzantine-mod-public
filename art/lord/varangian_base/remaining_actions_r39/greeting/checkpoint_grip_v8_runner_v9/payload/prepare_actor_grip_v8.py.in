@@ -1,0 +1,62 @@
+"""Freeze only the source-bound G47 grip classification correction.
+
+Preserve original V7/G47 bytes. No Blender launch, pose or geometry change.
+"""
+from pathlib import Path
+import ast
+import hashlib
+import json
+
+OWN = Path(__file__).resolve().parent
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+parent_freeze = OWN/'ACTOR_V7_FREEZE.json'
+assert sha(parent_freeze) == '8bb21c5fb4bf6592a017b436536bd824b0d4a5653b305dbde501a0653a294e5a'
+parent = json.loads(parent_freeze.read_text())
+for p, expected in parent['sha256'].items():
+    assert sha(p) == expected, ('Original frozen input changed', p)
+original_build = OWN/'build_actor_v7.py'
+text = original_build.read_text()
+assert text.count('ACTOR_V7_FREEZE.json') == 3
+assert text.count('from greeting_critical_v7 import GreetingCritical') == 1
+text = text.replace('ACTOR_V7_FREEZE.json', 'ACTOR_V8_FREEZE.json')
+text = text.replace('from greeting_critical_v7 import GreetingCritical', 'from greeting_critical_v8 import GreetingCritical')
+build = OWN/'build_actor_v8.py'
+assert not build.exists()
+build.write_text(text, encoding='utf-8')
+assert text.replace('ACTOR_V8_FREEZE.json', 'ACTOR_V7_FREEZE.json').replace(
+    'from greeting_critical_v8 import GreetingCritical', 'from greeting_critical_v7 import GreetingCritical') == original_build.read_text()
+
+freeze = dict(parent)
+freeze['original_actor_v7_freeze_sha256'] = sha(parent_freeze)
+freeze['changes'] = 'G47 source-bound grip classification only: three exact shaft-boundary faces; every actual intersection segment endpoint stays within original35mm/handband; exact source weighted hands; empty/coplanar/zero-length/nonhand/head/decorative contacts refused. Original full model/motion/565 hard checks unchanged; UNACCEPTED diagnostic only.'
+freeze['sha256'] = dict(parent['sha256'])
+for name in ('build_actor_v8.py', 'greeting_critical_v8.py', 'test_grip_classifier_v8.py'):
+    freeze['sha256'][str(OWN/name)] = sha(OWN/name)
+actor_freeze = OWN/'ACTOR_V8_FREEZE.json'
+assert not actor_freeze.exists()
+actor_freeze.write_text(json.dumps(freeze, indent=2), encoding='utf-8')
+
+old_runner = OWN/'run_actor_v8.py'
+assert sha(old_runner) == '7950aa5d0ae1cc9e9a1dd39aea939ed3934abaed9edc92121f06ba5477053179'
+runner_text = old_runner.read_text()
+assert runner_text.count('LAUNCHER_ACTOR_V8_FREEZE.json') == 2
+assert runner_text.count('ACTOR_V7_FREEZE.json') == 1
+assert runner_text.count("str(OWN/'build_actor_v7.py')") == 1
+runner_text = runner_text.replace('LAUNCHER_ACTOR_V8_FREEZE.json', 'LAUNCHER_ACTOR_V9_FREEZE.json')
+runner_text = runner_text.replace('ACTOR_V7_FREEZE.json', 'ACTOR_V8_FREEZE.json')
+runner_text = runner_text.replace("str(OWN/'build_actor_v7.py')", "str(OWN/'build_actor_v8.py')")
+runner = OWN/'run_actor_v9.py'
+assert not runner.exists()
+runner.write_text(runner_text, encoding='utf-8')
+profile = json.loads((OWN/'LAUNCHER_ACTOR_V8_FREEZE.json').read_text())
+profile.update(runner=runner.name, runner_sha256=sha(runner),
+               observer_freeze=actor_freeze.name, observer_freeze_sha256=sha(actor_freeze),
+               parent_runner_sha256=sha(old_runner),
+               derivation_edits='Exact reviewed V8 resource/lifecycle/output caller preserved; new owned actor V8 contact classifier only; no motion, geometry, source or anatomical bounds change.')
+launcher_freeze = OWN/'LAUNCHER_ACTOR_V9_FREEZE.json'
+assert not launcher_freeze.exists()
+launcher_freeze.write_text(json.dumps(profile, indent=2), encoding='utf-8')
+for p in (build, runner, OWN/'greeting_critical_v8.py'):
+    ast.parse(p.read_text())
+print(json.dumps(dict(actor_freeze_sha256=sha(actor_freeze),
+                      runner_sha256=sha(runner), launcher_freeze_sha256=sha(launcher_freeze))))

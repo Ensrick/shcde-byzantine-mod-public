@@ -1,0 +1,152 @@
+"""Actual equipped critical contacts for the private greeting diagnostic.
+
+The existing overhead rule types genuine palm/finger polygons at .90 original
+weight. Here only the physically calibrated shaft band can touch those faces;
+the wrist/forearm and mace head never receive a holding exemption.
+"""
+from pathlib import Path
+import ast
+import hashlib
+import json
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+PROVENANCE = Path('D:/CodexArtWork/Lord_Remaining_Actions_R39/mapping_review/native_overhead_v12_popen_r1/output/source_provenance/SOURCE_PROVENANCE.json')
+PROVENANCE_SHA = '67c574d047555a08d3f56a5e1bf17357a77c89fb39d1fb8da553596df9f7a8c2'
+NPZ_SHA = '9488b6b6cadea1655f445b335c3937878fed55ce891b833d8add0df36343f7dd'
+HANDS = 'Lord_R30_Original_Closed_Hands'
+MACE = 'Lord_Mace'
+ARM_RIG = 'Lord_R26_Original_Quaternius_Arm_Rig'
+
+
+def sha(p):
+    with Path(p).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+class GreetingCritical:
+    def __init__(self, gk, mace_source, shaft_point, shaft_axis):
+        assert sha(PROVENANCE) == PROVENANCE_SHA
+        self.meta = json.loads(PROVENANCE.read_text())
+        assert self.meta['source_sha256'] == '33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04'
+        assert sha(self.meta['npz']) == NPZ_SHA
+        self.rows = {o['name']:o for o in self.meta['objects'] if o['name'] != 'Ground'}
+        self.names = list(self.rows)
+        assert set(self.names) == {o.name for o in bpy.data.objects if
+            o.type == 'MESH' and o.name != 'Ground' and not o.hide_render
+            and not o.hide_viewport and not o.hide_get()}
+        self.physical_names = [n for n, r in self.rows.items() if r['evaluated_triangles'] > 0]
+        assert len(self.physical_names) == 38
+        self.triangles = {}
+        with np.load(self.meta['npz'], allow_pickle=False) as archive:
+            for n, row in self.rows.items():
+                prefix = row['prefix']
+                self.triangles[n] = archive[prefix+'_evaluated_triangles'].copy()
+                assert np.array_equal(gk.world_mesh(bpy.data.objects[n])[1], self.triangles[n]), ('Original visible face identity differs', n)
+            row = self.rows[HANDS]
+            assert row['evaluated_to_raw_identity']
+            weights = archive[row['prefix']+'_raw_weights']
+            scores = {}
+            for side in ('r', 'l'):
+                ids = [i for i, n in enumerate(row['group_names']) if
+                    n == 'hand_'+side or (n.endswith('_'+side) and
+                    n.startswith(('thumb_', 'index_', 'middle_', 'ring_', 'pinky_')))]
+                scores[side] = weights[:, ids].sum(axis=1)
+            self.hand_faces = {s:set(np.where(np.min(v[self.triangles[HANDS]], axis=1) >= .90)[0].tolist())
+                               for s, v in scores.items()}
+            assert all(len(v) > 50 for v in self.hand_faces.values())
+            local = archive[row['prefix']+'_evaluated_points_local'].copy()
+            hv = (np.asarray(row['original_matrix_world']) @ np.column_stack((local, np.ones(len(local)))).T).T[:, :3]
+            mr = self.rows[MACE]
+            local = archive[mr['prefix']+'_evaluated_points_local'].copy()
+            mv = (np.asarray(mr['original_matrix_world']) @ np.column_stack((local, np.ones(len(local)))).T).T[:, :3]
+            assert np.max(abs(np.asarray(mace_source)-np.asarray(mr['original_matrix_world']))) < 3e-6
+        self.arm_names = {n for n, row in self.rows.items() if n != MACE and
+                          ((row['parent'] == ARM_RIG and row['parent_type'] == 'BONE') or
+                           any(m['type'] == 'ARMATURE' and m.get('rig') == ARM_RIG for m in row['modifiers']))}
+        assert HANDS in self.arm_names
+        self.body_names = [n for n in self.physical_names if n not in self.arm_names and n != MACE]
+        assert all(n in self.body_names for n in ('CC0_Head_Only', 'Lord_R14_Lamellar_Torso', 'Male_Peasant_Legs'))
+        inverse = np.linalg.inv(np.asarray(mace_source))
+        local = (inverse @ np.column_stack((hv, np.ones(len(hv)))).T).T[:, :3]
+        genuine = np.unique(self.triangles[HANDS][sorted(self.hand_faces['l'] | self.hand_faces['r'])])
+        axial = (local[genuine]-shaft_point) @ shaft_axis
+        self.haft_range = (float(axial.min()), float(axial.max()))
+        self.shaft_point = np.asarray(shaft_point).copy()
+        self.shaft_axis = np.asarray(shaft_axis).copy()
+        mt = self.triangles[MACE]
+        ml = (inverse @ np.column_stack((mv, np.ones(len(mv)))).T).T[:, :3]
+        projection = (ml-shaft_point) @ shaft_axis
+        radial = np.linalg.norm(ml-shaft_point-projection[:, None]*shaft_axis, axis=1)
+        low, high = self.haft_range
+        self.haft_faces = set(np.where((projection[mt].min(axis=1) <= high)
+                                      & (projection[mt].max(axis=1) >= low)
+                                      & np.all(radial[mt] < .035, axis=1))[0].tolist())
+        assert self.haft_faces, 'Calibrated source hand band did not identify actual shaft faces'
+        helper = Path('@@GREETING_REPO_FORWARD@@/art/lord/varangian_base/cape_arms_r38/fold002_audit/full121/audit.py')
+        assert sha(helper) == 'd057cd7ad63653cbc704936f1c3de8280e39049df524ad3f28e552cb42038400'
+        syntax = ast.parse(helper.read_text(encoding='utf-8'))
+        definition = next(n for n in syntax.body if isinstance(n, ast.FunctionDef) and n.name == 'points')
+        namespace = {'np':np}
+        exec(compile(ast.Module(body=[definition], type_ignores=[]), str(helper), 'exec'), namespace)
+        self.intersection_points = namespace['points']
+
+    def evaluate(self, surfaces):
+        """Observation only; caller persists this before enforce()."""
+        trees = {}
+        for n in self.physical_names:
+            v, t = surfaces[n]
+            assert np.array_equal(t, self.triangles[n]), ('Actual original topology changed', n)
+            trees[n] = BVHTree.FromPolygons(v.tolist(), t.tolist(), all_triangles=True)
+        violations = []
+        weapon = {}
+        for n in self.physical_names:
+            if n == MACE:
+                continue
+            pairs = sorted(trees[MACE].overlap(trees[n]))
+            weapon[n] = [list(p) for p in pairs]
+            if n == HANDS:
+                allowed = self.hand_faces['l'] | self.hand_faces['r']
+                bad = []
+                dg = bpy.context.evaluated_depsgraph_get()
+                inverse = np.linalg.inv(np.asarray(bpy.data.objects[MACE].evaluated_get(dg).matrix_world))
+                for p in pairs:
+                    safe = p[1] in allowed and p[0] in self.haft_faces
+                    if safe:
+                        mv, mt = surfaces[MACE]
+                        hv, ht = surfaces[HANDS]
+                        points = self.intersection_points(mv[mt[p[0]]], hv[ht[p[1]]])
+                        if not points:
+                            safe = False  # Unclassified coplanar/degenerate contact cannot be exempted.
+                        else:
+                            local = (inverse @ np.column_stack((points, np.ones(len(points)))).T).T[:, :3]
+                            axial = (local-self.shaft_point) @ self.shaft_axis
+                            radial = np.linalg.norm(local-self.shaft_point-axial[:,None]*self.shaft_axis, axis=1)
+                            safe = bool(np.all((axial >= self.haft_range[0]-1e-6)
+                                               & (axial <= self.haft_range[1]+1e-6) & (radial < .035)))
+                    if not safe:
+                        bad.append(p)
+                if bad:
+                    violations.append(dict(kind='weapon_nonshaft_or_nonpalm_hand_surface', object=n, pairs=bad))
+            elif pairs:
+                violations.append(dict(kind='weapon_equipped_surface', object=n, pairs=pairs))
+        hands = {}
+        for s, ids in self.hand_faces.items():
+            ids = sorted(ids)
+            v, t = surfaces[HANDS]
+            tree = BVHTree.FromPolygons(v.tolist(), t[ids].tolist(), all_triangles=True)
+            for n in self.body_names:
+                pairs = [(ids[a], b) for a, b in tree.overlap(trees[n])]
+                hands[s+'/'+n] = [list(p) for p in pairs]
+                if pairs:
+                    violations.append(dict(kind='genuine_hand_body_or_head_surface', side=s, object=n, pairs=pairs))
+        return dict(weapon_triangle_pairs=weapon, genuine_hand_body_pairs=hands,
+                    violations=violations, original_palm_threshold=.90,
+                    original_genuine_hand_faces={s:sorted(v) for s,v in self.hand_faces.items()},
+                    calibrated_haft_face_ids=sorted(self.haft_faces), calibrated_source_hand_axial_band_m=self.haft_range,
+                    limitations='Actual sampled BVH surface crossing gate. Narrow genuine-hand/physical-shaft holding contact only; no forearm/wrist/head exemption, no armor count waiver. Not closed-volume, coplanar or continuous proof.')
+
+    @staticmethod
+    def enforce(row):
+        assert not row['violations'], ('Actual critical weapon/hand/head/body surface contact', row['violations'][:3])

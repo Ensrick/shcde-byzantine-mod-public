@@ -1,0 +1,37 @@
+{
+  "status": "PASS exact caller budget-only delta; no native launch",
+  "runner_sha256": "7950aa5d0ae1cc9e9a1dd39aea939ed3934abaed9edc92121f06ba5477053179",
+  "profile_sha256": "58327042b878d0312c75f6382b5d273e9fc85f1f2a65b60fd13d411ec24d492a",
+  "actor_v7_freeze_sha256": "8bb21c5fb4bf6592a017b436536bd824b0d4a5653b305dbde501a0653a294e5a",
+  "reverse_v8_equals_original_v7": true,
+  "profile_changed_keys": [
+    "bound_seconds",
+    "derivation_edits",
+    "parent_runner_sha256",
+    "runner",
+    "runner_sha256"
+  ],
+  "exact_extracted_wall_condition_boundaries": [
+    {
+      "seconds": 0,
+      "terminate_for_budget": false
+    },
+    {
+      "seconds": 600.001,
+      "terminate_for_budget": false
+    },
+    {
+      "seconds": 1199.999,
+      "terminate_for_budget": false
+    },
+    {
+      "seconds": 1200,
+      "terminate_for_budget": false
+    },
+    {
+      "seconds": 1200.001,
+      "terminate_for_budget": true
+    }
+  ],
+  "all_other_original_startup_reserve_lifecycle_output_code_unchanged": true
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "lord_greeting_reviewed_v8_runner_v9_reversible_source_checkpoint/1",
+  "status": "OFFLINE READINESS PASS; saved actor/native565/preview/author acceptance still pending",
+  "native_launches_by_package": 0,
+  "source_files_changed": false,
+  "scope": "Only reviewed current V8 grip correction/current V9 caller and exact required V7 source/caller ancestry, fixtures and independent/sanitized evidence; no unrelated observer/global-curve work, raw logs, media or native binaries.",
+  "bindings": [
+    {
+      "marker": "@@GREETING_REPO_FORWARD@@",
+      "separator": "forward",
+      "escape_level": 0
+    },
+    {
+      "marker": "@@GREETING_REPO_WIN_ESC0@@",
+      "separator": "windows",
+      "escape_level": 0
+    },
+    {
+      "marker": "@@GREETING_REPO_WIN_ESC1@@",
+      "separator": "windows",
+      "escape_level": 1
+    },
+    {
+      "marker": "@@GREETING_REPO_WIN_ESC2@@",
+      "separator": "windows",
+      "escape_level": 2
+    },
+    {
+      "marker": "@@GREETING_REPO_WIN_ESC3@@",
+      "separator": "windows",
+      "escape_level": 3
+    },
+    {
+      "marker": "@@GREETING_REPO_WIN_ESC4@@",
+      "separator": "windows",
+      "escape_level": 4
+    }
+  ],
+  "files": [
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/ACTOR_V7_FREEZE.json",
+      "payload": "payload/ACTOR_V7_FREEZE.json.in",
+      "original_sha256": "8bb21c5fb4bf6592a017b436536bd824b0d4a5653b305dbde501a0653a294e5a",
+      "sanitized_sha256": "dae2138b8b8c35475413c7cece88dcbde85465cfe1c948fdd363907aab12acc0",
+      "original_bytes": 5545,
+      "sanitized_bytes": 5077
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/ACTOR_V8_FREEZE.json",
+      "payload": "payload/ACTOR_V8_FREEZE.json.in",
+      "original_sha256": "229dc642c9b08baac775accd2b4a23d27b99d5e98735a24001087b1292f04c3f",
+      "sanitized_sha256": "4f2d2198848efa664c91942939b1e29175d0c6f35499ae333cdb010024bc93fd",
+      "original_bytes": 6363,
+      "sanitized_bytes": 5817
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/build_actor_v7.py",
+      "payload": "payload/build_actor_v7.py.in",
+      "original_sha256": "223804b5cc8f31742077042c571e4de7e27d60fc355a5414391c8714a07e98d8",
+      "sanitized_sha256": "acc3142ae2dd5e0e52d323576b9b6c4615ab50f8fbeba281e7125611be4af3f4",
+      "original_bytes": 24612,
+      "sanitized_bytes": 24590
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/build_actor_v8.py",
+      "payload": "payload/build_actor_v8.py.in",
+      "original_sha256": "b9e929a2df3b31a28bf65ed2054d36106a9dbcd99fe4c6c7d9009c805d9c45fb",
+      "sanitized_sha256": "a58c9763606160312dd5937e6be6dfff6f9c8696e7468d9243664ea7920feb5d",
+      "original_bytes": 24612,
+      "sanitized_bytes": 24590
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/capture_contact_v7.py",
+      "payload": "payload/capture_contact_v7.py.in",
+      "original_sha256": "95297a6f8c232c5b92221ce7ee8772c9c3f915cf46663d359edc0a7e1445d377",
+      "sanitized_sha256": "95297a6f8c232c5b92221ce7ee8772c9c3f915cf46663d359edc0a7e1445d377",
+      "original_bytes": 7677,
+      "sanitized_bytes": 7677
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/greeting_critical_v7.py",
+      "payload": "payload/greeting_critical_v7.py.in",
+      "original_sha256": "58f9daea4096097cbb172f312d215f6da68a575ad8d82ece7c46373049fbb20f",
+      "sanitized_sha256": "c597e86d29ac65268fcc34aa685837284157fe9ab29ee33f5f394ff70477b32c",
+      "original_bytes": 9351,
+      "sanitized_bytes": 9329
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/greeting_critical_v8.py",
+      "payload": "payload/greeting_critical_v8.py.in",
+      "original_sha256": "0df561fb0b786e649d42593b31a10c94089e0dcb55d1aa9303d4f695010b45fa",
+      "sanitized_sha256": "6ac078b50b931f815bed5aca5171a2e9c6f948e04cc4ccd436052d54f83ba31f",
+      "original_bytes": 13801,
+      "sanitized_bytes": 13779
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/launch_gate_greeting_v10.py",
+      "payload": "payload/launch_gate_greeting_v10.py.in",
+      "original_sha256": "c39094122333a1695efae7ff51d3883c429ae8e58b8ab00536bd97d0e480f826",
+      "sanitized_sha256": "c39094122333a1695efae7ff51d3883c429ae8e58b8ab00536bd97d0e480f826",
+      "original_bytes": 1432,
+      "sanitized_bytes": 1432
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/run_actor_v7.py",
+      "payload": "payload/run_actor_v7.py.in",
+      "original_sha256": "a3203343d10a5da5dbacf331d4ce14b6004c726bccf4b34215ee1e4ce020f8ac",
+      "sanitized_sha256": "4a3d8d28f08c96dc1e12baa9f9130def9b2324b02dc7ac898958984dd25d2566",
+      "original_bytes": 12124,
+      "sanitized_bytes": 12102
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/run_actor_v8.py",
+      "payload": "payload/run_actor_v8.py.in",
+      "original_sha256": "7950aa5d0ae1cc9e9a1dd39aea939ed3934abaed9edc92121f06ba5477053179",
+      "sanitized_sha256": "b58a73ddaae85a3567fac6d47fd98e19199c7b8b0ac73250c9bc3b6bcc041b58",
+      "original_bytes": 12127,
+      "sanitized_bytes": 12105
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/run_actor_v9.py",
+      "payload": "payload/run_actor_v9.py.in",
+      "original_sha256": "44bfcdfc4529c853025f7c25a9e9da4292bf9d738af2e7a230ff2ef1e8c9859d",
+      "sanitized_sha256": "e871c17c70ae08140783b7d8029ee87b5825df30088783076b938677adbe3348",
+      "original_bytes": 12127,
+      "sanitized_bytes": 12105
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/LAUNCHER_ACTOR_V7_FREEZE.json",
+      "payload": "payload/LAUNCHER_ACTOR_V7_FREEZE.json.in",
+      "original_sha256": "81fd93cfb9c511233adebb2d0aeed6931f6064f7f6b7f25f794972726ab66ea7",
+      "sanitized_sha256": "be91ea84b455a96cc3880e45ee7f83558c48b18e1eacbf735b65407062dcf233",
+      "original_bytes": 2663,
+      "sanitized_bytes": 2637
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/LAUNCHER_ACTOR_V8_FREEZE.json",
+      "payload": "payload/LAUNCHER_ACTOR_V8_FREEZE.json.in",
+      "original_sha256": "58327042b878d0312c75f6382b5d273e9fc85f1f2a65b60fd13d411ec24d492a",
+      "sanitized_sha256": "e7644f3c982a09f0657e7cebc044b273df480b1edb2b1f61b9837f2afce0e855",
+      "original_bytes": 2667,
+      "sanitized_bytes": 2641
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/LAUNCHER_ACTOR_V9_FREEZE.json",
+      "payload": "payload/LAUNCHER_ACTOR_V9_FREEZE.json.in",
+      "original_sha256": "bcb9f53c96fdac88e28c2a2dc659eefc2c0b34d80106c33c39142417f964c77e",
+      "sanitized_sha256": "71bf92f28752a0b9a4c0f7628e5d98dd24804a37302c941a87f77000bc198b87",
+      "original_bytes": 2658,
+      "sanitized_bytes": 2632
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/LAUNCHER_ACTOR_V8_DELTA_CHECK.json",
+      "payload": "payload/LAUNCHER_ACTOR_V8_DELTA_CHECK.json.in",
+      "original_sha256": "20edb9f46a6df456e11e33249efe9400a81e51502b4f49e06cb23ceb79e42134",
+      "sanitized_sha256": "20edb9f46a6df456e11e33249efe9400a81e51502b4f49e06cb23ceb79e42134",
+      "original_bytes": 1057,
+      "sanitized_bytes": 1057
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/prepare_launcher_actor_v8.py",
+      "payload": "payload/prepare_launcher_actor_v8.py.in",
+      "original_sha256": "d63d655b7549564f740991bdf12fc797f3b40be09ec04d1bcbba776a1b5844e8",
+      "sanitized_sha256": "d63d655b7549564f740991bdf12fc797f3b40be09ec04d1bcbba776a1b5844e8",
+      "original_bytes": 2427,
+      "sanitized_bytes": 2427
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/prepare_actor_grip_v8.py",
+      "payload": "payload/prepare_actor_grip_v8.py.in",
+      "original_sha256": "534776ebd481a587f66321dacb3ffe6dd0f481d873eea3a5263cd1943710e456",
+      "sanitized_sha256": "534776ebd481a587f66321dacb3ffe6dd0f481d873eea3a5263cd1943710e456",
+      "original_bytes": 3718,
+      "sanitized_bytes": 3718
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/test_grip_classifier_v8.py",
+      "payload": "payload/test_grip_classifier_v8.py.in",
+      "original_sha256": "f9919e671a67f491dfa9eeb205bc15e28229eb8495ac057a545595ef20b84534",
+      "sanitized_sha256": "9bf61617322b6e878acfa7916f34d0ffca113a883a106f044d6f3f2ce7076633",
+      "original_bytes": 7491,
+      "sanitized_bytes": 7469
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/evidence/G47_SANITIZED_SUMMARY.json",
+      "payload": "payload/evidence/G47_SANITIZED_SUMMARY.json.in",
+      "original_sha256": "003bbc7bd085b7752e97c8f1c4c46e8f15ed7f9ddcb3d23f95da0267367baac4",
+      "sanitized_sha256": "003bbc7bd085b7752e97c8f1c4c46e8f15ed7f9ddcb3d23f95da0267367baac4",
+      "original_bytes": 2245,
+      "sanitized_bytes": 2245
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/review_grip_v8_actor_v9_native_reviewer/INDEPENDENT_REVIEW.json",
+      "payload": "payload/review_grip_v8_actor_v9_native_reviewer/INDEPENDENT_REVIEW.json.in",
+      "original_sha256": "4318b3c5320aa1498716594c89913971885bd00e7ea784a7f56570d4cf35db46",
+      "sanitized_sha256": "df18f5ef6e920dedd8fb1667f4407ae6e39309911efa746696263761165e5fdf",
+      "original_bytes": 14673,
+      "sanitized_bytes": 14569
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/evidence/G47_GRIP_CONTACT_DIAGNOSIS.json",
+      "payload": "payload/evidence/G47_GRIP_CONTACT_DIAGNOSIS.json.in",
+      "original_sha256": "5b5561dd252f67f8a5eddee6815d68ee41079b5676c17ffa71eb6c8a4118a905",
+      "sanitized_sha256": "5b5561dd252f67f8a5eddee6815d68ee41079b5676c17ffa71eb6c8a4118a905",
+      "original_bytes": 9584,
+      "sanitized_bytes": 9584
+    },
+    {
+      "source_relative_path": "art/lord/varangian_base/remaining_actions_r39/greeting/evidence/GRIP_CLASSIFIER_V8_RESULT.json",
+      "payload": "payload/evidence/GRIP_CLASSIFIER_V8_RESULT.json.in",
+      "original_sha256": "aedaa8318a86468d0c1e30d6118d4fc21677b311330fb9ff6664ebc5921cbf76",
+      "sanitized_sha256": "aedaa8318a86468d0c1e30d6118d4fc21677b311330fb9ff6664ebc5921cbf76",
+      "original_bytes": 119424,
+      "sanitized_bytes": 119424
+    }
+  ],
+  "authoritative_original_hashes": {
+    "ACTOR_V8_FREEZE.json": "229dc642c9b08baac775accd2b4a23d27b99d5e98735a24001087b1292f04c3f",
+    "run_actor_v9.py": "44bfcdfc4529c853025f7c25a9e9da4292bf9d738af2e7a230ff2ef1e8c9859d",
+    "LAUNCHER_ACTOR_V9_FREEZE.json": "bcb9f53c96fdac88e28c2a2dc659eefc2c0b34d80106c33c39142417f964c77e"
+  },
+  "restore_policy": "The caller supplies the original repository binding. Restore validates every source byte hash before writing to a fresh private output. Alternate bindings are refused; no source file, freeze or native reference is rewritten."
+}
