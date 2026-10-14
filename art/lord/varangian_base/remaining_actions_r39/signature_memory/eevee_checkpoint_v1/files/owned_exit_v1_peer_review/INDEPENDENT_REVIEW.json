@@ -1,0 +1,126 @@
+{
+  "schema": "lord_r39_owned_exit_v1_independent_readonly_review/1",
+  "utc": "2026-10-14T04:04:48.847060+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "verdict": "OFFLINE READINESS PASS",
+  "blocking_findings": [],
+  "reviewed_directory": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\owned_exit_v1",
+  "reviewed_sha256": {
+    "FREEZE.json": "c6ffafa8e09b2ee30733c63c0645dc1aca9b816cec1a4936074d7f733d1562fa",
+    "owned_process.py": "a78840b8320a0c9d7f440261f03bd32e87dce81955f20b1d76a87457693483af",
+    "test_exit_race.py": "6d10ce72fda1cd4f6d11360c6b91a3630d4a8d0bd91611e3bad98863831872ca",
+    "ORIGINAL_TO_CANDIDATE.diff": "350b08b64910f6818ed994ca4586d849ecfe11cae7d863e0ff5fc889ccaf9ced"
+  },
+  "original_helper": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch_v7\\owned_process.py",
+  "original_helper_sha256": "8ec262d2f5b94e98a6966b57a8ab84dfd634af701ea97bdd4e2b372e83ccc800",
+  "g46_preserved_receipt": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v2\\G46_RECEIPT.json",
+  "g46_receipt_sha256": "f27b0f16cdc9302c967fc7bf966d56d64aa2d4900544150773dcd0a0a576b8d6",
+  "exact_diff_matches": true,
+  "production_monitor_tests": {
+    "command": "py -3 -B test_exit_race.py",
+    "count": 9,
+    "elapsed_seconds": 0.004,
+    "result": "PASS",
+    "scope": "Actual original and candidate monitor code; fake Popen and Api boundaries. Api.exited_code is a stub here, so these fixtures prove monitor control/refusal rather than OS wait implementation."
+  },
+  "additional_production_exited_code_method_checks": {
+    "result": "PASS",
+    "cases": 6,
+    "scope": "Production Windows.exited_code invoked on Windows.__new__ with fake kernel methods; no WinDLL instantiation or process creation. Every wait used exact handle100/timeout0; GetExitCodeProcess called only after state0.",
+    "observations": [
+      {
+        "wait_state": 0,
+        "exit_query_success": true,
+        "reported_exit": 0,
+        "result": 0
+      },
+      {
+        "wait_state": 0,
+        "exit_query_success": true,
+        "reported_exit": 7,
+        "result": 7
+      },
+      {
+        "wait_state": 258,
+        "exit_query_called": false,
+        "result": null
+      },
+      {
+        "wait_state": 4294967295,
+        "exit_query_called": false,
+        "result": "PermissionError retained"
+      },
+      {
+        "wait_state": 128,
+        "exit_query_called": false,
+        "result": "ValueError retained"
+      },
+      {
+        "wait_state": 0,
+        "exit_query_success": false,
+        "result": "PermissionError retained"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\owned_exit_v1\\owned_process.py",
+      "lines": [
+        56,
+        57,
+        88,
+        90,
+        91,
+        93,
+        95,
+        97,
+        129,
+        130,
+        131,
+        132,
+        135,
+        138,
+        140,
+        142,
+        145,
+        167,
+        168,
+        169,
+        173,
+        176,
+        177,
+        180
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\owned_exit_v1\\test_exit_race.py",
+      "lines": [
+        68,
+        76,
+        82,
+        86,
+        91,
+        95,
+        99,
+        103,
+        107
+      ]
+    }
+  ],
+  "findings": [
+    "Only loop QueryFullProcessImageNameW PermissionError with winerror5 and exact operation string can enter terminal exception. Initial identity/PID/executable/creation time/priority checks remain outside and before that catch.",
+    "The same retained original Popen handle is used for nonblocking wait signal and exit status queries. WAIT_TIMEOUT returns no eligible proof; WAIT_FAILED/unexpected state/exit-query failure refuse.",
+    "A signaled exit permits leaving the live loop only. Retained Popen.wait must then return exactly the same code; nonzero code remains available for caller refusal.",
+    "Original live reserve/wall enforcement and original-child cleanup logic remain unchanged. No PID reacquisition, foreign process stop, other-query catch or broader WinError exception was added.",
+    "Frozen original helper remains unchanged for other jobs. G46 remains refused; unknown actual exit signal state prevents any claim this fix would have salvaged it."
+  ],
+  "api_primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess"
+  ],
+  "limitations": [
+    "No native launch, WinDLL process measurement, source/frozen edit or G46 promotion occurred. Only this separate bounded owned receipt was written.",
+    "Fake-boundary production-code checks and static API review do not prove a future native child lifecycle or error timing.",
+    "Monitor alone returns status observations. Future caller must retain nonzero/recorded-stop/minimum-memory/output/source refusal checks and explicit root resource authority."
+  ]
+}

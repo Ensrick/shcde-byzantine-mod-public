@@ -1,0 +1,25 @@
+{
+  "schema": "lord_r39_owned_terminal_query_fix/1",
+  "original_helper": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch_v7\\owned_process.py",
+  "original_helper_sha256": "8ec262d2f5b94e98a6966b57a8ab84dfd634af701ea97bdd4e2b372e83ccc800",
+  "g46_actual_failure_receipt": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v2\\G46_RECEIPT.json",
+  "g46_receipt_sha256": "f27b0f16cdc9302c967fc7bf966d56d64aa2d4900544150773dcd0a0a576b8d6",
+  "files": {
+    "ORIGINAL_TO_CANDIDATE.diff": "350b08b64910f6818ed994ca4586d849ecfe11cae7d863e0ff5fc889ccaf9ced",
+    "owned_process.py": "a78840b8320a0c9d7f440261f03bd32e87dce81955f20b1d76a87457693483af",
+    "test_exit_race.py": "6d10ce72fda1cd4f6d11360c6b91a3630d4a8d0bd91611e3bad98863831872ca"
+  },
+  "tests": {
+    "total": 9,
+    "status": "PASS",
+    "original_source_exited_boundary": "RED PermissionError retained",
+    "candidate_exited_boundary": "GREEN only with signaled exact original handle",
+    "negative_scope": "Still live, no initial identity proof, foreign initial identity, other operation/error, exit-signal proof error, nonzero exit, inconsistent retained wait exit, live reserve"
+  },
+  "native_launches": 0,
+  "limitations": [
+    "G46 remains REFUSED; its actual handle signal state at the failing query was not captured, so no claim this fix would have salvaged G46.",
+    "Only WinError5 QueryFullProcessImageNameW failure in live loop after exact initial identity/creation/priority proof is eligible. Original retained handle must now be signaled via WaitForSingleObject(handle,0), and GetExitCodeProcess must succeed. Retained Popen.wait must return exactly the same exit code.",
+    "Still-live/unproved/other-query failure remains original refusal/owned cleanup. Existing helper and all other jobs remain untouched. Pure fake-kernel/Popen boundary fixtures are not actual future native lifecycle proof."
+  ]
+}

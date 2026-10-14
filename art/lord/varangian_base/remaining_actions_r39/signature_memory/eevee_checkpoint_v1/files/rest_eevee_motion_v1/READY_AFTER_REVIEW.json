@@ -1,0 +1,50 @@
+{
+  "status": "PEER-REVIEWED OFFLINE READY; NO NATIVE TOKEN/WAITER/LAUNCH",
+  "bank": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_eevee_motion_v1",
+  "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+  "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+  "peer_review": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1_peer_review\\INDEPENDENT_REVIEW.json",
+  "peer_review_sha256": "3d730107485e91a1541207000b8f1fa2421f303f0ccaa107fd96477d4dd382bd",
+  "source_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "all54frozen_inputs_unchanged": true,
+  "original_g46_refused_preserved": true,
+  "native_launches": 0,
+  "native_bank_contents": [
+    "SPEC.json",
+    "FREEZE.json"
+  ],
+  "startup_policy": "5.5GiB sustained15s reset300s; fresh full post-validation gate",
+  "live_policy": "Original retained-handle CPU2/BelowNormal/live2GiB/poll0.5s/600s child; only signaled exit query race after exact initial ownership allowed; live/unproved errors refuse",
+  "command": [
+    "__R39_BIND_PYTHON_EXE_ESC__",
+    "-B",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\run_rest.py",
+    "--expected-freeze-sha256",
+    "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+    "--resource-grant",
+    "ROOT_FUTURE_REST_EEVEE_MOTION_V1"
+  ],
+  "package_command": [
+    "__R39_BIND_PYTHON_EXE_ESC__",
+    "-B",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\package_eevee.py",
+    "--bank",
+    "rest_eevee_motion_v1"
+  ],
+  "frames_per_view": 90,
+  "views": 3,
+  "source_scene_fps": 60,
+  "output_fps": 30,
+  "source_duration_seconds": 3.0,
+  "source_time_only": true,
+  "export_allowed": false,
+  "limits": [
+    "EEVEE32, ray tracing off: explicit body-motion-only lighting fidelity. Gold highlights and floor shadows differ from Cycles; no shading acceptance or sprite/game export.",
+    "Complete original source-time three-second rest action at60Hz, sampled at30fps in three fixed views. Native engine idle entry/facing/pose mapping is separate and remains pending.",
+    "Complete three-second rest body diagnostic; cape absent, fresh quiet-standing cloth and author acceptance pending.",
+    "Saved main-body action Lord_R39_Current_Arms_Approved_Rest_Body_60Hz remains assigned; protected arm bases and original source fists stay unchanged.",
+    "181 saved native phases were audited; decorative scale/torso overlap count changes remain localized and unclassified for visible review.",
+    "Three fixed production views sample original source time at30fps, without retiming or pose shortcuts.",
+    "Native runtime idle selection/eight facings/game timing and deployment remain separate."
+  ]
+}

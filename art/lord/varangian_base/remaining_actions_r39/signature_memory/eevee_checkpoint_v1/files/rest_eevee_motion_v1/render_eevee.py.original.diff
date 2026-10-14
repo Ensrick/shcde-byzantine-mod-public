@@ -1,0 +1,260 @@
+--- original/render_v3.py
++++ eevee/render_eevee.py
+@@ -9,14 +9,112 @@
+ from pathlib import Path
+ import sys
+ import uuid
++import importlib.util
++import time
+ import bpy
+ import numpy as np
+ from mathutils import Vector
+ from bpy_extras.object_utils import world_to_camera_view
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'media'))
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from common import (CONFIG, SETUP_SOURCE, BLENDER, SIZE, sha, read, write_new, progress,
+-                    require, verify_bank, unique_phases, validate_png, input_hashes)
++from common_eevee import (CONFIG, SETUP_SOURCE, BLENDER, SIZE, sha, read, write_new, progress,
++                    require, verify_bank, unique_phases, validate_png, input_hashes, engine_note)
+ import pixel_guard
++
++RENDER_GUARDS = {}
++
++
++def loaded(name, path):
++    module = importlib.util.module_from_spec(spec := importlib.util.spec_from_file_location(name, path))
++    sys.modules[name] = module; spec.loader.exec_module(module)
++    return module
++
++
++def source_context():
++    scene = bpy.context.scene
++    return {'fps': scene.render.fps, 'fps_base': scene.render.fps_base,
++            'frame_map_old': scene.render.frame_map_old, 'frame_map_new': scene.render.frame_map_new,
++            'gravity': list(scene.gravity), 'use_gravity': scene.use_gravity,
++            'units': scene.unit_settings.system, 'scale_length': scene.unit_settings.scale_length,
++            'actions': sorted(action.name for action in bpy.data.actions),
++            'rig_actions': {obj.name: {'action': obj.animation_data.action.name if obj.animation_data and obj.animation_data.action else None,
++                                     'slot': getattr(getattr(obj.animation_data, 'action_slot', None), 'identifier', None)}
++                            for obj in bpy.data.objects if obj.type == 'ARMATURE'}}
++
++
++def initialize_render_guards(spec):
++    root = Path(__file__).resolve().parents[2]
++    r26 = loaded('_rest_eevee_r26', root.parent/'arm_reset_r26/guard.py')
++    r28 = loaded('_rest_eevee_r28', root.parent/'carry_skirt_r28/clavicle_guard.py')
++    exact = loaded('_rest_eevee_frozen_material_loop', root/'signature_memory/rest_render_compare_v2/compare_render.py')
++    collector = exact.material_collector(root.parent/'skirt_restore_r29/model_signature.py')
++    rig = bpy.data.objects['Lord_R26_Original_Quaternius_Arm_Rig']
++    g46 = read(root/'signature_memory/rest_render_compare_v2/G46_RECEIPT.json')
++    require(g46['source_sha256'] == spec['scene']['sha256'], 'Captured geometry anchors bind another source')
++    anchors = {str(row['phase']): row['actor_and_rig_fingerprint'] for row in g46['rows']}
++    require(set(anchors) == {'240', '330'}, 'Both actual source geometry anchors required')
++    RENDER_GUARDS.update(r26=r26.source_guard, r28=r28.check_clavicles, rig=rig,
++                        raw=bpy.data.objects['Lord_R26_Original_Quaternius_Arms'],
++                        reset=read('__R39_BIND_BACKUP_C_FWD__/arm_reset_r26/reset_v5/reset.json'),
++                        profile=json.loads(rig['R28_CLAVICLE_PROFILE']), collector=collector,
++                        materials=collector(), source_context=source_context(), anchors=anchors)
++    guard_render_state()
++
++
++def engine_settings():
++    scene = bpy.context.scene
++    settings = {'engine': scene.render.engine, 'samples': scene.eevee.taa_render_samples,
++                'raytracing': bool(scene.eevee.use_raytracing)}
++    require(settings == {'engine': 'BLENDER_EEVEE_NEXT', 'samples': 32, 'raytracing': False}, 'Actual EEVEE settings changed')
++    return settings
++
++
++def gpu_backend():
++    import gpu
++    backend = {'renderer': gpu.platform.renderer_get(), 'vendor': gpu.platform.vendor_get(), 'backend': gpu.platform.backend_type_get()}
++    require('3080' in backend['renderer'] and 'NVIDIA' in backend['vendor'].upper(), 'Expected actual EEVEE graphics device unavailable')
++    return backend
++
++
++def guard_render_state():
++    if not RENDER_GUARDS:
++        return None  # Only the original early pre-setup modifier check precedes initialization.
++    g = RENDER_GUARDS
++    require(g['collector']() == g['materials'], 'Protected R29 material nodes/links changed')
++    require(source_context() == g['source_context'], 'Source action/clock/unit context changed')
++    engine_settings()
++    return {'r26': g['r26'](g['rig'], g['raw'], g['reset']), 'r28': g['r28'](g['rig'], g['profile'])}
++
++
++def render_checked(spec, bank):
++    scene = bpy.context.scene
++    before = actor_observation(spec.get('cape_object'))
++    context = (scene.camera.name, [list(row) for row in scene.camera.matrix_world], scene.camera.data.type,
++               scene.camera.data.ortho_scale, scene.camera.data.clip_start, scene.camera.data.clip_end,
++               scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage,
++               scene.render.film_transparent, scene.display_settings.display_device, scene.view_settings.view_transform,
++               scene.view_settings.look, scene.view_settings.exposure, scene.view_settings.gamma,
++               scene.render.use_compositing, scene.render.use_sequencer,
++               [(ob.name, [list(row) for row in ob.matrix_world], ob.data.energy, list(ob.data.color), ob.hide_render)
++                for ob in bpy.data.objects if ob.type == 'LIGHT'], scene.world.name)
++    started = time.perf_counter()
++    bpy.ops.render.render(write_still=True)
++    seconds = time.perf_counter() - started
++    require(actor_observation(spec.get('cape_object')) == before, 'Actual geometry/rig/guard changed during render')
++    after = (scene.camera.name, [list(row) for row in scene.camera.matrix_world], scene.camera.data.type,
++             scene.camera.data.ortho_scale, scene.camera.data.clip_start, scene.camera.data.clip_end,
++             scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage,
++             scene.render.film_transparent, scene.display_settings.display_device, scene.view_settings.view_transform,
++             scene.view_settings.look, scene.view_settings.exposure, scene.view_settings.gamma,
++             scene.render.use_compositing, scene.render.use_sequencer,
++             [(ob.name, [list(row) for row in ob.matrix_world], ob.data.energy, list(ob.data.color), ob.hide_render)
++              for ob in bpy.data.objects if ob.type == 'LIGHT'], scene.world.name)
++    require(after == context, 'Shared camera/light/color context changed during render')
++    actual = engine_settings(); backend = gpu_backend()
++    with (bank/'RENDER_TIMES.jsonl').open('a', encoding='utf-8') as stream:
++        stream.write(json.dumps({'scene_frame': scene.frame_current_final, 'view': scene.camera.name,
++                                'render_and_write_seconds': seconds, 'actual_settings': actual, 'actual_gpu_backend': backend})+'\n')
++        stream.flush(); os.fsync(stream.fileno())
+ 
+ 
+ def visible_evaluation_parity_check():
+@@ -105,7 +203,12 @@
+             for bone in ob.pose.bones:
+                 h.update(bone.name.encode()); h.update(np.asarray(bone.matrix).tobytes())
+     require(rows, 'Empty evaluated source geometry')
++    if RENDER_GUARDS:
++        phase = str(int(bpy.context.scene.frame_current_final))
++        if phase in RENDER_GUARDS['anchors']:
++            require(h.hexdigest() == RENDER_GUARDS['anchors'][phase], 'Actual geometry/rig differs from captured unchanged source anchor')
+     return {'actual_geometry_and_rigs_sha256': h.hexdigest(), 'visible_meshes': rows,
++            'source_guard_checks': guard_render_state(),
+             'cape_name': cape_name, 'scope': 'Actual evaluated mesh and posed rig fingerprint, not anatomy/contact/actor preservation proof'}
+ 
+ 
+@@ -114,6 +217,7 @@
+     bpy.context.scene.frame_set(base, subframe=frame - base)
+     bpy.context.view_layer.update()
+     visible_evaluation_parity_check()
++    guard_render_state()
+ 
+ 
+ def framing_check(camera, visible_names):
+@@ -197,8 +301,12 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--bank', required=True)
+     parser.add_argument('--resume', action='store_true')
++    parser.add_argument('--expected-freeze-sha256', required=True)
++    parser.add_argument('--resource-grant', required=True)
+     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+     bank, spec, freeze = verify_bank(args.bank)
++    require(not args.resume and args.resource_grant.strip() and sha(bank/'FREEZE.json') == args.expected_freeze_sha256,
++            'Fresh immutable root-granted EEVEE bank required')
+     require(Path(bpy.data.filepath).resolve() == Path(spec['scene']['path']).resolve(), 'Wrong native scene opened')
+     require(Path(bpy.app.binary_path).resolve() == BLENDER.resolve(), 'Wrong Blender')
+     lock = bank / 'LOCK.json'
+@@ -207,6 +315,9 @@
+         lock.rename(bank / ('LOCK.stale.' + uuid.uuid4().hex + '.json'))
+     token = uuid.uuid4().hex
+     write_new(lock, {'pid': os.getpid(), 'token': token, 'native_saves': 0})
++    write_new(bank/'NATIVE_ENTRY.json', {'opened_file': bpy.data.filepath, 'source_sha256': spec['scene']['sha256'],
++                                      'freeze_sha256': args.expected_freeze_sha256, 'resource_grant': args.resource_grant,
++                                      'native_saves': 0, 'native_solves': 0})
+     try:
+         scene = bpy.context.scene
+         dependency_evaluation = source_dependency_and_evaluation_check(spec)
+@@ -215,6 +326,7 @@
+         if spec['cape_status'] == 'new_action_native_replay':
+             cape = bpy.data.objects.get(spec['cape_object'])
+             require(cape and cape.type == 'MESH' and not cape.hide_render, 'Missing visible new-action cape')
++        source_context_before = source_context()
+         opening = {'scene_fps': scene.render.fps, 'fps_base': scene.render.fps_base,
+                    'frame_map_old': scene.render.frame_map_old, 'frame_map_new': scene.render.frame_map_new,
+                    'gravity': list(scene.gravity), 'use_gravity': bool(scene.use_gravity),
+@@ -232,20 +344,14 @@
+         cfg = read(CONFIG)
+         env['setup_render'](cfg, spec['samples'])
+         lights = env['setup_lights'](cfg, cfg['lighting']['preset'])
+-        preferences = bpy.context.preferences.addons['cycles'].preferences
+-        preferences.compute_device_type = 'CUDA'; preferences.get_devices()
+-        devices = []
+-        for d in preferences.devices:
+-            d.use = d.type == 'CUDA'
+-            if d.use:
+-                devices.append(d.name)
+-        require(devices and all('3080 Ti' in name for name in devices), 'Expected CUDA device unavailable')
+-        scene.cycles.device = 'GPU'; scene.cycles.use_denoising = True
+-        scene.cycles.denoiser = 'OPTIX'; scene.cycles.denoising_use_gpu = True
+-        scene.cycles.seed = 0; scene.cycles.use_animated_seed = False
++        require(hasattr(scene, 'eevee') and hasattr(scene.eevee, 'taa_render_samples') and hasattr(scene.eevee, 'use_raytracing'), 'Actual EEVEE flags unavailable')
++        scene.render.engine = 'BLENDER_EEVEE_NEXT'
++        scene.eevee.taa_render_samples = 32; scene.eevee.use_raytracing = False
++        devices = ['EEVEE system graphics; actual renderer verified after each render']
+         scene.render.film_transparent = False
+         scene.render.use_stamp = False
+         scene.render.use_stamp_filename = scene.render.use_stamp_frame = scene.render.use_stamp_camera = True
++        scene.render.use_stamp_note = True; scene.render.stamp_note_text = engine_note(spec)
+         scene.render.resolution_x, scene.render.resolution_y = SIZE
+         try:
+             bpy.data.objects.get(None)
+@@ -260,6 +366,7 @@
+         require(optional_lookup('Ground') is bpy.data.objects['Ground'] and
+                 optional_lookup('R39 definitely nonexistent optional cape') is None, 'Named optional lookup regression')
+         display = appearance(spec)
++        initialize_render_guards(spec)
+         display['actual_native_optional_lookup_tests'] = {'old_none_lookup_refused': True,
+                 'absent_none': True, 'absent_empty': True, 'actual_named_object': True, 'missing_named_object': True}
+         phases = unique_phases(spec)
+@@ -298,7 +405,10 @@
+                   'framing_excluded_background': framing_exclusions,
+                   'framing_inventory': framed,
+                   'actual_devices': devices, 'observations': observations, 'framing': bounds,
+-                  'native_saves': 0, 'native_solves': 0, 'pixel_guard_policy': pixel_guard.POLICY}
++                  'native_saves': 0, 'native_solves': 0, 'pixel_guard_policy': pixel_guard.POLICY,
++                  'render_engine': 'BLENDER_EEVEE_NEXT', 'samples': 32, 'raytracing': False,
++                  'source_context': source_context_before, 'exact_r29_materials_after_private_team_display': RENDER_GUARDS['materials'],
++                  'guard_scope': 'R26/R28 and unchanged material graphs at every sampled phase and before/after actual captures'}
+         if (bank / 'INTENT.json').exists():
+             require(args.resume and read(bank / 'INTENT.json') == intent, 'Resume actual source/settings drift')
+         else:
+@@ -314,7 +424,8 @@
+                 path = folder / 'frames' / f'{index:04d}.png'
+                 receipt = folder / 'receipts' / f'{index:04d}.json'
+                 contract = {'view': view, 'scene_frame': phase, 'intent_sha256': sha(bank / 'INTENT.json'),
+-                            'dimensions': list(SIZE), 'samples': spec['samples']}
++                            'dimensions': list(SIZE), 'samples': spec['samples'], 'engine': spec['render_engine'],
++                            'raytracing': False}
+                 if receipt.exists():
+                     row = read(receipt)
+                     if not path.exists():
+@@ -330,10 +441,11 @@
+                     require(actor_observation(spec.get('cape_object')) == observations[str(phase)], 'Actor/cape changed before capture')
+                     pending = folder / 'pending' / (f'{index:04d}.' + uuid.uuid4().hex + '.png')
+                     scene.render.filepath = str(pending)
+-                    bpy.ops.render.render(write_still=True)
++                    render_checked(spec, bank)
+                     check = validate_png(pending, spec, view, phase)
+                     pixels = pixel_guard.blender_png(pending, SIZE)
+                     row = {'sha256': check['sha256'], 'contract': contract, 'png': check, 'pixel_guard': pixels,
++                           'actual_engine_settings': engine_settings(), 'actual_gpu_backend': gpu_backend(),
+                            'pending_path': str(pending), 'native_saves': 0}
+                     write_new(receipt, row)
+                     require(not path.exists(), 'PNG appeared concurrently')
+@@ -344,13 +456,19 @@
+                 print('R39 captured', view, index + 1, '/', len(phases), flush=True)
+             all_views[view] = records
+         verify_bank(args.bank)
+-        result = {'status': 'COMPLETE NATIVE PNG BANK; PIXEL VISUAL REVIEW PENDING',
++        require(sha(bank/'FREEZE.json') == args.expected_freeze_sha256, 'Immutable native-entry freeze changed')
++        require(source_context() == source_context_before, 'Source action/clock/unit context changed')
++        guard_render_state()
++        result = {'status': 'COMPLETE GUARDED EEVEE MOTION PNG BANK; VISUAL REVIEW PENDING',
+                   'spec_sha256': sha(bank / 'SPEC.json'), 'intent_sha256': sha(bank / 'INTENT.json'),
+                   'source_sha256': spec['scene']['sha256'], 'views': all_views,
+                   'unique_phases': phases, 'expected_unique_phases_per_view': len(phases),
+                   'expected_output_frames_per_view': len(spec['frames']), 'fps': spec['fps'],
+                   'duration_seconds': spec['duration_seconds'], 'native_saves': 0, 'native_solves': 0,
+-                  'limits': spec['limitations']}
++                  'limits': spec['limitations'], 'render_engine': spec['render_engine'], 'samples': 32,
++                  'raytracing': False, 'actual_gpu_backend': gpu_backend(), 'source_context_exact': True,
++                  'freeze_sha256': args.expected_freeze_sha256, 'resource_grant': args.resource_grant,
++                  'native_entry_sha256': sha(bank/'NATIVE_ENTRY.json'), 'render_times_sha256': sha(bank/'RENDER_TIMES.jsonl')}
+         if (bank / 'RENDER.json').exists():
+             require(read(bank / 'RENDER.json') == result, 'Prior completed render differs')
+         else:

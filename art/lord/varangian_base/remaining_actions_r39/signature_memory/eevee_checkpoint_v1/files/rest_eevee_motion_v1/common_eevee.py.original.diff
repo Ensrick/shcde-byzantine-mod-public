@@ -1,0 +1,38 @@
+--- original/common.py
++++ eevee/common_eevee.py
+@@ -9,8 +9,8 @@
+ import zlib
+ 
+ OWN = Path(__file__).resolve().parent
+-REPO = OWN.parents[4]
+-ROOT = Path('__R39_BIND_WORK_ROOT_FWD__/media')
++REPO = OWN.parents[5]
++ROOT = Path('__R39_BIND_WORK_ROOT_FWD__/signature_memory')
+ BLENDER = Path('__R39_BIND_BLENDER_ROOT_FWD__/blender.exe')
+ LOCAL = Path(os.environ['LOCALAPPDATA'])
+ FF = LOCAL / 'Programs/Python/Python313/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe'
+@@ -67,10 +67,10 @@
+ 
+ 
+ def validate_spec(spec):
+-    require(spec['schema'] == 'lord_r39_media_spec/1', 'Unknown spec schema')
++    require(spec['schema'] == 'lord_r39_eevee_motion_spec/1', 'Unknown spec schema')
+     require(isinstance(spec['id'], str) and spec['id'] and spec['id'].replace('_', '').replace('-', '').isalnum(), 'Unsafe media filename component')
+     require(spec['purpose'] in ('complete_source_action', 'native_step_order', 'diagnostic_source_donor'), 'Unknown purpose')
+-    require(spec['fps'] == 30 and tuple(spec['dimensions']) == SIZE and spec['samples'] == 8, 'Wrong motion capture settings')
++    require(spec['fps'] == 30 and tuple(spec['dimensions']) == SIZE and spec['samples'] == 32 and spec['render_engine'] == 'BLENDER_EEVEE_NEXT' and spec['raytracing'] is False, 'Wrong motion capture settings')
+     require(spec['scene']['path'].lower().endswith('.blend'), 'Source must be a saved native scene')
+     require(math.isfinite(spec['source_scene_fps']) and 1 <= spec['source_scene_fps'] <= 120, 'Source clock missing/nonfinite')
+     require(spec['frames'] and len(spec['frames']) <= 1800, 'Missing or unbounded complete frame plan')
+@@ -172,6 +172,10 @@
+     require(Path(metadata['File']).resolve() == Path(spec['scene']['path']).resolve(), 'Wrong saved-source PNG stamp')
+     require(int(metadata['Frame']) == math.floor(phase), 'Wrong integer PNG phase stamp')
+     require(metadata['Camera'] == 'R39 ' + view, 'Wrong camera stamp')
+-    require(int(metadata['cycles.ViewLayer.samples']) == spec['samples'], 'Wrong samples stamp')
++    require(metadata['Note'] == engine_note(spec), 'Wrong EEVEE engine/sample/source stamp')
+     return {'sha256': sha(path), 'dimensions': list(dimensions), 'metadata': metadata,
+             'exact_scene_frame_receipted_separately': phase}
++
++
++def engine_note(spec):
++    return 'R39 MOTION REVIEW ONLY BLENDER_EEVEE_NEXT samples=32 raytracing=off source='+spec['scene']['sha256']

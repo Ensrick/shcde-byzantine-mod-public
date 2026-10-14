@@ -1,0 +1,50 @@
+--- original/package.py
++++ eevee/package_eevee.py
+@@ -8,7 +8,8 @@
+ import uuid
+ import numpy as np
+ from PIL import Image, ImageDraw
+-from common import (FF, PROBE, SIZE, MAX_BYTES, sha, read, write_new, require, verify_bank, unique_phases)
++from common_eevee import (FF, PROBE, SIZE, MAX_BYTES, sha, read, write_new, require, verify_bank, unique_phases)
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'media'))
+ import pixel_guard
+ 
+ 
+@@ -67,6 +68,10 @@
+     p.add_argument('--resume', action='store_true')
+     a = p.parse_args()
+     bank, spec, freeze = verify_bank(a.bank)
++    launch = read(bank.parent/(bank.name+'_dispatch')/'COMPLETED.json')
++    require(launch['status']=='PASS COMPLETE NEW GUARDED EEVEE REST PNG BANK; MOVIES/VISUAL REVIEW PENDING' and
++            launch['caller_exit_code']==launch['exit_code']==0 and launch['freeze_sha256']==sha(bank/'FREEZE.json'),
++            'Completed clean owned native capture required before packaging')
+     render = read(bank / 'RENDER.json')
+     require(render['spec_sha256'] == sha(bank / 'SPEC.json') and render['intent_sha256'] == sha(bank / 'INTENT.json'), 'Render binding drift')
+     phases = unique_phases(spec)
+@@ -110,7 +115,7 @@
+             row = capture[str(phase)]
+             image = Path(row['path']); receipt = bank / view / 'receipts' / f'{index:04d}.json'
+             require(sha(image) == row['sha256'] and sha(receipt) == row['receipt_sha256'], 'Changed original image/receipt')
+-            from common import validate_png
++            from common_eevee import validate_png
+             validate_png(image, spec, view, phase); pixel_guard.pillow_png(image, SIZE)
+             native = read(receipt)
+             require(native['sha256'] == row['sha256'] and native['pixel_guard']['passed'], 'Native pixels not guarded')
+@@ -156,7 +161,7 @@
+             x, y = cell % 5 * thumb_size[0], cell // 5 * (thumb_size[1] + 28)
+             thumb = Image.fromarray(decoded).resize(thumb_size, Image.Resampling.LANCZOS)
+             sheet.paste(thumb, (x, y)); thumb.close()
+-            label = f'Output {index}; scene {frame["scene_frame"]}; native {frame.get("native_phase", "continuous")}'
++            label = f'EEVEE32 REVIEW; output {index}; scene {frame["scene_frame"]}'
+             draw.text((x + 3, y + thumb_size[1] + 3), label, fill='white')
+             if index % 20 == 19 or index == len(spec['frames']) - 1:
+                 path = folder / f'frames_{index // 20 + 1:03d}.jpg'
+@@ -181,6 +186,8 @@
+                'frames': spec['frames'], 'fps': spec['fps'], 'duration_seconds': spec['duration_seconds'],
+                'cape_status': spec['cape_status'], 'limitations': spec['limitations'], 'native_saves': 0,
+                'native_solves': 0, 'scope': 'Every original requested PNG and every decoded frame checked; exact requested phase/time order. No smoothness/contact/author approval inferred.'}
++    receipt.update(render_engine='BLENDER_EEVEE_NEXT', samples=32, raytracing=False, export_allowed=False,
++                   lighting_fidelity='Different EEVEE body-motion review only; no shading acceptance', source_time_only=True)
+     if (outputs / 'MEDIA.json').exists():
+         require(read(outputs / 'MEDIA.json') == receipt, 'Prior complete media differs')
+     else:

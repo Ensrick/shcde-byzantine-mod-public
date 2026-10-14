@@ -1,0 +1,232 @@
+{
+  "schema": "lord_r39_rest_eevee_motion_v1_independent_readonly_review/1",
+  "utc": "2026-10-14T04:33:45.931008+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "verdict": "OFFLINE READINESS PASS",
+  "blocking_findings": [],
+  "native_bank": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_eevee_motion_v1",
+  "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+  "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+  "reviewed_script_sha256": {
+    "common_eevee.py": "d1800d2d1a310c03673ed211c0b8345259733743f76f2b0bf1300fc370892806",
+    "render_eevee.py": "856284af962d344c1d92264c8fc921ef74131fc7f271796c65267961b750747b",
+    "run_rest.py": "718cce0f51714d9f9376a522aa30bc5f4262a427196750ecf65df4c56b3a116c",
+    "package_eevee.py": "39d47b4e9824aff55e32f82d3855a605da7eb69fff64807dacf73fbc6636e908",
+    "test_contract.py": "891a6b601bede13c9d1695c0d0faa527f370d115d43e34bb6c6f76b28c08ad18",
+    "prepare_bank.py": "6940d62ecdcdf5d9ea5319e74b48d50e714221ce0afafc3523b93c5ae408d998"
+  },
+  "dependency_rehash": {
+    "recipes": 29,
+    "binaries": 3,
+    "input_authorities": 22,
+    "total": 54,
+    "mismatches": [],
+    "freeze_input_map_equals_SPEC_authorities": true
+  },
+  "whole_diff_files_match_actual_original_derivative_bytes": {
+    "common_eevee.py": true,
+    "render_eevee.py": true,
+    "package_eevee.py": true
+  },
+  "protected_common_function_AST_identity": {
+    "input_hashes": true,
+    "verify_bank": true,
+    "unique_phases": true,
+    "png_info": true,
+    "write_new": true,
+    "progress": true,
+    "bank_path": true
+  },
+  "protected_renderer_function_AST_identity": {
+    "source_dependency_and_evaluation_check": true,
+    "visible_evaluation_parity_check": true,
+    "framing_check": true,
+    "appearance": true
+  },
+  "package_nonmain_function_AST_identity": {
+    "run": true,
+    "concat_lines": true,
+    "probe": true,
+    "decode": true
+  },
+  "original_SPEC_fields_identical": [
+    "source_action_range",
+    "looping",
+    "frames",
+    "fps",
+    "dimensions",
+    "scene",
+    "source_scene_fps",
+    "views",
+    "target",
+    "ortho_scale",
+    "cape_status",
+    "cape_object",
+    "duration_seconds",
+    "actor_authorities",
+    "timing_authorities",
+    "cape_authorities"
+  ],
+  "synthetic_tests": {
+    "command": "py -3 -B test_contract.py",
+    "tests": 3,
+    "negative_cases": 21,
+    "result": "PASS",
+    "elapsed_seconds": 0.009,
+    "owner_receipt": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\OFFLINE_TESTS.json",
+    "owner_receipt_sha256": "1bbd969bd20658d5b68878c074a82e6a6f17f177e98dffbf1751606c2081c0b4",
+    "scope": "Original source-time/engine negatives, actual CRC/header parser with synthetic nonpixel metadata, resource refusal. No real images or full native bank created."
+  },
+  "plan": {
+    "fresh_png_count": 270,
+    "original_views": [
+      "front_quarter",
+      "rear_quarter",
+      "right_side"
+    ],
+    "phases_per_view": 90,
+    "source_phase_range": [
+      240,
+      418
+    ],
+    "source_phase_step": 2,
+    "source_fps": 60,
+    "output_fps": 30,
+    "loop_seconds": 3.0,
+    "source_action_range": [
+      240,
+      420
+    ],
+    "source_time_only": true,
+    "native_idle_mapping_proved": false,
+    "scene_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+    "authorities": "Original saved181 rest/full188 original source action authority retained; no streaming substitution or new4.3M-key collector."
+  },
+  "native_guard_scope": [
+    "Original all-visible evaluated geometry and all4-rig hashes before/after each render; G46 actual phase240/330 hashes anchor the unchanged source.",
+    "Original dependency/modifier visibility and all-vertex camera framing preserved exactly.",
+    "R26/R28 run at all sampled phases and through actor observation before/after render. Exact original R29 material loop compares against private original team appearance state.",
+    "Runtime source-context action names/active action bindings+slots/clock/gravity/units preserved before/after; original source full-action preservation authority is pinned, not rerun as a new key collector.",
+    "Per-render context compares camera name/matrix/type/ortho/clips, dimensions/percentage, color transforms, light matrices/energy/color/visibility and world name. Original setup/light functions/config remain pinned and unchanged.",
+    "Actual EEVEE_NEXT32/use_raytracingFalse and GPU renderer/vendor/backend are read after every render; source/phase/camera/EEVEE32/ray-off Note stamps and native pixel_guard remain hard."
+  ],
+  "lifecycle": [
+    "Expected immutable bank freeze and resource grant bind native entry/result; fresh bank onlySPEC/FREEZE and absent sibling dispatch required.",
+    "Exact retained Popen handle monitor and original child-resource affinity code; CPU2/BelowNormal/windowless, startup5.5GiB continuous15s twice across shared300s budget, dip reset/fresh post-hash gate, live2GiB/.5s and600s child.",
+    "Previously peer-reviewed owned_exit_v1 terminal WinError5 image-query exception only after exact initial identity and signaled original handle/exit-code agreement. Live/unproved/other failures still refuse.",
+    "Exit0 cannot conceal recorded resource/monitor/cleanup stop, missing observations or minimum below2GiB. Complete270 render-time/view/phase records, exact90PNG/receipt perview, canonical paths/hashes, actual settings/device/source guards and immutable native entry/result required."
+  ],
+  "packaging": [
+    "Requires exact clean completed owned capture/freeze before packaging.",
+    "Original every-requested PNG and every-decoded-frame transport/pixel checks retained; package helper functions AST-identical.",
+    "Only new engine imports/completed-capture gate/EEVEE32 REVIEW sheet labels and source-time/no-export/different-lighting metadata changed."
+  ],
+  "evidence_lines": [
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\render_eevee.py",
+      "lines": [
+        39,
+        44,
+        62,
+        70,
+        75,
+        83,
+        203,
+        217,
+        301,
+        306,
+        315,
+        344,
+        367,
+        405,
+        424,
+        441,
+        444,
+        456,
+        459
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\run_rest.py",
+      "lines": [
+        27,
+        34,
+        36,
+        38,
+        39,
+        40,
+        42,
+        45,
+        47,
+        49,
+        50,
+        51,
+        55,
+        59,
+        61,
+        62,
+        63,
+        65,
+        74,
+        75,
+        80,
+        81,
+        82,
+        83,
+        86,
+        88,
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\common_eevee.py",
+      "lines": [
+        69,
+        73,
+        81,
+        88,
+        89,
+        93,
+        94,
+        98,
+        104,
+        108,
+        117,
+        135,
+        172
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\package_eevee.py",
+      "lines": [
+        68,
+        71,
+        115,
+        118,
+        161,
+        186
+      ]
+    }
+  ],
+  "review_end_state": {
+    "bank_contents": [
+      "FREEZE.json",
+      "SPEC.json"
+    ],
+    "dispatch_absent": true,
+    "native_launches_by_reviewer": 0,
+    "native_waiter_active": false,
+    "frozen_source_G46_edits": false
+  },
+  "limits": [
+    "G46 four stills remain REFUSED; no claim the new exit fix would have salvaged its unknown terminal signal state.",
+    "No root native token or launch exists for this bank at review. Review stops with this receipt; no native waiting.",
+    "Actual270 images, complete motion pixels, three movies/sheets, throughput, visual color/gold/shadow/transparency quality and downstream adoption remain unproven.",
+    "Different EEVEE lighting fidelity is body-motion review only. Cape remains absent; no shading/cape/contact/cloth/author acceptance, native idle mapping, export or game deployment inferred.",
+    "Only this separate bounded owned review receipt was written. Original scene/helpers/frozen bank and G46 evidence remained unchanged."
+  ]
+}

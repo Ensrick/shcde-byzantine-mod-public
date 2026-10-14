@@ -1,0 +1,35 @@
+{
+  "status": "PASS OFFLINE PREPARATION; INDEPENDENT BANK REVIEW PENDING",
+  "bank": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_eevee_motion_v1",
+  "freeze_sha256": "588917598de53966f4235ba387fd0c81b04bb31bc51e00913d21020ee468a245",
+  "spec_sha256": "554f5929516a0c5e6c4447096de6fb6db5d4bb946f05dc47f570522148219540",
+  "source_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "files": {
+    "common_eevee.py": "d1800d2d1a310c03673ed211c0b8345259733743f76f2b0bf1300fc370892806",
+    "package_eevee.py": "39d47b4e9824aff55e32f82d3855a605da7eb69fff64807dacf73fbc6636e908",
+    "prepare_bank.py": "6940d62ecdcdf5d9ea5319e74b48d50e714221ce0afafc3523b93c5ae408d998",
+    "render_eevee.py": "856284af962d344c1d92264c8fc921ef74131fc7f271796c65267961b750747b",
+    "run_rest.py": "718cce0f51714d9f9376a522aa30bc5f4262a427196750ecf65df4c56b3a116c",
+    "test_contract.py": "891a6b601bede13c9d1695c0d0faa527f370d115d43e34bb6c6f76b28c08ad18"
+  },
+  "tests": {
+    "actual_command": "Bundled Python -B test_contract.py",
+    "tests": 3,
+    "negative_subcases": 21,
+    "status": "PASS",
+    "elapsed_seconds": 0.019,
+    "coverage": "Original full source-time plan and altered engine/ray/time/frame negatives; actual PNG CRC/header parser engine/sample/phase/camera negatives using synthetic non-pixel header; clean resource gate negatives. No full native/candidate/whole-motion proof"
+  },
+  "all_frozen_original_inputs_unchanged": true,
+  "native_launches": 0,
+  "native_bank_contents": [
+    "SPEC.json",
+    "FREEZE.json"
+  ],
+  "monitored_exit_fix_peer_receipt": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\owned_exit_v1_peer_review\\INDEPENDENT_REVIEW.json",
+  "actual_windows_exit_probe": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\owned_exit_os_probe_v1\\RESULT.json",
+  "actual_windows_exit_probe_sha256": "a0d99bae5d68385c89654ae47c21f773060656509a85cfa2f26c583f103b3c2c",
+  "original_g46_refusal_preserved": true,
+  "source_time_only": true,
+  "export_allowed": false
+}

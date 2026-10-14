@@ -1,0 +1,85 @@
+--- v1/compare_render.py
++++ v2/compare_render.py
+@@ -224,10 +224,21 @@
+                     backend = dict(renderer=gpu.platform.renderer_get(), vendor=gpu.platform.vendor_get(), backend=gpu.platform.backend_type_get())
+                     assert '3080' in backend['renderer'] and 'NVIDIA' in backend['vendor'].upper(), 'Expected actual EEVEE graphics device unavailable'
+                 settings = dict(engine=scene.render.engine, samples=scene.cycles.samples if engine['engine'] == 'CYCLES' else scene.eevee.taa_render_samples,
+-                                raytracing=False if engine['engine'] == 'BLENDER_EEVEE_NEXT' else None,
++                                raytracing=bool(scene.eevee.use_raytracing) if engine['engine'] == 'BLENDER_EEVEE_NEXT' else None,
+                                 cycles_device=scene.cycles.device if engine['engine'] == 'CYCLES' else None,
+-                                cycles_denoiser=scene.cycles.denoiser if engine['engine'] == 'CYCLES' else None)
++                                cycles_denoiser=scene.cycles.denoiser if engine['engine'] == 'CYCLES' else None,
++                                cycles_use_denoising=bool(scene.cycles.use_denoising) if engine['engine'] == 'CYCLES' else None,
++                                cycles_denoising_use_gpu=bool(scene.cycles.denoising_use_gpu) if engine['engine'] == 'CYCLES' else None,
++                                cycles_compute_device_type=preferences.compute_device_type if engine['engine'] == 'CYCLES' else None,
++                                cycles_seed=scene.cycles.seed if engine['engine'] == 'CYCLES' else None,
++                                cycles_animated_seed=bool(scene.cycles.use_animated_seed) if engine['engine'] == 'CYCLES' else None)
+                 assert settings['samples'] == engine['samples']
++                if engine['engine'] == 'CYCLES':
++                    assert settings['cycles_device'] == 'GPU' and settings['cycles_denoiser'] == 'OPTIX'
++                    assert settings['cycles_use_denoising'] and settings['cycles_denoising_use_gpu']
++                    assert settings['cycles_compute_device_type'] == 'CUDA' and settings['cycles_seed'] == 0 and settings['cycles_animated_seed'] is False
++                else:
++                    assert settings['raytracing'] is False, 'Actual post-render EEVEE raytracing flag changed'
+                 row = dict(engine=engine, actual_engine_settings=settings, phase=phase, source_elapsed_seconds=(phase-240)/60,
+                            view=view, path=str(path), sha256=sha(path), metadata=metadata, pixel_guard=pixels,
+                            render_and_write_seconds=render_seconds, validation_seconds=time.perf_counter()-check_start,
+--- v1/run_compare.py
++++ v2/run_compare.py
+@@ -89,6 +89,8 @@
+         assert settings['engine'] == engine['engine'] and settings['samples'] == engine['samples']
+         if engine['engine'] == 'CYCLES':
+             assert int(metadata['cycles.ViewLayer.samples']) == 8 and settings['cycles_device'] == 'GPU' and settings['cycles_denoiser'] == 'OPTIX'
++            assert settings['cycles_use_denoising'] is True and settings['cycles_denoising_use_gpu'] is True
++            assert settings['cycles_compute_device_type'] == 'CUDA' and settings['cycles_seed'] == 0 and settings['cycles_animated_seed'] is False
+             assert row['actual_cycles_devices'] and all('3080 Ti' in name for name in row['actual_cycles_devices'])
+         else:
+             assert settings['raytracing'] is False
+--- v1/prepare_freeze.py
++++ v2/prepare_freeze.py
+@@ -44,7 +44,7 @@
+                   original_baseline_sha256='33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04',
+                   blender=str(ROOT/'media/common.py'), media=str(ROOT/'media'),
+                   baseline_bank=BANK.name, original_bank_spec_sha256=baseline['spec_sha256'],
+-                  out='__R39_BIND_WORK_ROOT_FWD__/signature_memory/rest_render_compare_v1',
++                  out='__R39_BIND_WORK_ROOT_FWD__/signature_memory/rest_render_compare_v2',
+                   phases=[240, 330], view='front_quarter',
+                   engines=[dict(id='cycles_cuda8_optix', engine='CYCLES', samples=8),
+                            dict(id='eevee_next32_no_raytracing_review_only', engine='BLENDER_EEVEE_NEXT', samples=32)],
+--- v1/test_contract.py
++++ v2/test_contract.py
+@@ -41,7 +41,7 @@
+                     row = dict(engine=engine, phase=phase, path=str(path), sha256=r.sha(path), metadata=metadata,
+                                view='front_quarter', source_elapsed_seconds=(phase-240)/60, material_guard_exact=True,
+                                actor_and_rig_fingerprint='actor'+str(phase), render_and_write_seconds=1., validation_seconds=.01,
+-                               actual_engine_settings=dict(engine=engine['engine'], samples=engine['samples'], cycles_device='GPU', cycles_denoiser='OPTIX', raytracing=False),
++                               actual_engine_settings=dict(engine=engine['engine'], samples=engine['samples'], cycles_device='GPU', cycles_denoiser='OPTIX', raytracing=False, cycles_use_denoising=True, cycles_denoising_use_gpu=True, cycles_compute_device_type='CUDA', cycles_seed=0, cycles_animated_seed=False),
+                                actual_cycles_devices=['3080 Ti'], actual_eevee_backend=dict(renderer='3080 Ti', vendor='NVIDIA', backend='OPENGL'))
+                     rows.append(row); r.write(path.with_suffix('.json'), row)
+             result = {**entry, 'status': r.STATUS, 'native_saves': 0, 'native_solves': 0, 'complete_motion_clip': False,
+@@ -59,12 +59,23 @@
+                     r.completed(out, freeze, 'freeze', 'test', common)
+             (out/'RESULTS.json').write_text(json.dumps(result))
+             row = copy.deepcopy(rows[-1]); row['actual_engine_settings']['raytracing'] = True
+-            receipt = Path(row['path']).with_suffix('.json'); receipt.write_text(json.dumps(row))
++            receipt = Path(row['path']).with_suffix('.json'); original_receipt = receipt.read_bytes(); receipt.write_text(json.dumps(row))
+             altered = copy.deepcopy(result); altered['rows'][-1] = row
+             altered['evidence_sha256'][str(receipt.relative_to(out)).replace('\\', '/')] = r.sha(receipt)
+             (out/'RESULTS.json').write_text(json.dumps(altered))
+             with self.assertRaises(AssertionError): r.completed(out, freeze, 'freeze', 'test', common)
+-            (out/'RESULTS.json').write_text(json.dumps(result)); receipt.write_text(json.dumps(rows[-1]))
++            receipt.write_bytes(original_receipt)
++            for change in [dict(cycles_use_denoising=False), dict(cycles_denoising_use_gpu=False),
++                           dict(cycles_compute_device_type='CPU'), dict(cycles_seed=1), dict(cycles_animated_seed=True)]:
++                row = copy.deepcopy(rows[0]); row['actual_engine_settings'].update(change)
++                receipt = Path(row['path']).with_suffix('.json'); original_receipt = receipt.read_bytes(); receipt.write_text(json.dumps(row))
++                altered = copy.deepcopy(result); altered['rows'][0] = row
++                altered['evidence_sha256'][str(receipt.relative_to(out)).replace('\\', '/')] = r.sha(receipt)
++                (out/'RESULTS.json').write_text(json.dumps(altered))
++                with self.subTest(settings=change), self.assertRaises(AssertionError):
++                    r.completed(out, freeze, 'freeze', 'test', common)
++                receipt.write_bytes(original_receipt)
++            (out/'RESULTS.json').write_text(json.dumps(result))
+             Path(rows[0]['path']).unlink()
+             with self.assertRaises((AssertionError, FileNotFoundError)): r.completed(out, freeze, 'freeze', 'test', common)
+ 

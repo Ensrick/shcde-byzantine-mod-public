@@ -1,0 +1,49 @@
+{
+  "status": "PASS ACTUAL WINDOWS ORIGINAL-HANDLE EXIT QUERY INTEGRATION",
+  "native_blender_launches": 0,
+  "owned_tiny_python_children": 2,
+  "elapsed_seconds": 0.23400000005494803,
+  "helper_sha256": "a78840b8320a0c9d7f440261f03bd32e87dce81955f20b1d76a87457693483af",
+  "python_sha256": "d41bad46673f64e0d02f23797f53f90ccf60f27d6eda8d86dd2d4bbeae5a858c",
+  "rows": [
+    {
+      "pid": 49904,
+      "initial_identity": {
+        "pid": 49904,
+        "exe": "__R39_BIND_PYTHON_EXE_ESC__",
+        "creation_filetime": 134364252009903096
+      },
+      "same_original_handle": true,
+      "alive_wait_timeout": true,
+      "actual_exit_code": 0,
+      "retained_wait_exit_code": 0,
+      "live_memory_bytes": {
+        "working_set_bytes": 10690560,
+        "private_bytes": 5902336,
+        "peak_working_set_bytes": 10690560
+      },
+      "owned_closed": true
+    },
+    {
+      "pid": 7296,
+      "initial_identity": {
+        "pid": 7296,
+        "exe": "__R39_BIND_PYTHON_EXE_ESC__",
+        "creation_filetime": 134364252011030633
+      },
+      "same_original_handle": true,
+      "alive_wait_timeout": true,
+      "actual_exit_code": 7,
+      "retained_wait_exit_code": 7,
+      "live_memory_bytes": {
+        "working_set_bytes": 10702848,
+        "private_bytes": 5910528,
+        "peak_working_set_bytes": 10702848
+      },
+      "owned_closed": true
+    }
+  ],
+  "limitations": [
+    "Actual WaitForSingleObject/GetExitCodeProcess/Popen identity/wait layer only; no injected native image-name shutdown error or Blender retry. Original helper/G46 unchanged/refused."
+  ]
+}

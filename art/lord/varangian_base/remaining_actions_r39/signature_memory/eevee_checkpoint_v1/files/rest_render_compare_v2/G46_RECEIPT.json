@@ -1,0 +1,191 @@
+{
+  "status": "NATIVE FOUR-IMAGE OUTPUT CONTRACT PASS; DISPATCH REFUSED ON SHUTDOWN IDENTITY QUERY; NO ADOPTION",
+  "grant": "ROOT_G46_REST_ENGINE_COMPARE_V2",
+  "captured_utc": "2026-10-14T03:52:18.097057+00:00",
+  "freeze_sha256": "ad5376e3854f1c5ab3bfa8f4c1b5072b9b9314fff6a9a1068480851d12a12e46",
+  "source_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "all49original_frozen_inputs_unchanged": true,
+  "owned_pid": 5408,
+  "native_launches": 1,
+  "completed_native_output": {
+    "results_sha256": "00c9983ab0f0c82906a0a263e88bc5e3885ebb20e4ab0a5f681205d2a42d5833",
+    "images": 4,
+    "visual_review": "PENDING",
+    "adoption": false
+  },
+  "original_dispatch_status": "REFUSED/INCOMPLETE",
+  "original_dispatch_error": "PermissionError(13, 'QueryFullProcessImageNameW original Popen handle', None, 5)",
+  "caller_exit_code": 1,
+  "clean_resource_pass": false,
+  "automatic_retry": false,
+  "slot_released": true,
+  "closure_evidence": "Original frozen monitor exception handler child.wait(timeout=10) returned before reraising original PermissionError; otherwise wait timeout would replace the error. Wrapper completed/exited; native stdout ends Blender quit. Exact native exit code was not recorded.",
+  "resource_observations": {
+    "memory_samples": 356,
+    "minimum_available_ram_gib_observed": 3.3051910400390625,
+    "observed_peak_private_bytes": 4978728960,
+    "actual_peak_working_set_bytes": 2354573312,
+    "cpu_affinity_mask": 3,
+    "priority_readback": "BelowNormal",
+    "exception_cleanup_owned_child_stopped": true
+  },
+  "rows": [
+    {
+      "engine": {
+        "id": "cycles_cuda8_optix",
+        "engine": "CYCLES",
+        "samples": 8
+      },
+      "phase": 240,
+      "path": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\cycles_cuda8_optix\\frame_240.png",
+      "sha256": "885a21c6fe06e30a9cbc44f30519a9a8644589b7be7ea54c76b3ecaa5fb0f6e6",
+      "render_and_write_seconds": 18.397757100057788,
+      "validation_seconds": 0.545547700021416,
+      "actual_engine_settings": {
+        "engine": "CYCLES",
+        "samples": 8,
+        "raytracing": null,
+        "cycles_device": "GPU",
+        "cycles_denoiser": "OPTIX",
+        "cycles_use_denoising": true,
+        "cycles_denoising_use_gpu": true,
+        "cycles_compute_device_type": "CUDA",
+        "cycles_seed": 0,
+        "cycles_animated_seed": false
+      },
+      "actual_cycles_devices": [
+        "NVIDIA GeForce RTX 3080 Ti"
+      ],
+      "actual_eevee_backend": null,
+      "material_guard_exact": true,
+      "actor_and_rig_fingerprint": "1deaf574abb1273d56e134f8567f1d8a2e7afc526394420fb3de732a79bb8eee"
+    },
+    {
+      "engine": {
+        "id": "cycles_cuda8_optix",
+        "engine": "CYCLES",
+        "samples": 8
+      },
+      "phase": 330,
+      "path": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\cycles_cuda8_optix\\frame_330.png",
+      "sha256": "3acc876a8990ccf035ee81f350867f8f868596e6f9b10009f05a60561dafe66e",
+      "render_and_write_seconds": 10.589555500075221,
+      "validation_seconds": 0.2615192000521347,
+      "actual_engine_settings": {
+        "engine": "CYCLES",
+        "samples": 8,
+        "raytracing": null,
+        "cycles_device": "GPU",
+        "cycles_denoiser": "OPTIX",
+        "cycles_use_denoising": true,
+        "cycles_denoising_use_gpu": true,
+        "cycles_compute_device_type": "CUDA",
+        "cycles_seed": 0,
+        "cycles_animated_seed": false
+      },
+      "actual_cycles_devices": [
+        "NVIDIA GeForce RTX 3080 Ti"
+      ],
+      "actual_eevee_backend": null,
+      "material_guard_exact": true,
+      "actor_and_rig_fingerprint": "21e5f00adbb1e81bc9fc1d81b03360ad13bb16303e7d196dccf83d9e0598fd5f"
+    },
+    {
+      "engine": {
+        "id": "eevee_next32_no_raytracing_review_only",
+        "engine": "BLENDER_EEVEE_NEXT",
+        "samples": 32
+      },
+      "phase": 240,
+      "path": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\eevee_next32_no_raytracing_review_only\\frame_240.png",
+      "sha256": "a20b4fe9ca17c07277e926f4f160e43ede1e145e298b33042abb927462caee16",
+      "render_and_write_seconds": 57.03165609994903,
+      "validation_seconds": 0.10781309998128563,
+      "actual_engine_settings": {
+        "engine": "BLENDER_EEVEE_NEXT",
+        "samples": 32,
+        "raytracing": false,
+        "cycles_device": null,
+        "cycles_denoiser": null,
+        "cycles_use_denoising": null,
+        "cycles_denoising_use_gpu": null,
+        "cycles_compute_device_type": null,
+        "cycles_seed": null,
+        "cycles_animated_seed": null
+      },
+      "actual_cycles_devices": [
+        "EEVEE system graphics; renderer identity observed after render"
+      ],
+      "actual_eevee_backend": {
+        "renderer": "NVIDIA GeForce RTX 3080 Ti/PCIe/SSE2",
+        "vendor": "NVIDIA Corporation",
+        "backend": "OPENGL"
+      },
+      "material_guard_exact": true,
+      "actor_and_rig_fingerprint": "1deaf574abb1273d56e134f8567f1d8a2e7afc526394420fb3de732a79bb8eee"
+    },
+    {
+      "engine": {
+        "id": "eevee_next32_no_raytracing_review_only",
+        "engine": "BLENDER_EEVEE_NEXT",
+        "samples": 32
+      },
+      "phase": 330,
+      "path": "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\eevee_next32_no_raytracing_review_only\\frame_330.png",
+      "sha256": "34f5c4555d195058bff233f0fafadd61b1b5c095a791c0b6c28c66802cac4128",
+      "render_and_write_seconds": 0.32048049999866635,
+      "validation_seconds": 0.09437700000125915,
+      "actual_engine_settings": {
+        "engine": "BLENDER_EEVEE_NEXT",
+        "samples": 32,
+        "raytracing": false,
+        "cycles_device": null,
+        "cycles_denoiser": null,
+        "cycles_use_denoising": null,
+        "cycles_denoising_use_gpu": null,
+        "cycles_compute_device_type": null,
+        "cycles_seed": null,
+        "cycles_animated_seed": null
+      },
+      "actual_cycles_devices": [
+        "EEVEE system graphics; renderer identity observed after render"
+      ],
+      "actual_eevee_backend": {
+        "renderer": "NVIDIA GeForce RTX 3080 Ti/PCIe/SSE2",
+        "vendor": "NVIDIA Corporation",
+        "backend": "OPENGL"
+      },
+      "material_guard_exact": true,
+      "actor_and_rig_fingerprint": "21e5f00adbb1e81bc9fc1d81b03360ad13bb16303e7d196dccf83d9e0598fd5f"
+    }
+  ],
+  "native_elapsed_seconds": 138.70091709995177,
+  "readiness_scope": "All four actual images physically inspected separately; numeric output contracts verified offline against unchanged exact frozen functions. Original caller refusal remains unchanged; native output proof is distinct from successful owned-process completion.",
+  "visual_review": {
+    "reviewed_images": 4,
+    "source_colors": "Gold helmet/armor/mace/bracers/shins, red trim and purple pants retained and recognizable in all four outputs",
+    "source_pose": "Same protected whole actor pose/framing/silhouette at both phases; native geometry/all-rig fingerprints exact per phase across engines",
+    "metal": "Metal remains visibly gold with specular highlights. EEVEE shoulder highlights are stronger and lower armor is darker/smoother; lighting is visibly different.",
+    "shadow": "EEVEE floor/contact shadow is much weaker than Cycles; not a lighting-equivalence or floor-contact proof",
+    "motion_preview_usability": "Visually usable for body motion review at these two front-quarter rest phases; full motion, other views, cape, contact quality and author acceptance not established"
+  },
+  "limits": [
+    "Four new 480x576 review-only PNGs: source phases240/330 at60Hz; front-quarter only; no complete clip or export.",
+    "Same saved rest actor, original immutable full model/action saved-audit authority, original render_v3 evaluated geometry/rigs/modifier/dependency/framing checks, R26/R28 guards and appearance treatment.",
+    "Original full 188-action source preservation proof remains pinned and unchanged; no streaming digest substitution, lean derivative, scene save, action edit or cloth solve.",
+    "EEVEE has explicitly different lighting fidelity:32samples, raytracing disabled; source material node graphs/links, lights/camera/color/context must remain exactly unchanged during both render paths.",
+    "GPU actual background support/PNG Note stamps untested; unsupported API/device/metadata or any guard mismatch refuses.",
+    "Native timing/four pixels/visual color and gold/shadow/transparency review and any downstream adoption pending. Cape absent; contact classification/author acceptance pending."
+  ],
+  "evidence_sha256": {
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\RESULTS.json": "00c9983ab0f0c82906a0a263e88bc5e3885ebb20e4ab0a5f681205d2a42d5833",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\INTENT.json": "36d873fe4643c0d39cdfc622b0dc92813cfb16d777543cbe331c5ecbc8b57ea8",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\CONTEXT.json": "784020c3f952df937bd16dcbe9a4f589dd07f9e4f240021a15f571bec3002e80",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2\\NATIVE_ENTRY.json": "8fc0b9b05d5121a71c90b492c400ef0300e38e6922dc4ceebd6546430b167709",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2_dispatch\\COMPLETED.json": "b78833b0cb0cc2d7d2725034c20f0391931eae4db5add070957d7636ad2c7907",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2_dispatch\\STARTED.json": "9619b47a03cf4089e0296b03fcccba548622435cf7b291e297391cf8ef6bc36d",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2_dispatch\\stdout.log": "1c8728969e66fc4e6be71e299f9a2eaca715b5598ce000659ccf567727622c49",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2_dispatch\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__R39_BIND_WORK_ROOT_ESC__\\signature_memory\\rest_render_compare_v2_dispatch\\MEMORY.jsonl": "df79dde3e13e470e3e73f310a50e4e5dab74ad60137e5dcbb3bd0df973e951a2"
+  }
+}

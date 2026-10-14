@@ -1,0 +1,20 @@
+{
+  "schema": "lord_r39_rest_render_compare_review_addendum/1",
+  "utc": "2026-10-14T03:38:34.380491+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "prior_receipt": "INDEPENDENT_REVIEW.json",
+  "prior_receipt_sha256": "13f86804345e4ded32a02cc2c171e11a860149cbdf717714e00d769c2c18395b",
+  "v1_freeze_sha256": "28f1b558c7604bb84361c61da0d03fd57ce74ec7c2f85508cdafda2656d3e78f",
+  "verdict": "V1 PRESERVED; SUPERSEDED FOR LAUNCH PENDING V2 ACTUAL ENGINE READBACK",
+  "blocking_findings": [
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v1\\compare_render.py",
+      "line": 227,
+      "finding": "Post-render actual_engine_settings.raytracing stores literal False rather than observed scene.eevee.use_raytracing. Pre-render configured/readbackFalse remains valid but the row overstates post-render observation.",
+      "required_correction": "Distinct V2 must reread and assert actual post-render EEVEE raytracing; owner additionally specifies exact Cycles GPU/Optix denoising flags/seed readbacks. Preserve V1 frozen bytes."
+    }
+  ],
+  "native_launches": 0,
+  "frozen_files_edited": false,
+  "remaining_work": "Read-only review of owner-prepared exact V2 delta and frozen hashes."
+}

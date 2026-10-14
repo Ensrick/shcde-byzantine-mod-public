@@ -1,0 +1,61 @@
+--- __R39_BIND_REPO_BSL__\art\lord\varangian_base\remaining_actions_r39\cloth_pipeline\dispatch_v7\owned_process.py
++++ owned_exit_v1/owned_process.py
+@@ -53,6 +53,8 @@
+             'GetProcessTimes': ([wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4, wintypes.BOOL),
+             'GetProcessId': ([wintypes.HANDLE], wintypes.DWORD),
+             'GetPriorityClass': ([wintypes.HANDLE], wintypes.DWORD),
++            'WaitForSingleObject': ([wintypes.HANDLE, wintypes.DWORD], wintypes.DWORD),
++            'GetExitCodeProcess': ([wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)], wintypes.BOOL),
+             'GetSystemTimeAsFileTime': ([ctypes.POINTER(wintypes.FILETIME)], None),
+             'GlobalMemoryStatusEx': ([ctypes.POINTER(MemoryStatus)], wintypes.BOOL),
+         }
+@@ -82,6 +84,18 @@
+         stamps = [wintypes.FILETIME() for _ in range(4)]
+         self.check(self.kernel.GetProcessTimes(handle, *[ctypes.byref(stamp) for stamp in stamps]), 'GetProcessTimes original Popen handle')
+         return Identity(pid, name.value, filetime(stamps[0]))
++
++    def exited_code(self, handle):
++        # Query only the original retained process object. No PID lookup/wait.
++        state = self.kernel.WaitForSingleObject(handle, 0)
++        if state == 258:  # WAIT_TIMEOUT: child still alive; never forgive query.
++            return None
++        if state == 0xffffffff:  # WAIT_FAILED: ownership/state is unproved.
++            raise ctypes.WinError(ctypes.get_last_error(), 'WaitForSingleObject original Popen handle')
++        require(state == 0, 'Original process handle is not signaled or has unexpected wait state')
++        code = wintypes.DWORD()
++        self.check(self.kernel.GetExitCodeProcess(handle, ctypes.byref(code)), 'GetExitCodeProcess signaled original Popen handle')
++        return code.value
+ 
+     def priority(self, handle):
+         return self.check(self.kernel.GetPriorityClass(handle), 'GetPriorityClass original Popen handle')
+@@ -119,7 +133,19 @@
+         outcome.update(owned_pid=child.pid, actual_native_identity=asdict(initial), priority_readback='BelowNormal')
+         publish_started(outcome)
+         while child.poll() is None:
+-            actual = api.identity(handle)
++            try:
++                actual = api.identity(handle)
++            except PermissionError as error:
++                # Narrow terminal race only, after exact initial ownership proof.
++                if getattr(error, 'winerror', None) != 5 or error.strerror != 'QueryFullProcessImageNameW original Popen handle':
++                    raise
++                code = api.exited_code(handle)
++                if code is None:
++                    raise  # Live or unproved child: original failure and cleanup.
++                outcome['terminal_identity_query_after_exit'] = dict(
++                    observed_query_error=repr(error), original_handle_signaled=True,
++                    handle_exit_code=code, earlier_exact_identity=asdict(initial))
++                break
+             require(actual == initial, 'Original Popen handle identity changed')
+             ram = api.ram(); elapsed = clock() - started
+             memory = api.memory(handle)
+@@ -139,6 +165,9 @@
+             except subprocess.TimeoutExpired:
+                 pass
+         outcome['exit_code'] = child.wait(timeout=10)
++        if 'terminal_identity_query_after_exit' in outcome:
++            require(outcome['exit_code'] == outcome['terminal_identity_query_after_exit']['handle_exit_code'],
++                    'Signaled original handle and retained Popen wait exit codes differ')
+         outcome['elapsed_seconds'] = clock() - started
+         return outcome
+     except BaseException:

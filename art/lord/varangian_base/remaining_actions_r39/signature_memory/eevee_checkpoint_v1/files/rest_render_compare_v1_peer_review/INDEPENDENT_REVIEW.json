@@ -1,0 +1,94 @@
+{
+  "schema": "lord_r39_rest_render_compare_independent_readonly_review/1",
+  "utc": "2026-10-14T03:38:02.274478+00:00",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "verdict": "OFFLINE READINESS PASS",
+  "blocking_findings": [],
+  "reviewed_directory": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v1",
+  "reviewed_sha256": {
+    "FREEZE.json": "28f1b558c7604bb84361c61da0d03fd57ce74ec7c2f85508cdafda2656d3e78f",
+    "compare_render.py": "d73a5ce64368932f441130d0d5a806d217521a1853ffa587b0cbf2e9042758a5",
+    "run_compare.py": "6a7267cf8ca5981949ab6faa154458f072b62981ec1df5bdaf9cc8ac2433e27f",
+    "prepare_freeze.py": "07385fa77b4b9216e4bafacc411a911005348d66614f2e2f5811da7e65875208",
+    "test_contract.py": "f3a0c2bab78da7e28ed9ab8e15c37f4162f8e896f8b8184605ed0fca38b3f6f2"
+  },
+  "independent_dependency_rehash": {
+    "count": 49,
+    "mismatches": []
+  },
+  "synthetic_tests": {
+    "command": "py -3 -B test_contract.py",
+    "tests": 2,
+    "negative_subcases": 20,
+    "result": "PASS",
+    "native_launches": 0
+  },
+  "outputs_at_review": {
+    "native_absent": true,
+    "dispatch_absent": true
+  },
+  "scope": [
+    "Four review-only source phases240/330 front-quarter PNGs; original Cycles CUDA8/Optix and EEVEE_NEXT32 raytracingFalse.",
+    "Frozen original saved actor/source/full saved-audit authorities, renderer setup/appearance/dependencies/visible evaluated geometry/all-rig matrices retained; no new full action/key collector.",
+    "R26/R28 run at initial phases and before each render. Post-render checks are geometry/all-rig fingerprints, exact R29 material loop and shared render context; no literal post-render R26/R28 invocation.",
+    "Exact retained Popen handle, two allowed CPU affinity bits/BelowNormal, sustained5.5GiB15s twice using shared300s startup deadline, live2GiB/.5s and300s child. Recorded stops/measurement failures cannot become PASS on exit0.",
+    "Fresh complete evidence/engine/phase/PNG/source metadata validated; no saves/solves/action edits/export/adoption."
+  ],
+  "source_evidence": [
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v1\\compare_render.py",
+      "lines": [
+        69,
+        79,
+        101,
+        102,
+        136,
+        159,
+        164,
+        174,
+        198,
+        199,
+        208,
+        211,
+        212,
+        224,
+        238,
+        249
+      ]
+    },
+    {
+      "file": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v1\\run_compare.py",
+      "lines": [
+        48,
+        55,
+        109,
+        128,
+        129,
+        130,
+        131,
+        144,
+        149,
+        152,
+        153,
+        155,
+        158,
+        161
+      ]
+    }
+  ],
+  "api_primary_sources": [
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/makesrna/intern/rna_scene.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/python/gpu/gpu_py_platform.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/python/gpu/gpu_py.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/windowmanager/intern/wm_init_exit.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/draw/intern/draw_manager_c.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/draw/engines/eevee_next/eevee_engine.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/render/intern/engine.cc"
+  ],
+  "api_finding": "Blender4.4 source exposes EEVEE sample/raytracing and platform getters. Getter guard checks GPU_is_init(), not directly background. EEVEE RE_USE_GPU_CONTEXT enables draw render context, background path calls WM_init_gpu/GPU_init; render disable unbinds without GPU_exit. Static inference: no inevitable post-render background getter failure. Installed driver/device execution remains unproved.",
+  "limitations": [
+    "No native Blender/desktop launch or source/frozen edits by this review. Only this separate bounded owned receipt was written.",
+    "Four real PNGs, Note metadata support, background GPU/device support, throughput/visual quality and downstream adoption remain unproven.",
+    "Review is readiness only and does not grant a native resource lease or author acceptance."
+  ]
+}
