@@ -10,12 +10,20 @@
   "candidate_parameters": {
     "black_linear_team_albedo_multiplier": 0.43,
     "lamellar_gold_eligibility_multiplier_clamped": 2.5,
-    "helmet_gold_tint": [1.55, 1.10, 0.47],
+    "helmet_gold_tint": [
+      1.55,
+      1.1,
+      0.47
+    ],
     "helmet_gold_gray_luma_add": 0.018,
     "yellow_fixed_gold_pigment_shader_white_luma_gain_clamped": 2.6
   },
-  "export_owner_palette_indices": {"Yellow": 4, "Black": 6},
+  "export_owner_palette_indices": {
+    "Yellow": 4,
+    "Black": 6
+  },
   "routing": "Dedicated owner-color appearance bank required; no global game-palette edit. Evaluate current owner independently of saved cosmetic choices.",
-  "author_shader_verdict": "PENDING",
-  "installed": false
+  "author_shader_verdict": "3D-APPROVED shown R114 corrections, 2026-10-14",
+  "installed": false,
+  "author_approval": "author_approval.json"
 }

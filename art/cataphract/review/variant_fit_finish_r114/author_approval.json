@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-14",
+  "author_quote": "Excellent! That all looks fantastic. I think we're all set for in-game now",
+  "status": "3D-APPROVED shown R114 corrections; proceed to sprite/in-game preparation",
+  "candidate_commit": "29885f3293",
+  "scene": "art/cataphract/review/variant_fit_finish_r114/_work/Cataphract_Left_Cuff_Round_Shield_R114A.blend",
+  "scene_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+  "shown_media": [
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/fit_before_after.jpg",
+      "sha256": "ae0a628a90bfb3dbcfa77a81e8638d116e78a6ed8747f539f6183d1650452dea"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/gilded_before_after.jpg",
+      "sha256": "34e9ff5cf7b837381b9244f19472a167bd585a3d17686b350518e3e1844e1e6f"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/black_before_after.jpg",
+      "sha256": "56c97138f44cd9c4c9431df6d1d9ab297db2335232de19099df1f8589a7273f3"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/yellow_white_exception_C.jpg",
+      "sha256": "87059e908a6d28461b9f8a74d3f0f4e63107cdcb8501993d641fddd714a81f77"
+    }
+  ],
+  "material_recipe": {
+    "path": "art/cataphract/review/variant_fit_finish_r114/materials.py",
+    "sha256": "e5da8290bdae188a95cc56ab948af3c6d391f855ed9f864902115b691ffb2a17"
+  },
+  "scope": "Shown original-hand left scale cuff and round forearm fit, darker Black, Yellow-only white fixed gold heraldry, richer fire-gilded lamellar and matching gold helmet. Prior approved motions and other seven team settings retained.",
+  "authorized_next": "Prepare/export approved Cataphract and its reviewed appearance choices for in-game testing, including complete source coverage and correct routing.",
+  "game_acceptance": "PENDING; no updated sprite installation has occurred",
+  "limits": "Approval is of shown art. Transfer must preserve the actual native motion, physics, original fists and textures; a partial diagnostic pilot is not a complete unit."
+}
