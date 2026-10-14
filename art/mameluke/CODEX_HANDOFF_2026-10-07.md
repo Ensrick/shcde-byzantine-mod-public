@@ -1,5 +1,24 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R107 — forward wrist / close arm correction,2026-10-14
+
+R106 author REJECTED: arm too far out and sword lowered with axial twist. Exact
+rejection/failed native/media/archive are preserved, as are accepted R104/R105.
+See design_r107/INCIDENT.json. Native f288fe8d… retains complete R106 head/body/
+horse/left-shield motion and changes only four right-arm control rotations plus
+rigid saber following original grip. Original forearm6.598deg and shoulder axial
+-10.448deg fixed; no wrist roll, measured forward EndZ hinge only. Arm settles
+0–.9s, rests during paused right/left looks, returns6.3–7.2s; gentle up-to5deg
+shoulder fore/aft countertravel during left look clears quiver. Original hand/
+fingers/mesh/materials/rig/guards unchanged. Old actual native contract RED,
+577 candidate/reopened poses GREEN;37 fixed cuff and19 saber/hand-gear samples
+per pass clear metal/new gear crossing. Known original lining/underarm OPEN.
+22 native proofs (held rest at1.7/4.8s), all216 decoded phases in three complete
+loops and two matched before/after stills self-reviewed. Current native/review
+needs author verdict; all other unit/style/loadout/bow/coats/export/game gates
+remain open. Owned CodexArt design_r107/review/index.html; no game/desktop or
+Downloads changes. Read current record before following older R106 proposals.
+
 ## Current R106 — additional looking-around saber rest idle,2026-10-14
 
 R105 shown complete attentive action is author approved: exact quote in its

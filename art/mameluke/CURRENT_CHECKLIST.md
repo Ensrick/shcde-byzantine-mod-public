@@ -31,10 +31,14 @@ and approval records remain the authority for each source/action. Parent work it
    historical receipts are preserved.
 2. **Current-model animation bank:** carry the corrected hand and latest outfit
    setup through both styles and saber/lance loadouts. R104 complete relaxed saber
-   idle and R105 complete attentive saber idle are author approved. R106 is the
-   additional7.2s looking-around rest idle with pauses and downward saber, native
-   saved/reopened, fully self-reviewed and ready for author review. Preserves original fists,
-   grips, mounted support and accepted R104/R105 actions. See design_r106.
+   idle and R105 complete attentive saber idle are author approved. R106 is
+   author REJECTED: arm too far out; sword lowered using axial twist/rotation.
+   R107 complete correction is ready for author review: arm settles beside hip,
+   one measured forward wrist hinge; original forearm and shoulder axial fixed.
+   Full paused side looks/recovery;577 candidate/reopened poses and all three
+   complete native loops self-reviewed, no hand/quiver or metal-cuff crossings
+   at recorded samples. See design_r107/CURRENT_REVIEW.json.
+   Read design_r107/INCIDENT.json; failed native/media/archive remain frozen.
    Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
    Start with rest/alert idles
    and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep

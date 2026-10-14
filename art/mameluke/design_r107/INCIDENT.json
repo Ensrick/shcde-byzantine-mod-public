@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-14",
+  "author_quote": "That's not what I wanted for the sword arm, looking side to side, with a brief pause between each look, and while he does that, he lets is sword rest with his arm closer to his side pointed down by tilting the wrist forward, not by twisting it and rotating it",
+  "stage": "FAILED author 3D review, not installed",
+  "failed_private_commit": "250adb9a4fc83f16e09abe386b8c62d90910b8e8",
+  "native": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\Mameluke_R106_Lamellar_Look_Around_Saber.blend",
+  "native_sha256": "b4c767fab08be085b5b7eadeb1735b1757f9742399c8a0ddee69bdd4cf1d4c97",
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r107\\review\\index.html",
+  "media_hash_authority": "../design_r106/media_receipt.json",
+  "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\Mameluke_R106_Native_Review_Backup.zip",
+  "archive_sha256": "1dedd2c0617425b4714b89e8a1a6754c1296d2626ae9ca1d1543723cab7d7400",
+  "observed": "Arm was held too far out; correction used -49deg forearm twist and12deg sideways wrist deviation to make blade vertical. This met numeric clearance but missed authored movement.",
+  "causal_evidence": "../design_r106/arm_fit_final.json: [25.1867,-27.9499,-64.4732,25,-49,18,12]; source R104 forearm twist6.59816deg, wrist neutral0.",
+  "why_prior_checks_missed": "Native limits, original grip and zero sampled cuff/horse crossings do not establish the requested relaxed pose or forward-hinge mechanism. Objective allowed axial twist and lateral wrist deviation.",
+  "requirements": {
+    "arm": "Upper arm close to side; hand beside hip without arm stretch or detachment, natural elbow bend.",
+    "wrist": "Forward wrist flexion only; preserve original source forearm twist and no added wrist side rotation. Determine actual flexion sign in the current calibrated frame.",
+    "look": "Side-to-side looking, brief pause between looks, smoothly returning complete loop.",
+    "protected": "Approved appearance, all original meshes/weights/materials/images/rigs/constraints/fingers/weapon socket and full horse/seat motion, accepted R104/R105 sources.",
+    "review": "Static whole right-arm front/side/quarter proof before full loop; full complete action after fitting."
+  },
+  "status": "PROPOSED complete native/multi-angle review; author verdict pending",
+  "claim": "2026-10-14 Sol CLAIM Mameluke R107 sword-arm rest correction: author rejects R106 twist/outstretched arm. Own private design_r107/checklist/handoff and exact X-MAMELUKE-01 evidence only. Preserve rejected native/media/archive and approved R104/R105. Arm close to side, natural elbow, forward wrist hinge only; no new axial forearm twist or wrist sideways rotation, no hand/finger/mesh/rig/material change. Purposeful right/left looks with brief intervening pause. Headless native probes/full action review; no game/desktop/sprites/runtime/install.",
+  "installed": false,
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r107\\Mameluke_R107_Forward_Wrist_Rest.blend",
+  "candidate_sha256": "f288fe8da0ef6182c31b75378bf0b23392fb6a489152181a302c166039ea810d",
+  "baseline_red": "baseline_red.json",
+  "candidate_green": "scene_receipt.json",
+  "static_review": "PROOF_SELF_REVIEW.json",
+  "remaining": "Author visual verdict; original lining/underarm and broader variant/bank/export/game gates.",
+  "self_review": "SELF_REVIEW.json"
+}
