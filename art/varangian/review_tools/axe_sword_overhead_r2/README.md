@@ -1,6 +1,7 @@
 # Varangian axe using the actual approved sword overhead
 
-PROPOSED complete motion preview; author verdict pending. R1 S was rejected:
+3D-APPROVED displayed complete motion, 2026-10-14: "That's good, next?".
+Exact scope: AUTHOR_APPROVAL_2026-10-14.json. Physical fitting remains open. R1 S was rejected:
 "It looks terrible, let's see him use the same swing he does with the sword".
 The rejected scene, helpers, logs and receipt remain frozen in their original case.
 
@@ -31,7 +32,7 @@ The source rig has no native joint-limit constraints. This action is protected
 by exact source replay, not a new anatomical solver. The current guarded idle rig
 and all approved files remain unchanged. Future new motion authoring must use
 the guarded rig. No automatic approval, sprite export, installation, runtime,
-game or desktop changes. Sword9/9 and axe idle1/9 approvals remain separate.
+game or desktop changes. Sword9/9 and axe2/9 displayed motion approvals remain separate.
 
 - [Game-angle video](../../review/axe_sword_overhead_r2/overhead_game.mp4)
 - [Quarter-angle video](../../review/axe_sword_overhead_r2/overhead_quarter.mp4)

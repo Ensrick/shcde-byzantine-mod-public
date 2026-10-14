@@ -1,0 +1,64 @@
+{
+  "recorded_utc": "2026-10-14T16:28:40.122248+00:00",
+  "author_date": "2026-10-14 America/Chicago",
+  "author_quote": "That's good, next?",
+  "state": "3D-APPROVED_DISPLAYED_COMPLETE_ONE_HAND_AXE_SHIELD_OVERHEAD_R2",
+  "candidate": "art/varangian/review/axe_sword_overhead_r2/candidate.blend",
+  "candidate_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+  "videos": {
+    "game": {
+      "candidate_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+      "file": "overhead_game.mp4",
+      "sha256": "c84f34f1ad145d55db641e499404b9c9024fdc987d041541b9ced16ee620be1e",
+      "fps": 30,
+      "frames": 96,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 3.2,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 48
+    },
+    "quarter": {
+      "candidate_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+      "file": "overhead_quarter.mp4",
+      "sha256": "435ea49460a07c489bde43af323539895b44fc2cbb74f76a1e701ec4c9dd28eb",
+      "fps": 30,
+      "frames": 96,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 3.2,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 48
+    },
+    "side": {
+      "candidate_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+      "file": "overhead_side.mp4",
+      "sha256": "bb56b2763aa4cac937a7efbbd1781fe89ec84b36ef93dbc7c54689b7998be924",
+      "fps": 30,
+      "frames": 96,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 3.2,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 48
+    }
+  },
+  "prepared_receipt_sha256": "88149036aa3798a60162bd92a52574524370f5bbe7c08f83101f70d122695b62",
+  "prepared_files_verified_unchanged": 364,
+  "scope": [
+    "Displayed complete one-handed axe/shield overhead R2, using actual approved sword R4 body motion and timing.",
+    "Current normal local hands/wrists, rigid axe fitting and fitted shield retained.",
+    "Motion approval only; existing physical fitting limits remain open."
+  ],
+  "still_open": [
+    "Garment/cloak contacts, floor fitting and transition from the newer idle; no fresh cloth simulation.",
+    "Other axe actions, full-unit sprite export/install/runtime and author in-game acceptance."
+  ],
+  "next_action": "One-handed axe/shield horizontal cut. Reuse the actual approved sword body-drive R7 horizontal motion and timing, adapting only axe grip/edge fitting, then review complete native views."
+}
