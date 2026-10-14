@@ -1,6 +1,7 @@
 # Varangian axe-and-shield celebration from approved sword R2
 
-PROPOSED complete motion preview, author pending. The actual approved sword
+3D-APPROVED displayed complete motion, 2026-10-14: "Great! What's next?".
+Exact scope: AUTHOR_APPROVAL_2026-10-14.json. Physical fitting remains open. The actual approved sword
 celebration R2 body action/timing is replayed at30fps, frames25..155:32-frame raise,
 48-frame three-pulse shake,40-frame recovery and10-frame settle. Current original
 normal local hands/wrists, fitted forearm shield/9 hardware parts, original axe
@@ -33,7 +34,7 @@ export. Triangle observations are sampled surfaces, not containment/continuous
 collision certificates. The source rig has no native joint-limit controls:
 exact immutable source replay protects this unchanged motion. The modern guarded
 idle rig remains untouched/unused; new motion authoring must use that guarded rig.
-Sword9/9 and axe3/9 displayed approvals remain protected; celebration author pending.
+Sword9/9 and axe4/9 displayed motion approvals are retained; physical fitting and full-unit acceptance remain open.
 No sprites/export/install/runtime/game/desktop or Downloads changes.
 
 - [Game angle](../../review/axe_sword_celebrate_r1/celebrate_game.mp4)
