@@ -34,6 +34,17 @@ def main():
         assert args.scope
         scope=json.loads(args.scope.read_text())
         assert sha(args.stage)==scope['candidate_sha256'] and scope['status'].startswith('PASS')
+        assert scope['count']==1921 and scope['domain']['warmup']==960 and scope['domain']['capture']==961
+        assert scope['domain']['native_step']==.5 and scope['pointcache_frame_step1']
+        assert scope['source_bindings_modifier_rna_physics_equal_except_cache_end']
+        assert scope['original_dressing_action_preserved'] and scope['original_r23_action_preserved']
+        assert not scope['original_asset_action_deficits'] and not scope['unexpected_structural_diffs']
+        assert not scope['phase_failures'] and not scope['wind_diffs']
+        assert scope['active_headwind_values_constant']
+        assert all(value==0. for value in scope['maximum_garment_input_world_error'].values())
+        assert scope['maximum_cloak41_seam_world_error']==scope['maximum_dressing_value_error']==0.
+        assert scope['maximum_private_body_reference_error']==scope['maximum_private_canonical_body_error']==0.
+        assert scope['maximum_active_wind_world_error']==0.
     sampling=recipe['native_sampling']
     assert sampling['frame_start']==1 and sampling['frame_end']==961 and sampling['fps']==60
     assert sampling['capture_start']==481 and sampling['capture_end']==961
@@ -92,12 +103,23 @@ def main():
             assert validated['status']=='PASS dense cape positive body/gear inputs'
             assert validated['prepared_source_sha256']==sha(args.stage)
             assert validated['fixtures']==[o.name for o in fixtures] and validated['contact_phases']==1921
-            for name,digest in validated['reports'].items():
+            expected_names={f'cloak_0_fixture_{index:02d}_goals.json' for index in range(17)}
+            assert set(validated['reports'])==expected_names,'Incomplete cached input coverage'
+            for index,fixture in enumerate(fixtures):
+                name=f'cloak_0_fixture_{index:02d}_goals.json'
+                digest=validated['reports'][name]
                 assert sha(args.goals_dir/name)==digest
                 report=json.loads((args.goals_dir/name).read_text())
                 assert report['status']=='PASS' and report['phases']==1921
+                assert report['label']==label+' body/gear '+fixture.name
+                assert report['first_phase']==1. and report['last_phase']==961.
                 assert report['positive_vertices']==report['hard_vertices']==41
                 assert report['positive_edges']==40 and report['positive_triangles']==0
+                margin=cloth.collision_settings.distance_min+fixture.collision.thickness_outer
+                assert report['required_vertex_gap']==margin and np.isfinite(report['minimum_vertex_gap'])
+                assert report['minimum_vertex_gap']>=margin-1e-5
+                assert all(report[key]==0 for key in ('vertex_deficits','edge_crossings',
+                    'edge_shell_deficits','goal_face_deficits')) and not report['conflicting_positive_ids']
         else:
             check_goals_many(obj,[(fixture,label+' body/gear '+fixture.name,
                 args.out/(label+f'_fixture_{index:02d}_goals.json'))

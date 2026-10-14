@@ -597,3 +597,16 @@ samples, restores the original30fps actor action, and disables live physics.
 Those native/final entry points have not yet produced a corrected real result.
 Final quarter playback contacts, complete ON/OFF material views and author
 acceptance remain OPEN. Original alerts and the game installation are unchanged.
+
+T3 fresh saved-input scope now completes PASS independently at all1921 poses.
+Full mantle/cloak/sewn/dressing/private Body/headwind errors are exactly0;
+old assets/actions survive saved readback, including the original dressing.
+Only both cache ends481 to961 differ; step1 is intact. Receipt SHA:
+`4f0c7a170c946ca7305202375358e906a5fa307f758956efdfa6e658d42a3b91`.
+All17 actual cape positive-target reports pass1921 samples. The real private-
+Body report is byte-identical to the pre-batch full report, in addition to
+synthetic equivalence. Native entry checks complete report-name coverage,
+labels/counts/domains/margins/hashes; an empty cached report set cannot pass.
+The headless durable runner writes a process/exit receipt so an ordinary chat
+interruption does not orphan bake status. These facts authorize the fresh C0
+test, not native/visual acceptance. No new native output is claimed here.
