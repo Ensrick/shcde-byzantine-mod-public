@@ -1,0 +1,109 @@
+{
+  "round": "R159D",
+  "status": "PROPOSED greater far-right clearance; saved hard-guard pass; author verdict pending",
+  "scope": "Complete standing_aim_3 only. Smooth whole-turn rearward slide increased from0.15 to0.34m rearward with0.38m lateral travel at upper guide reference; same right saddle-side bearing. Original actors unchanged.",
+  "candidate": "art/border_rider/review/far_right_clearance_r159/_work/Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+  "candidate_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+  "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_3_Bow_Invisible_R147.blend",
+  "protected_source_sha256": "8e211026e22cc94a2d1e532872fccfaabe06a33097046f0b781fa2228cc44057",
+  "failed_baseline": "art/border_rider/review/directional_back_slide_r158/review_manifest.json",
+  "selection": "art/border_rider/review/far_right_clearance_r159/selection_D.json",
+  "regression_probe": "art/border_rider/review/far_right_clearance_r159/probe_D.json",
+  "audit": "art/border_rider/review/far_right_clearance_r159/saved_audit_D.json",
+  "audit_sha256": "9e916302c20a930757893afc41bbca7201eb1b392e1ee41ee1deb6d0107298fa",
+  "native_render_manifest": "art/border_rider/review/far_right_clearance_r159/native_render_D.json",
+  "native_render_manifest_sha256": "6408956712b658e7f4869b8949b7d3e6b5168c722ac939ac53a8f111a5225682",
+  "original_meshes": 208,
+  "original_materials": 78,
+  "original_actions": 34,
+  "protected_actor_poses": 9,
+  "quarter_phase_count": 477,
+  "numeric_carry_pass": true,
+  "strict_contact_pass": false,
+  "largest_quarter_axis_step_deg": 0.5578670600523368,
+  "largest_nearest_torso_centerline_gap_m": 0.28489232063293457,
+  "contacts": {
+    "R159_Carried_Lance": [
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+      "BR_R89_Display_BR_Tack",
+      "BR_R89_Loop_Fitted_Cloth"
+    ],
+    "R159_Soft_Rifle_Sling": [
+      "BR_R89_Display_BR_Tack",
+      "BR_R89_Display_Male_Peasant_Arms",
+      "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+      "BR_R89_Display_Warrior_Part_Leg_R",
+      "BR_R89_Display_Warrior_Part_Skirt_L",
+      "BR_R89_Display_Warrior_Part_Skirt_R",
+      "BR_R89_Display_Warrior_Part_Upper",
+      "BR_R89_Loop_Fitted_Cloth"
+    ],
+    "R159_Shaft_Cuffs": [
+      "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+      "BR_R89_Display_BR_Tack",
+      "BR_R89_Loop_Fitted_Cloth"
+    ]
+  },
+  "media": [
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_full_D.gif",
+      "sha256": "bb587fa6220359942505832741f5f81291d41d9061afb4ffbde236e4a5510eb5",
+      "frames": 40,
+      "duration_ms": 4000
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_right_full_decoded_D.jpg",
+      "sha256": "733c1e576fb62a8614c8c7b5ba602c79db9121820ee9352b7529ea5b5932b516"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_rear_full_decoded_D.jpg",
+      "sha256": "2530c21c5c662ef8542384fc6848c938c59d0346a10bd80208e63ab85c4f0886"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_front_quarter_full_decoded_D.jpg",
+      "sha256": "ab29f5efd48b9582a97d7743077deae19c7ae9254f0ba50ec967bbf1df42875f"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_close_D.gif",
+      "sha256": "032ca357959c7d947a1a454e3047a199392c118f987d65a30114d3c942561d8c",
+      "frames": 40,
+      "duration_ms": 4000
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_right_close_decoded_D.jpg",
+      "sha256": "1650d41db649a1b580607bdcdab507c8d353d0a6e1675a141f5b33ee0b4c180b"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_rear_close_decoded_D.jpg",
+      "sha256": "956a05d8e61212415c7c77c49da424bd4bbb9074ace54a230c31294e8a6ec6e2"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_front_quarter_close_decoded_D.jpg",
+      "sha256": "f7a3cd7ce58c52fec29a566e433f8b14fd70fb0ff3f994ad8e5a00b6e252f38e"
+    },
+    {
+      "file": "art/border_rider/review/far_right_clearance_r159/standing_aim_3_close_phases_D.jpg",
+      "sha256": "0b63b6fc11dec6140d5ca004afc8de8c155a77661d3b789a95edc0d4a457b641"
+    }
+  ],
+  "protected_approved_source_and_media": {
+    "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+    "art/border_rider/review/back_slide_r157/forward_shoot_close_C.gif": "feb5e2ecba386ce41365b262909694e2d1fdbe9909c2a9a9caf3b26d73d2e392",
+    "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_4_Back_Slide_R158D.blend": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+    "art/border_rider/review/directional_back_slide_r158/standing_aim_4_close_D.gif": "defe2900929daa3d550fb99b5c63671a2e6cd90a12382f8f292e73f2f6f3f6c2"
+  },
+  "rear_left_approval": "art/border_rider/review/far_right_clearance_r159/rear_left_approval.json",
+  "backup": "C:\\CodexArtBackups\\border-rider\\far_right_clearance_r159\\Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+  "backup_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+  "self_review_sha256": "6005b9deb37fb7174c6f037914154cff7f2a1f844c48c48e58964c9d606a35f7",
+  "active_source": false,
+  "installed": false,
+  "free_native_physics": false,
+  "author_verdict": "pending",
+  "remaining": [
+    "Author far-right visual verdict",
+    "Recorded sling/cape/gear contacts",
+    "Other aims/riding/independent clocks/variants/layers/joins/export/runtime/install/live QA"
+  ],
+  "general_unit_owner": "Claude; Sol narrow user-authorized art preview"
+}
