@@ -1015,13 +1015,140 @@ def canonical_header_census(args):
     print('PASS:983 canonical headers originalRED/correctedGREEN; preserved no-volume guards; header/stat-only boundary')
 
 
+
+def adapter_portable_path_checks(args):
+    """Focused real loader consumer branch, actual text sources/receipt; no art/native calls."""
+    names = ('adapter_receipt', 'adapter_receipt_sha', 'adapter_source_export',
+             'adapter_source_export_receipt', 'adapter_source_export_receipt_sha', 'original_reader')
+    if any(not getattr(args, name) for name in names):
+        raise RuntimeError('Focused adapter paths require exact actual receipt/export/original-reader arguments')
+    out = Path(args.out).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    receipt_path = Path(args.adapter_receipt).resolve(strict=True)
+    export_path = Path(args.adapter_source_export_receipt).resolve(strict=True)
+    export_root = Path(args.adapter_source_export).resolve(strict=True)
+    original_path = Path(args.original_reader).resolve(strict=True)
+    assert t.sha(receipt_path) == args.adapter_receipt_sha
+    assert t.sha(export_path) == args.adapter_source_export_receipt_sha
+    actual_bytes = receipt_path.read_bytes()
+    actual = json.loads(actual_bytes)
+    export = t.read(export_path)
+    assert export['schema'] == 'troop_dds_committed_source_export/1'
+    prefix = t.REL + '/loader/'
+    sources = {key: value for key, value in export['sourceBindings'].items() if key.startswith(prefix)}
+    assert len(sources) == len(actual['inputs']) == 33
+    # Include the two old mistaken positional targets to make the original failure exact.
+    extra = ('runtime/startup-art-20261012/DeferredArt.cs', 'runtime/startup-hash-20261012/FastHash.cs',
+             'tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs',
+             'docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md')
+    sources.update({key: export['sourceBindings'][key] for key in extra})
+    input_paths = {str(export_root / key): value for key, value in sources.items()}
+    input_paths.update({str(receipt_path): args.adapter_receipt_sha,
+                        str(export_path): args.adapter_source_export_receipt_sha,
+                        str(original_path): t.sha(original_path), str(Path(t.__file__).resolve()): t.sha(Path(t.__file__)),
+                        str(Path(__file__).resolve()): t.sha(Path(__file__))})
+    before = {path: (Path(path).stat().st_size, Path(path).stat().st_mtime_ns, t.sha(Path(path))) for path in input_paths}
+    assert all(row[2] == input_paths[path] for path, row in before.items())
+    stage = out / 'stage'
+    for key, fingerprint in sources.items():
+        copy_path = put(stage / 'src', key, (export_root / key).read_bytes())
+        assert t.sha(copy_path) == fingerprint
+    original_spec = importlib.util.spec_from_file_location('adapter_paths_original_transaction', original_path)
+    original = importlib.util.module_from_spec(original_spec)
+    original_spec.loader.exec_module(original)
+    target = 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'
+    row = {'target': target, 'before': '1' * 64, 'after': '2' * 64, 'version': 'adapter-path-fixture'}
+    plan = {'sourceCommit': export['sourceCommit'], 'baselineIndexSHA256': 'a' * 64,
+            'conversionMapping': {'sha256': 'b' * 64}, 'operationsSHA256': 'c' * 64,
+            'sourceBindings': {key: {'exportSHA256': value, 'blobSHA256': value} for key, value in sources.items()},
+            'evidence': {}}
+    def evidence(name, value):
+        path = 'evidence/' + name + '.json'
+        t.write(stage / path, value)
+        return {'source': path, 'sha256': t.sha(stage / path)}
+    scope = evidence('scope', {'schema': 'troop_dds_transform_scope/1', 'result': 'PASS',
+        'beforeSHA256': row['before'], 'afterSHA256': row['after'], 'helperSHA256': 'd' * 64,
+        'recipeSHA256': 'e' * 64, 'AssetContractSHA256': plan['conversionMapping']['sha256'],
+        'AfterVersion': row['version'], 'originalTokensLayoutsApiMetadataResourcesReferencesPreserved': True,
+        'originalStaticInitializersAndNativeHooksPreserved': True, 'exactInjectedAndReusedSourceVerified': True})
+    required = {key for key in sources if key.startswith(prefix) and Path(key).parent.as_posix() == prefix[:-1]
+                and Path(key).suffix == '.cs'}
+    required.add('runtime/startup-hash-20261012/FastHash.cs')
+    transform = evidence('transform', {'schema': 'troop_dds_transform_release/1', 'mode': 'build', 'deployable': True,
+        'baselineIndexSHA256': plan['baselineIndexSHA256'], 'assetContractSHA256': plan['conversionMapping']['sha256'],
+        'sourceHashes': {key: sources[key] for key in required}, 'providers': [{'target': target,
+          'beforeSHA256': row['before'], 'afterSHA256': row['after'], 'scopeSHA256': scope['sha256'],
+          'helperSHA256': 'd' * 64, 'recipeSHA256': 'e' * 64}]})
+    aggregate = {'schema': 'troop_dds_loader_release_evidence/1', 'sourceCommit': plan['sourceCommit'],
+        'baselineIndexSHA256': plan['baselineIndexSHA256'], 'conversionMappingSHA256': plan['conversionMapping']['sha256'],
+        'operationsSHA256': plan['operationsSHA256'], 'liveAcceptance': 'PENDING', 'nativeGameExecution': False,
+        'transform': transform, 'scopes': [dict(scope, target=target)], 'entrypoints': {}, 'corpus': {},
+        'claims': {'exactTransformScopes': True, 'loaderAdapterChecks': True,
+                   'productionFiveProviderEntryPoints': True, 'completeMetadataCorpus': True}}
+    checks = []
+    def exercise(consumer, label, value, refusal=None):
+        # The immutable actual receipt is copied byte-for-byte; mutations are separately named fixture metadata.
+        adapter_path = put(stage, 'evidence/' + label + '-adapter.json',
+                           value if isinstance(value, bytes) else (json.dumps(value, sort_keys=True) + '\n').encode())
+        local = copy.deepcopy(aggregate)
+        local['adapter'] = {'source': adapter_path.relative_to(stage).as_posix(), 'sha256': t.sha(adapter_path)}
+        plan['evidence']['loader'] = evidence(label + '-aggregate', local)
+        with patch.object(consumer, 'check_entrypoint_evidence') as entry, patch.object(consumer, 'check_corpus_evidence') as corpus:
+            action = lambda: consumer.check_loader_evidence(stage, plan, {target: row},
+                         {'BepInEx/plugins/000shcdese/SHCDESE.dll': actual['stack']['se_sha256']}, out / 'unused-baseline', {})
+            if refusal:
+                refused(action, refusal)
+                entry.assert_not_called(); corpus.assert_not_called()
+            else:
+                action()
+                entry.assert_called_once(); corpus.assert_called_once()
+        checks.append({'name': label, 'expected': 'REFUSE' if refusal else 'ACCEPT', 'passed': True})
+    slash = copy.deepcopy(actual)
+    slash['inputs'] = {key.replace('\\', '/'): value for key, value in actual['inputs'].items()}
+    exercise(original, 'original-actual-windows-33', actual_bytes, 'Complete loader adapter input hash set differs')
+    exercise(original, 'original-canonical-33-positional-bug', slash, 'External loader fixture source differs')
+    exercise(t, 'candidate-actual-windows-33', actual_bytes)
+    exercise(t, 'candidate-canonical-33', slash)
+    key = next(key for key in actual['inputs'] if '\\' in key)
+    bad = copy.deepcopy(actual); bad['inputs'][key.replace('\\', '/')] = bad['inputs'][key]
+    exercise(t, 'candidate-slash-collision', bad, 'normalization collision')
+    bad = copy.deepcopy(actual); bad['inputs'][key.swapcase()] = bad['inputs'].pop(key)
+    exercise(t, 'candidate-case-change', bad, 'Complete loader adapter input hash set differs')
+    bad = copy.deepcopy(actual); bad['inputs'].pop(key)
+    exercise(t, 'candidate-missing-key', bad, 'Complete loader adapter input hash set differs')
+    bad = copy.deepcopy(actual); bad['inputs']['../' + key] = bad['inputs'].pop(key)
+    exercise(t, 'candidate-traversal-key', bad, 'Complete loader adapter input hash set differs')
+    bad = copy.deepcopy(actual); bad['inputs'][key] = '0' * 64
+    exercise(t, 'candidate-source-bad-hash', bad, 'Loader adapter source differs')
+    for field in ('deferred_art_source_sha256', 'fast_hash_source_sha256'):
+        bad = copy.deepcopy(actual); bad[field] = '0' * 64
+        exercise(t, 'candidate-' + field + '-bad-hash', bad, 'External loader fixture source differs')
+    after = {path: (Path(path).stat().st_size, Path(path).stat().st_mtime_ns, t.sha(Path(path))) for path in input_paths}
+    assert before == after and receipt_path.read_bytes() == actual_bytes
+    t.write(out / 'adapter-path-tests.json', {'schema': 'troop_dds_adapter_portable_consumer_checks/1',
+        'result': 'PASS', 'checks': checks, 'sourceInputCount': len(sources), 'inputsBefore': before, 'inputsAfter': after,
+        'rawActualReceiptSHA256': args.adapter_receipt_sha, 'rawActualReceiptUnchanged': True,
+        'realConsumerBranch': 'check_loader_evidence', 'algorithmMirroredByFixture': False,
+        'downstreamStubs': ['check_entrypoint_evidence', 'check_corpus_evidence'],
+        'boundary': 'Real complete adapter consumer branch and actual source hashes; metadata-only surrounding loader evidence is synthetic. No native/full-release/ABI/game acceptance.',
+        'artPayloadReads': 0, 'nativePayloadReads': 0, 'compilerOrNativeChildProcesses': 0, 'realGameWrites': False})
+    print('PASS:11 focused real adapter-consumer cases; actual Windows33 receipt/source hashes; no art/native/game')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--canonical-headers', action='store_true')
+    ap.add_argument('--adapter-portable-paths', action='store_true')
+    for name in ('adapter-receipt', 'adapter-receipt-sha', 'adapter-source-export',
+                 'adapter-source-export-receipt', 'adapter-source-export-receipt-sha'):
+        ap.add_argument('--' + name)
     for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha'):
         ap.add_argument('--' + name)
     a = ap.parse_args()
+    if a.adapter_portable_paths:
+        adapter_portable_path_checks(a)
+        return
     if a.canonical_headers:
         canonical_header_census(a)
         return

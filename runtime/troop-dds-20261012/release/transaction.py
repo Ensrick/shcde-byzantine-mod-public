@@ -561,13 +561,13 @@ def check_assets(stage, plan, baseline):
 # Narrow scalar/provenance consumer; installed source insertion stays in transaction.py.
 MEASURE_SOURCES = ('measure.py', 'Program.cs', 'ParserBench.csproj', 'PngPreparation.cs', 'README.md',
                    'tests/PngPreparationChecks.cs', 'tests/PngPreparationChecks.csproj', 'tests/same_host_checks.py')
-MEASURE_TESTED = {'worker': 'e88436378697a43993042c7f47e264fb72e0c74381760fd07188cacbf848e138',
-    'checks': '5c6d047701f2d9cc5907c4e30ad1bea10fac794aba523bf353cb20bb71feb41c',
-    'build': 'bd4f00f7e9f7d3340a0064f41523b54625e8576127f83a8508dabe3d0738a982',
-    'tiny': '83e6b0aa4a7e16c812cfaa4ce04d5bc8a53fd25d56e22cf4fe69ed121ec16827',
-    'buildExecution': '01d8794409d31a2325075f700dcc3b0da1e21721ba00e1ce41ced3aff60dda68',
+MEASURE_TESTED = {'worker': '515e78fc13b9608a43b17336772ae3f7c0c553136db17de296674f81ad967789',
+    'checks': '17c7a74b5c1dcae5e7253c8805f36a7f51bc826d1d8584aea38cfc4fe32dd29d',
+    'build': 'e78f5bda0d051dba885efcdbc29556e0c38ac92dc865370aaa8e1c8c1f184c19',
+    'tiny': '6edb1b57ddf6105099d6250c487a86319a7f6b5c976658a6b0c9a62bd86b2604',
+    'buildExecution': '9741c0a06c34837322ff5bc433991e446b1b88da52d0aea6b0dac6d9b3f9b77b',
     'drawing': '44331612f7bdb7f4efe6656f9ccae4e9fe5dceddbf3c36c63393aaa96acb11cb',
-    'gdi': '74b8865cf4e7efa6c64e09623a406ef4d4688f2ce4badf4eb87257bcf63f687f',
+    'gdi': 'a010137a9f89d49a484a0603f0e35a19195305002c857f313f857be662e1ab92',
     'hashHelper': '0897f53df06917d3163ec64bd7004efcae1ae8333f1c191d835917a5a83189f0'}
 MEASURE_RUN_LIMITS = {'subjectSeconds': 1080, 'totalSeconds': 1200, 'closureReserveSeconds': 120,
                       'processCommitBytes': 1073741824, 'jobCommitBytes': 2147483648}
@@ -1210,13 +1210,25 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
             or adapter.get('stack', {}).get('se_sha256') != stack['BepInEx/plugins/000shcdese/SHCDESE.dll']):
         raise RuntimeError('Actual loader adapter checks/boundaries failed or changed')
     expected_adapter = {p[len(REL + '/loader/'):] for p in plan['sourceBindings'] if p.startswith(REL + '/loader/')}
-    if set(adapter.get('inputs', {})) != expected_adapter:
+    adapter_inputs = adapter.get('inputs')
+    if type(adapter_inputs) is not dict:
+        raise RuntimeError('Loader adapter input hash map required')
+    portable_adapter_inputs = {}
+    for relative, fingerprint in adapter_inputs.items():
+        if type(relative) is not str:
+            raise RuntimeError('Loader adapter input path must be a string')
+        portable_relative = relative.replace('\\', '/')
+        if portable_relative in portable_adapter_inputs:
+            raise RuntimeError('Loader adapter input path normalization collision')
+        portable_adapter_inputs[portable_relative] = fingerprint
+    if set(portable_adapter_inputs) != expected_adapter:
         raise RuntimeError('Complete loader adapter input hash set differs')
-    for relative, fingerprint in adapter['inputs'].items():
+    for relative, fingerprint in portable_adapter_inputs.items():
         path = REL + '/loader/' + relative
         if path not in plan['sourceBindings'] or sha(secure(stage / 'src', path)) != fingerprint:
             raise RuntimeError('Loader adapter source differs from frozen committed source')
-    for key, path in (('deferred_art_source_sha256', EXTRA[-2]), ('fast_hash_source_sha256', EXTRA[-3])):
+    for key, path in (('deferred_art_source_sha256', 'runtime/startup-art-20261012/DeferredArt.cs'),
+                      ('fast_hash_source_sha256', 'runtime/startup-hash-20261012/FastHash.cs')):
         if adapter.get(key) != sha(secure(stage / 'src', path)):
             raise RuntimeError('External loader fixture source differs')
     check_entrypoint_evidence(stage, plan, aggregate['entrypoints'], dll_rows)
