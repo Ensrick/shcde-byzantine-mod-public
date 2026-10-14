@@ -27,7 +27,7 @@
     },
     {
       "action": "Building inspection and held rest",
-      "state": "V6 saved/full271-phase audit. Complete front and rear body movies each98 frames, decoded/compared and chronologically root inspected. G43 preserved73 new PNGs before live memory stop; total front69/rear69/side55. Only14 side images remain. Complete bank/fresh old-image validation/cape/contact classification/author verdict remain pending.",
+      "state": "V6 saved/full271-phase audit. Complete front/rear body movies each98 frames root inspected. G52 clean0 completed last14 side images and freshly verified all193 preserved images:207/207 bank complete, source/framing/PBR/frozen inputs unchanged. Side movie/held-first pose packaging offline. Cape, contact classification and author verdict pending.",
       "owner": "lord_inspection_r39",
       "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/body_v6/Lord_R39_Building_Inspection.blend",
       "candidate_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
@@ -37,15 +37,16 @@
     },
     {
       "action": "Rest and keep-door guard pose",
-      "state": "Current restactor saved/full181saved audit and exactholds pass. Four actual renderercomparisonstills rootinspected; G46shutdownqueryREFUSEDpreserved. Future retainedhandlefix independentlyPASS15fixturecases and actualWinDLLtwoownedtinyPythonchild alive/exits0/7/waitagreement. FullfreshEEVEE32/rayoffbank270PNGs original90phases/3views/3sloop frozen; independent54-pin review PASS /3tests21negatives, differinglighting/bodymotiononly. Actualheldkeepdoormapping/support and freshquietcape pending.",
+      "state": "Current rest actor saved/full181-phase saved audit and exact holds pass. G51 clean0 completed270 PNGs/three90-frame30fps3s movies; exact source54 frozen pins unchanged. All15 chronological sheets root inspected: no obvious gross mesh/color/grip loss or flicker. Body-only EEVEE32/rayoff diagnostic has different lighting from Cycles; cape absent. Decorative contacts, actual held keep-door mapping/support, quiet cape and author verdict remain pending. G46 original shutdown-query refusal remains unchanged.",
       "owner": "lord_existing_actions_r39",
       "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/existing_actions/rest_actor_v1/Lord_R39_Current_Rest_Actor.blend",
       "candidate_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
-      "ready_manifest": "signature_memory/rest_eevee_motion_v1/READY_AFTER_REVIEW.json"
+      "ready_manifest": "signature_memory/rest_eevee_motion_v1/READY_AFTER_REVIEW.json",
+      "evidence": "D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/MEDIA.json"
     },
     {
       "action": "Overhead attack",
-      "state": "G45complete181hardprekeyactualposes with originalbody/fists/wrists/limits/model/material unchanged and criticalhand/weaponbodyclear; closure<=0.002479mm/0.000168deg. G45overalltimeREFUSEDbeforesave. G48zerochildstartupREFUSED. G49freshR2loaded/validatedcomplete181domain andcompletedsourceguard, thenliveRAM1.818GiB caused safeownedstop93.24s; no completekeyedidentity/RESULT/scene. FrozenV21key/save ready; freshR3callerpath/hash/peer requiredaftercapacityrecovery. OriginalREDprecision/armordiagnostics remain unaccepted. No movie/cape yet. G50freshR3nowownsPID50608; sourceguardand181domainloadcomplete; freshkeyinsertionunderwaybutnocompletedkeyedcountinferred. Fullsavedreopenandmoviepending.",
+      "state": "G45 all181 actual hard pre-key poses recorded; original model/fists/wrists/body/limits intact. G50 key insertion completed and61 keyed identity phases checked before live RAM refusal; no saved actor. V22 narrow private PENDING-AUDIT early-save preparation/peer review ongoing. Full181 saved audit mandatory before review pixels. Original refused runs and RED diagnostics preserved. No complete movie or cape yet.",
       "owner": "lord_remaining_review_r38"
     },
     {
@@ -67,10 +68,10 @@
   "common_inventory": "D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json",
   "resource_rule": "One headless Blender job at a time; preserve memory reserve and source hashes. Read-only preparation can proceed in parallel.",
   "author_review": "Every new complete action pending; previous approvals retained.",
-  "updated_utc": "2026-10-14T05:09:14.531796+00:00",
+  "updated_utc": "2026-10-14T05:40:27.779154+00:00",
   "failure_record": "All failed metadata/API/donorcleanup, numerical/contact, reserve stops and strict native guide failures retained. Lean source-authority actual7.9s refused sequence/rigidbody context before0phases. Death30Hz/60Hz mismatch and current-equipped floor problems remain explicit open blockers, not hidden by old body approval.",
-  "native_queue": "G50freshR3overheadV21 sole rootnativelease: ownedPID50608,start6.829GiB. Source/signature/canary/provenance andcomplete181G45domain validated/loaded; freshkeyinsertionactive, no completeKEYED/RESULT/scene yet. Originalbuilder/limits/resourcepolicy unchanged. G45/G48/G49refusals preserved. Nextsavedreopen181audit+firstsource3sEEVEEbodymovie plannedonlyonactualsavedmetadata; restbankpeerready. Otherjobs offline.",
-  "resource_state": "Capacityobservablyrecovered7.66GiB; G50launch6.829GiB, at126.55sfree4.178/RSS1.520/peak1.843GiB. CPU5GiB15s/reset300/live2/600s/CPU2/BelowNormal unchanged. Otherprocessesnotcontrolled. PriorG49start5.077/min1.818reserve-refusal remains. PBR5.5/cloth6 unchanged; EEVEEdiagnostic lightingdifferent, allmodel/geometry/material/clock protection retained.",
+  "native_queue": "G51 rest closed clean0:270 PNGs and three90-frame3s movies, root full15-sheet review. G52 inspection PID8004 closed clean0:207/207 PNGs and fresh193 preserved-frame validation; side movie/held-first packaging offline. No root native currently active. V22 private pending-save peer review offline.",
+  "resource_state": "G51 min available3.01069GiB/peak resident1.810GiB,400.094s clean0. G52 min available5.382GiB/peak resident2,232,664,064bytes,151.594s native/184.234s with gate,clean0. Original start/live reserve, ownership, timing and CPU rules unchanged; other processes not controlled.",
   "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike",
   "source_checkpoints": [
     "53e62030b0",
@@ -89,7 +90,7 @@
     "f386aa12a7",
     "0afc9e2572"
   ],
-  "completed_new_movie_count": 5,
+  "completed_new_movie_count": 8,
   "complete_motion_overview_count": 1,
   "low_memory_fallback": "Staticfeasibilityonly: originalG45PBRreplay BLOCKED becauseevaluatedUV/normals/smoothflags/tangents/orco/shaderattrsandalpha/renderclosuremissing;6raw/evalmappingsunknown. Geometry-only38surfaces181phase dataexists butviewport/rendervisibility/shaderappearance cannotbeclaimed. Noimplementation/native/proxyactorpresented."
 }

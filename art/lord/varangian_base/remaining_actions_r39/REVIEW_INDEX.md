@@ -7,11 +7,11 @@ drafts until the author accepts the complete motion and cape.
 | Action | Actual current-model result | Remaining before full review |
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
-| Building inspection and held rest | V6 saved; all 271 saved poses checked; complete front/rear movies | Last14 side images; arm/armor contact witness, fresh quiet cape |
-| Rest | Current actor saved; full181-phase saved source/body/arm/grasp audit and exact terminal holds checked | Decorative contact pixel assessment, movie and fresh quiet cape |
+| Building inspection and held rest | V6 saved; all 271 saved poses checked; G52 completed and freshly verified all207 images; front/rear movies complete | Side movie and held-first-pose packaging; arm/armor contact witness, fresh quiet cape |
+| Rest | Current actor saved; full181-phase saved audit and exact holds checked; all three complete3s body movies decoded and reviewed | Decorative contacts, native guard mapping and fresh quiet cape |
 | Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
 | Greeting troops | G47 captured complete283 source fits, then keyed phase0 refused shaft/hand contact classification | Peer-reviewed contact-location correction; full565 keyed checks, saved actor, movies and fresh quiet cape |
-| Overhead attack | G45 completed all181 hard pre-key poses; time limit stopped before saving. G48 could not launch within its memory gate | Ready key/save resume must freshly compare all181 poses; saved actor/movie and fresh attack cape |
+| Overhead attack | G45 all181 hard pre-key checks complete. G50 keyed the full action and checked61 poses before RAM stopped it; no saved scene | V22 private early checkpoint, full181 saved audit, movie and fresh attack cape |
 | Sweep attack | Complete177-phase mathematical fit; V4 diagnostic writer peer-ready; G44 reserve stop before any pose | Full native checks with armor contacts disclosed RED, actor/movie and fresh attack cape |
 | Right diagonal attack | Rejected old adapted path preserved; corrected current curve clears actual rigid helmet/collar over181 phases | Full native checks, actor, source-path visual comparison, movie and fresh attack cape |
 | Death and held final pose | Complete649 current native witnesses; corrected whole arm curve clears the floor in the calibrated offline model; V3 complete writer frozen and peer-ready | Full native floor and critical hand/weapon checks, saved actor/movie and grounded cape |
@@ -30,6 +30,9 @@ Quick links to the complete current-body drafts:
 - [Calm walk, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
 - [Inspection, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4)
 - [Inspection, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4)
+- [Rest idle, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/front_quarter/rest_eevee32_motion_review_front_quarter.mp4)
+- [Rest idle, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/rear_quarter/rest_eevee32_motion_review_rear_quarter.mp4)
+- [Rest idle, side](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/right_side/rest_eevee32_motion_review_right_side.mp4)
 
 These drafts omit the cape. They are motion review, not acceptance of final
 cloth, native timing or game installation.
@@ -92,21 +95,41 @@ the full bank is193/207 unique PNGs, with only14 side-view images left.
 
 ## Progress means evidence
 
+The proposed V22 private checkpoint saves completed keys before a long audit.
+It is explicitly pending verification and cannot be rendered for author review.
+The complete181-pose saved audit is still mandatory. This separates durable
+processing progress from render eligibility; it does not relax any model,
+anatomy, grip, collision or resource check.
+
 Preparation, native build, reopened checks, fresh cloth, complete pixels and
 author approval are distinct steps. Code or a numerical hand path does not
 mean an animation is done. A partial audit is retained with its actual coverage;
 a resource stop cannot be presented as a completed pass. Narrow API/dependency
 corrections retain the original failed case and use a newly frozen bank.
 
-At the latest checkpoint, five new complete view movies exist: calm front,
-rear and side, plus inspection front and rear. The calm overview combines those three
-existing views. No new complete greeting, rest, attack or death movie is yet
-available. Original R38 carry-walk approval remains separate and preserved.
+At this checkpoint, eight new complete view movies exist: calm front, rear
+and side; inspection front and rear; and rest front, rear and side. The calm
+overview combines its three existing views. Inspection's last14 side images
+completed under G52 with a clean owned exit and fresh207-image verification;
+its side movie and held first pose are being packaged. No new complete
+greeting, attack or death movie is yet available. Original R38 carry-walk
+approval remains separate and preserved.
 
 The four rest renderer-comparison stills are **not** an animation preview.
 Root inspected both engines at phases240 and330: the same pose and original
 gold/red/purple materials are recognizable, but EEVEE lighting and floor shadow
-differ. A separately frozen EEVEE motion-review bank is being prepared. G46
+differ. G51's separately frozen EEVEE motion-review bank is now complete. G46
 completed those stills but its caller refused a shutdown identity-query error;
 the original outcome remains REFUSED. The future retained-handle monitor fix
 passed independent offline tests and does not retroactively change G46.
+
+G51 completed all270 requested rest images and three90-frame30fps movies at
+the original3s source time. Root inspected all15 chronological sheets covering
+every decoded frame: the subtle head scan, stable two-handed mace carry, gold
+fittings, red trim and purple cloth remain visible, without obvious gross
+mesh disappearance or flicker. The cape is absent. EEVEE32 with ray tracing
+off has different highlights and floor shadows from Cycles, so this is body
+motion evidence only, with no shading, contact or author acceptance implied.
+The exact transport evidence is `signature_memory/rest_eevee_motion_v1/review/MEDIA.json`
+in the local work area; SHA256
+`4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075`.
