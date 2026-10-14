@@ -1,0 +1,133 @@
+{
+  "state": "COMPLETE_NATIVE_BANK_SELF_REVIEW",
+  "utc": "2026-10-14T16:45:20.015502+00:00",
+  "candidate_sha256": "40e91fd0c2dee1292962b582008fefededd679770013f55f63d451e48514cfca",
+  "native_inspected_frames": 138,
+  "opened_banks": [
+    {
+      "file": "game_bank_01.jpg",
+      "sha256": "3eacda671f778cecd2c3572b6fa30a7730789724cdfd980e15e88c7b1f3acf06",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "game_bank_02.jpg",
+      "sha256": "b1669c8dfb04dc79da2bfb5b8f81dc68d29a513ce9e1191ab9af0560aba3ea52",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "game_bank_03.jpg",
+      "sha256": "f850a8eac68f9e5ec8adb7abb3c3c4cb2f7251277732529688952ac32a3d8c27",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "game_bank_04.jpg",
+      "sha256": "7117fa625e7a7a10dbb4474ab20b59f531bcc11436f92333ce10079346e92a87",
+      "frames": [
+        61,
+        70
+      ]
+    },
+    {
+      "file": "quarter_bank_01.jpg",
+      "sha256": "f42a13b4b0031d9234834766d87a422bc82f1091545f1b0bb474315c417dd4ed",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "quarter_bank_02.jpg",
+      "sha256": "69a0178b74dade2cebfcf62327633bceb769c5062181ec26757f227f9e9c57e9",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "quarter_bank_03.jpg",
+      "sha256": "d3bd418fac6c4c89d7a66d80dc178a4e778b54e17a98e17f7403fa5ce86ae761",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "quarter_bank_04.jpg",
+      "sha256": "3b4974921ba3d1c59537e048e6c152055c902257d9a1b58d3a8e50fc29c9588a",
+      "frames": [
+        61,
+        70
+      ]
+    },
+    {
+      "file": "side_bank_01.jpg",
+      "sha256": "b14ea2c486cdbb6b33695708f53fb479c2d415782f8d0ccf0009da93ea30e53e",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "side_bank_02.jpg",
+      "sha256": "9f084dfd285df784995c5498c6be7c14153e304dda6e807d0c314dc87523b9a5",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "side_bank_03.jpg",
+      "sha256": "286c896f22bde0fc3c7288d987a818731916ee6e5a22f974ef171e4bc7978506",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "side_bank_04.jpg",
+      "sha256": "6debedccaae887070b253170928f6973fde8073df5ed0bf6fc836a94b166c23a",
+      "frames": [
+        61,
+        70
+      ]
+    }
+  ],
+  "opened_arm_proof_sheet": {
+    "file": "arm_proof.jpg",
+    "sha256": "50302f33cfa4e9a6ca9434f3a0d77ace1d1254c16ab00a8365b623c1e0a91b69",
+    "tiles": {
+      "front_41.png": "cfff12884925fb179beda2d416bbe30520b43ecc16461e9f7dbeb29c253a30b8",
+      "front_46.png": "737918a9f2ced94da771c1519792f66b02f1c2d88a5b6826913ec503634be7b0",
+      "quarter_41.png": "c3c83fc040886fa0d032af9c13e3842d68dff887f68a21be9eabbc77e66a4119",
+      "quarter_46.png": "8f3719a5140ce125398c186b28b4cd2ab1375962382565c31016ef012cfdd677",
+      "side_41.png": "49816b4ccc2965fa786232415919f51bb8c42f3b3cfae109544149fa3853e7b8",
+      "side_46.png": "b618a87e2db3f88e8d9f9159d75e7a6441f22b97e7b81f8a5d884ad9adea411d",
+      "unobstructed_41.png": "22a01224492a93b864164a9693ba528bff54602d9cb651cb2f73f208a1ec6002",
+      "unobstructed_46.png": "e82e4fe72e5b43425cda4b82d99dda1c277e811201d6944b30560f35bc06de5d"
+    }
+  },
+  "observations": [
+    "All46 native integer poses in game,quarter,side banks opened, through source guard, preparation, passing step, rapid delivery, shoulder followthrough, recovery and closure.",
+    "The right passing step and coordinated body turn are retained from the actual sword R7 action; no new trajectory/body fit or retiming.",
+    "Right fist/haft connection remains visible. Normal local hands and the fitted left forearm shield/hand grip are retained; equipped and unobstructed arm proofs cover41 and46 around preparation and largest source movement neighborhood.",
+    "The existing deep-red cloak follows the chest kinematically; shoulder garment-layer contacts remain for fitting review. No claim of a new cloth simulation or complete garment clearance.",
+    "Source guard is retained at entry/exit. Transition from the newer combat idle is not authored in this immutable-source preview.",
+    "Actual original boot sole observations retain approximately9.7mm below-floor minimum on the planted left and a6.1cm right lift during the source step; no body/foot motion refit was performed."
+  ],
+  "review_limits": [
+    "Sol self-review of complete chronological native frame banks plus8 proof tiles, not realtime video playback or independent review.",
+    "Original human-source context is inherited from R7 reference_review; this pass reuses the exact author-approved checkpoint, not a new biomechanics certification.",
+    "The native source rig has no joint guards; exact source replay is verified. The modern guarded idle rig is preserved unused; new motion authoring must use that guarded rig.",
+    "Current cloak is kinematic; garment/floor/idle-transition fitting remains open before export. Author verdict pending."
+  ],
+  "author_approved": false
+}

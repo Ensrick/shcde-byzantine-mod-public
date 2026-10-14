@@ -1,0 +1,36 @@
+{
+  "action_authority": "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7.blend",
+  "appearance_authority": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+  "author_request": "Do it, after selecting one-handed axe horizontal cut using actual approved sword R7 swing.",
+  "body_frames": [
+    25,
+    70
+  ],
+  "fps": 30,
+  "human_provenance": "R7 README/reference_review: original Quaternius CC0 UAL2 Sword_Regular_A plus recovery, through Icon Bearer R82 and approved sword revisions. R7 is an approved checkpoint, not biomechanical ground truth.",
+  "space": "152GiB free at doctor; estimated derived review under0.15GiB in this owned ignored folder; no Downloads scratch.",
+  "files": {
+    "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7.blend": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+    "art/varangian/review_tools/sword_body_drive_r7/manifest.json": "a5b8a63cd3703b35477b76022bffbe71e528d6070134ce6a2326d55ab15bef43",
+    "art/varangian/review_tools/sword_body_drive_r7/README.md": "458593d344e2047043e88bcea9bdc60720334fd1c2d4f71dd903a1c3e7659691",
+    "art/varangian/review_tools/sword_body_drive_r7/reference_review.json": "f31b928f922053a0da06288da5665eab6f28911f572fe5c0316cbe94281ab38d",
+    "art/varangian/review/axe_combat_idle_r1/candidate_a.blend": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+    "art/varangian/review_tools/axe_combat_idle_r1/AUTHOR_APPROVAL_2026-10-13.json": "c2da29956800aae77309863d872ec1d3c82c1eb21fed57096ec09ae753d88478",
+    "art/varangian/review/axe_sword_overhead_r2/candidate.blend": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+    "art/varangian/review_tools/axe_sword_overhead_r2/AUTHOR_APPROVAL_2026-10-14.json": "47457a8f7419f1157756e0b9cb99a6c6afbeee0dc5c5990e7bb7b1242429f277",
+    "art/varangian/composite_review/render.py": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "art/varangian/review/danish_straight_legs_r5/sole_regions.json": "dc017f72eb5b173c9f4ec590533e98bd75b0890f63cc9b8fc70fe17c907f5bf3",
+    "art/varangian/review_tools/axe_overhead_r1/grip_proxy.py": "981a2a7db22853162c8183cee55595e3ab772142fa114762018eb7c71f850711",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip_b.py": "8e509374e64204c8a66399d2f6d09298fa02c9fc21471a2c2a48bea2d690cd6d",
+    "art/varangian/review_tools/axe_overhead_r1/geometry.py": "ea4f95d45d25582aca99d67d14a6d59c69431b2db3a4553cfb93184d31cba4a9",
+    "art/shared_humanoid/assets/UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8"
+  },
+  "pipeline_sources": {
+    "build.py": "8eb4aaf1458f76c306af25035d25cf742c0138203b91a1321a03ccf02dad4084",
+    "check2.py": "37893d7951921156f313610c7aec7d9d20a2b04df40029f2bb6102a30f38e404",
+    "render.py": "162db7081679a3f64939ae281496b847ed0c2cf214da3fa5693e34940c35814e",
+    "package.py": "391b7d77ff579df58521eeeb5c043ed1064ab3429ebf6ed20c2ea47d4ee53f49",
+    "encode.py": "67257f58dd2c8dcc094d45f82261143a008289cc81287c6a534cb4eb5af9f31e",
+    "run_stage.py": "392aa0c40679909dfc88636c8a1bdd62495f0e52bcdf865a20ce87df151839d5"
+  }
+}
