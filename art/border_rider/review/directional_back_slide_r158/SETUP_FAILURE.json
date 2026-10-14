@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-13",
+  "stage": "Preparation before source opening",
+  "observed": "Preparation assumed streaming_hash.py lived beside the R157 source recipe; it actually lives in soft_sling_shot_r156. No generated action script existed, so both prematurely submitted Blender jobs refused to open it.",
+  "source_scene_changed": false,
+  "preserved_local_logs": ["border_r158A_right_build.log", "border_r158A_right_build.err", "border_r158A_rear_build.log", "border_r158A_rear_build.err"],
+  "correction": "Resolve and hash the actual helper path. Run preparation successfully and check generated scripts exist before submitting new uniquely tagged jobs."
+}

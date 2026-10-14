@@ -1,0 +1,99 @@
+"""Smooth coherent sling on protected complete forward shot; no actor edits."""
+import sys,json,hashlib,math,time
+from pathlib import Path
+import bpy,numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+O=Path(__file__).resolve().parent;R=O.parents[3];P=R/'art/border_rider/review/shoulder_sling_r146'
+sys.path[:0]=[str(O),str(R/'art/border_rider/review/soft_sling_shot_r156'),str(P),str(R/'art/border_rider/review/stowed_lance_r144'),str(R/'art/border_rider/review/equipment_idle_r136'),str(R/'art/border_rider/review/right_shoulder_carry_r150'),str(R/'art/border_rider/review/body_sling_r152')]
+sys.path.insert(0,str(R/'art/border_rider/review/back_slide_r157'))
+import torso_hull
+import inspect_fitting as read,geometry_reader as geo,body_frame,rigid_lance,propagate as preserve,build_sling as shapes,body_sling_clean as envelope
+from preservation_contract_g import host,material
+sys.path.insert(0,str(O))
+from streaming_hash import install_streaming_sha
+install_streaming_sha(read)
+O.joinpath('_work').mkdir(exist_ok=True);began=time.time()
+r155=json.loads((R/'art/border_rider/review/saddle_side_r155/static_fitting_A.json').read_bytes());static=R/r155['candidate'];assert read.sha(static)==r155['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(static));read.frame(691)
+ref=np.load(P/'_work/body_reference.npz')['points'];r0,o0,_=body_frame.fit(ref,geo.world(bpy.data.objects['BR_R89_Chest_Clasp'])[0]);old,_=geo.world(bpy.data.objects['R155_Existing_Rifle_Style_Sling']);oldcenters=old.reshape(-1,6,3).mean(1);body_local=(oldcenters[32:613]-o0)@r0;bottom_ref=np.array(r155['butt']);axis_ref=np.array(r155['axis']);port_ref=bottom_ref+axis_ref*((1.965-bottom_ref[2])/axis_ref[2]);port_local=r0.T@(port_ref-o0)
+assert len(body_local)>300,'Wrong sling wrap selection';np.savez_compressed(O/'_work/approved_sling_reference_standing_aim_3_I.npz',body_local=body_local,bottom=bottom_ref,axis=axis_ref,port_local=port_local)
+direction_row=json.loads((O/'case.json').read_bytes());direction_row=next(a for a in direction_row['sources'] if a['id']=='standing_aim_3');src=R/direction_row['candidate'];assert read.sha(src)==direction_row['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(src));sc=bpy.context.scene;read.frame(691)
+originals={o.name:preserve.mesh_digest(o) for o in sc.objects if o.type=='MESH'};hosts={n:host(bpy.data.objects[n]) for n in originals};mats={n:material(m) for n,m in bpy.data.materials.items()};actions=preserve.actions();visible=[o.name for o in sc.objects if o.type=='MESH' and not o.hide_render and o.visible_camera];samples={}
+for f in (691,706,721,736,751,766,781,796,810):
+ read.frame(f);samples[str(f)]={n:hashlib.sha256(geo.world(bpy.data.objects[n])[0].astype('<f4').tobytes()).hexdigest() for n in visible}
+read.frame(691);tack_ref=geo.world(bpy.data.objects['BR_R89_Display_BR_Tack'])[0];clock=bpy.data.objects['BR_R89_Chest_Clasp'].data.shape_keys;raw=np.load(P/'_work/canonical_lance.npz');leather=bpy.data.objects['BR_Spear_Strap'].data.materials[0]
+print('## R158 SOURCE',len(originals),len(body_local),'seconds',round(time.time()-began),flush=True)
+def mesh(name,p,f,mat):
+ me=bpy.data.meshes.new(name);me.from_pydata(np.asarray(p).tolist(),[],f);me.update()
+ if mat:me.materials.append(mat)
+ ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);return ob
+def keyed(ob,poses):
+ for i,p in enumerate(poses):
+  k=ob.shape_key_add(name='R158_'+str(i));k.data.foreach_set('co',np.asarray(p,np.float32).ravel());k.interpolation='KEY_LINEAR'
+  if i==0:ob.data.shape_keys.use_relative=False
+ d=ob.data.shape_keys.driver_add('eval_time');d.driver.type='SCRIPTED';v=d.driver.variables.new();v.name='source_clock';v.type='SINGLE_PROP';v.targets[0].id_type='KEY';v.targets[0].id=clock;v.targets[0].data_path='eval_time';d.driver.expression='source_clock*2.0';assert max(abs(k.frame-i*10) for i,k in enumerate(ob.data.shape_keys.key_blocks))<.01,'Unexpected native key timing beyond float roundoff'
+def resample(p,n):
+ lengths=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];assert lengths[-1]>.1
+ return np.column_stack([np.interp(np.linspace(0,lengths[-1],n),lengths,p[:,j]) for j in range(3)])
+def smooth(p,radius=3):
+ weights=np.exp(-np.arange(-radius*3,radius*3+1,dtype=float)**2/(2*radius**2));weights/=weights.sum();pad=np.pad(p,((len(weights)//2,)*2,(0,0)),mode='edge');return np.column_stack([np.convolve(pad[:,j],weights,mode='valid') for j in range(3)])
+def curve(start,end,start_tangent,end_tangent,n):
+ d=np.linalg.norm(end-start);a=start_tangent/np.linalg.norm(start_tangent)*d*.6;b=end_tangent/np.linalg.norm(end_tangent)*d*.6;q=np.linspace(0,1,n)[:,None]
+ return (2*q**3-3*q**2+1)*start+(q**3-2*q**2+q)*a+(-2*q**3+3*q**2)*end+(q**3-q**2)*b
+def make_band(bottom,axis,rot,off):
+ hull_p,hull_t=envelope.body_hull(bpy.data.objects,geo.world,rot,off);hull=BVHTree.FromPolygons(hull_p,hull_t,all_triangles=True);body=resample(body_local,177);body=smooth(body,3.0)
+ # Smooth coherent centerline with repeated whole-center surface projection;
+ # never project individual ribbon corners and twist its cross-section.
+ for step in range(3):
+  for i,p in enumerate(body):
+   near,n,k,d=hull.find_nearest(Vector(p));near=np.array(near);n=np.array(n)
+   if n@(near-np.array([0,-.20,1.85]))<0:n=-n
+   if (p-near)@n<.009:body[i]=near+n*.009
+  if step<2:body=smooth(body,2.0)
+ body=body@rot.T+off
+ high=bottom+axis*((1.965-bottom_ref[2])/axis_ref[2]);low=bottom+axis*((1.44-bottom_ref[2])/axis_ref[2])
+ def latch(c,b):
+  v=b-c;v-=axis*(v@axis);return c+v/np.linalg.norm(v)*.027
+ high=latch(high,body[0]);low=latch(low,body[-1]);upper=curve(high,body[0],body[0]-high,body[2]-body[0],25);lower=curve(body[-1],low,body[-1]-body[-3],low-body[-1],25)
+ centers=np.concatenate([upper[:-1],body,lower[1:]]);centers=resample(centers,225);centers=smooth(centers,1.3);centers[0]=high;centers[-1]=low
+ points=[];faces=[];previous=None;max_turn=0.
+ for i,c in enumerate(centers):
+  tangent=centers[min(i+1,224)]-centers[max(0,i-1)];tangent/=np.linalg.norm(tangent);local=rot.T@(c-off);near,n,k,d=hull.find_nearest(Vector(local));normal=rot@np.array(n)
+  if normal@(c-(rot@np.array([0,-.20,1.85])+off))<0:normal=-normal
+  desired=np.cross(tangent,normal)
+  if np.linalg.norm(desired)<1e-6:desired=rot@np.array([1.,0,0]);desired-=tangent*(desired@tangent)
+  desired/=np.linalg.norm(desired)
+  if previous is not None:
+   transported=previous-tangent*(previous@tangent);transported/=np.linalg.norm(transported)
+   if desired@transported<0:desired=-desired
+   width=transported*.75+desired*.25;width/=np.linalg.norm(width)
+  else:width=desired
+  previous=width;normal=np.cross(width,tangent);normal/=np.linalg.norm(normal)
+  for w,h in ((-1,-1),(1,-1),(1,1),(-1,1)):points.append(c+width*w*.0125+normal*h*.0015)
+ for i in range(224):
+  for j in range(4):faces.append((i*4+j,(i+1)*4+j,(i+1)*4+(j+1)%4,i*4+(j+1)%4))
+ faces.extend(((3,2,1,0),tuple(224*4+j for j in range(4))))
+ tangents=np.diff(centers,axis=0);tangents/=np.linalg.norm(tangents,axis=1)[:,None];turns=np.degrees(np.arccos(np.clip((tangents[1:]*tangents[:-1]).sum(1),-1,1)))
+ collars=[];cf=[]
+ for c in (bottom+axis*((1.965-bottom_ref[2])/axis_ref[2]),bottom+axis*((1.44-bottom_ref[2])/axis_ref[2])):
+  p,f=shapes.ring(c,axis);cf.extend(tuple(j+len(collars) for j in t) for t in f);collars.extend(p)
+ return np.array(points),faces,np.array(collars),cf,{'max_centerline_bend_deg':float(turns.max()),'length_m':float(np.linalg.norm(np.diff(centers,axis=0),axis=1).sum())}
+settings={'law':'continuous back contact with small saddle-side slip','saddle_side_slip_x_m':-.035,'saddle_side_slip_y_m':.12,'back_surface_clearance_m':.035};side_ref=np.array(r155['shaft_saddle_side_bearing'])
+from local_back_path_I import capture
+states,filtered_x,filtered_y,global_lift=capture(bpy.data.objects,read,geo,body_frame,torso_hull,ref,tack_ref,r0,side_ref,bottom_ref,port_local)
+guide=mesh('R158_Probe_Guide',np.array([[0.,0,0],[0.,0,1.]]),[],None)
+guide.hide_render=True;guide.visible_camera=False
+lib=json.loads((R/'art/border_rider/review/stowed_lance_r144/fitting_manifest.json').read_bytes())
+library=R/lib['canonical_library'];assert read.sha(library)==lib['canonical_library_sha256']
+with bpy.data.libraries.load(str(library),link=False) as(a,b):b.objects=['R144_Canonical_Lance']
+pole=b.objects[0];sc.collection.objects.link(pole);pole.name='R158_Probe_Lance';pole.hide_render=False;pole.visible_camera=True;rigid_lance.attach(pole,guide,raw['points'])
+hard=('BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF','BR_R89_Display_Kenchoo_Sphere','BR_R89_Display_Kenchoo_Sphere.001','BR_R89_Display_Warrior_Part_Upper','BR_R89_Display_Warrior_Part_Skirt_L','BR_R89_Display_Warrior_Part_Skirt_R','BR_R89_Display_Warrior_Part_Leg_L','BR_R89_Display_Warrior_Part_Leg_R','BR_R89_Display_Male_Peasant_Arms')
+rows=[]
+for phase in (691,711,721,724,731,741,751,773,781,810):
+ j=int((phase-691)*2);rot,off,bearing,lower_z,theta,yaw=states[j];read.frame(phase);axis=np.array([filtered_x[j],filtered_y[j],1.]);axis/=np.linalg.norm(axis);bottom=bearing-axis*((bearing[2]-lower_z)/axis[2]);guide.data.vertices.foreach_set('co',np.array([bottom,bottom+axis],np.float32).ravel());guide.data.update();bpy.context.view_layer.update();p,t=geo.world(pole);tree=BVHTree.FromPolygons(p,t,all_triangles=True);hits=[]
+ for name in hard:
+  bp,bt=geo.world(bpy.data.objects[name]);cross=tree.overlap(BVHTree.FromPolygons(bp,bt,all_triangles=True))
+  if cross:hits.append({'mesh':name,'pairs':len(cross)})
+ rows.append({'frame':phase,'hits':hits,'axis':axis.tolist(),'bottom':bottom.tolist(),'contact_deg':theta})
+(O/'path_probe_I.json').write_text(json.dumps({'source':direction_row['candidate'],'source_sha256':direction_row['candidate_sha256'],'coverage':'Ten diagnostic phases using actual production rigid Geometry Nodes attachment; not complete saved-action clearance','settings':settings,'poses':rows},indent=2)+'\n',encoding='utf-8')
+print('## R158 PATH PROBE I',json.dumps(rows),flush=True)

@@ -1,0 +1,203 @@
+{
+  "source_sha256": "c3abd369705ea63faea2eaf72a1b61de2cbe5ad1240f7e829df8a29dded873e8",
+  "sample_count": 3,
+  "original_preservation": true,
+  "original_meshes": 208,
+  "original_materials": 78,
+  "original_action_records": 34,
+  "evaluated_actor_poses": 9,
+  "evaluated_actor_meshes_per_pose": 26,
+  "original_cape_visible": true,
+  "complete_hard_guard_meshes": [
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Warrior_Part_Leg_L",
+    "BR_R89_Display_Warrior_Part_Leg_R",
+    "BR_R89_Display_Warrior_Part_Skirt_L",
+    "BR_R89_Display_Warrior_Part_Skirt_R",
+    "BR_R89_Display_Warrior_Part_Upper"
+  ],
+  "hard_lance_body_horse_hits": [
+    {
+      "frame": 731.0,
+      "mesh": "BR_R89_Display_Warrior_Part_Upper",
+      "triangle_pairs": 234
+    },
+    {
+      "frame": 751.0,
+      "mesh": "BR_R89_Display_Warrior_Part_Upper",
+      "triangle_pairs": 26
+    }
+  ],
+  "contacts": {
+    "R158_Carried_Lance": [
+      {
+        "frame": 731.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_BR_Tack",
+            "triangle_pairs": 18
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 234
+          },
+          {
+            "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+            "triangle_pairs": 14
+          }
+        ]
+      },
+      {
+        "frame": 741.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_BR_Tack",
+            "triangle_pairs": 20
+          }
+        ]
+      },
+      {
+        "frame": 751.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_BR_Tack",
+            "triangle_pairs": 20
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 26
+          }
+        ]
+      }
+    ],
+    "R158_Soft_Rifle_Sling": [
+      {
+        "frame": 731.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Male_Peasant_Arms",
+            "triangle_pairs": 30
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 67
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Skirt_R",
+            "triangle_pairs": 32
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Leg_R",
+            "triangle_pairs": 8
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 140
+          }
+        ]
+      },
+      {
+        "frame": 741.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+            "triangle_pairs": 76
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 68
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Skirt_R",
+            "triangle_pairs": 39
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Leg_R",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 92
+          }
+        ]
+      },
+      {
+        "frame": 751.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+            "triangle_pairs": 74
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 60
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Skirt_R",
+            "triangle_pairs": 45
+          },
+          {
+            "name": "BR_R89_Display_Warrior_Part_Leg_R",
+            "triangle_pairs": 26
+          },
+          {
+            "name": "BR_R89_Loop_Fitted_Cloth",
+            "triangle_pairs": 118
+          }
+        ]
+      }
+    ],
+    "R158_Shaft_Cuffs": [
+      {
+        "frame": 741.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 14
+          }
+        ]
+      },
+      {
+        "frame": 751.0,
+        "hits": [
+          {
+            "name": "BR_R89_Display_Warrior_Part_Upper",
+            "triangle_pairs": 55
+          }
+        ]
+      }
+    ]
+  },
+  "max_saddle_side_contact_error_m": 8.768032097024206e-09,
+  "rigidity_error_m": 1.0174980951127566e-06,
+  "right_side_bearing_x_range": [
+    -0.2544372433389305,
+    -0.2544372358303631
+  ],
+  "largest_sample_axis_step_deg": 6.542141787966448,
+  "max_sling_centerline_bend_deg": 24.579324338760262,
+  "numeric_carry_pass": false,
+  "strict_contact_pass": false,
+  "author_review": "pending",
+  "installed": false,
+  "limits": "Complete standing_aim_3 source clock only. Original cape contacts remain explicit. No independent gait clocks, other aims, coats/shields/layers/export/runtime/live QA acceptance. Sling is fitted geometric drape, not free native physics.",
+  "back_contact_samples": [
+    {
+      "frame": 731.0,
+      "nearest_torso_back_centerline_gap_m": 0.07154200971126556
+    },
+    {
+      "frame": 741.0,
+      "nearest_torso_back_centerline_gap_m": 0.04989209398627281
+    },
+    {
+      "frame": 751.0,
+      "nearest_torso_back_centerline_gap_m": 0.05317385494709015
+    }
+  ],
+  "largest_nearest_torso_back_centerline_gap_m": 0.07154200971126556,
+  "median_nearest_torso_back_centerline_gap_m": 0.05317385494709015
+}

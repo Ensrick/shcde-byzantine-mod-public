@@ -1,0 +1,258 @@
+{
+  "round": "R158 J-right/D-rear",
+  "status": "Complete motion previews; rear numeric pass, far-right FIT-FAILED; author verdict pending",
+  "scope": "Two complete standing shot motion previews only. Far-right is a failed-fit diagnostic, not an approved or promotable equipment source. Preserve original directional assemblies.",
+  "active_source": false,
+  "installed": false,
+  "free_native_physics": false,
+  "actions": [
+    {
+      "id": "standing_aim_3",
+      "candidate": "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_3_Back_Slide_R158J.blend",
+      "candidate_sha256": "709b3b48e916d8f9405879ccb0b1ab51bb03a08d07cb478dd115a947bd3fcd24",
+      "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_3_Bow_Invisible_R147.blend",
+      "protected_source_sha256": "8e211026e22cc94a2d1e532872fccfaabe06a33097046f0b781fa2228cc44057",
+      "backup": "C:\\CodexArtBackups\\border-rider\\directional_back_slide_r158\\Border_Rider_standing_aim_3_Back_Slide_R158J.blend",
+      "backup_sha256": "709b3b48e916d8f9405879ccb0b1ab51bb03a08d07cb478dd115a947bd3fcd24",
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "pose_count": 120,
+      "quarter_phase_count": 477,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "protected_actor_poses": 9,
+      "numeric_carry_pass": false,
+      "strict_contact_pass": false,
+      "contacts": {
+        "R158_Carried_Lance": [
+          "BR_R89_Display_BR_Bow",
+          "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "BR_R89_Display_BR_Tack",
+          "BR_R89_Display_Male_Peasant_Arms",
+          "BR_R89_Display_Warrior_Part_Upper",
+          "BR_R89_Loop_Fitted_Cloth"
+        ],
+        "R158_Soft_Rifle_Sling": [
+          "BR_R89_Chest_Clasp",
+          "BR_R89_Display_BR_Tack",
+          "BR_R89_Display_Male_Peasant_Arms",
+          "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+          "BR_R89_Display_Warrior_Part_Skirt_L",
+          "BR_R89_Display_Warrior_Part_Skirt_R",
+          "BR_R89_Display_Warrior_Part_Upper",
+          "BR_R89_Loop_Fitted_Cloth"
+        ],
+        "R158_Shaft_Cuffs": [
+          "BR_R89_Display_Warrior_Part_Upper",
+          "BR_R89_Loop_Fitted_Cloth"
+        ]
+      },
+      "largest_quarter_axis_step_deg": 0.8642746427947124,
+      "largest_nearest_torso_centerline_gap_m": 0.19471876323223114,
+      "audit": "art/border_rider/review/directional_back_slide_r158/saved_audit_standing_aim_3_J.json",
+      "audit_sha256": "ec831f6ca15db8a835158f421a36dac2d7c420761616ecd134d9b385de447274",
+      "native_render_manifest": "art/border_rider/review/directional_back_slide_r158/native_render_standing_aim_3_J.json",
+      "native_render_manifest_sha256": "e5ba88a6bacd5621c7a89c1aa121abb9dd24bb2eb04c113b743b1c07c3eb9d6e",
+      "media": [
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_full_J.gif",
+          "sha256": "bf794f2c31964e57fc5e6f54178b3a904942be743021316654bd99493a0f6885",
+          "frames": 40
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_right_full_decoded_J.jpg",
+          "sha256": "7a88638d4be0e404979d840925dd5a11bb161090bb5a999bd59efb78c536b72d"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_rear_full_decoded_J.jpg",
+          "sha256": "6b1e2d3948ea66bd341575736e891a6ebdde13c81c5da8c65ac2f3baf89fbcc0"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_front_quarter_full_decoded_J.jpg",
+          "sha256": "de72064d873c23e1f2475e5aa3593199cc807b174fca6d8a87fcd53ab47f96da"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_close_J.gif",
+          "sha256": "677c05c61418f387022cede0ea66f1456f0a3da7d263fc17feac3f504cbe0933",
+          "frames": 40
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_right_close_decoded_J.jpg",
+          "sha256": "5d1bb18949bb472614b068470dc2eae9dca5831f84a736beddfa55a1109f6eff"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_rear_close_decoded_J.jpg",
+          "sha256": "4bbcd8d628a691f2ab1ade9d691719d03f35bdeb64bf69f945ddf16ea3728123"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_front_quarter_close_decoded_J.jpg",
+          "sha256": "d30161040fb921e2fe2fc4c7dbe07690cf729f4d29cf99d6d0db040172fdb94f"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_3_close_phases_J.jpg",
+          "sha256": "c9443e904bfd39f67cca07368223620dc2c3ca87122808c9c00f9aeaa960c3df"
+        }
+      ]
+    },
+    {
+      "id": "standing_aim_4",
+      "candidate": "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_4_Back_Slide_R158D.blend",
+      "candidate_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_4_Bow_Invisible_R147.blend",
+      "protected_source_sha256": "07dd2935ffeed0a8295b6eb653dcbfe36141184027059445151cb4ca14ed2a4e",
+      "backup": "C:\\CodexArtBackups\\border-rider\\directional_back_slide_r158\\Border_Rider_standing_aim_4_Back_Slide_R158D.blend",
+      "backup_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "pose_count": 120,
+      "quarter_phase_count": 477,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "protected_actor_poses": 9,
+      "numeric_carry_pass": true,
+      "strict_contact_pass": false,
+      "contacts": {
+        "R158_Carried_Lance": [
+          "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "BR_R89_Display_BR_Tack",
+          "BR_R89_Loop_Fitted_Cloth"
+        ],
+        "R158_Soft_Rifle_Sling": [
+          "BR_R89_Display_BR_Tack",
+          "BR_R89_Display_Warrior_Part_Upper",
+          "BR_R89_Loop_Fitted_Cloth"
+        ],
+        "R158_Shaft_Cuffs": [
+          "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "BR_R89_Loop_Fitted_Cloth"
+        ]
+      },
+      "largest_quarter_axis_step_deg": 0.8513551972443836,
+      "largest_nearest_torso_centerline_gap_m": 0.07562588155269623,
+      "audit": "art/border_rider/review/directional_back_slide_r158/saved_audit_standing_aim_4_D.json",
+      "audit_sha256": "f2da555f3e66f9db50777b785878a3da278901cd259231d38db3d815e7e48cca",
+      "native_render_manifest": "art/border_rider/review/directional_back_slide_r158/native_render_standing_aim_4_D.json",
+      "native_render_manifest_sha256": "74daa71772f1cd9b9a6142b20e6c8f7a4f5c12b8daf1a6e392a934cd3a39c37c",
+      "media": [
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_full_D.gif",
+          "sha256": "3f5c52866e59b68f12da93e8caf86568c843e3e00031762c46b539ec46ca3e1d",
+          "frames": 40
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_right_full_decoded_D.jpg",
+          "sha256": "583b4978679b0d3fe594097901cad5193669f89030a1bb1880a90541d2aa890a"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_rear_full_decoded_D.jpg",
+          "sha256": "01491e931fff01818954cd89ee8a9acf2bd4bffe651e484af2a3d34f47f4c2c9"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_front_quarter_full_decoded_D.jpg",
+          "sha256": "56fd9c27f694eafb914467b08f43833cce22e6dbfd48329b0ca302f28126216e"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_close_D.gif",
+          "sha256": "defe2900929daa3d550fb99b5c63671a2e6cd90a12382f8f292e73f2f6f3f6c2",
+          "frames": 40
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_right_close_decoded_D.jpg",
+          "sha256": "b2bd3556e07cf19782b12f7eebc8bcb8ed3d0d726dc007b216291fa87992bf1c"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_rear_close_decoded_D.jpg",
+          "sha256": "8a78391fc1e6c487968b3a1db34965a4e7725244bcc168f22c75036c036a4bd7"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_front_quarter_close_decoded_D.jpg",
+          "sha256": "8492582a6f5c45e89486ae145225ec61437961636ccf87eec40f651673f51477"
+        },
+        {
+          "file": "art/border_rider/review/directional_back_slide_r158/standing_aim_4_close_phases_D.jpg",
+          "sha256": "015f03d639626e817f8072af9208888096f46bc7a74bb16d95566c783469be38"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    "Far-right sleeve crossings and excessive back separation during turn",
+    "Author verdict on shown motion",
+    "Recorded sling/cape/gear contacts",
+    "Other aims/riding/independent clocks/coats/shields/facings/layers/joins/export/runtime/install/live QA"
+  ],
+  "general_unit_owner": "Claude; Sol narrow author-directed preview only",
+  "self_review_sha256": "7178051a125bd665a3618e32af7f0628c539a4bd18e871fa66d5e977a7df0329",
+  "dependencies": {
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3.py": "e49314afd3eca63f1c3fe6fb5a954dc36668c85755cfddb3d31f4f9c1cc090dc",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_B.py": "947dd56f859e4ea00d7c732bcfccb762dc9d2e4c1b215ee911d4cc3a3f7e97fd",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_C.py": "575357c5cf3a134809e359f0c9ded08c75b6814a8f3d300b134d382538cbc324",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_D.py": "a716feeb0a98ae4a2fb14ffef368a3867f6f3d1315e0431f4e27d25ff37e5ef9",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_E.py": "31a1a79bcb75a386923e3d4056f1933e196b14a716509be5c7396ff9ddf98b04",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_F.py": "207034537ce108af62fcf9d4a5f18f6b4a64e9663ba617eccc8a4c3112732b02",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_3_J.py": "1e80cabe45c1ac5f3777d3dc0f960dad93905145b015ddbf08b7b053e539d674",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_4.py": "63aa58eeef93409256059e90d87d6e714394bc2aa8854856c1b3eb0caa7c9de2",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_4_B.py": "a28ceeb5f9c9bb03505774bad200c75e82277126bd22eeef42e80133adb34fab",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_4_C.py": "6d3cc8caab9bc08f3817caa92169c47e04b2f49524febae5de06c26e83f9910f",
+    "art/border_rider/review/directional_back_slide_r158/audit_standing_aim_4_D.py": "0904b9422ae20cd90c4736dd49a92e897dba6597591c6dcc25c329a5dace6c8e",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3.py": "c39f303f3988be7b09ea146969613d3d01a8ecb67aed2178482750817f2b2882",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_B.py": "30b24d87ca4cdf5f32553551a8223d6c39c1842398a80e3973d1b2374b1e4bdb",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_C.py": "9bc33b2219e33b6505266f1d0950f5387a29d54429ad80d76ae3df31dab7a2b2",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_D.py": "941161806909dbc905e0af7be4637763ae24c4cc2feacb6185c3620b881f3b42",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_E.py": "b635f906051b52afef6931c3ac234adcb58858b3d8b779a807b646a0a720da3e",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_F.py": "5c084cf1c2aaa11123705f6ab1ab519799176b9fb44251af7c89897d8ec41b16",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_I.py": "eace180324ff55a3df379943d6f0a3f7e5ede83c8f27fdf9545a3c4b051bdad3",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_3_J.py": "7619a98e7ff9f8f0b56c2266a978e9ba863de3b95d1c203e0c8670510f018a85",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4.py": "a7cbf69b23ca84b853ce75f3042be1905f5460bf88bafd319642379eb7cccb55",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4_B.py": "e9451640395d2c69a5e80564ab91b88c92d792a12ecbff30ac28051165251e01",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4_C.py": "c6b4216b7b8efa0a08eca26d44f2c7a6e584171055f9ba54a66989ec5a853f3d",
+    "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4_D.py": "8d49d1f3fdf6fd24ac1cbc4d4925a1e57610b055e01d5dd64335481ef88db9df",
+    "art/border_rider/review/directional_back_slide_r158/compose.py": "154679a0cf5974b7535a4f4b23d66c193b1430127a4874943813b58aa7483b82",
+    "art/border_rider/review/directional_back_slide_r158/finalize.py": "5d471052a4b203cf817d444c0f9d1c8be70329c3f5e26d54593118baad2bca94",
+    "art/border_rider/review/directional_back_slide_r158/identify_crossing_B.py": "9c8f0e1b429ed46f5b4cd915767b4e7ec9a5f6c149f4e069be21d984389d36b9",
+    "art/border_rider/review/directional_back_slide_r158/identify_crossing_C.py": "5ef583922f07f79ac8dbcd8f63ca8019a2d16869b26f47f20158d926e68243ef",
+    "art/border_rider/review/directional_back_slide_r158/identify_crossing_D.py": "dfe1de536e7f650ea83ecd55cab3633de6f7fd4b5f78d00f0a8abc5e260d8128",
+    "art/border_rider/review/directional_back_slide_r158/local_back_path.py": "366fe93f8e72700e30ea2b0ef10edccac8930bb544737aa47a3263f8ea6bda0f",
+    "art/border_rider/review/directional_back_slide_r158/local_back_path_D.py": "d1f6fb9001db3d59934476bbaf02642a45943a837c1565c226c2cee224d6d1e8",
+    "art/border_rider/review/directional_back_slide_r158/local_back_path_I.py": "e8d9641c22cfe46babd27ffd5559ea66613144a20beb645eae0c3d73c03617c7",
+    "art/border_rider/review/directional_back_slide_r158/prepare.py": "2168df1a76fa5773d9538284c02085f84550f0d5af942c6d06ed8cf4f438b18f",
+    "art/border_rider/review/directional_back_slide_r158/prepare_audit_B.py": "d74a154c86aa39e3cf33cb82ea7404907417de757f228e7b3ac934f9cff3ee41",
+    "art/border_rider/review/directional_back_slide_r158/prepare_B.py": "9b97344ce61b33b46a0c38a60395388bfc2a8f9c39249d209d7ef0f42a305964",
+    "art/border_rider/review/directional_back_slide_r158/prepare_C.py": "354c3f3da7440d34a68b7f359aff98dcb91f155140904a75f46ea7350cda4e17",
+    "art/border_rider/review/directional_back_slide_r158/prepare_D.py": "85cf96433d8e367a57830d3795d043c5174de2fe15fd37e4e078bb445ac68f99",
+    "art/border_rider/review/directional_back_slide_r158/prepare_E.py": "70ccb3b7c75b8cb638053ce5ef76cb15ac2d04675451d1bc7d8e2564d655fb06",
+    "art/border_rider/review/directional_back_slide_r158/prepare_G.py": "f702d76e2d46cedb5209f012ee358f05be432caab5bbcbf2ba0f740af9583e93",
+    "art/border_rider/review/directional_back_slide_r158/prepare_I.py": "fbec2b597969c33cae0089e999389e5e82b5b90ea1d7fe2658a6fbdeb656f515",
+    "art/border_rider/review/directional_back_slide_r158/prepare_J.py": "b433dc9442d9174ed25138cef711793897194456acc0f21b1e77c7c5c67a4d35",
+    "art/border_rider/review/directional_back_slide_r158/probe_contacts_B.py": "8815775eee9a21aa311d7fe4169dd406c71a98548f74b8aae98c7984c93ce972",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_E.py": "383a53f56c985fdc3460169f30faab762cc463860a06887c8a082a92853e5222",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_F.py": "2cca24ac04fc79a6e0f6c1ad9afdf6d9605fd36253bf0f5a3e6cb6d90933f2cc",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_G.py": "19c801134900c806232e743c40564157d3caec590a86fc7d36ba0d175f4fe74a",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_H.py": "7c953e9157abfaf067249862d45452e3ad62e20865beef653af4f37f7b1693e3",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_I.py": "81e79919c072b96e6303183d8bb242cb60d2171af64bb6c0c6b73ef55bec2799",
+    "art/border_rider/review/directional_back_slide_r158/probe_path_J.py": "57e02b2f4cfa1c727f9025f8b7daf92ad78cd5742f238ec05d12eb770aaa2c0c",
+    "art/border_rider/review/directional_back_slide_r158/proof_both_B.py": "fdac4437cec59900a0bc48d097e7b8beaae8f3052ba5ec2600fb945814626fd5",
+    "art/border_rider/review/directional_back_slide_r158/proof_sheets.py": "de1964bc0bc24798026dbdf702599e131e5b07cd3ade02f890bf17c5c56d4529",
+    "art/border_rider/review/directional_back_slide_r158/proof_standing_aim_3_B.py": "418c8e7bb881c9e273edeebe6731b5c2fd8093207ac2ae312acbb92a063fd27f",
+    "art/border_rider/review/directional_back_slide_r158/proof_standing_aim_4_B.py": "45a5b5a18c085b474ba40f3e65f2bad97d82b2ec5f9d9816a3ca24acfe91f987",
+    "art/border_rider/review/directional_back_slide_r158/render_both_C.py": "0df80994c5554c422b6ae8e07e2aa89add5e138f9f281ae10d3e7008435f6e0a",
+    "art/border_rider/review/directional_back_slide_r158/render_both_D.py": "1644e3203ad285c332075b87a79d8010949d48f8279e8b27bccad13ce2248fd5",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3.py": "5b1523c7dd7f8c5cad44ef44a8064250f6e7420c4725f880c5c59211b0befa72",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_B.py": "0964465acfaddbaf855dd68c8b87c3d460e61778410ad2ca969b33bc44aaf92e",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_C.py": "4e1628c7ffdcb6c158e8000cf57d3c29f91be9a080099c9804e7c5d20fa58500",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_D.py": "8094db1adbc6efcb0193375a8b85534411e20067daa76fd5dd61ab542ac8c4fb",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_E.py": "2cfaf415cf98ca9e71ffc55f37e996ea0a4c10832f492fc2a222bee054684e06",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_F.py": "eb424452033f2cd0747d31d65274bbc5f3fe7b8bd2b53f4f411f7431e4afb4ba",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_3_J.py": "e1622c34da803565cdbef95177ba318396ae550efe71fa5fd43f0cb39cf9dbab",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_4.py": "452ec96da8772778decc47bba02e93753833d25ce21e18494397ec0c7b9b4308",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_4_B.py": "bdd45609ddb49139eb6da50d74694852fc051b874d3285b32ffe8832b9dba403",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_4_C.py": "ad19f2ce39509f91c443499db32b7a9eb482bd5e7f519a2eb8f047e4735fcd2b",
+    "art/border_rider/review/directional_back_slide_r158/render_standing_aim_4_D.py": "ac024d79e8443cd90d560bc1a34cf60c5dd3259797dfba74f957b7253652675e"
+  }
+}

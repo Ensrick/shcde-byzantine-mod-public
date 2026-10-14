@@ -1,0 +1,12 @@
+{
+  "round": "R158A",
+  "status": "SELF-REJECTED before author preview",
+  "observed": "Direct recipe copy wraps torso yaw at +/-180 degrees in the far-right source, so its back-contact angle jumps across the front hemisphere. Also the input-row variable named direction was reused by the geometric direction vector, so metadata saving failed after the two A scenes were saved. Premature audit submissions refused absent receipts.",
+  "preserved": [
+    "_work/Border_Rider_standing_aim_3_Back_Slide_R158A.blend",
+    "_work/Border_Rider_standing_aim_4_Back_Slide_R158A.blend",
+    "_work/captured_gear_standing_aim_3_A.npz",
+    "_work/captured_gear_standing_aim_4_A.npz"
+  ],
+  "correction": "B uses a distinct input-row variable, continuous unwrapped torso yaw, and one smooth back-only contact rule. Saved scenes/audits must complete successfully before rendering."
+}

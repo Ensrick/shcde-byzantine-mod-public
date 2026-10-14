@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "offset_deg": -20,
+    "slide_gain": 0.75,
+    "height_offset_m": 0,
+    "support_space": "actual anatomical torso"
+  },
+  "global_y_lift_slope": 0.1536343685993259,
+  "pivot_reference": [
+    -0.2544372444368044,
+    0.09954594669140299,
+    1.24
+  ],
+  "method": "Anatomical torso back contact throughout turn; actual right saddle-side bearing retained, extra lower shaft pivots along right flank at original lower height. No elbow/cape or per-frame alternate angle in motion driver. Globally smoothed geometric contact, not native rigid-body simulation."
+}

@@ -402,3 +402,6 @@ Author rejects static spear carry and asks for historical handling research. R14
 ### R157C author approval - 2026-10-13
 
 Author: "Good, that's right". Shown complete stationary-forward lance back-slide motion/placement approved only. Frozen source and shown GIF bindings: review/back_slide_r157/approval.json. Preserve original actors/actions. Cape/sling/gear contacts and all other aim/riding/clock/variant/export/install/live gates remain OPEN. No source promotion or installation; Claude remains general unit owner.
+### R158 far-right/rear motion review - far-right fit FAILED, 2026-10-13
+
+Complete standing_aim_3 J and standing_aim_4 D native loops;477 saved quarter phases each. Rear D has zero sampled hard crossings. Far-right J has25 Upper outfit crossings and194.7mm maximum torso separation; source/export gate remains FAILED, motion preview only. Original actors/materials/actions and approved R157C forward retained. Bindings: review/directional_back_slide_r158/review_manifest.json. Sling/cape/gear contacts, author verdict and all bank/install/live gates stay OPEN. No source promotion or installation. Claude remains general unit owner.
