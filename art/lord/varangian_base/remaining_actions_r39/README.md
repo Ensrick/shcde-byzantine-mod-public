@@ -19,7 +19,7 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
 | Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase checks and all three body movies plus labeled overview; cape/author review pending |
 | Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | New action in preparation |
-| Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit and complete front body movie, other views/cape pending |
+| Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit and complete front/rear body movies;14 side frames/cape pending |
 | Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; actual native held-guard view pending |
 | Overhead | Retain approved body motion, adapt current arms/equipment and cape | Current-model integration in preparation |
 | Sweep | Retain approved body motion and sliding grip, fit current equipment/cape | Current-model integration in preparation |
