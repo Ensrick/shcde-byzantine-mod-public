@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     report=json.loads(args.source.with_name('bake.json').read_text())
+    check_step=report.get('output_sample_step',1.)*.5
+    assert check_step in (.5,.25)
     assert report['candidate_sha256']==sha(args.source)
     assert not args.out.exists()
     bpy.ops.wm.open_mainfile(filepath=str(args.source),load_ui=False,use_scripts=False)
@@ -43,7 +45,7 @@ def main():
         assert not obj.hide_render and not obj.hide_viewport and not obj.hide_get()
     rows=[]
     failures=[]
-    for phase in np.arange(1.,241.001,.5):
+    for phase in np.arange(1.,241.001,check_step):
         frame(float(phase))
         actual={role:fit.evaluated(obj) for role,obj in garments.items()}
         targets={obj.name:fit.evaluated(obj) for obj in sources}
@@ -65,11 +67,11 @@ def main():
         if int(phase)==phase and int(phase)%30==0:
             print('R26 FROZEN ACTUAL SURFACES',phase,len(failures),flush=True)
     result=dict(candidate_sha256=sha(args.source),status='PASS actual frozen surfaces' if not failures else 'FAIL actual frozen surfaces',
-        integer_frames=241,half_frames=240,live_physics=live,fixture_names=[o.name for o in sources],
+        checked_phases=len(rows),check_step=check_step,live_physics=live,fixture_names=[o.name for o in sources],
         rows=rows,failures=failures,protected_source_unmodified=True,
-        boundary='Exact final displayed surfaces at481 playback phases; half poses interpolate frozen native samples. '
+        boundary='Exact final displayed surfaces at the stated full playback grid; intermediate poses interpolate frozen native samples. '
                  'Disjoint self checks exclude shared vertices. Body is not certified watertight. '
-                 'No sub-half continuous collision or appearance/loop/author acceptance claim.')
+                 'No sub-grid continuous collision or appearance/loop/author acceptance claim.')
     dump(args.out,result)
     assert not failures,(len(failures),'Complete actual frozen surface QA failed; receipt retained')
     print('R26 FROZEN ACTUAL SURFACES PASS',len(rows),flush=True)

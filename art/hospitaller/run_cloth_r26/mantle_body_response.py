@@ -33,14 +33,18 @@ def main():
     parser.add_argument('--preflight',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--bend-resistance',action='store_true')
+    parser.add_argument('--higher-accuracy',action='store_true')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
-    expected=('ea98aa7fef4ea9ff979c545a2b8f4566691782b1294e349f5014b873e2c0e13f' if args.bend_resistance
+    assert not (args.bend_resistance and args.higher_accuracy)
+    expected=('61963a97cf6402a2975e99a20ff10b57decf9187f2565e85cc75ca66ec6e6c7a' if args.higher_accuracy
+              else 'ea98aa7fef4ea9ff979c545a2b8f4566691782b1294e349f5014b873e2c0e13f' if args.bend_resistance
               else 'a2c6059014c4a7a9dd07fe483461aa6a31aa0facf224e1898b458bbc6af31ec5')
     assert sha(args.source)==expected
     recipe=json.loads(args.source.with_name('prepare.json').read_text())
     assert recipe['candidate_sha256']==sha(args.source)
     cape_goals=args.preflight/'mantle_0_goals.json'
-    body_goals=args.source.with_name('body_hard_targets_inherited.json' if args.bend_resistance else 'corrected_hard_targets.json')
+    response_present=args.bend_resistance or args.higher_accuracy
+    body_goals=args.source.with_name('body_hard_targets_inherited.json' if response_present else 'corrected_hard_targets.json')
     assert sha(cape_goals)=='e147f57bc922fe4a19e69b8cdf38afa65c1e1e734e73a15a965f41cc79ba6c19'
     assert sha(body_goals)=='55299baec43e4eec74f35a8c4f686308763dffdd4db005708365f6041756c63e'
     prior=json.loads(cape_goals.read_text())
@@ -64,7 +68,7 @@ def main():
     source=bpy.data.objects['Foot R1 | body']
     old={o.name:settings(o) for o in fixtures}
     original=settings(source)
-    assert old[collider.name]['use_normal'] is (not args.bend_resistance) and original['use_normal'] is False
+    assert old[collider.name]['use_normal'] is (not response_present) and original['use_normal'] is False
     assert abs(collider.collision.thickness_outer-.003)<1e-7
     reference={}
     for phase in (1,161,401,481):
@@ -72,7 +76,11 @@ def main():
         reference[phase]={o.name:fit.evaluated(o) for o in (obj,collider)}
     physics_before=rna_values(cloth.settings)
     contacts_before=rna_values(cloth.collision_settings)
-    if args.bend_resistance:
+    if args.higher_accuracy:
+        assert cloth.settings.bending_stiffness==2. and cloth.settings.bending_stiffness_max==2.
+        assert cloth.settings.quality==32 and cloth.collision_settings.collision_quality==24
+        cloth.settings.quality=64
+    elif args.bend_resistance:
         assert cloth.settings.bending_stiffness==.5 and cloth.settings.bending_stiffness_max==1.5
         assert not cloth.settings.vertex_group_bending
         # Blender raises the unused maximum alongside the base value. Record
@@ -90,11 +98,12 @@ def main():
     for fixture in fixtures:
         now=settings(fixture)
         changes.extend((fixture.name,key,old[fixture.name][key],now[key]) for key in now if now[key]!=old[fixture.name][key])
-    assert changes==([] if args.bend_resistance else [(collider.name,'use_normal',True,False)])
+    assert changes==([] if response_present else [(collider.name,'use_normal',True,False)])
     physics_after=rna_values(cloth.settings)
     physics_changes=sorted((key,physics_before[key],physics_after[key]) for key in physics_after
                            if physics_after[key]!=physics_before[key])
-    assert physics_changes==([('bending_stiffness',.5,2.),('bending_stiffness_max',1.5,2.)]
+    assert physics_changes==([('quality',32,64)] if args.higher_accuracy else
+                            [('bending_stiffness',.5,2.),('bending_stiffness_max',1.5,2.)]
                             if args.bend_resistance else [])
     assert rna_values(cloth.collision_settings)==contacts_before
     assert settings(source)==original and compact_assets()==before
@@ -102,14 +111,20 @@ def main():
     # Body / .031 cape target margins. Exact P geometric proofs are inherited.
     recipe=copy.deepcopy(recipe)
     recipe['parent_candidate_sha256']=sha(args.source)
-    label='collar bending resistance' if args.bend_resistance else 'Body normal-response isolation'
+    label=('integration quality isolation' if args.higher_accuracy else
+           'collar bending resistance' if args.bend_resistance else 'Body normal-response isolation')
     recipe['status']='PREPARED; '+label+'; native and appearance pending'
     trial=dict(changes=changes,physics_changes=physics_changes,geometry_probe_phases=list(reference),
         geometry_probe_exact=True,original_assets_unchanged=True,
         inherited_body_hard_gate_sha256=sha(body_goals),inherited_cape_input_gate_sha256=sha(cape_goals),
-        input_geometry_and_margins_unchanged=True,mass_wind_accuracy_pins_unchanged=True,
+        input_geometry_and_margins_unchanged=True,mass_wind_pins_unchanged=True,
+        accuracy_unchanged=not args.higher_accuracy,
         inner_thickness_unchanged=True,scope=label+'; no geometry/output correction')
-    recipe['mantle_bending_trial' if args.bend_resistance else 'mantle_body_response']=trial
+    key=('mantle_accuracy_trial' if args.higher_accuracy else
+         'mantle_bending_trial' if args.bend_resistance else 'mantle_body_response')
+    recipe[key]=trial
+    if args.higher_accuracy:
+        next(g for g in recipe['garments'] if g['role']=='mantle')['quality']=64
     frame(1)
     target=args.out/'cloak_0_carrier.blend'
     bpy.context.preferences.filepaths.save_version=0

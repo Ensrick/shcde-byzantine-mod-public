@@ -16,7 +16,9 @@ from feedback import dump,fit,frame,sha
 from geometry import contacts,segment_gap,self_clearance
 
 
-def audit(obj,fixtures,out):
+def audit(obj,fixtures,out,*,phases=None):
+    phases=list(range(1,482)) if phases is None else list(phases)
+    assert phases and phases[0]==1 and all(b>a for a,b in zip(phases,phases[1:]))
     cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
     group=obj.vertex_groups[cloth.settings.vertex_group_mass].index
     hard={v.index for v in obj.data.vertices if any(g.group==group and g.weight>=.999 for g in v.groups)}
@@ -26,7 +28,7 @@ def audit(obj,fixtures,out):
     all_except_hard=set(range(len(obj.data.vertices)))-hard
     rows=[]
     implicated=set()
-    for phase in range(1,482):
+    for phase in phases:
         frame(phase)
         points,_=fit.evaluated(obj)
         row=dict(phase=phase,fixtures={})
@@ -57,7 +59,8 @@ def audit(obj,fixtures,out):
         if phase%60==0:
             print('R26 SEWN BODY/GEAR TARGETS',phase,len(implicated),flush=True)
     dump(out,dict(status='PASS hard body/gear targets' if not implicated else 'FAIL hard body/gear targets',
-         frames=481,fixtures=len(fixtures),hard_vertices=len(hard),hard_edges=len(edges),hard_faces=len(faces),
+         frames=len(phases),first_phase=float(phases[0]),last_phase=float(phases[-1]),
+         fixtures=len(fixtures),hard_vertices=len(hard),hard_edges=len(edges),hard_faces=len(faces),
          implicated_ids=sorted(implicated),rows=rows,boundary='Actual fixed targets only; soft springs and native cloth require output checks.'))
     return implicated,hard
 

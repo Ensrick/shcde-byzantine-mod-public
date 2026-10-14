@@ -27,6 +27,8 @@ def main():
     assert not live, live
     raw = np.load(args.source.with_name('native_cloth.npz'))
     bones = np.load(args.source.with_name('capture_bones.npz'))['world']
+    step=report.get('output_sample_step',1.)
+    assert step in (1.,.5) and len(bones)==int(240/step)+1
     rig = bpy.data.objects['Templar']
     displays = {g['role']: bpy.data.objects[g['display']] for g in report['garments']}
     for obj in displays.values():
@@ -38,29 +40,31 @@ def main():
     errors = {role: 0. for role in displays}
     half_errors = {role: 0. for role in displays}
     bone_error = 0.
-    for phase in range(1, 242):
+    for index in range(len(bones)):
+        phase=1+index*step
         frame(phase)
         actual = np.array([np.array(fit.world(rig, bone)) for bone in rig.pose.bones])
-        bone_error = max(bone_error, float(np.abs(actual-bones[phase-1]).max()))
+        bone_error = max(bone_error, float(np.abs(actual-bones[index]).max()))
         for role, obj in displays.items():
             evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
             coords = np.array([list(v.co) for v in evaluated.data.vertices])
-            errors[role] = max(errors[role], float(np.abs(coords-raw[role][phase-1]).max()))
+            assert raw[role].shape==(len(bones),len(obj.data.vertices),3)
+            errors[role] = max(errors[role], float(np.abs(coords-raw[role][index]).max()))
         if phase < 241:
-            frame(phase+.5)
+            frame(phase+step*.5)
             for role, obj in displays.items():
                 evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
                 coords = np.array([list(v.co) for v in evaluated.data.vertices])
-                expected = (raw[role][phase-1].astype(float)+raw[role][phase].astype(float))*.5
+                expected = (raw[role][index].astype(float)+raw[role][index+1].astype(float))*.5
                 half_errors[role] = max(half_errors[role], float(np.abs(coords-expected).max()))
     assert bone_error < 2e-6, bone_error
     assert max(errors.values()) < 2e-6, errors
     assert max(half_errors.values()) < 2e-6, half_errors
     dump(args.out, dict(candidate_sha256=sha(args.source), status='PASS frozen readback',
-         live_physics=live, integer_frames=241, half_frames=240,
+         live_physics=live, native_samples=len(bones),intermediate_samples=len(bones)-1,sample_step=step,
          source_world_error=bone_error, raw_sample_error=errors,
          linear_half_sample_error=half_errors,
-         boundary='Half frames linearly interpolate exact native integer samples; no simulation rerun. '
+         boundary='Intermediate frames linearly interpolate exact native samples on the stated output clock; no simulation rerun. '
                   'This does not prove collision clearance or appearance.'))
     print('R26 FRESH READBACK', bone_error, errors, half_errors, flush=True)
 

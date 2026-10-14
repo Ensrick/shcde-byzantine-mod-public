@@ -14,7 +14,8 @@ sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import compact_assets,dump,fit,frame,prior,sha
 
 
-def freeze_displays(objects,raw):
+def freeze_displays(objects,raw,*,sample_step=1.):
+    assert sample_step in (1.,.5)
     scene=bpy.context.scene
     garments=[]
     for role,obj in objects.items():
@@ -38,9 +39,10 @@ def freeze_displays(objects,raw):
             key.data.foreach_set('co',np.asarray(coords,dtype=np.float32).ravel())
         keys=display.data.shape_keys
         keys.use_relative=True
-        for phase,key in enumerate(keys.key_blocks[1:],1):
+        for index,key in enumerate(keys.key_blocks[1:]):
+            phase=1+index*sample_step
             key.relative_key=keys.key_blocks[0]
-            for at,value in ((phase-1,0.),(phase,1.),(phase+1,0.)):
+            for at,value in ((phase-sample_step,0.),(phase,1.),(phase+sample_step,0.)):
                 key.value=value
                 key.keyframe_insert(data_path='value',frame=at)
         action=keys.animation_data.action
@@ -53,7 +55,7 @@ def freeze_displays(objects,raw):
         display.hide_render=display.hide_viewport=False
         display.hide_set(False)
         garments.append(dict(role=role,object=obj.name,display=display.name,vertices=len(obj.data.vertices),
-                             raw_frames=len(raw[role]),sample_action=action.name))
+                             raw_frames=len(raw[role]),sample_step=sample_step,sample_action=action.name))
     for obj in scene.objects:
         for mod in obj.modifiers:
             if mod.type in ('CLOTH','COLLISION'):

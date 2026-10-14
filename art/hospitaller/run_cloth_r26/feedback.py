@@ -66,11 +66,16 @@ def surface_defects(points,faces,targets,parts=None):
                 contained_vertices=contained,ambiguous_containment=ambiguous)
 
 
-def freeze_carrier(obj,bank,label,fixtures,out):
+def freeze_carrier(obj,bank,label,fixtures,out,*,check_step=1.,carrier_prefix='R26 | immutable '):
+    assert check_step in (1.,.5) and len(bank)>1 and fixtures
+    assert bank.shape==(len(bank),len(obj.data.vertices),3)
+    assert np.isfinite(bank).all()
     source_keys=obj.data.shape_keys
     carrier=obj.copy()
     carrier.data=obj.data.copy()
-    carrier.name='R26 | immutable '+label+' actual surface'
+    name=carrier_prefix+label+' actual surface'
+    assert name not in bpy.data.objects,(name,'Refusing to alias an existing carrier')
+    carrier.name=name
     bpy.context.scene.collection.objects.link(carrier)
     if carrier.data.shape_keys is not None:
         assert carrier.data.shape_keys!=source_keys
@@ -104,15 +109,18 @@ def freeze_carrier(obj,bank,label,fixtures,out):
     cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
     rows=[]
     maximum=0.
-    for phase in range(1,482):
+    phases=np.arange(1.,len(bank)+check_step/2,check_step)
+    for phase in phases:
+        phase=float(phase)
         frame(phase)
         assert cloth.point_cache.is_baked,'Reference must remain baked during carrier verification'
-        reference=fit.evaluated(obj)
         actual=fit.evaluated(carrier)
-        assert actual[1]==reference[1],(label,phase,'Full evaluated triangle mismatch')
-        error=float(np.abs(np.array(actual[0])-np.array(reference[0])).max())
-        maximum=max(maximum,error)
-        assert error<2e-6,(label,phase,error)
+        if phase.is_integer():
+            reference=fit.evaluated(obj)
+            assert actual[1]==reference[1],(label,phase,'Full evaluated triangle mismatch')
+            error=float(np.abs(np.array(actual[0])-np.array(reference[0])).max())
+            maximum=max(maximum,error)
+            assert error<2e-6,(label,phase,error)
         crossed=self_pairs(*actual)
         target_geometry={o.name:fit.evaluated(o) for o in fixtures}
         body_gear={name:len(fit.crossings(*actual,*surface)) for name,surface in target_geometry.items()}
@@ -137,15 +145,24 @@ def freeze_carrier(obj,bank,label,fixtures,out):
     carrier.collision.cloth_friction=.2
     carrier.collision.use_normal=False
     carrier.collision.use_culling=False
-    dump(out,dict(label=label,status='PASS exact valid carrier',frames=481,
+    dump(out,dict(label=label,status='PASS exact valid carrier',frames=len(bank),
+                  checked_phases=len(phases),contact_step=check_step,
                   maximum_world_error=maximum,triangles_rechecked_each_pose=True,
                   collision_outer=padding,
                   topology='Exact base and original full render modifiers, not frame1 tessellation',rows=rows,
-                  boundary='Sequential frozen integer native surfaces; no simultaneous coupling or native half-step claim'))
+                  boundary='Exact integer native samples; linear frozen interpolation contact-checked at the stated '
+                           'step. Fractional native cache Hermite playback is not the carrier; no simultaneous coupling.'))
     return carrier
 
 
-def check_goals(obj,carrier,label,out):
+def check_goals(obj,carrier,label,out,*,phases=None):
+    return check_goals_many(obj,[(carrier,label,out)],phases=phases)[0]
+
+
+def check_goals_many(obj,targets,*,phases=None):
+    phases=list(range(1,482)) if phases is None else list(phases)
+    assert phases and phases[0]==1 and all(b>a for a,b in zip(phases,phases[1:]))
+    assert targets and len({target.name for target,_,_ in targets})==len(targets)
     cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
     group=obj.vertex_groups[cloth.settings.vertex_group_mass].index
     positive={v.index for v in obj.data.vertices for g in v.groups if g.group==group and g.weight>0}
@@ -158,67 +175,79 @@ def check_goals(obj,carrier,label,out):
     flags=[(m.show_viewport,m.show_render) for m in obj.modifiers]
     for mod in obj.modifiers:
         mod.show_viewport=mod.show_render=False
-    minimum=float('inf')
-    crossed=[]
-    deficits=[]
-    edge_deficits=[]
-    face_deficits=[]
-    conflicting_ids=set()
-    margin=cloth.collision_settings.distance_min+carrier.collision.thickness_outer
-    for phase in range(1,482):
-        frame(phase)
-        points,_=fit.evaluated(obj)
-        target=fit.evaluated(carrier)
-        tree=BVHTree.FromPolygons(*target,all_triangles=True)
-        triangles=np.array([[list(target[0][i]) for i in face] for face in target[1]])
-        low,high=triangles.min(1),triangles.max(1)
-        for index in positive:
-            hit=tree.find_nearest(points[index])
-            assert hit[0] is not None
-            gap=hit[3]
-            minimum=min(minimum,gap)
-            if gap<margin-1e-5:
-                deficits.append(dict(phase=phase,vertex=index,hard=index in hard,gap=gap))
-                conflicting_ids.add(index)
-        for a,b in edges:
-            delta=points[b]-points[a]
-            if delta.length<1e-8:
-                continue
-            hit=tree.ray_cast(points[a],delta.normalized(),delta.length)
-            if hit[0] is not None and 1e-6<hit[3]<delta.length-1e-6:
-                crossed.append(dict(phase=phase,edge=[a,b]))
-                conflicting_ids.update((a,b))
-            segment=np.array([list(points[a]),list(points[b])])
-            selected=np.flatnonzero(np.all(high>=segment.min(0)-margin,axis=1)&
-                                    np.all(low<=segment.max(0)+margin,axis=1))
-            gap=min((segment_gap(points[a],points[b],[target[0][i] for i in target[1][other]])
-                     for other in selected),default=margin)
-            if gap<margin-1e-5:
-                edge_deficits.append(dict(phase=phase,edge=[a,b],gap=gap))
-                conflicting_ids.update((a,b))
-        if goal_faces:
-            checked=contacts(points,goal_faces,set(range(len(points)))-positive,*target,margin=margin)
-            if not checked['clear']:
-                conflicting_ids.update(checked['contained_free_vertices'])
-                for contact in checked['shell_deficits']:
-                    conflicting_ids.update(contact['cloth_ids'])
-                face_deficits.append(dict(phase=phase,free_crossings=checked['free_crossings'],
-                     contained_vertices=len(checked['contained_free_vertices']),
-                     shell_deficits=len(checked['shell_deficits']),examples=checked['shell_deficits'][:3]))
-        if phase%60==0:
-            print('R26 CARRIER GOALS',label,phase,minimum,len(deficits),len(crossed),flush=True)
-    for mod,flags0 in zip(obj.modifiers,flags):
-        mod.show_viewport,mod.show_render=flags0
-    report=dict(label=label,phases=481,positive_vertices=len(positive),hard_vertices=len(hard),
-                positive_edges=len(edges),minimum_vertex_gap=minimum,required_vertex_gap=margin,
-                vertex_deficits=len(deficits),vertex_examples=deficits[:100],edge_crossings=len(crossed),
-                edge_examples=crossed[:100],edge_shell_deficits=len(edge_deficits),edge_shell_examples=edge_deficits[:100],
-                positive_triangles=len(goal_faces),goal_face_deficits=len(face_deficits),goal_face_examples=face_deficits[:30],
-                conflicting_positive_ids=sorted(conflicting_ids),
-                status='PASS' if not deficits and not crossed and not edge_deficits and not face_deficits else 'FAIL',
-                limits='Integer input targets only; half-frame clearance not certified')
-    dump(out,report)
-    assert not deficits and not crossed and not edge_deficits and not face_deficits,(label,'Infeasible fixed/soft garment input targets',report)
+    states=[dict(carrier=carrier,label=label,out=out,minimum=float('inf'),crossed=[],deficits=[],
+                 edge_deficits=[],face_deficits=[],conflicting_ids=set(),
+                 margin=cloth.collision_settings.distance_min+carrier.collision.thickness_outer)
+            for carrier,label,out in targets]
+    try:
+        for phase in phases:
+            frame(phase)
+            points,_=fit.evaluated(obj)
+            for state in states:
+                margin=state['margin']
+                target=fit.evaluated(state['carrier'])
+                tree=BVHTree.FromPolygons(*target,all_triangles=True)
+                triangles=np.array([[list(target[0][i]) for i in face] for face in target[1]])
+                low,high=triangles.min(1),triangles.max(1)
+                for index in positive:
+                    hit=tree.find_nearest(points[index])
+                    assert hit[0] is not None
+                    gap=hit[3]
+                    state['minimum']=min(state['minimum'],gap)
+                    if gap<margin-1e-5:
+                        state['deficits'].append(dict(phase=phase,vertex=index,hard=index in hard,gap=gap))
+                        state['conflicting_ids'].add(index)
+                for a,b in edges:
+                    delta=points[b]-points[a]
+                    if delta.length<1e-8:
+                        continue
+                    hit=tree.ray_cast(points[a],delta.normalized(),delta.length)
+                    if hit[0] is not None and 1e-6<hit[3]<delta.length-1e-6:
+                        state['crossed'].append(dict(phase=phase,edge=[a,b]))
+                        state['conflicting_ids'].update((a,b))
+                    segment=np.array([list(points[a]),list(points[b])])
+                    selected=np.flatnonzero(np.all(high>=segment.min(0)-margin,axis=1)&
+                                            np.all(low<=segment.max(0)+margin,axis=1))
+                    gap=min((segment_gap(points[a],points[b],[target[0][i] for i in target[1][other]])
+                             for other in selected),default=margin)
+                    if gap<margin-1e-5:
+                        state['edge_deficits'].append(dict(phase=phase,edge=[a,b],gap=gap))
+                        state['conflicting_ids'].update((a,b))
+                if goal_faces:
+                    checked=contacts(points,goal_faces,set(range(len(points)))-positive,*target,margin=margin)
+                    if not checked['clear']:
+                        state['conflicting_ids'].update(checked['contained_free_vertices'])
+                        for contact in checked['shell_deficits']:
+                            state['conflicting_ids'].update(contact['cloth_ids'])
+                        state['face_deficits'].append(dict(phase=phase,free_crossings=checked['free_crossings'],
+                             contained_vertices=len(checked['contained_free_vertices']),
+                             shell_deficits=len(checked['shell_deficits']),examples=checked['shell_deficits'][:3]))
+            if phase%60==0:
+                print('R26 CARRIER GOALS BATCH',phase,len(states),
+                      sum(len(state['deficits'])+len(state['crossed'])+len(state['edge_deficits'])+
+                          len(state['face_deficits']) for state in states),flush=True)
+    finally:
+        for mod,flags0 in zip(obj.modifiers,flags):
+            mod.show_viewport,mod.show_render=flags0
+    reports=[]
+    for state in states:
+        crossed,deficits=state['crossed'],state['deficits']
+        edge_deficits,face_deficits=state['edge_deficits'],state['face_deficits']
+        report=dict(label=state['label'],phases=len(phases),first_phase=float(phases[0]),last_phase=float(phases[-1]),
+                    positive_vertices=len(positive),hard_vertices=len(hard),
+                    positive_edges=len(edges),minimum_vertex_gap=state['minimum'],required_vertex_gap=state['margin'],
+                    vertex_deficits=len(deficits),vertex_examples=deficits[:100],edge_crossings=len(crossed),
+                    edge_examples=crossed[:100],edge_shell_deficits=len(edge_deficits),edge_shell_examples=edge_deficits[:100],
+                    positive_triangles=len(goal_faces),goal_face_deficits=len(face_deficits),goal_face_examples=face_deficits[:30],
+                    conflicting_positive_ids=sorted(state['conflicting_ids']),
+                    status='PASS' if not deficits and not crossed and not edge_deficits and not face_deficits else 'FAIL',
+                    limits='Actual input targets at the explicit sampled phases only; native cloth output and '
+                           'continuous clearance are separate checks')
+        dump(state['out'],report)
+        reports.append(report)
+    assert all(report['status']=='PASS' for report in reports),('Infeasible fixed/soft garment input targets',
+                    [report for report in reports if report['status']!='PASS'])
+    return reports
 
 
 def solve(objects,out,cycles,bootstrap=None,resume_mantle=None):

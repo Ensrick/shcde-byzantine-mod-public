@@ -10,7 +10,7 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from cape_drape import intersection
-from geometry import ComponentTree,components,contacts,inside,legacy_inside,separated_gap,self_clearance,segment_gap,winding_number
+from geometry import ComponentTree,boundary_distance,components,contacts,inside,legacy_inside,separated_gap,self_clearance,segment_gap,winding_number
 from feedback import fit,sha,surface_defects
 sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump
@@ -20,6 +20,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--shield-fixture',type=Path)
+    parser.add_argument('--edge-fixtures',type=Path)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     args.out.mkdir(parents=True,exist_ok=False)
     records=[]
@@ -145,6 +146,35 @@ def main():
         assert board.find_nearest(point)[3]>.2489
         records.append(dict(test='Actual P20 grazing duplicate-ray regression',old_classifier='RED ambiguous',
             corrected_classifier='GREEN outside',fixture_sha256=sha(args.shield_fixture),winding=winding))
+    if args.edge_fixtures:
+        expected={'rotated_threshold.npz':'d453827b9cff9ce2850a5c5f5def7407510a4fe42a864e0e208b82b2d68198ff',
+            'one_vertex_nested_plus.npz':'9e6b8be113e34b9de936def59b0b9fbb38e2c91e1c195109e2b93a0313302ac8',
+            'one_vertex_nested_minus.npz':'80db3b4ededd428b28eee909fcbe24281ec401d97910762a05f229382e8ef31d'}
+        for name,digest in expected.items():
+            path=args.edge_fixtures/name
+            assert sha(path)==digest
+            saved=np.load(path)
+            points=[Vector(p) for p in saved['vertices']]
+            triangles=[tuple(int(i) for i in face) for face in saved['triangles']]
+            query=Vector(saved['query'])
+            closed,actual,_=components(points,triangles)[0]
+            assert closed and actual.oriented
+            if name=='rotated_threshold.npz':
+                assert actual.manifold
+                assert actual.find_nearest(query)[3]>1e-6
+                assert boundary_distance(actual.triangles,query)<1e-6
+                assert abs(abs(winding_number(actual.triangles,query))-1.)<1e-5
+                reason='boundary'
+            else:
+                assert not actual.manifold
+                reason='nonmanifold'
+            try:
+                inside(actual,query)
+            except AssertionError as exc:
+                assert reason in str(exc),str(exc)
+            else:
+                raise AssertionError('Known uncertain component must fail closed: '+name)
+            records.append(dict(test=name,result='PASS uncertain',fixture_sha256=digest))
     dump(args.out/'tests.json',dict(passed=True,tests=records,
          limits='Synthetic geometric fixtures only; actual source input following/native bake/rendered appearance require separate checks'))
     print('R26 GEOMETRY FIXTURES PASS',len(records),flush=True)

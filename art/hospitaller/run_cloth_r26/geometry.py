@@ -29,11 +29,53 @@ def winding_number(triangles,point):
     return value
 
 
+def boundary_distance(triangles,point):
+    """Float64 point/triangle distance for near-boundary BVH candidates."""
+    p=np.asarray(point,dtype=np.float64)
+    edges=np.roll(triangles,-1,axis=1)-triangles
+    lengths=np.einsum('tij,tij->ti',edges,edges)
+    assert np.all(lengths>1e-28),'Closed-surface degenerate edge is uncertain'
+    along=np.clip(np.einsum('tij,tij->ti',p-triangles,edges)/lengths,0.,1.)
+    edge_delta=p-(triangles+along[:,:,None]*edges)
+    squared=float(np.einsum('tij,tij->ti',edge_delta,edge_delta).min())
+    normals=np.cross(edges[:,0],triangles[:,2]-triangles[:,0])
+    norm2=np.einsum('ti,ti->t',normals,normals)
+    assert np.all(norm2>1e-28),'Closed-surface degenerate triangle is uncertain'
+    signed=np.einsum('ti,ti->t',p-triangles[:,0],normals)
+    projected=p-(signed/norm2)[:,None]*normals
+    sides=np.einsum('tij,tj->ti',np.cross(edges,projected[:,None,:]-triangles),normals)
+    interior=np.all(sides>=0.,axis=1)
+    if interior.any():
+        squared=min(squared,float((signed[interior]**2/norm2[interior]).min()))
+    return float(np.sqrt(squared))
+
+
+def vertex_links_are_cycles(faces):
+    links=defaultdict(lambda:defaultdict(set))
+    for a,b,c in faces:
+        for vertex,left,right in ((a,b,c),(b,c,a),(c,a,b)):
+            links[vertex][left].add(right)
+            links[vertex][right].add(left)
+    for graph in links.values():
+        if len(graph)<3 or any(len(neighbors)!=2 for neighbors in graph.values()):
+            return False
+        visited,stack=set(),[next(iter(graph))]
+        while stack:
+            node=stack.pop()
+            if node not in visited:
+                visited.add(node)
+                stack.extend(graph[node]-visited)
+        if len(visited)!=len(graph):
+            return False
+    return True
+
+
 class ComponentTree:
-    def __init__(self,tree,triangles,oriented):
+    def __init__(self,tree,triangles,oriented,manifold=True):
         self.tree=tree
         self.triangles=triangles
         self.oriented=oriented
+        self.manifold=manifold
 
     def __getattr__(self,name):
         return getattr(self.tree,name)
@@ -68,7 +110,8 @@ def components(points,faces):
         oriented=closed and all(items[0]==items[1][::-1] for items in edges.values())
         bounds=[(positions[list(ids),axis].min(),positions[list(ids),axis].max()) for axis in range(3)]
         tree=BVHTree.FromPolygons(points,selected,all_triangles=True)
-        result.append((closed,ComponentTree(tree,positions[np.asarray(selected)],oriented),bounds))
+        result.append((closed,ComponentTree(tree,positions[np.asarray(selected)],oriented,
+                                           closed and vertex_links_are_cycles(selected)),bounds))
     return result
 
 
@@ -76,7 +119,15 @@ def inside(tree,point):
     if not isinstance(tree,ComponentTree):
         return legacy_inside(tree,point)
     assert tree.oriented,'Closed component has inconsistent triangle orientation'
-    assert tree.find_nearest(point)[3]>1e-6,'Closed-surface boundary is uncertain'
+    assert tree.manifold,'Closed component has a nonmanifold vertex link'
+    nearest=tree.find_nearest(point)[3]
+    assert nearest is not None,'Closed-surface nearest query failed'
+    # Float32 BVH distance can cross the 1e-6 policy threshold at asset scale.
+    # Recompute nearby distances from the stored actual triangles in float64.
+    scale=max(1.,float(np.abs(tree.triangles).max()),float(np.abs(point).max()))
+    if nearest<=1e-6+64*np.finfo(np.float32).eps*scale:
+        nearest=boundary_distance(tree.triangles,point)
+    assert nearest>1e-6,'Closed-surface boundary is uncertain'
     value=abs(winding_number(tree.triangles,point))
     if value<1e-5:
         return False

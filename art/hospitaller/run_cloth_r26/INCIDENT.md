@@ -442,3 +442,158 @@ uses the property's available attribute and physics differences are sorted
 by name. A native synthetic Cloth snapshot regression passes the exact two
 coupled bending differences and unchanged contact RNA. R2 retries the same
 isolated trial in a separate output directory; no failed artifact is overwritten.
+
+## R2 Rejection And S Resolution Diagnostic
+
+R2 completes its full native bake but fails the actual carrier gate at166 for
+four self crossings only. The independent cached165/166/167/406 comparison
+counts0/4/7/0, with Body/C0 crossings0 and exact bank/cache equality. Hard anchors
+drift below5.631e-7. This is the same collar neighborhood: hard37/401 against
+free66/477/478/480/534/1124/1153, spreading into nearby36/1096 at167. Both policy
+documents were reread. The exact source/bank/cache hashes and completed three-view
+ON/OFF diagnostic are preserved; the shown right/rear chronology still bunches
+the upper mantle. It is not a corrected result, even though406 is clear. An
+invalid warm-up surface cannot silently become a valid C1 collision input.
+Independent attribution receiptSHA:
+`a01049c1e1ffeba35a217a6520d13b1f4c4bfaba8751009332cdf71f5200c524`.
+
+The implicated triangles have one/two-edge separation but disjoint corners.
+Blender's native self filter excludes shared vertices, both-fully-pinned pairs,
+self-exclusions and enabled sewing-edge connections, not one/two-edge adjacency.
+This establishes eligibility, not why native response missed these contacts.
+S tests only integration quality32 to64 on exact R2, keeping bending2, contact
+iterations24, all targets/radii/sewing/rest, mass, wind and protected motion.
+Full Cloth/contact RNA difference guards and unchanged geometric-target proofs
+remain mandatory. Temporal undersampling is a hypothesis, not an established
+cause; a completed native bake and full actual gates still decide the result.
+
+Independent synthetic review also found two classifier limits: float32 BVH
+distance crosses the1e-6 boundary threshold on a rotated actual-scale fixture;
+closed edge-oriented nested shells joined at one vertex can cancel winding
+despite an invalid vertex link. Both exact fixtures are preserved. The R26
+classifier now recomputes nearby point/triangle distances in float64 and requires
+single-cycle closed vertex links before volume classification. Eighteen fixtures
+pass independently, including all prior cases. Contacts, proximity and collision
+exemptions are unchanged. Manifold/oriented topology alone still does not prove
+an embedded closed solid; that remains a separate asset-validity limitation.
+
+All17 actual Q targets were audited with Cloth disabled at1/437:27 closed
+components are oriented with valid vertex links; ten open components, including
+Body's six, retain no volume authority. This is two-pose asset coverage, not all
+native/final playback. ReceiptSHA:
+`a7d135534ef57a145d32731300f05462dbd3112ccf57776b72dd1ba2bd46f688`.
+The effector inventory confirms both garments use the isolated collection's
+single strength6/noise0 headwind; archived strength50/3/1 fields are not included.
+No incidental wind stacking was found or changed.
+
+## S Rejection And Fractional Cape Input
+
+S's full481-frame native bake completes but the actual carrier fails194 with
+one self crossing and18 C0 layer crossings. Body/gear crossings, containment,
+ambiguity and degeneracy are zero at that failed phase. Prepared scene SHA:
+`0c87330adf1498434e5d197023f6ade030817ff19cec18f45e98d5fe8a51dcd1`;
+native bank SHA:
+`96ac0f45524a626fbf58ae9bf5eabbab6e3e076d4e283f9c77fa6b070a947db0`;
+cached scene SHA:
+`bd53f6cf7e1f5605708e3d259440aeaaea020f34a43eb3a923f770254081bb0f`;
+failed gate SHA:
+`b0f33af023d27cc56121917f3dbf607c0b2f56bec110db7c7eb258d5bb9a4a3d`.
+No C1 or corrected result. Increasing bending/quality has not cured this defect.
+
+Independent actual target-space probes do not show a local collar squeeze:
+Q437 Body gap.09675 versus required.009, cape gap.14365 versus.031;
+R2-166 Body.08534 and cape.08721. Mantle rest topology has consistent interior
+winding and valid vertex links:1425 vertices/2688 triangles, one open disk,
+zero invalid/duplicate/degenerate topology. These results do not establish
+native dynamic contact, but do not justify reducing padding or changing winding.
+Reviewer receipts: `reviewer/collar_room_v1/receipt.json` and
+`reviewer/mantle_rest_topology_v1/receipt.json` in the owned R26 work root.
+
+The author's latest report also identifies cloak/arm catching. J's old cape
+is valid at481 integers only, not a safe all-time carrier: independent cached
+native playback at368.5 intersects Body twice, and the linear frozen carrier
+intersects four times. Both368/369 integer endpoints are clear. The crossings
+are at the lower hem/calf, not collar, so this does not prove the mantle cause.
+Visible Body versus actual copy, bones and object attachments match; no body
+clock mismatch was reproduced. The native fractional cache uses velocity-aware
+interpolation rather than our linear carrier. Both are rejected at that phase.
+Independent receipt SHA:
+`c2473891226219030aad8f1135b7cc6ee24f5891ef447550f7ffa646465f4082`.
+[Blender5.2 point-cache interpolation](https://raw.githubusercontent.com/blender/blender/blender-v5.2-release/source/blender/blenkernel/intern/pointcache.cc)
+is the implementation reference, not evidence of freshly simulated half steps.
+
+## T Sampling Preparation, Not A Corrected Bake
+
+T isolates native time sampling: FPS30 to60 and961 native samples over the same
+16-second physical duration. Capture source integer p maps to481+2*(p-1),
+source half maps to native integer, and source quarter maps to native half.
+Approved R23 poses, equipment, R16 appearance and Q physics remain protected.
+Old J C0 is preserved but disabled, never reused as the denser collision input.
+Fresh C0/M0/C1 and all final contact/appearance checks remain mandatory.
+
+T preparation first stops before mutation/physics because thirteen actual
+source objects have active socket actions. Independent inventory finds all
+their481-key channels exactly constant, LINEAR with CONSTANT extrapolation,
+no modifiers/drivers/NLA. Motion comes from hand attachments. The corrected
+structural gate preserves these original actions unchanged, rather than retiming
+or discarding them. Four other sources have no active action; no source fixture
+has active shape animation. Inventory receipt SHA:
+`3014577d3ad596f82330dcf9f5efb5a05392e38f15314678bc16c7aeb1199684`.
+
+T2's1921-phase pose/surface preparation fails the unchanged2e-6 preservation
+threshold: maximum bone error2.02656e-6 and visible surface error2.86103e-6;
+fixture copy error0. Its copied helper/log are preserved. No native bake or
+accepted scene is produced. Quaternion copy exactness is under independent
+review; the tolerance is not widened. Additional dressing/full garment input
+and cape-private Body scope checks must pass before any dense native bake.
+
+The actual production carrier/check APIs now accept explicit sample grids while
+retaining old defaults. Three native five-frame synthetic regression cases
+pass: clear dense carrier, integer-only blind spot, and rejection of its actual
+half-frame crossing. Eighteen containment fixtures also pass. These are helper
+regressions, not proof of a fixed garment. The incident remains OPEN; alert,
+source scenes, game install/runtime/export and Downloads remain untouched.
+
+## T3 Exact Motion And Batched Input Checks
+
+The independent15-pose calibration identifies `Quaternion.make_compatible`
+as a raw-component re-encoding operation, not sign-only copying. Component-
+preserving sign reversal instead has exact0 local/bone/full17 surface error in
+that study. T3 uses the raw source components, optionally negating all four
+after a float64 dot test; it never normalizes. All1921 complete preparation
+references then pass with exact0 bone, canonical surface and fixture-copy
+error. Prepared saved scene SHA:
+`d58a80b4d7387f200dc80d004ff7ce2063a1115b948b6099274c9f8393ba2e2a`.
+No motion tolerance was loosened. Original action data/rest/material/UV
+fingerprints pass the in-memory preparation guard. This is preparation, not
+native cloth or saved-file scope acceptance.
+
+The reviewer independently samples actual R23 at961 quarters and Q inputs
+at1921 old/new mapped times. Q capture bones and canonical/private Body match
+the actual R23 authority exactly, and active wind6/noise0 is matrix-constant
+and isolated. The first reviewer reference harness stops on an unavailable
+PointCache `compression` attribute before sampling; its source/log remain.
+The new reference enumerates actual writable RNA. Fresh T3 verification still
+must confirm all full garment inputs/sewn goals, copied key-slot/dressing
+timing, saved original action survival and protected data/physics. An interrupted
+empty reviewer directory is not a PASS; only the completed receipt counts.
+
+The first T3 cape-goal job is interrupted after its full private-Body report
+and partial Belt check; no native physics has run. Its report/helper/log remain.
+It repeated the entire actor timeline for each fixture. `check_goals_many`
+now follows the existing hard-target audit's phase-first pattern: one actual
+input evaluation per phase, with the same vertex/edge/face algorithm and a
+separate full report for every target. Singleton API/defaults remain available.
+Seven actual native synthetic regression cases pass, including exact report
+equivalence to the preserved pre-batch checker for two different margins and
+for mixed FAIL/PASS targets. The old integer carrier blind spot remains RED
+under the new half-phase gate. Full real cape goals are now batched over all
+1921 phases and17 targets; no coverage, margin or contact exemption was reduced.
+
+Dense C0, M0 and C1 have separate saved native banks/cache scenes and fail-closed
+carrier receipts. Their new object prefix cannot alias the preserved old J
+carrier. The final freeze helper maps961 native samples to481 original half
+samples, restores the original30fps actor action, and disables live physics.
+Those native/final entry points have not yet produced a corrected real result.
+Final quarter playback contacts, complete ON/OFF material views and author
+acceptance remain OPEN. Original alerts and the game installation are unchanged.
