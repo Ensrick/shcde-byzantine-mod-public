@@ -627,3 +627,40 @@ complete corpus or installation. The saved root checkpoint carries the
 durable process identity and journal path for later chats. Final quality,
 team-color previews, memory/loading measurements and installation remain
 pending. GitHub#60 is OPEN; no game or foreign process changed.
+
+### C3 closed footprint failure, 2026-10-14
+
+The actual C3 run stopped after twelve recorded passing pages and during the
+thirteenth official-encode setup. Supervisor failure:
+`ValueError: C output must be ordinary uncompressed nonsparse single-link file`
+at the private controller's `footprint.py:139`. The deadline did not trigger.
+Durable EXIT records observer exit1 at18:19:51 UTC, elapsed3689.781s, input
+handles closed and no foreign process actions. The supervisor's retained owned
+job query records zero active subject processes after stopping its failed job.
+This is a closed RED run; no complete mapping, CORPUS receipt or installation
+exists. The original C3 tree and its incomplete thirteenth job remain unchanged.
+
+Independent preservation receipt
+`b93984dde2be91bd866ad074d08ccd8e2fb08eae7452ccf43a30711e7c8890b2`
+binds33 targeted metadata/source/log copies. Both closing inventories contain
+4764 matching entries:4763 original GO pins and the GO self-pin. Original source8
+matches commit69fdbcf9cc and recipeeabb7d3a. Input membership and closing hash
+checks pass, but successful subject/corpus closure was not reached. The last
+resource event is sequence804, official setup for source3f6e3913. No failed
+filename or traceback was recorded, so the actual file and cause remain UNKNOWN.
+
+A post-stop metadata walk of the C3 output found1953 files/597 directories and
+no current nonordinary, compressed, sparse, reparse or multiple-link members.
+This later observation cannot identify the earlier failure. Separately, an
+18-second owned Windows/Python3.12.14 create/delete/replace test reproduced the
+same predicate failure57 times among125697 returned stats: all57 were regular
+files with attributes32 and `st_nlink==0`; immediate retry was missing55 times
+and ordinary with one link twice. Reproduction receipt
+`9650a7f5c017e30717e73497da3e355a90b24926221000c81dd71bfc9d08e1a5`
+does not prove that C3 encountered this race. It establishes a concrete guard
+defect and the need for a failed-path diagnostic. Any correction must retain
+the exact registered transient/archive witness and all genuine file refusals.
+
+No restart, repair import, changed quality bound or wider resource cap was
+authorized by these results. A scoped candidate and focused old/new regression
+are being prepared; complete conversion and all final gates remain pending.
