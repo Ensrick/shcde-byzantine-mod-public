@@ -1,4 +1,5 @@
 """Bounded sequential native cloth feedback through exact frozen surfaces."""
+import json
 import sys
 import time
 from pathlib import Path
@@ -14,6 +15,21 @@ sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump,fit,frame,prior,sha
 sys.path.insert(0,str(HERE))
 from geometry import segment_gap,contacts,components,inside
+
+
+def checked_carrier(folder,label,stage_sha):
+    receipt=json.loads((folder/'pass.json').read_text())
+    assert receipt['status'].startswith('PASS') and receipt['label']==label
+    assert receipt['prepared_source_sha256']==stage_sha
+    assert receipt['contact_phases']==1921 and receipt['native_frames']==961
+    assert sha(folder/(label+'_carrier.blend'))==receipt['carrier_scene_sha256']
+    assert sha(folder/(label+'_native.npz'))==receipt['bank_sha256']
+    gate_path=folder/(label+'_carrier.json')
+    assert sha(gate_path)==receipt['carrier_gate_sha256'],'Modified predecessor carrier gate'
+    gate=json.loads(gate_path.read_text())
+    assert gate['status'].startswith('PASS') and gate['checked_phases']==1921
+    assert gate['frames']==961 and gate['contact_step']==.5
+    return receipt
 
 
 def self_pairs(points,faces):
@@ -176,7 +192,7 @@ def check_goals_many(obj,targets,*,phases=None):
     for mod in obj.modifiers:
         mod.show_viewport=mod.show_render=False
     states=[dict(carrier=carrier,label=label,out=out,minimum=float('inf'),crossed=[],deficits=[],
-                 edge_deficits=[],face_deficits=[],conflicting_ids=set(),
+                 edge_deficits=[],face_deficits=[],contained=[],ambiguous=[],conflicting_ids=set(),
                  margin=cloth.collision_settings.distance_min+carrier.collision.thickness_outer)
             for carrier,label,out in targets]
     try:
@@ -189,6 +205,28 @@ def check_goals_many(obj,targets,*,phases=None):
                 tree=BVHTree.FromPolygons(*target,all_triangles=True)
                 triangles=np.array([[list(target[0][i]) for i in face] for face in target[1]])
                 low,high=triangles.min(1),triangles.max(1)
+                # A positive seam has no goal triangles, so face checks alone cannot
+                # reject an attachment wholly inside a closed obstacle.
+                for component,(closed,volume,bounds) in enumerate(components(*target)):
+                    if not closed:
+                        continue
+                    lower=np.array([bound[0] for bound in bounds])
+                    upper=np.array([bound[1] for bound in bounds])
+                    for index in positive:
+                        position=np.array(points[index])
+                        if np.any(position<lower-1e-5) or np.any(position>upper+1e-5):
+                            continue
+                        try:
+                            contained=inside(volume,points[index])
+                        except AssertionError as exc:
+                            state['ambiguous'].append(dict(phase=float(phase),vertex=index,
+                                component=component,reason=str(exc)))
+                            state['conflicting_ids'].add(index)
+                        else:
+                            if contained:
+                                state['contained'].append(dict(phase=float(phase),vertex=index,
+                                    component=component,hard=index in hard))
+                                state['conflicting_ids'].add(index)
                 for index in positive:
                     hit=tree.find_nearest(points[index])
                     assert hit[0] is not None
@@ -225,7 +263,8 @@ def check_goals_many(obj,targets,*,phases=None):
             if phase%60==0:
                 print('R26 CARRIER GOALS BATCH',phase,len(states),
                       sum(len(state['deficits'])+len(state['crossed'])+len(state['edge_deficits'])+
-                          len(state['face_deficits']) for state in states),flush=True)
+                          len(state['face_deficits'])+len(state['contained'])+len(state['ambiguous'])
+                          for state in states),flush=True)
     finally:
         for mod,flags0 in zip(obj.modifiers,flags):
             mod.show_viewport,mod.show_render=flags0
@@ -239,8 +278,12 @@ def check_goals_many(obj,targets,*,phases=None):
                     vertex_deficits=len(deficits),vertex_examples=deficits[:100],edge_crossings=len(crossed),
                     edge_examples=crossed[:100],edge_shell_deficits=len(edge_deficits),edge_shell_examples=edge_deficits[:100],
                     positive_triangles=len(goal_faces),goal_face_deficits=len(face_deficits),goal_face_examples=face_deficits[:30],
+                    closed_goal_containment_checked=True,
+                    contained_positive_vertices=len(state['contained']),contained_positive_examples=state['contained'][:100],
+                    ambiguous_positive_vertices=len(state['ambiguous']),ambiguous_positive_examples=state['ambiguous'][:100],
                     conflicting_positive_ids=sorted(state['conflicting_ids']),
-                    status='PASS' if not deficits and not crossed and not edge_deficits and not face_deficits else 'FAIL',
+                    status='PASS' if not deficits and not crossed and not edge_deficits and not face_deficits
+                                    and not state['contained'] and not state['ambiguous'] else 'FAIL',
                     limits='Actual input targets at the explicit sampled phases only; native cloth output and '
                            'continuous clearance are separate checks')
         dump(state['out'],report)

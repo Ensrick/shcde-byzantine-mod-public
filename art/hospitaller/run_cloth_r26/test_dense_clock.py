@@ -13,6 +13,12 @@ sys.path.insert(0,str(HERE))
 from feedback import check_goals,check_goals_many,dump,frame,freeze_carrier,prior
 
 
+def legacy_fields(report):
+    added={'closed_goal_containment_checked','contained_positive_vertices','contained_positive_examples',
+           'ambiguous_positive_vertices','ambiguous_positive_examples'}
+    return {key:value for key,value in report.items() if key not in added}
+
+
 def fixture(moving):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
@@ -79,7 +85,7 @@ def main():
         check_goals_many(obj,[(item,label,args.out/f'batch_{index}.json')
             for index,(item,label) in enumerate(targets)],phases=np.arange(1.,5.001,.5))
         for index in range(2):
-            assert json.loads((args.out/f'legacy_{index}.json').read_text())==json.loads((args.out/f'batch_{index}.json').read_text())
+            assert json.loads((args.out/f'legacy_{index}.json').read_text())==legacy_fields(json.loads((args.out/f'batch_{index}.json').read_text()))
         equivalence=True
     freeze_carrier(obj,bank,'cloak_safe',[target],args.out/'safe_carrier.json',check_step=.5)
     safe=json.loads((args.out/'safe_carrier.json').read_text())
@@ -106,7 +112,7 @@ def main():
         else:
             raise AssertionError('Batched goals accepted known half crossing')
         for index in range(2):
-            assert json.loads((args.out/f'legacy_bad_{index}.json').read_text())==json.loads((args.out/f'batch_bad_{index}.json').read_text())
+            assert json.loads((args.out/f'legacy_bad_{index}.json').read_text())==legacy_fields(json.loads((args.out/f'batch_bad_{index}.json').read_text()))
         assert json.loads((args.out/'batch_bad_0.json').read_text())['status']=='FAIL'
         assert json.loads((args.out/'batch_bad_1.json').read_text())['status']=='PASS'
     freeze_carrier(obj,bank,'cloak_old_integer',[target],args.out/'blind_integer.json')

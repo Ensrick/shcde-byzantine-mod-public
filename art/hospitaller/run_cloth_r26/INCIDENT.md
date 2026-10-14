@@ -610,3 +610,57 @@ labels/counts/domains/margins/hashes; an empty cached report set cannot pass.
 The headless durable runner writes a process/exit receipt so an ordinary chat
 interruption does not orphan bake status. These facts authorize the fresh C0
 test, not native/visual acceptance. No new native output is claimed here.
+
+## T3 Cape Pass And Preflight Gaps
+
+The durable C0 job finishes native exit0 at17:38:40UTC2026-10-14. All961
+integer samples and1921 integer/half carrier poses pass actual self, body/gear,
+closed containment/ambiguity and degeneracy gates. Maximum world readback
+error4.76837158203125e-7. The16-second native timeline and original assets
+remain intact. Carrier scene SHA:
+`61bb02241ad37381ed97a4ba1cbddc3545ff2386655f462f19ff463189527ef1`;
+native bank SHA:
+`cae9a89b9e5eeca056be8220b39be6c0d1ec242dccb2e4b59cf8047b396084fe`;
+carrier gate SHA:
+`6ffd474b4b12494fee34ac5ad9fc32f84fb07a97278cc94fa3c86575a9e0578c`.
+This passes the previously rejected J fractional region; it does not yet
+establish a two-garment appearance correction.
+
+Independent reviewer `run_cloth_review` finds two preflight defects: positive
+point containment was conditional on fully positive faces (cape has none),
+and predecessor carrier JSON was not bound to its recorded digest. Actual
+production RED tests reproduce a two-point seam wholly inside a closed box
+passing with no vertex/edge/face deficits, malformed closed orientation also
+passing, and a changed PASS gate accepted after its receipt. Preserved helpers
+and RED receipts remain under owned `goal_containment_red` and
+`dense_receipts_red` work areas. Before correction both mandatory review
+policies were reread. No failed proof was edited into success.
+
+The reviewer independently checks the actual saved T3 cape goals at all1921
+poses against17 fixtures: 1,338,937 goal/fixture/time slots,3598 hardened
+winding queries, zero contained or ambiguous points. Exact-topology partition
+reuse retains current evaluated world coordinates each phase and passes68
+comparisons against production components/inside. Protected assets unchanged.
+Full receipt SHA:
+`541943ca1051f6ca2596375495effd5055d0a2c172b5b4503239663c2dc29a6f`.
+An interrupted partial run is separately preserved, never counted as PASS.
+Body has six open components and no closed component; this is NOT solid-
+interior authority for Body or other open fixtures. Surface gaps/crossings
+remain independently necessary.
+
+After both processes ended and the reviewer released the helper-hash hold,
+the checker now always queries positive points against closed components,
+fails closed on ambiguity and reports bounded examples. Dense native and
+freeze entry points share exact scene/bank/gate digest validation. Old cached
+zero-face reports lacking containment coverage are refused on new C0 runs.
+Four goal cases and valid/original plus four receipt mutation cases pass GREEN;
+seven actual native timing/batch regression cases also pass. All legacy report
+fields remain exactly equivalent on the old open-fixture tests; newly added
+containment fields are separately asserted. No physical parameter, margin,
+source pose, material, pin or garment geometry changes accompany these fixes.
+
+Fresh M0 starts17:43:06UTC against the passed dense C0, with unchanged Q
+physics. Its full body/gear/sewn and cape-target input audit, native bake and
+actual carrier gates are pending. C1, final frozen quarter-time contacts,
+complete multi-angle ON/OFF appearance and author verdict remain OPEN.
+Alert, source scenes, sprites, game/runtime/install and Downloads unchanged.

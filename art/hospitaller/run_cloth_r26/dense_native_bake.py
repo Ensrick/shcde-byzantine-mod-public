@@ -12,7 +12,7 @@ import numpy as np
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from bake import compact_assets,dump,fit,frame,sha
-from feedback import check_goals,check_goals_many,freeze_carrier
+from feedback import check_goals,check_goals_many,checked_carrier,freeze_carrier
 from sewn_contact_trial import audit
 
 
@@ -56,15 +56,8 @@ def main():
     prior=None
     if predecessor:
         assert args.previous
-        prior=json.loads((args.previous/'pass.json').read_text())
-        assert prior['label']==predecessor and prior['status'].startswith('PASS')
-        assert prior['prepared_source_sha256']==recipe['candidate_sha256']
+        prior=checked_carrier(args.previous,predecessor,recipe['candidate_sha256'])
         opened=args.previous/(predecessor+'_carrier.blend')
-        assert sha(opened)==prior['carrier_scene_sha256']
-        assert sha(args.previous/(predecessor+'_native.npz'))==prior['bank_sha256']
-        carrier_gate=json.loads((args.previous/(predecessor+'_carrier.json')).read_text())
-        assert carrier_gate['status'].startswith('PASS') and carrier_gate['checked_phases']==1921
-        assert carrier_gate['contact_step']==.5 and carrier_gate['frames']==961
     else:
         assert not args.previous
     args.out.mkdir(parents=True,exist_ok=False)
@@ -120,6 +113,8 @@ def main():
                 assert report['minimum_vertex_gap']>=margin-1e-5
                 assert all(report[key]==0 for key in ('vertex_deficits','edge_crossings',
                     'edge_shell_deficits','goal_face_deficits')) and not report['conflicting_positive_ids']
+                assert report['closed_goal_containment_checked']
+                assert report['contained_positive_vertices']==report['ambiguous_positive_vertices']==0
         else:
             check_goals_many(obj,[(fixture,label+' body/gear '+fixture.name,
                 args.out/(label+f'_fixture_{index:02d}_goals.json'))
@@ -133,6 +128,7 @@ def main():
             prepared_source_sha256=sha(args.stage),fixtures=[o.name for o in fixtures],
             contact_phases=1921,reports=reports,native_physics_run=False,
             boundary='Actual41 hard/positive goal points and40 edges; no positive faces. '
+                     'Closed goal interiors/ambiguity checked even with zero faces. '
                      'All17 targets and explicit dense input times; saved scope and native output still separate.'))
         print('R26 DENSE INPUTS PASS',flush=True)
         return

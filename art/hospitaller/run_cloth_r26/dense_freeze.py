@@ -11,18 +11,11 @@ import numpy as np
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from bake import compact_assets,dump,fit,frame,freeze_displays,sha
+from feedback import checked_carrier
 
 
 def checked(folder,label,stage_sha):
-    receipt=json.loads((folder/'pass.json').read_text())
-    assert receipt['status'].startswith('PASS') and receipt['label']==label
-    assert receipt['prepared_source_sha256']==stage_sha
-    assert receipt['contact_phases']==1921 and receipt['native_frames']==961
-    assert sha(folder/(label+'_carrier.blend'))==receipt['carrier_scene_sha256']
-    assert sha(folder/(label+'_native.npz'))==receipt['bank_sha256']
-    gate=json.loads((folder/(label+'_carrier.json')).read_text())
-    assert gate['status'].startswith('PASS') and gate['checked_phases']==1921
-    return receipt
+    return checked_carrier(folder,label,stage_sha)
 
 
 def main():
