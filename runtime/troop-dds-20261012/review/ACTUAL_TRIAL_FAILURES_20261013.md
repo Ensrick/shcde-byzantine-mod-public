@@ -440,3 +440,53 @@ No game files, dependencies or foreign processes changed. Full 338 repair
 jobs, complete 983-path native validation, final same-runtime measurements,
 shipping source reconciliation and installation remain outstanding.
 Issue #60 remains OPEN with author live acceptance pending.
+
+
+### Current closed admission evidence (2026-10-14)
+
+The sole independent C4 audit is now CLOSED PASS, receipt
+`74b65311b1be413fa7f85cbcaa92a0275e17376e1b2402dcdd17fc546699470c`.
+It verified all 1,028,096 compressed blocks, 5,051 owned contributions, 31 raw4
+archives, all 2,506 frames and the copied tree's one changed alias. All 5,421
+bound identities stayed stable and reviewer handles closed. The audit's private
+projection/arity refusals are preserved separately from the untouched C4 result.
+Matching batch-window timing covers 1,182.367 of the 1,183.375-second stage.
+
+The committed d421 guard36 replay passed once, receipt
+`aaf2ee36aa3e088d9f188f5c135f43ba439fd91c8629cbd2e0f12330950d7be9`.
+A reconstructed read-only guard state on the actual closed 23-entry C4 parent
+measured medians 33.502 ms old and 10.412 ms new over two alternating pairs,
+retaining actual native allocation/unit/free calls. No SQLite connection,
+payload hashing, historical tail reconstruction or full-put speedup is claimed.
+Timing receipt: `aa24e0ee08ea0994b9b2d691ef5c979f7d098effb55913e83469d861ef353c4b`.
+Actual d421200/25 shipping export receipt is
+`da4c37850416f823567242bba1fd25ce7d0fd0fa9925e3780a68bbfeedaa8b53`;
+seven conversion members retain frozen5ac bytes and the resource delta is exact.
+
+Actual generic full338 preflight passed, exit 0, in 60.578 seconds, receipt
+`a74cd12739cac2a117bea47799a91f419c735b2a5aea94c1e9182a22de26fe29`.
+It admitted 983 paths / 817 source groups / 338 jobs / 407 aliases using the
+current committed export; no output was created and no pixels decoded. Two
+earlier interpreter/package-context mistakes and an unnecessary interruption
+of the corrected run remain preserved. The completed run used the unchanged
+verified bundled3.12 context; no source or recipe change concealed those attempts.
+
+Full conversion is not launched yet. The independent private-controller review
+caught inherited one-colour source/role, global-batch and ledger-scan limits;
+HOLD `c91e2ce82b07b63b9f49c13a0dd2f6fa07ec71c7133c033ed9521a2e31923828`.
+A bounded full-plan witness successor is being prepared. The conditional known
+retention calculation fits within the unchanged 96 GiB policy, but variable
+trace/cache/proof growth remains subject to actual leases and quota checks.
+
+Source-only context commit `f9e29f1951814df1413942c87f3650bff8e010d1`
+admits exactly the committed Rawhide0.1.2 and LandscapeAnimals0.2.3 receipts,
+retaining the original19, log/config, provider, art and native-core guards.
+Private22 Python cases plus independent complete C# oldRED/newGREEN/four
+negative checks pass; source/context receipt
+`f81237417415bbcaae39d60ca2ca730f10653f5a90e1329219615e448e86fdf3`.
+It changes no provider payload or conversion member. Current real capture and
+committed-export readback remain pending; the controlled fixture is not a capture.
+
+GitHub #60 remains OPEN with closed C4 results and full production still pending.
+Remote readback receipt `34e98b4055c0c30e9442822f05831f43f5ad158d0838db4218384d22a6d18db6`.
+No game file, dependency or foreign process changed.
