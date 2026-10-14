@@ -1,0 +1,145 @@
+{
+  "status": "Complete source-relative guide preparation only; no fitted/current death action",
+  "source_samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.npz",
+  "source_samples_sha256": "6a1a5d46a85d454c14797a11e41cc3d2e2c1dc0710177be4daeebb80b00dd62f",
+  "guide_npz": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\death\\SOURCE_RELATIVE_GUIDES_V1.npz",
+  "guide_npz_sha256": "42835338644aa4a8caef5d8084659a6573d82a87e3e27c82a2361b02e995d6b3",
+  "model_path": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\arm_model.py",
+  "model_sha256": "07641cc750fce53da476beea1f2d98f369bddb933a3b991ab48a696eb7dc69f7",
+  "inventory_sha256": "cce8e35d389b4faca4902e0342b962d0322effbace3876e62710f19fab926841",
+  "r26_reset_sha256": "34eb1cbeb4f8ed3c8c2a00fa30820e18cb2444b4633b171e53b03989fb54efad",
+  "r28_review_sha256": "260c7dd9714bab32fa7311cb5746d57efd15be6e7c84b804a2ba732d6c6f3760",
+  "source_phase_count": 325,
+  "source_interval": [
+    0.0,
+    162.0
+  ],
+  "source_fps": 30,
+  "current_original_fists_unchanged": true,
+  "original_control_seed": [
+    0.40349850058555603,
+    -0.027699649333953857,
+    1.2849560976028442,
+    1.5839861631393433,
+    0.9599310159683228,
+    0.3779347240924835,
+    0.5430580973625183,
+    -0.9634367227554321,
+    1.2049843072891235,
+    -0.1765521913766861,
+    -0.20285901427268982,
+    0.2826450765132904
+  ],
+  "controls": [
+    [
+      "Lord_R26_R_Shoulder",
+      0
+    ],
+    [
+      "Lord_R26_R_Shoulder",
+      1
+    ],
+    [
+      "Lord_R26_R_Shoulder",
+      2
+    ],
+    [
+      "Lord_R26_R_Elbow",
+      0
+    ],
+    [
+      "Lord_R26_R_Pronation",
+      1
+    ],
+    [
+      "Lord_R26_L_Shoulder",
+      0
+    ],
+    [
+      "Lord_R26_L_Shoulder",
+      1
+    ],
+    [
+      "Lord_R26_L_Shoulder",
+      2
+    ],
+    [
+      "Lord_R26_L_Elbow",
+      0
+    ],
+    [
+      "Lord_R26_L_Pronation",
+      1
+    ],
+    [
+      "Lord_R28_Clavicle_l",
+      1
+    ],
+    [
+      "Lord_R28_Clavicle_r",
+      1
+    ]
+  ],
+  "native_lo": [
+    -1.7453292519943295,
+    -1.0471975511965976,
+    -1.7453292519943295,
+    0.1999134683772382,
+    -0.9599310885968813,
+    -1.7453292519943295,
+    -1.0471975511965976,
+    -1.7453292519943295,
+    0.1999134683772382,
+    -0.9599310885968813,
+    -0.5235987901687622,
+    0.0
+  ],
+  "native_hi": [
+    1.7453292519943295,
+    1.0471975511965976,
+    1.7453292519943295,
+    2.032509182971284,
+    0.9599310885968813,
+    1.7453292519943295,
+    1.0471975511965976,
+    1.7453292519943295,
+    2.032509182971284,
+    0.9599310885968813,
+    0.0,
+    0.5235987901687622
+  ],
+  "original_closed_grasp_relative_matrix": [
+    [
+      0.24293119583261233,
+      0.9700423554003907,
+      -0.0015164619598528402,
+      2.2608100692766975e-05
+    ],
+    [
+      -0.9698181621561306,
+      0.24284082053822162,
+      -0.021932996607501115,
+      0.0063991637318525085
+    ],
+    [
+      -0.020907703116337408,
+      0.006798966909303584,
+      0.9997582196941591,
+      -0.3045409542527906
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "current_native_fk_palm_calibration_mm": {
+    "l": 0.00120731137120983,
+    "r": 0.0009662550377359143
+  },
+  "guide_equation": "Gsource_s(t)=inverse(sourceChest(t))*sourcePalm_s(t); Gcurrent_s(0)=inverse(sourceChest(0))*currentCup_s(0); Guide_s(t)=sourceChest(t)*Gsource_s(t)*inverse(Gsource_s(0))*Gcurrent_s(0). This follows the complete source local palm change from the calibrated current initial grip, without trying to impose the old absolute rest palms.",
+  "source_body_policy": "Whole accepted original body stays unchanged; all83 rest/parents/world matrices match. Guides are secondary-arm references only.",
+  "required_grasp_policy": "Before declared left release preserve actual inverse(current right cup)*current left cup, allowing only explicitly source-guided axial sliding; never idealize palms to collinear points. Current right-hand mace mount remains unchanged through held phase. Left/right release chronology is independently declared from source actual build. Released contact is not_required_released. No helper solve_coupled.",
+  "limitation": "Unfitted full source guide, not feasibility, model clearance, grasp enclosure, released weapon/floor, animation or author acceptance. Native arms must respect unchanged R26/R28 limits/neutral wrists and be checked before keys. Large source guide residuals must be reported, not called exact source arm fidelity. No Blender launch, source/current model edit, native actor, save, cloth or render."
+}

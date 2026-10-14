@@ -1,0 +1,15 @@
+{
+  "grant": "ROOT_G30_CURRENT_R38_DEATH_FLOOR_V3_ONLY",
+  "parent_dispatcher": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\death\\dispatch_floor_probe_v3.py",
+  "parent_sha256": "f5dbff883cb6c25073e49c876306013008c21a49d215031b62a40efe36e2b53d",
+  "dispatcher": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\death\\dispatch_current_floor_g30.py",
+  "dispatcher_sha256": "974f62506cf9be2104aca9a4dc44bf0d34ba13ea38b66a6c969a47947495bb85",
+  "current_freeze": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\death\\CURRENT_FLOOR_PROBE_V3_FREEZE.json",
+  "current_freeze_sha256": "1462de3243d81d0fc29c1c9cb2ef0aa79a3c845552a950cd82b068e702c9e9c0",
+  "changes": {
+    "SOURCE=Path('D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Melee_Death.blend')": "SOURCE=Path('C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend')",
+    "freeze=OWN/'SOURCE_FLOOR_PROBE_V3_FREEZE.json'": "freeze=OWN/'CURRENT_FLOOR_PROBE_V3_FREEZE.json'",
+    "str(OWN/'probe_accepted_floor_v2.py')": "str(OWN/'probe_current_floor_v3.py')"
+  },
+  "scope": "Only source scene, frozen current receipt selector, and frozen observer path changed. Resource gate/owned monitor/bound are byte-identical to reviewed G29."
+}

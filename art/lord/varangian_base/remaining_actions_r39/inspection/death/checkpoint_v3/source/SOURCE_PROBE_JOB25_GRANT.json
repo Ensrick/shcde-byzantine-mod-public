@@ -1,0 +1,16 @@
+{
+  "status": "ROOT_SLOT25 exclusive source-floor observer grant",
+  "source_original_freeze": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\death\\SOURCE_FLOOR_PROBE_V1_FREEZE.json",
+  "source_original_freeze_sha256": "fb9d531b8e1a0a4566cf844a97112d90824967329de538989c1d31a0481d0b3f",
+  "runner": "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\death\\dispatch_source_probe_job25.py",
+  "runner_sha256": "c901afceebf6933686d66d10ee90aa283d6d4d5283b566ae2c418c6ddd87253f",
+  "startup_floor_gib": 4,
+  "startup_sustained_seconds": 15,
+  "live_reserve_gib": 2,
+  "monitor_seconds": 0.5,
+  "threads": 2,
+  "priority": "BelowNormal",
+  "owned_max_seconds": 300,
+  "clock_check": true,
+  "scope": "Original R9 source actual floor/rawmace/11phases + temporary exactsourceaction time/key/handle x2/649curve evaluations only; no currentmodeljob, geometry edits or native source save."
+}

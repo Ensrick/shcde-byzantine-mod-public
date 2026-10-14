@@ -1,0 +1,39 @@
+{
+  "status": "UNACCEPTED source-action-only part-specific floor height proposals; original actor unchanged",
+  "complete649_witness_sha256": "8f50790768347855fafe81896b029af9c9d37c1efb4d358a13a949277867c8a3",
+  "phase_count": 649,
+  "native_clock": [
+    0,
+    324,
+    60
+  ],
+  "margin_m": 0.001,
+  "root_cap_m": 0.025,
+  "maximum_torso_only_root_lift_mm": 23.6666652597487,
+  "root_final_lift_mm": 21.831676665693518,
+  "maximum_released_mace_lift_mm": 55.76358254578706,
+  "mace_final_lift_mm": 55.34591473065357,
+  "maximum_root_half_phase_step_mm": 1.6277781056330751,
+  "maximum_mace_half_phase_step_mm": 6.49683013541634,
+  "body_authority_names": [
+    "Chest clasp boss",
+    "Chest clasp disk",
+    "Chest clasp inset",
+    "Lord_R12_Articulated_Lamellar_Skirt",
+    "Lord_R14_Belt",
+    "Lord_R14_Buckle",
+    "Lord_R14_Lamellar_Torso",
+    "Lord_R14_Waist_Cushion",
+    "Lord_R17_Neck_and_Upper_Chest_Guard",
+    "Male_Peasant_Body",
+    "Male_Peasant_Feet",
+    "Male_Peasant_Legs",
+    "Varangian_Armour_BG",
+    "Varangian_Armour_Torso"
+  ],
+  "helmet_arm_mace_excluded_from_root": true,
+  "held_mace_separate_lift_identically_zero": true,
+  "majorization_min_m": -6.938893903907228e-18,
+  "heights_sha256": "f995aa0c24d7ea7ca04b1b19ad53649ebcad9f8a73baa645841646863f9fd53b",
+  "limits": "Action Root-local Z only if current body world/rest root prove worldZ alignment. Preserve original Root rotation/X/Y/scale and all other source channels. Weapon correction is separate worldZ only after release; original release blend remains. Head/neck and released-arm geometry are independent. Native649 surface/contact/source/static-protection and visual approval remain mandatory."
+}

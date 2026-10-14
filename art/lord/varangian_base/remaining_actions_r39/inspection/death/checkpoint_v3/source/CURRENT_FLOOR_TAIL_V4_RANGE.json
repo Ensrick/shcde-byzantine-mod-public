@@ -1,0 +1,21 @@
+{
+  "status": "FROZEN current exact tail witness",
+  "root_grant_required": true,
+  "native_start": 207.0,
+  "native_end": 324.0,
+  "native_step": 0.5,
+  "tail_phase_count": 235,
+  "total_merged_expected_phases": 649,
+  "prefix_phase_count": 414,
+  "prefix_phases": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\death\\current_floor_probe_v3_run1\\PHASES.jsonl",
+  "prefix_phases_sha256": "aa6cb03ce002762372118b993b4ada66d4b8227ad97d3bc555571cf4d2a041de",
+  "prefix_runner_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\death\\current_floor_probe_v3_run1.json",
+  "prefix_runner_receipt_sha256": "d5e6ec0e64e9b76a03d8a43a3dcedb10ef126a3c6a47e250a4587e0c133793d9",
+  "actor_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "death_source_sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+  "plan_sha256": "6a63c829ee0d61417bbf69dea40b5437f9fd6676497c4a5fe8e2bd953328a541",
+  "duration_seconds": 5.4,
+  "max_child_seconds": 300,
+  "budget_reason": "Measured ~0.7s per half phase:235*0.7=164.5s plus source load/full clock verification and margin.300s retained owned bound.15s sustained launch gate separately recorded.",
+  "native_source_and_guard_coverage": "Original V3 source/body/current fists/R26/R28/raw geometry guards, every exact tail phase; no floor correction or native scene save."
+}

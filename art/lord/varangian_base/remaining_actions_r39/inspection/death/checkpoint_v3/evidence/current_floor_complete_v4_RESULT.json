@@ -1,0 +1,1016 @@
+{
+  "status": "UNACCEPTED complete native equipped death-floor witness; source/body/anatomy pass but floor failures remain",
+  "coverage_exact_once": true,
+  "phase_count": 649,
+  "native_clock": [
+    0,
+    324,
+    60
+  ],
+  "duration_seconds": 5.4,
+  "prefix_sha256": "aa6cb03ce002762372118b993b4ada66d4b8227ad97d3bc555571cf4d2a041de",
+  "tail_sha256": "997e3b86c00405802ffe1ee910b7acebd4c8ee2bc8e8b8b1f2d31106ad141501",
+  "tail_result_sha256": "03aa95da12456566e156bb6ed2815d276faf18e12ce10c9d7a1c5661cb6f5d70",
+  "tail_runner_sha256": "e14e250749fb1404104e88e506369c3fa57c01fc30c291ab69e8c1e9d1d87f89",
+  "source_clock_sha256": "e54e781e752dde8624d9867b869c769e61960a4e78ef01c26d2e17e00a90ff5b",
+  "terminal_holds_sha256": "6fc90b2395ff42d382cdb9a9ac29cdb6c817e51aae59dd33722b400c1aae12d2",
+  "all_raw_arm_fist_clavicle_guards": true,
+  "source_body_exact325_max_error": 5.364418029785156e-07,
+  "original_empty_cutouts_preservation_only": [
+    "Male_Peasant_Feet",
+    "Varangian_Armour_Torso"
+  ],
+  "worst_per_object": {
+    "CC0_Eyebrows": {
+      "name": "CC0_Eyebrows",
+      "min_z": 1.5345868826843798,
+      "minimum_vertex": 566,
+      "minimum_world": [
+        -0.00011804139649029821,
+        -0.07439220696687698,
+        1.5345868826843798
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "CC0_Eyes": {
+      "name": "CC0_Eyes",
+      "min_z": 1.5241846800781786,
+      "minimum_vertex": 403,
+      "minimum_world": [
+        -0.014755381271243095,
+        -0.0667211264371872,
+        1.5241846800781786
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "CC0_Head_Only": {
+      "name": "CC0_Head_Only",
+      "min_z": 1.3333667279221117,
+      "minimum_vertex": 22,
+      "minimum_world": [
+        -0.23283730447292328,
+        0.135139599442482,
+        1.3333667279221117
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Chest clasp boss": {
+      "name": "Chest clasp boss",
+      "min_z": 1.3293068792357574,
+      "minimum_vertex": 60,
+      "minimum_world": [
+        -0.021630016546084332,
+        -0.11717753071860032,
+        1.3293068792357574
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Chest clasp disk": {
+      "name": "Chest clasp disk",
+      "min_z": 1.3060010746147084,
+      "minimum_vertex": 60,
+      "minimum_world": [
+        -0.018504348763967594,
+        -0.09985508223029066,
+        1.3060010746147084
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Chest clasp inset": {
+      "name": "Chest clasp inset",
+      "min_z": 1.3202223683998824,
+      "minimum_vertex": 61,
+      "minimum_world": [
+        -0.02076177382611341,
+        -0.1124113085055009,
+        1.3202223683998824
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_Helmet_Circle": {
+      "name": "Lord_Helmet_Circle",
+      "min_z": -0.010417718869315973,
+      "minimum_vertex": 771,
+      "minimum_world": [
+        -0.18295846105452385,
+        -0.8901995132586533,
+        -0.010417718869315973
+      ],
+      "below_ground_mm": 6.417718679326168,
+      "below3mm_count": 77,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Helmet_Cylinder": {
+      "name": "Lord_Helmet_Cylinder",
+      "min_z": -0.05841347062901869,
+      "minimum_vertex": 365,
+      "minimum_world": [
+        -0.09340344464769146,
+        -1.0131387505656193,
+        -0.05841347062901869
+      ],
+      "below_ground_mm": 54.413470439028885,
+      "below3mm_count": 525,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Helmet_Cylinder.001": {
+      "name": "Lord_Helmet_Cylinder.001",
+      "min_z": -0.01778336557346205,
+      "minimum_vertex": 41,
+      "minimum_world": [
+        -0.29960140882309516,
+        -1.0845541948078055,
+        -0.01778336557346205
+      ],
+      "below_ground_mm": 13.783365383472246,
+      "below3mm_count": 24,
+      "native_frame": 99.5,
+      "source_phase": 49.75
+    },
+    "Lord_Helmet_Lips_Jan_27": {
+      "name": "Lord_Helmet_Lips_Jan_27",
+      "min_z": 1.4460854578676126,
+      "minimum_vertex": 7921,
+      "minimum_world": [
+        0.02306674698380018,
+        -0.11073385363647525,
+        1.4460854578676126
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_Helmet_Plane": {
+      "name": "Lord_Helmet_Plane",
+      "min_z": -0.03697144806133035,
+      "minimum_vertex": 710,
+      "minimum_world": [
+        -0.1359405017457641,
+        -0.9771950186583518,
+        -0.03697144806133035
+      ],
+      "below_ground_mm": 32.971447871340544,
+      "below3mm_count": 288,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Helmet_Sphere": {
+      "name": "Lord_Helmet_Sphere",
+      "min_z": -0.05595815236526158,
+      "minimum_vertex": 547,
+      "minimum_world": [
+        -0.10287610672729885,
+        -1.0204314050925873,
+        -0.05595815236526158
+      ],
+      "below_ground_mm": 51.95815217527178,
+      "below3mm_count": 622,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Helmet_Sphere.001": {
+      "name": "Lord_Helmet_Sphere.001",
+      "min_z": -0.045735845701363353,
+      "minimum_vertex": 191,
+      "minimum_world": [
+        -0.1250950224855073,
+        -0.9904627414972369,
+        -0.045735845701363353
+      ],
+      "below_ground_mm": 41.73584551137355,
+      "below3mm_count": 159,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Helmet_Sphere.002": {
+      "name": "Lord_Helmet_Sphere.002",
+      "min_z": -0.049493741357452326,
+      "minimum_vertex": 71,
+      "minimum_world": [
+        -0.11451216754483506,
+        -0.9690187443692231,
+        -0.049493741357452326
+      ],
+      "below_ground_mm": 45.49374116746252,
+      "below3mm_count": 263,
+      "native_frame": 92.0,
+      "source_phase": 46.0
+    },
+    "Lord_Mace": {
+      "name": "Lord_Mace",
+      "min_z": -0.058763582735776865,
+      "minimum_vertex": 536,
+      "minimum_world": [
+        -0.7070685668084735,
+        -0.3195937212826969,
+        -0.058763582735776865
+      ],
+      "below_ground_mm": 54.76358254578706,
+      "below3mm_count": 1195,
+      "native_frame": 106.0,
+      "source_phase": 53.0
+    },
+    "Lord_R12_Articulated_Lamellar_Skirt": {
+      "name": "Lord_R12_Articulated_Lamellar_Skirt",
+      "min_z": -0.026666665449738503,
+      "minimum_vertex": 1852,
+      "minimum_world": [
+        -0.4123302102088928,
+        -0.2742840051651001,
+        -0.026666665449738503
+      ],
+      "below_ground_mm": 22.666665259748697,
+      "below3mm_count": 57,
+      "native_frame": 208.0,
+      "source_phase": 104.0
+    },
+    "Lord_R14_Belt": {
+      "name": "Lord_R14_Belt",
+      "min_z": -0.008104288950562477,
+      "minimum_vertex": 98,
+      "minimum_world": [
+        -0.26464712619781494,
+        -0.6379522681236267,
+        -0.008104288950562477
+      ],
+      "below_ground_mm": 4.104288760572672,
+      "below3mm_count": 2,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Lord_R14_Buckle": {
+      "name": "Lord_R14_Buckle",
+      "min_z": 0.9382696151733398,
+      "minimum_vertex": 43,
+      "minimum_world": [
+        0.008475411683321,
+        -0.1462099552154541,
+        0.9382696151733398
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R14_Lamellar_Torso": {
+      "name": "Lord_R14_Lamellar_Torso",
+      "min_z": -0.01006319560110569,
+      "minimum_vertex": 621,
+      "minimum_world": [
+        -0.4724254012107849,
+        -0.8510182499885559,
+        -0.01006319560110569
+      ],
+      "below_ground_mm": 6.063195411115885,
+      "below3mm_count": 6,
+      "native_frame": 137.0,
+      "source_phase": 68.5
+    },
+    "Lord_R14_Waist_Cushion": {
+      "name": "Lord_R14_Waist_Cushion",
+      "min_z": -0.01192333735525608,
+      "minimum_vertex": 266,
+      "minimum_world": [
+        -0.3285268545150757,
+        -0.5414209365844727,
+        -0.01192333735525608
+      ],
+      "below_ground_mm": 7.923337165266275,
+      "below3mm_count": 5,
+      "native_frame": 208.0,
+      "source_phase": 104.0
+    },
+    "Lord_R17_Neck_and_Upper_Chest_Guard": {
+      "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+      "min_z": -0.024995505358341275,
+      "minimum_vertex": 1217,
+      "minimum_world": [
+        -0.4992327549724216,
+        -0.9075139148611755,
+        -0.024995505358341275
+      ],
+      "below_ground_mm": 20.99550516835147,
+      "below3mm_count": 2,
+      "native_frame": 137.0,
+      "source_phase": 68.5
+    },
+    "Lord_R26_Rigid_Bracer_l": {
+      "name": "Lord_R26_Rigid_Bracer_l",
+      "min_z": 0.9894405845046013,
+      "minimum_vertex": 1042,
+      "minimum_world": [
+        0.12860495657927284,
+        -0.21346164928472366,
+        0.9894405845046013
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R26_Rigid_Bracer_r": {
+      "name": "Lord_R26_Rigid_Bracer_r",
+      "min_z": -0.12623593102795994,
+      "minimum_vertex": 118,
+      "minimum_world": [
+        -0.6131700314328858,
+        -0.6916575688112081,
+        -0.12623593102795994
+      ],
+      "below_ground_mm": 122.23593083797013,
+      "below3mm_count": 978,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Lord_R30_Original_Closed_Hands": {
+      "name": "Lord_R30_Original_Closed_Hands",
+      "min_z": -0.11898466565376964,
+      "minimum_vertex": 1603,
+      "minimum_world": [
+        -0.4445559856293331,
+        -0.48139256000690345,
+        -0.11898466565376964
+      ],
+      "below_ground_mm": 114.98466546377983,
+      "below3mm_count": 1136,
+      "native_frame": 169.0,
+      "source_phase": 84.5
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_l": {
+      "name": "Lord_R30_Proximal_Shoulder_Underlay_l",
+      "min_z": 1.1896931718118557,
+      "minimum_vertex": 73,
+      "minimum_world": [
+        0.222945115358248,
+        0.03918262993057535,
+        1.1896931718118557
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_r": {
+      "name": "Lord_R30_Proximal_Shoulder_Underlay_r",
+      "min_z": -0.025413215344495033,
+      "minimum_vertex": 84,
+      "minimum_world": [
+        -0.5413936698554864,
+        -0.828777975741452,
+        -0.025413215344495033
+      ],
+      "below_ground_mm": 21.413215154505227,
+      "below3mm_count": 13,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Lord_R30_Scale_lower_l": {
+      "name": "Lord_R30_Scale_lower_l",
+      "min_z": 0.9945031467217254,
+      "minimum_vertex": 62,
+      "minimum_world": [
+        0.2512616245658884,
+        -0.06330352508726746,
+        0.9945031467217254
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R30_Scale_lower_r": {
+      "name": "Lord_R30_Scale_lower_r",
+      "min_z": -0.09573565532193307,
+      "minimum_vertex": 153,
+      "minimum_world": [
+        -0.5066913548338601,
+        -0.5563756846140955,
+        -0.09573565532193307
+      ],
+      "below_ground_mm": 91.73565513194326,
+      "below3mm_count": 102,
+      "native_frame": 169.0,
+      "source_phase": 84.5
+    },
+    "Lord_R30_Scale_shoulder_l": {
+      "name": "Lord_R30_Scale_shoulder_l",
+      "min_z": 1.1773447907680537,
+      "minimum_vertex": 169,
+      "minimum_world": [
+        0.32183520447174696,
+        0.12281894199217827,
+        1.1773447907680537
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R30_Scale_shoulder_r": {
+      "name": "Lord_R30_Scale_shoulder_r",
+      "min_z": -0.04733085000145665,
+      "minimum_vertex": 27,
+      "minimum_world": [
+        -0.5813976051141461,
+        -0.8149208999390198,
+        -0.04733085000145665
+      ],
+      "below_ground_mm": 43.33084981146684,
+      "below3mm_count": 69,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Lord_R30_Scale_upper_l": {
+      "name": "Lord_R30_Scale_upper_l",
+      "min_z": 0.9878220747385813,
+      "minimum_vertex": 78,
+      "minimum_world": [
+        0.2688652123579235,
+        -0.026724098082675236,
+        0.9878220747385813
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R30_Scale_upper_r": {
+      "name": "Lord_R30_Scale_upper_r",
+      "min_z": -0.07943659376241641,
+      "minimum_vertex": 90,
+      "minimum_world": [
+        -0.6324652802410125,
+        -0.6880144779129411,
+        -0.07943659376241641
+      ],
+      "below_ground_mm": 75.4365935724266,
+      "below3mm_count": 47,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Lord_R32_Elbow_Underlay_l": {
+      "name": "Lord_R32_Elbow_Underlay_l",
+      "min_z": 1.0378701228371434,
+      "minimum_vertex": 106,
+      "minimum_world": [
+        0.24203980346348444,
+        -0.08451123843176687,
+        1.0378701228371434
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "name": "Lord_R32_Elbow_Underlay_r",
+      "min_z": -0.08559446767345813,
+      "minimum_vertex": 119,
+      "minimum_world": [
+        -0.6212704921869645,
+        -0.6682003031911802,
+        -0.08559446767345813
+      ],
+      "below_ground_mm": 81.59446748346832,
+      "below3mm_count": 229,
+      "native_frame": 170.0,
+      "source_phase": 85.0
+    },
+    "Male_Peasant_Body": {
+      "name": "Male_Peasant_Body",
+      "min_z": 1.127372717950493,
+      "minimum_vertex": 114,
+      "minimum_world": [
+        -0.1345827877521515,
+        -0.0008884184062480927,
+        1.127372717950493
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Male_Peasant_Legs": {
+      "name": "Male_Peasant_Legs",
+      "min_z": 0.3630749941803515,
+      "minimum_vertex": 412,
+      "minimum_world": [
+        -0.10557322204113007,
+        0.023988977074623108,
+        0.3630749941803515
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    },
+    "Varangian_Armour_BG": {
+      "name": "Varangian_Armour_BG",
+      "min_z": -0.015710351523011923,
+      "minimum_vertex": 1920,
+      "minimum_world": [
+        -0.34463727474212646,
+        0.25874972343444824,
+        -0.015710351523011923
+      ],
+      "below_ground_mm": 11.710351333022118,
+      "below3mm_count": 11,
+      "native_frame": 171.5,
+      "source_phase": 85.75
+    },
+    "Varangian_Armour_Throat": {
+      "name": "Varangian_Armour_Throat",
+      "min_z": 1.3274715901352465,
+      "minimum_vertex": 35,
+      "minimum_world": [
+        0.005275409668684006,
+        -0.05772015452384949,
+        1.3274715901352465
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0,
+      "native_frame": 0.0,
+      "source_phase": 0.0
+    }
+  },
+  "final_per_object": {
+    "CC0_Eyebrows": {
+      "name": "CC0_Eyebrows",
+      "min_z": 0.01643300848081708,
+      "minimum_vertex": 367,
+      "minimum_world": [
+        -0.4884534478187561,
+        -1.151987075805664,
+        0.01643300848081708
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "CC0_Eyes": {
+      "name": "CC0_Eyes",
+      "min_z": 0.02540049934759736,
+      "minimum_vertex": 323,
+      "minimum_world": [
+        -0.4740188717842102,
+        -1.147882342338562,
+        0.02540049934759736
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "CC0_Head_Only": {
+      "name": "CC0_Head_Only",
+      "min_z": 0.018373422790318727,
+      "minimum_vertex": 953,
+      "minimum_world": [
+        -0.48638471961021423,
+        -1.147569179534912,
+        0.018373422790318727
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Chest clasp boss": {
+      "name": "Chest clasp boss",
+      "min_z": 0.01871223886570661,
+      "minimum_vertex": 71,
+      "minimum_world": [
+        -0.31946418820342526,
+        -0.9783572260078872,
+        0.01871223886570661
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Chest clasp disk": {
+      "name": "Chest clasp disk",
+      "min_z": 0.023049025904680054,
+      "minimum_vertex": 71,
+      "minimum_world": [
+        -0.34015188490479,
+        -0.9814805017246269,
+        0.023049025904680054
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Chest clasp inset": {
+      "name": "Chest clasp inset",
+      "min_z": 0.019209725344899953,
+      "minimum_vertex": 72,
+      "minimum_world": [
+        -0.3270210300802239,
+        -0.9795981451874677,
+        0.019209725344899953
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_Helmet_Circle": {
+      "name": "Lord_Helmet_Circle",
+      "min_z": -0.003700913511520021,
+      "minimum_vertex": 1081,
+      "minimum_world": [
+        -0.4118724312009907,
+        -1.1047163086689005,
+        -0.003700913511520021
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_Helmet_Cylinder": {
+      "name": "Lord_Helmet_Cylinder",
+      "min_z": -0.011294926229219349,
+      "minimum_vertex": 354,
+      "minimum_world": [
+        -0.49500797911263783,
+        -1.2400417565537942,
+        -0.011294926229219349
+      ],
+      "below_ground_mm": 7.294926039229543,
+      "below3mm_count": 45
+    },
+    "Lord_Helmet_Cylinder.001": {
+      "name": "Lord_Helmet_Cylinder.001",
+      "min_z": 0.021674671625053765,
+      "minimum_vertex": 41,
+      "minimum_world": [
+        -0.548691100076935,
+        -1.131128863976501,
+        0.021674671625053765
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_Helmet_Lips_Jan_27": {
+      "name": "Lord_Helmet_Lips_Jan_27",
+      "min_z": 0.013698467082106092,
+      "minimum_vertex": 6233,
+      "minimum_world": [
+        -0.39444149860272626,
+        -1.109423475670189,
+        0.013698467082106092
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_Helmet_Plane": {
+      "name": "Lord_Helmet_Plane",
+      "min_z": -0.007249818889955684,
+      "minimum_vertex": 714,
+      "minimum_world": [
+        -0.4883534592811132,
+        -1.1859223480353518,
+        -0.007249818889955684
+      ],
+      "below_ground_mm": 3.2498186999658785,
+      "below3mm_count": 1
+    },
+    "Lord_Helmet_Sphere": {
+      "name": "Lord_Helmet_Sphere",
+      "min_z": -0.018654846681828374,
+      "minimum_vertex": 168,
+      "minimum_world": [
+        -0.5285406391601195,
+        -1.1938497371542374,
+        -0.018654846681828374
+      ],
+      "below_ground_mm": 14.654846491838569,
+      "below3mm_count": 86
+    },
+    "Lord_Helmet_Sphere.001": {
+      "name": "Lord_Helmet_Sphere.001",
+      "min_z": -0.01395637646225989,
+      "minimum_vertex": 19,
+      "minimum_world": [
+        -0.5127554845661639,
+        -1.1794511739761595,
+        -0.01395637646225989
+      ],
+      "below_ground_mm": 9.956376272270084,
+      "below3mm_count": 55
+    },
+    "Lord_Helmet_Sphere.002": {
+      "name": "Lord_Helmet_Sphere.002",
+      "min_z": -0.007160687916605957,
+      "minimum_vertex": 5,
+      "minimum_world": [
+        -0.4673779392089268,
+        -1.221079993433916,
+        -0.007160687916605957
+      ],
+      "below_ground_mm": 3.1606877266161515,
+      "below3mm_count": 8
+    },
+    "Lord_Mace": {
+      "name": "Lord_Mace",
+      "min_z": -0.058345701536421046,
+      "minimum_vertex": 1199,
+      "minimum_world": [
+        -0.7109773261576962,
+        -0.3219907188293192,
+        -0.058345701536421046
+      ],
+      "below_ground_mm": 54.34570134643124,
+      "below3mm_count": 1177
+    },
+    "Lord_R12_Articulated_Lamellar_Skirt": {
+      "name": "Lord_R12_Articulated_Lamellar_Skirt",
+      "min_z": -0.024831676855683327,
+      "minimum_vertex": 1852,
+      "minimum_world": [
+        -0.41303902864456177,
+        -0.2746744155883789,
+        -0.024831676855683327
+      ],
+      "below_ground_mm": 20.83167666569352,
+      "below3mm_count": 54
+    },
+    "Lord_R14_Belt": {
+      "name": "Lord_R14_Belt",
+      "min_z": -0.003485047724097967,
+      "minimum_vertex": 93,
+      "minimum_world": [
+        -0.2819657325744629,
+        -0.646590530872345,
+        -0.003485047724097967
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R14_Buckle": {
+      "name": "Lord_R14_Buckle",
+      "min_z": 0.002886748407036066,
+      "minimum_vertex": 191,
+      "minimum_world": [
+        -0.31348657608032227,
+        -0.6455132961273193,
+        0.002886748407036066
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R14_Lamellar_Torso": {
+      "name": "Lord_R14_Lamellar_Torso",
+      "min_z": 0.0026455880142748356,
+      "minimum_vertex": 621,
+      "minimum_world": [
+        -0.4645010828971863,
+        -0.8333804607391357,
+        0.0026455880142748356
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R14_Waist_Cushion": {
+      "name": "Lord_R14_Waist_Cushion",
+      "min_z": -0.01004173792898655,
+      "minimum_vertex": 266,
+      "minimum_world": [
+        -0.3288561999797821,
+        -0.5408440828323364,
+        -0.01004173792898655
+      ],
+      "below_ground_mm": 6.041737738996744,
+      "below3mm_count": 3
+    },
+    "Lord_R17_Neck_and_Upper_Chest_Guard": {
+      "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+      "min_z": -0.006400808898841204,
+      "minimum_vertex": 1217,
+      "minimum_world": [
+        -0.502515128742419,
+        -0.8844340301687104,
+        -0.006400808898841204
+      ],
+      "below_ground_mm": 2.4008087088513985,
+      "below3mm_count": 0
+    },
+    "Lord_R26_Rigid_Bracer_l": {
+      "name": "Lord_R26_Rigid_Bracer_l",
+      "min_z": 0.026360341706983093,
+      "minimum_vertex": 1054,
+      "minimum_world": [
+        0.059757095021655715,
+        -0.7246061977469154,
+        0.026360341706983093
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R26_Rigid_Bracer_r": {
+      "name": "Lord_R26_Rigid_Bracer_r",
+      "min_z": -0.11395244381472724,
+      "minimum_vertex": 118,
+      "minimum_world": [
+        -0.6114990828513074,
+        -0.692119481147663,
+        -0.11395244381472724
+      ],
+      "below_ground_mm": 109.95244362473744,
+      "below3mm_count": 736
+    },
+    "Lord_R30_Original_Closed_Hands": {
+      "name": "Lord_R30_Original_Closed_Hands",
+      "min_z": -0.0962614082747777,
+      "minimum_vertex": 1603,
+      "minimum_world": [
+        -0.4442626030256882,
+        -0.48154917989190027,
+        -0.0962614082747777
+      ],
+      "below_ground_mm": 92.26140808478789,
+      "below3mm_count": 1092
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_l": {
+      "name": "Lord_R30_Proximal_Shoulder_Underlay_l",
+      "min_z": 0.19413090189780213,
+      "minimum_vertex": 74,
+      "minimum_world": [
+        -0.12511495800323225,
+        -0.9756120147754221,
+        0.19413090189780213
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_r": {
+      "name": "Lord_R30_Proximal_Shoulder_Underlay_r",
+      "min_z": -0.019446087599104267,
+      "minimum_vertex": 84,
+      "minimum_world": [
+        -0.539496642242925,
+        -0.8340048399876341,
+        -0.019446087599104267
+      ],
+      "below_ground_mm": 15.446087409114462,
+      "below3mm_count": 10
+    },
+    "Lord_R30_Scale_lower_l": {
+      "name": "Lord_R30_Scale_lower_l",
+      "min_z": 0.0511643231743486,
+      "minimum_vertex": 151,
+      "minimum_world": [
+        0.06086052235181594,
+        -0.7551881123931588,
+        0.0511643231743486
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R30_Scale_lower_r": {
+      "name": "Lord_R30_Scale_lower_r",
+      "min_z": -0.07691882438116471,
+      "minimum_vertex": 153,
+      "minimum_world": [
+        -0.505866413869942,
+        -0.5580639638427395,
+        -0.07691882438116471
+      ],
+      "below_ground_mm": 72.9188241911749,
+      "below3mm_count": 92
+    },
+    "Lord_R30_Scale_shoulder_l": {
+      "name": "Lord_R30_Scale_shoulder_l",
+      "min_z": 0.17236951843463633,
+      "minimum_vertex": 33,
+      "minimum_world": [
+        -0.09745630333010702,
+        -0.9583562058689117,
+        0.17236951843463633
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R30_Scale_shoulder_r": {
+      "name": "Lord_R30_Scale_shoulder_r",
+      "min_z": -0.04066278546836832,
+      "minimum_vertex": 27,
+      "minimum_world": [
+        -0.5793667315881663,
+        -0.8189841340533759,
+        -0.04066278546836832
+      ],
+      "below_ground_mm": 36.66278527837852,
+      "below3mm_count": 60
+    },
+    "Lord_R30_Scale_upper_l": {
+      "name": "Lord_R30_Scale_upper_l",
+      "min_z": 0.1407110838379566,
+      "minimum_vertex": 90,
+      "minimum_world": [
+        0.01175398305352715,
+        -0.9081563029704274,
+        0.1407110838379566
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R30_Scale_upper_r": {
+      "name": "Lord_R30_Scale_upper_r",
+      "min_z": -0.06710054928480202,
+      "minimum_vertex": 90,
+      "minimum_world": [
+        -0.6309648053514465,
+        -0.6908048411890437,
+        -0.06710054928480202
+      ],
+      "below_ground_mm": 63.10054909481222,
+      "below3mm_count": 43
+    },
+    "Lord_R32_Elbow_Underlay_l": {
+      "name": "Lord_R32_Elbow_Underlay_l",
+      "min_z": 0.1125206013194564,
+      "minimum_vertex": 245,
+      "minimum_world": [
+        0.028769623528853927,
+        -0.8555223662824785,
+        0.1125206013194564
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "name": "Lord_R32_Elbow_Underlay_r",
+      "min_z": -0.0723001182930827,
+      "minimum_vertex": 119,
+      "minimum_world": [
+        -0.6199264688739602,
+        -0.6706312964717795,
+        -0.0723001182930827
+      ],
+      "below_ground_mm": 68.30011810309288,
+      "below3mm_count": 184
+    },
+    "Male_Peasant_Body": {
+      "name": "Male_Peasant_Body",
+      "min_z": 0.04111418733373284,
+      "minimum_vertex": 117,
+      "minimum_world": [
+        -0.42298731207847595,
+        -0.898833692073822,
+        0.04111418733373284
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Male_Peasant_Legs": {
+      "name": "Male_Peasant_Legs",
+      "min_z": 0.04224262246862054,
+      "minimum_vertex": 402,
+      "minimum_world": [
+        -0.43030446767807007,
+        -0.12199367582798004,
+        0.04224262246862054
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Varangian_Armour_BG": {
+      "name": "Varangian_Armour_BG",
+      "min_z": -0.001281742937862873,
+      "minimum_vertex": 1920,
+      "minimum_world": [
+        -0.34051573276519775,
+        0.2167985886335373,
+        -0.001281742937862873
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    },
+    "Varangian_Armour_Throat": {
+      "name": "Varangian_Armour_Throat",
+      "min_z": 0.07782802591100335,
+      "minimum_vertex": 29,
+      "minimum_world": [
+        -0.34045517444610596,
+        -0.9700772166252136,
+        0.07782802591100335
+      ],
+      "below_ground_mm": 0,
+      "below3mm_count": 0
+    }
+  },
+  "limitations": "No model/action save or canonical188-action certificate. This certifies completed observations, not geometry/contact/visual/cloth approval. Corrected action still requires full native and author preview."
+}

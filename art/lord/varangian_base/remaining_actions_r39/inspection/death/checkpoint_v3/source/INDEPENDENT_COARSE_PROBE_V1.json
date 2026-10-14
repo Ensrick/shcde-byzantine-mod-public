@@ -1,0 +1,259 @@
+{
+  "status": "Eight-phase independent palm FK probe; NOT release-plan/native/complete-action acceptance",
+  "elapsed_s": 3.0320000000065193,
+  "source_phase_bank": [
+    22,
+    24,
+    30,
+    48,
+    66,
+    96,
+    132,
+    162
+  ],
+  "rows": [
+    {
+      "source_phase": 22,
+      "controls_rad": [
+        0.32221344941703933,
+        0.015920915571998925,
+        1.3174528673452923,
+        1.6392561946911979,
+        0.927045149158822,
+        0.27048494969668535,
+        0.5031365708374503,
+        -1.045770954100093,
+        1.2377156785099985,
+        -0.1275146461016525,
+        -0.2655539528622341,
+        0.3455600260611649
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 5.930879543543959e-06,
+          "reference_full_rotation_deg": 1.1197136397927998e-05
+        },
+        "r": {
+          "reference_position_mm": 3.6103125633907684e-06,
+          "reference_full_rotation_deg": 1.4886052178675807e-05
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 1.8842255351236232,
+      "weighted_cost": 0.00044987337691713633
+    },
+    {
+      "source_phase": 24,
+      "controls_rad": [
+        0.23885600161390877,
+        0.07551383701284342,
+        1.3242388052661327,
+        1.7052209581352393,
+        0.8838044757168199,
+        -0.020152395265589255,
+        0.28044845660530615,
+        -1.2602268332770163,
+        1.371420329525227,
+        0.02028734194584823,
+        -0.5235986901687623,
+        0.41344818335168565
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 1.1830751754454847,
+          "reference_full_rotation_deg": 1.0446634551595073
+        },
+        "r": {
+          "reference_position_mm": 0.05926571731199624,
+          "reference_full_rotation_deg": 0.05145124265895823
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 72.6135939524519
+    },
+    {
+      "source_phase": 30,
+      "controls_rad": [
+        0.08062288498444438,
+        0.17842535239560114,
+        1.6214279910239742,
+        1.6064486776764835,
+        0.5949121058540295,
+        0.6665014031103764,
+        0.8096979148250407,
+        -0.5085785449037628,
+        1.0210435758370067,
+        -0.7022377779079826,
+        -0.0004271016769281761,
+        0.5235986901687623
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 6.852990513806527,
+          "reference_full_rotation_deg": 6.183581415634246
+        },
+        "r": {
+          "reference_position_mm": 24.20763697815308,
+          "reference_full_rotation_deg": 21.73611447872505
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 33387.55087904791
+    },
+    {
+      "source_phase": 48,
+      "controls_rad": [
+        0.06103639371114517,
+        1.0441147643785285,
+        1.7453291519943295,
+        1.2265616689092669,
+        0.9599309885968813,
+        0.27367469276839657,
+        -0.5523678576799308,
+        -1.7453291519943295,
+        1.2709220479082444,
+        -0.28031967909571515,
+        -0.3396148556150006,
+        0.3144231416406645
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 14.534015319787128,
+          "reference_full_rotation_deg": 13.229914357535225
+        },
+        "r": {
+          "reference_position_mm": 13.686391038074229,
+          "reference_full_rotation_deg": 45.542766573367274
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 121005.99977181324
+    },
+    {
+      "source_phase": 66,
+      "controls_rad": [
+        -0.5752948181222564,
+        1.0471974511965976,
+        1.450294286424046,
+        1.1280728166958076,
+        0.9599309885968813,
+        0.5822237161727668,
+        0.2875593549395458,
+        -1.048729164064253,
+        0.9524718177480096,
+        0.6673386433827617,
+        -1e-07,
+        0.15537216159416206
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 49.56759406242013,
+          "reference_full_rotation_deg": 37.640734264302196
+        },
+        "r": {
+          "reference_position_mm": 9.72261242643282,
+          "reference_full_rotation_deg": 17.57036106735107
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 114690.36712219291
+    },
+    {
+      "source_phase": 96,
+      "controls_rad": [
+        -0.5011373960996537,
+        1.0471974511965976,
+        1.0687267059543433,
+        0.9407222638405403,
+        0.9599309885968813,
+        1.3150245409490566,
+        0.24673035813771577,
+        1.322052388411261,
+        1.3784407321954681,
+        -0.9599309885968813,
+        -1e-07,
+        0.2312251129964377
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 8.78784326309658,
+          "reference_full_rotation_deg": 11.435903253901735
+        },
+        "r": {
+          "reference_position_mm": 6.266760835973207,
+          "reference_full_rotation_deg": 11.57332106308977
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 15514.855380859302
+    },
+    {
+      "source_phase": 132,
+      "controls_rad": [
+        -0.45975642984015636,
+        1.0471974511965976,
+        1.0979660237659712,
+        0.9353824569619461,
+        0.9599309885968813,
+        1.2903534094282487,
+        0.26112387554515576,
+        1.305121305840339,
+        1.3975703776361756,
+        -0.9599309885968813,
+        -1e-07,
+        0.22046215333889255
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 8.945589241485804,
+          "reference_full_rotation_deg": 10.880208439457899
+        },
+        "r": {
+          "reference_position_mm": 5.956231096530963,
+          "reference_full_rotation_deg": 11.65153108165484
+        }
+      },
+      "held_final_controls_reused": false,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 14929.029719439808
+    },
+    {
+      "source_phase": 162,
+      "controls_rad": [
+        -0.45975642984015636,
+        1.0471974511965976,
+        1.0979660237659712,
+        0.9353824569619461,
+        0.9599309885968813,
+        1.2903534094282487,
+        0.26112387554515576,
+        1.305121305840339,
+        1.3975703776361756,
+        -0.9599309885968813,
+        -1e-07,
+        0.22046215333889255
+      ],
+      "source_relative_reference_errors": {
+        "l": {
+          "reference_position_mm": 8.945552009178472,
+          "reference_full_rotation_deg": 10.880214749486312
+        },
+        "r": {
+          "reference_position_mm": 5.9557294315487335,
+          "reference_full_rotation_deg": 11.651515931731367
+        }
+      },
+      "held_final_controls_reused": true,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 14928.958159390286
+    }
+  ],
+  "maximum_reference_position_mm": 49.56759406242013,
+  "maximum_reference_full_rotation_deg": 45.542766573367274,
+  "limitations": "Independent palm guide trials deliberately do not enforce held shaft or declare release. Thus phases22/24 are diagnostics only, not a valid delivered right-held trajectory. Full12 sealed joint parameters with original neutral wrists/fists; no anatomy bounds relaxed. Current body exact source basis not natively rebuilt yet. No actual geometry/contact/floor/mace-drop/saved-action or visual proof. Final source132 controls retained at162 rather than refitting same endpoint."
+}

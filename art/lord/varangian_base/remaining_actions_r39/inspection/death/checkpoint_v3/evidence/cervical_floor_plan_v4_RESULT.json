@@ -1,0 +1,1966 @@
+{
+  "status": "UNACCEPTED complete offline coordinated neck/head clearance proposal; no actor edit",
+  "current_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "native_integer_frames": 325,
+  "local_axes": "Negative X postrotation at both neck_01 and Head, original source basis preserved",
+  "maximum_each_joint_delta_deg": 9.970173740648985,
+  "maximum_each_joint_offset_step_deg": 1.023403862721897,
+  "minimum_predicted_helmet_clearance_m": 0.0010000000000248976,
+  "first_required_frame": 90,
+  "last_required_frame": 186,
+  "iterations": 1500,
+  "body_root_source": "Complete649 measured and majorizing torso/chest/waist/legs-only root envelope, excluding head/arms/weapon",
+  "raw_rows": [
+    {
+      "native_frame": 0,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 1,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 2,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 3,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 4,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 5,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 6,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 7,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 8,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 9,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 10,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 11,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 12,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 13,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 14,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 15,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 16,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 17,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 18,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 19,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 20,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 21,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 22,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 23,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 24,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 25,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 26,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 27,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 28,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 29,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 30,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 31,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 32,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 33,
+      "independent_actual_body_root_requirement_m": 6.577024653504853e-06,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 34,
+      "independent_actual_body_root_requirement_m": 6.727639978037159e-05,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 35,
+      "independent_actual_body_root_requirement_m": 0.00025838245160485034,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 36,
+      "independent_actual_body_root_requirement_m": 0.0005893651183643515,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 37,
+      "independent_actual_body_root_requirement_m": 0.0009058064419355626,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 38,
+      "independent_actual_body_root_requirement_m": 0.0010731179944481917,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 39,
+      "independent_actual_body_root_requirement_m": 0.0011306725698108663,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 40,
+      "independent_actual_body_root_requirement_m": 0.001212915577176288,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 41,
+      "independent_actual_body_root_requirement_m": 0.0014748932174595958,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 42,
+      "independent_actual_body_root_requirement_m": 0.0019612839662304852,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 43,
+      "independent_actual_body_root_requirement_m": 0.0024969262323788805,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 44,
+      "independent_actual_body_root_requirement_m": 0.0028616070844106277,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 45,
+      "independent_actual_body_root_requirement_m": 0.0030187605556192248,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 46,
+      "independent_actual_body_root_requirement_m": 0.0030555008778040105,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 47,
+      "independent_actual_body_root_requirement_m": 0.003046868618593272,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 48,
+      "independent_actual_body_root_requirement_m": 0.0029458165219236722,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 49,
+      "independent_actual_body_root_requirement_m": 0.0026450754394779404,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 50,
+      "independent_actual_body_root_requirement_m": 0.0021595662542619044,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 51,
+      "independent_actual_body_root_requirement_m": 0.0017372338101929938,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 52,
+      "independent_actual_body_root_requirement_m": 0.0015424521083776998,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 53,
+      "independent_actual_body_root_requirement_m": 0.0014970965917730655,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 54,
+      "independent_actual_body_root_requirement_m": 0.0014991962327464065,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 55,
+      "independent_actual_body_root_requirement_m": 0.0014982972518756414,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 56,
+      "independent_actual_body_root_requirement_m": 0.0014836897312824962,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 57,
+      "independent_actual_body_root_requirement_m": 0.0014271294827723686,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 58,
+      "independent_actual_body_root_requirement_m": 0.00127311484833948,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 59,
+      "independent_actual_body_root_requirement_m": 0.000986542060664363,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 60,
+      "independent_actual_body_root_requirement_m": 0.0005975664969774752,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 61,
+      "independent_actual_body_root_requirement_m": 0.0002491697420340983,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 62,
+      "independent_actual_body_root_requirement_m": 6.258625872275648e-05,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 63,
+      "independent_actual_body_root_requirement_m": 5.894740064936017e-06,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 64,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 65,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 66,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 67,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 68,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 69,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 70,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 71,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 72,
+      "independent_actual_body_root_requirement_m": 0.0,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 73,
+      "independent_actual_body_root_requirement_m": 4.993389640406759e-05,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 74,
+      "independent_actual_body_root_requirement_m": 0.0003728347514689929,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 75,
+      "independent_actual_body_root_requirement_m": 0.0013027683238009664,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 76,
+      "independent_actual_body_root_requirement_m": 0.0028194251782001118,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 77,
+      "independent_actual_body_root_requirement_m": 0.0043132380244768325,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 78,
+      "independent_actual_body_root_requirement_m": 0.005381967892820409,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 79,
+      "independent_actual_body_root_requirement_m": 0.006199648659151556,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 80,
+      "independent_actual_body_root_requirement_m": 0.007007542312333561,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 81,
+      "independent_actual_body_root_requirement_m": 0.007888800601391114,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 82,
+      "independent_actual_body_root_requirement_m": 0.008740514263745823,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 83,
+      "independent_actual_body_root_requirement_m": 0.009438639305489513,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 84,
+      "independent_actual_body_root_requirement_m": 0.009942677005857919,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 85,
+      "independent_actual_body_root_requirement_m": 0.010291179003091233,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 86,
+      "independent_actual_body_root_requirement_m": 0.010527366448667563,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 87,
+      "independent_actual_body_root_requirement_m": 0.010685656861520487,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 88,
+      "independent_actual_body_root_requirement_m": 0.010783005108624785,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 89,
+      "independent_actual_body_root_requirement_m": 0.010828007555494595,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 90,
+      "independent_actual_body_root_requirement_m": 0.010841323726320013,
+      "required_equal_negative_neck_head_x_deg": 0.7464243981521578,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 91,
+      "independent_actual_body_root_requirement_m": 0.010843096708923928,
+      "required_equal_negative_neck_head_x_deg": 4.808204555127307,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 92,
+      "independent_actual_body_root_requirement_m": 0.010870492201313166,
+      "required_equal_negative_neck_head_x_deg": 8.315718583064156,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 93,
+      "independent_actual_body_root_requirement_m": 0.011207903209094294,
+      "required_equal_negative_neck_head_x_deg": 6.892486617784014,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 94,
+      "independent_actual_body_root_requirement_m": 0.01247059560259583,
+      "required_equal_negative_neck_head_x_deg": 5.401366653561127,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 95,
+      "independent_actual_body_root_requirement_m": 0.01509644827479958,
+      "required_equal_negative_neck_head_x_deg": 2.7564608640386723,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 96,
+      "independent_actual_body_root_requirement_m": 0.018301393411262835,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 97,
+      "independent_actual_body_root_requirement_m": 0.020639752607541452,
+      "required_equal_negative_neck_head_x_deg": 4.640762296621688,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 98,
+      "independent_actual_body_root_requirement_m": 0.021674694461812062,
+      "required_equal_negative_neck_head_x_deg": 7.485724709695205,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 99,
+      "independent_actual_body_root_requirement_m": 0.02193140918505854,
+      "required_equal_negative_neck_head_x_deg": 8.853828888735734,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 100,
+      "independent_actual_body_root_requirement_m": 0.021956728908365423,
+      "required_equal_negative_neck_head_x_deg": 9.81293842609739,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 101,
+      "independent_actual_body_root_requirement_m": 0.02193327236394073,
+      "required_equal_negative_neck_head_x_deg": 7.479666041966992,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 102,
+      "independent_actual_body_root_requirement_m": 0.02178726953817315,
+      "required_equal_negative_neck_head_x_deg": 4.802853631787002,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 103,
+      "independent_actual_body_root_requirement_m": 0.021335201547557147,
+      "required_equal_negative_neck_head_x_deg": 3.321120848297142,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 104,
+      "independent_actual_body_root_requirement_m": 0.020479973991787418,
+      "required_equal_negative_neck_head_x_deg": 2.1024838433368136,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 105,
+      "independent_actual_body_root_requirement_m": 0.019400262988238142,
+      "required_equal_negative_neck_head_x_deg": 1.2418157417559992,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 106,
+      "independent_actual_body_root_requirement_m": 0.01838103133596956,
+      "required_equal_negative_neck_head_x_deg": 0.2556499444181099,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 107,
+      "independent_actual_body_root_requirement_m": 0.017544859864957598,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 108,
+      "independent_actual_body_root_requirement_m": 0.01693026241689607,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 109,
+      "independent_actual_body_root_requirement_m": 0.01663334911424391,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 110,
+      "independent_actual_body_root_requirement_m": 0.01664942253873878,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 111,
+      "independent_actual_body_root_requirement_m": 0.01680046749078747,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 112,
+      "independent_actual_body_root_requirement_m": 0.016924451805155737,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 113,
+      "independent_actual_body_root_requirement_m": 0.016978537107044177,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 114,
+      "independent_actual_body_root_requirement_m": 0.016992494694968555,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 115,
+      "independent_actual_body_root_requirement_m": 0.01699432765490949,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 116,
+      "independent_actual_body_root_requirement_m": 0.01699036171795425,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 117,
+      "independent_actual_body_root_requirement_m": 0.016967832881485782,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 118,
+      "independent_actual_body_root_requirement_m": 0.016901065545365357,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 119,
+      "independent_actual_body_root_requirement_m": 0.016778469421959128,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 120,
+      "independent_actual_body_root_requirement_m": 0.016623942572151384,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 121,
+      "independent_actual_body_root_requirement_m": 0.016477444571182852,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 122,
+      "independent_actual_body_root_requirement_m": 0.016377260757695175,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 123,
+      "independent_actual_body_root_requirement_m": 0.016365981400062853,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 124,
+      "independent_actual_body_root_requirement_m": 0.01648237733748225,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 125,
+      "independent_actual_body_root_requirement_m": 0.016724092809050278,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 126,
+      "independent_actual_body_root_requirement_m": 0.017053761129641194,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 127,
+      "independent_actual_body_root_requirement_m": 0.017446325753903688,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 128,
+      "independent_actual_body_root_requirement_m": 0.01789841607704944,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 129,
+      "independent_actual_body_root_requirement_m": 0.01841133826572799,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 130,
+      "independent_actual_body_root_requirement_m": 0.018977888564289887,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 131,
+      "independent_actual_body_root_requirement_m": 0.01959238611887251,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 132,
+      "independent_actual_body_root_requirement_m": 0.02025579731056731,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 133,
+      "independent_actual_body_root_requirement_m": 0.02094010072739359,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 134,
+      "independent_actual_body_root_requirement_m": 0.02151764327797844,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 135,
+      "independent_actual_body_root_requirement_m": 0.021853618553142953,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 136,
+      "independent_actual_body_root_requirement_m": 0.021973370360690928,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 137,
+      "independent_actual_body_root_requirement_m": 0.021995505168351474,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 138,
+      "independent_actual_body_root_requirement_m": 0.021948658009748413,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 139,
+      "independent_actual_body_root_requirement_m": 0.02169093876563808,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 140,
+      "independent_actual_body_root_requirement_m": 0.020947862315988636,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 141,
+      "independent_actual_body_root_requirement_m": 0.019618821158160965,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 142,
+      "independent_actual_body_root_requirement_m": 0.017964568050381918,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 143,
+      "independent_actual_body_root_requirement_m": 0.016319571690914587,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 144,
+      "independent_actual_body_root_requirement_m": 0.014838281676692275,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 145,
+      "independent_actual_body_root_requirement_m": 0.013506616633124692,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 146,
+      "independent_actual_body_root_requirement_m": 0.012250764315067697,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 147,
+      "independent_actual_body_root_requirement_m": 0.011044024039944844,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 148,
+      "independent_actual_body_root_requirement_m": 0.009888874471666576,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 149,
+      "independent_actual_body_root_requirement_m": 0.008782416227836114,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 150,
+      "independent_actual_body_root_requirement_m": 0.007711845618545483,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 151,
+      "independent_actual_body_root_requirement_m": 0.006679691351510986,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 152,
+      "independent_actual_body_root_requirement_m": 0.005762891753151016,
+      "required_equal_negative_neck_head_x_deg": 0.0949104036553763,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 153,
+      "independent_actual_body_root_requirement_m": 0.0051304382779973,
+      "required_equal_negative_neck_head_x_deg": 0.32118863071082165,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 154,
+      "independent_actual_body_root_requirement_m": 0.004909274898754954,
+      "required_equal_negative_neck_head_x_deg": 0.4669600978377276,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 155,
+      "independent_actual_body_root_requirement_m": 0.0049944406582701105,
+      "required_equal_negative_neck_head_x_deg": 0.4957154566072858,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 156,
+      "independent_actual_body_root_requirement_m": 0.005172971823808582,
+      "required_equal_negative_neck_head_x_deg": 0.5008026527357288,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 157,
+      "independent_actual_body_root_requirement_m": 0.005357776741784967,
+      "required_equal_negative_neck_head_x_deg": 0.4940156742231922,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 158,
+      "independent_actual_body_root_requirement_m": 0.005582607745674911,
+      "required_equal_negative_neck_head_x_deg": 0.47861348919104796,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 159,
+      "independent_actual_body_root_requirement_m": 0.005911778362616384,
+      "required_equal_negative_neck_head_x_deg": 0.4628995172679424,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 160,
+      "independent_actual_body_root_requirement_m": 0.006410933113373324,
+      "required_equal_negative_neck_head_x_deg": 0.44746046880027285,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 161,
+      "independent_actual_body_root_requirement_m": 0.007165895674445748,
+      "required_equal_negative_neck_head_x_deg": 0.3630817169905641,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 162,
+      "independent_actual_body_root_requirement_m": 0.0082014440342139,
+      "required_equal_negative_neck_head_x_deg": 0.30169938458129764,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 163,
+      "independent_actual_body_root_requirement_m": 0.009412218402216324,
+      "required_equal_negative_neck_head_x_deg": 0.14963608304969964,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 164,
+      "independent_actual_body_root_requirement_m": 0.010669589208295482,
+      "required_equal_negative_neck_head_x_deg": 0.05447969527449459,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 165,
+      "independent_actual_body_root_requirement_m": 0.011878863370695667,
+      "required_equal_negative_neck_head_x_deg": 0.04481628426583483,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 166,
+      "independent_actual_body_root_requirement_m": 0.012927841124479924,
+      "required_equal_negative_neck_head_x_deg": 0.08546156279044227,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 167,
+      "independent_actual_body_root_requirement_m": 0.013713116043374395,
+      "required_equal_negative_neck_head_x_deg": 0.154065839771647,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 168,
+      "independent_actual_body_root_requirement_m": 0.014232845386037087,
+      "required_equal_negative_neck_head_x_deg": 0.2767557202023454,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 169,
+      "independent_actual_body_root_requirement_m": 0.014586488609845204,
+      "required_equal_negative_neck_head_x_deg": 0.4306490198359824,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 170,
+      "independent_actual_body_root_requirement_m": 0.014875229258328937,
+      "required_equal_negative_neck_head_x_deg": 0.5123822293826377,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 171,
+      "independent_actual_body_root_requirement_m": 0.015143405265838123,
+      "required_equal_negative_neck_head_x_deg": 0.5207210215739906,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 172,
+      "independent_actual_body_root_requirement_m": 0.015401415853948143,
+      "required_equal_negative_neck_head_x_deg": 0.5350516075268387,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 173,
+      "independent_actual_body_root_requirement_m": 0.015648469824002493,
+      "required_equal_negative_neck_head_x_deg": 0.49864816485205654,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 174,
+      "independent_actual_body_root_requirement_m": 0.01587425497810457,
+      "required_equal_negative_neck_head_x_deg": 0.4672927537467331,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 175,
+      "independent_actual_body_root_requirement_m": 0.016058345943874165,
+      "required_equal_negative_neck_head_x_deg": 0.46058011206332605,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 176,
+      "independent_actual_body_root_requirement_m": 0.01619016757726427,
+      "required_equal_negative_neck_head_x_deg": 0.46390462119597936,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 177,
+      "independent_actual_body_root_requirement_m": 0.01628979762685297,
+      "required_equal_negative_neck_head_x_deg": 0.48228634562110556,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 178,
+      "independent_actual_body_root_requirement_m": 0.01638440748566431,
+      "required_equal_negative_neck_head_x_deg": 0.5042320732027293,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 179,
+      "independent_actual_body_root_requirement_m": 0.016485530774305965,
+      "required_equal_negative_neck_head_x_deg": 0.4833867470151747,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 180,
+      "independent_actual_body_root_requirement_m": 0.016607610227218007,
+      "required_equal_negative_neck_head_x_deg": 0.44679305836325517,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 181,
+      "independent_actual_body_root_requirement_m": 0.0167764937259786,
+      "required_equal_negative_neck_head_x_deg": 0.4027074405457825,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 182,
+      "independent_actual_body_root_requirement_m": 0.017006901882952903,
+      "required_equal_negative_neck_head_x_deg": 0.32931579032447195,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 183,
+      "independent_actual_body_root_requirement_m": 0.017291359908823967,
+      "required_equal_negative_neck_head_x_deg": 0.2778941736323759,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 184,
+      "independent_actual_body_root_requirement_m": 0.017617823650401918,
+      "required_equal_negative_neck_head_x_deg": 0.22203251230530446,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 185,
+      "independent_actual_body_root_requirement_m": 0.01798820859000717,
+      "required_equal_negative_neck_head_x_deg": 0.16218778793700042,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 186,
+      "independent_actual_body_root_requirement_m": 0.018405904402416497,
+      "required_equal_negative_neck_head_x_deg": 0.09910909523023294,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 187,
+      "independent_actual_body_root_requirement_m": 0.01885264109509913,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 188,
+      "independent_actual_body_root_requirement_m": 0.01929840675021461,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 189,
+      "independent_actual_body_root_requirement_m": 0.019739211474848594,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 190,
+      "independent_actual_body_root_requirement_m": 0.02019369478157537,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 191,
+      "independent_actual_body_root_requirement_m": 0.020664645525747555,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 192,
+      "independent_actual_body_root_requirement_m": 0.021123674784960363,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 193,
+      "independent_actual_body_root_requirement_m": 0.02152123696936731,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 194,
+      "independent_actual_body_root_requirement_m": 0.021828074317382797,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 195,
+      "independent_actual_body_root_requirement_m": 0.02206429395721014,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 196,
+      "independent_actual_body_root_requirement_m": 0.02226839824566612,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 197,
+      "independent_actual_body_root_requirement_m": 0.02246784912727798,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 198,
+      "independent_actual_body_root_requirement_m": 0.022672271435250333,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 199,
+      "independent_actual_body_root_requirement_m": 0.022877162718142986,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 200,
+      "independent_actual_body_root_requirement_m": 0.023075562781461476,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 201,
+      "independent_actual_body_root_requirement_m": 0.023262116904683817,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 202,
+      "independent_actual_body_root_requirement_m": 0.02342695564631561,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 203,
+      "independent_actual_body_root_requirement_m": 0.023551176188299692,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 204,
+      "independent_actual_body_root_requirement_m": 0.023623460515723418,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 205,
+      "independent_actual_body_root_requirement_m": 0.023654491037538024,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 206,
+      "independent_actual_body_root_requirement_m": 0.02366423025766687,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 207,
+      "independent_actual_body_root_requirement_m": 0.023666338774926778,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 208,
+      "independent_actual_body_root_requirement_m": 0.0236666652597487,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 209,
+      "independent_actual_body_root_requirement_m": 0.023664701481080422,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 210,
+      "independent_actual_body_root_requirement_m": 0.0236537422215782,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 211,
+      "independent_actual_body_root_requirement_m": 0.0236219195854704,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 212,
+      "independent_actual_body_root_requirement_m": 0.02356488907743014,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 213,
+      "independent_actual_body_root_requirement_m": 0.02349371197323434,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 214,
+      "independent_actual_body_root_requirement_m": 0.02342044184423526,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 215,
+      "independent_actual_body_root_requirement_m": 0.023343764812852167,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 216,
+      "independent_actual_body_root_requirement_m": 0.023254829580600274,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 217,
+      "independent_actual_body_root_requirement_m": 0.02314959292063723,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 218,
+      "independent_actual_body_root_requirement_m": 0.023033341361617724,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 219,
+      "independent_actual_body_root_requirement_m": 0.0229150504097132,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 220,
+      "independent_actual_body_root_requirement_m": 0.022800077070147848,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 221,
+      "independent_actual_body_root_requirement_m": 0.022690678903040266,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 222,
+      "independent_actual_body_root_requirement_m": 0.02258879459885758,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 223,
+      "independent_actual_body_root_requirement_m": 0.022495303565786464,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 224,
+      "independent_actual_body_root_requirement_m": 0.022409496219569894,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 225,
+      "independent_actual_body_root_requirement_m": 0.022328662352940898,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 226,
+      "independent_actual_body_root_requirement_m": 0.022250199893337968,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 227,
+      "independent_actual_body_root_requirement_m": 0.022173126161887893,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 228,
+      "independent_actual_body_root_requirement_m": 0.02209764323397239,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 229,
+      "independent_actual_body_root_requirement_m": 0.02202637316209931,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 230,
+      "independent_actual_body_root_requirement_m": 0.021968493907378525,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 231,
+      "independent_actual_body_root_requirement_m": 0.02194113611786152,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 232,
+      "independent_actual_body_root_requirement_m": 0.02195699905850957,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 233,
+      "independent_actual_body_root_requirement_m": 0.022004799339917096,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 234,
+      "independent_actual_body_root_requirement_m": 0.022057792964349825,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 235,
+      "independent_actual_body_root_requirement_m": 0.022096263186984693,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 236,
+      "independent_actual_body_root_requirement_m": 0.022115099931783445,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 237,
+      "independent_actual_body_root_requirement_m": 0.022121027702308647,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 238,
+      "independent_actual_body_root_requirement_m": 0.022122010890394454,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 239,
+      "independent_actual_body_root_requirement_m": 0.02212126424007431,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 240,
+      "independent_actual_body_root_requirement_m": 0.022117013346743604,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 241,
+      "independent_actual_body_root_requirement_m": 0.022104019090202674,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 242,
+      "independent_actual_body_root_requirement_m": 0.022078562957087156,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 243,
+      "independent_actual_body_root_requirement_m": 0.022042927821654748,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 244,
+      "independent_actual_body_root_requirement_m": 0.022004555349933515,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 245,
+      "independent_actual_body_root_requirement_m": 0.02197258701806556,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 246,
+      "independent_actual_body_root_requirement_m": 0.021951575667326056,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 247,
+      "independent_actual_body_root_requirement_m": 0.021938592126017464,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 248,
+      "independent_actual_body_root_requirement_m": 0.02192887514735254,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 249,
+      "independent_actual_body_root_requirement_m": 0.021920114605150625,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 250,
+      "independent_actual_body_root_requirement_m": 0.021911985635623337,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 251,
+      "independent_actual_body_root_requirement_m": 0.02190469531460104,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 252,
+      "independent_actual_body_root_requirement_m": 0.021898185648021734,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 253,
+      "independent_actual_body_root_requirement_m": 0.021892132157041347,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 254,
+      "independent_actual_body_root_requirement_m": 0.021886338189485606,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 255,
+      "independent_actual_body_root_requirement_m": 0.02188097513130215,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 256,
+      "independent_actual_body_root_requirement_m": 0.021876183277882637,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 257,
+      "independent_actual_body_root_requirement_m": 0.02187174766465139,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 258,
+      "independent_actual_body_root_requirement_m": 0.021867369106327368,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 259,
+      "independent_actual_body_root_requirement_m": 0.0218628945122852,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 260,
+      "independent_actual_body_root_requirement_m": 0.021858175264597636,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 261,
+      "independent_actual_body_root_requirement_m": 0.021853039133242644,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 262,
+      "independent_actual_body_root_requirement_m": 0.02184781146084568,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 263,
+      "independent_actual_body_root_requirement_m": 0.021843522349322308,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 264,
+      "independent_actual_body_root_requirement_m": 0.021840668628236325,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 265,
+      "independent_actual_body_root_requirement_m": 0.021838381594732077,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 266,
+      "independent_actual_body_root_requirement_m": 0.021835864818476252,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 267,
+      "independent_actual_body_root_requirement_m": 0.0218335767388794,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 268,
+      "independent_actual_body_root_requirement_m": 0.021832233008554826,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 269,
+      "independent_actual_body_root_requirement_m": 0.02183176241803856,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 270,
+      "independent_actual_body_root_requirement_m": 0.02183167850314518,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 271,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 272,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 273,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 274,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 275,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 276,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 277,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 278,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 279,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 280,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 281,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 282,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 283,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 284,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 285,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 286,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 287,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 288,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 289,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 290,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 291,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 292,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 293,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 294,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 295,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 296,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 297,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 298,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 299,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 300,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 301,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 302,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 303,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 304,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 305,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 306,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 307,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 308,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 309,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 310,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 311,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 312,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 313,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 314,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 315,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 316,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 317,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 318,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 319,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 320,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 321,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 322,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 323,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    },
+    {
+      "native_frame": 324,
+      "independent_actual_body_root_requirement_m": 0.02183167666569352,
+      "required_equal_negative_neck_head_x_deg": 0.0,
+      "safe_interval_max_deg": 14.999999999999998
+    }
+  ],
+  "limits": "Full protected helmet clouds and source integer matrices; exact native649 replay, original static/raw protection, neck/body/helmet contacts and visual review remain required. No source/world fall approval claimed after action corrections."
+}

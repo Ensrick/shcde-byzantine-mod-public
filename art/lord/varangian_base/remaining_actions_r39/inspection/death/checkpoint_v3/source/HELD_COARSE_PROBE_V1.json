@@ -1,0 +1,134 @@
+{
+  "status": "Five-phase held-source pure FK probe; native/body contact/complete death acceptance NOT established",
+  "elapsed_s": 0.5310000000754371,
+  "model": "unchanged original12-parameter R26/R28 FK",
+  "source_phase_bank": [
+    0,
+    6,
+    12,
+    18,
+    21
+  ],
+  "current_relative_grasp_preserved_not_idealized": true,
+  "declared_left_release_not_tested": true,
+  "after_release_not_tested": true,
+  "axial_sliding_not_tested": true,
+  "rows": [
+    {
+      "source_phase": 0,
+      "controls_rad": [
+        0.4034985004727699,
+        -0.027699649456019926,
+        1.2849561040995872,
+        1.583986165783814,
+        0.9599309885968813,
+        0.37793472266144096,
+        0.5430580954219618,
+        -0.9634367186136,
+        1.2049843109511367,
+        -0.176552192057152,
+        -0.20285901518162056,
+        0.2826450778308168
+      ],
+      "actual_full_relative_grasp_position_error_mm": 5.727281527110387e-06,
+      "actual_full_relative_grasp_rotation_error_deg": 1.2074182697257333e-06,
+      "source_relative_right_reference_error_mm": 1.3090348173632135e-06,
+      "source_relative_right_rotation_error_deg": 1.2074182697257333e-06,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 1.051415713254373e-07
+    },
+    {
+      "source_phase": 6,
+      "controls_rad": [
+        0.4034985352403111,
+        -0.027699610912554715,
+        1.28495608253533,
+        1.5839863005551529,
+        0.9599309885968813,
+        0.37793480223019993,
+        0.5430580014156675,
+        -0.9634366983122299,
+        1.2049843412970072,
+        -0.17655209913538483,
+        -0.20285920843466684,
+        0.28264488346627825
+      ],
+      "actual_full_relative_grasp_position_error_mm": 9.039520064877097e-07,
+      "actual_full_relative_grasp_rotation_error_deg": 0.0,
+      "source_relative_right_reference_error_mm": 0.00034047255505669194,
+      "source_relative_right_rotation_error_deg": 1.8070981951380476e-05,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 6.232095273477164e-08
+    },
+    {
+      "source_phase": 12,
+      "controls_rad": [
+        0.40349854155006104,
+        -0.027699616801973005,
+        1.2849560807695652,
+        1.5839862961293658,
+        0.9599309885968813,
+        0.37793479612601716,
+        0.5430580025634056,
+        -0.9634367013379821,
+        1.2049843480640512,
+        -0.1765520970775666,
+        -0.2028591801706427,
+        0.28264490421512023
+      ],
+      "actual_full_relative_grasp_position_error_mm": 8.419719286724243e-07,
+      "actual_full_relative_grasp_rotation_error_deg": 0.0,
+      "source_relative_right_reference_error_mm": 0.00025152363729961404,
+      "source_relative_right_rotation_error_deg": 1.77863817720369e-05,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 4.2441703673049917e-08
+    },
+    {
+      "source_phase": 18,
+      "controls_rad": [
+        0.4034987461784816,
+        -0.027699679722090923,
+        1.2849559731145646,
+        1.5839864148563658,
+        0.9599309885968813,
+        0.3779348383284768,
+        0.5430578828022758,
+        -0.9634367407647133,
+        1.2049845101307346,
+        -0.17655189185240214,
+        -0.20285890355706473,
+        0.2826449799898892
+      ],
+      "actual_full_relative_grasp_position_error_mm": 7.234860914342128e-07,
+      "actual_full_relative_grasp_rotation_error_deg": 0.0,
+      "source_relative_right_reference_error_mm": 0.0005740203922477743,
+      "source_relative_right_rotation_error_deg": 2.489156530189876e-05,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 1.5427823372908768e-07
+    },
+    {
+      "source_phase": 21,
+      "controls_rad": [
+        0.4023868722481937,
+        -0.02805877287682536,
+        1.2858294068814795,
+        1.5821687145332335,
+        0.9599309885968813,
+        0.37700725714305544,
+        0.5444159128482666,
+        -0.9631592398141783,
+        1.2040722022642696,
+        -0.17853230787277766,
+        -0.20343609797661646,
+        0.28278337574743045
+      ],
+      "actual_full_relative_grasp_position_error_mm": 0.006474845702420908,
+      "actual_full_relative_grasp_rotation_error_deg": 0.0014541447077982654,
+      "source_relative_right_reference_error_mm": 3.691542557862534,
+      "source_relative_right_rotation_error_deg": 0.07099301496504169,
+      "minimum_native_bound_margin_deg": 5.729577948292436e-06,
+      "weighted_cost": 5.319259905637328
+    }
+  ],
+  "limitations": "Only5 held samples. Complete human body source is retained in guide data but no native scene/action was created. All native angles stay within original bounds by construction; actual native readback/neutral fists/wrists/geometry/contact/enclosed haft/saved between-key behavior require separate checks. Mathematical closure or low reference residual is not visual or full source arm fidelity."
+}

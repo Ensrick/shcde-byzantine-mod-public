@@ -1,0 +1,23 @@
+{
+  "status": "PASS exact all original source body key/handle times x2; native curve evaluation compared",
+  "source_capture_sha256": "632dbbfd699b113e199785f4de08a8c5e75ec3fe0072ff8fde2ddf8e945b13c5",
+  "retimed_capture_sha256": "0844033734c1b391d3638cbafbd67b8b410307df6d02b608136e63a159427d97",
+  "curves": 802,
+  "keys": 257410,
+  "native_sample_count": 649,
+  "maximum_curve_value_error": 0.0,
+  "source_fps": 30,
+  "native_fps": 60,
+  "source_scene_range": [
+    0,
+    162
+  ],
+  "native_scene_range": [
+    0,
+    324
+  ],
+  "duration_seconds": 5.4,
+  "original_source_action_unchanged": true,
+  "source_sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+  "helper_sha256": "3c85aa44ae85f4400e4c63a8cda4858dee51e109f3260404c714529ab57dc6ec"
+}

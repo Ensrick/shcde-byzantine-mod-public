@@ -1,0 +1,44 @@
+{
+  "status": "UNACCEPTED complete global source-guided arm floor proposal",
+  "floor_goal_pass": true,
+  "phase_count": 325,
+  "source_held_prefix0through48_exact": true,
+  "original_bounds_and2_5degree_step_cap_retained": true,
+  "parameter_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    11
+  ],
+  "amplitude_lo_deg": [
+    -41.04748137293483,
+    -1.3599406963612194e-05,
+    -119.4953092138521,
+    -60.935511140364966,
+    -106.33180335366352,
+    -9.454166205245645e-06
+  ],
+  "amplitude_hi_deg": [
+    145.97288961690813,
+    100.08970010607757,
+    8.79110992993707e-06,
+    41.135000032091945,
+    5.156620153161611e-06,
+    0.00021311499641660887
+  ],
+  "chosen_parameters_deg": [
+    -40.49601558485608,
+    35.232440373315285,
+    3.0615319786288385e-06,
+    25.77569232609331,
+    -76.86512953584689,
+    -3.7245882539374134e-06
+  ],
+  "maximum_control_step_deg": 2.4999992354612273,
+  "minimum_arm_z": -0.002800850041398087,
+  "elapsed_s": 46.59399999992456,
+  "cycles": 2,
+  "limitations": "Full325 source-specific numerical surfaces, exact original limits/temporal cap/held prefix. All649 actual native full geometry/contact/protected-model/body-clock/fists/wrist/grip and saved replay still required. No actor save/model edits."
+}

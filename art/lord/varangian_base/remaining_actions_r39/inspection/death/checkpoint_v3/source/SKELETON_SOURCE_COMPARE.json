@@ -1,0 +1,66 @@
+{
+  "status": "Offline exact-source skeleton comparison; current death actor not built",
+  "protected_current_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "inventory_path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inventory\\INVENTORY.json",
+  "inventory_sha256": "cce8e35d389b4faca4902e0342b962d0322effbace3876e62710f19fab926841",
+  "source_metadata_path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.json",
+  "source_metadata_sha256": "52cedbb75dd975f56422d2ecaa1a0b80b7ced9d2ffb17dd63a23695d7a6c72cc",
+  "source_native_sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+  "main_body_bone_count": 83,
+  "same_names": true,
+  "rest_parent_differences": [],
+  "current_main_body_matrix_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.0005300282500684261
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_first_main_body_matrix_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.0005300282500684261
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "max_world_matrix_difference": 0.0,
+  "limitations": "This compares frozen old source metadata with original current R38 inventory. Same skeleton fields do not certify current outfit deformation, contact, secondary arm retarget, neutral fist/grip or floor/cape. No native loads, edits, saved actor or full-action acceptance."
+}
