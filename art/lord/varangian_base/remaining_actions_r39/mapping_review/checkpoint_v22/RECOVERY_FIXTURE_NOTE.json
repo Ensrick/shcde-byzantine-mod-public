@@ -1,0 +1,8 @@
+{
+  "status": "Corrected controlled recovery-fixture filename failure only; frozen originals unchanged",
+  "failed_local_receipt_sha256": "3c81643045b086a8ec1092cc3f1aa80eea2e74506c12fbf647dd72862b1114a7",
+  "failed_stage": "Second recovery fixture count23 amendment changed filename to v23; FileNotFoundError before negative mutation",
+  "correction": "Expected file count is now read from manifest; original v22 native filename stays explicit",
+  "proof": "RECOVERY_TEST.json: five actual23-file recovery/hash/write-safety cases pass; no native",
+  "native_launches": 0
+}

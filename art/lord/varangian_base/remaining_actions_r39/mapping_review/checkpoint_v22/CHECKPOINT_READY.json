@@ -1,0 +1,196 @@
+{
+  "status": "Finished source/recovery checkpoint only; historical G53/G54 resource refusals preserved",
+  "owner": "lord_remaining_review_r38",
+  "files": [
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/evidence/native_overhead_pending_v22_r1_CLOSURE.json",
+      "sha256": "ca2d916652291e23435d69207badbdc399b91bde7053df4fa47251a3df4e15cd",
+      "bytes": 535
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/evidence/native_overhead_pending_v22_r2_CLOSURE.json",
+      "sha256": "3c9815ae4579107cae2238c8ec9cac3564ad5f2a97781ded26ca263d9161848f",
+      "bytes": 859
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/evidence/pending_regression_v22_r2_RESULT.json",
+      "sha256": "eaf8d1eb5727f675bc23418ea799e73271cdbb77c59d8353fe0325aa36e7acba",
+      "bytes": 2571
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/MANIFEST.json",
+      "sha256": "32754cbb3cdc1feeb2d56102467a6f2435ccb46cffbd230ff806b2a32e22b9b8",
+      "bytes": 18789
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/PEER_REVIEW.json",
+      "sha256": "4fd2ae78dfaa96e31b8ad27478f29c32c2bd49e3874196c10cd871cb8cb8d751",
+      "bytes": 1206
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/README.md",
+      "sha256": "7de608ee506eb60dd22e7a57e4ee73a80f2c4769add4b62c261bb29b25740b24",
+      "bytes": 3608
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/RECOVERY_FIXTURE_NOTE.json",
+      "sha256": "4ea2657b056c6095e6113e240d1d12b7385d4b8186ab38de6f3e1af8961ebacc",
+      "bytes": 574
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/RECOVERY_TEST.json",
+      "sha256": "82e4b4ea0a03f802c3383d16161691b0758e92e35e3b38c5d090aed09a9060a7",
+      "bytes": 756
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/dispatch_overhead_pending_v22_popen.py",
+      "sha256": "bc909c59b26d09064e6e04f94273a97e45500f73d24c352822dbd2db344d1d88",
+      "bytes": 11748
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/dispatch_overhead_pending_v22_popen_r2.py",
+      "sha256": "9dd51d3593512d8dba6dbb8120f44dc3f9b4e93ebdabcabbbdd595f24ad82991",
+      "bytes": 11754
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/dispatch_overhead_pending_v22_popen_r3.py",
+      "sha256": "7527e4654b589cf711855fa7eae569a5e905f4fd990d5e145e72e420511350ec",
+      "bytes": 11754
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/dispatch_overhead_resume_v21_popen_r3.py",
+      "sha256": "d06a30e60861ca50efe85eb92409f52cbe98e0b8ee3261498beadfcd45ac8285",
+      "bytes": 10597
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/freeze_pending_overhead_v22.py",
+      "sha256": "a975e9930d45ced15865cf0e5baa169208a4a6db93569cacee076461ff126b47",
+      "bytes": 3890
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V21_FREEZE.json",
+      "sha256": "4a6586fc6ad3d831d277346ea534c74fac00f4dc67dd94de6a263f2ccc6c16d3",
+      "bytes": 17277
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V21_POPEN_R3_FREEZE.json",
+      "sha256": "dff0504aa0bdcb0e748d911963aff2d27d0713d706d572f73496e423e3bfb585",
+      "bytes": 5988
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V22_FREEZE.json",
+      "sha256": "2eb01afedba91cd851cf2aa8834f938cb7067b3552a8e1cd519495bd508f72c4",
+      "bytes": 21649
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V22_POPEN_FREEZE.json",
+      "sha256": "f435ab6390ecf6dd7a975e7d097504266f35028f78299688db8b846d45fdafb2",
+      "bytes": 10360
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V22_POPEN_R2_FREEZE.json",
+      "sha256": "66bfdc3e8e19f4cf5be157675578b281fcec620889885488e8438182f06cb49d",
+      "bytes": 10984
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/OVERHEAD_V22_POPEN_R3_FREEZE.json",
+      "sha256": "4552991df50f7962b932633f9a277c28aa1f1175afa875e047f4780854378f79",
+      "bytes": 11522
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/pending_contract_v22.py",
+      "sha256": "e880f8ddb5736eeca7bd8ff43730c6d442690bceeff12563bd611b3e539d1904",
+      "bytes": 6332
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/pending_stage_v22.py",
+      "sha256": "84f5cd043bdb5680f671e6fe526ccfe782a43c06e0c448250f556e6f971fc29e",
+      "bytes": 10026
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/PENDING_V22_PEER_REVIEW.json",
+      "sha256": "25f48e1beda0dc4d4d813e45dd374e8e1b914d6b1db0ad379690d069e03966d3",
+      "bytes": 2538
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/PENDING_V22_R2_DELTA.json",
+      "sha256": "ef244c53f81e8573a54c3df3cdd016917d001ac4617f7161d9c1b25bd1162d28",
+      "bytes": 838
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/PENDING_V22_R2_PEER_REVIEW.json",
+      "sha256": "210b7b3e76d5e04ab82b532ce38254c41e300587f5f94bc0e230b5083c03a103",
+      "bytes": 951
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/PENDING_V22_R3_DELTA.json",
+      "sha256": "d9a50604e9c9be29d88a33440e44284aa0f3e95d6bb2bf931a595b153248b6ea",
+      "bytes": 790
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/PENDING_V22_R3_PEER_REVIEW.json",
+      "sha256": "5e73f96a85a8d06e51e50b87d913ba176df9cc0121f56c4ed857779439666532",
+      "bytes": 956
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/prepare_native_pending_v22.py",
+      "sha256": "ba3a66d784397200e5d96748030f7b60f6584702630a798226048e156fdd5aa4",
+      "bytes": 3515
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/prepare_pending_dispatch_v22.py",
+      "sha256": "4426b07ccd1b57b9722b3aff332d8d05270000707452fbefddb9d349f29cd797",
+      "bytes": 4520
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/prepare_v22_pending_output_r2.py",
+      "sha256": "5da50a58376ce2e56fb978b088f8f09d4433bcd314e1bb565ee091a2c0244d34",
+      "bytes": 2678
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/prepare_v22_pending_output_r3.py",
+      "sha256": "82d7bf73efb916f0de51c543911a9cadb4b09602e4b90350a4df5212e4c29fcd",
+      "bytes": 2565
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/resume_overhead_preview_v21.py",
+      "sha256": "11d066fbf6fc26b03e0d6f51df26347d50767f515b4dce5c24d04fb0a197d606",
+      "bytes": 43877
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/stage_overhead_pending_v22.py",
+      "sha256": "bccbc8a0b30fb785a5395434447d2b0df1474d44294b66ebdd9a01e720cb3f41",
+      "bytes": 43720
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/source/test_pending_overhead_v22.py",
+      "sha256": "fafbb57c5a2907373050e4afc9191b18a878068482f724fc61ac0f8896bdcebc",
+      "bytes": 8940
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/test_checkpoint.py",
+      "sha256": "018e4377f442b9bf152ff31457a79a27163445344dde541a4fd5f8df7364b56c",
+      "bytes": 3088
+    },
+    {
+      "path": "art/lord/varangian_base/remaining_actions_r39/mapping_review/checkpoint_v22/validate_restore.py",
+      "sha256": "39ebd4d49baeab795b410d87701fb6b7ac147493a34be2914a01b46d85ed1da2",
+      "bytes": 2621
+    }
+  ],
+  "snapshot_manifest_sha256": "32754cbb3cdc1feeb2d56102467a6f2435ccb46cffbd230ff806b2a32e22b9b8",
+  "recovery_sha256": "82e4b4ea0a03f802c3383d16161691b0758e92e35e3b38c5d090aed09a9060a7",
+  "peer_sha256": "4fd2ae78dfaa96e31b8ad27478f29c32c2bd49e3874196c10cd871cb8cb8d751",
+  "frozen_originals_untouched": true,
+  "historical_G53_G54_saved_stage": false,
+  "historical_G53_G54_movie": false,
+  "new_attempt_requires_separate_actual_receipts": true,
+  "complete_saved181_audit_required_before_preview": true,
+  "commit_method": "Explicit rowcommit whole paths plus one owned additive WORK_LOG row; foreign index/worktree preserved",
+  "native_launches_from_checkpoint": 0
+}

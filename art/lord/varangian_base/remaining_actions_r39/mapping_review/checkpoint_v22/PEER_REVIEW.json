@@ -1,0 +1,18 @@
+{
+  "verdict": "PASS narrow archive hash/privacy/manifest-recovery linkage review only; native scene/audit untested",
+  "reviewer": "lord_remaining_review_r38/v11_polygon_review",
+  "file_count": 28,
+  "payload_bytes": 263734,
+  "manifest_sha256": "32754cbb3cdc1feeb2d56102467a6f2435ccb46cffbd230ff806b2a32e22b9b8",
+  "recovery_receipt_sha256": "82e4b4ea0a03f802c3383d16161691b0758e92e35e3b38c5d090aed09a9060a7",
+  "helper_sha256": "39ebd4d49baeab795b410d87701fb6b7ac147493a34be2914a01b46d85ed1da2",
+  "test_sha256": "018e4377f442b9bf152ff31457a79a27163445344dde541a4fd5f8df7364b56c",
+  "findings": [
+    "All28 snapshot/original-source/evidence hashes independently match; safe source/evidence paths and supported newline/BOM proofs.",
+    "No personal checkout/interpreter paths or credential patterns found.",
+    "Archived recovery receipt matches freshr4 byte for byte and binds current manifest/helper/test; five actual28-file cases recorded without native.",
+    "README correctly treats R3-unlaunched as historical and gives later actual receipts precedence. G53/G54 refusals and absence of saved stage/actor/movie remain explicit."
+  ],
+  "native_launches_by_reviewer": 0,
+  "acceptance": false
+}

@@ -1,0 +1,24 @@
+{
+  "status": "REFUSED/INCOMPLETE; ORIGINAL SOURCE PRESERVED",
+  "owned_pid": 45772,
+  "owned_child_exited": true,
+  "elapsed_seconds": 76.3450743999565,
+  "actual_pre_popen_available_gib": 6.909515380859375,
+  "minimum_available_ram_gib_observed": 1.9232902526855469,
+  "actual_peak_working_set_bytes": 1614991360,
+  "termination": "Owned original Popen child only; available RAM below2GiB reserve",
+  "caller_exit_code": 1,
+  "source_hash_unchanged": true,
+  "clean_resource_outcome": false,
+  "output_files": [
+    "NATIVE_CHANGED_FINGER_NEGATIVE.json",
+    "ORIGINAL_ARM_BASES_REST_CONSTRAINTS.json",
+    "ORIGINAL_NATIVE_NGON_POLYGONS.json",
+    "source_provenance"
+  ],
+  "pending_exists": false,
+  "scene_exists": false,
+  "process_sha256": "0a9ea5b3a2c2806e0d29eee59d84b757f0261d5e57ed2329446a56879b94346e",
+  "stdout_bytes": 0,
+  "stderr_bytes": 0
+}

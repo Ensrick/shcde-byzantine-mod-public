@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED UNLAUNCHED output/package-only derivative; peer review and new root token still required",
+  "original_sha256": "aef3ba55796d06a7020c508f987322ffce2045f1127dfe446e6da6a46e99aa3e",
+  "caller_sha256": "5392d00923be7b4eeb7594e05e7da7771c2cb06d8b58de13055299f0b50fcce7",
+  "original_bytes": 11941,
+  "reverse_replacements_exact_original_bytes": true,
+  "allowed_replacements": [
+    [
+      "native_overhead_pending_v22_r1",
+      "native_overhead_pending_v22_r2"
+    ],
+    [
+      "OVERHEAD_V22_POPEN_FREEZE.json",
+      "OVERHEAD_V22_POPEN_R2_FREEZE.json"
+    ]
+  ],
+  "native_sha256": "e19bcd9ebee46aff9eb60594554ff48e0b7e84ee2061277bac9cd63163399053",
+  "native_freeze_sha256": "461c603c16b4e12a0d8584b7e2ad4693e491a4b24b07d1a9473224432d31bfe1",
+  "schema_and_allguards_unchanged": true,
+  "native_launches": 0
+}

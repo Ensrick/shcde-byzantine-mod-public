@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED UNLAUNCHED unused-output R3 only; peer/new token required",
+  "original_sha256": "5392d00923be7b4eeb7594e05e7da7771c2cb06d8b58de13055299f0b50fcce7",
+  "caller_sha256": "62de058fc8a055c535df9b24dc8d7d5ad59ea92d65ad791f20c1118e4f06f4ed",
+  "original_bytes": 11947,
+  "inverse_raw_bytes_exact": true,
+  "replacements": [
+    [
+      "native_overhead_pending_v22_r2",
+      "native_overhead_pending_v22_r3"
+    ],
+    [
+      "OVERHEAD_V22_POPEN_R2_FREEZE.json",
+      "OVERHEAD_V22_POPEN_R3_FREEZE.json"
+    ]
+  ],
+  "native_sha256": "e19bcd9ebee46aff9eb60594554ff48e0b7e84ee2061277bac9cd63163399053",
+  "native_freeze_sha256": "461c603c16b4e12a0d8584b7e2ad4693e491a4b24b07d1a9473224432d31bfe1",
+  "source_schema_guard_policy_unchanged": true,
+  "native_launches": 0
+}

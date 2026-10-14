@@ -1,0 +1,45 @@
+{
+  "status": "PASS controlled pending transaction/path regression only; no native launch or scene audit",
+  "original_V21_sha256": "30aa7ceacb9783079b3d87bc073a2b3e5c25b5e28a6ebee92cd49adbb0b14d96",
+  "original_R3_sha256": "fc28a9168a83ceac6a9864d7fa6db663adbd63bed04e1a10f9070b39b3654bb9",
+  "frozen_original_hard_paths_unchanged": [
+    "Entire actual_phase",
+    "Entire key insertion/static preservation/entry recovery block",
+    "Original complete181 post-key loop/hard-critical refusal",
+    "command/stable_gate/resource_clean"
+  ],
+  "pending_only_positive": {
+    "status": "PENDING-AUDIT private staged artifact only",
+    "receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\pending_regression_v22_r2\\CONTROLLED_NOT_NATIVE\\PENDING.json",
+    "receipt_sha256": "3d2641d4080744cecb319cbbd7c6a2b7111f6f4cc64caa1e71a2fae21d9c824f",
+    "candidate": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\pending_regression_v22_r2\\CONTROLLED_NOT_NATIVE\\Lord_R39_Overhead_PENDING_AUDIT.blend",
+    "candidate_sha256": "4ae8dfba53810e88b8fd577e6288daab73fd4c2cd9e46c4e98feda5a7f7af9fd",
+    "review_eligible": false,
+    "saved_reopen_complete181": false,
+    "movie_ready": false,
+    "limitation": "Receipt/hash/key coverage checked only; no independent saved reopening, physical action or process success inferred."
+  },
+  "negative_cases": [
+    "wrong source",
+    "wrong plan",
+    "wrong producer",
+    "wrong freeze",
+    "incomplete keys",
+    "incomplete channel181",
+    "changed staged scene hash",
+    "missing current active slot",
+    "unverified actor called REVIEW",
+    "false saved181 audit",
+    "false review eligibility",
+    "false movie eligibility",
+    "changed source evidence",
+    "missing atomic pending receipt",
+    "forbidden REVIEW/RESULT"
+  ],
+  "inputs": {
+    "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\pending_stage_v22.py": "84f5cd043bdb5680f671e6fe526ccfe782a43c06e0c448250f556e6f971fc29e",
+    "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\pending_contract_v22.py": "e880f8ddb5736eeca7bd8ff43730c6d442690bceeff12563bd611b3e539d1904",
+    "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\stage_overhead_pending_v22.py": "e19bcd9ebee46aff9eb60594554ff48e0b7e84ee2061277bac9cd63163399053",
+    "${REPO_JSON}\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\dispatch_overhead_pending_v22_popen.py": "aef3ba55796d06a7020c508f987322ffce2045f1127dfe446e6da6a46e99aa3e"
+  }
+}
