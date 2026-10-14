@@ -664,3 +664,44 @@ physics. Its full body/gear/sewn and cape-target input audit, native bake and
 actual carrier gates are pending. C1, final frozen quarter-time contacts,
 complete multi-angle ON/OFF appearance and author verdict remain OPEN.
 Alert, source scenes, sprites, game/runtime/install and Downloads unchanged.
+
+## Conservative Bounds, Same Full Clock
+
+The first M0 remains input-only, with the last printed hard-target phase360
+clear. Its17:43:06UTC process is explicitly root-interrupted17:59:33UTC for
+performance investigation, not a physics rejection. Exact child39340,
+parent30752, creation/script/output identity and absence of a native bank were
+verified before stopping only that child. Its original helper copies, log,
+exit-1 process receipt and separate interruption reason remain preserved.
+No partial input run is promoted to PASS.
+
+A low-memory profile opens no scene: archived Q start coordinates, P123 hard
+topology and17 actual fixture snapshots.2.172s of checks include1.794s on
+globally separated fixtures, notably the24640-triangle pommel. This is a
+single archived diagnostic, not current T3 pose equality or production timing.
+
+The new conservative broad phase evaluates actual geometry every pose. It
+requires finite nonempty Nx3 arrays and finite nonnegative margin, and rejects
+only strict axis separation beyond margin plus scale-aware numerical slack.
+Hard-only input audit uses ALL hard corners: every tested hard edge/face lies
+inside their box. Carrier checks use ALL actual garment and target points.
+Any target triangle or closed interior lies within its whole point box.
+Self checks, degeneracy, native integer equality and all non-separated target
+checks remain unconditional/unchanged. No positions, topology, contact radius,
+threshold, pin, physics, phase or fixture coverage is changed.
+
+Eighteen bound cases pass, including exact original/new hard-audit results
+over two actual five-frame native fixtures and nine phases each. Seven native
+timing cases, four positive-containment cases and all eighteen hardened
+geometry cases pass. The original broad-phase receipt's overly generic grid
+label is retained; a fresh `bounds_regression_final` receipt correctly says
+synthetic nine-phase equivalence. No production full-grid equivalence is
+claimed from synthetic tests. Independent `run_cloth_review` reads the applied
+code/results and approves the conservative geometry reasoning, with no new
+physics or scene jobs.
+
+Fresh full M0 restarts18:05:31UTC in `dense_t3_m0_bounds`, against the same
+passed dense C0 and exact saved T3 scope, with unchanged Q physics. Every1921
+input/contact phase and all17 actual fixtures remain required. Producer helper
+bytes are held fixed during the job. Complete native output, C1, final frozen
+contacts/appearance and author verdict remain OPEN.

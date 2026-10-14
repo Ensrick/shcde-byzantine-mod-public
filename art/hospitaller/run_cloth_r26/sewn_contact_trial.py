@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from feedback import dump,fit,frame,sha
-from geometry import contacts,segment_gap,self_clearance
+from geometry import bounds_disjoint,contacts,segment_gap,self_clearance
 
 
 def audit(obj,fixtures,out,*,phases=None):
@@ -32,10 +32,16 @@ def audit(obj,fixtures,out,*,phases=None):
         frame(phase)
         points,_=fit.evaluated(obj)
         row=dict(phase=phase,fixtures={})
+        hard_points=[points[i] for i in sorted(hard)]
         for fixture in fixtures:
             target=fit.evaluated(fixture)
-            tree=BVHTree.FromPolygons(*target,all_triangles=True)
             margin=cloth.collision_settings.distance_min+fixture.collision.thickness_outer
+            if bounds_disjoint(hard_points,target[0],margin):
+                row['fixtures'][fixture.name]=dict(margin=margin,vertex_deficits=0,edge_deficits=0,
+                    face_crossings=0,face_deficits=0,contained_vertices=0,implicated_ids=[],
+                    disjoint_actual_bounds=True)
+                continue
+            tree=BVHTree.FromPolygons(*target,all_triangles=True)
             triangles=np.array([[list(target[0][i]) for i in face] for face in target[1]])
             low,high=triangles.min(1),triangles.max(1)
             close=[i for i in hard if tree.find_nearest(points[i])[3]<margin-1e-5]
@@ -54,14 +60,19 @@ def audit(obj,fixtures,out,*,phases=None):
             implicated.update(ids)
             row['fixtures'][fixture.name]=dict(margin=margin,vertex_deficits=len(close),edge_deficits=len(bad_edges),
                 face_crossings=checked['free_crossings'],face_deficits=len(checked['shell_deficits']),
-                contained_vertices=len(checked['contained_free_vertices']),implicated_ids=sorted(ids))
+                contained_vertices=len(checked['contained_free_vertices']),implicated_ids=sorted(ids),
+                disjoint_actual_bounds=False)
         rows.append(row)
         if phase%60==0:
             print('R26 SEWN BODY/GEAR TARGETS',phase,len(implicated),flush=True)
     dump(out,dict(status='PASS hard body/gear targets' if not implicated else 'FAIL hard body/gear targets',
          frames=len(phases),first_phase=float(phases[0]),last_phase=float(phases[-1]),
          fixtures=len(fixtures),hard_vertices=len(hard),hard_edges=len(edges),hard_faces=len(faces),
-         implicated_ids=sorted(implicated),rows=rows,boundary='Actual fixed targets only; soft springs and native cloth require output checks.'))
+         implicated_ids=sorted(implicated),rows=rows,
+         actual_bound_rejections=sum(item['disjoint_actual_bounds'] for row in rows for item in row['fixtures'].values()),
+         boundary='All actual target geometry evaluated each pose. Strict expanded bounds reject only '
+                  'provably separated hard corners/edges/faces; all other checks unchanged. '
+                  'Actual fixed targets only; soft springs and native cloth require output checks.'))
     return implicated,hard
 
 

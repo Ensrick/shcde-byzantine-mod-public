@@ -14,7 +14,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump,fit,frame,prior,sha
 sys.path.insert(0,str(HERE))
-from geometry import segment_gap,contacts,components,inside
+from geometry import bounds_disjoint,segment_gap,contacts,components,inside
 
 
 def checked_carrier(folder,label,stage_sha):
@@ -139,10 +139,13 @@ def freeze_carrier(obj,bank,label,fixtures,out,*,check_step=1.,carrier_prefix='R
             assert error<2e-6,(label,phase,error)
         crossed=self_pairs(*actual)
         target_geometry={o.name:fit.evaluated(o) for o in fixtures}
-        body_gear={name:len(fit.crossings(*actual,*surface)) for name,surface in target_geometry.items()}
-        parts={name:components(*surface) for name,surface in target_geometry.items()}
+        rejected={name:bounds_disjoint(actual[0],surface[0]) for name,surface in target_geometry.items()}
+        body_gear={name:0 if rejected[name] else len(fit.crossings(*actual,*surface))
+                   for name,surface in target_geometry.items()}
+        parts={name:[] if rejected[name] else components(*surface) for name,surface in target_geometry.items()}
         defects=surface_defects(*actual,fixtures,parts=parts)
-        row=dict(phase=phase,self_pairs=len(crossed),body_gear=body_gear,**defects)
+        row=dict(phase=phase,self_pairs=len(crossed),body_gear=body_gear,
+                 disjoint_actual_bounds=sorted(name for name,value in rejected.items() if value),**defects)
         rows.append(row)
         if crossed or any(body_gear.values()) or defects['zero_edges'] or defects['degenerate_triangles'] or any(defects['contained_vertices'].values()) or defects['ambiguous_containment']:
             dump(out,dict(label=label,status='FAIL invalid actual carrier',maximum_world_error=maximum,

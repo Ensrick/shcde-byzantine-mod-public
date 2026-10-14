@@ -13,6 +13,18 @@ from initial_fit import inside as legacy_inside
 from static_isolation import fit
 
 
+def bounds_disjoint(points,target_points,margin=0.):
+    query=np.asarray(points,dtype=np.float64)
+    target=np.asarray(target_points,dtype=np.float64)
+    assert query.ndim==target.ndim==2 and query.shape[1]==target.shape[1]==3
+    assert len(query) and len(target) and np.isfinite(query).all() and np.isfinite(target).all()
+    assert np.isfinite(margin) and margin>=0.
+    scale=max(1.,float(np.abs(query).max()),float(np.abs(target).max()))
+    padding=margin+max(1e-5,64*np.finfo(np.float32).eps*scale)
+    return bool(np.any(target.min(0)>query.max(0)+padding) or
+                np.any(target.max(0)<query.min(0)-padding))
+
+
 def winding_number(triangles,point):
     """Float64 signed solid-angle sum; libigl solid_angle's published formula."""
     v=np.asarray(triangles,dtype=np.float64)-np.asarray(point,dtype=np.float64)
