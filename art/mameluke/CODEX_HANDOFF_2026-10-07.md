@@ -1,6 +1,16 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Current R103 local lamellar fit — native review pending, 2026-10-13
+## Current R104 — relaxed saber idle adoption, 2026-10-13
+
+The author approved the shown R103 local cuff: “Yeah, it looks good, get started
+on the next thing.” See its new exact-scene approval record. Preserve the R103
+native and historical receipts. R104 adopts the complete compatible R98 relaxed
+saber action, whose motion comes from approved R74, onto the unchanged current
+lamellar outfit. Same native rest/control/attachment frames are required. It does
+not recreate motion or edit fingers. Complete saved replay and multi-angle native
+review precede the next action. Parent unit and all wider gates remain open.
+
+## R103 local lamellar fit — shown fit approved, 2026-10-13
 
 Read `CURRENT_CHECKLIST.md` and `design_r103/CURRENT_REVIEW.json` first. The native
 `c5a5ec5d…` fits the existing right bracer rim and original cloth cuff; original
@@ -10,10 +20,10 @@ saved/reopened checks preserve the complete attentive saber idle; fixed altered
 faces versus the whole hand report bracer crossings 87→0 and lining 174→170.
 Remaining lining contacts and original underarm opening are not certified clear.
 Seven saved-native views and the dark before/after gallery are ready. Author
-approval remains pending; R102 is still the approved lamellar baseline. The earlier
+approval is recorded in `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. The earlier
 R103 probes are excluded. No registry promotion, sprites, game install or desktop use.
 
-After author review, carry the current two styles and corrected hand across the
+Carry the current two styles and corrected hand across the
 existing approved source action bank, then audit mounted bow and all variants.
 Do not recreate approved source motion or mistake this local fit for a completed unit.
 
