@@ -12,9 +12,12 @@ references;40 finger bases and all original128 meshes/478 shaders/116 images/28
 actions/3 rigs protected.37 fixed cuff samples reproduce metal0/lining170. Three
 complete3.6s production loops, ten proofs and72-phase matched relaxed comparison
 are self-reviewed. See `design_r105/CURRENT_REVIEW.json` and `SELF_REVIEW.json`.
+Author approved the shown R105 action2026-10-14; see its exact approval JSON.
+R106 next: more moving look-around rest idle, saber pointing down, separate from
+these two approved actions.
 Review is in owned CodexArt `design_r105/review/index.html`. Native remains the
 exact existing R103 file, verified inside its original backup; only new review/
-recipes need a separate checkpoint. Attentive author approval remains pending.
+recipes need a separate checkpoint. Shown attentive action is author approved; wider gates remain open.
 Lining/underarm and wider unit gates remain open; no sprites or game installation.
 
 ## Current R104 — complete relaxed saber idle ready for review, 2026-10-13
