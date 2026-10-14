@@ -79,6 +79,30 @@ if globals().get("_CAPTURED_BODY"):
             return {node.name: b''.join(rows[node.lineno - 1:node.end_lineno])
                     for node in ast.parse(raw).body if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
         prior, current = functions(old), functions(new)
+        #Only these independently reviewed publication bodies may be inverted.
+        #The two pinned failed-aec bodies are byte-identical to prior-a633.
+        reviewed_publication = {
+            'publication_selection_seal': '312e67331bf2962738fcfe087a0b4ff0b4b2aab0592fe2e1823e64917bbe11e1',
+            'batch_phase_bounds': '433ee20708fa87ab68ca50feed149ab3d0bfbb0505bb73dacc99b9549c90b9da',
+            'batch_resource_package_closure': '4d6e2402d3d64fd69874c70494d010f4fe60b1af1fbab1de7a1f9e93a9878c2e',
+        }
+        prior_publication = {
+            'batch_phase_bounds': 'e87311fd6fa29b22c621f4ca0c0b170d06eaab33ae84dc12d8d876cc145b7151',
+            'batch_resource_package_closure': '9ff5ed4b292673a5c39cc072a431499223bee1e2f03790183758a718bd208c23',
+        }
+        require(all(hashlib.sha256(current[name]).hexdigest() == pin
+                    for name, pin in reviewed_publication.items())
+                and all(hashlib.sha256(prior[name]).hexdigest() == pin
+                        for name, pin in prior_publication.items()),
+                'Only exact reviewed publication bodies and pinned prior-a633-equivalent bodies may be inverted')
+        publication_inverse = new
+        helper = current['publication_selection_seal'] + b'\n\n'
+        require(publication_inverse.count(helper) == 1, 'Exact publication helper delimiter/membership differs')
+        publication_inverse = publication_inverse.replace(helper, b'', 1)
+        for name in prior_publication:
+            require(publication_inverse.count(current[name]) == 1, 'Exact publication prior-body replacement membership differs')
+            publication_inverse = publication_inverse.replace(current[name], prior[name], 1)
+        current = functions(publication_inverse)
         require(set(current) - set(prior) == {'batch_candidate_decode', 'batch_result_contract'}
                 and set(prior) <= set(current)
                 and all(prior[name] == current[name] for name in prior if name != 'stored_trace'),
@@ -89,11 +113,13 @@ if globals().get("_CAPTURED_BODY"):
             b"        batch_result_contract(request_rows, result_rows, receipt, log, descriptors, binding)\n"
             b"    result = request_rows, result_rows, receipt, manifest")
         require(expected == current['stored_trace'], 'Exact dispatch diff preserves /1-/2 semantics')
-        restored = new[:new.index(b'def batch_candidate_decode(')] + new[new.index(b'def batch_resource_ledger('):]
+        restored = publication_inverse[:publication_inverse.index(b'def batch_candidate_decode(')] + publication_inverse[publication_inverse.index(b'def batch_resource_ledger('):]
         restored = restored.replace(current['stored_trace'], old_stored)
         require(restored == old, 'Entire guard byte delta exactly new helpers plus /3 dispatch')
         checks.append({'name': 'all-protected-functions-byte-equal-and-exact3-only-dispatch', 'passed': True,
-                       'protectedFunctionClassCount': len(prior) - 1})
+                       'protectedFunctionClassCount': len(prior) - 1,
+                       'reviewedPublicationFunctionLF_SHA256': reviewed_publication,
+                       'restoredPriorPublicationFunctionLF_SHA256': prior_publication})
         for length in (0, 15, 17):
             refused('scalar-retained-payload-length-' + str(length), lambda length=length: g.batch_candidate_decode(bytes(length)))
         evidence, prepared = snapshot['capsule']()

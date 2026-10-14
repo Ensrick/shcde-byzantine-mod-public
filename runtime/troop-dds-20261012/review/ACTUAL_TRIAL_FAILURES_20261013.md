@@ -140,3 +140,23 @@ quotas and reserves. The next full-atlas measurement is being prepared with
 2,100-second whole-run limits, including a 300-second closing reserve. Exact
 caller bindings and actual archive acceptance remain pending. This is a
 bounded measurement proposal, not a completion forecast. No DDS is installed.
+
+The test-only correction was committed in
+`9f40710d2a922d25d754e202e80eef9d8a4f1337`; all eight production-imported
+modules remain byte-identical to the preceding export. Its actual archive run
+passed the first three groups (15, 2 and 44 checks), then the semantic group
+refused an older source-reconstruction assertion. Its 26/18 result counts are
+null, so no complete semantic-group success is claimed. The remaining ten
+groups did not execute. All 3,598 source/runtime closure entries stayed stable;
+preservation receipt:
+`9b2cdf2e6c8c2953344a9498e8331d5a2a42565647a570dfa400a72ecade0431`.
+
+The reconstruction recognizes the initial batch-ledger extension but omits
+the independently reviewed selected-publication helper and its changes to two
+existing functions. The next test-only candidate must pin those three current
+function bodies, restore only the two exact previous bodies and remove only
+the exact new helper before retaining the complete original reconstruction.
+The remaining test groups' strict source assumptions are being audited together.
+Production code and previous archives remain unchanged. Both independent C
+harness and literal-rebind reviews pass conditionally; actual archive success
+and a fresh execution approval are still required. No new atlas run occurred.
