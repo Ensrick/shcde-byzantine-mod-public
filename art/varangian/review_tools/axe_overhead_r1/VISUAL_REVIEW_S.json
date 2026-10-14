@@ -1,0 +1,37 @@
+{
+  "state": "COMPLETE_NATIVE_BANK_SELF_REVIEW",
+  "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+  "opened_banks": {
+    "art/varangian/review/axe_overhead_r1/game_s_bank_01.jpg": "66781948a3abba34db39b05a88219a30ef2e3dc404db799a31cfa4421468e14e",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_02.jpg": "476ae129997cd2e9065c6f23c400d1236df32d42639a7b093c419a728220f320",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_03.jpg": "ccf6db47074c5b36dbcec55359420b7ab5d924b664f70a845877ba8be4edca58",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_04.jpg": "55b67d1960c5770ff183a174de34127ea783a6a8de4df99552f634b8d61bdc53",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_05.jpg": "9ef1ff3e815b2648be1aa1090caac4924af7b06e7724f32ceb5ab5cad94c1280",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_06.jpg": "7b4559c34937e632b9fb08a678b80625151cfe7b4117a0b244764f936e4e8075",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_01.jpg": "b694a4038d1de00d4ce252a4ecbe4e7cee0c8dd0e5781255c7830b2caf9a53c6",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_02.jpg": "ed194665f863fea6cc2226131ffb8723bf040a6d64574db12a040592423980c2",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_03.jpg": "0fa790f3407827a526b76e919d5f667dfd048f0c5a30b5df4639f8ec6b694aab",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_04.jpg": "ed5136940438d5a6b8b147c72639f617c6df122df4a38fb447295ee1e3692be3",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_05.jpg": "5d0de2318eac5e0f61949add56f0beca28759bf6878c81111de6ae3713375f2e",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_06.jpg": "8ba3b41f8a000487f40c5a2ad9fe112addf66be66425c5eca6ea61b4a904abba",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_01.jpg": "67beb7748a8013e366583d3e3431516a0b20bd72d0385dbc16bebeeb34102736",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_02.jpg": "9f2b5c57d414a3b92901cddde45158dbe35f75e70c5539b98b610db9a6127cfd",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_03.jpg": "0c9ab33942421c0057286504bb0347b98d6866bffb23a4cf3706eeee4b432902",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_04.jpg": "cee230879e8c32d75fcd9fbab778dd181a53b447079c5171765d216771da1653",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_05.jpg": "98b7f3ede6b92e4156280f63b32f82fe4e548546b05a3ee281f2cd45188406ed",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_06.jpg": "33f64c9c2560d026878cebd1f4ffaa896e2c4f7c5a59fe49b77a6e8f374f0c84"
+  },
+  "native_frames_inspected": 195,
+  "coverage": "All65 native frames0..64 in each of game/quarter/side opened at original pixels, including recovery and closure; twelve native equipped/unobstructed arm stills opened.",
+  "observations": [
+    "Full high/back windup; planar forward-down delivery accelerates and continues to a low follow-through.",
+    "Original normal fist/rigid grip retained; shield follows corrected left forearm. Native elbow/forearm structure preserved, flat source feet/right step and guard return visible.",
+    "Small dark garment spot appears on right cloak shoulder late in follow-through/recovery. Sleeve/chest numeric failures and raw cloth/joint layers remain OPEN. No physical clothing or clinical anatomy certification.",
+    "Materials/team shield/deep red cloak and source appearance retained."
+  ],
+  "author_review": "PENDING complete motion diagnostic",
+  "limits": [
+    "Chronological native frame-bank inspection, not realtime playback or independent review.",
+    "CPU4-sample420x480 preview. No new Cloth simulation; physical garment fit unresolved."
+  ]
+}

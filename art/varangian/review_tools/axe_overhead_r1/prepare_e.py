@@ -1,0 +1,18 @@
+"""Preserve failed C, rebuild an action profile from independent source bounds."""
+import json,shutil,hashlib
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[3];O=R/'art/varangian/review/axe_overhead_r1';F=O/'failures/build_c';F.mkdir(parents=True,exist_ok=False);sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+paths=[H/n for n in ['build_c.py','migrate_c.py','ATTACK_PROFILE_C.json','check_d.py','pose_d.py']]+[O/n for n in ['candidate_c.blend','build_receipt_c.json','prekey_c.json','manifest_c.json','pose_d.json','human_guard_audit.json']]
+paths += [p for pat in ['build_c*','proof_c*','check_d*'] for p in O.glob(pat) if p.is_file() and p.suffix in ['.json','.log','.err']]
+for p in set(paths):shutil.copy2(p,F/p.name)
+shutil.copytree(O/'proof_c',F/'proof_c')
+(F/'FAILURE_RECEIPT.json').write_text(json.dumps({'state':'FAILED_C_FROZEN','facts':['Saved UI bounds corrected; actual saved/prekey matrices agree.','Independent branch selection causes native pose discontinuities.','Attack calibration ±50deg shoulder twist is unsupported by original human reference (measured−61.7..153.8) or independent sword checkpoint (−171.9..123.0). This is an action-profile design error, not permission to expand a failed trial.','Source armor/cloak/hardware contact increases remain; no source mesh edits.'],'correction_scope':'New fresh source attack calibration frozen before E. Cone175, twist−175..155 from independent source family mechanical coordinates; elbows8..120, roll±90, fixed segments/normal wrists and original fists unchanged. Mechanical frame bounds do not claim clinical ROM. Geometry and visual review still required.','files':{p.name:sha(p) for p in F.iterdir() if p.is_file()}},indent=2)+'\n')
+s=(H/'arm_fk_b.py').read_text().replace('self.lo=np.radians([-175,-175,-50,8,-90]);self.hi=np.radians([175,175,50,120,90])','self.lo=np.radians([-175,-175,profile["shoulder_twist_deg"][0],8,-90]);self.hi=np.radians([175,175,profile["shoulder_twist_deg"][1],120,90])');(H/'arm_fk_e.py').write_text(s)
+s=(H/'guard_regression_b.py').read_text().replace('migrate_b as migrate,arm_fk,','migrate_e as migrate,arm_fk_e as arm_fk,').replace("math.pi/2}),('folded", "math.pi}),('folded").replace('arm.validate(rig,profile)','migrate.validate(rig,profile)').replace('ATTACK_PROFILE.json','ATTACK_PROFILE_E.json').replace('guard_regression.json','guard_regression_e.json');(H/'guard_regression_e.py').write_text(s)
+s=(H/'build_c.py').read_text().replace('migrate_c as migrate,arm_fk_b as arm_fk','migrate_e as migrate,arm_fk_e as arm_fk').replace('candidate_c.blend','candidate_e.blend').replace('ATTACK_PROFILE_C.json','ATTACK_PROFILE_E.json').replace("guard_regression.json","guard_regression_e.json").replace('prekey_c.json','prekey_e.json').replace('build_receipt_c.json','build_receipt_e.json').replace('overhead R1 C','overhead R1 E')
+s=s.replace('weight=enter*leave','weight=enter*leave*.65').replace('5000*max(0.,.055-outward),.04*(q-armstart)','5000*max(0.,.065-outward),8*(q-armstart)')
+a=s.index('  solutions=[model.fit');b=s.index('\n  if t in [0,64]',a);s=s[:a]+'  fitted,cost=model.fit(residual,armstart,180)'+s[b:]
+(H/'build_e.py').write_text(s)
+s=(H/'proof_c.py').read_text().replace('build_receipt_c.json','build_receipt_e.json').replace("proof_c'","proof_e'").replace('proof_receipt_c.json','proof_receipt_e.json');(H/'proof_e.py').write_text(s)
+s=(H/'check_d.py').read_text().replace('import controls,migrate_c,geometry','import controls,migrate_e as migrate_c,geometry').replace('build_receipt_c.json','build_receipt_e.json').replace('prekey_c.json','prekey_e.json').replace('manifest_c.json','manifest_e.json');(H/'check_e.py').write_text(s)
+print('FAILED_C_FROZEN_NEW_SOURCE_PROFILE_PREAUTHOR')

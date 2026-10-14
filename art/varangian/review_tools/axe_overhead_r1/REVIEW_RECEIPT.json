@@ -1,0 +1,1665 @@
+{
+  "state": "COMPLETE_MOTION_DIAGNOSTIC_AUTHOR_PENDING_SLEEVE_FIT_OPEN",
+  "utc": "2026-10-14T00:48:31.436674+00:00",
+  "candidate": "art/varangian/review/axe_overhead_r1/candidate_s.blend",
+  "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+  "source": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+  "source_sha256": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+  "native_sampled_poses": 129,
+  "native_inspected_frames": 195,
+  "opened_banks": 18,
+  "opened_stills": 12,
+  "videos": {
+    "game": {
+      "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+      "file": "overhead_game_s.mp4",
+      "sha256": "be982c697ded4d835efc927ef9df695f0466974e75edb49362509b333a980abf",
+      "fps": 30,
+      "frames": 128,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 4.266666666666667,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 64
+    },
+    "quarter": {
+      "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+      "file": "overhead_quarter_s.mp4",
+      "sha256": "8021982ccf3bc60496a2a64896d962d2ddbf3e837482f4d08752fe0b3162e89b",
+      "fps": 30,
+      "frames": 128,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 4.266666666666667,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 64
+    },
+    "side": {
+      "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+      "file": "overhead_side_s.mp4",
+      "sha256": "fa18bb2931db5737bb4246352e5815c2d7342ea6ece8ea977371e05d48f36215",
+      "fps": 30,
+      "frames": 128,
+      "size": [
+        420,
+        480
+      ],
+      "seconds": 4.266666666666667,
+      "cycle_repetitions": 2,
+      "unique_native_frames": 64
+    }
+  },
+  "kinematics": {
+    "state": "ACTUAL_SAVED_KINEMATIC_DIAGNOSTIC",
+    "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+    "windup_peak_speed_m_s": 4.918526156074471,
+    "delivery_peak_speed_m_s": 13.049307683242885,
+    "delivery": [
+      {
+        "frame": 26.0,
+        "head_speed_m_s": 0.5067228192146718,
+        "out_of_blade_plane_fraction": 0.06414182555198446
+      },
+      {
+        "frame": 26.5,
+        "head_speed_m_s": 1.6496170160913062,
+        "out_of_blade_plane_fraction": 0.01840316612888816
+      },
+      {
+        "frame": 27.0,
+        "head_speed_m_s": 2.2264735463615226,
+        "out_of_blade_plane_fraction": 0.019568071609858635
+      },
+      {
+        "frame": 27.5,
+        "head_speed_m_s": 2.8101013752314286,
+        "out_of_blade_plane_fraction": 0.010175632221907902
+      },
+      {
+        "frame": 28.0,
+        "head_speed_m_s": 3.433531926522113,
+        "out_of_blade_plane_fraction": 0.000984486577076595
+      },
+      {
+        "frame": 28.5,
+        "head_speed_m_s": 4.083655664391655,
+        "out_of_blade_plane_fraction": 5.551396598851217e-05
+      },
+      {
+        "frame": 29.0,
+        "head_speed_m_s": 4.710308584244582,
+        "out_of_blade_plane_fraction": 4.008819481598887e-05
+      },
+      {
+        "frame": 29.5,
+        "head_speed_m_s": 5.317615096805154,
+        "out_of_blade_plane_fraction": 5.594833879080165e-06
+      },
+      {
+        "frame": 30.0,
+        "head_speed_m_s": 5.943518247850112,
+        "out_of_blade_plane_fraction": 6.236452491074143e-05
+      },
+      {
+        "frame": 30.5,
+        "head_speed_m_s": 6.580856516630373,
+        "out_of_blade_plane_fraction": 9.868020906731226e-05
+      },
+      {
+        "frame": 31.0,
+        "head_speed_m_s": 7.222294231558076,
+        "out_of_blade_plane_fraction": 0.00011463270130461343
+      },
+      {
+        "frame": 31.5,
+        "head_speed_m_s": 7.8735057121737055,
+        "out_of_blade_plane_fraction": 0.00010977575785663042
+      },
+      {
+        "frame": 32.0,
+        "head_speed_m_s": 8.52454610758548,
+        "out_of_blade_plane_fraction": 9.148883774620874e-05
+      },
+      {
+        "frame": 32.5,
+        "head_speed_m_s": 9.170248212361809,
+        "out_of_blade_plane_fraction": 7.08827161745132e-05
+      },
+      {
+        "frame": 33.0,
+        "head_speed_m_s": 9.808968393529744,
+        "out_of_blade_plane_fraction": 5.367197616687769e-05
+      },
+      {
+        "frame": 33.5,
+        "head_speed_m_s": 10.448351260014476,
+        "out_of_blade_plane_fraction": 4.5264762966090235e-05
+      },
+      {
+        "frame": 34.0,
+        "head_speed_m_s": 11.085742390863246,
+        "out_of_blade_plane_fraction": 3.437568336423347e-05
+      },
+      {
+        "frame": 34.5,
+        "head_speed_m_s": 11.71507493671174,
+        "out_of_blade_plane_fraction": 2.537876714987395e-05
+      },
+      {
+        "frame": 35.0,
+        "head_speed_m_s": 12.354567035149074,
+        "out_of_blade_plane_fraction": 1.724811272450726e-05
+      },
+      {
+        "frame": 35.5,
+        "head_speed_m_s": 13.049307683242885,
+        "out_of_blade_plane_fraction": 8.922947097521687e-06
+      },
+      {
+        "frame": 36.0,
+        "head_speed_m_s": 12.858671587769974,
+        "out_of_blade_plane_fraction": 2.539521033144558e-06
+      }
+    ],
+    "strike_peak_out_of_plane_fraction": 0.00011463270130461343,
+    "rows": [
+      {
+        "frame": 0.5,
+        "head_speed_m_s": 0.31188563837162386,
+        "out_of_blade_plane_fraction": 0.9974399679688158
+      },
+      {
+        "frame": 1.0,
+        "head_speed_m_s": 0.3264657109192119,
+        "out_of_blade_plane_fraction": 0.9661331508101006
+      },
+      {
+        "frame": 1.5,
+        "head_speed_m_s": 0.36836851786180713,
+        "out_of_blade_plane_fraction": 0.819835141728732
+      },
+      {
+        "frame": 2.0,
+        "head_speed_m_s": 0.4330868754213399,
+        "out_of_blade_plane_fraction": 0.5537650882002072
+      },
+      {
+        "frame": 2.5,
+        "head_speed_m_s": 0.5520258830567671,
+        "out_of_blade_plane_fraction": 0.26041976875424194
+      },
+      {
+        "frame": 3.0,
+        "head_speed_m_s": 0.7475414083883267,
+        "out_of_blade_plane_fraction": 0.08909500004413179
+      },
+      {
+        "frame": 3.5,
+        "head_speed_m_s": 0.9785212711124799,
+        "out_of_blade_plane_fraction": 0.0053143980338506095
+      },
+      {
+        "frame": 4.0,
+        "head_speed_m_s": 1.184332131611749,
+        "out_of_blade_plane_fraction": 0.11891457741981966
+      },
+      {
+        "frame": 4.5,
+        "head_speed_m_s": 1.4197398601059525,
+        "out_of_blade_plane_fraction": 0.18657750292499695
+      },
+      {
+        "frame": 5.0,
+        "head_speed_m_s": 1.684581958201228,
+        "out_of_blade_plane_fraction": 0.2891090341600371
+      },
+      {
+        "frame": 5.5,
+        "head_speed_m_s": 1.8871432527924692,
+        "out_of_blade_plane_fraction": 0.48831445711080534
+      },
+      {
+        "frame": 6.0,
+        "head_speed_m_s": 2.1168440512759132,
+        "out_of_blade_plane_fraction": 0.5779130373820868
+      },
+      {
+        "frame": 6.5,
+        "head_speed_m_s": 2.3721775600826325,
+        "out_of_blade_plane_fraction": 0.5623078332297304
+      },
+      {
+        "frame": 7.0,
+        "head_speed_m_s": 2.6181350987533403,
+        "out_of_blade_plane_fraction": 0.5433223948754613
+      },
+      {
+        "frame": 7.5,
+        "head_speed_m_s": 2.8245151224616993,
+        "out_of_blade_plane_fraction": 0.49983219819371644
+      },
+      {
+        "frame": 8.0,
+        "head_speed_m_s": 3.006586842139595,
+        "out_of_blade_plane_fraction": 0.4362618350121829
+      },
+      {
+        "frame": 8.5,
+        "head_speed_m_s": 3.164283863731754,
+        "out_of_blade_plane_fraction": 0.3484779945907549
+      },
+      {
+        "frame": 9.0,
+        "head_speed_m_s": 3.298021125285064,
+        "out_of_blade_plane_fraction": 0.24039980107551467
+      },
+      {
+        "frame": 9.5,
+        "head_speed_m_s": 3.451120247006119,
+        "out_of_blade_plane_fraction": 0.11024389127170697
+      },
+      {
+        "frame": 10.0,
+        "head_speed_m_s": 3.6679102056288904,
+        "out_of_blade_plane_fraction": 0.05588415983670975
+      },
+      {
+        "frame": 10.5,
+        "head_speed_m_s": 3.9849574467265128,
+        "out_of_blade_plane_fraction": 0.22477581200733862
+      },
+      {
+        "frame": 11.0,
+        "head_speed_m_s": 4.362071214695672,
+        "out_of_blade_plane_fraction": 0.3566781569381033
+      },
+      {
+        "frame": 11.5,
+        "head_speed_m_s": 4.708066166396394,
+        "out_of_blade_plane_fraction": 0.4608840279564926
+      },
+      {
+        "frame": 12.0,
+        "head_speed_m_s": 4.849577712623201,
+        "out_of_blade_plane_fraction": 0.5177234380358704
+      },
+      {
+        "frame": 12.5,
+        "head_speed_m_s": 4.845681774254072,
+        "out_of_blade_plane_fraction": 0.5486948488210627
+      },
+      {
+        "frame": 13.0,
+        "head_speed_m_s": 4.918526156074471,
+        "out_of_blade_plane_fraction": 0.6014759413456605
+      },
+      {
+        "frame": 13.5,
+        "head_speed_m_s": 4.6443787034828485,
+        "out_of_blade_plane_fraction": 0.6206340726934017
+      },
+      {
+        "frame": 14.0,
+        "head_speed_m_s": 4.068458514123725,
+        "out_of_blade_plane_fraction": 0.6168539075842218
+      },
+      {
+        "frame": 14.5,
+        "head_speed_m_s": 3.4693250826273596,
+        "out_of_blade_plane_fraction": 0.6390373118977808
+      },
+      {
+        "frame": 15.0,
+        "head_speed_m_s": 2.7448125577260503,
+        "out_of_blade_plane_fraction": 0.6756000740900894
+      },
+      {
+        "frame": 15.5,
+        "head_speed_m_s": 2.0720728531342414,
+        "out_of_blade_plane_fraction": 0.7336317507668393
+      },
+      {
+        "frame": 16.0,
+        "head_speed_m_s": 1.6630072615871592,
+        "out_of_blade_plane_fraction": 0.8011978600340243
+      },
+      {
+        "frame": 16.5,
+        "head_speed_m_s": 1.6488871195896722,
+        "out_of_blade_plane_fraction": 0.8108721486333751
+      },
+      {
+        "frame": 17.0,
+        "head_speed_m_s": 1.7625423792484274,
+        "out_of_blade_plane_fraction": 0.8060853995257401
+      },
+      {
+        "frame": 17.5,
+        "head_speed_m_s": 1.4264875561998829,
+        "out_of_blade_plane_fraction": 0.8679100349359649
+      },
+      {
+        "frame": 18.0,
+        "head_speed_m_s": 1.7229249012368921,
+        "out_of_blade_plane_fraction": 0.8208695282337137
+      },
+      {
+        "frame": 18.5,
+        "head_speed_m_s": 1.771665365929695,
+        "out_of_blade_plane_fraction": 0.755043539301163
+      },
+      {
+        "frame": 19.0,
+        "head_speed_m_s": 1.704229729307429,
+        "out_of_blade_plane_fraction": 0.42190527723386007
+      },
+      {
+        "frame": 19.5,
+        "head_speed_m_s": 1.5993782697379322,
+        "out_of_blade_plane_fraction": 0.4601935571162492
+      },
+      {
+        "frame": 20.0,
+        "head_speed_m_s": 1.5610348792420123,
+        "out_of_blade_plane_fraction": 0.6706560909204096
+      },
+      {
+        "frame": 20.5,
+        "head_speed_m_s": 1.4680212611120536,
+        "out_of_blade_plane_fraction": 0.7545516030039003
+      },
+      {
+        "frame": 21.0,
+        "head_speed_m_s": 1.1801168149462762,
+        "out_of_blade_plane_fraction": 0.8026084226956406
+      },
+      {
+        "frame": 21.5,
+        "head_speed_m_s": 1.1418614333313744,
+        "out_of_blade_plane_fraction": 0.8669819397502991
+      },
+      {
+        "frame": 22.0,
+        "head_speed_m_s": 1.151025813405342,
+        "out_of_blade_plane_fraction": 0.8338124066448981
+      },
+      {
+        "frame": 22.5,
+        "head_speed_m_s": 1.0781643666934255,
+        "out_of_blade_plane_fraction": 0.7903349752061379
+      },
+      {
+        "frame": 23.0,
+        "head_speed_m_s": 0.9451819222329142,
+        "out_of_blade_plane_fraction": 0.7290905473571232
+      },
+      {
+        "frame": 23.5,
+        "head_speed_m_s": 0.8127698662649708,
+        "out_of_blade_plane_fraction": 0.6388463371743833
+      },
+      {
+        "frame": 24.0,
+        "head_speed_m_s": 0.7071674057009623,
+        "out_of_blade_plane_fraction": 0.5273746026510263
+      },
+      {
+        "frame": 24.5,
+        "head_speed_m_s": 0.6059092480856425,
+        "out_of_blade_plane_fraction": 0.3733815170770167
+      },
+      {
+        "frame": 25.0,
+        "head_speed_m_s": 0.5603045333462121,
+        "out_of_blade_plane_fraction": 0.15432477207156098
+      },
+      {
+        "frame": 25.5,
+        "head_speed_m_s": 0.5824273898475433,
+        "out_of_blade_plane_fraction": 0.016430950300442608
+      },
+      {
+        "frame": 26.0,
+        "head_speed_m_s": 0.5067228192146718,
+        "out_of_blade_plane_fraction": 0.06414182555198446
+      },
+      {
+        "frame": 26.5,
+        "head_speed_m_s": 1.6496170160913062,
+        "out_of_blade_plane_fraction": 0.01840316612888816
+      },
+      {
+        "frame": 27.0,
+        "head_speed_m_s": 2.2264735463615226,
+        "out_of_blade_plane_fraction": 0.019568071609858635
+      },
+      {
+        "frame": 27.5,
+        "head_speed_m_s": 2.8101013752314286,
+        "out_of_blade_plane_fraction": 0.010175632221907902
+      },
+      {
+        "frame": 28.0,
+        "head_speed_m_s": 3.433531926522113,
+        "out_of_blade_plane_fraction": 0.000984486577076595
+      },
+      {
+        "frame": 28.5,
+        "head_speed_m_s": 4.083655664391655,
+        "out_of_blade_plane_fraction": 5.551396598851217e-05
+      },
+      {
+        "frame": 29.0,
+        "head_speed_m_s": 4.710308584244582,
+        "out_of_blade_plane_fraction": 4.008819481598887e-05
+      },
+      {
+        "frame": 29.5,
+        "head_speed_m_s": 5.317615096805154,
+        "out_of_blade_plane_fraction": 5.594833879080165e-06
+      },
+      {
+        "frame": 30.0,
+        "head_speed_m_s": 5.943518247850112,
+        "out_of_blade_plane_fraction": 6.236452491074143e-05
+      },
+      {
+        "frame": 30.5,
+        "head_speed_m_s": 6.580856516630373,
+        "out_of_blade_plane_fraction": 9.868020906731226e-05
+      },
+      {
+        "frame": 31.0,
+        "head_speed_m_s": 7.222294231558076,
+        "out_of_blade_plane_fraction": 0.00011463270130461343
+      },
+      {
+        "frame": 31.5,
+        "head_speed_m_s": 7.8735057121737055,
+        "out_of_blade_plane_fraction": 0.00010977575785663042
+      },
+      {
+        "frame": 32.0,
+        "head_speed_m_s": 8.52454610758548,
+        "out_of_blade_plane_fraction": 9.148883774620874e-05
+      },
+      {
+        "frame": 32.5,
+        "head_speed_m_s": 9.170248212361809,
+        "out_of_blade_plane_fraction": 7.08827161745132e-05
+      },
+      {
+        "frame": 33.0,
+        "head_speed_m_s": 9.808968393529744,
+        "out_of_blade_plane_fraction": 5.367197616687769e-05
+      },
+      {
+        "frame": 33.5,
+        "head_speed_m_s": 10.448351260014476,
+        "out_of_blade_plane_fraction": 4.5264762966090235e-05
+      },
+      {
+        "frame": 34.0,
+        "head_speed_m_s": 11.085742390863246,
+        "out_of_blade_plane_fraction": 3.437568336423347e-05
+      },
+      {
+        "frame": 34.5,
+        "head_speed_m_s": 11.71507493671174,
+        "out_of_blade_plane_fraction": 2.537876714987395e-05
+      },
+      {
+        "frame": 35.0,
+        "head_speed_m_s": 12.354567035149074,
+        "out_of_blade_plane_fraction": 1.724811272450726e-05
+      },
+      {
+        "frame": 35.5,
+        "head_speed_m_s": 13.049307683242885,
+        "out_of_blade_plane_fraction": 8.922947097521687e-06
+      },
+      {
+        "frame": 36.0,
+        "head_speed_m_s": 12.858671587769974,
+        "out_of_blade_plane_fraction": 2.539521033144558e-06
+      },
+      {
+        "frame": 36.5,
+        "head_speed_m_s": 11.701239118520688,
+        "out_of_blade_plane_fraction": 6.714369641199654e-07
+      },
+      {
+        "frame": 37.0,
+        "head_speed_m_s": 9.997134729703825,
+        "out_of_blade_plane_fraction": 6.930305129592185e-08
+      },
+      {
+        "frame": 37.5,
+        "head_speed_m_s": 8.424897341522076,
+        "out_of_blade_plane_fraction": 3.256966769699781e-06
+      },
+      {
+        "frame": 38.0,
+        "head_speed_m_s": 6.987913671251605,
+        "out_of_blade_plane_fraction": 5.914907801484882e-06
+      },
+      {
+        "frame": 38.5,
+        "head_speed_m_s": 5.682181720107259,
+        "out_of_blade_plane_fraction": 5.422071646935042e-06
+      },
+      {
+        "frame": 39.0,
+        "head_speed_m_s": 4.507363432859815,
+        "out_of_blade_plane_fraction": 4.5884826218112015e-06
+      },
+      {
+        "frame": 39.5,
+        "head_speed_m_s": 3.4775285874870443,
+        "out_of_blade_plane_fraction": 9.584838963305001e-06
+      },
+      {
+        "frame": 40.0,
+        "head_speed_m_s": 2.585466160365382,
+        "out_of_blade_plane_fraction": 1.0757909146879159e-05
+      },
+      {
+        "frame": 40.5,
+        "head_speed_m_s": 1.8223880641272021,
+        "out_of_blade_plane_fraction": 1.3032236193466635e-05
+      },
+      {
+        "frame": 41.0,
+        "head_speed_m_s": 1.200185788219379,
+        "out_of_blade_plane_fraction": 1.7773956322524836e-05
+      },
+      {
+        "frame": 41.5,
+        "head_speed_m_s": 0.7185555657197527,
+        "out_of_blade_plane_fraction": 1.2879686892169427e-05
+      },
+      {
+        "frame": 42.0,
+        "head_speed_m_s": 0.374091622996304,
+        "out_of_blade_plane_fraction": 1.8071777084655633e-05
+      },
+      {
+        "frame": 42.5,
+        "head_speed_m_s": 0.16635139905006974,
+        "out_of_blade_plane_fraction": 2.9952923828929456e-05
+      },
+      {
+        "frame": 43.0,
+        "head_speed_m_s": 0.019991890969394143,
+        "out_of_blade_plane_fraction": null
+      },
+      {
+        "frame": 43.5,
+        "head_speed_m_s": 0.3195490419743545,
+        "out_of_blade_plane_fraction": 0.392854940456277
+      },
+      {
+        "frame": 44.0,
+        "head_speed_m_s": 0.933140571399575,
+        "out_of_blade_plane_fraction": 0.38898086577371954
+      },
+      {
+        "frame": 44.5,
+        "head_speed_m_s": 1.7582206497722577,
+        "out_of_blade_plane_fraction": 0.3796847451830457
+      },
+      {
+        "frame": 45.0,
+        "head_speed_m_s": 2.631355891495871,
+        "out_of_blade_plane_fraction": 0.364456527866452
+      },
+      {
+        "frame": 45.5,
+        "head_speed_m_s": 3.4119645788744526,
+        "out_of_blade_plane_fraction": 0.34183402983581335
+      },
+      {
+        "frame": 46.0,
+        "head_speed_m_s": 4.003361485804754,
+        "out_of_blade_plane_fraction": 0.31188291568613663
+      },
+      {
+        "frame": 46.5,
+        "head_speed_m_s": 4.352632695191667,
+        "out_of_blade_plane_fraction": 0.27449392006425877
+      },
+      {
+        "frame": 47.0,
+        "head_speed_m_s": 4.43751512435908,
+        "out_of_blade_plane_fraction": 0.23261619749835513
+      },
+      {
+        "frame": 47.5,
+        "head_speed_m_s": 4.285296368185448,
+        "out_of_blade_plane_fraction": 0.180944740625738
+      },
+      {
+        "frame": 48.0,
+        "head_speed_m_s": 3.954923865799297,
+        "out_of_blade_plane_fraction": 0.11275669955116756
+      },
+      {
+        "frame": 48.5,
+        "head_speed_m_s": 3.5215394195888265,
+        "out_of_blade_plane_fraction": 0.030506192224473483
+      },
+      {
+        "frame": 49.0,
+        "head_speed_m_s": 3.0209969749188885,
+        "out_of_blade_plane_fraction": 0.05758515736883295
+      },
+      {
+        "frame": 49.5,
+        "head_speed_m_s": 2.534333932233166,
+        "out_of_blade_plane_fraction": 0.14981475920624748
+      },
+      {
+        "frame": 50.0,
+        "head_speed_m_s": 2.064920305524453,
+        "out_of_blade_plane_fraction": 0.2392242394436347
+      },
+      {
+        "frame": 50.5,
+        "head_speed_m_s": 1.5717203778871365,
+        "out_of_blade_plane_fraction": 0.31784254175014615
+      },
+      {
+        "frame": 51.0,
+        "head_speed_m_s": 1.204531065962925,
+        "out_of_blade_plane_fraction": 0.4069870133195167
+      },
+      {
+        "frame": 51.5,
+        "head_speed_m_s": 1.049244847765869,
+        "out_of_blade_plane_fraction": 0.47777673903677664
+      },
+      {
+        "frame": 52.0,
+        "head_speed_m_s": 1.1822996053188914,
+        "out_of_blade_plane_fraction": 0.5573899358756438
+      },
+      {
+        "frame": 52.5,
+        "head_speed_m_s": 1.6209450668900947,
+        "out_of_blade_plane_fraction": 0.7276100747673117
+      },
+      {
+        "frame": 53.0,
+        "head_speed_m_s": 2.0939085649134466,
+        "out_of_blade_plane_fraction": 0.7727423522508574
+      },
+      {
+        "frame": 53.5,
+        "head_speed_m_s": 2.592614595306616,
+        "out_of_blade_plane_fraction": 0.6827574329777004
+      },
+      {
+        "frame": 54.0,
+        "head_speed_m_s": 3.228042334818717,
+        "out_of_blade_plane_fraction": 0.5851248285114066
+      },
+      {
+        "frame": 54.5,
+        "head_speed_m_s": 3.9034908874949408,
+        "out_of_blade_plane_fraction": 0.498142812928701
+      },
+      {
+        "frame": 55.0,
+        "head_speed_m_s": 4.502004984987988,
+        "out_of_blade_plane_fraction": 0.40247709591553
+      },
+      {
+        "frame": 55.5,
+        "head_speed_m_s": 4.606262366904123,
+        "out_of_blade_plane_fraction": 0.2878463580732011
+      },
+      {
+        "frame": 56.0,
+        "head_speed_m_s": 4.277436115717684,
+        "out_of_blade_plane_fraction": 0.13533249690379898
+      },
+      {
+        "frame": 56.5,
+        "head_speed_m_s": 4.058538309334044,
+        "out_of_blade_plane_fraction": 0.05784272105066916
+      },
+      {
+        "frame": 57.0,
+        "head_speed_m_s": 3.9907777778604823,
+        "out_of_blade_plane_fraction": 0.09090441564018155
+      },
+      {
+        "frame": 57.5,
+        "head_speed_m_s": 3.82473060507763,
+        "out_of_blade_plane_fraction": 0.13562617102474092
+      },
+      {
+        "frame": 58.0,
+        "head_speed_m_s": 3.545367324234702,
+        "out_of_blade_plane_fraction": 0.18684723466240313
+      },
+      {
+        "frame": 58.5,
+        "head_speed_m_s": 3.1830870320085376,
+        "out_of_blade_plane_fraction": 0.245767592370635
+      },
+      {
+        "frame": 59.0,
+        "head_speed_m_s": 2.771861600432777,
+        "out_of_blade_plane_fraction": 0.30947608576515834
+      },
+      {
+        "frame": 59.5,
+        "head_speed_m_s": 2.3438792569350713,
+        "out_of_blade_plane_fraction": 0.3796638851779546
+      },
+      {
+        "frame": 60.0,
+        "head_speed_m_s": 1.9237353534688844,
+        "out_of_blade_plane_fraction": 0.4566724288498911
+      },
+      {
+        "frame": 60.5,
+        "head_speed_m_s": 1.5320726797402957,
+        "out_of_blade_plane_fraction": 0.5375845981238077
+      },
+      {
+        "frame": 61.0,
+        "head_speed_m_s": 1.1829461468844518,
+        "out_of_blade_plane_fraction": 0.6147980966203536
+      },
+      {
+        "frame": 61.5,
+        "head_speed_m_s": 0.8724576952928064,
+        "out_of_blade_plane_fraction": 0.6893821776318354
+      },
+      {
+        "frame": 62.0,
+        "head_speed_m_s": 0.6059254665053293,
+        "out_of_blade_plane_fraction": 0.7551211629574673
+      },
+      {
+        "frame": 62.5,
+        "head_speed_m_s": 0.3850307553537876,
+        "out_of_blade_plane_fraction": 0.8067636248415545
+      },
+      {
+        "frame": 63.0,
+        "head_speed_m_s": 0.21180317509698865,
+        "out_of_blade_plane_fraction": 0.8479858140742389
+      },
+      {
+        "frame": 63.5,
+        "head_speed_m_s": 0.17252655970640612,
+        "out_of_blade_plane_fraction": 0.8919447571131035
+      }
+    ],
+    "limits": [
+      "Native saved model point(0,.20,.55) on axe head, central finite difference at60Hz; not collision timing, physical dynamics or an independent biomechanics certificate.",
+      "Acceleration and blade presentation require complete native visual inspection; these diagnostics do not approve motion."
+    ]
+  },
+  "native_check_state": "CHECK_FAILED",
+  "native_check_failures": [
+    "Actual mixed elbow/chest contact"
+  ],
+  "visual_self_review": {
+    "state": "COMPLETE_NATIVE_BANK_SELF_REVIEW",
+    "candidate_sha256": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+    "opened_banks": {
+      "art/varangian/review/axe_overhead_r1/game_s_bank_01.jpg": "66781948a3abba34db39b05a88219a30ef2e3dc404db799a31cfa4421468e14e",
+      "art/varangian/review/axe_overhead_r1/game_s_bank_02.jpg": "476ae129997cd2e9065c6f23c400d1236df32d42639a7b093c419a728220f320",
+      "art/varangian/review/axe_overhead_r1/game_s_bank_03.jpg": "ccf6db47074c5b36dbcec55359420b7ab5d924b664f70a845877ba8be4edca58",
+      "art/varangian/review/axe_overhead_r1/game_s_bank_04.jpg": "55b67d1960c5770ff183a174de34127ea783a6a8de4df99552f634b8d61bdc53",
+      "art/varangian/review/axe_overhead_r1/game_s_bank_05.jpg": "9ef1ff3e815b2648be1aa1090caac4924af7b06e7724f32ceb5ab5cad94c1280",
+      "art/varangian/review/axe_overhead_r1/game_s_bank_06.jpg": "7b4559c34937e632b9fb08a678b80625151cfe7b4117a0b244764f936e4e8075",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_01.jpg": "b694a4038d1de00d4ce252a4ecbe4e7cee0c8dd0e5781255c7830b2caf9a53c6",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_02.jpg": "ed194665f863fea6cc2226131ffb8723bf040a6d64574db12a040592423980c2",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_03.jpg": "0fa790f3407827a526b76e919d5f667dfd048f0c5a30b5df4639f8ec6b694aab",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_04.jpg": "ed5136940438d5a6b8b147c72639f617c6df122df4a38fb447295ee1e3692be3",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_05.jpg": "5d0de2318eac5e0f61949add56f0beca28759bf6878c81111de6ae3713375f2e",
+      "art/varangian/review/axe_overhead_r1/quarter_s_bank_06.jpg": "8ba3b41f8a000487f40c5a2ad9fe112addf66be66425c5eca6ea61b4a904abba",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_01.jpg": "67beb7748a8013e366583d3e3431516a0b20bd72d0385dbc16bebeeb34102736",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_02.jpg": "9f2b5c57d414a3b92901cddde45158dbe35f75e70c5539b98b610db9a6127cfd",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_03.jpg": "0c9ab33942421c0057286504bb0347b98d6866bffb23a4cf3706eeee4b432902",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_04.jpg": "cee230879e8c32d75fcd9fbab778dd181a53b447079c5171765d216771da1653",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_05.jpg": "98b7f3ede6b92e4156280f63b32f82fe4e548546b05a3ee281f2cd45188406ed",
+      "art/varangian/review/axe_overhead_r1/side_s_bank_06.jpg": "33f64c9c2560d026878cebd1f4ffaa896e2c4f7c5a59fe49b77a6e8f374f0c84"
+    },
+    "native_frames_inspected": 195,
+    "coverage": "All65 native frames0..64 in each of game/quarter/side opened at original pixels, including recovery and closure; twelve native equipped/unobstructed arm stills opened.",
+    "observations": [
+      "Full high/back windup; planar forward-down delivery accelerates and continues to a low follow-through.",
+      "Original normal fist/rigid grip retained; shield follows corrected left forearm. Native elbow/forearm structure preserved, flat source feet/right step and guard return visible.",
+      "Small dark garment spot appears on right cloak shoulder late in follow-through/recovery. Sleeve/chest numeric failures and raw cloth/joint layers remain OPEN. No physical clothing or clinical anatomy certification.",
+      "Materials/team shield/deep red cloak and source appearance retained."
+    ],
+    "author_review": "PENDING complete motion diagnostic",
+    "limits": [
+      "Chronological native frame-bank inspection, not realtime playback or independent review.",
+      "CPU4-sample420x480 preview. No new Cloth simulation; physical garment fit unresolved."
+    ]
+  },
+  "limits": [
+    "129 actual saved half-frame poses; named triangle crossings, no continuous collision/solid containment certification.",
+    "Original normal wrist/finger channels and pure fist skin protected. Frozen attack-specific hinge/cone/roll/property bounds, not universal clinical ROM.",
+    "Inherited source garment sleeve layering disclosed separately from body surface contacts.",
+    "Cloak fitted kinematic chest attachment retained; no new cloth simulation.",
+    "All source mesh/material/image payload and bind hierarchy checked.",
+    "Raw cloak/arm-joint garment crossings remain disclosed separately. Zero true-body crossings is not proof of cloth clearance or physical draping; complete visual review required and clothing-layer physical fit stays pending.",
+    "Author review pending; no sprite/export/install/runtime/game/desktop changes.",
+    "Physical sleeve/cloth fit unresolved; complete motion review only. No closure or export/install gate.",
+    "Self-inspected native frame banks; no independent review/realtime video playback."
+  ],
+  "author_review": "PENDING",
+  "deployment": "NONE",
+  "files": {
+    "art/varangian/review/axe_overhead_r1/blend_s.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/blend_s.log": "fa946d977e814ec749cd89e55688eac06412848c9d5bbfe76c92a50d7649baa5",
+    "art/varangian/review/axe_overhead_r1/blend_s_worker.json": "b3c2275a91f0cfc9335f8483865a64f43126045cbdacb2221db07c53c009c00f",
+    "art/varangian/review/axe_overhead_r1/build_a.err": "31067b8d861b39bb6a188bca02c7d041fe974f9ba9f21e60fba89440ca7676eb",
+    "art/varangian/review/axe_overhead_r1/build_a.log": "999552fac6c856ece2a5fba0ca62b2e8fe3a146916cb2f8a5f081ec96277c6a1",
+    "art/varangian/review/axe_overhead_r1/build_a_worker.json": "f7a17c24f4de2100799e622296dbf4b87f90fc930d1cd2b120c557e330d01a01",
+    "art/varangian/review/axe_overhead_r1/build_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/build_b.log": "f7fc3750e72441816fad6998c892e68cffb85ab1c0b2339a699f291f584e2d6a",
+    "art/varangian/review/axe_overhead_r1/build_b_worker.json": "370d38ee7a7ee3ebb87e9b9884b2f32f1aa7446452a17d8461737f30204d3ad9",
+    "art/varangian/review/axe_overhead_r1/build_c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/build_c.log": "7a0ee6f6fd099ed06494f0c6d22ab713cb1a9dadabba62570a5ad061fad3a594",
+    "art/varangian/review/axe_overhead_r1/build_c_worker.json": "b12bbf362bf87951c53a0e9ed4c990a1ce9b6cc006e11c22c8a12d65b4b00e5c",
+    "art/varangian/review/axe_overhead_r1/build_e.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/build_e.log": "b357c8f6a80bd89e703c261727989c49a8c8680fce7155cfde9e7ef15edc6ba4",
+    "art/varangian/review/axe_overhead_r1/build_e_worker.json": "b7309687be1574595bc05363a4ec79d3042cfd8d2e4985beed65777dbe4b1a81",
+    "art/varangian/review/axe_overhead_r1/build_f.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/build_f.log": "e3bd73b1a41ccc57d6cfff94bacb38c3f8bf031f95743bdea5229c277b8724e5",
+    "art/varangian/review/axe_overhead_r1/build_f_worker.json": "fa6d88564674f2bdb4aca8bb46f4f187b621d831ccd5c4f6d6e64e03f3fd75b2",
+    "art/varangian/review/axe_overhead_r1/build_i.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/build_i.log": "11eb315f0ee54faf9a8f39485e41bd54753e03acda59d3fd427a6ec717f6d0c0",
+    "art/varangian/review/axe_overhead_r1/build_i_worker.json": "6e7f54275909647e8c062a6cb43fd5bc3e79dd12c45f8c6cb3186bd8ad48899a",
+    "art/varangian/review/axe_overhead_r1/build_receipt_b.json": "27ccad89d55e93666034ba423866a32a9500a22ee26d2d8e39f2d788871a24b3",
+    "art/varangian/review/axe_overhead_r1/build_receipt_c.json": "7494ecebd57d9d5facf6ef02a993c0243d0b0aa1ee2c900f71a3f8cebbb0806f",
+    "art/varangian/review/axe_overhead_r1/build_receipt_e.json": "2ccfbbdc1de8e80846a6257b1bb96e366c362933cca94ffc7d99fc99182a9ae5",
+    "art/varangian/review/axe_overhead_r1/build_receipt_f.json": "d452dcb87068bccad979ec80198a513073235e741c9254238057e26ca4b6ec04",
+    "art/varangian/review/axe_overhead_r1/build_receipt_g.json": "62295611d4e27dc1158ca88abebc73991c049bf4da48c50e27c7473b3736c021",
+    "art/varangian/review/axe_overhead_r1/build_receipt_i.json": "f4142ffe3d02affbdea7c895b4a9d9e3e5969e1c13fdb2f771fd5f7f7e54cc87",
+    "art/varangian/review/axe_overhead_r1/build_receipt_l.json": "98cbc484a952d44c536a7ec2ac740bf4a61b7193c69d76c92599791844254a72",
+    "art/varangian/review/axe_overhead_r1/build_receipt_m.json": "054c24adb010272c76ae61d212739c20ed01acc00ad0feb9046811ab30ee8dcc",
+    "art/varangian/review/axe_overhead_r1/build_receipt_p.json": "b45541f387476e719072501d0bfce09be23d17932f3d50921e237b03ceb83dbb",
+    "art/varangian/review/axe_overhead_r1/build_receipt_q.json": "1c7ae2674054cccbf9eee38ea73b092c6a18e96efb570920b2f83907dde47f7e",
+    "art/varangian/review/axe_overhead_r1/build_receipt_r.json": "8f99965c51cb467d4b02430d1b7b8fcbcab9ae33686a6a10532dcfa2fb43236d",
+    "art/varangian/review/axe_overhead_r1/build_receipt_s.json": "0ec115baeef44d4fb630e84622570548c7cd8447c1a969228975a6dd44347607",
+    "art/varangian/review/axe_overhead_r1/calibrate.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/calibrate.log": "3af2761dc74d6763ef11da20b908108fbae3747bec98e51ee3d5d04e66e51617",
+    "art/varangian/review/axe_overhead_r1/calibrate_worker.json": "10e011916e1a9a7421c20674179f7633479826c0285c4b06443ea1170330a18c",
+    "art/varangian/review/axe_overhead_r1/calibration.json": "ee6c4655fff7a29af96b126fecd27133641b49bf386bab3131828d425b3186b8",
+    "art/varangian/review/axe_overhead_r1/candidate_s.blend": "830605c64480aff98a5496f10b1b97c4ea243e7212795f854e5f4b5d68aec4a4",
+    "art/varangian/review/axe_overhead_r1/check_c.err": "936d14ac9df5d42970c76a5f3576872d8422b0bd2b12a39e2da5430ca668379a",
+    "art/varangian/review/axe_overhead_r1/check_c.log": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+    "art/varangian/review/axe_overhead_r1/check_c_worker.json": "87ccc97e8cb28b3e1774883c967d37351265910dd7e96300de8810f03c1e1e31",
+    "art/varangian/review/axe_overhead_r1/check_d.err": "22ab91007ff5a4cd8e813117f5b33d26c59864a5501bba195d73fefaf0613e12",
+    "art/varangian/review/axe_overhead_r1/check_d.log": "173e9f2dd4807d35848aed0d29f6903a8a41a1580f309af62a84f10a4eeed6a8",
+    "art/varangian/review/axe_overhead_r1/check_d_worker.json": "cf04ea2e77d68a662974a420568c8f97e42b4ee4cf1839d8b8b16cfcd6a8a5e2",
+    "art/varangian/review/axe_overhead_r1/check_g.err": "0ce772e14c3bc2f213531c5eba918b0aa23e0186da67935e5726b32e8a31ce0c",
+    "art/varangian/review/axe_overhead_r1/check_g.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/check_g_worker.json": "aaa63b3a58fe3b14d9ea9e5bb8781d1e42022f9d7d6f2c395a014aab839b1882",
+    "art/varangian/review/axe_overhead_r1/check_h.err": "0e4ef2bc4fe43dc6ea9928d202ca010e78fda98d7b5637a49f945f078140afca",
+    "art/varangian/review/axe_overhead_r1/check_h.log": "72518f3555f9d60b9f1d73b3041eaeac35cdbde091699305179a130fe264318c",
+    "art/varangian/review/axe_overhead_r1/check_h_worker.json": "9bd12ff712803f82680e4470fe8b862c8bf32dc3b62db6eb56175a3ae4a9d570",
+    "art/varangian/review/axe_overhead_r1/check_l.err": "2afe53423c882201a2ef37f364666fad0345ee0d3249307bc780848d6b5bbfdb",
+    "art/varangian/review/axe_overhead_r1/check_l.log": "2b51123048a7334aa5271f2568d9d3d104b039042838fd22f61d68c149b81106",
+    "art/varangian/review/axe_overhead_r1/check_l_worker.json": "4442a378c5df750ae330a34d034986e9e807f3463f31222271673ec4dc19d3d2",
+    "art/varangian/review/axe_overhead_r1/check_p.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/check_p.log": "c766c11f0b2b7d20ca820db810577586e95a49146c067787aabdd7136692cdbd",
+    "art/varangian/review/axe_overhead_r1/check_p_worker.json": "5aec7817244eb33b7cf48cf61a4fdb569f81a72a4f6843412a4bca13c7f5f356",
+    "art/varangian/review/axe_overhead_r1/check_s.err": "9e64fbc3fa083b813ee279b5b94e9af6fcee7898db2be2de17a31611eaed268b",
+    "art/varangian/review/axe_overhead_r1/check_s.log": "33d91e16b8acf8dfb3b1fa21cd922c20139ef65a5f4e6d15c97d06d202d38141",
+    "art/varangian/review/axe_overhead_r1/check_s_worker.json": "5c649c898e5b50cd1fca0d0f1e68ab13106c4273342ff57009ca0e9893b5ca6c",
+    "art/varangian/review/axe_overhead_r1/edge_tune_q.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/edge_tune_q.json": "1ce584b943a81c3cd626e2d704ab0618dabcb88bb4bd3ed3c8806bb045480ed8",
+    "art/varangian/review/axe_overhead_r1/edge_tune_q.log": "0d480ddb4eebb647d6296ce59bdcbcbc085b67ca4c1b2a69346308983a8f01c9",
+    "art/varangian/review/axe_overhead_r1/edge_tune_q_worker.json": "3e40624edf053e3c6d1c2183fc4ae138f0b49eea54b7b8e75c7e7f9f79ef0893",
+    "art/varangian/review/axe_overhead_r1/encode_s.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/encode_s.log": "3305fd60f815220873f09fc9d0793d067485f3ffd878adb8b025f4d60e61805f",
+    "art/varangian/review/axe_overhead_r1/encode_s_worker.json": "333dd7e91cd0ff3fc0ffc70ac37ec19bd33b26e4a78e541b84750b255df9591d",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/arm_fk.py": "e2cbb8ea474c3da80e15698cad02b347483d3f03894772ae2b4f8f21ded78c31",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/build_a.err": "31067b8d861b39bb6a188bca02c7d041fe974f9ba9f21e60fba89440ca7676eb",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/build_a.log": "999552fac6c856ece2a5fba0ca62b2e8fe3a146916cb2f8a5f081ec96277c6a1",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/build_a.py": "3d44f18f5025d5b397a63b4ec441d9b6bbeb534356179ba5528e2dd345d4dbc4",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/build_a_worker.json": "f7a17c24f4de2100799e622296dbf4b87f90fc930d1cd2b120c557e330d01a01",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/failed_partial_a.blend": "73547a56a507c85393c862719ff9d6a8e6f5b5d7d4cefdc03e8258430a092540",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/FAILURE_RECEIPT.json": "119f7174d9e89ce91409d91a9d686cf1501e9be474815c6a9e9a59e723de4a83",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/grip_proxy.py": "981a2a7db22853162c8183cee55595e3ab772142fa114762018eb7c71f850711",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/limb_fk.py": "3ff78361f9c20dcf63de907e482080c0b454b0c3bfce204b98e942c56428746e",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/migrate_b.py": "2861235b0fd675bfd471149e9e48f5f36ed4ef74668c20cba2a7d9427cab33ce",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/rigid_grip.py": "85f96ce03e8492e410881e82a9c5fef9224a23b13e3842ac8fcee2bd9c1e918e",
+    "art/varangian/review/axe_overhead_r1/failures/build_a/stance.py": "0298f20019ab99d3e9c54abf8724f01f858088b2b60275a3f47c3c727308c8bd",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/build_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/build_b.log": "f7fc3750e72441816fad6998c892e68cffb85ab1c0b2339a699f291f584e2d6a",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/build_b_worker.json": "370d38ee7a7ee3ebb87e9b9884b2f32f1aa7446452a17d8461737f30204d3ad9",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/build_receipt_b.json": "27ccad89d55e93666034ba423866a32a9500a22ee26d2d8e39f2d788871a24b3",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/candidate_b.blend": "0f61af75e5b5064b18cdfedbfe6524a96509e130e5586536ed0a9b86ce300f47",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/FAILURE_RECEIPT.json": "72c42f27cb77302199001431331c6a11ecf84010b1367f6d7c62506ecabddf30",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/guard_regression.json": "a2d70b4e0fd9540db37622343e3da9686983ea31015f2ad061ac14e2e17420bb",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/guard_regression_b_worker.json": "c9c887648675629e9c7fa294df8a740d15cf48988d35de78211c0670f8b77aa5",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/arm_fk_b.py": "5fdb8f0f258eee635714ad6c8b16dc805403e4a0b32a41571cc4112ad6d31807",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/ATTACK_PROFILE.json": "9ecafd383a310b567879e216168ef51d99756c299b453187da664976b5aa2c61",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/build_b.py": "6c8738bccd08d19ee0ceed9e4f818e71d5339334a5f69e61d3e008e4a96f3f90",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/guard_regression_b.py": "1049733e0da13d9d56f48e508d98448caddae0fde94ff31fbb6daf70635e4e5b",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/migrate_b.py": "2861235b0fd675bfd471149e9e48f5f36ed4ef74668c20cba2a7d9427cab33ce",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/proof_b.py": "ddac7fd21e1308c9ae9c093142aa826d395e56ba77b906b692e59cdb2c4fec22",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/rigid_grip_b.py": "8e509374e64204c8a66399d2f6d09298fa02c9fc21471a2c2a48bea2d690cd6d",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/helpers/saved_probe_b.py": "70a38e9556da49cb23a582b881bd1c654656ff1a7cca664d89a9c59482435d9a",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/inventory_b_worker.json": "03aad90ef0edefda72812e4143a2b385c57ca480088333e3c722a56729e71ae4",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/prekey_b.json": "54fec4b042101f8ecbd912136af336e279fb641713c8de151e0377a78d10dd85",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/elbow_26.png": "a964c3bd3deac15dd2a35368876c6d48576bdd7413c853e43623b566f5499885",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/elbow_34.png": "38714b961e9b2248cd579dca319fb4456ac4ffcac732fc3410c6b9fbdd9eab0b",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/elbow_40.png": "8cb5af48209d2604d37039db1d5d9d9c0635ea7888afc8eb6f7d026d5ac9fc6c",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/front_00.png": "7c72e24980153c60577c4df7f0220d1b5d46e944444a4cb83f5b75e480147056",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/front_26.png": "766901218131ae85d1e67726f843fa04dcdc0ce4ea4e8945d4b06f782dd195de",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/front_34.png": "ec8c8ba1b0b2f4b8ee0d8b5777d671a9eca50d9b119c2a182357aeb1d8908dfb",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/front_40.png": "389fe8d9c12fcada1cb1c35f51d4b9fb68a73404829ee980c1c2b87d232ddaac",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/front_64.png": "dbcb4135a3574690a07f91ac899889909995925c284ccf777ae5d291923771c7",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/quarter_00.png": "bde405b9f67bae0979a93e63a50313c40c040fa786be58d1ba8047f950a30171",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/quarter_26.png": "29d2217dbe1b28d54d98bcf456ba048b5e4be16ff56be4738e1e23e3dd632887",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/quarter_34.png": "98b9230d497be91bd7e0e44ad2973c96e65557fd9960de899625ef2c808fe1e2",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/quarter_40.png": "c46fd9385982339bf2297eb11c14d2ae0bfb561957a1717392dc6e1e7fca274b",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/quarter_64.png": "dabf836ecf2967888abe284b4b3be7a837c767bd7c6bc64268b359dcf6ab9648",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/side_00.png": "1b265a12d14111dc9f9edae9a5e2e95d93956dadabeb9035de9b92ea89588db7",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/side_26.png": "ffb50d446cd6dbe810034450d99d4a8754be3e0d09e85036362198a9993efb7c",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/side_34.png": "e34054b7642b0e12c6b2dc69c3607365dba0c0ce2763554f144373cd5e6260bc",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/side_40.png": "3cb7fb8d6ccd1cd37c708f19a74dadfa5aeb4743f6467e3eca5d5555aed66747",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b/side_64.png": "d0de1efb7ee24e4225b31b12a4f550970a555c00a6b2641d1c023ee6fb1539f2",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b.log": "f6f1363cfc89fdbc7afcf6fe8cae0be4f4c6dc155af7f1cc25728596ac1dad97",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_b_worker.json": "0003694d79f0215044e5a83cf313b44e03610a8914e45f1d27e450541f88fb11",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/proof_receipt_b.json": "efda96e7f0ab41f313a82175d06e67f0aac84d1be522eae4b0558d3a101c749f",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/saved_probe_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/saved_probe_b.json": "cbc0e5b32cce66b29ffdd3c8502bd3dd57e689c13e97906aac82663a8983a42a",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/saved_probe_b.log": "24a3652c78af90a56ab86045f68474620f1ac4bc2020a25e87cfdef5a5a93c86",
+    "art/varangian/review/axe_overhead_r1/failures/build_b/saved_probe_b_worker.json": "0f4f0b66da4b51a81497ab68e8f20c96486070a6d9943297122f326285bec8da",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/ATTACK_PROFILE_C.json": "46e6840f08daa5b9ed862fb77d3c20eb95b720db4d6163aefa62afbf2d4ac492",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/build_c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/build_c.log": "7a0ee6f6fd099ed06494f0c6d22ab713cb1a9dadabba62570a5ad061fad3a594",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/build_c.py": "c7f31d66fc2f34dba11a7768a01f4a154b5961a1f8cca0b065a6e2a1f4d92b53",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/build_c_worker.json": "b12bbf362bf87951c53a0e9ed4c990a1ce9b6cc006e11c22c8a12d65b4b00e5c",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/build_receipt_c.json": "7494ecebd57d9d5facf6ef02a993c0243d0b0aa1ee2c900f71a3f8cebbb0806f",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/candidate_c.blend": "3d04bfc8e58c8c8719a9c6680a223dffbd57891bea037906e6f5a6fd5dc58403",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/check_d.err": "22ab91007ff5a4cd8e813117f5b33d26c59864a5501bba195d73fefaf0613e12",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/check_d.log": "173e9f2dd4807d35848aed0d29f6903a8a41a1580f309af62a84f10a4eeed6a8",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/check_d.py": "388da8e63aed5a4707b4a15d6b673b37466c2fe9db3bf1714011fdbcbf44472a",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/check_d_worker.json": "cf04ea2e77d68a662974a420568c8f97e42b4ee4cf1839d8b8b16cfcd6a8a5e2",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/FAILURE_RECEIPT.json": "a11257fe8144e37ad208f30d3de3c839257e6c930aa60a1fb9e14225fa29c8e9",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/human_guard_audit.json": "05df0ab56b8b76ac91f7625594763255a3765cfeb0111e6eadd320fcd5527f75",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/manifest_c.json": "e2b7c703b3deb2defbb4b052878df4efb1691215834d3c78c2128b7c1134ac11",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/migrate_c.py": "c36821d93d6da0c179423b1b6c99692f904fd749c7e04230776fa4577281f598",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/pose_d.json": "8f788da583e15b8ea97bbe7ad6cb031ad49086d9561646b7b65a13e43e43b912",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/pose_d.py": "348870ed62b0bed3fb2197bd422b43de61f53abd779f1e6cbb4eadafdc88bc69",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/prekey_c.json": "128bb4bffad66e1c2bc6768a3b1d5689c5fc154ba61805aaf656fcb5863842b5",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/elbow_26.png": "6ebc05976f0dbdba11c09e6cb876202f58f4cace1f1220c39cd50ff9755a5df6",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/elbow_34.png": "0085a7db69a7f5227ef0a124743fed8635239db3cff78f14e02c80121cfbfc95",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/elbow_40.png": "a7577a1aa65beb14629760f81dd9c8a40e87b0403cdd9aa3a4783c3abce5f208",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/front_00.png": "824c6c742f96272547c79b6d634ece08b802fcc0bb433d4739a7f6f3b2c4c4c4",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/front_26.png": "1020bb95743cffeab5461b5977ca5e80dc461381fb0dcbf05552761d7a539ca7",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/front_34.png": "50d18fe0cb3b61a886c1b9cf689df36ac792a649bdf0e6bccf7c9bd79233e814",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/front_40.png": "b9faaaa991743f1a160ea96d7ad6d747c371fbae80f426eb09c2bcad764be341",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/front_64.png": "1ad9084f868772eb52d071ff2898893f5a6f15cf718ede0224f06f49e0aa7af1",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/quarter_00.png": "cafd361ca4428458c442de1d6ec3b462aae61c5aac3979e5784092cddbbaed1f",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/quarter_26.png": "718fef45f3b89e8a91b6a54fe18fec7e51170b3907e33a01f3ae993ddd5bb29a",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/quarter_34.png": "175c2af96f957d1fd08323770beef80258bc044c0405475b50076f6f41473d81",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/quarter_40.png": "3960de5992bfbe796f034b986ca3884c4a7fa4da2af59a6e22ed783f54b7ffab",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/quarter_64.png": "30bc58be02878a7b4a2642d1115cabfdd8ac85e3afd110088bd48c73973d94ce",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/side_00.png": "f0335f979d2bbcbc7138dd0f97fc6ad7f0d890defc7a74fffa8a7d42443cf59c",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/side_26.png": "e130f83b9de37f201c4a46cc5e17f15b0ced3bdd4dcdbfdbc86f087eaae82bcb",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/side_34.png": "4dd9f1b871b0a2bde834f4dfac8789903ccd612419f09232c831f5ca79e239a6",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/side_40.png": "cd0bfe23491b08fd236e3d8ef4e33c0bfcdd76e8d9642e9e35518c3d2ebc51e8",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c/side_64.png": "ed416de72dbd83c5c04814e4dbcb65232bb2b21788bae4f282a5be893e5ee7a7",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c.log": "9f9c9ba8b02567bee7b80659ba5158c294306b92b05ec45ad1ceb1f3567d4ac4",
+    "art/varangian/review/axe_overhead_r1/failures/build_c/proof_c_worker.json": "c630e5e24a2b9eb1329f35e1fa8c855ce507b68a13e7459785674367eb5a4f27",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/build_e.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/build_e.log": "b357c8f6a80bd89e703c261727989c49a8c8680fce7155cfde9e7ef15edc6ba4",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/build_e.py": "c062823b9141ab2915743cb0d04fc65a6dc6b26093e0f8246a7a9cd90b45a2cb",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/build_e_worker.json": "b7309687be1574595bc05363a4ec79d3042cfd8d2e4985beed65777dbe4b1a81",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/build_receipt_e.json": "2ccfbbdc1de8e80846a6257b1bb96e366c362933cca94ffc7d99fc99182a9ae5",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/candidate_e.blend": "687a73a4210ef82b2a8a4918df84848e93c815fb7cf77b67afb86b1de5f0c529",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/FAILURE_RECEIPT.json": "b88a1fcc0a192966f546e915960033b8491ff9be820f7a23ba72e66c30d487b4",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/prekey_e.json": "bba32f118ed6b8b0511c7deb4bead67c84c7d2fa133a52ec24d29fba9ee6c4de",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/shape_probe_e.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/shape_probe_e.json": "e3b0d22e1dedae01308b43968c2b444b75e6c468928fc76dd2fdf6293a93eef6",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/shape_probe_e.log": "4688041a6a5f753c36ac478c42d6bc9e33f11ea61b9e98540457abfa0d846b46",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/shape_probe_e.py": "d637483053bd24fe784417aff5672464319bfd0419bff5ce7be345c768255a14",
+    "art/varangian/review/axe_overhead_r1/failures/build_e/shape_probe_e_worker.json": "150ab91208d8c481f604a3a40ff6164c8445c4365450fab07377b74d4fa8c5e6",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/build_f.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/build_f.log": "e3bd73b1a41ccc57d6cfff94bacb38c3f8bf031f95743bdea5229c277b8724e5",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/build_f.py": "e6d8e8e52b43f19de47d57ec1089610beb669bf7b2d56ab6c8783c25462ec1b4",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/build_f_worker.json": "fa6d88564674f2bdb4aca8bb46f4f187b621d831ccd5c4f6d6e64e03f3fd75b2",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/build_receipt_f.json": "d452dcb87068bccad979ec80198a513073235e741c9254238057e26ca4b6ec04",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/candidate_f.blend": "58141d01e1604bc3e7cdfa3af4dfe44369e0b7e0669b08a1519e650b8207112c",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/FAILURE_RECEIPT.json": "951cdc118112efc4cfdd262ce9ad5f2ed99bf37d149f4d3726970e0f87335eba",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/prekey_f.json": "e9bae5106800b341be2703d033afa584978c67d6b0bd412155f9bd5a8f8d2905",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/shape_probe_f.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/shape_probe_f.json": "78127c52493e057153507dfb7549676fcadfd09796413dae970e0c6283f713af",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/shape_probe_f.log": "aa71550e74409aed8449f11e6e97ffc88da2aac599596cc68ecc21f85e4c6bd1",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/shape_probe_f.py": "546f9bd77f7276f7c4bfa6a947cbd400337839bda9f1525ffa74fc4d6072900c",
+    "art/varangian/review/axe_overhead_r1/failures/build_f/shape_probe_f_worker.json": "ffe7eac92ab43a4b98109f2131b2afe5f58e46c9ea105aee74ed9e6bd6cd88c9",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/build_receipt_g.json": "62295611d4e27dc1158ca88abebc73991c049bf4da48c50e27c7473b3736c021",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/candidate_g.blend": "7312e21d40e9ab771fa99c5f2ed0cb52c92b20350bb3a2248be87409435b6c46",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/check_h.err": "0e4ef2bc4fe43dc6ea9928d202ca010e78fda98d7b5637a49f945f078140afca",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/check_h.log": "72518f3555f9d60b9f1d73b3041eaeac35cdbde091699305179a130fe264318c",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/check_h.py": "a9d1ed409995b315815903687afd37d0c7c5c06e59dab4307d88669bbf1bc561",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/check_h_worker.json": "9bd12ff712803f82680e4470fe8b862c8bf32dc3b62db6eb56175a3ae4a9d570",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/FAILURE_RECEIPT.json": "0950b3988c9534d048ac3396c5643f88bbeb9e26d3163d9f8570056806cf186f",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/fit_g.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/fit_g.log": "dfd77e9532dcd7d1bfb8b8b0fb56784e1ee509d40d8c602a6586651eee887232",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/fit_g.py": "7411a2776f46f858a16bb818c083a502b617979da76fe42fff34ab2bf7e0345d",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/fit_g_worker.json": "3ff4e284bd9074d5766adc0bb0990067508829a69b68548aa3bfb4cc7a3f8a71",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/fitting_g.json": "6b3649fc55743b72380a80c5622ca4da3a68ef7396652b7eb679c61d73542f8f",
+    "art/varangian/review/axe_overhead_r1/failures/build_g/manifest_g.json": "54f7ab35a1303f1c01d40d47236ad0898a870b3224131dc02c4b0e9761994ec9",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/build_i.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/build_i.log": "11eb315f0ee54faf9a8f39485e41bd54753e03acda59d3fd427a6ec717f6d0c0",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/build_i.py": "e76caa69785eafbe1f5499914c1e4e57316ae979f735c2037d583d269cd827a0",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/build_i_worker.json": "6e7f54275909647e8c062a6cb43fd5bc3e79dd12c45f8c6cb3186bd8ad48899a",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/build_receipt_i.json": "f4142ffe3d02affbdea7c895b4a9d9e3e5969e1c13fdb2f771fd5f7f7e54cc87",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/candidate_i.blend": "7b6b5e0636390218e663847c95ab6feeb99ac2684a5d30b87b3ee8ddd6cca1ae",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/FAILURE_RECEIPT.json": "c9346ada3ae1ae749b38800849320cfbe82f8970cf6bbf5708c0b34cf107a4f4",
+    "art/varangian/review/axe_overhead_r1/failures/build_i/prekey_i.json": "6c7092b67bf1de7803b82d70b044948b3450ccd26da71073a95d1861a0ffc8f2",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/build_receipt_l.json": "98cbc484a952d44c536a7ec2ac740bf4a61b7193c69d76c92599791844254a72",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/candidate_l.blend": "33f55cb350ecfd4224760be102d98012f4020bbc6085080ec74d73ff1d4d5f3c",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/check_l.err": "2afe53423c882201a2ef37f364666fad0345ee0d3249307bc780848d6b5bbfdb",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/check_l.log": "2b51123048a7334aa5271f2568d9d3d104b039042838fd22f61d68c149b81106",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/check_l.py": "e9ecdf9ca642f592e2897c70355eae0990cf6ce7ef61968432cdaf430fddeb2f",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/check_l_worker.json": "4442a378c5df750ae330a34d034986e9e807f3463f31222271673ec4dc19d3d2",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/FAILURE_RECEIPT.json": "27597a0347e3aa01c0fc7f8a28aa827caf840f54df29815753a1245199ccfabf",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/fit_l.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/fit_l.log": "02cdce1f83b4894b6beba559f5085ae2db7ad8085589cfa700b8a2bb2bbb654f",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/fit_l.py": "bdd645640c454befd58422b17646b5b3b3e0fa1bf19b73d36a11ff5b2e3ead40",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/fit_l_worker.json": "77c471894cb21fbd86bece44535ee4034d7a8da407f67d2e377a5cb48eeebd85",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/fitting_l.json": "8e0b6ef586896092b150a2768252ee3de2a06d821b82ae14cd2cbe43edb86c4b",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/kinematics_l.json": "1d78e14751831ed4354c79d7e75b7178ba4a104457b22feb96d549d95a4fff6a",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/manifest_l.json": "9dd1b799a6d2c23df2e40ea503aad28ea2f7e0cce70bf3f76780201afbfa3906",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/plane_audit_l.json": "1e6b07325a21805c717bd7f02b8a607addcd41f43fab69e7b4381092f64a0be4",
+    "art/varangian/review/axe_overhead_r1/failures/build_l/proof_receipt_l.json": "87024f763cc0b7784feb0cba76b06df840d85c6f1b7083ae332ac3399aa9f17c",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/build_receipt_m.json": "054c24adb010272c76ae61d212739c20ed01acc00ad0feb9046811ab30ee8dcc",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/candidate_m.blend": "a05f20c6d1730109e094c59f471aba6ab0a3dae89d83290df7bb9dac2bd9571b",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/FAILURE_RECEIPT.json": "8c655a77a2db784ccf25072bff8d97b1e438e41519743107fd031018c3e838b8",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/prekey_m.json": "d2931550a3c43e96835143884fc705e6f3c514c2b133e2500d9670ba58eab3ab",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/smooth_m.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/smooth_m.log": "18828a9975d83bfbc0ff0a262ee888b38f0384351b5a5a287dfb19bca58cb061",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/smooth_m.py": "05d3545f9b1ca08a09486e3695ee461f3c69af80861fa9ac28d36efbd8cd0f07",
+    "art/varangian/review/axe_overhead_r1/failures/build_m/smooth_m_worker.json": "0790f86a2c47a826ca5d58ecaecb1b19b6452ee669f2eb2c58ebf4feea01a4a0",
+    "art/varangian/review/axe_overhead_r1/failures/check_c_import/check_c.err": "936d14ac9df5d42970c76a5f3576872d8422b0bd2b12a39e2da5430ca668379a",
+    "art/varangian/review/axe_overhead_r1/failures/check_c_import/check_c.log": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+    "art/varangian/review/axe_overhead_r1/failures/check_c_import/check_c.py": "d2621d64ed4a99d536d3ffac5b6c8bb38f877be1d220756227910a607a2be664",
+    "art/varangian/review/axe_overhead_r1/failures/check_c_import/check_c_worker.json": "87ccc97e8cb28b3e1774883c967d37351265910dd7e96300de8810f03c1e1e31",
+    "art/varangian/review/axe_overhead_r1/failures/check_c_import/FAILURE_RECEIPT.json": "5c72190886d5904a16a59fa4044cd04d6471b6361b136353fda6e59764515be4",
+    "art/varangian/review/axe_overhead_r1/failures/check_g_authority/check_g.err": "0ce772e14c3bc2f213531c5eba918b0aa23e0186da67935e5726b32e8a31ce0c",
+    "art/varangian/review/axe_overhead_r1/failures/check_g_authority/check_g.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/failures/check_g_authority/check_g.py": "143a2e7d7ae28ee29af994e5c31adf4be2e1a31863a8c1229178533c5c94f15f",
+    "art/varangian/review/axe_overhead_r1/failures/check_g_authority/check_g_worker.json": "aaa63b3a58fe3b14d9ea9e5bb8781d1e42022f9d7d6f2c395a014aab839b1882",
+    "art/varangian/review/axe_overhead_r1/failures/check_g_authority/FAILURE_RECEIPT.json": "809837177ab45a7d4993ac6263d621bff3b64ecdd123271dfad9d761d9aeff52",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/CAUSAL_REPRODUCTION.json": "68f1c0e88f6f6fb23dc6b1eadf87fa90800c6a72c3e7e8058d383f2fe444f429",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/failed_partial_j.blend": "da8583c3b9d239686489fca27103519923715dd688c2a9b3a5e73658c9fb3549",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/FAILURE_RECEIPT.json": "5d0e6a3dbca6e1ddc8559b03062a907102c4d68c990c08265d7e28fbe7b4aa9e",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/fit_j.err": "51e8fe7962ab53f1f6ee58f735a32a7198e4ab7fab601b4eef61793b03ac80bc",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/fit_j.log": "aad305dcfba3c0c171a161b5b9f20b6372ca62ee06eb6792016ce3fcbc9b232c",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/fit_j.py": "f59df7590fcfafcf09a854d169262d730840ef34fa156d1778dc7c9b46a3d34d",
+    "art/varangian/review/axe_overhead_r1/failures/fit_j/fit_j_worker.json": "d0fac4d160a27774266e455eac1772bc4e860adfb17d6448aa49b8bdd00ca5bd",
+    "art/varangian/review/axe_overhead_r1/failures/fit_k/FAILURE_RECEIPT.json": "a09b917a77230f597ada8a922cc4516ed4bf3d3008b6dcdaa8b4d6e46722df2b",
+    "art/varangian/review/axe_overhead_r1/failures/fit_k/fit_k.err": "18e6ea5af876c3226ee3b446ef5f035c0cee1af6981ddb9a351a266b9fa62a93",
+    "art/varangian/review/axe_overhead_r1/failures/fit_k/fit_k.log": "aad305dcfba3c0c171a161b5b9f20b6372ca62ee06eb6792016ce3fcbc9b232c",
+    "art/varangian/review/axe_overhead_r1/failures/fit_k/fit_k.py": "24d4f9a8b9f06a6d035eb71de3870685ac942f2d8a5af955750bdaceed4362ec",
+    "art/varangian/review/axe_overhead_r1/failures/fit_k/fit_k_worker.json": "b24fe1129a5df61a284eebd43d7986f1f9c698cd11d00d66494ed41edc021c6c",
+    "art/varangian/review/axe_overhead_r1/failures/fit_n/FAILURE_RECEIPT.json": "074f74209abd518710ebb771d3a3a123f162ec74747edfd2e4ddee38c9a2deaa",
+    "art/varangian/review/axe_overhead_r1/failures/fit_n/fit_n.err": "24280cae9464791068924b22e1eb42ce7567207f20b52169143dd7290bce528f",
+    "art/varangian/review/axe_overhead_r1/failures/fit_n/fit_n.log": "d412a8b8e1aa68156afc71355d13c8eb854fdb98215ade57c2afb284ad81ecb1",
+    "art/varangian/review/axe_overhead_r1/failures/fit_n/fit_n.py": "cc9e21f7a8d6188573bf64c17242721ec13f8c93e54ac92c00e7d41c6a9eeda9",
+    "art/varangian/review/axe_overhead_r1/failures/fit_n/fit_n_worker.json": "64919cf0e00fd0c856ba46bc59ab958806e705a3383d53d1b6749f1bb12eb341",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/FAILURE_RECEIPT.json": "b70fcf81d2a0c0e4dc8171ddafbc8d3405ce528f425b3c2c5ba2628e63981d45",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/fit_o.err": "f55f6ea82881fc8956ab8e0f8d7d3692bd4f735d34650209277dfd02923224bc",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/fit_o.log": "1299ace3d753a411a547967f03d886650419e764f45adf917cfebc7694f7da93",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/fit_o.py": "57a1e3912624af7a698c856a70cca5caf45051de5eecb199c6320fd39e8532e0",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/fit_o_worker.json": "351c06ef14743079697944c372a5ef1867e73e78efd0bd6f561ab055af0cd96d",
+    "art/varangian/review/axe_overhead_r1/failures/fit_o/saved_probe_m.json": "8fcc352c444863b7e7a0bc9a525d73c162a49f815cfad35ef4abb5fdd6bcfb1b",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/arm_fk.py": "e2cbb8ea474c3da80e15698cad02b347483d3f03894772ae2b4f8f21ded78c31",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/FAILURE_RECEIPT.json": "a8456dfb2dbb08b43e2a8704088030847334669b4d70178eb6997d8cfdd81640",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/guard_regression.err": "52afe16a701d25743969de63998ada1d48b0fad3df633acb502a3e6fc66fe66b",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/guard_regression.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/guard_regression.py": "352db09280f33f678bcc3f82f3e8c66430f6c6492fa56133898f9b066f22689a",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/guard_regression_worker.json": "db7cf47017c1648a8386f5bbc480ce132073bd1c6ce5bb870dd9160b3c22b5b3",
+    "art/varangian/review/axe_overhead_r1/failures/guard_migration_a/migrate.py": "f1f0ca44cdde9b653d91e096872b8988f12e5fafcc003b8711487fdf4ee3b582",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/FAILURE_RECEIPT.json": "6221ba203ef3d131c8a0490896ec8cf5581ffa4b8fc45b6b4c24dce29854ae24",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/guard_saved_c.blend": "bfa3eecfa28ba01ee892e46f6daa764444b412d53ebc814874906bed19d76946",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/guard_saved_c.err": "a43278e354da33cf6cf197d31053acd58f3068ea0a15d7d6fbb49296ec9eaf49",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/guard_saved_c.log": "ffef2e500c11efe78753f1a2fe3fd7b7bcd158dffcc28ae336483957a29164a8",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/guard_saved_c.py": "bd46a21f865c6fad0d00c1eeb7917f5feb6b62a57513521f7397f864539a9fcc",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/guard_saved_c_worker.json": "538ca5d1081f9f65a65c56e506c4fb8ebecd7c08a4907d01c8f64ee9bc9586c8",
+    "art/varangian/review/axe_overhead_r1/failures/helper_c/prepare_c.py": "f06395f139ebeed96a1fcee3505f6b9a5f55c0bf6ff7c52e22a846c41fedf5f1",
+    "art/varangian/review/axe_overhead_r1/failures/inventory_a/FAILURE_RECEIPT.json": "a157bc7dd7a710c68f5d3fc535365fcfb4584e7e962ac0bb38c6aef03748561b",
+    "art/varangian/review/axe_overhead_r1/failures/inventory_a/inventory.err": "fe3176067d8a02354b633d52deb783c2f9f59526e182ccee3b7549d9048da989",
+    "art/varangian/review/axe_overhead_r1/failures/inventory_a/inventory.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/failures/inventory_a/inventory.py": "30a61925158026cc7df2f7dbfcb8a3a02787f88641cc8dcfd551593b71bc3025",
+    "art/varangian/review/axe_overhead_r1/failures/inventory_a/inventory_worker.json": "3cb7897da10f4b1cea19104c928518be13faed09de9622525c77d15b1d6d83dc",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/build_receipt_p.json": "b45541f387476e719072501d0bfce09be23d17932f3d50921e237b03ceb83dbb",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/build_receipt_q.json": "1c7ae2674054cccbf9eee38ea73b092c6a18e96efb570920b2f83907dde47f7e",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/edge_tune_q.json": "1ce584b943a81c3cd626e2d704ab0618dabcb88bb4bd3ed3c8806bb045480ed8",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/FAILURE_RECEIPT.json": "5061806e9bea1c7427c0bbf272b1cf32239cf5892a08a9c7c588763c1cd4fda8",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/kinematics_p.json": "24d670ed9ad08e6bb338d0b884cf5bd84a9c84abb689bde62d30f0dd655074a3",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/plane_cut_r.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/plane_cut_r.log": "05631b31d7233f29d54be9362687df158c7b707c49a22022b6ba33359e39957a",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/prekey_r.json": "c56db88ace4acc074d2de561b29344f3d5c5f86394aca5c51a5721b2d5a193f0",
+    "art/varangian/review/axe_overhead_r1/failures/plane_delivery/probe_r.json": "d92e55434478807384e7b936096be7911442d3739fba1cb43e2188c93d3e929c",
+    "art/varangian/review/axe_overhead_r1/failures/reference_pack_a/FAILURE_RECEIPT.json": "aedfd05d4fe3167fba1491a993fbb5faba98557919401362f6d9f4bf0211c04d",
+    "art/varangian/review/axe_overhead_r1/failures/reference_pack_a/reference_pack.py": "98f2764b7d3f9a0acfd150911961e8ce9ae018be2c05e480cfb1af33926d8719",
+    "art/varangian/review/axe_overhead_r1/fit_g.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/fit_g.log": "dfd77e9532dcd7d1bfb8b8b0fb56784e1ee509d40d8c602a6586651eee887232",
+    "art/varangian/review/axe_overhead_r1/fit_g_worker.json": "3ff4e284bd9074d5766adc0bb0990067508829a69b68548aa3bfb4cc7a3f8a71",
+    "art/varangian/review/axe_overhead_r1/fit_j.err": "51e8fe7962ab53f1f6ee58f735a32a7198e4ab7fab601b4eef61793b03ac80bc",
+    "art/varangian/review/axe_overhead_r1/fit_j.log": "aad305dcfba3c0c171a161b5b9f20b6372ca62ee06eb6792016ce3fcbc9b232c",
+    "art/varangian/review/axe_overhead_r1/fit_j_worker.json": "d0fac4d160a27774266e455eac1772bc4e860adfb17d6448aa49b8bdd00ca5bd",
+    "art/varangian/review/axe_overhead_r1/fit_k.err": "18e6ea5af876c3226ee3b446ef5f035c0cee1af6981ddb9a351a266b9fa62a93",
+    "art/varangian/review/axe_overhead_r1/fit_k.log": "aad305dcfba3c0c171a161b5b9f20b6372ca62ee06eb6792016ce3fcbc9b232c",
+    "art/varangian/review/axe_overhead_r1/fit_k_worker.json": "b24fe1129a5df61a284eebd43d7986f1f9c698cd11d00d66494ed41edc021c6c",
+    "art/varangian/review/axe_overhead_r1/fit_l.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/fit_l.log": "02cdce1f83b4894b6beba559f5085ae2db7ad8085589cfa700b8a2bb2bbb654f",
+    "art/varangian/review/axe_overhead_r1/fit_l_worker.json": "77c471894cb21fbd86bece44535ee4034d7a8da407f67d2e377a5cb48eeebd85",
+    "art/varangian/review/axe_overhead_r1/fit_n.err": "24280cae9464791068924b22e1eb42ce7567207f20b52169143dd7290bce528f",
+    "art/varangian/review/axe_overhead_r1/fit_n.log": "d412a8b8e1aa68156afc71355d13c8eb854fdb98215ade57c2afb284ad81ecb1",
+    "art/varangian/review/axe_overhead_r1/fit_n_worker.json": "64919cf0e00fd0c856ba46bc59ab958806e705a3383d53d1b6749f1bb12eb341",
+    "art/varangian/review/axe_overhead_r1/fit_o.err": "f55f6ea82881fc8956ab8e0f8d7d3692bd4f735d34650209277dfd02923224bc",
+    "art/varangian/review/axe_overhead_r1/fit_o.log": "1299ace3d753a411a547967f03d886650419e764f45adf917cfebc7694f7da93",
+    "art/varangian/review/axe_overhead_r1/fit_o_worker.json": "351c06ef14743079697944c372a5ef1867e73e78efd0bd6f561ab055af0cd96d",
+    "art/varangian/review/axe_overhead_r1/fit_p.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/fit_p.log": "b9b791bd301db192786d9550a2c03f2c77eb36b006f78ce0ad57f14d9669eac2",
+    "art/varangian/review/axe_overhead_r1/fit_p_worker.json": "45cf14cf927b98c9e3b931f3ce5b2d76f640e6d7f08689c7cb5a787a7be9dbea",
+    "art/varangian/review/axe_overhead_r1/fitting_g.json": "6b3649fc55743b72380a80c5622ca4da3a68ef7396652b7eb679c61d73542f8f",
+    "art/varangian/review/axe_overhead_r1/fitting_l.json": "8e0b6ef586896092b150a2768252ee3de2a06d821b82ae14cd2cbe43edb86c4b",
+    "art/varangian/review/axe_overhead_r1/fitting_p.json": "895162d5836ce3fc6a7ed4e3c881a30a40f78aac6966a60f5d369a417043965e",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_01.jpg": "66781948a3abba34db39b05a88219a30ef2e3dc404db799a31cfa4421468e14e",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_02.jpg": "476ae129997cd2e9065c6f23c400d1236df32d42639a7b093c419a728220f320",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_03.jpg": "ccf6db47074c5b36dbcec55359420b7ab5d924b664f70a845877ba8be4edca58",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_04.jpg": "55b67d1960c5770ff183a174de34127ea783a6a8de4df99552f634b8d61bdc53",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_05.jpg": "9ef1ff3e815b2648be1aa1090caac4924af7b06e7724f32ceb5ab5cad94c1280",
+    "art/varangian/review/axe_overhead_r1/game_s_bank_06.jpg": "7b4559c34937e632b9fb08a678b80625151cfe7b4117a0b244764f936e4e8075",
+    "art/varangian/review/axe_overhead_r1/guard_regression.err": "52afe16a701d25743969de63998ada1d48b0fad3df633acb502a3e6fc66fe66b",
+    "art/varangian/review/axe_overhead_r1/guard_regression.json": "a2d70b4e0fd9540db37622343e3da9686983ea31015f2ad061ac14e2e17420bb",
+    "art/varangian/review/axe_overhead_r1/guard_regression.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/guard_regression_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/guard_regression_b.log": "d17eadd70eb43cfb3e1874ef835bedd632897c7c203f49b2ca61328ff425041b",
+    "art/varangian/review/axe_overhead_r1/guard_regression_b_worker.json": "c9c887648675629e9c7fa294df8a740d15cf48988d35de78211c0670f8b77aa5",
+    "art/varangian/review/axe_overhead_r1/guard_regression_e.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/guard_regression_e.json": "1ca7aedc8514f63bda2fb23e9116a2a6108f348ef6ae51ec3c53f02bc5d605f8",
+    "art/varangian/review/axe_overhead_r1/guard_regression_e.log": "d17eadd70eb43cfb3e1874ef835bedd632897c7c203f49b2ca61328ff425041b",
+    "art/varangian/review/axe_overhead_r1/guard_regression_e_worker.json": "721854a30bb0c9756338a1975b04283fd0c7023eca28fa5ab464c4de7d1f0750",
+    "art/varangian/review/axe_overhead_r1/guard_regression_worker.json": "db7cf47017c1648a8386f5bbc480ce132073bd1c6ce5bb870dd9160b3c22b5b3",
+    "art/varangian/review/axe_overhead_r1/guard_saved_c.err": "a43278e354da33cf6cf197d31053acd58f3068ea0a15d7d6fbb49296ec9eaf49",
+    "art/varangian/review/axe_overhead_r1/guard_saved_c.log": "ffef2e500c11efe78753f1a2fe3fd7b7bcd158dffcc28ae336483957a29164a8",
+    "art/varangian/review/axe_overhead_r1/guard_saved_c_worker.json": "538ca5d1081f9f65a65c56e506c4fb8ebecd7c08a4907d01c8f64ee9bc9586c8",
+    "art/varangian/review/axe_overhead_r1/guard_saved_d.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/guard_saved_d.json": "ec88a542c94c1a9239bf9d9884e53fa5b5644c01f53ff4a3980c4e1802d4a57a",
+    "art/varangian/review/axe_overhead_r1/guard_saved_d.log": "1785b37a2486c0982dbf102e650e9f8991f1d1357fa233c79d267838843856a7",
+    "art/varangian/review/axe_overhead_r1/guard_saved_d_worker.json": "bd1393f10b5c8722b4140ef12b46fb90293697329d667cbacddc39196d3a0acd",
+    "art/varangian/review/axe_overhead_r1/human_b.log": "f5c43095391fcc8b0c4b49eaaaf8dccb45b51aec92015adb0f794166d39af3ca",
+    "art/varangian/review/axe_overhead_r1/human_guard_audit.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/human_guard_audit.json": "05df0ab56b8b76ac91f7625594763255a3765cfeb0111e6eadd320fcd5527f75",
+    "art/varangian/review/axe_overhead_r1/human_guard_audit.log": "4c7ec9577b657c71f334e81cf4573026f3126062579049d13fc188052d4ee6fb",
+    "art/varangian/review/axe_overhead_r1/human_guard_audit_worker.json": "436d2941945a8e2f9b1faa91b7a05a103829fa405ffa24d6f9ecbf5b76c98de6",
+    "art/varangian/review/axe_overhead_r1/human_render.log": "670cccf45fb9e0ede33e46108488fabc9643f79c355c2c82da5c2025919133e4",
+    "art/varangian/review/axe_overhead_r1/inventory.err": "fe3176067d8a02354b633d52deb783c2f9f59526e182ccee3b7549d9048da989",
+    "art/varangian/review/axe_overhead_r1/inventory.json": "377f2adc146e11f9aa9fc1caa7ead9ec8c97ac4519bb649689b6cac8be80b387",
+    "art/varangian/review/axe_overhead_r1/inventory.log": "d29e87cb7ca96e203a3c38a6a060352762284b97c0b3b1fd114e566b7e274fdf",
+    "art/varangian/review/axe_overhead_r1/inventory_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/inventory_b.log": "75f180722fe17be369d1eac71a65a47f53fc24cc83ee195345477edb487c03e8",
+    "art/varangian/review/axe_overhead_r1/inventory_b_worker.json": "03aad90ef0edefda72812e4143a2b385c57ca480088333e3c722a56729e71ae4",
+    "art/varangian/review/axe_overhead_r1/inventory_worker.json": "3cb7897da10f4b1cea19104c928518be13faed09de9622525c77d15b1d6d83dc",
+    "art/varangian/review/axe_overhead_r1/kinematics_l.json": "1d78e14751831ed4354c79d7e75b7178ba4a104457b22feb96d549d95a4fff6a",
+    "art/varangian/review/axe_overhead_r1/kinematics_p.json": "24d670ed9ad08e6bb338d0b884cf5bd84a9c84abb689bde62d30f0dd655074a3",
+    "art/varangian/review/axe_overhead_r1/kinematics_s.json": "8a328f348fabbbecd2a45d67fda007eaa4fc4eed5b981e0cc59c2a00c582ded5",
+    "art/varangian/review/axe_overhead_r1/manifest_c.json": "e2b7c703b3deb2defbb4b052878df4efb1691215834d3c78c2128b7c1134ac11",
+    "art/varangian/review/axe_overhead_r1/manifest_g.json": "54f7ab35a1303f1c01d40d47236ad0898a870b3224131dc02c4b0e9761994ec9",
+    "art/varangian/review/axe_overhead_r1/manifest_l.json": "9dd1b799a6d2c23df2e40ea503aad28ea2f7e0cce70bf3f76780201afbfa3906",
+    "art/varangian/review/axe_overhead_r1/manifest_p.json": "0020451bf610c95c34799610dea0591c8f544b26c28fdcda0667e8b54ff3b540",
+    "art/varangian/review/axe_overhead_r1/manifest_s.json": "aaddb6d9faddc235282fca1dff5d807a05498de7724c5019bae7d9a5c535c95c",
+    "art/varangian/review/axe_overhead_r1/media_receipt_s.json": "17d85468b19b2150e664e637a5e4cfe1d394bd835d34ba19d7c5215dfd654ea1",
+    "art/varangian/review/axe_overhead_r1/overhead_game_s.mp4": "be982c697ded4d835efc927ef9df695f0466974e75edb49362509b333a980abf",
+    "art/varangian/review/axe_overhead_r1/overhead_quarter_s.mp4": "8021982ccf3bc60496a2a64896d962d2ddbf3e837482f4d08752fe0b3162e89b",
+    "art/varangian/review/axe_overhead_r1/overhead_side_s.mp4": "fa18bb2931db5737bb4246352e5815c2d7342ea6ece8ea977371e05d48f36215",
+    "art/varangian/review/axe_overhead_r1/package_s.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/package_s.log": "7c1e7db6425bbbb318276144ee60bd6385a15985eefee23eee6355f491055985",
+    "art/varangian/review/axe_overhead_r1/package_s_worker.json": "8e414111aeed01adf0ae8cf67745c9f35e418350948e126e0d269a54ad0da7bb",
+    "art/varangian/review/axe_overhead_r1/plane_audit_l.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/plane_audit_l.json": "1e6b07325a21805c717bd7f02b8a607addcd41f43fab69e7b4381092f64a0be4",
+    "art/varangian/review/axe_overhead_r1/plane_audit_l.log": "8940ede70e981bd67eb2accf0e09c0a59c2c8423aea866c17412fe55334452fc",
+    "art/varangian/review/axe_overhead_r1/plane_audit_l_worker.json": "6318acad831491c39ce4ff952ac12c9235940e12bcf5c5006c2116ec34058881",
+    "art/varangian/review/axe_overhead_r1/plane_cut_r.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/plane_cut_r.log": "05631b31d7233f29d54be9362687df158c7b707c49a22022b6ba33359e39957a",
+    "art/varangian/review/axe_overhead_r1/plane_cut_r_worker.json": "dd560b58ed6514c7aa4fcdf7ed15cd5dbd97c47ae9b5289a43894e826241db62",
+    "art/varangian/review/axe_overhead_r1/pose_d.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/pose_d.json": "8f788da583e15b8ea97bbe7ad6cb031ad49086d9561646b7b65a13e43e43b912",
+    "art/varangian/review/axe_overhead_r1/pose_d.log": "13fd53d0117bbe1a8b1f4599adc35eb7ed804cf9e751639a97601adc92113ee5",
+    "art/varangian/review/axe_overhead_r1/pose_d_worker.json": "214afb0ae4d214f1de4af2bb04e6cf227b111e9aba5a2dd734b7083a98a9b843",
+    "art/varangian/review/axe_overhead_r1/prekey_b.json": "54fec4b042101f8ecbd912136af336e279fb641713c8de151e0377a78d10dd85",
+    "art/varangian/review/axe_overhead_r1/prekey_c.json": "128bb4bffad66e1c2bc6768a3b1d5689c5fc154ba61805aaf656fcb5863842b5",
+    "art/varangian/review/axe_overhead_r1/prekey_e.json": "bba32f118ed6b8b0511c7deb4bead67c84c7d2fa133a52ec24d29fba9ee6c4de",
+    "art/varangian/review/axe_overhead_r1/prekey_f.json": "e9bae5106800b341be2703d033afa584978c67d6b0bd412155f9bd5a8f8d2905",
+    "art/varangian/review/axe_overhead_r1/prekey_i.json": "6c7092b67bf1de7803b82d70b044948b3450ccd26da71073a95d1861a0ffc8f2",
+    "art/varangian/review/axe_overhead_r1/prekey_m.json": "d2931550a3c43e96835143884fc705e6f3c514c2b133e2500d9670ba58eab3ab",
+    "art/varangian/review/axe_overhead_r1/prekey_r.json": "c56db88ace4acc074d2de561b29344f3d5c5f86394aca5c51a5721b2d5a193f0",
+    "art/varangian/review/axe_overhead_r1/prekey_s.json": "e666ff0adc4ed24edd5cff02180f501936b6ae506735e8fa9da8848e813d98ca",
+    "art/varangian/review/axe_overhead_r1/probe_r.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/probe_r.json": "d92e55434478807384e7b936096be7911442d3739fba1cb43e2188c93d3e929c",
+    "art/varangian/review/axe_overhead_r1/probe_r.log": "42f1ed6392f8a2f0130a5f4907f27a41ca5e50c4baeb810049ba1d2196954353",
+    "art/varangian/review/axe_overhead_r1/probe_r_worker.json": "714326b6891fb5a3d12a7b4c357fcf3041c1c98370c6df63bec01733fa45c4df",
+    "art/varangian/review/axe_overhead_r1/proof_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/proof_b.log": "f6f1363cfc89fdbc7afcf6fe8cae0be4f4c6dc155af7f1cc25728596ac1dad97",
+    "art/varangian/review/axe_overhead_r1/proof_b_worker.json": "0003694d79f0215044e5a83cf313b44e03610a8914e45f1d27e450541f88fb11",
+    "art/varangian/review/axe_overhead_r1/proof_c.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/proof_c.log": "9f9c9ba8b02567bee7b80659ba5158c294306b92b05ec45ad1ceb1f3567d4ac4",
+    "art/varangian/review/axe_overhead_r1/proof_c_worker.json": "c630e5e24a2b9eb1329f35e1fa8c855ce507b68a13e7459785674367eb5a4f27",
+    "art/varangian/review/axe_overhead_r1/proof_l.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/proof_l.log": "b88374cb0a1776c4a41eb85188e234d749b41b5929132aa6cc7df97c37f857bc",
+    "art/varangian/review/axe_overhead_r1/proof_l_worker.json": "bb4bb5e660351bef1c9cfa6d062c1193bdb8ade1bcca3c231ee6a35f5916fb11",
+    "art/varangian/review/axe_overhead_r1/proof_p.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/proof_p.log": "15c8e336fea0820b2cfa38c930d2a970fd6623e740a83d875b40a7d9f1c002ea",
+    "art/varangian/review/axe_overhead_r1/proof_p_worker.json": "69337ae211627da6fd308cd1d7a243ffad5be9bbfcdcfa69e2800127a3d67b93",
+    "art/varangian/review/axe_overhead_r1/proof_receipt_b.json": "efda96e7f0ab41f313a82175d06e67f0aac84d1be522eae4b0558d3a101c749f",
+    "art/varangian/review/axe_overhead_r1/proof_receipt_c.json": "38f541cd7be871d113d8f212ec7adfabacf8484cdfc331b5dadc5fa60d101fe6",
+    "art/varangian/review/axe_overhead_r1/proof_receipt_l.json": "87024f763cc0b7784feb0cba76b06df840d85c6f1b7083ae332ac3399aa9f17c",
+    "art/varangian/review/axe_overhead_r1/proof_receipt_p.json": "ecd15482bffae2322bdf19b2812bc0ba62db8f21df0be110c305285ff833cb54",
+    "art/varangian/review/axe_overhead_r1/proof_receipt_s.json": "8c46b11898832efbb894189d0fc635370d1881aac63e151872e1c67337a76307",
+    "art/varangian/review/axe_overhead_r1/proof_s/elbow_26.png": "6fca2d05b343b5a9059d569c1bb51d6ba70e3d4a99ad8f4c607969be98694252",
+    "art/varangian/review/axe_overhead_r1/proof_s/elbow_34.png": "a63738d89b0def6533102a7178378b240ae294884a02908cc0e2c929bd4b6f7c",
+    "art/varangian/review/axe_overhead_r1/proof_s/elbow_40.png": "977e09687eafc7be90f1a79566e452355928afcc9ae781b0f713f5ec1425d582",
+    "art/varangian/review/axe_overhead_r1/proof_s/front_00.png": "f475c10d7be330f181be2905596bcd32c18152fedeb369b2b4c9931500f56ca3",
+    "art/varangian/review/axe_overhead_r1/proof_s/front_26.png": "aaeb5fd59b2044da9264818d32c7deb2a8be4cb5c4d08076762c05051bacd255",
+    "art/varangian/review/axe_overhead_r1/proof_s/front_34.png": "cecfefa79d55939876f5ad56e6a8808f898232acb537c236d990d6c6b789d4f0",
+    "art/varangian/review/axe_overhead_r1/proof_s/front_40.png": "5bcf4c66eac15a2125eeb6647a6ad0efefb743d6d6b7ea0263f7bd07b0feab25",
+    "art/varangian/review/axe_overhead_r1/proof_s/front_64.png": "f7127d61190fed9ba29ba77dcb84936f8dba5a9c709db6e41563aeb367536311",
+    "art/varangian/review/axe_overhead_r1/proof_s/quarter_00.png": "21e5710ec17ff40d3498d3e9e61ded97205f8ff1736315faf5cfbf67f5a5a893",
+    "art/varangian/review/axe_overhead_r1/proof_s/quarter_26.png": "bd1cdfd4b38c7413cb439005caf3660d5f5a35b8c0cb67faeef8af774b5c1950",
+    "art/varangian/review/axe_overhead_r1/proof_s/quarter_34.png": "648308fa21aa43071c98ec593cce903735571bdf3a7c86076111dad133a8e34b",
+    "art/varangian/review/axe_overhead_r1/proof_s/quarter_40.png": "093ca44f17c3c9b314d43d2f421659a46eca24182c701b33c0cd03cd44e15eb2",
+    "art/varangian/review/axe_overhead_r1/proof_s/quarter_64.png": "d1994a81624e02ed4d97cbf765174731e6387e00dbed8dfea4dfcc52ca3700f1",
+    "art/varangian/review/axe_overhead_r1/proof_s/side_00.png": "721be982ffa4620b3151369faa53dbbf13af3a5a352e6134b5338417df2b2a47",
+    "art/varangian/review/axe_overhead_r1/proof_s/side_26.png": "2805c2f8c902f5ee6864821162625a20f29efc984c5324f279b3b8b2b9dabca9",
+    "art/varangian/review/axe_overhead_r1/proof_s/side_34.png": "1074cfdf740d2e60122405aadf02788cd83ae9eea825a606cb154c7bbbd8f175",
+    "art/varangian/review/axe_overhead_r1/proof_s/side_40.png": "a1a8dffe71a5be739eae4f1eae6ac51a6d7adcb703267d50d839e7263b0b71b6",
+    "art/varangian/review/axe_overhead_r1/proof_s/side_64.png": "beb787c60c7e2780ce99312ceb67e9d9c308d6afa9141c6a0740fb1e4cdd695b",
+    "art/varangian/review/axe_overhead_r1/proof_s.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/proof_s.log": "cb5e8538884c45d71e21d84e03e3db407a761c1580a9b357ac230a8db6a7d7c6",
+    "art/varangian/review/axe_overhead_r1/proof_s_worker.json": "234db2ee6b21ff3f907b1ab53177e539e20d3a052c09901f709a6c43768e9904",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_01.jpg": "b694a4038d1de00d4ce252a4ecbe4e7cee0c8dd0e5781255c7830b2caf9a53c6",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_02.jpg": "ed194665f863fea6cc2226131ffb8723bf040a6d64574db12a040592423980c2",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_03.jpg": "0fa790f3407827a526b76e919d5f667dfd048f0c5a30b5df4639f8ec6b694aab",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_04.jpg": "ed5136940438d5a6b8b147c72639f617c6df122df4a38fb447295ee1e3692be3",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_05.jpg": "5d0de2318eac5e0f61949add56f0beca28759bf6878c81111de6ae3713375f2e",
+    "art/varangian/review/axe_overhead_r1/quarter_s_bank_06.jpg": "8ba3b41f8a000487f40c5a2ad9fe112addf66be66425c5eca6ea61b4a904abba",
+    "art/varangian/review/axe_overhead_r1/render_receipt_s.json": "455ac8e8371a233da23142412524292bbc196c7c16e6ec2477f15208691454c6",
+    "art/varangian/review/axe_overhead_r1/render_s.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/render_s.log": "14c0904eaf2480fe6470f971d5c2b0f794b4778fb190a5023e2a62f817a845eb",
+    "art/varangian/review/axe_overhead_r1/render_s_worker.json": "d57422f01b2c59af556ad9e5af8d0746efc1600d426ad78d3757def07e2a7520",
+    "art/varangian/review/axe_overhead_r1/reproduce_a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/reproduce_a.log": "efc823b6103dd22d152cb37bfae541a0977b1572dea8d5dfe0fecd0c0621a12f",
+    "art/varangian/review/axe_overhead_r1/reproduce_a_worker.json": "0bea228a82b559cbad765622d6f94b08982bc892dc207fffba940efe27560af7",
+    "art/varangian/review/axe_overhead_r1/reproduce_j.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/reproduce_j.log": "75f2bfaec9d2c02868a7e0da3c06c7ab67de118ee6f1121cae9ec2fb1e3ddb4e",
+    "art/varangian/review/axe_overhead_r1/reproduce_j_worker.json": "eacf634ec0b24f8cd1e5c3ceca980c3c28672dce4b5b96d7e2fe92326766ec7f",
+    "art/varangian/review/axe_overhead_r1/saved_probe_b.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/saved_probe_b.json": "cbc0e5b32cce66b29ffdd3c8502bd3dd57e689c13e97906aac82663a8983a42a",
+    "art/varangian/review/axe_overhead_r1/saved_probe_b.log": "24a3652c78af90a56ab86045f68474620f1ac4bc2020a25e87cfdef5a5a93c86",
+    "art/varangian/review/axe_overhead_r1/saved_probe_b_worker.json": "0f4f0b66da4b51a81497ab68e8f20c96486070a6d9943297122f326285bec8da",
+    "art/varangian/review/axe_overhead_r1/saved_probe_m.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/saved_probe_m.json": "8fcc352c444863b7e7a0bc9a525d73c162a49f815cfad35ef4abb5fdd6bcfb1b",
+    "art/varangian/review/axe_overhead_r1/saved_probe_m.log": "88801b3a34193e54f178c2b625ca7dfb93c7fdacbfe445547b0049fa38ee1ef4",
+    "art/varangian/review/axe_overhead_r1/saved_probe_m_worker.json": "e98fbb893c544b9e04b041ccdb315ea7063efec169d8e92aae84d02899e57d66",
+    "art/varangian/review/axe_overhead_r1/shape_probe_e.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/shape_probe_e.json": "e3b0d22e1dedae01308b43968c2b444b75e6c468928fc76dd2fdf6293a93eef6",
+    "art/varangian/review/axe_overhead_r1/shape_probe_e.log": "4688041a6a5f753c36ac478c42d6bc9e33f11ea61b9e98540457abfa0d846b46",
+    "art/varangian/review/axe_overhead_r1/shape_probe_e_worker.json": "150ab91208d8c481f604a3a40ff6164c8445c4365450fab07377b74d4fa8c5e6",
+    "art/varangian/review/axe_overhead_r1/shape_probe_f.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/shape_probe_f.json": "78127c52493e057153507dfb7549676fcadfd09796413dae970e0c6283f713af",
+    "art/varangian/review/axe_overhead_r1/shape_probe_f.log": "aa71550e74409aed8449f11e6e97ffc88da2aac599596cc68ecc21f85e4c6bd1",
+    "art/varangian/review/axe_overhead_r1/shape_probe_f_worker.json": "ffe7eac92ab43a4b98109f2131b2afe5f58e46c9ea105aee74ed9e6bd6cd88c9",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_01.jpg": "67beb7748a8013e366583d3e3431516a0b20bd72d0385dbc16bebeeb34102736",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_02.jpg": "9f2b5c57d414a3b92901cddde45158dbe35f75e70c5539b98b610db9a6127cfd",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_03.jpg": "0c9ab33942421c0057286504bb0347b98d6866bffb23a4cf3706eeee4b432902",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_04.jpg": "cee230879e8c32d75fcd9fbab778dd181a53b447079c5171765d216771da1653",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_05.jpg": "98b7f3ede6b92e4156280f63b32f82fe4e548546b05a3ee281f2cd45188406ed",
+    "art/varangian/review/axe_overhead_r1/side_s_bank_06.jpg": "33f64c9c2560d026878cebd1f4ffaa896e2c4f7c5a59fe49b77a6e8f374f0c84",
+    "art/varangian/review/axe_overhead_r1/smooth_m.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/axe_overhead_r1/smooth_m.log": "18828a9975d83bfbc0ff0a262ee888b38f0384351b5a5a287dfb19bca58cb061",
+    "art/varangian/review/axe_overhead_r1/smooth_m_worker.json": "0790f86a2c47a826ca5d58ecaecb1b19b6452ee669f2eb2c58ebf4feea01a4a0",
+    "art/varangian/review/axe_overhead_r1/video_receipt_s.json": "4c73fb75b55ae871de64bf7d9d0c81774299ba16c6fb643aa0b6c977f31d3ec9",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk.py": "e2cbb8ea474c3da80e15698cad02b347483d3f03894772ae2b4f8f21ded78c31",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_b.py": "5fdb8f0f258eee635714ad6c8b16dc805403e4a0b32a41571cc4112ad6d31807",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_e.py": "b966d6ab3b1727e6ba11b50384f99b13676ef65a94d1edd5ea912559e2b78bb6",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_i.py": "dc989a80b0fdf5f78116f362222b1defa0585d2706d843a982d3f799569ac09d",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE.json": "9ecafd383a310b567879e216168ef51d99756c299b453187da664976b5aa2c61",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE_C.json": "46e6840f08daa5b9ed862fb77d3c20eb95b720db4d6163aefa62afbf2d4ac492",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE_E.json": "04ad528fe95a93e814e5a0eecafff6d864ab779d40ebfd3601dea94de1496522",
+    "art/varangian/review_tools/axe_overhead_r1/blend_s.py": "6fb20cf01b02d9d9b6133bdeb2b952e25481eb9d3e47661e69e102cb76080b97",
+    "art/varangian/review_tools/axe_overhead_r1/build_a.py": "3d44f18f5025d5b397a63b4ec441d9b6bbeb534356179ba5528e2dd345d4dbc4",
+    "art/varangian/review_tools/axe_overhead_r1/build_b.py": "6c8738bccd08d19ee0ceed9e4f818e71d5339334a5f69e61d3e008e4a96f3f90",
+    "art/varangian/review_tools/axe_overhead_r1/build_c.py": "c7f31d66fc2f34dba11a7768a01f4a154b5961a1f8cca0b065a6e2a1f4d92b53",
+    "art/varangian/review_tools/axe_overhead_r1/build_e.py": "c062823b9141ab2915743cb0d04fc65a6dc6b26093e0f8246a7a9cd90b45a2cb",
+    "art/varangian/review_tools/axe_overhead_r1/build_f.py": "e6d8e8e52b43f19de47d57ec1089610beb669bf7b2d56ab6c8783c25462ec1b4",
+    "art/varangian/review_tools/axe_overhead_r1/build_i.py": "e76caa69785eafbe1f5499914c1e4e57316ae979f735c2037d583d269cd827a0",
+    "art/varangian/review_tools/axe_overhead_r1/calibrate.py": "c7c32fccceaf1e212135414438e55af33f4136e3384b539bb2a275f6a7ea2207",
+    "art/varangian/review_tools/axe_overhead_r1/check_c.py": "d2621d64ed4a99d536d3ffac5b6c8bb38f877be1d220756227910a607a2be664",
+    "art/varangian/review_tools/axe_overhead_r1/check_d.py": "388da8e63aed5a4707b4a15d6b673b37466c2fe9db3bf1714011fdbcbf44472a",
+    "art/varangian/review_tools/axe_overhead_r1/check_e.py": "3c71f336ac00c2c84f11b44e84cde311fc1dce3e62fc39a8538aec415a8c3bf2",
+    "art/varangian/review_tools/axe_overhead_r1/check_f.py": "b9a637da1b9e42bbc7fc6a6b193937ca4a1c4b9700d17903c2a3fee41211ab9c",
+    "art/varangian/review_tools/axe_overhead_r1/check_g.py": "143a2e7d7ae28ee29af994e5c31adf4be2e1a31863a8c1229178533c5c94f15f",
+    "art/varangian/review_tools/axe_overhead_r1/check_h.py": "a9d1ed409995b315815903687afd37d0c7c5c06e59dab4307d88669bbf1bc561",
+    "art/varangian/review_tools/axe_overhead_r1/check_i.py": "7f7698a69ede38b50d0e1fe6d0a73c56c5df60468d61a4173d2f194a1db15840",
+    "art/varangian/review_tools/axe_overhead_r1/check_j.py": "522d072b93f6d51c0f3921e18b7c54f3b864111a117cca3eb20e8bcc24eb7ddb",
+    "art/varangian/review_tools/axe_overhead_r1/check_k.py": "29a6ac824e3748db5a53182c9c78428289cf1e8c0efea1adfb553c83cd217de7",
+    "art/varangian/review_tools/axe_overhead_r1/check_l.py": "e9ecdf9ca642f592e2897c70355eae0990cf6ce7ef61968432cdaf430fddeb2f",
+    "art/varangian/review_tools/axe_overhead_r1/check_n.py": "f358867b28954dba641ac784757f4f4aa731499ebe5bfa6e978d298360d80668",
+    "art/varangian/review_tools/axe_overhead_r1/check_o.py": "7853f9dad929d141fd27b0ce2c1d0ad06d7ea9526228e5f8776be7aa904387c4",
+    "art/varangian/review_tools/axe_overhead_r1/check_p.py": "c0a08dc772f5074dd174e6284c02208642fd6d665bd9e7c6175bb8e0fa4742c8",
+    "art/varangian/review_tools/axe_overhead_r1/check_s.py": "a67f7509798cc88e20b6142ac4b8ae928cc861d6676c9daf7faf30ddbb9c2dd7",
+    "art/varangian/review_tools/axe_overhead_r1/DESIGN.md": "5586c03bdb16b2cf3f146ad91ef73bf059febbf073615cee74df4af0f0aaa40e",
+    "art/varangian/review_tools/axe_overhead_r1/edge_tune_q.py": "a793c8dfcee15de840e1e8806359ee35c54def9a0b238cf2311c41e9c8877215",
+    "art/varangian/review_tools/axe_overhead_r1/encode_f.py": "bc329e2ce793677f520972b72b07e3f8b37fa19072bb0e9b179661cfc2b0734b",
+    "art/varangian/review_tools/axe_overhead_r1/encode_g.py": "643e2af99fe9f0d026b1a0439179c809d9fc6cc0bc62504c16f23b05b698c7a1",
+    "art/varangian/review_tools/axe_overhead_r1/encode_i.py": "e432f4b1c70d0bf144372d0613c32230042c83b90754a2ecf50edd27ecfeaef1",
+    "art/varangian/review_tools/axe_overhead_r1/encode_j.py": "45e92ebfb1f9201b6c7689eb2eb4f1dec70cfc12faff4eacbaecbd0353ba15f8",
+    "art/varangian/review_tools/axe_overhead_r1/encode_k.py": "77d24e47c97112fcdd335265b31b1b99f9c765f13aaaaaaff6da3a11cfa986ec",
+    "art/varangian/review_tools/axe_overhead_r1/encode_l.py": "ec16403e654c4d95dcbbc645af2dc05f34f6e56ce0399f847b2ec3477250bdd0",
+    "art/varangian/review_tools/axe_overhead_r1/encode_n.py": "a4af60fadb32476af15cb83ac77bb9431a33e723a9104e1ce5c151101058c6d8",
+    "art/varangian/review_tools/axe_overhead_r1/encode_o.py": "f05c9216613911b13ce013d00c980a7e8ea4f7ab21a157b86642d1d74c1705c4",
+    "art/varangian/review_tools/axe_overhead_r1/encode_p.py": "89df2df8b668ed68ea87886ce49302823fde5425300f8143f673a54feb352839",
+    "art/varangian/review_tools/axe_overhead_r1/encode_s.py": "9251d9511f14be500e0066bb9925aaf058ca0a3c29c45cd7bba6386a09d80e36",
+    "art/varangian/review_tools/axe_overhead_r1/finish_p.py": "412db4ae4ebf6e3fecaac14c4736f6044e11482fde123a2d22c4bfb4a1c3ac1c",
+    "art/varangian/review_tools/axe_overhead_r1/finish_s.py": "3a87fa0df59a3f0a96f28794a71a2ba6521129c7be8b58896f669508f104107e",
+    "art/varangian/review_tools/axe_overhead_r1/fit_g.py": "7411a2776f46f858a16bb818c083a502b617979da76fe42fff34ab2bf7e0345d",
+    "art/varangian/review_tools/axe_overhead_r1/fit_j.py": "f59df7590fcfafcf09a854d169262d730840ef34fa156d1778dc7c9b46a3d34d",
+    "art/varangian/review_tools/axe_overhead_r1/fit_k.py": "24d4f9a8b9f06a6d035eb71de3870685ac942f2d8a5af955750bdaceed4362ec",
+    "art/varangian/review_tools/axe_overhead_r1/fit_l.py": "bdd645640c454befd58422b17646b5b3b3e0fa1bf19b73d36a11ff5b2e3ead40",
+    "art/varangian/review_tools/axe_overhead_r1/fit_n.py": "cc9e21f7a8d6188573bf64c17242721ec13f8c93e54ac92c00e7d41c6a9eeda9",
+    "art/varangian/review_tools/axe_overhead_r1/fit_o.py": "57a1e3912624af7a698c856a70cca5caf45051de5eecb199c6320fd39e8532e0",
+    "art/varangian/review_tools/axe_overhead_r1/fit_p.py": "3cf4fd98f89f6e2d2c205c3a7e9bbe8ad50d82de3f9b7e518fe0274cef71ac85",
+    "art/varangian/review_tools/axe_overhead_r1/geometry.py": "ea4f95d45d25582aca99d67d14a6d59c69431b2db3a4553cfb93184d31cba4a9",
+    "art/varangian/review_tools/axe_overhead_r1/grip_proxy.py": "981a2a7db22853162c8183cee55595e3ab772142fa114762018eb7c71f850711",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression.py": "352db09280f33f678bcc3f82f3e8c66430f6c6492fa56133898f9b066f22689a",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression_b.py": "1049733e0da13d9d56f48e508d98448caddae0fde94ff31fbb6daf70635e4e5b",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression_e.py": "ae540f9124f4d9b766bf1ab88a02fd8042b52cb248f1bd94fa1963e59721fa2d",
+    "art/varangian/review_tools/axe_overhead_r1/guard_saved_c.py": "bd46a21f865c6fad0d00c1eeb7917f5feb6b62a57513521f7397f864539a9fcc",
+    "art/varangian/review_tools/axe_overhead_r1/guard_saved_d.py": "01a5c15380191b0b49b52f19526944a2a4a5c21f9676ec0dbcc696e569005b18",
+    "art/varangian/review_tools/axe_overhead_r1/human_b.py": "80ed04848208c82dd378a234fc5a914d8648e208c5f480e1f50485d7c4964fbf",
+    "art/varangian/review_tools/axe_overhead_r1/human_guard_audit.py": "076a3e3f9b7675325f9161d3e98b5444a951917fb6e15b2dfc59d6f28aea0e96",
+    "art/varangian/review_tools/axe_overhead_r1/human_render.py": "49e40484d540756a392bc002d40393bef331d58e8888c3181bec4bb32b7bfd42",
+    "art/varangian/review_tools/axe_overhead_r1/INCIDENT.md": "c5e2c90af9d0973b6329e28fb0e08783c9c7fe1a1f8d26972b9914cc6197abe6",
+    "art/varangian/review_tools/axe_overhead_r1/inventory.py": "30a61925158026cc7df2f7dbfcb8a3a02787f88641cc8dcfd551593b71bc3025",
+    "art/varangian/review_tools/axe_overhead_r1/inventory_b.py": "73af5fb1bee938ea748f19e9d46f8ae35736a09c9848cf69d0fe31b754495e89",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics.py": "0ebf903eec2677ab6b7dd63233cffe4238b922927d3079e1fb6132476f9a6eeb",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_l.py": "6ebd6ca126c82ea2970399e632c2f3634cb34e3d5f41ca60a2408c48e63506aa",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_n.py": "64abee56aa4d985a0256e8bf3a965fe73241ccefdc702331ae38d77bbf75f46d",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_o.py": "f2dedcc8892afa2fedf1daa26e7a50511e1cde4291a0c47b29d9e463b39c6ba3",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_p.py": "db6a25f6f6e8cf0a7f242f51b516aa8b9a0280248f343fcce1d50d6c602fa43f",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_s.py": "d859cf09ad0f7eada8768fb36e77c0901707d61e26c006ee509fd9e13ebadf59",
+    "art/varangian/review_tools/axe_overhead_r1/limb_fk.py": "3ff78361f9c20dcf63de907e482080c0b454b0c3bfce204b98e942c56428746e",
+    "art/varangian/review_tools/axe_overhead_r1/migrate.py": "f1f0ca44cdde9b653d91e096872b8988f12e5fafcc003b8711487fdf4ee3b582",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_b.py": "2861235b0fd675bfd471149e9e48f5f36ed4ef74668c20cba2a7d9427cab33ce",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_c.py": "c36821d93d6da0c179423b1b6c99692f904fd749c7e04230776fa4577281f598",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_e.py": "7cf6ca1f046d322f4300ace8e4a8a23802a790f98a49f0d9f3c7305bdba57d03",
+    "art/varangian/review_tools/axe_overhead_r1/package_f.py": "bc6d8425f37e0f477b19f2fa870a092e34a4fd71ea7c1ca4dc8ea2d7ac014525",
+    "art/varangian/review_tools/axe_overhead_r1/package_g.py": "9d70ef01b08699ae67fd5ed5f60243e1016a9c7fedd81c428e0f9430ac460896",
+    "art/varangian/review_tools/axe_overhead_r1/package_i.py": "109ad565d54d40ff01efe269fb2bf32a01141c4ebbf97cfc7a1213212b63b1bf",
+    "art/varangian/review_tools/axe_overhead_r1/package_j.py": "ba7088e222638bf5194f86bd1d09a94eae60c9481366c77ae08fa82cecae0725",
+    "art/varangian/review_tools/axe_overhead_r1/package_k.py": "9107438d900ea41293b31867b1f96af69a8e2a7c21617b1f2b473175a73d46a4",
+    "art/varangian/review_tools/axe_overhead_r1/package_l.py": "3d2d787dedeb14c44c8799eed73d38f4ebaa5334a79c1ecd1c4f2c860a1fe081",
+    "art/varangian/review_tools/axe_overhead_r1/package_n.py": "99a119eda1a7c7683fceb383de77091e1250bbaa4ecd78b7b32553fea84d322e",
+    "art/varangian/review_tools/axe_overhead_r1/package_o.py": "a0bc3e721240d261ef49c32d42f669d66b86946c61c76f76adb9aa97f85e7aaf",
+    "art/varangian/review_tools/axe_overhead_r1/package_p.py": "66a070400bf9379203312ff40370c01bca701979755a7d5ac1117ae2ced84778",
+    "art/varangian/review_tools/axe_overhead_r1/package_s.py": "de07e2060d2e50a1438d98702f5b050b2f5f2be5eab030faa190da0cf37b6f86",
+    "art/varangian/review_tools/axe_overhead_r1/package_stream_s.py": "de07e2060d2e50a1438d98702f5b050b2f5f2be5eab030faa190da0cf37b6f86",
+    "art/varangian/review_tools/axe_overhead_r1/PHASE_VISUAL_S.json": "b793270159dff495e8be35fd955a12751e5c0f16ff1879f061b349c44230319a",
+    "art/varangian/review_tools/axe_overhead_r1/plane_audit_l.py": "f006aa360b73e4f0f2b67b34732a7a3711fbf50727cc6d925f862635ee196986",
+    "art/varangian/review_tools/axe_overhead_r1/plane_cut_r.py": "1ca3aadab541f0bec7d32b2ce0f3ff4d27d49e3635825259bc361cfb4a1ddbd9",
+    "art/varangian/review_tools/axe_overhead_r1/pose_d.py": "348870ed62b0bed3fb2197bd422b43de61f53abd779f1e6cbb4eadafdc88bc69",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_c.py": "f06395f139ebeed96a1fcee3505f6b9a5f55c0bf6ff7c52e22a846c41fedf5f1",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_e.py": "bc6cb7a1347e496bbda29f7691f90f41721aee0100dd2a7465c0deca3d8d3e5e",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_f.py": "dcf189a43b53e1f94c8a1116423d962b48c66c5ef4f41cd3b379950cfd603223",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_g_tools.py": "106b0d0749f2e449fbc8dac72630bc42b35e3e46105b6ba7e03ddd953deabba1",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_i.py": "72a4054307f0ec7c7d6431e3bbed8b678ac83f3bef784de083d82b16d6afb78d",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_j.py": "565e79f485fdffb7c5efd4b5de34eddcd2323b80e81c842bf7e67af9b7fa05d6",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_k.py": "4f22e220a873efed089c4187c3e06369ea31e0da8734370e89701dd4284b1608",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_l.py": "387acafa50bad28b661a85f6cdbe2f47d3319383454474247f54770bb591710f",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_n.py": "e2a4258db507d593752fb0787a0a83a16e7cd2215e3d378337b434007a014cdb",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_o_tools.py": "8715da7f1a61c29241128785fc76747a8f689b9bef8dfaf841b30d3390f63ad6",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_p.py": "d8f76e97a83b84ca199dfd799023431fc58db9ee5d44fa9f6f9323381c2e289a",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_package_stream.py": "294e8f11eefe2b5f7fbd35f56408aeb1339c7a6fe75c57b8735dc942da07a094",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_proof_c.py": "2ca9672fcf3eded221e2ec060af415328fc7910fb00d63438fe53a30e35baa56",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_s_tools.py": "18852bc475eb4a480646a81d208945795bf13348f367338abe399585ec31e57a",
+    "art/varangian/review_tools/axe_overhead_r1/probe_r.py": "84bdd8cea70e1a2bd99e95ac35f766abbf5e0303b475081d1a24d101d51f5480",
+    "art/varangian/review_tools/axe_overhead_r1/proof_b.py": "ddac7fd21e1308c9ae9c093142aa826d395e56ba77b906b692e59cdb2c4fec22",
+    "art/varangian/review_tools/axe_overhead_r1/proof_c.py": "7fee55f85ecd1fbbc52a7a7e5a6806da8c209155724ae2694307e08e5851023a",
+    "art/varangian/review_tools/axe_overhead_r1/proof_e.py": "0c6a0feff9f0c9c8fdebf9dfc6ee27624fe150c68c044a36ccbd79913937d5fa",
+    "art/varangian/review_tools/axe_overhead_r1/proof_f.py": "666c9bfda2ba9cc289f49c3c2ad9553d6c59e0fa8b8d1015566766bd349a71ef",
+    "art/varangian/review_tools/axe_overhead_r1/proof_g.py": "223cb2f59e4ce643a4da177914eab06e4c3e0fcb3029781e72392af46a762b37",
+    "art/varangian/review_tools/axe_overhead_r1/proof_i.py": "6338b7f38e2497a288d3ba20878c68ab09a5f95af94e834430dc871cba514715",
+    "art/varangian/review_tools/axe_overhead_r1/proof_j.py": "af8572d8467b523fc92d265ee3c65a417f0221a101f920f8597d1a6d90aede05",
+    "art/varangian/review_tools/axe_overhead_r1/proof_k.py": "5c54b43e8ba1e514fc8288c8263107d0926e2c472253cba3f4d371622e3a12ff",
+    "art/varangian/review_tools/axe_overhead_r1/proof_l.py": "1723b2b8a3524d16e1aafe658c83a1bac92fd7aa3df09653d336c412a88d3e1d",
+    "art/varangian/review_tools/axe_overhead_r1/proof_n.py": "b49ef12ad27e01b17c94c90fa3df3b913e36d9ae36cfb4b4848689860fb600d5",
+    "art/varangian/review_tools/axe_overhead_r1/proof_o.py": "164f29ce68d4b20d50522189c9c742a8021d569cfb763eca37269ef2d791158a",
+    "art/varangian/review_tools/axe_overhead_r1/proof_p.py": "ba0ca24858b7299794e303b0b572cddcb2d9c73f8be83b0b33c46b45567e7c97",
+    "art/varangian/review_tools/axe_overhead_r1/proof_s.py": "59688394869621af85a817adba4107dfec59c8136ac4cc38bae3d0a38376d04e",
+    "art/varangian/review_tools/axe_overhead_r1/README.md": "76c0972b70ebcd1950008a4f6273ff0d6050f1268ae4171195050e4dc5d28449",
+    "art/varangian/review_tools/axe_overhead_r1/record_board.py": "e0742b34a46b26e4d70565c119a485459d03ecd3b33182af486cf4280adbb205",
+    "art/varangian/review_tools/axe_overhead_r1/record_pending.py": "8956cec885ba25b0da6bc9a4d2f5718134b2b6fe9f93c19da730454e42d9b956",
+    "art/varangian/review_tools/axe_overhead_r1/record_phase_s.py": "05c66f70373c9bf1b387da129d8953b47054819e0a7698831286abd54aeb06bd",
+    "art/varangian/review_tools/axe_overhead_r1/record_s.py": "cb1e41e67a531559dad51006701f7ea5baa9eb6ce7a21fedd21e8516edcf9c6f",
+    "art/varangian/review_tools/axe_overhead_r1/record_visual_s.py": "f13b080bbac97ab69fc8ec0a683bd5d6b1e0883e61a6529dcb699abc1cf6bc04",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_A_VISUAL.json": "3f0c4ce87029c1d956043af6b8a504c7a08cb4371ee0755c867516d266a30176",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_B_VISUAL.json": "98643cd31f2ddd006a7eb7bde80af104ee317f779c2640437a94b3efe407d066",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_INPUTS.json": "244d691baac118c35ed5fa97594eb412b37cdad6b2a3666ab94d400446b4057c",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_INPUTS_B.json": "e5192763ccf7ea08840c8a44eec2ebeb82dc9fd758b3466736eddd7422695b02",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack.py": "98f2764b7d3f9a0acfd150911961e8ce9ae018be2c05e480cfb1af33926d8719",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack_b.py": "9abdce9064192e92e97b1ea2f3d5af2e9c632e2ac0123521cafb1fcbb155f7b1",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack_c.py": "e63739c2030ed1ba3cfb55d6fa52ef7f93e48be132c51788d90e8bbde722d7c0",
+    "art/varangian/review_tools/axe_overhead_r1/render_f.py": "00da993581d0d3472dfcbc02d6e0fca05445763ed05d80bc0fc260671b613981",
+    "art/varangian/review_tools/axe_overhead_r1/render_g.py": "78eb9b4020a4b17d0575f06027d9d17c60af11dc2b39fdc872814918b629a7f3",
+    "art/varangian/review_tools/axe_overhead_r1/render_i.py": "48c8d3f607da8df69b8ea6930b5db131e710585e200f8ea73b85802fb5e0c18b",
+    "art/varangian/review_tools/axe_overhead_r1/render_j.py": "958561380dbf1fc261e071e8dae13cdab2f4c1c15c3ac1d95dab7fca95941663",
+    "art/varangian/review_tools/axe_overhead_r1/render_k.py": "2cda8b0bd9f8a7186d44e0d40fc0bf3e2cfb74894f420792458d6474fbe29bb8",
+    "art/varangian/review_tools/axe_overhead_r1/render_l.py": "235bff1bb2e78d830cb83ab01d15769d33e3d8d0a7f8b26b71ef69816e84a818",
+    "art/varangian/review_tools/axe_overhead_r1/render_n.py": "9fe3364f8f94cd1cf68fafe4ad45904e19e34f29df7ba985abb4b21ff733ef2b",
+    "art/varangian/review_tools/axe_overhead_r1/render_o.py": "3604d6d044a71c7968e515e353f1a8d0095b480fcd164a7ef2a8990f1c2a14f8",
+    "art/varangian/review_tools/axe_overhead_r1/render_p.py": "86de3f86b5bf2d5f37370160980ddac317846108cd18ae5d55bbc5d5b7552187",
+    "art/varangian/review_tools/axe_overhead_r1/render_s.py": "487ab61757b382d037d09e1a200daffd8270a824d7e5b596a1f2ce2346c61355",
+    "art/varangian/review_tools/axe_overhead_r1/repair_build_a.py": "41b2948c968bd03196f9230160c9307b38af167b7ea257fa466192fa651856cc",
+    "art/varangian/review_tools/axe_overhead_r1/repair_check_c.py": "fcf71c0cc34ac5b5d45619808ef3bb7ebfcbf2d052e91d1c0b1c5eb8ea52f095",
+    "art/varangian/review_tools/axe_overhead_r1/repair_check_g.py": "853a06beae3a917f65d4567f049bc80de69171ddcbe9a95cad7ba814c959570c",
+    "art/varangian/review_tools/axe_overhead_r1/repair_guard_serialization.py": "471ea0421cd28c7b6627fa38ac1043f350f4f4c3c9f59cbbf21c6bbff46d6098",
+    "art/varangian/review_tools/axe_overhead_r1/repair_helpers_c.py": "472faf2acd1fec2ca4291181a888120b8d1798fae05ab14a19764642c530be1f",
+    "art/varangian/review_tools/axe_overhead_r1/repair_inventory.py": "70a0fe1391a8b5664e2e557376aab328e71d6ebbc7d628cdf625480bb82d94ac",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_a.py": "b0e1b84b366cf6049888528e75ef23213216247b38705c72f18a2881597621ca",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_j.py": "27bcf7dfb4903ea4e235c09aa17b74c2d278595c090e0dd121e7fde39890799e",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_j_core.py": "cb6e6f7aafdf9a6a06065af3c07b55ea37a277bcc93dd2f4c454373a1d4fe123",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip.py": "85f96ce03e8492e410881e82a9c5fef9224a23b13e3842ac8fcee2bd9c1e918e",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip_b.py": "8e509374e64204c8a66399d2f6d09298fa02c9fc21471a2c2a48bea2d690cd6d",
+    "art/varangian/review_tools/axe_overhead_r1/run_stage.py": "b44bc0ae7881e4a50158488866e30cca91a7c5862d1ed240c7dac63436eeed69",
+    "art/varangian/review_tools/axe_overhead_r1/safe_rows.py": "e9d461491874f65889177d98893e3602ae01e401e138f2049db6b7d863e1bcab",
+    "art/varangian/review_tools/axe_overhead_r1/saved_probe_b.py": "70a38e9556da49cb23a582b881bd1c654656ff1a7cca664d89a9c59482435d9a",
+    "art/varangian/review_tools/axe_overhead_r1/saved_probe_m.py": "05eee10afb01bb5f215c1292c5e1da1ff334ac481c227131edf2198350357f6a",
+    "art/varangian/review_tools/axe_overhead_r1/shape_probe_e.py": "d637483053bd24fe784417aff5672464319bfd0419bff5ce7be345c768255a14",
+    "art/varangian/review_tools/axe_overhead_r1/shape_probe_f.py": "546f9bd77f7276f7c4bfa6a947cbd400337839bda9f1525ffa74fc4d6072900c",
+    "art/varangian/review_tools/axe_overhead_r1/smooth_m.py": "05d3545f9b1ca08a09486e3695ee461f3c69af80861fa9ac28d36efbd8cd0f07",
+    "art/varangian/review_tools/axe_overhead_r1/SOURCES.json": "698b69017c0dcf2a5a99ef271633aabb6e9eb0338862574fb1ce88509c6cfc11",
+    "art/varangian/review_tools/axe_overhead_r1/stance.py": "0298f20019ab99d3e9c54abf8724f01f858088b2b60275a3f47c3c727308c8bd",
+    "art/varangian/review_tools/axe_overhead_r1/VISUAL_REVIEW_S.json": "1dde470334bc4329ca82f46a6c0c55c969767a440ccdef03381cf88d997c2e55"
+  },
+  "canonical_helper_text_sha256": {
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk.py": "e2cbb8ea474c3da80e15698cad02b347483d3f03894772ae2b4f8f21ded78c31",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_b.py": "fbc21f78ae55d29e9ae4b4322b956dc194ff4870adfc2d6352ff473084b679e7",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_e.py": "439568564ff99eae371e45036e66c46c06efe5886638ba39a52fe47889283e7f",
+    "art/varangian/review_tools/axe_overhead_r1/arm_fk_i.py": "bb45f6fac03ba291d5a07f25a8c2644e27fb65f17cdd08003319a8a6724bedbd",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE.json": "8b0511b3af4e73e8bba45864f33038f1680528d524e10142a06175acc2715198",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE_C.json": "5621fbd7fd9306edc1aa9a21f6038867c7326cc96e92890b0185590814cb5740",
+    "art/varangian/review_tools/axe_overhead_r1/ATTACK_PROFILE_E.json": "78950e851d50b4e90aaed65f2cbed4d8653e7a9cceae8d949ab60a44b3b0a6f2",
+    "art/varangian/review_tools/axe_overhead_r1/blend_s.py": "6fb20cf01b02d9d9b6133bdeb2b952e25481eb9d3e47661e69e102cb76080b97",
+    "art/varangian/review_tools/axe_overhead_r1/build_a.py": "3d44f18f5025d5b397a63b4ec441d9b6bbeb534356179ba5528e2dd345d4dbc4",
+    "art/varangian/review_tools/axe_overhead_r1/build_b.py": "4849b902bb75595f2f61de95217731eedffeb95f58411b27253eafe7dedd17b2",
+    "art/varangian/review_tools/axe_overhead_r1/build_c.py": "dedd11aec8d14253c852bb2cc7be978c7d90d4af238ef2df94f51344909682d3",
+    "art/varangian/review_tools/axe_overhead_r1/build_e.py": "8c1c46809b197b111aba5a7336facbc65e83128d690afa0cdd52c104afc74a34",
+    "art/varangian/review_tools/axe_overhead_r1/build_f.py": "d54ae08ee3c9b5e2e30447211ce3c681bb9e7b3086d58cd5671cd9572e9a24a9",
+    "art/varangian/review_tools/axe_overhead_r1/build_i.py": "e2bf51c66e3038952baa90f3999e6b717c2b2b12dfbe387459423725f55a74fc",
+    "art/varangian/review_tools/axe_overhead_r1/calibrate.py": "c7c32fccceaf1e212135414438e55af33f4136e3384b539bb2a275f6a7ea2207",
+    "art/varangian/review_tools/axe_overhead_r1/check_c.py": "d2621d64ed4a99d536d3ffac5b6c8bb38f877be1d220756227910a607a2be664",
+    "art/varangian/review_tools/axe_overhead_r1/check_d.py": "06cd7e01c7246ba9f79e58ab7208a6eee642fa32e20f4bbba53d9ea7984b5f1a",
+    "art/varangian/review_tools/axe_overhead_r1/check_e.py": "7db78132d1604eed42334a88c6db24985d747a3ec1375cc7c11c0d701b081b08",
+    "art/varangian/review_tools/axe_overhead_r1/check_f.py": "b9ae31196b1b8ee6fa81ab67887ca33346a5f38c74403b5b0b2cef5a0e434eff",
+    "art/varangian/review_tools/axe_overhead_r1/check_g.py": "f6b132479f091812c4125d68f53bf4ffdf21e48bad728c6e823e2b5b3dc4ff98",
+    "art/varangian/review_tools/axe_overhead_r1/check_h.py": "260e7f4975eadbcad08bc963676f80430cfba102ecc75e12ec516f82fda3fa8a",
+    "art/varangian/review_tools/axe_overhead_r1/check_i.py": "c0b9891a6f99fb9f149794b8ad2ee89119608e723b2bb648609590c896b7209f",
+    "art/varangian/review_tools/axe_overhead_r1/check_j.py": "4f9a4726eaf98dcc6e092030b974f0c18127ed8d8f78b135cbc080a2f016d9f6",
+    "art/varangian/review_tools/axe_overhead_r1/check_k.py": "db10bdbf618ae645faf3996fe0926704f8b241365e502462eb3dece1e948ef08",
+    "art/varangian/review_tools/axe_overhead_r1/check_l.py": "aa75ff5a5d478549b257b2eaefc5f6c25eb4c22c964194a36b775d84e38132c0",
+    "art/varangian/review_tools/axe_overhead_r1/check_n.py": "905cb2a98350a8cf226e53b097c92c2145593886b794bc2614189882cfdb21f8",
+    "art/varangian/review_tools/axe_overhead_r1/check_o.py": "30203b54cdccf095406879c3e2abc961d8dbdfbae5769e504faa7e82618cfdb1",
+    "art/varangian/review_tools/axe_overhead_r1/check_p.py": "82cc0198f6d9d49f978c4aa94a489e9429456936180c2d0cc7cbe367aa81953c",
+    "art/varangian/review_tools/axe_overhead_r1/check_s.py": "0fdb2db83b04e8e0fe9b99766a4083dd0543755186cda96c566fe9c3b2b2ce14",
+    "art/varangian/review_tools/axe_overhead_r1/DESIGN.md": "a63551330c840ac71bcfdc8be44d268edc2a0c87a2fd63b0e22bfd03a2e73e60",
+    "art/varangian/review_tools/axe_overhead_r1/edge_tune_q.py": "a793c8dfcee15de840e1e8806359ee35c54def9a0b238cf2311c41e9c8877215",
+    "art/varangian/review_tools/axe_overhead_r1/encode_f.py": "bc329e2ce793677f520972b72b07e3f8b37fa19072bb0e9b179661cfc2b0734b",
+    "art/varangian/review_tools/axe_overhead_r1/encode_g.py": "3e4c1a29de0bac194a1f7c764be117bc4a47a0ecdb191dd01e6f165110ac01aa",
+    "art/varangian/review_tools/axe_overhead_r1/encode_i.py": "d2548fa5401b698e6df74abaf36ea76e9b21d4737ea7263669a5e07621b51239",
+    "art/varangian/review_tools/axe_overhead_r1/encode_j.py": "5977bc52ff06a7235e4d82c95db814d73d69aa68af66c801618697a963d41bcb",
+    "art/varangian/review_tools/axe_overhead_r1/encode_k.py": "96887d57480a0b4c5b3a598ed7799e118e4b5b6d3c8054ed7429a7ab429fd514",
+    "art/varangian/review_tools/axe_overhead_r1/encode_l.py": "984a95763cb861864f92cf7ff9032d9d93d4e04da33a388e14677721d6773071",
+    "art/varangian/review_tools/axe_overhead_r1/encode_n.py": "37f3a4ad22f9352cf458b0c68dbe999898e6ffae33eb13c0863b687fe26088db",
+    "art/varangian/review_tools/axe_overhead_r1/encode_o.py": "c519660bf299172108a45ced5d883f77a9f465775b442aac8bc6296aee27c721",
+    "art/varangian/review_tools/axe_overhead_r1/encode_p.py": "f330e5df46a3f18ab5cf97d573c95cd233817de33688c07a70e38f348e424d7f",
+    "art/varangian/review_tools/axe_overhead_r1/encode_s.py": "fa9a4dc5ba4912212c4ddda6e63ce21cbe906442b75dd3de1202909fb7bdf8b0",
+    "art/varangian/review_tools/axe_overhead_r1/finish_p.py": "412db4ae4ebf6e3fecaac14c4736f6044e11482fde123a2d22c4bfb4a1c3ac1c",
+    "art/varangian/review_tools/axe_overhead_r1/finish_s.py": "3a87fa0df59a3f0a96f28794a71a2ba6521129c7be8b58896f669508f104107e",
+    "art/varangian/review_tools/axe_overhead_r1/fit_g.py": "7411a2776f46f858a16bb818c083a502b617979da76fe42fff34ab2bf7e0345d",
+    "art/varangian/review_tools/axe_overhead_r1/fit_j.py": "edd84526a43402a1754f83069a137576cd5a76a254ebca2660ee850b4263ebd4",
+    "art/varangian/review_tools/axe_overhead_r1/fit_k.py": "16f5b8d8044118ec32b13abc2645291b691ae7dd9f2d4084bf6b7ea5beef23f5",
+    "art/varangian/review_tools/axe_overhead_r1/fit_l.py": "489189817a5691a7ae2c7d289ef8cf51efc3ef1da1d6e210d011f9ee52757ce3",
+    "art/varangian/review_tools/axe_overhead_r1/fit_n.py": "f3c9c2f4c0decf0dcd47b5734cf163501ebbb7ecbfd7a89c763f67a5aa0f1719",
+    "art/varangian/review_tools/axe_overhead_r1/fit_o.py": "57a1e3912624af7a698c856a70cca5caf45051de5eecb199c6320fd39e8532e0",
+    "art/varangian/review_tools/axe_overhead_r1/fit_p.py": "866b80b1633f7d7cac791d6d9d92b8f815af3c474def37a7ddcffe6a1f7438d2",
+    "art/varangian/review_tools/axe_overhead_r1/geometry.py": "ea4f95d45d25582aca99d67d14a6d59c69431b2db3a4553cfb93184d31cba4a9",
+    "art/varangian/review_tools/axe_overhead_r1/grip_proxy.py": "981a2a7db22853162c8183cee55595e3ab772142fa114762018eb7c71f850711",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression.py": "352db09280f33f678bcc3f82f3e8c66430f6c6492fa56133898f9b066f22689a",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression_b.py": "fbcc18ae18d6723b797a009be07bfe95d38493cf525b7955c872b3f2473f8d4c",
+    "art/varangian/review_tools/axe_overhead_r1/guard_regression_e.py": "cbd78db539a7727c7f54ec558d6ef96b7126d82f667cd5729820e2ff9bc4dd76",
+    "art/varangian/review_tools/axe_overhead_r1/guard_saved_c.py": "bd46a21f865c6fad0d00c1eeb7917f5feb6b62a57513521f7397f864539a9fcc",
+    "art/varangian/review_tools/axe_overhead_r1/guard_saved_d.py": "dd5f336efce63d71bcb71aea1ef08a10c62a553bedf6900b0917ccd53e62a743",
+    "art/varangian/review_tools/axe_overhead_r1/human_b.py": "80ed04848208c82dd378a234fc5a914d8648e208c5f480e1f50485d7c4964fbf",
+    "art/varangian/review_tools/axe_overhead_r1/human_guard_audit.py": "076a3e3f9b7675325f9161d3e98b5444a951917fb6e15b2dfc59d6f28aea0e96",
+    "art/varangian/review_tools/axe_overhead_r1/human_render.py": "49e40484d540756a392bc002d40393bef331d58e8888c3181bec4bb32b7bfd42",
+    "art/varangian/review_tools/axe_overhead_r1/INCIDENT.md": "14a17f986a6dd054082f9b7ae94a2a32954c1f8b4e9c06127ef254e2445d5ea2",
+    "art/varangian/review_tools/axe_overhead_r1/inventory.py": "30a61925158026cc7df2f7dbfcb8a3a02787f88641cc8dcfd551593b71bc3025",
+    "art/varangian/review_tools/axe_overhead_r1/inventory_b.py": "3e9e9b38e89084f2a929557de86a1bc907578d97144fa08b1f4c801c280b609e",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics.py": "0ebf903eec2677ab6b7dd63233cffe4238b922927d3079e1fb6132476f9a6eeb",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_l.py": "b7e9eaa1558f44ff946421114ab14901a267d2054cb586cbb7d5ccfd6b746e0d",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_n.py": "6670c1455aaaeb7b6707155d8cf7723dfd602756aea04c3499b3b4b9ea83dbb8",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_o.py": "5a5dcac0bf22a7b29e40add15c16f40ecf5c3253e09ba2abcab25b085405899b",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_p.py": "9754e737794f9bf529c2884bbb33d3225e46d59847bd2b2e03c12bdd7ec6af09",
+    "art/varangian/review_tools/axe_overhead_r1/kinematics_s.py": "c67aa07fb08636636019f4e6f0beb953af543a921ecfdd285470cc18b999d4b3",
+    "art/varangian/review_tools/axe_overhead_r1/limb_fk.py": "3ff78361f9c20dcf63de907e482080c0b454b0c3bfce204b98e942c56428746e",
+    "art/varangian/review_tools/axe_overhead_r1/migrate.py": "f1f0ca44cdde9b653d91e096872b8988f12e5fafcc003b8711487fdf4ee3b582",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_b.py": "fa30112503c58b8477ab711f11ba1c1030c81e82ce74327c1409aa99ea6f80ec",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_c.py": "c36821d93d6da0c179423b1b6c99692f904fd749c7e04230776fa4577281f598",
+    "art/varangian/review_tools/axe_overhead_r1/migrate_e.py": "7cf6ca1f046d322f4300ace8e4a8a23802a790f98a49f0d9f3c7305bdba57d03",
+    "art/varangian/review_tools/axe_overhead_r1/package_f.py": "bc6d8425f37e0f477b19f2fa870a092e34a4fd71ea7c1ca4dc8ea2d7ac014525",
+    "art/varangian/review_tools/axe_overhead_r1/package_g.py": "ac217d7d798cbbd231cf9e6bcb3623dadf5aa9811718fef6d61384f7cad3ba1e",
+    "art/varangian/review_tools/axe_overhead_r1/package_i.py": "1bc9edc806f9a11df8ad9480006814c290750d7eae67b3e2dc01a02db91c3b59",
+    "art/varangian/review_tools/axe_overhead_r1/package_j.py": "7752b819b5bf058f0f9f64e79d1d33b85fb07fdf05d3bdeb66122b34a9bcacc1",
+    "art/varangian/review_tools/axe_overhead_r1/package_k.py": "66543f431c8d9cf9a73c027310e37d6353fa1d94c92ff70eb6f01bd775b04874",
+    "art/varangian/review_tools/axe_overhead_r1/package_l.py": "9ca773d1dfaa1e170af878638e5587e5831667766d20a66c1e9930b1dba87b9d",
+    "art/varangian/review_tools/axe_overhead_r1/package_n.py": "ac7cb5b84b371f506e368311656736312b1358c26538a31e21c7f10183b7ca3b",
+    "art/varangian/review_tools/axe_overhead_r1/package_o.py": "e15c3d78b777eeaf9cd80e4b910a6326db514fe4f1c51e4cd93702bd13e82014",
+    "art/varangian/review_tools/axe_overhead_r1/package_p.py": "3759e2ad0ef37d554ee7696d6340ae2bdb269afb8817916a77bf4e3d3c8d4c59",
+    "art/varangian/review_tools/axe_overhead_r1/package_s.py": "3f8c6446daffa8ec042f308f28e5e187f27f9b460e96af4c26c4072d38ede3c1",
+    "art/varangian/review_tools/axe_overhead_r1/package_stream_s.py": "3f8c6446daffa8ec042f308f28e5e187f27f9b460e96af4c26c4072d38ede3c1",
+    "art/varangian/review_tools/axe_overhead_r1/PHASE_VISUAL_S.json": "9c6cc6c1b782c6a21ade29a6146060f34ad89d361fd3f9ad20817bad67492275",
+    "art/varangian/review_tools/axe_overhead_r1/plane_audit_l.py": "f006aa360b73e4f0f2b67b34732a7a3711fbf50727cc6d925f862635ee196986",
+    "art/varangian/review_tools/axe_overhead_r1/plane_cut_r.py": "1ca3aadab541f0bec7d32b2ce0f3ff4d27d49e3635825259bc361cfb4a1ddbd9",
+    "art/varangian/review_tools/axe_overhead_r1/pose_d.py": "348870ed62b0bed3fb2197bd422b43de61f53abd779f1e6cbb4eadafdc88bc69",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_c.py": "f06395f139ebeed96a1fcee3505f6b9a5f55c0bf6ff7c52e22a846c41fedf5f1",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_e.py": "bc6cb7a1347e496bbda29f7691f90f41721aee0100dd2a7465c0deca3d8d3e5e",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_f.py": "dcf189a43b53e1f94c8a1116423d962b48c66c5ef4f41cd3b379950cfd603223",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_g_tools.py": "106b0d0749f2e449fbc8dac72630bc42b35e3e46105b6ba7e03ddd953deabba1",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_i.py": "72a4054307f0ec7c7d6431e3bbed8b678ac83f3bef784de083d82b16d6afb78d",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_j.py": "565e79f485fdffb7c5efd4b5de34eddcd2323b80e81c842bf7e67af9b7fa05d6",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_k.py": "4f22e220a873efed089c4187c3e06369ea31e0da8734370e89701dd4284b1608",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_l.py": "387acafa50bad28b661a85f6cdbe2f47d3319383454474247f54770bb591710f",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_n.py": "e2a4258db507d593752fb0787a0a83a16e7cd2215e3d378337b434007a014cdb",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_o_tools.py": "8715da7f1a61c29241128785fc76747a8f689b9bef8dfaf841b30d3390f63ad6",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_p.py": "d8f76e97a83b84ca199dfd799023431fc58db9ee5d44fa9f6f9323381c2e289a",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_package_stream.py": "294e8f11eefe2b5f7fbd35f56408aeb1339c7a6fe75c57b8735dc942da07a094",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_proof_c.py": "2ca9672fcf3eded221e2ec060af415328fc7910fb00d63438fe53a30e35baa56",
+    "art/varangian/review_tools/axe_overhead_r1/prepare_s_tools.py": "18852bc475eb4a480646a81d208945795bf13348f367338abe399585ec31e57a",
+    "art/varangian/review_tools/axe_overhead_r1/probe_r.py": "84bdd8cea70e1a2bd99e95ac35f766abbf5e0303b475081d1a24d101d51f5480",
+    "art/varangian/review_tools/axe_overhead_r1/proof_b.py": "ddac7fd21e1308c9ae9c093142aa826d395e56ba77b906b692e59cdb2c4fec22",
+    "art/varangian/review_tools/axe_overhead_r1/proof_c.py": "177938176ccfe70db3d0f63d9293cbdc390073a5402a16b0725fcb9803ca826e",
+    "art/varangian/review_tools/axe_overhead_r1/proof_e.py": "879a8be14d322b21d144ca4d8937a24ce8fadce15e757d4495c4b79442bbb753",
+    "art/varangian/review_tools/axe_overhead_r1/proof_f.py": "d863c46e061ecf3767cffab7a36008a732159469eb68ae5bd6ea29bdb1b204e4",
+    "art/varangian/review_tools/axe_overhead_r1/proof_g.py": "c094d053fa381ac1cbad0631548067d0df0e49a9b23fed690177f6a373a9727d",
+    "art/varangian/review_tools/axe_overhead_r1/proof_i.py": "657f20467ca808949e8f726db078cb3c2d74b9b34a4f225c7f429a5dea3b88c5",
+    "art/varangian/review_tools/axe_overhead_r1/proof_j.py": "e17c3512667022e9cc1b55be1534995fdc237f01ae4f64affee58899333da9ec",
+    "art/varangian/review_tools/axe_overhead_r1/proof_k.py": "ae4c2896e3dfeb29ebc1240fa963a8e5d087527919e9248636b72871b7d5147b",
+    "art/varangian/review_tools/axe_overhead_r1/proof_l.py": "110ad8dd1d117ddd9a8fe9ef2fa088777d2fef7e1d6c15e81c4a5aeb3d5e4223",
+    "art/varangian/review_tools/axe_overhead_r1/proof_n.py": "ce6a36507648b431997cf1cabb382c48bdac4d20825e4c5aaf8f3866919cd94d",
+    "art/varangian/review_tools/axe_overhead_r1/proof_o.py": "c29a717e9eed1c1e88049a204196b71fb97155e3aad141479ae4ad2a87f7ee99",
+    "art/varangian/review_tools/axe_overhead_r1/proof_p.py": "4d3152e866b628780ed9b2a72aed9aea9ae4448f991ef2c22e5911745d8acd44",
+    "art/varangian/review_tools/axe_overhead_r1/proof_s.py": "14ce1ec412e35f2fbd9814d726e9432b4fa5c1bf58beaf14a93b4f72aa20b3a5",
+    "art/varangian/review_tools/axe_overhead_r1/README.md": "e87e9ec1ada9967514751988883d75dd869a6184a6e881e25bba7f76d12d56f6",
+    "art/varangian/review_tools/axe_overhead_r1/record_board.py": "e0742b34a46b26e4d70565c119a485459d03ecd3b33182af486cf4280adbb205",
+    "art/varangian/review_tools/axe_overhead_r1/record_pending.py": "8956cec885ba25b0da6bc9a4d2f5718134b2b6fe9f93c19da730454e42d9b956",
+    "art/varangian/review_tools/axe_overhead_r1/record_phase_s.py": "05c66f70373c9bf1b387da129d8953b47054819e0a7698831286abd54aeb06bd",
+    "art/varangian/review_tools/axe_overhead_r1/record_s.py": "cb1e41e67a531559dad51006701f7ea5baa9eb6ce7a21fedd21e8516edcf9c6f",
+    "art/varangian/review_tools/axe_overhead_r1/record_visual_s.py": "f13b080bbac97ab69fc8ec0a683bd5d6b1e0883e61a6529dcb699abc1cf6bc04",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_A_VISUAL.json": "51efa22ef9f87254a9094d0820dcabed8404720ed25300742e57f5548f1d4dd2",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_B_VISUAL.json": "51516fb1179eb704432374d62e88eb5a4066fe0f277be5ed2c4225fe72348304",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_INPUTS.json": "3428ccf346e09ac218859f8a28c50e63881a662d41fb7fda017d79965c0172d8",
+    "art/varangian/review_tools/axe_overhead_r1/REFERENCE_INPUTS_B.json": "f3e69223d2c9d471b9bbabc5407fdbcd3645c6dc065efb5991e6981923802f99",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack.py": "98f2764b7d3f9a0acfd150911961e8ce9ae018be2c05e480cfb1af33926d8719",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack_b.py": "637153f1b774a734d64f5d08093e079f8eb0ac1d763a17da0379c86c60ba1f16",
+    "art/varangian/review_tools/axe_overhead_r1/reference_pack_c.py": "e63739c2030ed1ba3cfb55d6fa52ef7f93e48be132c51788d90e8bbde722d7c0",
+    "art/varangian/review_tools/axe_overhead_r1/render_f.py": "00da993581d0d3472dfcbc02d6e0fca05445763ed05d80bc0fc260671b613981",
+    "art/varangian/review_tools/axe_overhead_r1/render_g.py": "0452683109ce91837103bdaf4ba616b8469db5c317a0b62fdcc1b5c46a0669c8",
+    "art/varangian/review_tools/axe_overhead_r1/render_i.py": "70e178003236a505cd512b6e4ad55bb8d4f954b59be8b24b589ff2fbe977bacf",
+    "art/varangian/review_tools/axe_overhead_r1/render_j.py": "2385d1111cd2c27aaaf952776f2fcee64230c676fe422b00e998650d19dfba33",
+    "art/varangian/review_tools/axe_overhead_r1/render_k.py": "4c1c84c782584573abef9fb1d7b615354cf34396b0505389bc1879f8b0baaefb",
+    "art/varangian/review_tools/axe_overhead_r1/render_l.py": "d1118261d70a4e5be7f68b3b41945b28964067ce1dc3e8a562ec01c22bba8a41",
+    "art/varangian/review_tools/axe_overhead_r1/render_n.py": "f79a033d940d70afdee0234055fa79aee0191d935eca88aef3a5cce0795d36da",
+    "art/varangian/review_tools/axe_overhead_r1/render_o.py": "7ba0b97f5bf9121b418c5355fc7f12915143df0e2e922ffd4ab4049120d23371",
+    "art/varangian/review_tools/axe_overhead_r1/render_p.py": "085db978fc88cb71447ab759a9c58ec7a38f5ac3e325e9e36cb0e1f1798d3255",
+    "art/varangian/review_tools/axe_overhead_r1/render_s.py": "b17c4035a3919c9856f53f992777aee505126f715f44446139fe79705f3d0993",
+    "art/varangian/review_tools/axe_overhead_r1/repair_build_a.py": "41b2948c968bd03196f9230160c9307b38af167b7ea257fa466192fa651856cc",
+    "art/varangian/review_tools/axe_overhead_r1/repair_check_c.py": "fcf71c0cc34ac5b5d45619808ef3bb7ebfcbf2d052e91d1c0b1c5eb8ea52f095",
+    "art/varangian/review_tools/axe_overhead_r1/repair_check_g.py": "853a06beae3a917f65d4567f049bc80de69171ddcbe9a95cad7ba814c959570c",
+    "art/varangian/review_tools/axe_overhead_r1/repair_guard_serialization.py": "471ea0421cd28c7b6627fa38ac1043f350f4f4c3c9f59cbbf21c6bbff46d6098",
+    "art/varangian/review_tools/axe_overhead_r1/repair_helpers_c.py": "472faf2acd1fec2ca4291181a888120b8d1798fae05ab14a19764642c530be1f",
+    "art/varangian/review_tools/axe_overhead_r1/repair_inventory.py": "70a0fe1391a8b5664e2e557376aab328e71d6ebbc7d628cdf625480bb82d94ac",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_a.py": "b0e1b84b366cf6049888528e75ef23213216247b38705c72f18a2881597621ca",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_j.py": "16bcbf84ee1efcc4b9dfad7460b06a6fee6b612e4487ab80073563c5ded16e1e",
+    "art/varangian/review_tools/axe_overhead_r1/reproduce_j_core.py": "0de5e833a0215f1266b565b1d89feab2428d79aa5d8763d949f471d9c6bf2ff1",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip.py": "85f96ce03e8492e410881e82a9c5fef9224a23b13e3842ac8fcee2bd9c1e918e",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip_b.py": "d8fe21882eeb01b3472b6226ba8745006a60af7caa9cb1433ed875c3cc87dc7b",
+    "art/varangian/review_tools/axe_overhead_r1/run_stage.py": "704767d94cee30d0d1b5b891c4c7e41b0e9af36f1b0664ff2fdf4e2bdb8b3f82",
+    "art/varangian/review_tools/axe_overhead_r1/safe_rows.py": "e9d461491874f65889177d98893e3602ae01e401e138f2049db6b7d863e1bcab",
+    "art/varangian/review_tools/axe_overhead_r1/saved_probe_b.py": "70a38e9556da49cb23a582b881bd1c654656ff1a7cca664d89a9c59482435d9a",
+    "art/varangian/review_tools/axe_overhead_r1/saved_probe_m.py": "05eee10afb01bb5f215c1292c5e1da1ff334ac481c227131edf2198350357f6a",
+    "art/varangian/review_tools/axe_overhead_r1/shape_probe_e.py": "d637483053bd24fe784417aff5672464319bfd0419bff5ce7be345c768255a14",
+    "art/varangian/review_tools/axe_overhead_r1/shape_probe_f.py": "546f9bd77f7276f7c4bfa6a947cbd400337839bda9f1525ffa74fc4d6072900c",
+    "art/varangian/review_tools/axe_overhead_r1/smooth_m.py": "05d3545f9b1ca08a09486e3695ee461f3c69af80861fa9ac28d36efbd8cd0f07",
+    "art/varangian/review_tools/axe_overhead_r1/SOURCES.json": "33bc7b20efbdeabe28caa2b4ab1a09edac3a32733a6aee1c281704bbf3589b54",
+    "art/varangian/review_tools/axe_overhead_r1/stance.py": "0298f20019ab99d3e9c54abf8724f01f858088b2b60275a3f47c3c727308c8bd",
+    "art/varangian/review_tools/axe_overhead_r1/VISUAL_REVIEW_S.json": "36595c4164947ef6acc8ba8553d7378b62c1de0287fe85a4c39e419619509892"
+  }
+}

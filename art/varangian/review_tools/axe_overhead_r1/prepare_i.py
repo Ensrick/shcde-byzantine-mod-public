@@ -1,0 +1,20 @@
+"""Preserve G and correct three actual saved failures in fresh source I."""
+import shutil,json,hashlib
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[3];O=R/'art/varangian/review/axe_overhead_r1';F=O/'failures/build_g';F.mkdir(parents=True,exist_ok=False);sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+for p in [H/'fit_g.py',H/'check_h.py']+[O/n for n in ['candidate_g.blend','fitting_g.json','build_receipt_g.json','manifest_g.json','fit_g.log','fit_g.err','fit_g_worker.json','check_h.log','check_h.err','check_h_worker.json']]:shutil.copy2(p,F/p.name)
+(F/'FAILURE_RECEIPT.json').write_text(json.dumps({'state':'FAILED_COMPLETE_SAVED_G_PRESERVED','facts':['10 garment vertices moved max18.46mm; complete elbow crossings clear.','Other actual saved crossings remain: cloak/chest, forearm true-body.','Native roll exactly90deg produces Euler readback instability despite axis-constrained motion.'],'correction':'Fresh source I transfers chest drive as one pelvis-driven torso movement, retains all local spine/clavicle channels to preserve fitted cloak/body relation, moves strike wrist target outside torso, and restricts fitting roll to±88 within unchanged frozen±90 guard. Original garment keys unchanged; failed G additive key not transferred.','files':{p.name:sha(p) for p in F.iterdir() if p.is_file()}},indent=2)+'\n')
+s=(H/'arm_fk_e.py').read_text().replace('self.update_parent()','self.lo[-1]=-math.radians(88);self.hi[-1]=math.radians(88);self.update_parent()',1);(H/'arm_fk_i.py').write_text(s)
+s=(H/'build_f.py').read_text().replace('arm_fk_e as arm_fk','arm_fk_i as arm_fk').replace('candidate_f.blend','candidate_i.blend').replace('prekey_f.json','prekey_i.json').replace('build_receipt_f.json','build_receipt_i.json').replace('overhead R1 F','overhead R1 I').replace("body_names=['pelvis','spine_01','spine_02']","body_names=['pelvis']")
+s=s.replace('body_names=[\'pelvis\'];keys=', '''source_pelvis=rig.pose.bones['pelvis'].matrix.copy();donor_chest0=Matrix(d0['pose']['spine_03']).to_quaternion();register_chest=rig.pose.bones['spine_03'].matrix.to_quaternion()@donor_chest0.inverted()
+body_names=['pelvis'];keys=''')
+old="pb.rotation_quaternion=start_basis[n].to_quaternion()@Quaternion().slerp(dq,weight*.45);pb.location=start_basis[n].translation;pb.scale=start_basis[n].to_scale()"
+new="chest_delta=register_chest@(dp['spine_03'].to_quaternion()@donor_chest0.inverted())@register_chest.inverted();chest_delta.normalize();body_rotation=Quaternion().slerp(chest_delta,weight*.45);desired_body=body_rotation.to_matrix().to_4x4()@source_pelvis;desired_body.translation=source_pelvis.translation;pb.matrix=desired_body;pb.location=start_basis[n].translation;pb.scale=start_basis[n].to_scale()"
+assert old in s;s=s.replace(old,new)
+old="right=np.array((rig.pose.bones['clavicle_r'].head-rig.pose.bones['clavicle_l'].head).normalized())\n  def residual"
+new="right=np.array((rig.pose.bones['clavicle_r'].head-rig.pose.bones['clavicle_l'].head).normalized());minimum_wrist_out=.11*smooth(t/12)*(1-smooth((t-48)/16));wrist+=right*max(0.,minimum_wrist_out-(wrist-shoulder)@right)\n  def residual"
+assert old in s;s=s.replace(old,new);(H/'build_i.py').write_text(s)
+s=(H/'check_e.py').read_text().replace('build_receipt_e.json','build_receipt_i.json').replace('prekey_e.json','prekey_i.json').replace("O/'manifest_e.json'","O/'manifest_i.json'");(H/'check_i.py').write_text(s)
+for a,b in [('proof_f','proof_i'),('render_f','render_i'),('package_f','package_i'),('encode_f','encode_i')]:
+ s=(H/(a+'.py')).read_text().replace('build_receipt_f.json','build_receipt_i.json').replace('manifest_f.json','manifest_i.json').replace('proof_f','proof_i').replace('proof_receipt_f','proof_receipt_i').replace('PHASE_VISUAL_F','PHASE_VISUAL_I').replace('frames_f','frames_i').replace('render_receipt_f','render_receipt_i').replace('video_inputs_f','video_inputs_i').replace('_f_bank_','_i_bank_').replace('media_receipt_f','media_receipt_i').replace('_{view}_f.mp4','_{view}_i.mp4').replace('video_receipt_f','video_receipt_i');(H/(b+'.py')).write_text(s)
+print('G_PRESERVED_SOURCE_I_SPECIFIC_FIXES_READY')

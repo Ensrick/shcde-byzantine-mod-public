@@ -1,0 +1,4 @@
+from pathlib import Path
+H=Path(__file__).resolve().parent
+for a,b in [('check_n','check_o'),('proof_n','proof_o'),('render_n','render_o'),('package_n','package_o'),('encode_n','encode_o'),('kinematics_n','kinematics_o')]:
+ s=(H/(a+'.py')).read_text().replace('build_receipt_n.json','build_receipt_o.json').replace('manifest_n.json','manifest_o.json').replace('proof_n','proof_o').replace('proof_receipt_n','proof_receipt_o').replace('PHASE_VISUAL_N','PHASE_VISUAL_O').replace('frames_n','frames_o').replace('render_receipt_n','render_receipt_o').replace('video_inputs_n','video_inputs_o').replace('_n_bank_','_o_bank_').replace('media_receipt_n','media_receipt_o').replace('_{view}_n.mp4','_{view}_o.mp4').replace('video_receipt_n','video_receipt_o').replace('kinematics_n.json','kinematics_o.json');(H/(b+'.py')).write_text(s)

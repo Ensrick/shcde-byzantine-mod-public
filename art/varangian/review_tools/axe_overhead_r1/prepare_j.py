@@ -1,0 +1,9 @@
+"""Apply proven bounded garment fitting to revised I without transferring G motion."""
+from pathlib import Path
+H=Path(__file__).resolve().parent
+s=(H/'fit_g.py').read_text().replace('build_receipt_f.json','build_receipt_i.json').replace('failures/build_f','failures/build_i').replace("H/'build_f.py',H/'shape_probe_f.py'","H/'build_i.py'").replace("'candidate_f.blend','prekey_f.json','build_receipt_i.json','build_f.log','build_f.err','build_f_worker.json','shape_probe_f.json','shape_probe_f.log','shape_probe_f.err','shape_probe_f_worker.json'","'candidate_i.blend','prekey_i.json','build_receipt_i.json','build_i.log','build_i.err','build_i_worker.json'").replace('Ten complete pre-key phases','Nine complete pre-key phases').replace('candidate_g.blend','candidate_j.blend').replace('fitting_g.json','fitting_j.json').replace('build_receipt_g.json','build_receipt_j.json').replace('prekey_f.json','prekey_i.json').replace('garment_G','garment_J')
+(H/'fit_j.py').write_text(s)
+s=(H/'check_h.py').read_text().replace('build_receipt_g.json','build_receipt_j.json').replace('prekey_f.json','prekey_i.json').replace("O/'manifest_g.json'","O/'manifest_j.json'");(H/'check_j.py').write_text(s)
+for a,b in [('proof_g','proof_j'),('render_g','render_j'),('package_g','package_j'),('encode_g','encode_j')]:
+ s=(H/(a+'.py')).read_text().replace('build_receipt_g.json','build_receipt_j.json').replace('manifest_g.json','manifest_j.json').replace('proof_g','proof_j').replace('proof_receipt_g','proof_receipt_j').replace('PHASE_VISUAL_G','PHASE_VISUAL_J').replace('frames_g','frames_j').replace('render_receipt_g','render_receipt_j').replace('video_inputs_g','video_inputs_j').replace('_g_bank_','_j_bank_').replace('media_receipt_g','media_receipt_j').replace('_{view}_g.mp4','_{view}_j.mp4').replace('video_receipt_g','video_receipt_j');(H/(b+'.py')).write_text(s)
+print('I_BOUNDED_FITTING_J_HELPERS_READY')

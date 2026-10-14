@@ -1,0 +1,8 @@
+"""Report actual saved head speed and blade-plane alignment, separately from art verdict."""
+import json,math
+from pathlib import Path
+import numpy as np
+H=Path(__file__).resolve().parent;R=H.parents[3];O=R/'art/varangian/review/axe_overhead_r1';m=json.loads((O/'manifest_o.json').read_text());rows=m['rows'];out=[]
+for j,r in enumerate(rows[1:-1],1):
+ v=(np.array(rows[j+1]['head'])-np.array(rows[j-1]['head']))*30;speed=float(np.linalg.norm(v));normal=np.array(r['plane_normal']);out.append({'frame':r['frame'],'head_speed_m_s':speed,'out_of_blade_plane_fraction':abs(float(v@normal))/speed if speed>.05 else None})
+wind=[r for r in out if 0<r['frame']<26];delivery=[r for r in out if 26<=r['frame']<=36];strike=[r for r in out if 30<=r['frame']<=36];report={'state':'ACTUAL_SAVED_KINEMATIC_DIAGNOSTIC','candidate_sha256':m['candidate_sha256'],'windup_peak_speed_m_s':max(r['head_speed_m_s'] for r in wind),'delivery_peak_speed_m_s':max(r['head_speed_m_s'] for r in delivery),'delivery':delivery,'strike_peak_out_of_plane_fraction':max(r['out_of_blade_plane_fraction'] or 0 for r in strike),'rows':out,'limits':['Native saved model point(0,.20,.55) on axe head, central finite difference at60Hz; not collision timing, physical dynamics or an independent biomechanics certificate.','Acceleration and blade presentation require complete native visual inspection; these diagnostics do not approve motion.']};(O/'kinematics_o.json').write_text(json.dumps(report,indent=2)+'\n');print('ACTUAL_KINEMATICS',report['windup_peak_speed_m_s'],report['delivery_peak_speed_m_s'],report['strike_peak_out_of_plane_fraction'])

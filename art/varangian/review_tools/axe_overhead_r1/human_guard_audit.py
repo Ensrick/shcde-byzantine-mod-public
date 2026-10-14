@@ -1,0 +1,9 @@
+"""Measure required native shoulder frame from original human-authored motion."""
+import bpy,sys,json,math
+from pathlib import Path
+from mathutils import Matrix,Vector
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_overhead_r1';sys.path.insert(0,str(R/'art/varangian/review_tools/axe_combat_idle_r1'));import arm_controls as arm
+x=json.loads((O/'inventory.json').read_text());bpy.ops.wm.open_mainfile(filepath=str(R/x['source']),load_ui=False);bpy.context.scene.frame_set(0);rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];rig.animation_data.action=None;rows=[]
+for sample in json.loads((O/'human_b_native/joints.json').read_text())['samples']:
+ bs=sample['bones'];u,l,w=[Vector(bs[n]['head_world']) for n in ['upperarm_r','lowerarm_r','hand_r']];dc=Matrix(bs['clavicle_r']['matrix_world']).to_3x3();cc=rig.pose.bones['clavicle_r'].matrix.to_3x3();reg=cc@dc.inverted();request=arm.requested_from_target(rig,x['profile'],reg@(l-u),reg@(w-l));request['twist']=(request['twist']+math.pi)%(2*math.pi)-math.pi;rows.append({'action':sample['action'],'frame':sample['source_frame'],'values':request})
+(O/'human_guard_audit.json').write_text(json.dumps({'state':'MEASURED_ORIGINAL_HUMAN_SHOULDER_FRAME','rows':rows,'ranges':{'swing_deg':[min(math.degrees(math.hypot(r['values']['swing_x'],r['values']['swing_z'])) for r in rows),max(math.degrees(math.hypot(r['values']['swing_x'],r['values']['swing_z'])) for r in rows)],'twist_deg':[min(math.degrees(r['values']['twist']) for r in rows),max(math.degrees(r['values']['twist']) for r in rows)]},'limits':'Stylized human-authored source; mechanical native coordinates, not human clinical ROM. Near-straight elbow branch may be ill-conditioned; source joints and complete original banks independently inspected.'},indent=2)+'\n');print('HUMAN_FRAME_RANGES',min(math.degrees(r['values']['twist']) for r in rows),max(math.degrees(r['values']['twist']) for r in rows),flush=True)

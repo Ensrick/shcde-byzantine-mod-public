@@ -1,0 +1,10 @@
+"""Observe the original arm calibration against protected complete chop directions before trials."""
+import bpy,json,sys,math
+from pathlib import Path
+from mathutils import Matrix,Vector
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_overhead_r1';sys.path.insert(0,str(R/'art/varangian/review_tools/axe_combat_idle_r1'));import arm_controls as arm
+x=json.loads((O/'inventory.json').read_text());bpy.ops.wm.open_mainfile(filepath=str(R/x['source']),load_ui=False);sc=bpy.context.scene;sc.frame_set(0);bpy.data.objects['Shared_Humanoid_Height'].rotation_euler.z=0;bpy.context.view_layer.update();rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];profile=x['profile'];rows=[]
+for row in x['donor']['samples']:
+ p={n:Matrix(m) for n,m in row['pose'].items()};c=p['clavicle_r'].to_3x3();actual=rig.pose.bones['clavicle_r'].matrix.to_3x3();u=actual@c.inverted()@(p['lowerarm_r'].translation-p['upperarm_r'].translation).normalized();f=actual@c.inverted()@(p['hand_r'].translation-p['lowerarm_r'].translation).normalized();q=arm.requested_from_target(rig,profile,u,f);tw=math.degrees(q['twist']);tw=(tw+180)%360-180;rows.append({'frame':row['frame'],'swing_deg':math.degrees(math.hypot(q['swing_x'],q['swing_z'])),'twist_deg':tw,'flex_deg':q['flex_deg'],'request':q})
+sx=rig.pose.bones['upperarm_r'].head;ex=rig.pose.bones['lowerarm_r'].head;wx=rig.pose.bones['hand_r'].head;q=arm.requested_from_target(rig,profile,ex-sx,wx-ex);pb=rig.pose.bones[profile['names']['Shoulder']];identity={k:abs(q[k]-pb[k]) for k in ['swing_x','swing_z','twist']}
+report={'state':'READ_ONLY_REFERENCE_CALIBRATION','rows':rows,'source_pose_request_inverse_error':identity,'reference_envelope':{'swing_deg':[min(r['swing_deg'] for r in rows),max(r['swing_deg'] for r in rows)],'twist_deg':[min(r['twist_deg'] for r in rows),max(r['twist_deg'] for r in rows)],'flex_deg':[min(r['flex_deg'] for r in rows),max(r['flex_deg'] for r in rows)]},'source_scene_saved':False};(O/'calibration.json').write_text(json.dumps(report,indent=2)+'\n');print('REFERENCE_NATIVE_CALIBRATION',report['reference_envelope'],identity,flush=True)

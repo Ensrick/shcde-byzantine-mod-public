@@ -1,0 +1,7 @@
+import bpy,json,sys,math
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_overhead_r1';sys.path.insert(0,str(H));import geometry
+b=json.loads((O/'build_receipt_m.json').read_text());pre=json.loads((O/'prekey_m.json').read_text());bpy.ops.wm.open_mainfile(filepath=str(O/b['candidate']),load_ui=False);sc=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];turn=bpy.data.objects['Shared_Humanoid_Height'];rows=[]
+for f in [0,34,34.5,35,35.5,36]:
+ sc.frame_set(int(f),subframe=f%1);turn.rotation_euler.z=0;bpy.context.view_layer.update();a=geometry.elbow_report(rig);sh=rig.pose.bones[b['profile']['names']['Shoulder']];r={'frame':f,'actual':a,'controls':{k:sh[k] for k in ['swing_x','swing_z','twist']},'prekey':pre['rows'][int(f*2)],'key_value':bpy.data.objects['Varangian_Armour_Torso'].data.shape_keys.key_blocks[b['new_shape_key']].value};rig.update_tag(refresh={'OBJECT'});bpy.context.view_layer.update();r['after_explicit_update']=geometry.elbow_report(rig);rows.append(r)
+(O/'saved_probe_m.json').write_text(json.dumps({'state':'ACTUAL_SAVED_M_VS_PREKEY_CONTACT_DIAGNOSTIC','rows':rows},indent=2)+'\n');print('ACTUAL_M_CONTACTS',[(r['frame'],r['actual']['parts']['Varangian_Armour_Torso']['disjoint_chest_pairs'],r['after_explicit_update']['parts']['Varangian_Armour_Torso']['disjoint_chest_pairs'],r['prekey']['geometry']['parts']['Varangian_Armour_Torso']['disjoint_chest_pairs']) for r in rows],flush=True)
