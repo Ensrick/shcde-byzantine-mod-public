@@ -1,0 +1,71 @@
+{
+  "schema": "lord_r41_independent_actor_code_review/1",
+  "reviewer": "/root/cape_weight_audit_r37",
+  "date": "2026-10-14",
+  "status": "CLEAR IN REQUESTED READ-ONLY CODE SCOPE; EXECUTION AND VISUAL ACCEPTANCE SEPARATE",
+  "scope": "Actual current-source adapter, complete actor writer, caller completion/resource boundary and their retained protections. No source/model/native changes by reviewer.",
+  "reviewed_sha256": {
+    "build_actor.py": "7977b8bc62b49a939e223a8929d921e3665393fda3f5fb8c9ffc06faeaa3d7bc",
+    "run_actor.py": "8c2bf0d3a6086b91e433c80f7c3c64aac173744445740b658001875ea20fae05",
+    "source_bridge.py": "4ecea8ff7365e8b1560a9c645ee91d3b2f7681770f6213e08451e2c270bd9e0b",
+    "capture_targets.py": "18e5870d930ed7451b2270dadbb75b741f40015946f79d6fb2344877a97187fe",
+    "../../inspection/head_motion_review/terminal_grace/owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95"
+  },
+  "protected_source_sha256": "dd831b45d6faffe68bd80f83342df0ca5d9cb3d6aa95a00931ed56cfd3005d06",
+  "findings": [
+    {
+      "subject": "Current source/import order",
+      "origin": "Legacy pitfalls reviewer; class timing root, independently confirmed",
+      "fixed": "Fresh frame0 dd831 provenance; exact raw-array field names and narrow six-slot material lineage. Import GreetingCritical only after current_metadata installs its current-source module."
+    },
+    {
+      "subject": "Helper closure",
+      "origin": "Reviewer",
+      "fixed": "Replace _finish_actor(locals()) with dict(globals(),**locals()) so gk/signature/source_guard/check_clavicles/seals exist. Exact source transformation parsed offline."
+    },
+    {
+      "subject": "Bank authorities/final hash",
+      "origin": "Root correction independently rechecked",
+      "fixed": "Actual7977 writer verifies and binds all files/critical_files bank hashes. Earlier6fa announcement was refused before freeze/native. Caller requires exact13+3 banks, frozen critical names,283 JSON/NPZ fit pairs and565 critical phases."
+    },
+    {
+      "subject": "Captured input/prefix",
+      "origin": "Reviewer",
+      "fixed": "Caller8c2 binds CAPTURE input to startup freeze, actual source path/hash and writer SHA; validates durable565/282/0.5/keyed prefix and records its hash."
+    },
+    {
+      "subject": "Resource ownership/reporting",
+      "origin": "Mechanism reviewed; flat count/window fixes reviewer",
+      "fixed": "Original c437 Popen handle,2CPU/BelowNormal/CREATE_NO_WINDOW, fresh5GiB15s gates,2GiB reserve. Stops/errors cannot pass on exit0; flat native_launches mirrors the actual outcome."
+    }
+  ],
+  "retained_protection_review": "R26/R28 original fists, neutral wrists, sealed limits and evaluated right-mace mount retained; exact current paired endpoints and original mesh/material/action/rest/constraint/binding checks. All565 keyed half-pose callbacks and zero quality failures precede save; reopening verifies signature, action slots and clock. Scoped guards, not universal anatomy validation.",
+  "actual_offline_checks": [
+    {
+      "command": "py -3 -B art/lord/varangian_base/remaining_actions_r39/greeting_r41/actor/run_actor.py --help",
+      "caller_sha256": "8c2bf0d3a6086b91e433c80f7c3c64aac173744445740b658001875ea20fae05",
+      "exit_code": 0,
+      "result": "Argparse help only; no freeze read, output creation or native launch"
+    },
+    {
+      "command": "py -3 -B art/lord/varangian_base/remaining_actions_r39/greeting_r41/actor/run_capture.py --help",
+      "caller_sha256": "f26aa89532e111a44cb49cc0cad7491e4d40bd388cf7805756dd7bb2873e65b8",
+      "exit_code": 0,
+      "result": "Argparse help only; no native launch"
+    },
+    {
+      "check": "Production adapted_source extracted into stdlib AST namespace; transformed source parsed; closure/order/frame0-base verified. Final7977 bank-authority diff read separately.",
+      "native_launches": 0
+    }
+  ],
+  "limits": [
+    "Code review only; native565 geometry and actual process/resource receipts not certified here.",
+    "Final freeze/execution, cloth, full chronological multiview pixels and author acceptance pending at this boundary.",
+    "1200s guard is cooperative; initial validation/cleanup are not a universal hard wall-clock bound.",
+    "No game timing, export, installation or in-game acceptance."
+  ],
+  "reviewer_native_launches": 0,
+  "reviewer_source_saves": 0,
+  "reviewer_model_edits": 0,
+  "receipt_role": "New independent audit note only; not an input or authority of the already running G79 job"
+}

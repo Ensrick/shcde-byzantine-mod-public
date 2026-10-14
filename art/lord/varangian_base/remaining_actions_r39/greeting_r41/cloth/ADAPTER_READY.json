@@ -1,0 +1,27 @@
+{
+  "schema": "lord_r41_greeting_cloth_adapter_readiness/1",
+  "status": "OFFLINE ADAPTER READY; ACTUAL ACTOR/FREEZE/NATIVE UNRUN",
+  "created_utc": "2026-10-14T22:36:12.226184+00:00",
+  "files_sha256": {
+    "audit_dispatch.py": "7fd18cdd46d9b548fd81db09bbc4e2879dfb0e76c458b4b31c92e7adf10b40bc",
+    "case_common.py": "d0a2903533ed807208204927c724ec99b5cf1cd9b6305f6c6b45ffc42d99bd39",
+    "dispatch.py": "cd95bad3806a2534c888059886f29b2ee19fb12cd83c7d77b8877d1b590a4952",
+    "material_readback.py": "20ac92eb1319bdb4d0e09ec15766098b4a26081a9aa26acc38b9e6346361492c",
+    "native_bootstrap.py": "8894cfc759b89adaf70658c8cefa51038a094fafbd454793382bb7ab555b6a41",
+    "OFFLINE_TESTS.json": "03d248b6c73d219684375138945e32d23f2a28a72569f07161655fab6c498a6f",
+    "owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95",
+    "prepare_case.py": "6df400e0178a46acb7ce99c81a9ddd6280d292b00bad8c539fc520400e474f30",
+    "README.md": "91b949feac40365baf3bddc76858075c55748326efaebfaaee6f76544ceb172b",
+    "test_adapter.py": "7790d69f542e451711366a42b6a6374b0e10e23ab4d41808d060c6adda66d506"
+  },
+  "source_profile": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_bend012_r40_v3/FREEZE.json",
+  "source_profile_sha256": "66ac03e2dc7fc9705db0f285050ca549f180047bfc5ccb0531d6313e8386d95e",
+  "strict_actor_schema": "lord_r41_greeting_actor/1",
+  "actual_actor_receipt": null,
+  "case_freeze_created": false,
+  "root_resource_grant": false,
+  "native_launches": 0,
+  "native_solves": 0,
+  "native_saves": 0,
+  "limits": "Offline syntax/profile/pattern/clock and twenty narrow guard fixtures only. Actual actor proof/hash binding, native imports/geometry/placement/contacts/replay/static/drift/pixels/author status remain unrun. Read README for exact separately granted commands."
+}
