@@ -1,0 +1,14 @@
+{
+  "source_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\plan_attack_curve_v2.py",
+  "source_recipe_sha256": "a5d6372ab5cc7330a3e54b054fa08bcb8b4ce19fbb0aaa26aad33ca05a05ae9f",
+  "derivative_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\plan_attack_curve_v3.py",
+  "derivative_recipe_sha256": "9b9ef1640e1abc0d5f49d2fb8b1c5c42daae93e2e9926e8257079327aa76cd5b",
+  "batching_proof": "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/BATCHED_RESIDUAL_PROOF.json",
+  "changes": [
+    "Replace optimizer phase loop with proven exact batched law",
+    "Require complete action scalar/batch equivalence before solve",
+    "Keep original scalar FK/equations for every final emitted pose",
+    "FreshV3 directory and helper hashes"
+  ],
+  "unchanged": "Every original source target, residual weight, native bound, protected body/fist,45 outer/60 inner iteration bounds and checkpoint. No frozen V7/V8 changes or native/visual acceptance claim."
+}

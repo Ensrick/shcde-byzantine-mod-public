@@ -1,0 +1,61 @@
+{
+  "status": "PASS exact mathematical phase batching only; native Blender guards/geometry still final",
+  "dependencies": {
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inventory\\INVENTORY.json": "cce8e35d389b4faca4902e0342b962d0322effbace3876e62710f19fab926841",
+    "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\reset_v5\\reset.json": "34eb1cbeb4f8ed3c8c2a00fa30820e18cb2444b4633b171e53b03989fb54efad",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\carry_skirt_r28\\PROPOSED_REVIEW.json": "260c7dd9714bab32fa7311cb5746d57efd15be6e7c84b804a2ba732d6c6f3760",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\arm_model.py": "07641cc750fce53da476beea1f2d98f369bddb933a3b991ab48a696eb7dc69f7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\batched_fk.py": "958d6871e4e8643049590ee485a4b0c44a42a8628113c62866f96653e389d1a5",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\reachable_overhead_v7\\PLAN.json": "c4dc988e4de3a7b808f1cf857024e91c6fddba915818c96485e6e97230808a5a"
+  },
+  "numerical_threads": 1,
+  "cases": [
+    {
+      "case": "overhead_v7_all181",
+      "samples": 181,
+      "every_rig_bone": 73,
+      "maximum_matrix_error": 0.0,
+      "maximum_world_palm_error_mm": 0.0,
+      "full_scalar_comparison_seconds": 0.17557959991972893
+    },
+    {
+      "case": "sweep_all_source_phases",
+      "samples": 177,
+      "every_rig_bone": 73,
+      "maximum_matrix_error": 0.0,
+      "maximum_world_palm_error_mm": 0.0,
+      "full_scalar_comparison_seconds": 0.13001570000778884
+    },
+    {
+      "case": "right_diagonal_all_source_phases",
+      "samples": 181,
+      "every_rig_bone": 73,
+      "maximum_matrix_error": 0.0,
+      "maximum_world_palm_error_mm": 0.0,
+      "full_scalar_comparison_seconds": 0.1424333999166265
+    },
+    {
+      "case": "bounded_random1024",
+      "samples": 1024,
+      "every_rig_bone": 73,
+      "maximum_matrix_error": 0.0,
+      "maximum_world_palm_error_mm": 0.0,
+      "full_scalar_comparison_seconds": 0.8620077000232413
+    }
+  ],
+  "scalar_pruned_hand_ancestors": 21,
+  "full_rig_bones": 73,
+  "statement": "Original V1 already calls fk(...,False): it prunes to hand ancestors, not all73 bones. This batching removes repeated Python-per-phase reconstruction without changing any FK equation.",
+  "benchmark": {
+    "phases_per_call": 177,
+    "repetitions": 12,
+    "scalar_seconds": 0.569847600068897,
+    "batched_seconds": 0.015740099945105612,
+    "speedup": 36.20355665188081
+  },
+  "native_original_palm_calibration_mm": {
+    "l": 0.00120731137120983,
+    "r": 0.0009662550377359143
+  },
+  "limitations": "Not an approximate retarget, optimizer convergence proof, native pose/contact check, actual source-path reproduction, pixels or author approval. All old scalar/source models and native guards remain untouched."
+}

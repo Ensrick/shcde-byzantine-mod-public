@@ -1,0 +1,14 @@
+{
+  "original_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\plan_attack_curve.py",
+  "original_recipe_sha256": "df5d3a676e1dc2041bd9860b4a28347c814a11524a726032b256a191ac3e2f77",
+  "derivative_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\plan_attack_curve_v2.py",
+  "derivative_recipe_sha256": "a5d6372ab5cc7330a3e54b054fa08bcb8b4ce19fbb0aaa26aad33ca05a05ae9f",
+  "failure": "V1 sweep sparse trust-region solve reached exact600s worker bound before final curve output; original targets and failed worker traces retained",
+  "changes": [
+    "Limit outer trust-region evaluations45 rather than90",
+    "Bound inner LSMR iterations60",
+    "Persist complete best coefficient iterate every150 residual calls; explicitly unqualified",
+    "Fresh namedV2 result directory; old failedV1 artifacts retained"
+  ],
+  "preserved": "Original source body, same coherent target transform and actual mace slide, same model controls/native bounds, same residual weights and exact carry entry/end"
+}

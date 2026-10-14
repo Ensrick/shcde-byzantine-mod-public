@@ -1,0 +1,12 @@
+{
+  "source_recipe": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\refine_grasp_v7.py",
+  "source_recipe_sha256": "28c088091417791d07dada41d03c58b3b6677e8b8f8dae7292299f1de3aa173e",
+  "derived_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\refine_grasp.py",
+  "derived_recipe_sha256": "adc87be7c5957806cd084b2e09d6f437d3927b9dcc75f06eb6fb8b5ecc2b641d",
+  "changes": [
+    "Only source/output routing,1thread numerical scope, full output count/finite checks",
+    "Same3degree/15mm correction bounds and source-derived slide/current-relative radial/shaft-axis grasp method",
+    "Keep exact native carry entry/end and original R26/R28 bounds"
+  ],
+  "limits": "Preserves relative cup translation offsets and shaft-axis orientation; cylinder permits roll around haft. Does not assert full three-axis relative-hand-matrix identity, actual native grip, body clearance, source exact head path, pixels or author acceptance."
+}

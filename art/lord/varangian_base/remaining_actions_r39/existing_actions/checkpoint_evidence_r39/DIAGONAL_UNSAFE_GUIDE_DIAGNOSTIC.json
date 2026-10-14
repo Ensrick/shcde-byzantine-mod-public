@@ -1,0 +1,4789 @@
+{
+  "status": "READ-ONLY windup subset diagnostic; no new accepted curve",
+  "sampled_source_range": [
+    0,
+    30
+  ],
+  "sample_count": 61,
+  "desired_bad_phases": [
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0,
+    20.5,
+    21.0,
+    21.5,
+    22.0,
+    22.5,
+    23.0,
+    23.5,
+    24.0,
+    24.5,
+    25.0,
+    25.5,
+    26.0,
+    26.5,
+    27.0,
+    27.5,
+    28.0
+  ],
+  "fitted_bad_phases": [
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0,
+    20.5,
+    21.0,
+    21.5,
+    22.0,
+    22.5,
+    23.0,
+    23.5,
+    24.0,
+    24.5,
+    25.0,
+    25.5,
+    26.0,
+    26.5,
+    27.0,
+    27.5,
+    28.0
+  ],
+  "rows": [
+    {
+      "source_phase": 0.0,
+      "head_target_deviation_mm": 5.551115123125783e-14,
+      "desired_weapon_world": [
+        [
+          -0.04661560134095995,
+          -0.38023788081463156,
+          -0.8132292015698112,
+          1.5309582910981443
+        ],
+        [
+          -0.5236735320003362,
+          -0.6499060068770216,
+          0.3338912466265904,
+          -1.075532532257193
+        ],
+        [
+          -0.729169135639534,
+          0.49105631134274697,
+          -0.1878038077526364,
+          1.2574122124573917
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 0.5,
+      "head_target_deviation_mm": 1.51657121044269,
+      "desired_weapon_world": [
+        [
+          -0.04661571613957691,
+          -0.3802378781222419,
+          -0.8132291962482401,
+          1.5309586493256835
+        ],
+        [
+          -0.5236734994706713,
+          -0.6499059981475878,
+          0.3338913146374201,
+          -1.07553263477451
+        ],
+        [
+          -0.7291691516625805,
+          0.49105632498081625,
+          -0.1878037098815052,
+          1.257411888677343
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 1.0,
+      "head_target_deviation_mm": 5.944781215947529,
+      "desired_weapon_world": [
+        [
+          -0.04661585603100711,
+          -0.38023775327599246,
+          -0.8132292466031815,
+          1.5309583951210357
+        ],
+        [
+          -0.5236735594489924,
+          -0.6499059703341257,
+          0.33389127470552243,
+          -1.0755323988804764
+        ],
+        [
+          -0.7291690996441847,
+          0.49105645846324725,
+          -0.18780356282792796,
+          1.2574120257092423
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 1.5,
+      "head_target_deviation_mm": 13.094993222669476,
+      "desired_weapon_world": [
+        [
+          -0.0466158555634054,
+          -0.3802377350178626,
+          -0.8132292551668495,
+          1.5309582876809558
+        ],
+        [
+          -0.5236734311169342,
+          -0.6499060643845238,
+          0.33389129291553854,
+          -1.0755325062140038
+        ],
+        [
+          -0.7291691918393846,
+          0.4910563481266565,
+          -0.18780349337028224,
+          1.257411939292186
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 2.0,
+      "head_target_deviation_mm": 22.76895557096119,
+      "desired_weapon_world": [
+        [
+          -0.04661574611168989,
+          -0.3802378676324346,
+          -0.8132291994348588,
+          1.5309583492447625
+        ],
+        [
+          -0.5236735742521447,
+          -0.6499059438058241,
+          0.33389130312458776,
+          -1.0755325409440133
+        ],
+        [
+          -0.7291690960400243,
+          0.49105640502388564,
+          -0.1878037165511477,
+          1.257412077029428
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 2.5,
+      "head_target_deviation_mm": 34.76272869086628,
+      "desired_weapon_world": [
+        [
+          -0.04661570182077182,
+          -0.3802377684935944,
+          -0.8132292483275592,
+          1.5309584436521138
+        ],
+        [
+          -0.5236735413297777,
+          -0.6499060189276548,
+          0.3338912085382769,
+          -1.0755324101881534
+        ],
+        [
+          -0.7291691225156742,
+          0.49105638236703647,
+          -0.18780367299806178,
+          1.2574119300171924
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 3.0,
+      "head_target_deviation_mm": 48.86762570267925,
+      "desired_weapon_world": [
+        [
+          -0.046615668747900574,
+          -0.38023778914811096,
+          -0.8132292405660175,
+          1.5309583936441802
+        ],
+        [
+          -0.5236735339008697,
+          -0.6499060245950566,
+          0.33389120915836873,
+          -1.0755325522431054
+        ],
+        [
+          -0.7291691299653005,
+          0.4910563588729797,
+          -0.18780370550471406,
+          1.257412217358602
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 3.5,
+      "head_target_deviation_mm": 64.87249337262436,
+      "desired_weapon_world": [
+        [
+          -0.046615502264512984,
+          -0.3802377426943208,
+          -0.8132292718292645,
+          1.5309580060862178
+        ],
+        [
+          -0.5236734272350618,
+          -0.6499061615341822,
+          0.3338911099059358,
+          -1.0755326939170402
+        ],
+        [
+          -0.7291692172136066,
+          0.4910562136063601,
+          -0.1878037465865552,
+          1.257412214522339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 4.0,
+      "head_target_deviation_mm": 82.56171746547723,
+      "desired_weapon_world": [
+        [
+          -0.04661571378614444,
+          -0.3802378879060278,
+          -0.8132291918085846,
+          1.530958334297175
+        ],
+        [
+          -0.5236734859155143,
+          -0.6499060039100054,
+          0.3338913246809397,
+          -1.0755326825925013
+        ],
+        [
+          -0.7291691615480551,
+          0.491056309778496,
+          -0.1878037112500289,
+          1.2574119140656022
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 4.5,
+      "head_target_deviation_mm": 101.78615532794343,
+      "desired_weapon_world": [
+        [
+          -0.0466370129889407,
+          -0.380374009826653,
+          -0.8131643107569313,
+          1.5307939682484788
+        ],
+        [
+          -0.5236307867291748,
+          -0.6498729655158669,
+          0.33402257154421466,
+          -1.0757671427979543
+        ],
+        [
+          -0.7291984633721101,
+          0.49099460896306063,
+          -0.18785125625429358,
+          1.2574720400937653
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 5.0,
+      "head_target_deviation_mm": 122.62892778575748,
+      "desired_weapon_world": [
+        [
+          -0.04676950277360228,
+          -0.3812842169317216,
+          -0.812730308538292,
+          1.5296985380335313
+        ],
+        [
+          -0.523344272360355,
+          -0.6496546223666196,
+          0.3348951990355332,
+          -1.077324164083295
+        ],
+        [
+          -0.7293956381644414,
+          0.49057739679609264,
+          -0.1881755040177216,
+          1.257883369066646
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 5.5,
+      "head_target_deviation_mm": 136.69663153148386,
+      "desired_weapon_world": [
+        [
+          -0.04391065977893159,
+          -0.3776526066708642,
+          -0.8145833021239238,
+          1.5363242835615707
+        ],
+        [
+          -0.5343415955158266,
+          -0.6444183560393133,
+          0.3275655590651633,
+          -1.067201747531325
+        ],
+        [
+          -0.7215577066560723,
+          0.5001984163960062,
+          -0.19300315407094132,
+          1.2719158205772336
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 6.0,
+      "head_target_deviation_mm": 139.4353759965742,
+      "desired_weapon_world": [
+        [
+          -0.03425918905188372,
+          -0.3649350725912319,
+          -0.8208192792082905,
+          1.5576772521077045
+        ],
+        [
+          -0.5628386148396594,
+          -0.6314636224180039,
+          0.3042392971978154,
+          -1.0329866934239147
+        ],
+        [
+          -0.7000954309137244,
+          0.5255197912984326,
+          -0.204424876144472,
+          1.3074247894034958
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 6.5,
+      "head_target_deviation_mm": 134.96934851296072,
+      "desired_weapon_world": [
+        [
+          -0.008937011002979807,
+          -0.32885491833520536,
+          -0.8365824199085924,
+          1.6027462782630688
+        ],
+        [
+          -0.6039641577625791,
+          -0.6174455613668696,
+          0.24916551307705592,
+          -0.942192835952804
+        ],
+        [
+          -0.6657642501275232,
+          0.5645444058051409,
+          -0.21480635665420023,
+          1.3493129371851407
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 7.0,
+      "head_target_deviation_mm": 126.86581111139039,
+      "desired_weapon_world": [
+        [
+          0.015964574827553212,
+          -0.28721193874535217,
+          -0.8516748134187049,
+          1.6472580727351032
+        ],
+        [
+          -0.6421725021840872,
+          -0.5996197173968757,
+          0.1901732389129064,
+          -0.8427844022843578
+        ],
+        [
+          -0.6288515091534694,
+          0.605029306266902,
+          -0.21582289140799785,
+          1.3769652660267004
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 7.5,
+      "head_target_deviation_mm": 115.83591841880501,
+      "desired_weapon_world": [
+        [
+          0.035953732984037645,
+          -0.24969409991631258,
+          -0.8628184743874847,
+          1.6831676018368293
+        ],
+        [
+          -0.6785439810606166,
+          -0.5733466569531217,
+          0.13764761639608092,
+          -0.754817206830267
+        ],
+        [
+          -0.5885405726254687,
+          0.6457719660363433,
+          -0.21140667686298695,
+          1.3973419813181704
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 8.0,
+      "head_target_deviation_mm": 91.38531233414541,
+      "desired_weapon_world": [
+        [
+          0.05145114769457443,
+          -0.2102202760408072,
+          -0.8724997010586367,
+          1.7191181476457518
+        ],
+        [
+          -0.7207667694595737,
+          -0.5303924875485949,
+          0.08528919279053214,
+          -0.668911905554708
+        ],
+        [
+          -0.5347360603317425,
+          0.6946842515734204,
+          -0.19891051835398207,
+          1.4144428298551777
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 8.5,
+      "head_target_deviation_mm": 62.89160174971941,
+      "desired_weapon_world": [
+        [
+          0.0589705905018146,
+          -0.17416624533453093,
+          -0.8799341352051198,
+          1.751138817130007
+        ],
+        [
+          -0.7600335554815884,
+          -0.4780540127515447,
+          0.04368630686718127,
+          -0.5995823930157207
+        ],
+        [
+          -0.4764095662067192,
+          0.7410974595618317,
+          -0.1786135307283412,
+          1.4219729397339331
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 9.0,
+      "head_target_deviation_mm": 45.98961362803733,
+      "desired_weapon_world": [
+        [
+          0.04695637894059157,
+          -0.12036704236863954,
+          -0.8896079679328117,
+          1.7834822664192593
+        ],
+        [
+          -0.8013659930127601,
+          -0.4071168747862959,
+          0.01278548798157418,
+          -0.5457676201616731
+        ],
+        [
+          -0.4046013525618182,
+          0.7923778076564536,
+          -0.1285673510407947,
+          1.3939846639695772
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 9.5,
+      "head_target_deviation_mm": 99.44789146019296,
+      "desired_weapon_world": [
+        [
+          0.008090033434300236,
+          -0.06309164597310603,
+          -0.8966880262672859,
+          1.799578642234124
+        ],
+        [
+          -0.8267616971670316,
+          -0.35250435715492356,
+          0.017343234414315303,
+          -0.5496085515866789
+        ],
+        [
+          -0.35283743881838003,
+          0.8245332540813508,
+          -0.06119775187905959,
+          1.3121643681539237
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 10.0,
+      "head_target_deviation_mm": 161.5614127936504,
+      "desired_weapon_world": [
+        [
+          0.0018713865571999978,
+          0.01615517868762655,
+          -0.8987941165669683,
+          1.816328886641156
+        ],
+        [
+          -0.8535858447414143,
+          -0.28184979966156265,
+          -0.006843325956259207,
+          -0.49572753215624576
+        ],
+        [
+          -0.28192607957553634,
+          0.8534604064179487,
+          0.014753778518741264,
+          1.2104686535735716
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 10.5,
+      "head_target_deviation_mm": 174.45174784084,
+      "desired_weapon_world": [
+        [
+          -0.018462607689806666,
+          0.033159161278025734,
+          -0.8981397094886828,
+          1.810087859682413
+        ],
+        [
+          -0.8597515989505002,
+          -0.2624087139021688,
+          0.007985410243770679,
+          -0.5101367858449004
+        ],
+        [
+          -0.26187961164386503,
+          0.8591490566731302,
+          0.037103430150631875,
+          1.1740894459465485
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 69,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 11.0,
+      "head_target_deviation_mm": 183.12753609116095,
+      "desired_weapon_world": [
+        [
+          -0.035290783415339616,
+          0.036574844567883465,
+          -0.8975032972735095,
+          1.8065909305754513
+        ],
+        [
+          -0.8654859441504769,
+          -0.24175254942838897,
+          0.024180020112791745,
+          -0.525147281158422
+        ],
+        [
+          -0.24038147153905556,
+          0.8650508368185608,
+          0.04470488873316795,
+          1.1656640046098277
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 31,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 14,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 393,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 84,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 11.5,
+      "head_target_deviation_mm": 179.4030061468944,
+      "desired_weapon_world": [
+        [
+          -0.04178472154082641,
+          0.03224206123054985,
+          -0.8973905591184231,
+          1.8032574406384687
+        ],
+        [
+          -0.8701386765250911,
+          -0.22337846896724303,
+          0.03249016174110906,
+          -0.5289460117879873
+        ],
+        [
+          -0.22182725584632412,
+          0.8701479608550715,
+          0.04159258180590925,
+          1.1743434161345836
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 57,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 115,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 434,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 12.0,
+      "head_target_deviation_mm": 165.5062206222546,
+      "desired_weapon_world": [
+        [
+          -0.06849068324814855,
+          -0.0027447488984440297,
+          -0.8963240734498982,
+          1.790743419970604
+        ],
+        [
+          -0.8718642237892096,
+          -0.2083836513400839,
+          0.06725981653347235,
+          -0.5854720814733714
+        ],
+        [
+          -0.2079817596810686,
+          0.8744505045446777,
+          0.013215199589306195,
+          1.2361051617098504
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 39,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 132,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 664,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 28,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 12.5,
+      "head_target_deviation_mm": 148.3075832511308,
+      "desired_weapon_world": [
+        [
+          -0.06824191898215097,
+          -0.0218539869173077,
+          -0.8960808072392903,
+          1.786657642746986
+        ],
+        [
+          -0.8764486847601218,
+          -0.18667857373981814,
+          0.07129967425634703,
+          -0.586488629254607
+        ],
+        [
+          -0.18781734278622536,
+          0.8790725101224972,
+          -0.007135293577803043,
+          1.2854493504210174
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 157,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 621,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 13.0,
+      "head_target_deviation_mm": 126.43370582796013,
+      "desired_weapon_world": [
+        [
+          -0.05747211703231013,
+          -0.035264900426570156,
+          -0.8964087945976217,
+          1.787125111909439
+        ],
+        [
+          -0.8798522687383656,
+          -0.17308394599098637,
+          0.06321983100523072,
+          -0.5677260355742931
+        ],
+        [
+          -0.1750758456645806,
+          0.881415508786223,
+          -0.023449840123770816,
+          1.3206125166764096
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 147,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 490,
+          "fitted_crossing_pairs": 87
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 13.5,
+      "head_target_deviation_mm": 108.4760011496359,
+      "desired_weapon_world": [
+        [
+          -0.03374835104482915,
+          -0.03496379027203258,
+          -0.8976268560526373,
+          1.794120541877766
+        ],
+        [
+          -0.8878935579456899,
+          -0.13507938320608123,
+          0.038643989088197335,
+          -0.518509417805313
+        ],
+        [
+          -0.13638434417370432,
+          0.8880462027919835,
+          -0.029462492537645383,
+          1.3585990436874629
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 105
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 113,
+          "fitted_crossing_pairs": 28
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 382,
+          "fitted_crossing_pairs": 124
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 75
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 52
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 14.0,
+      "head_target_deviation_mm": 91.3448610754502,
+      "desired_weapon_world": [
+        [
+          -0.042731503981256365,
+          -0.04561208105276805,
+          -0.8967658300212742,
+          1.7837043298661261
+        ],
+        [
+          -0.8913163259852607,
+          -0.10656587965625958,
+          0.04789215135077401,
+          -0.534846290728743
+        ],
+        [
+          -0.10873746536971052,
+          0.8914360414779661,
+          -0.0401591460488118,
+          1.3998656175422455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 93
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 111,
+          "fitted_crossing_pairs": 74
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 332,
+          "fitted_crossing_pairs": 161
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 75
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 40
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 14.5,
+      "head_target_deviation_mm": 81.15354845256189,
+      "desired_weapon_world": [
+        [
+          -0.06319621039385319,
+          -0.058691522788272915,
+          -0.8947943602368328,
+          1.7659266941604954
+        ],
+        [
+          -0.8934271794894819,
+          -0.07264284402520445,
+          0.067864556010996,
+          -0.5654324246976224
+        ],
+        [
+          -0.07673802653650542,
+          0.8940767791725194,
+          -0.05322428009760431,
+          1.4502038735282323
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 120
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 105,
+          "fitted_crossing_pairs": 117
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 195,
+          "fitted_crossing_pairs": 123
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 99
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 77
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 15.0,
+      "head_target_deviation_mm": 76.60793100617819,
+      "desired_weapon_world": [
+        [
+          -0.08999534076119949,
+          -0.07048273472969506,
+          -0.8916436665049794,
+          1.743561579677934
+        ],
+        [
+          -0.893478972325045,
+          -0.03411435355532824,
+          0.09287739489714039,
+          -0.6000187114204119
+        ],
+        [
+          -0.04111903974618113,
+          0.895524069848102,
+          -0.06663880674800586,
+          1.5056497843546888
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 84
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 103,
+          "fitted_crossing_pairs": 151
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 75,
+          "fitted_crossing_pairs": 121
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 31
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 15.5,
+      "head_target_deviation_mm": 76.03479773112223,
+      "desired_weapon_world": [
+        [
+          -0.12143445279840094,
+          -0.08097436918260668,
+          -0.8870130941572495,
+          1.717308991883729
+        ],
+        [
+          -0.8906942285613398,
+          0.007546448634549719,
+          0.12124968626766489,
+          -0.6355078707262423
+        ],
+        [
+          -0.0034750045272690126,
+          0.8952548058174652,
+          -0.08125055962696677,
+          1.5670142543764218
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 97,
+          "fitted_crossing_pairs": 158
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 75,
+          "fitted_crossing_pairs": 108
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 16.0,
+      "head_target_deviation_mm": 78.04835339817586,
+      "desired_weapon_world": [
+        [
+          -0.15569499661808667,
+          -0.08903306174767431,
+          -0.880867515606381,
+          1.6887132448187054
+        ],
+        [
+          -0.8846761764017769,
+          0.05066412018069028,
+          0.1512475771627143,
+          -0.6683009050569357
+        ],
+        [
+          0.03466614646334613,
+          0.8930852285940766,
+          -0.09639481011948618,
+          1.6313320941734142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 48
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 121
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 80,
+          "fitted_crossing_pairs": 94
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 16.5,
+      "head_target_deviation_mm": 78.95791651628934,
+      "desired_weapon_world": [
+        [
+          -0.1928659762758222,
+          -0.09423954170109142,
+          -0.8729358570247606,
+          1.6563738372892427
+        ],
+        [
+          -0.8754606624018041,
+          0.0886662033738949,
+          0.18385195308790808,
+          -0.7014353679118598
+        ],
+        [
+          0.06682779779074191,
+          0.8895797759897703,
+          -0.11080080294081171,
+          1.6915593098604604
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 90
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 114
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 76,
+          "fitted_crossing_pairs": 87
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 17.0,
+      "head_target_deviation_mm": 74.34263651508282,
+      "desired_weapon_world": [
+        [
+          -0.23574826902606896,
+          -0.10263210023392717,
+          -0.861385383231322,
+          1.6179187034139852
+        ],
+        [
+          -0.8630030363070903,
+          0.11829334224388738,
+          0.22209695392427253,
+          -0.7430826221596101
+        ],
+        [
+          0.08799502117362742,
+          0.8851939346115778,
+          -0.1295512781840026,
+          1.7578920421682203
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 132
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 101,
+          "fitted_crossing_pairs": 106
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 75
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 17.5,
+      "head_target_deviation_mm": 69.35999147302223,
+      "desired_weapon_world": [
+        [
+          -0.27828609865110426,
+          -0.11167717327735942,
+          -0.8474552575434995,
+          1.5772599043544526
+        ],
+        [
+          -0.8483662953052034,
+          0.14507041351061184,
+          0.2594683582695595,
+          -0.7813494992664038
+        ],
+        [
+          0.10452792480033156,
+          0.8801009878323177,
+          -0.15030344834667247,
+          1.826369081245694
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 171
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 106,
+          "fitted_crossing_pairs": 122
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 86,
+          "fitted_crossing_pairs": 77
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 18.0,
+      "head_target_deviation_mm": 70.82863647600301,
+      "desired_weapon_world": [
+        [
+          -0.29172495791035824,
+          -0.11056618845481316,
+          -0.8430699939467241,
+          1.561353136545559
+        ],
+        [
+          -0.8409116528511765,
+          0.1695219061468649,
+          0.26874622537343634,
+          -0.7696849879993614
+        ],
+        [
+          0.12593153618809408,
+          0.8758609512917507,
+          -0.15844185280512277,
+          1.8714948571899288
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 179
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 115,
+          "fitted_crossing_pairs": 125
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 83,
+          "fitted_crossing_pairs": 89
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 18.5,
+      "head_target_deviation_mm": 74.79368371057602,
+      "desired_weapon_world": [
+        [
+          -0.3090709628599935,
+          -0.10877987941939357,
+          -0.837100598750719,
+          1.5440520619911426
+        ],
+        [
+          -0.8320779230150074,
+          0.18941033251272346,
+          0.28260339008152696,
+          -0.7658823226295985
+        ],
+        [
+          0.14218326456802038,
+          0.8720009337504777,
+          -0.16581097838121678,
+          1.9130538336580125
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 174
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 115,
+          "fitted_crossing_pairs": 140
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 85,
+          "fitted_crossing_pairs": 87
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 19.0,
+      "head_target_deviation_mm": 83.7499179894733,
+      "desired_weapon_world": [
+        [
+          -0.3307614133628942,
+          -0.10780859679628396,
+          -0.8288965633260448,
+          1.5230495493079326
+        ],
+        [
+          -0.8222557129793887,
+          0.20224326454466243,
+          0.301807615944156,
+          -0.7734619623386862
+        ],
+        [
+          0.15028985554031662,
+          0.869235257622421,
+          -0.17302606546557356,
+          1.9513246964880113
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 175
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 134,
+          "fitted_crossing_pairs": 138
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 90,
+          "fitted_crossing_pairs": 82
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 19.5,
+      "head_target_deviation_mm": 94.63616740636243,
+      "desired_weapon_world": [
+        [
+          -0.35763549254463345,
+          -0.10549806644260355,
+          -0.8179622908348032,
+          1.4981619012590848
+        ],
+        [
+          -0.8095516632281353,
+          0.2152040611341623,
+          0.32620234357788724,
+          -0.7943593532090535
+        ],
+        [
+          0.15753593181337744,
+          0.8664019475618798,
+          -0.18062417026161046,
+          1.9866039455906177
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 167
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 126,
+          "fitted_crossing_pairs": 114
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 89,
+          "fitted_crossing_pairs": 94
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 20.0,
+      "head_target_deviation_mm": 117.71544422931025,
+      "desired_weapon_world": [
+        [
+          -0.3708794774062011,
+          -0.0975104689926751,
+          -0.8130408351184006,
+          1.4867916591273702
+        ],
+        [
+          -0.8035945390136927,
+          0.21491622526196472,
+          0.3407953953016121,
+          -0.8074818506431128
+        ],
+        [
+          0.15741296287683706,
+          0.8674086057025022,
+          -0.17583648096260104,
+          1.9955044319260828
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 170
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 144,
+          "fitted_crossing_pairs": 114
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 97,
+          "fitted_crossing_pairs": 84
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 20.5,
+      "head_target_deviation_mm": 149.43925792950964,
+      "desired_weapon_world": [
+        [
+          -0.3686709563058213,
+          -0.06845449008356973,
+          -0.8170011969443742,
+          1.499470892061143
+        ],
+        [
+          -0.8033185455779878,
+          0.20921616893550865,
+          0.3449675121913388,
+          -0.8057422080722076
+        ],
+        [
+          0.16387693883646165,
+          0.8715718800730834,
+          -0.1469756061055662,
+          1.9607926398099282
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 174
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 143,
+          "fitted_crossing_pairs": 111
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 97,
+          "fitted_crossing_pairs": 87
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 21.0,
+      "head_target_deviation_mm": 192.32050746822623,
+      "desired_weapon_world": [
+        [
+          -0.354695054627308,
+          -0.051458932268006886,
+          -0.8244019864546158,
+          1.5133360695692326
+        ],
+        [
+          -0.811687599114326,
+          0.18804244314727844,
+          0.33748771484527185,
+          -0.7926046450129972
+        ],
+        [
+          0.15313154620242203,
+          0.877546000250598,
+          -0.12065975353994995,
+          1.9222247944313793
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 172
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 76,
+          "fitted_crossing_pairs": 108
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 104,
+          "fitted_crossing_pairs": 75
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 50,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 21.5,
+      "head_target_deviation_mm": 227.79820455400082,
+      "desired_weapon_world": [
+        [
+          -0.32828810803226,
+          -0.030123699908472714,
+          -0.8363101791237905,
+          1.5424490108737685
+        ],
+        [
+          -0.8223596966492832,
+          0.1780769578297032,
+          0.3163981446463058,
+          -0.7480903919396453
+        ],
+        [
+          0.15506791488535182,
+          0.8806112220978819,
+          -0.09258978034550955,
+          1.8864468907064693
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 176
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 57,
+          "fitted_crossing_pairs": 114
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 101,
+          "fitted_crossing_pairs": 84
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 102,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 22.0,
+      "head_target_deviation_mm": 195.36733156798917,
+      "desired_weapon_world": [
+        [
+          -0.29712360894250883,
+          0.014186992742209019,
+          -0.8482991793683503,
+          1.5840429554609632
+        ],
+        [
+          -0.8166011775209404,
+          0.23905181485424343,
+          0.2900195683968887,
+          -0.66668680480243
+        ],
+        [
+          0.2301623093727224,
+          0.8664571101575701,
+          -0.06612504288078577,
+          1.8594075792040015
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 179
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 68,
+          "fitted_crossing_pairs": 107
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 98,
+          "fitted_crossing_pairs": 78
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 77,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 22.5,
+      "head_target_deviation_mm": 150.30692602788594,
+      "desired_weapon_world": [
+        [
+          -0.32070067554358334,
+          0.011513100529657982,
+          -0.8397104963162466,
+          1.5709214785223353
+        ],
+        [
+          -0.7857202457922893,
+          0.3131992506115151,
+          0.30437561948632047,
+          -0.6474681024885418
+        ],
+        [
+          0.29646143565965705,
+          0.842537027449454,
+          -0.10167169569138455,
+          1.940372706720251
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 176
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 114,
+          "fitted_crossing_pairs": 112
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 92,
+          "fitted_crossing_pairs": 93
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 41,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 23.0,
+      "head_target_deviation_mm": 123.42327497585616,
+      "desired_weapon_world": [
+        [
+          -0.3402869596648486,
+          0.010704498240257833,
+          -0.8319767883851753,
+          1.5608485126081346
+        ],
+        [
+          -0.7503634535570395,
+          0.3844434870200569,
+          0.3118533029928062,
+          -0.6171382602055095
+        ],
+        [
+          0.35951923929519813,
+          0.8125168205619286,
+          -0.13659249637841048,
+          2.016205698488589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 168
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 48,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 122,
+          "fitted_crossing_pairs": 131
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 97,
+          "fitted_crossing_pairs": 84
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 23.5,
+      "head_target_deviation_mm": 131.7932881572117,
+      "desired_weapon_world": [
+        [
+          -0.34348576533207564,
+          0.024319725682243953,
+          -0.8303741557768517,
+          1.5671911592620313
+        ],
+        [
+          -0.7164184973388034,
+          0.4462066151453415,
+          0.3094168393007845,
+          -0.5785366052402086
+        ],
+        [
+          0.4205433110399463,
+          0.780002033480721,
+          -0.15111369905178496,
+          2.050475711226221
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 147
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 92,
+          "fitted_crossing_pairs": 123
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 102,
+          "fitted_crossing_pairs": 94
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 24.0,
+      "head_target_deviation_mm": 152.3668141042151,
+      "desired_weapon_world": [
+        [
+          -0.32916353731342923,
+          0.04757227506733763,
+          -0.8351547082779411,
+          1.5849277505929151
+        ],
+        [
+          -0.7012780954653918,
+          0.4735690252426616,
+          0.30337434621951936,
+          -0.5567352405235009
+        ],
+        [
+          0.4560208430534027,
+          0.7626035809425603,
+          -0.13629375760902307,
+          2.0259675077868695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 135
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 121,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 91,
+          "fitted_crossing_pairs": 119
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 100,
+          "fitted_crossing_pairs": 83
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 24.5,
+      "head_target_deviation_mm": 161.57842193423122,
+      "desired_weapon_world": [
+        [
+          -0.2897635259734045,
+          0.08888343696559267,
+          -0.8463048849436176,
+          1.6151893195636553
+        ],
+        [
+          -0.71080041047178,
+          0.4662572138800292,
+          0.2923380805397264,
+          -0.5539549133337316
+        ],
+        [
+          0.4678616101626647,
+          0.7634126733483005,
+          -0.0800116082392992,
+          1.9204890274028599
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 115
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 92,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 111,
+          "fitted_crossing_pairs": 142
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 97,
+          "fitted_crossing_pairs": 92
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 25.0,
+      "head_target_deviation_mm": 154.25640603803467,
+      "desired_weapon_world": [
+        [
+          -0.2744529448213788,
+          0.10146294634346346,
+          -0.8499858665399049,
+          1.6161845717434293
+        ],
+        [
+          -0.7403687609855576,
+          0.4199066031489427,
+          0.2891835081895925,
+          -0.5901529496814695
+        ],
+        [
+          0.4296792869233697,
+          0.7883391908575919,
+          -0.044635124506239306,
+          1.8483069492579884
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 78
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 26,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 142,
+          "fitted_crossing_pairs": 180
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 98,
+          "fitted_crossing_pairs": 95
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 25.5,
+      "head_target_deviation_mm": 133.29537469255487,
+      "desired_weapon_world": [
+        [
+          -0.31506263011226593,
+          0.05146917021148991,
+          -0.8403461268589857,
+          1.5694076586254087
+        ],
+        [
+          -0.7726244975803157,
+          0.3387967126185966,
+          0.3104235292715839,
+          -0.6878294310725527
+        ],
+        [
+          0.3344869737686323,
+          0.8310611750812061,
+          -0.07450495697465874,
+          1.8894385130400593
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 135,
+          "fitted_crossing_pairs": 145
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 100,
+          "fitted_crossing_pairs": 83
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 26.0,
+      "head_target_deviation_mm": 115.72208003383854,
+      "desired_weapon_world": [
+        [
+          -0.3446910200363403,
+          0.005721347304147167,
+          -0.8302111459353507,
+          1.5195655073073115
+        ],
+        [
+          -0.8000865891778519,
+          0.23773624840463536,
+          0.3338226738641318,
+          -0.7950312489758944
+        ],
+        [
+          0.2216848242425494,
+          0.8669162053337667,
+          -0.08606535101324765,
+          1.8881251254130271
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 103,
+          "fitted_crossing_pairs": 142
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 93,
+          "fitted_crossing_pairs": 97
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 18,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 26.5,
+      "head_target_deviation_mm": 110.49396569793319,
+      "desired_weapon_world": [
+        [
+          -0.37044526337999106,
+          -0.04390428488328262,
+          -0.8178862622255948,
+          1.463408333755194
+        ],
+        [
+          -0.8138751921261631,
+          0.12060574853122295,
+          0.3621548853319402,
+          -0.9136831594717185
+        ],
+        [
+          0.09204395285037376,
+          0.8897312132778601,
+          -0.08944981922270726,
+          1.8633192650263481
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 32
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 51,
+          "fitted_crossing_pairs": 134
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 105,
+          "fitted_crossing_pairs": 98
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 81,
+          "fitted_crossing_pairs": 4
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 27.0,
+      "head_target_deviation_mm": 121.65761189380032,
+      "desired_weapon_world": [
+        [
+          -0.3885589507868535,
+          -0.08674099125914923,
+          -0.8059734449267167,
+          1.4140967892957277
+        ],
+        [
+          -0.809962115095489,
+          0.005343371154585911,
+          0.38990723106904857,
+          -1.02453983562788
+        ],
+        [
+          -0.032831762804530484,
+          0.8947303579910919,
+          -0.08046444120945012,
+          1.814255017945025
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 34,
+          "fitted_crossing_pairs": 27
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 45,
+          "fitted_crossing_pairs": 82
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 237,
+          "fitted_crossing_pairs": 138
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 82,
+          "fitted_crossing_pairs": 100
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 27.5,
+      "head_target_deviation_mm": 130.99028410780517,
+      "desired_weapon_world": [
+        [
+          -0.38905539461897554,
+          -0.09857177934171323,
+          -0.8043722825128728,
+          1.3975060507796613
+        ],
+        [
+          -0.8004956901579068,
+          -0.0922528230497102,
+          0.3984858386712021,
+          -1.0871039763554773
+        ],
+        [
+          -0.1262424680203973,
+          0.8887451747534553,
+          -0.04785014701815672,
+          1.7280336690967038
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 144,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 18
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 113,
+          "fitted_crossing_pairs": 160
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 96,
+          "fitted_crossing_pairs": 100
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 38,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 28.0,
+      "head_target_deviation_mm": 133.07979254309967,
+      "desired_weapon_world": [
+        [
+          -0.37516606390720963,
+          -0.10224249449927626,
+          -0.8104888503743516,
+          1.4054829199146668
+        ],
+        [
+          -0.7921334500509525,
+          -0.1724661253325344,
+          0.38842628155718584,
+          -1.1133381877359996
+        ],
+        [
+          -0.19967381545445137,
+          0.8762972512921232,
+          -0.018116740342565548,
+          1.6512113161165556
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 53,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 36,
+          "fitted_crossing_pairs": 66
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 28.5,
+      "head_target_deviation_mm": 105.91277265841305,
+      "desired_weapon_world": [
+        [
+          -0.32285336631295825,
+          -0.09891585403695122,
+          -0.8331126409989708,
+          1.4545206456384865
+        ],
+        [
+          -0.8061894350955189,
+          -0.2104916984150509,
+          0.3374118873346839,
+          -1.0471662933280201
+        ],
+        [
+          -0.23220445597823966,
+          0.8683339584568087,
+          -0.013111626866525216,
+          1.6328102484112517
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 29.0,
+      "head_target_deviation_mm": 98.92302250470642,
+      "desired_weapon_world": [
+        [
+          -0.3302722269453793,
+          -0.12680692097399826,
+          -0.8263991771128881,
+          1.440862625881947
+        ],
+        [
+          -0.7916243269040791,
+          -0.2384230419293842,
+          0.35295941445659446,
+          -1.086797477381068
+        ],
+        [
+          -0.268971730740603,
+          0.8574202135248594,
+          -0.0240711628244212,
+          1.649705611287766
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 29.5,
+      "head_target_deviation_mm": 103.12788536200948,
+      "desired_weapon_world": [
+        [
+          -0.3079152418640778,
+          -0.1405264410230758,
+          -0.8327880228102569,
+          1.4589379002645035
+        ],
+        [
+          -0.7866635615462026,
+          -0.27482291734239783,
+          0.33723551815858993,
+          -1.0792156372676733
+        ],
+        [
+          -0.30731621424621075,
+          0.8442864728085981,
+          -0.028838922001538318,
+          1.6475861681157686
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    },
+    {
+      "source_phase": 30.0,
+      "head_target_deviation_mm": 99.57517646370921,
+      "desired_weapon_world": [
+        [
+          -0.24847098914148294,
+          -0.12970128809520787,
+          -0.8541282898421729,
+          1.5110808270661031
+        ],
+        [
+          -0.7779451232821121,
+          -0.3529194283754192,
+          0.2799005052553093,
+          -1.023656139732359
+        ],
+        [
+          -0.3757102121210238,
+          0.8165294958740889,
+          -0.01469492140939528,
+          1.5846695982954824
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "observations": [
+        {
+          "name": "Lord_Helmet_Circle",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Cylinder.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Lips_Jan_27",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Plane",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.001",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_Helmet_Sphere.002",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        },
+        {
+          "name": "Lord_R17_Neck_and_Upper_Chest_Guard",
+          "desired_crossing_pairs": 0,
+          "fitted_crossing_pairs": 0
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\current_geometry_v1\\RESULT.json": "e6c1a5ee5dfabd759ea12eb184cfccd4c3692867bcaff6a53351704cfccec555",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\current_geometry_v1\\SURFACES.npz": "0e149a8f086c3363fce6e9a501617bc1cff12d182e9ee4705b18678545d0ee34",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\reachable_right_diagonal_v3\\TARGETS.json": "0ac852cb33e9a5f9480d81984bd36b9d0a0dd12f622e68dd1213d3394699b55d",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\reachable_right_diagonal_grip_v1\\PLAN.json": "1194c368c7e07a1031c0fdacfefbddc5a03d439094871bd50abff47ece50427f",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\right_diagonal.npz": "8b292cb4a2ef5405e948a89c2fcd7a9a5a89c5aaa48df76de211581b1779770c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\diagnose_diagonal_targets.py": "886874e1f3e7b87c72f27f91695e98508f83c220b42ecc0650d1f0308605d5e1",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\strict_surface_contacts.py": "3690a0c13451ba23a80fbda19df641d186a6a7faad8f3312d4e2366c183d5308"
+  },
+  "elapsed_seconds": 48.29569880000781,
+  "limits": "Desired source-led tool pose is reconstructed with original current affine stretch and target head/rotation. It is not proven reachable by protected arms. Subset61 samples only, no actual skinned/native/containment/continuous or visual pass. Preserve rejected curve and all original body/model/bounds."
+}

@@ -1,0 +1,85 @@
+{
+  "status": "COMPLETE saved body/static/native-grasp audit; cloth/pixels/author acceptance pending",
+  "actor_manifest": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\REST_ACTOR_V1.json",
+  "actor_manifest_sha256": "126ab11a2a83495eb28510fc0b8b01f5a6828b603c46871d6d7b7af334cb0a09",
+  "actor_scene": "D:\\CodexArtBackups\\lord-varangian\\remaining_actions_r39\\existing_actions\\rest_actor_v1\\Lord_R39_Current_Rest_Actor.blend",
+  "actor_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "audit_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\rest_saved_audit_v1\\RESULT.json",
+  "audit_receipt_sha256": "402c1f7e34e4d223807793d3bc438556ef965ac1011abec50ba756e95d1367d0",
+  "complete_native_samples": 181,
+  "native_frames": [
+    240,
+    420
+  ],
+  "native_fps": 60,
+  "protected_original_categories_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\rest_saved_audit_v1\\ASSETS.json",
+  "protected_original_categories_sha256": "a3b8ff7cf015bd5dc34e4767ff8938e9e995b24822b495f62c90a3fe4d3fa7a4",
+  "maximum_source_body_pose_error": 7.748603820800781e-07,
+  "maximum_current_arm_basis_error": 0.0,
+  "maximum_actual_mace_grasp_matrix_error": 2.86102294921875e-06,
+  "maximum_source_body_joint_step_deg": 0.08846931922527276,
+  "actual_visible_mesh_loop_max_component_m": 1.1920928955078125e-07,
+  "actual_sole_baseline_displacement_max_m": 0.33540611727476144,
+  "actual_sole_floor_min_z_m": -0.0015304232947528362,
+  "actual_mace_helmet_crossing_pairs": 0,
+  "exact_final_actor_holds": [
+    {
+      "frame": 421,
+      "complete_visible_mesh_max_component_m": 0.0
+    },
+    {
+      "frame": 450,
+      "complete_visible_mesh_max_component_m": 0.0
+    },
+    {
+      "frame": 540,
+      "complete_visible_mesh_max_component_m": 0.0
+    }
+  ],
+  "unclassified_decorative_overlap_changes": [
+    {
+      "arm": "Lord_R30_Scale_upper_r",
+      "torso": "Lord_R14_Lamellar_Torso",
+      "entry_pairs": 72,
+      "minimum_pairs": 74,
+      "maximum_pairs": 75
+    },
+    {
+      "arm": "Lord_R30_Scale_upper_r",
+      "torso": "Lord_R14_Waist_Cushion",
+      "entry_pairs": 16,
+      "minimum_pairs": 14,
+      "maximum_pairs": 17
+    },
+    {
+      "arm": "Lord_R30_Scale_lower_l",
+      "torso": "Lord_R14_Lamellar_Torso",
+      "entry_pairs": 18,
+      "minimum_pairs": 22,
+      "maximum_pairs": 22
+    },
+    {
+      "arm": "Lord_R30_Scale_lower_r",
+      "torso": "Lord_R14_Lamellar_Torso",
+      "entry_pairs": 82,
+      "minimum_pairs": 77,
+      "maximum_pairs": 82
+    },
+    {
+      "arm": "Lord_R30_Scale_lower_r",
+      "torso": "Lord_R14_Waist_Cushion",
+      "entry_pairs": 16,
+      "minimum_pairs": 18,
+      "maximum_pairs": 18
+    }
+  ],
+  "owned_child_pid": 432,
+  "owned_child_closed": true,
+  "owned_native_exit": 0,
+  "elapsed_seconds": 257.31299999996554,
+  "owned_process_peak_RSS_bytes": 2467602432,
+  "available_memory_min_bytes": 2410516480,
+  "wrapper_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\rest_saved_audit_v1.json",
+  "wrapper_receipt_sha256": "28d54da0e3cb67795b955db593221dff6ec1c4a8b7d9c3a202f7c92b65856382",
+  "coverage": "One actual native evaluation and BVH per used object per60Hz phase. Seven arm/hand meshes against four torso/waist/neck meshes, eight actual helmet surfaces, actual mace, and actual boot soles observed. Decorative count deltas require visual assessment; counts are not penetration depth, coplanar/containment/continuous/all-part collision or physical haft grip proof. All preserved source categories are recorded, not every Blender field. No cloth, native atlas timing, pixels or author approval."
+}

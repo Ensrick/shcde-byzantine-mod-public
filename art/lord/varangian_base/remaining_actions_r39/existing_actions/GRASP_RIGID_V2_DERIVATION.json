@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED owned offline derivatives; unlaunched",
+  "recipes": [
+    {
+      "parent": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\refine_grasp.py",
+      "parent_sha256": "adc87be7c5957806cd084b2e09d6f437d3927b9dcc75f06eb6fb8b5ecc2b641d",
+      "target": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\refine_grasp_v2.py",
+      "target_sha256": "02193f5bb04be7e5c45820177bbe577d80b6e34f4f08909188ca28b13ff54230"
+    },
+    {
+      "parent": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\run_grasp.py",
+      "parent_sha256": "8bdeafbabcef3d16e943c2f648dbbe30a2f456103d953327ca17a166bbe39ad5",
+      "target": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\run_grasp_v2.py",
+      "target_sha256": "a573172917c119bf0c6b455b0805a635bbbb7b167d106d7ced0c0679ec9791f3"
+    },
+    {
+      "parent": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\check_rigid.py",
+      "parent_sha256": "65ee2cbda08860ddf1c3ee05e61e6f90a0f4ee88df7502f3e927231e55fa6bd3",
+      "target": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\check_rigid_v2.py",
+      "target_sha256": "bd57310835c5e0fb294016e4b4a1ad31bdeb8cb8dee8f89efd724ca0605a032b"
+    },
+    {
+      "parent": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\run_rigid.py",
+      "parent_sha256": "1923dfe647a993f74019d2c4acf0e5290e57c8d5f95d578fb920e83efa3e1b12",
+      "target": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\run_rigid_v2.py",
+      "target_sha256": "92807b90be44846c4ad5e3756d93d548b7d7c8a818f1615e0e1afd0f506283de"
+    }
+  ],
+  "changes": "Only diagonal globalV4 input/new gripV2 output routing and per-phase rigid checkpoint. Same3degree/15mm refinement bounds, neutral wrist/fist/native limits, exact scalar FK, actual calibrated radial/shaft-axis grasp, source axial slide and strict full181 rigid test.",
+  "limits": "No full3-axis palm roll proof, native actor, actual skinned/full-body, containment/continuous, cloth, pixel or author acceptance."
+}

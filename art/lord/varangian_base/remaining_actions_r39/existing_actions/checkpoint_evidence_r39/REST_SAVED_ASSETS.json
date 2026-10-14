@@ -1,0 +1,29 @@
+{
+  "status": "PASS independently reopened protected recorded assets",
+  "categories": [
+    "meshes",
+    "materials",
+    "rig_rest",
+    "rig_constraints",
+    "rig_locks",
+    "object_channels",
+    "driver_channels",
+    "image_bindings",
+    "original_actions"
+  ],
+  "original_action_count": 188,
+  "new_action": "Lord_R39_Current_Arms_Approved_Rest_Body_60Hz",
+  "source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "candidate_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "category_digests": {
+    "meshes": "80698273f4fa35c3914256391855ead0a75056585a308a6d026953bf25383551",
+    "materials": "27a7df508115f41b2cb427b984c09f4fbe557afe0e8456a78f05eee137be0ef2",
+    "rig_rest": "b25a278ed2e4d758b0c15649d9c93a3b3848f6e269fb9e286c1026ffdb21fd3c",
+    "rig_constraints": "29723948e7e59390664eb0798efc72bc4dad8ad02f4b55a0c6a6f5dce1709e9a",
+    "rig_locks": "57a46f6ab52460bd91d9d64e7f0676afa08da86a602d6607f9d4c2805ad2b983",
+    "object_channels": "d6b0eabca70b0dea839838bf4c82055c1596c36c42e346ed6120ac2a0b3f1f85",
+    "driver_channels": "1d7d847fb79e5b31c9ff97f94b4313fd65c9a4121eba3a95dd01f3f4c8747361",
+    "image_bindings": "40c32db2f503722665d7b506f0a1f6c3e235ffaaae65a650f4649adab0552ffc"
+  },
+  "limits": "Exact recorded fields and writable scalar/ID-reference RNA plus structural type; evaluated read-only telemetry excluded. Does not claim every possible Blender RNA collection or universal deformation protection"
+}

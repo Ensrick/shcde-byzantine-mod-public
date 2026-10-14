@@ -1,0 +1,238 @@
+{
+  "status": "COMPLETE original approved action-source sampling; current-model arm adaptation pending",
+  "protected_model": {
+    "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+    "sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04"
+  },
+  "current_inventory": {
+    "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inventory\\INVENTORY.json",
+    "sha256": "cce8e35d389b4faca4902e0342b962d0322effbace3876e62710f19fab926841"
+  },
+  "actions": [
+    {
+      "name": "rest",
+      "source": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Alert_Idle.blend",
+      "source_sha256": "2fd94bb2515b67b03f05ad78de2809ab3c440d466a1c8ee527f8394b4c0fb3c7",
+      "metadata": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v1\\rest.json",
+      "metadata_sha256": "7b1589f733a4b22264b3c39e6b95c3467418023f688fbea9cfed1f606d463956",
+      "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v1\\rest.npz",
+      "samples_sha256": "6b7497e3acd385f643fb60e695ce4a26ff4b3b04d7d32eb0b1f4c1e0893c5dd9",
+      "sample_count": 181,
+      "range": [
+        0,
+        90
+      ],
+      "fps": 30,
+      "body_action": "Varangian_Danish_Alert_Idle_R1",
+      "body_action_slot": "OBShared_Humanoid_CC0_Rig",
+      "current_body_rest_hierarchy_mismatches": 0,
+      "independent_animation_owners": [
+        {
+          "object": "B1_UAL1_Donor",
+          "action": "Walk_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "B1_UAL2_Donor",
+          "action": "Idle_Shield_Loop",
+          "slot": "OBArmature"
+        }
+      ],
+      "disabled_original_cloth": [
+        {
+          "object": "Lord_Full_Cloak",
+          "modifier": "Cloth"
+        }
+      ]
+    },
+    {
+      "name": "overhead",
+      "source": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Overhead.blend",
+      "source_sha256": "cf76f8df812a3c56f2146c65620094ba337f223a4bde2b7a72668da5fc47595e",
+      "metadata": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\overhead.json",
+      "metadata_sha256": "a3760460e6ea73da1a5fbd3ede652f456a7771e52b41cb098be7dd62e8489ecf",
+      "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\overhead.npz",
+      "samples_sha256": "15f2dc7cc3807d292df88be33e44d3cfc35b6790ae36363e2aa3663743acd824",
+      "sample_count": 181,
+      "range": [
+        0,
+        90
+      ],
+      "fps": 30,
+      "body_action": "Varangian_R9_Danish_Overhead_Step_Chop",
+      "body_action_slot": "OBShared_Humanoid_CC0_Rig",
+      "current_body_rest_hierarchy_mismatches": 0,
+      "independent_animation_owners": [
+        {
+          "object": "B1_UAL1_Donor",
+          "action": "Walk_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "B1_UAL2_Donor",
+          "action": "Idle_Shield_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "Lord_Mace",
+          "action": "Lord_MaceAction",
+          "slot": "OBLord_Mace"
+        },
+        {
+          "object": "Varangian_Core_danish_axe_Weapon",
+          "action": "Varangian_R9_Coordinated_Cutting_Plane",
+          "slot": "OBVarangian_Core_danish_axe_Weapon"
+        }
+      ],
+      "disabled_original_cloth": [
+        {
+          "object": "Lord_Full_Cloak",
+          "modifier": "Cloth"
+        }
+      ]
+    },
+    {
+      "name": "sweep",
+      "source": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Horizontal.blend",
+      "source_sha256": "b17752f73dde18d6cc7cd38fa8c561bdb5cb0b4b03baf61ee5166d585aedd916",
+      "metadata": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\sweep.json",
+      "metadata_sha256": "959ab4b59ff2b761715d63fefc2b2598919c1d580e46a7eade44973f105a32e4",
+      "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\sweep.npz",
+      "samples_sha256": "209717760a5875e5e4ccded5e927f5bcec2c3322117caa7fc18eb75ec501eadb",
+      "sample_count": 177,
+      "range": [
+        0,
+        88
+      ],
+      "fps": 30,
+      "body_action": "Varangian_R21_Danish_Horizontal_Primed_Chop",
+      "body_action_slot": "OBShared_Humanoid_CC0_Rig",
+      "current_body_rest_hierarchy_mismatches": 0,
+      "independent_animation_owners": [
+        {
+          "object": "B1_UAL1_Donor",
+          "action": "Walk_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "B1_UAL2_Donor",
+          "action": "Idle_Shield_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "Lord_Mace",
+          "action": "Lord_MaceAction",
+          "slot": "OBLord_Mace"
+        },
+        {
+          "object": "Varangian_Core_danish_axe_Weapon",
+          "action": "Varangian_R21_Coordinated_Cutting_Plane",
+          "slot": "OBVarangian_Core_danish_axe_Weapon"
+        }
+      ],
+      "disabled_original_cloth": [
+        {
+          "object": "Lord_Full_Cloak",
+          "modifier": "Cloth"
+        }
+      ]
+    },
+    {
+      "name": "right_diagonal",
+      "source": "D:/CodexArtBackups/lord-varangian/right_diagonal_r6b/body/Lord_Right_Diagonal_R6B_BODY.blend",
+      "source_sha256": "874651e2999fb2e0939fb0af6f246515e5b300b2023d288110bad9136ab9cb74",
+      "metadata": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\right_diagonal.json",
+      "metadata_sha256": "bc3442635edd3739ea35e15dce4c89dfb49e10159bd885d978ecbcfa6dc49073",
+      "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\right_diagonal.npz",
+      "samples_sha256": "8b292cb4a2ef5405e948a89c2fcd7a9a5a89c5aaa48df76de211581b1779770c",
+      "sample_count": 181,
+      "range": [
+        0,
+        90
+      ],
+      "fps": 30,
+      "body_action": "Lord_Right_Diagonal_R6_Head_Continuous",
+      "body_action_slot": "OBShared_Humanoid_CC0_Rig",
+      "current_body_rest_hierarchy_mismatches": 0,
+      "independent_animation_owners": [
+        {
+          "object": "B1_UAL1_Donor",
+          "action": "Walk_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "B1_UAL2_Donor",
+          "action": "Idle_Shield_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "Lord_Mace",
+          "action": "Lord_Actor_Diagonal_R10_Mace",
+          "slot": "OBLord_Mace"
+        },
+        {
+          "object": "Varangian_Core_danish_axe_Weapon",
+          "action": "Lord_Actor_Diagonal_R10_Weapon",
+          "slot": "OBVarangian_Core_danish_axe_Weapon"
+        }
+      ],
+      "disabled_original_cloth": []
+    },
+    {
+      "name": "death",
+      "source": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Melee_Death.blend",
+      "source_sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+      "metadata": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.json",
+      "metadata_sha256": "52cedbb75dd975f56422d2ecaa1a0b80b7ced9d2ffb17dd63a23695d7a6c72cc",
+      "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.npz",
+      "samples_sha256": "6a1a5d46a85d454c14797a11e41cc3d2e2c1dc0710177be4daeebb80b00dd62f",
+      "sample_count": 325,
+      "range": [
+        0,
+        162
+      ],
+      "fps": 30,
+      "body_action": "Varangian_Danish_Forward_Fall_R4",
+      "body_action_slot": "OBShared_Humanoid_CC0_Rig",
+      "current_body_rest_hierarchy_mismatches": 0,
+      "independent_animation_owners": [
+        {
+          "object": "B1_UAL1_Donor",
+          "action": "Walk_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "B1_UAL2_Donor",
+          "action": "Idle_Shield_Loop",
+          "slot": "OBArmature"
+        },
+        {
+          "object": "Varangian_Core_danish_axe_Weapon",
+          "action": "Varangian_Danish_Forward_Fall_R4_Axe",
+          "slot": "OBVarangian_Core_danish_axe_Weapon"
+        }
+      ],
+      "disabled_original_cloth": [
+        {
+          "object": "Lord_Full_Cloak",
+          "modifier": "Cloth"
+        }
+      ]
+    }
+  ],
+  "sample_total": 1045,
+  "native_launches": [
+    {
+      "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\PROCESS_V1.json",
+      "sha256": "6603b58fec772f2cd9d827cbda541ede871e491d4575fb32a203359b23f3920a",
+      "status": "PARTIAL rest valid; next source refused by memory gate; default Blender exit0 is not successful completion"
+    },
+    {
+      "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2_PROCESS.json",
+      "sha256": "0e8077b283fdaec010898d45479634287504c46fafe132cebcd039059299402a",
+      "status": "EXIT0 and complete four-source receipt"
+    }
+  ],
+  "coverage": "Every half original frame across all five complete actions. Main body native basis/evaluated pose matrices, chest/world, two calibrated old palm matrices, actual mace world transform, source rest hierarchy and independent animation-owner curves captured. All five main-body rest/hierarchies match current R38. Five original source hashes unchanged. Source cloth explicitly disabled in read-only memory.",
+  "limits": "Not a current-model action bank, visible donor-arm/mace grip fit, cloth solve, contact/visual/naturalness pass, production retiming, sprite export or game acceptance. Frozen original source metadata/receipts remain intact."
+}

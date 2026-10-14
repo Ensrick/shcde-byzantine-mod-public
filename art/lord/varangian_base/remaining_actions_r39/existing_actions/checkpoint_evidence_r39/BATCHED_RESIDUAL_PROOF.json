@@ -1,0 +1,63 @@
+{
+  "status": "PASS full37-channel scalar/batched residual equivalence; no optimizer/native acceptance",
+  "comparison_tolerance": 1e-09,
+  "cases": [
+    {
+      "action": "overhead",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 1.3322676295501878e-13
+    },
+    {
+      "action": "sweep",
+      "phases": 177,
+      "channels": 37,
+      "max_residual_component_error": 1.3322676295501878e-13
+    },
+    {
+      "action": "right_diagonal",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 3.694822225952521e-13
+    },
+    {
+      "case": "bounded_random0",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 3.410605131648481e-13
+    },
+    {
+      "case": "bounded_random1",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 3.410605131648481e-13
+    },
+    {
+      "case": "bounded_random2",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 3.410605131648481e-13
+    },
+    {
+      "case": "bounded_random3",
+      "phases": 181,
+      "channels": 37,
+      "max_residual_component_error": 5.684341886080801e-13
+    }
+  ],
+  "dependencies": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\arm_model.py": "07641cc750fce53da476beea1f2d98f369bddb933a3b991ab48a696eb7dc69f7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\batched_fk.py": "958d6871e4e8643049590ee485a4b0c44a42a8628113c62866f96653e389d1a5",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\attack_batch.py": "5d120b17b4c98b6c2f0d2dc7cc1a9ab7db6b963d1ffdfcdd0e9a6d6d87faeaa7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\existing_actions\\profile_attack_batch.py": "a8bec7030129c5a9a0f1388018242e2ae6e044f72bde6dd555640fab6d88d512"
+  },
+  "benchmark": {
+    "phases": 177,
+    "repetitions": 12,
+    "scalar_seconds": 0.8610154000343755,
+    "batched_seconds": 0.03775899996981025,
+    "speedup": 22.802918528636614
+  },
+  "preservation": "Same parent/rest/basis FK, coherent source targets, full actual current relative grasp, source axial mace slide, every residual channel/weight and native limits. No Blender/model/source change. Original scalar/native complete guards remain final.",
+  "limitations": "Floating-point reductions may differ at tiny rounding level; measured complete residual differences retained. Mathematical equivalence does not certify optimizer branch/convergence, actual surfaces, native playback, cloth, pixels or author approval."
+}

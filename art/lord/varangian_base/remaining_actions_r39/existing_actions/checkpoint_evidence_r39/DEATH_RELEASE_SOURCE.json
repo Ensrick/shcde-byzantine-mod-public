@@ -1,0 +1,518 @@
+{
+  "status": "READ-ONLY approved original death chronology; current-model death not built",
+  "original_native_source": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Melee_Death.blend",
+  "original_native_source_sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+  "samples": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.npz",
+  "samples_sha256": "6a1a5d46a85d454c14797a11e41cc3d2e2c1dc0710177be4daeebb80b00dd62f",
+  "input_files": {
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\samples_v2\\death.json": "52cedbb75dd975f56422d2ecaa1a0b80b7ced9d2ffb17dd63a23695d7a6c72cc",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\calm_walk\\native_probe_v2\\BASELINE.json": "f25b093cb25ca4425957ab638b704b49401fd1141f47644e3cb854e0b3ac3804",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_forward_death_r4\\grip_release.json": "aff0a37296be12aed2c6d22abdd0f030916398cde14f95d9b3571852d3ece7be",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_forward_death_r4\\grip_release.py": "293b25216c98e2295569d1189362fecc68343dd31a526b3575c5db531da666e9",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_forward_death_r4\\physics_trajectory.json": "08b93dd66f3c2e5a07829d6acb15c53318cd0f60da2ef0a953ee6521d183b1c7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\danish_forward_death_r4\\build.py": "5c9cd503d66bd065f60af0b6767d4b1b5011128b081427dd71caf8ac9cd1e24a"
+  },
+  "source_rate_hz": 30,
+  "physics_release_frame": 19,
+  "actual_build_held_through_source_frame": 24,
+  "actual_build_blend_to_drop_source_frames": [
+    24,
+    30
+  ],
+  "actual_build_fully_released_source_frame": 30,
+  "source_body_final_hold_from": 132,
+  "first_sample_right_hand_relative_translation_delta_gt5mm": 28.0,
+  "first_sample_left_hand_relative_translation_delta_gt5mm": 22.0,
+  "sample_count": 325,
+  "sample_step_original_frames": 0.5,
+  "minimum_world_mace_length_m": 1.103481771803797,
+  "maximum_world_mace_length_m": 1.103522371424716,
+  "selected_samples": [
+    {
+      "source_phase": 0.0,
+      "source_seconds": 0.0,
+      "mace_world_length_m": 1.1035219742983797,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24930336802998362,
+          "radial_to_PCA_axis_m": 0.0026481541760901713,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692069569573798,
+          "radial_to_PCA_axis_m": 0.011664735537879344,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.0,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 18.0,
+      "source_seconds": 0.6,
+      "mace_world_length_m": 1.1035219293943528,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24930270832392531,
+          "radial_to_PCA_axis_m": 0.0026478436589317863,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.0922934903234705e-06
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692068935220947,
+          "radial_to_PCA_axis_m": 0.011664880276641946,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 2.8709312327457326e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 2.8709312327457326e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 19.0,
+      "source_seconds": 0.6333333333333333,
+      "mace_world_length_m": 1.1035217526280494,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24930277269913306,
+          "radial_to_PCA_axis_m": 0.002651600284454855,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 2.9276101657149667e-05
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692070655061673,
+          "radial_to_PCA_axis_m": 0.011664711986503488,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 9.505642106777401e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 9.505642106777401e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 20.0,
+      "source_seconds": 0.6666666666666666,
+      "mace_world_length_m": 1.103521800520443,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.249303532344032,
+          "radial_to_PCA_axis_m": 0.0026661369944159727,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0001438381229870167
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692066104633302,
+          "radial_to_PCA_axis_m": 0.011664436421264818,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 4.5730404918398193e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 4.5730404918398193e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 21.0,
+      "source_seconds": 0.7,
+      "mace_world_length_m": 1.1035215944222654,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.2493335752889236,
+          "radial_to_PCA_axis_m": 0.0031368361601449026,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0038911403189727523
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.669207135302725,
+          "radial_to_PCA_axis_m": 0.011664382737128014,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 6.473566587228419e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 6.473566587228419e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 21.5,
+      "source_seconds": 0.7166666666666667,
+      "mace_world_length_m": 1.1035221286451398,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.2493554308590715,
+          "radial_to_PCA_axis_m": 0.003483211022898847,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.004946585613984089
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692069694761756,
+          "radial_to_PCA_axis_m": 0.011664791382167408,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 5.498190693842275e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 5.498190693842275e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 22.0,
+      "source_seconds": 0.7333333333333333,
+      "mace_world_length_m": 1.1035219062791761,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.2493789857930312,
+          "radial_to_PCA_axis_m": 0.003826519847645522,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.006007019831444138
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.669207117678301,
+          "radial_to_PCA_axis_m": 0.011664736299598808,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 7.755385487140387e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 7.755385487140387e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 22.5,
+      "source_seconds": 0.75,
+      "mace_world_length_m": 1.1035220109778123,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24918328091780237,
+          "radial_to_PCA_axis_m": 0.005203507101352659,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.01054276126093634
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692072247255904,
+          "radial_to_PCA_axis_m": 0.011664631470197428,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 8.869064480609978e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 8.869064480609978e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 23.0,
+      "source_seconds": 0.7666666666666667,
+      "mace_world_length_m": 1.1035219121713147,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24898566458389956,
+          "radial_to_PCA_axis_m": 0.006586669659079985,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.015253989744779706
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.669207173155229,
+          "radial_to_PCA_axis_m": 0.011664699547414392,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.0240886829659956e-06
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 1.0240886829659956e-06,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 24.0,
+      "source_seconds": 0.8,
+      "mace_world_length_m": 1.1035219461307533,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.2479701767511827,
+          "radial_to_PCA_axis_m": 0.01298074905933575,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.03199742861957605
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6692071369141811,
+          "radial_to_PCA_axis_m": 0.011665130558407195,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 3.772025582993166e-07
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 3.772025582993166e-07,
+      "release_state": "HELD"
+    },
+    {
+      "source_phase": 24.5,
+      "source_seconds": 0.8166666666666667,
+      "mace_world_length_m": 1.103521911055078,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.247810910328638,
+          "radial_to_PCA_axis_m": 0.017774656250857897,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.04355703573544262
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6697378058797654,
+          "radial_to_PCA_axis_m": 0.011901939762007532,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0009216244957127584
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.0009216244957127584,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 25.0,
+      "source_seconds": 0.8333333333333334,
+      "mace_world_length_m": 1.103522065233295,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24713998920641742,
+          "radial_to_PCA_axis_m": 0.02241275421936673,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.05461213715793778
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6697650419401319,
+          "radial_to_PCA_axis_m": 0.011899852407022895,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.000958429537707306
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.000958429537707306,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 26.0,
+      "source_seconds": 0.8666666666666667,
+      "mace_world_length_m": 1.1035218628352579,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24540526319517472,
+          "radial_to_PCA_axis_m": 0.03265123205887965,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.07666056892024431
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6695864091138609,
+          "radial_to_PCA_axis_m": 0.011772454056278461,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0006331987097909497
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.0006331987097909497,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 28.0,
+      "source_seconds": 0.9333333333333333,
+      "mace_world_length_m": 1.1035188466845895,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.23593463152236893,
+          "radial_to_PCA_axis_m": 0.05845601436342636,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.11354709641527963
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.671004271436636,
+          "radial_to_PCA_axis_m": 0.013752407698484652,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.0069169943788098265
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.0069169943788098265,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 29.0,
+      "source_seconds": 0.9666666666666667,
+      "mace_world_length_m": 1.1035219089033483,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.22905838706684312,
+          "radial_to_PCA_axis_m": 0.08306331629320728,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.4100511157039792
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6703747375208118,
+          "radial_to_PCA_axis_m": 0.012710391944484603,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.1057423813775622
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.1057423813775622,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 29.5,
+      "source_seconds": 0.9833333333333333,
+      "mace_world_length_m": 1.1035218793996264,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.23881314389870265,
+          "radial_to_PCA_axis_m": 0.09296487752853054,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.7009820006313252
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.678675841194277,
+          "radial_to_PCA_axis_m": 0.01697551088110212,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.10969891277178379
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.10969891277178379,
+      "release_state": "TRANSITION"
+    },
+    {
+      "source_phase": 30.0,
+      "source_seconds": 1.0,
+      "mace_world_length_m": 1.1035219192959733,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.24110106556333794,
+          "radial_to_PCA_axis_m": 0.11567506180286928,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.05713908152346
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6869232172207557,
+          "radial_to_PCA_axis_m": 0.024639479116095712,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.1464403468419022
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.1464403468419022,
+      "release_state": "RELEASED"
+    },
+    {
+      "source_phase": 31.0,
+      "source_seconds": 1.0333333333333334,
+      "mace_world_length_m": 1.1035219977663848,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.22854743970406838,
+          "radial_to_PCA_axis_m": 0.12372456203451035,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.7655072022181506
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.6794885120702503,
+          "radial_to_PCA_axis_m": 0.04126598724334289,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 0.39695634159920223
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 0.39695634159920223,
+      "release_state": "RELEASED"
+    },
+    {
+      "source_phase": 36.0,
+      "source_seconds": 1.2,
+      "mace_world_length_m": 1.1035220556717775,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.11236226236981244,
+          "radial_to_PCA_axis_m": 0.06375029757029632,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.6800461425509612
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 0.7210836779071006,
+          "radial_to_PCA_axis_m": 0.12957392503851659,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.275233770510972
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 1.275233770510972,
+      "release_state": "RELEASED"
+    },
+    {
+      "source_phase": 132.0,
+      "source_seconds": 4.4,
+      "mace_world_length_m": 1.1035221387515541,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.18599859165079868,
+          "radial_to_PCA_axis_m": 0.21642153103646591,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.8290718720380146
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 1.0581991552170242,
+          "radial_to_PCA_axis_m": 0.08821380505379675,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 3.2526631778136053
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 3.2526631778136053,
+      "release_state": "RELEASED"
+    },
+    {
+      "source_phase": 162.0,
+      "source_seconds": 5.4,
+      "mace_world_length_m": 1.1035221432206526,
+      "cups": [
+        {
+          "side": "left",
+          "axial_from_butt_m": 0.18599834456740122,
+          "radial_to_PCA_axis_m": 0.21642148587012475,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 1.82907184098308
+        },
+        {
+          "side": "right",
+          "axial_from_butt_m": 1.058198660650991,
+          "radial_to_PCA_axis_m": 0.0882137563384851,
+          "inside_whole_mace_endpoint_interval": true,
+          "relative_mace_translation_delta_m": 3.2526631821870478
+        }
+      ],
+      "right_hand_relative_mace_translation_delta_m": 3.2526631821870478,
+      "release_state": "RELEASED"
+    }
+  ],
+  "source_recipe_equation": "held for t <= max(HAND, grip-6); physical(t, axe) for t >= grip; blend_matrix(held, physical, (t-(grip-6))/6) otherwise, with HAND=18 and grip=30",
+  "required_current_contract": "Keep both protected original neutral fists. Right actual haft grasp is maintained through source frame24, then explicitly adapted through release transition24\u201330; after30 right grasp is not_required_released. The source left hand begins independently separating earlier; its5mm chronology is diagnostic and must inform a distinct deliberate left release plan, not a forced two-hand hold through24. After an explicitly declared hand release, its contact is not_required_released, never labeled passing. Preserve current Lord_Mace hand_r parent and original binding, key local transform to reproduce declared world fall after release. Check actual dropped mace/ground and frozen body/weapon at inclusive_end+1,+30,+120.",
+  "limitations": "PCA cup-to-axis and endpoint values diagnose source chronology; they are not actual mesh grip/contact/shaft-versus-metal-head or current-model acceptance. Physics release19 differs from the built visual transition24\u201330. The older receipt counting31 held frames is not a release timestamp. Native2.1s traversal and4.725s corpse hold require their own explicit retiming and review."
+}

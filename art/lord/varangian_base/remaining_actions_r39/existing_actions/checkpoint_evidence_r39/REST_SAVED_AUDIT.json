@@ -1,0 +1,92 @@
+{
+  "status": "COMPLETE saved native rest protection/body/grasp checks and actual contact observations; pixels/cloth/author acceptance pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend",
+  "source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "candidate": "D:\\CodexArtBackups\\lord-varangian\\remaining_actions_r39\\existing_actions\\rest_actor_v1\\Lord_R39_Current_Rest_Actor.blend",
+  "candidate_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+  "native_range": [
+    240,
+    420
+  ],
+  "fps": 60,
+  "sample_count": 181,
+  "assets_sha256": "a3b8ff7cf015bd5dc34e4767ff8938e9e995b24822b495f62c90a3fe4d3fa7a4",
+  "phases_sha256": "f9dc407bc96c7def455880376c6563c290acd1155b72ea1e1f7533c829033ac7",
+  "maximum_source_body_pose_error": 7.748603820800781e-07,
+  "maximum_current_arm_basis_error": 0.0,
+  "maximum_grasp_matrix_error": 2.86102294921875e-06,
+  "actual_visible_mesh_loop_max_component_m": 1.1920928955078125e-07,
+  "maximum_native_body_joint_step_deg": 0.08846931922527276,
+  "post_action_holds": [
+    {
+      "frame": 421,
+      "complete_visible_mesh_max_component_m": 0.0
+    },
+    {
+      "frame": 450,
+      "complete_visible_mesh_max_component_m": 0.0
+    },
+    {
+      "frame": 540,
+      "complete_visible_mesh_max_component_m": 0.0
+    }
+  ],
+  "original_entry_contacts": {
+    "arm_torso": {
+      "Lord_R26_Rigid_Bracer_l": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R26_Rigid_Bracer_r": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R30_Original_Closed_Hands": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R30_Scale_upper_l": {
+        "Lord_R14_Lamellar_Torso": 34,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R30_Scale_upper_r": {
+        "Lord_R14_Lamellar_Torso": 72,
+        "Lord_R14_Waist_Cushion": 16,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R30_Scale_lower_l": {
+        "Lord_R14_Lamellar_Torso": 18,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "Lord_R30_Scale_lower_r": {
+        "Lord_R14_Lamellar_Torso": 82,
+        "Lord_R14_Waist_Cushion": 16,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      }
+    },
+    "mace_helmet": {
+      "Lord_Helmet_Circle": 0,
+      "Lord_Helmet_Cylinder": 0,
+      "Lord_Helmet_Cylinder.001": 0,
+      "Lord_Helmet_Lips_Jan_27": 0,
+      "Lord_Helmet_Plane": 0,
+      "Lord_Helmet_Sphere": 0,
+      "Lord_Helmet_Sphere.001": 0,
+      "Lord_Helmet_Sphere.002": 0
+    },
+    "mace_neck": 0
+  },
+  "limitations": "One actual native evaluation and BVH per used object per60Hz phase. Seven arm/hand meshes against four torso/waist/neck meshes, eight actual helmet surfaces, actual mace, and actual boot soles observed. Decorative count deltas require visual assessment; counts are not penetration depth, coplanar/containment/continuous/all-part collision or physical haft grip proof. All preserved source categories are recorded, not every Blender field. No cloth, native atlas timing, pixels or author approval."
+}
