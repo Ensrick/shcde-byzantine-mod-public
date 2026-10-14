@@ -1,0 +1,6 @@
+"""Commit owned helper correction while the native full-cycle audit runs."""
+import sys
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'art/varangian/review_tools/axe_overhead_r1'))
+from safe_rows import commit
+commit(R,{'whole':[p.relative_to(R).as_posix() for p in H.rglob('*') if p.is_file() and p.suffix in ['.py','.md','.json']],'rows':[{'path':'WORK_LOG.md','after':None,'text':'2026-10-14 Sol IN-PROGRESS axe celebration R1 grip audit: initial7611d22c candidate/reports/partial frames frozen in owned failures folder. Native signed-nearest-face gate disagreed with actual positive wrist clearance/zero crossing edges. Exact author-approved horizontal axe mount passes all7unchanged criteria plus actual radial clearance and6critical native poses; corrected88119a6b candidate retains all261source body poses and normal local hands. Actual failed-report renderer refusal regression added; full corrected native audit running. Only owned helper/checkpoint paths; prior approvals untouched, no export/install/game changes.'}]},'art: preserve celebration grip evidence and render prerequisite\n\nReuse approved attachment without hand/body edits; corrected full-cycle audit and native visual review remain pending.\n\nAgent: Sol (ChatGPT Codex)\n')

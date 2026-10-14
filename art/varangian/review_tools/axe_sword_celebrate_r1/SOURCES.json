@@ -1,0 +1,38 @@
+{
+  "action_authority": "art/varangian/review/sword_celebrate_r2/Varangian_Sword_Celebration_R2.blend",
+  "appearance_authority": "art/varangian/review/axe_combat_idle_r1/candidate_a.blend",
+  "author_request": "Do it, after selecting celebration using actual approved sword R2: raise and shake axe and shield.",
+  "frames": [
+    25,
+    155
+  ],
+  "fps": 30,
+  "human_provenance": "Sword R2 notes cite original CC0 Kay Lousberg Cheer,18 original samples inspected for that source round. This pass reuses the exact approved checkpoint; no fresh human audition or biomechanical certification claimed.",
+  "space": "125.67GiB free at doctor; owned derived review estimate under0.25GiB. Compact320x384 native full-motion frames plus480x576 proofs; no Downloads scratch.",
+  "files": {
+    "art/varangian/review/sword_celebrate_r2/Varangian_Sword_Celebration_R2.blend": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
+    "art/varangian/review_tools/sword_celebrate_r2/manifest.json": "997a53f1dd23f9f9318e7a204e4f6252bc8ed92fa24f77dc922cd00079bbbcfb",
+    "art/varangian/review_tools/sword_celebrate_r2/README.md": "97f661cb14011492709d7e5a9083b7711a41905f5357fdccc1bea02a6df24a43",
+    "art/varangian/review_tools/sword_celebrate_r2/case.json": "f87906f849833d788d7f3b9844193e1e3df886dbb985a858302f790014fef610",
+    "art/varangian/review/axe_combat_idle_r1/candidate_a.blend": "b7d380a4275afd75774680b5fb13d91f7fc15994d4822b608dfabea80006bed8",
+    "art/varangian/review_tools/axe_combat_idle_r1/AUTHOR_APPROVAL_2026-10-13.json": "c2da29956800aae77309863d872ec1d3c82c1eb21fed57096ec09ae753d88478",
+    "art/varangian/review_tools/axe_sword_horizontal_r1/AUTHOR_APPROVAL_2026-10-14.json": "0500ab53ddc8988e0be37a1273500a52a05ae52748ef6b1cef3e09cb80a9d26f",
+    "art/varangian/composite_review/render.py": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "art/varangian/review/danish_straight_legs_r5/sole_regions.json": "dc017f72eb5b173c9f4ec590533e98bd75b0890f63cc9b8fc70fe17c907f5bf3",
+    "art/varangian/review_tools/axe_overhead_r1/grip_proxy.py": "981a2a7db22853162c8183cee55595e3ab772142fa114762018eb7c71f850711",
+    "art/varangian/review_tools/axe_overhead_r1/rigid_grip_b.py": "8e509374e64204c8a66399d2f6d09298fa02c9fc21471a2c2a48bea2d690cd6d",
+    "art/varangian/review_tools/axe_overhead_r1/geometry.py": "ea4f95d45d25582aca99d67d14a6d59c69431b2db3a4553cfb93184d31cba4a9",
+    "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "art/varangian/review/axe_sword_horizontal_r1/build_receipt.json": "ac689f9b28cc511495cbce7bf72be457fc34ccd093bb40febf20cdd524b04230",
+    "art/varangian/review/axe_sword_horizontal_r1/candidate.blend": "40e91fd0c2dee1292962b582008fefededd679770013f55f63d451e48514cfca"
+  },
+  "pipeline_sources": {
+    "build.py": "27f3bae9e189eddbc86a43ad007158ab39a7818309cfbc4e6d15a5009548be64",
+    "check.py": "f992d12f87e7ea1e3c3e6b1325c63d6df08db2c05a15b9d6f4d9b83cf56e20eb",
+    "render.py": "15b33eea9dca4303e12e107dd97cddefb681b5349ffa7cbbde9503d98531e5ba",
+    "package.py": "9a5367994a2e0dcd81355c359f0de7eabf8c106e451faf439b49d926d28526a9",
+    "encode.py": "f8cd6a848cc064275db766941e76fbb0ef4f7eb94dbf951247a3aae779e02e05",
+    "run_stage.py": "bdc4a7628756832127918f3414c23a2f144a78634e0faee037ef435f34fe956d"
+  },
+  "fitting_correction": "Initial native signed grip gate archived; exact author-approved horizontal axe mount reused without body/hand edits, same limits and actual radial-clearance proof. See fit_probe and INCIDENT."
+}
