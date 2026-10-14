@@ -86,3 +86,27 @@ headless, bounded and resource-scheduled with owned process logs. Use
 `--python-exit-code 1` and a completed-output contract; a default Blender exit0
 can conceal a Python refusal. Preserve failures in distinct cases, never overwrite
 frozen scripts or original input receipts while a job/reviewer uses them.
+
+## Native failures and observation boundaries
+
+Every source, control, evaluated matrix and physical observation must be
+recorded before its quality criterion can reject the diagnostic. Temporal or
+source-guide fidelity failures remain RED; they do not become anatomical
+passes. A diagnostic may accumulate those quality failures to expose the
+complete trajectory while original raw geometry, finger bases, neutral wrists,
+joint bounds, finite values and critical weapon/body safety remain protected.
+Production and author acceptance are separate.
+
+Numerical matrix thresholds are not universal human limits. A micrometer-scale
+evaluated relative-matrix difference needs source precision and actual local
+geometry evidence; do not enlarge a tolerance by guess or conceal the failed
+criterion. Original raw-fist/constraint checks and a real changed-finger refusal
+remain required during that calibration.
+
+Before a fresh Blender pipeline is called ready to execute, test its actual
+imports and command-line bootstrap in a bounded empty factory session. Blender
+does not automatically put a `--python` script's folder on Python's search path.
+Retain original module-import failures and use a separately frozen bootstrap;
+do not patch an already reviewed or running recipe. Exact-owned child cleanup
+must encompass publication, telemetry, identity and completion exceptions after
+`Popen`, use monotonic deadlines and the original retained process handle.
