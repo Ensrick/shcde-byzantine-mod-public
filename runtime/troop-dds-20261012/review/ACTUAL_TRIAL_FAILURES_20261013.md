@@ -683,3 +683,41 @@ confirmed the final candidate/handoff hashes. This accepts the private guard
 candidate, not a causal verdict on C3 or a complete corpus. Fresh C4 controller
 binding, current no-write preflight, root GO and the unchanged final gates
 remain required before another actual conversion can be credited.
+
+### Fresh C4 admission and actual startup
+
+C4 retains the exact committed source69 export and approved recipeeabb7d3a.
+Only fresh controller/output/journal paths, the reviewed footprint9515 helper
+and their exact bindings change. Actual no-write preflight96a332ea passed in
+63.3301s, exit0:983 paths/817 source groups/338 jobs/407 aliases,
+outputCreated=false and pixelDecoding=false.
+
+The first zero-write GO check refused in0.104s because the new review labeled
+the established `/2` schema without its required `sourceVerdict` field. The
+original receipt and stdout3df112bc remain unchanged. A separate conforming
+review78011294 records44 actual before/after metadata tuples and44 raw
+CloseHandle returns1, preserves the genuine prior source/preflight findings,
+and does not invent parent preflight before/end collection. No preflight or
+control execution was repeated. The second check passed in4.189s with4771
+source/tool pins and2464 consumed data paths.
+
+Actual hardwarea88b92e9 records10,517,233,664 free physical bytes and
+144,459,292,672 free C bytes, expected GPU/driver and NTFS4KiB units. Root
+composed GOf9be9712 with4774 pins in3.662s, hardware age18.727s. The
+unchanged finite limits,96GiB quota,16GiB free reserve and all quality rules remain.
+
+Root's first WMI configuration wrongly put its journal outside the entry's
+required direct parent. ENTRY_REFUSAL_24716 records observerExecuted=false and
+closed input handles; no controller journal/output existed. Original config
+cbc6e4fc and receiptf1880031 are preserved. Root corrected only that journal
+path in a fresh configbea30f16 and reused the still-fresh, unconsumed GO.
+The unchanged WMI entrye1b36287 and launcherfe228cd3 then admitted PID31372,
+creation18:46:11.751713 UTC. Launch receiptc8375a1b matches the active identity;
+START18:46:12.025 UTC records no outer job membership. Its durable journal is
+`recovery-C2-20261014/durable/actual-C4-journal`, not under C4-preparation.
+
+Actual observer/supervisor BEGIN records exist; subject BEGIN is observed at
+13:46:51.974 CDT. This is producer startup, not full corpus or installation.
+Root remains the sole live monitor. C3 evidence, all earlier refused attempts,
+foreign work and the live game remain unchanged. Final corpus, visual/team-color
+QA, measurements, deployment gates and author acceptance remain pending.
