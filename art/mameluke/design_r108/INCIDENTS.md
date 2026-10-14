@@ -64,3 +64,13 @@ interrupted before its progress receipt is retained as an unrecorded orphan.
 Native scene SHA, camera, sampling, shaders, source clock and pose/request checks
 stay identical. Composition sorts by native phase and requires the exact complete
 regular frame sequence and encoded duration, independently of render order.
+
+Shared evidence commit9646b66c completed its HEAD transaction but then encountered
+another session's index.lock while reconciling the shared index. Do not delete
+that lock or blindly rerun a record helper that already created the artifact.
+Verify that HEAD retains the owned commit, then reconcile only the owned artifact
+blob and exact WORK_LOG release row against current index/working versions after
+the lock clears. Recovery used atomic index-info for those two entries and kept
+all unrelated staged entries unchanged; the release is present in HEAD/index/
+working and both board gates pass. See shared_record_recovery_receipt.json.
+No native/media/game bytes changed; the already verified art archive remains exact.

@@ -1,0 +1,15 @@
+{
+  "owned_commit": "9646b66c",
+  "current_head": "6e6d33039bc33d251280ce7b1382b34509e688d5",
+  "owned_commit_retained": true,
+  "artifact_blob": "66952a78a0f26b9bc8dc2d2ea034c97971973f4f",
+  "release_present_in_HEAD_index_working": true,
+  "shared_lock_removed": false,
+  "reconciled_only": [
+    "docs/art/mameluke_r108_idle_banks_review.json",
+    "WORK_LOG.md owned release row"
+  ],
+  "unrelated_staged_entries_unchanged_during_recovery": true,
+  "reason": "Concurrent index.lock interrupted rowcommit after its HEAD commit. Scoped atomic index-info restored own two entries, preserving other staged content.",
+  "native_media_or_game_changed": false
+}
