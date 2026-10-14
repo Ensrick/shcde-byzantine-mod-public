@@ -18,3 +18,6 @@ Author: "It's looking good on the rear shot from the left". Only the shown compl
 ## 2026-10-13 - R159D far-right-shot lance back slide
 
 Author: "Good, let's keep that. Let's review all 8". Only the shown complete standing_aim_3 R159D carried-lance placement/sliding is 3D-approved. Exact committed source4079a68984, shown GIF and preview-manifest hashes: [approval receipt](review/all_eight_back_slide_r160/approval_R159.json). Approved forward R157C and rear-left R158D retained. Five new carries and combined all-eight review remain PROPOSED; recorded sling/cape/gear contacts and bank/export/install/live gates OPEN. Source/media unchanged; no active input or installation. Claude unit ownership retained.
+## 2026-10-14 - R160 all-eight standing lance motion
+
+Author: "That'll do. Let's continue working on animations." Approves the shown all-eight stationary relative-shot carried-lance placement/sliding only. Exact8 frozen sources and3 shown media: [approval receipt](review/all_eight_back_slide_r160/approval.json), source commit506247f6c3. Preserve original motion and pixels. R161 moving-forward carry remains PROPOSED, plus all other moving/gear/independent-clock/variant/export/install/live gates OPEN. General unit ownership remains Claude; no active source or installation.

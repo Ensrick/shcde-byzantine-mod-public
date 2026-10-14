@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Sol (ChatGPT Codex); self-review, not an independent review",
+  "complete_actions_inspected": true,
+  "source_action": "moving_aim_0",
+  "opened": [
+    "full_quarter_decoded_0.jpg",
+    "full_quarter_decoded_1.jpg",
+    "full_side_decoded_0.jpg",
+    "full_side_decoded_1.jpg",
+    "close_quarter_decoded_0.jpg",
+    "close_quarter_decoded_1.jpg",
+    "close_rear_decoded_0.jpg",
+    "close_rear_decoded_1.jpg",
+    "moving_forward_full_peak.jpg",
+    "moving_forward_close_peak.jpg",
+    "_work/render/full_quarter/0.png"
+  ],
+  "observations": [
+    "All80 encoded phases of the full4-second draw, release and recovery inspected in each of four cameras through decoded sheets.",
+    "Original horse gallops throughout the shot; rider stays seated with original arms, fists, bow bend, shield and clothing. No actor-motion edit in this correction.",
+    "Lower lance length remains down the right saddle flank. Upper shaft changes angle through draw and recovery without the previously rejected floating rigid back bracket or elbow-driven dodge.",
+    "Side and rear views retain the same supported shaft path through horse rise/fall and shot recovery. Full-body framing retains horse feet and lance tip; close views deliberately crop the pole tip to show torso/attachment detail.",
+    "Production materials and original team-colored torso/cape/saddle blanket remain visible; no texture replacement or sprite repainting. Lance remains visible in all reviewed phases."
+  ],
+  "numeric_coverage": "477 reopened quarter phases: zero hard shaft/rider/horse/bow crossings;9 original evaluated actor poses and original mesh/host/material/action fingerprints retained. Actual moving-saddle bearing error30.2 micrometres; maximum quarter-step axis change0.500degrees.",
+  "limitations": [
+    "Shaft/cape/tack/rear-connection contacts are recorded; full band/cuff/cape contact finishing remains open. Original cape retained, no fresh native cloth simulation.",
+    "Fitted sling geometry, not free physics. This is one synchronized moving-forward shot, not independent upper/horse clock coverage.",
+    "Other moving aims, all coat/shield/facing variants, layers/joins/export/native assignment/install/live QA remain open.",
+    "Author verdict on this new moving carry is pending. Prior all-eight standing carry approval is preserved separately."
+  ],
+  "installed": false
+}
