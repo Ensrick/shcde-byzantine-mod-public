@@ -74,6 +74,59 @@ input following, not valid cloth or closed-body containment.
 All failed helpers/receipts/NPZs are preserved in dated R26 derived folders.
 No complete corrected run preview exists yet. No author or game acceptance.
 
+## Physical Candidate Checkpoint
+
+The independent review confirms that both old attachment polylines cross the
+actual body. Current seam edges4-5/33-34/34-35 cross; its40 edge lengths include
+6.7686x original stretch. An unchanged fixed seam is not feasible. A41-only
+exclusion contains no complete cloth triangle; zero full-seam face contacts
+would be empty coverage, not a successful seam check.
+
+Same-topology original back cape has zero rest self-crossings, but its old
+dressed placement is invalid. Local bounded fitting fails699to508 contacts;
+active rest/contact constraints improve498to90 but violate1.20 rest-edge bound.
+These results are rejected before physics. Moving old seam alone exceeds.12
+bound. New sewn arc preserves all40 original material edge lengths exactly;
+actual .50-radius curve crosses skin, .65 clears body/gear but crosses one
+mantle segment. .675 clears all17 actual inputs and the current native mantle.
+No fixed-fixed rest audit is silently waived in this new curve.
+
+The new physical preparation rigidly registers the self-clean pattern, bends
+its upper attachment into that curve, and checks all structural/diagonal rest
+edges: ratios.8954to1.1486, within unchanged.80to1.20 bounds. Explicit native
+triangles retain original points/weights/UV values. The entire unseen initial
+sheet is translated1.57832 along +Y so its minimum Y is.10 beyond every actual
+body/gear/mantle maximum Y. Initial self/degenerate/zero/contact/containment
+checks pass; separation also proves it cannot start buried in the open body.
+
+An input-only shape key gradually lowers the sewn targets into their correct
+position byframe161. Only41 sewn points and82 graded support points follow
+targets;1230 points are truly free. Native mass/headwind are unchanged. This
+is native physical dressing before capture241to481, not cached-output fitting,
+projection, filtering or a physics replacement. The complete bake must still
+prove drape, actual contacts, source preservation and appearance.
+
+Mantle .012 inward/outward shell trials are preserved. A seven-phase actual
+shell test on the fresh .006-distance bake shows .006 positive offset0 body
+pairs; its old .012 positive shell still has47. This motivates a matched .006
+cloth thickness, but sparse numerical clearance is not whole-run acceptance.
+Stable triangles are applied BEFORE a fresh native bake; choosing another
+output diagonal after simulation is not the correction.
+
+New input keys are copied/removed only from independent frozen display data;
+native/source keys must retain identity. Final output uses exact native samples
+and no live solver. That input-to-output boundary remains under independent
+read-only review. No complete corrected media has been presented yet.
+
+## Primary References
+
+[Blender collision setup](https://docs.blender.org/manual/en/5.0/physics/collision.html)
+requires collision after deformation to expose the actual surface. The local
+source-copy harness tests that rule at every sampled phase.
+[Blender cloth examples](https://docs.blender.org/manual/en/3.6/physics/cloth/examples.html)
+describe pinned targets, gradual initial posing and baking. Those instructions
+support the proposed dressing method, not a claim that this candidate works.
+
 ## Required Review
 
 Valid initial cloak/mantle; collision-eligible moving regions and secured seams;

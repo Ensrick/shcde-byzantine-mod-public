@@ -72,10 +72,16 @@ def main():
     frame(1)
     garments=[]
     for role,obj in objects.items():
+        source_keys=obj.data.shape_keys
         display=obj.copy()
         display.data=obj.data.copy()
         display.name='R26 | frozen native '+role
         scene.collection.objects.link(display)
+        if display.data.shape_keys is not None:
+            assert display.data.shape_keys!=source_keys,'Frozen mesh must own its copied input keys'
+            display.shape_key_clear()
+            assert obj.data.shape_keys==source_keys,'Clearing display keys changed native input keys'
+        assert display.data.shape_keys is None
         for mod in list(display.modifiers):
             if mod.type in ('CLOTH','COLLISION'):
                 display.modifiers.remove(mod)

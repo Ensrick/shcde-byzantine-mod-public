@@ -11,6 +11,7 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from geometry import contacts
+from triangles import explicit
 sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump,fit,frame,sha
 sys.path.insert(0,str(HERE.parent/'run_mantle_weight_r25'))
@@ -68,10 +69,13 @@ def main():
     parser.add_argument('--mantle-distance',type=float,default=.003)
     parser.add_argument('--quality',type=int,default=16)
     parser.add_argument('--mantle-thickness-offset',type=float,default=-1.)
+    parser.add_argument('--triangulate-mantle',action='store_true')
+    parser.add_argument('--mantle-thickness',type=float,default=.012)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     assert 0.<=args.cloak_spread<=.45
     assert .003<=args.mantle_distance<=.025 and 16<=args.quality<=32
     assert -1.<=args.mantle_thickness_offset<=1.
+    assert .003<=args.mantle_thickness<=.012
     input_receipt=json.loads(args.inputs.with_name('inputs.json').read_text())
     assert input_receipt['passed'] and input_receipt['samples']==961
     assert sha(args.inputs)==input_receipt['candidate_sha256']
@@ -110,6 +114,7 @@ def main():
             for mod in obj.modifiers:
                 if mod.type=='SOLIDIFY':
                     mod.offset=args.mantle_thickness_offset
+                    mod.thickness=args.mantle_thickness
         elif args.cloak_seed=='clean_chart':
             chart=bpy.data.objects['R12 | native cloak']
             assert [tuple(p.vertices) for p in chart.data.polygons]==[tuple(p.vertices) for p in obj.data.polygons]
@@ -140,6 +145,7 @@ def main():
             spread=dict(operation='Initial rearward dressing allowance; -Y front, +Y back; neckline row0 fixed',
                         allowance=args.cloak_spread,maximum_world_shift=float(np.linalg.norm(coords-before,axis=1).max()))
         obj.data.update()
+        topology=explicit(obj) if role=='mantle' and args.triangulate_mantle else None
         pin=obj.vertex_groups[cloth.settings.vertex_group_mass].index
         hard={v.index for v in obj.data.vertices if any(g.group==pin and g.weight>.99 for g in v.groups)}
         old=cloth.collision_settings.vertex_group_object_collisions
@@ -156,6 +162,8 @@ def main():
                    collision_exclusion_before=old,collision_exclusion_after=group.name,
                    native_distance=cloth.collision_settings.distance_min,initial_geometry=initial,
                    thickness_offset=args.mantle_thickness_offset if role=='mantle' else None,
+                   rendered_thickness=args.mantle_thickness if role=='mantle' else None,
+                   explicit_triangles=topology,
                    upper_chart_unfold=unfold,
                    rearward_dressing_allowance=spread,
                    saved_post_modifiers=[dict(name=m.name,type=m.type) for m in source.modifiers if m.type!='CLOTH'])
