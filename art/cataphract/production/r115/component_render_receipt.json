@@ -1,0 +1,282 @@
+{
+  "status": "PROPOSED export-only feasibility, no runtime/install",
+  "source_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+  "native_phase": 0,
+  "camera": {
+    "type": "ORTHO",
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "px_per_m": 57.37,
+    "ortho_scale_m": 6.693393707,
+    "canvas": [
+      384,
+      384
+    ],
+    "pivot_px_bottom_left": [
+      192,
+      144
+    ],
+    "pivot_px_top_left": [
+      192,
+      240
+    ],
+    "pivot_projected_check": [
+      192.0,
+      144.000172
+    ],
+    "location_m": [
+      0.0,
+      -25.562426,
+      15.720581
+    ],
+    "view_dir": [
+      0.0,
+      0.866025,
+      -0.5
+    ],
+    "ground_point_m": [
+      0.0,
+      0.0,
+      -0.004000000189989805
+    ]
+  },
+  "rows": [
+    {
+      "group": "reference",
+      "facing": 0,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f0.png",
+      "sha256": "11bdbf5e65c5dde4b272c11a55e1e0a666a8ecdd9d4cb919089ff3c634d5776a"
+    },
+    {
+      "group": "core",
+      "facing": 0,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f0.png",
+      "sha256": "1d7a932b8a6289866cb243179133efb67a7b8af4ac84ce1e6adb8fe13534e384"
+    },
+    {
+      "group": "horse",
+      "facing": 0,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f0.png",
+      "sha256": "158acb52523f5c25246cb73dca8422c532498ec8ece02d92314d48d2a57d7718"
+    },
+    {
+      "group": "shield",
+      "facing": 0,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f0.png",
+      "sha256": "a162d9b9193bfcbf187723476195fa474ff78a6d23d2fe8e587c3b4aa26ffda0"
+    },
+    {
+      "group": "reference",
+      "facing": 1,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f1.png",
+      "sha256": "5dd080d65ca1f58f3457f1c71ee407f3212ce7836d185143829dc09c3c6bcbf6"
+    },
+    {
+      "group": "core",
+      "facing": 1,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f1.png",
+      "sha256": "67dccdbb92b8e994afe336f13dd63f3e7fbdbb6023319a5912cdac33fdaea84a"
+    },
+    {
+      "group": "horse",
+      "facing": 1,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f1.png",
+      "sha256": "dac59ef2aaa505e267de90f701709e55c65813de489204774f5244a5177b07d0"
+    },
+    {
+      "group": "shield",
+      "facing": 1,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f1.png",
+      "sha256": "aad90be879b5892a6f7cabf0126bf220cada86ddb28305f9862d9792db4356a7"
+    },
+    {
+      "group": "reference",
+      "facing": 2,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f2.png",
+      "sha256": "c7989be51da8a531328373dd4ef83ed2ed5d2e137570e36b0cad94cad545697a"
+    },
+    {
+      "group": "core",
+      "facing": 2,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f2.png",
+      "sha256": "3b2c0e6750604fd234e1f8baee6425d3c17209b9a9b683ba5d0be0896db988f1"
+    },
+    {
+      "group": "horse",
+      "facing": 2,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f2.png",
+      "sha256": "d2ae46cb2be6330499b362b2d9a21e499cc7d7e51ce93ab9438b9fee152e3d36"
+    },
+    {
+      "group": "shield",
+      "facing": 2,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f2.png",
+      "sha256": "698c1e7e658af5f7e73577e578a19745a33f42d8abf552b0cf401fe6a1b55371"
+    },
+    {
+      "group": "reference",
+      "facing": 3,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f3.png",
+      "sha256": "d2a2685760d2b8b4f48ae311315fcf7984cb8c53a80874640743cf3b807a90cf"
+    },
+    {
+      "group": "core",
+      "facing": 3,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f3.png",
+      "sha256": "6e601ad14cd3fcce4a34184b3e699f5a0c219ae6c8265d32b266c146b5dcdd7f"
+    },
+    {
+      "group": "horse",
+      "facing": 3,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f3.png",
+      "sha256": "790a6c6ed91be0af9278676ebd3ec5f8c7b776f8d1f771a5c5d102247f5d8259"
+    },
+    {
+      "group": "shield",
+      "facing": 3,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f3.png",
+      "sha256": "eab2757987e55aa4c596dadd787fea2a82207d1d1de2857e318457cc23405831"
+    },
+    {
+      "group": "reference",
+      "facing": 4,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f4.png",
+      "sha256": "2b5590844aad2a599fc9e3ad314792427735688e51a3e2335bd36f83cb668673"
+    },
+    {
+      "group": "core",
+      "facing": 4,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f4.png",
+      "sha256": "bb36bdd8433fc3760e869da54cf267dcb36c14c55c31470facdd914e50043e30"
+    },
+    {
+      "group": "horse",
+      "facing": 4,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f4.png",
+      "sha256": "189b1ce50317edab7fc1936c2af05d97765b0fab90131b1b722e6d19a420f9e7"
+    },
+    {
+      "group": "shield",
+      "facing": 4,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f4.png",
+      "sha256": "44f45cb031a12e736fbed5fce267a165de79f45fe6cab0c914dcbf31a9526125"
+    },
+    {
+      "group": "reference",
+      "facing": 5,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f5.png",
+      "sha256": "2aca89630ef248f1a83c50206c8fa79fa9f0a1133e34fbb0dc73ed56a3b16fde"
+    },
+    {
+      "group": "core",
+      "facing": 5,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f5.png",
+      "sha256": "5673dc94eef2f8e40ff21d77122209e81caf0fa27eb1367d8748345819e8d60e"
+    },
+    {
+      "group": "horse",
+      "facing": 5,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f5.png",
+      "sha256": "c6658c33f1209d4f92015cac2e6d6429cc065e852c8ae4bd8794644c12a41c84"
+    },
+    {
+      "group": "shield",
+      "facing": 5,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f5.png",
+      "sha256": "22f37dabfeb53086b51291e275f809480e7fc6c17952263ea44df3474dac181f"
+    },
+    {
+      "group": "reference",
+      "facing": 6,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f6.png",
+      "sha256": "ffffae2af213cbc15153283857f1d896fd7f1dc4f2bcf61826ba59284acc69c3"
+    },
+    {
+      "group": "core",
+      "facing": 6,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f6.png",
+      "sha256": "85b4e00ee32283d7346d672f01a06bcd6493d8d6f8716f749c4491f4dfcdab85"
+    },
+    {
+      "group": "horse",
+      "facing": 6,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f6.png",
+      "sha256": "e2345f20c9234d7bce77f72be8b653cebc9011decbd6af2d5f449a9766b4602b"
+    },
+    {
+      "group": "shield",
+      "facing": 6,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f6.png",
+      "sha256": "7fcd979ca6dc49435be1f6a292d58e314df82bc31632263b36b25ec641bc8926"
+    },
+    {
+      "group": "reference",
+      "facing": 7,
+      "path": "art/cataphract/production/r115/_work/component_proof/reference_f7.png",
+      "sha256": "594d9992ed036f64faabae549e9aeac255a26bc99106f1f407e7efdc54667285"
+    },
+    {
+      "group": "core",
+      "facing": 7,
+      "path": "art/cataphract/production/r115/_work/component_proof/core_f7.png",
+      "sha256": "2af4a08c87f7eb0697cfa43574149b71b70c77cbe2d804b49a97d03da9b24aa2"
+    },
+    {
+      "group": "horse",
+      "facing": 7,
+      "path": "art/cataphract/production/r115/_work/component_proof/horse_f7.png",
+      "sha256": "7ab19fc3b4d4e441fbee4abd5d0c14fe6bba5cc2c3dc9e635262fd0575f0fa7d"
+    },
+    {
+      "group": "shield",
+      "facing": 7,
+      "path": "art/cataphract/production/r115/_work/component_proof/shield_f7.png",
+      "sha256": "85e33b991b7831a9e44daeaed76e087859e196ef0daad1ed8ae055d06a25acb4"
+    }
+  ],
+  "roles": {
+    "R115_Snapshot_CC0_Eyebrows": "core",
+    "R115_Snapshot_CC0_Eyes": "core",
+    "R115_Snapshot_Byzantine_Mail_Front_Slit_Liner": "core",
+    "R115_Snapshot_Kenchoo_Body_CC0_Gaits_PROOF": "horse",
+    "R115_Snapshot_Kenchoo_Sphere": "horse",
+    "R115_Snapshot_Kenchoo_Sphere.001": "horse",
+    "R115_Snapshot_Cataphract_Mace": "core",
+    "R115_Snapshot_Cataphract_Varangian_Gloved_Hands_R2": "core",
+    "R115_Snapshot_Cataphract_R6_Front_Quarter_Armor": "core",
+    "R115_Snapshot_Cataphract_R6_Original_Straps_Stirrups": "core",
+    "R115_Snapshot_Cataphract_R6_Team_Saddle_Blanket": "core",
+    "R115_Snapshot_Cataphract_R6_Curved_Saddle_Seat": "core",
+    "R115_Snapshot_Cataphract_R6_Curved_Pommel": "core",
+    "R115_Snapshot_Cataphract_R6_Curved_Cantle": "core",
+    "R115_Snapshot_Cataphract_R6_Curved_Leather_Flap_R": "core",
+    "R115_Snapshot_Cataphract_R6_Curved_Leather_Flap_L": "core",
+    "R115_Snapshot_Cataphract_R7_Hind_Quarter_Armor": "core",
+    "R115_Snapshot_Cataphract_R8_Fitted_Throat_Neck_Armor": "core",
+    "R115_Snapshot_Cataphract_R9_Joined_Poll_Face_Armor": "core",
+    "R115_Snapshot_Cataphract_R10_Eye_Blinder_L": "core",
+    "R115_Snapshot_Cataphract_R10_Eye_Blinder_R": "core",
+    "R115_Snapshot_Cataphract_R10_Team_Leather_Bridle": "core",
+    "R115_Snapshot_Cataphract_R10_Leather_Reins": "core",
+    "R115_Snapshot_Cataphract_R10_Hind_Leather_Hem": "core",
+    "R115_Snapshot_Cataphract_R12_Leather_Tail_Parting_Edges": "core",
+    "R115_Snapshot_Cataphract_R13_Upper_Tail_Lamellar_Closure": "core",
+    "R115_Snapshot_Cataphract_R13_Arched_Tail_Opening_Leather": "core",
+    "R115_Snapshot_Cataphract_R15_Split_Front_Leather_Hem": "core",
+    "R115_Snapshot_Cataphract_R15_Open_Front_Seam_Leather": "core",
+    "R115_Snapshot_R97_Cataphract_R83_Full_Original_Torso": "core",
+    "R115_Snapshot_R97_Cataphract_R83_Full_Original_boots": "core",
+    "R115_Snapshot_R97_Cataphract_Cloak_Brooch": "core",
+    "R115_Snapshot_R97_Cataphract_Helmet": "core",
+    "R115_Snapshot_R97_R72_10_00": "shield",
+    "R115_Snapshot_R97_R72_10_01": "shield",
+    "R115_Snapshot_R110_Coupled_Rest_Cloth": "core",
+    "R115_Snapshot_R110_Coupled_Rest_Plume": "core",
+    "R115_Snapshot_R114_Round_Actual_Palm_Grip": "shield",
+    "R115_Snapshot_R114_Round_Forearm_Support": "shield",
+    "R115_Snapshot_R114_Round_Support_Board_Link_0": "shield",
+    "R115_Snapshot_R114_Round_Support_Board_Link_1": "shield"
+  },
+  "original_pose_hand_source_UV_and_secondary_material_rays_preserved": true,
+  "scope": "Single original phase, all8 facings; actual full-reference and three native camera-holdout groups. Does not certify other loadouts/actions, composition or a game implementation."
+}

@@ -1,0 +1,228 @@
+{
+  "status": "PROPOSED export feasibility; inspect actual source/assembly; no game renderer, variant or full-action proof",
+  "source_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+  "native_phases": [
+    0
+  ],
+  "facings": 8,
+  "rows": [
+    {
+      "facing": 0,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.010127697049757816,
+        "maximum_alpha_error": 1.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 42.0,
+        "mean_opaque_RGB_error": 0.17365697930427124,
+        "maximum_alpha_error": 1.0
+      },
+      "maximum_summed_alpha_error": 0.9999999999999964,
+      "linear_on_background_max_RGB_error": 0.9932707408478764,
+      "encoded_on_background_max_RGB_error": 42.411764705882355,
+      "encoded_on_background_mean_RGB_error": 0.16553030413014214,
+      "component_crop_areas": {
+        "core": 10764,
+        "horse": 12150,
+        "shield": 540
+      }
+    },
+    {
+      "facing": 1,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 4.937540117513455e-05,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.0094307016244507,
+        "maximum_alpha_error": 1.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 34.0,
+        "mean_opaque_RGB_error": 0.14165802597146102,
+        "maximum_alpha_error": 1.0
+      },
+      "maximum_summed_alpha_error": 1.0000000000000249,
+      "linear_on_background_max_RGB_error": 0.9999999999999964,
+      "encoded_on_background_max_RGB_error": 33.71764705882353,
+      "encoded_on_background_mean_RGB_error": 0.12972635625012405,
+      "component_crop_areas": {
+        "core": 12000,
+        "horse": 12566,
+        "shield": 528
+      }
+    },
+    {
+      "facing": 2,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.007420494699646643,
+        "maximum_alpha_error": 1.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 42.0,
+        "mean_opaque_RGB_error": 0.15335689045936396,
+        "maximum_alpha_error": 1.0
+      },
+      "maximum_summed_alpha_error": 0.9999999999999964,
+      "linear_on_background_max_RGB_error": 0.9681912290795209,
+      "encoded_on_background_max_RGB_error": 42.2235294117647,
+      "encoded_on_background_mean_RGB_error": 0.14612069983842457,
+      "component_crop_areas": {
+        "core": 9568,
+        "horse": 8280,
+        "shield": 580
+      }
+    },
+    {
+      "facing": 3,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 19.0,
+        "mean_opaque_RGB_error": 0.012831087892952066,
+        "maximum_alpha_error": 1.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 54.0,
+        "mean_opaque_RGB_error": 0.13793419484923472,
+        "maximum_alpha_error": 1.0
+      },
+      "maximum_summed_alpha_error": 1.0000000000000249,
+      "linear_on_background_max_RGB_error": 18.88436390610527,
+      "encoded_on_background_max_RGB_error": 54.35294117647059,
+      "encoded_on_background_mean_RGB_error": 0.12233836251358161,
+      "component_crop_areas": {
+        "core": 5778,
+        "horse": 2352,
+        "shield": 448
+      }
+    },
+    {
+      "facing": 4,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.0083409996933456,
+        "maximum_alpha_error": 0.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 40.0,
+        "mean_opaque_RGB_error": 0.15528978840846366,
+        "maximum_alpha_error": 0.0
+      },
+      "maximum_summed_alpha_error": 0.9999999999999964,
+      "linear_on_background_max_RGB_error": 0.978234332737036,
+      "encoded_on_background_max_RGB_error": 39.72156862745099,
+      "encoded_on_background_mean_RGB_error": 0.15111916421860702,
+      "component_crop_areas": {
+        "core": 9568,
+        "horse": 8280,
+        "shield": 957
+      }
+    },
+    {
+      "facing": 5,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 16.0,
+        "mean_opaque_RGB_error": 0.0116243961352657,
+        "maximum_alpha_error": 0.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 37.0,
+        "mean_opaque_RGB_error": 0.15957125603864733,
+        "maximum_alpha_error": 0.0
+      },
+      "maximum_summed_alpha_error": 0.9999999999999964,
+      "linear_on_background_max_RGB_error": 16.116589892093316,
+      "encoded_on_background_max_RGB_error": 37.38823529411764,
+      "encoded_on_background_mean_RGB_error": 0.15041326105676261,
+      "component_crop_areas": {
+        "core": 12000,
+        "horse": 12566,
+        "shield": 992
+      }
+    },
+    {
+      "facing": 6,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.010154819377393041,
+        "maximum_alpha_error": 1.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 26.0,
+        "mean_opaque_RGB_error": 0.16186671105931968,
+        "maximum_alpha_error": 1.0
+      },
+      "maximum_summed_alpha_error": 1.0000000000000249,
+      "linear_on_background_max_RGB_error": 0.99829849464669,
+      "encoded_on_background_max_RGB_error": 25.7764705882353,
+      "encoded_on_background_mean_RGB_error": 0.15342015037710377,
+      "component_crop_areas": {
+        "core": 11224,
+        "horse": 12150,
+        "shield": 660
+      }
+    },
+    {
+      "facing": 7,
+      "reference_against_completed_rest": {
+        "maximum_opaque_RGB_error": 0.0,
+        "mean_opaque_RGB_error": 0.0,
+        "maximum_alpha_error": 0.0
+      },
+      "linear_reconstruction": {
+        "maximum_opaque_RGB_error": 1.0,
+        "mean_opaque_RGB_error": 0.004505591761203636,
+        "maximum_alpha_error": 0.0
+      },
+      "encoded_reconstruction": {
+        "maximum_opaque_RGB_error": 21.0,
+        "mean_opaque_RGB_error": 0.05503258508327299,
+        "maximum_alpha_error": 0.0
+      },
+      "maximum_summed_alpha_error": 2.8310687127941492e-14,
+      "linear_on_background_max_RGB_error": 0.9117781213893907,
+      "encoded_on_background_max_RGB_error": 36.67450980392156,
+      "encoded_on_background_mean_RGB_error": 0.08240678238508517,
+      "component_crop_areas": {
+        "core": 7020,
+        "horse": 3504,
+        "shield": 434
+      }
+    }
+  ],
+  "method": "Native 3D camera-ray holdouts preserve original transparent and secondary PBR branches. Both linear-light and encoded-RGB contribution sums measured against a fresh native full reference and prior rest pixels.",
+  "remaining": "Correct compositing alpha/blend/color-space in actual game, team/shadow mask composition, alternate appearances and full actions, bounded loading/lifecycle/identity tests. No in-game readiness or pixel equivalence claimed from this limited prototype."
+}
