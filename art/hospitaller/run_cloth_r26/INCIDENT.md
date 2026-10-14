@@ -764,3 +764,41 @@ with exactly the same protected T3 input and Q physics. Full1921 input/contact
 phases,961 native samples, final frozen readback and quarter surfaces remain
 required. The source and producer bytes are held fixed during the native job.
 C1 and author verdict are still OPEN; nothing is exported or installed.
+
+## Completed C1 Candidate, Loop Still Open
+
+C1 finishes19:43:38UTC2026-10-14, native exit0:961 native samples and1921
+carrier poses PASS, maximum world equality error4.76837158203125e-7.
+Source assets unchanged; carrier SHA:
+`7aa157752784ce6bbf7bf0d88bf4c0370189e94f5cbdef4b526de916040ddd83`;
+bank SHA:
+`6d95cc3ae633f1da96be66e5eeac2e492f6767e6dd5b15f54584982c8172cdba`;
+gate SHA:
+`507f24b819b012c3f372ac1a67613effb13fc4cbce156d6692bc6e64cb20d2b8`.
+
+Default final freeze validates the complete C0/M0/C1 chain and records one
+completed sequential feedback pass, not simultaneous coupling. Final scene SHA:
+`71539a506f7b3e8b2fcb89715976cd24ddf63d3a58099e244c4d22723f765a3e`.
+Fresh readback passes481 raw plus480 intermediate samples, source world error0,
+no live physics. All961 actual final quarter-frame surfaces pass self, layer,
+17 visible body/gear, closed-containment/ambiguity and degeneracy checks.
+Body remains an open surface, not a certified solid; continuous sub-grid
+collision is not claimed.
+
+`final_t3_proof` contains the completed native six-angle ON/OFF render,
+61-frame GIFs and42 chronological sheets covering source121..241 step2.
+Parent reviews all quarter/rear/game sheets and sees no sampled shoulder slip,
+helmet bunching, arm/sword snag or equipment puncture. The mantle stays broad
+on the shoulders; large cape folds still move. Complementary independent
+front/right/left review is recorded separately. Neither numerical checks nor
+sampled appearance establish the author's acceptance.
+
+Loop closure is explicitly OPEN. Raw endpoint comparison121/index240 against
+241/index480 shows cape local-coordinate maximum distance1.304621934890747,
+RMS0.4500044286251068; mantle maximum0.24083812534809113,
+RMS0.06828322261571884. Original actor world matrix maximum component
+difference is6.407499313354492e-7. These are raw local-coordinate diagnostics,
+not normalized thresholds. The garment endpoints do not match; no filtering,
+projection or seam patch conceals that. This is a clipping-review candidate,
+not a finished seamless gameplay run, another shield combination, an alert
+correction or a sprite/runtime installation. Source R23/R16 remain protected.
