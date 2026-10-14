@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED narrow BODY REVIEW wrapper; no native launch",
+  "parent_sha256": "02d56a6eee7a38fdc354c36284ff5b40fa102964da975dcc9c731c59dd56d09a",
+  "dispatcher_sha256": "61765f669dac1c3dc4f1b0ef12a8fdd72b272a4763e8a555550ab72d6026f881",
+  "body_freeze_sha256": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+  "recipe_sha256": "a0f30ac4f5d8d6cceb4514131f4f7403c6836d500f16227e992928b36c9b9008",
+  "child_bound_seconds": 1200,
+  "bound_basis": "G39 setup about50s and2.4s/pose, two177posepasses\u2248850s pluskeys/holds/save;1200s conservative complete bound; streaming runtime not yet measured.",
+  "changes": "Only frozen BODY writer/contract/output names, measured conservative child bound and streaming complete actual-capture validation. Existing5GiB/15s/300s startup/live2GiB/exact original child handle remains.",
+  "limits": "Independent review/freeze/native execution/pixels pending; no contact acceptance/cloth/export/install."
+}

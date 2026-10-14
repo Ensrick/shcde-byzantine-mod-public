@@ -1,0 +1,106 @@
+{
+  "status": "READY frozen attack body-review branches; no active native lease, actor or movie",
+  "owner": "/root/lord_existing_actions_r39",
+  "verified_utc": "2026-10-14T04:12:23.4012778Z",
+  "cwd": "@@REPO_JSON_WINDOWS@@",
+  "body_freeze_sha256": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+  "wrapper_freeze_sha256": "8d3f40d3e7d269907dcd5033450d17d649124caa5dad233e629c136a6596356a",
+  "writer_sha256": "aac6d7376b6051ee093c8773c70435c7cb276f232f33216490ba8600a61c07cd",
+  "dispatcher_sha256": "b15b41a47e460b387e70ae01e1088539fa57bb8cf06f9e3b2c0892874afe36b1",
+  "verified_art_dependency_count": 51,
+  "verified_wrapper_dependency_count": 8,
+  "dependency_mismatches": [],
+  "independent_body_review_sha256": "710ce64475a462dec64cd3c13ebb42d5f843125fe819bd8680a89216a9d14db2",
+  "independent_wrapper_review_sha256": "44acfef19bd27bdd9d54aba68ee849ecfad84fc272fa74da2e7b40f43b115255",
+  "existing_schedule_tests_sha256": "0757d9a2b05c9fc17699140a990992ecfb525a4185f1b873563118b6f825ce5a",
+  "resource": {
+    "startup_gib": 5,
+    "sustained_seconds": 15,
+    "startup_budget_seconds": 300,
+    "live_reserve_gib": 2,
+    "child_bound_seconds": 1200,
+    "threads": 2,
+    "priority": "BelowNormal;CREATE_NO_WINDOW"
+  },
+  "protected": "Full source body, model/materials/bindings/actions, original fists and neutral wrists, original R26/R28 human bounds, actual grips, critical weapon and genuine hand/head/body contacts remain hard.",
+  "red": "All explicitly scoped decorative arm armor vs torso/waist/collar findings stay RED and unclassified, with exact actual pose/face provenance captured before criteria.",
+  "limits": "UNACCEPTED BODY REVIEW only; no cape, cloth, export, promotion or game deployment. No current native token. Prior G37/G39/G44 refusals remain preserved; unique fresh attempts only.",
+  "actions": [
+    {
+      "action": "sweep",
+      "attempt_id": "sweep-v4-after-g47",
+      "command": [
+        "@@PYTHON_SLASH@@",
+        "-B",
+        "art/lord/varangian_base/remaining_actions_r39/existing_actions/dispatch_attack_body_review_v4.py",
+        "--action",
+        "sweep",
+        "--attempt-id",
+        "sweep-v4-after-g47",
+        "--resource-grant",
+        "ACTUAL_ROOT_TOKEN"
+      ],
+      "planned_candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/existing_actions/native_sweep_body_review_v4_sweep-v4-after-g47/Lord_R39_UNACCEPTED_BODY_REVIEW_V4_Sweep_Diagnostic_Actor.blend",
+      "dispatch_receipt": "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_sweep_body_review_v4_sweep-v4-after-g47.json",
+      "fresh_output_confirmed": true,
+      "source_action": "Varangian_R21_Danish_Horizontal_Primed_Chop",
+      "source_scene": "D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Horizontal.blend",
+      "source_sha256": "b17752f73dde18d6cc7cd38fa8c561bdb5cb0b4b03baf61ee5166d585aedd916",
+      "plan": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\reachable_sweep_grip_v1\\PLAN.json",
+      "plan_sha256": "175ef3a8c8b4d7a4c05ccfa665a14af22b8382a6234d914d466fa2b2d14ded55",
+      "range": [
+        240,
+        416
+      ],
+      "fps": 60,
+      "prekey_samples": 177,
+      "keyed_samples": 177,
+      "holds": [
+        417,
+        446,
+        536
+      ],
+      "complete_actual_capture_count": 358,
+      "native_actor_saved": false,
+      "movie_exists": false
+    },
+    {
+      "action": "right_diagonal",
+      "attempt_id": "right-diagonal-v4-first",
+      "command": [
+        "@@PYTHON_SLASH@@",
+        "-B",
+        "art/lord/varangian_base/remaining_actions_r39/existing_actions/dispatch_attack_body_review_v4.py",
+        "--action",
+        "right_diagonal",
+        "--attempt-id",
+        "right-diagonal-v4-first",
+        "--resource-grant",
+        "ACTUAL_ROOT_TOKEN"
+      ],
+      "planned_candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first/Lord_R39_UNACCEPTED_BODY_REVIEW_V4_Right_Diagonal_Diagnostic_Actor.blend",
+      "dispatch_receipt": "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first.json",
+      "fresh_output_confirmed": true,
+      "source_action": "Lord_Right_Diagonal_R6_Head_Continuous",
+      "source_scene": "D:/CodexArtBackups/lord-varangian/right_diagonal_r6b/body/Lord_Right_Diagonal_R6B_BODY.blend",
+      "source_sha256": "874651e2999fb2e0939fb0af6f246515e5b300b2023d288110bad9136ab9cb74",
+      "plan": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\reachable_right_diagonal_grip_v2\\PLAN.json",
+      "plan_sha256": "6351d54a2c8ffa96f2cf3e07a4172b323e27bc3b820fb7a11a9ea3ef3cc1f5de",
+      "range": [
+        240,
+        420
+      ],
+      "fps": 60,
+      "prekey_samples": 181,
+      "keyed_samples": 181,
+      "holds": [
+        421,
+        450,
+        540
+      ],
+      "complete_actual_capture_count": 366,
+      "native_actor_saved": false,
+      "movie_exists": false
+    }
+  ]
+}

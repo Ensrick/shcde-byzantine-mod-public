@@ -1,0 +1,18 @@
+{
+  "status": "APPLIED narrow independent V2 pre-freeze fixes; native unlaunched",
+  "initial_writer_sha256": "ab082049d38581987af849beecfe037d91a49d9d244acd7b750a8cb68949bb43",
+  "initial_dispatch_sha256": "7e465c89b19ce78e1293c447ba32e22678c639fc48c9a4631d69e3cfdd63ba0c",
+  "writer_sha256": "c06303678c61136695387b52934e1c13133245f89306ef1882b010de45eb9e2b",
+  "dispatch_sha256": "292d996cf141d89ff87d11a9e79fb8d62db7d2f8ddc1b247493ecb77b55450cc",
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "changes": [
+    "Preserve both BVH-capture and second-evaluation triangles before polygon proof refusal.",
+    "Source witness variants use proved original polygon/source vertex IDs; unmapped topology remains strict; keyed tessellation matches fully proved pre-key phase.",
+    "Never overwrite a startup refusal receipt, trace, frozen recipe or output actor.",
+    "Partial native failure JSON cannot prevent final closed-child outcome.",
+    "Validate copied launch writer against frozen hash and recheck all dependencies after startup gate before Popen.",
+    "Retain actual and expected keyed polygon triangles/IDs plus frame/object metadata before hard keyed mismatch refusal."
+  ],
+  "production_accepted": false,
+  "native_launched": false
+}

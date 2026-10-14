@@ -1,0 +1,160 @@
+{
+  "status": "PASS exact read-only inverse and protected-original preservation",
+  "completed_utc": "2026-10-14T04:35:02.700580+00:00",
+  "files": 25,
+  "rows": [
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_DISPATCH_V4_DERIVATION.json",
+      "original_sha256": "c3454a7b9a1f50e519f0509460751ffdd1b532645db1e685a5411e1a3893e133",
+      "inverse_sha256": "c3454a7b9a1f50e519f0509460751ffdd1b532645db1e685a5411e1a3893e133",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_DISPATCH_V4_FREEZE.json",
+      "original_sha256": "8d3f40d3e7d269907dcd5033450d17d649124caa5dad233e629c136a6596356a",
+      "inverse_sha256": "8d3f40d3e7d269907dcd5033450d17d649124caa5dad233e629c136a6596356a",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_DISPATCH_V4_REVIEW.json",
+      "original_sha256": "44acfef19bd27bdd9d54aba68ee849ecfad84fc272fa74da2e7b40f43b115255",
+      "inverse_sha256": "44acfef19bd27bdd9d54aba68ee849ecfad84fc272fa74da2e7b40f43b115255",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_DISPATCH_V4_TESTS.json",
+      "original_sha256": "0757d9a2b05c9fc17699140a990992ecfb525a4185f1b873563118b6f825ce5a",
+      "inverse_sha256": "0757d9a2b05c9fc17699140a990992ecfb525a4185f1b873563118b6f825ce5a",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_REVIEW_V4_DERIVATION.json",
+      "original_sha256": "bb4c1d70a4ec006161326b3a9f1917cf92dc754e5004a75eccf9f0b82d613079",
+      "inverse_sha256": "bb4c1d70a4ec006161326b3a9f1917cf92dc754e5004a75eccf9f0b82d613079",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_REVIEW_V4_FREEZE.json",
+      "original_sha256": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+      "inverse_sha256": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_REVIEW_V4_NEXT_READY.json",
+      "original_sha256": "9d84e0bedde019f2c5c1cb489dd6428f6b2b0ad7c58222698b9083121253baae",
+      "inverse_sha256": "9d84e0bedde019f2c5c1cb489dd6428f6b2b0ad7c58222698b9083121253baae",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_BODY_REVIEW_V4_REVIEW.json",
+      "original_sha256": "710ce64475a462dec64cd3c13ebb42d5f843125fe819bd8680a89216a9d14db2",
+      "inverse_sha256": "710ce64475a462dec64cd3c13ebb42d5f843125fe819bd8680a89216a9d14db2",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_DIAGNOSTIC_V2_DERIVATION.json",
+      "original_sha256": "bb647a348bd9e62c64327e89f73a99b9f0560e24759eb17065210f7588e98f78",
+      "inverse_sha256": "bb647a348bd9e62c64327e89f73a99b9f0560e24759eb17065210f7588e98f78",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_DIAGNOSTIC_V2_FREEZE.json",
+      "original_sha256": "009e85975f5f7141443c8c514b8c1c5e794aa3025988045110de4774eb95c301",
+      "inverse_sha256": "009e85975f5f7141443c8c514b8c1c5e794aa3025988045110de4774eb95c301",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_DIAGNOSTIC_V2_REVIEW.json",
+      "original_sha256": "c1dbd8657f5ce32fe9987f9500d1035613cdbe97aca7e78de9e6d6f56b748e42",
+      "inverse_sha256": "c1dbd8657f5ce32fe9987f9500d1035613cdbe97aca7e78de9e6d6f56b748e42",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_DIAGNOSTIC_V2_REVIEW_FIXES.json",
+      "original_sha256": "1ffdc0044d69036c922231aa3c972c6553be0fd0d9fab4aa07ff7b936140859b",
+      "inverse_sha256": "1ffdc0044d69036c922231aa3c972c6553be0fd0d9fab4aa07ff7b936140859b",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/ATTACK_RIGHT_DIAGONAL_V4_RECONFIRMATION.json",
+      "original_sha256": "60188c32bb340275cdc2160790fd5c04c7550b9e478e5b2fc0f5d2b0846029f9",
+      "inverse_sha256": "60188c32bb340275cdc2160790fd5c04c7550b9e478e5b2fc0f5d2b0846029f9",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/build_attack_body_review_v4.py",
+      "original_sha256": "aac6d7376b6051ee093c8773c70435c7cb276f232f33216490ba8600a61c07cd",
+      "inverse_sha256": "aac6d7376b6051ee093c8773c70435c7cb276f232f33216490ba8600a61c07cd",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/build_attack_diagnostic_v2.py",
+      "original_sha256": "c06303678c61136695387b52934e1c13133245f89306ef1882b010de45eb9e2b",
+      "inverse_sha256": "c06303678c61136695387b52934e1c13133245f89306ef1882b010de45eb9e2b",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/dispatch_attack_body_review_v4.py",
+      "original_sha256": "b15b41a47e460b387e70ae01e1088539fa57bb8cf06f9e3b2c0892874afe36b1",
+      "inverse_sha256": "b15b41a47e460b387e70ae01e1088539fa57bb8cf06f9e3b2c0892874afe36b1",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/dispatch_attack_diagnostic_v2.py",
+      "original_sha256": "292d996cf141d89ff87d11a9e79fb8d62db7d2f8ddc1b247493ecb77b55450cc",
+      "inverse_sha256": "292d996cf141d89ff87d11a9e79fb8d62db7d2f8ddc1b247493ecb77b55450cc",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/freeze_attack_body_dispatch_v4.py",
+      "original_sha256": "f55377764a07882c44ba84d6bf27dd323982abe3ff1e07c5ec9b94e76c288142",
+      "inverse_sha256": "f55377764a07882c44ba84d6bf27dd323982abe3ff1e07c5ec9b94e76c288142",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/freeze_attack_body_review_v4.py",
+      "original_sha256": "48e77814a5d3889f19c42274ab5b0100e9124dcf83d90730f97e9f2f9430ba31",
+      "inverse_sha256": "48e77814a5d3889f19c42274ab5b0100e9124dcf83d90730f97e9f2f9430ba31",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/freeze_attack_diagnostic_v2.py",
+      "original_sha256": "6babc333634ff24b522c6b0924b139d43f35ddd6e1579c8e76c9c8e1c8dc6b4b",
+      "inverse_sha256": "6babc333634ff24b522c6b0924b139d43f35ddd6e1579c8e76c9c8e1c8dc6b4b",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/launch_gate_attack_v3.py",
+      "original_sha256": "e0aba977dc5b46ae969ae5c15c8ba45a310dcc3a2d57121f9e989ac585dae22a",
+      "inverse_sha256": "e0aba977dc5b46ae969ae5c15c8ba45a310dcc3a2d57121f9e989ac585dae22a",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/prepare_attack_body_dispatch_v4.py",
+      "original_sha256": "88e0166b1fe949e8eefee31409505c9f1c6f913594d4466c684fc2507c559be1",
+      "inverse_sha256": "88e0166b1fe949e8eefee31409505c9f1c6f913594d4466c684fc2507c559be1",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/prepare_attack_body_review_v4.py",
+      "original_sha256": "42a18826721b5a70409d502a81906fb3d31cb2a1e9239c0e78edccc4872ba479",
+      "inverse_sha256": "42a18826721b5a70409d502a81906fb3d31cb2a1e9239c0e78edccc4872ba479",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/prepare_attack_diagnostic_v2.py",
+      "original_sha256": "d48c7c94261d08f74ffc53fe122993c7fa4a69386ad47cf78d8a6be5c584fd47",
+      "inverse_sha256": "d48c7c94261d08f74ffc53fe122993c7fa4a69386ad47cf78d8a6be5c584fd47",
+      "exact": true
+    },
+    {
+      "source": "art/lord/varangian_base/remaining_actions_r39/existing_actions/test_attack_body_dispatch_v4.py",
+      "original_sha256": "0a389ba586778d5cb977e119cd4e7f0a1d8003203874d3fe9d846099a9f34c33",
+      "inverse_sha256": "0a389ba586778d5cb977e119cd4e7f0a1d8003203874d3fe9d846099a9f34c33",
+      "exact": true
+    }
+  ],
+  "native_launched": false,
+  "actor_saved": false,
+  "original_bytes_changed": false
+}

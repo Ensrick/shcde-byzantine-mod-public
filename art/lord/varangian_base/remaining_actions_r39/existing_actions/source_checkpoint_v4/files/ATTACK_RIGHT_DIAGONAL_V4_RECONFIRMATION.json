@@ -1,0 +1,86 @@
+{
+  "schema": "lord_r39_right_diagonal_v4_peer_reconfirmation/1",
+  "status": "PASS completed read-only readiness reconfirmation; no native acceptance",
+  "blocking_findings": [],
+  "reviewer": "/root/lord_existing_actions_r39/attack_native_review_r39",
+  "persisted_utc": "2026-10-14T04:31:34.672760+00:00",
+  "basis": "Persist the already completed independent read-only PASS at owner/root request. No fresh native checks or frozen edits. Freshness and dependency results below describe that completed review.",
+  "source_action": "Lord_Right_Diagonal_R6_Head_Continuous",
+  "source_scene": "D:/CodexArtBackups/lord-varangian/right_diagonal_r6b/body/Lord_Right_Diagonal_R6B_BODY.blend",
+  "source_scene_sha256": "874651e2999fb2e0939fb0af6f246515e5b300b2023d288110bad9136ab9cb74",
+  "protected_current_source": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+  "protected_current_source_sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+  "plan": "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/reachable_right_diagonal_grip_v2/PLAN.json",
+  "plan_sha256": "6351d54a2c8ffa96f2cf3e07a4172b323e27bc3b820fb7a11a9ea3ef3cc1f5de",
+  "slide_sha256": "99daa8032f3662baa0e6ccbdc5781c6e7bddd54d3539d4620b2a0483ea65846c",
+  "rigid_surface_receipt_sha256": "d128fa46f049abbd399e2a57e692ed802d9edb394bb4c04a9dfa425ce47b790c",
+  "frozen_hashes": {
+    "build_attack_body_review_v4.py": "aac6d7376b6051ee093c8773c70435c7cb276f232f33216490ba8600a61c07cd",
+    "dispatch_attack_body_review_v4.py": "b15b41a47e460b387e70ae01e1088539fa57bb8cf06f9e3b2c0892874afe36b1",
+    "ATTACK_BODY_REVIEW_V4_FREEZE.json": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+    "ATTACK_BODY_DISPATCH_V4_FREEZE.json": "8d3f40d3e7d269907dcd5033450d17d649124caa5dad233e629c136a6596356a",
+    "ATTACK_DIAGNOSTIC_V2_FREEZE.json": "009e85975f5f7141443c8c514b8c1c5e794aa3025988045110de4774eb95c301",
+    "ATTACK_BODY_REVIEW_V4_NEXT_READY.json": "9d84e0bedde019f2c5c1cb489dd6428f6b2b0ad7c58222698b9083121253baae"
+  },
+  "dependency_check": {
+    "art_count": 51,
+    "wrapper_count": 8,
+    "combined_count": 59,
+    "mismatches": []
+  },
+  "source_phase_count": 181,
+  "source_phase_range": [
+    0,
+    90
+  ],
+  "source_phase_step": 0.5,
+  "native_range": [
+    240,
+    420
+  ],
+  "native_fps": 60,
+  "controls_per_row": 13,
+  "entry_recovery_controls_exact": true,
+  "source_action_slot": "OBShared_Humanoid_CC0_Rig",
+  "body_retime": "Only exact imported source key/handle times become240+2*source; key values/action signature/rest/hierarchy/source body pose/world checks preserved.",
+  "coverage": {
+    "prekey": 181,
+    "keyed": 181,
+    "holds": [
+      421,
+      450,
+      540
+    ],
+    "actual_capture_count": 366,
+    "schedule": "source1 then prekey181 then keyed181 then hold3; stage/index/frame/source_phase and canonical file/index hashes enforced"
+  },
+  "attempt_id": "right-diagonal-v4-first",
+  "fresh_paths_at_completed_review": {
+    "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first": true,
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first.log": true,
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first.json": true,
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first.memory.jsonl": true,
+    "D:/CodexArtWork/Lord_Remaining_Actions_R39/existing_actions/native_right_diagonal_body_review_v4_right-diagonal-v4-first.frozen.py": true
+  },
+  "hard_guards": "Original source/model/material/geometry/weights/rest/bindings/actions, R26/R28 anatomy/limits, raw fists, neutral wrists, full source-body transforms, genuine hand/head/body/critical weapon intersections, actual finite haft/palm rays/grasp, unchanged mace mount/rotation/scale remain hard. Guide native mace matrix threshold remains strict4e-6.",
+  "red_scope": {
+    "arm_prefixes": [
+      "Lord_R30_Scale_",
+      "Lord_R30_Proximal_Shoulder_Underlay_",
+      "Lord_R26_Rigid_Bracer_",
+      "Lord_R32_Elbow_Underlay_"
+    ],
+    "body_objects": [
+      "Lord_R14_Lamellar_Torso",
+      "Lord_R14_Waist_Cushion",
+      "Lord_R17_Neck_and_Upper_Chest_Guard"
+    ],
+    "disposition": "Original and novel contacts remain RED/unclassified; diagnostic UNACCEPTED BODY REVIEW only, no armor acceptance."
+  },
+  "native_launches_by_reviewer": 0,
+  "native_scene_saved_by_reviewer": false,
+  "movie_created_by_reviewer": false,
+  "actual_actor_or_movie_verified": false,
+  "frozen_files_edited": false,
+  "limitations": "Readiness only. No native lease granted or launch/scene/movie performed by this reviewer. Actual complete actor, saved audit, movie/visual review, continuous contact clearance, cloth, author acceptance, export/promotion/install remain pending."
+}

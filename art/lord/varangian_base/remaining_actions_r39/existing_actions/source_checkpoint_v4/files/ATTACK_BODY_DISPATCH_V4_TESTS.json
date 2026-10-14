@@ -1,0 +1,41 @@
+{
+  "status": "PASS narrow V4 schedule/command/sealed-art/actual G41 polygon proof; no native actor acceptance",
+  "schedule_checks": [
+    {
+      "count": 177,
+      "reordered_refused": true
+    },
+    {
+      "count": 181,
+      "reordered_refused": true
+    }
+  ],
+  "wrong_stage_index_frame_phase_refused": true,
+  "extra_capture_refused": true,
+  "streamed_index": true,
+  "command": [
+    "C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe",
+    "--background",
+    "--factory-startup",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend",
+    "--python",
+    "D:\\owned\\body.frozen.py",
+    "--",
+    "sweep",
+    "D:\\owned\\body_sweep"
+  ],
+  "child_bound_seconds": 1200,
+  "v4_art_freeze_sha256": "b76180b04e5adbd37dec9f4f87ecd583288a10c9439b7c68c0ef7403ce9594cc",
+  "actual_g41_witness": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\mapping_review\\native_overhead_v12_popen_r1\\output\\POLYGON_WITNESS_015_Varangian_Armour_Throat.json",
+  "actual_g41_witness_sha256": "97bf298ef2f17902e5e9f87022b9efe96a963111aaee2a24c74fe82c856a6e50",
+  "actual_g41_npz_sha256": "9fb538198b8f0453525e0e13eaa0ed7eda81445dc85ac39a6795690842ddd9b8",
+  "actual_g41_polygon_source_material_identity": true,
+  "actual_g41_noncoplanar_contact_quality": "NOT TESTED",
+  "dispatcher_sha256": "b15b41a47e460b387e70ae01e1088539fa57bb8cf06f9e3b2c0892874afe36b1",
+  "test_sha256": "0a389ba586778d5cb977e119cd4e7f0a1d8003203874d3fe9d846099a9f34c33",
+  "native_launches": 0
+}
