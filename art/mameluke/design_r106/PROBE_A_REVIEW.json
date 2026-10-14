@@ -1,0 +1,14 @@
+{
+  "status": "rejected self-review",
+  "observed": "Saber tip solved inward toward horse center (actual world tipx=-0.072 with handx=-0.478); lowered blade obscured in mounted views. Three glance phases appear unchanged. Wrist camera inadvertently views shield side. Must not promote.",
+  "hypothesis": "Live original actions may re-evaluate during dependent updates, resetting additive edits; evaluate with a fully sampled source restored, then original actions detached. Source-side clock has to be explicitly preserved.",
+  "next": "Retain failed files/outputs. Separate original source sampling from editable candidate evaluation, measure tip clearance and head direction; fit complete arm in native guards without material/mesh/finger edits. Right arm close-up uses camera from negativeX side.",
+  "files": {
+    "pose.py": "53ace33e566e10daf9c77e366fc98b36ac41b7a90f62e1b7eb363a9591f096b8",
+    "probe.py": "70bb70ef09ea5f4703f49ad418c0633e09c140e0cd81c79dfabde0a80e90d964",
+    "arm_fit.json": "c4ff296102b5119719bd2151206cf513007736f4ceae3fea45695a13125eb122"
+  },
+  "source_native_unchanged": true,
+  "game_or_desktop_used": false,
+  "preservation_correction": "The initial source-freeze script ran after the B edit: probe_a_pose.py.txt and probe_a_probe.py.txt contain B inputs, not byte-exact A input. Original A images/arm-fit/logs survive. Later failures frozen before edit. New run.ps1 now snapshots all local recipes before launch."
+}

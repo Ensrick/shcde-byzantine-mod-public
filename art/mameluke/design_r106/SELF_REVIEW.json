@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Sol, authoring self-review; not independent or author approval",
+  "candidate_sha256": "b4c767fab08be085b5b7eadeb1735b1757f9742399c8a0ddee69bdd4cf1d4c97",
+  "opened": [
+    "proofs_preflight.jpg: all19 mounted/arm proofs",
+    "arm_quarter_preflight.jpg: full-resolution glove/cuff/torso",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\game_decoded_1.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\game_decoded_2.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\game_decoded_3.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\quarter_decoded_1.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\quarter_decoded_2.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\quarter_decoded_3.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\side_decoded_1.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\side_decoded_2.jpg",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\side_decoded_3.jpg"
+  ],
+  "sequence_coverage": "All288 decoded GIF phases,96 each in game/quarter/side views,0.000\u20137.125s; full7.2s timing verified. Also complete native phase sheets for game/quarter. Static sequence inspection, not real-time playback.",
+  "observed": "Right turn/hold, return/pause, left turn/hold and return/pause are distinct across full sequence. Small coupled torso motion; horse source fidget/seat connection retained. Downward saber keeps original glove grip and remains outside horse, with intentional arm clearance; no observed hand or sword pop, whole torso detachment, outfit loss or gross loop join jump. Original gold trim, patterned red fabric, armor and horse kit retained. Shoulder/forearm chain in full-size proofs stays connected; original mitten/finger shape retained.",
+  "numerical_scope": "577 candidate and577 saved/reopened half phases. Exact basis/posed/world loop seam0. Original128 meshes/478 shaders/116 images/32 actions/3 rest/constraint rigs retained;40 original finger bases and native limits protected.37 fixed cuff samples per pass: metal0/inherited lining166.19 whole-saber surface observations per pass: no unintended crossing with any visible mesh.138 object bindings/visibility/modifiers/parents and45 evaluated visible mesh counts unchanged. Sampled contacts, not continuous/all-body clearance.",
+  "comparison": "48 original R104 quarter native images paired with new matching source horse phases over two cycles; exact camera/hash checks, timing150ms each,7.2s total.",
+  "unresolved": "Known inherited lining/underarm fit remains OPEN. Intentional arm clearance from horse is visible and needs author verdict. Other styles/loadouts/banks, five solid coats, mounted bow/layer bank, full variant gallery, sprites and game remain open.",
+  "author_review": "pending",
+  "installed": false
+}

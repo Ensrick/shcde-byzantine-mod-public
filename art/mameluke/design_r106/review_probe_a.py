@@ -1,0 +1,6 @@
+from pathlib import Path
+import json,shutil,hashlib
+H=Path(__file__).resolve().parent
+for n in ['pose.py','probe.py','arm_fit.json']:
+ p=H/n;target=H/('probe_a_'+n+'.txt');assert not target.exists();shutil.copyfile(p,target)
+(H/'PROBE_A_REVIEW.json').write_text(json.dumps({'status':'rejected self-review','observed':'Saber tip solved inward toward horse center (actual world tipx=-0.072 with handx=-0.478); lowered blade obscured in mounted views. Three glance phases appear unchanged. Wrist camera inadvertently views shield side. Must not promote.','hypothesis':'Live original actions may re-evaluate during dependent updates, resetting additive edits; evaluate with a fully sampled source restored, then original actions detached. Source-side clock has to be explicitly preserved.','next':'Retain failed files/outputs. Separate original source sampling from editable candidate evaluation, measure tip clearance and head direction; fit complete arm in native guards without material/mesh/finger edits. Right arm close-up uses camera from negativeX side.','files':{n:hashlib.sha256((H/n).read_bytes()).hexdigest() for n in ['pose.py','probe.py','arm_fit.json']},'source_native_unchanged':True,'game_or_desktop_used':False},indent=2),encoding='utf-8')

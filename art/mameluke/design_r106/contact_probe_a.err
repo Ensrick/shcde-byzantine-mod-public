@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r106\contact_probe.py", line 4, in <module>
+    x=p.open_source();v=json.loads((H/'arm_fit.json').read_text(encoding='utf-8'))['native_guarded_arm'];scope=c.install_cuff_scope();rows=[]
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'contacts' has no attribute 'install_cuff_scope'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r106\contact_probe.py', exiting.

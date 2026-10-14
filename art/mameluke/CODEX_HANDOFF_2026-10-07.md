@@ -1,5 +1,28 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R106 — additional looking-around saber rest idle,2026-10-14
+
+R105 shown complete attentive action is author approved: exact quote in its
+2026-10-14 approval record. The next request is a separate more moving rest idle
+with saber pointing down. R106 preserves the complete R104 mounted action and
+original horse clock (two3.6s cycles), original wardrobe/materials/fingers/grip,
+accepted sources and native limb guards. Additive coupled torso/neck/head glances
+have right/left holds and return pauses in a closed7.2s cycle. Full right arm uses
+its measured target/hinge/twist/wrist controls; no individual finger or mesh edits.
+Native b4c767fa… passes577 candidate and577 reopened half phases; exact loop seam0.
+Original128 meshes/478 shaders/116 images/32 actions/3 rigs preserved.37 fixed
+cuff face samples and19 whole-saber surface checks per pass: metal0, saber0;
+known lining166 and original underarm opening stay OPEN.138 object bindings,
+visibility/modifiers/parents and45 evaluated visible mesh counts unchanged.
+19 complete production stills include the whole arm in front/side/quarter and
+a labelled shield-hidden diagnostic. All288 decoded phases in three complete
+loops and48 same-horse-phase comparison frames are self-reviewed; author review
+pending in owned CodexArt design_r106/review/index.html. No Downloads scratch. See its CASE,
+README and failed probe records for actual source/collision/cuff/pose findings.
+Original accepted R104/R105 are retained; this new action needs author review.
+No sprite/runtime/install/game/desktop changes. Wider styles/loadouts/banks/
+bow/coats/variants and export/game gates remain open.
+
 ## Current R105 — complete attentive saber idle review, 2026-10-14
 
 R104 complete relaxed saber idle is author approved: “Looks good, let's get the

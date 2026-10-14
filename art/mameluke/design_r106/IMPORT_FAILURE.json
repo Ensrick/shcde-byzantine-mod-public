@@ -1,0 +1,6 @@
+{
+  "error": "Generic import contacts resolved old design_r99 contacts because motion helper prepends its own search paths.",
+  "original_native_unchanged": true,
+  "private_tracked_originals_changed": false,
+  "correction": "Load own contacts helper by exact absolute file through importlib; preserve failed logs."
+}

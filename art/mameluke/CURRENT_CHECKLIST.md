@@ -32,8 +32,9 @@ and approval records remain the authority for each source/action. Parent work it
 2. **Current-model animation bank:** carry the corrected hand and latest outfit
    setup through both styles and saber/lance loadouts. R104 complete relaxed saber
    idle and R105 complete attentive saber idle are author approved. R106 is the
-   requested additional rest idle: more visible looking around with pauses and a
-   downward-resting saber. Preserve original fists, grips and mounted support.
+   additional7.2s looking-around rest idle with pauses and downward saber, native
+   saved/reopened, fully self-reviewed and ready for author review. Preserves original fists,
+   grips, mounted support and accepted R104/R105 actions. See design_r106.
    Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
    Start with rest/alert idles
    and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
