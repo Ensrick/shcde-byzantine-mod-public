@@ -23,9 +23,9 @@ internal static class CataphractVoiceChecks
                voices.Contains("route.pending.Clear();") && voices.Contains("TotalSeconds < 1.25") &&
                plugin.Contains("CataphractVoices.Tick();") &&
                placement.Contains("CataphractVoices.QueueRecruitment(unitId, globalId, variant, true);") &&
-               placement.Contains("CataphractVoices.QueueRecruitment(id, global, variant, false);") &&
+               !placement.Contains("CataphractVoices.QueueRecruitment(id, global, variant, false);") &&
                placement.Contains("CataphractVoices.ClearPendingRecruitment();"),
-            "Cataphract recruitment uses verified paid/editor identity, main-thread recheck, cooldown and unload cleanup");
+            "Cataphract recruitment uses verified paid identity only, main-thread recheck, cooldown and unload cleanup");
         string troops = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "StreamingAssets", "EnglishSpeech", "Troops");
         if (Directory.Exists(troops))
         {

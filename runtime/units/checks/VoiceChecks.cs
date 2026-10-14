@@ -334,8 +334,8 @@ internal static class VoiceChecks
                voices.Contains("route.pending.Clear();") && voices.Contains("TotalSeconds < 1.25") &&
                plugin.Contains("VarangianVoices.Tick();") &&
                placement.Contains("VarangianVoices.QueueRecruitment(unitId, globalId, variant, true);") &&
-               placement.Contains("VarangianVoices.QueueRecruitment(id, global, variant, false);") &&
+               !placement.Contains("VarangianVoices.QueueRecruitment(id, global, variant, false);") &&
                placement.Contains("VarangianVoices.ClearPendingRecruitment();"),
-            "Varangian recruitment uses verified paid/editor identity, main-thread recheck, cooldown, burst coalescing and unload cleanup");
+            "Varangian recruitment uses verified paid identity only, main-thread recheck, cooldown, burst coalescing and unload cleanup");
     }
 }

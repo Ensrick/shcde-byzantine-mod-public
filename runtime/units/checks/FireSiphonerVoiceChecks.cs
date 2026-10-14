@@ -23,9 +23,9 @@ internal static class FireSiphonerVoiceChecks
                voices.Contains("route.pending.Clear();") && voices.Contains("TotalSeconds < 1.25") &&
                plugin.Contains("FireSiphonerVoices.Tick();") &&
                placement.Contains("FireSiphonerVoices.QueueRecruitment(unitId, globalId, variant, true);") &&
-               placement.Contains("FireSiphonerVoices.QueueRecruitment(id, global, variant, false);") &&
+               !placement.Contains("FireSiphonerVoices.QueueRecruitment(id, global, variant, false);") &&
                placement.Contains("FireSiphonerVoices.ClearPendingRecruitment();"),
-            "Fire Siphoner recruitment uses verified paid/editor identity, main-thread recheck, cooldown and unload cleanup");
+            "Fire Siphoner recruitment uses verified paid identity only, main-thread recheck, cooldown and unload cleanup");
         string troops = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "StreamingAssets", "EnglishSpeech", "Troops");
         if (Directory.Exists(troops))
         {

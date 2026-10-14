@@ -419,12 +419,6 @@ namespace ByzantineUnits
                     }
                 }
                 log.LogInfo($"{variant.DisplayName} placed in the editor: unit {id}, global {global}, tile {args.WorldTileX},{args.WorldTileY}.");
-                SentinelVoices.QueueRecruitment(id, global, variant, false);
-                VanguardVoices.QueueRecruitment(id, global, variant, false);
-                IconBearerVoices.QueueRecruitment(id, global, variant, false);
-                VarangianVoices.QueueRecruitment(id, global, variant, false);
-                FireSiphonerVoices.QueueRecruitment(id, global, variant, false);
-                CataphractVoices.QueueRecruitment(id, global, variant, false);
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
