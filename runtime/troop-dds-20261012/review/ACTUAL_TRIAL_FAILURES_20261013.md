@@ -351,3 +351,56 @@ The stock commit helper, foreign staging and worktree were unchanged.
 Complete-corpus conversion, final measurements, packaging, installation and
 author acceptance remain outstanding. Issue #60 stays open.
 
+
+### C4 instrumented trial and current shipping export
+
+The committed shipping export for `96dc5e1645` contains 200 source members,
+including all 25 external bindings. Independent readback and 20 focused
+coverage/consumer plus four runner checks passed. Its eight conversion files
+match frozen `5ac8f2d0` exactly. Actual archive bytes retain their recorded
+CRLF hashes separately from reviewed LF hashes. Final export handoff:
+`dc999ffb8f0ebc0c7659467fd121b434322a851d0a170b659516164b87213111`.
+Complete-corpus production checks and final measurements remain pending.
+
+The single controlled warmed-cache resource measurement took 2.120411 seconds,
+including 1.723833 in observation. The 0.396578-second remainder includes walk
+setup/closure and seal bookkeeping. There were 1,520 seeded immutable hits,
+zero payload-hash misses and zero appends. Independent readback:
+`e967531786eb96a84e459deebb2753911b70a958b1501757e6d8c3d2559f0ec5`.
+This current controlled state does not reconstruct historical cache state or
+assign the 811.330-second interval.
+
+C4 retains the frozen conversion source, all three fitting budgets, six official
+weights, 65,536-coordinate stage bound, source/pixel/native checks, disk policy,
+2 GiB process and 3 GiB job caps. Its finite work allowance is 2,400 seconds per
+stage, 3,600 aggregate fitting, 4,200 subject work and 4,500 outer total including
+300 reserved for closure. These are work deadlines, separately from quality
+requirements. Bounded nested phase clocks use existing owned stdout; missing,
+invalid or duplicate aggregate diagnostics refuse trial acceptance.
+
+Initial and diagnostic candidate freezes remain preserved. The strict successor
+adds exact integer predicates after True/1.0 count coercion was reproduced.
+Final handoff:
+`64650249246ea6cae8842776a42d87fa7148242e65aadf8b75f5e44cc31b56d3`.
+Sole independent review verified 26 focused groups, 105 stable held identities
+and 105 successful closes; receipt:
+`947e08d19550e0fa690bf600588d6333e1af726a27d20c3e72af2ccaf122a431`.
+Unchanged prior controls were credited by exact-body comparison, not rerun.
+
+A read-only current hardware snapshot initially reported only 352,808,960 bytes
+(336.5 MiB) of free physical memory. The exact existing 3 GiB admission predicate
+refused that snapshot before any GO or native launch; receipt:
+`0e95e795d0bde8384f841dc02dce9a2119228c7d373cbd39ae78505437c055db`.
+This is a current resource block, not a diagnosis of the old timeout.
+Memory later recovered. Fresh launch hardware recorded 4,245,270,528 physical
+and 27,043,467,264 commit bytes available, adequate C/D capacity and unchanged
+GPU/driver. No foreign process was stopped or modified.
+
+Root reviewed the data-only composer diff and composed fresh approvals. At
+operator release hardware age was 50.981 seconds; 5,337 source/tool pins and
+2,464 data locks were bound. Actual observer session 96232 is RUNNING under
+root polling. Output and journals were fresh at launch; no prior atlas output
+is reused. Composition summary:
+`3121d13eca279283a82ea5a89c4b482924cbc291afa21eb3420babc1f9cbf432`.
+This is one private atlas trial, with native/page acceptance still pending.
+No DDS release or dependency update is installed; issue #60 remains open.
