@@ -17,7 +17,7 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Family | Current scope | Review state |
 |---|---|---|
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
-| Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase checks and complete front/rear body movies; side/cape pending |
+| Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase checks and all three body movies plus labeled overview; cape/author review pending |
 | Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | New action in preparation |
 | Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit and complete front body movie, other views/cape pending |
 | Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; actual native held-guard view pending |
@@ -110,3 +110,24 @@ Retain original module-import failures and use a separately frozen bootstrap;
 do not patch an already reviewed or running recipe. Exact-owned child cleanup
 must encompass publication, telemetry, identity and completion exceptions after
 `Popen`, use monotonic deadlines and the original retained process handle.
+
+## Scheduling and measured limits
+
+Read-only preparation can run in parallel, but only one root-owned headless
+Blender child runs at a time. Use `followup_task` to restart a completed worker;
+a queued message alone does not start its next task. Every lease is explicit
+and is released only after the owned child or bounded startup waiter closes.
+
+The current CPU diagnostic gate requires 5 GiB available continuously for
+15 seconds, within one 300-second deadline. PBR media uses 5.5 GiB; cloth retains
+6 GiB. A dip restarts the stable interval without extending the deadline.
+Recheck frozen inputs and a fresh sustained window before launch. The live
+reserve remains 2 GiB. A naturally exiting child still fails a recorded reserve
+stop; exit zero alone is not completion. Never stop another chat's processes.
+
+G35's inspection resume made no new pixels before a reserve stop. G39's sweep
+captured only 10 of 177 poses and also exposed six unresolved right elbow/bracer
+contacts. G40's greeting startup exhausted its gate without launching. These
+are retained failures, not completed animations. G32 separately proved that the
+current source has an empty sequencer and no rigid-body world; that metadata
+result does not authorize discarding source context or adopting a lean actor.

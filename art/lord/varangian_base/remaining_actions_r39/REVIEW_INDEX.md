@@ -7,14 +7,14 @@ drafts until the author accepts the complete motion and cape.
 | Action | Actual current-model result | Remaining before full review |
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
-| Building inspection and held rest | V6 saved; all 271 saved poses, soles, grips, original assets and final holds checked | Three-angle body movie rendering; arm/armor contact witness, fresh quiet cape |
+| Building inspection and held rest | V6 saved; all 271 saved poses checked; complete front movie | Rear and side views; arm/armor contact witness, fresh quiet cape |
 | Rest | Current actor saved; full181-phase saved source/body/arm/grasp audit and exact terminal holds checked | Decorative contact pixel assessment, movie and fresh quiet cape |
-| Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear body movies inspected | Side38/60, fresh moving cape and complete visual/loop review |
+| Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
 | Greeting troops | Complete source audition and five native orders defined | Correct right forearm contact, saved actor, forward movie and five stepped orders, fresh quiet cape |
-| Overhead attack | V8 actual15-phase diagnostic refused weapon matrix mismatch at7.5; no saved actor | Resolve exact mismatch, complete contact checks, actor, movie and fresh attack cape |
-| Sweep attack | Complete177-phase fit with precise grip; actual rigid helmet/collar gate clear | Full native geometry checks, saved actor, movie and fresh attack cape |
+| Overhead attack | Numerical guide failure retained; changed-finger canary passes; V10 capture stopped at throat tessellation | Actual V12 polygon/precision capture, complete181-phase check, actor/movie and fresh attack cape |
+| Sweep attack | Complete177-phase mathematical fit; G39 native capture stopped after10 poses with six critical elbow/bracer contacts | Resolve actual contacts, complete native checks, actor/movie and fresh attack cape |
 | Right diagonal attack | Rejected old adapted path preserved; corrected current curve clears actual rigid helmet/collar over181 phases | Full native checks, actor, source-path visual comparison, movie and fresh attack cape |
-| Death and held final pose | Complete325-phase bounded arm/release plan; current rigid floor failures and source30Hz/cloth60Hz mismatch identified | Actual source/floor witness, duration-preserving clock conversion/ground-aware adaptation, native checks, actor/movie and grounded cape |
+| Death and held final pose | Actual original source/floor witness and exact802-curve duration-preserving retime proof complete;414/649 current native floor poses observed |235-phase exact tail and final holds, part-specific ground correction, saved actor/movie and grounded cape |
 
 The live state is [PROGRESS.json](PROGRESS.json). No source-time preview is a
 claim of final game timing. Greetings use one 48-pose bank in five different
@@ -38,9 +38,17 @@ Its complete rear-quarter view is also available at
 `D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/completed_view_rear_quarter/calm_walk_source_rear_quarter.mp4`.
 Root inspected all three chronological sheets covering all60 decoded frames:
 the complete stride, original armor/cloth and one-handed mace remain present,
-with no obvious large arm/mesh disappearance in this angle. The side view
-retains38 of60 native PNGs after an external-memory reserve stop; it is not
-represented as a complete movie. Exact source inputs stayed unchanged.
+with no obvious large arm/mesh disappearance in this angle.
+
+The complete side view is at
+`D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/right_side/calm_walk_source_right_side.mp4`.
+G27 resumed the exact frozen bank's missing22 side frames and completed all180
+requested PNGs. Root opened all three chronological side sheets covering all60
+decoded frames: the whole stride, armor, purple cloth and mace grip remain
+present without obvious gross limb disappearance. Exact source inputs stayed
+unchanged. The specific shoulder contacts, fresh cape and author verdict remain
+open. All three movies and transport receipts are indexed by the bank's
+`review/MEDIA.json`.
 
 The complete front-quarter inspection body movie is available at
 `D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4`.
@@ -58,6 +66,12 @@ here only after native capture, transport verification and chronological review.
 Derived MP4s and frame sheets stay on D:. No GIFs, game launches or installation
 changes are part of this review task.
 
+The calm walk's labeled three-angle overview is at
+`D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4`.
+It stacks the original views at their original size and time, with a separate
+label strip. All180 decoded panels were compared against the native PNGs.
+It is a body-only motion review and contains no newly simulated cape.
+
 ## Progress means evidence
 
 Preparation, native build, reopened checks, fresh cloth, complete pixels and
@@ -65,3 +79,8 @@ author approval are distinct steps. Code or a numerical hand path does not
 mean an animation is done. A partial audit is retained with its actual coverage;
 a resource stop cannot be presented as a completed pass. Narrow API/dependency
 corrections retain the original failed case and use a newly frozen bank.
+
+At the latest checkpoint, four new complete view movies exist: calm front,
+rear and side, plus inspection front. The calm overview combines those three
+existing views. No new complete greeting, rest, attack or death movie is yet
+available. Original R38 carry-walk approval remains separate and preserved.
