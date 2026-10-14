@@ -576,7 +576,6 @@ class FastFitter:
                 require(self.resource_ledger.active is not None and self.resource_ledger.active['phase'] == 'fit'
                         and self.resource_ledger.active['stage'] == BUDGETS.index(requests[0]['budget']),
                         'Fitter requires exact active canonical stage lease before batch writes')
-            self.resource_ledger.check()
             raw_upper = (limits['maximumInputBytes'] + limits['maximumOutputBytes'] + 1024 ** 2 + 8192)
             self.resource_ledger.ensure_write(2 * raw_upper + 65536 + 4096, 5, 1)
         budget = requests[0]['budget']

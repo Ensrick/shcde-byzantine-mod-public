@@ -58,11 +58,18 @@ class WalkValidation:
         root = Path(root)
         require('..' not in root.parts, 'Resource path traversal refused')
         self.root = Path(os.path.abspath(root))
+        self.root_components = tuple(os.path.normcase(part) for part in self.root.parts)
         self.directories, self.active, self.used = {}, False, False
         self.thread, self.process = threading.get_ident(), os.getpid()
 
+    def within_root(self, path):
+        parts = path.parts
+        return (len(parts) >= len(self.root_components)
+                and tuple(os.path.normcase(part) for part in parts[:len(self.root_components)])
+                == self.root_components)
+
     def stamp(self, path, info):
-        owned = path == self.root or path.is_relative_to(self.root)
+        owned = self.within_root(path)
         #Outside ancestors may have unrelated child activity. Their identity,
         #directory type and reparse status matter, not their child timestamps.
         return (info.st_ino, info.st_dev, info.st_mode, info.st_mtime_ns if owned else None,
@@ -99,7 +106,7 @@ class WalkValidation:
         path = Path(path)
         require('..' not in path.parts, 'Resource path traversal refused')
         path = Path(os.path.abspath(path))
-        require(path == self.root or path.is_relative_to(self.root), 'Walk validation root escape')
+        require(self.within_root(path), 'Walk validation root escape')
         #A directory in this ticket already had its entire chain validated.
         #Do not reconstruct that chain when the immediate parent is known.
         parts = (path,) if path.parent in self.directories else (*reversed(path.parents), path)
@@ -151,6 +158,14 @@ def parse(data):
 
 def relative(root, path, _walk=None):
     root, path = walk_path(root, _walk), walk_path(path, _walk)
+    if _walk is not None:
+        root_components = (_walk.root_components if root == _walk.root
+                           else tuple(os.path.normcase(part) for part in root.parts))
+        parts = path.parts
+        require(len(parts) > len(root_components)
+                and tuple(os.path.normcase(part) for part in parts[:len(root_components)])
+                == root_components, 'Resource output escape')
+        return '/'.join(parts[len(root_components):])
     require(path.is_relative_to(root) and path != root, 'Resource output escape')
     return path.relative_to(root).as_posix()
 
@@ -163,6 +178,11 @@ def portable(value):
 
 class WindowsAllocation:
     """Read-only filesystem APIs; no silent length-only fallback."""
+    class Standard(ctypes.Structure):
+        _fields_ = [('AllocationSize', ctypes.c_int64), ('EndOfFile', ctypes.c_int64),
+                    ('NumberOfLinks', ctypes.c_uint32), ('DeletePending', ctypes.c_ubyte),
+                    ('Directory', ctypes.c_ubyte)]
+
     def __init__(self):
         require(os.name == 'nt', 'Allocated-stage production requires Windows allocation metadata')
         self.kernel = ctypes.WinDLL('kernel32', use_last_error=True)
@@ -180,13 +200,9 @@ class WindowsAllocation:
 
     def allocated(self, path, _walk=None):
         import msvcrt
-        class Standard(ctypes.Structure):
-            _fields_ = [('AllocationSize', ctypes.c_int64), ('EndOfFile', ctypes.c_int64),
-                        ('NumberOfLinks', ctypes.c_uint32), ('DeletePending', ctypes.c_ubyte),
-                        ('Directory', ctypes.c_ubyte)]
         path = walk_path(path, _walk)
         with path.open('rb') as stream:
-            info = Standard()
+            info = self.Standard()
             require(self.kernel.GetFileInformationByHandleEx(msvcrt.get_osfhandle(stream.fileno()), 1,
                                                             ctypes.byref(info), ctypes.sizeof(info)),
                     'File allocation metadata query failed; no length-only fallback')
@@ -233,8 +249,9 @@ def observe(root, api, unit, entry_reserve, _walk=None):
                                    else relative(root, Path(folder) / name, _walk))
         for name in filenames:
             path = walk_path(Path(folder) / name, _walk)
-            require(path.is_file() and path.stat().st_nlink == 1, 'Owned copied file/alias differs')
-            size = path.stat().st_size
+            info = path.stat()
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'Owned copied file/alias differs')
+            size = info.st_size
             logical += size
             actual_allocation = (api.allocated(path, _walk) if _walk is not None and isinstance(api, WindowsAllocation)
                                  else api.allocated(path))
