@@ -33,11 +33,13 @@ and approval records remain the authority for each source/action. Parent work it
    setup through both styles and saber/lance loadouts. R104 complete relaxed saber
    idle and R105 complete attentive saber idle are author approved. R106 is
    author REJECTED: arm too far out; sword lowered using axial twist/rotation.
-   R107 complete correction is ready for author review: arm settles beside hip,
+   R107 complete correction is author approved2026-10-14: arm settles beside hip,
    one measured forward wrist hinge; original forearm and shoulder axial fixed.
    Full paused side looks/recovery;577 candidate/reopened poses and all three
    complete native loops self-reviewed, no hand/quiver or metal-cuff crossings
-   at recorded samples. See design_r107/CURRENT_REVIEW.json.
+   at recorded samples. See design_r107/AUTHOR_APPROVAL_2026-10-14.json.
+   Next: carry approved rest/alert idles to the remaining scale-mail and lance
+   versions, then review slow riding and full-speed riding on the corrected outfit.
    Read design_r107/INCIDENT.json; failed native/media/archive remain frozen.
    Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
    Start with rest/alert idles

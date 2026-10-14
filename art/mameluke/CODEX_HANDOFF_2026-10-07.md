@@ -14,8 +14,8 @@ fingers/mesh/materials/rig/guards unchanged. Old actual native contract RED,
 577 candidate/reopened poses GREEN;37 fixed cuff and19 saber/hand-gear samples
 per pass clear metal/new gear crossing. Known original lining/underarm OPEN.
 22 native proofs (held rest at1.7/4.8s), all216 decoded phases in three complete
-loops and two matched before/after stills self-reviewed. Current native/review
-needs author verdict; all other unit/style/loadout/bow/coats/export/game gates
+loops and two matched before/after stills self-reviewed. Current native/review is author approved2026-10-14; exact quote and scope in
+ design_r107/AUTHOR_APPROVAL_2026-10-14.json. Other unit/style/loadout/bow/coats/export/game gates
 remain open. Owned CodexArt design_r107/review/index.html; no game/desktop or
 Downloads changes. Read current record before following older R106 proposals.
 
