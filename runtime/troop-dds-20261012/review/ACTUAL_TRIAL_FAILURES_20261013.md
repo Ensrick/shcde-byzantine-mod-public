@@ -209,3 +209,49 @@ sprite/loader modules and quality/resource limits remain unchanged.
 
 The retry still requires fresh output, journal and execution-approval identities.
 No DDS is installed. Issue #60 remains open.
+
+## C2 actual shared-tree settlement failure
+
+The corrected launcher passed independent review with three focused guard
+checks, ten runtime path declarations and 66 stable held inputs; receipt:
+`47bf266b3a47df08ca2566e5958718ceb6986544711a1b41c24a9e98637a163d`.
+Its actual run passed the missing-parent boundary, started its owned child,
+completed original preflight in 109.656 seconds, and copied the shared tree.
+It then exited 1 at settlement, before any encoder or fitter started.
+
+The actual lease admitted 1,483 files but observed a delta of 1,485. The generic
+producer correctly reserves the 1,481 artwork files plus its two metadata
+files. The private trial wrapper additionally writes `LIMITED_TRIAL_SCOPE.json`
+and `PRIVATE_TRIAL_DISK_PLAN.json` without declaring those two files in its
+shared-tree lease. Exactly that file-count predicate failed. Directory delta
+328 matched its allowance; logical delta 6,428,507,652 bytes stayed below
+6,770,685,736, and allocated delta 8,333,881,344 stayed below 8,675,729,757.
+Global quota and free reserve also passed. No resource limit was breached.
+
+Preservation receipt:
+`be52b56c7a7a0c2af6a22655c45cae558162ab9063f0e468f02a8baa554c8448`.
+All 5,294 external pins matched. Owned-job quiescence reported zero active
+processes. Subject peak working set was 78,372,864 bytes, subject peak commit
+68,874,240, and job peak commit 70,365,184. External supervisor exit was
+observed after 465.719 seconds and closure after 477.719, without a deadline.
+Copy duration remains unknown because the timing assignment follows the failed
+settlement. These timings do not establish a throughput improvement.
+
+The next private-only correction must declare those exact two trial metadata
+files and their actual serialized-byte ceilings before admission. Preserve the
+generic producer/resource code, all limits, failed output and journals. Use the
+actual admission/settlement implementation for old RED, corrected GREEN and
+unexpected-extra-file refusal. Fresh trial identities and execution approval
+remain required. Complete conversion and installation remain pending.
+
+The private C3 correction passed independent source and actual ledger review;
+final receipt:
+`10477656589a15f7ece3d83b3d925fe97bef4981a4ec5d72d22df965b44c96be`.
+It reserves the two literal filenames before either write, using the actual
+producer JSON serialization. Their ceilings are 665 and 1,129 bytes: exactly
+two additional slots, 1,794 logical bytes and zero additional directories.
+Generic producer/resource code and every quota, reserve, quality and time
+limit remain unchanged. Actual controlled old RED/new GREEN, unexpected-third
+file refusal and byte-overflow refusal passed. Ten runtime paths were audited;
+102 held review/composition inputs matched and all handles closed. The fresh
+actual C3 run has started; its conversion/resource result remains pending.
