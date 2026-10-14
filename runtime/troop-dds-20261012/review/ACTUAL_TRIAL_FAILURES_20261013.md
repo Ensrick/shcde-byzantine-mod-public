@@ -664,3 +664,22 @@ the exact registered transient/archive witness and all genuine file refusals.
 No restart, repair import, changed quality bound or wider resource cap was
 authorized by these results. A scoped candidate and focused old/new regression
 are being prepared; complete conversion and all final gates remain pending.
+
+The sealed private footprint candidate9515de5b, handoff0f705d67, now passes31
+focused controls (eddcd13c). Actual old/new sampler methods also reproduce
+old guard failure and new exact aw32 archive witness success on a real
+regular/nlink0/attributes32 observation, charging all17 observed bytes. The
+new branch requires regular enumeration and stat, no forbidden attributes,
+zero links and the unchanged exact transient witness. Compression, sparse,
+reparse, multiple-link, nonregular, unregistered and missing/invalid-proof
+cases still refuse. Leaf refusal diagnostics include bounded root-relative
+filename and sampled metadata; nonleaf messages remain unchanged.
+
+Independent review46421ecb checked the complete78-line diff and inverse AST,
+31 recorded focused results and live old/new evidence;20 locked inputs stayed
+stable and all handles closed. Original witnesses, registrations, source69 and
+resource/quality caps are unchanged. Root reviewed the same complete diff and
+confirmed the final candidate/handoff hashes. This accepts the private guard
+candidate, not a causal verdict on C3 or a complete corpus. Fresh C4 controller
+binding, current no-write preflight, root GO and the unchanged final gates
+remain required before another actual conversion can be credited.
