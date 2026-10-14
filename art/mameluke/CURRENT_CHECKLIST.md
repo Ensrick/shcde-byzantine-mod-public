@@ -24,8 +24,10 @@ and approval records remain the authority for each source/action. Parent work it
    and inherited lining overlaps remain open separately. All earlier natives and
    historical receipts are preserved.
 2. **Current-model animation bank:** carry the corrected hand and latest outfit
-   setup through both styles and saber/lance loadouts. R104 now adopts the existing
-   approved relaxed saber idle onto R103; native author review will follow.
+   setup through both styles and saber/lance loadouts. R104 complete relaxed saber
+   idle on R103 is ready for native author review: three full loops and ten stills,
+   289 source and 289 saved checks. Original geometry/colors/fingers/grips retained.
+   Its lining contacts172→175 remain an open clearance check, not a passed gate.
    Start with rest/alert idles
    and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
    approved complete source motion; do not recreate already approved clips.
@@ -57,7 +59,7 @@ action. They prevent stale summary rows from sending us back to redo good motion
 
 | Source family | Existing record | Current-model adoption |
 |---|---|---|
-| Saber/lance relaxed idles | R74 approved | Open; R98 scale saber carrier preserved |
+| Saber/lance relaxed idles | R74 approved | R104 current lamellar saber ready for author review; R98 scale carrier preserved; remaining styles/loadout open |
 | Saber/lance attentive idles | R77/R78 approved | Open; R99/R101/R102 saber carrier preserved |
 | Saber/lance slow walk | R82/R83 approved | Open; R98 scale saber carrier preserved |
 | Saber/lance full-speed riding | R76/R84 approved | Open |

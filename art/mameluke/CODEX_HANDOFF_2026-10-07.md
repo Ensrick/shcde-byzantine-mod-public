@@ -1,14 +1,22 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Current R104 — relaxed saber idle adoption, 2026-10-13
+## Current R104 — complete relaxed saber idle ready for review, 2026-10-13
 
 The author approved the shown R103 local cuff: “Yeah, it looks good, get started
 on the next thing.” See its new exact-scene approval record. Preserve the R103
 native and historical receipts. R104 adopts the complete compatible R98 relaxed
 saber action, whose motion comes from approved R74, onto the unchanged current
 lamellar outfit. Same native rest/control/attachment frames are required. It does
-not recreate motion or edit fingers. Complete saved replay and multi-angle native
-review precede the next action. Parent unit and all wider gates remain open.
+not recreate motion or edit fingers. Native `3199f535…` passes289 whole-source and
+289 saved phases, with all original128 meshes/478 shaders/116 packed images/28
+actions/3 rigs and40 finger bases protected. Separate saved binding/visibility/
+modifier/parent guard passes. Three complete3.6s production loops and ten static
+proofs are self-reviewed; see `design_r104/SELF_REVIEW.json` for actual limits.
+Review is in owned CodexArt `design_r104/review/index.html`, not Downloads.
+Metal cuff clears at37 phases. Lining regression172→175 remains explicitly OPEN,
+as does the original underarm opening; failed count gates are preserved, not passed.
+No geometry changes or hidden vertices to conceal these contacts. Author action
+review is pending. Parent unit and all wider gates remain open.
 
 ## R103 local lamellar fit — shown fit approved, 2026-10-13
 
