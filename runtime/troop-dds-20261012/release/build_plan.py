@@ -173,6 +173,30 @@ def archive_codec_dds(source, output, receipt, item, game, method='deflated'):
     return proof
 
 
+def measurement_proof_artifacts(inputs, game, output):
+    """Collect the single exact same-host companion without running its workers."""
+    proof_path = pinned(inputs['measurementProof'])
+    if proof_path.is_relative_to(game) or output.is_relative_to(proof_path.parent):
+        raise RuntimeError('Measurement proof must be an immutable separate private root')
+    proof = t.read(proof_path)
+    if (proof.get('schema') != 'troop_same_host_measurement_artifacts/1'
+            or proof.get('measurementSHA256') != inputs['measurement']['sha256']
+            or set(proof.get('receipts', {})) != {'build', 'tiny', 'buildExecution', 'sourceExport', 'execution'}):
+        raise RuntimeError('Exact same-host actual measurement proof required')
+    binding = {'source': 'evidence/measurement/proof.json',
+        'sha256': inputs['measurementProof']['sha256'], 'bytes': proof_path.stat().st_size}
+    artifacts = [(proof_path, binding['source'], binding['sha256'], False)]
+    for declaration in [*proof['receipts'].values(), *proof['artifacts'].values()]:
+        if (set(declaration) != {'source', 'bytes', 'sha256'} or type(declaration['bytes']) is not int
+                or declaration['bytes'] < 0 or not declaration['source'].startswith('evidence/measurement/')):
+            raise RuntimeError('Exact measurement companion source/bytes/SHA declaration required')
+        source = t.secure(proof_path.parent, declaration['source'])
+        if source.stat().st_size != declaration['bytes'] or t.sha(source) != declaration['sha256']:
+            raise RuntimeError('Actual measurement companion byte identity differs')
+        artifacts.append((source, declaration['source'], declaration['sha256'], False))
+    return binding, artifacts
+
+
 def prepare(repo, inputs_path, output, link_dds=False):
     repo, inputs_path, output = map(canonical, (repo, inputs_path, output))
     inputs = t.read(inputs_path)
@@ -309,6 +333,10 @@ def prepare(repo, inputs_path, output, link_dds=False):
     failure = mask_receipt['failureEvidence']
     artifacts.append((t.secure(mask_path.parent, failure['source']),
                       'evidence/mask-channels/' + failure['source'], failure['sha256'], False))
+    # One concrete companion packages already captured actual build/test/run/raw logs.
+    # No decoder or worker is executed by the builder or scalar consumer.
+    measurement_proof_binding, measurement_artifacts = measurement_proof_artifacts(inputs, game, output)
+    artifacts.extend(measurement_artifacts)
     for name, row in (('transform', inputs['transform']), ('adapter', inputs['adapter']), ('measurement', inputs['measurement'])):
         artifacts.append((pinned(row), 'evidence/' + name + '.json', row['sha256'], False))
     artifacts.append((conversion_path, 'mapping.json', inputs['conversion']['sha256'], False))
@@ -391,7 +419,8 @@ def prepare(repo, inputs_path, output, link_dds=False):
                 'conversionMapping': conversion_binding, 'evidence': {'conversion': conversion_binding,
                     'loader': {'source': 'evidence/loader.json', 'sha256': t.sha(output / 'evidence/loader.json')},
                     'maskChannels': mask_binding,
-                    'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']}}}
+                    'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']},
+                    'measurementProof': measurement_proof_binding}}
         if native_binding is not None:
             plan['evidence']['corpusNative'] = native_binding
         if installation_binding is not None:

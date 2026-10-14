@@ -26,10 +26,19 @@ import zipfile
 REL = 'runtime/troop-dds-20261012'
 PROVIDERS = {'ByzantinePreview', 'ByzantineUnits', 'ByzantineIconBearerController',
              'ByzantineBorderRiderActions', 'ByzantineTeamHeraldry', 'ByzantineMountedHybrid'}
+COVERAGE_MANIFEST = 'art/vanguard/COVERAGE.json'
+COVERAGE_MANIFEST_SHA = 'e3b65d722355e60b0e0a49c913930afc14f91728111b4ff046d6fb95ea793257'
+COVERAGE_FILES = ('tools/art_coverage/coverage_gate.py', 'tools/art_coverage/registry.json', COVERAGE_MANIFEST,
+    'art/hoplite/CARRIER_SKIRMISHER.md', 'art/vanguard/APPROVALS.md',
+    'art/vanguard/animation_review/GAME_STATE_CHECKLIST.md', 'art/vanguard/game_ready_r122/atlas_audit.json',
+    'art/vanguard/game_ready_r137/src/UnitsPlugin.cs', 'art/vanguard/game_ready_r138/install_receipt.json',
+    'art/vanguard/game_ready_r139/src/UnitSprites.cs', 'docs/issues/vanguard-legacy-art-20261012/EVIDENCE.md',
+    'tools/art_coverage/evidence/ByzantineUnits-178aedb3.decompiled.excerpt.cs')
+_coverage_context = None
 EXTRA = ('tools/abi/AbiCheck/AbiCheck.csproj', 'tools/abi/AbiCheck/Program.cs',
          'tools/abi/install_abi_migration.py', 'tools/game_install/install_lock.py',
          'runtime/startup-hash-20261012/FastHash.cs', 'runtime/startup-art-20261012/DeferredArt.cs',
-         'tools/dependencies/check_script_extender.ps1')
+         *COVERAGE_FILES, 'tools/dependencies/check_script_extender.ps1')
 SUFFIXES = ('.cs', '.csproj', '.py', '.md', '.json', '.ps1', '.props', '.targets', '.h', '.cpp')
 MANIFEST_SUFFIXES = {'.json', '.tsv', '.sha256'}
 RESERVE_BYTES = 1024 * 1024 * 1024
@@ -517,7 +526,7 @@ def check_assets(stage, plan, baseline):
     if metadata_targets != required_metadata:
         raise RuntimeError('Changed metadata set differs from committed registry audit')
     check_conversion_reports(stage, plan, mapping, registry_audit, baseline, art)
-    expected_evidence = {'conversion', 'loader', 'measurement', 'maskChannels'} | ({'corpusNative'} if native_binding is not None else set())
+    expected_evidence = {'conversion', 'loader', 'measurement', 'measurementProof', 'maskChannels'} | ({'corpusNative'} if native_binding is not None else set())
     if set(plan['evidence']) != expected_evidence:
         raise RuntimeError('Named conversion/loader/measurement/mask-channel receipts required')
     for name, evidence in plan['evidence'].items():
@@ -545,7 +554,357 @@ def check_assets(stage, plan, baseline):
                       ('measurement_project_source_sha256', 'ParserBench.csproj')):
         if measurement.get('inputs', {}).get(key) != sha(stage / 'src' / REL / 'measurement' / name):
             raise RuntimeError('Offline measurement source differs from committed export')
+    check_same_host_measurement(stage, plan, mapping, measurement, art)
     return protected, stack
+
+
+# Narrow scalar/provenance consumer; installed source insertion stays in transaction.py.
+MEASURE_SOURCES = ('measure.py', 'Program.cs', 'ParserBench.csproj', 'PngPreparation.cs', 'README.md',
+                   'tests/PngPreparationChecks.cs', 'tests/PngPreparationChecks.csproj', 'tests/same_host_checks.py')
+MEASURE_TESTED = {'worker': 'e88436378697a43993042c7f47e264fb72e0c74381760fd07188cacbf848e138',
+    'checks': '5c6d047701f2d9cc5907c4e30ad1bea10fac794aba523bf353cb20bb71feb41c',
+    'build': 'bd4f00f7e9f7d3340a0064f41523b54625e8576127f83a8508dabe3d0738a982',
+    'tiny': '83e6b0aa4a7e16c812cfaa4ce04d5bc8a53fd25d56e22cf4fe69ed121ec16827',
+    'buildExecution': '01d8794409d31a2325075f700dcc3b0da1e21721ba00e1ce41ced3aff60dda68',
+    'drawing': '44331612f7bdb7f4efe6656f9ccae4e9fe5dceddbf3c36c63393aaa96acb11cb',
+    'gdi': '74b8865cf4e7efa6c64e09623a406ef4d4688f2ce4badf4eb87257bcf63f687f',
+    'hashHelper': '0897f53df06917d3163ec64bd7004efcae1ae8333f1c191d835917a5a83189f0'}
+MEASURE_RUN_LIMITS = {'subjectSeconds': 1080, 'totalSeconds': 1200, 'closureReserveSeconds': 120,
+                      'processCommitBytes': 1073741824, 'jobCommitBytes': 2147483648}
+MEASURE_JOB_CORE = 'de71e9476ed529487618bd758db7a856c168047829bba247faa1c30c7519f69a'
+
+
+def measurement_require(value, reason):
+    if not value: raise RuntimeError('Same-host measurement: ' + reason)
+
+
+def measurement_int(value, positive=False):
+    measurement_require(type(value) is int and value >= (1 if positive else 0), 'exact nonnegative integer required')
+    return value
+
+
+def measurement_sha(value):
+    measurement_require(type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None, 'lowercase SHA64 required')
+    return value
+
+
+def measurement_number(value):
+    measurement_require(type(value) in (int, float) and math.isfinite(value) and value >= 0, 'finite nonnegative number required')
+    return value
+
+
+def measurement_path_key(value):
+    measurement_require(type(value) is str and Path(value).is_absolute() and '..' not in Path(value).parts,
+                        'absolute lexically canonical Windows path required')
+    return str(Path(value)).replace('\\', '/').casefold().rstrip('/')
+
+
+def measurement_stats(values):
+    values = sorted(values); n = len(values)
+    return {'samples': n, 'median': (values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2),
+            'p95_nearest_rank': values[math.ceil(.95 * n) - 1], 'minimum': values[0], 'maximum': values[-1]}
+
+
+def measurement_compare_stats(actual, expected):
+    measurement_require(type(actual) is dict and set(actual) == set(expected), 'summary fields differ')
+    measurement_int(actual['samples'], True)
+    measurement_require(actual['samples'] == expected['samples'] and all(math.isclose(measurement_number(actual[k]), v,
+        rel_tol=1e-9, abs_tol=1e-6) for k, v in expected.items() if k != 'samples'), 'raw summary reconstruction differs')
+
+
+def measurement_audit_json(path):
+    # Program.Hash redirects this exact source-pinned FastHash success notice
+    # to stderr; measure.child retains stdout+stderr in one immutable log.
+    lines = Path(path).read_text(encoding='utf-8').splitlines()
+    notice = 'startup-hash|provider=windows-bcrypt|algorithm=sha256|selftest=true|live_startup_verdict=pending'
+    measurement_require(len(lines) in (1, 2) and (len(lines) == 1 or lines[1] == notice), 'unexpected audit stdout/stderr record')
+    return json.loads(lines[0])
+
+
+def measurement_ref(stage, declaration, json_value=False):
+    measurement_require(type(declaration) is dict and set(declaration) == {'source', 'bytes', 'sha256'}, 'exact source/bytes/SHA reference required')
+    measurement_int(declaration['bytes']); measurement_sha(declaration['sha256'])
+    measurement_require(declaration['source'].startswith('evidence/measurement/'), 'measurement evidence namespace required')
+    path = secure(stage, declaration['source'])
+    measurement_require(path.stat().st_size == declaration['bytes'] and sha(path) == declaration['sha256'], 'companion byte/hash identity differs')
+    return bound_receipt(stage, declaration) if json_value else path
+
+
+def check_same_host_samples(mapping, measurement, art):
+    same = measurement.get('same_dotnet_host')
+    measurement_require(type(same) is dict and same.get('enabled') is True and same.get('immutable_read_handles_closed') is True,
+                        'final measurement needs same-host mode and actual closed input handles')
+    worker = measurement_sha(same.get('worker_sha256'))
+    measurement_require(worker == measurement['inputs']['worker_sha256'] == MEASURE_TESTED['worker'], 'actual tiny-tested worker required')
+    measurement_require(type(same.get('runtime')) is str and 1 <= len(same['runtime']) <= 80, 'bounded runtime name required')
+    rows = {r['source']: r for r in mapping['files']}
+    pages, scenarios = measurement.get('pages'), measurement.get('pagepair_scenarios')
+    measurement_require(type(pages) is list and type(scenarios) is list and 1 <= len(scenarios) <= 3
+                        and len(pages) == len(scenarios) * 2, 'one to three complete selected pairs required')
+    chosen = []; sources = []
+    for i, scenario in enumerate(scenarios):
+        pair = scenario.get('sources')
+        measurement_require(scenario.get('name') == 'selected-pair-' + str(i + 1) and type(pair) is list and len(pair) == 2
+                            and all(source in rows for source in pair), 'exact declared pair membership required')
+        colour, mask = [rows[source] for source in pair]
+        measurement_require(colour['role'] == 'colour' and mask['role'] == 'mask'
+                            and mask['source'] == colour['source'][:-4] + '_m.png'
+                            and tuple(colour[k] for k in ('logicalWidth', 'logicalHeight', 'width', 'height'))
+                                == tuple(mask[k] for k in ('logicalWidth', 'logicalHeight', 'width', 'height')), 'native same-source colour/mask pair differs')
+        layout = [[r['logicalWidth'], r['logicalHeight']] for r in (colour, mask)]
+        physical = [[r['width'], r['height']] for r in (colour, mask)]
+        for value in [*layout[0], *layout[1], *physical[0], *physical[1]]: measurement_int(value, True)
+        for dimensions in (scenario['logical_dimensions'], scenario['physical_dimensions']):
+            measurement_require(type(dimensions) is list and len(dimensions) == 2 and all(type(pair) is list and len(pair) == 2 for pair in dimensions), 'typed scenario layout required')
+            for dimension_pair in dimensions:
+                for value in dimension_pair: measurement_int(value, True)
+        measurement_require(scenario['logical_dimensions'] == layout and scenario['physical_dimensions'] == physical,
+                            'scenario exact logical/physical layout differs')
+        for key, value in (('original_rgba_base_level_bytes', sum(r['logicalWidth'] * r['logicalHeight'] * 4 for r in (colour, mask))),
+                           ('compressed_base_level_bytes', sum(r['payloadBytes'] for r in (colour, mask)))):
+            measurement_require(measurement_int(scenario[key]) == value, 'scenario byte math differs')
+        chosen.extend((colour, mask)); sources.extend(pair)
+    measurement_require(len(set(sources)) == len(sources) and len({r['target'] for r in chosen}) == len(chosen), 'duplicate selected source/target')
+    calibration = same.get('rgba_calibration')
+    measurement_require(type(calibration) is dict and set(calibration) == set(sources), 'calibration exact selected-source membership differs')
+    disk = same.get('disk_samples'); measurement_require(type(disk) is list and len(disk) == 2 * len(chosen), 'exact PNG/DDS disk sample membership required')
+    host, count, disk_paths, disk_sources = None, None, set(), set()
+    for index, (page, row) in enumerate(zip(pages, chosen)):
+        measurement_require(all(page[k] == row[k] for k in ('source', 'target', 'role', 'format')), 'selected page identity/order differs')
+        c = calibration[row['source']]
+        measurement_sha(c['rgba_sha256']); measurement_sha(c['pillow_imaging_sha256'])
+        measurement_require(measurement_int(c['rgba_bytes']) == row['logicalWidth'] * row['logicalHeight'] * 4
+                            and type(c['pillow']) is str and 1 <= len(c['pillow']) <= 80, 'calibration size/version differs')
+        samples = page['samples']; measurement_require(type(samples) is dict and set(samples) == {'png', 'dds'}, 'two preparation modes required')
+        for mode in ('png', 'dds'):
+            values = samples[mode]
+            measurement_require(type(values) is list and 4 <= len(values) <= 8, 'one initial plus three to seven warm samples required')
+            count = len(values) if count is None else count
+            measurement_require(len(values) == count, 'sample counts differ across pages/modes')
+            raw_disk = disk[2 * index + (mode == 'dds')]
+            expected_sha = row['oldSHA256' if mode == 'png' else 'newSHA256']
+            expected_bytes = art[row['source']]['bytes'] if mode == 'png' else row['payloadBytes'] + 148
+            measurement_require(type(raw_disk['source']) is str and type(raw_disk['sample']) is str
+                                and measurement_path_key(raw_disk['source']) != measurement_path_key(raw_disk['sample'])
+                                and measurement_path_key(raw_disk['source']) not in disk_sources
+                                and measurement_path_key(raw_disk['sample']) not in disk_paths and raw_disk['sha256'] == expected_sha
+                                and measurement_int(raw_disk['file_bytes']) == expected_bytes, 'ordinary sample/source identity differs')
+            measurement_require(raw_disk['source'].replace('\\', '/').endswith('/' + row['source' if mode == 'png' else 'target']), 'disk source is not exact mapped path')
+            disk_sources.add(measurement_path_key(raw_disk['source'])); disk_paths.add(measurement_path_key(raw_disk['sample']))
+            storage = raw_disk['storage']
+            measurement_require(storage['filesystem'] == 'NTFS' and storage['ntfs_compressed'] is False and storage['sparse'] is False
+                                and not measurement_int(storage['file_attributes']) & (0x800 | 0x200 | 0x400), 'compressed/sparse/reparse/non-NTFS sample')
+            for sample_number, sample in enumerate(values):
+                dimensions = (row['logicalWidth'], row['logicalHeight']) if mode == 'png' else (row['width'], row['height'])
+                measurement_require(sample.get('passed') is True and sample['schema'] == ('troop_png_dotnet_worker/1' if mode == 'png' else 'troop_dds_parser_worker/1')
+                    and sample['file_sha256'] == expected_sha and measurement_int(sample['file_bytes']) == expected_bytes
+                    and (measurement_int(sample['width'], True), measurement_int(sample['height'], True)) == dimensions
+                    and sample['ordinary_uncompressed_ntfs_sample'] is True and sample['final_serialization_peak_observed'] is False,
+                    'actual ordinary worker file/schema/layout/memory scope differs')
+                identity = tuple(sample[k] for k in ('worker_sha256', 'runtime_host_sha256', 'corelib_sha256', 'process_architecture', 'runtime'))
+                for digest in identity[:3]: measurement_sha(digest)
+                host = identity if host is None else host
+                measurement_require(identity == host and identity[0] == worker and identity[3] == 'X64' and identity[4] == same['runtime'], 'common worker/host/CoreLib/architecture differs')
+                if mode == 'png':
+                    measurement_require(sample['drawing_sha256'] == MEASURE_TESTED['drawing'] and sample['gdi_plus_sha256'] == MEASURE_TESTED['gdi']
+                        and measurement_int(sample['rgba_buffer_bytes']) == c['rgba_bytes'] and sample['rgba_sha256'] == c['rgba_sha256'], 'PNG decoder/calibration differs')
+                else:
+                    measurement_require(sample['format'] == row['format'] and sample['mode'] == 'native-compressed-no-decompression'
+                        and measurement_int(sample['payload_bytes']) == measurement_int(sample['parser_data_len']) == row['payloadBytes'], 'native compressed DDS parser differs')
+                label = 'first-observation-uncontrolled-not-cold' if sample_number == 0 else 'warm-requested-explicit-preread'
+                measurement_require(sample['cache_regime'] == label, 'cache label differs')
+                part = 'png_decode_ms' if mode == 'png' else 'parse_ms'
+                fields = ('read_ms', part, 'upload_preparation_ms', 'total_preparation_ms', 'child_wall_ms_including_process_start')
+                for key in fields: measurement_number(sample[key])
+                measurement_require(math.isclose(sample['total_preparation_ms'], sum(sample[k] for k in ('read_ms', part, 'upload_preparation_ms')),
+                                    rel_tol=1e-7, abs_tol=.001), 'preparation timer reconciliation differs')
+                for key in ('memory_before', 'memory_after', 'memory_after_disposal_before_serialization'):
+                    memory = sample[key]
+                    for field, value in memory.items(): measurement_int(value)
+                    for field in ('working_set_bytes', 'peak_working_set_bytes', 'private_commit_bytes', 'peak_commit_bytes'): measurement_int(memory[field], True)
+            expected_fields = {'read_ms', 'upload_preparation_ms', 'total_preparation_ms', 'child_wall_ms_including_process_start',
+                               'decode_or_parse_ms', 'peak_working_set_bytes', 'peak_commit_bytes'}
+            summary = page['warm_summary'][mode]; measurement_require(set(summary) == expected_fields, 'warm summary field set differs')
+            for field in expected_fields:
+                key = 'png_decode_ms' if mode == 'png' else 'parse_ms'
+                values_raw = [v[key if field == 'decode_or_parse_ms' else field] for v in values[1:]] if not field.startswith('peak_') else [v['memory_after_disposal_before_serialization'][field] for v in values[1:]]
+                measurement_compare_stats(summary[field], measurement_stats(values_raw))
+    measurement_require(disk_paths.isdisjoint(disk_sources), 'sample/source path collision')
+    return chosen, count, host
+
+
+def check_same_host_measurement(stage, plan, mapping, measurement, art):
+    chosen, count, host = check_same_host_samples(mapping, measurement, art)
+    same = measurement['same_dotnet_host']
+    measurement_require(same['png_preparation_source_sha256'] == sha(stage / 'src' / REL / 'measurement/PngPreparation.cs'), 'committed PNG preparation source differs')
+    proof = measurement_ref(stage, plan['evidence']['measurementProof'], True)
+    measurement_require(proof.get('schema') == 'troop_same_host_measurement_artifacts/1'
+        and proof['measurementSHA256'] == plan['evidence']['measurement']['sha256']
+        and set(proof['receipts']) == {'build', 'tiny', 'buildExecution', 'sourceExport', 'execution'}, 'exact actual measurement companions required')
+    receipts = {name: measurement_ref(stage, ref, True) for name, ref in proof['receipts'].items()}
+    for name in ('build', 'tiny', 'buildExecution'):
+        measurement_require(proof['receipts'][name]['sha256'] == MEASURE_TESTED[name], 'actual tested build/check/execution authority differs')
+    build, tiny, build_run, source_export, run = [receipts[name] for name in ('build', 'tiny', 'buildExecution', 'sourceExport', 'execution')]
+    measurement_require(build['schema'] == 'troop_dds_measurement_worker_build/1' and build['workerSHA256'] == MEASURE_TESTED['worker']
+        and build['pngChecksSHA256'] == MEASURE_TESTED['checks'] and build['gameStartedOrControlled'] is False,
+        'actual tested worker build differs')
+    actual_sources = {REL + '/measurement/' + name: sha(stage / 'src' / REL / 'measurement' / name) for name in MEASURE_SOURCES}
+    measurement_require(build['sourceInputs'] == actual_sources and all(source_export['sourceBindings'].get(k) == v for k, v in actual_sources.items())
+        and source_export['sourceCommit'] == build['sourceCommit'] == tiny['sourceCommit'] == build_run['sourceCommit']
+        and build['sourceExportReceiptSHA256'] == build_run['exportReceiptSHA256'] == proof['receipts']['sourceExport']['sha256']
+        and build_run['archiveSHA256'] == source_export['archiveSHA256'], 'committed eight-file source/build/export join differs')
+    measurement_require(tiny['schema'] == 'troop_same_host_measurement_checks/1' and len(tiny['checks']) == 8 and len(set(tiny['checks'])) == 8
+        and tiny['actualPngChecks']['schema'] == 'troop_png_preparation_checks/1' and measurement_int(tiny['actualPngChecks']['count']) == 20
+        and len(tiny['actualPngChecks']['checks']) == 20 and tiny['inputsBefore'] == tiny['inputsAfter']
+        and tiny['allOwnedReadHandlesClosed'] is True and tiny['pngWorker']['worker_sha256'] == host[0]
+        and tiny['ddsWorker']['worker_sha256'] == host[0], 'actual tiny native/test input closure differs')
+    for sample in (tiny['pngWorker'], tiny['ddsWorker']):
+        measurement_require(tuple(sample[k] for k in ('worker_sha256', 'runtime_host_sha256', 'corelib_sha256', 'process_architecture', 'runtime')) == host,
+                            'final host/runtime differs from actually tested common runtime')
+    measurement_require(build_run['schema'] == 'committed-same-host-measurement-build-controls/1'
+        and build_run['sourceInputsBefore'] == build_run['sourceInputsAfter'] and build_run['allImmutableReadHandlesClosed'] is True
+        and len(build_run['closeReturns']) == len(build_run['sourceInputsBefore'])
+        and all(type(value) is int and value == 1 for value in build_run['closeReturns']), 'actual tested build execution closure differs')
+    fixed = {'worker/ParserBench.dll', 'worker/ParserBench.deps.json', 'worker/ParserBench.runtimeconfig.json', 'worker/Pfim.dll',
+             'checks/PngPreparationChecks.dll', 'checks/PngPreparationChecks.deps.json', 'checks/PngPreparationChecks.runtimeconfig.json',
+             'tiny-png-checks.stdout', 'tiny-png.stdout', 'tiny-dds.stdout',
+             'execution/subject-closure.json', 'execution/controller-stdio.json', 'execution/go.json', 'execution/resource-envelope.py'}
+    logs = {f'page-{index}-{mode}-{sample}.log' for index in range(len(chosen)) for mode in ('png', 'dds') for sample in range(count)}
+    logs |= {f'audit-{mode}-{sample}.log' for mode in ('png', 'dds') for sample in range(count)} | {'audit-png-job.json', 'audit-dds-job.json'}
+    measurement_require(set(proof['artifacts']) == fixed | logs, 'exact worker/test/raw page+audit artifact membership differs')
+    files = {name: measurement_ref(stage, ref) for name, ref in proof['artifacts'].items()}
+    measurement_require(sha(files['worker/ParserBench.dll']) == build['workerSHA256'] and sha(files['checks/PngPreparationChecks.dll']) == build['pngChecksSHA256']
+        and sha(files['worker/Pfim.dll']) == build['pfimSHA256'], 'actual binaries differ from tested build')
+    for name in fixed:
+        if name.startswith(('worker/', 'checks/')):
+            origin = str(Path(build['worker'] if name.startswith('worker/') else build['pngChecks']).parent / Path(name).name)
+            measurement_require(tiny['inputsBefore'].get(origin) == sha(files[name]), 'worker/test runtime companion differs from actual tested input closure')
+    for name, key in (('tiny-png-checks.stdout', 'actualPngChecks'), ('tiny-png.stdout', 'pngWorker'), ('tiny-dds.stdout', 'ddsWorker')):
+        measurement_require(read(files[name]) == tiny[key], 'raw tiny execution JSON differs')
+    measurement_require(run['schema'] == 'troop_same_host_measurement_execution/1' and type(run['exitCode']) is int and run['exitCode'] == 0
+        and run['sourceInputsBefore'] == run['sourceInputsAfter'] and run['sourceInputsBefore']
+        and run['allImmutableReadHandlesClosed'] is True and len(run['closeReturns']) == len(run['sourceInputsBefore'])
+        and all(type(value) is int and value == 1 for value in run['closeReturns'])
+        and run['resultSHA256'] == proof['measurementSHA256'], 'actual final measurement execution/input closure missing or differs')
+    measurement_require(run['producerSourceSHA256'] == sha(stage / 'src' / REL / 'measurement/run_final.py')
+        and run['resourceEnvelopeSHA256'] == MEASURE_JOB_CORE == sha(files['execution/resource-envelope.py'])
+        and run['limits'] == MEASURE_RUN_LIMITS and measurement_number(run['elapsedSeconds']) <= MEASURE_RUN_LIMITS['totalSeconds']
+        and type(run['jobHandleCloseReturn']) is int and run['jobHandleCloseReturn'] == 1
+        and run['gameStartedOrControlled'] is False and run['outputHandlesClosed'] is True,
+        'actual bounded execution producer/job/output closure differs')
+    for key in ('peakOwnedProcessCommitBytes', 'peakOwnedJobCommitBytes'):
+        cap = MEASURE_RUN_LIMITS['processCommitBytes' if key == 'peakOwnedProcessCommitBytes' else 'jobCommitBytes']
+        measurement_require(measurement_int(run['jobPeaks'][key], True) <= cap, 'final owned job peak exceeded')
+    for row in run['sampledProcessPeaks']:
+        measurement_int(row['pid'], True)
+        for key in ('observedOsPeakWorkingSetBytes', 'observedOsPeakCommitBytes'):
+            measurement_require(measurement_int(row[key], True) <= MEASURE_RUN_LIMITS['processCommitBytes'], 'observed owned process peak exceeded')
+    measurement_require(run['outerInputsBefore'] == run['outerInputsAfter'] and run['outerInputsBefore']
+        and all(run['sourceInputsBefore'].get(path) == value for path, value in run['outerInputsBefore'].items())
+        and len(run['outerCloseReturns']) == len(run['outerInputsBefore'])
+        and all(type(value) is int and value == 1 for value in run['outerCloseReturns'])
+        and len(run['outputCloseReturns']) == len(logs) + 3
+        and all(type(value) is int and value == 1 for value in run['outputCloseReturns']), 'outer/raw output input closure differs')
+    subject = read(files['execution/subject-closure.json'])
+    measurement_require(set(subject) == {'sourceInputsBefore', 'sourceInputsAfter', 'closeReturns', 'allImmutableReadHandlesClosed', 'exitCode', 'error'}
+        and all(subject[key] == run[key] for key in subject), 'actual subject closure raw receipt differs')
+    for name, key in (('subject-closure.json', 'subjectClosure'), ('controller-stdio.json', 'controllerStdio'), ('go.json', 'runSpecification')):
+        measurement_require(run[key] == {field: proof['artifacts']['execution/' + name][field] for field in ('bytes', 'sha256')},
+                            'execution companion seal differs')
+    go = read(files['execution/go.json'])
+    measurement_require(go['schema'] == 'troop_same_host_measurement_run/1' and go['executionApproved'] is True
+        and go['limits'] == MEASURE_RUN_LIMITS and go['argv'] == run['argv'] and go['runtimeBindings'] == run['runtimeBindings']
+        and all(run['outerInputsBefore'].get(path) == value for path, value in go['inputs'].items()), 'actual approved bounded caller/input pins differ')
+    before = {}
+    for path, value in run['sourceInputsBefore'].items():
+        key = measurement_path_key(path)
+        measurement_require(key not in before, 'aliased duplicate closed execution input')
+        before[key] = value
+        measurement_sha(value)
+    closed_digest = lambda path: before.get(measurement_path_key(path))
+    argv = run['argv']; measurement_require(type(argv) is list and len(argv) >= 20 and all(type(v) is str for v in argv)
+        and argv[2] == 'run' and argv.count('--same-dotnet-host') == 1 and '--audit-all-once' not in argv
+        and all(argv.count(key) == 1 for key in ('--worker', '--mapping', '--baseline', '--converted', '--out', '--dotnet', '--samples')),
+        'exact same-host final execution argv required')
+    argument = lambda flag: argv[argv.index(flag) + 1]
+    measurement_require(argument('--samples') == str(count - 1)
+        and closed_digest(argument('--mapping')) == plan['conversionMapping']['sha256']
+        and closed_digest(str(Path(argument('--baseline')) / 'index.json')) == plan['baselineIndexSHA256'],
+        'execution worker/mapping/baseline/sample pins differ')
+    runtime_bindings = run['runtimeBindings']
+    measurement_require(set(runtime_bindings) == {'worker', 'runtimeHost', 'corelib'}, 'three actual runtime input bindings required')
+    for name, expected in zip(('worker', 'runtimeHost', 'corelib'), host[:3]):
+        binding = runtime_bindings[name]
+        measurement_require(set(binding) == {'path', 'sha256'} and Path(binding['path']).is_absolute() and binding['sha256'] == expected
+            and closed_digest(binding['path']) == expected, 'actual runtime input closure differs')
+    script = run['measurementSource']
+    measurement_require(set(script) == {'path', 'sha256'} and script['path'] in argv and 'run' in argv
+        and script['sha256'] == measurement['inputs']['measurement_script_sha256']
+        and closed_digest(script['path']) == script['sha256'], 'actual committed measurement entry/input closure differs')
+    measurement_require(set(run['rawArtifacts']) == logs and all(run['rawArtifacts'][name] == {k: proof['artifacts'][name][k] for k in ('sha256', 'bytes')}
+        for name in logs), 'raw execution artifact closure differs')
+    measurement_require(runtime_bindings['worker']['path'] == argument('--worker'), 'execution worker path differs from measured runtime binding')
+    measurement_require(argv.count('--hash-helper') == 1 and measurement['inputs']['hash_helper_sha256'] == MEASURE_TESTED['hashHelper']
+        and closed_digest(argument('--hash-helper')) == MEASURE_TESTED['hashHelper'], 'actual native hash helper input closure differs')
+    for row in same['disk_samples']:
+        measurement_require(all(closed_digest(row[key]) == row['sha256'] for key in ('source', 'sample')),
+                            'actual selected source/sample input closure omitted')
+    imaging = [value for path, value in run['sourceInputsBefore'].items() if Path(path).name.startswith('_imaging.')]
+    measurement_require(len(imaging) == 1 and all(c['pillow_imaging_sha256'] == imaging[0] for c in same['rgba_calibration'].values()),
+                        'actual untimed calibration input closure differs')
+    for name, expected in (('System.Drawing.Common.dll', MEASURE_TESTED['drawing']), ('gdiplus.dll', MEASURE_TESTED['gdi'])):
+        measurement_require([value for path, value in run['sourceInputsBefore'].items() if Path(path).name.casefold() == name.casefold()] == [expected],
+                            'actual decoder dependency input closure differs')
+    for name in ('Image.py', 'PngImagePlugin.py'):
+        measurement_require(len([path for path in run['sourceInputsBefore'] if Path(path).name == name]) == 1,
+                            'actual untimed calibration module closure omitted')
+    measurement_require(closed_digest(argv[0]) == measurement_sha(measurement['inputs']['python_sha256']), 'actual Python execution input closure differs')
+    for name in ('ParserBench.deps.json', 'ParserBench.runtimeconfig.json', 'Pfim.dll'):
+        measurement_require(closed_digest(str(Path(argument('--worker')).parent / name)) == sha(files['worker/' + name]),
+                            'actual worker runtime companion input closure differs')
+    for name in ('measure.py', 'Program.cs', 'ParserBench.csproj', 'PngPreparation.cs'):
+        expected = actual_sources[REL + '/measurement/' + name]
+        matching = [value for path, value in run['sourceInputsBefore'].items() if path.replace('\\', '/').endswith('/measurement/' + name)]
+        measurement_require(matching == [expected], 'actual four-source execution input closure differs')
+    measurement_require([value for path, value in run['sourceInputsBefore'].items() if path.replace('\\', '/').endswith('/measurement/run_final.py')]
+        == [run['producerSourceSHA256']], 'actual committed runner execution input closure differs')
+    measurement_require(runtime_bindings['runtimeHost']['path'] == argument('--dotnet')
+        and all(measurement_path_key(row['source']).startswith(measurement_path_key(str(Path(argument('--baseline' if i % 2 == 0 else '--converted')) / 'art')) + '/')
+                and measurement_path_key(row['sample']).startswith(measurement_path_key(str(Path(argument('--out')) / 'ordinary-ntfs-samples')) + '/')
+                for i, row in enumerate(same['disk_samples'])), 'actual native/original/sample root scope differs')
+    measurement_require(argv.count('--selection') <= 1, 'ambiguous selected-pair caller')
+    if '--selection' in argv:
+        measurement_require(closed_digest(argument('--selection')) is not None, 'selected-pair caller input omitted')
+    for index, page in enumerate(measurement['pages']):
+        for mode in ('png', 'dds'):
+            for sample, value in enumerate(page['samples'][mode]):
+                expected = {k: v for k, v in value.items() if k not in ('child_wall_ms_including_process_start', 'cache_regime')}
+                measurement_require(read(files[f'page-{index}-{mode}-{sample}.log']) == expected, 'raw measured JSON differs from result')
+    measurement_require(set(measurement['hash_audits']) == {'png', 'dds'}, 'selected-only separate audits required')
+    for mode in ('png', 'dds'):
+        audit = measurement['hash_audits'][mode]; values = audit['samples']
+        measurement_require(len(values) == count, 'audit sample count differs')
+        entries = [{'path': same['disk_samples'][2 * index + (mode == 'dds')]['sample'], 'sha256': row['oldSHA256' if mode == 'png' else 'newSHA256']} for index, row in enumerate(chosen)]
+        measurement_require(read(files[f'audit-{mode}-job.json']) == {'files': entries}, 'audit job exact sample membership differs')
+        bytes_per_sample = sum(row['file_bytes'] for row in same['disk_samples'][(mode == 'dds')::2])
+        measurement_require(measurement_int(audit['audited_bytes_per_sample']) == bytes_per_sample, 'audit byte scope differs')
+        for sample, value in enumerate(values):
+            measurement_require(measurement_audit_json(files[f'audit-{mode}-{sample}.log']) == {k: v for k, v in value.items() if k not in ('child_wall_ms_including_process_start', 'cache_regime')}, 'raw audit JSON differs')
+            measurement_require(value['schema'] == 'troop_dds_hash_worker/1' and value['passed'] is True
+                and value['provider'] == 'WindowsSha256' and measurement_int(value['stream_chunk_bytes']) == 4096
+                and value['helper_sha256'] == measurement['inputs']['hash_helper_sha256']
+                and measurement_int(value['audited_bytes']) == bytes_per_sample
+                and value['cache_regime'] == ('first-observation-uncontrolled-not-cold' if sample == 0 else 'warm-requested-explicit-preread'),
+                'actual separate full-content hash authority/cache/bytes differ')
+            measurement_require(len(value['files']) == len(entries), 'audit file membership differs')
+            for observed, entry, stored in zip(value['files'], entries, same['disk_samples'][(mode == 'dds')::2]):
+                measurement_require(observed['file'] == Path(entry['path']).name and observed['sha256'] == entry['sha256']
+                    and measurement_int(observed['bytes']) == stored['file_bytes'], 'audit file identity differs')
+                measurement_number(observed['elapsed_ms'])
+            measurement_number(value['total_ms'])
+            measurement_number(value['child_wall_ms_including_process_start'])
+        measurement_compare_stats(audit['warm_total_ms'], measurement_stats([v['total_ms'] for v in values[1:]]))
+
 
 
 def check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gates,
@@ -1906,7 +2265,14 @@ def required_source_paths(repo, commit):
                 not any(part in ('bin', 'obj', '__pycache__') for part in Path(p).parts)} | set(EXTRA)
     if not {REL + '/release/capture.py', REL + '/release/transaction.py', REL + '/release/build_plan.py'}.issubset(required):
         raise RuntimeError('Committed release sources incomplete')
-    return required
+    coverage = subprocess.check_output(['git', '-C', str(repo), 'ls-tree', '-r', '--name-only',
+                                        commit, '--', 'tools/art_coverage'], text=True, encoding='utf-8').splitlines()
+    original_manifest = subprocess.check_output(['git', '-C', str(repo), 'show', commit + ':' + COVERAGE_MANIFEST])
+    if (hashlib.sha256(original_manifest.replace(b'\r\n', b'\n')).hexdigest() != COVERAGE_MANIFEST_SHA
+            or not {'tools/art_coverage/coverage_gate.py', 'tools/art_coverage/registry.json'}.issubset(coverage)
+            or REL + '/release/dds_coverage.py' not in required):
+        raise RuntimeError('Exact retained-art transport contract and complete coverage sources required')
+    return required | set(coverage)
 
 
 def check_source(repo, stage, plan):
@@ -1914,7 +2280,7 @@ def check_source(repo, stage, plan):
     required = required_source_paths(repo, plan['sourceCommit'])
     if set(plan['sourceBindings']) != required:
         raise RuntimeError('Complete child/tool source inventory differs')
-    dirty_tools = subprocess.check_output(['git', '-C', str(repo), 'status', '--porcelain', '--', *EXTRA],
+    dirty_tools = subprocess.check_output(['git', '-C', str(repo), 'status', '--porcelain', '--', *EXTRA, 'tools/art_coverage'],
                                          text=True, encoding='utf-8')
     if dirty_tools.strip():
         raise RuntimeError('Shared executing tools must be committed and clean')
@@ -1925,7 +2291,7 @@ def check_source(repo, stage, plan):
         if (blob.replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n')
                 or b'\0' in blob or plan['sourceBindings'][relative] != binding):
             raise RuntimeError('Committed/export source differs: ' + relative)
-        if relative in EXTRA and (repo / relative).read_bytes().replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n'):
+        if (relative in EXTRA or relative.startswith('tools/art_coverage/')) and (repo / relative).read_bytes().replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n'):
             raise RuntimeError('Executing shared tool differs from reviewed export')
     if sha(__file__) != sha(frozen / REL / 'release/transaction.py'):
         raise RuntimeError('Execute the committed exported transaction guard')
@@ -2184,7 +2550,19 @@ def candidate_environment(stage, rows):
     return env
 
 
-def main():
+def _load_coverage_factory(stage, plan):
+    path = secure(stage / 'src', REL + '/release/dds_coverage.py')
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != plan['sourceBindings'][REL + '/release/dds_coverage.py']['exportSHA256']:
+        raise RuntimeError('Exported coverage factory binding changed before execution')
+    module = types.ModuleType('dds_coverage'); module.__file__ = str(path)
+    sys.modules['dds_coverage'] = module
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    return module
+
+
+def _main():
+    global _coverage_context
     ap = argparse.ArgumentParser()
     ap.add_argument('mode', choices=('verify', 'install', 'rollback'))
     ap.add_argument('--repo', required=True)
@@ -2202,7 +2580,6 @@ def main():
     stage, plan = planfile.parent, read(planfile)
     if stage.is_relative_to(game) or baseline.is_relative_to(game) or os.name != 'nt':
         raise RuntimeError('Windows promotion with staging/baseline outside game is required')
-    protected, stack = check_assets(stage, plan, baseline)
     if (a.installation_stack_baseline is None) != (a.installation_stack_hash is None):
         raise RuntimeError('Installation stack root/hash flags must be supplied together')
     if canonical_absolute(read(baseline / 'index.json')['game']) != game:
@@ -2210,6 +2587,12 @@ def main():
     plan_sha, review_sha = sha(planfile), sha(review)
     check_review(review, plan['sourceCommit'], plan_sha, plan['operationsSHA256'])
     check_source(repo, stage, plan)
+    if a.mode == 'rollback':
+        protected, stack = check_assets(stage, plan, baseline)
+    else:
+        factory = _load_coverage_factory(stage, plan)
+        _coverage_context = factory.create(repo, stage, planfile, baseline, review)
+        protected, stack = _coverage_context.protected, _coverage_context.stack
     install_baseline, protected, stack = installation_context(stage, plan, baseline,
         a.installation_stack_baseline, a.installation_stack_hash)
     if install_baseline.is_relative_to(game):
@@ -2227,6 +2610,11 @@ def main():
     substitutes = {r['target']: r['after'] for r in rows if Path(r['target']).suffix == '.dll'}
     backup, backup_started, began = None, False, False
     attempt = None
+    coverage_candidate = coverage_locked = coverage_installed = None
+    if a.mode != 'rollback':
+        candidate_dir = secure(stage, 'gates/coverage-candidate-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d-%H%M%S-%f'))
+        candidate_dir.mkdir(parents=True, exist_ok=False)
+        coverage_candidate = _coverage_context.check(game, 'candidate', candidate_dir)
     token = lock.acquire(str(game), 'Sol troop DDS 20261012', 'Exact reviewed DDS/metadata/loaders/PNG archives; preserve unrelated files')
     if not token:
         raise RuntimeError('Shared install lock held; no writes')
@@ -2314,8 +2702,9 @@ def main():
         before_abi, candidate_abi = abi('abi-before'), abi('abi-candidate', candidate=True)
         if sha(planfile) != plan_sha or sha(review) != review_sha:
             raise RuntimeError('Plan/review changed')
-        check_assets(stage, plan, baseline)
+        _coverage_context.revalidate()
         check_source(repo, stage, plan)
+        coverage_locked = _coverage_context.check(game, 'under-lock', attempt)
         if installation_context(stage, plan, baseline, a.installation_stack_baseline,
                                 a.installation_stack_hash) != (install_baseline, protected, stack):
             raise RuntimeError('Installation stack context changed during gated planning')
@@ -2346,6 +2735,7 @@ def main():
                   'installationStackBaseline': plan.get('installationStackBaseline'),
                   'backup': backup.relative_to(game).as_posix(), 'operations': rows,
                   'beforeABI': before_abi, 'candidateABI': candidate_abi,
+                  'artCoverage': _coverage_context.summary(coverage_candidate, coverage_locked),
                   'gameStartedOrControlled': False, 'liveAcceptance': 'pending author startup/artwork/gameplay verdict'}
         write(receipt_path, intent)
         write(backup / 'receipt.json', intent)
@@ -2370,6 +2760,10 @@ def main():
                 raise RuntimeError('Final rollback backup changed')
         if sha(receipt_path) != intent_sha or sha(backup / 'receipt.json') != intent_sha:
             raise RuntimeError('Owned rollback intent receipt changed; no overwrite')
+        coverage_installed = _coverage_context.check(game, 'installed', attempt, expect=coverage_locked)
+        coverage_summary = _coverage_context.summary(coverage_candidate, coverage_locked, coverage_installed)
+        _coverage_context.close()
+        _coverage_context = None
         receipt = {'schema': 'troop_dds_install_receipt/1', 'state': 'INSTALLED',
                    'installedAtUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                    'sourceCommit': plan['sourceCommit'], 'planSHA256': plan_sha, 'reviewSHA256': review_sha,
@@ -2380,6 +2774,7 @@ def main():
                    'executableFiles': len(stack), 'dependencyCurrency': currency,
                    'diskBudget': disk, 'gateDirectory': str(attempt),
                    'beforeABI': before_abi, 'candidateABI': candidate_abi, 'afterABI': final_abi,
+                   'artCoverage': coverage_summary, 'coverageReadHandlesClosed': True,
                    'gameStartedOrControlled': False, 'liveAcceptance': 'pending author startup/artwork/gameplay verdict'}
         write(receipt_path, receipt)
         write(backup / 'receipt.json', receipt)
@@ -2430,6 +2825,23 @@ def main():
     finally:
         if not lock.release(str(game), token):
             raise RuntimeError('Owned transaction lock release failed')
+
+
+def main():
+    global _coverage_context
+    first = None
+    try:
+        return _main()
+    except BaseException as error:
+        first = error
+        raise
+    finally:
+        if _coverage_context is not None:
+            try: _coverage_context.close()
+            except BaseException as cleanup:
+                if first is None: raise
+                first.add_note('Coverage final closure: ' + str(cleanup))
+            finally: _coverage_context = None
 
 
 if __name__ == '__main__':

@@ -287,8 +287,9 @@ class RefReader:
     """Reads cited files once per evaluation: repo files, the game folder, the manifest's folder and
     committed versions ('git:<rev>:<path>', read with git show). '~/' paths are never read."""
 
-    def __init__(self, repo, game, base):
+    def __init__(self, repo, game, base, committed_refs=None):
         self.repo, self.game, self.base, self.cache = Path(repo), game, base, {}
+        self.committed_refs = committed_refs
 
     def lines(self, loc):
         if loc in self.cache:
@@ -296,8 +297,11 @@ class RefReader:
         data = None
         try:
             if loc[0] == 'git':
-                p = subprocess.run(['git', '-C', str(self.repo), 'show', f'{loc[1]}:{loc[2]}'], capture_output=True)
-                data = p.stdout if p.returncode == 0 else None
+                if self.committed_refs is None:
+                    p = subprocess.run(['git', '-C', str(self.repo), 'show', f'{loc[1]}:{loc[2]}'], capture_output=True)
+                    data = p.stdout if p.returncode == 0 else None
+                else:
+                    data = self.committed_refs.get(f'git:{loc[1]}:{loc[2]}')
             else:
                 p = {'repo': lambda: self.repo / loc[1],
                      'game': lambda: Path(self.game) / loc[1] if self.game else None,
@@ -337,11 +341,11 @@ def all_refs(m):
     return out
 
 
-def check_refs(raw, spec, repo, game, base):
+def check_refs(raw, spec, repo, game, base, committed_refs=None):
     """Every citation exists and is long enough (listed when not); load-bearing ones must resolve to a
     durable file (repo, game folder or committed version, never '~/') and quotes must be at their lines,
     or the manifest is refused."""
-    rd = RefReader(repo, game, base)
+    rd = RefReader(repo, game, base, committed_refs)
     out = {'checked': 0, 'unresolved': [], 'beyondEndOfFile': [], 'localContext': [], 'loadBearing': 0,
            'fatal': [], 'repoFiles': []}
 
@@ -954,7 +958,11 @@ def parse_frames(text, sizes, max_slot, label):
     return normal, alt
 
 
-def load_bank(view, hasher, name, rel, file, atlas_unit, max_slot):
+def load_bank(view, hasher, name, rel, file, atlas_unit, max_slot, format_context=None):
+    if format_context is not None:
+        _require_format_context(format_context)
+    if format_context is not None and format_context.dds_mode:
+        return format_context.load_bank(sys.modules[__name__], view, hasher, name, rel, file, atlas_unit, max_slot)
     """AtlasManifest.ReadVerified / DemandLoader.Load (decompile 178aedb3 :1745-1880, :15341-15428) without
     decoding pixels: every check the loader makes before a bank is accepted. Any failure is a refusal."""
     label = f'bank {name} ({view.root}/{rel})'
@@ -1249,17 +1257,21 @@ def _finish_totals(t):
     return t
 
 
-def prepare(manifest_path, repo=REPO, game=None, manifest_bytes=None):
+def prepare(manifest_path, repo=REPO, game=None, manifest_bytes=None, format_context=None):
     """Everything the evaluation takes from the repository, read ONCE: manifest bytes, the validated spec,
     the provenance hash tables and the citation check. The installer re-uses this context for the
     post-write readback, so a later edit in the shared checkout cannot change what was certified (RU-3)."""
+    committed_refs = None
+    if format_context is not None:
+        _require_format_context(format_context)
+        committed_refs = format_context.history_refs()
     repo = Path(repo)
     mbytes = Path(manifest_path).read_bytes() if manifest_bytes is None else manifest_bytes
     raw = load_json(mbytes, f'manifest {Path(manifest_path).name}')
     spec = validate_manifest(raw)
     base = Path(manifest_path).resolve().parent
     current, legacy, info, fps = load_sources(spec, repo, game, base, Hasher())
-    refcheck = check_refs(raw, spec, repo, game, base)
+    refcheck = check_refs(raw, spec, repo, game, base, committed_refs)
     if refcheck['fatal']:
         raise GateError('load-bearing citation(s) do not hold: ' + '; '.join(refcheck['fatal'][:6]) +
                         (f' (+{len(refcheck["fatal"]) - 6} more)' if len(refcheck['fatal']) > 6 else ''))
@@ -1268,14 +1280,37 @@ def prepare(manifest_path, repo=REPO, game=None, manifest_bytes=None):
             'repo': repo, 'base': base}
 
 
-def evaluate_view(ctx, game, overrides=(), bundle=None):
+def _require_format_context(context):
+    # Explicit issued context only; the ordinary PNG gate never imports the DDS factory.
+    module = sys.modules.get('dds_coverage')
+    if module is None or type(context) is not getattr(module, 'DdsCoverageContext', None):
+        raise GateError('Unissued DDS transport format context')
+    try:
+        context.assert_issued()
+    except (RuntimeError, AttributeError) as error:
+        raise GateError('Unissued DDS transport format context: ' + str(error)) from None
+
+
+def _validate_format_context(context, game, ctx):
+    _require_format_context(context)
+    try:
+        context.assert_for_gate(Path(__file__), game, ctx)
+    except (RuntimeError, OSError, KeyError, TypeError, ValueError) as error:
+        raise GateError('DDS transport context refused: ' + str(error)) from None
+
+
+def evaluate_view(ctx, game, overrides=(), bundle=None, format_context=None):
     """Run the gate on one file view. Returns the report (exitCode 0 or 2); raises GateError for a refusal."""
+    if format_context is not None:
+        _validate_format_context(format_context, game, ctx)
     spec, current, legacy = ctx['spec'], ctx['current'], ctx['legacy']
     game = Path(game)
     if not game.is_dir():
         raise GateError(f'game folder {game} does not exist')
     hasher = Hasher()
     view = View(game, spec['installRoot'], overrides)
+    if format_context is not None:
+        format_context.filter_view(view)
     for a in view.applied:
         a['sha256'] = hasher.file(a['source'])
 
@@ -1288,16 +1323,16 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
     if len(found) != spec['expectedOverlayCount']:
         raise GateError(f'found {len(found)} overlay banks, expectedOverlayCount is {spec["expectedOverlayCount"]}')
 
-    base = load_bank(view, hasher, 'base', spec['base'], spec['file'], spec['atlasUnit'], spec['maxSlot'])
+    base = load_bank(view, hasher, 'base', spec['base'], spec['file'], spec['atlasUnit'], spec['maxSlot'], format_context)
     banks = [dict(base, kind='base', drawn=spec['baseDrawn'], ranges=spec['ranges'], fillFrom=None)]
     for o in spec['overlays']:
-        b = load_bank(view, hasher, o, f'{spec["overlayRoot"]}/{o}/{spec["file"]}', spec['file'], spec['atlasUnit'], spec['maxSlot'])
+        b = load_bank(view, hasher, o, f'{spec["overlayRoot"]}/{o}/{spec["file"]}', spec['file'], spec['atlasUnit'], spec['maxSlot'], format_context)
         banks.append(dict(b, kind='overlay', drawn=True, ranges=spec['ranges'],
                           fillFrom=base if spec['fill'] == 'base-into-null-overlay-slots' else None))
     for e in spec['extraBanks']:
         has_any = any(k.startswith(key(e['path']) + '/') for k in view.files)
         if has_any:
-            b = load_bank(view, hasher, e['name'], e['path'], e['file'], e['atlasUnit'], e['maxSlot'])
+            b = load_bank(view, hasher, e['name'], e['path'], e['file'], e['atlasUnit'], e['maxSlot'], format_context)
         elif e['absent'] == 'refuse':
             raise GateError(f'extra bank {e["name"]} ({e["path"]}) is missing')
         else:
@@ -1305,10 +1340,15 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
                  'manifestSha256': None, 'framesSha256': None, 'origin': []}
         banks.append(dict(b, kind='extra', drawn=e['drawn'], ranges=e['ranges'], fillFrom=None, maxSlot=e['maxSlot']))
 
-    for b in banks:
-        for p in b['pages']:
-            p['class'], p['sources'], p['via'] = classify_page(p, current, legacy)
-    apply_fingerprints(banks, ctx['fingerprints'])
+    if format_context is not None and format_context.dds_mode:
+        format_context.inherit_pages(banks)
+    else:
+        for b in banks:
+            for p in b['pages']:
+                p['class'], p['sources'], p['via'] = classify_page(p, current, legacy)
+        apply_fingerprints(banks, ctx['fingerprints'])
+        if format_context is not None:
+            for b in banks: format_context.original_bank(b)
     page_class, page_sha = {}, {}
     for b in banks:
         for p in b['pages']:
@@ -1340,6 +1380,8 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
     agg = {}            # range name -> aggregated slots over drawn banks (for the notice line)
     bank_reports = []
     sig = hashlib.sha256()
+    retained = hashlib.sha256() if format_context is not None else None
+    pages_by_key = {(b['name'], p['page']): p for b in banks for p in b['pages']} if retained is not None else None
     for b in banks:
         scope = {'base': 'base', 'overlay': 'overlays', 'extra': 'extra'}[b['kind']]
         max_slot = b.get('maxSlot', spec['maxSlot'])
@@ -1356,10 +1398,16 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
                         n = ('base', fb['normal'][s])
                     if a is None and s in fb['alt']:
                         a = ('base', fb['alt'][s])
+                a_is_alt = a is not None
                 a = a if a is not None else n   # draw hook (decompile :12408): Alternate[s] ?? Normal[s]
                 cn, sn, rn = slot_class(n, r['name']) if n else ('stock', None, None)
                 ca, sa, ra = slot_class(a, r['name']) if a else ('stock', None, None)
                 seq.append(f'{page_sha[n] if n else "-"}/{page_sha[a] if a else "-"}')
+                if retained is not None:
+                    retained.update(json.dumps([b['name'], r['name'], r['lo'], r['hi'], r['required'], b['drawn'], s,
+                        format_context.descriptor(pages_by_key, n, s, False),
+                        format_context.descriptor(pages_by_key, a, s, a_is_alt), cn, sn, rn, ca, sa, ra],
+                        sort_keys=True, separators=(',', ':')).encode())
                 n_cnt[cn] += 1
                 a_cnt[ca] += 1
                 for reason in (rn, ra):
@@ -1426,7 +1474,7 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
     exit_code = EXIT_PASS if failing == 0 else EXIT_RED
     used_interim = [c for c in spec['interim'] if applied_i[c['id']]]
     first = notice_line(spec, agg, exit_code, used_interim, applied_w)
-    return {
+    report = {
         'schema': REPORT_SCHEMA,
         'generatedAt': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
         'verdict': 'PASS' if exit_code == EXIT_PASS else 'RED', 'exitCode': exit_code, 'firstLine': first,
@@ -1451,6 +1499,9 @@ def evaluate_view(ctx, game, overrides=(), bundle=None):
         'gaps': spec['gaps'],
         'banks': bank_reports,
     }
+    if format_context is not None:
+        format_context.finish(report, retained.hexdigest())
+    return report
 
 
 def evaluate(manifest_path, game, overrides=(), repo=REPO, bundle=None):
@@ -1708,7 +1759,7 @@ def red_hint(ctx, game, overrides, report):
 
 
 def installer_check(repo, game, targets, overrides, phase, registry=None, require_committed=True,
-                    report_dir=None, expect=None):
+                    report_dir=None, expect=None, format_context=None):
     """Called by tools/abi/install_abi_migration.py. Runs the gate for each registered unit whose
     installRoot a planned target falls under; returns [] when no target touches a registered root.
     Raises GateError (the installer refuses) when the gate code or registry is uncommitted (any install:
@@ -1716,14 +1767,16 @@ def installer_check(repo, game, targets, overrides, phase, registry=None, requir
     a registered root, or an I/O step fails. A registered manifest that is missing, uncommitted, for
     another root or relying on uncommitted evidence is a REFUSED record. With expect (the under-lock
     records) the installed bytes are read back against the context certified under the lock."""
+    if format_context is not None:
+        _require_format_context(format_context)
     try:
         return _installer_check(Path(repo), Path(game), list(targets), overrides, phase, registry,
-                                require_committed, report_dir, expect)
+                                require_committed, report_dir, expect, format_context)
     except OSError as e:
         raise GateError(f'art coverage gate I/O error ({phase}): {e}') from None
 
 
-def _installer_check(repo, game, targets, overrides, phase, registry, require_committed, report_dir, expect):
+def _installer_check(repo, game, targets, overrides, phase, registry, require_committed, report_dir, expect, format_context):
     readback = expect is not None
     gate_commit = reg_sha = None
     if readback:
@@ -1739,7 +1792,7 @@ def _installer_check(repo, game, targets, overrides, phase, registry, require_co
             gate_commit = _git_head(repo, GATE_DIR)
         reg_path = Path(registry) if registry else repo / GATE_DIR / 'registry.json'
         try:
-            reg_bytes = reg_path.read_bytes()
+            reg_bytes = reg_path.read_bytes() if format_context is None else format_context.registry()
             entries = parse_registry(reg_bytes, reg_path)
         except (OSError, GateError) as e:
             raise GateError(f'art coverage registry unreadable ({reg_path}): {e}') from None
@@ -1762,7 +1815,8 @@ def _installer_check(repo, game, targets, overrides, phase, registry, require_co
                 if not mpath.is_file():
                     raise GateError(f'coverage manifest {e["manifest"]} for {e["installRoot"]} is missing; installs '
                                     'under that root are refused until it exists')
-                ctx = prepare(mpath, repo, game, manifest_bytes=mpath.read_bytes())
+                ctx = (prepare(mpath, repo, game, manifest_bytes=mpath.read_bytes()) if format_context is None
+                       else format_context.prepare(mpath, repo, game))
                 if key(ctx['spec']['installRoot']) != key(e['installRoot']):
                     raise GateError(f'{e["manifest"]} is for {ctx["spec"]["installRoot"]}, the registry says {e["installRoot"]}')
                 if require_committed:
@@ -1778,7 +1832,7 @@ def _installer_check(repo, game, targets, overrides, phase, registry, require_co
                     if dirty:
                         raise GateError('evidence the manifest relies on (load-bearing citations) is not committed, or '
                                         'is git-ignored:\n' + dirty)
-            report = evaluate_view(ctx, game, () if readback else overrides)
+            report = evaluate_view(ctx, game, () if readback else overrides, format_context=format_context)
         except GateError as err:
             report = refused_report(err, mpath, game)
         except (KeyError, TypeError, ValueError, AttributeError, IndexError) as err:
@@ -1793,7 +1847,8 @@ def _installer_check(repo, game, targets, overrides, phase, registry, require_co
                 report['manifestChangedSinceLock'] = text_sha(mpath.read_bytes()) != ctx['sha256']
             except OSError:
                 report['manifestChangedSinceLock'] = True
-        hint = red_hint(ctx, game, overrides, report) if (not readback and report['exitCode'] == EXIT_RED) else None
+        hint = ((red_hint(ctx, game, overrides, report) if format_context is None else format_context.hint(report))
+                if (not readback and report['exitCode'] == EXIT_RED) else None)
         rec = {'unit': e.get('unit') or report.get('manifest', {}).get('unit'), 'manifest': e['manifest'],
                'installRoot': e['installRoot'], 'phase': phase, 'exit': report['exitCode'], 'verdict': report['verdict'],
                'firstLine': report['firstLine'], 'hint': hint, 'manifestSha256': report.get('manifest', {}).get('sha256'),
