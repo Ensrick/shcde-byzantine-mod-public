@@ -1,0 +1,63 @@
+{
+  "issue": "X-MAMELUKE-01",
+  "status": "open",
+  "stage": "PROPOSED complete current lamellar attentive saber idle; author review pending",
+  "private_commit": "4a2613c4e2fe0b20356fd3b49eca990e52340d91",
+  "r104_author_quote": "Looks good, let's get the attentive idle ready next.",
+  "r104_approval": "../shcde-mameluke-design/art/mameluke/design_r104/AUTHOR_APPROVAL_2026-10-13.json",
+  "current_checklist": "../shcde-mameluke-design/art/mameluke/CURRENT_CHECKLIST.md",
+  "native_scene_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "native_unchanged": true,
+  "motion_source": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r78\\Mameluke_R78_Alert_Saber_Review.blend",
+    "sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+    "frames": [
+      1.0,
+      145.0
+    ],
+    "sample_count": 289,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013711046427488327,
+      "spine_02": 0.016005917452275753,
+      "spine_03": 0.015943318605422974,
+      "neck_01": 0.08279482719444786,
+      "Head": 0.08645394304403453
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r99\\_work\\idle_source.npz",
+    "cache_sha256": "2e36494ffc3d65730ddf7be364cc729bf135bb9f2ca71a70aaee2d2fa7ab8a08",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R78_Alert_Saber_Rider",
+      "Mameluke_R74_Relaxed_saber_AnimalArmature"
+    ]
+  },
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\review\\index.html",
+  "review_backup": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\Mameluke_R105_Attentive_Review_Backup.zip",
+  "review_backup_sha256": "8ca8eb2a5a9457e7e6c9a3a39d0163c511a2a4fef61e983e2466d26c9ecf3048",
+  "native_checkpoint": "../shcde-mameluke-design/art/mameluke/design_r105/source_checkpoint.json",
+  "checks": {
+    "fresh_saved_native_phases": 289,
+    "duration_seconds": 3.6,
+    "original_finger_bases": 40,
+    "protected_data": {
+      "meshes": 128,
+      "materials": 478,
+      "actions": 28,
+      "constraints": 3,
+      "rest": 3,
+      "images": 116
+    },
+    "native_images": 226,
+    "decoded_GIF_phases_per_view": 72,
+    "matched_relaxed_comparison_phases": 72,
+    "fixed_cuff_contact_samples": 37,
+    "metal_hand_crossings": 0,
+    "inherited_lining_hand_crossings": 170,
+    "native_original_archive_member_SHA_freshly_verified": true,
+    "review_backup_CRC_and_member_SHA_verified": true
+  },
+  "limits": "Complete static/decoded phase self-review, not real-time independent playback or author acceptance. Internal lining and original underarm opening remain OPEN; no continuous/all-body clearance claim. Other styles/loadouts/banks/variants/coats/bow/export/game remain open.",
+  "installed": false,
+  "game_or_desktop_used": false
+}
