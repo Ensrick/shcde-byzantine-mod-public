@@ -1,0 +1,109 @@
+# Native artwork conversion: actual trial failures
+
+Issue: [PERF-01 / GitHub #60](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/60).
+Status: **OPEN. No DDS package installed.** The author's earlier 50–60 second
+startup observation remains the live baseline. The conversion must preserve
+every original sprite, transparency and team-color check, and all resource
+limits. Tests do not launch the game or operate the desktop.
+
+## Preserved second atlas trial
+
+The original frozen producer was commit
+`f705509270349f0dff10b725a31161f37803b1b0`. Its single full-color-atlas trial
+completed input verification, the complete private tree copy and all six
+official encoding weights, then failed before the first fitting call.
+
+The private allowance adapter read `budget['configs']`; the production budget
+uses `budget['configurations']`. The manufactured fixture repeated the wrong
+field. The failed helper, fixture, caller, recipe and actual outputs remain
+preserved. The correction changes that one key. Eleven focused checks use the
+real frozen budget definitions and the actual engine with zero coordinates;
+they establish forwarding compatibility, not fitting or image quality.
+Independent receipt: `88423e5bafe59cc4f6b984d6ad8ec9761009747b961cb0624d9b02df0a938cd2`.
+
+The subject wrote its failed result and memory footer at 314.454 seconds.
+The external observer recorded supervisor exit at 900.078 seconds, exceeding
+the unchanged 900-second deadline. The final supervisor receipt and complete
+outer source closure are absent. The failed run preservation receipt is
+`837abfa765dc80840ce5b31fae2f2085f49b5eafd43082839f56bd215bb2cc46`.
+
+The supervisor performed a complete output-tree metadata scan for each of
+4,659 source pins during its closing hash loop. Actual metadata-only scans took
+0.678–0.874 seconds; tiny controlled runs reproduced the linear scan count.
+The exact instruction at interruption was not sampled. The correction retains
+every hash and lock check, performs cheap per-pin admission checks, and scans
+the tree at phase boundaries. A separate actual inert parent/descendant test
+requires the retained owned job to stop and report zero active processes before
+failed-subject closure. It does not stop foreign processes. Independent
+quiescence receipt: `7a2dd47a01d547b9c36068cb329e52c13f5f0bd3aed4cc1938c3dde66c2a1a98`.
+
+The corrected fresh trial retains the six weights, 225-second stage limit,
+450-second shared fitting allowance, 900-second overall deadline, 120-second
+closing reserve and 3 GiB owned-job commitment limit. Its independent binding
+receipt is `8f5c2302b58c5e27cb66ace4df040afa53fa334ad4355e5464b9546287237174`.
+The complete corrected trial passed with actual supervisor exit at 626.687
+seconds and external closure at 635.703 seconds, below the 900-second limit.
+Both source-closure maps contain 4,677 matching pins. The repaired atlas passes
+all 2,506 frames with zero failures and zero physical transparency holes; its
+native page proof binds DDS
+`5dd22dfcbba010778080ed38d3013cee49492ba80cf3855c58b01cb955790da3`.
+The fitting stage took 212.453 seconds. Peak owned-job committed memory was
+742,043,648 bytes. These are one-atlas offline results; complete corpus and
+game memory/loading acceptance remain pending. External completion receipt:
+`23753f5f03e0d7f8128c014ee7684c1805df8a6837e77407c9bdaa5918f448b1`.
+
+## Committed archive and import checks
+
+The first 173-file resource archive omitted two already reviewed, untracked
+members consumed by its test entry points. They were added in scoped commit
+`78931a96c7c30de9decb5b8d4581125052b27797`; its immutable archive has 175 files.
+No previous archive was edited or silently supplemented.
+
+The first actual isolated test run refused Pillow.Image's unbound `defusedxml`
+dependency before the producer controls ran. The original RED run is retained.
+Twenty-two exact dependency files were added to a new runtime inventory;
+existing values and executable source stayed unchanged. Three focused checks
+show the old import refusing, the bound actual image-module import succeeding,
+and an unrelated module refusing. Receipt:
+`c7a119575d8094a37b75d94873d770c27d03c02d65c9d2452e2d8077a1680376`.
+The second actual committed-export test run passed six groups, then refused an
+older test helper's output namespace before its body ran. A reviewed continuation
+corrected that namespace and executed the original 28 tests. Two mocked recipes
+omitted the resource mode that real preflight requires. Adding that field to
+those two fixtures preserved all assertions and failure causes; the private run
+passed 28/28. Independent receipt:
+`968471c4e761eff9f62e6a9e0be2858db2acde87b6936364d0ee649947acd42a`.
+All original failed runs remain preserved. Acceptance of a new complete
+committed-export test run is still pending.
+
+## Full-conversion cache scan blocker
+
+The actual committed cache and ledger produce two whole-tree observations per
+SQLite cache insertion: 64 insertions cause 128 scans; 256 cause 512 scans.
+Three read-only allocation observations of the retained trial tree covered
+1,503 files and 337 directories. They took 16.7715, 6.0503 and 6.7788 seconds,
+without reading image payloads. Multiplying the median by 512 projects 57.85
+minutes of scanning for that fixed tree. This is a projection, not a measured
+complete batch or corpus duration. Diagnostic receipt:
+`d5212bcc3bf516c0cde753ca5d2cc2fd9a62eed32e39ef6bbad76ecd39241963`.
+
+Full conversion is on HOLD while separately reviewed private candidates replace
+those per-insertion scans with bounded observations of the admitted mutable cache
+and remove repeated ancestor checks within each complete tree walk.
+Complete tree and hash checks remain required at existing batch and stage
+boundaries. The candidate must label its temporal observation scope, preserve
+quota and free-space reserves, refuse unknown allocation and unexpected cache
+files, and prove serialized cache ownership. Both changes passed their focused
+independent checks. Seven complete scans per batch remain; a measured successor
+is being evaluated before promotion or complete-corpus execution.
+
+A separate reviewed correction derives the publication ceiling from the exact
+selected block count and complete option metadata. For the successful trial,
+the ceiling falls from 51,448,602,260 to 694,746,032 bytes. Per-record limits,
+all proof requirements, quota and reserves remain unchanged. Its final source
+handoff is `2eeffb20d8e84142a17ed7f4570346ff340171490782f2a2ac9ed1208e26e7a2`.
+This is an admission-bound correction, not a measured disk or memory reduction.
+
+Complete conversion, native/global image checks, visual inspection, final
+uncompressed memory/loading measurements, guarded installation and the
+author's in-game acceptance remain outstanding. Issue #60 stays open.

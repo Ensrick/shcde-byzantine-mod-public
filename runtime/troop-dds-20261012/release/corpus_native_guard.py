@@ -1930,8 +1930,48 @@ def batch_resource_ledger(path, recipe, expected_bindings, expected_bounds, expe
 
 
 
-def batch_phase_bounds(evidence, recipe, initial):
-    # Original global/nonfit formulas remain exact, including publication risk.
+def publication_selection_seal(grid, options, job):
+    """Exact selected metadata only; never reads/decodes image payload bytes."""
+    width, height = job['physical_dimensions']
+    blocks = width * height // 16
+    require(type(grid) is bytes and len(grid) == blocks * 4,
+            'Publication choice-grid byte length differs')
+    require(type(options) is list and 1 <= len(options) <= blocks + 7
+            and all(type(option) is dict for option in options),
+            'Publication bounded selected-options metadata required')
+    row_cap = 16384 + 160 * len(job['aliases'])
+    kinds = [option.get('kind') for option in options]
+    require(kinds.count('official_whole_same_offset') == 6
+            and kinds.count('bound_initial_official_candidate') <= 1
+            and set(kinds) <= {'official_whole_same_offset', 'bound_initial_official_candidate', 'owned_mode4_5'},
+            'Publication selected-option kind membership differs')
+    # The unchanged 3x record ceiling covers every owned JSONL row plus
+    # all selectedOptions metadata, including official/unselected options.
+    # This wrapper gives each option the exact receipt subtree indentation.
+    for option in options:
+        pretty = json.dumps({'selectedOptions': [option]}, indent=2, allow_nan=False).encode('utf-8')
+        require(len(pretty) <= 2 * row_cap,
+                'Publication option metadata exceeds preserved record ceiling')
+    seen_owned, owned_count = set(), 0
+    for (index,) in struct.iter_unpack('<i', grid):
+        require(0 <= index < len(options), 'Publication grid has a hole or unknown option')
+        if kinds[index] == 'owned_mode4_5':
+            require(index not in seen_owned, 'Publication owned option reused across coordinates')
+            seen_owned.add(index)
+            owned_count += 1
+    require(seen_owned == {i for i, kind in enumerate(kinds) if kind == 'owned_mode4_5'},
+            'Publication owned option omitted from selected grid')
+    option_bytes = json.dumps(options, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    receipt_bytes = json.dumps({'selectedOptions': options}, indent=2, allow_nan=False).encode('utf-8')
+    return {'schema': 'troop_dds_publication_selected_metadata/1',
+            'physicalBlocks': blocks, 'selectedOptionCount': len(options),
+            'ownedSelectedBlockCount': owned_count, 'selectedOptionsReceiptBytes': len(receipt_bytes),
+            'nativeChoiceGridSHA256': hashlib.sha256(grid).hexdigest(),
+            'selectedOptionsSHA256': hashlib.sha256(option_bytes).hexdigest()}
+
+
+def batch_phase_bounds(evidence, recipe, initial, final=None):
+    # Historical formulas remain exact; sealed new /3 publication uses selected metadata.
     bounds, jobs = resource_phase_bounds(evidence, recipe, initial)
     bounds = {key: value for key, value in bounds.items() if key[0] != 'fit'}
     scopes = {}
@@ -1946,6 +1986,36 @@ def batch_phase_bounds(evidence, recipe, initial):
                 bounds[(phase, fingerprint, stage)] = {'logicalBytes': logical, 'fileSlots': 5, 'directorySlots': 1}
             scopes[(fingerprint, stage)] = {'role': job['role'], 'maximumRequests': blocks * contexts,
                 'maximumBatches': ((blocks + 255) // 256) * contexts, 'budget': BUDGETS[stage]}
+    if final is not None:
+        for fingerprint, job in jobs.items():
+            rows = [row for row in final['files'] if row['oldSHA256'] == fingerprint]
+            require(rows and all(row.get('corpusRepair') == rows[0].get('corpusRepair') for row in rows),
+                    'Publication final proof declaration omitted or differs')
+            declaration = rows[0]['corpusRepair']
+            _, proof_path = evidence.output(declaration['proof'], declaration['proofSHA256'])
+            page_proof = t.codec_read(proof_path)
+            if 'publicationSelection' not in page_proof:
+                continue  # Historical /3 retains its original generic bound.
+            require(page_proof.get('schema') == BATCH_RESOURCE_SCHEMA
+                    and page_proof['source']['sha256'] == fingerprint
+                    and page_proof['aliases'] == job['aliases'], 'Publication proof job context differs')
+            grid_relative = (Path(declaration['proof']).parent / page_proof['nativeChoiceGrid']['source']).as_posix()
+            _, grid_path = evidence.output(grid_relative, page_proof['nativeChoiceGrid']['sha256'])
+            grid = grid_path.read_bytes()
+            seal = publication_selection_seal(grid, page_proof['selectedOptions'], job)
+            t.codec_stamp(grid_path, seal['nativeChoiceGridSHA256'], len(grid))
+            require(all(type(page_proof['publicationSelection'][key]) is int for key in
+                        ('physicalBlocks', 'selectedOptionCount', 'ownedSelectedBlockCount', 'selectedOptionsReceiptBytes'))
+                    and page_proof['publicationSelection'] == seal
+                    and page_proof['nativeChoiceGrid']['sha256'] == seal['nativeChoiceGridSHA256'],
+                    'Publication selection count/content seal differs')
+            width, height = job['physical_dimensions']; page = width * height
+            frames = sum(alias['context']['frameContext']['rowCount'] for alias in job['aliases'])
+            bounds[('page_publish', fingerprint, None)] = {'logicalBytes': 8 * 1024 ** 2 + page + 148 + page // 4
+                + seal['ownedSelectedBlockCount'] * (16384 + 160 * len(job['aliases'])) * 3
+                + seal['selectedOptionsReceiptBytes'] * 3 + frames * 16384
+                + len(json.dumps(job).encode()) * 4 + 16 * 1024 ** 2 + policy['temporaryBytes'],
+                'fileSlots': 6, 'directorySlots': 0}
     return bounds, jobs, scopes
 
 def batch_resource_package_closure(evidence, recipe, initial, final, proof):
@@ -1980,7 +2050,7 @@ def batch_resource_package_closure(evidence, recipe, initial, final, proof):
     require(type(recipe['maximumBlocksPerStage']) is int and 1 <= recipe['maximumBlocksPerStage'] <= 1048576
             and type(recipe['stageSeconds']) in (int, float) and 0 < recipe['stageSeconds'] <= 3600
             and recipe['diskPolicy']['temporaryBytes'] >= computed['worstCasePlan']['peakTemporaryBytes'], 'resource work caps/reserve understate original scope')
-    bounds, jobs, expected_scopes = batch_phase_bounds(evidence, recipe, initial)
+    bounds, jobs, expected_scopes = batch_phase_bounds(evidence, recipe, initial, final)
     for phase, field in (('shared_tree', 'sharedTreeUpperBound'), ('finalizer', 'finalizerUpperBound')):
         raw = bounds[(phase, None, None)]
         expected = resource_upper(raw['logicalBytes'], raw['fileSlots'], raw['directorySlots'], unit, recipe['diskPolicy']['directoryEntryReserveBytes'])

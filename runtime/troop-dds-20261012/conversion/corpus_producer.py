@@ -253,7 +253,47 @@ def complete_disk_gate(output, policy, computed):
             'Complete private archive/cache/proof/final-tree disk plan does not fit; no output permitted')
 
 
-def resource_phase_bounds(phase, state, job=None, stage=None, batch=None):
+def publication_selection_seal(grid, options, job):
+    """Exact selected metadata only; never reads/decodes image payload bytes."""
+    width, height = job['physical_dimensions']
+    blocks = width * height // 16
+    require(type(grid) is bytes and len(grid) == blocks * 4,
+            'Publication choice-grid byte length differs')
+    require(type(options) is list and 1 <= len(options) <= blocks + 7
+            and all(type(option) is dict for option in options),
+            'Publication bounded selected-options metadata required')
+    row_cap = 16384 + 160 * len(job['aliases'])
+    kinds = [option.get('kind') for option in options]
+    require(kinds.count('official_whole_same_offset') == 6
+            and kinds.count('bound_initial_official_candidate') <= 1
+            and set(kinds) <= {'official_whole_same_offset', 'bound_initial_official_candidate', 'owned_mode4_5'},
+            'Publication selected-option kind membership differs')
+    # The unchanged 3x record ceiling covers every owned JSONL row plus
+    # all selectedOptions metadata, including official/unselected options.
+    # This wrapper gives each option the exact receipt subtree indentation.
+    for option in options:
+        pretty = json.dumps({'selectedOptions': [option]}, indent=2, allow_nan=False).encode('utf-8')
+        require(len(pretty) <= 2 * row_cap,
+                'Publication option metadata exceeds preserved record ceiling')
+    seen_owned, owned_count = set(), 0
+    for (index,) in struct.iter_unpack('<i', grid):
+        require(0 <= index < len(options), 'Publication grid has a hole or unknown option')
+        if kinds[index] == 'owned_mode4_5':
+            require(index not in seen_owned, 'Publication owned option reused across coordinates')
+            seen_owned.add(index)
+            owned_count += 1
+    require(seen_owned == {i for i, kind in enumerate(kinds) if kind == 'owned_mode4_5'},
+            'Publication owned option omitted from selected grid')
+    option_bytes = json.dumps(options, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    receipt_bytes = json.dumps({'selectedOptions': options}, indent=2, allow_nan=False).encode('utf-8')
+    return {'schema': 'troop_dds_publication_selected_metadata/1',
+            'physicalBlocks': blocks, 'selectedOptionCount': len(options),
+            'ownedSelectedBlockCount': owned_count, 'selectedOptionsReceiptBytes': len(receipt_bytes),
+            'nativeChoiceGridSHA256': hashlib.sha256(grid).hexdigest(),
+            'selectedOptionsSHA256': hashlib.sha256(option_bytes).hexdigest()}
+
+
+def resource_phase_bounds(phase, state, job=None, stage=None, batch=None, publication=None):
     """Raw conservative ceilings; no compression or hardlink saving credited."""
     recipe = state['recipe']
     temporary = recipe['diskPolicy']['temporaryBytes']
@@ -312,7 +352,19 @@ def resource_phase_bounds(phase, state, job=None, stage=None, batch=None):
             files, directories = batches * 5 + 5, batches + 1
         elif phase == 'page_publish':
             owned_row = 16384 + 160 * len(job['aliases'])
-            logical += (page + 148 + page // 4 + blocks * owned_row * 3
+            selected_metadata = blocks * owned_row * 3
+            if publication is not None:
+                require(recipe.get('schema') == BATCH_RECIPE_SCHEMA, 'Selected publication bounds require recipe/3')
+                require(all(type(publication[key]) is int for key in ('physicalBlocks', 'selectedOptionCount', 'ownedSelectedBlockCount', 'selectedOptionsReceiptBytes'))
+                        and publication['physicalBlocks'] == blocks
+                        and 0 <= publication['ownedSelectedBlockCount'] <= blocks
+                        and 6 <= publication['selectedOptionCount'] <= blocks + 7
+                        and publication['selectedOptionCount'] - publication['ownedSelectedBlockCount'] in (6, 7)
+                        and 0 < publication['selectedOptionsReceiptBytes'] <= 2 * owned_row * publication['selectedOptionCount'],
+                        'Publication count/metadata byte seal differs')
+                selected_metadata = (publication['ownedSelectedBlockCount'] * owned_row * 3
+                                     + publication['selectedOptionsReceiptBytes'] * 3)
+            logical += (page + 148 + page // 4 + selected_metadata
                         + frames * FRAME_ROW_MAXIMUM_BYTES + len(json.dumps(job).encode()) * 4
                         + 16 * 1024 ** 2 + temporary)
             files = 6
@@ -330,10 +382,10 @@ def begin_fit_scope(state, job, stage):
     admit_phase(state, 'fit_stage_open', job, stage)
 
 
-def admit_phase(state, phase, job=None, stage=None):
+def admit_phase(state, phase, job=None, stage=None, publication=None):
     ledger = state.get('resource_ledger')
     if ledger is not None:
-        bound = resource_phase_bounds(phase, state, job, stage)
+        bound = resource_phase_bounds(phase, state, job, stage, publication=publication)
         ledger.admit(phase, bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'],
                      job['source_sha256'] if job else None, stage)
 
@@ -621,6 +673,10 @@ class FastFitter:
                  'receipt.json': self.resource_module.RECEIPT_MAXIMUM_BYTES, 'worker.log': 8192}, expected)
         for row in output:
             row['provenance'] = {'recordId': row['id'], **copy.deepcopy(traces), 'pathBase': 'corpus_output'}
+        if self.resource_ledger is not None and isinstance(self.resource_ledger, self.resource_module.BatchLedger):
+            #The child exited zero, its log handle closed, raw4 were verified,
+            #and the sole retained ZIP was verified before entering serial cache.put.
+            self.resource_ledger.begin_cache_writes(folder, len(requests))
         self.last_batch_timing = {**phases, 'closingTraceVerification': time.monotonic() - phase_start,
                                   'total': time.monotonic() - total_start}
         return output
@@ -1004,14 +1060,23 @@ def repair_job(job, state, output, tree, fitter):
                    'sourceSHA256': job['source_sha256'], 'role': job['role'], 'stages': stages,
                    'nativePayloadProof': False, 'publication': False})
         return None
-    admit_phase(state, 'page_publish', job)
+    publication = (publication_selection_seal(selection.choice[::-1].astype('<i4').tobytes(), selection.options, job)
+                   if state.get('batch_mode') else None)
+    admit_phase(state, 'page_publish', job, publication=publication)
+    if publication is not None:
+        require(publication == publication_selection_seal(selection.choice[::-1].astype('<i4').tobytes(), selection.options, job),
+                'Selected publication metadata changed after admission')
     data = selection.assembled(header)
     candidate = folder / 'repaired.dds'
     candidate.write_bytes(data)
     decoded = selector.decode(candidate)
     require(np.array_equal(decoded, selection.pixels), 'Actual assembled DDS does not match selected native block pixels')
     del decoded
+    if publication is not None:
+        require(publication == publication_selection_seal(selection.choice[::-1].astype('<i4').tobytes(), selection.options, job),
+                'Selected publication metadata changed before grid/owned-row writes')
     selection.choice[::-1].astype('<i4').tofile(folder / 'native-choice-grid.bin')
+    owned_rows_written = 0
     with (folder / 'owned-selected.jsonl').open('x', encoding='utf-8') as stream:
         for by, bx in zip(*np.nonzero(selection.choice >= 0)):
             option = selection.options[int(selection.choice[by, bx])]
@@ -1022,7 +1087,13 @@ def repair_job(job, state, output, tree, fitter):
             if state.get('resource_ledger') is not None:
                 require(len(encoded_option.encode('utf-8')) <= 16384 + 160 * len(job['aliases']),
                         'Owned option exceeds admitted all-alias provenance bound; retain RED')
+            if publication is not None:
+                require(owned_rows_written < publication['ownedSelectedBlockCount'],
+                        'Publication owned row exceeds admitted count before write')
             stream.write(encoded_option)
+            owned_rows_written += 1
+    if publication is not None:
+        require(owned_rows_written == publication['ownedSelectedBlockCount'], 'Publication owned row count differs')
     # Run all gates AGAIN against the actual independently decoded DDS bytes, not a virtual grid verdict.
     actual = selector.decode(candidate)
     selection.pixels = actual
@@ -1065,7 +1136,12 @@ def repair_job(job, state, output, tree, fitter):
     if state.get('resource_ledger') is not None:
         receipt['resourceMode'] = state['recipe']['resourceMode']
         receipt['resourceLeaseId'] = state['resource_ledger'].active['leaseId']
-    write_json(folder / 'receipt.json', receipt, resource_phase_bounds('page_publish', state, job)['logicalBytes']
+    if publication is not None:
+        require(publication == publication_selection_seal(selection.choice[::-1].astype('<i4').tobytes(), selection.options, job)
+                and sha(folder / 'native-choice-grid.bin') == publication['nativeChoiceGridSHA256'],
+                'Selected publication metadata changed before proof write')
+        receipt['publicationSelection'] = publication
+    write_json(folder / 'receipt.json', receipt, resource_phase_bounds('page_publish', state, job, publication=publication)['logicalBytes']
                if state.get('resource_ledger') is not None else None)
     for alias_row in rows:
         target = lexical(tree / alias_row['target'])

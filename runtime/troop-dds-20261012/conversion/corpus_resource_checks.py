@@ -467,7 +467,7 @@ class ResourceControls(unittest.TestCase):
                                      recipe_sha256=BINDINGS['recipeSHA256'])
         finish = unittest.mock.Mock(side_effect=AssertionError('Final quality must not be reached on RED'))
         state = {'output': output, 'resource_mode': True, 'resource_module': resource, 'allocation_api': api,
-                 'recipe': {'diskPolicy': policy(), 'treeMode': 'copy', 'maximumBlocksPerStage': 65536,
+                 'recipe': {'resourceMode': resource.MODE, 'diskPolicy': policy(), 'treeMode': 'copy', 'maximumBlocksPerStage': 65536,
                             'sourceBindings': {'controlledFixture': 'f' * 64}},
                  'mapping': {'files': []}, 'records': {}, 'baseline': baseline, 'before': {},
                  'disk_plan': {'schema': 'controlledResourceFixture/1'}, 'final_frame_visits': 0,
@@ -491,7 +491,7 @@ class ResourceControls(unittest.TestCase):
         args = types.SimpleNamespace(execute=True, source_commit=BINDINGS['sourceCommit'],
                                      recipe_sha256=BINDINGS['recipeSHA256'])
         state = {'output': output, 'resource_mode': True, 'resource_module': resource, 'allocation_api': VolumeDouble(),
-                 'recipe': {'diskPolicy': policy(), 'sourceBindings': {'controlledFixture': 'f' * 64}},
+                 'recipe': {'resourceMode': resource.MODE, 'diskPolicy': policy(), 'sourceBindings': {'controlledFixture': 'f' * 64}},
                  'fitter': types.SimpleNamespace(identity={'kind': 'namedNonexecutingFixture'})}
         def broken(root, *unused):
             (root / 'RESOURCE_LEDGER.jsonl').write_bytes(b'{"partial":true}\n')

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import threading
 import uuid
 import zipfile
 
@@ -46,8 +47,84 @@ def safe(path):
     return path
 
 
-def raw_hash(path):
-    with safe(path).open('rb') as stream:
+class WalkValidation:
+    """Single-scan directory validation, never an allocation/content cache.
+
+    Directory ancestry is validated once while the scan is active and checked
+    again at closure. Every file leaf is freshly checked before use. This is
+    temporal validation, not an atomic filesystem snapshot or a retained lock.
+    """
+    def __init__(self, root):
+        root = Path(root)
+        require('..' not in root.parts, 'Resource path traversal refused')
+        self.root = Path(os.path.abspath(root))
+        self.directories, self.active, self.used = {}, False, False
+        self.thread, self.process = threading.get_ident(), os.getpid()
+
+    def stamp(self, path, info):
+        owned = path == self.root or path.is_relative_to(self.root)
+        #Outside ancestors may have unrelated child activity. Their identity,
+        #directory type and reparse status matter, not their child timestamps.
+        return (info.st_ino, info.st_dev, info.st_mode, info.st_mtime_ns if owned else None,
+                info.st_ctime_ns if owned else None, getattr(info, 'st_file_attributes', 0) & 0x400)
+
+    def __enter__(self):
+        require(not self.active and not self.used and not self.directories,
+                'Fresh single-use walk validation required')
+        self.active, self.used = True, True
+        try:
+            self.validate(self.root)
+        except BaseException:
+            self.active = False
+            self.directories.clear()
+            raise
+        return self
+
+    def __exit__(self, error_type, error, trace):
+        try:
+            if error_type is None:
+                for path, stamp in self.directories.items():
+                    info = path.lstat()
+                    require(self.stamp(path, info) == stamp and stat.S_ISDIR(info.st_mode)
+                            and not stat.S_ISLNK(info.st_mode)
+                            and not getattr(info, 'st_file_attributes', 0) & 0x400,
+                            'Validated directory ancestry changed during scan')
+        finally:
+            self.active = False
+            self.directories.clear()
+
+    def validate(self, path):
+        require(self.active and threading.get_ident() == self.thread and os.getpid() == self.process,
+                'Active same-thread walk validation required')
+        path = Path(path)
+        require('..' not in path.parts, 'Resource path traversal refused')
+        path = Path(os.path.abspath(path))
+        require(path == self.root or path.is_relative_to(self.root), 'Walk validation root escape')
+        #A directory in this ticket already had its entire chain validated.
+        #Do not reconstruct that chain when the immediate parent is known.
+        parts = (path,) if path.parent in self.directories else (*reversed(path.parents), path)
+        for part in parts:
+            if part in self.directories:
+                continue
+            info = part.lstat()
+            require(not stat.S_ISLNK(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400,
+                    'Resource reparse/symlink ancestry refused')
+            if part != path:
+                require(stat.S_ISDIR(info.st_mode), 'Walk ancestry must be an existing directory')
+            if stat.S_ISDIR(info.st_mode):
+                self.directories[part] = self.stamp(part, info)
+        return path
+
+
+def walk_path(path, scope=None):
+    if scope is None:
+        return safe(path)
+    require(type(scope) is WalkValidation, 'Exact walk validation ticket required')
+    return scope.validate(path)
+
+
+def raw_hash(path, _walk=None):
+    with walk_path(path, _walk).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
@@ -72,8 +149,8 @@ def parse(data):
                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Nonfinite resource JSON')))
 
 
-def relative(root, path):
-    root, path = safe(root), safe(path)
+def relative(root, path, _walk=None):
+    root, path = walk_path(root, _walk), walk_path(path, _walk)
     require(path.is_relative_to(root) and path != root, 'Resource output escape')
     return path.relative_to(root).as_posix()
 
@@ -101,13 +178,13 @@ class WindowsAllocation:
                 'Allocation unit query failed')
         return integer(values[0].value * values[1].value, 512, 16 * 1024 ** 2)
 
-    def allocated(self, path):
+    def allocated(self, path, _walk=None):
         import msvcrt
         class Standard(ctypes.Structure):
             _fields_ = [('AllocationSize', ctypes.c_int64), ('EndOfFile', ctypes.c_int64),
                         ('NumberOfLinks', ctypes.c_uint32), ('DeletePending', ctypes.c_ubyte),
                         ('Directory', ctypes.c_ubyte)]
-        path = safe(path)
+        path = walk_path(path, _walk)
         with path.open('rb') as stream:
             info = Standard()
             require(self.kernel.GetFileInformationByHandleEx(msvcrt.get_osfhandle(stream.fileno()), 1,
@@ -143,23 +220,29 @@ def upper_bound(logical_bytes, file_slots, directory_slots, unit, entry_reserve)
             'allocatedBytes': logical_bytes + padding + entries}
 
 
-def observe(root, api, unit, entry_reserve):
-    root = safe(root)
+def observe(root, api, unit, entry_reserve, _walk=None):
+    root = walk_path(root, _walk)
+    require(_walk is None or _walk.root == root, 'Observation walk ticket root differs')
     logical = allocated = files = 0
     directory_names, file_rows = ['.'], {}
     for folder, names, filenames in os.walk(root, followlinks=False):
-        safe(folder)
+        walk_path(folder, _walk)
         for name in names:
-            require(safe(Path(folder) / name).is_dir(), 'Owned directory type differs')
-            directory_names.append(relative(root, Path(folder) / name))
+            require(walk_path(Path(folder) / name, _walk).is_dir(), 'Owned directory type differs')
+            directory_names.append(relative(root, Path(folder) / name) if _walk is None
+                                   else relative(root, Path(folder) / name, _walk))
         for name in filenames:
-            path = safe(Path(folder) / name)
+            path = walk_path(Path(folder) / name, _walk)
             require(path.is_file() and path.stat().st_nlink == 1, 'Owned copied file/alias differs')
             size = path.stat().st_size
             logical += size
-            actual_allocation = api.allocated(path)
+            actual_allocation = (api.allocated(path, _walk) if _walk is not None and isinstance(api, WindowsAllocation)
+                                 else api.allocated(path))
+            if _walk is not None:
+                integer(actual_allocation)
             allocated += max(actual_allocation, math.ceil(size / unit) * unit)
-            file_rows[relative(root, path)] = {'bytes': size, 'allocatedBytes': actual_allocation}
+            file_rows[relative(root, path) if _walk is None else relative(root, path, _walk)] = {
+                'bytes': size, 'allocatedBytes': actual_allocation}
             files += 1
     directories = len(directory_names)
     entries = (files + directories) * entry_reserve
@@ -189,13 +272,16 @@ class Ledger:
         self._append({'event': 'header', 'schema': 'troop_dds_allocated_stage_ledger/1',
                       'policy': self.policy, 'allocationUnitBytes': self.unit})
 
-    def measure(self, seal=False, complete=False):
+    def measure(self, seal=False, complete=False, _walk=None):
         require(self.api.unit(self.root) == self.unit, 'Allocation unit drift')
-        observed, files, directories = observe(self.root, self.api, self.unit, self.policy['directoryEntryReserveBytes'])
+        require(_walk is None or type(_walk) is WalkValidation and _walk.root == self.root,
+                'Measure walk ticket root differs')
+        observed, files, directories = (observe(self.root, self.api, self.unit, self.policy['directoryEntryReserveBytes'])
+            if _walk is None else observe(self.root, self.api, self.unit, self.policy['directoryEntryReserveBytes'], _walk))
         if not seal:
             return observed
         for name, row in files.items():
-            path = safe(self.root / name)
+            path = walk_path(self.root / name, _walk)
             before = path.stat()
             stamp = (before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_ino, before.st_dev,
                      getattr(before, 'st_file_attributes', 0))
@@ -210,11 +296,12 @@ class Ledger:
                 value = self.ledger_hash.hexdigest()
                 require(before.st_size == getattr(self, 'ledger_bytes', 0), 'Ledger prefix changed externally')
                 if complete:
-                    require(raw_hash(path) == value, 'Complete ledger prefix hash differs')
+                    require((raw_hash(path) if _walk is None else raw_hash(path, _walk)) == value,
+                            'Complete ledger prefix hash differs')
             elif not complete and self.hash_cache.get(name, (None, None))[0] == stamp:
                 value = self.hash_cache[name][1]
             else:
-                value = raw_hash(path)
+                value = raw_hash(path) if _walk is None else raw_hash(path, _walk)
             after = path.stat()
             require(stamp == (after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino, after.st_dev,
                               getattr(after, 'st_file_attributes', 0)), 'Owned file changed during allocation seal')
@@ -378,8 +465,13 @@ class BatchLedger(Ledger):
     """
     def __init__(self, *args, **kwargs):
         self.stage_scope = None
+        self.cache_tail = None
         self.completed_scopes, self.settled_batches = 0, 0
         super().__init__(*args, **kwargs)
+
+    def measure(self, seal=False, complete=False):
+        with WalkValidation(self.root) as scope:
+            return super().measure(seal, complete, scope)
 
     def _append(self, row):
         row = dict(row)
@@ -416,7 +508,99 @@ class BatchLedger(Ledger):
                 'Cache mutation requires admitted same-scope open/batch/close lease')
         #Reserve the next main-file growth and complete bounded DELETE journal
         #before SQLite mutates them; the lease already includes 3*cache+4MiB.
-        self.ensure_write(2 * self.policy['cacheMaximumBytes'] + 1024 ** 2, 2)
+        if self.cache_tail is None:
+            self.ensure_write(2 * self.policy['cacheMaximumBytes'] + 1024 ** 2, 2)
+            return
+        self._cache_write_observation()
+
+    def begin_cache_writes(self, folder, records):
+        """After the serial worker exits and exact traces close, anchor the cache tail.
+
+        Only the SQLite main/DELETE-journal may change until settlement. Each
+        guard samples those files and real free space; other files are inferred
+        from this sealed anchor, then fully checked again at batch settlement.
+        This is not a new whole-tree observation at each SQLite write.
+        """
+        require(self.cache_tail is None and self.can_seal_batch()
+                and type(records) is int and records == self.active['batch']['recordCount'],
+                'Cache tail requires exact active batch records after trace closure')
+        folder = safe(folder)
+        require(folder.is_relative_to(self.root / 'fit-batches')
+                and folder.parent == self.root / 'fit-batches'
+                and {p.name for p in folder.iterdir()} == {'traces.zip'},
+                'Cache tail requires the sole retained closed trace container')
+        self.check(seal=True)
+        files, directories, _ = self.pending_inventory
+        immutable = {n: dict(row) for n, row in files.items() if n not in self.mutable}
+        main = next((n for n in self.mutable if n.endswith('/owned-options.sqlite')), None)
+        require(main is not None and set(self.mutable) == {main + s for s in ('', '-journal', '-wal', '-shm')},
+                'Exact registered SQLite file family required')
+        parent = safe((self.root / main).parent)
+        self.cache_tail = {'leaseId': self.active['leaseId'], 'stageScopeId': self.stage_scope['stageScopeId'],
+            'threadId': threading.get_ident(), 'processId': os.getpid(), 'maximumCalls': 2 * records, 'calls': 0,
+            'files': immutable, 'directories': list(directories), 'ledgerBytes': self.ledger_bytes,
+            'stamps': {n: self.hash_cache[n][0] for n in immutable if n != self.path.name},
+            'parent': parent, 'parentNames': {p.name for p in parent.iterdir()
+                if relative(self.root, p) not in self.mutable},
+            'logicalBytes': sum(row['bytes'] for row in immutable.values()),
+            'fileAllocatedBytes': sum(max(row['allocatedBytes'], math.ceil(row['bytes'] / self.unit) * self.unit)
+                                      for row in immutable.values())}
+
+    def _cache_write_observation(self):
+        tail, active = self.cache_tail, self.active
+        require(tail is not None and self.stage_scope is not None and active is not None
+                and active['phase'] == 'fit_batch' and active['leaseId'] == tail['leaseId']
+                and self.stage_scope['stageScopeId'] == tail['stageScopeId']
+                and threading.get_ident() == tail['threadId'] and os.getpid() == tail['processId']
+                and tail['calls'] < tail['maximumCalls'], 'Only serial admitted cache-tail writes permitted')
+        require(self.api.unit(self.root) == self.unit, 'Allocation unit drift')
+        require(self.ledger_bytes == tail['ledgerBytes'] and self.path.stat().st_size == self.ledger_bytes,
+                'Ledger changed during serial cache tail')
+        names = {p.name for p in tail['parent'].iterdir() if relative(self.root, p) not in self.mutable}
+        require(names == tail['parentNames'], 'Unexpected cache-directory file during serial cache tail')
+        logical, allocated, count = tail['logicalBytes'], tail['fileAllocatedBytes'], len(tail['files'])
+        for name, owner in self.mutable.items():
+            require(self.mutable_owner_matches(name), 'Mutable cache ownership differs')
+            path = safe(self.root / name)
+            try:
+                info = path.stat()
+            except FileNotFoundError:
+                continue
+            require(path.is_file() and info.st_nlink == 1 and not name.endswith(('-wal', '-shm'))
+                    and info.st_size <= owner['maximumBytes'], 'Mutable cache type/journal/byte ceiling differs')
+            physical = integer(self.api.allocated(path))
+            after = path.stat()
+            require((info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino, info.st_dev)
+                    == (after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino, after.st_dev),
+                    'Mutable cache changed during allocation sample')
+            logical += info.st_size
+            allocated += max(physical, math.ceil(info.st_size / self.unit) * self.unit)
+            count += 1
+        directory_count = len(tail['directories'])
+        observed = {'logicalBytes': logical, 'fileAllocatedBytes': allocated,
+            'entryReserveBytes': (count + directory_count) * self.policy['directoryEntryReserveBytes'],
+            'fileCount': count, 'directoryCount': directory_count, 'allocationUnitBytes': self.unit,
+            'freeBytes': self.api.free(self.root)}
+        observed['allocatedBytes'] = allocated + observed['entryReserveBytes']
+        for key in ('allocatedBytes', 'logicalBytes', 'fileCount', 'directoryCount'):
+            active['peak'][key] = max(active['peak'][key], observed[key])
+        active['peak']['freeBytes'] = min(active['peak']['freeBytes'], observed['freeBytes'])
+        bound, start = active['upperBound'], active['begin']
+        require(observed['logicalBytes'] - start['logicalBytes'] <= bound['logicalBytes']
+                and observed['fileCount'] - start['fileCount'] <= bound['fileSlots']
+                and observed['directoryCount'] - start['directoryCount'] <= bound['directorySlots']
+                and observed['allocatedBytes'] - start['allocatedBytes'] <= bound['allocatedBytes']
+                and observed['allocatedBytes'] + active['reservedBytes'] <= self.policy['maximumAdditionalBytes']
+                and observed['freeBytes'] >= self.policy['reserveBytes'] + active['reservedBytes'],
+                'Incremental cache allocation bound/reserve exceeded; retain RED')
+        ceiling = 2 * self.policy['cacheMaximumBytes'] + 1024 ** 2
+        additional = self.bound(ceiling, 2)
+        require(observed['logicalBytes'] - start['logicalBytes'] + ceiling <= bound['logicalBytes']
+                and observed['fileCount'] - start['fileCount'] + 2 <= bound['fileSlots']
+                and observed['allocatedBytes'] - start['allocatedBytes'] + additional['allocatedBytes'] <= bound['allocatedBytes']
+                and observed['freeBytes'] >= additional['allocatedBytes'] + self.policy['reserveBytes']
+                    + active['reservedBytes'], 'Next cache write does not fit active allocated lease; retain RED')
+        tail['calls'] += 1
 
     def begin_fit_scope(self, job, stage, role, maximum_requests, maximum_batches, budget):
         require(self.active is None and self.stage_scope is None and not self.mutable and not self.closed,
@@ -446,7 +630,8 @@ class BatchLedger(Ledger):
         return self.stage_scope['stageScopeId']
 
     def admit(self, phase, logical, files, directories=0, job=None, stage=None, batch=None):
-        require(self.active is None and not self.closed, 'Only one serial active batch/stage lease permitted')
+        require(self.active is None and not self.closed and self.cache_tail is None,
+                'Only one serial active batch/stage lease permitted')
         scoped = phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close')
         require(phase in ('shared_tree', 'job_setup_official', 'frame_gate', 'page_publish', 'checkpoint', 'finalizer')
                 or scoped, 'Unknown per-batch resource phase')
@@ -525,6 +710,15 @@ class BatchLedger(Ledger):
                 or self.active['phase'] == 'fit_stage_open'), 'Scope settlement/mutable ownership differs')
         require(self.active['phase'] != 'fit_stage_close' or self.stage_scope['closed'], 'Cache closure not sealed')
         observed = self.check(seal=True)
+        if self.cache_tail is not None:
+            tail = self.cache_tail
+            files, directories, _ = self.pending_inventory
+            require(tail['calls'] == tail['maximumCalls']
+                    and tail['leaseId'] == self.active['leaseId']
+                    and {n: row for n, row in files.items() if n not in self.mutable} == tail['files']
+                    and directories == tail['directories']
+                    and all(self.hash_cache.get(n, (None,))[0] == stamp for n, stamp in tail['stamps'].items()),
+                    'Serial cache-tail count or sealed immutable layout changed; retain RED')
         row = dict(self.active)
         row.pop('begin')
         row.update(event='settle', observed=observed, passed=True)
@@ -534,6 +728,7 @@ class BatchLedger(Ledger):
             self.stage_scope['usedBatches'] += 1
             self.settled_batches += 1
         self.active = None
+        self.cache_tail = None
         self.settled += 1
 
     def end_fit_scope(self):
