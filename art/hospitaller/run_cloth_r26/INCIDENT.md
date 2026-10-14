@@ -802,3 +802,14 @@ not normalized thresholds. The garment endpoints do not match; no filtering,
 projection or seam patch conceals that. This is a clipping-review candidate,
 not a finished seamless gameplay run, another shield combination, an alert
 correction or a sprite/runtime installation. Source R23/R16 remain protected.
+
+## Author Preview Verdict
+
+2026-10-14 author: "That's good enough for now. Let's see what's next?"
+`author_verdict_20261014.json` binds the exact final scene and the two shown
+ON/OFF GIF hashes. Credit these source previews as accepted for now and move
+on; the disclosed loop cleanup is deferred, not waived, patched or verified.
+This verdict does not approve alert, all shield/cosmetic combinations, the
+whole action bank or gameplay. X-ORDERS-03 remains OPEN. Earlier immutable
+numeric/media receipts correctly describe the pending verdict when produced;
+the separate author record supplies the later limited approval.
