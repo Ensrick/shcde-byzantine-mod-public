@@ -23,6 +23,12 @@ and approval records remain the authority for each source/action. Parent work it
 - [x] Complete current lamellar attentive saber idle: R105, author approved2026-10-14.
   New request is a separate more moving look-around rest idle with saber downward.
 
+- [ ] R108 current-outfit idle adoption is prepared: scale saber relaxed,
+  attentive and looking-around rest; scale/lamellar lance relaxed and attentive.
+  Two native banks are saved and reopened checks pass. Complete production
+  previews are ready in design_r108/CURRENT_REVIEW.json; author review remains
+  pending before riding work.
+
 ## Next, one reviewable change at a time
 
 1. **Local lamellar fit:** shown R103 cuff fit approved; read
@@ -38,8 +44,10 @@ and approval records remain the authority for each source/action. Parent work it
    Full paused side looks/recovery;577 candidate/reopened poses and all three
    complete native loops self-reviewed, no hand/quiver or metal-cuff crossings
    at recorded samples. See design_r107/AUTHOR_APPROVAL_2026-10-14.json.
-   Next: carry approved rest/alert idles to the remaining scale-mail and lance
-   versions, then review slow riding and full-speed riding on the corrected outfit.
+   R108 now carries the approved idles to the remaining scale-mail and lance
+   versions; read design_r108/README.md and banks_receipt.json. Author review is
+   pending. After that review, check slow riding and full-speed riding on the
+   corrected outfit.
    Read design_r107/INCIDENT.json; failed native/media/archive remain frozen.
    Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
    Start with rest/alert idles
@@ -73,8 +81,9 @@ action. They prevent stale summary rows from sending us back to redo good motion
 
 | Source family | Existing record | Current-model adoption |
 |---|---|---|
-| Saber/lance relaxed idles | R74 approved | R104 current lamellar saber author approved; remaining styles/loadout open |
-| Saber/lance attentive idles | R77/R78 approved | R105 full current lamellar saber author approved2026-10-14; remaining style/loadout open |
+| Saber/lance relaxed idles | R74 approved | R104 lamellar saber author approved; R108 remaining style/loadout prepared for author review |
+| Saber/lance attentive idles | R77/R78 approved | R105 lamellar saber author approved2026-10-14; R108 remaining style/loadout prepared for author review |
+| Looking-around saber rest | R107 approved | Lamellar source approved; R108 scale saber prepared for author review |
 | Saber/lance slow walk | R82/R83 approved | Open; R98 scale saber carrier preserved |
 | Saber/lance full-speed riding | R76/R84 approved | Open |
 | Saber descending/upward cuts | R69 approved | Open |

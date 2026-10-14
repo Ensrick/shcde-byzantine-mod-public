@@ -1,0 +1,23 @@
+{
+  "scene_sha256": "505ca42d556c2a76eed0e5dde791d26d3a68b12a233b67b341193b1a4ebb284e",
+  "frame": 1,
+  "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\gpu_probe\\game_001.png",
+  "sha256": "8c2c717e617f3f8c2a0b97df077c9f331e3c731a69e9a933b44dd4d16612277b",
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "type": "OPTIX"
+    }
+  ],
+  "seconds": 4.125,
+  "native_pose_error": 0.0,
+  "renderer": "Same Cycles production configuration,4samples/416px/denoise; only process-local OptiX device selection. No preferences saved.",
+  "comparison_CPU": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\loops\\scale_saber_relaxed\\game_001.png",
+  "pixel_comparison": {
+    "visible_pixels": 23902,
+    "mean_abs_RGB_delta_8bit": 0.09872256157085879,
+    "p99_abs_RGB_delta_8bit": 1.0,
+    "alpha_max_delta": 0.0
+  },
+  "comparison_sheet": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\gpu_probe\\cpu_gpu_comparison.jpg"
+}

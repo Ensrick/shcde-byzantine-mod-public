@@ -1,5 +1,25 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R108 — idle adoption, 2026-10-14
+
+Author requests approved relaxed/attentive idles on scale-mail and lance versions,
+with previews before riding. Seven complete presets are in two new native banks:
+scale saber relaxed/attentive/look-around; scale and lamellar lance relaxed/attentive.
+See design_r108/README.md, banks_receipt.json, PROOF_SELF_REVIEW.json. Both saved
+banks reopen with checked basis/posed/world errors0. Source R101/R103 outfits,
+original40 finger controls, rig/limits/materials remain protected. Current complete
+R104/R105/R107 body/horse/shield curves retained; lance uses only original R74/R77
+right carry controls and measured palm/hip bone mounts. Covered forearm/lining
+overlaps and original underarm concerns remain OPEN; exposed hand metal clears.
+Original R104/R105/R107 approvals are preserved. Original native sources are never
+overwritten. Same-file Blender linking crash was preserved and avoided by copying
+existing actions; exact scope and logs are in design_r108/INCIDENTS.md.
+All51 static views and all576 chronological decoded phases in14 complete loops
+have been self-reviewed. Final owned CodexArt design_r108/review/index.html offers
+all seven presets; review_live/index.html offers lossless native PNG playback.
+Read design_r108/CURRENT_REVIEW.json, SELF_REVIEW.json and verified backup receipt. No sprites/runtime/install,
+game or desktop changes. Author review remains pending; do not move on to riding.
+
 ## Current R107 — forward wrist / close arm correction,2026-10-14
 
 R106 author REJECTED: arm too far out and sword lowered with axial twist. Exact

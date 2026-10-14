@@ -1,0 +1,15 @@
+{
+  "original_failed_path": "BKE_blendfile_link during same-native libraries.load in build_3; native crash evidence retained.",
+  "source_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "appearance_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "old_would_self_append": "RED",
+  "new_operation": "Copy actual existing complete Action datablocks; never self-link the current file.",
+  "new_same_file_link_attempts": 0,
+  "copied_actions": [
+    "Mameluke_R99_idle_Mameluke_R92_Cataphract_Assembly_Rig",
+    "Mameluke_R99_idle_AnimalArmature",
+    "Mameluke_R99_idle_Mameluke_Sabre_Roll_Corrected_R10",
+    "Mameluke_R99_idle_Mameluke_Seljuk_Eagle_Shield_R28"
+  ],
+  "status": "GREEN copy branch reached; complete native verification remains required."
+}
