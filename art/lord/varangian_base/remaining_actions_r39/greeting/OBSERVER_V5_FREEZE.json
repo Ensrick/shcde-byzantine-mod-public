@@ -1,0 +1,56 @@
+{
+  "stage": "RED diagnostic only; unchanged rejected fit, all source/temporal quality failures observed; original native safety hard",
+  "derivation": {
+    "recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\observe_contacts_v4.py",
+    "sha256": "81930060207c77e66f4af9042061708b7bc27a364de0449f80a9283f1fa12caa",
+    "edits": [
+      [
+        "OBSERVER_V4_FREEZE.json",
+        "OBSERVER_V5_FREEZE.json",
+        3
+      ],
+      [
+        "temporal_failures=[];diagnostic_poses=[]",
+        "temporal_failures=[];diagnostic_poses=[];source_fidelity_failures=[]",
+        1
+      ],
+      [
+        "        req(error_mm<5.,('Free hand trajectory exceeds declared adaptation budget',index,error_mm))",
+        "        if error_mm>=5.:\n            failure=dict(frame=index,left_trajectory_error_mm=error_mm,candidate_budget_mm=5.)\n            source_fidelity_failures.append(failure)\n            print('RED source fidelity failure retained',failure,flush=True)",
+        1
+      ],
+      [
+        "    (OUT/'TEMPORAL_FAILURES.json').write_text(json.dumps(temporal_failures,indent=2),encoding='utf-8')",
+        "    (OUT/'TEMPORAL_FAILURES.json').write_text(json.dumps(temporal_failures,indent=2),encoding='utf-8')\n    (OUT/'SOURCE_FIDELITY_FAILURES.json').write_text(json.dumps(source_fidelity_failures,indent=2),encoding='utf-8')",
+        1
+      ],
+      [
+        "dict(temporal_failures=temporal_failures,source=str(SOURCE)",
+        "dict(source_fidelity_failures=source_fidelity_failures,temporal_failures=temporal_failures,source=str(SOURCE)",
+        1
+      ]
+    ]
+  },
+  "sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\fit_native.py": "f5fe8c8210691a8cb63a1573bb63383492d79a7bbde145a2eabe67c0526d400a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\DONOR_REVIEW.json": "4e8b599aba5d154e056726bf9257be80fffbca8f812cbcc89e06cef74163338d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\NATIVE_TIMING.json": "52d38b28756204be8f7c17a66affdfa093099cdddc7f39aaca525b903eb90f27",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\LICENSE_AnimationLibrary.txt": "7d2e0a7e8df9e277c194e7ef1891c44ddc6c5075f5171479d612c24b3605ad31",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\skirt_restore_r29\\model_signature.py": "2bc2c1859be57ac2649e277c1a26326b2c787cd1ff3aff19f1fa57d281903e47",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\arm_reset_r26\\guard.py": "6b1262ed82fb7a9f1abc9bdc43942d910885e048bb1af4030798ee750f4d1924",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\carry_skirt_r28\\clavicle_guard.py": "de0dbf9daf0d95691144b96b6f39d3bc81598ff4935275e3685891fad11053ed",
+    "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\reset_v5\\reset.json": "34eb1cbeb4f8ed3c8c2a00fa30820e18cb2444b4633b171e53b03989fb54efad",
+    "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\arms_v9\\candidate.json": "4effde12c02d9db8cb4bb99c96d2649075284da025342ff4d22403327b7d24d9",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\discard_new_orphans_v2.py": "833d0916c52dfafd1cbd7f2ce5c2cb0674f2d217d3750b34f5ffe3c3a6cfb4c7",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\current_geometry_v1\\RESULT.json": "e6c1a5ee5dfabd759ea12eb184cfccd4c3692867bcaff6a53351704cfccec555",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\existing_actions\\current_geometry_v1\\SURFACES.npz": "0e149a8f086c3363fce6e9a501617bc1cff12d182e9ee4705b18678545d0ee34",
+    "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\source_contact_offline_v1\\SOURCE_WITNESS.json": "7214c27e59f5eeaea66ee040a34df2d7e34ccf56f4e9ca923180784fd256376c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\capture_contact_v3.py": "c8510f59910d218296ab505ee30a4f1177bfed994dd06f030b10dcd0a46b7708",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\fit_observer.py": "edfc1204895d05989b357e646b3b9d1806fe477e4b206d67a20df64d9d0e141f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\observe_contacts_v5.py": "263af7f3a79552c68d1259bd1b790f7ad695c6940e1e51371a0da4c1235fb0e7"
+  }
+}

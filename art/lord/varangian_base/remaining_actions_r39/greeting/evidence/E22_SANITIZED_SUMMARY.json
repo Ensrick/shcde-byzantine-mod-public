@@ -1,0 +1,44 @@
+{
+  "status": "FAILED diagnostic only; no completed greeting or saved candidate",
+  "stage": "E22 frozen observer V2",
+  "pid": 15292,
+  "exit_code": 1,
+  "elapsed_seconds": 75.125,
+  "stop_phase": 24,
+  "stop_bone": "Lord_R26_L_Shoulder",
+  "step_degrees": 3.0527304245355733,
+  "quality_gate_degrees": 3,
+  "failure_class": "Temporal-quality gate before full geometry write",
+  "input_source_unchanged": true,
+  "all_frozen_inputs_unchanged": true,
+  "actual_original_source_face_verification_reached": true,
+  "complete_geometry_written": false,
+  "candidate_saved": false,
+  "prior_E18": {
+    "status": "Refused before native child",
+    "available_bytes": 5126328320
+  },
+  "preserved_actual_evidence": {
+    "E18_gate": {
+      "reference": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\observer_v2_run1\\GATE.json",
+      "sha256": "14ca38c65ec99e5609577721e07b7e686d367e4cec10e8f581d85d9fec5c236a",
+      "bytes": 427
+    },
+    "E22_completion": {
+      "reference": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\observer_v2_run2\\COMPLETE.json",
+      "sha256": "9bb6345f211185767f839524249880ab13627d6cbc07371f6901b20f23de22dc",
+      "bytes": 1126
+    },
+    "E22_failure": {
+      "reference": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\observer_native_v2_run2\\FAILURE.json",
+      "sha256": "ddf6740e3cdeb87317c19c446e88020b6c390dc1a9a6d080bf597d991893e8d3",
+      "bytes": 294
+    },
+    "E22_native_log": {
+      "reference": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\greeting\\observer_v2_run2\\blender.log",
+      "sha256": "b1491fca586cfc40809c30f2fb5832f910cc19bea3589e6722bed47a37633692",
+      "bytes": 2414
+    }
+  },
+  "sanitization": "Raw stdout/stderr, command execution records and native logs remain local/ignored. This summary carries typed facts and exact actual-evidence hashes only."
+}

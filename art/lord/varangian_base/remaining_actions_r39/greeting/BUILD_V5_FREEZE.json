@@ -1,0 +1,42 @@
+{
+  "stage": "Identical V4 native source/motion/protection; Python set unlink precedes RNA ID deletion",
+  "derivation": {
+    "source_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\build_v4.py",
+    "source_sha256": "254acc4879d9d1f1f5538de17da670430efafe91fce5f33a9baa0b00bd1b63de",
+    "changes": [
+      [
+        "BUILD_V4_FREEZE.json",
+        "BUILD_V5_FREEZE.json",
+        2
+      ],
+      [
+        "from discard_new_orphans import inventory",
+        "from discard_new_orphans_v2 import inventory",
+        1
+      ]
+    ],
+    "helper_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\discard_new_orphans.py",
+    "helper_sha256": "5a2db12d713ab4ffb8daf16bc2f4d1b767375a4890880b71fbc654db589f4c1d",
+    "helper_replacement": [
+      "getattr(bpy.data,kind).remove(item)\n                    items.remove(item);progress=True",
+      "items.remove(item)\n                    getattr(bpy.data,kind).remove(item)\n                    progress=True"
+    ]
+  },
+  "sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\fit_native.py": "f5fe8c8210691a8cb63a1573bb63383492d79a7bbde145a2eabe67c0526d400a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\DONOR_REVIEW.json": "4e8b599aba5d154e056726bf9257be80fffbca8f812cbcc89e06cef74163338d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\NATIVE_TIMING.json": "52d38b28756204be8f7c17a66affdfa093099cdddc7f39aaca525b903eb90f27",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\LICENSE_AnimationLibrary.txt": "7d2e0a7e8df9e277c194e7ef1891c44ddc6c5075f5171479d612c24b3605ad31",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\skirt_restore_r29\\model_signature.py": "2bc2c1859be57ac2649e277c1a26326b2c787cd1ff3aff19f1fa57d281903e47",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\arm_reset_r26\\guard.py": "6b1262ed82fb7a9f1abc9bdc43942d910885e048bb1af4030798ee750f4d1924",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\carry_skirt_r28\\clavicle_guard.py": "de0dbf9daf0d95691144b96b6f39d3bc81598ff4935275e3685891fad11053ed",
+    "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\reset_v5\\reset.json": "34eb1cbeb4f8ed3c8c2a00fa30820e18cb2444b4633b171e53b03989fb54efad",
+    "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\arms_v9\\candidate.json": "4effde12c02d9db8cb4bb99c96d2649075284da025342ff4d22403327b7d24d9",
+    "C:\\CodexArtBackups\\lord-varangian\\cape_arms_r38\\arm_fit_v2\\Lord_R38_Arm_Cloth_Fit.blend": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\build_v5.py": "a7852f0c3fdce8972c7589eb6a6de544ac42179c37e6f5c837044c1ee456fd9b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\discard_new_orphans_v2.py": "833d0916c52dfafd1cbd7f2ce5c2cb0674f2d217d3750b34f5ffe3c3a6cfb4c7"
+  }
+}

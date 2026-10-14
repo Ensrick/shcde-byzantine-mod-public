@@ -1,0 +1,8 @@
+# Preserve actual native/tool evidence locally; commit sanitized summaries/hashes.
+evidence/E22_NATIVE_LOG.txt
+evidence/E22_COMPLETE.json
+evidence/E22_NATIVE_FAILURE.json
+evidence/E18_GATE_REFUSAL.json
+NATIVE_TIMING_failed_empty.txt
+CHECKPOINT_MANIFEST.json
+make_checkpoint_manifest.py
