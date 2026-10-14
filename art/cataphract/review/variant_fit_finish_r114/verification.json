@@ -1,0 +1,253 @@
+{
+  "date": "2026-10-14",
+  "status": "SELF-REVIEWED PROPOSAL; AUTHOR VERDICT PENDING",
+  "source_actor_sha256": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+  "candidate_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+  "source_libraries_verified": 23,
+  "left_cuff_vertices_changed": {
+    "R97_Cataphract_R83_Full_Original_Torso": 134,
+    "R97_Cataphract_R83_Full_Original_boots": 202
+  },
+  "source_hand_topology_UV_weights_and_actions_preserved": true,
+  "fit_phases": 25,
+  "equipped_phases": 7,
+  "equipped_targets": 35,
+  "outer_cuff_max_distance_m": 0.006025150418281555,
+  "actual_grip_bar_max_hand_distance_m": 0.0035199185367673635,
+  "black_shield_responses": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "opaque_3D_team_pixels": 8537,
+      "previous_RGB_mean": 45.76603803053376,
+      "candidate_RGB_mean": 33.61446253562922,
+      "ratio": 0.7344848709255243
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "opaque_3D_team_pixels": 8537,
+      "previous_RGB_mean": 45.765725664753425,
+      "candidate_RGB_mean": 33.6073171684042,
+      "ratio": 0.7343337547969211
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "opaque_3D_team_pixels": 6657,
+      "previous_RGB_mean": 45.64603675329227,
+      "candidate_RGB_mean": 33.52951780081118,
+      "ratio": 0.7345548526377336
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "opaque_3D_team_pixels": 6657,
+      "previous_RGB_mean": 45.64588653547644,
+      "candidate_RGB_mean": 33.51945320715037,
+      "ratio": 0.7343367771178836
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "opaque_3D_team_pixels": 13543,
+      "previous_RGB_mean": 45.60902311157055,
+      "candidate_RGB_mean": 33.45248467843166,
+      "ratio": 0.7334619861644242
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "opaque_3D_team_pixels": 12069,
+      "previous_RGB_mean": 45.61628966774381,
+      "candidate_RGB_mean": 33.4500234761234,
+      "ratio": 0.7332911931190357
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "opaque_3D_team_pixels": 12439,
+      "previous_RGB_mean": 45.6957418870756,
+      "candidate_RGB_mean": 33.50325588873704,
+      "ratio": 0.7331811347221603
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "opaque_3D_team_pixels": 12354,
+      "previous_RGB_mean": 46.010684798445844,
+      "candidate_RGB_mean": 33.801332901624306,
+      "ratio": 0.734640943721969
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "opaque_3D_team_pixels": 11792,
+      "previous_RGB_mean": 45.89967774762551,
+      "candidate_RGB_mean": 33.70655246494799,
+      "ratio": 0.7343527039618857
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "opaque_3D_team_pixels": 8067,
+      "previous_RGB_mean": 69.69468203793231,
+      "candidate_RGB_mean": 49.31180529730177,
+      "ratio": 0.7075404299923934
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "opaque_3D_team_pixels": 3983,
+      "previous_RGB_mean": 69.96602226127709,
+      "candidate_RGB_mean": 49.530253577705246,
+      "ratio": 0.707918672191229
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "opaque_3D_team_pixels": 6838,
+      "previous_RGB_mean": 70.07136589646095,
+      "candidate_RGB_mean": 49.6277664034318,
+      "ratio": 0.708246025584301
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "opaque_3D_team_pixels": 5128,
+      "previous_RGB_mean": 70.06851274050962,
+      "candidate_RGB_mean": 49.61635465418617,
+      "ratio": 0.708111999435958
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "opaque_3D_team_pixels": 4502,
+      "previous_RGB_mean": 70.05952909817859,
+      "candidate_RGB_mean": 49.610987709166295,
+      "ratio": 0.708126194220396
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "opaque_3D_team_pixels": 5794,
+      "previous_RGB_mean": 66.53831549879186,
+      "candidate_RGB_mean": 47.31710965366471,
+      "ratio": 0.7111257521168213
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "opaque_3D_team_pixels": 8741,
+      "previous_RGB_mean": 69.89318537162033,
+      "candidate_RGB_mean": 49.48190519772719,
+      "ratio": 0.7079646597108591
+    },
+    {
+      "key": "long_kite/chevrons_white",
+      "opaque_3D_team_pixels": 15042,
+      "previous_RGB_mean": 57.58385409741612,
+      "candidate_RGB_mean": 41.66405176616585,
+      "ratio": 0.7235370473063799
+    },
+    {
+      "key": "long_kite/chevrons_gold",
+      "opaque_3D_team_pixels": 15042,
+      "previous_RGB_mean": 57.583743296547446,
+      "candidate_RGB_mean": 41.65833444134202,
+      "ratio": 0.7234391523803513
+    },
+    {
+      "key": "long_kite/diagonal_white",
+      "opaque_3D_team_pixels": 11419,
+      "previous_RGB_mean": 57.506173920658554,
+      "candidate_RGB_mean": 41.64383921534285,
+      "ratio": 0.7241629267980684
+    },
+    {
+      "key": "long_kite/diagonal_gold",
+      "opaque_3D_team_pixels": 11419,
+      "previous_RGB_mean": 57.50541495168871,
+      "candidate_RGB_mean": 41.63003181831451,
+      "ratio": 0.7239323784253816
+    },
+    {
+      "key": "long_kite/chi_rho_gold",
+      "opaque_3D_team_pixels": 24363,
+      "previous_RGB_mean": 57.51756078206023,
+      "candidate_RGB_mean": 41.57135820711735,
+      "ratio": 0.7227594084637102
+    },
+    {
+      "key": "long_kite/cross_bs_gold",
+      "opaque_3D_team_pixels": 21758,
+      "previous_RGB_mean": 57.6165548304072,
+      "candidate_RGB_mean": 41.62813677727733,
+      "ratio": 0.7225030531556189
+    },
+    {
+      "key": "long_kite/four_discs_gold",
+      "opaque_3D_team_pixels": 22209,
+      "previous_RGB_mean": 57.627268224593635,
+      "candidate_RGB_mean": 41.639245350983835,
+      "ratio": 0.7225614996827738
+    }
+  ],
+  "yellow_native_white_art_routes": 14,
+  "other_shield_team_colors": "Exact retained R113 PNGs outside Black and14 Yellow exceptions",
+  "source_textures_libraries_unchanged": true,
+  "outputs": [
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/fit_before_after.jpg",
+      "sha256": "ae0a628a90bfb3dbcfa77a81e8638d116e78a6ed8747f539f6183d1650452dea"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/armor_variants.jpg",
+      "sha256": "8bd19521c32f75441c5ec8e764c9e81bb2e45c378c53f0cbf3d12958875ee2b3"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/gilded_before_after.jpg",
+      "sha256": "34e9ff5cf7b837381b9244f19472a167bd585a3d17686b350518e3e1844e1e6f"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/black_before_after.jpg",
+      "sha256": "56c97138f44cd9c4c9431df6d1d9ab297db2335232de19099df1f8589a7273f3"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/armor_all_team_colors.jpg",
+      "sha256": "f676bf7880f7d7ec8c4fc3ca801777a0501c7ef478952c5be534f1e5dbd7d77f"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/yellow_white_exception_C.jpg",
+      "sha256": "87059e908a6d28461b9f8a74d3f0f4e63107cdcb8501993d641fddd714a81f77"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/almond_kite_corrected_C_1.jpg",
+      "sha256": "84129e5e54194d318ad58f568c43801ab15c80ac25e97f16aaa4e9865dd7e154"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/almond_kite_corrected_C_2.jpg",
+      "sha256": "56f91393eb05197d3f55675f855f29b167a859a1c6f61437d7f3f43a4fc463ba"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/sentinel_round_corrected_C_1.jpg",
+      "sha256": "82236911a179918df11f91fdd4d59001595763afe803e52c255933ddf922a69e"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/sentinel_round_corrected_C_2.jpg",
+      "sha256": "bd578d0d272e8cba4ca462e4cfe50592529ed0c6ee05a83532ee5f1ce7495222"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/long_kite_corrected_C_1.jpg",
+      "sha256": "74e452360b1e964d0b2bc7ba1e60f95610578625b062c6f5da5854e5cbc8ae4e"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/long_kite_corrected_C_2.jpg",
+      "sha256": "227113b408f873222359b98593ea655e99de2dce06d8922e8244bcf1e658710d"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/fitted_rest.gif",
+      "sha256": "046f3a84eeadfeb62b47780d3e88878cd6a155d384a48e20352fcc370cb0d08c",
+      "duration_ms": 3600,
+      "frames": 36
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/rest_decoded_1.jpg",
+      "sha256": "5b1afdf58a690182503f3fb9cdaf490aa1badacee461491ebbbd168af3d5de25"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/rest_decoded_2.jpg",
+      "sha256": "24d8fbb2451bf3efcf21e401f3cf41ae48ec561f5d0ed8160ae20d7a1a7a250b"
+    },
+    {
+      "path": "art/cataphract/review/variant_fit_finish_r114/rest_decoded_3.jpg",
+      "sha256": "6f1ad587428b0a9b79b17bcf8c7590d04aa8561030713cde67711aa60750af1a"
+    }
+  ],
+  "export_runtime_install_changed": false,
+  "coverage_limits": "Current saved gentle rest and static finish/23shield palette review. Other actions/loadouts, continuous collisions, production banks/owner routing and author/game acceptance remain OPEN."
+}

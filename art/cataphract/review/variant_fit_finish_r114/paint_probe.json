@@ -1,0 +1,3114 @@
+[
+  {
+    "key": "almond_kite/chevrons_gold",
+    "materials": {
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.003": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.8999999761581421,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.30000001192092896,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.002": {
+        "team": true,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.699999988079071,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.003": {
+        "team": true,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.699999988079071,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.003": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.8999999761581421,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.30000001192092896,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.003": {
+        "team": true,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.699999988079071,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.003": {
+        "team": true,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.699999988079071,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_01_CatShield_Cataphract_Almond_Gold_Paint_R21": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.699999988079071,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "sentinel_round/chi_rho",
+    "materials": {
+      "R100_09_Sentinel_Alt_Round_R8_Source_Material.001": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture.001",
+                    "Color"
+                  ]
+                ]
+              },
+              "Roughness": {
+                "value": 0.5,
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture.002",
+                    "Color"
+                  ]
+                ]
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Normal Map",
+                    "Normal"
+                  ]
+                ]
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "R100_09_Sentinel_Shield_Team_Paint_R9.001": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "SHCDE_Team_Color",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.7200000286102295,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          },
+          {
+            "name": "SHCDE_Team_Color",
+            "type": "RGB",
+            "inputs": {},
+            "outputs": [
+              [
+                0.3001599907875061,
+                0.04089679941534996,
+                0.08216880261898041,
+                1.0
+              ]
+            ]
+          }
+        ]
+      },
+      "R100_09_Sentinel_Shield_Pattern_R11.001": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Fixed_pattern_over_team_field",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.7200000286102295,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          },
+          {
+            "name": "SHCDE_Team_Color",
+            "type": "RGB",
+            "inputs": {},
+            "outputs": [
+              [
+                0.3001599907875061,
+                0.04089679941534996,
+                0.08216880261898041,
+                1.0
+              ]
+            ]
+          },
+          {
+            "name": "Fixed_pattern_over_team_field",
+            "type": "MIX_RGB",
+            "inputs": {
+              "Fac": {
+                "value": 0.5,
+                "linked": true,
+                "source": [
+                  [
+                    "Original_Hoplite_red_key",
+                    "Result"
+                  ]
+                ]
+              },
+              "Color1": {
+                "value": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "SHCDE_Team_Color",
+                    "Color"
+                  ]
+                ]
+              },
+              "Color2": {
+                "value": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Original_Hoplite_Chi_Rho",
+                    "Color"
+                  ]
+                ]
+              }
+            },
+            "outputs": [
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "long_kite/chevrons_gold",
+    "materials": {
+      "CatShield_Cataphract_Shield_Team": {
+        "team": true,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.6000000238418579,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Normal Map",
+                    "Normal"
+                  ]
+                ]
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "CatShield_Cataphract_Shield_Steel": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tone",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.8999999761581421,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.30000001192092896,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Normal Map",
+                    "Normal"
+                  ]
+                ]
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "CatShield_Cataphract_Shield_Leather": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Image Texture",
+                    "Color"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.800000011920929,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Normal Map",
+                    "Normal"
+                  ]
+                ]
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      },
+      "CatShield_Cataphract_Broad_Painted_Golden_Yellow_R18": {
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "inputs": {
+              "Base Color": {
+                "value": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "tint",
+                    "Result"
+                  ]
+                ]
+              },
+              "Metallic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Roughness": {
+                "value": 0.6000000238418579,
+                "linked": false,
+                "source": []
+              },
+              "IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Alpha": {
+                "value": 1.0,
+                "linked": false,
+                "source": []
+              },
+              "Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": true,
+                "source": [
+                  [
+                    "Normal Map",
+                    "Normal"
+                  ]
+                ]
+              },
+              "Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Diffuse Roughness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Radius": {
+                "value": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Scale": {
+                "value": 0.05000000074505806,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface IOR": {
+                "value": 1.399999976158142,
+                "linked": false,
+                "source": []
+              },
+              "Subsurface Anisotropy": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Specular IOR Level": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Specular Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Anisotropic Rotation": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Tangent": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Transmission Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Coat Roughness": {
+                "value": 0.029999999329447746,
+                "linked": false,
+                "source": []
+              },
+              "Coat IOR": {
+                "value": 1.5,
+                "linked": false,
+                "source": []
+              },
+              "Coat Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Coat Normal": {
+                "value": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Sheen Weight": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Roughness": {
+                "value": 0.5,
+                "linked": false,
+                "source": []
+              },
+              "Sheen Tint": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Color": {
+                "value": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "linked": false,
+                "source": []
+              },
+              "Emission Strength": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film Thickness": {
+                "value": 0.0,
+                "linked": false,
+                "source": []
+              },
+              "Thin Film IOR": {
+                "value": 1.3300000429153442,
+                "linked": false,
+                "source": []
+              }
+            },
+            "outputs": []
+          }
+        ]
+      }
+    }
+  }
+]
