@@ -22,6 +22,7 @@ namespace ByzantineSelfTest.GuardTests
             Shipped();
             Matching();
             Malformed();
+            Occurrence();
             Console.WriteLine($"KnownIssuesTests: {_passed} PASS, {_failed} FAIL");
             return (_passed, _failed);
         }
@@ -103,6 +104,22 @@ namespace ByzantineSelfTest.GuardTests
             T("entry with max_lines as a string is dropped", List(Entry(extra: ",\"max_lines\":\"2\"")) is KnownIssues m2 && m2.Issues.Count == 0);
             T("a bad entry does not drop the good one", List(Entry(row: null), Entry()) is KnownIssues mix && mix.Issues.Count == 1 && mix.Errors.Count == 1);
             T("empty list: nothing known", List() is KnownIssues z && z.Issues.Count == 0 && z.Errors.Count == 0 && z.Match(BrSource, "Error", BrText, new Dictionary<KnownIssue, int>()) == null);
+        }
+
+        // S0 run-20261014-025309 (LogOutput :1217 disk copy, :1249 listener copy): one BR_R138 line with its stack, the
+        // listener's copy with CRLF inside, the LogOutput.log reader's copy joined with LF.
+        private static void Occurrence()
+        {
+            string stack = "  at ByzantineBorderRiderActions.PreviewBridge..ctor (System.String expectedHash) [0x0007d] in <b7bf99340bbf4b74aef2312a2374f9b1>:0 ";
+            string disk = BrText + "\n" + stack;
+            string listener = BrText + "\r\n" + stack;
+            T("listener copy (CRLF) and LogOutput.log copy (LF) are one occurrence",
+                KnownIssues.OccurrenceKey(BrSource, "Error", listener) == KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a lone CR is a line break too", KnownIssues.OccurrenceKey(BrSource, "Error", BrText + "\r" + stack) == KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different stack is a different occurrence", KnownIssues.OccurrenceKey(BrSource, "Error", BrText + "\n  at Other.Method ()") != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different level is a different occurrence", KnownIssues.OccurrenceKey(BrSource, "Fatal", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("a different source is a different occurrence", KnownIssues.OccurrenceKey("Border Rider", "Error", disk) != KnownIssues.OccurrenceKey(BrSource, "Error", disk));
+            T("null text does not throw", KnownIssues.OccurrenceKey(BrSource, "Error", null) == BrSource + "|Error|");
         }
     }
 }

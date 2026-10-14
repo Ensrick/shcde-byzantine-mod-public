@@ -93,5 +93,13 @@ namespace ByzantineSelfTest
             Issues.Count == 0 ? "no known issues" : string.Join("; ", Issues.Select(k => $"{k.Row} [{k.Level}:{k.Source}] contains '{k.Contains}' (max {k.MaxLines})"));
 
         private static string Str(Dictionary<string, object> d, string k) => d.TryGetValue(k, out object v) && v is string s ? s : null;
+
+        /// <summary>
+        /// Identity of one log occurrence across its two copies: the listener keeps a multi-line message as logged
+        /// (CRLF inside), the LogOutput.log reader joins its lines with LF. S0 run-20261014-025309 counted the one
+        /// BR_R138 line twice, KNOWN from disk and FAIL from the listener, because the keys differed only there.
+        /// </summary>
+        public static string OccurrenceKey(string source, string level, string text) =>
+            source + "|" + level + "|" + (text ?? "").Replace("\r\n", "\n").Replace('\r', '\n');
     }
 }

@@ -514,7 +514,7 @@ namespace ByzantineSelfTest
             catch (Exception ex) { _known = new KnownIssues(); Ev.Note("Known-issue list unreadable, every Error/Fatal line counts: " + ex.Message); }
         }
 
-        private static string OccurrenceKey(string source, string level, string text) => source + "|" + level + "|" + text;
+        private static string OccurrenceKey(string source, string level, string text) => KnownIssues.OccurrenceKey(source, level, text);
 
         /// <summary>
         /// The row id when a known-issue entry covers this line (reported as a NOTE and a BZSTAT fault with known=row), else
