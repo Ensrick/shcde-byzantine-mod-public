@@ -74,6 +74,7 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--feedback-passes',type=int,choices=(1,2))
     parser.add_argument('--bootstrap',type=Path)
+    parser.add_argument('--resume-mantle',type=Path)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     recipe=json.loads(args.stage.with_name('prepare.json').read_text())
     assert sha(args.stage)==recipe['candidate_sha256']
@@ -94,6 +95,13 @@ def main():
         opened=args.bootstrap/'cloak_0_carrier.blend'
         assert sha(opened)==bootstrap['carrier_scene_sha256']
         assert sha(args.bootstrap/'cloak_0_native.npz')==bootstrap['bank_sha256']
+    if args.resume_mantle:
+        assert args.bootstrap and args.feedback_passes==1
+        resumed=json.loads((args.resume_mantle/'resume.json').read_text())
+        assert resumed['status'].startswith('PASS') and resumed['prepared_source_sha256']==recipe['candidate_sha256']
+        opened=args.resume_mantle/'mantle_0_carrier.blend'
+        assert sha(opened)==resumed['carrier_scene_sha256']
+        assert sha(args.resume_mantle/'mantle_0_native.npz')==resumed['bank_sha256']
     bpy.ops.wm.open_mainfile(filepath=str(opened),load_ui=False,use_scripts=False)
     before=compact_assets()
     scene=bpy.context.scene
@@ -108,7 +116,7 @@ def main():
     if args.feedback_passes:
         sys.path.insert(0,str(HERE))
         from feedback import solve
-        raw,bones,progress=solve(objects,args.out,args.feedback_passes,args.bootstrap)
+        raw,bones,progress=solve(objects,args.out,args.feedback_passes,args.bootstrap,args.resume_mantle)
     for role,obj in (() if args.feedback_passes else objects.items()):
         cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
         cloth.show_viewport=cloth.show_render=True
@@ -166,6 +174,7 @@ def main():
                 cloak_rebaked='cloak' in objects,mantle_rebaked='mantle' in objects,
                 sequential_feedback_passes=args.feedback_passes,
                 reused_bootstrap_sha256=sha(args.bootstrap/'bootstrap.json') if args.bootstrap else None,
+                resumed_mantle_sha256=sha(args.resume_mantle/'resume.json') if args.resume_mantle else None,
                 limits='Full rendered contact/appearance and author review remain pending; native sampling is not runtime export')
     frame(1)
     bpy.context.preferences.filepaths.save_version=0

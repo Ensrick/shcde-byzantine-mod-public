@@ -1,5 +1,6 @@
 """Initial free-cloth containment and complete disjoint triangle shell checks."""
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +9,80 @@ from mathutils.bvhtree import BVHTree
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'run_mantle_weight_r25'))
-from initial_fit import components, inside
+from initial_fit import inside as legacy_inside
 from static_isolation import fit
+
+
+def winding_number(triangles,point):
+    """Float64 signed solid-angle sum; libigl solid_angle's published formula."""
+    v=np.asarray(triangles,dtype=np.float64)-np.asarray(point,dtype=np.float64)
+    lengths=np.linalg.norm(v,axis=2)
+    assert np.all(lengths>1e-12),'Closed-surface vertex boundary is uncertain'
+    a,b,c=v[:,0],v[:,1],v[:,2]
+    determinant=np.einsum('ij,ij->i',a,np.cross(b,c))
+    denominator=lengths.prod(1)
+    denominator+=np.einsum('ij,ij->i',b,c)*lengths[:,0]
+    denominator+=np.einsum('ij,ij->i',c,a)*lengths[:,1]
+    denominator+=np.einsum('ij,ij->i',a,b)*lengths[:,2]
+    value=float(np.arctan2(determinant,denominator).sum()/(2*np.pi))
+    assert np.isfinite(value),'Nonfinite closed-surface winding'
+    return value
+
+
+class ComponentTree:
+    def __init__(self,tree,triangles,oriented):
+        self.tree=tree
+        self.triangles=triangles
+        self.oriented=oriented
+
+    def __getattr__(self,name):
+        return getattr(self.tree,name)
+
+
+def components(points,faces):
+    # Keep the established (closed, tree, bounds) API while retaining each
+    # component's actual triangles for a ray-step-independent volume query.
+    adjacent=defaultdict(set)
+    for face in faces:
+        assert len(face)==3
+        for a,b in zip(face,face[1:]+face[:1]):
+            adjacent[a].add(b)
+            adjacent[b].add(a)
+    pending=set(adjacent)
+    result=[]
+    positions=np.asarray(points,dtype=np.float64)
+    while pending:
+        ids,stack=set(),[min(pending)]
+        while stack:
+            index=stack.pop()
+            if index not in ids:
+                ids.add(index)
+                stack.extend(adjacent[index]-ids)
+        pending-=ids
+        selected=[face for face in faces if face[0] in ids]
+        edges=defaultdict(list)
+        for face in selected:
+            for a,b in zip(face,face[1:]+face[:1]):
+                edges[tuple(sorted((a,b)))].append((a,b))
+        closed=all(len(items)==2 for items in edges.values())
+        oriented=closed and all(items[0]==items[1][::-1] for items in edges.values())
+        bounds=[(positions[list(ids),axis].min(),positions[list(ids),axis].max()) for axis in range(3)]
+        tree=BVHTree.FromPolygons(points,selected,all_triangles=True)
+        result.append((closed,ComponentTree(tree,positions[np.asarray(selected)],oriented),bounds))
+    return result
+
+
+def inside(tree,point):
+    if not isinstance(tree,ComponentTree):
+        return legacy_inside(tree,point)
+    assert tree.oriented,'Closed component has inconsistent triangle orientation'
+    assert tree.find_nearest(point)[3]>1e-6,'Closed-surface boundary is uncertain'
+    value=abs(winding_number(tree.triangles,point))
+    if value<1e-5:
+        return False
+    if abs(value-1.)<1e-5:
+        return True
+    raise AssertionError(f'Nonunit closed-surface winding is uncertain: {value:.9g}')
 
 
 def closest_pair(a,b):

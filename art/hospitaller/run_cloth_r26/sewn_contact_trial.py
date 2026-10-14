@@ -66,6 +66,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--source',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--prior-audit',type=Path)
+    parser.add_argument('--replacement-anchor',type=int)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     assert sha(args.source)=='d2f1a74479c4164f8a35df33d6f7cad14d2f213d99a5ab5e0e723efe29cfe9e9'
     recipe=json.loads(args.source.with_name('prepare.json').read_text())
@@ -85,35 +87,67 @@ def main():
     initial=np.array([list(v.co) for v in obj.data.vertices],dtype=np.float32)
     fixtures=list(cloth.collision_settings.collection.objects)
     assert len(fixtures)==17 and all(not any(m.type=='CLOTH' for m in o.modifiers) for o in fixtures)
-    bad,hard=audit(obj,fixtures,args.out/'original_hard_targets.json')
+    if args.prior_audit:
+        assert sha(args.prior_audit)=='621de550eed586694f7afa5403ed8bacc6a5bbff4b5b13950e97017cb4c61fa9'
+        prior=json.loads(args.prior_audit.read_text())
+        assert prior['frames']==481 and prior['fixtures']==17 and prior['hard_vertices']==150
+        assert [r['phase'] for r in prior['rows']]==list(range(1,482))
+        assert all(set(r['fixtures'])=={o.name for o in fixtures} for r in prior['rows'])
+        group_index=obj.vertex_groups[cloth.settings.vertex_group_mass].index
+        hard={v.index for v in obj.data.vertices if any(g.group==group_index and g.weight>=.999 for g in v.groups)}
+        assert len(hard)==150
+        bad=set(prior['implicated_ids'])
+        shutil.copy2(args.prior_audit,args.out/'original_hard_targets.json')
+    else:
+        bad,hard=audit(obj,fixtures,args.out/'original_hard_targets.json')
     assert bad and bad<=hard and len(hard-bad)>=75,'Do not remove most sewing to manufacture clearance'
     right={29,58,377,380,462}
     left={27,28,56,57,85,86,115,144,173,454,456,457,459,460,461,515,517,518,572,574,575,631,632,688,689,1115,1116,1144,1172,1200,1228}
-    assert len(right-bad)>=3 and len(left-bad)>=5,'Both front fastening patches must remain sewn'
     group_index=obj.vertex_groups[cloth.settings.vertex_group_mass].index
     old={v.index:next((g.weight for g in v.groups if g.group==group_index),0.) for v in obj.data.vertices}
+    added=set()
+    if args.replacement_anchor is not None:
+        index=args.replacement_anchor
+        assert index==1145,'Only the independently reviewed adjacent anchor is authorized here'
+        assert 0.<old[index]<.999 and index not in bad
+        assert any(58 in e.vertices and index in e.vertices for e in obj.data.edges)
+        frame(1)
+        points,_=fit.evaluated(obj)
+        area=(points[462]-points[58]).cross(points[index]-points[58]).length*.5
+        altitude=2*area/(points[462]-points[58]).length
+        assert area>.001 and .02<altitude<.15
+        assert max((points[index]-points[i]).length for i in (58,462))<.15
+        added.add(index)
+        right.add(index)
+    assert len(right-bad)>=3 and len(left-bad)>=5,'Both front fastening patches must remain sewn'
     pin=obj.vertex_groups.new(name='R26 | feasible collar and both front fastening patches')
     for index,weight in old.items():
         if weight>0. and index not in bad:
             pin.add([index],weight,'REPLACE')
+    if added:
+        pin.add(sorted(added),1.,'REPLACE')
+    retained_hard=(hard-bad)|added
     exclusion=obj.vertex_groups.new(name='R26 | actual feasible hard sewing only')
-    exclusion.add(sorted(hard-bad),1.,'REPLACE')
+    exclusion.add(sorted(retained_hard),1.,'REPLACE')
     cloth.settings.vertex_group_mass=pin.name
     cloth.collision_settings.vertex_group_object_collisions=exclusion.name
     frame(1)
     points,faces=fit.evaluated(obj)
-    radius=self_clearance(points,faces,hard-bad,2*cloth.collision_settings.self_distance_min)
+    radius=self_clearance(points,faces,retained_hard,2*cloth.collision_settings.self_distance_min)
     dump(args.out/'initial_self_radius.json',radius)
     assert radius['clear'],'Newly flexible initial collar violates self radius; no bake'
     remaining,new_hard=audit(obj,fixtures,args.out/'corrected_hard_targets.json')
-    assert not remaining and new_hard==hard-bad
+    assert not remaining and new_hard==retained_hard
     assert np.array_equal(initial,np.array([list(v.co) for v in obj.data.vertices],dtype=np.float32))
     recipe=copy.deepcopy(recipe)
     recipe['parent_candidate_sha256']=sha(args.source)
     recipe['status']='PREPARED; feasible sewing input; native and appearance checks pending'
     recipe['garments'][0]['hard_pins']=len(new_hard)
+    recipe['garments'][0]['graded_pins']=sum(0.<w<.999 and i not in bad|added for i,w in old.items())
     recipe['sewing_contact_trial']=dict(released_infeasible_hard_ids=sorted(bad),retained_hard_ids=sorted(new_hard),
+         replacement_hard_ids=sorted(added),replacement_old_weights={i:old[i] for i in added},
          retained_right_fastening=sorted(right-bad),retained_left_fastening=sorted(left-bad),
+         original_hard_gate_sha256=sha(args.out/'original_hard_targets.json'),
          rest_geometry_unchanged=True,collision_exclusion_matches_actual_hard=True,
          scope='Localized physical sewing correction, no rig/Helmet/output deformation',
          body_hard_gate_sha256=sha(args.out/'corrected_hard_targets.json'))

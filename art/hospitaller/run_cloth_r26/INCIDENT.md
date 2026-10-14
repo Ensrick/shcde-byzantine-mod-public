@@ -326,3 +326,119 @@ UVs/materials, body/equipment and native wind/mass unchanged. Native output,
 two-layer interaction and complete ON/OFF appearance remain pending. This
 supersedes retaining every150 anchor: the original source is preserved, but
 its conflicting sewing cannot be copied unchanged into a corrected garment.
+
+O's complete audit found28 infeasible hard IDs, all Helmet-only. It stopped
+before saving a scene because releasing them left only two original right-front
+fasteners; the guard was not reduced. Independent read-only review selected
+retained graded vertex1145, adjacent to58, as a compact noncollinear replacement
+with58/462 (area.00181628, altitude.0623784). This is a physical attachment
+proposal, not a clearance or appearance pass by itself.
+
+P releases those28, promotes only1145 from.53187883 to1.0, and rebuilds the
+object-collision exclusion from exactly123 real hard anchors. The right front
+retains58/462/1145 and the left retains20 original front anchors. Initial
+self-radius.008 passes. A fresh complete481-pose check of ALL retained hard
+vertices, edges and faces against all17 body/gear fixtures passes; no subset
+shortcut is used for the corrected gate. Rest geometry/UV/materials, protected
+R23 motion/body/gear, native mass and headwind are unchanged. The exact J cape
+bank is reused. P sceneSHA is
+`a2c6059014c4a7a9dd07fe483461aa6a31aa0facf224e1898b458bbc6af31ec5`;
+corrected hard-target receiptSHA is
+`55299baec43e4eec74f35a8c4f686308763dffdd4db005708365f6041756c63e`.
+
+Native M0 against J C0, then C1 against the resulting actual mantle, is now
+running. Fixed-target feasibility does not certify free-cloth contacts,
+drape, garment interaction or completed appearance. Independent saved-scope
+readback, final native/frozen checks and complete ON/OFF visual review remain
+pending. No sprites, runtime, installation, game or desktop changes.
+
+## P Native Failure And Q Body Response Trial
+
+The preceding running status is historical. P completed its native M0 bake,
+but no valid M0 carrier or C1 result was promoted. Its first rejection at20
+was a containment-classifier defect: a grazing BVH ray counted the same shield
+face twice. Independent float64 rays and oriented winding place the actual
+native vertex outside the closed, consistently oriented shield. Original
+failure evidence remains intact. The R26-only classifier now uses float64
+generalized winding on oriented closed components and fails closed for boundary
+or nonunit/invalid-orientation results. Twelve fixtures pass, including the
+actual old-ray RED/new-classifier GREEN shield case. Crossing, proximity,
+self-contact and physics checks are unchanged. Implementation references:
+[libigl winding tutorial](https://libigl.github.io/tutorial/#generalized-winding-number),
+[solid-angle implementation](https://raw.githubusercontent.com/libigl/libigl/main/include/igl/solid_angle.cpp),
+[Jacobson et al. paper](https://users.cs.utah.edu/~ladislav/jacobson13robust/jacobson13robust.pdf).
+
+Rechecking the same complete cached P native bank then fails at194: nine self
+crossings, six actual Body crossings and15 C0-layer crossings, with no
+containment ambiguity. Independent attribution locates the Body contact at the
+moving right arm; every involved mantle corner is previously free, not hard,
+graded or one of the28 newly released collar pins. All123 hard anchors remain
+exact to below1e-6. Additional full positive-goal vertex/edge/face checks against
+Body pass at193/194/434. P193 and434 have no crossings;194 and434 have equivalent
+body and sewing poses but different free cloth state. This supports a transient
+free fold, not a wrong bind or physically impossible sewing target. The complete
+P M0/C0 ON/OFF three-view GIF is diagnostic only: its upper mantle visibly
+bunches, and the pair has not passed C1/final contacts or appearance.
+
+Q tests only the new mantle Body collision copy's `use_normal` flag from True
+to False, matching the canonical Body's direction-response setting. Both
+thickness values stay.003; mass, wind, accuracy, pins, rest geometry, original
+motion, gear, UVs and materials stay unchanged. `thickness_inner` is documented
+for soft bodies and is not claimed as an effective Cloth correction. `use_normal`
+is a cloth impulse-direction override, not vertex-normal interpolation:
+[CollisionSettings API](https://docs.blender.org/api/5.3/bpy.types.CollisionSettings.html),
+[RNA declaration](https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_object_force.cc),
+[collision implementation](https://raw.githubusercontent.com/blender/blender/main/source/blender/blenkernel/intern/collision.cc).
+
+Q's exact P source and unchanged geometric margins explicitly inherit the
+complete hard-target and cape-input proofs. Its geometry probes and independent
+read-only code review confirm the one-flag scope; this is not a native-output
+pass. A fresh481-phase M0 simulation has completed, and full actual carrier
+validation is running. Only a valid M0 can feed C1. Corrected final frozen
+readback, actual integer/half-playback contacts, complete multi-angle ON/OFF
+appearance and author verdict remain pending. Both failure-policy documents
+were reread before this trial. No install, runtime, sprites, game or desktop.
+
+## Q Fold Attribution And R Bending Isolation
+
+Q completes the full native bake, clears all checks through436, then fails437
+with four mantle self crossings only; actual Body/gear/C0 crossings,
+containment/ambiguity and degeneracy are zero at that failed phase. Native
+bankSHA is `55e6a38b0947b39f53ea9b3af9c2e8a3b1b27fd80f19caec6fe6ded7b3ce5d60`;
+failed carrier receiptSHA is
+`c8b1908b9f64a54c06e9556cea8ebd2bfed342fc45e816db2ef5904e438301b6`.
+No valid carrier, resume receipt or C1 result was emitted.
+
+Independent exact cached437/438 attribution reproduces four crossings between
+free band67/480/536/1125/1153 and hard collar37/400/404. Original197 and working436
+have none. Native-bank world equality is exact; there is no display shell.
+All123 hard anchors remain stable below7.24e-7. Sewing springs are off, the
+self-exclusion group is empty, and these pairs are disjoint and not both hard:
+they are eligible for Blender's self-contact processing. This is an actual
+local free fold through the sewn collar, not pin detachment. Q's focused
+production-material right/rear chronology193..201 visibly retains shoulder
+bunching. The second reviewer recommends isolating curvature resistance before
+assuming temporal undersampling. Reviewer receiptSHA:
+`e0810f213266b43021be63ed9bcc065d5a9b40ff0ccc58691c6e182277494c9f`.
+
+R starts from Q's exact prepared scene and changes effective angular bending
+stiffness.5 to2. Blender also raises the unused bending maximum1.5 to2; the
+per-vertex bending group is empty. Both RNA differences are explicitly guarded,
+not described as a one-field edit. Physics scalar/array snapshots and contact
+settings must otherwise match exactly. No mass, wind, accuracy, seam, geometry,
+UV, material, body or equipment changes. Complete P geometric target proofs
+remain inherited because input geometry and required margins are unchanged.
+The actual native bake, exact carrier contacts, C1 and final appearance still
+have to pass. This is a test of visible folding, not a promised cure.
+[Blender's bending setter](https://raw.githubusercontent.com/blender/blender/main/source/blender/makesrna/intern/rna_cloth.cc)
+documents the coupled maximum update. Fifteen geometry fixtures now pass,
+including both sides of the boundary guard and explicit nonunit winding
+failure injection. Original failed outputs and logs are unchanged.
+
+The first R launch stopped before mutation/bake because the RNA snapshot
+assumed StringProperty exposes `is_array`. Its log and copied helper remain
+preserved; it is a harness failure, not physics evidence. Array detection now
+uses the property's available attribute and physics differences are sorted
+by name. A native synthetic Cloth snapshot regression passes the exact two
+coupled bending differences and unchanged contact RNA. R2 retries the same
+isolated trial in a separate output directory; no failed artifact is overwritten.

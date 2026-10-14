@@ -221,11 +221,12 @@ def check_goals(obj,carrier,label,out):
     assert not deficits and not crossed and not edge_deficits and not face_deficits,(label,'Infeasible fixed/soft garment input targets',report)
 
 
-def solve(objects,out,cycles,bootstrap=None):
+def solve(objects,out,cycles,bootstrap=None,resume_mantle=None):
     assert set(objects)=={'mantle','cloak'} and 1<=cycles<=2
     rig=bpy.data.objects['Templar']
     fixtures={role:[o for o in next(m for m in obj.modifiers if m.type=='CLOTH').collision_settings.collection.objects
-                    if o not in objects.values()] for role,obj in objects.items()}
+                    if o not in objects.values() and not o.name.startswith('R26 | immutable ')] for role,obj in objects.items()}
+    assert all(len(items)==17 for items in fixtures.values())
     latest={}
     carriers={}
     progress=[]
@@ -249,8 +250,27 @@ def solve(objects,out,cycles,bootstrap=None):
         progress.append(dict(role='cloak',cycle=0,baked=True,reused_exact_bank=True,
                              bank_sha256=sha(bank_path),bootstrap_receipt_sha256=sha(bootstrap/'bootstrap.json')))
         sequence=[]
+    if resume_mantle:
+        assert bootstrap and cycles==1
+        import json
+        receipt=json.loads((resume_mantle/'resume.json').read_text())
+        assert receipt['status'].startswith('PASS')
+        bank_path=resume_mantle/'mantle_0_native.npz'
+        assert sha(bank_path)==receipt['bank_sha256']
+        bank=np.load(bank_path)['local']
+        assert bank.shape==(481,len(objects['mantle'].data.vertices),3)
+        carrier=bpy.data.objects['R26 | immutable mantle_0 actual surface']
+        assert not any(m.type=='CLOTH' for m in carrier.modifiers)
+        assert carrier.collision.use and not carrier.collision.use_normal and not carrier.collision.use_culling
+        assert abs(carrier.collision.thickness_outer-.003)<1e-7
+        carriers['mantle']=carrier
+        latest['mantle']=bank[240:]
+        progress.append(dict(role='mantle',cycle=0,baked=True,reused_exact_bank=True,
+            bank_sha256=sha(bank_path),resume_receipt_sha256=sha(resume_mantle/'resume.json')))
     for cycle in range(cycles):
-        sequence.extend((('mantle',cycle),('cloak',cycle+1)))
+        if not (resume_mantle and cycle==0):
+            sequence.append(('mantle',cycle))
+        sequence.append(('cloak',cycle+1))
     for role,cycle in sequence:
         label=f'{role}_{cycle}'
         obj=objects[role]

@@ -10,8 +10,8 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from cape_drape import intersection
-from geometry import components,contacts,separated_gap,self_clearance,segment_gap
-from feedback import fit,surface_defects
+from geometry import ComponentTree,components,contacts,inside,legacy_inside,separated_gap,self_clearance,segment_gap,winding_number
+from feedback import fit,sha,surface_defects
 sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump
 
@@ -19,6 +19,7 @@ from common_r17 import dump
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--shield-fixture',type=Path)
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     args.out.mkdir(parents=True,exist_ok=False)
     records=[]
@@ -80,6 +81,70 @@ def main():
     collapsed=surface_defects([Vector((0,0,0))]*3,faces,[])
     assert collapsed['zero_edges']==3 and collapsed['degenerate_triangles']==1
     records.append(dict(test='Closed-gear containment and invalid carrier surface',result='PASS'))
+    cube_points,cube_faces=fit.evaluated(target)
+    for triangles in (cube_faces,[face[::-1] for face in cube_faces]):
+        closed,tree,_=components(cube_points,triangles)[0]
+        assert closed and tree.oriented and inside(tree,inner[0])
+        assert not inside(tree,outer[0])
+    records.append(dict(test='Float64 winding inside/outside and reversed orientation',result='PASS'))
+    try:
+        inside(tree,Vector((1.,0.,0.)))
+    except AssertionError as exc:
+        assert 'boundary' in str(exc)
+    else:
+        raise AssertionError('On-surface uncertainty must fail closed')
+    records.append(dict(test='Closed-surface boundary stays uncertain',result='PASS'))
+    for x in (1.-5e-7,1.+5e-7):
+        try:
+            inside(tree,Vector((x,0.,0.)))
+        except AssertionError as exc:
+            assert 'boundary' in str(exc)
+        else:
+            raise AssertionError('Both sides inside the boundary guard must fail closed')
+    records.append(dict(test='Near-boundary inside and outside remain uncertain',result='PASS'))
+    assert inside(tree,Vector((1.-5e-6,0.,0.)))
+    assert not inside(tree,Vector((1.+5e-6,0.,0.)))
+    records.append(dict(test='Beyond boundary guard preserves inside and outside',result='PASS'))
+    # Isolate the nonunit failure branch with two coincident oriented shells;
+    # this intentionally bypasses component construction, not production QA.
+    doubled_tree=ComponentTree(tree.tree,np.concatenate((tree.triangles,tree.triangles)),True)
+    assert abs(abs(winding_number(doubled_tree.triangles,inner[0]))-2.)<1e-8
+    try:
+        inside(doubled_tree,inner[0])
+    except AssertionError as exc:
+        assert 'Nonunit' in str(exc)
+    else:
+        raise AssertionError('Nonunit winding must not become inside or outside')
+    records.append(dict(test='Nonunit classifier injection fails closed',result='PASS'))
+    changed=[cube_faces[0][::-1],*cube_faces[1:]]
+    closed,invalid,_=components(cube_points,changed)[0]
+    assert closed and not invalid.oriented
+    try:
+        inside(invalid,inner[0])
+    except AssertionError as exc:
+        assert 'orientation' in str(exc)
+    else:
+        raise AssertionError('Inconsistent closed winding must fail closed')
+    records.append(dict(test='Invalid closed orientation cannot become outside',result='PASS'))
+    if args.shield_fixture:
+        assert sha(args.shield_fixture)=='493f255280b10a1f816a520fa2ea1a0245890569cd736d944323f138cca139c1'
+        source=np.load(args.shield_fixture)
+        vertices=[Vector(p) for p in source['board_world']]
+        triangles=[tuple(int(i) for i in face) for face in source['triangles']]
+        point=Vector(source['point'])
+        closed,board,_=components(vertices,triangles)[0]
+        assert closed and board.oriented
+        try:
+            legacy_inside(board.tree,point)
+        except AssertionError as exc:
+            assert 'Ambiguous' in str(exc)
+        else:
+            raise AssertionError('Actual failed two-ray classifier must reproduce RED')
+        winding=winding_number(board.triangles,point)
+        assert abs(winding)<1e-8 and not inside(board,point)
+        assert board.find_nearest(point)[3]>.2489
+        records.append(dict(test='Actual P20 grazing duplicate-ray regression',old_classifier='RED ambiguous',
+            corrected_classifier='GREEN outside',fixture_sha256=sha(args.shield_fixture),winding=winding))
     dump(args.out/'tests.json',dict(passed=True,tests=records,
          limits='Synthetic geometric fixtures only; actual source input following/native bake/rendered appearance require separate checks'))
     print('R26 GEOMETRY FIXTURES PASS',len(records),flush=True)
