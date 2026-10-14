@@ -1,0 +1,98 @@
+{
+  "scope": "Current complete non-shooting sources, no 3D changes; pending author review of propagated equipment.",
+  "inputs": "inputs.json",
+  "inputs_sha256": "0eae7bfdadb3757db818110297ee922c5250d6e9b3fa60ec87ca0fd570bc3623",
+  "coverage": {
+    "medium": {
+      "native_frames": 42,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 7
+    },
+    "high": {
+      "native_frames": 42,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 7
+    },
+    "low": {
+      "native_frames": 42,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 22
+    },
+    "cheer": {
+      "native_frames": 122,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 9
+    },
+    "death": {
+      "native_frames": 146,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 28
+    },
+    "arrow_death": {
+      "native_frames": 146,
+      "source_unchanged": true,
+      "minimum_alpha_margin_px": 28
+    }
+  },
+  "media": [
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/thrusts.gif",
+      "sha256": "c7c6addfe0505e063056fba20f6bcffde0cd37b4b6ef6e7e0af298bbbdeafb3b",
+      "frames": 20,
+      "duration_ms": 1000,
+      "bytes": 1929080
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/victory.gif",
+      "sha256": "58db032c25c7cfede267d220d5e6e80fde86739dcc191a940287843bc91add2a",
+      "frames": 61,
+      "duration_ms": 4500,
+      "bytes": 2400707
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/deaths.gif",
+      "sha256": "4c28f564bf03543f21fa628d9bae38abdfac5ed1291147c7083b607b59fa1fcd",
+      "frames": 73,
+      "duration_ms": 5830,
+      "bytes": 4279913
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/idles_and_riding.gif",
+      "sha256": "6214614240e07146b24e59ecb83aad8fc19080569a9f4d9dce5b0ea5ac2ce05a",
+      "frames": 160,
+      "duration_ms": 10670,
+      "bytes": 8175901
+    }
+  ],
+  "proofs": [
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/medium_phases.jpg",
+      "sha256": "38c32c22f29df0177ba47adc23d4acf19da425303f496e752df3465265166ffa"
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/high_phases.jpg",
+      "sha256": "be9680f0b2cfd535983718169349abecc797299704953d1bad500dbcc313e899"
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/low_phases.jpg",
+      "sha256": "0c9975db2de2b7208a08d0bc19ec0d536470c3f30f13130aca0e36e2e1f106f7"
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/cheer_phases.jpg",
+      "sha256": "986fc5466f48780c7d5e87db4edabd5973b37793ca26cf0a482e549a347b48f8"
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/death_phases.jpg",
+      "sha256": "c82d5026260ece3d4f1b3fee9c5e596b6e9702d9a606f9c8f0036e3bd581a51c"
+    },
+    {
+      "file": "art/border_rider/review/other_actions_check_r163/arrow_death_phases.jpg",
+      "sha256": "c84569720e1be826c93738c541b16c212b513a55a9699a81e8d16e16e9b63412"
+    }
+  ],
+  "layout_only": true,
+  "drawings_or_sprite_edits": false,
+  "physics_rebaked": false,
+  "independent_runtime_clocks_tested": false,
+  "installed": false
+}

@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-14",
+  "status": "PROPOSED equipment continuity review; previous source approvals preserved",
+  "review_manifest": "review_manifest.json",
+  "review_manifest_sha256": "1e9ec101955646af4c268e16daa99182780decdd29c7e6323930c3f307835832",
+  "opened_proofs": [
+    {
+      "file": "_work/deaths_decoded_0.jpg",
+      "sha256": "d830c44d355006b03a059bc7bb446cc3d9a75adc562cccf812fec0fa38bafaaf"
+    },
+    {
+      "file": "_work/deaths_decoded_40.jpg",
+      "sha256": "09e836a541551b1b5aa4751cc068fe0689defa26b514d3511ab4ce1adfaef3f7"
+    },
+    {
+      "file": "_work/idles_and_riding_decoded_0.jpg",
+      "sha256": "b14332cc5151c233e9340eacec27c8737c785705d59cf6bf755e0276e7520457"
+    },
+    {
+      "file": "_work/idles_and_riding_decoded_120.jpg",
+      "sha256": "a600775826a66f81ad2a969579d0b002e5b1bd00198a7f11faac2393b245df78"
+    },
+    {
+      "file": "_work/idles_and_riding_decoded_40.jpg",
+      "sha256": "cbfc532f6b24259b6b87468e4e0131edc95b57374610ebfee711f61bc6326c09"
+    },
+    {
+      "file": "_work/idles_and_riding_decoded_80.jpg",
+      "sha256": "177f3946d5a57d868cc1192f1e2dc1f69694be0d9ff8053f0b1c9f43704b7bfd"
+    },
+    {
+      "file": "_work/thrusts_decoded_0.jpg",
+      "sha256": "0f9119f2be01aebc72ba36854bfb13a6d00fa43cae5dbb830b7b6bed02411ee3"
+    },
+    {
+      "file": "_work/victory_decoded_0.jpg",
+      "sha256": "527f85fe3b6589da48c5a6b8053c513179dea7c76eb486581d0aeda3df2f2842"
+    },
+    {
+      "file": "_work/victory_decoded_40.jpg",
+      "sha256": "e178f469771844da2b949f2eea503871a15b288d77708fa159e662b07ff0cb20"
+    },
+    {
+      "file": "arrow_death_phases.jpg",
+      "sha256": "c84569720e1be826c93738c541b16c212b513a55a9699a81e8d16e16e9b63412"
+    },
+    {
+      "file": "cheer_phases.jpg",
+      "sha256": "986fc5466f48780c7d5e87db4edabd5973b37793ca26cf0a482e549a347b48f8"
+    },
+    {
+      "file": "death_phases.jpg",
+      "sha256": "c82d5026260ece3d4f1b3fee9c5e596b6e9702d9a606f9c8f0036e3bd581a51c"
+    },
+    {
+      "file": "high_phases.jpg",
+      "sha256": "be9680f0b2cfd535983718169349abecc797299704953d1bad500dbcc313e899"
+    },
+    {
+      "file": "low_phases.jpg",
+      "sha256": "0c9975db2de2b7208a08d0bc19ec0d536470c3f30f13130aca0e36e2e1f106f7"
+    },
+    {
+      "file": "medium_phases.jpg",
+      "sha256": "38c32c22f29df0177ba47adc23d4acf19da425303f496e752df3465265166ffa"
+    }
+  ],
+  "opened_overviews": [
+    "art/border_rider/review/other_actions_check_r163/thrusts.gif",
+    "art/border_rider/review/other_actions_check_r163/victory.gif",
+    "art/border_rider/review/other_actions_check_r163/deaths.gif",
+    "art/border_rider/review/other_actions_check_r163/idles_and_riding.gif"
+  ],
+  "native_frames": 540,
+  "minimum_new_frame_alpha_margin_px": 7,
+  "observations": [
+    "Actual original material/lighting, full horse and equipment present in both fixed views.",
+    "Thrust windup, extension and recovery retained at one second; bow remains in fitted saddle case.",
+    "Victory raises/returns original lance; spear tip remains in frame.",
+    "Both original full falls and final spear/bow-case ground endings retained; arrow death retains arrows and blood pools.",
+    "Reused upright relaxed/attentive and balanced riding native pixels remain unchanged; panels retain their own source clocks."
+  ],
+  "limits": [
+    "Visual source review only, not arbitrary unsampled contact or anatomy certification.",
+    "No new cloth simulation, motion or equipment fitting performed.",
+    "Cross-action cloth joins and independent runtime layer/clock integration remain untested.",
+    "One coat/round-shield combination; all variant export and game acceptance pending."
+  ],
+  "author_verdict": "pending",
+  "installed": false
+}

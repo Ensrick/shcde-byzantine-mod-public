@@ -1,0 +1,130 @@
+{
+  "scope": "Complete current non-shooting action equipment/cape visual review only. Original sources unchanged; shooting R160/R162 approvals preserved.",
+  "actions": [
+    {
+      "id": "medium",
+      "label": "Level thrust",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_medium_Saddle_Fit_R136D.blend",
+      "source_sha256": "78c94989063d5921defff0b73db9af2930de8bfc72be12e912f259b2d76637a2",
+      "receipt": "art/border_rider/review/equipment_idle_r136/medium_receipt.json",
+      "receipt_sha256": "1b1a6890e40d0e383e83ec85955a58a3cabfc721c09c768fcfc89765026760f8",
+      "frame_range": [
+        466,
+        541
+      ],
+      "source_fps": 75,
+      "preview_fps": 20,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    },
+    {
+      "id": "high",
+      "label": "High thrust",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_high_Saddle_Fit_R136E.blend",
+      "source_sha256": "90487a9a7bc60991ad1b01264769477e191edc1bcbcaff66b0ce92c310a9d784",
+      "receipt": "art/border_rider/review/equipment_idle_r136/high_receipt.json",
+      "receipt_sha256": "bc07a2eca72b3f3080a2b93add31ab4cae8f49dc8a76cd63eec0dd98e2221685",
+      "frame_range": [
+        541,
+        631
+      ],
+      "source_fps": 90,
+      "preview_fps": 20,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    },
+    {
+      "id": "low",
+      "label": "Low thrust",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_low_Saddle_Fit_R136E.blend",
+      "source_sha256": "f45a1afb0a6bc5ff12ae384f25a597ea98015cc927c960812af77956bba31d28",
+      "receipt": "art/border_rider/review/equipment_idle_r136/low_receipt.json",
+      "receipt_sha256": "b58bc1b2424e6aff2cb02a876a355e4f2771f9a866312cb84664d5cdef9dc491",
+      "frame_range": [
+        541,
+        631
+      ],
+      "source_fps": 90,
+      "preview_fps": 20,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    },
+    {
+      "id": "cheer",
+      "label": "Victory",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_cheer_Saddle_Fit_R136E.blend",
+      "source_sha256": "1717d4985280174ffc6e3fe22d85b5602a3128d4f43b84344026e3acb0fe0e56",
+      "receipt": "art/border_rider/review/equipment_idle_r136/cheer_receipt.json",
+      "receipt_sha256": "376569db050005916de17a61443d4879be1786fc5c82302a9e0457c30aae9d95",
+      "frame_range": [
+        451,
+        571
+      ],
+      "source_fps": 30,
+      "preview_fps": 15,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    },
+    {
+      "id": "death",
+      "label": "Ordinary death",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_death_Saddle_Fit_R136H.blend",
+      "source_sha256": "8050a1b53e058500f941388645061f6952041dce616726aff87f51771f8eaa4a",
+      "receipt": "art/border_rider/review/equipment_idle_r136/death_receipt.json",
+      "receipt_sha256": "4baec8cac86702eb55499981516884d86b985e4490295b07b64f1789f4bdc60c",
+      "frame_range": [
+        91,
+        236
+      ],
+      "source_fps": 30,
+      "preview_fps": 15,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    },
+    {
+      "id": "arrow_death",
+      "label": "Arrow death",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_arrow_death_Saddle_Fit_R136H.blend",
+      "source_sha256": "86af554cfed7d36cd3ca78e9f8336bd87a872b0201d988124227050b99b9c0b1",
+      "receipt": "art/border_rider/review/equipment_idle_r136/arrow_death_receipt.json",
+      "receipt_sha256": "74af5b09b67ec5959502098c489d243ec44081379c7a416a6d5dc64e8452c67a",
+      "frame_range": [
+        91,
+        236
+      ],
+      "source_fps": 30,
+      "preview_fps": 15,
+      "source_reason": "R136 preserves approved R130/R134 whole motion and long lance with current R135 saddle case; no source edits."
+    }
+  ],
+  "reuse": [
+    {
+      "id": "relaxed",
+      "media": "art/border_rider/review/upright_rest_r137/relaxed_equipped_r137.gif",
+      "media_sha256": "409c1778b87003d95b8688478265fe5fc15980b0a034cd2fe040beaf0d7129c8",
+      "native_frame_manifest": "art/border_rider/review/upright_rest_r137/equipped_frames.json",
+      "native_frame_manifest_sha256": "e9a1d2b9e71ad0952d156209127567aaa964f88fc6df9d072f642f4e9ed7249d"
+    },
+    {
+      "id": "lift",
+      "media": "art/border_rider/review/upright_rest_r137/lift_equipped_r137.gif",
+      "media_sha256": "20b35296cfa664633a903138ca1221793aa449b55c6bbf93e5ab4c2346936e1b",
+      "native_frame_manifest": "art/border_rider/review/upright_rest_r137/equipped_frames.json",
+      "native_frame_manifest_sha256": "e9a1d2b9e71ad0952d156209127567aaa964f88fc6df9d072f642f4e9ed7249d"
+    },
+    {
+      "id": "attentive",
+      "media": "art/border_rider/review/spear_movement_transition_r142/attentive_three_angles.gif",
+      "media_sha256": "7b380da31e39cba7d11d63918c24329c1fa23504c4fb912c67d2800aec145b43",
+      "native_frame_manifest": "art/border_rider/review/spear_movement_transition_r142/attentive_full_render_manifest.json",
+      "native_frame_manifest_sha256": "117d720000fc1a1e8a7a7f1169da6fadd570f04f6ede35b7d06eebdab630d724"
+    },
+    {
+      "id": "movement",
+      "media": "art/border_rider/review/rider_balance_r143/balanced_three_angles.gif",
+      "media_sha256": "c61b9f62d1c02d95b09d0dfd5e92ab7e323a20142525698a8d962ad65c579006",
+      "native_frame_manifest": "art/border_rider/review/rider_balance_r143/full_render_manifest.json",
+      "native_frame_manifest_sha256": "7bd00913c8310a56dc5bf45e22ed98935d59a49cd5877f1ca13db51b274ecc02"
+    }
+  ],
+  "render_config": "art/hoplite/sprites/sprite_config.json",
+  "render_config_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "estimated_scratch_mib": 400,
+  "installed": false,
+  "author_review": "pending"
+}
