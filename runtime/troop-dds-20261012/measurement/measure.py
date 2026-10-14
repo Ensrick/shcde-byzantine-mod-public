@@ -11,6 +11,8 @@ import math
 import os
 from pathlib import Path
 import platform
+import shutil
+import stat
 import statistics
 import struct
 import subprocess
@@ -52,6 +54,100 @@ def memory():
             'peak_working_set_bytes': counters.peak_working_set,
             'private_commit_bytes': counters.private_usage,
             'peak_commit_bytes': counters.peak_pagefile_usage}
+
+
+def ordinary(path):
+    path = Path(path).absolute()
+    if '..' in path.parts:
+        raise ValueError('Lexically canonical measurement path required')
+    for member in (path, *path.parents):
+        info = member.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+            raise ValueError('Measurement input/sample has reparse ancestry')
+    return path
+
+
+def uncompressed_ntfs(path):
+    path = ordinary(path); info = path.stat()
+    if os.name != 'nt' or not stat.S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & (0x800 | 0x200):
+        raise ValueError('Ordinary noncompressed nonsparse NTFS sample required')
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.GetVolumePathNameW.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32]
+    kernel.GetVolumePathNameW.restype = ctypes.c_int
+    kernel.GetVolumeInformationW.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32,
+        ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32),
+        ctypes.c_wchar_p, ctypes.c_uint32]
+    kernel.GetVolumeInformationW.restype = ctypes.c_int
+    root, filesystem = ctypes.create_unicode_buffer(1024), ctypes.create_unicode_buffer(32)
+    if not kernel.GetVolumePathNameW(str(path), root, len(root)) or not kernel.GetVolumeInformationW(
+            root.value, None, 0, None, None, None, filesystem, len(filesystem)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    if filesystem.value != 'NTFS':
+        raise ValueError('Same-host measured copies must be on ordinary NTFS')
+    return {'filesystem': filesystem.value, 'file_attributes': info.st_file_attributes,
+            'ntfs_compressed': False, 'sparse': False}
+
+
+class OrdinarySamples:
+    """Own only fresh selected samples; source/compressed full corpus is untouched."""
+    def __init__(self):
+        self.pins, self.handles, self.samples = {}, [], []
+        self.close_returns = []
+        self.closed = False
+        self.kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        self.kernel.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p,
+            ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+        self.kernel.CreateFileW.restype = ctypes.c_void_p
+        self.kernel.CloseHandle.argtypes = [ctypes.c_void_p]; self.kernel.CloseHandle.restype = ctypes.c_int
+
+    def bind(self, path, expected=None):
+        path = ordinary(path)
+        if path not in self.pins:
+            handle = self.kernel.CreateFileW(str(path), 0x80000000, 1, None, 3, 0x80, None)
+            if handle in (None, ctypes.c_void_p(-1).value):
+                raise ValueError('Measurement input/sample immutable read lock refused')
+            self.handles.append(handle)
+            info = path.stat()
+            if not stat.S_ISREG(info.st_mode):
+                raise ValueError('Ordinary measurement input required')
+            value = (sha(path), info.st_size, info.st_mtime_ns, info.st_ino, info.st_dev)
+            self.pins[path] = value
+        if expected is not None and self.pins[path][0] != expected:
+            raise ValueError('Selected sample/source identity differs')
+        return path
+
+    def copy(self, source, expected, target):
+        source = self.bind(source, expected)
+        target = Path(target).absolute()
+        # Only our newly created parent is accepted; never change compression of source files.
+        ordinary(target.parent)
+        with source.open('rb') as old, target.open('xb') as new:
+            shutil.copyfileobj(old, new, 256 * 1024)
+        storage = uncompressed_ntfs(target)
+        self.bind(target, expected)
+        self.samples.append(dict(source=str(source), sample=str(target), sha256=expected,
+                                 file_bytes=target.stat().st_size, storage=storage))
+        return target
+
+    def close(self):
+        if self.closed: return
+        self.closed = True; first = None
+        try:
+            for path, before in self.pins.items():
+                path = ordinary(path); info = path.stat()
+                if before != (sha(path), info.st_size, info.st_mtime_ns, info.st_ino, info.st_dev):
+                    raise ValueError('Measurement source/sample changed before final closure')
+            for row in self.samples:
+                if uncompressed_ntfs(row['sample']) != row['storage']:
+                    raise ValueError('Measured NTFS sample storage changed')
+        except BaseException as error: first = error
+        for handle in reversed(self.handles):
+            closed = self.kernel.CloseHandle(handle); self.close_returns.append(closed)
+            if closed != 1:
+                if first is None: first = ValueError('Measurement CloseHandle refused')
+                else: first.add_note('Secondary measurement CloseHandle refused')
+        self.handles.clear()
+        if first is not None: raise first
 
 
 def png_worker(path, expected):
@@ -227,8 +323,15 @@ def child(command, log, env):
     return report
 
 
-def run(args):
+def _run(args, sample_owner=None):
     baseline, converted, mapping = Path(args.baseline).resolve(), Path(args.converted).resolve(), Path(args.mapping).resolve()
+    if sample_owner is not None:
+        for name in ('measure.py', 'Program.cs', 'ParserBench.csproj', 'PngPreparation.cs'):
+            sample_owner.bind(Path(__file__).with_name(name))
+        for path in (baseline / 'index.json', mapping):
+            sample_owner.bind(path)
+        if args.selection:
+            sample_owner.bind(Path(args.selection).absolute())
     output = Path(args.out).resolve()
     if any(output.is_relative_to(p) or p.is_relative_to(output) for p in (baseline, converted)):
         raise ValueError('Fresh measurement output must be disjoint from immutable inputs')
@@ -251,6 +354,31 @@ def run(args):
         raise ValueError('Use three to seven bounded warm samples')
     env = dict(os.environ, DOTNET_PROCESSOR_COUNT='1', OMP_NUM_THREADS='1')
     worker, helper = Path(args.worker).resolve(), Path(args.hash_helper).resolve()
+    sample_paths = {}
+    calibration = {}
+    if sample_owner is not None:
+        if args.audit_all_once:
+            raise ValueError('Same-host selected sample measurement cannot label differently stored full corpus audits comparable')
+        for path in (worker, worker.with_suffix('.deps.json'), worker.with_suffix('.runtimeconfig.json'),
+                     worker.with_name('Pfim.dll'), helper):
+            sample_owner.bind(path)
+        sample_root = output / 'ordinary-ntfs-samples'; sample_root.mkdir(exist_ok=False)
+        from PIL import Image, __version__ as pillow_version
+        from PIL import _imaging, PngImagePlugin
+        for path in (Image.__file__, _imaging.__file__, PngImagePlugin.__file__): sample_owner.bind(path)
+        for index, row in enumerate(chosen):
+            for mode in ('png', 'dds'):
+                origin = within(baseline / 'art' if mode == 'png' else converted / 'art', row['source' if mode == 'png' else 'target'])
+                expected = row['oldSHA256' if mode == 'png' else 'newSHA256']
+                sample_paths[(row['source'], mode)] = sample_owner.copy(origin, expected, sample_root / (str(index) + '.' + mode))
+            # Untimed calibration is independent of both measured .NET operations.
+            with Image.open(sample_paths[(row['source'], 'png')]) as image:
+                image.load()
+                with image.convert('RGBA') as rgba:
+                    pixels = rgba.tobytes()
+                    calibration[row['source']] = {'rgba_sha256': hashlib.sha256(pixels).hexdigest(),
+                        'rgba_bytes': len(pixels), 'pillow': pillow_version, 'pillow_imaging_sha256': sha(_imaging.__file__)}
+            del pixels
     pages = []
     for index, row in enumerate(chosen):
         source = within(baseline / 'art', row['source']); target = within(converted / 'art', row['target'])
@@ -259,30 +387,46 @@ def run(args):
         for sample in range(args.samples + 1):
             for mode in (('png', 'dds') if sample % 2 == 0 else ('dds', 'png')):
                 path, digest = (source, row['oldSHA256']) if mode == 'png' else (target, row['newSHA256'])
+                if sample_owner is not None: path = sample_paths[(row['source'], mode)]
                 if sample:
                     prefetch([path])
-                command = ([sys.executable, __file__, 'png-worker', str(path), digest] if mode == 'png'
+                command = ([args.dotnet, str(worker), 'png' if mode == 'png' else 'parse-uncompressed', str(path), digest]
+                           if sample_owner is not None else
+                           [sys.executable, __file__, 'png-worker', str(path), digest] if mode == 'png'
                            else [args.dotnet, str(worker), 'parse', str(path), digest])
                 report = child(command, output / f'page-{index}-{mode}-{sample}.log', env)
                 report['cache_regime'] = 'first-observation-uncontrolled-not-cold' if not sample else 'warm-requested-explicit-preread'
                 if (report['width'], report['height']) != ((row['logicalWidth'], row['logicalHeight']) if mode == 'png' else (row['width'], row['height'])):
                     raise ValueError('Worker dimensions differ')
+                if sample_owner is not None and mode == 'png':
+                    if (report.get('schema') != 'troop_png_dotnet_worker/1' or report.get('worker_sha256') != sha(worker)
+                            or report.get('rgba_sha256') != calibration[row['source']]['rgba_sha256']
+                            or report.get('rgba_buffer_bytes') != calibration[row['source']]['rgba_bytes']):
+                        raise ValueError('Actual .NET PNG export differs from exact pinned Pillow RGBA calibration')
                 samples[mode].append(report)
+        if sample_owner is not None:
+            identities={(r['runtime'],r['worker_sha256'],r['runtime_host_sha256'],r['corelib_sha256'],r['process_architecture'])
+                        for values in samples.values() for r in values}
+            if len(identities)!=1 or any(r['worker_sha256']!=sha(worker) or r.get('ordinary_uncompressed_ntfs_sample') is not True
+                    for values in samples.values() for r in values):
+                raise ValueError('PNG and DDS must use the exact same worker, runtime host, corelib, architecture and uncompressed NTFS contract')
         summary = {}
         for mode, reports in samples.items():
             warm = reports[1:]
             summary[mode] = {field: stats([r[field] for r in warm]) for field in
                 ('read_ms', 'upload_preparation_ms', 'total_preparation_ms', 'child_wall_ms_including_process_start')}
             summary[mode]['decode_or_parse_ms'] = stats([r['png_decode_ms' if mode == 'png' else 'parse_ms'] for r in warm])
-            summary[mode]['peak_working_set_bytes'] = stats([r['memory_after']['peak_working_set_bytes'] for r in warm])
-            summary[mode]['peak_commit_bytes'] = stats([r['memory_after']['peak_commit_bytes'] for r in warm])
+            memory_field = 'memory_after_disposal_before_serialization' if sample_owner is not None else 'memory_after'
+            summary[mode]['peak_working_set_bytes'] = stats([r[memory_field]['peak_working_set_bytes'] for r in warm])
+            summary[mode]['peak_commit_bytes'] = stats([r[memory_field]['peak_commit_bytes'] for r in warm])
         pages.append({'source': row['source'], 'target': row['target'], 'role': row['role'],
                       'format': row['format'], 'samples': samples, 'warm_summary': summary})
         print('PAGE PASS', index + 1, 'of', len(chosen), flush=True)
     jobs, audits = {}, {}
     for mode in ('png', 'dds'):
-        entries = [{'path': str(within(baseline / 'art' if mode == 'png' else converted / 'art',
-                         r['source' if mode == 'png' else 'target'])), 'sha256': r['oldSHA256' if mode == 'png' else 'newSHA256']} for r in chosen]
+        entries = [{'path': str(sample_paths[(r['source'], mode)] if sample_owner is not None else
+                    within(baseline / 'art' if mode == 'png' else converted / 'art', r['source' if mode == 'png' else 'target'])),
+                    'sha256': r['oldSHA256' if mode == 'png' else 'newSHA256']} for r in chosen]
         job = output / f'audit-{mode}-job.json'; write(job, {'files': entries}); jobs[mode] = entries
         reports = []
         for sample in range(args.samples + 1):
@@ -314,7 +458,8 @@ def run(args):
         'live_acceptance': 'PENDING', 'game_started_or_controlled': False,
         'limits': 'No genuinely cold-cache run: cache flushing is deliberately absent. Warm-requested runs use an explicit parent pre-read. '
                   'Fresh worker per sample; process start excluded from operation timers and reported separately. '
-                  'Pillow and .NET/Pfim are distinct CPU/allocator proxies, not Unity LoadImage or driver upload. '
+                  + ('Windows PNG/GDI+ and Pfim execute in the same .NET worker/runtime; neither is Unity LoadImage or driver upload. ' if sample_owner is not None else
+                   'Pillow and .NET/Pfim are distinct CPU/allocator proxies, not Unity LoadImage or driver upload. ')+
                   'Preparation timers exclude integrity hashing, measured in separate full-stream audits; '
                   'do not add those audit times to preparation and double-count their separate file reads. '
                   'OS peak working set and peak commit cover each whole worker lifetime; commit is not physical RAM, '
@@ -322,6 +467,14 @@ def run(args):
                   'Payload math excludes mipmaps, driver alignment, sharing, materials and actual demand/residency. '
                   'A complete optional hash pass visits each mapped file once, not the actual metadata/registry production path. '
                   'No whole launch, Unity/GPU memory, renderer fidelity or author acceptance claim.'}
+    if sample_owner is not None:
+        sample_owner.close()  # A late storage/hash/handle failure cannot publish PASS.
+        result['same_dotnet_host'] = {'enabled': True, 'worker_sha256': sha(worker),
+            'runtime': pages[0]['samples']['png'][0]['runtime'], 'disk_samples': sample_owner.samples,
+            'rgba_calibration': calibration, 'immutable_read_handles_closed': True,
+            'png_preparation_source_sha256': sha(Path(__file__).with_name('PngPreparation.cs')),
+            'limits': 'Same .NET worker/runtime and ordinary uncompressed NTFS selected copies; actual PNG/Pfim preparation proxies. '
+                      'Not Unity, GPU, complete startup or isolated texture memory. Post-observation serializer/disposal peak remains unmeasured.'}
     write(output / 'result.json', result)
     lines = ['# Bounded offline troop DDS measurement', '', 'Stage: OFFLINE MEASURED; live acceptance pending.', '',
         f"Mapped disk bytes: PNG {totals['source_png_disk_bytes']:,}; DDS {totals['candidate_dds_disk_bytes']:,}.",
@@ -331,10 +484,26 @@ def run(args):
     for page in pages:
         a, b = page['warm_summary']['png'], page['warm_summary']['dds']
         lines.append(f"| {page['source']} | {page['format']} | {a['total_preparation_ms']['median']:.3f} / {a['total_preparation_ms']['p95_nearest_rank']:.3f} | {b['total_preparation_ms']['median']:.3f} / {b['total_preparation_ms']['p95_nearest_rank']:.3f} | {a['peak_commit_bytes']['median']:,.0f} / {b['peak_commit_bytes']['median']:,.0f} |")
-    lines += ['', 'Per-worker peak counters include runtime/JIT and all retained encoded/parsed/exported buffers. Different hosts/allocators preclude treating their difference as actual Unity memory savings.', '',
+    lines += ['', ('Same .NET worker/runtime and uncompressed NTFS samples. Peaks include decoder/runtime and retained buffers; their difference is not actual Unity memory savings; post-observation tail peaks remain unknown.' if sample_owner is not None else
+                   'Per-worker peak counters include runtime/JIT and all retained encoded/parsed/exported buffers. Different hosts/allocators preclude treating their difference as actual Unity memory savings.'), '',
         f"Selected full-content audits: PNG {audits['png']['audited_bytes_per_sample']:,} bytes, warm median {audits['png']['warm_total_ms']['median']:.3f}ms; DDS {audits['dds']['audited_bytes_per_sample']:,} bytes, warm median {audits['dds']['warm_total_ms']['median']:.3f}ms.", '', result['limits'], '', 'Raw timings, cache labels, pin hashes and scenario payload sums: result.json.']
     (output / 'REPORT.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('OFFLINE MEASUREMENT PASS', output / 'result.json', flush=True)
+
+
+def run(args):
+    owner = OrdinarySamples() if getattr(args, 'same_dotnet_host', False) else None
+    first = None
+    try: return _run(args, owner)
+    except BaseException as error:
+        first = error
+        raise
+    finally:
+        if owner is not None:
+            try: owner.close()
+            except BaseException as cleanup:
+                if first is None: raise
+                first.add_note('Measurement closure: ' + str(cleanup))
 
 
 def main():
@@ -346,6 +515,7 @@ def main():
         bench.add_argument('--' + name, required=True)
     bench.add_argument('--dotnet', default='dotnet'); bench.add_argument('--samples', type=int, default=5)
     bench.add_argument('--selection'); bench.add_argument('--audit-all-once', action='store_true')
+    bench.add_argument('--same-dotnet-host', action='store_true', help='Actual pinned Windows PNG and Pfim in one worker/runtime; fresh uncompressed NTFS copies required')
     args = parser.parse_args()
     if args.mode == 'png-worker':
         png_worker(args.path, args.expected)
