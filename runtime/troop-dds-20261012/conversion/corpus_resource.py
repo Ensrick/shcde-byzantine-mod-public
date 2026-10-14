@@ -556,7 +556,15 @@ class BatchLedger(Ledger):
         require(self.api.unit(self.root) == self.unit, 'Allocation unit drift')
         require(self.ledger_bytes == tail['ledgerBytes'] and self.path.stat().st_size == self.ledger_bytes,
                 'Ledger changed during serial cache tail')
-        names = {p.name for p in tail['parent'].iterdir() if relative(self.root, p) not in self.mutable}
+        try:
+            with WalkValidation(self.root) as walk:
+                walk.validate(tail['parent'])
+                names = {p.name for p in tail['parent'].iterdir()
+                         if relative(self.root, p, walk) not in self.mutable}
+        except (FileNotFoundError, ValueError) as error:
+            if not isinstance(error, FileNotFoundError) and str(error) != 'Validated directory ancestry changed during scan':
+                raise
+            names = {p.name for p in tail['parent'].iterdir() if relative(self.root, p) not in self.mutable}
         require(names == tail['parentNames'], 'Unexpected cache-directory file during serial cache tail')
         logical, allocated, count = tail['logicalBytes'], tail['fileAllocatedBytes'], len(tail['files'])
         for name, owner in self.mutable.items():
