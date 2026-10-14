@@ -1,0 +1,41 @@
+{
+  "issue": "X-MAMELUKE-01",
+  "status": "open",
+  "stage": "PROPOSED native local fit; author review pending",
+  "private_commit": "33db15a3e8235d6862323fffd362b754152005a4",
+  "current_checklist": "../shcde-mameluke-design/art/mameluke/CURRENT_CHECKLIST.md",
+  "current_review": "../shcde-mameluke-design/art/mameluke/design_r103/CURRENT_REVIEW.json",
+  "approved_baseline_sha256": "c43263d29827824d6be45b887de439e7e8d506e5a98a136f67e53665effbc2cc",
+  "candidate_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\review\\index.html",
+  "private_backup": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\Mameluke_R103_Native_Review_Backup.zip",
+  "private_backup_sha256": "90a67f3c51d74a3bc37db3abbaac6c62ce952ddadf0d9c3ee355f834879301d7",
+  "scope": "Fit original right lamellar bracer rim and cloth beneath it; original hand geometry, visibility, fingers, poses, grip and materials retained",
+  "changed_vertices": {
+    "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 602,
+    "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 173
+  },
+  "checks": {
+    "current_complete_idle_seconds": 3.6,
+    "source_candidate_phases": 289,
+    "saved_reopened_phases": 289,
+    "bracer_hand_crossings": [
+      87,
+      0
+    ],
+    "lining_hand_crossings": [
+      174,
+      170
+    ],
+    "hand_surface_error_m": 0,
+    "rendered_face_vertex_counts_unchanged": true,
+    "native_views": 7,
+    "backup_crc_and_member_sha_verified": true
+  },
+  "limits": "Fixed original altered faces versus complete rendered hand; count comparison does not certify remaining internal lining contacts or no new pair identities. Seven native still/phase self-reviews; no full video playback or independent/author review. Original side underarm opening remains open.",
+  "next": "Author native cuff review, then current-model adoption of existing approved source actions; mounted-bow/variant/solid-coat gallery before sprites and separate-unit game integration",
+  "author_review": "pending",
+  "appearance_registry_promoted": false,
+  "installed": false,
+  "game_or_desktop_used": false
+}
