@@ -13,7 +13,7 @@ internal static class Program
     private const string ExpectedPfim = "5041386a568bd5729b416998fd7b6dffe4c01affbdd0e443ca5c80a975883499";
     private const string ExpectedHashHelper = "0897f53df06917d3163ec64bd7004efcae1ae8333f1c191d835917a5a83189f0";
     private const string ExpectedDrawing = "44331612f7bdb7f4efe6656f9ccae4e9fe5dceddbf3c36c63393aaa96acb11cb";
-    private const string ExpectedGdiPlus = "74b8865cf4e7efa6c64e09623a406ef4d4688f2ce4badf4eb87257bcf63f687f";
+    private const string ExpectedGdiPlus = "a010137a9f89d49a484a0603f0e35a19195305002c857f313f857be662e1ab92";
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
     private static int Main(string[] args)
     {

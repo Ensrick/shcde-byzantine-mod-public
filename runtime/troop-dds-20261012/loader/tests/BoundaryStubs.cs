@@ -139,3 +139,28 @@ namespace ByzantineTeamHeraldry
         }
     }
 }
+
+// DECLARED DIAGNOSTIC BOUNDARY: this adapter tests DDS transport and artwork
+// ownership. Real ArtEvidence/ArtTimeCapability logging, identity, clocks and
+// readiness have separate controls; this fixture supplies only DdsTexture's
+// complete diagnostic call surface and makes no instrumentation claim.
+namespace ByzantineTroopDds
+{
+    public sealed class ArtOperation : IDisposable
+    {
+        public void Stop() { }
+        public void Complete(long bytes = 0, long payloadBytes = 0) { }
+        public void Fail(Exception error) { }
+        public void Dispose() { }
+    }
+
+    public static class ArtEvidence
+    {
+        public static ArtOperation Begin(string stage, string asset)
+        {
+            return new ArtOperation();
+        }
+
+        internal static void ObserveOriginalArtContext() { }
+    }
+}
