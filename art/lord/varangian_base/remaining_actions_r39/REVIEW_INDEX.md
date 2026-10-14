@@ -11,10 +11,10 @@ drafts until the author accepts the complete motion and cape.
 | Rest | Current actor saved; full181-phase saved source/body/arm/grasp audit and exact terminal holds checked | Decorative contact pixel assessment, movie and fresh quiet cape |
 | Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
 | Greeting troops | G47 captured complete283 source fits, then keyed phase0 refused shaft/hand contact classification | Peer-reviewed contact-location correction; full565 keyed checks, saved actor, movies and fresh quiet cape |
-| Overhead attack | G45 completed all181 hard pre-key poses; time limit stopped before saving | G48 freshly keys and compares all181 poses with durable observations; saved actor/movie and fresh attack cape |
+| Overhead attack | G45 completed all181 hard pre-key poses; time limit stopped before saving. G48 could not launch within its memory gate | Ready key/save resume must freshly compare all181 poses; saved actor/movie and fresh attack cape |
 | Sweep attack | Complete177-phase mathematical fit; V4 diagnostic writer peer-ready; G44 reserve stop before any pose | Full native checks with armor contacts disclosed RED, actor/movie and fresh attack cape |
 | Right diagonal attack | Rejected old adapted path preserved; corrected current curve clears actual rigid helmet/collar over181 phases | Full native checks, actor, source-path visual comparison, movie and fresh attack cape |
-| Death and held final pose | Complete649 current native witnesses; corrected whole arm curve clears the floor in the calibrated offline model | Full native floor and critical hand/weapon checks, saved actor/movie and grounded cape |
+| Death and held final pose | Complete649 current native witnesses; corrected whole arm curve clears the floor in the calibrated offline model; V3 complete writer frozen and peer-ready | Full native floor and critical hand/weapon checks, saved actor/movie and grounded cape |
 
 The live state is [PROGRESS.json](PROGRESS.json). No source-time preview is a
 claim of final game timing. Greetings use one 48-pose bank in five different
