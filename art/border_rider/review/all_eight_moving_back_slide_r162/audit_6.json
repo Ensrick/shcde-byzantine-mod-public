@@ -1,0 +1,7013 @@
+{
+  "candidate_sha256": "ce4185f2926e39bb6b3b685fada95a23108ac8a8f4112bf0f318bd38d9aa1e13",
+  "sample_count": 477,
+  "actor_preservation": true,
+  "original_meshes": 208,
+  "original_materials": 78,
+  "original_actions": 34,
+  "evaluated_protected_poses": 9,
+  "hard_guard_meshes": [
+    "BR_R89_Display_BR_Bow",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Warrior_Part_Leg_L",
+    "BR_R89_Display_Warrior_Part_Leg_R",
+    "BR_R89_Display_Warrior_Part_Skirt_L",
+    "BR_R89_Display_Warrior_Part_Skirt_R",
+    "BR_R89_Display_Warrior_Part_Upper"
+  ],
+  "hard_lance_hits": [],
+  "all_visible_shaft_contacts": [
+    {
+      "frame": 691.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 691.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 691.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 691.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 692.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 692.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 692.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 692.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 693.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 693.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        }
+      ]
+    },
+    {
+      "frame": 693.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        }
+      ]
+    },
+    {
+      "frame": 693.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        }
+      ]
+    },
+    {
+      "frame": 694.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        }
+      ]
+    },
+    {
+      "frame": 694.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 34
+        }
+      ]
+    },
+    {
+      "frame": 694.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 4
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 66
+        }
+      ]
+    },
+    {
+      "frame": 694.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 86
+        }
+      ]
+    },
+    {
+      "frame": 695.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 124
+        }
+      ]
+    },
+    {
+      "frame": 695.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 695.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 695.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 19
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 696.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 696.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 248
+        }
+      ]
+    },
+    {
+      "frame": 696.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 256
+        }
+      ]
+    },
+    {
+      "frame": 696.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 262
+        }
+      ]
+    },
+    {
+      "frame": 697.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 276
+        }
+      ]
+    },
+    {
+      "frame": 697.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 266
+        }
+      ]
+    },
+    {
+      "frame": 697.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 270
+        }
+      ]
+    },
+    {
+      "frame": 697.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 262
+        }
+      ]
+    },
+    {
+      "frame": 698.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 268
+        }
+      ]
+    },
+    {
+      "frame": 698.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 25
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 250
+        }
+      ]
+    },
+    {
+      "frame": 698.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 236
+        }
+      ]
+    },
+    {
+      "frame": 698.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 699.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 40
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 200
+        }
+      ]
+    },
+    {
+      "frame": 699.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 194
+        }
+      ]
+    },
+    {
+      "frame": 699.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 38
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 699.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 700.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 700.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 700.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 700.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 701.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 146
+        }
+      ]
+    },
+    {
+      "frame": 701.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 154
+        }
+      ]
+    },
+    {
+      "frame": 701.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 34
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 701.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 702.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 168
+        }
+      ]
+    },
+    {
+      "frame": 702.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 702.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 702.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 703.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 192
+        }
+      ]
+    },
+    {
+      "frame": 703.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 703.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 703.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 704.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 704.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 172
+        }
+      ]
+    },
+    {
+      "frame": 704.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 704.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 705.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 150
+        }
+      ]
+    },
+    {
+      "frame": 705.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 134
+        }
+      ]
+    },
+    {
+      "frame": 705.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 102
+        }
+      ]
+    },
+    {
+      "frame": 705.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 94
+        }
+      ]
+    },
+    {
+      "frame": 706.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 88
+        }
+      ]
+    },
+    {
+      "frame": 706.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 82
+        }
+      ]
+    },
+    {
+      "frame": 706.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 88
+        }
+      ]
+    },
+    {
+      "frame": 706.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 707.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 78
+        }
+      ]
+    },
+    {
+      "frame": 707.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 68
+        }
+      ]
+    },
+    {
+      "frame": 707.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 106
+        }
+      ]
+    },
+    {
+      "frame": 707.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 134
+        }
+      ]
+    },
+    {
+      "frame": 708.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 708.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 708.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 708.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 23
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 709.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 21
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 148
+        }
+      ]
+    },
+    {
+      "frame": 709.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 124
+        }
+      ]
+    },
+    {
+      "frame": 709.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 96
+        }
+      ]
+    },
+    {
+      "frame": 709.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 86
+        }
+      ]
+    },
+    {
+      "frame": 710.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 100
+        }
+      ]
+    },
+    {
+      "frame": 710.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 21
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 132
+        }
+      ]
+    },
+    {
+      "frame": 710.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 130
+        }
+      ]
+    },
+    {
+      "frame": 710.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 124
+        }
+      ]
+    },
+    {
+      "frame": 711.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 132
+        }
+      ]
+    },
+    {
+      "frame": 711.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 126
+        }
+      ]
+    },
+    {
+      "frame": 711.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 106
+        }
+      ]
+    },
+    {
+      "frame": 711.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 712.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 86
+        }
+      ]
+    },
+    {
+      "frame": 712.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 86
+        }
+      ]
+    },
+    {
+      "frame": 712.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 712.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 713.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 96
+        }
+      ]
+    },
+    {
+      "frame": 713.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 106
+        }
+      ]
+    },
+    {
+      "frame": 713.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 112
+        }
+      ]
+    },
+    {
+      "frame": 713.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 126
+        }
+      ]
+    },
+    {
+      "frame": 714.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 714.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 714.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 40
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 714.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 44
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 31
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 715.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 44
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 35
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 190
+        }
+      ]
+    },
+    {
+      "frame": 715.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 46
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 34
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 715.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 54
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 190
+        }
+      ]
+    },
+    {
+      "frame": 715.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 56
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 716.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 56
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 176
+        }
+      ]
+    },
+    {
+      "frame": 716.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 60
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 716.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 156
+        }
+      ]
+    },
+    {
+      "frame": 716.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 148
+        }
+      ]
+    },
+    {
+      "frame": 717.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 64
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 146
+        }
+      ]
+    },
+    {
+      "frame": 717.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 66
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 154
+        }
+      ]
+    },
+    {
+      "frame": 717.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 717.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 156
+        }
+      ]
+    },
+    {
+      "frame": 718.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 718.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 718.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 70
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 154
+        }
+      ]
+    },
+    {
+      "frame": 718.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 150
+        }
+      ]
+    },
+    {
+      "frame": 719.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 719.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 150
+        }
+      ]
+    },
+    {
+      "frame": 719.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 719.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 70
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 720.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 29
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 156
+        }
+      ]
+    },
+    {
+      "frame": 720.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 31
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 720.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 168
+        }
+      ]
+    },
+    {
+      "frame": 720.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 721.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 58
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 721.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 56
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 721.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 52
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 721.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 48
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 722.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 46
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 722.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 40
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 25
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 722.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 34
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 722.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 723.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 723.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 723.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 723.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 724.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 724.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 724.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 170
+        }
+      ]
+    },
+    {
+      "frame": 724.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 164
+        }
+      ]
+    },
+    {
+      "frame": 725.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 162
+        }
+      ]
+    },
+    {
+      "frame": 725.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 725.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 34
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 725.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 194
+        }
+      ]
+    },
+    {
+      "frame": 726.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 250
+        }
+      ]
+    },
+    {
+      "frame": 726.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 38
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 282
+        }
+      ]
+    },
+    {
+      "frame": 726.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 300
+        }
+      ]
+    },
+    {
+      "frame": 726.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 318
+        }
+      ]
+    },
+    {
+      "frame": 727.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 308
+        }
+      ]
+    },
+    {
+      "frame": 727.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 316
+        }
+      ]
+    },
+    {
+      "frame": 727.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 314
+        }
+      ]
+    },
+    {
+      "frame": 727.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 308
+        }
+      ]
+    },
+    {
+      "frame": 728.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 300
+        }
+      ]
+    },
+    {
+      "frame": 728.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 306
+        }
+      ]
+    },
+    {
+      "frame": 728.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 310
+        }
+      ]
+    },
+    {
+      "frame": 728.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 306
+        }
+      ]
+    },
+    {
+      "frame": 729.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 306
+        }
+      ]
+    },
+    {
+      "frame": 729.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 6
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 278
+        }
+      ]
+    },
+    {
+      "frame": 729.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 4
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 264
+        }
+      ]
+    },
+    {
+      "frame": 729.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 264
+        }
+      ]
+    },
+    {
+      "frame": 730.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 256
+        }
+      ]
+    },
+    {
+      "frame": 730.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 234
+        }
+      ]
+    },
+    {
+      "frame": 730.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 212
+        }
+      ]
+    },
+    {
+      "frame": 730.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 731.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 200
+        }
+      ]
+    },
+    {
+      "frame": 731.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 731.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 222
+        }
+      ]
+    },
+    {
+      "frame": 731.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 732.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 154
+        }
+      ]
+    },
+    {
+      "frame": 732.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 176
+        }
+      ]
+    },
+    {
+      "frame": 732.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 732.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 122
+        }
+      ]
+    },
+    {
+      "frame": 733.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 110
+        }
+      ]
+    },
+    {
+      "frame": 733.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 104
+        }
+      ]
+    },
+    {
+      "frame": 733.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 56
+        }
+      ]
+    },
+    {
+      "frame": 733.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 16
+        }
+      ]
+    },
+    {
+      "frame": 734.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 734.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 734.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 8
+        }
+      ]
+    },
+    {
+      "frame": 734.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 8
+        }
+      ]
+    },
+    {
+      "frame": 735.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 6
+        }
+      ]
+    },
+    {
+      "frame": 735.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 735.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 735.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 736.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 736.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 736.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 736.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 737.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 737.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 737.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 737.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 738.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 738.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 738.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 738.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 739.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 739.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 739.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 739.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 740.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 740.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 740.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 740.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 741.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 741.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 741.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 741.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 742.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 742.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 742.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 742.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 743.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 743.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 743.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 743.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 744.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 744.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 744.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 744.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 745.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 745.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 745.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 745.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 746.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 746.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 746.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        }
+      ]
+    },
+    {
+      "frame": 746.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        }
+      ]
+    },
+    {
+      "frame": 747.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 747.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 747.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 747.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        }
+      ]
+    },
+    {
+      "frame": 748.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        }
+      ]
+    },
+    {
+      "frame": 748.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 748.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 748.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        }
+      ]
+    },
+    {
+      "frame": 749.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        }
+      ]
+    },
+    {
+      "frame": 749.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 6
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 749.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 4
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 749.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 750.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 12
+        }
+      ]
+    },
+    {
+      "frame": 750.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 20
+        }
+      ]
+    },
+    {
+      "frame": 750.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 750.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 34
+        }
+      ]
+    },
+    {
+      "frame": 751.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 44
+        }
+      ]
+    },
+    {
+      "frame": 751.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 52
+        }
+      ]
+    },
+    {
+      "frame": 751.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 60
+        }
+      ]
+    },
+    {
+      "frame": 751.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 70
+        }
+      ]
+    },
+    {
+      "frame": 752.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 92
+        }
+      ]
+    },
+    {
+      "frame": 752.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 106
+        }
+      ]
+    },
+    {
+      "frame": 752.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 120
+        }
+      ]
+    },
+    {
+      "frame": 752.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 128
+        }
+      ]
+    },
+    {
+      "frame": 753.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 142
+        }
+      ]
+    },
+    {
+      "frame": 753.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 753.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 753.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 196
+        }
+      ]
+    },
+    {
+      "frame": 754.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 206
+        }
+      ]
+    },
+    {
+      "frame": 754.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 204
+        }
+      ]
+    },
+    {
+      "frame": 754.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 214
+        }
+      ]
+    },
+    {
+      "frame": 754.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 755.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 172
+        }
+      ]
+    },
+    {
+      "frame": 755.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 755.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 755.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 190
+        }
+      ]
+    },
+    {
+      "frame": 756.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 756.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 190
+        }
+      ]
+    },
+    {
+      "frame": 756.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 198
+        }
+      ]
+    },
+    {
+      "frame": 756.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 757.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 206
+        }
+      ]
+    },
+    {
+      "frame": 757.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 757.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 88
+        }
+      ]
+    },
+    {
+      "frame": 757.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 48
+        }
+      ]
+    },
+    {
+      "frame": 758.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 758.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 16
+        }
+      ]
+    },
+    {
+      "frame": 758.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 8
+        }
+      ]
+    },
+    {
+      "frame": 758.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 759.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 759.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 759.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 759.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 760.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 760.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 760.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 760.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 761.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 761.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 761.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 761.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 762.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 762.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 20
+        }
+      ]
+    },
+    {
+      "frame": 762.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 762.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 763.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 763.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 763.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 763.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 764.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 764.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        }
+      ]
+    },
+    {
+      "frame": 764.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 764.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 765.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    {
+      "frame": 765.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 8
+        }
+      ]
+    },
+    {
+      "frame": 765.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 14
+        }
+      ]
+    },
+    {
+      "frame": 765.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 18
+        }
+      ]
+    },
+    {
+      "frame": 766.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 24
+        }
+      ]
+    },
+    {
+      "frame": 766.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 38
+        }
+      ]
+    },
+    {
+      "frame": 766.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 54
+        }
+      ]
+    },
+    {
+      "frame": 766.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 62
+        }
+      ]
+    },
+    {
+      "frame": 767.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 82
+        }
+      ]
+    },
+    {
+      "frame": 767.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 90
+        }
+      ]
+    },
+    {
+      "frame": 767.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 106
+        }
+      ]
+    },
+    {
+      "frame": 767.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 23
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 116
+        }
+      ]
+    },
+    {
+      "frame": 768.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 124
+        }
+      ]
+    },
+    {
+      "frame": 768.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 124
+        }
+      ]
+    },
+    {
+      "frame": 768.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 126
+        }
+      ]
+    },
+    {
+      "frame": 768.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 140
+        }
+      ]
+    },
+    {
+      "frame": 769.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 769.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 769.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 769.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 770.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 770.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 770.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 770.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 180
+        }
+      ]
+    },
+    {
+      "frame": 771.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 771.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 771.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 771.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 772.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 182
+        }
+      ]
+    },
+    {
+      "frame": 772.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 772.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 182
+        }
+      ]
+    },
+    {
+      "frame": 772.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 190
+        }
+      ]
+    },
+    {
+      "frame": 773.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 204
+        }
+      ]
+    },
+    {
+      "frame": 773.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 228
+        }
+      ]
+    },
+    {
+      "frame": 773.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 38
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 226
+        }
+      ]
+    },
+    {
+      "frame": 773.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 44
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 220
+        }
+      ]
+    },
+    {
+      "frame": 774.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 48
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 224
+        }
+      ]
+    },
+    {
+      "frame": 774.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 52
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 218
+        }
+      ]
+    },
+    {
+      "frame": 774.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 52
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 216
+        }
+      ]
+    },
+    {
+      "frame": 774.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 58
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 775.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 775.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 775.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 66
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 775.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 70
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 172
+        }
+      ]
+    },
+    {
+      "frame": 776.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 70
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 170
+        }
+      ]
+    },
+    {
+      "frame": 776.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 70
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 158
+        }
+      ]
+    },
+    {
+      "frame": 776.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 74
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 140
+        }
+      ]
+    },
+    {
+      "frame": 776.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 74
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 152
+        }
+      ]
+    },
+    {
+      "frame": 777.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 74
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 154
+        }
+      ]
+    },
+    {
+      "frame": 777.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 72
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 130
+        }
+      ]
+    },
+    {
+      "frame": 777.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 72
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 777.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 72
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 74
+        }
+      ]
+    },
+    {
+      "frame": 778.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 72
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 76
+        }
+      ]
+    },
+    {
+      "frame": 778.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 34
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 778.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 68
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 778.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 64
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 82
+        }
+      ]
+    },
+    {
+      "frame": 779.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 82
+        }
+      ]
+    },
+    {
+      "frame": 779.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 62
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 779.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 60
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 84
+        }
+      ]
+    },
+    {
+      "frame": 779.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 58
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 31
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 78
+        }
+      ]
+    },
+    {
+      "frame": 780.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 56
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 96
+        }
+      ]
+    },
+    {
+      "frame": 780.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 54
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 112
+        }
+      ]
+    },
+    {
+      "frame": 780.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 52
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 112
+        }
+      ]
+    },
+    {
+      "frame": 780.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 50
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 108
+        }
+      ]
+    },
+    {
+      "frame": 781.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 48
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 108
+        }
+      ]
+    },
+    {
+      "frame": 781.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 48
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 108
+        }
+      ]
+    },
+    {
+      "frame": 781.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 46
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 781.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 46
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 76
+        }
+      ]
+    },
+    {
+      "frame": 782.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 40
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 76
+        }
+      ]
+    },
+    {
+      "frame": 782.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 36
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 72
+        }
+      ]
+    },
+    {
+      "frame": 782.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 32
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 70
+        }
+      ]
+    },
+    {
+      "frame": 782.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 64
+        }
+      ]
+    },
+    {
+      "frame": 783.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 68
+        }
+      ]
+    },
+    {
+      "frame": 783.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 66
+        }
+      ]
+    },
+    {
+      "frame": 783.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 64
+        }
+      ]
+    },
+    {
+      "frame": 783.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 62
+        }
+      ]
+    },
+    {
+      "frame": 784.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 30
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 64
+        }
+      ]
+    },
+    {
+      "frame": 784.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 784.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 114
+        }
+      ]
+    },
+    {
+      "frame": 784.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 146
+        }
+      ]
+    },
+    {
+      "frame": 785.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 168
+        }
+      ]
+    },
+    {
+      "frame": 785.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 785.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 198
+        }
+      ]
+    },
+    {
+      "frame": 785.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 194
+        }
+      ]
+    },
+    {
+      "frame": 786.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 200
+        }
+      ]
+    },
+    {
+      "frame": 786.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 786.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 786.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 12
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 787.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 176
+        }
+      ]
+    },
+    {
+      "frame": 787.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 787.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 174
+        }
+      ]
+    },
+    {
+      "frame": 787.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 170
+        }
+      ]
+    },
+    {
+      "frame": 788.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 16
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 172
+        }
+      ]
+    },
+    {
+      "frame": 788.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 172
+        }
+      ]
+    },
+    {
+      "frame": 788.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 788.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 192
+        }
+      ]
+    },
+    {
+      "frame": 789.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 196
+        }
+      ]
+    },
+    {
+      "frame": 789.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 789.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 196
+        }
+      ]
+    },
+    {
+      "frame": 789.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 790.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 198
+        }
+      ]
+    },
+    {
+      "frame": 790.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 202
+        }
+      ]
+    },
+    {
+      "frame": 790.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 790.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 214
+        }
+      ]
+    },
+    {
+      "frame": 791.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 214
+        }
+      ]
+    },
+    {
+      "frame": 791.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 220
+        }
+      ]
+    },
+    {
+      "frame": 791.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 214
+        }
+      ]
+    },
+    {
+      "frame": 791.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 23
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 792.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 212
+        }
+      ]
+    },
+    {
+      "frame": 792.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 218
+        }
+      ]
+    },
+    {
+      "frame": 792.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 228
+        }
+      ]
+    },
+    {
+      "frame": 792.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 232
+        }
+      ]
+    },
+    {
+      "frame": 793.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 232
+        }
+      ]
+    },
+    {
+      "frame": 793.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 242
+        }
+      ]
+    },
+    {
+      "frame": 793.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 254
+        }
+      ]
+    },
+    {
+      "frame": 793.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 258
+        }
+      ]
+    },
+    {
+      "frame": 794.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 252
+        }
+      ]
+    },
+    {
+      "frame": 794.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 21
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 250
+        }
+      ]
+    },
+    {
+      "frame": 794.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 234
+        }
+      ]
+    },
+    {
+      "frame": 794.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 232
+        }
+      ]
+    },
+    {
+      "frame": 795.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 236
+        }
+      ]
+    },
+    {
+      "frame": 795.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 224
+        }
+      ]
+    },
+    {
+      "frame": 795.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 208
+        }
+      ]
+    },
+    {
+      "frame": 795.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 200
+        }
+      ]
+    },
+    {
+      "frame": 796.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 26
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 186
+        }
+      ]
+    },
+    {
+      "frame": 796.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 28
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 196
+        }
+      ]
+    },
+    {
+      "frame": 796.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 796.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 797.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 166
+        }
+      ]
+    },
+    {
+      "frame": 797.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 184
+        }
+      ]
+    },
+    {
+      "frame": 797.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 178
+        }
+      ]
+    },
+    {
+      "frame": 797.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 20
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 188
+        }
+      ]
+    },
+    {
+      "frame": 798.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 18
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 198
+        }
+      ]
+    },
+    {
+      "frame": 798.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 234
+        }
+      ]
+    },
+    {
+      "frame": 798.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 262
+        }
+      ]
+    },
+    {
+      "frame": 798.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 14
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 282
+        }
+      ]
+    },
+    {
+      "frame": 799.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 10
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 300
+        }
+      ]
+    },
+    {
+      "frame": 799.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+          "triangle_pairs": 8
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 312
+        }
+      ]
+    },
+    {
+      "frame": 799.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 308
+        }
+      ]
+    },
+    {
+      "frame": 799.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 304
+        }
+      ]
+    },
+    {
+      "frame": 800.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 288
+        }
+      ]
+    },
+    {
+      "frame": 800.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 280
+        }
+      ]
+    },
+    {
+      "frame": 800.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 288
+        }
+      ]
+    },
+    {
+      "frame": 800.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 324
+        }
+      ]
+    },
+    {
+      "frame": 801.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 316
+        }
+      ]
+    },
+    {
+      "frame": 801.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 300
+        }
+      ]
+    },
+    {
+      "frame": 801.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 276
+        }
+      ]
+    },
+    {
+      "frame": 801.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 240
+        }
+      ]
+    },
+    {
+      "frame": 802.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 210
+        }
+      ]
+    },
+    {
+      "frame": 802.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 240
+        }
+      ]
+    },
+    {
+      "frame": 802.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 260
+        }
+      ]
+    },
+    {
+      "frame": 802.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 256
+        }
+      ]
+    },
+    {
+      "frame": 803.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 244
+        }
+      ]
+    },
+    {
+      "frame": 803.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 242
+        }
+      ]
+    },
+    {
+      "frame": 803.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 238
+        }
+      ]
+    },
+    {
+      "frame": 803.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 258
+        }
+      ]
+    },
+    {
+      "frame": 804.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 274
+        }
+      ]
+    },
+    {
+      "frame": 804.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 280
+        }
+      ]
+    },
+    {
+      "frame": 804.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 250
+        }
+      ]
+    },
+    {
+      "frame": 804.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 240
+        }
+      ]
+    },
+    {
+      "frame": 805.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 228
+        }
+      ]
+    },
+    {
+      "frame": 805.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 210
+        }
+      ]
+    },
+    {
+      "frame": 805.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 198
+        }
+      ]
+    },
+    {
+      "frame": 805.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 176
+        }
+      ]
+    },
+    {
+      "frame": 806.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 138
+        }
+      ]
+    },
+    {
+      "frame": 806.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 140
+        }
+      ]
+    },
+    {
+      "frame": 806.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 148
+        }
+      ]
+    },
+    {
+      "frame": 806.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 150
+        }
+      ]
+    },
+    {
+      "frame": 807.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 160
+        }
+      ]
+    },
+    {
+      "frame": 807.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 150
+        }
+      ]
+    },
+    {
+      "frame": 807.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 144
+        }
+      ]
+    },
+    {
+      "frame": 807.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 138
+        }
+      ]
+    },
+    {
+      "frame": 808.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 122
+        }
+      ]
+    },
+    {
+      "frame": 808.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 120
+        }
+      ]
+    },
+    {
+      "frame": 808.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 108
+        }
+      ]
+    },
+    {
+      "frame": 808.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 98
+        }
+      ]
+    },
+    {
+      "frame": 809.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 22
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 82
+        }
+      ]
+    },
+    {
+      "frame": 809.25,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 80
+        }
+      ]
+    },
+    {
+      "frame": 809.5,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 70
+        }
+      ]
+    },
+    {
+      "frame": 809.75,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 64
+        }
+      ]
+    },
+    {
+      "frame": 810.0,
+      "hits": [
+        {
+          "mesh": "BR_R89_Display_BR_Tack",
+          "triangle_pairs": 24
+        },
+        {
+          "mesh": "BR_R89_Loop_Fitted_Cloth",
+          "triangle_pairs": 44
+        }
+      ]
+    }
+  ],
+  "max_saddle_bearing_error_m": 3.702697262951463e-05,
+  "rigid_registration_max_vertex_residual_m": 5.306216938074085e-07,
+  "largest_quarter_axis_step_deg": 0.7746389186796304,
+  "end_to_start_axis_deg": 0.2006568065247774,
+  "numeric_carry_pass": true,
+  "scope": "Complete saved synchronized direction-matched moving shot. Actual source horse/rider/shot/hands/materials protected. Shaft checks against all original visible surfaces. Full sling/cuff/cape contact cleanup, other moving aims, independent clock combinations, variants, sprite/runtime/live checks not certified. Geometric drape, not free physics.",
+  "author_review": "pending",
+  "installed": false
+}

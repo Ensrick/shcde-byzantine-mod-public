@@ -1,0 +1,7 @@
+{
+  "working_recipe": "art/border_rider/review/moving_back_slide_r161/build.py",
+  "working_recipe_sha256": "270207591b5421e06b3de2c06569f2f815482288f123f0fb25dd80f828a6af53",
+  "adapted_recipe": "native_action.py",
+  "adapted_recipe_sha256": "79b7ec8293acc00f367b7c8db850c0abdf3850d5a975a0bb73d5e86eca72063d",
+  "change": "Only per-action input/output/reference selection and new object prefix. The reopened object is reacquired by name; native material fingerprints remain in memory across save/reopen. No actor, guard or source timing edits."
+}

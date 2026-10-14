@@ -1,0 +1,22 @@
+{
+  "4": {
+    "offset_xy_m": [
+      0.08,
+      0.08
+    ],
+    "weight": "sin squared over full valid shot; zero at entry/recovery",
+    "probe": "rear_clearance_probe_B.json",
+    "probe_sha256": "5bb2cb48b9b84dd4a4de802b04f528289469c3deb98d6df2803a8a5dab5f6300",
+    "scope": "Read-only58phase diagnostic clears observed horse plus all10 hard targets; full saved477 verification required."
+  },
+  "5": {
+    "offset_xy_m": [
+      0.08,
+      0.08
+    ],
+    "weight": "sin squared over full valid shot; zero at entry/recovery",
+    "probe": "rear_clearance_probe_5_B.json",
+    "probe_sha256": "8011a0b22d6ab3a6d87686b1bf126145b5739aa41d34137a555b87299be72b4f",
+    "scope": "Exact47 original horse crossings reproduced RED; zero10-part hard hits at failed poses plus full-action sentinel poses. Full saved477 required."
+  }
+}

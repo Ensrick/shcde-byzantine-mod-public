@@ -21,3 +21,6 @@ Author: "Good, let's keep that. Let's review all 8". Only the shown complete sta
 ## 2026-10-14 - R160 all-eight standing lance motion
 
 Author: "That'll do. Let's continue working on animations." Approves the shown all-eight stationary relative-shot carried-lance placement/sliding only. Exact8 frozen sources and3 shown media: [approval receipt](review/all_eight_back_slide_r160/approval.json), source commit506247f6c3. Preserve original motion and pixels. R161 moving-forward carry remains PROPOSED, plus all other moving/gear/independent-clock/variant/export/install/live gates OPEN. General unit ownership remains Claude; no active source or installation.
+## 2026-10-14 - R161 forward moving-shot carry
+
+Author: "Good, let's see the other shooting directions while riding." Only the shown complete R161 moving-forward lance carry is 3D-approved. Exact source1fe2a94289 and native movie/scene hashes: [approval receipt](review/moving_back_slide_r161/approval.json). Its motion, scene and pixels remain unchanged in R162. New seven moving carries and combined comparison remain PROPOSED, with gear/independent-clock/variant/export/install/live gates OPEN. Claude remains general owner; no active source or installation.

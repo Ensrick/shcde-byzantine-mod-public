@@ -1,0 +1,140 @@
+{
+  "scope": "Eight distinct relative moving shots. Approved forward source/pixels reused unchanged; seven new carries use corresponding approved standing torso-local paths.",
+  "forward_approval": "art/border_rider/review/moving_back_slide_r161/approval.json",
+  "forward_approval_sha256": "e62f288e370142eb938ff81875e9af57c87c0ebd275467749ce376e51b2512cf",
+  "bank": [
+    {
+      "index": 0,
+      "id": "moving_aim_0",
+      "label": "Forward",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_0_Bow_Invisible_R147.blend",
+      "source_sha256": "ced6a1036aca57adddcc1206abb1e1c6a8dda34da0c0da078a5700d35e0d6e07",
+      "approved_reference": "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend",
+      "approved_reference_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+      "reference_prefix": "R157",
+      "approved_moving_carry": true,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "candidate": "art/border_rider/review/moving_back_slide_r161/_work/Border_Rider_moving_aim_0_R161A.blend",
+      "candidate_sha256": "b0853ad07b2a965382c274e7eb1415a39886ef8d5172eb90f91505df08150789",
+      "native_render": "art/border_rider/review/moving_back_slide_r161/native_render.json",
+      "native_render_sha256": "7765e855e34785c1ac21eb3918c4bc58b10ea5d3c64e3f791fe4206dd23022dd",
+      "audit": "art/border_rider/review/moving_back_slide_r161/audit_A.json"
+    },
+    {
+      "index": 1,
+      "id": "moving_aim_1",
+      "label": "Forward right",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_1_Bow_Invisible_R147.blend",
+      "source_sha256": "b8e722a9b700cf38abbbfa5eb7cdc05c2a4e2d1d446c1f9d70c8072d74f4cf02",
+      "approved_reference": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_1_R160A.blend",
+      "approved_reference_sha256": "39df61e667e04e4c272d4b408f3935ae42253ac13c0104e4c1e428f24a88d925",
+      "reference_prefix": "R160_1",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 2,
+      "id": "moving_aim_2",
+      "label": "Right",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_2_Bow_Invisible_R147.blend",
+      "source_sha256": "22954cf47087125e6a1282d1d3300a2c88d4e322c502dc976675581a9f39c326",
+      "approved_reference": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_2_R160A.blend",
+      "approved_reference_sha256": "e90d61eb52d6b52e8f5dd68d999e6de3eb89c58f4a62ae201645a5f0c135d4e9",
+      "reference_prefix": "R160_2",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 3,
+      "id": "moving_aim_3",
+      "label": "Rear right",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_3_Bow_Invisible_R147.blend",
+      "source_sha256": "de6416d2d3f16d05dbbf41c814bae94518ccd627c075c0f129751d7476d928c2",
+      "approved_reference": "art/border_rider/review/far_right_clearance_r159/_work/Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+      "approved_reference_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+      "reference_prefix": "R159",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 4,
+      "id": "moving_aim_4",
+      "label": "Rear (left turn)",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_4_Bow_Invisible_R147.blend",
+      "source_sha256": "09f689cbae72c08af8e710cfbacba1cdd5703df6fc3a456445a0fa63e52d9bea",
+      "approved_reference": "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_4_Back_Slide_R158D.blend",
+      "approved_reference_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "reference_prefix": "R158",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 5,
+      "id": "moving_aim_5",
+      "label": "Rear left",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_5_Bow_Invisible_R147.blend",
+      "source_sha256": "a4df88c459d66f9281727be553dd3f9a9083b85ff9e1dc21273af772aa0bada2",
+      "approved_reference": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_5_R160A.blend",
+      "approved_reference_sha256": "48125249393aa32df994e8cd61ce4d9d6966acc0f95326b58f7e8b4053c02f42",
+      "reference_prefix": "R160_5",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 6,
+      "id": "moving_aim_6",
+      "label": "Left",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_6_Bow_Invisible_R147.blend",
+      "source_sha256": "49a8f687c212171bd24f13ebc3b51ed3984bc25138bd9984aaa4d9c68c63201e",
+      "approved_reference": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_6_R160A.blend",
+      "approved_reference_sha256": "5b2b094772d6f3e302f32915bfad018798cc00fee5e05f8ed94bbfb7b3980fe9",
+      "reference_prefix": "R160_6",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    },
+    {
+      "index": 7,
+      "id": "moving_aim_7",
+      "label": "Forward left",
+      "source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_moving_aim_7_Bow_Invisible_R147.blend",
+      "source_sha256": "711620039c4320afc250456a53fa9ba4bb84100cad2f8c5dee9fc863fee30437",
+      "approved_reference": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_7_R160A.blend",
+      "approved_reference_sha256": "2bf66515340f2376fd1352015e6baef4d9bb54342c35bef5d73d05c5f4eee6c0",
+      "reference_prefix": "R160_7",
+      "approved_moving_carry": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30
+    }
+  ]
+}

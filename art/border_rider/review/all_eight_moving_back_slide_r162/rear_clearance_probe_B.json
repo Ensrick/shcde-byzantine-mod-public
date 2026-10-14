@@ -1,0 +1,1628 @@
+{
+  "failed_source": "art/border_rider/review/all_eight_moving_back_slide_r162/_work/Border_Rider_moving_aim_4_R162A.blend",
+  "failed_source_sha256": "1cd033a0d6a09d554813f42c6785fa5fe8dbc824b3af294fb8551dc603ca358e",
+  "frames": [
+    691.0,
+    706.0,
+    721.0,
+    736.0,
+    737.5,
+    737.75,
+    738.0,
+    738.25,
+    738.5,
+    738.75,
+    739.0,
+    739.25,
+    739.5,
+    739.75,
+    740.0,
+    740.25,
+    740.5,
+    740.75,
+    741.0,
+    741.25,
+    741.5,
+    741.75,
+    742.0,
+    742.25,
+    742.5,
+    742.75,
+    743.0,
+    750.25,
+    750.5,
+    750.75,
+    751.0,
+    751.25,
+    751.5,
+    751.75,
+    752.0,
+    752.25,
+    752.5,
+    752.75,
+    753.0,
+    753.25,
+    753.5,
+    753.75,
+    754.0,
+    754.25,
+    754.5,
+    754.75,
+    762.25,
+    762.5,
+    762.75,
+    763.0,
+    763.25,
+    763.5,
+    763.75,
+    764.0,
+    766.0,
+    781.0,
+    796.0,
+    810.0
+  ],
+  "sample_count": 58,
+  "method": "One smooth whole-shot upper-guide displacement in worldXY, zero at entry/recovery and maximum at mid-shot. Exact actual fixed right saddle support retained; no actor/horse edit or per-frame alternate angle. Read-only bounded diagnostic; saved full477 guard still required.",
+  "locations": [
+    {
+      "frame": 737.5,
+      "guide_bottom": [
+        -0.22988229990005493,
+        0.2178114801645279,
+        0.8979738354682922
+      ],
+      "axis": [
+        0.000450894221281289,
+        -0.4888048453348386,
+        0.8723930420811401
+      ],
+      "bearing": [
+        -0.22970088110750714,
+        0.021136559149976697,
+        1.2489886827011158
+      ],
+      "weight": 0.8867667817375265
+    },
+    {
+      "frame": 751.0,
+      "guide_bottom": [
+        -0.24833594262599945,
+        0.1609942764043808,
+        0.8151960968971252
+      ],
+      "axis": [
+        -0.0032942740728534505,
+        -0.31931312533966205,
+        0.9476435383329271
+      ],
+      "bearing": [
+        -0.24960882119547656,
+        0.037641309229841324,
+        1.1812763982007413
+      ],
+      "weight": 0.9998257709344244
+    },
+    {
+      "frame": 764.0,
+      "guide_bottom": [
+        -0.24462491273880005,
+        0.1881476193666458,
+        0.9364346861839294
+      ],
+      "axis": [
+        0.03905110259738698,
+        -0.3927191993611466,
+        0.9188289513500695
+      ],
+      "bearing": [
+        -0.22970088253466148,
+        0.03806357258565875,
+        1.2875822153195664
+      ],
+      "weight": 0.8782674305358481
+    }
+  ],
+  "trials": [
+    {
+      "upper_shift_xy_m": [
+        0.0,
+        0.0
+      ],
+      "hard_hits": 50,
+      "hits": [
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 16
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 38
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 52
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 46
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 54
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 60
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 64
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 62
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 63
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 63
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 63
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 57
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 55
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 56
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 52
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 59
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 49
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 47
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 31
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 34
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 25
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 4
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 6
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 27
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 25
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 39
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 45
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 50
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 47
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 43
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 44
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 49
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 46
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 42
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 44
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 44
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 45
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 39
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 35
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 33
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 6
+        },
+        {
+          "frame": 762.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 6
+        },
+        {
+          "frame": 762.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        },
+        {
+          "frame": 762.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 18
+        },
+        {
+          "frame": 763.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 18
+        },
+        {
+          "frame": 763.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 18
+        },
+        {
+          "frame": 763.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        },
+        {
+          "frame": 763.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 8
+        },
+        {
+          "frame": 764.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.06,
+        0.04
+      ],
+      "hard_hits": 18,
+      "hits": [
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 9
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 9
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 15
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 17
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 19
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 18
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 12
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 10
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+          "pairs": 10
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 10
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 15
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 17
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 32
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 34
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 15
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 8
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 8
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.08,
+        0.04
+      ],
+      "hard_hits": 42,
+      "hits": [
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 36
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 36
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 36
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 36
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 34
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 34
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 38
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 40
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 39
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 39
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 39
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 41
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 43
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 48
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 48
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 54
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 56
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 56
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 58
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 58
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 58
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 59
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 65
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 67
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 67
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 63
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 69
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 69
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 65
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 64
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 58
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 58
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 48
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 43
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.08,
+        0.08
+      ],
+      "hard_hits": 0,
+      "hits": []
+    },
+    {
+      "upper_shift_xy_m": [
+        0.12,
+        0.04
+      ],
+      "hard_hits": 47,
+      "hits": [
+        {
+          "frame": 736.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 50
+        },
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 66
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 68
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 70
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 76
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 78
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 76
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 73
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 78
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 77
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 73
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 71
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 71
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 71
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 71
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 73
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 75
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 75
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 75
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 77
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 86
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 84
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 84
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 90
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 96
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 84
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 76
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 70
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 72
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 73
+        },
+        {
+          "frame": 762.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 762.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 23
+        },
+        {
+          "frame": 762.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 19
+        },
+        {
+          "frame": 763.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 16
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.12,
+        0.08
+      ],
+      "hard_hits": 42,
+      "hits": [
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 19
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 21
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 25
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 25
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 25
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 25
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 29
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 31
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 31
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 33
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 31
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 33
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 35
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 37
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 44
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 46
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 46
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 46
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 48
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 46
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 37
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 37
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 33
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 31
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 27
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 25
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.16,
+        0.08
+      ],
+      "hard_hits": 45,
+      "hits": [
+        {
+          "frame": 736.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 116
+        },
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 174
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 174
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 179
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 190
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 199
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 206
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 212
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 234
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 243
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 243
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 259
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 258
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 263
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 261
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 251
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 256
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 260
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 260
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 259
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 259
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 252
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 249
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 253
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 239
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 247
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 250
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 246
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 244
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 245
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 246
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 257
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 255
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 256
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 257
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 257
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 248
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 253
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 253
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 247
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 237
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 234
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 231
+        },
+        {
+          "frame": 762.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 49
+        },
+        {
+          "frame": 762.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 22
+        }
+      ]
+    },
+    {
+      "upper_shift_xy_m": [
+        0.16,
+        0.12
+      ],
+      "hard_hits": 42,
+      "hits": [
+        {
+          "frame": 737.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 74
+        },
+        {
+          "frame": 737.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 87
+        },
+        {
+          "frame": 738.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 88
+        },
+        {
+          "frame": 738.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 90
+        },
+        {
+          "frame": 738.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 102
+        },
+        {
+          "frame": 738.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 105
+        },
+        {
+          "frame": 739.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 107
+        },
+        {
+          "frame": 739.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 107
+        },
+        {
+          "frame": 739.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 111
+        },
+        {
+          "frame": 739.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 109
+        },
+        {
+          "frame": 740.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 116
+        },
+        {
+          "frame": 740.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 122
+        },
+        {
+          "frame": 740.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 134
+        },
+        {
+          "frame": 740.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 130
+        },
+        {
+          "frame": 741.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 132
+        },
+        {
+          "frame": 741.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 134
+        },
+        {
+          "frame": 741.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 132
+        },
+        {
+          "frame": 741.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 132
+        },
+        {
+          "frame": 742.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 130
+        },
+        {
+          "frame": 742.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 134
+        },
+        {
+          "frame": 742.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 132
+        },
+        {
+          "frame": 742.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 130
+        },
+        {
+          "frame": 743.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 130
+        },
+        {
+          "frame": 750.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 84
+        },
+        {
+          "frame": 750.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 92
+        },
+        {
+          "frame": 750.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 104
+        },
+        {
+          "frame": 751.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 100
+        },
+        {
+          "frame": 751.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 104
+        },
+        {
+          "frame": 751.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 101
+        },
+        {
+          "frame": 751.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 109
+        },
+        {
+          "frame": 752.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 113
+        },
+        {
+          "frame": 752.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 118
+        },
+        {
+          "frame": 752.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 121
+        },
+        {
+          "frame": 752.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 127
+        },
+        {
+          "frame": 753.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 139
+        },
+        {
+          "frame": 753.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 127
+        },
+        {
+          "frame": 753.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 126
+        },
+        {
+          "frame": 753.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 128
+        },
+        {
+          "frame": 754.0,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 123
+        },
+        {
+          "frame": 754.25,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 106
+        },
+        {
+          "frame": 754.5,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 87
+        },
+        {
+          "frame": 754.75,
+          "mesh": "BR_R89_Display_Warrior_Part_Upper",
+          "pairs": 73
+        }
+      ]
+    }
+  ]
+}
