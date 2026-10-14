@@ -1,0 +1,105 @@
+{
+  "status": "FINISHED complete rest action; actual visual sheet inspection pending",
+  "raw_manifest_sha256": "54cdfe892997bcf90885f830cb9b63917ce7a846b3a632359e4b09047baf1cad",
+  "frames": 576,
+  "phases": 72,
+  "facings": 8,
+  "duration_seconds": 3.6,
+  "sample_fps": 20,
+  "review_only_fixed_crop": [
+    106,
+    98,
+    283,
+    291
+  ],
+  "body_finish": false,
+  "outline": false,
+  "3D_team_mask": true,
+  "worker_affinity": {
+    "original_process_mask": 65535,
+    "requested_mask": 32768,
+    "actual_process_mask": 32768,
+    "logical_cpus": 1,
+    "native_readback": true
+  },
+  "minimum_shadow_only_pixels": 1284,
+  "team_on_shadow_only": 0,
+  "maximum_raw_mask_alpha_difference": 0,
+  "sheets": [
+    {
+      "path": "art/cataphract/production/r115/rest_phases_00.jpg",
+      "sha256": "53cfa7b4ac9739429e5b6979ec1a905183b1aa40772ced97e52483b187d1f813",
+      "phases": [
+        0,
+        7
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_08.jpg",
+      "sha256": "6c557f2cbdd3ccfc1d6e360dd0468e65e7afa5a6a4e2460a21e88abbd8b9250d",
+      "phases": [
+        8,
+        15
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_16.jpg",
+      "sha256": "ea1352b4619ad09ac3271eb0090e2b60fcfa8b131a2817e89afa59b30893dd1e",
+      "phases": [
+        16,
+        23
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_24.jpg",
+      "sha256": "71330f441a60a1aea6328c2472ed335683e75f81588ada866d8487b5b8903182",
+      "phases": [
+        24,
+        31
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_32.jpg",
+      "sha256": "53c39da9821ec44cc760839f77f39bd240d071518f6eb0b2f8b49564f0de9c62",
+      "phases": [
+        32,
+        39
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_40.jpg",
+      "sha256": "c4a508b861a164c4a3afa844615097cab07db0e5f0f3008d5ff34e543a812a64",
+      "phases": [
+        40,
+        47
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_48.jpg",
+      "sha256": "76be4f29cb3b3075b15f44fda691fd02902c42dfe1a22933f23c78addaeb31a7",
+      "phases": [
+        48,
+        55
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_56.jpg",
+      "sha256": "1fd2a9e89f0b4189936effb0dfe2edb9e769909e451a40b46151e216a358d69c",
+      "phases": [
+        56,
+        63
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/rest_phases_64.jpg",
+      "sha256": "0387e764b9dbd556b58f6633119d5cce2f27e8c6c6f066ae987f64330ddb019a",
+      "phases": [
+        64,
+        71
+      ]
+    }
+  ],
+  "finished_manifest": "art/cataphract/production/r115/_work/finished/rest/frames.json",
+  "finished_manifest_sha256": "b5dc66cda89bdd18101cb105dc673f688a63b051f88659e1441d861e25ba91bf",
+  "scope": "Current approved scale/steel normal-team rest bank only. All actions/loadouts/routing/install remain separate; no game write."
+}

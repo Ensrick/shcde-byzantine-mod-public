@@ -5,10 +5,8 @@ import ctypes, hashlib, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-if os.name == 'nt':
-    kernel = ctypes.windll.kernel32
-    process = kernel.GetCurrentProcess()
-    assert kernel.SetProcessAffinityMask(process, (1 << 15) if os.cpu_count() >= 16 else 1)
+from cpu_guard import bound_current_process
+worker_affinity = bound_current_process()
 H = Path(__file__).resolve().parent; R = H.parents[3]; W = H / '_work'
 sys.path.insert(0, str(R / 'art/hoplite/sprites'))
 import finish_sprites as fs
@@ -61,7 +59,7 @@ proof.save(H / 'rest_all_facings.png')
 record = {'status': 'FINISHED complete rest action; actual visual sheet inspection pending',
           'raw_manifest_sha256': rec['manifest_sha256'], 'frames': 576, 'phases': 72, 'facings': 8,
           'duration_seconds': 3.6, 'sample_fps': 20, 'review_only_fixed_crop': crop,
-          'body_finish': False, 'outline': False, '3D_team_mask': True,
+          'body_finish': False, 'outline': False, '3D_team_mask': True, 'worker_affinity': worker_affinity,
           'minimum_shadow_only_pixels': min(x['shadow_only_pixels'] for x in frames),
           'team_on_shadow_only': 0, 'maximum_raw_mask_alpha_difference': max(x['raw_mask_alpha_max_diff'] for x in frames),
           'sheets': sheets,

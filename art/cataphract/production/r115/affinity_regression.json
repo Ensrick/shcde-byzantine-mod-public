@@ -1,0 +1,14 @@
+{
+  "failed_commit": "e59c4fcd54",
+  "original_script_sha256": "025fc43ddb47023ace061c914bb6a8ce130e80cb1028307c67d3e57a4e7c7c09",
+  "original_guard": "RED",
+  "original_native_error": 6,
+  "corrected_guard": {
+    "original_process_mask": 65535,
+    "requested_mask": 32768,
+    "actual_process_mask": 32768,
+    "logical_cpus": 1,
+    "native_readback": true
+  },
+  "corrected_result": "GREEN"
+}

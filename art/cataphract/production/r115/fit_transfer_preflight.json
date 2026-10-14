@@ -1,0 +1,665 @@
+{
+  "status": "READ-ONLY source compatibility; transfer and equipped-motion checks remain separate",
+  "approved_reference_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+  "actions": [
+    {
+      "action": "walk",
+      "source_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        },
+        "boots": {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": true,
+      "source_unchanged": true
+    },
+    {
+      "action": "canter",
+      "source_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        },
+        "boots": {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": true,
+      "source_unchanged": true
+    },
+    {
+      "action": "medium_lance",
+      "source_sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R93_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R93_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "downward_lance",
+      "source_sha256": "ff0c557e1bb2e7d3205a2fb3cb4cb506239ddba93be561e1e6c0998fcdfcd3d6",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R94_downward_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R94_downward_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_melee",
+      "source_sha256": "c1131daa101ebd2f2652db500956528ed6a6da9f2391123be5aafc347d849bb4",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R94_mace_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R94_mace_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_death",
+      "source_sha256": "551a3590778f5fd0f22eb505fa5e407275cfe012288ad2a708d9bcd2d21d3640",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R94_death_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R94_death_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_arrow_death",
+      "source_sha256": "50d24baacf1fd4f11118e9a0ed47ca975a617a96068b669ef08cb0c4f6f7eb9a",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R94_arrow_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R94_arrow_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_cheer",
+      "source_sha256": "c04ed32f4e0e4de823e5da82a23da89ce0a1dd82172e4d2a3b3881893ec2b88b",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R95_mace_cheer_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R95_mace_cheer_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_cheer",
+      "source_sha256": "3d22f1707453c04b89cccc50c492798a4578085c386ca7274d3234f5b24dde6f",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R95_lance_cheer_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R95_lance_cheer_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_death",
+      "source_sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R95_death_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R95_death_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_arrow_death",
+      "source_sha256": "33b6c6a740166a5d7ccf98be251cae9349824303c7cab39632fa5b0aad392e0b",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R95_arrow_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": false,
+          "same_actual_rest_bind": false,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.02807655930519104,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": false
+        },
+        "boots": {
+          "object": "R95_arrow_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.05848325788974762,
+              "state": "eligible_original"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": false,
+      "source_unchanged": true
+    },
+    {
+      "action": "rest",
+      "source_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R97_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.032494187355041504,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            },
+            "right": {
+              "maximum_original_error_m": 0.02807655930519104,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        },
+        "boots": {
+          "object": "R97_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.07442878931760788,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            },
+            "right": {
+              "maximum_original_error_m": 0.05848325788974762,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": true,
+      "source_unchanged": true
+    },
+    {
+      "action": "rare_rest",
+      "source_sha256": "7375dc6ef93f5537d7fb2033c4c2455e66518e05df44e90e32e6769afd7387bd",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R97_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.02807655930519104,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        },
+        "boots": {
+          "object": "R97_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.05848325788974762,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": true,
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_walk",
+      "source_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+      "original_hand_coordinates_match": true,
+      "parts": {
+        "Torso": {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.032494187355041504,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.02807655930519104,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        },
+        "boots": {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "same_topology_UV_and_material_indices": true,
+          "same_selected_deform_weights": true,
+          "same_actual_rest_bind": true,
+          "coordinate_states": {
+            "left": {
+              "maximum_original_error_m": 0.0,
+              "maximum_fitted_error_m": 0.07442878931760788,
+              "state": "eligible_original"
+            },
+            "right": {
+              "maximum_original_error_m": 0.05848325788974762,
+              "maximum_fitted_error_m": 0.0,
+              "state": "already_fitted"
+            }
+          },
+          "compatible_for_coordinate_transfer": true
+        }
+      },
+      "compatible": true,
+      "source_unchanged": true
+    }
+  ],
+  "all_native_sources_unchanged": true
+}
