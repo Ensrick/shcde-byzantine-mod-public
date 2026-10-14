@@ -1,0 +1,65 @@
+{
+  "source_sha256": "c43263d29827824d6be45b887de439e7e8d506e5a98a136f67e53665effbc2cc",
+  "operation": "Lamellar-only restore original visibility on four proximal wrist-flap points, keep other76 original wrist restorations. Original raw hand, skinning, fingers, poses, grip and bracer geometry unchanged.",
+  "points": [
+    {
+      "vertex": 2216,
+      "deform_weights": {
+        "hand_r": 0.9328603148460388,
+        "thumb_01_r": 0.06713967025279999
+      },
+      "original_R101_source_mask": 0,
+      "R102_mask": 1,
+      "axial_station_m": 0.04001672326088555,
+      "radial_distance_m": 0.023546910877828533
+    },
+    {
+      "vertex": 2220,
+      "deform_weights": {
+        "hand_r": 0.890052318572998,
+        "thumb_01_r": 0.06465253978967667,
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 0.04529514163732529
+      },
+      "original_R101_source_mask": 0,
+      "R102_mask": 1,
+      "axial_station_m": 0.02503159076586054,
+      "radial_distance_m": 0.02431466655180413
+    },
+    {
+      "vertex": 2221,
+      "deform_weights": {
+        "hand_r": 0.835911214351654,
+        "lowerarm_r": 0.0,
+        "thumb_01_r": 0.0541376955807209,
+        "CAT_R1_ARM_R_Twist": 0.10995105654001236
+      },
+      "original_R101_source_mask": 0,
+      "R102_mask": 1,
+      "axial_station_m": 0.012189515054115335,
+      "radial_distance_m": 0.025421424187619803
+    },
+    {
+      "vertex": 2682,
+      "deform_weights": {
+        "hand_r": 0.759877622127533,
+        "thumb_01_r": 0.18673931062221527,
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 0.05338311940431595
+      },
+      "original_R101_source_mask": 0,
+      "R102_mask": 1,
+      "axial_station_m": 0.026531636135926392,
+      "radial_distance_m": 0.03138556591935601
+    }
+  ],
+  "image": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\proof_mask\\grip_detail.png",
+  "contact": {
+    "frame": 1.0,
+    "cuff_triangles": 506,
+    "hand_wrist_triangles": 1800,
+    "crossings": 57,
+    "distal_cuff_crossings": 45,
+    "distal_scope": "Original actual cuff triangles with axial centroid at/after wrist; broad wrist scope remains -.11 to+.18m."
+  }
+}

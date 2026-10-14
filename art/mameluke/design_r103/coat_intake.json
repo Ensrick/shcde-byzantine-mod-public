@@ -1,0 +1,3062 @@
+{
+  "raw_vertices": 4304,
+  "modifiers": [
+    {
+      "name": "Cataphract_shared_skeleton",
+      "type": "ARMATURE",
+      "viewport": true,
+      "render": true
+    },
+    {
+      "name": "Replace_waist_belt_with_cloth_wrap",
+      "type": "MASK",
+      "viewport": true,
+      "render": true
+    },
+    {
+      "name": "Remove_Front_Back_Shoulder_Belt_And_Fittings_R5",
+      "type": "MASK",
+      "viewport": true,
+      "render": true
+    }
+  ],
+  "region_vertices": 188,
+  "weight_totals": {
+    "lowerarm_r": 8.883149063080964,
+    "CAT_R1_ARM_R_Twist": 178.65666961669922,
+    "Mameluke_Preserve_Armor_Without_Waist_Belt": 188.0,
+    "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 188.0,
+    "upperarm_r": 0.4601813657209277
+  },
+  "points": [
+    {
+      "id": 1949,
+      "t": 0.019999539789552084,
+      "rad": 0.036412066197321256,
+      "world": [
+        -0.32867518067359924,
+        -0.3442748785018921,
+        1.7102587223052979
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1950,
+      "t": 0.018153733939710672,
+      "rad": 0.04339262635014651,
+      "world": [
+        -0.32086265087127686,
+        -0.34182626008987427,
+        1.7007347345352173
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1951,
+      "t": -0.004700387251853483,
+      "rad": 0.03520837078841391,
+      "world": [
+        -0.3201027810573578,
+        -0.3188721835613251,
+        1.708710789680481
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1952,
+      "t": -0.002929720427065353,
+      "rad": 0.029187751089119342,
+      "world": [
+        -0.32760927081108093,
+        -0.3222801983356476,
+        1.720628261566162
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1953,
+      "t": 0.023431811344346937,
+      "rad": 0.025398144438706,
+      "world": [
+        -0.342807412147522,
+        -0.34449151158332825,
+        1.7161959409713745
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1954,
+      "t": 0.0005426023089249469,
+      "rad": 0.024831430689882954,
+      "world": [
+        -0.33775627613067627,
+        -0.3247666358947754,
+        1.7279481887817383
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1955,
+      "t": 0.027677977551720953,
+      "rad": 0.01539197813825007,
+      "world": [
+        -0.35980403423309326,
+        -0.34297993779182434,
+        1.7183492183685303
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1956,
+      "t": 0.005874686468173531,
+      "rad": 0.019041875079230032,
+      "world": [
+        -0.3535953462123871,
+        -0.32490256428718567,
+        1.729851245880127
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1957,
+      "t": 0.030266393664384713,
+      "rad": 0.013691337279661884,
+      "world": [
+        -0.374517560005188,
+        -0.3384385406970978,
+        1.7150381803512573
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1958,
+      "t": 0.007932440163030909,
+      "rad": 0.017477079674036625,
+      "world": [
+        -0.3683084547519684,
+        -0.31941989064216614,
+        1.725677490234375
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1959,
+      "t": 0.033281116646468725,
+      "rad": 0.02151923524785524,
+      "world": [
+        -0.38668978214263916,
+        -0.33308494091033936,
+        1.7054967880249023
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1960,
+      "t": 0.009607828047934395,
+      "rad": 0.02320344743681821,
+      "world": [
+        -0.3794287145137787,
+        -0.3132126033306122,
+        1.716768503189087
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1961,
+      "t": 0.03515128607863807,
+      "rad": 0.03411667272589975,
+      "world": [
+        -0.39440885186195374,
+        -0.3260890543460846,
+        1.6901606321334839
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1962,
+      "t": 0.00990870073066806,
+      "rad": 0.031488061943691276,
+      "world": [
+        -0.38490408658981323,
+        -0.3061319589614868,
+        1.7034423351287842
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1963,
+      "t": 0.03690026144546343,
+      "rad": 0.04668985711862966,
+      "world": [
+        -0.39578014612197876,
+        -0.3208938241004944,
+        1.6728410720825195
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1964,
+      "t": 0.011933844953999068,
+      "rad": 0.04403311494198553,
+      "world": [
+        -0.38682815432548523,
+        -0.3004801869392395,
+        1.6847124099731445
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1965,
+      "t": 0.03709394594542423,
+      "rad": 0.05422644479784494,
+      "world": [
+        -0.3878445625305176,
+        -0.3190326690673828,
+        1.6585750579833984
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1966,
+      "t": 0.011113375625628868,
+      "rad": 0.05126579231321891,
+      "world": [
+        -0.3788655996322632,
+        -0.2975192070007324,
+        1.6705955266952515
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1967,
+      "t": 0.03578206208915353,
+      "rad": 0.04815119380390196,
+      "world": [
+        -0.37132933735847473,
+        -0.3245241940021515,
+        1.6585235595703125
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1968,
+      "t": 0.007175104801794495,
+      "rad": 0.0470039581243346,
+      "world": [
+        -0.3611052334308624,
+        -0.29999154806137085,
+        1.6691774129867554
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1969,
+      "t": 0.03244473218886029,
+      "rad": 0.04070066962666546,
+      "world": [
+        -0.35587194561958313,
+        -0.3300830125808716,
+        1.6659218072891235
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1970,
+      "t": 0.0039272293699955385,
+      "rad": 0.044349274123472504,
+      "world": [
+        -0.3466440737247467,
+        -0.30337169766426086,
+        1.6717195510864258
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1971,
+      "t": 0.027959906195558312,
+      "rad": 0.038628241772690634,
+      "world": [
+        -0.34152549505233765,
+        -0.334340363740921,
+        1.6746082305908203
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1972,
+      "t": 0.0020737588396425866,
+      "rad": 0.03646622196151063,
+      "world": [
+        -0.33524617552757263,
+        -0.31064772605895996,
+        1.6836493015289307
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1973,
+      "t": 0.018713039116014088,
+      "rad": 0.04567326293698568,
+      "world": [
+        -0.3220363259315491,
+        -0.3366355895996094,
+        1.6867893934249878
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1974,
+      "t": 0.027959906195558312,
+      "rad": 0.038628241772690634,
+      "world": [
+        -0.34152549505233765,
+        -0.334340363740921,
+        1.6746082305908203
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1975,
+      "t": 0.0020737588396425866,
+      "rad": 0.03646622196151063,
+      "world": [
+        -0.33524617552757263,
+        -0.31064772605895996,
+        1.6836493015289307
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1976,
+      "t": -0.004593071327356759,
+      "rad": 0.03550572919333823,
+      "world": [
+        -0.3234248161315918,
+        -0.31303834915161133,
+        1.6968328952789307
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1977,
+      "t": -0.008914297715342717,
+      "rad": 0.030283848090490628,
+      "world": [
+        -0.33474665880203247,
+        -0.3191230297088623,
+        1.7383275032043457
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1978,
+      "t": -0.006555088543875783,
+      "rad": 0.018295189022113145,
+      "world": [
+        -0.35130739212036133,
+        -0.31308650970458984,
+        1.7338519096374512
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1979,
+      "t": -0.0005971944483580301,
+      "rad": 0.0245011602600942,
+      "world": [
+        -0.3693368136882782,
+        -0.3123985230922699,
+        1.7341516017913818
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1980,
+      "t": -0.0013328032817758726,
+      "rad": 0.022752027268501486,
+      "world": [
+        -0.3744777739048004,
+        -0.30514031648635864,
+        1.7231104373931885
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1981,
+      "t": -4.34278333228187e-05,
+      "rad": 0.03316892059950457,
+      "world": [
+        -0.3852219581604004,
+        -0.3001018464565277,
+        1.7180004119873047
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1982,
+      "t": -0.00019627323562392864,
+      "rad": 0.046847302079098686,
+      "world": [
+        -0.38779452443122864,
+        -0.28868770599365234,
+        1.6914889812469482
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1983,
+      "t": 0.0013230738305353117,
+      "rad": 0.033451995947955955,
+      "world": [
+        -0.3827281892299652,
+        -0.297471821308136,
+        1.7042412757873535
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1984,
+      "t": -0.0005376199004136026,
+      "rad": 0.05443059025214054,
+      "world": [
+        -0.3778378367424011,
+        -0.2855566740036011,
+        1.6732690334320068
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1985,
+      "t": -0.0017808222643224177,
+      "rad": 0.053893725057303714,
+      "world": [
+        -0.36777204275131226,
+        -0.2867525815963745,
+        1.6689515113830566
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1986,
+      "t": -0.008850789491700435,
+      "rad": 0.04980771693006065,
+      "world": [
+        -0.3460533320903778,
+        -0.28850504755973816,
+        1.6706821918487549
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1987,
+      "t": -0.01028616302588486,
+      "rad": 0.043592477432305,
+      "world": [
+        -0.33864524960517883,
+        -0.29262033104896545,
+        1.6775264739990234
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1988,
+      "t": -0.006457283995364349,
+      "rad": 0.045363051466529136,
+      "world": [
+        -0.35424429178237915,
+        -0.28937381505966187,
+        1.6748487949371338
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1989,
+      "t": -0.012335428501812233,
+      "rad": 0.03035470152923656,
+      "world": [
+        -0.3422963321208954,
+        -0.29363882541656494,
+        1.6904157400131226
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1990,
+      "t": -0.012920384888407455,
+      "rad": 0.031025445550392532,
+      "world": [
+        -0.325828492641449,
+        -0.30336683988571167,
+        1.6993001699447632
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1991,
+      "t": -0.012335428501812233,
+      "rad": 0.03035470152923656,
+      "world": [
+        -0.3422963321208954,
+        -0.29363882541656494,
+        1.6904157400131226
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1992,
+      "t": -0.013836995188908364,
+      "rad": 0.034728794024656465,
+      "world": [
+        -0.31705066561698914,
+        -0.3117389678955078,
+        1.7141854763031006
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1993,
+      "t": -0.010935979143640643,
+      "rad": 0.03686732366094992,
+      "world": [
+        -0.32030361890792847,
+        -0.31995338201522827,
+        1.7305340766906738
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1994,
+      "t": -0.01926430611325324,
+      "rad": 0.021488441278803186,
+      "world": [
+        -0.3274296522140503,
+        -0.30194759368896484,
+        1.7164709568023682
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1995,
+      "t": -0.022623691924019203,
+      "rad": 0.020535975676430437,
+      "world": [
+        -0.333975613117218,
+        -0.2911607325077057,
+        1.7056689262390137
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1996,
+      "t": -0.019972810247031805,
+      "rad": 0.032852029113850705,
+      "world": [
+        -0.3202279508113861,
+        -0.310201495885849,
+        1.7321722507476807
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1997,
+      "t": -0.019372779118452182,
+      "rad": 0.03439871116422156,
+      "world": [
+        -0.33025604486465454,
+        -0.31188666820526123,
+        1.7459139823913574
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1998,
+      "t": -0.013912611477205234,
+      "rad": 0.026293757042785196,
+      "world": [
+        -0.34987956285476685,
+        -0.3090837001800537,
+        1.7439563274383545
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 1999,
+      "t": -0.013124241993643058,
+      "rad": 0.027861635319184397,
+      "world": [
+        -0.36789727210998535,
+        -0.3008391857147217,
+        1.7400588989257812
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2000,
+      "t": -0.0132994973550747,
+      "rad": 0.03103674925465492,
+      "world": [
+        -0.37676990032196045,
+        -0.2939710319042206,
+        1.732496976852417
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2001,
+      "t": -0.01363601016456624,
+      "rad": 0.03722483539627257,
+      "world": [
+        -0.3839935064315796,
+        -0.28729772567749023,
+        1.7240972518920898
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2002,
+      "t": -0.016821767857200833,
+      "rad": 0.04105575453954426,
+      "world": [
+        -0.382849782705307,
+        -0.2783753275871277,
+        1.7090996503829956
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2003,
+      "t": -0.01834537428085161,
+      "rad": 0.04811892153647493,
+      "world": [
+        -0.3820548355579376,
+        -0.27231094241142273,
+        1.6969544887542725
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2004,
+      "t": -0.017124921463036916,
+      "rad": 0.05351077764976861,
+      "world": [
+        -0.3723638653755188,
+        -0.2714275121688843,
+        1.680201530456543
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2005,
+      "t": -0.018123141999503788,
+      "rad": 0.05328343765150737,
+      "world": [
+        -0.3629611134529114,
+        -0.27248650789260864,
+        1.675525426864624
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2006,
+      "t": -0.022290950756040255,
+      "rad": 0.048704436135974624,
+      "world": [
+        -0.34935882687568665,
+        -0.27410054206848145,
+        1.6771761178970337
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2007,
+      "t": -0.027126786506340702,
+      "rad": 0.051852686414183655,
+      "world": [
+        -0.33477848768234253,
+        -0.273855984210968,
+        1.674893856048584
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2008,
+      "t": -0.02522262781254902,
+      "rad": 0.05456061091683976,
+      "world": [
+        -0.34198570251464844,
+        -0.27179136872291565,
+        1.6717742681503296
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2009,
+      "t": -0.022273063569115535,
+      "rad": 0.032342301216158824,
+      "world": [
+        -0.3415434956550598,
+        -0.2829623222351074,
+        1.6915971040725708
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2010,
+      "t": -0.022273063569115535,
+      "rad": 0.032342301216158824,
+      "world": [
+        -0.3415434956550598,
+        -0.2829623222351074,
+        1.6915971040725708
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2011,
+      "t": -0.030623761723203698,
+      "rad": 0.03257527949259431,
+      "world": [
+        -0.37201669812202454,
+        -0.27816683053970337,
+        1.7380716800689697
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2012,
+      "t": -0.03089427727713566,
+      "rad": 0.01857180029921758,
+      "world": [
+        -0.3571031093597412,
+        -0.28378647565841675,
+        1.73699951171875
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2013,
+      "t": -0.030315417648965823,
+      "rad": 0.04035842371622732,
+      "world": [
+        -0.38067272305488586,
+        -0.2727072834968567,
+        1.7324943542480469
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2014,
+      "t": -0.03238101014342756,
+      "rad": 0.042580844528219274,
+      "world": [
+        -0.3795175552368164,
+        -0.264778733253479,
+        1.716708779335022
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2015,
+      "t": -0.035719112150919795,
+      "rad": 0.0465796987161753,
+      "world": [
+        -0.3748781383037567,
+        -0.2580226957798004,
+        1.703946828842163
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2016,
+      "t": -0.035010359417568776,
+      "rad": 0.052439663832182265,
+      "world": [
+        -0.3667178750038147,
+        -0.2562044858932495,
+        1.6879925727844238
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2017,
+      "t": -0.034643951571482506,
+      "rad": 0.053481933151578134,
+      "world": [
+        -0.3562042713165283,
+        -0.25823649764060974,
+        1.680516242980957
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2018,
+      "t": -0.038323958266187744,
+      "rad": 0.052490216689640795,
+      "world": [
+        -0.3435705900192261,
+        -0.25878289341926575,
+        1.6789844036102295
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2019,
+      "t": -0.04312679671237937,
+      "rad": 0.058644478590121875,
+      "world": [
+        -0.3346869647502899,
+        -0.25506123900413513,
+        1.6738462448120117
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2020,
+      "t": -0.04369958903619332,
+      "rad": 0.054883617263022155,
+      "world": [
+        -0.32977810502052307,
+        -0.25787442922592163,
+        1.6774678230285645
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2021,
+      "t": -0.04043182227509334,
+      "rad": 0.043776563424429225,
+      "world": [
+        -0.32807719707489014,
+        -0.266112744808197,
+        1.6872694492340088
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2022,
+      "t": -0.03226391355171582,
+      "rad": 0.038525368877820314,
+      "world": [
+        -0.31419795751571655,
+        -0.28606072068214417,
+        1.6993865966796875
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2023,
+      "t": -0.04043182227509334,
+      "rad": 0.043776563424429225,
+      "world": [
+        -0.32807719707489014,
+        -0.266112744808197,
+        1.6872694492340088
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2024,
+      "t": -0.025595102804206932,
+      "rad": 0.037250915697434786,
+      "world": [
+        -0.3105151057243347,
+        -0.3013017773628235,
+        1.7150471210479736
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2025,
+      "t": -0.028280250769011882,
+      "rad": 0.03573902458815368,
+      "world": [
+        -0.3152996897697449,
+        -0.3045121729373932,
+        1.7368390560150146
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2026,
+      "t": -0.028021448431287625,
+      "rad": 0.033314902557467045,
+      "world": [
+        -0.3301694989204407,
+        -0.3034573495388031,
+        1.7498278617858887
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2027,
+      "t": -0.02707514884283315,
+      "rad": 0.02756090120314452,
+      "world": [
+        -0.34126800298690796,
+        -0.29943040013313293,
+        1.7487881183624268
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2028,
+      "t": -0.03605288998025093,
+      "rad": 0.03776821448536264,
+      "world": [
+        -0.30648738145828247,
+        -0.29134413599967957,
+        1.716033935546875
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2029,
+      "t": -0.040076459972152506,
+      "rad": 0.022703269015813834,
+      "world": [
+        -0.3201073110103607,
+        -0.28751084208488464,
+        1.7332658767700195
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2030,
+      "t": -0.0412413912548233,
+      "rad": 0.04468408291248542,
+      "world": [
+        -0.3067748546600342,
+        -0.27824145555496216,
+        1.6977317333221436
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2031,
+      "t": -0.04769579349970196,
+      "rad": 0.04991401216893116,
+      "world": [
+        -0.3161957263946533,
+        -0.2622576355934143,
+        1.6858611106872559
+      ],
+      "groups": {
+        "lowerarm_r": 1.5370629625977017e-05,
+        "CAT_R1_ARM_R_Twist": 0.999984622001648,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2032,
+      "t": -0.05277881581327723,
+      "rad": 0.05676814566557442,
+      "world": [
+        -0.3257942497730255,
+        -0.2495867908000946,
+        1.6787172555923462
+      ],
+      "groups": {
+        "lowerarm_r": 0.0049667274579405785,
+        "CAT_R1_ARM_R_Twist": 0.9950332641601562,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2033,
+      "t": -0.04769579349970196,
+      "rad": 0.04991401216893116,
+      "world": [
+        -0.3161957263946533,
+        -0.2622576355934143,
+        1.6858611106872559
+      ],
+      "groups": {
+        "lowerarm_r": 1.5370629625977017e-05,
+        "CAT_R1_ARM_R_Twist": 0.999984622001648,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2034,
+      "t": -0.05418475572668008,
+      "rad": 0.05901123405665146,
+      "world": [
+        -0.3335369825363159,
+        -0.24419546127319336,
+        1.6774647235870361
+      ],
+      "groups": {
+        "lowerarm_r": 0.00784448254853487,
+        "CAT_R1_ARM_R_Twist": 0.9921554923057556,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2035,
+      "t": -0.05149951725008341,
+      "rad": 0.055622974810431075,
+      "world": [
+        -0.3437918424606323,
+        -0.24456056952476501,
+        1.6817302703857422
+      ],
+      "groups": {
+        "lowerarm_r": 0.0029043881222605705,
+        "CAT_R1_ARM_R_Twist": 0.9970955848693848,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2036,
+      "t": -0.047788957885692485,
+      "rad": 0.05515366482306957,
+      "world": [
+        -0.3563868999481201,
+        -0.24502021074295044,
+        1.6857564449310303
+      ],
+      "groups": {
+        "lowerarm_r": 2.658951598277781e-05,
+        "CAT_R1_ARM_R_Twist": 0.9999734163284302,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2037,
+      "t": -0.047664483677422785,
+      "rad": 0.05272648649842192,
+      "world": [
+        -0.36361873149871826,
+        -0.24489618837833405,
+        1.693094253540039
+      ],
+      "groups": {
+        "lowerarm_r": 1.2291216080484446e-05,
+        "CAT_R1_ARM_R_Twist": 0.9999877214431763,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2038,
+      "t": -0.04960450462034228,
+      "rad": 0.04571230705713847,
+      "world": [
+        -0.3704778552055359,
+        -0.2465726137161255,
+        1.7109391689300537
+      ],
+      "groups": {
+        "lowerarm_r": 0.0008480223477818072,
+        "CAT_R1_ARM_R_Twist": 0.9991520047187805,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2039,
+      "t": -0.046529886719809475,
+      "rad": 0.04180860312036828,
+      "world": [
+        -0.3746919631958008,
+        -0.2537057399749756,
+        1.7250072956085205
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2040,
+      "t": -0.044051720540618296,
+      "rad": 0.03943341820684188,
+      "world": [
+        -0.3746376931667328,
+        -0.26162242889404297,
+        1.738175630569458
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2041,
+      "t": -0.04373118665442251,
+      "rad": 0.026762298460648447,
+      "world": [
+        -0.36263883113861084,
+        -0.26694267988204956,
+        1.7377805709838867
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2042,
+      "t": -0.04438715490324343,
+      "rad": 0.025022920278760307,
+      "world": [
+        -0.3554665148258209,
+        -0.2729176878929138,
+        1.7474005222320557
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2043,
+      "t": -0.04013623299817433,
+      "rad": 0.030436240281943364,
+      "world": [
+        -0.3526823818683624,
+        -0.28194454312324524,
+        1.7550990581512451
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2044,
+      "t": -0.041977546934788196,
+      "rad": 0.02638294231027078,
+      "world": [
+        -0.34529808163642883,
+        -0.2822916805744171,
+        1.7533440589904785
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2045,
+      "t": -0.03976814486655487,
+      "rad": 0.016775768366367256,
+      "world": [
+        -0.33339637517929077,
+        -0.28529536724090576,
+        1.7413156032562256
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2046,
+      "t": -0.044067775817597854,
+      "rad": 0.033309692945909755,
+      "world": [
+        -0.3073388636112213,
+        -0.2862623333930969,
+        1.7278306484222412
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2047,
+      "t": -0.0499365230182262,
+      "rad": 0.02912993032846671,
+      "world": [
+        -0.3143325746059418,
+        -0.2829156816005707,
+        1.7445262670516968
+      ],
+      "groups": {
+        "lowerarm_r": 0.0011207943316549063,
+        "CAT_R1_ARM_R_Twist": 0.9988791942596436,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2048,
+      "t": -0.05361871264085054,
+      "rad": 0.020263930763373756,
+      "world": [
+        -0.3279939591884613,
+        -0.27468186616897583,
+        1.749275803565979
+      ],
+      "groups": {
+        "lowerarm_r": 0.0066097453236579895,
+        "CAT_R1_ARM_R_Twist": 0.9933902621269226,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2049,
+      "t": -0.05580324750247865,
+      "rad": 0.02418728396118541,
+      "world": [
+        -0.34475263953208923,
+        -0.26705020666122437,
+        1.7545318603515625
+      ],
+      "groups": {
+        "lowerarm_r": 0.011930395849049091,
+        "CAT_R1_ARM_R_Twist": 0.9880695939064026,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2050,
+      "t": -0.054475862093785785,
+      "rad": 0.032252543124695394,
+      "world": [
+        -0.3528701066970825,
+        -0.2668725252151489,
+        1.759091854095459
+      ],
+      "groups": {
+        "lowerarm_r": 0.008518815971910954,
+        "CAT_R1_ARM_R_Twist": 0.9914811849594116,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2051,
+      "t": -0.05733691905359835,
+      "rad": 0.03243535780161445,
+      "world": [
+        -0.35604169964790344,
+        -0.2613603472709656,
+        1.7568247318267822
+      ],
+      "groups": {
+        "lowerarm_r": 0.016546253114938736,
+        "CAT_R1_ARM_R_Twist": 0.9834537506103516,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2052,
+      "t": -0.05937465200578182,
+      "rad": 0.02693785128502176,
+      "world": [
+        -0.3567158579826355,
+        -0.25393396615982056,
+        1.7443006038665771
+      ],
+      "groups": {
+        "lowerarm_r": 0.02376484125852585,
+        "CAT_R1_ARM_R_Twist": 0.9762351512908936,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2053,
+      "t": -0.06289258561985742,
+      "rad": 0.03713345506165046,
+      "world": [
+        -0.36572688817977905,
+        -0.24470309913158417,
+        1.7407819032669067
+      ],
+      "groups": {
+        "lowerarm_r": 0.03901771828532219,
+        "CAT_R1_ARM_R_Twist": 0.9609822630882263,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2054,
+      "t": -0.06632215762861635,
+      "rad": 0.043625363404510994,
+      "world": [
+        -0.3693462908267975,
+        -0.236115962266922,
+        1.7326878309249878
+      ],
+      "groups": {
+        "lowerarm_r": 0.057096246629953384,
+        "CAT_R1_ARM_R_Twist": 0.9429037570953369,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2055,
+      "t": -0.07055394855231284,
+      "rad": 0.04534744389307502,
+      "world": [
+        -0.36285871267318726,
+        -0.22863107919692993,
+        1.7186579704284668
+      ],
+      "groups": {
+        "lowerarm_r": 0.08344292640686035,
+        "CAT_R1_ARM_R_Twist": 0.9165570735931396,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2056,
+      "t": -0.06957901968867562,
+      "rad": 0.05367098525784916,
+      "world": [
+        -0.35359662771224976,
+        -0.22573977708816528,
+        1.6978733539581299
+      ],
+      "groups": {
+        "lowerarm_r": 0.07699664682149887,
+        "CAT_R1_ARM_R_Twist": 0.9230033755302429,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2057,
+      "t": -0.07146648257396779,
+      "rad": 0.05762221643988435,
+      "world": [
+        -0.33541950583457947,
+        -0.22681981325149536,
+        1.6861786842346191
+      ],
+      "groups": {
+        "lowerarm_r": 0.08967287093400955,
+        "CAT_R1_ARM_R_Twist": 0.910327136516571,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2058,
+      "t": -0.07278103188897893,
+      "rad": 0.056003267108603025,
+      "world": [
+        -0.329204797744751,
+        -0.22819659113883972,
+        1.686828374862671
+      ],
+      "groups": {
+        "lowerarm_r": 0.09897182881832123,
+        "CAT_R1_ARM_R_Twist": 0.9010281562805176,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2059,
+      "t": -0.071604283304577,
+      "rad": 0.04886741304354123,
+      "world": [
+        -0.3238939642906189,
+        -0.23396074771881104,
+        1.6924479007720947
+      ],
+      "groups": {
+        "lowerarm_r": 0.09062954783439636,
+        "CAT_R1_ARM_R_Twist": 0.909370481967926,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2060,
+      "t": -0.06783870568164307,
+      "rad": 0.04570913025918085,
+      "world": [
+        -0.31613126397132874,
+        -0.24249735474586487,
+        1.6947938203811646
+      ],
+      "groups": {
+        "lowerarm_r": 0.06604376435279846,
+        "CAT_R1_ARM_R_Twist": 0.9339562058448792,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2061,
+      "t": -0.06918339506875068,
+      "rad": 0.05355354672180688,
+      "world": [
+        -0.3050573468208313,
+        -0.24397176504135132,
+        1.6903893947601318
+      ],
+      "groups": {
+        "lowerarm_r": 0.07444357872009277,
+        "CAT_R1_ARM_R_Twist": 0.9255564212799072,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2062,
+      "t": -0.06741115357503076,
+      "rad": 0.050333925831541414,
+      "world": [
+        -0.2997652590274811,
+        -0.25064533948898315,
+        1.6966135501861572
+      ],
+      "groups": {
+        "lowerarm_r": 0.06346367299556732,
+        "CAT_R1_ARM_R_Twist": 0.9365363121032715,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2063,
+      "t": -0.06521031258649926,
+      "rad": 0.03950633284665473,
+      "world": [
+        -0.3061714172363281,
+        -0.25373056530952454,
+        1.705169439315796
+      ],
+      "groups": {
+        "lowerarm_r": 0.05090193450450897,
+        "CAT_R1_ARM_R_Twist": 0.9490980505943298,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2064,
+      "t": -0.06918339506875068,
+      "rad": 0.05355354672180688,
+      "world": [
+        -0.3050573468208313,
+        -0.24397176504135132,
+        1.6903893947601318
+      ],
+      "groups": {
+        "lowerarm_r": 0.07444357872009277,
+        "CAT_R1_ARM_R_Twist": 0.9255564212799072,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2065,
+      "t": -0.04499846168207706,
+      "rad": 0.036682018630507025,
+      "world": [
+        -0.3060542941093445,
+        -0.27994847297668457,
+        1.7127041816711426
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2066,
+      "t": -0.09481159181302379,
+      "rad": 0.05211272629472659,
+      "world": [
+        -0.34746772050857544,
+        -0.20410043001174927,
+        1.710479974746704
+      ],
+      "groups": {
+        "lowerarm_r": 0.30064117908477783,
+        "CAT_R1_ARM_R_Twist": 0.6993588209152222,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2067,
+      "t": -0.09504031244494175,
+      "rad": 0.054820867135996404,
+      "world": [
+        -0.33300116658210754,
+        -0.2055484652519226,
+        1.6988763809204102
+      ],
+      "groups": {
+        "lowerarm_r": 0.30308017134666443,
+        "CAT_R1_ARM_R_Twist": 0.696919858455658,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2068,
+      "t": -0.09316881936241227,
+      "rad": 0.04467671753874729,
+      "world": [
+        -0.3570930063724518,
+        -0.21016117930412292,
+        1.732069969177246
+      ],
+      "groups": {
+        "lowerarm_r": 0.28327563405036926,
+        "CAT_R1_ARM_R_Twist": 0.7167243361473083,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2069,
+      "t": -0.09091332354954128,
+      "rad": 0.04412158976794762,
+      "world": [
+        -0.3615673780441284,
+        -0.21603041887283325,
+        1.7455904483795166
+      ],
+      "groups": {
+        "upperarm_r": 0.010157947428524494,
+        "lowerarm_r": 0.2533332109451294,
+        "CAT_R1_ARM_R_Twist": 0.736508846282959,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2070,
+      "t": -0.08740426263774585,
+      "rad": 0.03773948910865966,
+      "world": [
+        -0.3571157455444336,
+        -0.22430559992790222,
+        1.7517050504684448
+      ],
+      "groups": {
+        "upperarm_r": 0.010200387798249722,
+        "lowerarm_r": 0.21921299397945404,
+        "CAT_R1_ARM_R_Twist": 0.7705866098403931,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2071,
+      "t": -0.08290520481664229,
+      "rad": 0.03297688942758447,
+      "world": [
+        -0.35068798065185547,
+        -0.23573490977287292,
+        1.7608860731124878
+      ],
+      "groups": {
+        "lowerarm_r": 0.18215374648571014,
+        "CAT_R1_ARM_R_Twist": 0.8178462386131287,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2072,
+      "t": -0.08146221421178557,
+      "rad": 0.03720545212112581,
+      "world": [
+        -0.3495429456233978,
+        -0.24104516208171844,
+        1.7691471576690674
+      ],
+      "groups": {
+        "lowerarm_r": 0.1691606193780899,
+        "CAT_R1_ARM_R_Twist": 0.8308393955230713,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2073,
+      "t": -0.08075800862144288,
+      "rad": 0.034276853836544045,
+      "world": [
+        -0.34284907579421997,
+        -0.24516960978507996,
+        1.77036714553833
+      ],
+      "groups": {
+        "lowerarm_r": 0.16294589638710022,
+        "CAT_R1_ARM_R_Twist": 0.8370540738105774,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2074,
+      "t": -0.08008898298583284,
+      "rad": 0.028783907431970086,
+      "world": [
+        -0.33350658416748047,
+        -0.2489963173866272,
+        1.7679715156555176
+      ],
+      "groups": {
+        "lowerarm_r": 0.15712082386016846,
+        "CAT_R1_ARM_R_Twist": 0.8428791761398315,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2075,
+      "t": -0.07320926660596963,
+      "rad": 0.029958459633063525,
+      "world": [
+        -0.3210659623146057,
+        -0.26121342182159424,
+        1.7653615474700928
+      ],
+      "groups": {
+        "upperarm_r": 0.012270190753042698,
+        "lowerarm_r": 0.0997714176774025,
+        "CAT_R1_ARM_R_Twist": 0.8879583477973938,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2076,
+      "t": -0.07139255546909075,
+      "rad": 0.03458024526533811,
+      "world": [
+        -0.3085922300815582,
+        -0.2670680582523346,
+        1.7613306045532227
+      ],
+      "groups": {
+        "lowerarm_r": 0.08916071057319641,
+        "CAT_R1_ARM_R_Twist": 0.910839319229126,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2077,
+      "t": -0.06957505964274754,
+      "rad": 0.030941803204913767,
+      "world": [
+        -0.30236977338790894,
+        -0.26577726006507874,
+        1.7455699443817139
+      ],
+      "groups": {
+        "upperarm_r": 0.01044720783829689,
+        "lowerarm_r": 0.07499281316995621,
+        "CAT_R1_ARM_R_Twist": 0.9145599603652954,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2078,
+      "t": -0.06766106228491159,
+      "rad": 0.033626829590936935,
+      "world": [
+        -0.2988975942134857,
+        -0.262069433927536,
+        1.7262582778930664
+      ],
+      "groups": {
+        "upperarm_r": 0.011263982392847538,
+        "lowerarm_r": 0.062400318682193756,
+        "CAT_R1_ARM_R_Twist": 0.9263356924057007,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2079,
+      "t": -0.07739556604995612,
+      "rad": 0.036035078323942864,
+      "world": [
+        -0.30261439085006714,
+        -0.24415670335292816,
+        1.712883472442627
+      ],
+      "groups": {
+        "upperarm_r": 0.011315516196191311,
+        "lowerarm_r": 0.1295710653066635,
+        "CAT_R1_ARM_R_Twist": 0.8591133952140808,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2080,
+      "t": -0.08537340625068718,
+      "rad": 0.051280307790355306,
+      "world": [
+        -0.2978123426437378,
+        -0.23161305487155914,
+        1.698784589767456
+      ],
+      "groups": {
+        "upperarm_r": 0.010816765949130058,
+        "lowerarm_r": 0.19837936758995056,
+        "CAT_R1_ARM_R_Twist": 0.7908039093017578,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2081,
+      "t": -0.08735349663181036,
+      "rad": 0.05871444662414113,
+      "world": [
+        -0.29903531074523926,
+        -0.22574618458747864,
+        1.690772533416748
+      ],
+      "groups": {
+        "upperarm_r": 0.010655449703335762,
+        "lowerarm_r": 0.21670794486999512,
+        "CAT_R1_ARM_R_Twist": 0.7726365923881531,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2082,
+      "t": -0.08663600708935579,
+      "rad": 0.05361780016450903,
+      "world": [
+        -0.306749165058136,
+        -0.2244214415550232,
+        1.6937224864959717
+      ],
+      "groups": {
+        "lowerarm_r": 0.2172599881887436,
+        "CAT_R1_ARM_R_Twist": 0.7827399969100952,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2083,
+      "t": -0.08673095667791214,
+      "rad": 0.05752487794105846,
+      "world": [
+        -0.2989824712276459,
+        -0.22691452503204346,
+        1.6918928623199463
+      ],
+      "groups": {
+        "lowerarm_r": 0.21818095445632935,
+        "CAT_R1_ARM_R_Twist": 0.7818190455436707,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2084,
+      "t": -0.09294833628354325,
+      "rad": 0.04559152625831026,
+      "world": [
+        -0.32021665573120117,
+        -0.2149747908115387,
+        1.7030057907104492
+      ],
+      "groups": {
+        "lowerarm_r": 0.280965119600296,
+        "CAT_R1_ARM_R_Twist": 0.7190349102020264,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2085,
+      "t": -0.08882997919012979,
+      "rad": 0.02901665437446398,
+      "world": [
+        -0.3043419122695923,
+        -0.2492486536502838,
+        1.762538194656372
+      ],
+      "groups": {
+        "upperarm_r": 0.03010285273194313,
+        "lowerarm_r": 0.22887076437473297,
+        "CAT_R1_ARM_R_Twist": 0.7410264015197754,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2086,
+      "t": -0.08962491341845333,
+      "rad": 0.03409395930256068,
+      "world": [
+        -0.3209078311920166,
+        -0.2465338408946991,
+        1.776246190071106
+      ],
+      "groups": {
+        "upperarm_r": 0.03696128726005554,
+        "lowerarm_r": 0.23535503447055817,
+        "CAT_R1_ARM_R_Twist": 0.7276837229728699,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2087,
+      "t": -0.09421048408595434,
+      "rad": 0.029371279351071696,
+      "world": [
+        -0.3271881341934204,
+        -0.23750236630439758,
+        1.7734284400939941
+      ],
+      "groups": {
+        "upperarm_r": 0.029254570603370667,
+        "lowerarm_r": 0.2822950482368469,
+        "CAT_R1_ARM_R_Twist": 0.6884503960609436,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2088,
+      "t": -0.09949175477684793,
+      "rad": 0.030924312859605608,
+      "world": [
+        -0.33128875494003296,
+        -0.2303248643875122,
+        1.7751283645629883
+      ],
+      "groups": {
+        "upperarm_r": 0.021197015419602394,
+        "lowerarm_r": 0.34111762046813965,
+        "CAT_R1_ARM_R_Twist": 0.6376853585243225,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2089,
+      "t": -0.10186901836410502,
+      "rad": 0.03677500608722132,
+      "world": [
+        -0.34109771251678467,
+        -0.22381243109703064,
+        1.776166558265686
+      ],
+      "groups": {
+        "upperarm_r": 0.02528073452413082,
+        "lowerarm_r": 0.36412161588668823,
+        "CAT_R1_ARM_R_Twist": 0.6105976700782776,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2090,
+      "t": -0.10587287292228924,
+      "rad": 0.03767486329108637,
+      "world": [
+        -0.34585922956466675,
+        -0.21537679433822632,
+        1.7714667320251465
+      ],
+      "groups": {
+        "upperarm_r": 0.021608853712677956,
+        "lowerarm_r": 0.40910184383392334,
+        "CAT_R1_ARM_R_Twist": 0.5692893266677856,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2091,
+      "t": -0.10998876621639803,
+      "rad": 0.039412828238629134,
+      "world": [
+        -0.3499661087989807,
+        -0.20542195439338684,
+        1.762406349182129
+      ],
+      "groups": {
+        "upperarm_r": 0.028890952467918396,
+        "lowerarm_r": 0.44787919521331787,
+        "CAT_R1_ARM_R_Twist": 0.5232298374176025,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2098,
+      "t": -0.10806543954528251,
+      "rad": 0.060673862891696025,
+      "world": [
+        -0.292460560798645,
+        -0.20642025768756866,
+        1.6953188180923462
+      ],
+      "groups": {
+        "upperarm_r": 0.0202882569283247,
+        "lowerarm_r": 0.42836272716522217,
+        "CAT_R1_ARM_R_Twist": 0.5513490438461304,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2099,
+      "t": -0.10465130932220264,
+      "rad": 0.056034940344509704,
+      "world": [
+        -0.2870645821094513,
+        -0.21510380506515503,
+        1.7017370462417603
+      ],
+      "groups": {
+        "upperarm_r": 0.030252087861299515,
+        "lowerarm_r": 0.3832527697086334,
+        "CAT_R1_ARM_R_Twist": 0.5864951014518738,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2100,
+      "t": -0.10852973800553929,
+      "rad": 0.06144747027050631,
+      "world": [
+        -0.29244935512542725,
+        -0.20563200116157532,
+        1.6946442127227783
+      ],
+      "groups": {
+        "upperarm_r": 0.028039002791047096,
+        "lowerarm_r": 0.42601117491722107,
+        "CAT_R1_ARM_R_Twist": 0.5459498763084412,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2101,
+      "t": -0.09836604339384332,
+      "rad": 0.043850183266552024,
+      "world": [
+        -0.28599613904953003,
+        -0.22887463867664337,
+        1.7176153659820557
+      ],
+      "groups": {
+        "upperarm_r": 0.03329148516058922,
+        "lowerarm_r": 0.3169671893119812,
+        "CAT_R1_ARM_R_Twist": 0.6497413516044617,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2102,
+      "t": -0.09013769846756303,
+      "rad": 0.03639147320585563,
+      "world": [
+        -0.28803950548171997,
+        -0.243393212556839,
+        1.7330557107925415
+      ],
+      "groups": {
+        "upperarm_r": 0.03420944884419441,
+        "lowerarm_r": 0.23619362711906433,
+        "CAT_R1_ARM_R_Twist": 0.7295969128608704,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2103,
+      "t": -0.0875791978408189,
+      "rad": 0.03714102674818162,
+      "world": [
+        -0.28930699825286865,
+        -0.2522662878036499,
+        1.7499505281448364
+      ],
+      "groups": {
+        "upperarm_r": 0.033677369356155396,
+        "lowerarm_r": 0.2150580734014511,
+        "CAT_R1_ARM_R_Twist": 0.7512645721435547,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2164,
+      "t": 0.018153733939710672,
+      "rad": 0.04339262635014651,
+      "world": [
+        -0.32086265087127686,
+        -0.34182626008987427,
+        1.7007347345352173
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2165,
+      "t": 0.019999539789552084,
+      "rad": 0.036412066197321256,
+      "world": [
+        -0.32867518067359924,
+        -0.3442748785018921,
+        1.7102587223052979
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2166,
+      "t": 0.020965734767454385,
+      "rad": 0.03167791536366279,
+      "world": [
+        -0.3329746723175049,
+        -0.3424743413925171,
+        1.7074220180511475
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2167,
+      "t": 0.01955451046324253,
+      "rad": 0.03836336768722779,
+      "world": [
+        -0.32620081305503845,
+        -0.3406268358230591,
+        1.699314832687378
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2168,
+      "t": 0.023431811344346937,
+      "rad": 0.025398144438706,
+      "world": [
+        -0.342807412147522,
+        -0.34449151158332825,
+        1.7161959409713745
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2169,
+      "t": 0.023805713464352337,
+      "rad": 0.021174745812243753,
+      "world": [
+        -0.3452787697315216,
+        -0.34241268038749695,
+        1.7123836278915405
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2170,
+      "t": 0.027677977551720953,
+      "rad": 0.01539197813825007,
+      "world": [
+        -0.35980403423309326,
+        -0.34297993779182434,
+        1.7183492183685303
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2171,
+      "t": 0.027454275580552353,
+      "rad": 0.011164975732099632,
+      "world": [
+        -0.3599781394004822,
+        -0.3410939574241638,
+        1.714287281036377
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2172,
+      "t": 0.030266393664384713,
+      "rad": 0.013691337279661884,
+      "world": [
+        -0.374517560005188,
+        -0.3384385406970978,
+        1.7150381803512573
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2173,
+      "t": 0.029520078320336898,
+      "rad": 0.009695591307978623,
+      "world": [
+        -0.372607946395874,
+        -0.33694690465927124,
+        1.711264729499817
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2174,
+      "t": 0.033281116646468725,
+      "rad": 0.02151923524785524,
+      "world": [
+        -0.38668978214263916,
+        -0.33308494091033936,
+        1.7054967880249023
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2175,
+      "t": 0.032279808013386105,
+      "rad": 0.01854555069237819,
+      "world": [
+        -0.3832639157772064,
+        -0.3324623107910156,
+        1.7030771970748901
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2176,
+      "t": 0.03515128607863807,
+      "rad": 0.03411667272589975,
+      "world": [
+        -0.39440885186195374,
+        -0.3260890543460846,
+        1.6901606321334839
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2177,
+      "t": 0.0341131273278291,
+      "rad": 0.03058717172984251,
+      "world": [
+        -0.389964759349823,
+        -0.32662999629974365,
+        1.6897614002227783
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2178,
+      "t": 0.03690026144546343,
+      "rad": 0.04668985711862966,
+      "world": [
+        -0.39578014612197876,
+        -0.3208938241004944,
+        1.6728410720825195
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2179,
+      "t": 0.03570637281441782,
+      "rad": 0.04236458480885485,
+      "world": [
+        -0.39103177189826965,
+        -0.32211971282958984,
+        1.6743626594543457
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2180,
+      "t": 0.03709394594542423,
+      "rad": 0.05422644479784494,
+      "world": [
+        -0.3878445625305176,
+        -0.3190326690673828,
+        1.6585750579833984
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2181,
+      "t": 0.03599999830360663,
+      "rad": 0.04943350527371736,
+      "world": [
+        -0.3838149607181549,
+        -0.3207150399684906,
+        1.661787509918213
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2182,
+      "t": 0.03578206208915353,
+      "rad": 0.04815119380390196,
+      "world": [
+        -0.37132933735847473,
+        -0.3245241940021515,
+        1.6585235595703125
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2183,
+      "t": 0.0350608143236828,
+      "rad": 0.04429888715142677,
+      "world": [
+        -0.3696664869785309,
+        -0.32575881481170654,
+        1.6620738506317139
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2184,
+      "t": 0.03244473218886029,
+      "rad": 0.04070066962666546,
+      "world": [
+        -0.35587194561958313,
+        -0.3300830125808716,
+        1.6659218072891235
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2185,
+      "t": 0.032182343601388344,
+      "rad": 0.037734263237901675,
+      "world": [
+        -0.3565059304237366,
+        -0.33060646057128906,
+        1.6687843799591064
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2186,
+      "t": 0.027959906195558312,
+      "rad": 0.038628241772690634,
+      "world": [
+        -0.34152549505233765,
+        -0.334340363740921,
+        1.6746082305908203
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2187,
+      "t": 0.028391249470639264,
+      "rad": 0.03550288073684995,
+      "world": [
+        -0.3440711796283722,
+        -0.3345191180706024,
+        1.6766057014465332
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2188,
+      "t": 0.018713039116014088,
+      "rad": 0.04567326293698568,
+      "world": [
+        -0.3220363259315491,
+        -0.3366355895996094,
+        1.6867893934249878
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2189,
+      "t": 0.020104977485241635,
+      "rad": 0.04041374429072353,
+      "world": [
+        -0.32780295610427856,
+        -0.3359653949737549,
+        1.6872553825378418
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2190,
+      "t": 0.011112978175511596,
+      "rad": 0.018869080165744467,
+      "world": [
+        -0.34179985523223877,
+        -0.3258163332939148,
+        1.7033593654632568
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2191,
+      "t": 0.010483176364358197,
+      "rad": 0.02441993697943738,
+      "world": [
+        -0.3377034068107605,
+        -0.3250561058521271,
+        1.698716402053833
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2192,
+      "t": 0.012788829640872863,
+      "rad": 0.011439993071030637,
+      "world": [
+        -0.34887540340423584,
+        -0.3258444666862488,
+        1.7062501907348633
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2193,
+      "t": 0.01465412277305232,
+      "rad": 0.00365880312916397,
+      "world": [
+        -0.3574782609939575,
+        -0.32463765144348145,
+        1.7070404291152954
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2194,
+      "t": 0.01562897076766122,
+      "rad": 0.007100592323130478,
+      "world": [
+        -0.36417460441589355,
+        -0.3220493495464325,
+        1.704782485961914
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2195,
+      "t": 0.017108955636584315,
+      "rad": 0.015059819533448881,
+      "world": [
+        -0.3703078627586365,
+        -0.31935715675354004,
+        1.7001063823699951
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2196,
+      "t": 0.01799456083347838,
+      "rad": 0.023465672984451492,
+      "world": [
+        -0.3736391067504883,
+        -0.3160878121852875,
+        1.6925976276397705
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2197,
+      "t": 0.019052095135174807,
+      "rad": 0.03149269350555732,
+      "world": [
+        -0.3741898536682129,
+        -0.3136651813983917,
+        1.6836941242218018
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2198,
+      "t": 0.019656426329860595,
+      "rad": 0.03616718750853521,
+      "world": [
+        -0.36995625495910645,
+        -0.313449889421463,
+        1.6766071319580078
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2199,
+      "t": 0.019163628911872836,
+      "rad": 0.033740576533285764,
+      "world": [
+        -0.361564576625824,
+        -0.316537082195282,
+        1.6768335103988647
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2200,
+      "t": 0.017741789421350507,
+      "rad": 0.029569359815908875,
+      "world": [
+        -0.35426026582717896,
+        -0.3196287751197815,
+        1.681077241897583
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2201,
+      "t": 0.015646751433109313,
+      "rad": 0.027100775637564058,
+      "world": [
+        -0.3476143479347229,
+        -0.32184699177742004,
+        1.6857967376708984
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    },
+    {
+      "id": 2202,
+      "t": 0.01119351680052511,
+      "rad": 0.0271121967369687,
+      "world": [
+        -0.3389905095100403,
+        -0.322855681180954,
+        1.692257285118103
+      ],
+      "groups": {
+        "lowerarm_r": 0.0,
+        "CAT_R1_ARM_R_Twist": 1.0,
+        "Mameluke_Preserve_Armor_Without_Waist_Belt": 1.0,
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5": 1.0
+      }
+    }
+  ]
+}

@@ -16,11 +16,14 @@ and approval records remain the authority for each source/action. Parent work it
 
 ## Next, one reviewable change at a time
 
-1. **Local lamellar fit:** tidy the small exposed glove edge at the right cuff;
-   inspect the original side underarm opening/layers. Protect the approved fist,
-   pose, texture/trim and outfit silhouette. Native close/multi-angle review first.
+1. **Local lamellar fit:** R103 original bracer/lining fit is prepared for native
+   author review; read `design_r103/CURRENT_REVIEW.json`. Complete current idle
+   protection/contact-count checks and seven saved-native views are finished.
+   R102 remains the approved baseline. Author verdict is pending; the original
+   side underarm opening and inherited lining overlaps remain open separately.
 2. **Current-model animation bank:** carry the corrected hand and latest outfit
-   setup through both styles and saber/lance loadouts. Start with rest/alert idles
+   setup through both styles and saber/lance loadouts, using R103 only after its
+   local fit is approved. Start with rest/alert idles
    and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
    approved complete source motion; do not recreate already approved clips.
 3. **Mounted bow audit:** stationary and riding, all eight relative aims and eight

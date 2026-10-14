@@ -1,0 +1,25 @@
+"""Native proof presentation only: backdrop/labels, no model-pixel corrections."""
+from pathlib import Path
+import json,hashlib,shutil
+from PIL import Image,ImageDraw,ImageFont
+H=Path(__file__).resolve().parent;S=json.loads((H/'scene_receipt.json').read_text());R=json.loads((H/'render_receipt.json').read_text());rows=R['images'];out=Path(rows[0]['path']).parent;bg=(35,38,44)
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',22)
+def panel(path):
+ im=Image.open(path).convert('RGBA');base=Image.new('RGB',im.size,bg);base.paste(im,mask=im.getchannel('A'));return base
+for row in rows:
+ assert sha(row['path'])==row['sha256'];panel(row['path']).save(out/(row['view']+'_dark.png'))
+source=json.loads((H.parent/'design_r102/render_receipt.json').read_text());before=next(r for r in source['images'] if r['view']=='grip_detail');assert sha(before['path'])==before['sha256'];shutil.copyfile(before['path'],out/'before.png');panel(out/'before.png').save(out/'before_dark.png')
+sheet=Image.new('RGB',(1800,948),bg);sheet.paste(panel(out/'before.png'),(0,48));sheet.paste(panel(out/'grip_detail.png'),(900,48));draw=ImageDraw.Draw(sheet);draw.text((18,11),'R102 approved baseline',font=font,fill='#ddd');draw.text((918,11),'R103 cuff fit candidate — same fist and grip',font=font,fill='#ddd');sheet.save(out/'before_after.jpg',quality=96)
+phases=Image.new('RGB',(2700,948),bg);draw=ImageDraw.Draw(phases)
+for i,(name,label) in enumerate([('grip_detail','Start'),('grip_mid','Midpoint'),('grip_end','Loop end')]):phases.paste(panel(out/(name+'.png')),(i*900,48));draw.text((i*900+18,11),label,font=font,fill='#ddd')
+phases.save(out/'idle_phases.jpg',quality=96)
+html='''<!doctype html><meta charset="utf-8"><title>Mameluke R103 — cuff fit review</title>
+<style>body{background:#23262c;color:#ddd;font:16px Segoe UI,Arial;max-width:1600px;margin:28px auto;padding:0 18px}img{max-width:100%;height:auto}a{color:#b9d7ff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.two{grid-template-columns:repeat(2,1fr)}p{line-height:1.5}details{margin:24px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style>
+<h1>Mameluke — original lamellar cuff fit</h1><p>One local candidate for review: the original right bracer opening fits around the unchanged native wrist; the existing cloth cuff sits beneath it. No new glove, mesh, finger/hand pose, weapon-mount or material change. The approved R102 scene is preserved.</p>
+<a href="before_after.jpg"><img src="before_after.jpg"></a><div class="grid"><a href="grip_detail_dark.png"><img src="grip_detail_dark.png"></a><a href="arm_oblique_dark.png"><img src="arm_oblique_dark.png"></a><a href="arm_side_dark.png"><img src="arm_side_dark.png"></a></div>
+<div class="grid two"><a href="mounted_quarter_dark.png"><img src="mounted_quarter_dark.png"></a><a href="mounted_back_dark.png"><img src="mounted_back_dark.png"></a></div><a href="idle_phases.jpg"><img src="idle_phases.jpg"></a>
+<p>Seven actual saved-native Cycles views; original production lighting. The comparison uses the verified original R102 image. Dark backdrop and labels only. Click an image to inspect it closely.</p>
+<details><summary>Checks and remaining work</summary><p>289 half-frame source/candidate checks and 289 repeated after saving/reopening. Original hand surfaces, rider/horse poses and saber/shield mounts unchanged. Original topology, UVs, skin weights, masks, materials, images and actions retained. Only 602 right-bracer and 173 right cloth-cuff points moved.</p><p>Fixed original face selections through the coat masks, against the complete 4,145-triangle rendered hand mesh: altered bracer contacts 87 to0 at every phase. The existing lining's broad internal contacts 174 to170; this is a count comparison, not proof that every remaining garment contact is correct. No geometry was dropped or hidden to pass.</p><p>Author approval pending. Original side underarm opening remains separately tracked. Full action/style/loadout/team/solid-horse-coat gallery, bow audit, sprites and game integration remain open. This demonstration horse is not the final allowed solid-coat palette. No game installation.</p></details>'''
+(out/'index.html').write_text(html,encoding='utf-8');(out/'changes.md').write_text('Local original lamellar cuff and lining fit; original hand/pose/grip preserved.\n602 bracer and 173 lining points moved; topology/UV/weights/materials unchanged.\n289 source/candidate and 289 saved checks; altered bracer crossings87→0.\nBroad inherited lining contacts 174→170; remaining contacts/underarm opening are open.\nNative author review pending; all other actions/variants/export/game still pending.\n',encoding='utf-8')
+(H/'media_receipt.json').write_text(json.dumps({'review':str(out/'index.html'),'native_scene_sha256':S['scene_sha256'],'native_images':len(rows),'presentation':'Native images; backdrop/labels only, no image reconstruction or anatomy retouch.','files':{p.name:sha(p) for p in out.iterdir() if p.is_file()},'author_review':'pending','installed':False},indent=2),encoding='utf-8');print('Native cuff review composed.')

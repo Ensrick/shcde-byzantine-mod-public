@@ -1,0 +1,24 @@
+{
+  "state": "PROPOSED, author review pending",
+  "reviewer": "Sol, same-agent source/geometry and native-image self-review",
+  "source_sha256": "c43263d29827824d6be45b887de439e7e8d506e5a98a136f67e53665effbc2cc",
+  "candidate_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "inspected_native_images": [
+    "grip_detail",
+    "arm_oblique",
+    "arm_side",
+    "mounted_quarter",
+    "mounted_back",
+    "grip_mid",
+    "grip_end"
+  ],
+  "visual_findings": [
+    "Original glove flap no longer emerges between the plated cuff ends in the checked close/mid/end views.",
+    "Original fist, finger silhouette and held saber remain intact; model appears coherent in oblique/side and mounted quarter/back.",
+    "Original side underarm opening remains visible; not altered or closed by this cuff task.",
+    "Existing garment lining has broad internal contact count170 versus original174; not a complete clearance certificate.",
+    "Demonstration horse is inherited with white lower legs; final five solid coats remain pending."
+  ],
+  "limits": "Seven still/phase views, not independent review or full video playback. Complete current-idle numerical checks do not certify all other actions/variants or game sprites.",
+  "installed": false
+}
