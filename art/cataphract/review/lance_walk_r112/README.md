@@ -42,3 +42,5 @@ single-gait export, masks/atlas routing and game acceptance are separate.
 ## Completed review package
 
 **SELF-REVIEWED; AUTHOR VERDICT PENDING.** The saved candidate and grip/fit authority are in `scene_receipt.json`; whole-action checks are in `saved_checks_A.json`. `agent_visual_review.json` identifies the actual opened proofs and all decoded phases. The full walking clip, separate close wrist loop and 30° game-camera view retain source128-frame/40fps speed. Front, true side, quarter and unsaved unobstructed arm views were inspected at phases0/64/126. No sprites/install or whole-unit approval.
+
+Author verdict2026-10-13: **3D-APPROVED shown lance walking**, “Great”. Exact quote, candidate and shown media are pinned in `author_approval.json`. This approval does not complete canter/rest, attack coverage/native routing, other loadouts or sprite/game acceptance.

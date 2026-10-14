@@ -2,7 +2,7 @@
   "unit": "cataphract",
   "action": "lance walking",
   "date": "2026-10-13",
-  "stage": "NATIVE SELF-REVIEWED; AUTHOR VERDICT PENDING",
+  "stage": "3D-APPROVED shown lance walking",
   "requested_work": "Continue the tracked process after the shown R111 wrist correction was approved. Resolve the missing lance gait source one reviewable action at a time.",
   "before_edit_claim": "WORK_LOG.md 2026-10-13 Codex CLAIM Cataphract R112; commit f80f6d3cb6",
   "scope_authority": "art/cataphract/review/sprite_pilot_r96/NEXT_ACTIONS.md",
@@ -39,9 +39,10 @@
   "actual_visual_review": "agent_visual_review.json",
   "media": "media_receipt.json",
   "next": [
-    "Author native walk verdict.",
     "Separate lance canter/rest sources.",
+    "High/upward lance attack remains absent; two existing distinct attacks are forward/medium and downward.",
     "Remaining loadouts/variants and preserved single-gait secondary-motion export cadence.",
     "Complete frozen atlas/native routing and author in-game acceptance."
-  ]
+  ],
+  "author_approval": "author_approval.json"
 }
