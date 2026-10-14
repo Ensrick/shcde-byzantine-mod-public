@@ -740,3 +740,27 @@ independent reviewer reads both applied changes and finds no blocker; no extra
 reviewer physics/scene jobs. Diagnostic actual961-quarter surfaces and complete
 ON/OFF appearance are still pending. C1/final acceptance and author verdict
 remain OPEN. No source, alert, sprite, runtime, installation or game changes.
+
+## Actual C0/M0 Run Preview, C1 Started
+
+The diagnostic pair passes fresh saved-scene readback481 raw plus480
+intermediate samples, and all961 final displayed quarter-frame surfaces.
+Six native views, ON/OFF, are rendered for source121..241 at step2.
+`pair_t3_m0_proof` contains both61-frame GIFs, their native timing receipts,
+and42 chronological sheets. The parent inspects all quarter/rear/game sheets;
+the independent reviewer inspects all front/right/left sheets. Neither finds
+a sampled helmet bunch-up, shoulder slip, shield puncture or arm/sword snag.
+Large cape folds remain moving, not static. These are360px sampled visual
+observations, not continuous contact proof or author acceptance.
+
+The reviewer observes different right-view cape hem/back silhouettes at121
+and241. Preserve that endpoint residual: this diagnostic does not establish
+a seamless run loop. C1 changes the cape, so its final surfaces, complete
+appearance and endpoint must be checked again. No smoothing or projection
+has been applied to conceal the difference.
+
+C1 starts19:18:22UTC2026-10-14, wrapper3232, against the passed M0 carrier,
+with exactly the same protected T3 input and Q physics. Full1921 input/contact
+phases,961 native samples, final frozen readback and quarter surfaces remain
+required. The source and producer bytes are held fixed during the native job.
+C1 and author verdict are still OPEN; nothing is exported or installed.
