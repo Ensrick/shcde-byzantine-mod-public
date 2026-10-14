@@ -705,3 +705,38 @@ passed dense C0 and exact saved T3 scope, with unchanged Q physics. Every1921
 input/contact phase and all17 actual fixtures remain required. Producer helper
 bytes are held fixed during the job. Complete native output, C1, final frozen
 contacts/appearance and author verdict remain OPEN.
+
+## T3 M0 Pass, Diagnostic Pair Before C1
+
+Fresh M0 finishes18:45:14UTC2026-10-14, native exit0. Full1921/17 hard
+body/gear targets123 pass, and all294 positive cape targets pass1921 times.
+The961-sample native bank and1921 actual carrier poses pass self, body/gear,
+C0 layer, closed containment/ambiguity and degeneracy gates. Maximum integer
+world error2.384185791015625e-7; original assets unchanged. Old Q's rejected
+437/438 region is clear on this denser clock, without changing Q physics.
+Carrier scene SHA:
+`601147b066a7a82007ba210bfcaada14bbc8768be3e6441d4ead8728bd63f5d1`;
+native bank SHA:
+`daa95d3181205c40ab1a4eff41fb3c05271d771a124b343c1240c121ca4844f9`;
+carrier gate SHA:
+`a55ce98323a45d26be48067abc02dd55f28380b402783bada8d41f5f668dd827`.
+
+Before more physics, inspect the actual M0 mantle with its already passed C0
+cape: C1 can respond to M0 but cannot alter this frozen mantle. The explicit
+diagnostic freeze forbids a C1 argument, validates both actual receipts and
+their chain, and labels zero completed feedback cycles. Default final freeze
+still requires passed C1. This is not a waiver or fake C1. Diagnostic scene SHA:
+`30cc8067480ce5c9056df105889c471a8ea23485c64c4d077c3ad5706479f674`.
+Original actor world error0 at481 captured half samples. Fresh readback passes
+481 raw and480 intermediate samples, no live physics; maximum local raw
+errors cape1.1921e-7/mantle2.9802e-8 and linear intermediate errors
+cape3.5763e-7/mantle2.3842e-7. No filtering, projection or source rewrite.
+
+The final displayed-surface auditor now uses the same reviewed conservative
+all-point bounds, separately per garment. All17 visible source geometries
+still evaluate each pose; shared components are omitted only when BOTH roles
+are disjoint. Self, layer and degeneracy checks remain unconditional. The
+independent reviewer reads both applied changes and finds no blocker; no extra
+reviewer physics/scene jobs. Diagnostic actual961-quarter surfaces and complete
+ON/OFF appearance are still pending. C1/final acceptance and author verdict
+remain OPEN. No source, alert, sprite, runtime, installation or game changes.

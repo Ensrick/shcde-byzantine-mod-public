@@ -9,7 +9,7 @@ import numpy as np
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from feedback import components,dump,fit,frame,self_pairs,sha,surface_defects
+from feedback import bounds_disjoint,components,dump,fit,frame,self_pairs,sha,surface_defects
 
 
 def main():
@@ -49,16 +49,22 @@ def main():
         frame(float(phase))
         actual={role:fit.evaluated(obj) for role,obj in garments.items()}
         targets={obj.name:fit.evaluated(obj) for obj in sources}
-        parts={name:components(*surface) for name,surface in targets.items()}
+        rejected={role:{name:bounds_disjoint(surface[0],mesh[0]) for name,mesh in targets.items()}
+                  for role,surface in actual.items()}
+        parts={name:[] if all(rejected[role][name] for role in actual) else components(*surface)
+               for name,surface in targets.items()}
         row=dict(phase=float(phase),garments={},layer_pairs=len(fit.crossings(*actual['cloak'],*actual['mantle'])))
         for role,surface in actual.items():
             self_contacts=self_pairs(*surface)
-            body_gear={name:len(fit.crossings(*surface,*mesh)) for name,mesh in targets.items()}
-            defects=surface_defects(*surface,sources,parts=parts)
+            body_gear={name:0 if rejected[role][name] else len(fit.crossings(*surface,*mesh))
+                       for name,mesh in targets.items()}
+            actual_parts={name:[] if rejected[role][name] else component for name,component in parts.items()}
+            defects=surface_defects(*surface,sources,parts=actual_parts)
             failed=bool(self_contacts or any(body_gear.values()) or defects['zero_edges'] or
                         defects['degenerate_triangles'] or any(defects['contained_vertices'].values()) or
                         defects['ambiguous_containment'])
-            row['garments'][role]=dict(self_pairs=len(self_contacts),body_gear=body_gear,**defects)
+            row['garments'][role]=dict(self_pairs=len(self_contacts),body_gear=body_gear,
+                disjoint_actual_bounds=sorted(name for name,value in rejected[role].items() if value),**defects)
             if failed:
                 failures.append(dict(phase=float(phase),role=role,**row['garments'][role]))
         if row['layer_pairs']:
