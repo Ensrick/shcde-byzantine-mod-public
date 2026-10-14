@@ -526,3 +526,48 @@ Fresh locked game/currency/ABI checks remain mandatory for final deployment.
 
 No game files or foreign processes changed. Complete corpus production, final
 measurements and installation remain outstanding; GitHub#60 remains OPEN.
+
+### C2 interrupted without closure, 2026-10-14
+
+The author asked to continue. At 11:26 CDT, the original tool session1176
+was absent and no C2 observer, supervisor or producer process was running.
+The last resource record is sequence172, third job1486dee2, batch11 admission
+at02:59:15 CDT. Only BEGIN journals exist; observer/supervisor completion,
+finally, corpus PASS and corpus RED receipts are absent. The termination
+time, exit code and external cause are UNKNOWN. A chat interruption must not
+be described as the proven cause from this evidence alone.
+
+Two original page receipts passed, with640 frame records in total.
+Checkpoint0002 remains complete=false. Bounded recovery readback
+`804d2b14803a0ca7b30569e2f1b7d5d5916ab928d490b0c413818465e56ef8ac`
+binds those source8, candidate/alias hashes and settled publication leases;
+it does not replay native blocks or certify the unfinished run.
+The entire C2 output, approvals, source and journals remain unchanged.
+
+The production path rejects an existing output and has no recovery/import
+contract. Importing these pages would require new provenance and resource
+schemas plus release checks; relabeling an old page or inventing settled
+execution is forbidden. Preserve C2 as partial evidence and use a fresh run
+from the next reviewed committed source. Recovery report
+`61f9a6091a83682c1e82654e0f5481ea72fd308418547435090f50dc1a11e152`.
+
+The existing observer and supervisor own kill-on-close process jobs. They
+provide confinement but cannot write closure after their owner is killed.
+A service-created hidden outer entry is being verified with an inert
+survival probe while retaining the existing inner caps and closure checks.
+The first probe exposed an actual launch-receipt publication race and is
+preserved; atomic publication is the narrow successor under review.
+
+First-job recorded stage1166.282s versus native fit4.272s identifies large
+conversion overhead; it is not a game startup measurement or full ETA.
+Actual-file metadata/scanning optimizations are being measured before any
+source correction. No quality threshold, source proof, allocation/free-space
+bound, game file, dependency or foreign process changed.
+
+Five loader candidates did pass the separate f9/current9f code stage:
+`c9492adbbfeb6e8c3d729e3fa928a03af207378aee6f5b892baac20f5dee527c`,
+independent readback
+`efaaaa09d874fe716fdab49a0f832b1a47f85e089833bef6827330513081c636`.
+They remain nondeployable until the complete DDS asset gates pass.
+GitHub#60 stays OPEN. Its earlier checkpoint update was blocked by an
+authenticated API rate-limit403; no remote mutation was attempted.
