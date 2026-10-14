@@ -1,0 +1,158 @@
+{
+  "state": "COMPLETE_NATIVE_BANK_SELF_REVIEW",
+  "utc": "2026-10-14T04:50:06.642872+00:00",
+  "candidate_sha256": "0988b67dfe06195b24a033d2002db2cfc23d3289bccf49743b30ecf443362ab5",
+  "native_inspected_frames": 147,
+  "opened_banks": [
+    {
+      "file": "game_bank_01.jpg",
+      "sha256": "432bd15c7f4b9924180ccc2e63b34017355c3f42a592d5db7aa4e6f400ce8ca1",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "game_bank_02.jpg",
+      "sha256": "3a1148d29638a2e8c450f58fb1f19f9aafbc7dcd5f644ec6770f1f3c2143ded2",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "game_bank_03.jpg",
+      "sha256": "506d5bdefd4d222301484b9245d189f62adde318328dde9cdffd8a864a6d5951",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "game_bank_04.jpg",
+      "sha256": "4758eb9518c4e9caa13d25bd0692659e18a9ec88ef05c0079e3b255f4fcc2a16",
+      "frames": [
+        61,
+        72
+      ]
+    },
+    {
+      "file": "game_bank_05.jpg",
+      "sha256": "a5f5ba2c13a18af853e2cced116ec4f01c53a083618b25a68ce6aa76da961659",
+      "frames": [
+        73,
+        73
+      ]
+    },
+    {
+      "file": "quarter_bank_01.jpg",
+      "sha256": "6d07419995817007086f153eac1ac42e29814c64234c6bd74fb9996aa7728297",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "quarter_bank_02.jpg",
+      "sha256": "9826a07cb1024cf233d03a1ca3d34def03135c33784103018020e2e7af2ffa3d",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "quarter_bank_03.jpg",
+      "sha256": "90ae2ca512934986fc26117cfe982be52a788603ebe02a8564bc0eea7a2589b0",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "quarter_bank_04.jpg",
+      "sha256": "6be52a78ff793311f9d72e7990259273fbcd11016c54e40d4312c558ee22b2b8",
+      "frames": [
+        61,
+        72
+      ]
+    },
+    {
+      "file": "quarter_bank_05.jpg",
+      "sha256": "8be1a90d6b080187bb92fddfa21eae0d9f2fcf81bd1c708842fb2098cb82cc2e",
+      "frames": [
+        73,
+        73
+      ]
+    },
+    {
+      "file": "side_bank_01.jpg",
+      "sha256": "d52a71736c75eee666fcc69129c7e17626d31be34f35cc9cccca02a11c6417fc",
+      "frames": [
+        25,
+        36
+      ]
+    },
+    {
+      "file": "side_bank_02.jpg",
+      "sha256": "cb83617f6c31cd510bf6d48b957403802f852db072d12ecc1d5ff4d059be9375",
+      "frames": [
+        37,
+        48
+      ]
+    },
+    {
+      "file": "side_bank_03.jpg",
+      "sha256": "99998437a0b8cbf02819fdc72aa27775a17f9e959a1ac3956b38f9aecc83a3dd",
+      "frames": [
+        49,
+        60
+      ]
+    },
+    {
+      "file": "side_bank_04.jpg",
+      "sha256": "aa5c9360e856752e6298045f38e78449fca85cd854e8a4f9d4504edea11541f1",
+      "frames": [
+        61,
+        72
+      ]
+    },
+    {
+      "file": "side_bank_05.jpg",
+      "sha256": "d4102fb10d8eb2c6fdd19cbf6dcd5ed268fccd3383b456d6ea35856c778ecd83",
+      "frames": [
+        73,
+        73
+      ]
+    }
+  ],
+  "opened_equipped_game_frame_043": "66791442f35d80d8bf8fea66309506e73b241ace2421f9415e5a6765b17ac120",
+  "opened_arm_proof_sheet": {
+    "file": "arm_proof.jpg",
+    "sha256": "da135efb0246d69eb7c23574ba3855a16c1b14f574fcfbb81a6da9090ce1af60",
+    "tiles": {
+      "front_43.png": "73d170542b88157752db2156386ffd8c294bcd7be26143adb4251fdacac99f6b",
+      "front_55.png": "a291df686f88a6bc26909459a0e77017dd95695caea27c4622a33e5ac421b7a2",
+      "quarter_43.png": "0d36a5cc9343e2baaf7e0b59e0b8def94359e9ec237866fd69fb602af38e812d",
+      "quarter_55.png": "8646f6983c224179a47da5ffca4343ef9e70a611649f19ce56718ca0842526c8",
+      "side_43.png": "e959eb19db7c724c74d43345859229b6278ffcbf900cddcb7a7b3fc56ac0fc50",
+      "side_55.png": "faac6dad1bb2b79b6b82246ccc998d30377a843f752831f983cf5dac33708641",
+      "unobstructed_43.png": "b3bedb72ff998593050e20996a413f1bb13dd47e8bf706c757e8937554b8efd9",
+      "unobstructed_55.png": "ee08f8b099fc46e226a0e9d90167a52985a00debaa0e226541b3db542bf8c534"
+    }
+  },
+  "observations": [
+    "All49 native integer poses in game,quarter,side banks opened, including preparation, rapid delivery, low followthrough, source-guard recovery and closure.",
+    "Side frames41..45 show the axe behind and above the head. Frames49..60 show forward/downward delivery and extended arm. Body turn/leg action are the actual source movement.",
+    "Right fist/shaft remain visibly connected; original normal local hands are preserved. Fitted left forearm shield and hand grip retained in equipped and unobstructed proofs.",
+    "Current deep-red shoulder wrap/mantle remain on the chest. Garment seams/overlaps at raised shoulder remain for fitting review; numerical mixed-elbow garment crossings are not cleared by this motion preview.",
+    "Source guard is retained at entry/exit. Transition to the newer approved axe idle is not authored in this unchanged-source preview.",
+    "Source boot/floor observations retain approximately9.8mm below-floor minimum and left-foot travel; no new floor/body refit was performed because the requested source movement is preserved."
+  ],
+  "review_limits": [
+    "Agent self-review of complete chronological native frame banks and8 arm proof tiles; no realtime video playback or independent review claimed.",
+    "This is direct reuse of an author-approved checkpoint, not human-reference biomechanics certification.",
+    "Cloak is current fitted kinematic cloth, no fresh Cloth solve. Physical clothing/floor/transition fitting remains open before export.",
+    "Author verdict pending; source sword and idle approvals remain separately scoped."
+  ],
+  "author_approved": false
+}
