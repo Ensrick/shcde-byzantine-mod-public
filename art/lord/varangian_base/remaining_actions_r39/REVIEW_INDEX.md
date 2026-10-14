@@ -7,7 +7,7 @@ drafts until the author accepts the complete motion and cape.
 | Action | Actual current-model result | Remaining before full review |
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
-| Building inspection and held rest | V6 saved; all271 saved poses checked; G52 completed207 images; three complete movies and held-first previews | Displayed side sheets show intermittent leg gaps: source/decode/sheet classification pending; arm/armor contacts, fresh quiet cape |
+| Building inspection and held rest | V6 saved; all271 saved poses checked; G52 completed207 images; three complete movies and held-first previews; stored leg pixels verified intact | Arm/armor contacts, fresh quiet cape and author verdict |
 | Rest | Current actor saved; full181-phase saved audit and exact holds checked; all three complete3s body movies decoded and reviewed | Decorative contacts, native guard mapping and fresh quiet cape |
 | Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
 | Greeting troops | G47 captured complete283 source fits, then keyed phase0 refused shaft/hand contact classification | Peer-reviewed contact-location correction; full565 keyed checks, saved actor, movies and fresh quiet cape |
@@ -27,13 +27,15 @@ animation slot. Death has a held final corpse, with genuine cloth settling.
 
 Quick links to the complete current-body drafts:
 
+- [Combined available-action reel: calm, inspection, rest](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
 - [Calm walk, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
 - [Inspection, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4)
 - [Inspection, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4)
-- [Inspection, three angles — displayed leg gap under review](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/overview_inspection_v1/inspection_v1_Three_Angles.mp4)
+- [Inspection, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/overview_inspection_v1/inspection_v1_Three_Angles.mp4)
 - [Rest idle, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/front_quarter/rest_eevee32_motion_review_front_quarter.mp4)
 - [Rest idle, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/rear_quarter/rest_eevee32_motion_review_rear_quarter.mp4)
 - [Rest idle, side](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/right_side/rest_eevee32_motion_review_right_side.mp4)
+- [Keep-door source-phase probe, side — unsuitable raised foot](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/keep_door_guard_pose_PROBE_v1/right_side/frames/0000.png)
 
 These drafts omit the cape. They are motion review, not acceptance of final
 cloth, native timing or game installation.
@@ -98,10 +100,16 @@ are complete; their transport checks do not certify appearance.
 
 Root and the owner found apparent intermittent leg gaps on the chronological
 side sheets at output23/source46, output33/source66 and output48/source96.
-Direct original PNG inspection presently shows intact cloth/boot coverage,
-so a source/decode/sheet-region comparison is investigating where that loss
-appears. This is failed displayed QA pending classification, not an accepted
-model defect or permission to change the protected pants. The full unchanged
+Independent exact native PNG, freshly decoded video and stored JPEG-cell
+comparison establishes intact cloth/boot pixels. Root opened the originals
+and the individual decoded/JPEG cells at original detail and confirmed that
+coverage. The apparent loss is a review-display discrepancy with its precise
+presentation cause unresolved. The initial failed displayed QA is retained;
+the protected pants were not changed. This narrow classification does not
+approve the animation, its contacts or cape. The exact independent receipt is
+`g52_sheet_display_diagnostic/RECEIPT.json`, SHA256
+`c11e47643062d44f154131b1436f4e84f382e2341f6df2f8e45342e409ee2bc3`,
+under the local keep-door reviewer work area. The full unchanged
 three-angle overview is331,834 bytes, SHA256
 `621e665282389d5384e44b162f019271612ca80f248d0f1b32d8b3cd04775a02`.
 
@@ -122,7 +130,8 @@ corrections retain the original failed case and use a newly frozen bank.
 At this checkpoint, nine new complete moving view movies exist: calm,
 inspection and rest, each in front, rear and side views. Calm and inspection
 also have verified three-angle overviews. Inspection's held first pose is
-packaged separately. Its apparent displayed leg gap remains under review.
+packaged separately. The apparent displayed leg gap was classified as a
+display discrepancy; actual native/video/JPEG pixels are intact.
 No new complete
 greeting, attack or death movie is yet available. Original R38 carry-walk
 approval remains separate and preserved.
@@ -145,3 +154,44 @@ motion evidence only, with no shading, contact or author acceptance implied.
 The exact transport evidence is `signature_memory/rest_eevee_motion_v1/review/MEDIA.json`
 in the local work area; SHA256
 `4fed478561d2a5496c449e13ab125549ddf57ed0bcc82ac9d0bef36561ca7075`.
+
+## Native guard probe: actual finding
+
+G55 captured three fixed views of the unchanged approved R38 body and raw
+cape at proposed source frame277.5. The owned process exited0 in34.266s,
+all74 frozen inputs remained intact and before/after pose geometry matched.
+The right boot is61.608mm above Ground, its heel witness102.985mm; the left
+boot minimum is2.409mm. Root and the owner inspected all three original PNGs:
+this is visibly a frozen walking step, unsuitable for standing guard.
+
+Native slots168–175 borrow armed-walk phase5, but277.5 was a proposed uniform
+sampling adapter, not a verified R38 export mapping. The actual planted pose
+and export binding remain open. This probe neither changes the approved gait
+nor substitutes the separate rest action. Three one-second held movies use
+the actual unchanged probe images; they introduce no new animation or cloth.
+The exact [G55 result](KEEP_DOOR_PROBE_RESULT.json) records the source,
+pixels, support witnesses, resource closure and explicit mapping limitation.
+
+## Combined reel and next queue
+
+The final reel is248frames at30fps,8.266667s,1,083,491bytes, SHA256
+`dc5fdaba59eb78819852fafd107edebe1a9ec49d7d0550ffa35d360a4d7a4a24`.
+Calm occupies0–59, inspection60–157, rest158–247. All248 frames/744 native
+panel bindings and exact timestamps were checked; the media reviewer opened
+all13 chronological sheets. Root checked the action-entry and transition/end
+sheets separately. The stored source frames remain unchanged; the encoder's
+terminal sample duration was normalized to1/30 without adding or removing a
+frame. Initial clock/CLI refusals remain recorded. New action approval is open.
+
+G56's V22R3 startup gate refused after300.260s with zero native children:
+available RAM1.524–5.187GiB never held5GiB for15s. No private pending scene,
+keys, saved audit or movie was created. G54's earlier owned child stopped
+safely at76.345s when memory reached1.923GiB, before a save. No root native
+lease remains held. These are resource blockers, not proof of animation or
+geometry failure. The protected source and all original limits remain intact.
+
+The next native queue is: overhead private save and independent full181 saved
+audit, then its complete three-angle movie; greeting; sweep; right diagonal;
+death and corpse hold. Each needs actual current-model pixels and fresh cape
+work. The keep-door planted pose/export mapping is a separate open correction.
+Prepared source archives preserve those routes; a recipe is not a preview.

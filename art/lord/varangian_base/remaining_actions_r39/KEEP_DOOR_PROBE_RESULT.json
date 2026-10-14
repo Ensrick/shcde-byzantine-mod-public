@@ -1,0 +1,62 @@
+{
+  "status": "ACTUAL THREE-VIEW PROBE COMPLETE; NOT A PLANTED KEEP-DOOR GUARD",
+  "resource_grant": "ROOT_G55_KEEP_DOOR_PROBE_V1",
+  "actual_owned_pid": 58728,
+  "actual_exit_code": 0,
+  "actual_child_seconds": 34.26599999994505,
+  "minimum_available_ram_gib": 4.856170654296875,
+  "closed_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\inspection\\guard_pose\\capture_run1\\COMPLETE.json",
+  "closed_receipt_sha256": "df244ed436802a0b93eddaf826e84c3c8a36017503a0b9c9395dca189a792362",
+  "capture_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\media\\keep_door_guard_pose_PROBE_v1\\GUARD_POSE_COMPLETE.json",
+  "capture_receipt_sha256": "19664c4fea2a848721be3bcf5076524c386f406c977ad10f261def6ec8caff75",
+  "source_pose_receipt_sha256": "df954117583e294495ee73bf326ca73fa8a0a36c6e4cd90d3f045be6e8a70f9d",
+  "actual_source_sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+  "actual_source_frame": 277.5,
+  "source_body_action": "Lord R23 compact paired carry walk",
+  "native_mapping_status": "UNRESOLVED; uniform normalized phase proposal only, not current export fact",
+  "feet": {
+    "l": {
+      "vertices": 690,
+      "min_ground_gap_m": 0.0024086302146315575,
+      "toe_quarter_min_ground_gap_m": 0.0024086302146315575,
+      "heel_quarter_min_ground_gap_m": 0.033058234956115484,
+      "raised_over_10mm": false
+    },
+    "r": {
+      "vertices": 690,
+      "min_ground_gap_m": 0.06160779995843768,
+      "toe_quarter_min_ground_gap_m": 0.06588295055553317,
+      "heel_quarter_min_ground_gap_m": 0.10298465145751834,
+      "raised_over_10mm": true
+    }
+  },
+  "images": {
+    "front_quarter": {
+      "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\media\\keep_door_guard_pose_PROBE_v1\\front_quarter\\frames\\0000.png",
+      "sha256": "cc5b07070465d89218d13a1633eb247171e5fa3c8d2c82612b651336a9467558",
+      "receipt_sha256": "16f9420d9e6ae6dc73d6fd4a546b00fb6b1a3cef6fd926af755ab3af5c77cc3a"
+    },
+    "rear_quarter": {
+      "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\media\\keep_door_guard_pose_PROBE_v1\\rear_quarter\\frames\\0000.png",
+      "sha256": "c82be5eae604c1f5bdded4842eb425512aaf9d2c02702f3743670c68b9e8ff9b",
+      "receipt_sha256": "cf1e1b28a13166b4fd2dbc7ffcd9a56fad35fd7a1b5d4493be7017c42a107bed"
+    },
+    "right_side": {
+      "path": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\media\\keep_door_guard_pose_PROBE_v1\\right_side\\frames\\0000.png",
+      "sha256": "1d8efc3c8d2b3bb2fd9a1d665a39c39803764f4993a9bf642116f9d42ff5faf7",
+      "receipt_sha256": "6d9f1d59ab5ce9936d748067773b558fc09eae299a922fea7166e083faf766ff"
+    }
+  },
+  "visual_review": "All three actual source images inspected. Right knee/boot visibly raised in the stride; this frozen sample is not suitable as a planted stationary guard. No geometry/pose modification made.",
+  "held_media_receipt": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\media\\keep_door_guard_pose_PROBE_v1\\review\\MEDIA.json",
+  "held_media_receipt_sha256": "ec45a11feb52bec75e9661601b3b0deeb63d15575d8e57e71cc63785d385db6f",
+  "held_media_scope": "Three one-second30frame MP4s from one guarded original PNG per view; no animated pose or cloth introduced",
+  "author_review": "PENDING",
+  "original_74_frozen_inputs_unchanged": true,
+  "death_v3_freeze_sha256": "005e51ccb0b76d5700266de87a34c14e8bc59f2dbe0335c2b6ab1d6674a0da8f",
+  "death_original_51_dependencies_unchanged": true,
+  "native_launches": 1,
+  "native_saves": 0,
+  "native_solves": 0,
+  "next": "Resolve actual R38 native exporter binding and visually review a grounded source phase; do not label277.5 a planted guard or substitute an unrelated rest action."
+}

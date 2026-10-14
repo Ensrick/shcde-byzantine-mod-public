@@ -26,6 +26,19 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Right diagonal | Retain approved body/head motion, fit current equipment/cape | Corrected current curve and actor writer peer-ready; actual complete check/save/movie pending |
 | Death | Retain approved complete fall, current equipment/cape and held final pose | Corrected floor curve and V3 full649 writer peer-ready; actual complete check/save/movie pending |
 
+The [combined available-action reel](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
+shows calm walk, inspection and rest in three views, at original speed. It is
+248frames/30fps/8.266667s, with cape absent; rest uses explicitly different
+EEVEE lighting. All744 output-panel bindings were checked against657 distinct
+native PNGs; repeated inspection endpoint holds account for the difference.
+This is three preview-ready body families, not the complete remaining set.
+
+G55's three actual keep-door source-phase probes expose an unsuitable frozen
+step: the right boot is61.608mm above Ground. The actual planted guard/export
+mapping remains open. G53, G54 and G56 could not finish overhead staging under
+competing render memory use; no private overhead scene or preview was saved.
+Their original refusals and unchanged protected source remain preserved.
+
 [PROGRESS.json](PROGRESS.json) records active work. Each owning subfolder keeps
 its actual frozen sources, failures, observed checks, candidates and review
 receipts. Root owns shared checklist/project-board updates and resource scheduling.
