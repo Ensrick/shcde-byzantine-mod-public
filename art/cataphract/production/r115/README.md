@@ -44,3 +44,5 @@ One owned Blender process, two logical CPU cores, two render threads and one
 existing GPU. Existing logs/partial pixels refuse overwrite. Preserve and inspect
 failure evidence before any correction. Work stays in ignored `_work`; no
 Downloads scratch, visible Blender, game launch or desktop control.
+
+2026-10-14 stage **RAW**: R114 approved complete3.6s gentle rest RAW RENDERED:576 native-facing sprites,1152 beauty/mask images,41 original evaluated surfaces including four curve grip/support parts. Original hand/rig/action/source retained, facing error below1micrometre and exact source endpoint closure. Actual nine installed atlas manifests/pages verified;352MiB per base bank, eager full-variant products would exceed practical texture memory. Finishing/self-review and full-unit source/variant/owner/timing routing/installation remain pending.

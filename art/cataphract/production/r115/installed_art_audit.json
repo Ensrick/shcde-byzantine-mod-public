@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-14",
+  "scope": "Read-only actual installed Cataphract atlas/managed source inventory; not installed-feature or GPU allocation evidence",
+  "installed_assembly_sha256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+  "atlases": [
+    {
+      "relative_folder": "units/Cataphract/body_knight",
+      "manifest_sha256": "cfd815b909579f119a766d5ca3b8cb062a77c0ecda44c75f5c4195f894a41bcc",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/coats/Bay/body_knight",
+      "manifest_sha256": "62d3f93039ee361008d5f45c2a6d0b29da52f819870e720673496b40f548c507",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/coats/Black/body_knight",
+      "manifest_sha256": "be3fb84248f675c8e76cc68ab8e7076abd88f82d007cb1d46a7b1bec4e1d818c",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/coats/Chestnut/body_knight",
+      "manifest_sha256": "65f6d67bcf9ee87c4404bff125b1906ebe268d812a99e9b219ccbd17c3136974",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/coats/IronGrey/body_knight",
+      "manifest_sha256": "f34ca182033860318de3096c05a555c4653bb5cd12252e1810c31c353a1fbb55",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/gold/coats/Bay/body_knight",
+      "manifest_sha256": "d6fc11ba34ee065a4f0805d9fbe8a3c0e05c79cccc9733f330aa25e17a8973c1",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/gold/coats/Black/body_knight",
+      "manifest_sha256": "32ddb7b1c3676dde9635b45630af2f21853f4dd531ef3ab01801241decec451d",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/gold/coats/Chestnut/body_knight",
+      "manifest_sha256": "1426001105967b8dae91a9e03550b3d5b8b027938e8b6b63d9983e34fc110913",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    },
+    {
+      "relative_folder": "units/Cataphract/gold/coats/IronGrey/body_knight",
+      "manifest_sha256": "8a650427d20ececdc0c2f943e8c021c72d6be7fc65523f1d93f29caa4d016975",
+      "normal": 1568,
+      "alternate": 512,
+      "pages": 3,
+      "colour_rgba_bytes": 184549376,
+      "mask_rgba_bytes": 184549376
+    }
+  ],
+  "rgba_footprint_if_all_current_atlases_loaded_bytes": 3321888768,
+  "unique_current_mask_rgba_bytes": 184549376,
+  "unit_art_loader_source": "runtime/units/src/UnitArt.cs",
+  "unit_art_loader_source_sha256": "7505e11c9bb954799b057605fff9f52bb432c201a3c587cb1facf832ae72052c",
+  "loader_observation": "Current source eagerly creates RGBA32 pages, with CPU copy released after Unity LoadImage. These dimensions are payload arithmetic, not measured live VRAM residency.",
+  "full_appearance_projection": {
+    "normal_banks": 552,
+    "Black_banks": 552,
+    "Yellow_gold_art_banks": 336,
+    "weapon_families": "Two already reside within each Knight bank; do not double-count them again",
+    "estimated_rgba_bytes_at_existing_native_bank_density": 531502202880,
+    "limits": "Dense full-source actions would increase this count. File compression and CPU non-readable textures do not reduce RGBA GPU page dimensions."
+  },
+  "required_before_full_variant_promotion": "Bounded variant/action loading or verified shared component rendering. No eager Cartesian-product atlas load. Keep exact identity, current-owner bank choice and approved 3D material output; verify actual memory/startup/frame behavior in game."
+}
