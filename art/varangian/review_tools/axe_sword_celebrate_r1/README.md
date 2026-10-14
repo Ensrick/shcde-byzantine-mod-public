@@ -1,7 +1,5 @@
 # Varangian axe-and-shield celebration from approved sword R2
 
-Working draft: native rendering, visual inspection and packaging are in progress. Completion below is conditional on VISUAL_REVIEW.json and REVIEW_RECEIPT.json.
-
 PROPOSED complete motion preview, author pending. The actual approved sword
 celebration R2 body action/timing is replayed at30fps, frames25..155:32-frame raise,
 48-frame three-pulse shake,40-frame recovery and10-frame settle. Current original
@@ -25,6 +23,9 @@ All native poses remain in order, with no frame skipping or video interpolation.
 Three complete MP4s repeat the131-frame source schedule twice at30fps. See actual
 opened-bank/observation records in VISUAL_REVIEW.json and final REVIEW_RECEIPT.json.
 Sol self-review only, not realtime playback or independent review.
+Chronological banks are overview sheets that the image tool may scale. The12
+larger proof PNGs are inspected individually at480x576; the proof sheet is only
+a convenience overview. Actual opened assets are recorded in VISUAL_REVIEW.json.
 
 The current fitted cloak remains kinematic, with no new Cloth solve. Garment,
 boot/floor and transition from the newer idle remain physical fitting work before
