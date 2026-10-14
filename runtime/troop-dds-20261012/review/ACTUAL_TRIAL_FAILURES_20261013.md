@@ -571,3 +571,59 @@ independent readback
 They remain nondeployable until the complete DDS asset gates pass.
 GitHub#60 stays OPEN. Its earlier checkpoint update was blocked by an
 authenticated API rate-limit403; no remote mutation was attempted.
+
+### Committed recovery and durable C3 launch
+
+Commit `69fdbcf9cc4c522486a9c3aca10edcd774117a95` changes only the
+producer's immediately duplicated pre-write check and resource metadata/path
+processing. It retains every actual allocation/free/unit query, all quality
+rules and native source proof. Independent review
+`3802effbfc007df041a76127654ae1da1188fb535c1f9849c0cd650135793ee1`;
+34 focused cases passed. The measured38.6% improvement is for the same-tree
+metadata scan only, not complete conversion or game loading.
+
+The committed200/25 export is bound by18462deb; its first wrapper check
+refused because root mislabeled reviewed raw CRLF hashes as normalized LF.
+Corrected existing-export readback10303d7a preserves that failure without
+re-exporting or changing source bytes.
+
+Current bundled Python/image dependencies differed from the old recipe:
+all506 Python sources match, but506 bytecode and30 native/executable files
+changed. Configured bundle26.1013.11914 uses Python3.12.14, NumPy2.3.5 and
+Pillow12.3.0. Equal package versions were not accepted as ABI evidence.
+Actual current gate
+`301722c74015eaa57ef1c6777bef050e476cad6adc2bf9f7a6d6f2dddbbca8e6`
+passed307 codec assertions, eight producer tests and nine tiny PNG checks;
+1059 immutable input handles closed with actual return1 and before/end
+identities match. No real atlas, native fitter or game executed in that gate.
+
+Two failed preflights remain preserved: the first detected stale runtime
+bytes, the second detected a missed aggregate decoder inventory hash.
+The corrected recipe changes that aggregate leaf from its fresh runtime
+candidate only. Actual current preflight3 passed in76.8937s, exit0,
+983 paths/817 source groups/338 jobs/407 aliases, outputCreated=false and
+pixelDecoding=false. Raw stdout977182d4 and parenta7704d0c are preserved.
+Independent source review12276149 and actual-preflight readbackdad66a55
+distinguish subsequent metadata readback from execution evidence; no
+preflight before/end collection was invented.
+
+Root's zero-write GO check passed with4760 source/tool pins and2464 private
+data locks. Fresh actual hardware records8.73 GiB free physical RAM,
+C NTFS4 KiB allocation units and the expected GPU/driver. Approved GO
+`788d9d24a2f76e16cea16b5df67d33a9e05078e1d746b68283b546b067ffdaaf`
+binds4763 source/tool pins,2464 data locks, the same96 GiB disk quota,
+16 GiB free reserve,3 GiB owned-job cap and finite12-hour subject limit.
+
+The reviewed hidden WMI entry launched actual C3 at12:18:21 CDT, PID23080,
+creation UTC2026-10-14T17:18:21.3441550Z, configaf4c26bd and creation
+receipt4045025a. START records exact active process identity and no outer
+Job membership. The original observer/supervisor retain their owned nested
+jobs, caps, deadlines and closure checks. Independent seam review441b0a5a
+and actual inert caller-exit tests passed; the original C2 cause stays UNKNOWN.
+
+Producer startup is OBSERVED: subject BEGIN12:19:08 CDT, fresh C3 disk plan,
+input bindings and resource ledger12:20:02 CDT. This is RUNNING, not a
+complete corpus or installation. The saved root checkpoint carries the
+durable process identity and journal path for later chats. Final quality,
+team-color previews, memory/loading measurements and installation remain
+pending. GitHub#60 is OPEN; no game or foreign process changed.
