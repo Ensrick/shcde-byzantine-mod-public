@@ -7,7 +7,7 @@ drafts until the author accepts the complete motion and cape.
 | Action | Actual current-model result | Remaining before full review |
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
-| Building inspection and held rest | V6 saved; all 271 saved poses checked; G52 completed and freshly verified all207 images; front/rear movies complete | Side movie and held-first-pose packaging; arm/armor contact witness, fresh quiet cape |
+| Building inspection and held rest | V6 saved; all271 saved poses checked; G52 completed207 images; three complete movies and held-first previews | Displayed side sheets show intermittent leg gaps: source/decode/sheet classification pending; arm/armor contacts, fresh quiet cape |
 | Rest | Current actor saved; full181-phase saved audit and exact holds checked; all three complete3s body movies decoded and reviewed | Decorative contacts, native guard mapping and fresh quiet cape |
 | Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
 | Greeting troops | G47 captured complete283 source fits, then keyed phase0 refused shaft/hand contact classification | Peer-reviewed contact-location correction; full565 keyed checks, saved actor, movies and fresh quiet cape |
@@ -30,6 +30,7 @@ Quick links to the complete current-body drafts:
 - [Calm walk, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
 - [Inspection, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4)
 - [Inspection, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4)
+- [Inspection, three angles — displayed leg gap under review](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/overview_inspection_v1/inspection_v1_Three_Angles.mp4)
 - [Rest idle, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/front_quarter/rest_eevee32_motion_review_front_quarter.mp4)
 - [Rest idle, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/rear_quarter/rest_eevee32_motion_review_rear_quarter.mp4)
 - [Rest idle, side](D:/CodexArtWork/Lord_Remaining_Actions_R39/signature_memory/rest_eevee_motion_v1/review/right_side/rest_eevee32_motion_review_right_side.mp4)
@@ -70,7 +71,7 @@ frames were compared to their original PNGs. Root inspected all five
 chronological sheets covering the complete movie: the restrained scan and
 return retain the colors, gold fittings and carrying grip, with no obvious
 large geometry loss in this angle. This is a one-view body-only draft, not
-author approval. The rear view is complete; the last14 side images remain. Contact facts
+author approval. All three views are complete. Contact facts
 remain disclosed and require exact source/witness comparison, not a count waiver.
 
 Complete movies and their exact source/clock/camera/check receipts will be added
@@ -90,8 +91,19 @@ Root opened all five chronological sheets covering its98 decoded outputs.
 The full head-look and return retain purple cloth, red trim, gold fittings and
 the carrying grip, without obvious gross limb or color loss. It remains a
 body-only unaccepted draft; attachment contacts and cape are unresolved. G43
-stopped on the live memory reserve after preserving73 new source images, so
-the full bank is193/207 unique PNGs, with only14 side-view images left.
+stopped on the live memory reserve after preserving73 new source images.
+G52 later captured the last14 side images, freshly verified all193 preserved
+images and closed cleanly. The full207-image bank and three98-frame movies
+are complete; their transport checks do not certify appearance.
+
+Root and the owner found apparent intermittent leg gaps on the chronological
+side sheets at output23/source46, output33/source66 and output48/source96.
+Direct original PNG inspection presently shows intact cloth/boot coverage,
+so a source/decode/sheet-region comparison is investigating where that loss
+appears. This is failed displayed QA pending classification, not an accepted
+model defect or permission to change the protected pants. The full unchanged
+three-angle overview is331,834 bytes, SHA256
+`621e665282389d5384e44b162f019271612ca80f248d0f1b32d8b3cd04775a02`.
 
 ## Progress means evidence
 
@@ -107,11 +119,11 @@ mean an animation is done. A partial audit is retained with its actual coverage;
 a resource stop cannot be presented as a completed pass. Narrow API/dependency
 corrections retain the original failed case and use a newly frozen bank.
 
-At this checkpoint, eight new complete view movies exist: calm front, rear
-and side; inspection front and rear; and rest front, rear and side. The calm
-overview combines its three existing views. Inspection's last14 side images
-completed under G52 with a clean owned exit and fresh207-image verification;
-its side movie and held first pose are being packaged. No new complete
+At this checkpoint, nine new complete moving view movies exist: calm,
+inspection and rest, each in front, rear and side views. Calm and inspection
+also have verified three-angle overviews. Inspection's held first pose is
+packaged separately. Its apparent displayed leg gap remains under review.
+No new complete
 greeting, attack or death movie is yet available. Original R38 carry-walk
 approval remains separate and preserved.
 

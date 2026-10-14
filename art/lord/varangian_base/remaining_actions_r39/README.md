@@ -18,10 +18,10 @@ purple cloth, gold fittings and unrelated assets remain protected.
 |---|---|---|
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
 | Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase checks and all three body movies plus labeled overview; cape/author review pending |
-| Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | Complete283 source fits; narrow shaft-grip classifier correction in independent review; no actor/movie yet |
-| Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit and complete front/rear body movies;14 side frames/cape pending |
-| Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; actual native held-guard view pending |
-| Overhead | Retain approved body motion, adapt current arms/equipment and cape | All181 pre-key hard checks complete; key/save resume ready; G48 launch blocked by memory |
+| Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | Complete283 source fits; narrow shaft-grip classifier peer-cleared; full keyed audit/actor/movie pending |
+| Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit;207 images complete; front/rear movies reviewed, side/held-pose packaging |
+| Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; three complete3s body movies reviewed; actual native held-guard view pending |
+| Overhead | Retain approved body motion, adapt current arms/equipment and cape | All181 pre-key checks recorded; full keys inserted in G50 before reserve stop; private pending-save and full saved-audit preparation |
 | Sweep | Retain approved body motion and sliding grip, fit current equipment/cape | Full actor writer peer-ready; actual complete check/save/movie pending |
 | Right diagonal | Retain approved body/head motion, fit current equipment/cape | Corrected current curve and actor writer peer-ready; actual complete check/save/movie pending |
 | Death | Retain approved complete fall, current equipment/cape and held final pose | Corrected floor curve and V3 full649 writer peer-ready; actual complete check/save/movie pending |

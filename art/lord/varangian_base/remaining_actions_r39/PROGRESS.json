@@ -27,13 +27,14 @@
     },
     {
       "action": "Building inspection and held rest",
-      "state": "V6 saved/full271-phase audit. Complete front/rear body movies each98 frames root inspected. G52 clean0 completed last14 side images and freshly verified all193 preserved images:207/207 bank complete, source/framing/PBR/frozen inputs unchanged. Side movie/held-first pose packaging offline. Cape, contact classification and author verdict pending.",
+      "state": "V6 saved/full271-phase audit. G52clean0 complete207bank and fresh193 preserved-image check. All3 complete98-frame movies and inspection overview+heldfirst packaged, pixel transport verified. Root reviewed all5 side sheets: apparent leg gaps atoutput23/source46,33/source66,48/source96; originalPNG coverage currently intact. FAILED displayed QA pending source/decode/sheet ROI classification, not a confirmed model defect. Cape/contact classification/author verdict pending.",
       "owner": "lord_inspection_r39",
       "candidate": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/body_v6/Lord_R39_Building_Inspection.blend",
       "candidate_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
       "preview": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4",
       "rear_preview": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4",
-      "rear_preview_sha256": "0fb4c67567303cbe001bc0cdeed8606ae68b11c6b9a5370b519914343405905e"
+      "rear_preview_sha256": "0fb4c67567303cbe001bc0cdeed8606ae68b11c6b9a5370b519914343405905e",
+      "evidence": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/MEDIA.json"
     },
     {
       "action": "Rest and keep-door guard pose",
@@ -68,9 +69,9 @@
   "common_inventory": "D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json",
   "resource_rule": "One headless Blender job at a time; preserve memory reserve and source hashes. Read-only preparation can proceed in parallel.",
   "author_review": "Every new complete action pending; previous approvals retained.",
-  "updated_utc": "2026-10-14T05:40:27.779154+00:00",
+  "updated_utc": "2026-10-14T05:46:47.952424+00:00",
   "failure_record": "All failed metadata/API/donorcleanup, numerical/contact, reserve stops and strict native guide failures retained. Lean source-authority actual7.9s refused sequence/rigidbody context before0phases. Death30Hz/60Hz mismatch and current-equipped floor problems remain explicit open blockers, not hidden by old body approval.",
-  "native_queue": "G51 rest closed clean0:270 PNGs and three90-frame3s movies, root full15-sheet review. G52 inspection PID8004 closed clean0:207/207 PNGs and fresh193 preserved-frame validation; side movie/held-first packaging offline. No root native currently active. V22 private pending-save peer review offline.",
+  "native_queue": "G53 exact V22 peer-cleared caller waiting sustained5GiB startup gate; zero native launches/pending scene at latest report. Inspection G52 clean207 bank +3 movies+heldfirst packaged offline; rest G51 clean270 +3 movies. No second root native.",
   "resource_state": "G51 min available3.01069GiB/peak resident1.810GiB,400.094s clean0. G52 min available5.382GiB/peak resident2,232,664,064bytes,151.594s native/184.234s with gate,clean0. Original start/live reserve, ownership, timing and CPU rules unchanged; other processes not controlled.",
   "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike",
   "source_checkpoints": [
@@ -90,7 +91,7 @@
     "f386aa12a7",
     "0afc9e2572"
   ],
-  "completed_new_movie_count": 8,
-  "complete_motion_overview_count": 1,
+  "completed_new_movie_count": 9,
+  "complete_motion_overview_count": 2,
   "low_memory_fallback": "Staticfeasibilityonly: originalG45PBRreplay BLOCKED becauseevaluatedUV/normals/smoothflags/tangents/orco/shaderattrsandalpha/renderclosuremissing;6raw/evalmappingsunknown. Geometry-only38surfaces181phase dataexists butviewport/rendervisibility/shaderappearance cannotbeclaimed. Noimplementation/native/proxyactorpresented."
 }
