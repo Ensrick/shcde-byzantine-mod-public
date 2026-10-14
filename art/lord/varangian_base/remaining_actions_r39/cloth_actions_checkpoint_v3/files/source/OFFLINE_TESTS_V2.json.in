@@ -1,0 +1,81 @@
+{
+  "status": "PASS OFFLINE EXACT SAVED ACTOR/PROFILE/PROOF HASHES AND10 REFUSALS INCLUDING POST-PROOF DEADLINE",
+  "positive_plans": [
+    {
+      "action": "calm_walk",
+      "freeze_sha256": "6842e50c81e0fde58b9a95ae2b98a4a9156af5d347f82dbb9fc4f53c0a68dc46",
+      "actor_sha256": "e29d804aceb50039b1b0ee287863e7e3ce6b163bf188c346238c9b358cc50e8e",
+      "exact_dependencies_verified": 41,
+      "wind_strength": 2.0
+    },
+    {
+      "action": "rest",
+      "freeze_sha256": "ea890f5e19e693ecc717e6b6e3622b373a577c13f11fa5e23b56785165b8cf7d",
+      "actor_sha256": "73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6",
+      "exact_dependencies_verified": 40,
+      "wind_strength": 0.0
+    }
+  ],
+  "negative_probes": [
+    {
+      "name": "wrong_saved_actor_identity",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Actual saved actor identity mismatch"
+    },
+    {
+      "name": "inspection_action_not_allowed",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Only exact current rest/calm actions allowed; inspection excluded"
+    },
+    {
+      "name": "output_outside_owned_workspace",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Output outside own D workspace"
+    },
+    {
+      "name": "output_is_namespace_root",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Output outside own D workspace"
+    },
+    {
+      "name": "enlarged_capture_work_bound",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Original preparation work bound changed"
+    },
+    {
+      "name": "wrong_parent_freeze_digest",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Existing parent freeze drift"
+    },
+    {
+      "name": "wrong_stage",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Wrong preparation contract"
+    },
+    {
+      "name": "actual_freeze_digest_drift",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Own preparation freeze differs"
+    },
+    {
+      "name": "late_completion_600.0",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Capture completed after its600s work bound; no PASS publication allowed"
+    },
+    {
+      "name": "late_completion_601.0",
+      "status": "PASS EXPECTED REFUSAL",
+      "reason": "Capture completed after its600s work bound; no PASS publication allowed"
+    }
+  ],
+  "deadline_positive": "599.999s accepted below original600s bound",
+  "old_postproof_deadline_missing": "RED reproduced by actual frozen production AST",
+  "recipe_sha256": "f4697bc776868f546a384adaa5a45c6ba8331b788782900566c0e436cae07d3e",
+  "plan_sha256": "88dc9ffd5aaa67929e4ced842ed87da98808c9b2177e174910ec00e870e5b664",
+  "test_sha256": "07ee6c3df45e64b014088449140bfb4e32a6c61293626cef3868e8dc9b328131",
+  "elapsed_seconds": 7.48499999998603,
+  "native_launches": 0,
+  "native_solves": 0,
+  "source_saves": 0,
+  "limits": "Pure contract/bytes/static syntax only. Actual empty-factory imports, original source readback/static collector, binding transforms, physical shell/collider entry and all native physics remain unrun. No source motion or author approval."
+}

@@ -1,0 +1,209 @@
+"""Fresh R38 cape entry capture on one exact saved R39 actor.
+
+No solve, source save, action reassignment, capsule fitting or cached cloth graft.
+Uses the original full static signature collector without modification.
+Root supplies a bounded, exclusive headless child lease for every invocation.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import sys
+import time
+
+OWN=Path(__file__).resolve().parent
+PIPE=OWN.parent/'cloth_pipeline'
+sys.path[:0]=[str(PIPE)]
+import contract as c
+
+def write(path,value):
+    path=Path(path)
+    path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+
+def verify_job(path,expected_hash):
+    c.require(c.sha(path)==expected_hash,'Own preparation freeze differs')
+    job=c.read(path)
+    c.require(job['schema']==1 and job['stage']=='entry_capture_only','Wrong preparation contract')
+    c.verify_files(job['dependencies'])
+    parent=c.read(job['parent_freeze'])
+    c.require(c.sha(job['parent_freeze'])==job['parent_freeze_sha256'],'Existing parent freeze drift')
+    c.validate_freeze(parent)
+    c.require(job['actor_sha256']==parent['action']['actor_sha256'],'Actual saved actor identity mismatch')
+    c.require(job['action_id'] in ('rest','calm_walk') and job['action_id']==parent['action']['action_id'],
+              'Only exact current rest/calm actions allowed; inspection excluded')
+    c.require(parent['cloth_profile']==('motion_headwind' if job['action_id']=='calm_walk' else 'quiet_standing'),
+              'Moving headwind/quiet rest profile mismatch')
+    c.require(parent['native_floor'] is None and parent['terminal_settle_frames']==0,'Unrequested floor/tail')
+    destination=Path(job['out']).resolve()
+    root=Path('__R39_BIND_11__/cloth_actions').resolve()
+    c.require(destination.is_relative_to(root) and destination!=root,'Output outside own D workspace')
+    c.require(job['capture_work_bound_seconds']==600,'Original preparation work bound changed')
+    return job,parent
+
+def require_work_deadline(started,bound_seconds):
+    c.require(time.monotonic()-started<bound_seconds,'Capture completed after its600s work bound; no PASS publication allowed')
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--freeze',type=Path,required=True)
+    parser.add_argument('--expected-freeze-sha256',required=True)
+    parser.add_argument('--resource-grant',required=True)
+    parser.add_argument('--bootstrap-only',action='store_true')
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:])
+    c.require(bool(args.resource_grant.strip()),'Root exclusive resource lease required')
+    job,parent=verify_job(args.freeze,args.expected_freeze_sha256)
+    import bpy
+    import numpy as np
+    import native_common as n
+    # Factory bootstrap proves real imports only; cannot approve geometry.
+    if args.bootstrap_only:
+        c.require(not bpy.data.filepath,'Bootstrap must use empty factory session')
+        print('R39 own saved cape preparation imports verified; geometry/cloth unrun',flush=True)
+        return
+    out=Path(job['out']);out.mkdir(parents=True,exist_ok=False)
+    started=time.monotonic()
+    result={'status':'RUNNING','stage':'entry_capture_only','action_id':job['action_id'],
+            'freeze_sha256':args.expected_freeze_sha256,'source_sha256':job['actor_sha256'],
+            'native_cloth_samples':0,'native_source_saves':0,'native_candidate_saves':0,
+            'capsule_colliders':False,'body_motion_author_accepted':False}
+    def checkpoint(stage,**values):
+        write(out/'PROGRESS.json',{'stage':stage,'elapsed_seconds':time.monotonic()-started,**values})
+        c.require(time.monotonic()-started<job['capture_work_bound_seconds'],'Bounded preparation exceeded600s; partial evidence preserved')
+    try:
+        write(out/'ENTRY.json',{'actual_source':bpy.data.filepath,'resource_grant':args.resource_grant,
+                                'freeze_sha256':args.expected_freeze_sha256,'stage':'no simulation/save'})
+        scene=n.source_preflight(parent)
+        action=parent['action'];start,end=action['frame_start'],action['frame_end']
+        scene.frame_set(start);bpy.context.view_layer.update()
+        checkpoint('before_original_full_static_signature')
+        initial_signature=n.signature()
+        write(out/'STATIC_BEFORE.json',initial_signature)
+        checkpoint('original_full_static_signature_captured',categories=list(initial_signature))
+        visible,rigs=n.actor_inventory()
+        physical=set(parent['colliders'])
+        c.require(len(physical)==34,'Original34 equipped collider authority required')
+        first={};last={};expected=[];transforms=[];physical_metadata={};entry_arrays={}
+        # One evaluated source mesh read per object/phase, reused for actor
+        # hashing, collider observations and entry arrays. No large phase bank.
+        with (out/'COLLIDER_PHASES.jsonl').open('x',encoding='utf-8') as phase_log:
+            for frame in range(start,end+1):
+                scene.frame_set(frame);bpy.context.view_layer.update()
+                h=hashlib.sha256();observed={};empty=[]
+                for name in visible:
+                    obj=bpy.data.objects[name]
+                    c.require(not obj.hide_render and not obj.hide_viewport and not obj.hide_get(),'Original visibility changed:'+name)
+                    vertices,triangles=n.gk.world_mesh(obj)
+                    h.update(name.encode());h.update(vertices.tobytes());h.update(triangles.tobytes())
+                    if frame==start:
+                        first[name]=vertices.copy()
+                    if frame==end:
+                        last[name]=vertices.copy()
+                    if not len(vertices) or not len(triangles):
+                        c.require(name not in physical,'Required collider is empty:'+name)
+                        empty.append(name)
+                    if name in physical:
+                        n.contact.mesh_arrays(vertices,triangles,name)
+                        observed[name]={'vertices':len(vertices),'triangles':len(triangles),
+                                        'world_sha256':n.contact.array_sha(vertices),
+                                        'triangles_sha256':n.contact.array_sha(triangles)}
+                        if frame==start:
+                            key=str(parent['colliders'].index(name))
+                            entry_arrays['world_'+key]=vertices.copy()
+                            entry_arrays['triangles_'+key]=triangles.copy()
+                            physical_metadata[name]={'key':key,**observed[name]}
+                for name in rigs:
+                    rig=bpy.data.objects[name]
+                    h.update(name.encode());h.update(np.asarray(rig.matrix_world).tobytes())
+                    for bone in rig.pose.bones:
+                        h.update(bone.name.encode());h.update(np.asarray(bone.matrix).tobytes())
+                c.require(set(observed)==physical,'Incomplete actual equipped collider phase')
+                transform=n.binding_transform();transforms.append(transform.copy());expected.append(h.hexdigest())
+                phase_log.write(json.dumps({'frame':frame,'actor_sha256':expected[-1],
+                    'spine_world_sha256':n.contact.array_sha(transform),'targets':observed,
+                    'empty_visible_ids':empty,'contact_tests_performed':False},allow_nan=False)+'\n')
+                phase_log.flush()
+                if (frame-start)%30==0 or frame==end:
+                    checkpoint('actual_saved_actor_and_equipped_colliders',frame=frame,completed=frame-start+1)
+        source_loop=max(float(np.linalg.norm(last[name]-first[name],axis=1).max()) for name in visible if len(first[name]))
+        c.require(source_loop<1e-5,'Actual full visible actor loop exceeds original1e-5m threshold')
+        del first,last
+        transforms=np.asarray(transforms)
+        with np.load(parent['pattern'],allow_pickle=False) as archive:
+            pattern={k:archive[k].copy() for k in archive.files}
+        c.validate_pattern(pattern)
+        placement=transforms[0]@np.linalg.inv(pattern['transforms'][0])
+        rotation=placement[:3,:3]
+        c.require(np.max(np.abs(rotation.T@rotation-np.eye(3)))<1e-5 and abs(np.linalg.det(rotation)-1)<1e-5,
+                  'Entry transform is not rigid; no garment stretch/reflection permitted')
+        def moved(vertices):
+            return (placement@np.column_stack([vertices,np.ones(len(vertices))]).T).T[:,:3]
+        positions=moved(pattern['positions']);rest=moved(pattern['rest_flat'])
+        targets=np.einsum('fij,pj->fpi',transforms,np.column_stack([pattern['bound'],np.ones(8)]))[:,:,:3]
+        c.require(np.max(np.abs(positions[c.PINS]-targets[0]))<2e-7,'Rigid placement changed exact eight fastenings')
+        c.require(np.array_equal(pattern['pins'],c.PINS) and c.triangles_sha(pattern['triangles'])==c.TRI_SHA,
+                  'Original garment pins/oriented triangles changed')
+        checkpoint('actual_binding_clock_captured',phases=len(transforms),pins=8)
+        scene.frame_set(start);bpy.context.view_layer.update()
+        shell=n.placed_shell(positions,pattern['faces'])
+        entry_gate=n.shell_entry_gate(shell,parent['colliders'])
+        # Retain all actual visible extras in an additional entry observation;
+        # zero counts are not assigned to intentionally empty donor IDs.
+        shell_vertices,shell_triangles=n.gk.world_mesh(shell)
+        extra={};empty=[];extra_pairs=0
+        for name in visible:
+            if name in physical:
+                continue
+            vertices,triangles=n.gk.world_mesh(bpy.data.objects[name])
+            if not len(vertices) or not len(triangles):
+                empty.append(name);continue
+            n.contact.mesh_arrays(vertices,triangles,name)
+            pairs,broad=n.contact.bounded_crossings(shell_vertices[shell_triangles],vertices[triangles])
+            extra[name]={'vertices':len(vertices),'triangles':len(triangles),'crossing_pairs':len(pairs),
+                         'pairs':[list(p) for p in sorted(pairs)],'broadphase_tested':broad,
+                         'world_sha256':n.contact.array_sha(vertices),'triangles_sha256':n.contact.array_sha(triangles)}
+            extra_pairs+=len(pairs)
+        entry_gate.update(extra_physical_targets=extra,explicit_empty_visible_ids=empty,
+                          extra_crossing_pairs=extra_pairs,contact_exemptions=[],capsule_contact_proof=False)
+        n.delete_shell(shell)
+        np.savez_compressed(out/'input.npz',positions=positions,rest_flat=rest,
+            faces=pattern['faces'],triangles=pattern['triangles'],uv=pattern['uv'],pins=pattern['pins'],
+            source_pin_ids=pattern['source_pin_ids'],bound=pattern['bound'],transforms=transforms,
+            targets=targets,placement=placement,frames=np.arange(start,end+1),**entry_arrays)
+        del entry_arrays
+        entry_gate.update(source_sha256=action['actor_sha256'],source_phase=start,
+                          input_sha256=c.sha(out/'input.npz'),original_pattern_sha256=c.INPUT_SHA)
+        write(out/'ENTRY_GATE.json',entry_gate)
+        write(out/'COLLIDER_INVENTORY.json',{'source_sha256':action['actor_sha256'],
+            'prescribed_physical_surfaces':physical_metadata,'physical_profile':parent['profile'],
+            'source_integer_phases':list(range(start,end+1)),
+            'entry_gate_only':True,'capsules_used':False,'motion_contact_proved':False})
+        write(out/'ACTOR_PHASES.json',{'source_sha256':action['actor_sha256'],'visible':visible,'rigs':rigs,
+            'frames':list(range(start,end+1)),'hashes':expected,'maximum_surface_cycle_seam_m':source_loop,
+            'loop':True,'limit_m':1e-5})
+        checkpoint('before_original_full_static_signature_recheck')
+        final_signature=n.signature()
+        write(out/'STATIC_AFTER.json',final_signature)
+        differences=n.differences(initial_signature,final_signature)
+        write(out/'STATIC_DIFF.json',differences)
+        c.require(not any(differences.values()),'Full unchanged original R29 static schema changed during capture')
+        c.require(entry_gate['status']=='PASS' and extra_pairs==0,
+                  'Actual complete2mm entry shell intersects this action; separate fitting decision required')
+        verify_job(args.freeze,args.expected_freeze_sha256)
+        c.require(c.sha(action['actor_scene'])==action['actor_sha256'],'Saved actor bytes changed during capture')
+        result.update(status='PASS: exact saved-actor entry capture only; solve/quality/author pending',
+            native_integer_phases=end-start+1,original_eight_bindings=True,original_full_r29_static_schema='EXACT',
+            actual_equipped_surface_count=34,source_loop_max_m=source_loop,
+            files_sha256={name:c.sha(out/name) for name in ['input.npz','ENTRY_GATE.json','COLLIDER_INVENTORY.json',
+                'COLLIDER_PHASES.jsonl','ACTOR_PHASES.json','STATIC_BEFORE.json','STATIC_AFTER.json','STATIC_DIFF.json']},
+            elapsed_seconds=time.monotonic()-started,
+            limits='Static integer entry shell plus exact actor/equipped surface digests at every source integer. No simulated cloth, moving/fractional/self/coplanar/containment/capsule contact proof, pixels or animation approval.')
+        require_work_deadline(started,job['capture_work_bound_seconds'])
+    except Exception as error:
+        result.update(status='REFUSED; partial entry evidence retained',failure=repr(error),elapsed_seconds=time.monotonic()-started)
+        write(out/'RESULTS.json',result)
+        raise
+    write(out/'RESULTS.json',result)
+    print('R39 exact saved cape entry capture completed',job['action_id'],result['status'],flush=True)
+
+if __name__=='__main__':
+    main()

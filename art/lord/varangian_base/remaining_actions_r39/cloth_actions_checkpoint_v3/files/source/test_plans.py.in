@@ -1,0 +1,67 @@
+"""Offline exact-plan and wrong-authority/output refusal probes; no Blender."""
+from pathlib import Path
+import ast
+import copy
+import json
+import importlib.util
+import tempfile
+import time
+
+OWN=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('r39_own_cape_entry',OWN/'prepare_saved_actor.py')
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+c=module.c
+record=c.read(OWN/'PLAN_FREEZE_V2.json')
+started=time.monotonic()
+passed=[];negative=[]
+for action,row in record['cases'].items():
+    job,parent=module.verify_job(Path(row['freeze']),row['freeze_sha256'])
+    c.require(job['action_id']==action,'Correct exact action missing')
+    c.require(parent['profile']['wind_noise']==parent['profile']['wind_flow']==0,'Noise/flow changed')
+    c.require(parent['profile']['wind_strength']==(2 if action=='calm_walk' else 0),'Moving/quiet wind changed')
+    c.require(parent['profile']['mass']==4*2.6825/1413 and parent['profile']['bending_damping']==.002,'Approved profile changed')
+    c.require(parent['pattern_sha256']==c.INPUT_SHA,'Original approved pattern changed')
+    passed.append({'action':action,'freeze_sha256':row['freeze_sha256'],'actor_sha256':job['actor_sha256'],
+                   'exact_dependencies_verified':len(job['dependencies']),'wind_strength':parent['profile']['wind_strength']})
+
+root=Path('__R39_BIND_11__/cloth_actions/offline_tests_v1')
+root.mkdir(parents=True,exist_ok=False)
+base=c.read(record['cases']['rest']['freeze'])
+def rejects(name,mutator):
+    value=copy.deepcopy(base);mutator(value)
+    path=root/(name+'.json');c.write(path,value)
+    try:
+        module.verify_job(path,c.sha(path))
+    except (ValueError,FileNotFoundError,KeyError) as error:
+        negative.append({'name':name,'status':'PASS EXPECTED REFUSAL','reason':str(error)})
+    else:
+        raise AssertionError('Guard accepted '+name)
+rejects('wrong_saved_actor_identity',lambda v:v.update(actor_sha256='0'*64))
+rejects('inspection_action_not_allowed',lambda v:v.update(action_id='inspection'))
+rejects('output_outside_owned_workspace',lambda v:v.update(out='D:/not-owned/cape'))
+rejects('output_is_namespace_root',lambda v:v.update(out='__R39_BIND_11__/cloth_actions'))
+rejects('enlarged_capture_work_bound',lambda v:v.update(capture_work_bound_seconds=601))
+rejects('wrong_parent_freeze_digest',lambda v:v.update(parent_freeze_sha256='0'*64))
+rejects('wrong_stage',lambda v:v.update(stage='solve'))
+try:
+    module.verify_job(Path(record['cases']['rest']['freeze']),'0'*64)
+except ValueError as error:
+    negative.append({'name':'actual_freeze_digest_drift','status':'PASS EXPECTED REFUSAL','reason':str(error)})
+else:
+    raise AssertionError('Guard accepted actual freeze drift')
+
+tree=ast.parse((OWN/'prepare_saved_actor.py').read_text())
+attributes={node.attr for node in ast.walk(tree) if isinstance(node,ast.Attribute)}
+c.require(not ({'save_as_mainfile','save_mainfile','point_cache','effector_add'}&attributes),
+          'Input-only recipe unexpectedly contains a scene save/solver/effector action')
+c.require('signature' in attributes and 'differences' in attributes,'Original complete static checks missing')
+report={'status':'PASS OFFLINE EXACT SAVED ACTOR/PROFILE/PROOF HASHES AND8 REFUSALS',
+        'positive_plans':passed,'negative_probes':negative,
+        'recipe_sha256':c.sha(OWN/'prepare_saved_actor.py'),'plan_sha256':c.sha(OWN/'PLAN_FREEZE_V2.json'),
+        'test_sha256':c.sha(__file__),'elapsed_seconds':time.monotonic()-started,
+        'native_launches':0,'native_solves':0,'source_saves':0,
+        'limits':'Pure contract/bytes/static syntax only. Actual empty-factory imports, original source readback/static collector, binding transforms, physical shell/collider entry and all native physics remain unrun. No source motion or author approval.'}
+c.require(len(negative)==8,'Missing negative probes')
+target=OWN/'OFFLINE_TESTS_V1.json';c.require(not target.exists(),'Preserve prior evidence');c.write(target,report)
+c.write(root/'RESULTS.json',report)
+print(json.dumps({'status':report['status'],'negative_probes':len(negative),'elapsed_seconds':report['elapsed_seconds']},indent=2))

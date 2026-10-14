@@ -1,0 +1,16 @@
+{
+  "status": "V2 OFFLINE PEER REFUSAL PRESERVED; NO NATIVE RUN",
+  "utc": "2026-10-14T05:59:45.442891+00:00",
+  "reviewer": "/root/cape_attachment_review_r36",
+  "blocked_recipe": "art\\lord\\varangian_base\\remaining_actions_r39\\cloth_actions\\prepare_saved_actor.py",
+  "blocked_recipe_sha256": "28a71c15073d7a7b64d64e666cc972ca93dde55140f6d68057918f739126d872",
+  "blocked_plan_sha256": "9e24fa4fe6a8896608b372518596082aea32bf9664fedf813945b95b01133455",
+  "failure": "Final full static signature and hash revalidation ran after the last600s work check, allowing late PASS",
+  "correction": "Separate entryV2 adds exact final work-deadline rejection after all output hashes/proofs and before result publication; complete original checks unchanged",
+  "new_recipe": "art\\lord\\varangian_base\\remaining_actions_r39\\cloth_actions\\prepare_saved_actor_v2.py",
+  "new_recipe_sha256": "f4697bc776868f546a384adaa5a45c6ba8331b788782900566c0e436cae07d3e",
+  "new_planner": "art\\lord\\varangian_base\\remaining_actions_r39\\cloth_actions\\prepare_plans_v3.py",
+  "new_planner_sha256": "bc68229435bb3b1316844a996f183ad307cc028bdfdfc8f57aba16ea3c0b4c57",
+  "native_launches": 0,
+  "source_saves": 0
+}

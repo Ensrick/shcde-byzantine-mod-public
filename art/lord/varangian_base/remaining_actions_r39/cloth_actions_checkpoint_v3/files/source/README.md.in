@@ -1,0 +1,133 @@
+# Fresh cape inputs for the actual saved calm walk and rest
+
+Owner: `/root/cape_uniform_input_r37`. This folder is separate from all frozen
+R37, R38 and `cloth_pipeline` sources. Only the two exact saved actors below
+are in scope. Inspection is excluded: its latest side movie exposed leg gaps.
+
+| Action | Exact saved actor | Clock / cape profile |
+|---|---|---|
+| Calm walk V5 retry2 | `__R39_BIND_05__/calm_walk/body_v5_retry2/Lord_R39_Calm_Walk_Body.blend`, SHA `e29d804aceb50039b1b0ee287863e7e3ce6b163bf188c346238c9b358cc50e8e` | 240–360 at 60 Hz; steady headwind 2, noise 0, flow 0 |
+| Rest V1 | `__R39_BIND_05__/existing_actions/rest_actor_v1/Lord_R39_Current_Rest_Actor.blend`, SHA `73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6` | 240–420 at 60 Hz; quiet wind 0, noise 0, flow 0 |
+
+Both current body movies and completed saved-body audits exist. These remain
+unaccepted body drafts with disclosed decorative armor contacts; a cape capture
+does not certify the body, the whole animation, or eventual game timing.
+The exact manifests, completed body receipts and full existing case dependency
+maps are bound in the new `PLAN_FREEZE_V2.json`.
+
+## Exact garment and protected data
+
+The author-approved R38 carry walk is pinned by
+[its approval receipt](../../cape_arms_r38/AUTHOR_APPROVAL.json). Its model is
+`__R39_BIND_17__/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend`,
+SHA `e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53`.
+The reused asset is its **planar rest/input garment**, not any simulated frame:
+`__R39_BIND_15__/cape_pattern/candidate_v5/input.npz`,
+SHA `cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a`.
+
+It has 1,413 vertices, 2,629 fixed oriented triangles and exact fastenings
+`[5, 6, 23, 24, 25, 26, 42, 43]`. UV corners, flat material metric and original
+eight bone-local coordinates are unchanged. Initial placement is a single rigid
+transform from its original entry spine frame to the actual saved actor's entry.
+An impossible entry is refused; no pin relocation, actor reshaping, clothing
+refit, capsule projection or collision exemption is performed.
+
+The accepted Fold002 profile is preserved: solver mass `4*2.6825/1413` per node,
+air damping `1554/1413`, structural stiffness 22 / damping 3, bending stiffness
+0.006 / damping 0.002, quality 16, original collider/body/self distances and
+2 mm shell. Rest changes only wind 2 to 0. The original material
+`team_colour_varangian_cloak_red`, original fists, weights, rig, actions and
+outfit are never edited or saved by preparation.
+
+## The minimal capture recipe
+
+`prepare_saved_actor.py` imports the unchanged original `cloth_pipeline`
+contract/native helpers and **full R29 signature collector**. It does not adopt
+the proposed streaming collector, change its schema, omit original actions,
+or claim unrun native parity. Every existing proof/input hash is checked.
+
+On a root-granted headless run it will:
+
+1. Verify the actual loaded native file, exact FPS/units/gravity, material,
+   capeless actor, disabled legacy Cloth modifiers and all 34 required equipped
+   physical IDs. The original full static schema is captured unchanged.
+2. Read each visible equipped mesh once at every integer source phase, reusing
+   its arrays for the complete actor/four-rig digest, the actual 34-collider
+   observations, and entry arrays. Write each completed phase durably to JSONL.
+   Empty visible donor IDs remain explicit; they are never called cleared bodies.
+3. Capture all actual spine transforms and original eight pin targets. Compare
+   every visible actor's endpoint positions against the existing `1e-5 m` loop
+   ceiling. A full-bone endpoint hash mismatch is not hidden as bitwise closure.
+4. Place the exact garment rigidly and evaluate its entire actual 2 mm shell,
+   both sides and rim, against all 34 mandatory equipped surfaces and every
+   other nonempty visible physical mesh at entry. Any crossing refuses the case.
+5. Remove the temporary shell, return to entry, recapture the unchanged full R29
+   signature and require exact equality. Recheck every dependency, original
+   actor file and preparation freeze. No scene is saved and no Cloth exists.
+
+Capture outputs are `input.npz`, `COLLIDER_PHASES.jsonl`,
+`COLLIDER_INVENTORY.json`, `ACTOR_PHASES.json`, `ENTRY_GATE.json`,
+`STATIC_BEFORE.json`, `STATIC_AFTER.json`, `STATIC_DIFF.json` and `RESULTS.json`.
+They remain in a fresh own D: namespace; occupied outputs are refused.
+These outputs are **not automatically compatible** with the older generic
+pipeline's completed-output/solve contract. A separate frozen solve input seal
+must bind this completed capture before a root-granted fresh physics run.
+The preparation itself does not run that solve or invent a new general framework.
+
+## Scheduling and exact commands
+
+`PLAN_FREEZE_V2.json` contains argument-array commands for each action and a
+separate empty-factory `--bootstrap-only` command. Root schedules the original
+retained-process-handle monitor around these commands, supplying its exclusive
+lease. The placeholder `ROOT_FUTURE_*` value is **not** an issued lease.
+Only one headless Blender child may run; no direct shell/native launch occurred.
+Actual factory imports must complete before the actor command is eligible.
+
+Use the unchanged live reserve procedure: 6 GiB available continuously for
+15 seconds within one 300-second entry deadline, CPU 2, BelowNormal,
+live 2 GiB reserve every 0.5 seconds, and the original owned process handle
+through cleanup. Outer child cap is 1,500 seconds; capture work has the original
+600-second cap starting after native script entry. Any monitor stop/failure
+rejects completion even if the child subsequently exits zero. Source loading
+time and signature allocation are not exempt from the live reserve.
+
+No native job is authorized by a JSON plan, offline fixture or this README.
+G26's failed preparation is preserved. Its last observed stage is insufficient
+to prove that signature allocation caused the external memory drop; the exact
+stage and actual performance of this recipe remain unknown until observed.
+
+Storage/time planning, **estimates rather than completed measurements**:
+
+- One capture should need roughly 20–80 MB, mostly the two full static receipts,
+  current entry equipped arrays and small durable phase hashes. No all-phase
+  whole-body geometry bank, copy of a native scene, GIF or ZIP is created.
+- A later calm solve plans 601 fresh samples; a later rest solve plans 841.
+  Float64 cape-coordinate banks alone are about 19.4 / 27.2 MiB. A compressed
+  replay scene is expected near 170–180 MB each, based on the existing actor.
+  Reserve at least 6 GiB destination space for checkpoints/audits/render frames.
+- R38 measured 481 samples in 537.75 seconds. Linear projection alone gives
+  about 11.2 / 15.7 minutes for 601 / 841 samples, before changed-action/collider
+  costs and later audits/renders. It is not a predicted completion guarantee.
+- Future previews are planned under
+  `__R39_BIND_11__/media/calm_walk_fresh_cape_v1/all_angles.mp4`
+  and `.../rest_fresh_cape_v1/all_angles.mp4`. Neither exists yet. Native saved
+  paths are explicit per action in the plan; no Downloads writes are in scope.
+
+## Current proof and remaining limits
+
+`OFFLINE_TESTS_V1.json` verifies both complete exact source/profile/proof maps,
+zero-noise moving/quiet modes and eight wrong-identity/action/stage/output/time/
+hash refusals. Syntax checks reject save/cloth/effector calls. These are bounded
+offline fixtures, not actual Blender import/geometry/solver checks.
+
+The static crossing helper is the unchanged inclusive two-sided triangle test.
+It does not prove coplanar, containment, continuous or self clearance. Fresh
+native physics, raw replay/half-frame/topology/pins/source preservation, actual
+moving full-shell/body/self contact, loop/transition and production-colored
+multi-angle pixels remain required. No solver/capsule contacts, rendered cape,
+author approval, sprites or game readiness are claimed.
+
+The V1 offline planner failed on the exact rest proof field's name after writing
+the calm plan. That failed script/case remain frozen. `prepare_plans_v2.py`
+corrects only that lookup and uses fresh V2 destinations; it completed offline.
+No prior actor, helper, model, cape pattern or native physics recipe was patched.

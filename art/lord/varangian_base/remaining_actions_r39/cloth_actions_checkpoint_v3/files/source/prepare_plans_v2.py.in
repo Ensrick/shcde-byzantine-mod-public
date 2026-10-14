@@ -1,0 +1,91 @@
+"""Freeze two exact saved-actor entry plans offline. Never launches Blender."""
+from pathlib import Path
+import json
+import sys
+import numpy as np
+
+OWN=Path(__file__).resolve().parent
+R39=OWN.parent;PIPE=R39/'cloth_pipeline'
+sys.path[:0]=[str(PIPE)]
+import contract as c
+
+WORK=Path('__R39_BIND_11__/cloth_actions')
+PYTHON='__R39_BIND_01__'
+BLENDER='__R39_BIND_03__'
+ACTORS={
+    'calm_walk':{
+        'parent':Path('__R39_BIND_11__/cloth_pipeline/calm_walk_v5_retry2_v7/FREEZE.json'),
+        'sha256':'e29d804aceb50039b1b0ee287863e7e3ce6b163bf188c346238c9b358cc50e8e',
+        'review':R39/'calm_walk/BODY_REVIEW.json',
+    },
+    'rest':{
+        'parent':Path('__R39_BIND_11__/cloth_pipeline/rest_actor_v1_v7/FREEZE.json'),
+        'sha256':'73cb57ca39b0d62c82bbba17bb31a60e3fe90a2986e533f97f2bcfad14bfa3f6',
+        'review':R39/'existing_actions/REST_BODY_REVIEW.json',
+    },
+}
+
+def main():
+    c.require(not (OWN/'PLAN_FREEZE_V2.json').exists(),'Preserve frozen plans')
+    with np.load(c.INPUT,allow_pickle=False) as archive:
+        c.validate_pattern({key:archive[key].copy() for key in archive.files})
+    results={}
+    for action_id,actor in ACTORS.items():
+        # Written directly to avoid changing the original case contract or
+        # depending on an automatic legacy preparation/solve dispatcher.
+        parent=c.read(actor['parent']);c.validate_freeze(parent)
+        c.require(parent['action']['actor_sha256']==actor['sha256'],'Wrong current actor')
+        c.require(c.sha(parent['action']['actor_scene'])==actor['sha256'],'Actor drift')
+        review=c.read(actor['review']);c.require(review['actor_sha256']==actor['sha256'],'Body review drift')
+        deps=dict(parent['dependencies'])
+        for path in [actor['parent'],actor['review'],OWN/'prepare_saved_actor.py',Path(__file__)]:
+            deps[str(path)]=c.sha(path)
+        if action_id=='rest':
+            for key in ['audit_receipt','protected_original_categories_receipt']:
+                path=review[key];expected=review['audit_receipt_sha256' if key=='audit_receipt' else 'protected_original_categories_sha256']
+                c.require(c.sha(path)==expected,'Complete saved body proof drift:'+key);deps[path]=expected
+        else:
+            for entry in [review['results_evidence'],review['native_receipts']['pre_key'],review['native_receipts']['saved']]:
+                c.require(c.sha(entry['path'])==entry['sha256'],'Complete saved calm proof drift')
+                deps[entry['path']]=entry['sha256']
+        case=WORK/(action_id+'_saved_entry_v2');case.mkdir(parents=True,exist_ok=False)
+        job={'schema':1,'stage':'entry_capture_only','action_id':action_id,
+             'actor_sha256':actor['sha256'],'parent_freeze':str(actor['parent']),
+             'parent_freeze_sha256':c.sha(actor['parent']),'dependencies':deps,
+             'out':str(case/'capture'),'capture_work_bound_seconds':600,
+             'lease':'Explicit root lease required; one native child; no lease granted by this file',
+             'resources':{'startup_available_gib':6,'stable_seconds':15,'startup_deadline_seconds':300,
+                          'live_reserve_gib':2,'poll_seconds':.5,'threads':2,
+                          'priority':'BelowNormal','child_wall_bound_seconds':1500,
+                          'exact_original_retained_process_handle_cleanup':True},
+             'static_collector':'Unchanged original full R29 signature through frozen native_common; no streaming collector adoption',
+             'profile':parent['profile'],'garment':{'pattern':parent['pattern'],'sha256':parent['pattern_sha256'],
+                          'vertices':1413,'triangles':2629,'pins':c.PINS},
+             'later_native_samples_estimate':len(c.make_clock(parent['action'])),
+             'later_candidate':str(Path('__R39_BIND_05__/cloak')/(action_id+'_saved_actor_v1')/'Lord_R39_Current_Cloaked_Actor.blend'),
+             'later_preview':str(Path('__R39_BIND_11__/media')/(action_id+'_fresh_cape_v1')/'all_angles.mp4'),
+             'limits':['No native launched; imports/source readback/entry clearance unproven until root-granted actual child.',
+                       'Current saved body full audits retained, but body contacts/author acceptance remain disclosed pending.',
+                       'No cached R38 walk samples grafted. Pattern/rest/UV/fastenings/profile only are reused.',
+                       'No capsules, physics, moving/self/fractional/continuous/containment/coplanar contact proof.',
+                       'Capture outputs require separately frozen solve adapter/review; not automatically accepted by old completed-output contract.']}
+        path=case/'FREEZE.json';c.write(path,job)
+        command=[BLENDER,'--factory-startup','--background',parent['action']['actor_scene'],'-t','2',
+                 '--python-exit-code','1','--python',str(OWN/'prepare_saved_actor.py'),'--',
+                 '--freeze',str(path),'--expected-freeze-sha256',c.sha(path),
+                 '--resource-grant','ROOT_FUTURE_'+action_id.upper()+'_ENTRY_ONLY']
+        bootstrap=[BLENDER,'--factory-startup','--background','-t','2','--python-exit-code','1',
+                   '--python',str(OWN/'prepare_saved_actor.py'),'--','--freeze',str(path),
+                   '--expected-freeze-sha256',c.sha(path),'--resource-grant','ROOT_FUTURE_IMPORT_ONLY','--bootstrap-only']
+        results[action_id]={'freeze':str(path),'freeze_sha256':c.sha(path),'actor':parent['action'],
+            'profile_mode':parent['cloth_profile'],'profile':parent['profile'],'capture_command':command,
+            'bootstrap_command':bootstrap,'dependencies':len(deps),'source_bytes':Path(parent['action']['actor_scene']).stat().st_size,
+            'output':job['out'],'later_candidate':job['later_candidate'],'later_preview':job['later_preview'],
+            'later_samples_estimate':job['later_native_samples_estimate']}
+    c.write(OWN/'PLAN_FREEZE_V2.json',{'status':'OFFLINE FROZEN ENTRY CAPTURE PLANS; NATIVE UNRUN',
+             'cases':results,'own_files':{str(path):c.sha(path) for path in OWN.glob('*.py')},
+             'root_lease_granted':False,'native_launches':0,'native_solves':0,'source_saves':0})
+    print(json.dumps({action:dict(freeze=value['freeze'],freeze_sha256=value['freeze_sha256']) for action,value in results.items()},indent=2))
+
+if __name__=='__main__':
+    main()
