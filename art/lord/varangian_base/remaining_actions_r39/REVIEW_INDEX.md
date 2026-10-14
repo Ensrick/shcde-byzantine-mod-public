@@ -4,12 +4,23 @@ This is the current fitted R38 Lord, not an older outfit. The author-approved
 armed carry walk and original model are preserved. New actions remain review
 drafts until the author accepts the complete motion and cape.
 
+**2026-10-14 walking correction:** the author rejected the one-handed V5 hold.
+Both walking review references now select the unchanged original approved
+two-handed carry through [CURRENT_WALK.json](CURRENT_WALK.json). The old V5
+movies and original combined reel below are rejected history, regardless of
+their complete frame/transport checks. No model, rig, fingers or cape was edited.
+
+[Watch the corrected current reel](D:/CodexArtWork/Lord_Remaining_Actions_R39/reviews/walk_hold_regression/media/restored_reel_v1/Lord_Approved_Carry_Inspection_Rest.mp4)
+—original approved paired carry, then unchanged inspection and rest. The first
+clip retains its original front/right-quarter/rear-quarter view order, labeled
+explicitly. All248 frames/744 original PNG panels and timing were checked.
+
 | Action | Actual current-model result | Remaining before full review |
 |---|---|---|
 | Armed carry walk | R38 author-approved | Native sprite export continuity and final game routing |
 | Building inspection and held rest | V6 saved; all271 saved poses checked; G52 completed207 images; three complete movies and held-first previews; stored leg pixels verified intact | Arm/armor contacts, fresh quiet cape and author verdict |
 | Rest | Current actor saved; full181-phase saved audit and exact holds checked; all three complete3s body movies decoded and reviewed | Decorative contacts, native guard mapping and fresh quiet cape |
-| Calm walk | V5 retry2 saved; all241 pre-key, assigned and reopened phases checked; complete60-frame front/rear/side body movies inspected | Fresh moving cape, specific shoulder seams and author review |
+| Calm walk | V5 one-hand hold AUTHOR-REJECTED; original approved R38 two-handed carry restored as both walking baseline references | Distinct calm gait only after preserving/reviewing the approved paired hold |
 | Greeting troops | G47 captured complete283 source fits, then keyed phase0 refused shaft/hand contact classification | Peer-reviewed contact-location correction; full565 keyed checks, saved actor, movies and fresh quiet cape |
 | Overhead attack | G45 all181 hard pre-key checks complete. G50 keyed the full action and checked61 poses before RAM stopped it; no saved scene | V22 private early checkpoint, full181 saved audit, movie and fresh attack cape |
 | Sweep attack | Complete177-phase mathematical fit; V4 diagnostic writer peer-ready; G44 reserve stop before any pose | Full native checks with armor contacts disclosed RED, actor/movie and fresh attack cape |
@@ -27,8 +38,9 @@ animation slot. Death has a held final corpse, with genuine cloth settling.
 
 Quick links to the complete current-body drafts:
 
-- [Combined available-action reel: calm, inspection, rest](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
-- [Calm walk, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
+- [Corrected current reel: original paired carry, inspection, rest](D:/CodexArtWork/Lord_Remaining_Actions_R39/reviews/walk_hold_regression/media/restored_reel_v1/Lord_Approved_Carry_Inspection_Rest.mp4)
+- [Original approved walking hold with cape, side](D:/CodexArtWork/Lord_Cape_Arms_R38/fold_walk_media/review_v3/right_side/right_side_walk.mp4)
+- [Rejected V5 one-hand walk, historical comparison only](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
 - [Inspection, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4)
 - [Inspection, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4)
 - [Inspection, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/review/overview_inspection_v1/inspection_v1_Three_Angles.mp4)
@@ -40,7 +52,12 @@ Quick links to the complete current-body drafts:
 These drafts omit the cape. They are motion review, not acceptance of final
 cloth, native timing or game installation.
 
-The complete front-quarter calm-walk body movie is available at
+## Historical V5 capture evidence: walking hold rejected
+
+The following V5 evidence records capture/transport coverage. It does not
+override the later author rejection or CURRENT_WALK.json's restored selection.
+
+The rejected front-quarter calm-walk body movie is available at
 `D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/completed_view_front_quarter/calm_walk_source_front_quarter.mp4`.
 It is a complete two-second loop with60 decoded output frames. All decoded
 frames were compared to native PNGs. Root inspected all three chronological

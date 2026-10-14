@@ -1,0 +1,62 @@
+{
+  "status": "RESTORED ORIGINAL APPROVED TWO-HANDED WALK; ONE-HAND V5 REJECTED",
+  "author_report": "You messed up the mace hold that we had nearly perfect while he was walking, the model looks good from what I can see though",
+  "required_hand_count": 2,
+  "review_aliases": {
+    "calm_walk": {
+      "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend",
+      "sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+      "bytes": 173804592
+    },
+    "armed_walk": {
+      "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend",
+      "sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+      "bytes": 173804592
+    }
+  },
+  "body_only_authority": {
+    "path": "C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+    "sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "bytes": 171889660
+  },
+  "active_arm_action_expected": null,
+  "body_action_expected": {
+    "rig": "Shared_Humanoid_CC0_Rig",
+    "name": "Lord R23 compact paired carry walk",
+    "slot": "OBShared_Humanoid_CC0_Rig",
+    "frames": [
+      240,
+      360
+    ],
+    "fps": 60
+  },
+  "approved_media": {
+    "arm_three_views": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/arm_media/all_angles_carry_walk.mp4",
+      "sha256": "562a39b55703ed9ed3fb561d12d10e22045eed66f1c6d759fe644aee3bb3d004",
+      "bytes": 839723
+    },
+    "cape_right_side": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/fold_walk_media/review_v3/right_side/right_side_walk.mp4",
+      "sha256": "52db5e02d9f3eb0b8d3e2aa298f6c54f6a952df7b0fda63c04f1a6995c0ecdc4",
+      "bytes": 354522
+    },
+    "cape_rear_quarter": {
+      "path": "D:/CodexArtWork/Lord_Cape_Arms_R38/fold_walk_media/review_v3/rear_quarter/rear_quarter_walk.mp4",
+      "sha256": "77f0e11099ef806b521a043c744cdc9f417979c41d7a95a51c8d33971bad2793",
+      "bytes": 221010
+    }
+  },
+  "source_approval": "../cape_arms_r38/AUTHOR_APPROVAL.json",
+  "cause": "A new one-handed arm action changed the accepted paired hold while preserving body gait/meshes. Latest author rejection supersedes stale one-hand planning.",
+  "rejected_actor_sha256": "e29d804aceb50039b1b0ee287863e7e3ce6b163bf188c346238c9b358cc50e8e",
+  "rejected_preview_sha256": "dc5fdaba59eb78819852fafd107edebe1a9ec49d7d0550ffa35d360a4d7a4a24",
+  "current_preview": {
+    "path": "D:/CodexArtWork/Lord_Remaining_Actions_R39/reviews/walk_hold_regression/media/restored_reel_v1/Lord_Approved_Carry_Inspection_Rest.mp4",
+    "sha256": "4215cb79bea40880c7abbdc9367f002829213e1febafb723e4418207ea7f1768"
+  },
+  "limits": "Both walking review names reuse the unchanged approved carry baseline. No distinct calm gait/new pose or arm fitting, no source scene/cape/model mutation, no native export or runtime routing change.",
+  "recovery_note": "Select the original approved source; clearing the V5 action alone would leave altered static arm controls.",
+  "process_rule": "Preserve the approved full equipped pose and both grips. A slot name such as calm walk does not authorize changing the carry style. Future variants require explicit author direction and paired-hold review.",
+  "updated_utc": "2026-10-14T16:40:48.031476+00:00"
+}

@@ -1,5 +1,30 @@
 # Review a displayed defect before changing the model
 
+## Protect the approved equipped hold, not only mesh data
+
+The author rejected the R39 one-handed calm walk on2026-10-14. That candidate
+preserved the original body gait, raw meshes, fists and right-hand mace mount,
+but deliberately assigned a new action to the separate arm rig. The left hand
+left the shaft and the right arm moved outward. Those numerical checks passed
+the wrong requested carry style. A historical checklist's proposed one-hand
+walk was not authority to replace the more recently approved paired hold.
+
+Current walking selection is [CURRENT_WALK.json](CURRENT_WALK.json), using the
+exact original approved R38 actor for both review-state names. The scoped
+`walk_hold_regression/check_current_walk.py --self-test` verifies those original
+source/media bytes and rejects the actual V5 manifest and replacement arm
+action. Its scope is selection/provenance, not a universal anatomical check.
+Both grips, original static arm controls, active action assignment and mace
+mount belong to the protected equipped pose. A new carry style requires the
+author's direction. Clearing a trial action without restoring original static
+control values is not a reliable restoration; select the intact source instead.
+
+The rejected source and movies are retained, and the corrected reel reuses the
+actual original approved full walking clip. No new pose, model, fingers, rig or
+cloth simulation was needed. See [the causal record](walk_hold_regression/CASE.md).
+
+## Distinguish displayed gaps from stored pixels
+
 Inspection G52, 2026-10-14, exposed a review-display failure mode. Root and
 the media owner saw apparent leg gaps in large chronological JPEG sheets.
 The affected outputs were23,33 and48, corresponding to source46,66 and96.

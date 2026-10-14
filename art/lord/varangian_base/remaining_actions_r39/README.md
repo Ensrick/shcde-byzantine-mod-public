@@ -4,6 +4,18 @@ Author request: “Keep going and track progress, I want to see a preview of all
 remaining animations we need”. This is current-model 3D review work. Sprite
 export and installation follow acceptance of the complete required actions.
 
+**Current walking correction, 2026-10-14:** the author rejected the one-handed
+V5 calm-walk hold. [CURRENT_WALK.json](CURRENT_WALK.json) now selects the exact
+approved R38 two-handed carry for both walking review names. The model, original
+static arm controls, mace mount, source gait and cape remain unchanged. A
+distinct calm gait is deferred until it preserves that hold. The V5 scenes,
+recipes and previous reel remain rejected historical evidence.
+
+[Corrected current reel](D:/CodexArtWork/Lord_Remaining_Actions_R39/reviews/walk_hold_regression/media/restored_reel_v1/Lord_Approved_Carry_Inspection_Rest.mp4)
+uses the original approved walking movie, then the unchanged inspection/rest
+clips. [Cause and prevention](walk_hold_regression/CASE.md) records why preserved
+meshes and a right-hand mount check did not protect the original paired hold.
+
 The accepted model/arm fit/equipped carry walk is pinned by
 [the R38 author verdict](../cape_arms_r38/AUTHOR_APPROVAL.json). The separate
 capeless actor is `C:/CodexArtBackups/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend`,
@@ -17,7 +29,7 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Family | Current scope | Review state |
 |---|---|---|
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
-| Calm walk | Whole-body gait with relaxed one-handed mace carry | Saved V5 retry2; full241-phase checks and all three body movies plus labeled overview; cape/author review pending |
+| Calm walk | Original approved tucked two-hand carry reused as current baseline | V5 one-hand style AUTHOR-REJECTED; original R38 source/media restored, distinct new calm gait deferred |
 | Greeting troops | Restrained source-led body/head/left-hand gesture; five native playback orders | Complete283 source fits; narrow shaft-grip classifier peer-cleared; full keyed audit/actor/movie pending |
 | Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit;207 images complete; front/rear movies reviewed, side/held-pose packaging |
 | Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; three complete3s body movies reviewed; actual native held-guard view pending |
@@ -26,12 +38,14 @@ purple cloth, gold fittings and unrelated assets remain protected.
 | Right diagonal | Retain approved body/head motion, fit current equipment/cape | Corrected current curve and actor writer peer-ready; actual complete check/save/movie pending |
 | Death | Retain approved complete fall, current equipment/cape and held final pose | Corrected floor curve and V3 full649 writer peer-ready; actual complete check/save/movie pending |
 
-The [combined available-action reel](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
-shows calm walk, inspection and rest in three views, at original speed. It is
+The earlier [rejected V5 reel](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4)
+showed one-hand calm walk, inspection and rest in three views. It is
 248frames/30fps/8.266667s, with cape absent; rest uses explicitly different
 EEVEE lighting. All744 output-panel bindings were checked against657 distinct
 native PNGs; repeated inspection endpoint holds account for the difference.
-This is three preview-ready body families, not the complete remaining set.
+Its walking selection is superseded by CURRENT_WALK.json and the corrected reel;
+its numeric checks did not establish the requested hold. Inspection and rest
+remain review drafts; the original paired carry retains its prior approval.
 
 G55's three actual keep-door source-phase probes expose an unsuitable frozen
 step: the right boot is61.608mm above Ground. The actual planted guard/export
