@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "id": "standing_aim_3",
+      "candidate_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+      "selected_torso_vertices": 2052,
+      "surface_yaw_range": [
+        -179.07754785662715,
+        7.691487041938672e-06
+      ],
+      "largest_nonrigid_fit_residual_m": 0.4257329271073647,
+      "meaning": "Turn indicator derived from actual torso surface; garment/spine is not rigid. Attachment remains in actual clasp coordinates; full saved geometry tests required."
+    },
+    {
+      "id": "standing_aim_4",
+      "candidate_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "selected_torso_vertices": 2052,
+      "surface_yaw_range": [
+        -46.00850321831413,
+        33.40494075498688
+      ],
+      "largest_nonrigid_fit_residual_m": 0.1509710383856476,
+      "meaning": "Turn indicator derived from actual torso surface; garment/spine is not rigid. Attachment remains in actual clasp coordinates; full saved geometry tests required."
+    }
+  ],
+  "finding": "Clasp Euler yaw alone is not a portable motion parameter: approved rear shot has range-57..48 while its visual aim is rear. Use corresponded torso surface as turn indicator, retaining exact approved source assemblies. Numeric geometry/pixels still required."
+}

@@ -1,0 +1,147 @@
+{
+  "scope": "Eight relative stationary aiming directions with original horse facing retained; source review only. Three approved sources unchanged, five new carries use approved reference back-slide in the actual torso frame.",
+  "bank": [
+    {
+      "index": 0,
+      "id": "standing_aim_0",
+      "label": "Forward",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_0_Bow_Invisible_R147.blend",
+      "original_sha256": "58747104722382dc5a80700898b18eb336f07cde8bcc50efb8e75d37653577cd",
+      "approved_lance_motion": true,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "candidate": "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend",
+      "candidate_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+      "record": "art/border_rider/review/back_slide_r157/build_C_portable.json",
+      "prefix": "R157",
+      "native_render": "art/border_rider/review/back_slide_r157/native_render_C.json",
+      "native_render_sha256": "f872907498ad1d968842e9baf274b1d175eed4262c8ca0a8ed0effcf149ac2bd"
+    },
+    {
+      "index": 1,
+      "id": "standing_aim_1",
+      "label": "Forward right",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_1_Bow_Invisible_R147.blend",
+      "original_sha256": "3d2444061a7cc4442b561d02b38e7b9ca83b84aedf9b5f9de39f6a2b01936643",
+      "approved_lance_motion": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "reference_aim": 3,
+      "candidate": "_work/Border_Rider_standing_aim_1_R160A.blend",
+      "prefix": "R160_1"
+    },
+    {
+      "index": 2,
+      "id": "standing_aim_2",
+      "label": "Right",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_2_Bow_Invisible_R147.blend",
+      "original_sha256": "c5595eb7f85f4a1731e497ff79346cc65cec7bba816fd757f31da75c6c12dec2",
+      "approved_lance_motion": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "reference_aim": 3,
+      "candidate": "_work/Border_Rider_standing_aim_2_R160A.blend",
+      "prefix": "R160_2"
+    },
+    {
+      "index": 3,
+      "id": "standing_aim_3",
+      "label": "Rear right",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_3_Bow_Invisible_R147.blend",
+      "original_sha256": "8e211026e22cc94a2d1e532872fccfaabe06a33097046f0b781fa2228cc44057",
+      "approved_lance_motion": true,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "candidate": "art/border_rider/review/far_right_clearance_r159/_work/Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+      "candidate_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+      "record": "art/border_rider/review/far_right_clearance_r159/build_D_portable.json",
+      "prefix": "R159",
+      "native_render": "art/border_rider/review/far_right_clearance_r159/native_render_D.json",
+      "native_render_sha256": "6408956712b658e7f4869b8949b7d3e6b5168c722ac939ac53a8f111a5225682"
+    },
+    {
+      "index": 4,
+      "id": "standing_aim_4",
+      "label": "Rear (left turn)",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_4_Bow_Invisible_R147.blend",
+      "original_sha256": "07dd2935ffeed0a8295b6eb653dcbfe36141184027059445151cb4ca14ed2a4e",
+      "approved_lance_motion": true,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "candidate": "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_4_Back_Slide_R158D.blend",
+      "candidate_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "record": "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4_D_portable.json",
+      "prefix": "R158",
+      "native_render": "art/border_rider/review/directional_back_slide_r158/native_render_standing_aim_4_D.json",
+      "native_render_sha256": "74daa71772f1cd9b9a6142b20e6c8f7a4f5c12b8daf1a6e392a934cd3a39c37c"
+    },
+    {
+      "index": 5,
+      "id": "standing_aim_5",
+      "label": "Rear left",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_5_Bow_Invisible_R147.blend",
+      "original_sha256": "1675cdc58efbc9020c7f966965c756edf8bb9bdc323e6c78e1310161c5f03485",
+      "approved_lance_motion": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "reference_aim": 4,
+      "candidate": "_work/Border_Rider_standing_aim_5_R160A.blend",
+      "prefix": "R160_5"
+    },
+    {
+      "index": 6,
+      "id": "standing_aim_6",
+      "label": "Left",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_6_Bow_Invisible_R147.blend",
+      "original_sha256": "d08bd80fdc70824b4670b99544ba5803f723e526073e49100213972aa88671b8",
+      "approved_lance_motion": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "reference_aim": 4,
+      "candidate": "_work/Border_Rider_standing_aim_6_R160A.blend",
+      "prefix": "R160_6"
+    },
+    {
+      "index": 7,
+      "id": "standing_aim_7",
+      "label": "Forward left",
+      "original": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_7_Bow_Invisible_R147.blend",
+      "original_sha256": "bbb0ca98359eb0203ea9f82de913b171544f994e5858901e5c42c280c3c99085",
+      "approved_lance_motion": false,
+      "valid_frame_range": [
+        691,
+        810
+      ],
+      "fps": 30,
+      "reference_aim": 4,
+      "candidate": "_work/Border_Rider_standing_aim_7_R160A.blend",
+      "prefix": "R160_7"
+    }
+  ],
+  "preserved": "All original actor/horse/fist/UV/material/action/visibility data. Original cape retained.",
+  "installed": false,
+  "active_source": false,
+  "estimated_new_scene_and_backup_bytes": 700000000,
+  "free_bytes_before": 171347914752
+}

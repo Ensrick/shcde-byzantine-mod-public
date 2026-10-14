@@ -1,0 +1,247 @@
+{
+  "status": "PROPOSED complete all-eight standing carry review; five new saved hard-guard passes; author bank verdict pending",
+  "scope": "Eight distinct stationary relative aiming actions. Exact three approved sources/media preserved; five new carried-lance fittings preserve original actor motion.",
+  "approved_far_right_receipt": "art/border_rider/review/all_eight_back_slide_r160/approval_R159.json",
+  "bank": [
+    {
+      "index": 0,
+      "id": "standing_aim_0",
+      "label": "Forward",
+      "candidate": "art/border_rider/review/back_slide_r157/_work/Border_Rider_Back_Slide_R157C.blend",
+      "candidate_sha256": "d5a1ff9af23af670923dd3ffabbcb1bd4a531d952e67e5cad815ba4f1820c50a",
+      "approved_lance_motion": true,
+      "record": "art/border_rider/review/back_slide_r157/build_C_portable.json",
+      "native_render": "art/border_rider/review/back_slide_r157/native_render_C.json",
+      "native_render_sha256": "f872907498ad1d968842e9baf274b1d175eed4262c8ca0a8ed0effcf149ac2bd"
+    },
+    {
+      "index": 1,
+      "id": "standing_aim_1",
+      "label": "Forward right",
+      "candidate": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_1_R160A.blend",
+      "candidate_sha256": "39df61e667e04e4c272d4b408f3935ae42253ac13c0104e4c1e428f24a88d925",
+      "approved_lance_motion": false,
+      "reference_aim": 3,
+      "numeric_carry_pass": true,
+      "audit": "art/border_rider/review/all_eight_back_slide_r160/audit_1.json",
+      "backup": "C:\\CodexArtBackups\\border-rider\\all_eight_back_slide_r160\\Border_Rider_standing_aim_1_R160A.blend",
+      "backup_sha256": "39df61e667e04e4c272d4b408f3935ae42253ac13c0104e4c1e428f24a88d925",
+      "saved_audit_sha256": "138f15a350f3d276544ddc229462e5a294e9858d13f99bd2ba6b58ff2b2fce94",
+      "quarter_samples": 477,
+      "hard_hits": 0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "axis_step_deg": 0.39622174347449707
+    },
+    {
+      "index": 2,
+      "id": "standing_aim_2",
+      "label": "Right",
+      "candidate": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_2_R160A.blend",
+      "candidate_sha256": "e90d61eb52d6b52e8f5dd68d999e6de3eb89c58f4a62ae201645a5f0c135d4e9",
+      "approved_lance_motion": false,
+      "reference_aim": 3,
+      "numeric_carry_pass": true,
+      "audit": "art/border_rider/review/all_eight_back_slide_r160/audit_2.json",
+      "backup": "C:\\CodexArtBackups\\border-rider\\all_eight_back_slide_r160\\Border_Rider_standing_aim_2_R160A.blend",
+      "backup_sha256": "e90d61eb52d6b52e8f5dd68d999e6de3eb89c58f4a62ae201645a5f0c135d4e9",
+      "saved_audit_sha256": "0840c4c5a29daf0220ec4b559048e70b801795facb1b15234cd2a68434b8bd75",
+      "quarter_samples": 477,
+      "hard_hits": 0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "axis_step_deg": 0.39622174347449707
+    },
+    {
+      "index": 3,
+      "id": "standing_aim_3",
+      "label": "Rear right",
+      "candidate": "art/border_rider/review/far_right_clearance_r159/_work/Border_Rider_standing_aim_3_Back_Slide_R159D.blend",
+      "candidate_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+      "approved_lance_motion": true,
+      "record": "art/border_rider/review/far_right_clearance_r159/build_D_portable.json",
+      "native_render": "art/border_rider/review/far_right_clearance_r159/native_render_D.json",
+      "native_render_sha256": "6408956712b658e7f4869b8949b7d3e6b5168c722ac939ac53a8f111a5225682"
+    },
+    {
+      "index": 4,
+      "id": "standing_aim_4",
+      "label": "Rear (left turn)",
+      "candidate": "art/border_rider/review/directional_back_slide_r158/_work/Border_Rider_standing_aim_4_Back_Slide_R158D.blend",
+      "candidate_sha256": "dbc58ad633e04217c95fd387b29698936ec53afa658a7834d78bf911de1c20e4",
+      "approved_lance_motion": true,
+      "record": "art/border_rider/review/directional_back_slide_r158/build_standing_aim_4_D_portable.json",
+      "native_render": "art/border_rider/review/directional_back_slide_r158/native_render_standing_aim_4_D.json",
+      "native_render_sha256": "74daa71772f1cd9b9a6142b20e6c8f7a4f5c12b8daf1a6e392a934cd3a39c37c"
+    },
+    {
+      "index": 5,
+      "id": "standing_aim_5",
+      "label": "Rear left",
+      "candidate": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_5_R160A.blend",
+      "candidate_sha256": "48125249393aa32df994e8cd61ce4d9d6966acc0f95326b58f7e8b4053c02f42",
+      "approved_lance_motion": false,
+      "reference_aim": 4,
+      "numeric_carry_pass": true,
+      "audit": "art/border_rider/review/all_eight_back_slide_r160/audit_5.json",
+      "backup": "C:\\CodexArtBackups\\border-rider\\all_eight_back_slide_r160\\Border_Rider_standing_aim_5_R160A.blend",
+      "backup_sha256": "48125249393aa32df994e8cd61ce4d9d6966acc0f95326b58f7e8b4053c02f42",
+      "saved_audit_sha256": "8f8f398643c6f4d10944707e67ef7583149fc6b9efc2337c36f4b6b11ea6b67c",
+      "quarter_samples": 477,
+      "hard_hits": 0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "axis_step_deg": 0.8212399758943332
+    },
+    {
+      "index": 6,
+      "id": "standing_aim_6",
+      "label": "Left",
+      "candidate": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_6_R160A.blend",
+      "candidate_sha256": "5b2b094772d6f3e302f32915bfad018798cc00fee5e05f8ed94bbfb7b3980fe9",
+      "approved_lance_motion": false,
+      "reference_aim": 4,
+      "numeric_carry_pass": true,
+      "audit": "art/border_rider/review/all_eight_back_slide_r160/audit_6.json",
+      "backup": "C:\\CodexArtBackups\\border-rider\\all_eight_back_slide_r160\\Border_Rider_standing_aim_6_R160A.blend",
+      "backup_sha256": "5b2b094772d6f3e302f32915bfad018798cc00fee5e05f8ed94bbfb7b3980fe9",
+      "saved_audit_sha256": "3986870fc3f7cb763cbd2fcf801463ddf3661b557972181a0f4afee7d2d1deb8",
+      "quarter_samples": 477,
+      "hard_hits": 0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "axis_step_deg": 0.6391515528250337
+    },
+    {
+      "index": 7,
+      "id": "standing_aim_7",
+      "label": "Forward left",
+      "candidate": "art/border_rider/review/all_eight_back_slide_r160/_work/Border_Rider_standing_aim_7_R160A.blend",
+      "candidate_sha256": "2bf66515340f2376fd1352015e6baef4d9bb54342c35bef5d73d05c5f4eee6c0",
+      "approved_lance_motion": false,
+      "reference_aim": 4,
+      "numeric_carry_pass": true,
+      "audit": "art/border_rider/review/all_eight_back_slide_r160/audit_7.json",
+      "backup": "C:\\CodexArtBackups\\border-rider\\all_eight_back_slide_r160\\Border_Rider_standing_aim_7_R160A.blend",
+      "backup_sha256": "2bf66515340f2376fd1352015e6baef4d9bb54342c35bef5d73d05c5f4eee6c0",
+      "saved_audit_sha256": "750d357df9d6f81e43ec3028f3f7a102843f09de83617b728548d973103cff83",
+      "quarter_samples": 477,
+      "hard_hits": 0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "axis_step_deg": 0.44113581372199523
+    }
+  ],
+  "native_bank_manifest_sha256": "21cb5a8df462bc80e6fafbe12f2ffe33c4b6550f62d92f2477edf7c332fe6c7a",
+  "self_review_sha256": "1236b04911d9d9165ba6cd85f04d18fd1a3f67149c8cb3a22bb0f8f57fe496a0",
+  "media": [
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_full_front_quarter.gif",
+      "sha256": "2bb39dbdf3208f8af0a6848383728a9d604ffc847357adfaaf5c077ff9c9f3c5",
+      "frames": 40,
+      "duration_ms": 4000
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_full_front_quarter_peak.jpg",
+      "sha256": "108c69674e634102274b89c0f4d48d2243c26b74329209c4e3af938dd7dcce37"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_close_front_quarter.gif",
+      "sha256": "5daf5ae81c1bcecd9d25de897b67d1f12b4ca02eddadd5cc1bde4d0bd0a1387b",
+      "frames": 40,
+      "duration_ms": 4000
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_close_front_quarter_peak.jpg",
+      "sha256": "10e30ed6956beb7b8415eb0845b38758d780e783a40a36f9a9483aca9fc01abd"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_close_rear.gif",
+      "sha256": "20de1a9ef8c3c2e362fe77aedf6b7bee52fd9424ace30f6de78950aaf5e4bea3",
+      "frames": 40,
+      "duration_ms": 4000
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/eight_close_rear_peak.jpg",
+      "sha256": "45e2aedbd2026d674853e9e27f8b4b8a74973bae397a81cd343e765925e7cb75"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_0_front_quarter_decoded.jpg",
+      "sha256": "51bc43c4df18214a0c6c6d0b5212ca17a1166fc2201c26ed4bde3892602f8505"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_0_rear_decoded.jpg",
+      "sha256": "dc57afe0a766ee6bea60b2a770458f1117e9314fc6531f73ec03f8714105eab8"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_1_front_quarter_decoded.jpg",
+      "sha256": "627436d7f4b4b262f61b83834c2459c4de8fc6c7ca7771bc94832e85eb418273"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_1_rear_decoded.jpg",
+      "sha256": "9696a419a072d5496bb9cbd645d93c6f49217642a310fb39e3c3bfa6daa212a3"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_2_front_quarter_decoded.jpg",
+      "sha256": "e8437b37585a98e3e2bef5317fa91d4b83ea74fa57667389d98e988536cf623e"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_2_rear_decoded.jpg",
+      "sha256": "5ffe1ebc252d1ca7bc13b57ae450162461604f0e62dc9a273cf9fdd4b5ffbcc3"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_3_front_quarter_decoded.jpg",
+      "sha256": "c40983152fbbd44ffd491dc4c04074af5e4fe75e8916ad6cac1cad11b185f5f3"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_3_rear_decoded.jpg",
+      "sha256": "b2f019766ff5f9b142a73db7f9b3ae5481c39f714e15dd583916e2679e76ec97"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_4_front_quarter_decoded.jpg",
+      "sha256": "56f7e15a59166fae53f3347f2941a768f4f4319d47a5fb2292b523ef939a7900"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_4_rear_decoded.jpg",
+      "sha256": "7912550d81605e21721961c77b82737aef5bb7be2477c21aa66379164c78e6f9"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_5_front_quarter_decoded.jpg",
+      "sha256": "696baf15678c85a8d7a4adce0fa4f6e1753f23e363333242ce6575c59df3b43b"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_5_rear_decoded.jpg",
+      "sha256": "b597184e7ba470fd1f7c015fa07312c96647e6ea975e0bfb038b9499842cee62"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_6_front_quarter_decoded.jpg",
+      "sha256": "9c8159d6e0de3973b78bc0b606fa505f20c7cb7f55923d982ed463266732df10"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_6_rear_decoded.jpg",
+      "sha256": "e695d92054e71234d359eaa9d90f17d4ab6097647592b781ed6e5332cac303c4"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_7_front_quarter_decoded.jpg",
+      "sha256": "f926194e42d762e04783a75b4c40a00084c9796f2adee73544d420baf4a01179"
+    },
+    {
+      "file": "art/border_rider/review/all_eight_back_slide_r160/aim_7_rear_decoded.jpg",
+      "sha256": "a44a0f0eb44373aa7c1263a377da0a16a45dc4e5f127b0a2834c4cb82abfa7ba"
+    }
+  ],
+  "active_source": false,
+  "installed": false,
+  "free_native_physics": false,
+  "remaining": [
+    "Author verdict on five new carried-lance fits and combined bank",
+    "Recorded sling/cuff/cape/gear contacts",
+    "Riding, independent clocks, coats/shields/facings, layers/joins/export/runtime/install/live QA"
+  ],
+  "general_unit_owner": "Claude; Sol narrow author-directed review"
+}

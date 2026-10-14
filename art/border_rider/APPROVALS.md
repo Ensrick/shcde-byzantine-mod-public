@@ -15,3 +15,6 @@ shot's carried-lance placement and sliding motion across the back.
 ## 2026-10-13 - R158D rear-left-shot lance back slide
 
 Author: "It's looking good on the rear shot from the left". Only the shown complete stationary standing_aim_4 carried-lance placement and sliding motion is 3D-approved. Exact source commit042717e5b9, scene/GIF hashes and full author quote: [approval receipt](review/far_right_clearance_r159/rear_left_approval.json). Far-right correction remains separate. Recorded sling/cape/gear contacts, all other aims/riding/clocks/variants/export/install/live QA remain OPEN. Source/media unchanged; no active input or installation. Claude ownership retained.
+## 2026-10-13 - R159D far-right-shot lance back slide
+
+Author: "Good, let's keep that. Let's review all 8". Only the shown complete standing_aim_3 R159D carried-lance placement/sliding is 3D-approved. Exact committed source4079a68984, shown GIF and preview-manifest hashes: [approval receipt](review/all_eight_back_slide_r160/approval_R159.json). Approved forward R157C and rear-left R158D retained. Five new carries and combined all-eight review remain PROPOSED; recorded sling/cape/gear contacts and bank/export/install/live gates OPEN. Source/media unchanged; no active input or installation. Claude unit ownership retained.
