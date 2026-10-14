@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'combat_ready_slash_r17'))
 from common_r17 import *
 from build_r17 import Guard
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from motion_gate import complete_motion
 
 

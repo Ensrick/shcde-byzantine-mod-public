@@ -20,6 +20,12 @@ BODY_MAP = dict(Hips='hips', Spine='spine', Spine1='chest', Spine2='chest',
 ARM_MAP = dict(clavicle_r='chest', upperarm_r='upperarm.r', lowerarm_r='lowerarm.r', hand_r='hand.r')
 
 
+def grip_frame(source_slot, source_axis, native_hand, native_axis):
+    native_in_slot = source_slot.inverted() @ native_hand
+    alignment = (native_in_slot @ native_axis).rotation_difference(source_axis)
+    return native_in_slot, alignment
+
+
 def source_rows():
     assert sha(DONOR) == DONOR_SHA
     old_objects, old_actions = set(bpy.data.objects), set(bpy.data.actions)
@@ -65,15 +71,28 @@ def main():
     parser.add_argument('--reference', type=Path)
     parser.add_argument('--reference-sha')
     parser.add_argument('--timing-trace', type=Path)
+    parser.add_argument('--weapon-frames', type=Path)
+    parser.add_argument('--weapon-frames-sha')
+    parser.add_argument('--assets-reference', type=Path)
+    parser.add_argument('--assets-reference-sha')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     assert 0 < args.amplitude <= 1.
     assert sha(SOURCE) == SOURCE_SHA
     args.out.mkdir(parents=True, exist_ok=False)
     (args.out / 'build_chop.py').write_bytes(Path(__file__).read_bytes())
+    (args.out / 'arm_target.py').write_bytes(Path(__file__).with_name('arm_target.py').read_bytes())
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE), load_ui=False, use_scripts=False)
     scene, rig = bpy.context.scene, bpy.data.objects['Templar']
     frame(START)
-    ready, assets, limits = pose(rig), compact_assets(), prior.limits(rig)
+    ready, limits = pose(rig), prior.limits(rig)
+    if args.assets_reference:
+        assert sha(args.assets_reference) == args.assets_reference_sha
+        cached_assets = json.loads(args.assets_reference.read_text())
+        assert cached_assets['source_sha256'] == SOURCE_SHA and not cached_assets['source_original_asset_deficits']
+        assert sha(Path(cached_assets['candidate'])) == cached_assets['candidate_sha256']
+        assets = cached_assets['source_asset_hashes']
+    else:
+        assets = compact_assets()
     ready_world = {b.name: fit.world(rig, b).copy() for b in rig.pose.bones}
     for action in bpy.data.actions:
         action.use_fake_user = True
@@ -115,6 +134,41 @@ def main():
     guard = Guard(rig)
     guard.check()
     reference = donors[0]
+    arm_solver = None
+    weapon_reference = None
+    baseline_arm = None
+    if args.weapon_frames:
+        assert args.weapon_frames_sha and sha(args.weapon_frames) == args.weapon_frames_sha
+        weapon_reference = json.loads(args.weapon_frames.read_text())
+        assert weapon_reference['donor_sha256'] == DONOR_SHA and weapon_reference['dense']
+        assert weapon_reference['candidate_sha256'] == sha(args.weapon_frames.with_name('inspection_precloth.blend'))
+        assert weapon_reference['source_binding']['parent_bone'] == 'handslot.r'
+        assert len(weapon_reference['source']) == len(donors)
+        for index, row in enumerate(weapon_reference['source']):
+            assert row['frame'] == index * .25
+            assert np.abs(np.array(row['hand']) - np.array(donors[index]['hand.r'])).max() < 2e-6
+        axes = np.array([row['slot_local_axis'] for row in weapon_reference['source']])
+        assert np.ptp(axes, axis=0).max() < 1e-5, 'Source weapon is not rigid at its recorded grip'
+        assert np.abs(np.array(weapon_reference['target']['hand']) - np.array(ready_world[P + 'RightHand'])).max() < 2e-6
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from arm_target import ArmTarget
+        arm_solver = ArmTarget(rig, guard)
+        baseline_arm = arm_solver.solve(ready_world[P + 'RightHand'].translation, ready_world[P + 'RightHand'].to_quaternion())
+        guard.check()
+        assert baseline_arm['projected_position_error'] < 2e-5
+        restore(rig, ready)
+        source_slot = Matrix(weapon_reference['source'][0]['slot']).to_quaternion()
+        native_blade = Vector(weapon_reference['target']['hand_local_axis'])
+        slot_blade = Vector(weapon_reference['source'][0]['slot_local_axis'])
+        native_in_slot, grip_alignment = grip_frame(source_slot, slot_blade,
+            ready_world[P + 'RightHand'].to_quaternion(), native_blade)
+        source_reach = sum((reference[b].translation - reference[a].translation).length
+                           for a, b in (('upperarm.r', 'lowerarm.r'), ('lowerarm.r', 'hand.r')))
+        hand_ratio = sum(arm_solver.lengths) / source_reach
+        source_chest = reference['chest']
+        source_hand_local = source_chest.inverted() @ reference['hand.r'].translation
+        native_chest = ready_world[P + 'Spine2']
+        native_hand_offset = ready_world[P + 'RightHand'].translation - native_chest.translation
     timing_progress, timing_source = [0., .4, .5333333333333333, 1.], [0., 12., 18., 32.]
     timing_receipt = None
     if args.timing_trace:
@@ -130,6 +184,14 @@ def main():
         timing_source = [old[float(phase)] for phase in phases]
         steps = np.array([row['maximum_degrees'] for row in trace['rows']])
         assert np.isfinite(steps).all() and (steps >= 0).all()
+        if weapon_reference is not None:
+            def grip_rotation(phase):
+                x = min(128., max(0., phase * 4))
+                a, b = [weapon_reference['source'][index] for index in (math.floor(x), math.ceil(x))]
+                return Matrix(a['slot']).to_quaternion().slerp(Matrix(b['slot']).to_quaternion(), x % 1)
+            rotations = [grip_rotation(phase) for phase in timing_source]
+            blade_steps = [math.degrees(a.rotation_difference(b).angle) for a, b in zip(rotations, rotations[1:])]
+            steps = np.maximum(steps, np.minimum(blade_steps, 360 - np.array(blade_steps)))
         timing_progress = np.r_[0., np.cumsum(steps + .5)]
         timing_progress /= timing_progress[-1]
         assert timing_source[0] == 0 and timing_source[-1] == 32 and np.all(np.diff(timing_source) > 0)
@@ -167,14 +229,15 @@ def main():
             displacement = (row['hips'].translation - reference['hips'].translation) * ratio * args.amplitude
             hips.location = Vector(ready[hips.name]['location']) + pelvis_local_shift(rig, displacement)
             fit.update()
-            theta, phi = arm_angles(arm_reference, observed(row), previous_flexion)
-            previous_flexion = theta
-            orientation = Quaternion(hinge, theta * args.amplitude) @ Quaternion(abduction_axis, phi * args.amplitude) @ upper_local
-            fit.set_rotation(rig, rig.pose.bones[P + 'RightArm'],
-                             fit.world(rig, rig.pose.bones[P + 'RightShoulder']).to_quaternion() @ orientation)
-            rig.pose.bones[P + 'RightForeArm'].rotation_quaternion = (
-                Quaternion(ready[P + 'RightForeArm']['rotation']) @ Quaternion(Vector((0, 0, -1)),
-                (flex(observed(row)) - reference_flex) * args.amplitude))
+            if arm_solver is None:
+                theta, phi = arm_angles(arm_reference, observed(row), previous_flexion)
+                previous_flexion = theta
+                orientation = Quaternion(hinge, theta * args.amplitude) @ Quaternion(abduction_axis, phi * args.amplitude) @ upper_local
+                fit.set_rotation(rig, rig.pose.bones[P + 'RightArm'],
+                                 fit.world(rig, rig.pose.bones[P + 'RightShoulder']).to_quaternion() @ orientation)
+                rig.pose.bones[P + 'RightForeArm'].rotation_quaternion = (
+                    Quaternion(ready[P + 'RightForeArm']['rotation']) @ Quaternion(Vector((0, 0, -1)),
+                    (flex(observed(row)) - reference_flex) * args.amplitude))
             fit.update()
             lower_by = 0.
             raw_reach = {}
@@ -200,6 +263,24 @@ def main():
                         donor_frame=donor_phase, raw_reach=raw_reach, pelvis_lowering=lower_by,
                         error=str(error), pose=pose(rig)))
                     bpy.ops.wm.save_as_mainfile(filepath=str(args.out / 'rejected_leg.blend'), compress=True)
+                    raise
+            if arm_solver is not None:
+                x = min(128., max(0., donor_phase * 4))
+                left, right = [weapon_reference['source'][index] for index in (math.floor(x), math.ceil(x))]
+                slot = Matrix(left['slot']).to_quaternion().slerp(Matrix(right['slot']).to_quaternion(), x % 1)
+                envelope = math.sin(math.pi * donor_phase / 32)**2
+                hand_orientation = slot @ Quaternion().slerp(grip_alignment, envelope) @ native_in_slot
+                source_hand_delta = source_chest.to_quaternion() @ (
+                    row['chest'].inverted() @ row['hand.r'].translation - source_hand_local)
+                chest_now = fit.world(rig, rig.pose.bones[P + 'Spine2'])
+                body_turn = chest_now.to_quaternion() @ native_chest.to_quaternion().inverted()
+                hand_target = chest_now.translation + body_turn @ (native_hand_offset + source_hand_delta * hand_ratio)
+                try:
+                    arm_metric = arm_solver.solve(hand_target, hand_orientation)
+                except Exception as error:
+                    dump(args.out / 'rejected_arm.json', dict(frame=float(phase), donor_frame=donor_phase,
+                        target=list(hand_target), orientation=list(hand_orientation), error=str(error), pose=pose(rig)))
+                    bpy.ops.wm.save_as_mainfile(filepath=str(args.out / 'rejected_arm.blend'), compress=True)
                     raise
         try:
             metric = guard.check()
@@ -227,9 +308,10 @@ def main():
             for path, value in (('rotation_quaternion', rotation), ('location', bone.location), ('scale', bone.scale)):
                 put(keyed, f'pose.bones["{bone.name}"].' + path, value, float(phase))
         records.append(dict(frame=float(phase), donor_frame=donor_phase, anatomy=metric,
-                            pelvis_support_lowering=lower_by if START < phase < ACTIVE_END else 0.))
-        if phase % 30 == 0:
-            print('R27 CHOP KEYED', phase, flush=True)
+                            pelvis_support_lowering=lower_by if START < phase < ACTIVE_END else 0.,
+                            arm_target=arm_metric if arm_solver is not None and START < phase < ACTIVE_END else None))
+        if phase % 30 == 0 or START < phase < ACTIVE_END and phase % 5 == 0:
+            print('R27 CHOP KEYED', phase, arm_metric if arm_solver is not None and START < phase < ACTIVE_END else '', flush=True)
     action = prior.ac.write_keys(ACTION, rig, keyed)
     for name, bank in prop_keys.items():
         prior.ac.write_keys('Foot R27 | unchanged hand socket | ' + name, bpy.data.objects[name], bank)
@@ -250,6 +332,9 @@ def main():
         mounts=mounts, socket_constraints=sockets, maximum_mount_matrix_error=maximum_mount,
         raw_unadapted_leg_reach_red=first_raw_reach_failure,
         authored_bones=sorted(AUTHORED), samples=records, source_original_asset_deficits=deficits,
+        arm_target_baseline=baseline_arm, source_weapon_frame_sha256=args.weapon_frames_sha,
+        native_hand_travel_ratio=hand_ratio if arm_solver else None,
+        source_assets_reference_sha256=args.assets_reference_sha,
         donor=dict(path=str(DONOR), sha256=DONOR_SHA, action=CLIP, range=[0, 32], fps=30,
                    native_translation_spans=translations, pelvis_height_ratio=ratio,
                    time_map=[[float(source), float(START + phase * (ACTIVE_END - START))]

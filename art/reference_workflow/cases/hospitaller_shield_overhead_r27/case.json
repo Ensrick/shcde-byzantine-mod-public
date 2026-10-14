@@ -1,0 +1,86 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-14T22:24:43.657898+00:00",
+  "unit": "hospitaller",
+  "request": "Continue shielded attacks: complete overhead cut and recovery, with ON/OFF cloth review",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-mantle-head-r23-20261011\\alert_m\\inspection_frozen.blend",
+    "sha256": "1f7692b15fe2bc9f49f6755587a0bfce6f2c3b782eed5555b75da47d1ebd2f7b",
+    "reason": "R23 action-specific alert guard and fitted R11/R16 equipment; separate R26 run cloth approval does not approve this new motion"
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "1H_Melee_Attack_Chop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Original complete shielded Chop rendered and inspected; selected over UAL2 rising/continuation/spinning cuts. Stylized proportions and round shield differ from native fitted knight and Heater1.",
+    "evidence": [
+      "art/reference_workflow/cases/hospitaller_shield_attacks_r27/donor_chop",
+      "art/hospitaller/foot_attacks_r27/README.md"
+    ]
+  },
+  "allowed_changes": [
+    "New complete connected-body shielded overhead cut and recovery from current fitted ready",
+    "Source-informed pelvis/torso/shoulder and native fixed-length leg support",
+    "Native upper/forearm articulation carrying the real source grip-slot frame",
+    "Fresh action-specific physical cloth after equipped motion and pixel review"
+  ],
+  "protected_details": [
+    "R11 sword/shield proportions, original fitted finger and hand-relative equipment sockets",
+    "R16 materials, UVs, packed maps and native team palette",
+    "Original rest rig, limb lengths, native joint limits and prior actions",
+    "R26 run accepted-for-now checkpoint remains unchanged; its loop debt is not waived",
+    "No sprite, runtime, installation, game or desktop changes"
+  ],
+  "candidate": {
+    "path": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\body_i\\inspection_precloth.blend",
+    "sha256": "003c5594e975f70a122bc318dc547249c8454f4640fc998634db1fa60c9dd541"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    "art/hospitaller/foot_attacks_r27/motion_checkpoint.json"
+  ],
+  "measurements": [],
+  "visual_review": {
+    "status": "BODY-ONLY SELF-REVIEW; CLOTH AND AUTHOR PENDING",
+    "candidate_sha256": "003c5594e975f70a122bc318dc547249c8454f4640fc998634db1fa60c9dd541",
+    "reviewer": "Codex root self-review; not independent",
+    "coverage": "All41 supplied native phases in all6 views; source render and chronology inspected.",
+    "sheets": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\body_i_review_sheets\\sheets.json",
+    "sheets_sha256": "a4b4f63e3b190914b69728263175c76af00604c8ec9334602aba3f7a99e3ef63",
+    "observations": [
+      "Blade lifts on the sword side and descends to a low guard; shield remains supported.",
+      "Explicit arm recovery removes the isolated58.62deg final reset; original fitted grip retained."
+    ],
+    "limitations": [
+      "Modest head-side preparation, not a deep behind-head windup or exact donor technique.",
+      "Blade-axis calibration regression is not a complete cutting-edge-plane fidelity proof.",
+      "No new cloth baked or ON/OFF garment review; no action joins or game cadence proof."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": null,
+    "evidence": null
+  }
+}
