@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Codex single-agent actual visual self-review",
+  "status": "SELF-REVIEWED; author verdict pending",
+  "scene_sha256": "d1f907d30e2a3ce805f8a03623e9987859569a5b702af9ff56a87e49927e87fd",
+  "actually_opened_complete_decoded_pages": [
+    "close_decoded_00.jpg", "close_decoded_18.jpg", "close_decoded_36.jpg",
+    "quarter_decoded_00.jpg", "quarter_decoded_18.jpg", "quarter_decoded_36.jpg",
+    "whole_decoded_00.jpg", "whole_decoded_18.jpg", "whole_decoded_36.jpg"
+  ],
+  "other_actually_opened_images": [
+    "clasp_before_after.jpg",
+    "_work/preview_A/after_front_000.png", "_work/preview_A/after_side_000.png", "_work/preview_A/after_front_040.png",
+    "_work/surface_B/close/000.png", "_work/surface_B/quarter/000.png", "_work/surface_B/close/040.png", "_work/surface_B/quarter/040.png",
+    "_work/native_review_C/close/000.png", "_work/native_review_C/quarter/000.png", "_work/native_review_C/close/020.png"
+  ],
+  "coverage": "All50 decoded source-time frames and native endpoint in each of three saved-candidate views,153 inspected panels; matched before/after0.5/1.0s and native full-resolution close stills. Ordered decoded images inspected, not real-time playback.",
+  "observed": "C clasp has a visibly shallower edge, follows the local armor smoothly through the turn and recovery, and is no longer the thick, oblique protruding half-disk seen in the F baseline. Original shoulder skin correction, body action, cuff/hand silhouette and source cape/plume remain consistent in inspected views. Its face becomes edge-on naturally during the turn. Existing gold reflections remain; no material/color edit.",
+  "checks": "checks.json: actual401 saved quarter-frame poses, original F torso evaluation exact, original meshes/UV/materials/actions/physics retained, zero sampled actual clasp-torso triangle crossings, transform fidelity6.03e-7. state_readback.json119 protected object contents identical.",
+  "limitations": "Rigid disk over curved/engraved armor; finite back-face ray clearances3.20..16.06mm, not claimed as universal zero-gap flushness or continuous collision proof. One complete action/outfit only. Other native source fittings, author verdict, sprite export and complete first-game installation remain pending.",
+  "game_installation": "UNCHANGED"
+}

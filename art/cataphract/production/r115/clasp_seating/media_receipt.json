@@ -1,0 +1,111 @@
+{
+  "scene_sha256": "d1f907d30e2a3ce805f8a03623e9987859569a5b702af9ff56a87e49927e87fd",
+  "clips": [
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/clasp_seating_close.mp4",
+      "sha256": "76159fac895ddbaeb100ea9f7d45c779e47ffd373b81e05c44c6fb6f10476945",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/clasp_seating_quarter.mp4",
+      "sha256": "7e2eb9f33fe3ab0c3da26a3b02179e10ba2413b75d815231c7e05dc9eb261d90",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/clasp_seating_whole.mp4",
+      "sha256": "c234058b9dc93139ad50740e80ab16f66af456a488fa32c9d17d9d0e78341120",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    }
+  ],
+  "pages": [
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/close_decoded_00.jpg",
+      "sha256": "4b64b352e5bd6a586e91c86ccb7fe7ed43432519126a4bdb6f563eccff945080",
+      "view": "close",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/close_decoded_18.jpg",
+      "sha256": "9815c69a5fe785a40e91cb446a65ef67f9099d865ffa687f68e21db85cdca2fa",
+      "view": "close",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/close_decoded_36.jpg",
+      "sha256": "1a8f6277ea86cef028803ffca954059d2e2ecfb60f48e6ad28cfd1c1ef1e46ae",
+      "view": "close",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/quarter_decoded_00.jpg",
+      "sha256": "299ee62316850013148f4c0141b6a7f87a368dc17924ea4da0d251304faaa492",
+      "view": "quarter",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/quarter_decoded_18.jpg",
+      "sha256": "4b1fecde1ad9850b55780d3d42e73eb37c0572b8fdf27338c7eb8fbf5f0577c1",
+      "view": "quarter",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/quarter_decoded_36.jpg",
+      "sha256": "6b8622fceed5a92a7ac6065ffabb0a8ef729e4e74da36d22dc35b836eaf24e68",
+      "view": "quarter",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/whole_decoded_00.jpg",
+      "sha256": "a56ebbb094ba55afcc0afcd0b3d1422a4b1a8560a0a939dbef4b41d4bb177e65",
+      "view": "whole",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/whole_decoded_18.jpg",
+      "sha256": "f140ab023d330e1fd1d0852d95cf612ee58b42253e1c2cd68f2920064aef48ce",
+      "view": "whole",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/clasp_seating/whole_decoded_36.jpg",
+      "sha256": "6866fd840ca2610d9e177fb9b8285cdd4638f9b6f09815389786a5f270761a20",
+      "view": "whole",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    }
+  ],
+  "before_after_sha256": "644fd0f5618e2a4c107e8183c36a4d10296c564726a6c0b7fbaf6b58a2707bbe",
+  "scope": "Complete native source action, actual decoded views; self-review/author acceptance separate"
+}
