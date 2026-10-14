@@ -86,8 +86,10 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
   (Crossbowman, Spearman, Skirmisher, Archer, Bedouin Healer, Fire Thrower, Horse Archer, Knight, Swordsman,
   Pikeman) with the native editor tool, then 12 Vanguards and 3 of every other Byzantine key the installed plugins
   offer (UnitCatalog: Sentinel, Fire Siphoner, Cataphract, Icon Bearer, three Varangian loadouts; editor-menu
-  externals: Hoplite, Border Rider), alternating players 1 and 2, around the game tile at the screen centre (the
-  Byzantine units nearest, so they are drawn). Arming is the author's route: the "Place Byzantine Troops" tab's
+  externals: Hoplite, Border Rider), all for player 1, around the game tile at the screen centre (the
+  Byzantine units nearest, so they are drawn). One player since run-20261014-112630: players 1 and 2 on tiles
+  1-6 apart fought, units died, later placements reused their slots and the fight loaded the later frames; the
+  readbacks are keyed by the created unit and its global id, so a reused slot reads as gone. Arming is the author's route: the "Place Byzantine Troops" tab's
   own Click handler (`EditorPanel.OnByzantineClick`), then each unit tile's own Click handler
   (`EditorPanel.OnTile`), so the tile's precondition (`UnitSprites.Covers` / `ExternalAction.Ready`), `Place` /
   `TryArm` and the armed editor-cursor ghost all run. Only if the tab cannot be opened: the tile body with the same

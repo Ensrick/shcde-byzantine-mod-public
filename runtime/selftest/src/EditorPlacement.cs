@@ -46,6 +46,7 @@ namespace ByzantineSelfTest
         public int UnitId;
         public int Chimp;
         public int OwnerArg;
+        public int Global = -1;   // r_GlobalId read when the placement window closes; a slot holding another global later is a different unit
         public int TileX, TileY;
         public double AtMs;
         public bool Rendered;

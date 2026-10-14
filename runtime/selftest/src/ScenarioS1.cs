@@ -8,7 +8,7 @@
 //      profile (BZSTAT kind=profile): configured native/target HP and speed per exact key, the live carrier
 //      defaults, the approved HP, the RosterBalance config switches, and the reference defaults (Crossbowman,
 //      Spearman, Knight, Horse Archer).
-//   2. Places, one per settle window, alternating editor players 1 and 2, on tiles around the game tile at the
+//   2. Places, one per settle window, all for editor player 1, on tiles around the game tile at the
 //      screen centre (GameMap.ScreenCentreTileX/Y: the Byzantine units on the nearest tiles, so they are drawn and
 //      their art is realized, as under the author's mouse):
 //        stock references first (3 each): Crossbowman, Spearman, Skirmisher, Archer, Healer (Bedouin, the Icon
@@ -96,6 +96,7 @@ namespace ByzantineSelfTest
             public uint MaxHp, Hp;
             public int Speed348 = -1, Speed346 = -1, Bonus2BA = -1, Ai2BC = -1, PathFlags = -1, F2B8 = -1, Walk408 = -1;
             public string Key;
+            public string Gone;   // the slot no longer holds the placed global (died or removed; the slot may be reused)
             public int KeyGlobal;
             public int ShieldBank = -1;
             public bool Rendered;
@@ -121,8 +122,10 @@ namespace ByzantineSelfTest
         private string _layoutDetail;
         private int _ticksAtFirstPlacement = -1, _ticksAtB, _waitTicks0;
         private float _waitStart, _tabStart;
-        private readonly Dictionary<int, Readback> _a = new Dictionary<int, Readback>();
-        private readonly Dictionary<int, Readback> _bRead = new Dictionary<int, Readback>();
+        // Keyed by the created unit, not its slot: a slot freed by a dead unit is reused by a later placement
+        // (run-20261014-112630: #26 Swordsman got slot 8 of the dead #7 Skirmisher), so slot keys overwrote each other.
+        private readonly Dictionary<CreatedUnit, Readback> _a = new Dictionary<CreatedUnit, Readback>();
+        private readonly Dictionary<CreatedUnit, Readback> _bRead = new Dictionary<CreatedUnit, Readback>();
         private int _cx = -1, _cy = -1;
         private string _centerDetail;
 
@@ -376,7 +379,10 @@ namespace ByzantineSelfTest
                         StockMapper = item.StockMapper,
                         Variant = item.Variant,
                         Owner = item.Owner,
-                        Player = 1 + (i % 2),
+                        // One player: run-20261014-112630 alternated players 1 and 2 on tiles 1-6 apart; they fought for
+                        // the whole run, units died, their slots were reused, and the growing fight loaded the frames of
+                        // the later (Byzantine) placement windows. Units of one player do not fight each other.
+                        Player = 1,
                     });
                 }
             }
@@ -492,6 +498,9 @@ namespace ByzantineSelfTest
             {
                 try { u.Rendered = unitsApi.IsRendered(u.UnitId); } catch { u.Rendered = false; }
                 if (u.Rendered) p.RenderedUnits++;
+                object gate = _run.EngineLock ?? new object();
+                lock (gate)
+                    if (unitsApi.TryGetUnitById(u.UnitId, out GameUnit* g) && g != null) u.Global = (int)g->r_GlobalId;
             }
 
             foreach (var f in SelfTestDriver.FramesSince(p.FrameIndex0, out _).Where(f => f.Window == index))
@@ -530,7 +539,7 @@ namespace ByzantineSelfTest
                 if (hit != null) { p.PlacedLogSeen = true; p.PlacedLog = $"[{hit.Source}] {hit.Text}"; }
             }
 
-            var unitList = string.Join(";", p.Units.Select(u => $"{u.UnitId}:{(eChimps)u.Chimp}:p{u.OwnerArg}{(u.Rendered ? ":drawn" : "")}"));
+            var unitList = string.Join(";", p.Units.Select(u => $"{u.UnitId}:g{u.Global}:{(eChimps)u.Chimp}:p{u.OwnerArg}{(u.Rendered ? ":drawn" : "")}"));
             Ev.Bz("summary", p.Error != null || p.OverLimit > 0 || p.Worst > _stallMs, "topic", "placement", "i", index, "label", p.Item.Label, "group", p.Item.Group, "key", p.Item.ExpectedKey ?? "stock",
                 "player", p.Item.Player, "tile", $"{p.Item.X},{p.Item.Y}", "screen_centre", $"{_cx},{_cy}", "start_utc", p.StartUtc, "route", p.Route, "button_route", p.ButtonRoute,
                 "fallback", p.Fallback, "refused", p.Refused ?? "-", "armed", p.Armed, "mapper", p.Mapper,
@@ -553,7 +562,7 @@ namespace ByzantineSelfTest
 
         // ------------------------------------------------------------------ 3. readback
 
-        private void ReadAll(Dictionary<int, Readback> into, string phase)
+        private void ReadAll(Dictionary<CreatedUnit, Readback> into, string phase)
         {
             var units = GameUnitManagerAPI.Instance;
             foreach (var p in _placements)
@@ -573,6 +582,11 @@ namespace ByzantineSelfTest
                             r.Alive = (int)g->r_AliveState;
                             r.MaxHp = g->r_MaxHealth;
                             r.Hp = g->r_CurrentHealth;
+                            if (u.Global >= 0 && r.Global != u.Global)
+                            {
+                                r.Found = false;
+                                r.Gone = $"gone: slot {u.UnitId} holds global {r.Global}, placed global {u.Global} (died or removed)";
+                            }
                             if (_layoutOk)
                             {
                                 byte* raw = (byte*)g;
@@ -607,9 +621,9 @@ namespace ByzantineSelfTest
                             else r.HpBasis = "unknown (roster config unreadable)";
                         }
                     }
-                    into[u.UnitId] = r;
+                    into[u] = r;
                     string mismatch = Mismatch(p, r);
-                    Ev.Bz("sight", mismatch != null, "src", "editor-selftest", "phase", phase, "label", p.Item.Label, "unit", u.UnitId, "global", r.Global,
+                    Ev.Bz("sight", mismatch != null, "src", "editor-selftest", "phase", phase, "label", p.Item.Label, "unit", u.UnitId, "global", r.Global, "placed_global", u.Global, "gone", r.Gone ?? "-",
                         "found", r.Found, "carrier", ((eChimps)r.Chimp).ToString(), "owner", r.Owner, "planned_player", p.Item.Player, "alive", r.Alive,
                         "key", r.Key ?? "none", "expect_key", p.Item.ExpectedKey ?? "none", "max_hp", r.MaxHp, "hp", r.Hp, "default_hp", r.DefaultHp,
                         "exp_max_hp", r.ExpectedMaxHp, "writer_ratio_max_hp", r.RatioMaxHp, "hp_basis", r.HpBasis ?? "-",
@@ -623,7 +637,7 @@ namespace ByzantineSelfTest
         private static string Mismatch(Placement p, Readback r)
         {
             var m = new List<string>();
-            if (!r.Found) return "unit not found";
+            if (!r.Found) return r.Gone ?? "unit not found";
             if (p.Item.ExpectedChimp >= 0 && r.Chimp != p.Item.ExpectedChimp) m.Add("carrier");
             if (r.Owner != p.Item.Player) m.Add("owner");
             if (!string.Equals(r.Key, p.Item.ExpectedKey, StringComparison.Ordinal)) m.Add("key");
@@ -685,7 +699,9 @@ namespace ByzantineSelfTest
                     if (p.Units.Count != 1) { bad.Add($"#{p.Item.Index}: {p.Units.Count} units created"); continue; }
                     var u = p.Units[0];
                     if (first.ExpectedChimp >= 0 && u.Chimp != first.ExpectedChimp) bad.Add($"#{p.Item.Index}: carrier {(eChimps)u.Chimp}, expected {(eChimps)first.ExpectedChimp}");
-                    if (_a.TryGetValue(u.UnitId, out var r) && r.Owner != p.Item.Player) bad.Add($"#{p.Item.Index}: owner {r.Owner}, planned {p.Item.Player}");
+                    if (u.OwnerArg != p.Item.Player) bad.Add($"#{p.Item.Index}: created for player {u.OwnerArg}, planned {p.Item.Player}");
+                    else if (_a.TryGetValue(u, out var r) && !r.Found) bad.Add($"#{p.Item.Index}: {r.Gone ?? "unit not found"} at the readback after the placements");
+                    else if (_a.TryGetValue(u, out r) && r.Owner != p.Item.Player) bad.Add($"#{p.Item.Index}: owner {r.Owner} at the readback, planned {p.Item.Player}");
                 }
                 string routes = string.Join(" | ", list.Select(p => p.Route).Distinct());
                 if (bad.Count == 0) Ev.Pass(name + ": placement creates the unit", $"{list.Count}/{list.Count} placements, one {(first.ExpectedChimp >= 0 ? ((eChimps)first.ExpectedChimp).ToString() : "unit")} each for the planned player; route {routes}");
@@ -713,9 +729,9 @@ namespace ByzantineSelfTest
                 else if (placedUnits.Count == 0) Ev.Skip(name + ": " + what, "no unit was placed");
                 else
                 {
-                    var wrong = placedUnits.Where(x => !_a.TryGetValue(x.u.UnitId, out var r) || !string.Equals(r.Key, first.ExpectedKey, StringComparison.Ordinal))
-                        .Select(x => $"unit {x.u.UnitId} key {(_a.TryGetValue(x.u.UnitId, out var r2) ? r2.Key ?? "none" : "unread")}").ToList();
-                    if (wrong.Count == 0) Ev.Pass(name + ": " + what, $"{placedUnits.Count}/{placedUnits.Count} units read back right after the placements");
+                    var wrong = placedUnits.Where(x => !_a.TryGetValue(x.u, out var r) || !r.Found || !string.Equals(r.Key, first.ExpectedKey, StringComparison.Ordinal))
+                        .Select(x => !_a.TryGetValue(x.u, out var r2) ? $"unit {x.u.UnitId} unread" : !r2.Found ? $"unit {x.u.UnitId}: {r2.Gone ?? "not found"}" : $"unit {x.u.UnitId} key {r2.Key ?? "none"}").ToList();
+                    if (wrong.Count == 0) Ev.Pass(name + ": " + what, $"{placedUnits.Count}/{placedUnits.Count} units read back after all placements");
                     else Ev.Fail(name + ": " + what, string.Join("; ", wrong));
                 }
 
@@ -739,7 +755,7 @@ namespace ByzantineSelfTest
                     var seen = new SortedSet<string>(StringComparer.Ordinal);
                     foreach (var x in placedUnits)
                     {
-                        if (!_bRead.TryGetValue(x.u.UnitId, out var r) || !r.Found) { wrongHp.Add($"unit {x.u.UnitId} not read back"); continue; }
+                        if (!_bRead.TryGetValue(x.u, out var r) || !r.Found) { wrongHp.Add($"unit {x.u.UnitId} not read back{(r?.Gone != null ? ": " + r.Gone : "")}"); continue; }
                         seen.Add($"{r.MaxHp} (default {r.DefaultHp})");
                         if (r.MaxHp == r.ExpectedMaxHp) continue;
                         string why = r.RatioMaxHp >= 0 && r.MaxHp == r.RatioMaxHp
@@ -755,7 +771,7 @@ namespace ByzantineSelfTest
                 }
             }
 
-            // Vanguard shield banks (two players, several banks).
+            // Vanguard shield banks (one player since run-20261014-112630, several banks).
             var vanguards = _bRead.Values.Where(r => r.Key == "byzantine:vanguard").ToList();
             if (vanguards.Count > 0)
             {
