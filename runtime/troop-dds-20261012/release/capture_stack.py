@@ -19,6 +19,12 @@ ORIGINAL_SHA = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064
 AUTHORIZATION_SHA = 'beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6'
 RUNTIME_LOG_AUTHORIZATION_SHA = '87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8'
 GENERATED_AUTHORIZATION_SHA = '1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd'
+LATE_AUTHORIZATION_SHA = 'acbb9f1a3b03424eec07eb46342a74e56cd1ad7e0ed0aaac00181a45641ba7df'
+LATE_RECEIPTS = ((
+ 'runtime/abi/receipts/20261013-155247.json', '2acf0eec08a47f54ddeeac0f96e2bf662863136205e93b840ab2300733ff5ad5',
+ '0.2.3', 'abfb7d063e1fec54e92667874089870f6b0d8337', 'BepInEx/plugins/LandscapeAnimals/', 17), (
+ 'runtime/abi/receipts/20261013-160902.json', '7e1c37c2dbfb74955ff49402803ca3130583a57d3c384e6aab509da19b644fc1',
+ '0.1.2', '451e729425e8e3a2891da1d3592c6ef95fe4e837', 'BepInEx/plugins/ByzantineRawhide/', 2))
 RECEIPT_SHA = '9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968'
 SCHEMA = 'troop_dds_installation_stack_baseline/1'
 EXECUTABLE = {'.dll', '.exe', '.so', '.dylib'}
@@ -195,7 +201,102 @@ def original_context(original):
     return index, protected, stack, art
 
 
+def late_predecessor(value):
+    require(value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/4'
+            and value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA, 'Late authorization schema/original differs')
+    raw = value['previousReviewedAuthorizationUTF8']
+    require(value['previousReviewedAuthorizationSHA256'] == GENERATED_AUTHORIZATION_SHA
+            and hashlib.sha256(raw.encode('utf-8')).hexdigest() == GENERATED_AUTHORIZATION_SHA,
+            'Exact previous schema3 authorization differs')
+    prior = json.loads(raw)
+    require(set(value) == set(prior) | {'lateCommittedInstalls'}, 'Late authorization fields differ')
+    for name in prior:
+        if name not in ('schema', 'previousReviewedAuthorizationSHA256', 'previousReviewedAuthorizationUTF8'):
+            require(value[name] == prior[name], 'Previous19/log/generated field changed: ' + name)
+    reviewed_runtime_logs(prior, GENERATED_AUTHORIZATION_SHA)
+    reviewed_generated(prior, GENERATED_AUTHORIZATION_SHA)
+    return prior
+
+
+def late_install_changes(value):
+    prior = late_predecessor(value)
+    installs = value['lateCommittedInstalls']
+    require(type(installs) is list and len(installs) == 2, 'Only two exact committed late installs permitted')
+    previous = {r['target']: r['afterSHA256'] for r in prior['allowedChanges']}
+    rawhide_before = {'BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll':
+        '518b03f61c150410332d83a04220bc0383cfa38d4618567b54ba08c939a0fb46',
+        'BepInEx/plugins/ByzantineRawhide/info.json': '9af39839e4102faea8867dc39359e00fee48ef2c615d1059bc7048810f46eb4b'}
+    result = []
+    for item, (path, digest, version, commit, prefix, count) in zip(installs, LATE_RECEIPTS):
+        require(set(item) == {'sourceReceipt', 'sourceReceiptUTF8', 'version', 'sourceCommit', 'allowedChanges'}
+                and item['sourceReceipt'] == {'path': path, 'sha256': digest}
+                and item['version'] == version and item['sourceCommit'] == commit,
+                'Late receipt/version/commit declaration differs')
+        raw = item['sourceReceiptUTF8']
+        require(isinstance(raw, str) and hashlib.sha256(raw.encode('utf-8')).hexdigest() == digest,
+                'Exact late committed receipt bytes differ')
+        receipt = json.loads(raw)
+        require(receipt['schema'] == 'byzantine_abi_migration_install/1'
+                and receipt['toolsCommit'] == 'e29b436ddc5c2449df1d9f5fc9a74739c6dadd07'
+                and receipt['seSha256'].lower() == 'b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780'
+                and type(receipt['abicheckAfterExit']) is int and receipt['abicheckAfterExit'] == 0
+                and receipt['gameStarted'] is False, 'Late committed install identity/exit differs')
+        entries = receipt['newFiles']; rows = item['allowedChanges']
+        require(type(entries) is list and type(rows) is list and len(entries) == len(rows) == count
+                and len({r['target'].casefold() for r in rows}) == count, 'Late exact target count/set differs')
+        for row, entry in zip(rows, entries):
+            target = entry['target']; relative(target)
+            require(target.startswith(prefix) and target in (previous if prefix.endswith('LandscapeAnimals/') else rawhide_before),
+                    'Late foreign/extra target refused')
+            before = previous.get(target, rawhide_before.get(target))
+            expected = {'target': target, 'beforeSHA256': before, 'afterSHA256': entry['sha256'].lower(),
+                        'sourceInputSHA256': entry['inputSha256'].lower(), 'sourceCommit': commit, 'version': version}
+            require(row == expected and entry['version'] == version and entry['sourceCommit'] == commit,
+                    'Late target/source/before/after differs')
+            require(all(re.fullmatch('[0-9a-f]{64}', row[k]) for k in ('beforeSHA256','afterSHA256','sourceInputSHA256')),
+                    'Late digest grammar differs')
+            result.append(row)
+    require(len(result) == 19 and len({r['target'].casefold() for r in result}) == 19, 'Late target union differs')
+    return result
+
+
+def validate_current_delta(old_protected, old_stack, art, current_protected, current_stack,
+                           allowed, runtime_logs=(), configs=(), logs=(), late=()):
+    if not late:
+        return validate_delta(old_protected, old_stack, art, current_protected, current_stack, allowed, runtime_logs, configs, logs)
+    require(len(late) == 19 and len({r['target'] for r in late}) == 19, 'Late exact target scope differs')
+    predecessor_protected, predecessor_stack = current_protected.copy(), current_stack.copy()
+    for row in late:
+        target = row['target']
+        require(current_protected.get(target) == row['afterSHA256'], 'Late installed protected hash differs: ' + target)
+        if target in current_stack:
+            require(current_stack[target] == row['afterSHA256'], 'Late installed native hash differs: ' + target)
+            predecessor_stack[target] = row['beforeSHA256']
+        predecessor_protected[target] = row['beforeSHA256']
+    # The original validator still proves the exact19 rows, log/config identities,
+    # all original art, provider DLLs, core and other native paths in this predecessor.
+    result = validate_delta(old_protected, old_stack, art, predecessor_protected, predecessor_stack,
+                            allowed, runtime_logs, configs, logs)
+    effective = {r['target']: {'target':r['target'],'beforeSHA256':r['beforeSHA256'],'afterSHA256':r['afterSHA256']} for r in allowed}
+    for row in late:
+        effective[row['target']] = {'target': row['target'], 'beforeSHA256': old_protected[row['target']], 'afterSHA256': row['afterSHA256']}
+    final = {p: r for p,r in effective.items() if r['beforeSHA256'] != r['afterSHA256']}
+    actual = {p: {'target':p,'beforeSHA256':h,'afterSHA256':current_protected[p]} for p,h in old_protected.items() if h != current_protected[p]}
+    expected = final | {r['target']: {k:r[k] for k in ('target','beforeSHA256','afterSHA256')} for r in (*configs,*logs)}
+    require(actual == expected and set(current_stack) == set(old_stack), 'Unlisted late protected/native drift')
+    require(all(current_stack[p] == current_protected[p] for p in current_stack if p in current_protected), 'Late protected/native disagreement')
+    result.update(lateCommittedInstalls=2, lateCommittedTargets=19,
+                  lateCommittedChangedFiles=sum(r['beforeSHA256']!=r['afterSHA256'] for r in late),
+                  lateCommittedChanges=[{k:r[k] for k in ('target','beforeSHA256','afterSHA256','sourceInputSHA256','version','sourceCommit')} for r in late],
+                  currentAllowedInstalledTargets=len(effective),currentActualChangedFiles=len(final),
+                  currentUnchangedAuthorizedTargets=len(effective)-len(final),currentActualProtectedChangedFiles=len(actual),
+                  currentChanges=[final[p] for p in sorted(final)])
+    return result
+
+
 def reviewed_runtime_logs(value, expected):
+    if expected == LATE_AUTHORIZATION_SHA:
+        return reviewed_runtime_logs(late_predecessor(value), GENERATED_AUTHORIZATION_SHA)
     require(value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA, 'Unreviewed authorization original context')
     if expected == GENERATED_AUTHORIZATION_SHA:
         require(value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/3', 'Generated authorization schema differs')
@@ -231,10 +332,14 @@ def reviewed_runtime_logs(value, expected):
 
 
 def authorization_context(repo, path, expected):
-    require(expected in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA) and sha(path) == expected, 'Unreviewed authorization hash')
+    require(expected in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA, LATE_AUTHORIZATION_SHA) and sha(path) == expected, 'Unreviewed authorization hash')
     value = read(path)
     reviewed_runtime_logs(value, expected)
     reviewed_generated(value, expected)
+    if expected == LATE_AUTHORIZATION_SHA:
+        late_install_changes(value)
+        for item in value['lateCommittedInstalls']:
+            require(sha(within(repo, item['sourceReceipt']['path'])) == item['sourceReceipt']['sha256'], 'Current late receipt bytes changed')
     receipt = value['sourceReceipt']
     require(receipt['sha256'] == RECEIPT_SHA, 'Source receipt pin changed')
     receipt_path = within(repo, receipt['path'])
@@ -268,6 +373,8 @@ def generated_config_bytes(row):
 
 
 def reviewed_generated(value, expected):
+    if expected == LATE_AUTHORIZATION_SHA:
+        return reviewed_generated(late_predecessor(value), GENERATED_AUTHORIZATION_SHA)
     if expected != GENERATED_AUTHORIZATION_SHA:
         require(not value.get('allowedGeneratedConfigChanges') and not value.get('allowedExistingRuntimeLogReplacements'),
                 'Historical authorization cannot grant generated replacements')
@@ -507,7 +614,7 @@ def validate_context(original, current=None, expected=None):
                             ('source-receipt.json', 'sourceReceiptSHA256'), ('journal.jsonl', 'journalSHA256'),
                             ('original-owned-identity.json', 'originalOwnedIdentitySHA256')):
             require(sha(root / name) == value[field], 'Current context bound artifact changed: ' + name)
-        require(value['reviewedAuthorizationSHA256'] in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA)
+        require(value['reviewedAuthorizationSHA256'] in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA, LATE_AUTHORIZATION_SHA)
                 and value['sourceReceiptSHA256'] == RECEIPT_SHA, 'Unreviewed current drift evidence')
         selected = dictionaries(read(root / 'executable-stack.json'))
         protected = dictionaries(read(root / 'protected-inventory.json'))
@@ -522,7 +629,8 @@ def validate_context(original, current=None, expected=None):
         validate_runtime_log_evidence(root, value, runtime_logs)
         configs, logs = reviewed_generated(authorization, value['reviewedAuthorizationSHA256'])
         validate_generated_evidence(root, value, configs, logs)
-        drift = validate_delta(old_protected, old_stack, art, protected, selected, authorization['allowedChanges'], runtime_logs, configs, logs)
+        late = late_install_changes(authorization) if value['reviewedAuthorizationSHA256'] == LATE_AUTHORIZATION_SHA else ()
+        drift = validate_current_delta(old_protected, old_stack, art, protected, selected, authorization['allowedChanges'], runtime_logs, configs, logs, late)
         require(read(root / 'drift.json') == drift and len(selected) == value['executableFiles']
                 and len(protected) == value['protectedFiles'], 'Current drift/count mismatch')
         records = value['records']
@@ -564,9 +672,13 @@ def capture(args):
     auth, receipt = authorization_context(repo, authorization, args.authorization_sha)
     runtime_logs = reviewed_runtime_logs(auth, args.authorization_sha)
     configs, logs = reviewed_generated(auth, args.authorization_sha)
+    late = late_install_changes(auth) if args.authorization_sha == LATE_AUTHORIZATION_SHA else ()
     identity = owned_identity(repo, old_index, art)
     journal = within(game, 'BepInEx/byzantine-install-journal.jsonl')
     provenance = {str(p): fingerprint(p) for p in (authorization, receipt, journal, Path(__file__).resolve(), original / 'index.json')}
+    for item in auth.get('lateCommittedInstalls', ()):
+        source = within(repo, item['sourceReceipt']['path'])
+        provenance[str(source)] = fingerprint(source)
     for row in runtime_logs:
         log = within(game, row['target'])
         provenance[str(log)] = runtime_log_file(log, row)
@@ -592,7 +704,7 @@ def capture(args):
         require(members == set(old_stack), 'Complete native executable path set changed')
         native_before = {p: fingerprint(within(game, p)) for p in sorted(members)}
         current_stack = {p: r['sha256'] for p, r in native_before.items()}
-        drift = validate_delta(old_protected, old_stack, art, current_protected, current_stack, auth['allowedChanges'], runtime_logs, configs, logs)
+        drift = validate_current_delta(old_protected, old_stack, art, current_protected, current_stack, auth['allowedChanges'], runtime_logs, configs, logs, late)
         for row in runtime_logs:
             require(runtime_log_file(within(game, row['target']), row) == protected_before[row['target']], 'Runtime log initial fingerprint changed')
         for row in (*configs, *logs):

@@ -326,9 +326,10 @@ internal static class Program
             const string authorizationHash="beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6fdad6";
             const string runtimeAuthorizationHash="87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8";
             const string generatedAuthorizationHash="1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd";
+            const string lateAuthorizationHash="acbb9f1a3b03424eec07eb46342a74e56cd1ad7e0ed0aaac00181a45641ba7df";
             const string receiptHash="9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968";
             string currentAuthorizationHash=selected.GetProperty("reviewedAuthorizationSHA256").GetString();
-            Require((currentAuthorizationHash==authorizationHash||currentAuthorizationHash==runtimeAuthorizationHash||currentAuthorizationHash==generatedAuthorizationHash)&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Unreviewed current drift evidence");
+            Require((currentAuthorizationHash==authorizationHash||currentAuthorizationHash==runtimeAuthorizationHash||currentAuthorizationHash==generatedAuthorizationHash||currentAuthorizationHash==lateAuthorizationHash)&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Unreviewed current drift evidence");
             foreach(var binding in new[]{("reviewed-unowned-stack-delta.json",currentAuthorizationHash),("source-receipt.json",receiptHash),("journal.jsonl",selected.GetProperty("journalSHA256").GetString()),("drift.json",selected.GetProperty("driftSHA256").GetString()),("original-owned-identity.json",selected.GetProperty("originalOwnedIdentitySHA256").GetString())})
             {string path=Within(root,binding.Item1);ContextNoReparse(path);Require(ContextHash(binding.Item2)&&Hash(path)==binding.Item2,"Current context provenance differs: "+binding.Item1);}
             using var owned=JsonDocument.Parse(File.ReadAllText(Within(root,"original-owned-identity.json")));var identity=owned.RootElement;
@@ -337,14 +338,28 @@ internal static class Program
             foreach(var item in identity.GetProperty("sourcePNGHashes").EnumerateObject().Concat(identity.GetProperty("sourceMetadataHashes").EnumerateObject()))Require(art.RootElement.GetProperty(item.Name).GetProperty("sha256").GetString()==item.Value.GetString()&&protectedFiles[item.Name]==item.Value.GetString(),"Original PNG/metadata identity differs: "+item.Name);
             foreach(var item in identity.GetProperty("targetDLLHashes").EnumerateObject())Require(Releases[Path.GetFileNameWithoutExtension(item.Name)].Hash==item.Value.GetString()&&frozen[item.Name]==item.Value.GetString(),"Original target identity differs");
             var design=identity.GetProperty("designHashes");Require(design.EnumerateObject().Count()==3&&design.GetProperty("ASSET_CENSUS.json").GetString()=="ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197"&&design.GetProperty("MANIFEST_REGISTRY_AUDIT.json").GetString()=="a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9"&&design.GetProperty("PROVIDER_BASELINES.json").GetString()=="5e056926826e706e482156636aef1300c7172ce318155df89fbf1df21313a8d6","Original design source bindings differ");
-            using var authorization=JsonDocument.Parse(File.ReadAllText(Within(root,"reviewed-unowned-stack-delta.json")));
+            using var currentAuthorization=JsonDocument.Parse(File.ReadAllText(Within(root,"reviewed-unowned-stack-delta.json")));
+            bool lateContext=currentAuthorizationHash==lateAuthorizationHash;
+            var late=lateContext?ContextLateAuthorization(currentAuthorization.RootElement,oldProtected):new Dictionary<string,(string Before,string After)>(StringComparer.Ordinal);
+            var predecessorProtected=new Dictionary<string,string>(protectedFiles,StringComparer.Ordinal);
+            var predecessorStack=new Dictionary<string,string>(frozen,StringComparer.Ordinal);
+            foreach(var pair in late)
+            {
+                Require(protectedFiles.TryGetValue(pair.Key,out string installed)&&installed==pair.Value.After,"Late installed protected hash differs: "+pair.Key);
+                predecessorProtected[pair.Key]=pair.Value.Before;
+                if(frozen.TryGetValue(pair.Key,out string native)){Require(native==pair.Value.After,"Late native/protected disagreement");predecessorStack[pair.Key]=pair.Value.Before;}
+            }
+            // Only the historical validation view is projected. Actual copied native hashes
+            // and dependency/output records remain the exact selected current stack.
+            if(lateContext)currentAuthorizationHash=generatedAuthorizationHash;
+            using var authorization=JsonDocument.Parse(lateContext?currentAuthorization.RootElement.GetProperty("previousReviewedAuthorizationUTF8").GetString():currentAuthorization.RootElement.GetRawText());
             var authorizationRoot=authorization.RootElement;
             var allowed=authorization.RootElement.GetProperty("allowedChanges").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>(Before:r.GetProperty("beforeSHA256").GetString(),After:r.GetProperty("afterSHA256").GetString()),StringComparer.Ordinal);
             var logs=new Dictionary<string,(string Hash,long Bytes)>(StringComparer.Ordinal);
             Require(authorizationRoot.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&allowed.Count==19,"Reviewed original delta context/count differs");
             var generated=new Dictionary<string,(string Before,string After,long Bytes)>(StringComparer.Ordinal);
             if(currentAuthorizationHash==generatedAuthorizationHash)
-                generated=ContextGeneratedAuthorization(authorizationRoot,oldStack,frozen);
+                generated=ContextGeneratedAuthorization(authorizationRoot,oldStack,predecessorStack);
             if(currentAuthorizationHash==runtimeAuthorizationHash||currentAuthorizationHash==generatedAuthorizationHash)
             {
                 Require(authorizationRoot.GetProperty("schema").GetString()==(currentAuthorizationHash==generatedAuthorizationHash?"troop_dds_reviewed_unowned_stack_delta/3":"troop_dds_reviewed_unowned_stack_delta/2"),"Runtime log authorization schema differs");
@@ -371,13 +386,14 @@ internal static class Program
             foreach(var log in logs)Require(protectedFiles[log.Key]==log.Value.Hash,"Runtime log protected hash differs");
             ContextRuntimeLogs(root,selected,logs);
             ContextGeneratedEvidence(root,selected,authorizationRoot,generated);
-            foreach(var pair in allowed)Require(pair.Key.StartsWith("BepInEx/plugins/LandscapeAnimals/",StringComparison.Ordinal)&&oldProtected[pair.Key]==pair.Value.Before&&protectedFiles[pair.Key]==pair.Value.After,"Reviewed current before/after hash differs: "+pair.Key);
-            var changed=oldProtected.Where(p=>protectedFiles[p.Key]!=p.Value).Select(p=>p.Key).ToHashSet(StringComparer.Ordinal);
-            foreach(var pair in generated)Require(oldProtected.TryGetValue(pair.Key,out string previous)&&previous==pair.Value.Before&&protectedFiles[pair.Key]==pair.Value.After,"Exact generated before/current hash differs");
+            foreach(var pair in allowed)Require(pair.Key.StartsWith("BepInEx/plugins/LandscapeAnimals/",StringComparison.Ordinal)&&oldProtected[pair.Key]==pair.Value.Before&&predecessorProtected[pair.Key]==pair.Value.After,"Reviewed current before/after hash differs: "+pair.Key);
+            var changed=oldProtected.Where(p=>predecessorProtected[p.Key]!=p.Value).Select(p=>p.Key).ToHashSet(StringComparer.Ordinal);
+            foreach(var pair in generated)Require(oldProtected.TryGetValue(pair.Key,out string previous)&&previous==pair.Value.Before&&predecessorProtected[pair.Key]==pair.Value.After,"Exact generated before/current hash differs");
             Require(changed.SetEquals(allowed.Where(p=>p.Value.Before!=p.Value.After).Select(p=>p.Key).Concat(generated.Keys)),"Unlisted current protected drift");
             if(generated.Count>0)ContextGeneratedDrift(root,allowed,generated,changed.Count);
 
-            foreach(var pair in frozen)Require(pair.Value==(allowed.TryGetValue(pair.Key,out var delta)?delta.After:oldStack[pair.Key]),"Unlisted current native dependency drift: "+pair.Key);
+            foreach(var pair in predecessorStack)Require(pair.Value==(allowed.TryGetValue(pair.Key,out var delta)?delta.After:oldStack[pair.Key]),"Unlisted current native dependency drift: "+pair.Key);
+            if(lateContext)ContextLateDrift(root,currentAuthorization.RootElement,oldProtected,protectedFiles,allowed,generated,late);
             var records=selected.GetProperty("records").EnumerateArray().ToArray();
             Require(records.Length==frozen.Count&&ContextEqual(records.ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString(),StringComparer.Ordinal),frozen),"Incomplete/duplicate current native records");
             foreach(var row in records)Require(row.GetProperty("copy").GetString()=="stack/"+row.GetProperty("source").GetString()&&row.GetProperty("stableDuringCopy").GetBoolean()&&row.GetProperty("copyMatchesSource").GetBoolean()&&row.GetProperty("sourceSha256Before").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceSha256After").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceStatBefore").GetRawText()==row.GetProperty("sourceStatAfter").GetRawText(),"Unstable native copy record");
@@ -390,6 +406,48 @@ internal static class Program
         Require(Path.GetFullPath(arguments[2])==Path.GetFullPath(Within(arguments[1],value.Target)),"Provider input is outside the selected source context");
         foreach(var pair in value.Dependencies){string path=Within(arguments[1],pair.Key);ContextNoReparse(path);Require(Hash(path)==pair.Value,"Pinned dependency differs: "+pair.Key);}
         Require(Hash(index)==selectedHash&&Hash(originalIndex)==BaselineIndexHash,"Selected/original context index churned");
+    }
+
+    private static Dictionary<string,(string Before,string After)> ContextLateAuthorization(JsonElement value,Dictionary<string,string> oldProtected)
+    {
+        const string priorHash="1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd";
+        Require(value.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/4"&&value.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&value.GetProperty("previousReviewedAuthorizationSHA256").GetString()==priorHash&&ContextTextHash(value.GetProperty("previousReviewedAuthorizationUTF8").GetString())==priorHash,"Exact previous schema3 authorization differs");
+        using var previous=JsonDocument.Parse(value.GetProperty("previousReviewedAuthorizationUTF8").GetString());var prior=previous.RootElement;
+        Require(value.EnumerateObject().Select(p=>p.Name).ToHashSet(StringComparer.Ordinal).SetEquals(prior.EnumerateObject().Select(p=>p.Name).Append("lateCommittedInstalls")),"Late authorization fields differ");
+        foreach(var property in prior.EnumerateObject())if(property.Name!="schema"&&property.Name!="previousReviewedAuthorizationSHA256"&&property.Name!="previousReviewedAuthorizationUTF8")Require(ContextJsonEqual(value.GetProperty(property.Name),property.Value),"Previous19/log/generated field changed: "+property.Name);
+        var before=prior.GetProperty("allowedChanges").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>r.GetProperty("afterSHA256").GetString(),StringComparer.Ordinal);
+        var declarations=new[]{("runtime/abi/receipts/20261013-155247.json","2acf0eec08a47f54ddeeac0f96e2bf662863136205e93b840ab2300733ff5ad5","0.2.3","abfb7d063e1fec54e92667874089870f6b0d8337","BepInEx/plugins/LandscapeAnimals/",17),("runtime/abi/receipts/20261013-160902.json","7e1c37c2dbfb74955ff49402803ca3130583a57d3c384e6aab509da19b644fc1","0.1.2","451e729425e8e3a2891da1d3592c6ef95fe4e837","BepInEx/plugins/ByzantineRawhide/",2)};
+        var installs=value.GetProperty("lateCommittedInstalls").EnumerateArray().ToArray();Require(installs.Length==2,"Only two exact committed late installs permitted");
+        var result=new Dictionary<string,(string Before,string After)>(StringComparer.Ordinal);
+        for(int i=0;i<2;i++)
+        {
+            var item=installs[i];var d=declarations[i];var binding=item.GetProperty("sourceReceipt");string raw=item.GetProperty("sourceReceiptUTF8").GetString();
+            Require(item.EnumerateObject().Select(p=>p.Name).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"sourceReceipt","sourceReceiptUTF8","version","sourceCommit","allowedChanges"})&&binding.EnumerateObject().Count()==2&&binding.GetProperty("path").GetString()==d.Item1&&binding.GetProperty("sha256").GetString()==d.Item2&&ContextTextHash(raw)==d.Item2&&item.GetProperty("version").GetString()==d.Item3&&item.GetProperty("sourceCommit").GetString()==d.Item4,"Late committed receipt/version/commit binding differs");
+            using var document=JsonDocument.Parse(raw);var receipt=document.RootElement;
+            Require(receipt.GetProperty("schema").GetString()=="byzantine_abi_migration_install/1"&&receipt.GetProperty("toolsCommit").GetString()=="e29b436ddc5c2449df1d9f5fc9a74739c6dadd07"&&receipt.GetProperty("seSha256").GetString().ToLowerInvariant()=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"&&receipt.GetProperty("abicheckAfterExit").GetInt32()==0&&!receipt.GetProperty("gameStarted").GetBoolean(),"Late install identity/exit differs");
+            var entries=receipt.GetProperty("newFiles").EnumerateArray().ToArray();var rows=item.GetProperty("allowedChanges").EnumerateArray().ToArray();Require(entries.Length==d.Item6&&rows.Length==d.Item6,"Late target count differs");
+            for(int j=0;j<entries.Length;j++)
+            {
+                var entry=entries[j];var row=rows[j];string target=entry.GetProperty("target").GetString();
+                Require(target.StartsWith(d.Item5,StringComparison.Ordinal)&&oldProtected.ContainsKey(target)&&(i==0?before.ContainsKey(target):target=="BepInEx/plugins/ByzantineRawhide/ByzantineRawhide.dll"||target=="BepInEx/plugins/ByzantineRawhide/info.json"),"Late foreign/extra target refused");
+                string original=i==0?before[target]:oldProtected[target],after=entry.GetProperty("sha256").GetString().ToLowerInvariant(),input=entry.GetProperty("inputSha256").GetString().ToLowerInvariant();
+                Require(row.EnumerateObject().Select(p=>p.Name).ToHashSet(StringComparer.Ordinal).SetEquals(new[]{"target","beforeSHA256","afterSHA256","sourceInputSHA256","sourceCommit","version"})&&row.GetProperty("target").GetString()==target&&row.GetProperty("beforeSHA256").GetString()==original&&row.GetProperty("afterSHA256").GetString()==after&&row.GetProperty("sourceInputSHA256").GetString()==input&&row.GetProperty("sourceCommit").GetString()==d.Item4&&row.GetProperty("version").GetString()==d.Item3&&entry.GetProperty("sourceCommit").GetString()==d.Item4&&entry.GetProperty("version").GetString()==d.Item3&&ContextHash(original)&&ContextHash(after)&&ContextHash(input)&&result.TryAdd(target,(original,after)),"Late target/source/before/after differs");
+            }
+        }
+        Require(result.Count==19&&result.Keys.Distinct(StringComparer.OrdinalIgnoreCase).Count()==19,"Late exact target union differs");return result;
+    }
+    private static void ContextLateDrift(string root,JsonElement authorization,Dictionary<string,string> oldProtected,Dictionary<string,string> protectedFiles,Dictionary<string,(string Before,string After)> allowed,Dictionary<string,(string Before,string After,long Bytes)> generated,Dictionary<string,(string Before,string After)> late)
+    {
+        using var document=JsonDocument.Parse(File.ReadAllText(Within(root,"drift.json")));var drift=document.RootElement;
+        var effective=new Dictionary<string,(string Before,string After)>(allowed,StringComparer.Ordinal);
+        foreach(var pair in late)effective[pair.Key]=(oldProtected[pair.Key],pair.Value.After);
+        var final=effective.Where(p=>p.Value.Before!=p.Value.After).ToDictionary(p=>p.Key,p=>p.Value,StringComparer.Ordinal);
+        var actual=oldProtected.Where(p=>protectedFiles[p.Key]!=p.Value).ToDictionary(p=>p.Key,p=>(Before:p.Value,After:protectedFiles[p.Key]),StringComparer.Ordinal);
+        var expected=new Dictionary<string,(string Before,string After)>(final,StringComparer.Ordinal);foreach(var pair in generated)expected.Add(pair.Key,(pair.Value.Before,pair.Value.After));
+        Require(actual.Count==expected.Count&&expected.All(p=>actual.TryGetValue(p.Key,out var row)&&row==p.Value),"Unlisted late current protected drift");
+        Require(drift.GetProperty("lateCommittedInstalls").GetInt32()==2&&drift.GetProperty("lateCommittedTargets").GetInt32()==19&&drift.GetProperty("lateCommittedChangedFiles").GetInt32()==late.Count(p=>p.Value.Before!=p.Value.After)&&drift.GetProperty("currentAllowedInstalledTargets").GetInt32()==effective.Count&&drift.GetProperty("currentActualChangedFiles").GetInt32()==final.Count&&drift.GetProperty("currentUnchangedAuthorizedTargets").GetInt32()==effective.Count-final.Count&&drift.GetProperty("currentActualProtectedChangedFiles").GetInt32()==actual.Count,"Late exact drift counts differ");
+        var changes=drift.GetProperty("currentChanges").EnumerateArray().ToDictionary(r=>r.GetProperty("target").GetString(),r=>(Before:r.GetProperty("beforeSHA256").GetString(),After:r.GetProperty("afterSHA256").GetString()),StringComparer.Ordinal);Require(changes.Count==final.Count&&final.All(p=>changes.TryGetValue(p.Key,out var row)&&row==p.Value),"Late current changes differ");
+        var rows=authorization.GetProperty("lateCommittedInstalls").EnumerateArray().SelectMany(i=>i.GetProperty("allowedChanges").EnumerateArray()).ToArray();var recorded=drift.GetProperty("lateCommittedChanges").EnumerateArray().ToArray();Require(rows.Length==recorded.Length&&rows.Zip(recorded).All(p=>ContextJsonEqual(p.First,p.Second)),"Late recorded receipt change order/identity differs");
     }
 
     private static bool ContextHash(string value)=>value!=null&&value.Length==64&&value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
