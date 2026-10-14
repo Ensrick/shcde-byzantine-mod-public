@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Codex single-agent actual visual self-review",
+  "status": "SELF-REVIEWED; author verdict pending",
+  "scene_sha256": "037d94bca52f57c8049156a63540e5a504e71261a17b1adba7f432b084ecd53a",
+  "actually_opened_complete_decoded_pages": [
+    "front_arms_decoded_00.jpg", "front_arms_decoded_18.jpg", "front_arms_decoded_36.jpg",
+    "quarter_decoded_00.jpg", "quarter_decoded_18.jpg", "quarter_decoded_36.jpg",
+    "shoulder_decoded_00.jpg", "shoulder_decoded_18.jpg", "shoulder_decoded_36.jpg"
+  ],
+  "other_actually_opened_images": [
+    "shoulder_before_after.jpg",
+    "_work/probe/front_000.png", "_work/probe/front_020.png", "_work/probe/front_040.png", "_work/probe/quarter_040.png",
+    "_work/review/shoulder/020.png", "_work/review/shoulder/040.png", "_work/review/quarter/040.png", "_work/review/front_arms/020.png"
+  ],
+  "evidence_hashes": "media_receipt.json and render_receipt.json bind actual decoded review media/raw frames to the native candidate",
+  "coverage": "All50 decoded source-time frames plus native endpoint in each of three views,153 inspected panels. Matched0.5/1.0s complaint stills before and after. Complete saved native201-half-frame checks in checks.json.",
+  "observed": "Original source/D collar flap is clearly reproduced at0.5s. F upper trim remains on the cuirass/shoulder during the torso turn, without that projecting stuck flap. Recovery returns to the original entry. The adjoining shoulder cap/upper sleeve and original hand/cuff appearance remain coherent in the inspected motion. Existing cape/plume and body action are retained.",
+  "limitations": "Ordered decoded images were inspected, not real-time video playback. This is one forward-thrust source and one armor finish, not all actions/shields or continuous collision proof. Author 3D verdict, complete first game build and live acceptance remain pending.",
+  "game_installation": "UNCHANGED"
+}

@@ -1,0 +1,111 @@
+{
+  "scene_sha256": "037d94bca52f57c8049156a63540e5a504e71261a17b1adba7f432b084ecd53a",
+  "clips": [
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_follow_front_arms.mp4",
+      "sha256": "c1a3d160b15b32c2c02782764a05fc835e55cf43c6058d647c0a78e8733f8722",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_follow_quarter.mp4",
+      "sha256": "ec26e246dd80cb6b45607b8ec4fda302fd0f9a56f5dcd11ceea3d9d64204e8f2",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_follow_shoulder.mp4",
+      "sha256": "45b9b35d7388546258e60cefda4841676e854e7e372ddaf14432804bb8248e83",
+      "fps": 20,
+      "frames": 50,
+      "duration_seconds": 2.5
+    }
+  ],
+  "pages": [
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/front_arms_decoded_00.jpg",
+      "sha256": "8f09181d36afde887712adf65aeaf1c73c2f80d72c2643473ca9582240ca3c12",
+      "view": "front_arms",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/front_arms_decoded_18.jpg",
+      "sha256": "d57fd8d5e4a2bc90dc8a81a3a2a8036b89e1b33258ec06cdb965823f15c70365",
+      "view": "front_arms",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/front_arms_decoded_36.jpg",
+      "sha256": "d5aa2933e3912394cd9825b5d71670d5070f4f9fb05145fcd65ef4a5f08deceb",
+      "view": "front_arms",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/quarter_decoded_00.jpg",
+      "sha256": "66bcf81630e73007cfb9515e613bcbbcfa9b23464b9838e3662645cd19b77acb",
+      "view": "quarter",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/quarter_decoded_18.jpg",
+      "sha256": "6367e56f716f2e7a7e833646f21025ac9b44bbdc653db59d4eb8b47a9cbfede5",
+      "view": "quarter",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/quarter_decoded_36.jpg",
+      "sha256": "c533779a5ca751e13f7b1ce6db89fffcd336aa8742b63097b50466a59df81971",
+      "view": "quarter",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_decoded_00.jpg",
+      "sha256": "653e0eac40fa47c81007befc92744698e786b1b131130a58e6579baf56dc83ea",
+      "view": "shoulder",
+      "decoded_indices": [
+        0,
+        17
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_decoded_18.jpg",
+      "sha256": "4560e7954cc8b87e642cab5f71c2f0729714dfcebed4e376ef1c847883b8e935",
+      "view": "shoulder",
+      "decoded_indices": [
+        18,
+        35
+      ]
+    },
+    {
+      "path": "art/cataphract/production/r115/shoulder_follow/shoulder_decoded_36.jpg",
+      "sha256": "d13c73be74e7b4e01369c59df1928fee5511d664f8de0133ce283e8926f8bc1e",
+      "view": "shoulder",
+      "decoded_indices": [
+        36,
+        50
+      ]
+    }
+  ],
+  "before_after_sha256": "5d1f697bff86d96eeb7b3de3f5577c6fecc1a33ec850f4af77dbdecbf9ae438b",
+  "scope": "Complete native source action, actual decoded views; self-review/author acceptance separate"
+}

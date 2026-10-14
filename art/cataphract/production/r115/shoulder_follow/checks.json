@@ -1,0 +1,23 @@
+{
+  "status": "PASS saved scoped skin correction, baseline RED/candidate GREEN; visual/author review pending",
+  "source_sha256": "1e99f7be4692cb29c36b94bd4cdb589e9a3a0c801c3f848af2cd485ea07140c6",
+  "scene_sha256": "037d94bca52f57c8049156a63540e5a504e71261a17b1adba7f432b084ecd53a",
+  "changed_upper_collar_vertices": 27,
+  "sample_count": 201,
+  "affected_edges_checked": 91,
+  "baseline_RED": {
+    "hip_only_upper_collar": 27,
+    "maximum_edge_length_ratio": 42.579128894930946,
+    "worst_edge": 5415
+  },
+  "candidate": {
+    "hip_only_upper_collar": 0,
+    "maximum_edge_length_ratio": 1.2240294130489928,
+    "minimum_edge_length_ratio": 0.8431840247270772,
+    "unchanged_region_max_error_m": 0.0,
+    "entry_pose_max_error_m": 2.384185791015625e-07,
+    "loop_endpoint_max_error_m": 2.3841857915707365e-07
+  },
+  "preserved": "All non-selected coordinates/weights exact; every topology/UV/material index, original hand/cuff/action/rig/material/image hash and every object attachment/state exact",
+  "limitations": "201 discrete half-frame native samples. Edge strain is a scoped deformation diagnostic; no continuous collision proof, full unit/other actions, author approval or game installation."
+}
