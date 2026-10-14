@@ -1,0 +1,20 @@
+{
+  "status": "REFUSED; NOT A COMPLETE OR PUBLISHED HELD-POSE OVERVIEW",
+  "recipe": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\overview_v2\\build.py",
+  "exit_code": 1,
+  "cause": "Generic overview requires bank-local frames/0000.png; zero-copy adoption points to the original source-bank PNG in RENDER.json. The original verified per-view hold packages remain valid.",
+  "first_missing_path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\front_quarter\\frames\\0000.png",
+  "preserved_partial_files": [
+    {
+      "path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\overview_inspection_hold_v1\\inspection_hold_v1_Three_Angles.mp4",
+      "sha256": "670ba3041cf0ca6427114aceff4e70e83eb7d5d9ce9ee82fe91e57b55ee019c2"
+    },
+    {
+      "path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\overview_inspection_hold_v1\\LABELS.png",
+      "sha256": "c7854e430109d488fe20cd91e898f7cfe478330dd00d52e3a90f8f96fb3e71c7"
+    }
+  ],
+  "native_launches": 0,
+  "source_edits": 0,
+  "retry_or_recipe_mutation": false
+}

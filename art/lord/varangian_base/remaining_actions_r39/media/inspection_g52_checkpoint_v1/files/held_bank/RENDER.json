@@ -1,0 +1,45 @@
+{
+  "status": "COMPLETE EXACT NATIVE PNG ADOPTION; NOT A NEW RENDER/SOLVE",
+  "spec_sha256": "537892ed6c8a7bef088c374d1805b3e71d5f7769047e454829262c2b66e63951",
+  "intent_sha256": "40681c773fb97c8c8133fb576461875d06905b3f18107fa59aba59da8cbc0758",
+  "source_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
+  "views": {
+    "front_quarter": {
+      "0.0": {
+        "path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_source_v4\\front_quarter\\frames\\0000.png",
+        "sha256": "cc741fc43c349c8499ae4f5614fb480e9f848a9674c3ccd082ae511bc8cb7a09",
+        "receipt_sha256": "50b95e7e0d77fb810fe5c7c6131df03e37e5ea0f82f7901629276a18f5f31915"
+      }
+    },
+    "rear_quarter": {
+      "0.0": {
+        "path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_source_v4\\rear_quarter\\frames\\0000.png",
+        "sha256": "64a3938b6fde0a3cb8763c40810b20ae617613a0a38802f87fe18ea5d1ec0b3a",
+        "receipt_sha256": "9834bea21ffa88db5c1b9942445ae8f584c305818d38eb9145b7ed0c3df141dd"
+      }
+    },
+    "right_side": {
+      "0.0": {
+        "path": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_source_v4\\right_side\\frames\\0000.png",
+        "sha256": "46d836256b5411f7274e54128fd7a9b2497175be9ba600eff3482b3d578da70f",
+        "receipt_sha256": "3aaa7f68b34a26eb88e4884185f8aff89a169310bfb97a44245f67144c9ff9fa"
+      }
+    }
+  },
+  "unique_phases": [
+    0.0
+  ],
+  "expected_unique_phases_per_view": 1,
+  "expected_output_frames_per_view": 30,
+  "fps": 30,
+  "duration_seconds": 1.0,
+  "native_saves": 0,
+  "native_solves": 0,
+  "limits": [
+    "Current body-only diagnostic; cape absent, fresh action-specific cloth and author acceptance pending.",
+    "Complete source interval preserves original60Hz scene-time; encoded interval rounds up by less than1/30 second if needed.",
+    "Native stepped orders reuse fixed per-phase samples; no new continuous cloth solve through arbitrary reversed visits.",
+    "Producer check receipts retain their explicit anatomy/contact/source preservation coverage; media transport is not a quality verdict.",
+    "Actual inherited contacts remain open: right lower scale/torso77 at entry peaks82; right upper scale/cushion16 peaks17, no new pair. Numeric contact clearance is not accepted; complete pixels must be reviewed."
+  ]
+}

@@ -1,0 +1,9 @@
+# G52 independent stored-pixel diagnostic
+
+No reported large intermittent rectangular erasure was reproduced in the examined original source PNGs, fresh FFmpeg RGB or actual JPEG cells. The preserved displayed QA observations remain valid records of what was shown; exact file comparisons support a tool display or interpretation discrepancy, whose precise presentation cause is unresolved. This is not a model correction or universal appearance pass.
+
+Right outputs 23/33/48 (scenes 46/66/96) have original PNG SHA/phase bindings matching their native receipts. Their saved decoded RGB exactly matches a fresh offline decode, and the preserved sheet cells exactly match crops from the actual JPEG files. Source/decode full-image RGB mean errors are 1.371379/1.377050/1.335970 out of 255. JPEG-cell versus actual Lanczos-resized decoded-frame mean errors are only 0.776454/0.790658/0.799382. Direct source/decoded/cell images, adjacent side phases, matching front/rear poses and final side pose show stable trousers and boots with folds/cuff edges.
+
+Front endpoint outputs 68-97 all reuse the same scene135 PNG. JPEG-cell mean errors stay 0.804107-0.812975. The reported front95 torso loss is absent from stored JPEG pixels: its cell mean error is 0.809177, worst 8x8 region is 8.166667/255, and only three pixels exceed 20 mean RGB error. Decoded outputs95 and97 are exactly identical RGB. These local spatial checks are stronger evidence than whole-image average error alone.
+
+RECEIPT.json is a sanitized, self-contained record with exact source/receipt/decoded/video hashes and crop provenance. Crops are exact RGB pixel extracts, without resampling, from original PNG, preserved decoded PNG and actual JPEG. The inspected scene's existing 81-sole-vertex zero-displacement audit is a limited control, not proof of upper-boot/trouser quality. No source media, frozen artifact or Blender/model state was changed.

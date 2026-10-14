@@ -1,0 +1,192 @@
+{
+  "schema": "inspection_g52_stored_pixel_diagnostic/1",
+  "decision": "No reported intermittent rectangular erasure reproduced in inspected source PNG, fresh decoded RGB or JPEG cell data. Evidence supports a tool display or interpretation discrepancy; exact presentation cause is unresolved.",
+  "initial_displayed_qa_preserved_as_reported": [
+    "Purple-leg/upper-boot gaps reported in large tool contact-sheet display at right outputs23/33/48, scenes46/66/96.",
+    "Rectangular grey erasures reported in repeated identical endpoint135 tool sheets, including front output95 torso."
+  ],
+  "source_bank_id": "inspection_body_v6_source_v4",
+  "source_scene_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
+  "render_receipt_sha256": "a03a2bda2234e5e1146f8f5088066d3441bdb9fde4e1b41c9ce6606823893658",
+  "media_receipt_sha256": "736fa97a4fde800d26d661d9ce9572d26c72b79e088d13fc326a1974dda65b80",
+  "targets": [
+    {
+      "output_index": 23,
+      "scene_frame": 46,
+      "source_png": "right_side/frames/0023.png",
+      "source_png_sha256": "97d006ace2008eeabd9291c04300b484b8a3a89acd5f2a56f030b28a48d5d899",
+      "original_receipt_sha256": "b26b8988326f04d011a9861760dff4f8260c47b75a99c802a4ad1ef33334681d",
+      "preserved_decoded_png_sha256": "91413426090f4c6f81560de539ad63de5917528eeba6c53a90b05de7496645c9",
+      "fresh_ffmpeg_decode_equals_preserved_rgb": true,
+      "preserved_sheet_cell_equals_exact_jpeg_crop": true,
+      "source_decoded_mean_abs_rgb_0_255": 1.3713794849537038,
+      "jpeg_cell_vs_lanczos_320_384_decoded_mean_abs_rgb_0_255": 0.7764539930555555
+    },
+    {
+      "output_index": 33,
+      "scene_frame": 66,
+      "source_png": "right_side/frames/0033.png",
+      "source_png_sha256": "6ef3c15c636cb34b39a3d087b88bcb8b44bd88153fbc75e1dcf50b317f817cb6",
+      "original_receipt_sha256": "f344674fdabec74b3d41a6d4b454b0d7d566d6015212a0f9f16501a137409add",
+      "preserved_decoded_png_sha256": "2ee146613156ba5838f3d2e0085156d8f556df34402bacb3ef9510bb58743d11",
+      "fresh_ffmpeg_decode_equals_preserved_rgb": true,
+      "preserved_sheet_cell_equals_exact_jpeg_crop": true,
+      "source_decoded_mean_abs_rgb_0_255": 1.377049575617284,
+      "jpeg_cell_vs_lanczos_320_384_decoded_mean_abs_rgb_0_255": 0.7906575520833333
+    },
+    {
+      "output_index": 48,
+      "scene_frame": 96,
+      "source_png": "right_side/frames/0048.png",
+      "source_png_sha256": "f03abf3b8abaa7c2e42c92fd7a4c255ceaee74292f05345d82df1f55ce61290c",
+      "original_receipt_sha256": "5b09feb0248fa00098cde06d75330832d130f1a53a90d133a07665b7a9ebf470",
+      "preserved_decoded_png_sha256": "43af4da1da1868d014a731283ea0f2d2b581816f91a5a13dea5aacf9f329651e",
+      "fresh_ffmpeg_decode_equals_preserved_rgb": true,
+      "preserved_sheet_cell_equals_exact_jpeg_crop": true,
+      "source_decoded_mean_abs_rgb_0_255": 1.3359700520833333,
+      "jpeg_cell_vs_lanczos_320_384_decoded_mean_abs_rgb_0_255": 0.7993815104166667
+    }
+  ],
+  "front_endpoint": {
+    "output_indices": [
+      68,
+      97
+    ],
+    "source_scene_frame": 135,
+    "source_png": "front_quarter/frames/0068.png",
+    "source_png_sha256": "afb4884158b09ef5743f79691ff5bbcbdf6ca05979b3e95bf7314b49e716378e",
+    "endpoint_jpeg_cell_mean_abs_rgb_range_0_255": [
+      0.804107,
+      0.812975
+    ],
+    "output95_jpeg_cell_mean_abs_rgb_0_255": 0.809177,
+    "output95_worst_8x8_mean_abs_rgb_0_255": 8.166667,
+    "output95_pixels_above20_mean_rgb_error": 3,
+    "decoded95_equals_decoded97_rgb": true,
+    "decoded95_rgb_sha256": "adcb05c355224fd8108651745e6ae58909d9a0ea1f43f8d73dc0ade277ce5474"
+  },
+  "video_transport_identity": {
+    "front_video_sha256": "0aad9a70635163c939a5a3a028a837309f74dcfb80cb8c9309fd21fd351edf9b",
+    "right_video_sha256": "6f44766290ee01d5a539f9a323e9f670fe355b561343b7d70a15acbad7d02dae",
+    "video_hashes_match_media_before_and_after_fresh_read_only_decode": true
+  },
+  "visually_inspected_source_pngs": {
+    "right_side": [
+      22,
+      23,
+      24,
+      32,
+      33,
+      34,
+      47,
+      48,
+      49,
+      68
+    ],
+    "front_quarter": [
+      23,
+      33,
+      48
+    ],
+    "rear_quarter": [
+      23,
+      33,
+      48
+    ]
+  },
+  "visual_observation": "Direct examined pixels show continuous purple trousers and boots, with recurring folds and dark cuff edges; no reported large intermittent rectangular missing-leg/torso region was observed.",
+  "source_audit_limit": "Existing saved audit binds this source and observes 81 unchanged sole vertices over 271 half samples; it does not certify upper-boot/trouser topology, all-part contact or appearance.",
+  "exact_crop_artifacts": [
+    {
+      "file": "source_right_output048_leg.png",
+      "sha256": "a53c714a2a408d1748fa4b5c65062539f77d0278522bc764903dae010c360977",
+      "decoded_rgb_sha256": "08983fd06b8095fc58cc20d3e0da38b95104309f57d4d454ce65af59b3dc8413",
+      "dimensions": [
+        105,
+        145
+      ],
+      "input_relative_to_bank": "right_side/frames/0048.png",
+      "crop_xyxy": [
+        175,
+        360,
+        280,
+        505
+      ],
+      "method": "Exact Pillow RGB pixel crop; no resampling or source change"
+    },
+    {
+      "file": "decoded_right_output048_leg.png",
+      "sha256": "e2a022c5732c5e45eb57f7e5d32afcb175246b718d1e21a86c7cf0349c0d0f21",
+      "decoded_rgb_sha256": "71912017c3d1e1b5f6fbc358904de744d6dd2b4c411b2e1fdc3b988ab5ba1e2a",
+      "dimensions": [
+        105,
+        145
+      ],
+      "input_relative_to_bank": "review/diagnostic_sheet_cells_g52/decoded_048.png",
+      "crop_xyxy": [
+        175,
+        360,
+        280,
+        505
+      ],
+      "method": "Exact Pillow RGB pixel crop; no resampling or source change"
+    },
+    {
+      "file": "jpeg_right_output048_leg.png",
+      "sha256": "927b352bee9ee36f1c5b69e72e3b0bcc23f48d54b335694c2942a0e4e41be70e",
+      "decoded_rgb_sha256": "464f03ff9b749dd74ae58bf2fd50b306a73f344058195f11de9809a9fec684c7",
+      "dimensions": [
+        71,
+        97
+      ],
+      "input_relative_to_bank": "review/right_side/frames_003.jpg",
+      "crop_xyxy": [
+        1076,
+        652,
+        1147,
+        749
+      ],
+      "method": "Exact Pillow RGB pixel crop; no resampling or source change"
+    },
+    {
+      "file": "source_front_endpoint_upper_body.png",
+      "sha256": "cdc4ea2eb317c3ebef9277ec9d410674f79c909597260d53296f8b4be6d3df50",
+      "decoded_rgb_sha256": "9ec4b50f5a5e79696c4fb1d26ae9d6c3190fcb70458a268d7394740e7f998cd4",
+      "dimensions": [
+        190,
+        260
+      ],
+      "input_relative_to_bank": "front_quarter/frames/0068.png",
+      "crop_xyxy": [
+        135,
+        115,
+        325,
+        375
+      ],
+      "method": "Exact Pillow RGB pixel crop; no resampling or source change"
+    },
+    {
+      "file": "jpeg_front_output095_upper_body.png",
+      "sha256": "cb426594ac110f3aa056f3929a1bc506ac02ad960e95e6ba2d9e65f7c032c4ca",
+      "decoded_rgb_sha256": "2a35d44595f761d53892ecb0d595da26fe2324d049944fec08c2ba40e9dceae7",
+      "dimensions": [
+        127,
+        174
+      ],
+      "input_relative_to_bank": "review/front_quarter/frames_005.jpg",
+      "crop_xyxy": [
+        90,
+        1312,
+        217,
+        1486
+      ],
+      "method": "Exact Pillow RGB pixel crop; no resampling or source change"
+    }
+  ],
+  "scope_limits": [
+    "Narrow comparison of reported cells and controls only; no universal appearance, anatomy, contact, cloth or motion acceptance.",
+    "RGB file/transport checks are not a fresh Blender validation or model correction.",
+    "No Blender run, model/source/frozen modification, source-media overwrite or generic overview fix.",
+    "Original displayed failure observations remain preserved; file-level intact classification follows the exact comparisons."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS targeted media startup regression; no native/motion approval",
+  "old6_refuses5_6": {
+    "passed": false,
+    "elapsed": 300.0,
+    "record": {}
+  },
+  "new5_5_accepts5_6_after15s": {
+    "passed": true,
+    "launch_gib": 5.6,
+    "elapsed": 15.0,
+    "record": {
+      "post_validation_gate_elapsed_seconds": 15.0,
+      "post_validation_sustained_seconds": 15.0,
+      "post_validation_memory_samples": 31,
+      "post_validation_sustained_minimum_gib": 5.6,
+      "fresh_launch_available_gib": 5.6
+    }
+  },
+  "old_and_new_refuse5_49": [
+    {
+      "passed": false,
+      "elapsed": 300.0,
+      "record": {}
+    },
+    {
+      "passed": false,
+      "elapsed": 300.0,
+      "record": {}
+    }
+  ],
+  "fresh_final_sample_dip_restarts15s": {
+    "post_validation_gate_elapsed_seconds": 30.5,
+    "post_validation_sustained_seconds": 15.0,
+    "post_validation_memory_samples": 62,
+    "post_validation_sustained_minimum_gib": 5.6,
+    "fresh_launch_available_gib": 5.6
+  },
+  "post_hash_low_ram_requires_new15s": {
+    "post_validation_gate_elapsed_seconds": 16.0,
+    "post_validation_sustained_seconds": 15.0,
+    "post_validation_memory_samples": 33,
+    "post_validation_sustained_minimum_gib": 5.6,
+    "fresh_launch_available_gib": 5.6
+  },
+  "inverse_gate_and_wrapper_diff_exact": true,
+  "native_launches": 0,
+  "source_writes": 0,
+  "v2_wrapper_sha256": "f0efbea4c86cd449e25ca122f40f98bc757ae0ad548b0d9d152ed940b0c9aac2",
+  "v3_wrapper_sha256": "3d5fa09e14de7fa2d625dfc6b348e5d3543620305b608408b27967c79a899d9f",
+  "media_gate_sha256": "9f7422060d26bf08704016136da01f5e41bf7308c105c714ad865f574cc5e1db",
+  "test_sha256": "6b7a295f739486f0db4701ad45d695a58dd724d09dfc89281d2ab6ef530d0a17"
+}

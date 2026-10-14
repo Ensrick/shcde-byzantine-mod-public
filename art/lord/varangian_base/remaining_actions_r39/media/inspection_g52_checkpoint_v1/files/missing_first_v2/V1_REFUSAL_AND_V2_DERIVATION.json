@@ -1,0 +1,15 @@
+{
+  "v1_freeze": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\inspection_missing_first_v1\\FREEZE.json",
+  "v1_freeze_sha256": "6f827e266944047ba1d31699c4a80edad24d484cc406c5a0de8ee9d4c5243b9a",
+  "v1_status": "REFUSED BEFORE NATIVE LAUNCH; nested launcher misses helper import directory",
+  "v1_no_native_launch": true,
+  "v1_bytes_preserved": true,
+  "v2_only_launcher_delta": "sys.path adds explicit original guarded_dispatch_r1 directory; inverse text comparison exact",
+  "v1_launcher_sha256": "3e326e314c8b082ce044948a01cb825fa1caef5886f6ea5fd3236879df769de6",
+  "v2_launcher_sha256": "34c1a41be0b31811b63b585433780840acbe560083050f3fbe555e6c1af0a408",
+  "renderer_bytes_identical_sha256": "f37cfd49d6c1dc71bec0cfb679bef081242005d441f5f8cdf76be766467ec56e",
+  "process_hardening": "When relocating a launcher, test actual import-only module resolution and expected helper origins in addition to protected-call AST comparison.",
+  "v2_peer_review_required": true,
+  "native_launches": 0,
+  "source_writes": 0
+}

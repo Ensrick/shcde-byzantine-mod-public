@@ -1,0 +1,209 @@
+{
+  "status": "TARGETED OFFLINE CHECKS PASS; NOT NATIVE/PIXEL APPROVAL",
+  "protected_functions_identical": [
+    "visible_evaluation_parity_check",
+    "source_dependency_and_evaluation_check",
+    "alive",
+    "actor_observation",
+    "frame_set",
+    "framing_check",
+    "appearance"
+  ],
+  "original_image_branches_ast_identical": true,
+  "original_preflight_and_final_source_checks_identical_except_declared_timing_and_stricter_bank_guard": true,
+  "retained_process_monitor_and_resource_calls_identical": true,
+  "scheduling_cases": {
+    "actual120_existing": {
+      "missing": 87,
+      "existing": 120,
+      "each_slot_exactly_once": true,
+      "first_three": [
+        [
+          "missing",
+          "rear_quarter",
+          51,
+          102.0
+        ],
+        [
+          "missing",
+          "rear_quarter",
+          52,
+          104.0
+        ],
+        [
+          "missing",
+          "rear_quarter",
+          53,
+          106.0
+        ]
+      ],
+      "last_three": [
+        [
+          "existing",
+          "rear_quarter",
+          48,
+          96.0
+        ],
+        [
+          "existing",
+          "rear_quarter",
+          49,
+          98.0
+        ],
+        [
+          "existing",
+          "rear_quarter",
+          50,
+          100.0
+        ]
+      ]
+    },
+    "after15_more_rear": {
+      "missing": 72,
+      "existing": 135,
+      "each_slot_exactly_once": true,
+      "first_three": [
+        [
+          "missing",
+          "rear_quarter",
+          66,
+          132.0
+        ],
+        [
+          "missing",
+          "rear_quarter",
+          67,
+          134.0
+        ],
+        [
+          "missing",
+          "rear_quarter",
+          68,
+          135.0
+        ]
+      ],
+      "last_three": [
+        [
+          "existing",
+          "rear_quarter",
+          63,
+          126.0
+        ],
+        [
+          "existing",
+          "rear_quarter",
+          64,
+          128.0
+        ],
+        [
+          "existing",
+          "rear_quarter",
+          65,
+          130.0
+        ]
+      ]
+    },
+    "all207_existing": {
+      "missing": 0,
+      "existing": 207,
+      "each_slot_exactly_once": true,
+      "first_three": [
+        [
+          "existing",
+          "front_quarter",
+          0,
+          0.0
+        ],
+        [
+          "existing",
+          "front_quarter",
+          1,
+          2.0
+        ],
+        [
+          "existing",
+          "front_quarter",
+          2,
+          4.0
+        ]
+      ],
+      "last_three": [
+        [
+          "existing",
+          "right_side",
+          66,
+          132.0
+        ],
+        [
+          "existing",
+          "right_side",
+          67,
+          134.0
+        ],
+        [
+          "existing",
+          "right_side",
+          68,
+          135.0
+        ]
+      ]
+    },
+    "empty_bank_schedule_only": {
+      "missing": 207,
+      "existing": 0,
+      "each_slot_exactly_once": true,
+      "first_three": [
+        [
+          "missing",
+          "front_quarter",
+          0,
+          0.0
+        ],
+        [
+          "missing",
+          "front_quarter",
+          1,
+          2.0
+        ],
+        [
+          "missing",
+          "front_quarter",
+          2,
+          4.0
+        ]
+      ],
+      "last_three": [
+        [
+          "missing",
+          "right_side",
+          66,
+          132.0
+        ],
+        [
+          "missing",
+          "right_side",
+          67,
+          134.0
+        ],
+        [
+          "missing",
+          "right_side",
+          68,
+          135.0
+        ]
+      ]
+    }
+  },
+  "source_unique_phases": 69,
+  "final_output_frames": 98,
+  "no_native_launches": true,
+  "no_actor_writes": true,
+  "no_pixel_cache": true,
+  "real_import_only_check": {
+    "status": "PASS; no main/native/process creation",
+    "gate_path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\guarded_dispatch_r1\\launch_gate_media_v3.py",
+    "gate_sha256": "9f7422060d26bf08704016136da01f5e41bf7308c105c714ad865f574cc5e1db",
+    "monitor_path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch_v5\\owned_process.py",
+    "monitor_sha256": "8ec262d2f5b94e98a6966b57a8ab84dfd634af701ea97bdd4e2b372e83ccc800"
+  }
+}

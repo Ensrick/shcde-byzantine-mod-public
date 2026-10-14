@@ -1,0 +1,623 @@
+{
+  "status": "COMPLETE VERIFIED TRANSPORT; ROOT PIXEL AND AUTHOR REVIEW PENDING",
+  "purpose": "native_step_order",
+  "source": {
+    "path": "__R39_BIND_BACKUP_ESC__\\remaining_actions_r39\\inspection\\body_v6\\Lord_R39_Building_Inspection.blend",
+    "sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050"
+  },
+  "spec_sha256": "537892ed6c8a7bef088c374d1805b3e71d5f7769047e454829262c2b66e63951",
+  "render_sha256": "28a79fe03f0ab194638750cf5a2884d6b6242a8121b4171421adeefcccee5425",
+  "files": {
+    "front_quarter\\inspection_first_pose_front_quarter.mp4": "73bba1f2aa0d130ae754bfb858274206b6065c382b3dca30a3b1bf7a9f64743c",
+    "front_quarter\\frames_001.jpg": "27e7a8145cca5f8df6e7c076aad2ca517dde100427c120cbd8fd067d278efcf4",
+    "front_quarter\\frames_002.jpg": "a0cc8a5b6ecb7b6429f1787b951d96c62d2e2dc45d6886fae347f85fb9cacf34",
+    "rear_quarter\\inspection_first_pose_rear_quarter.mp4": "cb2b8f81d0eec3e56e13993abac136b1544629d27a1b7071b9a81b83039be455",
+    "rear_quarter\\frames_001.jpg": "c7f779abe80a9079a6c54f5c813023556763bb9f9875f522227e25c5c087537d",
+    "rear_quarter\\frames_002.jpg": "bdb926bc7d4c35136a7e15efe54babb0a7d6a884f161c7b2f6d4001e61ffef41",
+    "right_side\\inspection_first_pose_right_side.mp4": "77d71450df644fb291d2d940ab04d1e864fecce052394f46cfc9a4f850c57f2a",
+    "right_side\\frames_001.jpg": "597108d9d195ec070ade665ab2345440af2af044215ef2918c18d6ff8e72ce01",
+    "right_side\\frames_002.jpg": "45441e5890e7f5737204bb870ceaaefa35fe7146ce9a7b7c70346385d0bbdcf9"
+  },
+  "views": {
+    "front_quarter": {
+      "video": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\front_quarter\\inspection_first_pose_front_quarter.mp4",
+      "sha256": "73bba1f2aa0d130ae754bfb858274206b6065c382b3dca30a3b1bf7a9f64743c",
+      "bytes": 31856,
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 480,
+            "height": 576,
+            "coded_width": 480,
+            "coded_height": 576,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "5:6",
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "color_range": "tv",
+            "color_space": "bt709",
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 15360,
+            "duration": "1.000000",
+            "bit_rate": "244944",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "30",
+            "nb_read_frames": "30",
+            "extradata_size": 50,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.100 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\front_quarter\\inspection_first_pose_front_quarter.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "1.000000",
+          "size": "31856",
+          "bit_rate": "254848",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100"
+          }
+        }
+      },
+      "decoded_frames": 30,
+      "unique_native_pngs": 1,
+      "source_and_decoded_pixel_checks": true,
+      "every_decoded_frame_sheeted": true,
+      "sheets": [
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\front_quarter\\frames_001.jpg",
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\front_quarter\\frames_002.jpg"
+      ],
+      "frame_mean_abs_rgb_errors": [
+        1.26889347029321,
+        1.2649522569444445,
+        1.2657540027006173,
+        1.2652488425925925,
+        1.2667185088734567,
+        1.2651174286265432,
+        1.265088493441358,
+        1.2648750964506172,
+        1.2646544656635803,
+        1.2656189718364197,
+        1.2656804591049382,
+        1.2656189718364197,
+        1.2638032889660493,
+        1.265703366126543,
+        1.2657648533950616,
+        1.2657648533950616,
+        1.2643253279320987,
+        1.265304301697531,
+        1.265304301697531,
+        1.265304301697531,
+        1.2654103973765432,
+        1.2653621720679011,
+        1.2653621720679011,
+        1.2653621720679011,
+        1.2665436921296296,
+        1.2667269483024692,
+        1.2667269483024692,
+        1.2667269483024692,
+        1.2665436921296296,
+        1.2665436921296296
+      ],
+      "mean_abs_rgb_error": 1.2656934799382717,
+      "maximum_frame_mean_abs_error": 1.26889347029321
+    },
+    "rear_quarter": {
+      "video": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\rear_quarter\\inspection_first_pose_rear_quarter.mp4",
+      "sha256": "cb2b8f81d0eec3e56e13993abac136b1544629d27a1b7071b9a81b83039be455",
+      "bytes": 30391,
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 480,
+            "height": 576,
+            "coded_width": 480,
+            "coded_height": 576,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "5:6",
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "color_range": "tv",
+            "color_space": "bt709",
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 15360,
+            "duration": "1.000000",
+            "bit_rate": "233224",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "30",
+            "nb_read_frames": "30",
+            "extradata_size": 50,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.100 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\rear_quarter\\inspection_first_pose_rear_quarter.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "1.000000",
+          "size": "30391",
+          "bit_rate": "243128",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100"
+          }
+        }
+      },
+      "decoded_frames": 30,
+      "unique_native_pngs": 1,
+      "source_and_decoded_pixel_checks": true,
+      "every_decoded_frame_sheeted": true,
+      "sheets": [
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\rear_quarter\\frames_001.jpg",
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\rear_quarter\\frames_002.jpg"
+      ],
+      "frame_mean_abs_rgb_errors": [
+        1.1950641396604937,
+        1.1899534625771604,
+        1.1903525270061728,
+        1.1901692708333333,
+        1.1937837577160493,
+        1.1913519965277777,
+        1.1911795910493828,
+        1.1911675347222221,
+        1.1905864197530864,
+        1.1913881655092593,
+        1.1914243344907407,
+        1.1914243344907407,
+        1.1918173707561728,
+        1.1921199845679011,
+        1.1921199845679011,
+        1.1919439621913581,
+        1.1914761766975308,
+        1.1910312982253086,
+        1.191186824845679,
+        1.1908576871141976,
+        1.1921260127314814,
+        1.1909577546296297,
+        1.191286892361111,
+        1.1909577546296297,
+        1.1932460455246914,
+        1.192456356095679,
+        1.1927854938271605,
+        1.192427420910494,
+        1.192991657021605,
+        1.192991657021605
+      ],
+      "mean_abs_rgb_error": 1.191754195601852,
+      "maximum_frame_mean_abs_error": 1.1950641396604937
+    },
+    "right_side": {
+      "video": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\right_side\\inspection_first_pose_right_side.mp4",
+      "sha256": "77d71450df644fb291d2d940ab04d1e864fecce052394f46cfc9a4f850c57f2a",
+      "bytes": 30586,
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 480,
+            "height": 576,
+            "coded_width": 480,
+            "coded_height": 576,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "5:6",
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "color_range": "tv",
+            "color_space": "bt709",
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 15360,
+            "duration": "1.000000",
+            "bit_rate": "234784",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "30",
+            "nb_read_frames": "30",
+            "extradata_size": 50,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.100 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\right_side\\inspection_first_pose_right_side.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "1.000000",
+          "size": "30586",
+          "bit_rate": "244688",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100"
+          }
+        }
+      },
+      "decoded_frames": 30,
+      "unique_native_pngs": 1,
+      "source_and_decoded_pixel_checks": true,
+      "every_decoded_frame_sheeted": true,
+      "sheets": [
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\right_side\\frames_001.jpg",
+        "__R39_BIND_WORK_ESC__\\media\\inspection_body_v6_first_pose_v4\\review\\right_side\\frames_002.jpg"
+      ],
+      "frame_mean_abs_rgb_errors": [
+        1.3152331693672838,
+        1.3116524402006173,
+        1.3146110628858025,
+        1.310912181712963,
+        1.3134645061728396,
+        1.3111508969907408,
+        1.3118839216820988,
+        1.3111653645833334,
+        1.313499469521605,
+        1.3119827835648148,
+        1.3116102430555556,
+        1.311500530478395,
+        1.3125675154320988,
+        1.3115366994598765,
+        1.3115897472993827,
+        1.3113076292438273,
+        1.311547550154321,
+        1.3113160686728396,
+        1.3118248456790123,
+        1.3113606770833333,
+        1.3125289351851852,
+        1.3124457465277777,
+        1.3126965181327162,
+        1.3125373746141975,
+        1.3136537905092593,
+        1.3130714699074073,
+        1.313550106095679,
+        1.3134126639660493,
+        1.313794849537037,
+        1.313794849537037
+      ],
+      "mean_abs_rgb_error": 1.3124401202417695,
+      "maximum_frame_mean_abs_error": 1.3152331693672838
+    }
+  },
+  "frames": [
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.0,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.03333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.06666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.1,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.13333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.16666666666666666,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.2,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.23333333333333334,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.26666666666666666,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.3,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.3333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.36666666666666664,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.4,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.43333333333333335,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.4666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.5,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.5333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.5666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.6,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.6333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.6666666666666666,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.7,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.7333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.7666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.8,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.8333333333333334,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.8666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.9,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.9333333333333333,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    },
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.9666666666666667,
+      "native_phase": 1,
+      "note": "first inspection pose held for review; no body/cape motion invented"
+    }
+  ],
+  "fps": 30,
+  "duration_seconds": 1.0,
+  "cape_status": "body_only_diagnostic",
+  "limitations": [
+    "Current body-only diagnostic; cape absent, fresh action-specific cloth and author acceptance pending.",
+    "Complete source interval preserves original60Hz scene-time; encoded interval rounds up by less than1/30 second if needed.",
+    "Native stepped orders reuse fixed per-phase samples; no new continuous cloth solve through arbitrary reversed visits.",
+    "Producer check receipts retain their explicit anatomy/contact/source preservation coverage; media transport is not a quality verdict.",
+    "Actual inherited contacts remain open: right lower scale/torso77 at entry peaks82; right upper scale/cushion16 peaks17, no new pair. Numeric contact clearance is not accepted; complete pixels must be reviewed."
+  ],
+  "native_saves": 0,
+  "native_solves": 0,
+  "scope": "Every original requested PNG and every decoded frame checked; exact requested phase/time order. No smoothness/contact/author approval inferred."
+}
