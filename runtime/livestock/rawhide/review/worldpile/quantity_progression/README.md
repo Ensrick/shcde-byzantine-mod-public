@@ -1,5 +1,13 @@
 # Isolated Stockpile quantity comparison
 
+> **Rejected review v1 (2026-10-14):** This page and `build_review.py` preserve
+> the original source/attempt for diagnosis. The author rejected its occupancy:
+> a single hide filled far too much of the four-tile Stockpile footprint.
+> It also displayed only the fourth sprite of each native four-sprite group,
+> which is **not a verified complete world pile**. Do not use its sheet as a
+> native layout reference. The corrected Rawhide-only proposal is in
+> [`r2/README.md`](r2/README.md).
+
 This is a **PROPOSED art review**, not an installed Stockpile render. It shows the
 goods themselves on a neutral background, without a fabricated Stockpile floor.
 `rawhide_density_source.png` is an image-edited six-stage continuation of the
