@@ -1,0 +1,46 @@
+from pathlib import Path
+import json,hashlib
+from PIL import Image,ImageDraw
+H=Path(__file__).resolve().parent;O=Path('C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r109');OUT=O/'review';assert not OUT.exists();OUT.mkdir()
+BG=(35,38,44)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def picture(path):
+    im=Image.open(path).convert('RGBA');background=Image.new('RGBA',im.size,BG+(255,));background.alpha_composite(im);return background.convert('RGB')
+entries=[]
+for style in ['scale','lamellar']:
+    bank=json.loads((H/(style+'_scene_receipt.json')).read_text());rows=json.loads((H/(style+'_render_receipt.json')).read_text())['images']
+    for ident,p in bank['presets'].items():
+        entry={'id':ident,'style':style,'weapon':p['loadout'],'views':{},'stills':[]}
+        for view in ['game','quarter']:
+            rr=sorted([z for z in rows if z['id']==ident and z['stage']=='loop' and z['view']==view],key=lambda z:z['frame']);assert [z['frame'] for z in rr]==list(range(1,33))
+            images=[]
+            for row in rr:
+                assert sha(row['path'])==row['sha256'];im=picture(row['path']);ImageDraw.Draw(im).text((7,7),f"{(row['frame']-1)/40:.3f}s",fill='#ddd');images.append(im)
+            name=ident+'_'+view+'.gif';images[0].save(OUT/name,save_all=True,append_images=images[1:]+images,duration=[20,30]*32,loop=0,optimize=False,disposal=2)
+            with Image.open(OUT/name) as gif:
+                assert gif.n_frames==64;duration=0;sheet=Image.new('RGB',(8*160,8*180),BG);draw=ImageDraw.Draw(sheet)
+                for i in range(gif.n_frames):
+                    gif.seek(i);duration+=gif.info['duration'];image=gif.convert('RGB');image.thumbnail((160,160));x=(i%8)*160;y=(i//8)*180;sheet.paste(image,(x,y));draw.text((x+4,y+160),f'{i%32+1} / loop {i//32+1}',fill='white')
+                assert duration==1600
+            sheet.save(OUT/(ident+'_'+view+'_decoded.jpg'),quality=94)
+            entry['views'][view]={'file':name,'sha256':sha(OUT/name),'frames':64,'duration_ms':1600,'unique_native_phases':32}
+        a=Image.open(OUT/(ident+'_game_decoded.jpg'));b=Image.open(OUT/(ident+'_quarter_decoded.jpg'));pair=Image.new('RGB',(a.width,a.height+b.height),BG);pair.paste(a,(0,0));pair.paste(b,(0,a.height));pair.save(OUT/(ident+'_all_decoded.jpg'),quality=94)
+        for row in [z for z in rows if z['id']==ident and z['stage']=='proof']:
+            assert sha(row['path'])==row['sha256'];name=ident+'_'+row['view']+'.jpg';picture(row['path']).save(OUT/name,quality=96);entry['stills'].append({'view':row['view'],'file':name})
+        proof=Image.new('RGB',(4*320,2*345),BG);draw=ImageDraw.Draw(proof)
+        for i,row in enumerate(entry['stills']):
+            im=Image.open(OUT/row['file']);im.thumbnail((320,320));x=i%4*320;y=i//4*345;proof.paste(im,(x,y));draw.text((x+8,y+322),row['view'],fill='white')
+        proof.save(OUT/(ident+'_proofs.jpg'),quality=96);entries.append(entry)
+page='''<!doctype html><meta charset="utf-8"><title>Mameluke — slow riding</title><style>
+body{background:#171a1f;color:#ddd;font:16px system-ui;margin:0}main{max-width:1280px;margin:auto;padding:22px}h1{font-size:25px}button{background:#343a44;color:white;padding:10px 16px;border:1px solid #7b8798;border-radius:5px;margin:5px;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:#23262c;padding:10px;border-radius:7px}.card>img{width:100%;max-height:610px;object-fit:contain}.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.stills img{width:100%}h2{font-size:18px;margin:5px}.note{color:#b5bdc9;font-size:14px}a{color:#cfb97f}@media(max-width:700px){.grid{grid-template-columns:1fr}}</style><main>
+<h1>Mameluke — slow riding</h1><p>Both armor styles, with saber and lance. Complete original walking gait; current fitted hands and outfits.</p><p class="note">Native 40 fps, 0.8-second gait. Every native integer phase shown; each GIF repeats the complete gait twice. Camera zooms out for the full lance; model scale is unchanged.</p><button onclick="setView('quarter')">Lower three-quarter view</button><button onclick="setView('game')">Game angle</button><div class="grid" id="grid"></div><p class="note">Native art review only; no game installation. Original covered forearm/lining and underarm concerns remain tracked. Horse coats and full finish/team-color gallery follow separately.</p></main><script>
+const entries=DATA;let view='quarter';function setView(v){view=v;const grid=document.getElementById('grid');grid.replaceChildren();for(const e of entries){const d=document.createElement('div');d.className='card';const h=document.createElement('h2');h.textContent=(e.style==='scale'?'Scale mail':'Lamellar')+' · '+e.weapon;const im=document.createElement('img');im.src=e.views[view].file;im.alt=h.textContent+' complete slow riding loop';d.append(h,im);const details=document.createElement('details'),s=document.createElement('summary');s.textContent='Other angles and grip close-up';details.append(s);const stills=document.createElement('div');stills.className='stills';for(const row of e.stills){const a=document.createElement('a');a.href=row.file;a.target='_blank';const img=document.createElement('img');img.src=row.file;img.alt=row.view;img.title=row.view;a.append(img);stills.append(a)}details.append(stills);d.append(details);grid.append(d)}}setView(view);
+</script>'''.replace('DATA',json.dumps(entries))
+(OUT/'index.html').write_text(page,encoding='utf-8')
+overview=Image.new('RGB',(4*320,355),BG);draw=ImageDraw.Draw(overview)
+for i,e in enumerate(entries):
+    im=Image.open(OUT/(e['id']+'_quarter.jpg'));im.thumbnail((320,320));overview.paste(im,(i*320,30));draw.text((i*320+8,6),e['style']+' / '+e['weapon'],fill='white')
+overview.save(OUT/'overview.jpg',quality=96)
+files={p.name:sha(p) for p in OUT.iterdir() if p.is_file()}
+(H/'media_receipt.json').write_text(json.dumps({'review':str(OUT/'index.html'),'entries':entries,'files':files,'presentation':'Native production renders, original time; only alpha composite onto dark background, labels, resizing, GIF and review layout. No model pixel retouching.','author_review':'pending','installed':False},indent=2)+'\n',encoding='utf-8')
+print('Four complete native slow-riding previews:',OUT/'index.html')

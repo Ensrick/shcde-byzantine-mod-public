@@ -1,5 +1,15 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R109 — slow riding,2026-10-14
+
+Author approves all shown R108 idles and requests complete slow riding on both
+armor types with both weapon loadouts. Exact scoped approval and verified source/
+review hashes: design_r108/AUTHOR_APPROVAL_2026-10-14.json. Historical pending
+R108 receipt/archive text stays frozen. R109 uses current R108 fits and original
+R82/R83 slow gait via fitted R98 carrier, plus actual animated walking barding.
+See design_r109/README.md and case.json. Four native previews are in preparation;
+no fast riding, sprites or game work before this requested review.
+
 ## Current R108 — idle adoption, 2026-10-14
 
 Author requests approved relaxed/attentive idles on scale-mail and lance versions,
@@ -18,7 +28,7 @@ All51 static views and all576 chronological decoded phases in14 complete loops
 have been self-reviewed. Final owned CodexArt design_r108/review/index.html offers
 all seven presets; review_live/index.html offers lossless native PNG playback.
 Read design_r108/CURRENT_REVIEW.json, SELF_REVIEW.json and verified backup receipt. No sprites/runtime/install,
-game or desktop changes. Author review remains pending; do not move on to riding.
+game or desktop changes. Subsequently author approved2026-10-14; see R109 above.
 
 ## Current R107 — forward wrist / close arm correction,2026-10-14
 

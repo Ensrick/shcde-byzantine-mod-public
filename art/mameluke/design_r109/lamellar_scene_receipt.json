@@ -1,0 +1,1559 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Lamellar_Slow_Riding.blend",
+  "scene_sha256": "cadbbb6690c441a7ce1e1666260a0e345aeeafa16f8ab90a8685eca8ec7ec2bd",
+  "appearance": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\Mameluke_R108_Lamellar_Idle_Bank.blend",
+    "sha256": "4eb1e4b966ddfe33986d0d7284ee8845c7a3187b4bd372f3553919e88a0ef3e1",
+    "presets": [
+      "lamellar_lance_relaxed",
+      "lamellar_lance_attentive"
+    ]
+  },
+  "sources": {
+    "walk": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Walk_Saber_Review_v3.blend",
+      "sha256": "9d8a3df0a0a3c08170f0dc631b371c4ad29c0ae1f585a56c66ae81a4e085e5d9",
+      "cache_sha256": "4d6612541670200dcecc3d2d48629e15bc8f77f195f7f6e80414f9e61d67f250"
+    },
+    "lance": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r82\\Mameluke_R82d_Fitted_Walking_Barding_Review.blend",
+      "sha256": "f26d43d0cf623c10e60023d0bf33dfc5f5d5dbaecd37cdbe00b4c0881361351d",
+      "cache_sha256": "7329d1af53c9df781e576310f584ed3e2a1d1465dc5c35d30d65dac858f634c1"
+    },
+    "relaxed": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r104\\Mameluke_R104_Lamellar_Relaxed_Saber.blend",
+      "sha256": "3199f53516f83d0856c23b13ec689131ab91c8d71861e6a547b25727c56b91f2",
+      "cache_sha256": "02be72b519f57b8d34dbbea3a37302c5a5a09b7cca343ba9ffa1969390a3f5a3"
+    }
+  },
+  "presets": {
+    "lamellar_saber_walk": {
+      "id": "lamellar_saber_walk",
+      "style": "lamellar",
+      "loadout": "saber",
+      "end": 33,
+      "fps": 40,
+      "duration_seconds": 0.8,
+      "actions": {
+        "Mameluke_R92_Cataphract_Assembly_Rig": "R109_lamellar_saber_walk_Mameluke_R92_Cataphract_Assembly_Rig",
+        "AnimalArmature": "R109_lamellar_saber_walk_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -0.05121494084596634,
+            -0.9325671792030334,
+            0.2220277190208435,
+            -0.033843882381916046
+          ],
+          [
+            0.301963210105896,
+            -0.22671927511692047,
+            -0.8826186656951904,
+            0.10718388855457306
+          ],
+          [
+            0.9098328351974487,
+            0.022750068455934525,
+            0.30542898178100586,
+            0.05781149864196777
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127926886081696,
+            0.9714232683181763,
+            -0.053349800407886505,
+            0.03967834636569023
+          ],
+          [
+            -0.9193947911262512,
+            0.23616687953472137,
+            0.31454402208328247,
+            -0.32800301909446716
+          ],
+          [
+            0.3181544542312622,
+            -0.02369755506515503,
+            0.9477424025535583,
+            -1.2652956247329712
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "walking_display": {
+        "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor": "Mameluke_R109_Walk_Rear",
+        "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather": "Mameluke_R109_Walk_Rear_Trim",
+        "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor": "Mameluke_R109_Walk_Front",
+        "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath": "Mameluke_R109_Walk_Front_Trim",
+        "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "Mameluke_R109_Walk_Saddle_Underlap"
+      }
+    },
+    "lamellar_lance_walk": {
+      "id": "lamellar_lance_walk",
+      "style": "lamellar",
+      "loadout": "lance",
+      "end": 33,
+      "fps": 40,
+      "duration_seconds": 0.8,
+      "actions": {
+        "Mameluke_R92_Cataphract_Assembly_Rig": "R109_lamellar_lance_walk_Mameluke_R92_Cataphract_Assembly_Rig",
+        "AnimalArmature": "R109_lamellar_lance_walk_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -1.7819655795392464e-07,
+            -0.9599998593330383,
+            -2.2034376456758764e-07,
+            0.37499985098838806
+          ],
+          [
+            -0.9193710088729858,
+            1.3485050942563248e-07,
+            0.2763279676437378,
+            0.12354014813899994
+          ],
+          [
+            -0.2763279378414154,
+            2.3403416093970009e-07,
+            -0.9193708896636963,
+            0.038933172821998596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127926886081696,
+            0.9714232683181763,
+            -0.053349800407886505,
+            0.03967834636569023
+          ],
+          [
+            -0.9193947911262512,
+            0.23616687953472137,
+            0.31454402208328247,
+            -0.32800301909446716
+          ],
+          [
+            0.3181544542312622,
+            -0.02369755506515503,
+            0.9477424025535583,
+            -1.2652956247329712
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "walking_display": {
+        "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor": "Mameluke_R109_Walk_Rear",
+        "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather": "Mameluke_R109_Walk_Rear_Trim",
+        "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor": "Mameluke_R109_Walk_Front",
+        "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath": "Mameluke_R109_Walk_Front_Trim",
+        "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "Mameluke_R109_Walk_Saddle_Underlap"
+      }
+    }
+  },
+  "checks": {
+    "lamellar_saber_walk": {
+      "samples": 65,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "native_horse_basis": 1.7881393432617188e-07,
+        "horse_surface": 1.0728836059570312e-06,
+        "seat_relation": 3.5762786865234375e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 6.742775440216064e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 4.6938657760620117e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 4.76837158203125e-07
+      },
+      "seam_errors": {
+        "basis": 5.960464477539063e-08,
+        "horse_basis": 4.172325134277344e-07,
+        "posed": 8.344650268554688e-07,
+        "world": 7.152557373046875e-07
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5526422262191772
+          }
+        },
+        {
+          "frame": 5.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5879217386245728
+          }
+        },
+        {
+          "frame": 9.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5838450193405151
+          }
+        },
+        {
+          "frame": 13.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5418261289596558
+          }
+        },
+        {
+          "frame": 17.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5690925121307373
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5947961807250977
+          }
+        },
+        {
+          "frame": 25.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.595415711402893
+          }
+        },
+        {
+          "frame": 29.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.5713626146316528
+          }
+        },
+        {
+          "frame": 33.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 175,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R109_Walk_Front": 8112
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {},
+            "weapon_floor_m": 1.55264151096344
+          }
+        }
+      ],
+      "native_carry_controls": {
+        "CAT_R1_ARM_R_Proximal": [
+          [
+            0.8769971132278442,
+            0.4692193865776062,
+            0.10348521918058395,
+            0.0
+          ],
+          [
+            -0.44496339559555054,
+            0.7118034958839417,
+            0.5434548854827881,
+            0.0
+          ],
+          [
+            0.18133847415447235,
+            -0.5226554870605469,
+            0.8330350518226624,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_Hinge": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9200814962387085,
+            -0.3917270004749298,
+            0.0
+          ],
+          [
+            0.0,
+            0.3917270004749298,
+            0.9200814962387085,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_Twist": [
+          [
+            0.9933761954307556,
+            0.0,
+            0.11490525305271149,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.11490525305271149,
+            0.0,
+            0.9933761954307556,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_End": [
+          [
+            1.0,
+            -3.270695287937997e-06,
+            2.408109822660265e-11,
+            0.0
+          ],
+          [
+            3.270695287937997e-06,
+            1.0,
+            -7.362684755207738e-06,
+            0.0
+          ],
+          [
+            0.0,
+            7.362684755207738e-06,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "saved_reopened_errors": {
+        "basis": 1.1920928955078125e-07,
+        "horse_basis": 2.384185791015625e-07,
+        "posed": 3.2186508178710938e-06,
+        "world": 2.9802322387695312e-06
+      }
+    },
+    "lamellar_lance_walk": {
+      "samples": 65,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "native_horse_basis": 1.7881393432617188e-07,
+        "horse_surface": 1.0728836059570312e-06,
+        "seat_relation": 3.5762786865234375e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 2.7567148208618164e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 6.034970283508301e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 4.172325134277344e-07
+      },
+      "seam_errors": {
+        "basis": 5.960464477539063e-08,
+        "horse_basis": 4.172325134277344e-07,
+        "posed": 5.066394805908203e-07,
+        "world": 4.76837158203125e-07
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6456218361854553
+          }
+        },
+        {
+          "frame": 5.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6786584854125977
+          }
+        },
+        {
+          "frame": 9.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R6_Curved_Leather_Flap_L": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6729366779327393
+          }
+        },
+        {
+          "frame": 13.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R6_Curved_Leather_Flap_L": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6326359510421753
+          }
+        },
+        {
+          "frame": 17.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R6_Curved_Leather_Flap_L": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6620277762413025
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R6_Curved_Leather_Flap_L": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6869708299636841
+          }
+        },
+        {
+          "frame": 25.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R6_Curved_Leather_Flap_L": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6847957968711853
+          }
+        },
+        {
+          "frame": 29.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6616227626800537
+          }
+        },
+        {
+          "frame": 33.0,
+          "cuff": {
+            "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+              "triangles": 608,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 0,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+              "triangles": 311,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 172,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Kenchoo_Sphere": 960,
+              "Kenchoo_Sphere.001": 960,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R6_Curved_Saddle_Seat": 2048,
+              "Cataphract_R6_Curved_Pommel": 2688,
+              "Cataphract_R6_Curved_Cantle": 2688,
+              "Cataphract_R6_Curved_Leather_Flap_R": 144,
+              "Cataphract_R8_Fitted_Throat_Neck_Armor": 18208,
+              "Cataphract_R9_Joined_Poll_Face_Armor": 72728,
+              "Cataphract_R10_Eye_Blinder_L": 3112,
+              "Cataphract_R10_Eye_Blinder_R": 3112,
+              "Cataphract_R10_Team_Leather_Bridle": 20032,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_Fitted_Tapered_Sash_R4": 19008,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R38_BR_Braced_Bowstring": 240,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+              "Mameluke_R38_Kit_Suspension_1": 40,
+              "Mameluke_R38_Kit_Suspension_2": 40,
+              "Mameluke_R38_Kit_Suspension_3": 40,
+              "Mameluke_R38_Kit_Suspension_4": 40,
+              "Mameluke_R38_Kit_Suspension_5": 40,
+              "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": 5713,
+              "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": 6235,
+              "Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_Liner": 16,
+              "Mameluke_R109_Walk_Rear": 57776,
+              "Mameluke_R109_Walk_Rear_Trim": 2472,
+              "Mameluke_R109_Walk_Front": 8112,
+              "Mameluke_R109_Walk_Front_Trim": 1536,
+              "Mameluke_R109_Walk_Saddle_Underlap": 8032
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.6456215381622314
+          }
+        }
+      ],
+      "native_carry_controls": {
+        "CAT_R1_ARM_R_Proximal": [
+          [
+            0.8957168459892273,
+            0.33416444063186646,
+            -0.2933008670806885,
+            0.0
+          ],
+          [
+            -0.33942246437072754,
+            0.9400047063827515,
+            0.0344008170068264,
+            0.0
+          ],
+          [
+            0.28719985485076904,
+            0.06873952597379684,
+            0.9554007053375244,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_Hinge": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.9567848443984985,
+            -0.29079684615135193,
+            0.0
+          ],
+          [
+            0.0,
+            0.29079684615135193,
+            0.9567848443984985,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_Twist": [
+          [
+            0.9396925568580627,
+            0.0,
+            0.34202003479003906,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.34202003479003906,
+            0.0,
+            0.9396925568580627,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "CAT_R1_ARM_R_End": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "saved_reopened_errors": {
+        "basis": 1.1920928955078125e-07,
+        "horse_basis": 2.384185791015625e-07,
+        "posed": 3.814697265625e-06,
+        "world": 2.5033950805664062e-06
+      }
+    }
+  },
+  "protected": {
+    "meshes": 128,
+    "materials": 478,
+    "actions": 36,
+    "constraints": 3,
+    "rest": 3,
+    "images": 116
+  },
+  "walking_palette": {
+    "Mameluke_R109_Walk_Rear": {
+      "role": "Cataphract_R7_Hind_Quarter_Armor",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+      "hash": "f216f86ef0018981cf8a71079d1edc2e675a92fedbc2ecb6672ad266a8afe23a"
+    },
+    "Mameluke_R109_Walk_Rear_Trim": {
+      "role": "Cataphract_R10_Hind_Leather_Hem",
+      "material": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+      "hash": "b6bd876c8555d26d52dfecaabfed381b8c9a92cf89bb457bb276f16a39a2d269"
+    },
+    "Mameluke_R109_Walk_Front": {
+      "role": "Cataphract_R6_Front_Quarter_Armor",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+      "hash": "f216f86ef0018981cf8a71079d1edc2e675a92fedbc2ecb6672ad266a8afe23a"
+    },
+    "Mameluke_R109_Walk_Front_Trim": {
+      "role": "Cataphract_R15_Split_Front_Leather_Hem",
+      "material": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+      "hash": "b6bd876c8555d26d52dfecaabfed381b8c9a92cf89bb457bb276f16a39a2d269"
+    },
+    "Mameluke_R109_Walk_Saddle_Underlap": {
+      "role": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+      "hash": "f216f86ef0018981cf8a71079d1edc2e675a92fedbc2ecb6672ad266a8afe23a"
+    }
+  },
+  "display_mapping": {
+    "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor": "Mameluke_R109_Walk_Rear",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather": "Mameluke_R109_Walk_Rear_Trim",
+    "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor": "Mameluke_R109_Walk_Front",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath": "Mameluke_R109_Walk_Front_Trim",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "Mameluke_R109_Walk_Saddle_Underlap"
+  },
+  "hidden_originals": [
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R10_Front_Leather_Hem",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap"
+  ],
+  "scope": "Complete original 0.8s walking cycle, current approved fitted arms/fists with original source spine deltas and horse-seat relation. Lance carries R82 original constant controls. Nine actual cuff/weapon checks per clip,65 half-frame source and saved replay checks. Original covered forearm/lining and underarm contacts remain OPEN; no all-body continuous clearance claim.",
+  "author_review": "pending",
+  "installed": false
+}
