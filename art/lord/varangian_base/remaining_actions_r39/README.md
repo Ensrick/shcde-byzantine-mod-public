@@ -1,6 +1,6 @@
 # Remaining Lord action previews, R39
 
-**Current inspection preview:** [complete caped inspection, three angles](D:/CodexArtWork/Lord_Inspection_Cape_R40/media/overview_v1/Lord_Inspection_Cloak_Three_Angles.mp4). Original model, paired mace hold and approved4.75s scan preserved; fresh cloth simulation and original-map-preserving arm gold correction. Saved286 full-shell body/self phases clear and571 raw replay phases checked. Final equipped-action author review, native timing and export remain pending. [Current source](CURRENT_INSPECTION.json); [review evidence](inspection/R40_REVIEW.json).
+**Current inspection preview:** [complete caped inspection, three angles](D:/CodexArtWork/Lord_Inspection_Cape_R40/media/overview_v1/Lord_Inspection_Cloak_Three_Angles.mp4). Original model, paired mace hold and approved4.75s scan preserved; fresh cloth simulation and original-map-preserving arm gold correction. Saved286 full-shell body/self phases clear and571 raw replay phases checked. Complete equipped inspection 3D-APPROVED2026-10-14; [author verdict](inspection/R40_AUTHOR_APPROVAL.json). Native timing and export remain pending. [Current source](CURRENT_INSPECTION.json); [review evidence](inspection/R40_REVIEW.json).
 
 
 **Inspection correction, 2026-10-14:** the author rejected the V6 head shake in the middle of the combined reel. That segment is superseded review evidence; the original R38 walking segment remains protected. See [head-motion case](inspection/head_motion_review/CASE.md) for the separate candidate and actual checks.
