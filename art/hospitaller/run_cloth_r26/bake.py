@@ -14,79 +14,8 @@ sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import compact_assets,dump,fit,frame,prior,sha
 
 
-def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--stage',type=Path,required=True)
-    parser.add_argument('--out',type=Path,required=True)
-    parser.add_argument('--feedback-passes',type=int,choices=(1,2))
-    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
-    recipe=json.loads(args.stage.with_name('prepare.json').read_text())
-    assert sha(args.stage)==recipe['candidate_sha256']
-    assert recipe['status'].startswith('PREPARED')
-    args.out.mkdir(parents=True,exist_ok=False)
-    helpers={}
-    for name in ('bake.py','feedback.py','geometry.py'):
-        helper=HERE/name
-        (args.out/name).write_bytes(helper.read_bytes())
-        helpers[name]=sha(helper)
-    dump(args.out/'helpers.json',helpers)
-    bpy.ops.wm.open_mainfile(filepath=str(args.stage),load_ui=False,use_scripts=False)
-    before=compact_assets()
+def freeze_displays(objects,raw):
     scene=bpy.context.scene
-    rig=bpy.data.objects['Templar']
-    original=bpy.data.actions[recipe['original_action']]
-    objects={g['role']:bpy.data.objects[g['object']] for g in recipe['garments']}
-    for obj in objects.values():
-        cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
-        cloth.show_viewport=cloth.show_render=False
-        cloth.point_cache.use_disk_cache=False
-    progress=[]
-    if args.feedback_passes:
-        sys.path.insert(0,str(HERE))
-        from feedback import solve
-        raw,bones,progress=solve(objects,args.out,args.feedback_passes)
-    for role,obj in (() if args.feedback_passes else objects.items()):
-        cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
-        cloth.show_viewport=cloth.show_render=True
-        started=time.monotonic()
-        def handler(s,*_):
-            if s.frame_current%60==0:
-                print('R26 NATIVE BAKE',role,s.frame_current,round(time.monotonic()-started,1),flush=True)
-        bpy.app.handlers.frame_change_post.append(handler)
-        with bpy.context.temp_override(object=obj,active_object=obj,point_cache=cloth.point_cache):
-            bpy.ops.ptcache.free_bake()
-            bpy.ops.ptcache.bake(bake=True)
-        bpy.app.handlers.frame_change_post.remove(handler)
-        assert cloth.point_cache.is_baked
-        progress.append(dict(role=role,seconds=time.monotonic()-started,baked=True))
-        dump(args.out/'progress.json',progress)
-    if not args.feedback_passes:
-        raw={role:[] for role in objects}
-        bones=[]
-    for phase in (() if args.feedback_passes else range(241,482)):
-        frame(phase)
-        bones.append(np.array([np.array(fit.world(rig,b)) for b in rig.pose.bones]))
-        for role,obj in objects.items():
-            evaluated=obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
-            coords=np.array([list(v.co) for v in evaluated.data.vertices],dtype=np.float32)
-            assert coords.shape==(len(obj.data.vertices),3) and np.isfinite(coords).all() and np.abs(coords).max()<12
-            raw[role].append(coords)
-    raw={role:np.array(coords,dtype=np.float32) for role,coords in raw.items()}
-    np.savez_compressed(args.out/'native_cloth.npz',**raw)
-    np.savez_compressed(args.out/'capture_bones.npz',world=np.array(bones))
-    # The source-action audit must not evaluate the cached dressing simulation.
-    for obj in scene.objects:
-        for mod in obj.modifiers:
-            if mod.type in ('CLOTH','COLLISION'):
-                mod.show_viewport=mod.show_render=False
-    rig.animation_data.action=original
-    maximum=0.
-    for phase in range(1,242):
-        frame(phase)
-        actual=np.array([np.array(fit.world(rig,b)) for b in rig.pose.bones])
-        maximum=max(maximum,float(np.abs(actual-bones[phase-1]).max()))
-    assert maximum<2e-6,maximum
-    frame(1)
     garments=[]
     for role,obj in objects.items():
         source_keys=obj.data.shape_keys
@@ -136,6 +65,93 @@ def main():
                 obj.hide_render=True
     if 'cloak' not in objects:
         garments.append(dict(role='cloak',display='R21 | frozen native cloak',correction='Unchanged/rejected, investigation remains OPEN'))
+    return garments
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--stage',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--feedback-passes',type=int,choices=(1,2))
+    parser.add_argument('--bootstrap',type=Path)
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+    recipe=json.loads(args.stage.with_name('prepare.json').read_text())
+    assert sha(args.stage)==recipe['candidate_sha256']
+    assert recipe['status'].startswith('PREPARED')
+    args.out.mkdir(parents=True,exist_ok=False)
+    helpers={}
+    for name in ('bake.py','feedback.py','geometry.py'):
+        helper=HERE/name
+        (args.out/name).write_bytes(helper.read_bytes())
+        helpers[name]=sha(helper)
+    dump(args.out/'helpers.json',helpers)
+    opened=args.stage
+    if args.bootstrap:
+        assert args.feedback_passes
+        bootstrap=json.loads((args.bootstrap/'bootstrap.json').read_text())
+        assert bootstrap['status'].startswith('PASS')
+        assert bootstrap['prepared_source_sha256']==recipe['candidate_sha256']
+        opened=args.bootstrap/'cloak_0_carrier.blend'
+        assert sha(opened)==bootstrap['carrier_scene_sha256']
+        assert sha(args.bootstrap/'cloak_0_native.npz')==bootstrap['bank_sha256']
+    bpy.ops.wm.open_mainfile(filepath=str(opened),load_ui=False,use_scripts=False)
+    before=compact_assets()
+    scene=bpy.context.scene
+    rig=bpy.data.objects['Templar']
+    original=bpy.data.actions[recipe['original_action']]
+    objects={g['role']:bpy.data.objects[g['object']] for g in recipe['garments']}
+    for obj in objects.values():
+        cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
+        cloth.show_viewport=cloth.show_render=False
+        cloth.point_cache.use_disk_cache=False
+    progress=[]
+    if args.feedback_passes:
+        sys.path.insert(0,str(HERE))
+        from feedback import solve
+        raw,bones,progress=solve(objects,args.out,args.feedback_passes,args.bootstrap)
+    for role,obj in (() if args.feedback_passes else objects.items()):
+        cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
+        cloth.show_viewport=cloth.show_render=True
+        started=time.monotonic()
+        def handler(s,*_):
+            if s.frame_current%60==0:
+                print('R26 NATIVE BAKE',role,s.frame_current,round(time.monotonic()-started,1),flush=True)
+        bpy.app.handlers.frame_change_post.append(handler)
+        with bpy.context.temp_override(object=obj,active_object=obj,point_cache=cloth.point_cache):
+            bpy.ops.ptcache.free_bake()
+            bpy.ops.ptcache.bake(bake=True)
+        bpy.app.handlers.frame_change_post.remove(handler)
+        assert cloth.point_cache.is_baked
+        progress.append(dict(role=role,seconds=time.monotonic()-started,baked=True))
+        dump(args.out/'progress.json',progress)
+    if not args.feedback_passes:
+        raw={role:[] for role in objects}
+        bones=[]
+    for phase in (() if args.feedback_passes else range(241,482)):
+        frame(phase)
+        bones.append(np.array([np.array(fit.world(rig,b)) for b in rig.pose.bones]))
+        for role,obj in objects.items():
+            evaluated=obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            coords=np.array([list(v.co) for v in evaluated.data.vertices],dtype=np.float32)
+            assert coords.shape==(len(obj.data.vertices),3) and np.isfinite(coords).all() and np.abs(coords).max()<12
+            raw[role].append(coords)
+    raw={role:np.array(coords,dtype=np.float32) for role,coords in raw.items()}
+    np.savez_compressed(args.out/'native_cloth.npz',**raw)
+    np.savez_compressed(args.out/'capture_bones.npz',world=np.array(bones))
+    # The source-action audit must not evaluate the cached dressing simulation.
+    for obj in scene.objects:
+        for mod in obj.modifiers:
+            if mod.type in ('CLOTH','COLLISION'):
+                mod.show_viewport=mod.show_render=False
+    rig.animation_data.action=original
+    maximum=0.
+    for phase in range(1,242):
+        frame(phase)
+        actual=np.array([np.array(fit.world(rig,b)) for b in rig.pose.bones])
+        maximum=max(maximum,float(np.abs(actual-bones[phase-1]).max()))
+    assert maximum<2e-6,maximum
+    frame(1)
+    garments=freeze_displays(objects,raw)
     after=compact_assets()
     drift=[(category,name) for category,items in before.items() for name,value in items.items()
            if after.get(category,{}).get(name)!=value]
@@ -149,6 +165,7 @@ def main():
                 source_audit_live_physics=0,
                 cloak_rebaked='cloak' in objects,mantle_rebaked='mantle' in objects,
                 sequential_feedback_passes=args.feedback_passes,
+                reused_bootstrap_sha256=sha(args.bootstrap/'bootstrap.json') if args.bootstrap else None,
                 limits='Full rendered contact/appearance and author review remain pending; native sampling is not runtime export')
     frame(1)
     bpy.context.preferences.filepaths.save_version=0

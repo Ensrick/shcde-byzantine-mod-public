@@ -10,8 +10,8 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from cape_drape import intersection
-from geometry import contacts,separated_gap,self_clearance,segment_gap
-from feedback import surface_defects
+from geometry import components,contacts,separated_gap,self_clearance,segment_gap
+from feedback import fit,surface_defects
 sys.path.insert(0,str(HERE.parent/'combat_ready_slash_r17'))
 from common_r17 import dump
 
@@ -73,6 +73,8 @@ def main():
     inner=[Vector((.1,.1,.1)),Vector((.2,.1,.1)),Vector((.1,.2,.1))]
     covered=surface_defects(inner,faces,[target])
     assert covered['contained_vertices'][target.name]==3
+    cached=surface_defects(inner,faces,[target],parts={target.name:components(*fit.evaluated(target))})
+    assert cached==covered,'Per-phase components must preserve exact containment semantics'
     outer=[p+Vector((3,0,0)) for p in inner]
     assert surface_defects(outer,faces,[target])['contained_vertices'][target.name]==0
     collapsed=surface_defects([Vector((0,0,0))]*3,faces,[])

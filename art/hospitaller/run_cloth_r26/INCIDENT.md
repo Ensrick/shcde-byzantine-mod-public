@@ -232,3 +232,97 @@ asset/body/gear/colour preservation; actual native AND final rendered garment
 contacts; multi-angle appearance; loop/join limits; author's verdict.
 
 Numerical/source checks do not close the issue. No failed trial is installed.
+
+## Cape Bootstrap J And Mantle Conflict
+
+F's full C0 carrier fails at128, including native body contact. Independent
+saved-file collision-prefix inspection confirms all17 colliders expose their
+exact deformed surfaces, without post-Collision drift. The original body used
+two-sided response and inner thickness.006, while the cloak-specific clone
+used normal response and.003. G restores those two fields on the clone only;
+native body clearance improves, but the full Subsurf carrier fails self-contact
+at134. SIMPLE subdivision also fails, and removing subdivision on the exact G
+native bank exposes a native self-crossing at137. These trials remain rejected.
+
+J removes display extrusion/subdivision only from the independent new cape and
+raises native quality32/contact iterations24. Its complete481-pose native cape
+and exact immutable carrier pass disjoint self, actual body/gear intersections,
+degenerate/zero edges, closed-gear containment and ambiguity gates. World-bank
+match maximum4.768e-7. The original opaque double-sided R16 shader is retained;
+mass, wind, topology/UVs and protected R23 action/equipment are unchanged. This
+is a cape-only bootstrap, not corrected two-garment appearance acceptance.
+
+M0 input target check against J rejects8,395 vertex deficits/8,419 edge
+crossings at the.031 combined contact radius before any mantle bake. Its stored
+first100 vertex examples are graded goals; the aggregate alone does not locate
+hard anchor conflicts. Independent all481-phase classification confirms all150
+hard vertices,311 fully-hard edges and162 fully-hard triangles clear; minimum
+hard-vertex gap.0522781. Every vertex deficit belongs to graded targets; crossed
+edges have zero hard corners. Soft spring targets are not immovable anchors, so
+this conservative input failure must not be called a fixed-seam conflict.
+Both failure-policy files were reread. A separate secured-mantle trial will
+retain every150 hard collar/front-fastening anchor, release339 soft rest goals,
+and run unchanged hard-target and complete native/rendered gates. It changes
+no original source garment, body/head, gear/grips, mass, wind or R16 colour.
+
+An explicitly uncoupled diagnostic combines the exact J cape with the prior
+mantle-thin bank. It preserves a complete three-view ON/OFF run for diagnosis;
+the visible upper mantle still bunches. It is not the corrected layer result.
+The eight geometric fixtures pass after the carrier/ambiguity/resume changes.
+Two command-line harness mistakes (premature media read and missing fixture
+arguments) produced no physics evidence. Media now validates inputs before
+creating output and permits only an existing empty output folder on retry;
+existing media is never overwritten. No author/game acceptance or installation.
+
+K completes all481 native mantle poses, retaining150 exact1.0 anchors while
+isolating all339 graded supports and raising accuracy24/12 to32/24. Saved-file
+readback verifies Spine2 sewing, original native Cloth RNA/meshes/UVs/key data,
+and the unchanged exact J cape. Improvement cannot be attributed to support
+release alone. Full display carrier is rejected at1 for28 self intersections
+and4 helmet contacts; no C1 pass ran. Sparse native/display attribution at10
+phases finds the native sheet self0, but native helmet14 at161 in the unseen
+settling period. Added .0035 positive Solidify produces28-229 self contacts.
+Removing only render thickness would not cure that native settling contact.
+
+L therefore tests selective original graded support: record every conflicting
+positive vertex/edge/triangle ID across all481 exact J carrier poses, release
+only graded corners involved in those deficits, and rerun the unchanged full
+target gate before native simulation. Every150 hard anchor remains1.0. New
+mantle rendering uses the actual opaque two-sided native sheet, without
+Solidify; original source objects and native mass/wind stay unchanged. L's
+native, actual surfaces and complete appearance are still pending.
+
+The independent performance review measures redundant per-pose target reads
+and component construction. Current frozen QA shares evaluated target geometry
+and component BVHs/bounds only within each phase, discarding them before the
+next frame. Its synthetic closed-gear result equals the uncached path. No
+cross-pose geometry cache or reduced contact coverage is used.
+
+## Fixed Collar Conflict And Sewing Scope
+
+L passes all481 cape-target checks with150 hard anchors and172 retained graded
+supports (167 released); no L native bake ran. Independent K161/401 readback
+then reproduces the same14 native/input Helmet contacts INSIDE the captured run
+(original161), not just unseen settling. Nine involved vertices are fully pinned
+and object-collision-excluded. Hard goal drift is below1e-6. This corrects the
+earlier incomplete assumption that working161 was an unseen-only defect.
+
+The actual Helmet's216 vertices are Head-weighted; its transformed surface
+matches rigid Head transport within1.06e-6. Head rotation relative Spine2 is
+18.89deg in the failed pose. Neither collider timing, double binding, shader
+transparency nor graded support explains these fixed contacts. Original body,
+head, Helmet and motion remain protected. Bounded M/N rest translations fail
+the.009 hard Helmet radius within unchanged.025 fitting allowance. Tested
+Neck/Head transports also fail clearance or unchanged.8..1.2 edge bounds; no
+such bind or widened guard is used.
+
+O is a separate localized sewing feasibility trial. It audits all481 exact
+poses against all17 actual body/gear fixtures, identifies only infeasible hard
+vertex/edge/face goals, and lets those cloth points become flexible. It must
+retain substantial collar coverage and both front fastening patches, rebuild
+the object-collision mask from the ACTUAL retained hard pins, pass initial
+self-radius and all retained hard body/gear targets, and leave rest positions,
+UVs/materials, body/equipment and native wind/mass unchanged. Native output,
+two-layer interaction and complete ON/OFF appearance remain pending. This
+supersedes retaining every150 anchor: the original source is preserved, but
+its conflicting sewing cannot be copied unchanged into a corrected garment.

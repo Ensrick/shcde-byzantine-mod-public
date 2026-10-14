@@ -40,24 +40,30 @@ def self_pairs(points,faces):
     return result
 
 
-def surface_defects(points,faces,targets):
+def surface_defects(points,faces,targets,parts=None):
     triangles=np.array([[list(points[i]) for i in face] for face in faces])
     lengths=np.linalg.norm(triangles-np.roll(triangles,1,axis=1),axis=2)
     areas=np.linalg.norm(np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0]),axis=1)*.5
     contained={}
+    ambiguous=[]
     positions=np.array(points)
     for obj in targets:
         count=0
-        for closed,tree,bounds in components(*fit.evaluated(obj)):
+        actual_parts=parts[obj.name] if parts is not None else components(*fit.evaluated(obj))
+        for closed,tree,bounds in actual_parts:
             if not closed:
                 continue
             low=np.array([bound[0] for bound in bounds])
             high=np.array([bound[1] for bound in bounds])
             selected=np.flatnonzero(np.all(positions>=low-1e-5,axis=1)&np.all(positions<=high+1e-5,axis=1))
-            count+=sum(inside(tree,points[int(i)]) for i in selected)
+            for index in selected:
+                try:
+                    count+=int(inside(tree,points[int(index)]))
+                except AssertionError as exc:
+                    ambiguous.append(dict(target=obj.name,vertex=int(index),point=list(points[int(index)]),reason=str(exc)))
         contained[obj.name]=count
     return dict(zero_edges=int((lengths<1e-7).sum()),degenerate_triangles=int((areas<1e-9).sum()),
-                contained_vertices=contained)
+                contained_vertices=contained,ambiguous_containment=ambiguous)
 
 
 def freeze_carrier(obj,bank,label,fixtures,out):
@@ -108,11 +114,13 @@ def freeze_carrier(obj,bank,label,fixtures,out):
         maximum=max(maximum,error)
         assert error<2e-6,(label,phase,error)
         crossed=self_pairs(*actual)
-        body_gear={o.name:len(fit.crossings(*actual,*fit.evaluated(o))) for o in fixtures}
-        defects=surface_defects(*actual,fixtures)
+        target_geometry={o.name:fit.evaluated(o) for o in fixtures}
+        body_gear={name:len(fit.crossings(*actual,*surface)) for name,surface in target_geometry.items()}
+        parts={name:components(*surface) for name,surface in target_geometry.items()}
+        defects=surface_defects(*actual,fixtures,parts=parts)
         row=dict(phase=phase,self_pairs=len(crossed),body_gear=body_gear,**defects)
         rows.append(row)
-        if crossed or any(body_gear.values()) or defects['zero_edges'] or defects['degenerate_triangles'] or any(defects['contained_vertices'].values()):
+        if crossed or any(body_gear.values()) or defects['zero_edges'] or defects['degenerate_triangles'] or any(defects['contained_vertices'].values()) or defects['ambiguous_containment']:
             dump(out,dict(label=label,status='FAIL invalid actual carrier',maximum_world_error=maximum,
                           rows=rows,self_examples=crossed[:20],no_output_projection=True))
             raise AssertionError((label,phase,'Invalid actual garment cannot become a collider',row))
@@ -155,6 +163,7 @@ def check_goals(obj,carrier,label,out):
     deficits=[]
     edge_deficits=[]
     face_deficits=[]
+    conflicting_ids=set()
     margin=cloth.collision_settings.distance_min+carrier.collision.thickness_outer
     for phase in range(1,482):
         frame(phase)
@@ -170,6 +179,7 @@ def check_goals(obj,carrier,label,out):
             minimum=min(minimum,gap)
             if gap<margin-1e-5:
                 deficits.append(dict(phase=phase,vertex=index,hard=index in hard,gap=gap))
+                conflicting_ids.add(index)
         for a,b in edges:
             delta=points[b]-points[a]
             if delta.length<1e-8:
@@ -177,6 +187,7 @@ def check_goals(obj,carrier,label,out):
             hit=tree.ray_cast(points[a],delta.normalized(),delta.length)
             if hit[0] is not None and 1e-6<hit[3]<delta.length-1e-6:
                 crossed.append(dict(phase=phase,edge=[a,b]))
+                conflicting_ids.update((a,b))
             segment=np.array([list(points[a]),list(points[b])])
             selected=np.flatnonzero(np.all(high>=segment.min(0)-margin,axis=1)&
                                     np.all(low<=segment.max(0)+margin,axis=1))
@@ -184,9 +195,13 @@ def check_goals(obj,carrier,label,out):
                      for other in selected),default=margin)
             if gap<margin-1e-5:
                 edge_deficits.append(dict(phase=phase,edge=[a,b],gap=gap))
+                conflicting_ids.update((a,b))
         if goal_faces:
             checked=contacts(points,goal_faces,set(range(len(points)))-positive,*target,margin=margin)
             if not checked['clear']:
+                conflicting_ids.update(checked['contained_free_vertices'])
+                for contact in checked['shell_deficits']:
+                    conflicting_ids.update(contact['cloth_ids'])
                 face_deficits.append(dict(phase=phase,free_crossings=checked['free_crossings'],
                      contained_vertices=len(checked['contained_free_vertices']),
                      shell_deficits=len(checked['shell_deficits']),examples=checked['shell_deficits'][:3]))
@@ -199,13 +214,14 @@ def check_goals(obj,carrier,label,out):
                 vertex_deficits=len(deficits),vertex_examples=deficits[:100],edge_crossings=len(crossed),
                 edge_examples=crossed[:100],edge_shell_deficits=len(edge_deficits),edge_shell_examples=edge_deficits[:100],
                 positive_triangles=len(goal_faces),goal_face_deficits=len(face_deficits),goal_face_examples=face_deficits[:30],
+                conflicting_positive_ids=sorted(conflicting_ids),
                 status='PASS' if not deficits and not crossed and not edge_deficits and not face_deficits else 'FAIL',
                 limits='Integer input targets only; half-frame clearance not certified')
     dump(out,report)
     assert not deficits and not crossed and not edge_deficits and not face_deficits,(label,'Infeasible fixed/soft garment input targets',report)
 
 
-def solve(objects,out,cycles):
+def solve(objects,out,cycles,bootstrap=None):
     assert set(objects)=={'mantle','cloak'} and 1<=cycles<=2
     rig=bpy.data.objects['Templar']
     fixtures={role:[o for o in next(m for m in obj.modifiers if m.type=='CLOTH').collision_settings.collection.objects
@@ -215,6 +231,24 @@ def solve(objects,out,cycles):
     progress=[]
     bones=None
     sequence=[('cloak',0)]
+    if bootstrap:
+        assert (bootstrap/'bootstrap.json').exists()
+        import json
+        receipt=json.loads((bootstrap/'bootstrap.json').read_text())
+        assert receipt['status'].startswith('PASS')
+        bank_path=bootstrap/'cloak_0_native.npz'
+        assert sha(bank_path)==receipt['bank_sha256']
+        bank=np.load(bank_path)['local']
+        assert bank.shape==(481,len(objects['cloak'].data.vertices),3)
+        latest['cloak']=bank[240:]
+        carriers['cloak']=bpy.data.objects['R26 | immutable cloak_0 actual surface']
+        assert not any(m.type=='CLOTH' for m in carriers['cloak'].modifiers)
+        assert carriers['cloak'].collision.use and not carriers['cloak'].collision.use_culling and not carriers['cloak'].collision.use_normal
+        assert abs(carriers['cloak'].collision.thickness_outer-.025)<1e-7
+        bones=np.load(bootstrap/'bootstrap_bones.npz')['world'][240:]
+        progress.append(dict(role='cloak',cycle=0,baked=True,reused_exact_bank=True,
+                             bank_sha256=sha(bank_path),bootstrap_receipt_sha256=sha(bootstrap/'bootstrap.json')))
+        sequence=[]
     for cycle in range(cycles):
         sequence.extend((('mantle',cycle),('cloak',cycle+1)))
     for role,cycle in sequence:

@@ -22,10 +22,14 @@ def main():
     parser.add_argument('--animate',action='store_true')
     parser.add_argument('--audit-sheets',action='store_true')
     args=parser.parse_args()
-    args.out.mkdir(parents=True,exist_ok=False)
     report=json.loads((args.render/'render.json').read_text())
     assert not report['live_physics']
     assert sha(args.palette)=='b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321'
+    # A failed input read must not strand an empty output directory.
+    if args.out.exists():
+        assert args.out.is_dir() and not any(args.out.iterdir()),'Refuse to overwrite existing media'
+    else:
+        args.out.mkdir(parents=True,exist_ok=False)
     rgb=np.array(json.loads(args.palette.read_text())['colours'][1]['rgb'])
     w,h=report['dimensions']
     font=ImageFont.truetype(str(args.font),20)
