@@ -1,0 +1,856 @@
+{
+  "rows": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "kind": "current",
+      "source_sha256": "de169cad9e9315de451b0d09ce61b5451d422dd8d00a5c07374056652b1cfff3",
+      "material_mask_routes": {
+        "R100_00_CatShield_Cataphract_Almond_White_Paint_R21.001": "fixed material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.002": "fixed material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.001": "native team_colour material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.002": "native team_colour material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.002": "fixed material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.002": "native team_colour material",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.002": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/00_beauty.png",
+          "sha256": "dc21bdca3e264cd97a34583bc90f934580e7500add30163c613c5abb175c972c"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/00_mask.png",
+          "sha256": "38341ca63966b7d6ccd4a9bf2c3a0cd43dd417e69ef817c7811e2f6d28ce1e74"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.07168651990619303,
+          -0.4070292938024532
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5918296945857107
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "kind": "current",
+      "source_sha256": "36e74834122e5ebbb0f95ab7672016b565fc46f92bc27011f4c74614a7889d84",
+      "material_mask_routes": {
+        "R100_01_CatShield_Cataphract_Almond_Gold_Paint_R21": "fixed material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.003": "fixed material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.002": "native team_colour material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.003": "native team_colour material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.003": "fixed material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.003": "native team_colour material",
+        "R100_01_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.003": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/01_beauty.png",
+          "sha256": "a2181e4562c6f928f61285dae29ca7c5b5194838776c899521dcff068c9a5f3c"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/01_mask.png",
+          "sha256": "68cd9dba46b20226f36839674c4820940b749d9c1cd3475627e92b959287b9ff"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.07168651990619303,
+          -0.4070292938024532
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5918296945857107
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "kind": "current",
+      "source_sha256": "f2dccc410d5bbd5a9b1c1d4885b55c3c043b404f6d665031f2fd80f31355e065",
+      "material_mask_routes": {
+        "R100_02_CatShield_Cataphract_Almond_White_Paint_R21.002": "fixed material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.004": "fixed material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.003": "native team_colour material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.004": "native team_colour material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.004": "fixed material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.004": "native team_colour material",
+        "R100_02_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.004": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/02_beauty.png",
+          "sha256": "bb001396cad899d213b2149e9f57f7bb5b8d3faee198d8ad532a3d90f584b8f0"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/02_mask.png",
+          "sha256": "53c255d17d8e014536456ee7ec0d96138af412bc7cb5f4820b1eb9bbf35b46e3"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.07168651990619303,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "kind": "current",
+      "source_sha256": "a640abdf7b750b99f92e5a0dcf019ecfb76de76de8bfae1605d0db805d49115b",
+      "material_mask_routes": {
+        "R100_03_CatShield_Cataphract_Almond_Gold_Paint_R21.001": "fixed material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.005": "fixed material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.004": "native team_colour material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.005": "native team_colour material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.005": "fixed material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.005": "native team_colour material",
+        "R100_03_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.005": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/03_beauty.png",
+          "sha256": "4203945aed553487271624a8f7d507a50e457e846e3b72aa7c5eecb066110b91"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/03_mask.png",
+          "sha256": "d1e4b78e80f9510462f8a3f788a7c19aa977ed21ffda49c72ba876628cb3490f"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.07168651990619303,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "kind": "current",
+      "source_sha256": "5f8a72f2ef923cc719ec15827ed5ddfce513c6981c80d8feb2fb6da7b495d2b0",
+      "material_mask_routes": {
+        "R100_04_CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Bos": "fixed material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.006": "fixed material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "native team_colour material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.006": "native team_colour material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.006": "fixed material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.006": "native team_colour material",
+        "R100_04_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.006": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/04_beauty.png",
+          "sha256": "47df3cf073bd90a26f249ceb2250cf0bbbed8d9bae9752830e255cd09d494484"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/04_mask.png",
+          "sha256": "e2887bb3cc086d1450772490ec20ee580eb13d81b005b98ff194c45035ab16b9"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.0364535166758983,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "kind": "current",
+      "source_sha256": "6fce2f413f823b8d25885b72b5a46c57224583fed758c5da367f7b8ed6609250",
+      "material_mask_routes": {
+        "R100_05_CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_M": "fixed material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.007": "fixed material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "native team_colour material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.007": "native team_colour material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.007": "fixed material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.007": "native team_colour material",
+        "R100_05_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.007": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/05_beauty.png",
+          "sha256": "3afb7d071e9d17be82cacb2220d0e57cc57a9be58f06b8ef620b8a4d3e87f3c6"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/05_mask.png",
+          "sha256": "e71c34f668546b3bce186e32d2b79bf1ee892fcbdd683db3be02d43cbee92c53"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.0364535166758983,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "kind": "current",
+      "source_sha256": "fab89f653b76d14dd94b92bb30b5dabee1f46264bc1bfcc18bd4eb0924b5b761",
+      "material_mask_routes": {
+        "R100_06_CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_M": "fixed material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.008": "fixed material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "native team_colour material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.008": "native team_colour material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.008": "fixed material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.008": "native team_colour material",
+        "R100_06_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.008": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/06_beauty.png",
+          "sha256": "12776481b3044da76d678e28f9974bf649760dfafe1ff05f79fb4787637f4511"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/06_mask.png",
+          "sha256": "65b2fa303369f1e852639a614f29542d2b197ef92011eb104864f720aac99c84"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.0364535166758983,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "kind": "current",
+      "source_sha256": "e40a2ca92c04a119998df4d79f59941ca30bfeea79ee919ea9f888346363377f",
+      "material_mask_routes": {
+        "R100_07_Cataphract_Teardrop_Hoplite_crescent_star_Paint_R38": "fixed material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.009": "fixed material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "native team_colour material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.009": "native team_colour material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.009": "fixed material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.009": "native team_colour material",
+        "R100_07_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.009": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/07_beauty.png",
+          "sha256": "a157d77eac2213984fd7ff0d17a2bf5124e359905e52f9f996940229fc8895be"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/07_mask.png",
+          "sha256": "c2b64bf7e6391fad0cc0c752bc3d3d73397389d6dea15e49eaa01596fdd9095d"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.0364535166758983,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "kind": "current",
+      "source_sha256": "2994d8da7e7cfd91dc1189fd12b7ea43b5bbec3edf208265e913d71ebee03f1a",
+      "material_mask_routes": {
+        "R100_08_Cataphract_Teardrop_White_Flower_Paint_R39": "fixed material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.010": "fixed material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Cle": "native team_colour material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.010": "native team_colour material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.010": "fixed material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.010": "native team_colour material",
+        "R100_08_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.010": "native team_colour material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/08_beauty.png",
+          "sha256": "c5a693f7a2e41da0eaea8effc6b662781db5bd675e9942f2f35fa2137639a8ea"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/08_mask.png",
+          "sha256": "4ee6300e0bca613fb91e3f10a8518446685d28bbac6631a74c2888f220ac5245"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2295875852214956,
+          -0.0364535166758983,
+          -0.3393216100824974
+        ],
+        [
+          0.6368125588270689,
+          0.06348502835817654,
+          0.5648183614385409
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "kind": "current",
+      "source_sha256": "104027cb5b47622224bf03f06bac463cc25ce52f39610cf0366377a67fab8292",
+      "material_mask_routes": {
+        "R100_09_Sentinel_Alt_Round_R8_Source_Material.001": "fixed material",
+        "R100_09_Sentinel_Shield_Team_Paint_R9.001": "fixed material",
+        "R100_09_Sentinel_Shield_Pattern_R11.001": "Sprite_Team_Mask_R11"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/09_beauty.png",
+          "sha256": "8f330cadcd88da1ee7cdd9790f73353dd2d67a649dcb95c99e4ecb9c79f11917"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/09_mask.png",
+          "sha256": "e3f550f6e6d7523600367aa40f655d7c740310c33308c87400a0ad50c20245c8"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "kind": "current",
+      "source_sha256": "38e68f8afa05f5e4f12197cccf468fe5d63f4e9bc72bed99c5863e00dc8e5f4c",
+      "material_mask_routes": {
+        "R100_10_Sentinel_Alt_Round_R8_Source_Material.002": "fixed material",
+        "R100_10_Sentinel_Shield_Team_Paint_R9.002": "fixed material",
+        "R100_10_Sentinel_Shield_Pattern_R11.002": "Sprite_Team_Mask_R11"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/10_beauty.png",
+          "sha256": "6f74e1c1fc4a2f3545de0280e4c2138064a67a8ed218eff1bde3e92cc03abe4c"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/10_mask.png",
+          "sha256": "3d80289f5f1c1697eaef57661d5a5806672f3fcac74928100c802a0c7d64db10"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "kind": "current",
+      "source_sha256": "3327e77b9fdfc8c52e21bdcfc11f2d9534558191e1ddd8fb962522e1f1c26390",
+      "material_mask_routes": {
+        "R100_11_Sentinel_Alt_Round_R8_Source_Material.003": "fixed material",
+        "R100_11_Sentinel_Shield_Team_Paint_R9.003": "fixed material",
+        "R100_11_Sentinel_Shield_Pattern_R12": "Sprite_Team_Mask_R12"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/11_beauty.png",
+          "sha256": "0b8fb2626b4ac4dfa4e9f76859b25063f71d95ff63bd5cd94a902d08c0ae527f"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/11_mask.png",
+          "sha256": "b22fb861e6b9d15dbd0153f7109672842013e7f1256bc63840e9e22f30b7070e"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "kind": "current",
+      "source_sha256": "c635ed37dbe9b3876d7912f0c31ac4a3ecb67bb8fd939fd6f72e7c72b5ff09bc",
+      "material_mask_routes": {
+        "R100_12_Sentinel_Alt_Round_R8_Source_Material.004": "fixed material",
+        "R100_12_Sentinel_Shield_Team_Paint_R9.004": "fixed material",
+        "R100_12_Sentinel_Shield_Pattern_R12.001": "Sprite_Team_Mask_R12"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/12_beauty.png",
+          "sha256": "ff9f42794da87ab165b9171d73acd25bfe08db008744456ce42cdf4cb97b0ce9"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/12_mask.png",
+          "sha256": "20e683024bbc39aff68610af996b010bf4b174824323dae21af10da740737133"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "kind": "current",
+      "source_sha256": "599683476e97d0b98f6fc4e35805dfb996e2c66a73f09c1f5b6bd03457855cf4",
+      "material_mask_routes": {
+        "R100_13_Sentinel_Alt_Round_R8_Source_Material.005": "fixed material",
+        "R100_13_Sentinel_Shield_Team_Paint_R9.005": "fixed material",
+        "R100_13_Sentinel_Shield_Pattern_R12.002": "Sprite_Team_Mask_R12"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/13_beauty.png",
+          "sha256": "a46aa20d3a497c82d08949b606a6b0e0ab5db85a5b509733785c7c7512f42ea7"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/13_mask.png",
+          "sha256": "02a66a48468d365b3556074a8b3820e98f1456c22af621bc250085d015095054"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "kind": "current",
+      "source_sha256": "bcd4671f89e85f8c9947bd470aa2dc08577bfacd76eb6d9b74e665a9fdfd3174",
+      "material_mask_routes": {
+        "R100_14_Sentinel_Alt_Round_R8_Source_Material.006": "fixed material",
+        "R100_14_Sentinel_Shield_Team_Paint_R9.006": "fixed material",
+        "R100_14_Sentinel_Shield_Pattern_R11.003": "Sprite_Team_Mask_R11"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/14_beauty.png",
+          "sha256": "401cbb9990b2fce091e9bede2ef1f78b6fa404bd609666c862f961000875129a"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/14_mask.png",
+          "sha256": "65dd85bf722024e8af39a7d2b677f58f7fe1e377c5ca30a29d803779399a492c"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "kind": "current",
+      "source_sha256": "b3dc7316b52d955dbbcbeb71f647c02180da1ec4b7e9f9aa7d8d09074e94f839",
+      "material_mask_routes": {
+        "R100_15_Sentinel_Alt_Round_R8_Source_Material.007": "fixed material",
+        "R100_15_Sentinel_Shield_Team_Paint_R9.007": "fixed material",
+        "R100_15_Sentinel_Shield_Pattern_R15": "Sprite_Team_Mask_R15"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/15_beauty.png",
+          "sha256": "f141a12a5dadfb2467c9af107403dbbe2baa2ba5d06e71c05731f9674ee68c0f"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/15_mask.png",
+          "sha256": "93740d956990d8c5505bbe37ab353e0939e55638ecf7691bcb1d8e5e3228e330"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.22068799057732902,
+          -0.04156092448231858,
+          0.08012843348984977
+        ],
+        [
+          0.6457110839783173,
+          -0.0017489841583199321,
+          0.5059832106625259
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/chevrons_white",
+      "kind": "retained_triangle",
+      "source_sha256": "77982bb101886c2a2847076a9bf0890de15359e4acd1dd1b1b745699680d854f",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Broad_Painted_White_R18": "fixed material",
+        "CatShield_Cataphract_Shield_Team": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/16_beauty.png",
+          "sha256": "34eae07a994f73bc0f991d81903b0e9a99d811537a1d2175b1a1e9f88b8c1c32"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/16_mask.png",
+          "sha256": "79ffe72943ae704c9e39be1ac5a8fd2929041c9269e07662c33cf1c8e3a7516f"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.07204171270132065,
+          -0.502556324005127
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5025514960289001
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/chevrons_gold",
+      "kind": "retained_triangle",
+      "source_sha256": "73b824bfa16967bc856caa81e35513526cd7b6584d2974b9ca47c06818efc5fc",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Broad_Painted_Golden_Yellow_R18": "fixed material",
+        "CatShield_Cataphract_Shield_Team": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/17_beauty.png",
+          "sha256": "192bfa06208404a2cdf9620a740dc5512509d1d23e94d3809483048124796c1a"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/17_mask.png",
+          "sha256": "872cef252d8b6007f6ff184063a21b14a635341390760fd21910c2fb07164022"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.07204171270132065,
+          -0.502556324005127
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5025514960289001
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/diagonal_white",
+      "kind": "retained_triangle",
+      "source_sha256": "482a563059ee82c8e69db8f7c37c99c765623ff74f3562dcaa74bbaafb7e0a5f",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Broad_Painted_White_R18": "fixed material",
+        "CatShield_Cataphract_Shield_Team": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/18_beauty.png",
+          "sha256": "f42b04d8a76c955f3fe77215178f08fb64f88d6c59208dd2007f62dd0e5e2e1e"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/18_mask.png",
+          "sha256": "2684fcf4c5260343fac131c26d2c5dd2b760545d50ea433936faeb1c3970327c"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.07204171270132065,
+          -0.502556324005127
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5025514960289001
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/diagonal_gold",
+      "kind": "retained_triangle",
+      "source_sha256": "a6ce9f4dc3b00fa82d83303665218b81ecde8566739deec75ca99a57e24708ca",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Broad_Painted_Golden_Yellow_R18": "fixed material",
+        "CatShield_Cataphract_Shield_Team": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/19_beauty.png",
+          "sha256": "82aa706975378685aecb18c59b930afeb7c8c89c821ffd7b9e100018770eea8e"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/19_mask.png",
+          "sha256": "7ce75cfeda2a4c5a0397243fcd6c687a2a5e73baa7a26d50780ce536b6125acc"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.07204171270132065,
+          -0.502556324005127
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5025514960289001
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/chi_rho_gold",
+      "kind": "retained_triangle",
+      "source_sha256": "4e01d4a61629c3649853ce4598afea57f6055f01949fc6f2cc4351e39d7cd5ea",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Hoplite_Chi_Rho_Paint_R19.001_No_Boss_R20": "fixed material",
+        "CatShield_Cataphract_Shield_Team.001_No_Boss_R20": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/20_beauty.png",
+          "sha256": "f74473aaf0e5c0dad1b859c3df73e889a8c8a29f246b963e923b961eea70eaa5"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/20_mask.png",
+          "sha256": "683b256ce7e8e9b3fe9dfe704c27cf6cb7257abde4ebbbcfc165f91f88ac8171"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.03912226855754852,
+          -0.502556324005127
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5025514960289001
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/cross_bs_gold",
+      "kind": "retained_triangle",
+      "source_sha256": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R": "fixed material",
+        "CatShield_Cataphract_Shield_Team.001_No_Boss_R20": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/21_beauty.png",
+          "sha256": "9939e36bfe7ab5cc4b66f299b073f23bb22c7ba038e3937bddf442ef2c714663"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/21_mask.png",
+          "sha256": "983c0c053bf3fe251f21d2b68e76a7b133a0ff15fe6b108f9966a145f7b8eb3e"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.03912226855754852,
+          -0.502617359161377
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5023440718650818
+        ]
+      ]
+    },
+    {
+      "key": "long_kite/four_discs_gold",
+      "kind": "retained_triangle",
+      "source_sha256": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b",
+      "material_mask_routes": {
+        "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R": "fixed material",
+        "CatShield_Cataphract_Shield_Team.001_No_Boss_R20": "native team_colour material",
+        "CatShield_Cataphract_Shield_Steel": "fixed material",
+        "CatShield_Cataphract_Shield_Leather": "fixed material"
+      },
+      "views": [
+        {
+          "kind": "beauty",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/22_beauty.png",
+          "sha256": "7a78dc5f02ac17fbbed566564e136a964091493b7927238583fcd5ea6f0b8105"
+        },
+        {
+          "kind": "mask",
+          "path": "art/cataphract/review/variant_palette_r113/_work/shields/22_mask.png",
+          "sha256": "c1100e1a93b2fd637f9f46b557b8182e125a896c8400a095daa79def169e12ba"
+        }
+      ],
+      "original_geometry_UVs_weights_shaders_and_library_unchanged": true,
+      "physical_bounds_m": [
+        [
+          0.2430526316165924,
+          -0.03912226855754852,
+          -0.502617359161377
+        ],
+        [
+          0.7376682162284851,
+          0.039192091673612595,
+          0.5023440718650818
+        ]
+      ]
+    }
+  ],
+  "neutral": 0.67,
+  "team_depth": 0.56,
+  "camera": "Fixed1.35m orthographic, source outward front; relative shield sizes retained.",
+  "method": "Native Cycles32/Hoplite lights, original worn PBR/UVs. Mask from native authored shader/face/texture-alpha eligibility via R101; no painted or RGB-threshold masks. All tint/mask work on temporary material copies; no saved scene."
+}

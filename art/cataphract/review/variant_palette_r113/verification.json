@@ -1,0 +1,234 @@
+{
+  "date": "2026-10-14",
+  "status": "STATIC REVIEW VERIFIED; AUTHOR VERDICT PENDING",
+  "source_inputs_read_back": {
+    "art/cataphract/shields/VARIANT_RULES.md": "67e004a8de8373d1da80fd4ce2b577624b93a5d32c75560247ed9def8ea4aaea",
+    "art/cataphract/review/shield_packages_r100/catalog.json": "7084074a013971c2377934dbc5c31adec6a040cb4e53d32b2d532483d5aef64c",
+    "art/cataphract/review/shield_packages_r100/load.py": "7a4063ad1f441d747372437c79fc6b588210364ed46c7a25e86d44286c0a9801",
+    "art/cataphract/review/shield_masks_r101/adapter.py": "2f6c3df31d94a72f2581f71965fb515dbae5cf937581e6b9082f6b712aac8ce0",
+    "art/cataphract/shields/catalog.json": "8526a1f5837fae9aae07c6980e1f763a9ecb2a5594f1f1eb74adbdfbc493b5f3",
+    "art/sentinel/review/team_depth_r65/native_palette.json": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "runtime/shared/CataphractVariantState.cs": "d69434d68cc65fde69bebd4844bc574793e4185f6b33c20cb3ddd6c9f7d32661",
+    "runtime/shared/HorseCoatState.cs": "71e0f4573c8b2a31246015f3af1a9a05aaaf06e8be3a18e638c32b61c04ea852",
+    "runtime/shared/checks/Program.cs": "695b1ab8d68740e6a2d73898a3f327675643fc433b917b22e9db8f50015cc061",
+    "runtime/shared/checks/HorseCoatChecks.csproj": "ac22002db6ebafe54c6bd2c2a510a316557030cc0dbee33c690f5cab0d04a721",
+    "art/cataphract/review/wrist_connection_r111/_work/Cataphract_Rest_Fitted_Wrist_R111A.blend": "f9f31c051c2bbdcdf8e19958ce241633337d552cbac1a736d2ff62331d66491d",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chevrons_white.blend": "de169cad9e9315de451b0d09ce61b5451d422dd8d00a5c07374056652b1cfff3",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chevrons_gold.blend": "36e74834122e5ebbb0f95ab7672016b565fc46f92bc27011f4c74614a7889d84",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/diagonal_white.blend": "f2dccc410d5bbd5a9b1c1d4885b55c3c043b404f6d665031f2fd80f31355e065",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/diagonal_gold.blend": "a640abdf7b750b99f92e5a0dcf019ecfb76de76de8bfae1605d0db805d49115b",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/chi_rho_gold.blend": "5f8a72f2ef923cc719ec15827ed5ddfce513c6981c80d8feb2fb6da7b495d2b0",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/cross_bs_gold.blend": "6fce2f413f823b8d25885b72b5a46c57224583fed758c5da367f7b8ed6609250",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/four_discs_gold.blend": "fab89f653b76d14dd94b92bb30b5dabee1f46264bc1bfcc18bd4eb0924b5b761",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/crescent_star.blend": "e40a2ca92c04a119998df4d79f59941ca30bfeea79ee919ea9f888346363377f",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/almond_kite/flower_border.blend": "2994d8da7e7cfd91dc1189fd12b7ea43b5bbec3edf208265e913d71ebee03f1a",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/chi_rho.blend": "104027cb5b47622224bf03f06bac463cc25ce52f39610cf0366377a67fab8292",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/flower_border.blend": "38e68f8afa05f5e4f12197cccf468fe5d63f4e9bc72bed99c5863e00dc8e5f4c",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/crescent_star.blend": "3327e77b9fdfc8c52e21bdcfc11f2d9534558191e1ddd8fb962522e1f1c26390",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/tetragrammatic_cross.blend": "c635ed37dbe9b3876d7912f0c31ac4a3ecb67bb8fd939fd6f72e7c72b5ff09bc",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/four_discs_cross.blend": "599683476e97d0b98f6fc4e35805dfb996e2c66a73f09c1f5b6bd03457855cf4",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/scalloped_star.blend": "bcd4671f89e85f8c9947bd470aa2dc08577bfacd76eb6d9b74e665a9fdfd3174",
+    "art/cataphract/review/shield_packages_r100/_work/trial_c/libraries/sentinel_round/diamond_ring.blend": "b3dc7316b52d955dbbcbeb71f647c02180da1ec4b7e9f9aa7d8d09074e94f839",
+    "art\\cataphract\\shields\\_work\\long_kite\\chevrons_white.blend": "77982bb101886c2a2847076a9bf0890de15359e4acd1dd1b1b745699680d854f",
+    "art\\cataphract\\shields\\_work\\long_kite\\chevrons_gold.blend": "73b824bfa16967bc856caa81e35513526cd7b6584d2974b9ca47c06818efc5fc",
+    "art\\cataphract\\shields\\_work\\long_kite\\diagonal_white.blend": "482a563059ee82c8e69db8f7c37c99c765623ff74f3562dcaa74bbaafb7e0a5f",
+    "art\\cataphract\\shields\\_work\\long_kite\\diagonal_gold.blend": "a6ce9f4dc3b00fa82d83303665218b81ecde8566739deec75ca99a57e24708ca",
+    "art\\cataphract\\shields\\_work\\long_kite\\chi_rho_gold.blend": "4e01d4a61629c3649853ce4598afea57f6055f01949fc6f2cc4351e39d7cd5ea",
+    "art\\cataphract\\shields\\_work\\long_kite\\cross_bs_gold.blend": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+    "art\\cataphract\\shields\\_work\\long_kite\\four_discs_gold.blend": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b"
+  },
+  "lamellar_horse_material_native": {
+    "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\border_lance_r66\\Cataphract_Border_Lance_R66_Preview.blend",
+    "sha256": "83dd4165b902b6e4eebec4547be9f7f8d5bc6e7fdcea44749c85ac6a68727dae"
+  },
+  "shield_appearances": 23,
+  "team_colors": 8,
+  "armor_styles": 2,
+  "armor_finishes": 2,
+  "native_beauty_mask_pairs": 35,
+  "native_raw_alpha_maximum_error": 0,
+  "all_composed_png_alpha_and_opaque_unmasked_pixels_exact": true,
+  "sheets_read_back": [
+    {
+      "path": "art/cataphract/review/variant_palette_r113/almond_kite_colors_1.jpg",
+      "sha256": "8673baa55e97e5da3cc7a10fec50584b633c9137fe880d439557e6c188a73cd4",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "almond_kite/chevrons_white",
+        "almond_kite/chevrons_gold",
+        "almond_kite/diagonal_white",
+        "almond_kite/diagonal_gold",
+        "almond_kite/chi_rho_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/almond_kite_colors_2.jpg",
+      "sha256": "4b2e58baac07da2cfb96603affc0a0500d4216d2d7dcb56154274378d4eba645",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "almond_kite/cross_bs_gold",
+        "almond_kite/four_discs_gold",
+        "almond_kite/crescent_star",
+        "almond_kite/flower_border"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/sentinel_round_colors_1.jpg",
+      "sha256": "03e3aac4168f1c1d0113a4352af9cfb5e026b72fa50cdb436a0ed9a669a9d96f",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "sentinel_round/chi_rho",
+        "sentinel_round/flower_border",
+        "sentinel_round/crescent_star",
+        "sentinel_round/tetragrammatic_cross",
+        "sentinel_round/four_discs_cross"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/sentinel_round_colors_2.jpg",
+      "sha256": "8ca1cc7acfb233dfd6dd529023351d9bace330fcc726057763b1781ea06e688f",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "sentinel_round/scalloped_star",
+        "sentinel_round/diamond_ring"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/long_kite_colors_1.jpg",
+      "sha256": "c5aab7e2b45b99a16939f83d7fbddad11686c7027c78772a06b6e6dec08f43ee",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "long_kite/chevrons_white",
+        "long_kite/chevrons_gold",
+        "long_kite/diagonal_white",
+        "long_kite/diagonal_gold",
+        "long_kite/chi_rho_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/long_kite_colors_2.jpg",
+      "sha256": "156accd92a9cca55d43adf7153d8150a18349db45ccb48380382d3ce2f22efb5",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "long_kite/cross_bs_gold",
+        "long_kite/four_discs_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_four_variants.jpg",
+      "sha256": "29d2ede9d1c507b65792a9d75683a620f26cad5b855dd121245b4e1fe116f5b8",
+      "kind": "four_armor_finishes"
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_all_colors_unit.jpg",
+      "sha256": "2c5edfd21a223d7ef4990a67d2b165d3b88fad696a75e47ead0a81974920aab3",
+      "kind": "armor_palette",
+      "view": "unit"
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_all_colors_detail.jpg",
+      "sha256": "bf8e3eaf12b1034c198eb632f6e8d369ea01e37a93a78472a97383f259578ee9",
+      "kind": "armor_palette",
+      "view": "detail"
+    }
+  ],
+  "production_source_harness": {
+    "source_hashes": {
+      "runtime/shared/CataphractVariantState.cs": "d69434d68cc65fde69bebd4844bc574793e4185f6b33c20cb3ddd6c9f7d32661",
+      "runtime/shared/HorseCoatState.cs": "71e0f4573c8b2a31246015f3af1a9a05aaaf06e8be3a18e638c32b61c04ea852",
+      "runtime/shared/checks/Program.cs": "695b1ab8d68740e6a2d73898a3f327675643fc433b917b22e9db8f50015cc061"
+    },
+    "original_checks_preserved": true,
+    "warnings": 0,
+    "errors": 0,
+    "build_log_sha256": "88177c8b0a7e9db3f08babeea6f35f7c25889fdd85032806296812dfccd6dd64",
+    "check_log_sha256": "cd638e16ed4b2e9dae8dd5ce2eeb523d639bd6a4c9eb450c5b672614a0a43cb1",
+    "trace_sha256": "7f3f7dbc07b4a39a995305cd9fd7dbf0bca7880c12b297b037c02e9b0700817a",
+    "seed": 1701,
+    "coat_counts": {
+      "Chestnut": 14,
+      "IronGrey": 14,
+      "Bay": 14,
+      "Black": 14
+    },
+    "weapon_counts": {
+      "Lance": 28,
+      "Mace": 28
+    },
+    "finish_counts": {
+      "Steel": 48,
+      "Gold": 8
+    },
+    "each_coat_weapon_has_six_steel_one_gold": true,
+    "scope": "Exact pure state class, not live identity/controller/save hooks or atlas routing."
+  },
+  "limitations": [
+    "Static frame0 review, not whole-action/loadout contact or physics checks.",
+    "Current16 mounted styles and retained7 triangles have different readiness.",
+    "Shield/style axes and six-coat integration remain absent from audited state class.",
+    "Fixed gold phase per56 differs from freshly shuffled weighted bag per7.",
+    "No production sprite/atlas/render recipe, runtime or installation changes.",
+    "Existing sprite lighting helpers/config were read, not saved as part of this render receipt; exact reproduction requires their original repository versions as well as pinned native inputs.",
+    "Invalid A/B discovery property records are retained but excluded from verification."
+  ]
+}

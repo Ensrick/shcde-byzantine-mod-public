@@ -1,0 +1,509 @@
+{
+  "palette": {
+    "Red": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "Blue": [
+      0.058,
+      0.572,
+      0.831
+    ],
+    "Orange": [
+      0.945,
+      0.478,
+      0.121
+    ],
+    "Yellow": [
+      1,
+      0.823,
+      0.137
+    ],
+    "Purple": [
+      0.654,
+      0.156,
+      0.764
+    ],
+    "Black": [
+      0.435,
+      0.435,
+      0.435
+    ],
+    "Light blue": [
+      0.274,
+      0.992,
+      0.984
+    ],
+    "Green": [
+      0.301,
+      0.831,
+      0.129
+    ]
+  },
+  "checks": [
+    {
+      "key": "shield:almond_kite/chevrons_white",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 9588,
+      "opaque_team_pixels": 8537,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "dc21bdca3e264cd97a34583bc90f934580e7500add30163c613c5abb175c972c",
+      "mask_sha256": "38341ca63966b7d6ccd4a9bf2c3a0cd43dd417e69ef817c7811e2f6d28ce1e74"
+    },
+    {
+      "key": "shield:almond_kite/chevrons_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 9588,
+      "opaque_team_pixels": 8537,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "a2181e4562c6f928f61285dae29ca7c5b5194838776c899521dcff068c9a5f3c",
+      "mask_sha256": "68cd9dba46b20226f36839674c4820940b749d9c1cd3475627e92b959287b9ff"
+    },
+    {
+      "key": "shield:almond_kite/diagonal_white",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 11308,
+      "opaque_team_pixels": 6657,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "bb001396cad899d213b2149e9f57f7bb5b8d3faee198d8ad532a3d90f584b8f0",
+      "mask_sha256": "53c255d17d8e014536456ee7ec0d96138af412bc7cb5f4820b1eb9bbf35b46e3"
+    },
+    {
+      "key": "shield:almond_kite/diagonal_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 11308,
+      "opaque_team_pixels": 6657,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "4203945aed553487271624a8f7d507a50e457e846e3b72aa7c5eecb066110b91",
+      "mask_sha256": "d1e4b78e80f9510462f8a3f788a7c19aa977ed21ffda49c72ba876628cb3490f"
+    },
+    {
+      "key": "shield:almond_kite/chi_rho_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 4589,
+      "opaque_team_pixels": 13530,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "47df3cf073bd90a26f249ceb2250cf0bbbed8d9bae9752830e255cd09d494484",
+      "mask_sha256": "e2887bb3cc086d1450772490ec20ee580eb13d81b005b98ff194c45035ab16b9"
+    },
+    {
+      "key": "shield:almond_kite/cross_bs_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 5518,
+      "opaque_team_pixels": 12069,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "3afb7d071e9d17be82cacb2220d0e57cc57a9be58f06b8ef620b8a4d3e87f3c6",
+      "mask_sha256": "e71c34f668546b3bce186e32d2b79bf1ee892fcbdd683db3be02d43cbee92c53"
+    },
+    {
+      "key": "shield:almond_kite/four_discs_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 5665,
+      "opaque_team_pixels": 12439,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "12776481b3044da76d678e28f9974bf649760dfafe1ff05f79fb4787637f4511",
+      "mask_sha256": "65b2fa303369f1e852639a614f29542d2b197ef92011eb104864f720aac99c84"
+    },
+    {
+      "key": "shield:almond_kite/crescent_star",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 5674,
+      "opaque_team_pixels": 12223,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "a157d77eac2213984fd7ff0d17a2bf5124e359905e52f9f996940229fc8895be",
+      "mask_sha256": "c2b64bf7e6391fad0cc0c752bc3d3d73397389d6dea15e49eaa01596fdd9095d"
+    },
+    {
+      "key": "shield:almond_kite/flower_border",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 6683,
+      "opaque_team_pixels": 11692,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "c5a693f7a2e41da0eaea8effc6b662781db5bd675e9942f2f35fa2137639a8ea",
+      "mask_sha256": "4ee6300e0bca613fb91e3f10a8518446685d28bbac6631a74c2888f220ac5245"
+    },
+    {
+      "key": "shield:sentinel_round/chi_rho",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 3312,
+      "opaque_team_pixels": 8057,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "8f330cadcd88da1ee7cdd9790f73353dd2d67a649dcb95c99e4ecb9c79f11917",
+      "mask_sha256": "e3f550f6e6d7523600367aa40f655d7c740310c33308c87400a0ad50c20245c8"
+    },
+    {
+      "key": "shield:sentinel_round/flower_border",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 7369,
+      "opaque_team_pixels": 3918,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "6f74e1c1fc4a2f3545de0280e4c2138064a67a8ed218eff1bde3e92cc03abe4c",
+      "mask_sha256": "3d80289f5f1c1697eaef57661d5a5806672f3fcac74928100c802a0c7d64db10"
+    },
+    {
+      "key": "shield:sentinel_round/crescent_star",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 3947,
+      "opaque_team_pixels": 6771,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "0b8fb2626b4ac4dfa4e9f76859b25063f71d95ff63bd5cd94a902d08c0ae527f",
+      "mask_sha256": "b22fb861e6b9d15dbd0153f7109672842013e7f1256bc63840e9e22f30b7070e"
+    },
+    {
+      "key": "shield:sentinel_round/tetragrammatic_cross",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 5176,
+      "opaque_team_pixels": 5011,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "ff9f42794da87ab165b9171d73acd25bfe08db008744456ce42cdf4cb97b0ce9",
+      "mask_sha256": "20e683024bbc39aff68610af996b010bf4b174824323dae21af10da740737133"
+    },
+    {
+      "key": "shield:sentinel_round/four_discs_cross",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 6385,
+      "opaque_team_pixels": 4409,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "a46aa20d3a497c82d08949b606a6b0e0ab5db85a5b509733785c7c7512f42ea7",
+      "mask_sha256": "02a66a48468d365b3556074a8b3820e98f1456c22af621bc250085d015095054"
+    },
+    {
+      "key": "shield:sentinel_round/scalloped_star",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 4859,
+      "opaque_team_pixels": 5654,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "401cbb9990b2fce091e9bede2ef1f78b6fa404bd609666c862f961000875129a",
+      "mask_sha256": "65dd85bf722024e8af39a7d2b677f58f7fe1e377c5ca30a29d803779399a492c"
+    },
+    {
+      "key": "shield:sentinel_round/diamond_ring",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 2626,
+      "opaque_team_pixels": 8697,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "f141a12a5dadfb2467c9af107403dbbe2baa2ba5d06e71c05731f9674ee68c0f",
+      "mask_sha256": "93740d956990d8c5505bbe37ab353e0939e55638ecf7691bcb1d8e5e3228e330"
+    },
+    {
+      "key": "shield:long_kite/chevrons_white",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 14178,
+      "opaque_team_pixels": 15046,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "34eae07a994f73bc0f991d81903b0e9a99d811537a1d2175b1a1e9f88b8c1c32",
+      "mask_sha256": "79ffe72943ae704c9e39be1ac5a8fd2929041c9269e07662c33cf1c8e3a7516f"
+    },
+    {
+      "key": "shield:long_kite/chevrons_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 14178,
+      "opaque_team_pixels": 15046,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "192bfa06208404a2cdf9620a740dc5512509d1d23e94d3809483048124796c1a",
+      "mask_sha256": "872cef252d8b6007f6ff184063a21b14a635341390760fd21910c2fb07164022"
+    },
+    {
+      "key": "shield:long_kite/diagonal_white",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 17285,
+      "opaque_team_pixels": 11423,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "f42b04d8a76c955f3fe77215178f08fb64f88d6c59208dd2007f62dd0e5e2e1e",
+      "mask_sha256": "2684fcf4c5260343fac131c26d2c5dd2b760545d50ea433936faeb1c3970327c"
+    },
+    {
+      "key": "shield:long_kite/diagonal_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 17285,
+      "opaque_team_pixels": 11423,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "82aa706975378685aecb18c59b930afeb7c8c89c821ffd7b9e100018770eea8e",
+      "mask_sha256": "7ce75cfeda2a4c5a0397243fcd6c687a2a5e73baa7a26d50780ce536b6125acc"
+    },
+    {
+      "key": "shield:long_kite/chi_rho_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 5326,
+      "opaque_team_pixels": 24354,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "f74473aaf0e5c0dad1b859c3df73e889a8c8a29f246b963e923b961eea70eaa5",
+      "mask_sha256": "683b256ce7e8e9b3fe9dfe704c27cf6cb7257abde4ebbbcfc165f91f88ac8171"
+    },
+    {
+      "key": "shield:long_kite/cross_bs_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 7439,
+      "opaque_team_pixels": 21765,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "9939e36bfe7ab5cc4b66f299b073f23bb22c7ba038e3937bddf442ef2c714663",
+      "mask_sha256": "983c0c053bf3fe251f21d2b68e76a7b133a0ff15fe6b108f9966a145f7b8eb3e"
+    },
+    {
+      "key": "shield:long_kite/four_discs_gold",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 7570,
+      "opaque_team_pixels": 22216,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "7a78dc5f02ac17fbbed566564e136a964091493b7927238583fcd5ea6f0b8105",
+      "mask_sha256": "c1100e1a93b2fd637f9f46b557b8182e125a896c8400a095daa79def169e12ba"
+    },
+    {
+      "key": "armor:lamellar/steel/unit",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 55202,
+      "opaque_team_pixels": 6829,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "80a515a79042f0066fc37340023916598cd3d195c0c457827c48a9389c29b32d",
+      "mask_sha256": "e530ab660b1ffbbb095bf393b41edbe161e5879dc03cc4a55a1e545e7b0b8221"
+    },
+    {
+      "key": "armor:lamellar/steel/detail",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 145990,
+      "opaque_team_pixels": 37804,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "2e894583b1c6a5d7bd346fa95f2a37875e3573b93672970b3288d91f31ca9793",
+      "mask_sha256": "b7433e21f4b39301a9c7c6490754ca68060716bf20d6dcb36af8cab701facfae"
+    },
+    {
+      "key": "armor:lamellar/steel/opposite",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 72038,
+      "opaque_team_pixels": 11917,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "275a3d48bccc584f7c41d4ff8eb9c455c13fed883d4c423f270f4da7cc624dbb",
+      "mask_sha256": "6757b62c53eaf18cca98a98b99108e2f34832c161fab19cd2f2aace2b9b6d0fb"
+    },
+    {
+      "key": "armor:lamellar/gilded/unit",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 55202,
+      "opaque_team_pixels": 6829,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "d7b2dff014f2e30388cbaeff06a63ff5b9c4fc054eed8af4083caf99412e9c3e",
+      "mask_sha256": "a3bcea7742073f64bac93fc8616e1d875e3a0d50e6cfe3f6e08fcd797bf77c7a"
+    },
+    {
+      "key": "armor:lamellar/gilded/detail",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 145990,
+      "opaque_team_pixels": 37804,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "1c78bce7903c880ac7565bd05932b59e7e3f34877165eb9bc6e9d1c3d216515e",
+      "mask_sha256": "50ed139cfe0f51e9f709551bff6d104af4dba89463ca4c7d04c6ff5c94c2f2e4"
+    },
+    {
+      "key": "armor:lamellar/gilded/opposite",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 72038,
+      "opaque_team_pixels": 11917,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "04fce7377b2c28c2bc0401ec141fe2323f227d9ce0b6bce768fd2eac7bff2aa1",
+      "mask_sha256": "fe4888f2ffa1749ebeb71db6cf9182fd587b888b1f8f05dc0ed110a8d67fa8b6"
+    },
+    {
+      "key": "armor:scale/steel/unit",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 55527,
+      "opaque_team_pixels": 6083,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "2f7db054547f3b00e5a54eaa7fdb281a284d69dc926b6361d464c24ff59a7818",
+      "mask_sha256": "feaaec5d87b276530792b3375515e5fc063dd012ccbd56bc84f3ad6858253495"
+    },
+    {
+      "key": "armor:scale/steel/detail",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 158520,
+      "opaque_team_pixels": 18285,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "a352fd1c2eacdd89e735d0005c81becd0b587b8c49345acfa03cc2c357e71fd4",
+      "mask_sha256": "5891a7629427a4c0f3df06a903a84a42497ed582fbf7a2f8294dfac1284814a5"
+    },
+    {
+      "key": "armor:scale/steel/opposite",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 74716,
+      "opaque_team_pixels": 9326,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "0db07051fd7bc342e2b3efbd01b151dc34d7c1be0dbc9763bae84bac0e79f6ff",
+      "mask_sha256": "ed3e0561e7d53153c8ae2463fff7a70599aacbf0ef11b09ec110be19b7cc1a50"
+    },
+    {
+      "key": "armor:scale/gilded/unit",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 55527,
+      "opaque_team_pixels": 6083,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "6ea15e7c94023424973ec29513ad700220c5d4b0f082b609b7a701cdf81f1a6f",
+      "mask_sha256": "332a566236113f58eea2047699a9dec25113831234109aa938e544aa8f55f19e"
+    },
+    {
+      "key": "armor:scale/gilded/detail",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 158520,
+      "opaque_team_pixels": 18285,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "24c7550b8dea6bde6c176ee5efc426327c64d4d3da017c26852b59d6f4ee0bcd",
+      "mask_sha256": "2c16c8ed95de6b161a90328bd6d35873774af09c7ac260919ddbf9d57884aee3"
+    },
+    {
+      "key": "armor:scale/gilded/opposite",
+      "raw_alpha_maximum_error": 0,
+      "opaque_fixed_pixels": 74716,
+      "opaque_team_pixels": 9326,
+      "all_eight_alpha_and_unmasked_pixels_exact": true,
+      "beauty_sha256": "a4eacfe1ac3c0a31aba830cd03118f5b06656f9a61c0fd59669646a8b0cd41e2",
+      "mask_sha256": "fcb426f0d6747be0aab34b765b721a68e4503a065ede307e2d506838c190ba4e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "art/cataphract/review/variant_palette_r113/almond_kite_colors_1.jpg",
+      "sha256": "8673baa55e97e5da3cc7a10fec50584b633c9137fe880d439557e6c188a73cd4",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "almond_kite/chevrons_white",
+        "almond_kite/chevrons_gold",
+        "almond_kite/diagonal_white",
+        "almond_kite/diagonal_gold",
+        "almond_kite/chi_rho_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/almond_kite_colors_2.jpg",
+      "sha256": "4b2e58baac07da2cfb96603affc0a0500d4216d2d7dcb56154274378d4eba645",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "almond_kite/cross_bs_gold",
+        "almond_kite/four_discs_gold",
+        "almond_kite/crescent_star",
+        "almond_kite/flower_border"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/sentinel_round_colors_1.jpg",
+      "sha256": "03e3aac4168f1c1d0113a4352af9cfb5e026b72fa50cdb436a0ed9a669a9d96f",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "sentinel_round/chi_rho",
+        "sentinel_round/flower_border",
+        "sentinel_round/crescent_star",
+        "sentinel_round/tetragrammatic_cross",
+        "sentinel_round/four_discs_cross"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/sentinel_round_colors_2.jpg",
+      "sha256": "8ca1cc7acfb233dfd6dd529023351d9bace330fcc726057763b1781ea06e688f",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "sentinel_round/scalloped_star",
+        "sentinel_round/diamond_ring"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/long_kite_colors_1.jpg",
+      "sha256": "c5aab7e2b45b99a16939f83d7fbddad11686c7027c78772a06b6e6dec08f43ee",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "long_kite/chevrons_white",
+        "long_kite/chevrons_gold",
+        "long_kite/diagonal_white",
+        "long_kite/diagonal_gold",
+        "long_kite/chi_rho_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/long_kite_colors_2.jpg",
+      "sha256": "156accd92a9cca55d43adf7153d8150a18349db45ccb48380382d3ce2f22efb5",
+      "kind": "shield_grid",
+      "shield_keys": [
+        "long_kite/cross_bs_gold",
+        "long_kite/four_discs_gold"
+      ],
+      "colors": [
+        "Red",
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Purple",
+        "Black",
+        "Light blue",
+        "Green"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_four_variants.jpg",
+      "sha256": "29d2ede9d1c507b65792a9d75683a620f26cad5b855dd121245b4e1fe116f5b8",
+      "kind": "four_armor_finishes"
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_all_colors_unit.jpg",
+      "sha256": "2c5edfd21a223d7ef4990a67d2b165d3b88fad696a75e47ead0a81974920aab3",
+      "kind": "armor_palette",
+      "view": "unit"
+    },
+    {
+      "path": "art/cataphract/review/variant_palette_r113/armor_all_colors_detail.jpg",
+      "sha256": "bf8e3eaf12b1034c198eb632f6e8d369ea01e37a93a78472a97383f259578ee9",
+      "kind": "armor_palette",
+      "view": "detail"
+    }
+  ],
+  "colors_per_shield": 8,
+  "shields": 23,
+  "armor_styles_finishes": 4,
+  "method": "Native encoded-RGB multiply from 3D mask red; alpha/fixed art exact. Static normal PBR textures/wear and genuine gold metal-mask shader copies; no manual masks, source-pixel repair or outline changes. Not a live game screenshot or installed bank."
+}
