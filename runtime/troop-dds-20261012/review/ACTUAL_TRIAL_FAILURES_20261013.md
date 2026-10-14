@@ -160,3 +160,52 @@ The remaining test groups' strict source assumptions are being audited together.
 Production code and previous archives remain unchanged. Both independent C
 harness and literal-rebind reviews pass conditionally; actual archive success
 and a fresh execution approval are still required. No new atlas run occurred.
+
+## C: trial bootstrap failure and retained archive acceptance
+
+The localized semantic test correction was committed in
+`5ac8f2d037d9d076fd19a8c7be9b365b5756c800`. Its actual immutable-export run
+passed all 14 control groups; replay receipt:
+`f261a2834e41ab68ecf3e318cc83676da13918c5d73329e1a6c70f75ce0bf3c3`.
+All 3,602 input bindings matched at closure. The intentionally absent historical
+fixture remained a refusal; the separately pinned fixture replay passed 41
+tests. These are source/control results, not complete-corpus acceptance.
+
+The next actual single-atlas C: trial exited 1 before creating its subject or
+native worker. The frozen supervisor selected the fresh output's parent for
+`shutil.disk_usage`, but that parent did not exist. The output and its parent
+were absent while the grandparent existed. The initial disk query therefore
+raised `FileNotFoundError` / Windows error 3. This diagnosis follows the exact
+captured source and path state; no killed instruction was sampled.
+
+The failed attempt is preserved by receipt
+`8eb6f696166dc5e40b53645726dbfdc193ac298381e8f27a8cde13575ee6f917`.
+The observer recorded supervisor exit after 26.687 seconds and external closure
+after 33.281 seconds, without reaching a deadline. Its 5,274 external source
+pins matched and membership checks passed. Supervisor closure was false;
+subject/job counters are unknown because their handles were never created.
+No atlas conversion, fitting, game action or installation occurred.
+
+The narrow correction establishes the one missing, empty, ordinary owned
+output-parent directory. Its setup receipt is
+`6a274463d6b7b5935f90459e248a7092eaa747b573e1c54bda7a7b1acdf34a86`.
+No source algorithm, quality check, quota, reserve or time limit changed.
+The previous preparation, approvals and failed journals remain immutable.
+The independent minimal regression compiled the exact frozen disk-query
+statements and actual refusal helper. A controlled missing parent reproduced
+Windows error 3; creating only that parent passed, while an impossible reserve
+still refused. Fourteen held evidence/source bindings matched before and after;
+receipt: `f791a34f9e813b16fadffc03efbd69b17a60a6a3109624ccb9d2ef9cbe44c487`.
+It exercised neither supervisor lifecycle nor subject/native execution.
+
+The separate retry-path review then found an inherited relative launcher path
+still pointing at the original preparation directory. Its actual-file and
+wrapper guards would reject the fresh preparation. This is a source-supported
+pre-execution defect, distinct from the observed C1 disk-query failure. Earlier
+absolute-path normalization missed it. Preserve the first retry candidate;
+correct only the relative identity literal and dependent bindings, then audit
+all actual runtime path declarations together before another run. Production
+sprite/loader modules and quality/resource limits remain unchanged.
+
+The retry still requires fresh output, journal and execution-approval identities.
+No DDS is installed. Issue #60 remains open.
