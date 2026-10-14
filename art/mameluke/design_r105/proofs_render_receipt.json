@@ -1,0 +1,200 @@
+{
+  "scene_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "lighting_config_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "renderer": "Cycles CPU2,8 samples, denoise; original production node materials and hoplite-b lights. No raster reconstruction.",
+  "images": [
+    {
+      "view": "game",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\game_001.png",
+      "sha256": "342ec37add01fc07ed87d20ca38a71cf9cb60dc3db54d45cc688d684b4f1420b",
+      "camera": {
+        "direction": [
+          -0.7,
+          1,
+          -0.7047458170621991
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "game",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\game_073.png",
+      "sha256": "282e4521c990f546c7b09182a4035112f5d521577ed010b8cd57b000db59f250",
+      "camera": {
+        "direction": [
+          -0.7,
+          1,
+          -0.7047458170621991
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "quarter",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\quarter_001.png",
+      "sha256": "eccacbb9b33ecf45cab5fac89aa6faba16a42d14f41833e5f960335144144b7d",
+      "camera": {
+        "direction": [
+          -0.7,
+          1,
+          -0.28
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.13
+        ],
+        "ortho_m": 3.3
+      }
+    },
+    {
+      "view": "quarter",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\quarter_073.png",
+      "sha256": "f8b7cc2193d91d401d0f0a8b4535dd38482be705e4f9d35f2fd3cd851f36d976",
+      "camera": {
+        "direction": [
+          -0.7,
+          1,
+          -0.28
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.13
+        ],
+        "ortho_m": 3.3
+      }
+    },
+    {
+      "view": "side",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\side_001.png",
+      "sha256": "886196d26a64b7af21eb655e2338a2a26d1e02fe06e84684dec266dc5cbd072e",
+      "camera": {
+        "direction": [
+          1,
+          0,
+          -0.16
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "side",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\side_073.png",
+      "sha256": "14606ebc4337d510b5d83b5dbdfa6e330ef120c8f001f38b1eb84286155e4519",
+      "camera": {
+        "direction": [
+          1,
+          0,
+          -0.16
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "back",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\back_001.png",
+      "sha256": "031a2db139d525170eb15a969d790e3b82e8681e61766c07b33d10de670fc9c1",
+      "camera": {
+        "direction": [
+          0,
+          -1,
+          -0.16
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "back",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\back_073.png",
+      "sha256": "9e5186e055be457d76241d4cd50bd5ca82cd980e7e4278b69f7115ff9a553804",
+      "camera": {
+        "direction": [
+          0,
+          -1,
+          -0.16
+        ],
+        "target": [
+          0,
+          -0.3,
+          1.15
+        ],
+        "ortho_m": 3.35
+      }
+    },
+    {
+      "view": "wrist",
+      "frame": 1,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\wrist_001.png",
+      "sha256": "1ec327fdba98f2dc31030a7545ce0c53795e371ad61d3e502ce90802f0083f20",
+      "camera": {
+        "direction": [
+          1,
+          0.3,
+          -0.12
+        ],
+        "target": [
+          -0.35442978143692017,
+          -0.3119831383228302,
+          1.7397022247314453
+        ],
+        "ortho_m": 0.55
+      }
+    },
+    {
+      "view": "wrist",
+      "frame": 73,
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r105\\proofs\\wrist_073.png",
+      "sha256": "b669a503b22c39df48f76642cd1cf6e50872551f65eeeed30bc9d36e174174e5",
+      "camera": {
+        "direction": [
+          1,
+          0.3,
+          -0.12
+        ],
+        "target": [
+          -0.3544293940067291,
+          -0.31098124384880066,
+          1.738823652267456
+        ],
+        "ortho_m": 0.55
+      }
+    }
+  ],
+  "fps": null,
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,2818 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\Mameluke_R103_Lamellar_Wrist_Join.blend",
+  "scene_sha256": "c5a5ec5d82aa5dad806a60291a863fce1213b67e7edec48adfa087477a825a53",
+  "operation": "Read-only review of the existing complete corrected R103 attentive saber idle. No new native, action copy, retarget, geometry, joint, finger, grip, shader or timing edits.",
+  "motion_source": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r78\\Mameluke_R78_Alert_Saber_Review.blend",
+    "sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+    "frames": [
+      1.0,
+      145.0
+    ],
+    "sample_count": 289,
+    "fps": 40,
+    "moving_rider_bones": {
+      "spine_01": 0.013711046427488327,
+      "spine_02": 0.016005917452275753,
+      "spine_03": 0.015943318605422974,
+      "neck_01": 0.08279482719444786,
+      "Head": 0.08645394304403453
+    },
+    "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r99\\_work\\idle_source.npz",
+    "cache_sha256": "2e36494ffc3d65730ddf7be364cc729bf135bb9f2ca71a70aaee2d2fa7ab8a08",
+    "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+    "rider_actions": [
+      "Mameluke_R78_Alert_Saber_Rider",
+      "Mameluke_R74_Relaxed_saber_AnimalArmature"
+    ]
+  },
+  "source_action_approval": "../design_r78/AUTHOR_APPROVAL_2026-10-10.json",
+  "corrected_fit_approval": "../design_r103/AUTHOR_APPROVAL_2026-10-13.json",
+  "reference_cache": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r103\\source_motion.npz",
+  "reference_cache_sha256": "5fe822db5e1e92556a3a95382a133cc2eaa04acd71e97936de1a286d22b448ec",
+  "active_actions": {
+    "Mameluke_R92_Cataphract_Assembly_Rig": "Mameluke_R99_idle_Mameluke_R92_Cataphract_Assembly_Rig",
+    "AnimalArmature": "Mameluke_R99_idle_AnimalArmature",
+    "Mameluke_Sabre_Roll_Corrected_R10": "Mameluke_R99_idle_Mameluke_Sabre_Roll_Corrected_R10",
+    "Mameluke_Seljuk_Eagle_Shield_R28": "Mameluke_R99_idle_Mameluke_Seljuk_Eagle_Shield_R28"
+  },
+  "frames": [
+    1,
+    145
+  ],
+  "fps": 40,
+  "duration_seconds": 3.6,
+  "protected": {
+    "meshes": 128,
+    "materials": 478,
+    "actions": 28,
+    "constraints": 3,
+    "rest": 3,
+    "images": 116
+  },
+  "fresh_replay_checks": [
+    {
+      "frame": 1.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 0.0,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 1.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 2.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 2.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 3.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 3.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 4.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 4.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 5.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 5.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 6.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 6.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 7.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 7.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 8.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 8.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 9.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 9.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 10.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 10.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 11.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 11.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 12.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 12.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 13.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 13.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 14.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 14.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 15.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 15.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 16.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 16.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 17.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 17.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 18.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 18.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 19.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 19.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 20.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 20.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 21.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 21.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 22.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 22.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 23.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 23.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 24.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 24.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 25.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 25.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 26.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 26.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 27.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 27.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 28.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 28.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 29.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 29.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 30.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 30.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 31.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 31.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 32.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 32.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 33.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 33.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 34.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 34.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 35.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 2.9802322387695312e-08
+    },
+    {
+      "frame": 35.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 36.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 36.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 37.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 37.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 38.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 38.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 39.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 39.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 40.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 40.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 41.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 41.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 42.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 42.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 43.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 43.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 44.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 44.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 45.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 45.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 46.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 46.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 47.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 47.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 48.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 48.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 49.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 49.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 50.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 50.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 51.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 51.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 52.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 52.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 53.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 53.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 54.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 54.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 55.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 55.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 56.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 56.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 57.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 57.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 58.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 58.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 59.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 59.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 60.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 60.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 61.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 61.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 62.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 62.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 63.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 63.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 64.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 64.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 65.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 65.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 66.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 66.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 67.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 67.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 68.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 68.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 69.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 69.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 70.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 70.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 71.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 71.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 72.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 72.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 73.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 73.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 74.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 74.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 75.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 75.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 76.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 76.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 77.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 77.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 78.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 78.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 79.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 79.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 80.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 80.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 81.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 81.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 82.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 82.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 83.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 83.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 84.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 84.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 85.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 85.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 86.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 86.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 87.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 87.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 88.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 88.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 89.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 89.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 90.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 90.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 91.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 91.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 92.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 92.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 93.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 93.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 94.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 94.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 95.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 95.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 96.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 96.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 97.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 97.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 98.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 98.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 99.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 99.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 100.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 100.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 101.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 101.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 102.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 102.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 103.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 103.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 104.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 104.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 105.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 105.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 106.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 106.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 107.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 107.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 108.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 108.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 109.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 109.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 110.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 110.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 111.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 111.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 112.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 112.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 113.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 113.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 114.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 114.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 115.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 115.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 116.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 116.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 117.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 117.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 118.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 118.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 119.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 119.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 120.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 120.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 121.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 121.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 122.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 122.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 123.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 123.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 124.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 124.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 125.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 125.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 126.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 126.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 127.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 127.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 128.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 128.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 129.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 129.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 130.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 130.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 131.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 131.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 132.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 132.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 133.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 133.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 134.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 134.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 135.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 135.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 136.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 136.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 137.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 137.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 138.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 138.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 139.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 139.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 140.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 140.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 141.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    },
+    {
+      "frame": 141.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 142.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 142.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 143.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 143.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 144.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08
+    },
+    {
+      "frame": 144.5,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 4.470348358154297e-08
+    },
+    {
+      "frame": 145.0,
+      "rider_pose_error": 0.0,
+      "horse_pose_error": 0.0,
+      "gear_world_error": 0.0,
+      "original_hand_surface_error_m": 0.0,
+      "original_finger_basis_error": 1.4901161193847656e-08,
+      "local_cuff_contacts": {
+        "Mameluke_R102_Lamellar_Cataphract_Varangian_Bracers_Greaves_Boo": {
+          "triangles": 608,
+          "hand_triangles": 4145,
+          "crossings": 0
+        },
+        "Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamellar_R8": {
+          "triangles": 311,
+          "hand_triangles": 4145,
+          "crossings": 170
+        }
+      }
+    }
+  ],
+  "loop_seams": {
+    "world": 5.960464477539063e-08,
+    "basis": 1.7881393432617188e-07
+  },
+  "coverage": "289 fresh native half phases compared against immutable R102 motion/gear/hand cache,37 fixed altered-cuff-face versus full hand samples compared with existing R103 saved evidence. Original lining170 contacts and underarm opening remain OPEN; no all-body or continuous clearance claim.",
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,11 @@
+{
+  "source_round": "design_r104",
+  "source_hashes": {
+    "render.py": "453fc3b6f2d9681c0307d3aef6ecef063f649b608abe735eae318343449e71f8",
+    "proofs.py": "5cde55b0b6789776ed5bd2dd1efb1eeea0e4cebede8622aa795d02189687ea10",
+    "loops.py": "d6f0bacd4389084cfd868cf8e392ddc3b7c9f5954cb5d1d83077ebb982324861",
+    "proof_sheet.py": "47129c9ab0d690f2882b9fe1795033f52298dcb081bfe6578d867eeff6d21e9f"
+  },
+  "change": "Owned R105 output path and progress caption only; same fixed production cameras, lights, sample settings and complete phase bank.",
+  "additional_output_preparation": "Explicit mkdir(parents=True) for owned R105 stage ancestors, because read-only native reuse has no model build step; original missing-parent failure retained."
+}
