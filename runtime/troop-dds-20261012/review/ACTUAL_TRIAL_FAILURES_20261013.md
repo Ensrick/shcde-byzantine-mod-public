@@ -107,3 +107,36 @@ This is an admission-bound correction, not a measured disk or memory reduction.
 Complete conversion, native/global image checks, visual inspection, final
 uncompressed memory/loading measurements, guarded installation and the
 author's in-game acceptance remain outstanding. Issue #60 stays open.
+
+## Current committed-source archive test
+
+The reviewed cache, directory-walk, selected-publication and two-fixture changes
+were committed in `65dc8a54a3f73716943a1d4057f6692ca30fec55`. Its immutable export
+has 176 members. The actual 14-group archive run stopped in its first group:
+14 of 15 tests passed, with one failed assertion and no errors. The other
+13 groups did not execute. The complete failed run and stable 3,593-input
+before/end closure remain preserved; preservation receipt:
+`23c97f78e1815741c7f8d695430b84953c2defbfe100bf33d53450e9fcb1e598`.
+
+The assertion required exact equality with the old `admit_phase` syntax tree.
+The reviewed change adds the optional `publication=None` argument and forwards
+it to the resource-bound calculation. This stale assertion was missed by the
+preflight audit. The proposed test-only correction explicitly checks those two
+nodes, removes only that reviewed delta for comparison, and retains equality
+of the entire remaining function and all other native/quality assertions.
+No production correction is established or required by this failure.
+
+Separately, 31 focused tests against the actual current modules passed. They
+cover cache accounting, refusals, directory walking and the producer/consumer
+selected-publication seam; receipt:
+`94b0e6cfd96424428a634e3e39a95e20bee26947545aa880c16618740a0abeef`.
+Their 2,921 source/runtime bindings stayed stable. They do not establish
+complete-corpus or installed-game acceptance.
+
+The owned C: output folder is already allowed by both producer and consumer.
+Its independent allocation plan passes initial admission under unchanged
+quotas and reserves. The next full-atlas measurement is being prepared with
+900-second stage, 1,200-second aggregate-fit, 1,800-second subject-work and
+2,100-second whole-run limits, including a 300-second closing reserve. Exact
+caller bindings and actual archive acceptance remain pending. This is a
+bounded measurement proposal, not a completion forecast. No DDS is installed.

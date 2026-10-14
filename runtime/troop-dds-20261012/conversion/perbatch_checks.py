@@ -405,8 +405,28 @@ class Controls(unittest.TestCase):
         old = declared(args.previous_source / 'corpus_producer.py')
         new = declared(Path(producer.__file__))
         changed = {'resource_phase_bounds', 'close_job_cache', 'FastFitter', 'preflight', 'repair_job', 'run'}
+        #Only the reviewed publication argument and forwarding keyword may differ.
+        normalized_admit = copy.deepcopy(new['admit_phase'])
+        original_admit = old['admit_phase']
+        self.assertEqual(len(normalized_admit.args.args), len(original_admit.args.args) + 1)
+        self.assertEqual(ast.dump(normalized_admit.args.args[-1]), ast.dump(ast.arg(arg='publication')))
+        self.assertEqual(len(normalized_admit.args.defaults), len(original_admit.args.defaults) + 1)
+        self.assertEqual(ast.dump(normalized_admit.args.defaults[-1]), ast.dump(ast.Constant(value=None)))
+        normalized_admit.args.args.pop()
+        normalized_admit.args.defaults.pop()
+        def bound_calls(node):
+            return [call for call in ast.walk(node) if isinstance(call, ast.Call)
+                    and isinstance(call.func, ast.Name) and call.func.id == 'resource_phase_bounds']
+        current_calls, original_calls = bound_calls(normalized_admit), bound_calls(original_admit)
+        self.assertEqual(len(current_calls), 1)
+        self.assertEqual(len(original_calls), 1)
+        self.assertEqual(len(current_calls[0].keywords), len(original_calls[0].keywords) + 1)
+        self.assertEqual(ast.dump(current_calls[0].keywords[-1]),
+                         ast.dump(ast.keyword(arg='publication', value=ast.Name(id='publication', ctx=ast.Load()))))
+        current_calls[0].keywords.pop()
         for name in old.keys() - changed:
-            self.assertEqual(ast.dump(old[name]), ast.dump(new[name]), name)
+            actual = normalized_admit if name == 'admit_phase' else new[name]
+            self.assertEqual(ast.dump(old[name]), ast.dump(actual), name)
         def fit_calls(node):
             return [ast.dump(call) for call in ast.walk(node) if isinstance(call, ast.Call)
                     and isinstance(call.func, ast.Attribute) and call.func.attr == 'fit_residual']
