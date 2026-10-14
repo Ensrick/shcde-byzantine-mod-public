@@ -1,0 +1,9 @@
+import datetime, json, os, subprocess, sys
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/axe_weighted_death_r1';O.mkdir(parents=True,exist_ok=True)
+n=sys.argv[1];p=O/(n+'_worker.json');assert not p.exists()
+cmd=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--background','--factory-startup','--threads','4','--python-exit-code','1','--python',str(H/(n+'.py'))]
+x={'stage':n,'runner_pid':os.getpid(),'command':cmd,'state':'RUNNING','start_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+with (O/(n+'.log')).open('xb') as log,(O/(n+'.err')).open('xb') as err:
+ c=subprocess.Popen(cmd,cwd=R,stdout=log,stderr=err,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS);x['child_pid']=c.pid;p.write_text(json.dumps(x,indent=2));code=c.wait()
+x.update(state='COMPLETE' if code==0 else 'FAILED',exit_code=code,end_utc=datetime.datetime.now(datetime.timezone.utc).isoformat());p.write_text(json.dumps(x,indent=2));raise SystemExit(code)

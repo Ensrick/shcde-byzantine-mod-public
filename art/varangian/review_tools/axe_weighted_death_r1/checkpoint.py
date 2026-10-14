@@ -1,0 +1,5 @@
+import sys
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'art/varangian/review_tools/axe_overhead_r1'))
+from safe_rows import commit
+commit(R,{'whole':[p.relative_to(R).as_posix() for p in H.iterdir() if p.is_file() and p.suffix in ['.py','.md','.json']],'rows':[{'path':'WORK_LOG.md','after':None,'text':'2026-10-14 Sol IN-PROGRESS axe weighted death R1: approved R5 body/R10 connected cloak replay and current normal hands/visibility preserved. Failed shield routes and native axe proxy launches frozen with logs/candidates. Ground-only native axe drop uses observed approved sword release velocity and settles near body; actual-surface check on clear fitted board variant running. Impact turn remains a visual/author review point. Owned helpers committed; no author approval/export/install/game changes.'}]},'art: preserve weighted axe death preparation and diagnostics\n\nComplete native checks and six-view disease/melee review remain pending.\n\nAgent: Sol (ChatGPT Codex)\n')
