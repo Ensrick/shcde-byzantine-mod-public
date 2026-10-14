@@ -398,9 +398,45 @@ GPU/driver. No foreign process was stopped or modified.
 
 Root reviewed the data-only composer diff and composed fresh approvals. At
 operator release hardware age was 50.981 seconds; 5,337 source/tool pins and
-2,464 data locks were bound. Actual observer session 96232 is RUNNING under
-root polling. Output and journals were fresh at launch; no prior atlas output
+2,464 data locks were bound. Actual observer session 96232 closed with exit 0 under root polling. Output and journals were fresh at launch; no prior atlas output
 is reused. Composition summary:
 `3121d13eca279283a82ea5a89c4b482924cbc291afa21eb3420babc1f9cbf432`.
-This is one private atlas trial, with native/page acceptance still pending.
+This is one private atlas trial; independent final readback is pending.
 No DDS release or dependency update is installed; issue #60 remains open.
+
+
+### C4 closed result and cache-check correction (2026-10-14)
+
+C4 closed with one-atlas native quality PASS and the required memory footer
+PASS. The 2,506 frame rows report zero failed frames and zero physical hard
+holes. The emitted DDS matches the earlier completed trial byte for byte
+(`5dd22dfcbba010778080ed38d3013cee49492ba80cf3855c58b01cb955790da3`).
+All 31 sealed worker batches contain 7,190 requests and 21,570 candidates.
+The root closed receipt is
+`dc3f45d1b4c2db77a087c7cf17e547d0b6ceac63925ddd1aad7356dd66b7f0ca`;
+sole independent final readback remains pending.
+
+External closure took 1,702.703 seconds; subject work took 1,647.328 seconds
+and the repair job took 1,316.359 seconds. The observed owned-job peak was
+764,026,880 bytes (728.6 MiB). These are conversion measurements, not game
+startup or memory improvements. Actual aggregate exclusive cache checks used
+436.566 seconds and observation used 343.761 seconds. Aggregate timers span
+the subject's copy and ledger work too; they must not be subtracted from the
+narrower repair-job interval. Intrinsic fitting-worker compute was 2.520 seconds.
+
+Source correction `d4214a8d68ca3d6cc75712d2e5d1a6726f578009` changes only
+cache sibling enumeration in `corpus_resource.py`. It reuses one validated
+ancestry ticket and preserves the original bounded fallback when a legitimate
+DELETE journal disappears or directory ancestry timestamps change. All mutable,
+allocation, free-space, quota and lease checks remain. The reviewed LF source
+hash is `38660ce272611efd49bca98949d377cffc5f60e9267a3316b6fd513c197278cc`.
+Controlled 36 checks and independent 36 checks passed; independent receipt
+`7ec89d761c869e1c6e68aa251a0566be45b2ac9950855bf81fc7fedd14f07f7a`.
+Actual corrected-source timing and committed-export admission remain pending.
+The completed atlas remains bound to frozen 5ac source; it is not proof for
+the new source or complete corpus.
+
+No game files, dependencies or foreign processes changed. Full 338 repair
+jobs, complete 983-path native validation, final same-runtime measurements,
+shipping source reconciliation and installation remain outstanding.
+Issue #60 remains OPEN with author live acceptance pending.
