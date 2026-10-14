@@ -1,0 +1,16 @@
+import sys,json,datetime
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent));from common import *
+p=read('fit_receipt.json');c=read('native_checks.json');v=json.loads((H/'VISUAL_REVIEW.json').read_text());videos=read('video_receipt.json');assert c['ready_for_visual'] and not c['hard_failures'] and c['candidate_sha256']==p['candidate_sha256']==v['candidate_sha256']==sha(O/p['candidate']);assert v['native_frames_inspected']==978 and len(videos)==6
+sources=json.loads((H/'SOURCES.json').read_text())
+for n,d in sources['files'].items():assert sha(R/n)==d,n
+verified={}
+for name in ['axe_combat_idle_r1','axe_sword_overhead_r2','axe_sword_horizontal_r1','axe_sword_celebrate_r1']:
+ path=R/f'art/varangian/review_tools/{name}/REVIEW_RECEIPT.json';old=json.loads(path.read_text())
+ for n,d in old['files'].items():assert sha(R/n)==d,n
+ verified[name]={'files':len(old['files']),'receipt_sha256':sha(path)}
+for x in videos.values():assert sha(O/x['file'])==x['sha256']
+files={f.relative_to(R).as_posix():sha(f) for f in O.rglob('*') if f.is_file() and 'failures' not in f.relative_to(O).parts and f.suffix in ['.blend','.npz','.json','.png','.jpg','.mp4','.log','.err']};failures={f.relative_to(R).as_posix():sha(f) for f in (O/'failures').rglob('*') if f.is_file()}
+x={'state':'COMPLETE_WEIGHTED_AXE_DISEASE_AND_MELEE_PREVIEWS_AUTHOR_PENDING','utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'candidate':(O/p['candidate']).relative_to(R).as_posix(),'candidate_sha256':p['candidate_sha256'],'source':sources['action_authority'],'source_sha256':sha(SOURCE),'appearance':sources['appearance_authority'],'appearance_sha256':sha(APPEARANCE),'body_half_frame_samples':325,'body_matrix_error':c['body_matrix_error'],'normal_left_hand_basis_error':c['normal_left_hand_basis_error'],'right_wrist_delta_error':c['right_wrist_delta_error'],'native_connected_cloth_replay_error':c['connected_native_cloth_replay_error'],'equipped_integer_samples':163,'visual_native_frames':978,'views':v['views'],'videos':videos,'source_pins':sources['files'],'prior_approvals_unchanged':verified,'files':files,'preserved_failure_files':failures,'current_helpers':{f.relative_to(R).as_posix():sha(f) for f in H.glob('*.py')},'limits':c['limits']+v['limits'],'approval_tracking':'Sword9/9 and axe4/9 displayed motion approvals preserved; these two deaths author pending.','deployment':'None. No sprite/export/install/runtime/game/desktop/Downloads changes.','author_approved':False}
+x['physics_scope']={'weapon':'Native Bullet against floor and prescribed actual board, measured held axe grip0..2 velocity. No feedback into protected body.','artist_fitting':'Board translation up to30mm to clear frozen native cloth; axe floor-plane offset up to40mm where the body settles.','raw_receipt_note':'Generic sword-origin seed wording retained in axe_board_physics.json limits is stale prose. fit_receipt.release_seed and axe_board_hand.py identify the actual measured held-axe seed; numeric velocity and native samples are unchanged.'}
+(H/'REVIEW_RECEIPT.json').write_text(json.dumps(x,indent=2)+'\n');write('progress.json',{'state':x['state'],'candidate_sha256':p['candidate_sha256'],'author_approved':False});print('WEIGHTED_DEATH_PACKAGE_READY',verified)

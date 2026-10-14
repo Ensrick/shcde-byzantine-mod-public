@@ -6,3 +6,4 @@ p=read('fit_receipt.json');assert sha(O/p['candidate'])==p['candidate_sha256'];b
 for view,yaw,elev in [('game',45,30),('side',90,12)]:
  bpy.data.objects[TURN].rotation_euler.z=math.radians(yaw);focus=Vector((0,-.45,.70));a=math.radians(elev);sc.camera.location=focus+Vector((0,-5*math.cos(a),5*math.sin(a)));sc.camera.rotation_euler=(focus-sc.camera.location).to_track_quat('-Z','Y').to_euler();sc.camera.data.ortho_scale=2.6
  for f in [20,27,30,31,32,48,100,162]:sc.frame_set(f);bpy.context.view_layer.update();comp.shot(folder/f'{view}_{f:03}.png')
+write('impact_proof_receipt.json',{'candidate_sha256':p['candidate_sha256'],'images':{f.name:sha(f) for f in folder.glob('*.png')},'scope':'Focused impact/settle crops; complete framing reviewed in full native banks.'})

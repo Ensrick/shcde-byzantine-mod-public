@@ -52,6 +52,8 @@ if max(bodyerror,handerror,wrist_error,clotherror)>3e-6:hard.append('Protected b
 if min(r['axe_min_z'] for r in rows)<-.008:hard.append('Axe floor penetration')
 if min(r['board_min_z'] for r in rows)<-.008:hard.append('Board floor penetration')
 for row in rows:
+ for key in ['axe_board_pairs','cloth_board_pairs','cloth_axe_pairs']:
+  if row[key]:hard.append(f'{key} at{row["frame"]}:{row[key]}')
  for prop in ['axe','board']:
   for name,count in row[prop+'_body_pairs'].items():
    if count and name!='Male_Peasant_Arms':hard.append(f'{prop}/{name} surface crossing at{row["frame"]}:{count}')

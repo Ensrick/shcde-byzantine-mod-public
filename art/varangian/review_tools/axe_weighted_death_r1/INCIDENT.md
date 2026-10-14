@@ -60,6 +60,44 @@ sword's observed0..2 release velocity. Displayed0..1 still match the normal grip
 Actual body/board/cloth intersections are checked separately after freezing;
 the new solve does not claim coupled body collision physics or calibrated inertia.
 
+The first rendered disease bank correctly hid the main pool, but still showed
+separate droplets. The initial visibility-reset hypothesis failed its actual
+native reproducer and is frozen in failures/visibility_hypothesis. There is no
+hide_render animation/driver reset in those objects. Inventory identifies four
+separately named `Overnight melee drop 0..3` objects, each with animated growth.
+The old substring filter selected only the pool. variants.py now uses the exact
+five-object effect group. The native regression reproduces all four missed
+droplets and checks326 per-frame five-object visibility states without changing
+their original growth/transform actions. Late game/side pixel proofs show no
+blood in disease and the original pool/droplets in melee.
+
+The actual old saved report retained axe/board crossings at2..4 and new cloak/
+board contacts, while its hard gate omitted those report fields. That report,
+all partial frames/receipts and helper versions are preserved in
+failures/prop_contacts_and_blood. Only verified owned renderer PID8568 with
+parent2092 and exact owned command was stopped; no foreign worker was touched.
+The shared renderer prerequisite now refuses that actual legacy ready=True
+report by checking all three prop/cloth fields directly.
+
+Board-only translations up to30mm clear actual frozen cloth/body surfaces,
+keeping source cloth and body motion unchanged. An independent native drop
+against floor and prescribed actual board, seeded from original sword velocity,
+threw the axe too far; that trial is frozen in failures/source_weapon_velocity.
+Actual current held-axe grip0..2 velocity gives a close drop. A brief torso
+brush during52..54 is resolved by bounded axe-only floor-plane fitting up to40mm
+during settling, preserving floor height and rotation. This art correction is
+not a coupled force solve. The source velocity metadata in the raw native
+receipt retains generic old prose; the exact selected seed is recorded in
+fit_receipt and axe_board_hand.py, with all numerical samples unchanged.
+
+Selected2836938b saved checks:325 body/normal-hand/cloth samples with0 protected
+matrix/replay error, positive native initial grasp and163 actual equipped
+integer samples. New axe/board, cloth/board and cloth/axe crossings are0.
+Actual body/prop checks pass; original body/garment/boot/floor fitting and
+source-cloth contact limits remain scoped. Fast landing board roll stays an
+explicit visual/author review point. Full native six-view inspection is still
+required before packaging; checks alone do not approve the fall.
+
 Replaying the approved board trajectory produced current-model cuff/hand contacts
 and8torso crossing pairs during the entry blend. Those complete saved checks,
 candidate and logs are frozen in failures/board_replay_contacts. The free axe
