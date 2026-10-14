@@ -1,0 +1,13 @@
+{
+  "status": "PROPOSED; INITIAL PLACEMENT STATIC CLEAR ONLY",
+  "selected_version": "candidate_v5",
+  "input": "__R39_BIND_WORK_FWD__/Lord_Cape_Arms_R38/cape_pattern/candidate_v5/input.npz",
+  "input_sha256": "cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a",
+  "manifest": "__R39_BIND_WORK_FWD__/Lord_Cape_Arms_R38/cape_pattern/candidate_v5/MANIFEST.json",
+  "original34_static_gate": "PASS, zero full2mm shell crossings atframe240",
+  "corrected_armor_v2_gate": "PENDING ROOT",
+  "initial_prestrain": "Absolute edgep95=.192889%, p99=.265888%, maximum1.825615%; signedmax+1.226303%, min-1.825615%",
+  "superseded_version": "candidate_v2; retained static-clear but55.5897% maximuminitialstrain",
+  "rejected_versions": ["rejected_v1", "candidate_v3", "candidate_v4"],
+  "native_motion_and_visual_review": "PENDING"
+}

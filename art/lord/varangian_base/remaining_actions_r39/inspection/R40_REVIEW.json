@@ -1,0 +1,150 @@
+{
+  "status": "COMPLETE CAPED 3D INSPECTION CANDIDATE; AUTHOR REVIEW PENDING",
+  "scope": "Inspection only; no alteration or approval of other Lord action scenes, sprites, runtime or installation.",
+  "author_direction": "Keep the model, original two-handed mace hold and approved slow inspection; restore physical cloak and match arm scales to torso/helmet.",
+  "body_source_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+  "candidate": {
+    "path": "D:/CodexArtBackups/lord-varangian/inspection_cape_r40/inspection_bend012_r40/Lord_R39_inspection_bend012_r40_Cape.blend",
+    "sha256": "45108085659ef56df8f1e15044a81fbe3ff5c9cd3081ea53f0f19ef755e55acc"
+  },
+  "action": {
+    "name": "Lord_R39_Inspection_Slow_Scan_R1",
+    "frames": [
+      0,
+      285
+    ],
+    "fps": 60,
+    "seconds": 4.75,
+    "loop": false
+  },
+  "cloth": {
+    "genuine_native_samples": 406,
+    "warmup": 120,
+    "selected": [
+      120,
+      405
+    ],
+    "bending_stiffness": 0.012,
+    "only_physical_delta": {
+      "bending_stiffness": [
+        0.006,
+        0.012
+      ]
+    },
+    "self_distance_m": 0.002,
+    "shell_m": 0.002,
+    "standing_wind_noise_flow": 0,
+    "filters_or_projection": false,
+    "synthetic_closure": false,
+    "all_integer_body_crossings": 0,
+    "all_integer_nonadjacent_self_crossings": 0,
+    "integer_frames": 286,
+    "raw_integer_and_half_replay_samples": 571
+  },
+  "material": {
+    "objects": "Six Lord_R30_Scale_{shoulder,upper,lower}_{l,r} slots only",
+    "metal_masked_albedo_multiplier": [
+      1.8,
+      1.25,
+      0.16
+    ],
+    "roughness": "clamp(original_roughness + .14 * original_metallic,0,1)",
+    "donor_maps_uv_normals_preserved": true,
+    "proof": {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/arm_gold/build_r2/MATERIAL_PATCH_PROOF.json",
+      "sha256": "a295091fb3585c34644fef52fe247e23749b559d230a7095b865f21adea77940"
+    }
+  },
+  "protected": "Original body geometry, UVs, weights, rigs, fists, paired carry and actions; material-only six-slot change plus a fresh independent cape replay.",
+  "native_jobs": {
+    "prepare": {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_bend012_r40_v3/dispatch_prepare/COMPLETED.json",
+      "sha256": "99aeb032c24d40d837cbcb0901735056cd4e12780bfdbd8d3afbfa29b5814823",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "caller_exit_code": 0,
+      "native_launches": 1,
+      "elapsed_seconds": 149.5,
+      "minimum_available_ram_gib_observed": 9.367340087890625
+    },
+    "solve": {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_bend012_r40_v3/dispatch_solve/COMPLETED.json",
+      "sha256": "6bd35b532cd1b5ef4b468b111037d559c9683d09102c681d7540234ab91d0e9d",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "caller_exit_code": 0,
+      "native_launches": 1,
+      "elapsed_seconds": 407.82799999999406,
+      "minimum_available_ram_gib_observed": 5.545703887939453
+    },
+    "saved_audit": {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_bend012_r40_v3/saved_audit_dispatch/COMPLETED.json",
+      "sha256": "4c81a6af15e40dec2c00515f53e3e440680515211aedbf1ddb7bf65dbb77a79c",
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "caller_exit_code": 0,
+      "native_launches": 1,
+      "elapsed_seconds": 283.01600000000326,
+      "minimum_available_ram_gib_observed": 7.240272521972656
+    }
+  },
+  "solve": {
+    "path": "D:/CodexArtBackups/lord-varangian/inspection_cape_r40/inspection_bend012_r40/RESULTS.json",
+    "sha256": "75462d48cee5ac324e2a8a91311b1cf24ae2584b20c3a59ede3b4c23cb9ec6d3"
+  },
+  "saved_audit": {
+    "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_bend012_r40_v3/saved_audit/RESULTS.json",
+    "sha256": "8341f47a39df13aa2c12ab3387a625ed148c459b3e610cab6cb8a815bc5bd20a"
+  },
+  "video": {
+    "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/media/overview_v1/Lord_Inspection_Cloak_Three_Angles.mp4",
+    "sha256": "0f46ae530c9ae76ef9c987bf8405b73c6c6015429ecf9e2eaa9ade2a92e54021"
+  },
+  "media_receipt": {
+    "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/media/overview_v1/OVERVIEW.json",
+    "sha256": "ffbd95797396dd3ed4a2a87a33d851443ec1549c436bed737697a12305e0cddc"
+  },
+  "root_visual_review": "All chronological encoded overview sheets and selected original PNGs reviewed; complete action, recovery, cape drape, paired grasp and arm finish checked. Author verdict pending.",
+  "retained_failures": [
+    "G62 RAM startup refusal",
+    "G63 stamp property API failure",
+    "G65 sibling import failure",
+    "G68 full action cloak self intersections",
+    "G70 live-cache observer mismatch",
+    "G71 first draft evaluated-mesh shadowing caught before launch"
+  ],
+  "process_notes": "R40_PROCESS_NOTES.md",
+  "source_checkpoint": {
+    "manifest": "source_checkpoint_r40_v1/MANIFEST.json",
+    "manifest_sha256": "84a5560c435064bc5a0d7cd6296df86a42ed6394a603ab7355a38e7cf4667e75",
+    "staged_blob_verification": {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/STAGED_ARCHIVE_VERIFY_R1.json",
+      "sha256": "c55caa2e675f10ba13f8454ba8684e27886ff3c52310b123992dda2b909ac847"
+    },
+    "exact_original_source_files": 87
+  },
+  "limits": [
+    "Integer body/self contacts and half/integer raw replay are measured; continuous containment and half-frame body contacts are not certified.",
+    "The 4.75-second action must not be silently compressed into the old 2.25-second native bank.",
+    "Current new equipped inspection still needs author acceptance; sprite export, installation and game QA are not performed."
+  ],
+  "game_export_allowed": false,
+  "independent_visual_reviews": [
+    {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/arm_gold/self_contact_review/R40_FRONT_VISUAL_REVIEW.json",
+      "sha256": "879e8cd5bf65fb1e84ebd1d0aa01495df737d2bd416e347fdce9d3a0ff6f25e4"
+    },
+    {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/arm_gold/self_contact_review/R40_REAR_VISUAL_REVIEW.json",
+      "sha256": "415ace14e86d0546750264610faad030fbfc5a90cf49b691a950dac687906fd8"
+    },
+    {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/arm_gold/self_contact_review/R40_SIDE_VISUAL_REVIEW.json",
+      "sha256": "9d2caa83083861dcd2fcbbc4e5597a9f6c3f2519530fe46f01d6393a32473507"
+    },
+    {
+      "path": "D:/CodexArtWork/Lord_Inspection_Cape_R40/arm_gold/self_contact_review/R40_COMPLETE_VISUAL_REVIEW.json",
+      "sha256": "dfad4d0b2b71ec9682273d8a84f89bdd70259d2c3add5633caa1387add25f928"
+    }
+  ]
+}

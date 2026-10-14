@@ -1,7 +1,7 @@
 {
   "scope": "Current 3D inspection candidate for author review; no native export or installation",
-  "actor_scene": "D:/CodexArtBackups/lord-varangian/remaining_actions_r39/inspection/head_motion_review/scan_r1/Lord_R39_Inspection_Slow_Scan_R1.blend",
-  "actor_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef",
+  "actor_scene": "D:/CodexArtBackups/lord-varangian/inspection_cape_r40/inspection_bend012_r40/Lord_R39_inspection_bend012_r40_Cape.blend",
+  "actor_sha256": "45108085659ef56df8f1e15044a81fbe3ff5c9cd3081ea53f0f19ef755e55acc",
   "action": "Lord_R39_Inspection_Slow_Scan_R1",
   "frame_start": 0,
   "frame_end": 285,
@@ -18,13 +18,15 @@
   "rejected_actor_sha256": "302f133c65212456fbdd84064315d327b2aa9edd2430d3c8e0f727d538e1b050",
   "rejected_source_manifest": "inspection/ACTOR_V6.json",
   "author_review": "2026-10-14 positive motion review: Looks better. Preserve exact model and two-handed hold. Complete cloak physics and arm gold correction requested separately; no final equipped-action acceptance inferred.",
-  "body_only": true,
-  "fresh_cape": "Pending",
+  "body_only": false,
+  "fresh_cape": "406 genuine native samples; full286 integer shell/body/self audit clear; exact571 half/integer raw replay. Author review pending.",
   "native_timing": "Open: old 2.25-second bank must not silently compress this 4.75-second review action",
   "game_export_allowed": false,
   "walk_source": "CURRENT_WALK.json remains unchanged",
   "evidence": "inspection/head_motion_review/REVIEW.json",
-  "preview": "D:\\CodexArtWork\\Lord_Remaining_Actions_R39\\reviews\\head_motion_review\\media\\overview_v1\\Lord_Inspection_Slow_Scan_Three_Angles.mp4",
-  "preview_sha256": "951e53f340143d9c192a6e80b67d041dc18ecbcd9356fcbb49fd1608599fa0df",
-  "media_evidence": "inspection/head_motion_review/MEDIA_REVIEW.json"
+  "preview": "D:/CodexArtWork/Lord_Inspection_Cape_R40/media/overview_v1/Lord_Inspection_Cloak_Three_Angles.mp4",
+  "preview_sha256": "0f46ae530c9ae76ef9c987bf8405b73c6c6015429ecf9e2eaa9ade2a92e54021",
+  "media_evidence": "inspection/R40_REVIEW.json",
+  "arm_scale_material": "Six-slot original-map-preserving gold/roughness correction; see inspection/arm_gold_r40/README.md",
+  "approved_body_sha256": "38ba9e8d92010353ef5d7e895b332c5757b7f2ddc7531825f168ed36f2a0eaef"
 }

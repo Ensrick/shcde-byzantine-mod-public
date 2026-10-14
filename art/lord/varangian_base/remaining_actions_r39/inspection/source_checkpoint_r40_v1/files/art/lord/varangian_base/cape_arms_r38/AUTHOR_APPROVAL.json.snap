@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-13",
+  "recorded_utc": "2026-10-13T20:46:29.368272+00:00",
+  "author_statement": "Great! It looks good! What remains to be done?",
+  "status": "3D AUTHOR-APPROVED: SHOWN R38 ARM FIT AND EQUIPPED CARRY WALK",
+  "candidate": {
+    "path": "__R39_BIND_LEGACY_BACKUP_FWD__/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend",
+    "sha256": "e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53",
+    "bytes": 173804592
+  },
+  "arm_candidate": {
+    "path": "__R39_BIND_LEGACY_BACKUP_FWD__/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend",
+    "sha256": "33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04",
+    "bytes": 171889660
+  },
+  "shown_media": {
+    "arm_three_views": {
+      "path": "__R39_BIND_WORK_FWD__/Lord_Cape_Arms_R38/arm_media/all_angles_carry_walk.mp4",
+      "sha256": "562a39b55703ed9ed3fb561d12d10e22045eed66f1c6d759fe644aee3bb3d004",
+      "bytes": 839723
+    },
+    "cape_right_side": {
+      "path": "__R39_BIND_WORK_FWD__/Lord_Cape_Arms_R38/fold_walk_media/review_v3/right_side/right_side_walk.mp4",
+      "sha256": "52db5e02d9f3eb0b8d3e2aa298f6c54f6a952df7b0fda63c04f1a6995c0ecdc4",
+      "bytes": 354522
+    },
+    "cape_rear_quarter": {
+      "path": "__R39_BIND_WORK_FWD__/Lord_Cape_Arms_R38/fold_walk_media/review_v3/rear_quarter/rear_quarter_walk.mp4",
+      "sha256": "77f0e11099ef806b521a043c744cdc9f417979c41d7a95a51c8d33971bad2793",
+      "bytes": 221010
+    },
+    "contract": "Each view 60 output frames, 30fps, two seconds at original carry speed; arm composite1440x576, cape480x576. No GIF or image repaint."
+  },
+  "proposal": "PROPOSED_REVIEW.json",
+  "scope": "The shown arm fitting, outfit and cape appearance during the complete carry walk are accepted. Preserve this checkpoint for subsequent actions.",
+  "limits": "No approval of unshown actions, native loop export/reset, all-action cloth/contacts, sprites, installation or game behavior is inferred. Previous factual observations and frozen failed evidence remain intact.",
+  "remaining": [
+    "Calm walk",
+    "Greeting/talking to troops",
+    "Building inspection gesture and held first pose",
+    "Current outfit/cape fitting and bake on all required actions including rest/attacks/death; right-diagonal body already approved",
+    "Production loop/transition/native timing and eight-facing checks",
+    "Final larger Lord sprites, team colors, portrait and native routing",
+    "Ninth Lord choice, AI/player identity, save/load and stock-choice regression QA",
+    "Author acceptance of complete installed Lord"
+  ]
+}

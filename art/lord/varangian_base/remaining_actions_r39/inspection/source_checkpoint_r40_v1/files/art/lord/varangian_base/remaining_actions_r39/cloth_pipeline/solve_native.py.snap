@@ -1,0 +1,259 @@
+"""Fresh full action native cloth; retains original actor and unfiltered samples."""
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+import contract as c
+import completed_output
+import native_common as n
+
+
+def main():
+    started = time.monotonic()
+    freeze_path = Path(sys.argv[-1]); entry_sha256 = c.sha(freeze_path); freeze = c.read(freeze_path)
+    out = Path(freeze['native_out']); out.mkdir(parents=True, exist_ok=False)
+    result = {'status': 'RUNNING', 'freeze_sha256': entry_sha256, 'native_entry_freeze_sha256': entry_sha256, 'synthetic_closure': False,
+              'filters_or_projections': False, 'native_save_count': 0}
+    try:
+        result['native_entry_receipt_sha256'] = completed_output.native_entry(out, freeze_path, entry_sha256, 'solve', bpy.data.filepath, freeze['action']['actor_sha256'])
+        scene = n.source_preflight(freeze)
+        c.validate_prepared(freeze)
+        prep = Path(freeze['case']) / 'prepared'
+        gate, authority = c.read(prep / 'ENTRY_GATE.json'), c.read(prep / 'ACTOR_PHASES.json')
+        source_signature = c.read(prep / 'STATIC_SIGNATURE.json')
+        action = freeze['action']; start, end = action['frame_start'], action['frame_end']; duration = end - start
+        profile = freeze['profile']
+        c.require(gate['status'] == 'PASS' and gate['total_crossing_pairs'] == 0 and len(gate['targets']) == 34, 'Actual action entry gate incomplete/refused')
+        c.require(gate['source_sha256'] == authority['source_sha256'] == action['actor_sha256'], 'Prepared evidence/source mismatch')
+        c.require(gate['input_sha256'] == c.sha(prep / 'input.npz'), 'Prepared gate/input mismatch')
+        with np.load(prep / 'input.npz', allow_pickle=False) as archive:
+            data = {key: archive[key].copy() for key in archive.files}
+        with np.load(c.INPUT, allow_pickle=False) as archive:
+            original = {key: archive[key].copy() for key in archive.files}
+        c.validate_pattern(original)
+        for key in ('faces', 'triangles', 'uv', 'pins', 'bound', 'source_pin_ids'):
+            c.require(np.array_equal(data[key], original[key]), 'Prepared invariant garment authority changed:'+key)
+        positions, rest, faces, pins, uv = (data[key] for key in ('positions', 'rest_flat', 'faces', 'pins', 'uv'))
+        c.require(data['transforms'].shape == (duration + 1, 4, 4) and data['targets'].shape == (duration + 1, 8, 3), 'Complete action binding phases missing')
+        target_check = np.einsum('fij,pj->fpi', data['transforms'], np.column_stack([data['bound'], np.ones(8)]))[:, :, :3]
+        c.require(np.max(np.abs(target_check - data['targets'])) < 2e-7, 'Prepared binding algebra changed')
+        visible, rigs = n.actor_inventory()
+        c.require(visible == authority['visible'] and rigs == authority['rigs'] and authority['frames'] == list(range(start, end + 1)), 'Prepared actor scope mismatch')
+        scene.frame_set(start); bpy.context.view_layer.update()
+        c.require(not any(n.differences(source_signature, n.signature()).values()), 'Actual source differs from prepared captured schema')
+        expected = authority['hashes']
+        for phase in range(duration + 1):
+            scene.frame_set(start + phase); bpy.context.view_layer.update()
+            c.require(n.actor_hash(visible, rigs) == expected[phase] and np.array_equal(n.binding_transform(), data['transforms'][phase]), 'Fresh actor/binding read differs:'+str(phase))
+        clock = c.make_clock(action, terminal_settle=freeze['terminal_settle_frames']); final = len(clock) - 1
+        review_duration = duration + freeze['terminal_settle_frames']
+        n.dense_temporary_clock(scene, clock, start)
+        for frame in range(freeze['warmup'], min(final, freeze['warmup'] + duration) + 1):
+            scene.frame_set(frame); bpy.context.view_layer.update()
+            c.require(n.actor_hash(visible, rigs) == expected[int(clock[frame])], 'Temporary actual actor does not match complete source:'+str(frame))
+            c.require(np.array_equal(n.binding_transform(), data['transforms'][int(clock[frame])]), 'Temporary actual attachment clock differs:'+str(frame))
+        scene.frame_set(0); bpy.context.view_layer.update()
+        mesh = bpy.data.meshes.new('R39 actual accepted flat textile')
+        mesh.from_pydata(positions.tolist(), [], faces.tolist()); mesh.update()
+        mesh.materials.append(bpy.data.materials[c.MATERIAL])
+        layer = mesh.uv_layers.new(name='UVMap')
+        for corner, value in zip(layer.data, uv):
+            corner.uv = value
+        for polygon in mesh.polygons:
+            polygon.use_smooth = True
+        cape = bpy.data.objects.new('R39 disposable fresh native garment', mesh); scene.collection.objects.link(cape)
+        pin = cape.vertex_groups.new(name='R39 original eight anatomical bindings'); pin.add(pins.tolist(), 1., 'REPLACE')
+        cape.shape_key_add(name='Loosely placed Basis')
+        rest_key = cape.shape_key_add(name='Exact accepted planar textile rest'); rest_key.data.foreach_set('co', rest.ravel())
+        phase_count = duration if action['loop'] else duration + 1
+        for phase in range(phase_count):
+            key = cape.shape_key_add(name='R39 binding phase' + str(phase))
+            for vertex, target in zip(pins, data['targets'][phase]):
+                key.data[int(vertex)].co = target
+            for frame, actor_phase in enumerate(clock):
+                key.value = float(actor_phase == phase); key.keyframe_insert('value', frame=frame)
+        for curve in n.cp.action_curves(cape.data.shape_keys.animation_data.action):
+            for key in curve.keyframe_points:
+                key.interpolation = 'LINEAR'
+        coll = bpy.data.collections.new('R39 exact equipped native colliders'); scene.collection.children.link(coll)
+        for name in freeze['colliders']:
+            obj = bpy.data.objects[name].copy(); obj.name = 'R39 collider ' + name; coll.objects.link(obj)
+            obj.hide_render = True; obj.hide_viewport = False; obj.hide_set(False)
+            for mod in list(obj.modifiers):
+                if mod.type == 'COLLISION':
+                    obj.modifiers.remove(mod)
+            obj.modifiers.new('R39 actual equipped source collision', 'COLLISION')
+            obj.collision.thickness_outer = .003; obj.collision.thickness_inner = .001
+            obj.collision.cloth_friction = .025; obj.collision.use_culling = False
+        native_floor = n.create_owned_floor(freeze, collection=coll, collision=True)
+        fixed = cape.modifiers.new('R39 exact fixed native triangles', 'TRIANGULATE')
+        fixed.quad_method = 'FIXED'; fixed.ngon_method = 'CLIP'; fixed.keep_custom_normals = False
+        cloth = cape.modifiers.new('R39 fresh native full action cloth', 'CLOTH'); cs, settings = cloth.settings, cloth.collision_settings
+        for prop in ('quality', 'mass', 'air_damping', 'tension_stiffness', 'compression_stiffness', 'shear_stiffness',
+                     'tension_damping', 'compression_damping', 'shear_damping', 'bending_stiffness', 'bending_damping',
+                     'pin_stiffness', 'use_dynamic_mesh'):
+            setattr(cs, prop, profile[prop])
+        cs.vertex_group_mass = pin.name; cs.rest_shape_key = rest_key
+        for prop in cs.effector_weights.bl_rna.properties:
+            if prop.type == 'FLOAT' and not prop.is_readonly:
+                setattr(cs.effector_weights, prop.identifier, 1 if prop.identifier in ('all', 'gravity') else 0)
+        fields = bpy.data.collections.new('R39 isolated accepted steady headwind'); scene.collection.children.link(fields)
+        bpy.ops.object.effector_add(type='WIND', location=(0, -2, 1), rotation=(math.radians(-90), 0, 0))
+        wind = bpy.context.object; wind.name = 'R39 steady headwind'
+        for collection in list(wind.users_collection):
+            collection.objects.unlink(wind)
+        fields.objects.link(wind)
+        wind.field.shape = 'PLANE'; wind.field.strength = profile['wind_strength']; wind.field.noise = 0; wind.field.flow = 0
+        cs.effector_weights.collection = fields; cs.effector_weights.wind = 1
+        settings.collection = coll
+        for prop in ('collision_quality', 'distance_min', 'use_collision', 'use_self_collision', 'self_distance_min', 'self_friction'):
+            setattr(settings, prop, profile[prop])
+        scene.gravity = (0, 0, -9.81); scene.frame_start = 0; scene.frame_end = final
+        cloth.point_cache.frame_start = 0; cloth.point_cache.frame_end = final
+        actual = {prop: getattr(cs, prop) for prop in ('quality', 'mass', 'air_damping', 'tension_stiffness', 'compression_stiffness', 'shear_stiffness',
+                                                    'tension_damping', 'compression_damping', 'shear_damping', 'bending_stiffness', 'bending_damping', 'pin_stiffness', 'use_dynamic_mesh')}
+        c.require(all(abs(float(actual[prop]) - float(profile[prop])) < 1e-6 for prop in actual), 'Actual native profile readback differs')
+        c.write(out / 'SETUP.json', {'freeze_sha256': entry_sha256, 'source_sha256': action['actor_sha256'],
+                                   'input_sha256': c.sha(prep / 'input.npz'), 'original_pattern_sha256': c.INPUT_SHA,
+                                   'profile': profile, 'cloth_profile': freeze['cloth_profile'], 'native_floor': freeze['native_floor'],
+                                   'actual_settings': actual, 'actual_wind_strength': wind.field.strength, 'colliders': freeze['colliders'],
+                                   'bindings': pins.tolist(), 'clock': clock.tolist(), 'material': c.MATERIAL,
+                                   'warmup': freeze['warmup'], 'planned_final': final, 'fps': 60,
+                                   'terminal_settle_frames': freeze['terminal_settle_frames'],
+                                   'mass_units': 'Blender solver parameter, not calibrated literal wool kilograms.'})
+        raw = []; triangle_hashes = []; cycles = []; selected = None; simulated_actor_hashes = []
+        solve_started = time.monotonic()
+        for frame in range(final + 1):
+            scene.frame_set(frame); bpy.context.view_layer.update()
+            # Actual source correspondence is checked for EVERY native step,
+            # including static warmup and all later cycles. Unsupported drivers,
+            # NLA/datablock curves cannot silently change a later collider pose.
+            actual_actor = n.actor_hash(visible, rigs)
+            c.require(actual_actor == expected[int(clock[frame])], 'Actual simulation actor/source clock differs:'+str(frame))
+            c.require(np.array_equal(n.binding_transform(), data['transforms'][int(clock[frame])]), 'Actual simulation binding/source clock differs:'+str(frame))
+            simulated_actor_hashes.append(actual_actor)
+            vertices, triangles = n.gk.world_mesh(cape)
+            c.require(vertices.shape == (1413, 3) and np.isfinite(vertices).all(), 'Invalid actual native garment samples')
+            c.require_floor_coverage(vertices, freeze['native_floor'])
+            c.require(c.triangles_sha(triangles) == c.TRI_SHA, 'Actual native oriented connectivity changed')
+            pin_error = float(np.linalg.norm(vertices[pins] - data['targets'][int(clock[frame])], axis=1).max())
+            step = float(np.linalg.norm(vertices - raw[-1], axis=1).max()) if raw else 0.
+            c.require(pin_error < .0001 and step < .15, 'Actual native pin/step bound failed:'+str((frame, pin_error, step)))
+            raw.append(vertices.copy()); triangle_hashes.append(c.TRI_SHA)
+            if frame % 30 == 0:
+                np.savez_compressed(out / 'checkpoint.npz', positions=np.asarray(raw), frames=np.arange(len(raw)), triangles=triangles,
+                                    triangle_connectivity_sha256=np.asarray(triangle_hashes))
+                c.write(out / 'SIMULATED_ACTOR_PHASES.json', {'source_sha256': action['actor_sha256'],
+                                                           'frames': list(range(len(raw))), 'binding_phase': clock[:len(raw)].tolist(),
+                                                           'hashes': simulated_actor_hashes, 'all_actual_steps_checked': True})
+                c.write(out / 'PROGRESS.json', {'frame': frame, 'native_samples': len(raw), 'pin_error_m': pin_error, 'step_m': step,
+                                              'solve_elapsed_seconds': time.monotonic() - solve_started})
+                print('R39 fresh cloth', action['action_id'], frame, 'pins', pin_error, 'step', step, flush=True)
+            if action['loop'] and frame >= freeze['warmup'] + duration and (frame - freeze['warmup']) % duration == 0:
+                gap = np.linalg.norm(raw[frame] - raw[frame - duration], axis=1)
+                row = {'start': frame - duration, 'end': frame, 'max_m': float(gap.max()), 'rms_m': float(np.sqrt(np.mean(gap ** 2)))}
+                cycles.append(row); c.write(out / 'CYCLES.json', cycles)
+                if frame >= freeze['warmup'] + 3 * duration and row['max_m'] < .012 and row['rms_m'] < .004:
+                    selected = (frame - duration, frame); break
+            c.require(time.monotonic() - solve_started < 1200, 'Native solve exceeded1200s work cap; genuine checkpoint retained')
+        if selected is None:
+            selected = (len(raw) - duration - 1, len(raw) - 1) if action['loop'] else (freeze['warmup'], len(raw) - 1)
+        np.savez_compressed(out / 'native_samples.npz', positions=np.asarray(raw), frames=np.arange(len(raw)),
+                            review_positions=np.asarray(raw[selected[0]:selected[1] + 1]), faces=faces, triangles=data['triangles'],
+                            pins=pins, triangle_connectivity_sha256=np.asarray(triangle_hashes), binding_phase=clock[:len(raw)])
+        c.write(out / 'SIMULATED_ACTOR_PHASES.json', {'source_sha256': action['actor_sha256'],
+                                                   'frames': list(range(len(raw))), 'binding_phase': clock[:len(raw)].tolist(),
+                                                   'hashes': simulated_actor_hashes, 'all_actual_steps_checked': True})
+        c.verify_files(freeze['dependencies']); c.verify_files(freeze['prepared_sha256'])
+        c.require(c.sha(action['actor_scene']) == action['actor_sha256'], 'Actor source drift after actual solve')
+        bpy.ops.wm.open_mainfile(filepath=action['actor_scene']); scene = bpy.context.scene
+        scene.frame_set(start); bpy.context.view_layer.update()
+        c.require(not any(n.differences(source_signature, n.signature()).values()), 'Reopened source captured schema differs')
+        for phase in range(duration + 1):
+            scene.frame_set(start + phase); bpy.context.view_layer.update()
+            c.require(n.actor_hash(visible, rigs) == expected[phase], 'Reopened actor differs:'+str(phase))
+        replay_mesh = bpy.data.meshes.new('R39 exact fresh native replay ' + action['action_id'])
+        replay_mesh.from_pydata(raw[selected[0]].tolist(), [], faces.tolist()); replay_mesh.update()
+        replay_mesh.materials.append(bpy.data.materials[c.MATERIAL]); layer = replay_mesh.uv_layers.new(name='UVMap')
+        for corner, value in zip(layer.data, uv):
+            corner.uv = value
+        for polygon in replay_mesh.polygons:
+            polygon.use_smooth = True
+        replay = bpy.data.objects.new('Lord_R39_Native_Cape_' + action['action_id'], replay_mesh); scene.collection.objects.link(replay)
+        replay['raw_native_cloth'] = True; replay['team_colour_primary'] = True; replay['native_fixed_diagonal'] = True
+        replay['action_id'] = action['action_id']; replay.shape_key_add(name='Basis')
+        for phase, vertices in enumerate(raw[selected[0]:selected[1] + 1]):
+            key = replay.shape_key_add(name='Native phase' + str(phase)); key.data.foreach_set('co', vertices.ravel())
+            for frame, value in c.replay_key_points(start, phase, review_duration, action['loop']):
+                key.value = value; key.keyframe_insert('value', frame=frame)
+        for curve in n.cp.action_curves(replay.data.shape_keys.animation_data.action):
+            curve.extrapolation = 'CONSTANT'
+            for key in curve.keyframe_points:
+                key.interpolation = 'LINEAR'
+        fixed = replay.modifiers.new('R39 exact fixed native connectivity', 'TRIANGULATE')
+        fixed.quad_method = 'FIXED'; fixed.ngon_method = 'CLIP'; fixed.keep_custom_normals = False
+        solid = replay.modifiers.new('R39 two millimetre wool', 'SOLIDIFY'); solid.thickness = .002; solid.offset = 0
+        saved_floor = n.create_owned_floor(freeze, collision=True)
+        floor_rows = []
+        if saved_floor is not None:
+            for phase in range(review_duration + 1):
+                scene.frame_set(start + phase); bpy.context.view_layer.update()
+                row = n.floor_contacts(replay, saved_floor); row['source_frame'] = start + phase
+                floor_rows.append(row)
+                c.write(out / 'ACTUAL_SAVED_FLOOR_CONTACTS.json', {'status': 'RUNNING', 'floor': freeze['native_floor'], 'frames': floor_rows})
+                c.require(row['crossing_pairs'] == 0 and row['below_floor_vertex_count'] == 0,
+                          'Actual full saved shell violates floor:'+str((start + phase, row['crossing_pairs'], row['below_floor_vertex_count'])))
+            c.write(out / 'ACTUAL_SAVED_FLOOR_CONTACTS.json', {'status': 'PASS: actual full2mm shell at every integer action frame; not continuous/author proof',
+                                                           'floor': freeze['native_floor'], 'frames': floor_rows})
+        saved_terminal_holds = []
+        if not action['loop']:
+            replay_end = start + review_duration
+            scene.frame_set(replay_end); bpy.context.view_layer.update()
+            final_vertices, final_triangles = n.gk.world_mesh(replay)
+            visible_final_hash = n.actor_hash(visible, [])
+            for hold_frame in (replay_end + 1, replay_end + 30, replay_end + 120):
+                scene.frame_set(hold_frame); bpy.context.view_layer.update()
+                held_vertices, held_triangles = n.gk.world_mesh(replay)
+                c.require_terminal_hold(visible_final_hash, n.actor_hash(visible, []), data['transforms'][-1], n.binding_transform())
+                c.require(np.array_equal(held_triangles, final_triangles) and np.array_equal(held_vertices, final_vertices),
+                          'One-shot final cape does not remain held:'+str(hold_frame))
+                saved_terminal_holds.append({'frame': hold_frame, 'actual_visible_actor_sha256': visible_final_hash,
+                                            'actual_all4rigs_actor_sha256': n.actor_hash(visible, rigs), 'actual_full_shell_identical_to_end': True,
+                                            'scope': 'All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop.'})
+        scene.frame_set(start); bpy.context.view_layer.update(); bpy.context.preferences.filepaths.save_version = 0
+        scene.frame_start = start; scene.frame_end = start + review_duration
+        candidate = out / ('Lord_R39_' + action['action_id'] + '_Cape.blend')
+        bpy.ops.wm.save_as_mainfile(filepath=str(candidate), compress=True)
+        c.verify_files(freeze['dependencies']); c.verify_files(freeze['prepared_sha256'])
+        c.require(c.sha(action['actor_scene']) == action['actor_sha256'], 'Source changed after candidate save')
+        c.require(c.sha(freeze_path) == entry_sha256, 'Frozen input changed after native solve entry')
+        gap = np.linalg.norm(raw[selected[0]] - raw[selected[1]], axis=1)
+        result.update(status='PROPOSED: actual fresh native replay; saved contacts/static/pixels/author pending',
+                      source_sha256=action['actor_sha256'], candidate=str(candidate), candidate_sha256=c.sha(candidate),
+                      action=action, native_samples=len(raw), selected=list(selected), native_save_count=1,
+                      raw_sha256=c.sha(out / 'native_samples.npz'), setup_sha256=c.sha(out / 'SETUP.json'),
+                      simulated_actor_sha256=c.sha(out / 'SIMULATED_ACTOR_PHASES.json'),
+                      actual_terminal_holds=saved_terminal_holds,
+                      actual_saved_floor_contact_frames=len(floor_rows),
+                      actual_saved_floor_contacts_sha256=c.sha(out / 'ACTUAL_SAVED_FLOOR_CONTACTS.json') if floor_rows else None,
+                      body_frame_end=end, replay_frame_end=start + review_duration,
+                      terminal_settle_frames=freeze['terminal_settle_frames'],
+                      terminal_final_step_max_m=float(np.linalg.norm(raw[-1] - raw[-2], axis=1).max()) if freeze['terminal_settle_frames'] else None,
+                      terminal_final_step_rms_m=float(np.sqrt(np.mean(np.linalg.norm(raw[-1] - raw[-2], axis=1) ** 2))) if freeze['terminal_settle_frames'] else None,
+                      loop_max_m=float(gap.max()) if action['loop'] else None,
+                      loop_rms_m=float(np.sqrt(np.mean(gap ** 2))) if action['loop'] else None,
+                      elapsed_seconds=time.monotonic() - started,
+                      limits='Integer temporary actor/pins/native samples only. Separate saved whole actor/static/shell/self/subframe and visual checks required. No inherited action approval.')
+    except Exception as error:
+        result.update(status='REFUSED', failure=repr(error), elapsed_seconds=time.monotonic() - started)
+        c.write(out / 'RESULTS.json', result)
+        raise
+    c.write(out / 'RESULTS.json', result)
+    print('R39 completed fresh native proposal', result, flush=True)
+
+
+main()

@@ -1,0 +1,20 @@
+{
+  "status": "V1 failed native startup import boundary, not geometry/cloth; V2 correction actual native unrun",
+  "cause": "Blender --python does not insert the script sibling folder. V1 claimed explicit imports but imported case_common before installing its own directory. Normal Python AST/offline checks missed this real production startup.",
+  "original_freeze": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_r40_v1/FREEZE.json",
+  "failed_native_log": "D:/CodexArtWork/Lord_Inspection_Cape_R40/inspection_r40_v1/dispatch_prepare/stderr.log",
+  "original_code_sha256": {
+    "case_common.py": "f580311635b57d4f6bb506a433ed3c2eb9fa2165037778c17bf852d468f27180",
+    "prepare_case.py": "f9fa3120c14eaffccbdbe58fcccf733c4c9d784a4ce92638d119b85cf504bd66",
+    "dispatch.py": "9f8e5e40bd94e3adafc6af06ee3aff73ee7b92bf4c8157ee35b8931dbd03617f",
+    "audit_dispatch.py": "1835326a2ce95c0e0e47ddd3cfd7e6b4ca60a970f5af533a8523c5d17d7cd320",
+    "native_bootstrap.py": "04dbbd08494170a42f2ad976e6f6b2bfe4d81e424d89a8c600c491f95c3b1e18",
+    "material_readback.py": "8d10c7875e658a1d215b8f2245016987e65ed0f1e213a5303c747ea02b7a334e",
+    "owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95"
+  },
+  "changes": [
+    "Add own script parent to sys.path before importing case_common",
+    "Actual Blender core/sibling import preflight before actor capture",
+    "New owned case inspection_r40_v2; exact same actor/material/pattern/profile/body/clock"
+  ]
+}

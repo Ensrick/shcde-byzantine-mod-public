@@ -1,0 +1,104 @@
+"""Read-only actor and fresh entry/binding capture; no source save or cloth solve."""
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+import contract as c
+import completed_output
+import native_common as n
+
+
+def main():
+    started = time.monotonic()
+    freeze_path = Path(sys.argv[-1]); entry_sha256 = c.sha(freeze_path); freeze = c.read(freeze_path)
+    out = Path(freeze['case']) / 'prepared'; out.mkdir(parents=True, exist_ok=False)
+    result = {'status': 'RUNNING', 'native_solves': 0, 'native_saves': 0, 'freeze_sha256': entry_sha256,
+              'native_entry_freeze_sha256': entry_sha256}
+    try:
+        result['native_entry_receipt_sha256'] = completed_output.native_entry(out, freeze_path, entry_sha256, 'prepare', bpy.data.filepath, freeze['action']['actor_sha256'])
+        scene = n.source_preflight(freeze)
+        action = freeze['action']; start, end = action['frame_start'], action['frame_end']
+        scene.frame_set(start); bpy.context.view_layer.update()
+        source_signature = n.signature()
+        visible, rigs = n.actor_inventory()
+        expected = []; transforms = []
+        scene.frame_set(start); bpy.context.view_layer.update()
+        first = {name: n.gk.world_mesh(bpy.data.objects[name])[0] for name in visible}
+        for frame in range(start, end + 1):
+            scene.frame_set(frame); bpy.context.view_layer.update()
+            expected.append(n.actor_hash(visible, rigs)); transforms.append(n.binding_transform())
+            if (frame - start) % 30 == 0:
+                c.write(out / 'progress.json', {'stage': 'capturing_actual_actor', 'frame': frame, 'elapsed_seconds': time.monotonic() - started})
+            c.require(time.monotonic() - started < 600, 'Bounded preparation work exceeded600s; partial receipts preserved')
+        source_loop = max(float(np.linalg.norm(n.gk.world_mesh(bpy.data.objects[name])[0] - first[name], axis=1).max()) for name in visible if len(first[name]))
+        if action['loop']:
+            c.require(source_loop < 1e-5, 'Actor loop surface seam exceeds original protected threshold')
+        terminal_holds = []
+        if not action['loop']:
+            visible_final_hash = n.actor_hash(visible, [])
+            hold_frames = range(end + 1, end + freeze['terminal_settle_frames'] + 1) if freeze['terminal_settle_frames'] else (end + 1, end + 30, end + 120)
+            for hold_frame in hold_frames:
+                scene.frame_set(hold_frame); bpy.context.view_layer.update()
+                held_hash = n.actor_hash(visible, [])
+                c.require_terminal_hold(visible_final_hash, held_hash, transforms[-1], n.binding_transform())
+                terminal_holds.append({'frame': hold_frame, 'actual_visible_actor_sha256': held_hash,
+                                       'actual_all4rigs_actor_sha256': n.actor_hash(visible, rigs),
+                                       'scope': 'All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop.'})
+        transforms = np.asarray(transforms)
+        with np.load(freeze['pattern'], allow_pickle=False) as archive:
+            pattern = {key: archive[key].copy() for key in archive.files}
+        c.validate_pattern(pattern)
+        original = pattern['transforms'][0]
+        placement = transforms[0] @ np.linalg.inv(original)
+        rotation = placement[:3, :3]
+        c.require(np.max(np.abs(rotation.T @ rotation - np.eye(3))) < 1e-5 and abs(np.linalg.det(rotation) - 1) < 1e-5, 'Entry change is not rigid; garment may not be stretched or reflected')
+        def moved(vertices):
+            return (placement @ np.column_stack([vertices, np.ones(len(vertices))]).T).T[:, :3]
+        positions = moved(pattern['positions']); rest = moved(pattern['rest_flat'])
+        targets = np.einsum('fij,pj->fpi', transforms, np.column_stack([pattern['bound'], np.ones(8)]))[:, :, :3]
+        c.require(np.max(np.abs(positions[c.PINS] - targets[0])) < 2e-7, 'Rigid placement lost actual bindings')
+        scene.frame_set(start); bpy.context.view_layer.update()
+        shell = n.placed_shell(positions, pattern['faces'])
+        gate = n.shell_entry_gate(shell, freeze['colliders'])
+        floor = n.create_owned_floor(freeze)
+        floor_entry = n.floor_contacts(shell, floor)
+        if floor_entry is not None:
+            gate['native_floor_entry'] = floor_entry
+            gate['status'] = 'PASS' if gate['status'] == 'PASS' and floor_entry['crossing_pairs'] == 0 and floor_entry['below_floor_vertex_count'] == 0 else 'REFUSED'
+            n.delete_shell(floor)
+        n.delete_shell(shell)
+        np.savez_compressed(out / 'input.npz', positions=positions, rest_flat=rest,
+                            faces=pattern['faces'], triangles=pattern['triangles'], uv=pattern['uv'],
+                            pins=pattern['pins'], source_pin_ids=pattern['source_pin_ids'],
+                            bound=pattern['bound'], transforms=transforms, targets=targets,
+                            placement=placement, frames=np.arange(start, end + 1))
+        gate.update(source_sha256=action['actor_sha256'], input_sha256=c.sha(out / 'input.npz'),
+                    source_phase=start, original_pattern_sha256=c.INPUT_SHA)
+        c.write(out / 'ENTRY_GATE.json', gate)
+        c.write(out / 'ACTOR_PHASES.json', {'source_sha256': action['actor_sha256'], 'visible': visible,
+                                         'rigs': rigs, 'frames': list(range(start, end + 1)), 'hashes': expected,
+                                         'maximum_surface_cycle_seam_m': source_loop, 'loop': action['loop'],
+                                         'actual_terminal_holds': terminal_holds})
+        c.write(out / 'STATIC_SIGNATURE.json', source_signature)
+        c.require(not any(n.differences(source_signature, n.signature()).values()), 'Source static schema changed during read-only preparation')
+        c.require(gate['status'] == 'PASS', 'Entry garment intersects this action; no solve authorized')
+        c.verify_files(freeze['dependencies'])
+        c.require(c.sha(action['actor_scene']) == action['actor_sha256'], 'Source scene changed during preparation')
+        c.require(c.sha(freeze_path) == entry_sha256, 'Frozen input changed after native preparation entry')
+        result.update(status='PASS: actual prepared entry; no animation/cloth approval', source_sha256=action['actor_sha256'],
+                      input_sha256=c.sha(out / 'input.npz'), gate_sha256=c.sha(out / 'ENTRY_GATE.json'),
+                      actor_sha256=c.sha(out / 'ACTOR_PHASES.json'), static_sha256=c.sha(out / 'STATIC_SIGNATURE.json'),
+                      frames=end - start + 1, eight_bindings=True, rigid_entry_placement=True,
+                      elapsed_seconds=time.monotonic() - started)
+    except Exception as error:
+        result.update(status='REFUSED', failure=repr(error), elapsed_seconds=time.monotonic() - started)
+        c.write(out / 'RESULTS.json', result)
+        raise
+    c.write(out / 'RESULTS.json', result)
+    print('R39 prepared actual action', action['action_id'], result, flush=True)
+
+
+main()

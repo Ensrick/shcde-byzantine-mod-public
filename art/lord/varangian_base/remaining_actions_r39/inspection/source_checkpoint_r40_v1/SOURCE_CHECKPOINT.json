@@ -1,0 +1,46 @@
+{
+  "status": "PASS EXACT SOURCE-BYTE CHECKPOINT; MEDIA/PIXEL/AUTHOR/EXPORT APPROVAL SEPARATE",
+  "manifest_sha256": "84a5560c435064bc5a0d7cd6296df86a42ed6394a603ab7355a38e7cf4667e75",
+  "recovery_test_sha256": "160e6cfb85e751cf9ccde1362ece7c0752e32a14cbf99803dcdaa426d7e6ae95",
+  "source_snapshots": 87,
+  "original_CRLF_files": 29,
+  "payload_bytes": 647180,
+  "python_syntax_checked": 76,
+  "candidate_sha256": "45108085659ef56df8f1e15044a81fbe3ff5c9cd3081ea53f0f19ef755e55acc",
+  "raw_sha256": "39fa868593fc43dbeafc5df96d60004ef4f6bae49b2c51214db545fc76bc0c29",
+  "actual_physics_packet_sha256": "114070e50231156e199d7c3f4ea9c5599ba4c853c3c73354aebf8b375057baac",
+  "build_result_sha256": "75462d48cee5ac324e2a8a91311b1cf24ae2584b20c3a59ede3b4c23cb9ec6d3",
+  "saved_audit_result_sha256": "8341f47a39df13aa2c12ab3387a625ed148c459b3e610cab6cb8a815bc5bd20a",
+  "saved_audit_clean_completion_sha256": "4c81a6af15e40dec2c00515f53e3e440680515211aedbf1ddb7bf65dbb77a79c",
+  "frozen_authorities": {
+    "actual_solve_freeze_sha256": "a06852edc18a4d30a879624eed4153973e244cc87a74ef776b97041d26112b4d",
+    "actual_media_freezes": [
+      {
+        "view": "front_quarter",
+        "freeze_sha256": "59d61203f010c6d7bbcf81a939fd9a8b513eb9955d695e0b2016f744ddb6d6e7",
+        "spec_sha256": "3b93ea92d49fdea242582eb1676d0d56d03f1a90877d6cbee329db68a1870a31"
+      },
+      {
+        "view": "rear_quarter",
+        "freeze_sha256": "ed99775441ae054c2484575131cdb5b23c5e5750afe8ba38d032b4b31560df73",
+        "spec_sha256": "01ac224435963a6cabef5c329ca84d8fb6e62deb76ddbb22a074e348a64bd644"
+      },
+      {
+        "view": "right_side",
+        "freeze_sha256": "453b1f13a77108fdb830d1487870c912d8f0dd133fb201fc8e82dcf9bccf4f05",
+        "spec_sha256": "ddd54c0cb0933894bd236dda5424e7ce8fe851054bdd0feb67791ee64787a4ed"
+      }
+    ]
+  },
+  "archive_tools_sha256": {
+    "prepare_archive.py": "4ea9b41862be0cfb30e471f6bee9cc46fc6b77fdfc4ba6ebd3dbaa4402d40bda",
+    "restore.py": "b69fb09b24b557bd5402f7b7882c3c319a51f2a2e563ee935c5bff688cc7d837",
+    "test_restore.py": "7616f7d7d7da3973d8868ac4d8d6ef7b376b6f62d1a2dd40821b5782d0ff7b28",
+    "verify_staged.py": "27d702d7c95e605d71a933e7bf44e36fd1376977201a63089fb46dacc03cd105"
+  },
+  "source_edits": 0,
+  "native_launches": 0,
+  "git_writes": 0,
+  "export_allowed": false,
+  "staged_blob_verification": "PENDING owner staging; verify_staged.py is read-only"
+}
