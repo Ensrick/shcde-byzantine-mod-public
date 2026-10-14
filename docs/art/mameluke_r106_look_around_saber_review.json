@@ -1,0 +1,73 @@
+{
+  "issue": "X-MAMELUKE-01",
+  "status": "open",
+  "stage": "PROPOSED complete additional lamellar look-around rest idle, author review pending; R105 attentive now author approved",
+  "private_commit": "250adb9a4fc83f16e09abe386b8c62d90910b8e8",
+  "r105_author_quote": "Good, I need an idle with more motion, like looking around while allowing his sword to rest pointing down",
+  "r105_approval": "../shcde-mameluke-design/art/mameluke/design_r105/AUTHOR_APPROVAL_2026-10-14.json",
+  "current_checklist": "../shcde-mameluke-design/art/mameluke/CURRENT_CHECKLIST.md",
+  "native_scene_sha256": "b4c767fab08be085b5b7eadeb1735b1757f9742399c8a0ddee69bdd4cf1d4c97",
+  "motion_source": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r98\\Mameluke_R98_Scale_Idle_Saber_Review_v2.blend",
+    "sha256": "74ca7df7b5a689983cd116b0d5860889893d3efd5284f46c35e7ac4918578dc0",
+    "actions": {
+      "Mameluke_R92_Cataphract_Assembly_Rig": "Mameluke_R98_idle_Mameluke_R92_Cataphract_Assembly_Rig",
+      "AnimalArmature": "Mameluke_R98_idle_AnimalArmature",
+      "Mameluke_Sabre_Roll_Corrected_R10": "Mameluke_R98_idle_Mameluke_Sabre_Roll_Corrected_R10",
+      "Mameluke_Seljuk_Eagle_Shield_R28": "Mameluke_R98_idle_Mameluke_Seljuk_Eagle_Shield_R28"
+    },
+    "underlying_approved_source": {
+      "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+      "sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+      "frames": [
+        1.0,
+        145.0
+      ],
+      "sample_count": 289,
+      "fps": 40,
+      "moving_rider_bones": {
+        "spine_01": 0.013713954016566277,
+        "spine_02": 0.015996595844626427,
+        "spine_03": 0.015996528789401054,
+        "neck_01": 0.08279476030054411,
+        "Head": 0.08645394304403453
+      },
+      "cache": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r98\\_work\\idle_source.npz",
+      "cache_sha256": "dd940a5eda6cdf1a31f986e264e29b9f4eacd4a0ba55bd15191cd4abf46e752e",
+      "horse_geometry_signature": "7693c9fae0aeb17060f0c25dc28ebddd0473a0f297a7ed2438fff66518924901",
+      "rider_actions": [
+        "Mameluke_R74_Relaxed_saber_Shared_Humanoid_CC0_Rig",
+        "Mameluke_R74_Relaxed_saber_AnimalArmature"
+      ]
+    },
+    "approval": "../design_r74/AUTHOR_APPROVAL_2026-10-09.json"
+  },
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\review\\index.html",
+  "backup": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r106\\Mameluke_R106_Native_Review_Backup.zip",
+  "backup_sha256": "1dedd2c0617425b4714b89e8a1a6754c1296d2626ae9ca1d1543723cab7d7400",
+  "checks": {
+    "native_phases": 577,
+    "saved_reopened_phases": 577,
+    "duration_seconds": 7.2,
+    "original_finger_bases": 40,
+    "protected": {
+      "meshes": 128,
+      "materials": 478,
+      "actions": 32,
+      "constraints": 3,
+      "rest": 3,
+      "images": 116
+    },
+    "native_images": 307,
+    "decoded_phases_per_view": 96,
+    "matched_comparison_phases": 48,
+    "fixed_cuff_samples_per_pass": 37,
+    "whole_saber_surface_samples_per_pass": 19,
+    "metal_hand_crossings": 0,
+    "saber_unintended_surface_crossings": 0,
+    "backup_CRC_member_SHA_verified": true
+  },
+  "limits": "577 half-frame motion/seat/hand/joint checks before save and577 after reopen;37 fixed cuff samples and19 complete saber-vs-visible-mesh surface samples per pass. Known inherited lining and original underarm opening remain OPEN; not continuous/all-body or game validation. Demonstration horse coat remains nonfinal. Self-reviewed full static/decoded sequence, not independent or author acceptance. Other style/loadout/bank/variant/coats/bow/export/game remain open.",
+  "installed": false,
+  "game_or_desktop_used": false
+}
