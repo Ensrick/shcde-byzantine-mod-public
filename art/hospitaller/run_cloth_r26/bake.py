@@ -18,11 +18,18 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--stage',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--feedback-passes',type=int,choices=(1,2))
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     recipe=json.loads(args.stage.with_name('prepare.json').read_text())
     assert sha(args.stage)==recipe['candidate_sha256']
     assert recipe['status'].startswith('PREPARED')
     args.out.mkdir(parents=True,exist_ok=False)
+    helpers={}
+    for name in ('bake.py','feedback.py','geometry.py'):
+        helper=HERE/name
+        (args.out/name).write_bytes(helper.read_bytes())
+        helpers[name]=sha(helper)
+    dump(args.out/'helpers.json',helpers)
     bpy.ops.wm.open_mainfile(filepath=str(args.stage),load_ui=False,use_scripts=False)
     before=compact_assets()
     scene=bpy.context.scene
@@ -34,7 +41,11 @@ def main():
         cloth.show_viewport=cloth.show_render=False
         cloth.point_cache.use_disk_cache=False
     progress=[]
-    for role,obj in objects.items():
+    if args.feedback_passes:
+        sys.path.insert(0,str(HERE))
+        from feedback import solve
+        raw,bones,progress=solve(objects,args.out,args.feedback_passes)
+    for role,obj in (() if args.feedback_passes else objects.items()):
         cloth=next(m for m in obj.modifiers if m.type=='CLOTH')
         cloth.show_viewport=cloth.show_render=True
         started=time.monotonic()
@@ -49,9 +60,10 @@ def main():
         assert cloth.point_cache.is_baked
         progress.append(dict(role=role,seconds=time.monotonic()-started,baked=True))
         dump(args.out/'progress.json',progress)
-    raw={role:[] for role in objects}
-    bones=[]
-    for phase in range(241,482):
+    if not args.feedback_passes:
+        raw={role:[] for role in objects}
+        bones=[]
+    for phase in (() if args.feedback_passes else range(241,482)):
         frame(phase)
         bones.append(np.array([np.array(fit.world(rig,b)) for b in rig.pose.bones]))
         for role,obj in objects.items():
@@ -62,6 +74,11 @@ def main():
     raw={role:np.array(coords,dtype=np.float32) for role,coords in raw.items()}
     np.savez_compressed(args.out/'native_cloth.npz',**raw)
     np.savez_compressed(args.out/'capture_bones.npz',world=np.array(bones))
+    # The source-action audit must not evaluate the cached dressing simulation.
+    for obj in scene.objects:
+        for mod in obj.modifiers:
+            if mod.type in ('CLOTH','COLLISION'):
+                mod.show_viewport=mod.show_render=False
     rig.animation_data.action=original
     maximum=0.
     for phase in range(1,242):
@@ -129,7 +146,9 @@ def main():
                 source_bone_samples=241,maximum_source_world_error=maximum,source_world_threshold=2e-6,
                 original_asset_drift=drift,postfilter=False,postprojection=False,final_live_physics=0,
                 author_status='UNREVIEWED; source checks are not appearance acceptance',progress=progress,
+                source_audit_live_physics=0,
                 cloak_rebaked='cloak' in objects,mantle_rebaked='mantle' in objects,
+                sequential_feedback_passes=args.feedback_passes,
                 limits='Full rendered contact/appearance and author review remain pending; native sampling is not runtime export')
     frame(1)
     bpy.context.preferences.filepaths.save_version=0

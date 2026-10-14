@@ -37,6 +37,47 @@ def separated_gap(a,b):
     return (p-q).length
 
 
+def segment_gap(p,q,triangle):
+    direction=q-p
+    assert direction.length_squared>1e-14
+    hit=geometry.intersect_ray_tri(*triangle,direction.normalized(),p,True)
+    if hit is not None and 0<=(hit-p).dot(direction.normalized())<=direction.length:
+        return 0.
+    pairs=[(v,geometry.closest_point_on_tri(v,*triangle)) for v in (p,q)]
+    for v in triangle:
+        t=max(0.,min(1.,(v-p).dot(direction)/direction.length_squared))
+        pairs.append((p+t*direction,v))
+    for r,s in zip(triangle,triangle[1:]+triangle[:1]):
+        edge=s-r
+        closest=geometry.intersect_line_line(p,q,r,s)
+        if closest is None or edge.length_squared<1e-14:
+            continue
+        x,y=closest
+        if 0<=(x-p).dot(direction)/direction.length_squared<=1 and 0<=(y-r).dot(edge)/edge.length_squared<=1:
+            pairs.append((x,y))
+    return min((x-y).length for x,y in pairs)
+
+
+def self_clearance(points,faces,hard,margin):
+    target=np.array([[list(points[i]) for i in face] for face in faces])
+    low,high=target.min(1),target.max(1)
+    deficits=[]
+    for at,face in enumerate(faces):
+        ids=set(face)
+        selected=np.flatnonzero(np.all(high>=low[at]-margin,axis=1)&
+                                np.all(low<=high[at]+margin,axis=1))
+        for other in selected:
+            if other<=at or ids.intersection(faces[other]):
+                continue
+            if ids<=hard and set(faces[other])<=hard:
+                continue
+            gap=separated_gap([points[i] for i in face],[points[i] for i in faces[other]])
+            if gap<margin-1e-5:
+                deficits.append(dict(faces=[at,int(other)],gap=gap))
+    return dict(margin=margin,deficits=deficits,clear=not deficits,
+                boundary='Matches native neighbor/shared-vertex and both-hard exclusions; no sewing edges exist here.')
+
+
 def contacts(points,faces,hard,target_points,target_faces,margin=.006):
     pairs=fit.crossings(points,faces,target_points,target_faces)
     pairs=[(a,b) for a,b in pairs if not set(faces[a])<=hard]
