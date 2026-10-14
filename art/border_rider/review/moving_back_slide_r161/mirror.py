@@ -1,0 +1,6 @@
+"""Commit only this round's generated U-BOR-01 evidence addition."""
+import difflib,json,subprocess
+from pathlib import Path
+O=Path(__file__).resolve().parent;R=O.parents[3];p=R/'ISSUES.md';head=subprocess.check_output(['git','-C',str(R),'show','HEAD:ISSUES.md']).replace(b'\r\n',b'\n');raw=p.read_bytes();normal=raw.replace(b'\r\n',b'\n')
+old=next(x for x in head.splitlines() if x.startswith(b'| U-BOR-01 -'));new=next(x for x in normal.splitlines() if x.startswith(b'| U-BOR-01 -'));changes=[x for x in difflib.SequenceMatcher(None,old,new,autojunk=False).get_opcodes() if x[0]!='equal'];assert len(changes)==1 and changes[0][0]=='insert' and b'R160 author approval/R161 next moving action' in new[changes[0][3]:changes[0][4]]
+spec={'whole':[(O/'mirror.py').relative_to(R).as_posix()],'rows':[{'path':'ISSUES.md','text':'','replace':[[old.decode(),new.decode()]]}]};(O/'mirror_spec.json').write_text(json.dumps(spec,indent=2)+'\n',encoding='utf8');(O/'mirror_message.txt').write_text('docs(border-rider): mirror moving carry review evidence\n\nOnly owned U-BOR-01 approval and moving-forward review evidence.\nPreserve all other generated rows and their completion states.\n\nAgent: Sol (ChatGPT Codex)\n',encoding='utf8');p.write_bytes(normal.replace(new,old).replace(b'\n',b'\r\n' if b'\r\n' in raw else b'\n'));print('Prepared only owned U-BOR-01 insertion.')
