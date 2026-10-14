@@ -1,0 +1,1828 @@
+{
+  "status": "READ-ONLY native inventory; not motion/contact or game certification",
+  "inputs_sha256": "592a1fc83748dc062af3c8cc583b6f5e52e351cc7eb20d1cf2db29c4f5cb050a",
+  "actions": [
+    {
+      "action": "walk",
+      "scene_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+      "scene_frame_range": [
+        0,
+        127
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_Plume",
+        "R77_10_00",
+        "R77_10_01",
+        "R77_10_02",
+        "R92_Cataphract_R83_Full_Original_Torso",
+        "R92_Cataphract_R83_Full_Original_boots",
+        "R92_Cataphract_Native_Cloth_Cloak_R1",
+        "R92_Cataphract_Cloak_Brooch",
+        "R92_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R92_walk_Current_Shield_Arm",
+        "AnimalArmature": "Kenchoo_Proof_Walk_Registered",
+        "Cataphract_Cloak_Brooch": "Cataphract_Cloak_BroochAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R92_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "e024b5054ff501e2664450dba7040541882a5b1ac2f0d8652f5b426326b52af1",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r"
+          ]
+        },
+        {
+          "name": "R92_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "canter",
+      "scene_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+      "scene_frame_range": [
+        0,
+        127
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_Plume",
+        "R78_10_00",
+        "R78_10_01",
+        "R78_10_02",
+        "R92_Cataphract_R83_Full_Original_Torso",
+        "R92_Cataphract_R83_Full_Original_boots",
+        "R92_Cataphract_Native_Cloth_Cloak_R1",
+        "R92_Cataphract_Cloak_Brooch",
+        "R92_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R92_canter_Current_Shield_Arm",
+        "AnimalArmature": "Kenchoo_Proof_Canter_Registered",
+        "Cataphract_Cloak_Brooch": "Cataphract_Cloak_BroochAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R92_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "e024b5054ff501e2664450dba7040541882a5b1ac2f0d8652f5b426326b52af1",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r"
+          ]
+        },
+        {
+          "name": "R92_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "medium_lance",
+      "scene_sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+      "scene_frame_range": [
+        0,
+        99
+      ],
+      "fps": 40.0,
+      "visible_meshes": 35,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R93_Cataphract_R83_Full_Original_Torso",
+        "R93_Cataphract_R83_Full_Original_boots",
+        "R93_Cataphract_Native_Cloth_Cloak_R1",
+        "R93_Cataphract_Cloak_Brooch",
+        "R93_Cataphract_Helmet",
+        "R100_Shield_00_Part_0",
+        "R100_Shield_00_Part_1"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R106_Forward_Thrust_Height_Native_Control_Layer",
+        "AnimalArmature": "R66_Protected_AnimalArmature",
+        "Cataphract_Cloak_Brooch": "R66_Protected_Cataphract_Cloak_Brooch"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R93_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R93_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "downward_lance",
+      "scene_sha256": "ff0c557e1bb2e7d3205a2fb3cb4cb506239ddba93be561e1e6c0998fcdfcd3d6",
+      "scene_frame_range": [
+        0,
+        99
+      ],
+      "fps": 40.0,
+      "visible_meshes": 35,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R94_downward_Cataphract_R83_Full_Original_Torso",
+        "R94_downward_Cataphract_R83_Full_Original_boots",
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1",
+        "R94_downward_Cataphract_Cloak_Brooch",
+        "R94_downward_Cataphract_Helmet",
+        "R100_Shield_00_Part_0",
+        "R100_Shield_00_Part_1"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R94_downward_Current_Left_Chain",
+        "AnimalArmature": "R67_Protected_AnimalArmature",
+        "Cataphract_Cloak_Brooch": "R67_Protected_Cataphract_Cloak_Brooch"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R94_downward_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R94_downward_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_melee",
+      "scene_sha256": "c1131daa101ebd2f2652db500956528ed6a6da9f2391123be5aafc347d849bb4",
+      "scene_frame_range": [
+        0,
+        71
+      ],
+      "fps": 40.0,
+      "visible_meshes": 36,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R79_10_00",
+        "R79_10_01",
+        "R79_10_02",
+        "R94_mace_Cataphract_R83_Full_Original_Torso",
+        "R94_mace_Cataphract_R83_Full_Original_boots",
+        "R94_mace_Cataphract_Native_Cloth_Cloak_R1",
+        "R94_mace_Cataphract_Cloak_Brooch",
+        "R94_mace_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R94_mace_Current_Left_Chain",
+        "AnimalArmature": "R58_Protected_AnimalArmature",
+        "Cataphract_Cloak_Brooch": "R58_Protected_Cataphract_Cloak_Brooch"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R94_mace_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R94_mace_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_death",
+      "scene_sha256": "551a3590778f5fd0f22eb505fa5e407275cfe012288ad2a708d9bcd2d21d3640",
+      "scene_frame_range": [
+        1,
+        193
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R68_Donor_Ground_Blood",
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02",
+        "R94_death_Cataphract_R83_Full_Original_Torso",
+        "R94_death_Cataphract_R83_Full_Original_boots",
+        "R94_death_Cataphract_Native_Cloth_Cloak_R1",
+        "R94_death_Cataphract_Cloak_Brooch",
+        "R94_death_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "CAT_R68_Shared_Humanoid_CC0_Rig",
+        "Horse_Turntable": "CAT_R68_Horse_Turntable",
+        "AnimalArmature": "CAT_R68_AnimalArmature",
+        "Cataphract_Lance": "R69 Centered Native Lance Drop",
+        "Cataphract_Shield": "Cataphract_ShieldAction",
+        "Cataphract_Cloak_Brooch": "CAT_R68_Cataphract_Cloak_Brooch",
+        "R68_Donor_Ground_Blood": "R68_Donor_Ground_BloodAction",
+        "Cataphract_R70_Arrow_Horse_Front_Flank": "Cataphract_R70_Arrow_Horse_Front_FlankAction",
+        "R72_Round_Shared_Ground_Contact": "R72_Round_Shared_Ground_ContactAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R94_death_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R94_death_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_arrow_death",
+      "scene_sha256": "50d24baacf1fd4f11118e9a0ed47ca975a617a96068b669ef08cb0c4f6f7eb9a",
+      "scene_frame_range": [
+        1,
+        193
+      ],
+      "fps": 40.0,
+      "visible_meshes": 38,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R68_Donor_Ground_Blood",
+        "Cataphract_R70_Arrow_Horse_Front_Flank",
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02",
+        "R94_arrow_Cataphract_R83_Full_Original_Torso",
+        "R94_arrow_Cataphract_R83_Full_Original_boots",
+        "R94_arrow_Cataphract_Native_Cloth_Cloak_R1",
+        "R94_arrow_Cataphract_Cloak_Brooch",
+        "R94_arrow_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "CAT_R68_Shared_Humanoid_CC0_Rig",
+        "Horse_Turntable": "CAT_R68_Horse_Turntable",
+        "AnimalArmature": "CAT_R68_AnimalArmature",
+        "Cataphract_Lance": "R69 Centered Native Lance Drop",
+        "Cataphract_Shield": "Cataphract_ShieldAction",
+        "Cataphract_Cloak_Brooch": "CAT_R68_Cataphract_Cloak_Brooch",
+        "R68_Donor_Ground_Blood": "R68_Donor_Ground_BloodAction",
+        "Cataphract_R70_Arrow_Horse_Front_Flank": "Cataphract_R70_Arrow_Horse_Front_FlankAction",
+        "R72_Round_Shared_Ground_Contact": "R72_Round_Shared_Ground_ContactAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R94_arrow_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R94_arrow_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_cheer",
+      "scene_sha256": "c04ed32f4e0e4de823e5da82a23da89ce0a1dd82172e4d2a3b3881893ec2b88b",
+      "scene_frame_range": [
+        0,
+        179
+      ],
+      "fps": 40.0,
+      "visible_meshes": 36,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "Cataphract_Round_flower_border_board_R40",
+        "Cataphract_Round_flower_border_rim_R40",
+        "Cataphract_Round_flower_border_grip_R40",
+        "R95_mace_cheer_Cataphract_R83_Full_Original_Torso",
+        "R95_mace_cheer_Cataphract_R83_Full_Original_boots",
+        "R95_mace_cheer_Cataphract_Native_Cloth_Cloak_R1",
+        "R95_mace_cheer_Cataphract_Cloak_Brooch",
+        "R95_mace_cheer_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R95_mace_cheer_Current_Left_Chain",
+        "AnimalArmature": "R73_Protected_AnimalArmature",
+        "Cataphract_Cloak_Brooch": "R73_Protected_Cataphract_Cloak_Brooch"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R95_mace_cheer_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R95_mace_cheer_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_cheer",
+      "scene_sha256": "3d22f1707453c04b89cccc50c492798a4578085c386ca7274d3234f5b24dde6f",
+      "scene_frame_range": [
+        0,
+        179
+      ],
+      "fps": 40.0,
+      "visible_meshes": 36,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "Cataphract_Round_flower_border_board_R40",
+        "Cataphract_Round_flower_border_rim_R40",
+        "Cataphract_Round_flower_border_grip_R40",
+        "R95_lance_cheer_Cataphract_R83_Full_Original_Torso",
+        "R95_lance_cheer_Cataphract_R83_Full_Original_boots",
+        "R95_lance_cheer_Cataphract_Native_Cloth_Cloak_R1",
+        "R95_lance_cheer_Cataphract_Cloak_Brooch",
+        "R95_lance_cheer_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R95_lance_cheer_Current_Left_Chain",
+        "AnimalArmature": "R73_Protected_AnimalArmature",
+        "Cataphract_Cloak_Brooch": "R73_Protected_Cataphract_Cloak_Brooch"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R95_lance_cheer_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R95_lance_cheer_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_death",
+      "scene_sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+      "scene_frame_range": [
+        1,
+        193
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R68_Donor_Ground_Blood",
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02",
+        "R95_death_Cataphract_R83_Full_Original_Torso",
+        "R95_death_Cataphract_R83_Full_Original_boots",
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1",
+        "R95_death_Cataphract_Cloak_Brooch",
+        "R95_death_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "CAT_R68_Shared_Humanoid_CC0_Rig",
+        "Horse_Turntable": "CAT_R68_Horse_Turntable",
+        "AnimalArmature": "CAT_R68_AnimalArmature",
+        "Cataphract_Mace": "R76 Original Mace Attached Through14 Then Centered Native Drop",
+        "Cataphract_Lance": "R69 Centered Native Lance Drop",
+        "Cataphract_Shield": "Cataphract_ShieldAction",
+        "Cataphract_Cloak_Brooch": "CAT_R68_Cataphract_Cloak_Brooch",
+        "R68_Donor_Ground_Blood": "R68_Donor_Ground_BloodAction",
+        "Cataphract_R70_Arrow_Horse_Front_Flank": "Cataphract_R70_Arrow_Horse_Front_FlankAction",
+        "R72_Round_Shared_Ground_Contact": "R72_Round_Shared_Ground_ContactAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R95_death_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R95_death_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "mace_arrow_death",
+      "scene_sha256": "33b6c6a740166a5d7ccf98be251cae9349824303c7cab39632fa5b0aad392e0b",
+      "scene_frame_range": [
+        1,
+        193
+      ],
+      "fps": 40.0,
+      "visible_meshes": 38,
+      "visible": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Plume",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R68_Donor_Ground_Blood",
+        "Cataphract_R70_Arrow_Horse_Front_Flank",
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02",
+        "R95_arrow_Cataphract_R83_Full_Original_Torso",
+        "R95_arrow_Cataphract_R83_Full_Original_boots",
+        "R95_arrow_Cataphract_Native_Cloth_Cloak_R1",
+        "R95_arrow_Cataphract_Cloak_Brooch",
+        "R95_arrow_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "CAT_R68_Shared_Humanoid_CC0_Rig",
+        "Horse_Turntable": "CAT_R68_Horse_Turntable",
+        "AnimalArmature": "CAT_R68_AnimalArmature",
+        "Cataphract_Mace": "R76 Original Mace Attached Through14 Then Centered Native Drop",
+        "Cataphract_Lance": "R69 Centered Native Lance Drop",
+        "Cataphract_Shield": "Cataphract_ShieldAction",
+        "Cataphract_Cloak_Brooch": "CAT_R68_Cataphract_Cloak_Brooch",
+        "R68_Donor_Ground_Blood": "R68_Donor_Ground_BloodAction",
+        "Cataphract_R70_Arrow_Horse_Front_Flank": "Cataphract_R70_Arrow_Horse_Front_FlankAction",
+        "R72_Round_Shared_Ground_Contact": "R72_Round_Shared_Ground_ContactAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R95_arrow_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "0028fde296cbbd5be8fe6ede453ae8d1472247d0eb99f04f052961a92a20a3f7",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r",
+            "CAT_R1_ARM_R_Twist"
+          ]
+        },
+        {
+          "name": "R95_arrow_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa4d0dab5060d716363ebf934a07850d435f76d8d3ee2d4754f282b068f962a9",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "rest",
+      "scene_sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+      "scene_frame_range": [
+        0,
+        143
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R97_Cataphract_R83_Full_Original_Torso",
+        "R97_Cataphract_R83_Full_Original_boots",
+        "R97_Cataphract_Cloak_Brooch",
+        "R97_Cataphract_Helmet",
+        "R97_R72_10_00",
+        "R97_R72_10_01",
+        "R110_Coupled_Rest_Cloth",
+        "R110_Coupled_Rest_Plume"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R110_Coordinated_Rider_Rest_Gain3",
+        "AnimalArmature": "R97_head_turn_Exact_Approved_Horse"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R97_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "68a2636f23fc75ad43a34ff2c68204a652d5d7ba988fa06e89b32810171ec6c4",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r"
+          ]
+        },
+        {
+          "name": "R97_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "fa969d7e509ddaaebdfcfc4472f72bb48deaf314a8cce5315d609a291f146c77",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "fc39c975917edab322416fcd3523a55a57e95bc26df03c7db5709ca257bd089c",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "rare_rest",
+      "scene_sha256": "7375dc6ef93f5537d7fb2033c4c2455e66518e05df44e90e32e6769afd7387bd",
+      "scene_frame_range": [
+        0,
+        143
+      ],
+      "fps": 40.0,
+      "visible_meshes": 38,
+      "visible": [
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Mace",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R10_Hind_Leather_Hem",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "Cataphract_R15_Split_Front_Leather_Hem",
+        "Cataphract_R15_Open_Front_Seam_Leather",
+        "R97_Cataphract_R83_Full_Original_Torso",
+        "R97_Cataphract_R83_Full_Original_boots",
+        "R97_Cataphract_Cloak_Brooch",
+        "R97_Cataphract_Helmet",
+        "R97_R72_10_00",
+        "R97_R72_10_01",
+        "R97_R72_10_02",
+        "R110_Coupled_Rest_Cloth",
+        "R110_Coupled_Rest_Plume"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R110_Coordinated_Rider_Rest_Gain3",
+        "AnimalArmature": "R97_head_shake_Exact_Approved_Horse"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R97_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "bbd6831fc033fcbebfedc16dc562287b39fcaafce9c346d163bb3076df0d1364",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r"
+          ]
+        },
+        {
+          "name": "R97_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "78cc8cf39d271faae6e6bb8286df293fd85194af2c1696179a0c7ac20dcf357a",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "fc39c975917edab322416fcd3523a55a57e95bc26df03c7db5709ca257bd089c",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    },
+    {
+      "action": "lance_walk",
+      "scene_sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+      "scene_frame_range": [
+        0,
+        127
+      ],
+      "fps": 40.0,
+      "visible_meshes": 37,
+      "visible": [
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Kenchoo_Body_CC0_Gaits_PROOF",
+        "Kenchoo_Sphere",
+        "Kenchoo_Sphere.001",
+        "Cataphract_Lance",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Cataphract_R6_Original_Straps_Stirrups",
+        "Cataphract_R6_Team_Saddle_Blanket",
+        "Cataphract_R6_Curved_Saddle_Seat",
+        "Cataphract_R6_Curved_Pommel",
+        "Cataphract_R6_Curved_Cantle",
+        "Cataphract_R6_Curved_Leather_Flap_R",
+        "Cataphract_R6_Curved_Leather_Flap_L",
+        "Cataphract_R8_Fitted_Throat_Neck_Armor",
+        "Cataphract_R9_Joined_Poll_Face_Armor",
+        "Cataphract_R10_Eye_Blinder_L",
+        "Cataphract_R10_Eye_Blinder_R",
+        "Cataphract_R10_Team_Leather_Bridle",
+        "Cataphract_R10_Leather_Reins",
+        "Cataphract_R12_Leather_Tail_Parting_Edges",
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+        "Cataphract_R13_Arched_Tail_Opening_Leather",
+        "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+        "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+        "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+        "R50_Physics_Cataphract_Plume",
+        "R77_10_00",
+        "R77_10_01",
+        "R77_10_02",
+        "R92_Cataphract_R83_Full_Original_Torso",
+        "R92_Cataphract_R83_Full_Original_boots",
+        "R92_Cataphract_Native_Cloth_Cloak_R1",
+        "R92_Cataphract_Cloak_Brooch",
+        "R92_Cataphract_Helmet"
+      ],
+      "active_actions": {
+        "Shared_Humanoid_CC0_Rig": "R92_walk_Current_Shield_Arm",
+        "AnimalArmature": "Kenchoo_Proof_Walk_Registered",
+        "Cataphract_Cloak_Brooch": "Cataphract_Cloak_BroochAction"
+      },
+      "rigs": {
+        "Shared_Humanoid_CC0_Rig": {
+          "rest_sha256": "9efe5a5e6d9fb841e860895ee57dc8fb735585b9977cc35887a70ea119c4ebd1",
+          "bones": 70
+        },
+        "AnimalArmature": {
+          "rest_sha256": "c16b7620933320ef60faa510b26f68be8d5a31aafc8a5ff06a8434ef916b7a9c",
+          "bones": 50
+        }
+      },
+      "armor": [
+        {
+          "name": "R92_Cataphract_R83_Full_Original_Torso",
+          "vertices": 5994,
+          "polygons": 8187,
+          "mesh_sha256": "bbd6831fc033fcbebfedc16dc562287b39fcaafce9c346d163bb3076df0d1364",
+          "groups": [
+            "spine_01",
+            "pelvis",
+            "spine_02",
+            "thigh_r",
+            "thigh_l",
+            "lowerarm_r",
+            "hand_r",
+            "spine_03",
+            "neck_01",
+            "calf_r",
+            "calf_l",
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_r"
+          ]
+        },
+        {
+          "name": "R92_Cataphract_R83_Full_Original_boots",
+          "vertices": 5686,
+          "polygons": 7520,
+          "mesh_sha256": "78cc8cf39d271faae6e6bb8286df293fd85194af2c1696179a0c7ac20dcf357a",
+          "groups": [
+            "foot_l",
+            "calf_l",
+            "ball_l",
+            "thigh_l",
+            "foot_r",
+            "calf_r",
+            "ball_r",
+            "thigh_r",
+            "lowerarm_l",
+            "hand_l",
+            "upperarm_l",
+            "lowerarm_r",
+            "hand_r",
+            "upperarm_r",
+            "R83_Armor_Outside_Original_Open_Gloves"
+          ]
+        }
+      ],
+      "hand": {
+        "mesh_sha256": "fc39c975917edab322416fcd3523a55a57e95bc26df03c7db5709ca257bd089c",
+        "vertices": 3315,
+        "raw_coordinates_sha256": "f30f92f7987d7ac4d88b3464f75cf86132fa72675e68eaaaffb9ccefc89d3665",
+        "modifiers": [
+          {
+            "name": "Varangian_Armour_Shown_Only",
+            "type": "MASK"
+          },
+          {
+            "name": "Cataphract_native_shared_rig_R2",
+            "type": "ARMATURE"
+          }
+        ]
+      },
+      "source_unchanged": true
+    }
+  ],
+  "all_source_files_unchanged": true
+}

@@ -1,0 +1,46 @@
+# Cataphract approved-source production preparation R115
+
+Author, 2026-10-14: “Excellent! That all looks fantastic. I think we're all set
+for in-game now.” The exact shown R114 corrections are approved in
+`../../review/variant_fit_finish_r114/author_approval.json`.
+
+This folder advances that approved art toward sprites and installation. It owns
+no other unit or shared installed assembly. `inputs.json` pins fourteen complete
+native motion files and the current fitting/material/mask recipes. Earlier source
+approvals remain scoped to the actual shown action; no filename called CURRENT
+substitutes for the action authority. Every native source remains unchanged.
+
+The first export is the approved complete gentle rest: 72 phases at20fps,
+3.6 seconds, all eight native facings, original source physics and a rigid turn
+of evaluated-mesh snapshots. Beauty uses the approved material recipe and
+Hoplite sprite lighting; masks come from the3D authored surfaces and preserve
+transparent heraldry. Posed triangles produce the original projected shadow.
+Do not rotate the live rig/modifier hierarchy or manually paint a sprite mask.
+
+`native_source_audit.json` is a read-only native inventory. It does not prove
+complete fitting/contact coverage. `rest_geometry.json` and the render receipt
+record actual evaluated-surface facing/closure/pixel coverage once completed.
+The raw `_work/raw/rest` output is one action, **not an installable complete unit**.
+
+Remaining production stages are explicit in inputs.json: source-compatible
+cuff/helmet/shield propagation, complete equipment/drop checks, remaining action
+exports, long gait/secondary-motion routing, variant selection, owner-color bank
+selection, atlas validation, committed installation and author game acceptance.
+The outdated R96/R98 walk pilots must not be installed or silently sped up.
+
+Normal owner color, dedicated darker Black team material and Yellow-only white
+gold heraldry are separate bank needs. Current owner color must select the bank
+after an ownership change; it is not a saved random cosmetic choice. Shield,
+horse, weapon, armor style and weighted finish remain separate appearance axes.
+
+Run headlessly from the repo, using the existing Blender/OptiX runtime:
+
+```powershell
+pwsh -NoProfile -File art/cataphract/production/r115/run.ps1 -Script audit_sources.py -Tag source_audit
+pwsh -NoProfile -File art/cataphract/production/r115/run.ps1 -Script render_rest.py -Tag rest_render -TimeoutSec 7200
+```
+
+One owned Blender process, two logical CPU cores, two render threads and one
+existing GPU. Existing logs/partial pixels refuse overwrite. Preserve and inspect
+failure evidence before any correction. Work stays in ignored `_work`; no
+Downloads scratch, visible Blender, game launch or desktop control.

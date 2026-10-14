@@ -1,0 +1,220 @@
+{
+  "schema": "cataphract_production_inputs/1",
+  "date": "2026-10-14",
+  "approval_commit": "99f700f30e",
+  "checkpoint_head": "33eda14c7a93a3a1e3cdc971462118a04544321f",
+  "actions": [
+    {
+      "action": "walk",
+      "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+      "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+      "receipt": "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+      "approval_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+      "source_bytes": 239091661
+    },
+    {
+      "action": "canter",
+      "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Canter_R92.blend",
+      "sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+      "receipt": "art/cataphract/review/scale_movement_r92/canter_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "90358791db74dc07055729631a4a80c579aa5f36eb05c9c9366286334e9931bb",
+      "approval_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+      "source_bytes": 235428160
+    },
+    {
+      "action": "medium_lance",
+      "scene": "art/cataphract/review/helmet_steel_r108/_work/Cataphract_Helmet_Steel_R108B.blend",
+      "sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+      "receipt": "art/cataphract/review/helmet_steel_r108/scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_lance_r93/author_approval.json",
+      "motion_authority": "R106 raised forward thrust with R105D corrected teardrop mount/rein; R108 approved helmet. Retain complete source recovery.",
+      "receipt_sha256": "8582b7694438b7d09d8292eb145dcae4fdecf4709cb4ce8d34bfc81f4f8b532a",
+      "approval_sha256": "e261febac2753b029756ce4f00494633e89f87436402a711da63f71610b48e45",
+      "source_bytes": 107667211
+    },
+    {
+      "action": "downward_lance",
+      "scene": "art/cataphract/review/shield_forearm_fit_r105/_work/Cataphract_Downward_Shield_Forearm_R105C.blend",
+      "sha256": "ff0c557e1bb2e7d3205a2fb3cb4cb506239ddba93be561e1e6c0998fcdfcd3d6",
+      "receipt": "art/cataphract/review/shield_forearm_fit_r105/fit_c_receipt.json",
+      "author_approval": "art/cataphract/review/scale_actions_r94/author_approval.json",
+      "motion_authority": "R94 original downward thrust with R105C corrected teardrop mount. Retain complete source recovery.",
+      "receipt_sha256": "6aa23237545ef98923fe69a28a9b39595e29b230d01906d3777a7a0b1b03f0ac",
+      "approval_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+      "source_bytes": 107617193
+    },
+    {
+      "action": "mace_melee",
+      "scene": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_mace_R94.blend",
+      "sha256": "c1131daa101ebd2f2652db500956528ed6a6da9f2391123be5aafc347d849bb4",
+      "receipt": "art/cataphract/review/scale_actions_r94/mace_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_actions_r94/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "bcb2b2456e9cb39b6e8d1517e3c296d80e45ce0bb47e83cbede6cb47785bb859",
+      "approval_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+      "source_bytes": 232378262
+    },
+    {
+      "action": "lance_death",
+      "scene": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_death_R94.blend",
+      "sha256": "551a3590778f5fd0f22eb505fa5e407275cfe012288ad2a708d9bcd2d21d3640",
+      "receipt": "art/cataphract/review/scale_actions_r94/death_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_actions_r94/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "03196e22aeb9b7fead5a8aa03aa7fb9ff275a3f3c41cfe4f0f49f6a6ffbcebba",
+      "approval_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+      "source_bytes": 275904584
+    },
+    {
+      "action": "lance_arrow_death",
+      "scene": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_arrow_R94.blend",
+      "sha256": "50d24baacf1fd4f11118e9a0ed47ca975a617a96068b669ef08cb0c4f6f7eb9a",
+      "receipt": "art/cataphract/review/scale_actions_r94/arrow_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_actions_r94/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "00fe3514af24e60942299c542004db4b61f06a54bd815d9dac9f57c902497559",
+      "approval_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+      "source_bytes": 275885265
+    },
+    {
+      "action": "mace_cheer",
+      "scene": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_mace_cheer_R95.blend",
+      "sha256": "c04ed32f4e0e4de823e5da82a23da89ce0a1dd82172e4d2a3b3881893ec2b88b",
+      "receipt": "art/cataphract/review/scale_finish_r95/mace_cheer_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_finish_r95/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "0d97d69768195cfc59aee7b112529e8dad47c1263329026485afa979d8902c5f",
+      "approval_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+      "source_bytes": 106997660
+    },
+    {
+      "action": "lance_cheer",
+      "scene": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_lance_cheer_R95.blend",
+      "sha256": "3d22f1707453c04b89cccc50c492798a4578085c386ca7274d3234f5b24dde6f",
+      "receipt": "art/cataphract/review/scale_finish_r95/lance_cheer_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_finish_r95/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "508f0dde91071615d96e96d873cd3621aa91277bf404ba9ce9e12c90e989f33f",
+      "approval_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+      "source_bytes": 107002145
+    },
+    {
+      "action": "mace_death",
+      "scene": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_death_R95.blend",
+      "sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+      "receipt": "art/cataphract/review/scale_finish_r95/death_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_finish_r95/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "17f472946e8d508e4858ab9ddce70f2eac01f5829c18dc6f643d658293efed76",
+      "approval_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+      "source_bytes": 275924912
+    },
+    {
+      "action": "mace_arrow_death",
+      "scene": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_arrow_R95.blend",
+      "sha256": "33b6c6a740166a5d7ccf98be251cae9349824303c7cab39632fa5b0aad392e0b",
+      "receipt": "art/cataphract/review/scale_finish_r95/arrow_scene_receipt.json",
+      "author_approval": "art/cataphract/review/scale_finish_r95/author_approval.json",
+      "motion_authority": "Earlier shown complete native action; subsequent fitting/material corrections must be transferred separately.",
+      "receipt_sha256": "d0b922ba6c29306e2e1ad4b3550696a3b39c86e2b20aa59b808495d23d2120d3",
+      "approval_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+      "source_bytes": 275912991
+    },
+    {
+      "action": "rest",
+      "scene": "art/cataphract/review/variant_fit_finish_r114/_work/Cataphract_Left_Cuff_Round_Shield_R114A.blend",
+      "sha256": "3f2e72fba4062c57495ca05e4854e14c03881660440cd1b6d76396cafec97772",
+      "receipt": "art/cataphract/review/variant_fit_finish_r114/fit_receipt.json",
+      "author_approval": "art/cataphract/review/variant_fit_finish_r114/author_approval.json",
+      "motion_authority": "Current source preserving approved native motion; exact shown fitting scope remains in approval record.",
+      "receipt_sha256": "6b8dcf34307427ab72ba18b6501fb9108af04c8701fcf9b3ce1768e8c33b41b4",
+      "approval_sha256": "827042a11f820c94f442fc018a55b0825e4e231e77bcd31b3bd1361f38173f01",
+      "source_bytes": 126033707
+    },
+    {
+      "action": "rare_rest",
+      "scene": "art/cataphract/review/wrist_connection_r111/_work/Cataphract_Rare_Rest_Fitted_Wrist_R111A.blend",
+      "sha256": "7375dc6ef93f5537d7fb2033c4c2455e66518e05df44e90e32e6769afd7387bd",
+      "receipt": "art/cataphract/review/wrist_connection_r111/rare_scene_receipt.json",
+      "author_approval": "art/cataphract/review/lift_lower_shake_r48/author_approval.json",
+      "motion_authority": "Current source preserving approved native motion; exact shown fitting scope remains in approval record.",
+      "receipt_sha256": "95d44288e8139034987b9c11013f42a61f13db883f83d9f9d17843c613fe10d9",
+      "approval_sha256": "c3299523a4d73d18941c27a75365f141854372107c706e72f3a9935b755e719c",
+      "source_bytes": 126036068
+    },
+    {
+      "action": "lance_walk",
+      "scene": "art/cataphract/review/lance_walk_r112/_work/Cataphract_Scale_Lance_Walk_R112A.blend",
+      "sha256": "653cdc44556a3973daefd007c9e67a0dcac923c23bba53503acedaa5fc3665cd",
+      "receipt": "art/cataphract/review/lance_walk_r112/scene_receipt.json",
+      "author_approval": "art/cataphract/review/lance_walk_r112/author_approval.json",
+      "motion_authority": "Current source preserving approved native motion; exact shown fitting scope remains in approval record.",
+      "receipt_sha256": "35e12ccddeca290ecd392ad224beebc4058908078c7d63bc0c4fad4cdecb84ea",
+      "approval_sha256": "464691e38f95c6de804d170a091751bb60298c6599b540ed862cb8b93525df8e",
+      "source_bytes": 241560399
+    }
+  ],
+  "inputs": {
+    "art/cataphract/review/variant_fit_finish_r114/author_approval.json": "827042a11f820c94f442fc018a55b0825e4e231e77bcd31b3bd1361f38173f01",
+    "art/cataphract/review/variant_fit_finish_r114/fit_receipt.json": "6b8dcf34307427ab72ba18b6501fb9108af04c8701fcf9b3ce1768e8c33b41b4",
+    "art/cataphract/review/variant_fit_finish_r114/native_verification.json": "95572307d4d1448c11ebf5a8d4b1abde76c0d0ed3a7014600b7b77c852a8f422",
+    "art/cataphract/review/variant_fit_finish_r114/materials.py": "e5da8290bdae188a95cc56ab948af3c6d391f855ed9f864902115b691ffb2a17",
+    "art/cataphract/review/variant_fit_finish_r114/appearance_rules.json": "b7f1c564dd9c622a3ec13bf12bba6db1b1bcf5f43313e2e3c85771dca3249198",
+    "art/cataphract/review/variant_palette_r113/helpers.py": "4b6f8f95581392efe8077fc089470562968c77e064817e4e66c40d61d29ef8de",
+    "art/cataphract/review/shield_masks_r101/adapter.py": "2f6c3df31d94a72f2581f71965fb515dbae5cf937581e6b9082f6b712aac8ce0",
+    "art/cataphract/review/sprite_pilot_r96/sprite_config.json": "c726f58e9b9b6bcf46d1f49c0981c62a43bfdba9ddc5200a31f21d1963141b34",
+    "art/cataphract/review/shield_packages_r100/catalog.json": "7084074a013971c2377934dbc5c31adec6a040cb4e53d32b2d532483d5aef64c",
+    "art/cataphract/shields/catalog.json": "8526a1f5837fae9aae07c6980e1f763a9ecb2a5594f1f1eb74adbdfbc493b5f3",
+    "art/hoplite/CARRIER_KNIGHT.md": "1cb01a7e1e3a6724f719c56620338ce43f8d888679e1f42c3d033770211574ee",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/finish_sprites.py": "6b78483f57a5dd2406aa04cde0e8829b398d9b9db508df9262296daf9fbe084d"
+  },
+  "appearance": {
+    "shields": 23,
+    "horse_coats": [
+      "Bay",
+      "Black",
+      "IronGrey",
+      "Chestnut",
+      "Palomino",
+      "White"
+    ],
+    "armor_styles": [
+      "lamellar",
+      "scale"
+    ],
+    "armor_finishes": [
+      "steel",
+      "fire_gilded"
+    ],
+    "weapons": [
+      "mace",
+      "lance"
+    ],
+    "owner_color_banks": [
+      "normal",
+      "Black_depth",
+      "Yellow_white_gold_art"
+    ]
+  },
+  "preservation": [
+    "Original fists and rest binds",
+    "Source bone motion and recovery",
+    "Full native cloth/plume motion",
+    "Texture/UV and native 3D team eligibility",
+    "One native evaluated snapshot facing rotation"
+  ],
+  "production_gates": {
+    "source_compatible_fit_propagation": "PENDING outside the approved current rest/lance walk",
+    "complete_action_equipment_checks": "PENDING for production assemblies",
+    "sprite_export": "PENDING; begin with approved rest, not the stale R96 walk pilot",
+    "runtime_routing": "PENDING shield/style/six-coat/owner-color and long secondary-loop routing",
+    "installation": "PENDING complete committed package; do not install partial pilot",
+    "game_acceptance": "PENDING author test"
+  }
+}
