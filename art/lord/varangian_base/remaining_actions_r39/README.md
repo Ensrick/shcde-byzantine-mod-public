@@ -32,6 +32,11 @@ receipts. Root owns shared checklist/project-board updates and resource scheduli
 The actor and physics jobs are separate; a body preview is labelled explicitly
 until it has its actual newly solved cape.
 
+All prepared action recipes now have scoped source checkpoints. Personal machine
+bindings are replaced only in reversible archival copies; original frozen local
+recipes remain unchanged. Each checkpoint verifies reconstruction of the exact
+original bytes. An archive preserves preparation, not a completed animation.
+
 ## Source and rig findings
 
 The installed CC0 Quaternius UAL1/2 library supplies complete source motions.
@@ -88,6 +93,14 @@ can conceal a Python refusal. Preserve failures in distinct cases, never overwri
 frozen scripts or original input receipts while a job/reviewer uses them.
 
 ## Native failures and observation boundaries
+
+G45's complete evaluated world geometry does not contain evaluated UV loops,
+corner normals, smooth flags, tangents or shader coordinates. Six raw/evaluated
+mesh mappings are unknown. It therefore cannot substitute for an exact textured
+render or a saved keyed actor. Future capture design should preserve those
+render attributes, material/visibility bindings and actual equipped matrices
+alongside positions; this is a documented improvement to implement, not data
+retroactively added to the old witness.
 
 Every source, control, evaluated matrix and physical observation must be
 recorded before its quality criterion can reject the diagnostic. Temporal or

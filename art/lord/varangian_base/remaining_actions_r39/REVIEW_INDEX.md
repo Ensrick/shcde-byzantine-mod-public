@@ -25,6 +25,15 @@ animation slot. Death has a held final corpse, with genuine cloth settling.
 
 ## Actual review assets
 
+Quick links to the complete current-body drafts:
+
+- [Calm walk, three angles](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/review/overview_calm_v1/Lord_R39_Calm_Walk_Three_Angles.mp4)
+- [Inspection, front](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_front_quarter/inspection_source_front_quarter.mp4)
+- [Inspection, rear](D:/CodexArtWork/Lord_Remaining_Actions_R39/media/inspection_body_v6_source_v4/completed_view_rear_quarter/inspection_source_rear_quarter.mp4)
+
+These drafts omit the cape. They are motion review, not acceptance of final
+cloth, native timing or game installation.
+
 The complete front-quarter calm-walk body movie is available at
 `D:/CodexArtWork/Lord_Remaining_Actions_R39/media/calm_walk_body_v5_retry2_source_v1/completed_view_front_quarter/calm_walk_source_front_quarter.mp4`.
 It is a complete two-second loop with60 decoded output frames. All decoded
