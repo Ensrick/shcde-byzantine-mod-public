@@ -1,0 +1,114 @@
+{
+  "private_commit": "9454d42bcaf9b26021c13b311c4b246950f5432f",
+  "stage": "Eight complete native melee clips ready for author review",
+  "request": "Do it, get the saber cuts and lance thrusts ready for both armor types and show me previews.",
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\review\\index.html",
+  "native_banks": {
+    "scale": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Scale_Melee.blend",
+      "sha256": "4e73623b31e54f5c1b282b4f46e5dbdbdd97a92ddf68359b7bba417bcfe51392",
+      "presets": [
+        "scale_saber_downward",
+        "scale_saber_upward",
+        "scale_lance_medium",
+        "scale_lance_downward"
+      ]
+    },
+    "lamellar": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Lamellar_Melee.blend",
+      "sha256": "f668644ad4ee61faa9aa16c49ac823960f0b8e055cdfe4398ff5662fb86fa3dd",
+      "presets": [
+        "lamellar_saber_downward",
+        "lamellar_saber_upward",
+        "lamellar_lance_medium",
+        "lamellar_lance_downward"
+      ]
+    }
+  },
+  "native_checks": {
+    "scale": {
+      "native_half_frame_samples": 604,
+      "actual_equipped_build_samples": 118,
+      "raw_images": 336,
+      "save_reopened": true
+    },
+    "lamellar": {
+      "native_half_frame_samples": 604,
+      "actual_equipped_build_samples": 64,
+      "raw_images": 336,
+      "save_reopened": true
+    }
+  },
+  "raw_unique_loop_images": 600,
+  "static_proofs": 72,
+  "individual_two_view_GIFs": 16,
+  "paired_comparison_GIFs": 4,
+  "source_motion_changed": false,
+  "original_hands_and_forty_fingers_preserved": true,
+  "local_fit": "Separate source-profile action rig, copied wrist cuffs with native skin/4mm relief. Scale torso sleeve copy gains missing native Twist skin on84 vertices; reference complete surface error below0.5micrometre. Original artwork/weights/actors remain intact. No trial motion offsets integrated.",
+  "backup": {
+    "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Melee_Review_Backup.zip",
+    "sha256": "088b99cc72130f2ed6de683af1249293ff4b5e941d8ea54973250dfc76370184",
+    "bytes": 764224824,
+    "members": 1474,
+    "uncompressed_input_bytes": 799274271,
+    "free_bytes_before": 93632184320,
+    "crc_verified": true,
+    "every_member_sha256_verified": true,
+    "included": "Both final native banks; full raw/review/self-review media; all recipes/receipts/logs; source caches and run input snapshots.",
+    "failed_native_preservation": "Rejected/failed/intermediate native scenes remain unchanged in the owned CodexArt folder; source hashes/logs/recipes preserved. They are not duplicated into this final-native backup.",
+    "author_review": "pending",
+    "installed": false
+  },
+  "known_fit": {
+    "id": "R110-WAIST-FIT",
+    "continued_observation": "Existing scale waist-trim/sash poke-through is more visible in some R111 combat grip proofs. Exact native part/cause is still not isolated.",
+    "evidence": [
+      {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\frames\\scale_lance_medium\\proof_grip_001.png",
+        "sha256": "5025f3635fd9a5a01c38b312152a7ba008ec60032ea5e04c2e8ae0758e2a9cf3"
+      },
+      {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\frames\\scale_lance_medium\\proof_grip_081.png",
+        "sha256": "2c3caf3d6b512867b1118d49d03f4160591fee29e81e5836cbf350c42a237a24"
+      },
+      {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\frames\\scale_lance_downward\\proof_grip_001.png",
+        "sha256": "bf7b0a46f4e19dbd70ffde4fd6787e853c5e8ab831b12f9969609eee26449425"
+      }
+    ],
+    "status": "open fit observation; no correction claimed",
+    "scope": "All eight complete actions are ready for animation/equipment review. This existing outfit fit, original underarm and covered-lining concerns remain separate before export. R110 author acceptance applies only to that shown riding result."
+  },
+  "private_evidence": {
+    "CURRENT_REVIEW.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\CURRENT_REVIEW.json",
+      "sha256": "06370ee8dae1332b6dad076742aa416390da8a790e411dbc33472a6de06f99a6"
+    },
+    "SELF_REVIEW.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\SELF_REVIEW.json",
+      "sha256": "e34e286034aff43e9efececc8418d37a338f6d0fc59056c3ef4c499401d1e820"
+    },
+    "native_asset_integrity.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\native_asset_integrity.json",
+      "sha256": "c2ce933ab55cb6cdf4e84989a9cd2101ae3ee5c757d08966bdc09bf81d9715f5"
+    },
+    "backup_receipt.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\backup_receipt.json",
+      "sha256": "c345402f37606375f723e1f57b49d3cde7768f1b566e012ca17ea2a271d4d9f8"
+    },
+    "README.md": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\README.md",
+      "sha256": "5a942341564983bcad60a6f4ae8b263317b267c05df9d4c2dc87dc003dff9fe1"
+    },
+    "INCIDENTS.md": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\INCIDENTS.md",
+      "sha256": "e84671b7e0f50215ff950c46ea18c24524192c3beece739a04e6722bc70673b2"
+    }
+  },
+  "author_review": "pending",
+  "whole_unit_status": "open",
+  "installed": false,
+  "game_or_desktop_used": false,
+  "next": "Author melee review; then mounted bow audit, deaths/cheer, full palette/coats/facings, export and separate-unit integration."
+}
