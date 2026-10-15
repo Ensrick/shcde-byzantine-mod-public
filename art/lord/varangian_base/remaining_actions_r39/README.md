@@ -36,7 +36,7 @@ purple cloth, gold fittings and unrelated assets remain protected.
 |---|---|---|
 | Armed carry walk | Preserve the accepted R38 result | 3D-approved |
 | Calm walk | Original approved tucked two-hand carry reused as current baseline | V5 one-hand style AUTHOR-REJECTED; original R38 source/media restored, distinct new calm gait deferred |
-| Greeting troops | Restrained Quaternius torso/head address with original paired mace carry; native mapping separate | G83 saved/reopened PROVISIONAL; G84 selected poses reviewed. G85 reserve stop retained; full565, fresh cloak and full movie pending. See [case](greeting_r41/CASE.md) |
+| Greeting troops | Restrained Quaternius torso/head address with original paired mace carry; native mapping separate | OPEN/PROVISIONAL: clean R45 00/retry01/02 (300 unique phases0..149.5); R3 retry03 stopped below2GiB reserve,04/05 unlaunched. RESOURCE-BLOCKED/no next retry selected. Full565/cloak/three-angle movie/author verdict pending. See [current status](greeting_r41/CURRENT_STATUS.json). |
 | Inspection and held rest | Thirty native phases; planted first pose for long holds | Saved V6; full271-phase audit;207 images complete; front/rear movies reviewed, side/held-pose packaging |
 | Rest / keep-door guard | Retained rest and actual borrowed armed-walk phase5 shown separately | Rest saved/full181-phase audit; three complete3s body movies reviewed; actual native held-guard view pending |
 | Overhead | Retain approved body motion, adapt current arms/equipment and cape | All181 pre-key checks recorded; full keys inserted in G50 before reserve stop; private pending-save and full saved-audit preparation |

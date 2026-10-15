@@ -25,13 +25,34 @@
     },
     {
       "action": "Greeting troops",
-      "state": "PROVISIONAL current R40 model saved/reopened by G83; G84 all24 selected-pose panels reviewed. Paired carry retained throughout donor-led torso/head greeting. G85 stopped below2GiB RAM reserve after280 written observations; conservative completed-prefix continuation in preparation. Full565 validation, fresh cloak, complete three-angle video and author approval remain pending.",
+      "state": "OPEN / PROVISIONAL / RESOURCE-BLOCKED. Current R40 model and paired-carry scene03bb/G83/G84 unchanged. R45 clean00/retry01/02 cover300 unique half-phases0..149.5 (302 actual including2 contexts); full565 is incomplete. Selected R3 retry03 was stopped via its original handle after60.109s when available RAM fell1.967743GiB below2GiB reserve (caller95.187s,1 native launch);04/05 not launched. Failure7aa48ba3 preserved with14 partial rows/13 critical rows, not clean or reusable. No further retry selected or queued until external capacity changes. Fresh cloak, complete three-angle preview and author approval/export remain OPEN.",
       "owner": "lord_greeting_r41",
       "candidate": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
       "candidate_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
       "candidate_scope": "PROVISIONAL; not full validated actor or export-ready",
-      "evidence": "greeting_r41/CASE.md",
-      "reserve_failure": "greeting_r41/G85_RESERVE_STOP.md"
+      "evidence": "greeting_r41/CURRENT_STATUS.json",
+      "reserve_failure": "greeting_r41/G85_RESERVE_STOP.md",
+      "validation_plan": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
+        "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d"
+      },
+      "current_startup_failure": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_chunk03_startup_failure_v1\\PRESERVED.json",
+        "sha256": "3c37599863b7ddf055597128eb90b62e1f5c144ed2a0ce9c6c88a144ac7c44c5"
+      },
+      "source_case": "greeting_r41/CASE.md",
+      "current_resource_failure": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\PRESERVED.json",
+        "sha256": "7aa48ba399bb0f94d381c17c026ea657529793ca63a56b0bbc8f16d8e12f4bc7"
+      },
+      "failed_selected_plan": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
+        "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d"
+      },
+      "driver_resource": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource\\COMPLETE.json",
+        "sha256": "2eb7175856c1848f3b711b0a7e994d5ae279bb9b2485129ff8c1d0deb08c5a8a"
+      }
     },
     {
       "action": "Building inspection and held rest",
@@ -77,10 +98,10 @@
   "common_inventory": "D:/CodexArtWork/Lord_Remaining_Actions_R39/inventory/INVENTORY.json",
   "resource_rule": "One headless Blender job at a time; preserve memory reserve and source hashes. Read-only preparation can proceed in parallel.",
   "author_review": "Original R38 model/carry and complete R40 equipped inspection are3D-approved. Other remaining action, native timing and export scopes remain pending.",
-  "updated_utc": "2026-10-14T23:56:04.679208+00:00",
+  "updated_utc": "2026-10-15T01:23:57.870828+00:00",
   "failure_record": "All failed metadata/API/donorcleanup, numerical/contact, reserve stops and strict native guide failures retained. Lean source-authority actual7.9s refused sequence/rigidbody context before0phases. Death30Hz/60Hz mismatch and current-equipped floor problems remain explicit open blockers, not hidden by old body approval.",
-  "native_queue": "No root Blender active. G83 provisional save/reopen and G84 selected-pose render completed0; G85 fullvalidation stopped below2GiB reserve. Resume code under review, startup5GiB floor preserved.",
-  "resource_state": "Original one-root-Blender/CPU2/BelowNormal/start5(orPBR5.5/cloth6)/sustained15/reset300/live2 guards retained. G53andG56zerochildstartuprefusals; G54ownedstopbelow2; G55clean34.266/min4.856. Resourcefailures remainunchanged; no otherprocessescontrolled.",
+  "native_queue": "No root Blender child or next retry queued. Selected PLAN_RETRY_R3 ended at retry03 RAM reserve stop;04/05 unrun. Keep clean00/retry01/02; wait for external capacity change and root direction before a fresh retry. Full565/cloth/media remain pending.",
+  "resource_state": "RESOURCE-BLOCKED: root R3 operator closed1; retry03 owned original handle stopped after60.109s at1.9677429GiB below2GiB live reserve, caller95.187s/native_launches1. Clean00/retry01/02 retained;14 partial retry03 rows/13 critical rows are not reusable. Failure7aa48ba3 preserves75 files/all650 inputs and source03bb unchanged. No root native child or further retry queued; wait for external capacity change. Actor5GiB/cloth6GiB launch floors, sustained15s/reset300s, live2GiB, CPU2/BelowNormal unchanged; no foreign process controlled.",
   "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike",
   "source_checkpoints": [
     "53e62030b0",
@@ -132,7 +153,7 @@
     "native_lease": "No root native active or waiter after G56 closure."
   },
   "fresh_cape_preparation": "Calm/rest entry capture V3 reviewed after finaldeadline correction; offlineonly, nofactoryimport/geometrycapture/simulation. Sanitized exact21-original checkpoint67789e7337; native and peractionsolve/pixels remainpending.",
-  "current_focus": "Greeting preview on approved R40 appearance. Paired carry source is saved/reopened; continue exact completed-prefix validation after G85 RAM reserve stop, then fresh cloth and complete multiview review. Other actions and native/game export remain OPEN.",
+  "current_focus": "Greeting is OPEN/PROVISIONAL and resource-blocked on unchanged R40 model/paired carry03bb. Retain clean R45 chunks00/retry01/02 only. Selected R3 ended at retry03 live-reserve stop;04/05 unrun, no further retry selected or queued. Wait for external capacity change; full565 aggregate, fresh action-specific cloak, three-angle preview and author verdict remain pending.",
   "current_walk": "CURRENT_WALK.json",
   "combined_reel_rejected": {
     "path": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4",

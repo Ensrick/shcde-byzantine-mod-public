@@ -1,0 +1,179 @@
+{
+  "schema": "lord_greeting_current_status/1",
+  "status": "OPEN / PROVISIONAL / RESOURCE-BLOCKED",
+  "updated_utc": "2026-10-15T01:23:57.870828+00:00",
+  "source_commit": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
+  "capeless_actor": {
+    "path": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
+    "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+  },
+  "preserved": "G83 save/reopen, G84 selected-pose review and prior approved R40 inspection/R38 walk remain unchanged; greeting is not author-approved.",
+  "selected_plan": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
+    "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d",
+    "outcome": "FAILED at retry03; no completed565 aggregate or later selected retry plan"
+  },
+  "actual_clean_coverage": {
+    "unique_half_phases": 300,
+    "index_range": [
+      0,
+      299
+    ],
+    "frame_range": [
+      0,
+      149.5
+    ],
+    "actual_evaluations": 302,
+    "duplicate_contexts": 2,
+    "clean_jobs": [
+      {
+        "index": 0,
+        "owned_indices": [
+          0,
+          99
+        ],
+        "actual_evaluations": 100,
+        "chunk": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_00\\output\\CHUNK.json",
+          "sha256": "89bf7e6c143d1d0dc114df11ec479e8a35c51f1ac1b3381ab6f2d7c5b45fb393"
+        },
+        "resource": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_00\\resource\\COMPLETE.json",
+          "sha256": "c137b5a3f4fcfcfe95d840cf9a57606fa4f8431c98b1774a036d8787a4b99d87"
+        }
+      },
+      {
+        "index": 1,
+        "owned_indices": [
+          100,
+          199
+        ],
+        "actual_evaluations": 101,
+        "chunk": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_01_retry_r2\\output\\CHUNK.json",
+          "sha256": "1eec294bcbfbfb2229fe32c32d7ed3b4db8adbbe24c9d4a0902ee52991f5e5c8"
+        },
+        "resource": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_01_retry_r2\\resource\\COMPLETE.json",
+          "sha256": "f26d12d6433db2ef67bddba4a9a2346f365104320c2a0a11271296ed8cd6e3a2"
+        }
+      },
+      {
+        "index": 2,
+        "owned_indices": [
+          200,
+          299
+        ],
+        "actual_evaluations": 101,
+        "chunk": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_02\\output\\CHUNK.json",
+          "sha256": "d7077e17e9faa2297a444d89f9533eb43483d95b512a1ce4f1fbcb6cce7d69a3"
+        },
+        "resource": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_02\\resource\\COMPLETE.json",
+          "sha256": "ca1068f06bf42a0930604527cb63bb1428c76de5968eff0aeff62caf8435bdd2"
+        }
+      }
+    ]
+  },
+  "remaining": {
+    "indices": [
+      300,
+      564
+    ],
+    "frame_range": [
+      150,
+      282
+    ],
+    "chunks": [
+      {
+        "index": 3,
+        "freeze": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\FREEZE.json",
+          "sha256": "c7cb60abe13b1c0ada2d8930ea22a450b54e5f21a556f7c428d53af7b63294f4"
+        },
+        "out": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\output",
+        "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource"
+      },
+      {
+        "index": 4,
+        "freeze": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_04\\FREEZE.json",
+          "sha256": "f53b4f4bb7fc7b63dcc41d6b70041a28283284ab5d336d4967f9d6a5e730dc9f"
+        },
+        "out": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_04\\output",
+        "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_04\\resource"
+      },
+      {
+        "index": 5,
+        "freeze": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_05\\FREEZE.json",
+          "sha256": "e0c9fc09082a4ad8a101d3868693dbc95b5080b8e2fac189e4d9f398561e6bb8"
+        },
+        "out": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_05\\output",
+        "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_05\\resource"
+      }
+    ],
+    "status": "Selected R3 retry03 FAILED on live RAM reserve;04/05 were not launched. No further retry plan selected."
+  },
+  "original_chunk03_failure": {
+    "preserved": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_chunk03_startup_failure_v1\\PRESERVED.json",
+      "sha256": "3c37599863b7ddf055597128eb90b62e1f5c144ed2a0ce9c6c88a144ac7c44c5"
+    },
+    "startup_bound_seconds": 300,
+    "native_launches": 0,
+    "driver_r2_exit": 1
+  },
+  "resources": {
+    "status": "RESOURCE-BLOCKED; no root native child or further retry queued",
+    "root_native_children": 0,
+    "last_owned_minimum_available_ram_gib": 1.967742919921875,
+    "current_available_ram_gib": null,
+    "unchanged_actor_startup_floor_gib": 5,
+    "unchanged_cloth_startup_floor_gib": 6,
+    "live_reserve_gib": 2,
+    "cpu_threads": 2,
+    "priority": "BelowNormal",
+    "policy": "Wait for external capacity change and root direction; do not lower guards, control foreign jobs or select an unrun retry plan as current."
+  },
+  "next_steps": [
+    "Wait for external render queue pause/completion and a confirmed uninterrupted resource window; no native job or next retry is selected.",
+    "Only if root later authorizes, prepare fresh retry03 output/resources plus a fresh selected plan; never relaunch failed R3 paths. Retain clean00/retry01/02 and all failed evidence.",
+    "Complete565 aggregate before fresh greeting cloth, saved audit, three-angle media and author review."
+  ],
+  "complete_actor_receipt": null,
+  "fresh_cloth": null,
+  "final_media": null,
+  "author_accepted": false,
+  "export_ready": false,
+  "failed_witness_reuse": false,
+  "latest_retry03_failure": {
+    "resource": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource\\COMPLETE.json",
+      "sha256": "2eb7175856c1848f3b711b0a7e994d5ae279bb9b2485129ff8c1d0deb08c5a8a"
+    },
+    "driver": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_driver_r3\\STATUS.json",
+      "sha256": "54df70089e07e6274d7f066e13133592741adcd1ae59421508ee1daae8e24cc5"
+    },
+    "preserved": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\PRESERVED.json",
+      "sha256": "7aa48ba399bb0f94d381c17c026ea657529793ca63a56b0bbc8f16d8e12f4bc7"
+    },
+    "handoff": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\RESUME_HANDOFF.md",
+      "sha256": "d2f72bc77f8a1b66a09ad821515841cc450977d915de54827f0e6599c42c8314"
+    },
+    "native_launches": 1,
+    "native_seconds": 60.10899999999674,
+    "caller_seconds": 95.18699999999808,
+    "minimum_available_ram_gib": 1.967742919921875,
+    "termination": "Owned original Popen child only; available RAM below2GiB reserve",
+    "partial_observed_rows": 14,
+    "partial_critical_rows": 13,
+    "clean_or_reusable": false
+  },
+  "next_native_command": null,
+  "future_retry_policy": "No failed R3 freeze is runnable as next. Only after the external render queue is paused/finished and an uninterrupted resource window is confirmed, root may explicitly authorize a fresh retry03 output/resource path and a fresh selected plan. Do not use a momentary RAM spike or automatically retry."
+}
