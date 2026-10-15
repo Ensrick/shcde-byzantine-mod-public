@@ -38,7 +38,8 @@ _coverage_context = None
 EXTRA = ('tools/abi/AbiCheck/AbiCheck.csproj', 'tools/abi/AbiCheck/Program.cs',
          'tools/abi/install_abi_migration.py', 'tools/game_install/install_lock.py',
          'runtime/startup-hash-20261012/FastHash.cs', 'runtime/startup-art-20261012/DeferredArt.cs',
-         *COVERAGE_FILES, 'tools/dependencies/check_script_extender.ps1')
+         *COVERAGE_FILES, 'tools/dependencies/check_script_extender.ps1',
+         REL + '/release/.gitattributes')
 SUFFIXES = ('.cs', '.csproj', '.py', '.md', '.json', '.ps1', '.props', '.targets', '.h', '.cpp')
 MANIFEST_SUFFIXES = {'.json', '.tsv', '.sha256'}
 RESERVE_BYTES = 1024 * 1024 * 1024
@@ -2684,7 +2685,7 @@ def _main():
                                 a.installation_stack_hash) != (install_baseline, protected, stack):
             raise RuntimeError('Installation stack context changed under lock')
         currency_path = attempt / 'currency-promote.json'
-        run(['pwsh', '-NoProfile', '-File', stage / 'src' / EXTRA[-1], '-GamePath', game,
+        run(['pwsh', '-NoProfile', '-File', stage / 'src' / 'tools/dependencies/check_script_extender.ps1', '-GamePath', game,
              '-OutputPath', currency_path], attempt / 'currency-promote.log')
         currency = read(currency_path)
         if currency.get('current') is not True or currency.get('passed') is not True or currency['installedSha256'].lower() != stack['BepInEx/plugins/000shcdese/SHCDESE.dll']:
