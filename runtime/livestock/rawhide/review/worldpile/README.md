@@ -1,5 +1,11 @@
 # Rawhide world pile (review candidates)
 
+**Native layout authority:** [native_four_tile_method/README.md](native_four_tile_method/README.md)
+reconstructs unaltered Wood/Stone/Iron/Pitch four-sprite groups and checks Wood
+and Stone against the actual game screenshot at native scale. Use its four
+tile roles, anchors and depth order for new Rawhide art. The later r11/r12
+quantity mockups were rejected and are not native layout references.
+
 ## Current art candidate: v3
 
 `stacked_hide_source_v3.png` contains five thick, squared folded animal hides. The matte brown surfaces have natural streaked patterning rather than cow spots, with modest frayed and torn edges. The source has no personal pallet or loose planks. `stacked_hide_tile_v3.png` is the 64 × 40 game-scale sprite with a one-cell 64 × 32 ground footprint.

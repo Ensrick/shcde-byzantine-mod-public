@@ -1,5 +1,10 @@
 # Isolated Stockpile quantity comparison
 
+**For actual four-tile assembly, see**
+[`../native_four_tile_method/README.md`](../native_four_tile_method/README.md).
+The r11/r12 Rawhide constructions were rejected; they do not reproduce the
+native piles. The count-to-visual-stage mapping remains unverified.
+
 > **Rejected review v1 (2026-10-14):** This page and `build_review.py` preserve
 > the original source/attempt for diagnosis. The author rejected its occupancy:
 > a single hide filled far too much of the four-tile Stockpile footprint.
