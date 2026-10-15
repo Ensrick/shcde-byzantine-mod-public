@@ -6,6 +6,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import *
+from arrow_math import declared_arrow_matrix
 require_sources()
 manifest = read('manifest.json')
 C = O / manifest['candidate']
@@ -69,30 +70,39 @@ else:
 write('protected_pose_hashes.json', {'base_sha256': sha(BASE), 'half_frames': hashes})
 
 normalized(C)
-spec = importlib.util.spec_from_file_location('preservation', R / 'art/reference_workflow/checks/compare_preservation.py')
-preservation = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(preservation)
-assets, unsupported = preservation.snapshot(RIG)
-baseline = read('protected_assets_hashes.json')
-asset_issues = []
-if arrow_geometry() != source_arrow_geometry:
-    asset_issues.append(['arrow_geometry', 'Original source vertices/faces/UV changed'])
-for section in ['meshes', 'materials', 'images', 'object_hierarchy']:
-    for name, expected in baseline[section].items():
-        if name.startswith('Overnight melee'):
-            continue
-        if name not in assets[section] or digest(assets[section][name]) != expected:
-            asset_issues.append([section, name])
-if digest(assets['rig']) != baseline['rig']:
-    asset_issues.append(['rig', RIG])
-del assets
-current_curves = curves()
-curve_issues = [n for n, v in original_curves.items() if current_curves.get(n) != v]
-write('asset_checks.json', {'candidate_sha256': sha(C), 'issues': asset_issues,
-                           'original_arrow_geometry_preserved': arrow_geometry() == source_arrow_geometry,
-                           'original_action_issues': curve_issues,
-                           'original_action_count': len(original_curves), 'unsupported': unsupported})
-assert not asset_issues and not curve_issues, (asset_issues, curve_issues)
+asset_cache = O / 'failures/singular_preimpact_matrix/asset_checks.json'
+if asset_cache.exists():
+    cached = json.loads(asset_cache.read_text())
+    assert cached['candidate_sha256'] == sha(C)
+    assert not cached['issues'] and not cached['original_action_issues']
+    assert cached['original_arrow_geometry_preserved']
+    cached['reused_verified_same_candidate_asset_report'] = asset_cache.relative_to(O).as_posix()
+    write('asset_checks.json', cached)
+else:
+    spec = importlib.util.spec_from_file_location('preservation', R / 'art/reference_workflow/checks/compare_preservation.py')
+    preservation = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(preservation)
+    assets, unsupported = preservation.snapshot(RIG)
+    baseline = read('protected_assets_hashes.json')
+    asset_issues = []
+    if arrow_geometry() != source_arrow_geometry:
+        asset_issues.append(['arrow_geometry', 'Original source vertices/faces/UV changed'])
+    for section in ['meshes', 'materials', 'images', 'object_hierarchy']:
+        for name, expected in baseline[section].items():
+            if name.startswith('Overnight melee'):
+                continue
+            if name not in assets[section] or digest(assets[section][name]) != expected:
+                asset_issues.append([section, name])
+    if digest(assets['rig']) != baseline['rig']:
+        asset_issues.append(['rig', RIG])
+    del assets
+    current_curves = curves()
+    curve_issues = [n for n, v in original_curves.items() if current_curves.get(n) != v]
+    write('asset_checks.json', {'candidate_sha256': sha(C), 'issues': asset_issues,
+                               'original_arrow_geometry_preserved': arrow_geometry() == source_arrow_geometry,
+                               'original_action_issues': curve_issues,
+                               'original_action_count': len(original_curves), 'unsupported': unsupported})
+    assert not asset_issues and not curve_issues, (asset_issues, curve_issues)
 
 def shape(v, t):
     assert len(v) and len(t)
@@ -150,8 +160,7 @@ for i in range(325):
     if fingerprint() != hashes[i]:
         preservation_issues.append(f)
     for k, name in enumerate(ARROWS):
-        source_shaft = Matrix(source_arrows[i, 0])
-        expected = source_shaft @ fit_delta @ source_shaft.inverted() @ Matrix(source_arrows[i, k])
+        expected = declared_arrow_matrix(source_arrows, i, k, fit_delta)
         source_error = max(source_error, error(bpy.data.objects[name].matrix_world, expected))
         raw_arrow_delta = max(raw_arrow_delta, error(bpy.data.objects[name].matrix_world, Matrix(source_arrows[i, k])))
     if i >= 4:
