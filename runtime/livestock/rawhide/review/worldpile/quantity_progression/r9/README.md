@@ -1,5 +1,9 @@
 # Rawhide 1–48, game-scale screenshot mockup
 
+> **Rejected review:** The author correctly pointed out that this floats goods
+> on bare ground. Native resource art includes a Stockpile-square base. Use
+> [`r10`](../r10/README.md) for the corrected one-square-per-pile review.
+
 This shows **all 48 counts** using the latest accepted art direction, in a real
 SHCDE screenshot for visual scale. It is a screenshot composite, not an
 installed or captured Rawhide Stockpile. The game does not yet have this
