@@ -64,9 +64,9 @@ def check_frozen(plan):
         assert sha(R / row['candidate']) == row['candidate_sha256'], 'Approved source changed: ' + row['id']
 
 
-def update(state, **values):
-    state.update(values, updated_utc=utc())
-    save(W / 'progress.json', state)
+def update(record, **values):
+    record.update(values, updated_utc=utc())
+    save(W / 'progress.json', record)
 
 
 def launch(command, label, state, plan, native=False):

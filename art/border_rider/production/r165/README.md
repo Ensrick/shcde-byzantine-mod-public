@@ -37,3 +37,8 @@ guarded installation and author in-game acceptance remain separate open work.
 The worker never changes game files, runtime DLLs, original scenes or shared
 recipes, and never launches the game or uses the desktop. A completed export is
 not an installed or accepted unit.
+
+`STARTUP_INCIDENT.json` preserves the first launch's parameter-name collision,
+which stopped before Blender. The corrected actual startup/status/failure-cleanup
+path and a hidden nonzero Python-child refusal pass three `test_queue.py` checks;
+they do not certify Blender capacity or completion of this bank.

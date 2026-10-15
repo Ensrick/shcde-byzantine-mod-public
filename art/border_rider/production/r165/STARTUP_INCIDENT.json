@@ -1,0 +1,10 @@
+{
+  "failed_commit": "46dcaab5ea",
+  "failure": "update() got multiple values for argument 'state'",
+  "first_worker_pid": 51264,
+  "blender_launched": false,
+  "source_scenes_and_pilot_unchanged": true,
+  "raw_stderr_sha256": "f5b1d77612669957f0c0a3bf01aa29db1f945e338d7371498e2938c99dc09647",
+  "scope": "Launcher parameter collision before first status write. Log/lock/launch record preserved; owned PID verified nonexistent before stale lock removal. Fix renames record argument, with actual startup/failure/child regression checks.",
+  "game_changed": false
+}
