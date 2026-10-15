@@ -395,7 +395,7 @@ def settle_phase(state):
         state['resource_ledger'].settle()
 
 
-def close_job_cache(state, cache, stage_error):
+def close_job_cache(state, cache, stage_error, job=None):
     """Keep the first stage cause; cleanup faults remain separate RED evidence."""
     ledger = state.get('resource_ledger')
     if ledger is None:
@@ -403,13 +403,32 @@ def close_job_cache(state, cache, stage_error):
             cache.close()  #The original /1 cleanup contract is unchanged.
         return
     first_cleanup_error, cache_closed = None, True
+    cleanup_close_lease, mutable_closed = False, False
+    def cleanup_error_text(error):
+        try:
+            return str(error)[:2048]
+        except BaseException:
+            return 'Cleanup exception text unavailable'
     def record(scope, error):
         nonlocal first_cleanup_error
         if first_cleanup_error is None:
             first_cleanup_error = error
-        rows = state.setdefault('resource_cleanup_errors', [])
-        if len(rows) < 2:
-            rows.append({'scope': scope, 'type': type(error).__name__, 'error': str(error)[:2048]})
+        try:
+            rows = state.setdefault('resource_cleanup_errors', [])
+            if len(rows) < 2:
+                rows.append({'scope': scope, 'type': type(error).__name__[:256],
+                             'error': cleanup_error_text(error)})
+        except BaseException:
+            pass  #Diagnostic failure must not skip release or replace the retained error.
+    if (cache is not None and state.get('batch_mode') and ledger.active is None
+            and ledger.stage_scope is not None and ledger.mutable):
+        try:
+            require(job is not None and job['source_sha256'] == ledger.stage_scope['job'],
+                    'Cleanup close lease requires exact current job')
+            admit_phase(state, 'fit_stage_close', job, ledger.stage_scope['stage'])
+            cleanup_close_lease = True
+        except BaseException as error:
+            record('fit_stage_close.admit', error)
     if cache is not None:
         try:
             cache.close()
@@ -423,8 +442,15 @@ def close_job_cache(state, cache, stage_error):
     if ledger.mutable and cache_closed:
         try:
             ledger.close_mutable_cache()
+            mutable_closed = True
         except BaseException as error:
             record('mutable_close', error)
+    if cleanup_close_lease and mutable_closed:
+        try:
+            settle_phase(state)
+            ledger.end_fit_scope()
+        except BaseException as error:
+            record('fit_stage_close.finish', error)
     if stage_error is None and first_cleanup_error is not None:
         raise first_cleanup_error
 
@@ -570,14 +596,14 @@ class FastFitter:
                     'requestIdsSHA256': self.resource_module.binding_hash([r['id'] for r in requests]),
                     'inputMaximumBytes': limits['maximumInputBytes'], 'outputMaximumBytes': limits['maximumOutputBytes']}
                 bound = resource_phase_bounds('fit_batch', self.resource_state, stage=scope['stage'], batch=batch)
-                self.resource_ledger.admit('fit_batch', bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'],
-                                           scope['job'], scope['stage'], batch)
+                self.resource_ledger.admit_fit_batch(bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'],
+                                                     scope['job'], scope['stage'], batch)
             else:
                 require(self.resource_ledger.active is not None and self.resource_ledger.active['phase'] == 'fit'
                         and self.resource_ledger.active['stage'] == BUDGETS.index(requests[0]['budget']),
                         'Fitter requires exact active canonical stage lease before batch writes')
-            raw_upper = (limits['maximumInputBytes'] + limits['maximumOutputBytes'] + 1024 ** 2 + 8192)
-            self.resource_ledger.ensure_write(2 * raw_upper + 65536 + 4096, 5, 1)
+                raw_upper = (limits['maximumInputBytes'] + limits['maximumOutputBytes'] + 1024 ** 2 + 8192)
+                self.resource_ledger.ensure_write(2 * raw_upper + 65536 + 4096, 5, 1)
         budget = requests[0]['budget']
         total_start, phases = time.monotonic(), {}
         phase_start = time.monotonic()
@@ -661,21 +687,28 @@ class FastFitter:
         check(result, result_sha)
         check(receipt_path, receipt_sha)
         check(log_path, digest(log_bytes))
+        closed_cache_anchor = None
         if self.resource_ledger is not None:
             expected = {name: {'source': path.relative_to(self.folder.parent).as_posix(),
                               'sha256': value, 'bytes': path.stat().st_size}
                         for name, path, value in [('input.jsonl', source, input_sha), ('output.jsonl', result, result_sha),
                                                  ('receipt.json', receipt_path, receipt_sha),
                                                  ('worker.log', log_path, digest(log_bytes))]}
-            traces = self.resource_module.seal_batch(self.folder.parent, folder, self.resource_ledger,
+            batch_mode = isinstance(self.resource_ledger, self.resource_module.BatchLedger)
+            sealed = self.resource_module.seal_batch(self.folder.parent, folder, self.resource_ledger,
                 {'input.jsonl': limits['maximumInputBytes'], 'output.jsonl': limits['maximumOutputBytes'],
-                 'receipt.json': self.resource_module.RECEIPT_MAXIMUM_BYTES, 'worker.log': 8192}, expected)
+                 'receipt.json': self.resource_module.RECEIPT_MAXIMUM_BYTES, 'worker.log': 8192}, expected,
+                cache_anchor=batch_mode)
+            if batch_mode:
+                traces, closed_cache_anchor = sealed
+            else:
+                traces = sealed
         for row in output:
             row['provenance'] = {'recordId': row['id'], **copy.deepcopy(traces), 'pathBase': 'corpus_output'}
         if self.resource_ledger is not None and isinstance(self.resource_ledger, self.resource_module.BatchLedger):
             #The child exited zero, its log handle closed, raw4 were verified,
             #and the sole retained ZIP was verified before entering serial cache.put.
-            self.resource_ledger.begin_cache_writes(folder, len(requests))
+            self.resource_ledger.begin_cache_writes(folder, len(requests), closed_cache_anchor)
         self.last_batch_timing = {**phases, 'closingTraceVerification': time.monotonic() - phase_start,
                                   'total': time.monotonic() - total_start}
         return output
@@ -1052,7 +1085,7 @@ def repair_job(job, state, output, tree, fitter):
         stage_error = error
         raise
     finally:
-        close_job_cache(state, cache, stage_error)
+        close_job_cache(state, cache, stage_error, job)
     passed = stages[-1]['gates']['passed']
     if not passed:
         write_json(folder / 'receipt.json', {'schema': 'troop_dds_corpus_page_red/1', 'passed': False,

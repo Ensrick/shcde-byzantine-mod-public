@@ -413,7 +413,12 @@ class Ledger:
 
     def check(self, seal=False):
         require(self.active is not None, 'Resource writes require an active lease')
-        observed, active = self.measure(seal=seal), self.active
+        return self._check_observed(self.measure(seal=seal))
+
+    def _check_observed(self, observed):
+        # Shared unchanged inequalities; the caller establishes the observation.
+        require(self.active is not None, 'Resource writes require an active lease')
+        active = self.active
         for key in ('allocatedBytes', 'logicalBytes', 'fileCount', 'directoryCount'):
             active['peak'][key] = max(active['peak'][key], observed[key])
         active['peak']['freeBytes'] = min(active['peak']['freeBytes'], observed['freeBytes'])
@@ -435,7 +440,10 @@ class Ledger:
 
     def ensure_write(self, logical, files=1, directories=0):
         """Admit an exact next-write ceiling within the already reserved stage."""
-        observed = self.check()
+        self._ensure_observed_write(self.check(), logical, files, directories)
+
+    def _ensure_observed_write(self, observed, logical, files, directories):
+        # Same exact next-write arithmetic for a full or fused fresh observation.
         bound, start = self.active['upperBound'], self.active['begin']
         additional = self.bound(logical, files, directories)
         require(observed['logicalBytes'] - start['logicalBytes'] + logical <= bound['logicalBytes']
@@ -483,6 +491,7 @@ class BatchLedger(Ledger):
     def __init__(self, *args, **kwargs):
         self.stage_scope = None
         self.cache_tail = None
+        self.cache_anchor_pending = None
         self.completed_scopes, self.settled_batches = 0, 0
         super().__init__(*args, **kwargs)
 
@@ -530,7 +539,45 @@ class BatchLedger(Ledger):
             return
         self._cache_write_observation()
 
-    def begin_cache_writes(self, folder, records):
+    def checkpoint_cache_anchor(self, folder, expected):
+        """Keep the real raw4+ZIP peak seal; issue no mutation permission."""
+        require(self.cache_anchor_pending is None and self.cache_tail is None and self.can_seal_batch(),
+                'One exact checkpoint anchor requires its active batch')
+        folder = safe(folder)
+        require(folder.parent == self.root / 'fit-batches' and set(expected) == set(MEMBERS)
+                and {p.name for p in folder.iterdir()} == {*MEMBERS, 'traces.zip'},
+                'Checkpoint anchor requires exact owned raw trace identities')
+        self.checkpoint()
+        files, directories, _ = self.pending_inventory
+        raw_names = {name: relative(self.root, folder / name) for name in MEMBERS}
+        require(all(files[n]['bytes'] == expected[name]['bytes']
+                    and files[n]['sha256'] == expected[name]['sha256']
+                    and expected[name]['source'] == n for name, n in raw_names.items()),
+                'Checkpoint raw rows differ from captured trace identities')
+        ticket = object()
+        self.cache_anchor_pending = {'ticket': ticket, 'closed': False, 'folder': folder,
+            'leaseId': self.active['leaseId'], 'stageScopeId': self.stage_scope['stageScopeId'],
+            'batch': dict(self.active['batch']), 'threadId': threading.get_ident(), 'processId': os.getpid(),
+            'sequence': self.sequence, 'ledgerBytes': self.ledger_bytes, 'rawNames': raw_names,
+            'files': {n: dict(row) for n, row in files.items()}, 'directories': list(directories),
+            'stamps': {n: self.hash_cache[n][0] for n in files if n not in self.mutable and n != self.path.name}}
+        return ticket
+
+    def close_cache_anchor(self, ticket, folder):
+        anchor = self.cache_anchor_pending
+        require(anchor is not None and ticket is anchor['ticket'] and not anchor['closed']
+                and self.can_seal_batch() and anchor['leaseId'] == self.active['leaseId']
+                and anchor['stageScopeId'] == self.stage_scope['stageScopeId']
+                and anchor['batch'] == self.active['batch']
+                and threading.get_ident() == anchor['threadId'] and os.getpid() == anchor['processId']
+                and self.sequence == anchor['sequence'] and self.ledger_bytes == anchor['ledgerBytes']
+                and safe(folder) == anchor['folder'], 'Only exact raw cleanup may close checkpoint anchor')
+        require({p.name for p in anchor['folder'].iterdir()} == {'traces.zip'}
+                and all(not safe(self.root / n).exists() for n in anchor['rawNames'].values()),
+                'All and only the four captured raw files must be removed')
+        anchor['closed'] = True
+
+    def begin_cache_writes(self, folder, records, ticket):
         """After the serial worker exits and exact traces close, anchor the cache tail.
 
         Only the SQLite main/DELETE-journal may change until settlement. Each
@@ -538,27 +585,104 @@ class BatchLedger(Ledger):
         from this sealed anchor, then fully checked again at batch settlement.
         This is not a new whole-tree observation at each SQLite write.
         """
-        require(self.cache_tail is None and self.can_seal_batch()
+        anchor = self.cache_anchor_pending
+        #Consume before validation: a failed or reused proof cannot acquire a tail.
+        self.cache_anchor_pending = None
+        require(anchor is not None and ticket is anchor['ticket'] and anchor['closed']
+                and self.cache_tail is None and self.can_seal_batch()
+                and anchor['leaseId'] == self.active['leaseId']
+                and anchor['stageScopeId'] == self.stage_scope['stageScopeId']
+                and anchor['batch'] == self.active['batch']
+                and threading.get_ident() == anchor['threadId'] and os.getpid() == anchor['processId']
+                and self.sequence == anchor['sequence'] and self.ledger_bytes == anchor['ledgerBytes']
                 and type(records) is int and records == self.active['batch']['recordCount'],
-                'Cache tail requires exact active batch records after trace closure')
+                'Cache tail requires its one-use same-batch closed checkpoint proof')
         folder = safe(folder)
-        require(folder.is_relative_to(self.root / 'fit-batches')
+        require(folder == anchor['folder'] and folder.is_relative_to(self.root / 'fit-batches')
                 and folder.parent == self.root / 'fit-batches'
                 and {p.name for p in folder.iterdir()} == {'traces.zip'},
                 'Cache tail requires the sole retained closed trace container')
-        self.check(seal=True)
-        files, directories, _ = self.pending_inventory
+        require(self.api.unit(self.root) == self.unit, 'Allocation unit drift')
+        files = {n: dict(row) for n, row in anchor['files'].items() if n not in anchor['rawNames'].values()}
+        directories = anchor['directories']
+        #The checkpoint appends its own ledger row after observing the tree.
+        #Refresh that exact owned file rather than reusing its pre-append row.
+        ledger_path = safe(self.path)
+        before = ledger_path.stat()
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size == self.ledger_bytes,
+                'Appended resource ledger ownership/length differs')
+        physical = integer(self.api.allocated(ledger_path))
+        require(raw_hash(ledger_path) == self.ledger_hash.hexdigest(), 'Appended resource ledger hash differs')
+        after = ledger_path.stat()
+        ledger_stamp = (before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_ino, before.st_dev,
+                        getattr(before, 'st_file_attributes', 0))
+        require(ledger_stamp == (after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino, after.st_dev,
+                                getattr(after, 'st_file_attributes', 0)), 'Appended ledger changed during anchor')
+        files[self.path.name] = {'bytes': before.st_size, 'allocatedBytes': physical,
+                                 'sha256': self.ledger_hash.hexdigest()}
+        self.hash_cache[self.path.name] = (ledger_stamp, self.ledger_hash.hexdigest())
+        zip_name = relative(self.root, folder / 'traces.zip')
+        zip_info = safe(self.root / zip_name).stat()
+        require((zip_info.st_size, zip_info.st_mtime_ns, zip_info.st_ctime_ns, zip_info.st_ino, zip_info.st_dev,
+                 getattr(zip_info, 'st_file_attributes', 0)) == anchor['stamps'][zip_name]
+                and stat.S_ISREG(zip_info.st_mode) and zip_info.st_nlink == 1
+                and integer(self.api.allocated(self.root / zip_name)) == files[zip_name]['allocatedBytes']
+                and raw_hash(self.root / zip_name) == files[zip_name]['sha256'],
+                'Retained trace container changed after checkpoint')
+        zip_after = safe(self.root / zip_name).stat()
+        require((zip_after.st_size, zip_after.st_mtime_ns, zip_after.st_ctime_ns, zip_after.st_ino, zip_after.st_dev,
+                 getattr(zip_after, 'st_file_attributes', 0)) == anchor['stamps'][zip_name],
+                'Retained trace container changed during local anchor observation')
+        for name in self.mutable:
+            path = safe(self.root / name)
+            if name not in files:
+                require(not path.exists(), 'New mutable cache file after trace checkpoint')
+                continue
+            info = path.stat()
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                    and not name.endswith(('-wal', '-shm')) and self.mutable_owner_matches(name)
+                    and info.st_size == files[name]['bytes'] <= self.mutable[name]['maximumBytes']
+                    and self.mutable_snapshot(info) == {'mutationStamp': files[name]['mutationStamp']}
+                    and integer(self.api.allocated(path)) == files[name]['allocatedBytes'],
+                    'Idle mutable cache changed after trace checkpoint')
+            after = safe(path).stat()
+            require((info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino, info.st_dev,
+                     getattr(info, 'st_file_attributes', 0))
+                    == (after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino, after.st_dev,
+                        getattr(after, 'st_file_attributes', 0)), 'Idle mutable cache changed during local observation')
         immutable = {n: dict(row) for n, row in files.items() if n not in self.mutable}
         main = next((n for n in self.mutable if n.endswith('/owned-options.sqlite')), None)
         require(main is not None and set(self.mutable) == {main + s for s in ('', '-journal', '-wal', '-shm')},
                 'Exact registered SQLite file family required')
         parent = safe((self.root / main).parent)
+        expected_parent_names = {n.rsplit('/', 1)[-1] for n in [*files, *directories]
+            if n != '.' and (self.root / n).parent == parent and n not in self.mutable}
+        require({p.name for p in parent.iterdir() if relative(self.root, p) not in self.mutable}
+                == expected_parent_names, 'Cache parent membership changed after trace checkpoint')
+        observed = {'logicalBytes': sum(row['bytes'] for row in files.values()),
+            'fileAllocatedBytes': sum(max(row['allocatedBytes'], math.ceil(row['bytes'] / self.unit) * self.unit)
+                                      for row in files.values()),
+            'entryReserveBytes': (len(files) + len(directories)) * self.policy['directoryEntryReserveBytes'],
+            'fileCount': len(files), 'directoryCount': len(directories),
+            'allocationUnitBytes': self.unit, 'freeBytes': self.api.free(self.root)}
+        observed['allocatedBytes'] = observed['fileAllocatedBytes'] + observed['entryReserveBytes']
+        active = self.active
+        for key in ('allocatedBytes', 'logicalBytes', 'fileCount', 'directoryCount'):
+            active['peak'][key] = max(active['peak'][key], observed[key])
+        active['peak']['freeBytes'] = min(active['peak']['freeBytes'], observed['freeBytes'])
+        bound, start = active['upperBound'], active['begin']
+        require(observed['logicalBytes'] - start['logicalBytes'] <= bound['logicalBytes']
+                and observed['fileCount'] - start['fileCount'] <= bound['fileSlots']
+                and observed['directoryCount'] - start['directoryCount'] <= bound['directorySlots']
+                and observed['allocatedBytes'] - start['allocatedBytes'] <= bound['allocatedBytes']
+                and observed['allocatedBytes'] + active['reservedBytes'] <= self.policy['maximumAdditionalBytes']
+                and observed['freeBytes'] >= self.policy['reserveBytes'] + active['reservedBytes'],
+                'Derived closed-trace allocation bound/reserve exceeded; retain RED')
         self.cache_tail = {'leaseId': self.active['leaseId'], 'stageScopeId': self.stage_scope['stageScopeId'],
             'threadId': threading.get_ident(), 'processId': os.getpid(), 'maximumCalls': 2 * records, 'calls': 0,
             'files': immutable, 'directories': list(directories), 'ledgerBytes': self.ledger_bytes,
-            'stamps': {n: self.hash_cache[n][0] for n in immutable if n != self.path.name},
-            'parent': parent, 'parentNames': {p.name for p in parent.iterdir()
-                if relative(self.root, p) not in self.mutable},
+            'stamps': {n: anchor['stamps'][n] for n in immutable if n != self.path.name},
+            'parent': parent, 'parentNames': expected_parent_names,
             'logicalBytes': sum(row['bytes'] for row in immutable.values()),
             'fileAllocatedBytes': sum(max(row['allocatedBytes'], math.ceil(row['bytes'] / self.unit) * self.unit)
                                       for row in immutable.values())}
@@ -655,7 +779,7 @@ class BatchLedger(Ledger):
         return self.stage_scope['stageScopeId']
 
     def admit(self, phase, logical, files, directories=0, job=None, stage=None, batch=None):
-        require(self.active is None and not self.closed and self.cache_tail is None,
+        require(self.active is None and not self.closed and self.cache_tail is None and self.cache_anchor_pending is None,
                 'Only one serial active batch/stage lease permitted')
         scoped = phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close')
         require(phase in ('shared_tree', 'job_setup_official', 'frame_gate', 'page_publish', 'checkpoint', 'finalizer')
@@ -702,6 +826,50 @@ class BatchLedger(Ledger):
                                                             'directoryCount', 'freeBytes')}, begin=dict(scalars))
         self._append(row)
         return row['leaseId']
+
+    def admit_fit_batch(self, logical, files, directories, job, stage, batch):
+        """Fuse the admission seal with its immediately adjacent trace reservation.
+
+        No worker, folder, cache write, callback or other output operation occurs
+        between the full admission seal and this observation. The only changed
+        member is the owned admission-ledger append. Requery its actual physical
+        allocation and real unit/free space; keep all original quota arithmetic.
+        Later pre-ZIP, peak checkpoint, cache anchor and settlement still scan.
+        """
+        thread, process = threading.get_ident(), os.getpid()
+        lease = self.admit('fit_batch', logical, files, directories, job, stage, batch)
+        active, sequence = self.active, self.sequence
+        require(active is not None and active['leaseId'] == lease
+                and active['phase'] == 'fit_batch' and self.cache_tail is None
+                and self.stage_scope is not None and self.mutable
+                and active['stageScopeId'] == self.stage_scope['stageScopeId']
+                and threading.get_ident() == thread and os.getpid() == process,
+                'Fresh fused batch admission scope differs')
+        require(self.api.unit(self.root) == self.unit, 'Allocation unit drift')
+        path = safe(self.path)
+        before = path.stat()
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+                and before.st_size == self.ledger_bytes,
+                'Fresh admission ledger metadata differs')
+        physical = integer(self.api.allocated(path))
+        after = path.stat()
+        stamp = lambda s: (s.st_size, s.st_mtime_ns, s.st_ctime_ns, s.st_ino, s.st_dev,
+                           s.st_nlink, getattr(s, 'st_file_attributes', 0))
+        require(stamp(before) == stamp(after) and self.active is active and self.sequence == sequence
+                and threading.get_ident() == thread and os.getpid() == process,
+                'Fresh admission changed during actual allocation sample')
+        old = self.inventory[self.path.name]
+        old_charge = max(old['allocatedBytes'], math.ceil(old['bytes'] / self.unit) * self.unit)
+        new_charge = max(physical, math.ceil(before.st_size / self.unit) * self.unit)
+        observed = dict(active['begin'])
+        observed['logicalBytes'] += before.st_size - old['bytes']
+        observed['fileAllocatedBytes'] += new_charge - old_charge
+        observed['allocatedBytes'] = observed['fileAllocatedBytes'] + observed['entryReserveBytes']
+        observed['freeBytes'] = self.api.free(self.root)
+        self._check_observed(observed)
+        raw_upper = batch['inputMaximumBytes'] + batch['outputMaximumBytes'] + 1024 ** 2 + 8192
+        self._ensure_observed_write(observed, 2 * raw_upper + 65536 + 4096, 5, 1)
+        return lease
 
     def open_mutable_cache(self, path):
         require(self.active is not None and self.active['phase'] == 'fit_stage_open' and not self.mutable,
@@ -826,11 +994,13 @@ def read_container(path, descriptor, expected_bindings, maximum_raw_bytes):
         return manifest, result
 
 
-def seal_batch(root, folder, ledger, caps, expected):
+def seal_batch(root, folder, ledger, caps, expected, cache_anchor=False):
     root, folder = safe(root), safe(folder)
     require(root == ledger.root and folder.is_relative_to(root) and folder != root and ledger.active is not None
             and ledger.can_seal_batch() and set(caps) == set(MEMBERS), 'Only owned active fit lease may seal traces')
     require(set(expected) == set(MEMBERS), 'All captured raw identities required before sealing')
+    require(type(cache_anchor) is bool and (not cache_anchor or isinstance(ledger, BatchLedger)),
+            'Only explicit batch mode may request a private cache anchor')
     require({p.name for p in folder.iterdir()} == set(MEMBERS), 'Only four fresh closed raw batch files may be sealed')
     identities, stamps = {}, {}
     for name in MEMBERS:
@@ -859,7 +1029,10 @@ def seal_batch(root, folder, ledger, caps, expected):
                   'manifestSHA256': hashlib.sha256(manifest_data).hexdigest(), 'member': 'input.jsonl'}
     maximum_raw = sum(caps.values())
     read_container(destination, descriptor, ledger.bindings, maximum_raw)
-    ledger.checkpoint()  # Includes the simultaneous four raw files and ZIP_STORED copy.
+    #Always retain the full simultaneous raw4+ZIP allocated peak observation.
+    ticket = ledger.checkpoint_cache_anchor(folder, expected) if cache_anchor else None
+    if not cache_anchor:
+        ledger.checkpoint()
     # Revalidate ALL raw identities before the first unlink; failure keeps raw evidence.
     for name in MEMBERS:
         info = safe(folder / name).stat()
@@ -868,5 +1041,8 @@ def seal_batch(root, folder, ledger, caps, expected):
                 'Raw trace changed before owned cleanup')
     for name in MEMBERS:
         safe(folder / name).unlink()
-    return {name.removesuffix('.jsonl').removesuffix('.json'): dict(identities[name],
+    if cache_anchor:
+        ledger.close_cache_anchor(ticket, folder)
+    traces = {name.removesuffix('.jsonl').removesuffix('.json'): dict(identities[name],
             storage=dict(descriptor, member=name)) for name in MEMBERS if name != 'worker.log'}
+    return (traces, ticket) if cache_anchor else traces
