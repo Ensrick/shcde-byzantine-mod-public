@@ -21,10 +21,10 @@ SOURCE8 = {
     'corpus_resource.py': '4c94b4614e1f5dede38b23ad633a89c6d26b5957328d5319294adbdc4e260764',
     'pipeline.py': 'c1b223ba1a96ef3e7250795987875200d0dc26fc34a85507718e7d18ff89cb71',
     'quality.py': '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'}
-FRESH_SOURCE_COMMIT = '5eb143c79c7dc86dc61fe1a6829447ecdd30d315'  # HOLD: genuine conditional512 commit is not yet admitted.
+FRESH_SOURCE_COMMIT = '8a89e198d9655acf0fa86229eeca3593592445f6'  # HOLD: genuine conditional512 commit is not yet admitted.
 FRESH_SOURCE8 = {**SOURCE8,
-    'corpus_engine.py': '5be6db6e91ef679154e10289dcb0b2ef6c34feda4ccf32cb21822e170827cccb',
-    'corpus_producer.py': '324bbe2b9b174154950078ea5177f3453a422200ca1ca6ca28cd6312c8897313',
+    'corpus_engine.py': '73847264c301c995605995691eb90abcf88b6cbb728005a9e23184ed2c33cd2e',
+    'corpus_producer.py': '9210a9be6ab4523d677125b49d1e96ad0b44f63ce5d8b70a32bb9ae2c0dd8137',
     'corpus_resource.py': '53573c3ccb1a38110ac5ee5cea43e94b057eca9fb2b8986489c5fe6139a95443'}
 FRESH_KEYS = frozenset(('sourceCommit', 'recipe', 'sourceExport', 'sourceBindings', 'sourceFiles'))
 CONVERSION_PATH = 'runtime/troop-dds-20261012/conversion/'
