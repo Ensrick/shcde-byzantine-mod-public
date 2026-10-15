@@ -1,0 +1,228 @@
+{
+  "date": "2026-10-15",
+  "work_item": "X-ORDERS-03",
+  "status": "BODY TRIAL; EQUIPPED MOTION FAIL; NOT EXPORTABLE",
+  "author_request": "Try the thrust from the icon bearer",
+  "previous_candidate_status": "R28 E AUTHOR REJECTED; exact evidence preserved",
+  "candidate_sha256": "0a42475ad0d2b0843f4bfd48d41fd118c3137e9aa41377c4edd96a917ef5913d",
+  "source_sha256": "1f7692b15fe2bc9f49f6755587a0bfce6f2c3b782eed5555b75da47d1ebd2f7b",
+  "donor_sha256": "537de8c1f5581c2e19ffbd500c8bac4cb87b7c59c168ecd79c2d4c8605ac3a34",
+  "action_frames": [
+    121,
+    193
+  ],
+  "fps": 30,
+  "source_duration_seconds": 2.4,
+  "sample_count": 145,
+  "arm_vector_error": 6.109476089477539e-07,
+  "blade_axis_error_degrees": 55.42116920857521,
+  "equipped_state": "FAIL equipped motion",
+  "blade_shield_failures": [
+    {
+      "frame": 127.5,
+      "triangle_pairs": 24
+    },
+    {
+      "frame": 128.0,
+      "triangle_pairs": 46
+    },
+    {
+      "frame": 128.5,
+      "triangle_pairs": 61
+    },
+    {
+      "frame": 129.0,
+      "triangle_pairs": 68
+    },
+    {
+      "frame": 129.5,
+      "triangle_pairs": 56
+    },
+    {
+      "frame": 130.0,
+      "triangle_pairs": 42
+    }
+  ],
+  "ankle_target_error": 2.087952067706606e-05,
+  "ankle_gate": 2e-05,
+  "recovery_world_error": 4.76837158203125e-07,
+  "original_asset_deficits": [],
+  "grip_authorization": "PENDING asynchronous answer; no change made",
+  "author_accepted": false,
+  "exportable": false,
+  "fresh_cloth": false,
+  "installed": false,
+  "visual_review": {
+    "complete_sheets": [
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\front.png",
+        "sha256": "23bc58ba13914376062dee6e975bbf934903cc3d6aa4ec8a883312c88f8f1529",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\right.png",
+        "sha256": "fd2d3eff23a510d31ca943c3609634f39148ced521d601bcc1423edff4a088aa",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\quarter.png",
+        "sha256": "c0f831506635b0a4a02be4c7eee508b27eaed52ae1457751bd56400bb145ea44",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\game.png",
+        "sha256": "2c99ea6fd0777876dff32a4a4b402755379ef7c82bc79e640bc080e51a7007cc",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\rear.png",
+        "sha256": "add902961be6cc7ab06e7108db29af2c991edef0cc5acc24b7d496565e31628b",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\left.png",
+        "sha256": "360cc6b87f4404d7054881a203345d03e07dd093569b2a978f9655c40519e658",
+        "frames": 37
+      }
+    ],
+    "diagnostic_frames": [
+      121,
+      129,
+      153,
+      169,
+      193
+    ],
+    "diagnostic_views": [
+      "front",
+      "right",
+      "quarter"
+    ],
+    "method": "All chronological sheet phases opened and inspected; not full-speed playback.",
+    "caveat": "Right diagnostic blade tip cropped at153; arm chains visible."
+  },
+  "animation": {
+    "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_proof\\icon_thrust_bare.gif",
+    "sha256": "3ee5b0f3bf32c4fc3671b3a9d4af6346846090623f31b321dc084f9464fc0bcd",
+    "state": "bare",
+    "frames": 37,
+    "frame_durations_ms": [
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70
+    ],
+    "source_motion_duration_seconds": 2.4,
+    "playback_duration_seconds": 2.47,
+    "endpoint_hold_seconds": 0.07,
+    "global_palette": true
+  },
+  "evidence": [
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a\\inspection_precloth.blend",
+      "sha256": "0a42475ad0d2b0843f4bfd48d41fd118c3137e9aa41377c4edd96a917ef5913d",
+      "bytes": 485704934
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a\\build.json",
+      "sha256": "fdd2b28704bac0353259ba793dc5a6519dfa601cb7b81d2ce32659375e43f888",
+      "bytes": 1349825
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a\\audit_motion.json",
+      "sha256": "9a63616d70ea73a609b2356520afb44f1338de1de0c802bf3b7a99d488905ae3",
+      "bytes": 229130
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a\\audit_source.json",
+      "sha256": "633fbe9078a4cf1cfc343e1ece447b66bc4a36112fd18a1b48cbb03a59172819",
+      "bytes": 50554
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\source_preview\\receipt.json",
+      "sha256": "a64851623c59acd1e6730f9369d7ca6b5ef39d3492381e3865da52612cac2ddb",
+      "bytes": 1596
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_proof\\media.json",
+      "sha256": "2c6c1d0a82c1c5ff82398e33e7d74b1afa02ea838d4a5ea7e1f3d0819fde65e5",
+      "bytes": 21717
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_sheets\\sheets.json",
+      "sha256": "676bb55a4a875a6faacedf76374008ebdbc81e519729d7f4809cf4cd7349c91d",
+      "bytes": 1548
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_arms_proof\\media.json",
+      "sha256": "5ea429cf6f64f84d808a41c46126d1170af53412684dd7457d24449916769c8b",
+      "bytes": 2598
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_console.log",
+      "sha256": "c85dd1f0b17c2c5c1290884b0e18daa5b46f5ff5a7d2d0cb72235d808f487a0f",
+      "bytes": 2219
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_audit_console.log",
+      "sha256": "b928f8daff8e539cb5f619d47d135d652d3acfd2e04a9221aa328acd849436d7",
+      "bytes": 2190
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_source_audit_console.log",
+      "sha256": "75453e9e5eab045ceed854f742598093bbb189fe42b0383f0f0934366497a567",
+      "bytes": 736
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_render_console.log",
+      "sha256": "b122b6e7fc737e54a5ea6e8e40bedd4bb6765412fafe3de09393c3d40adac0f6",
+      "bytes": 61666
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-icon-thrust-r29-20261015\\body_a_arms_console.log",
+      "sha256": "75873f503de76584a271baa8fb2c1d358f525297faa977b9e502bf4c361c0422",
+      "bytes": 4952
+    }
+  ],
+  "open": [
+    "Actual grip/blade fit and shield collision",
+    "Existing ankle numerical gate",
+    "Author body/timing verdict",
+    "Common-ready connectors",
+    "Fresh cloak/mantle",
+    "Other shield fits and cosmetics",
+    "Native bank mapping/export/game QA"
+  ]
+}
