@@ -1,0 +1,195 @@
+{
+  "private_commit": "77dbdcbed93d55b6d96e44cf512b22ffd23d5a61",
+  "stage": "Native review ready; author verdict pending",
+  "R109_author_approval": {
+    "date": "2026-10-14",
+    "quote": "Looks good, let's move on to the full-speed riding animations for both armor types and weapon variants.",
+    "native_banks": {
+      "scale": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Scale_Slow_Riding.blend",
+        "sha256": "36db20642da4560095b59e27a48ebd677d6a040ca174d3ace869dc4f843498fb",
+        "presets": [
+          "scale_saber_walk",
+          "scale_lance_walk"
+        ]
+      },
+      "lamellar": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Lamellar_Slow_Riding.blend",
+        "sha256": "cadbbb6690c441a7ce1e1666260a0e345aeeafa16f8ab90a8685eca8ec7ec2bd",
+        "presets": [
+          "lamellar_saber_walk",
+          "lamellar_lance_walk"
+        ]
+      }
+    },
+    "shown_media_receipt_sha256": "8226cfc1d340dcd9cf80c67f26529e1e05c2609f24474884bed171d53f2c7ea1",
+    "verified_review_files": 59,
+    "scope": "All four displayed R109 complete native slow-riding combinations approved. No later full-speed, palette/coats, sprites/runtime or game acceptance implied.",
+    "author_native_approved": true,
+    "installed": false
+  },
+  "native_banks": {
+    "scale": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\Mameluke_R110_Scale_Full_Speed_Riding.blend",
+      "sha256": "55e599b429da622c2e790d1879b7d9be2754bb830a0b7fc37d2cbcbff25b1cd3",
+      "presets": [
+        "scale_saber_gallop",
+        "scale_lance_gallop"
+      ]
+    },
+    "lamellar": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\Mameluke_R110_Lamellar_Full_Speed_Riding.blend",
+      "sha256": "7f30487a6995787b3852cb3cad53253f601c0f13b0501a977ec8a00eee71497f",
+      "presets": [
+        "lamellar_saber_gallop",
+        "lamellar_lance_gallop"
+      ]
+    }
+  },
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\review\\index.html",
+  "backup": {
+    "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\Mameluke_R110_Full_Speed_Riding_Review_Backup.zip",
+    "archive_sha256": "fe7e53906366441d06b9cc97695fd642899e468d7d8d59615faccd0560d84852",
+    "bytes": 831734278,
+    "input_bytes": 848882434,
+    "disk_free_before": 98248167424,
+    "members": 526,
+    "CRC_and_all_member_sha256_verified": true,
+    "author_review": "pending",
+    "installed": false
+  },
+  "self_review": {
+    "reviewer": "Sol (ChatGPT Codex), self-review; no independent reviewer",
+    "date": "2026-10-14",
+    "all_complete_loops_and_static_proofs_inspected": true,
+    "method": "Actually opened all four chronological unique decoded sheets, covering32 native phases in both cameras per action, and all four seven-view production proof sheets via view_image. Every second complete GIF cycle is also decoded and byte-identical to the first; all9 GIF timings/counts verified. Also opened native right-grip/right-side scale saber and first scale/lamellar quarter frames. This is frame-sequence inspection, not a claim of real-time playback or author approval. Also actually opened the matched native lamellar cuff before/after close-up.",
+    "inspected_sheets": {
+      "scale_saber_gallop_unique_decoded.jpg": "a7f65d471ccb62aeb28d2e4cb9e52f8f7f9a138948ebf774e403b323aeb20968",
+      "scale_saber_gallop_proofs.jpg": "5014e62f49f5d29a110013f151f1b30e0e2061a3c7fa565e4ebca6b404d63045",
+      "scale_lance_gallop_unique_decoded.jpg": "460ac3e77f3c5a4e67df436ef3fbe2b04b1625d85a193b5e5986d20b6b5352eb",
+      "scale_lance_gallop_proofs.jpg": "360423426fbc4248af3d3efd3c7e5af6ca1e10d0f7c78721fcca9664d5b50d82",
+      "lamellar_saber_gallop_unique_decoded.jpg": "b025d1104067fe77638acdd07b360c0c23b8231192aaf9ea4c63c4f6cf844de3",
+      "lamellar_saber_gallop_proofs.jpg": "8f32741cab619ee1fe71377d6017c8ce5ab1c32aae2d8d2de76da566462d8788",
+      "lamellar_lance_gallop_unique_decoded.jpg": "97974a4c69dfd263376a0f14148053443f4da5c55b2cc0381d89e40f0411b481",
+      "lamellar_lance_gallop_proofs.jpg": "bac85ccb0840336814510cbc6bc8874c4f7f919ae5c660de94de235970b4cffe",
+      "lamellar_cuff_before_after.jpg": "c3d18f00d8a42466f702978459dcaf6a486167a4bf76691fd348646f0e568136"
+    },
+    "native_banks": {
+      "scale": "55e599b429da622c2e790d1879b7d9be2754bb830a0b7fc37d2cbcbff25b1cd3",
+      "lamellar": "7f30487a6995787b3852cb3cad53253f601c0f13b0501a977ec8a00eee71497f"
+    },
+    "raw_loop_images": 256,
+    "static_proofs": 28,
+    "individual_complete_GIFs": 8,
+    "unique_decoded_motion_phases_inspected": 256,
+    "total_individual_GIF_decoded_frames_verified": 512,
+    "combined_comparison_GIF": true,
+    "GIFs": {
+      "all_four.gif": {
+        "sha256": "9a490d78a0e207f8c67824568720ca1fa4a0241a54a280d730fc602dc679b06e",
+        "bytes": 4070777,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_lance_gallop_game.gif": {
+        "sha256": "c0b33e849593848c363dc2e78bb0987c175a76f51d126f4874ad0809bbe7da53",
+        "bytes": 1233045,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_lance_gallop_quarter.gif": {
+        "sha256": "b5f599d7dc57fb23e2b7810b295455375a382afafd43aaf6a4d9e156942ac9f7",
+        "bytes": 1720389,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_saber_gallop_game.gif": {
+        "sha256": "e1b827e24b1f7415d358b38be76af15a262be3f86e53c206f549e56cbda838f6",
+        "bytes": 1358019,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_saber_gallop_quarter.gif": {
+        "sha256": "3c2eab7cb486d502bec8a73834a1f72291c3cdb9befc6f483e1ef3acb60d2208",
+        "bytes": 1816377,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_lance_gallop_game.gif": {
+        "sha256": "c15c10d997e34c48722503654d45e2eb448a107380c93fdce3dd0d1a5717f46e",
+        "bytes": 1250331,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_lance_gallop_quarter.gif": {
+        "sha256": "fae2c0a6da669a43353f83f8e84ac3a0d1a0ec6d57a25f706fc535ce446e4664",
+        "bytes": 1768527,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_saber_gallop_game.gif": {
+        "sha256": "812909fc01240070af8ab2788282391d250301f9f5a7d016d00ac7eaba7047ec",
+        "bytes": 1385953,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_saber_gallop_quarter.gif": {
+        "sha256": "ff915953a1cd2dad29f9f66893b0a047004311557fcf603e828958775c040a17",
+        "bytes": 1869517,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      }
+    },
+    "observations": "Complete galloping gait and joins read continuously in the chronological frames. Rider remains seated; hand grips, shield, held/stowed weapon and original outfit textures remain stable. Full horse and lance in frame. No new visible body separation, cuff gap or uncontrolled weapon drift in these views. Native source/saved checks support sampled binding and timing preservation. Actual scale grip proof also exposes small waist trim through the sash; recorded OPEN, not passed or hidden. Other inherited local fit concerns remain open.",
+    "remaining": "Original covered forearm/lining overlaps, scale underarm opening and original gallop rear seam remain separately OPEN; source model is retained. Sampled geometry and static sequence review are not continuous/all-body collision certification. Final coats, all palette/team variants, eight exported facings and game playback remain unverified.",
+    "author_review": "pending",
+    "installed": false,
+    "local_changes": {
+      "scale_lance": "2.5-degree native wrist roll toward neutral; original source meshes and fist retained.",
+      "lamellar_lance": "Original source wrist/fist; separate original-bracer copy with2.5mm distal cuff relief, source bracer remains unchanged for saber."
+    },
+    "open_observed_waist_fit": {
+      "id": "R110-WAIST-FIT",
+      "status": "open",
+      "observed": "Small dark/metallic trim shapes protrude through the red sash on scale-mail in the full-speed counter-lean, visible in actual right-grip proof at frame9. Exact source piece/root cause not yet isolated; do not invent it from the pixels.",
+      "evidence": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\frames\\scale_saber_gallop\\proof_grip_009.png",
+      "sha256": "2bcba15b021517bd5cfff1d51460c1c061ccd3061fcf155c96d7fcb38c32f95e",
+      "scope": "Reviewable full-speed action; this new local equipment fit concern remains open alongside inherited underarm/lining/rear seam concerns. No raster correction or source mesh removal. Do not mark full outfit/game accepted.",
+      "next": "Author reviews shown action; isolate affected native waist surface/weights and fit as a separate correction before final export."
+    },
+    "additional_matched_baseline_renders": 1
+  },
+  "checks": "Four complete0.8-second actions;65 half-frame source and saved replay observations each;40 original finger controls, native rest/limits and original appearance protected.9 actual changed-cuff/whole equipped weapon samples per action.256 complete original-time loop images plus28 native multi-angle/grip proofs, actual decoded loop self-review. Current palette roles applied to original animated galloping body/armor/tack and saddle underlap.",
+  "limits": "Known covered forearm/lining overlaps and underarm opening remain separately OPEN. Sampled checks are not continuous/all-body clearance. Native approval is not atlas playback or in-game acceptance. Final coats, gallery, fast riding, combat/bow/death, export and game integration remain OPEN.",
+  "author_review": "pending",
+  "installed": false,
+  "game_or_desktop_used": false,
+  "local_fit_summary": {
+    "scale_lance": "2.5-degree native End X roll reduction, original locked Y and forward-pitch Z retained. No mesh/fist change.",
+    "lamellar_lance": "Source wrist unchanged; separate copied bracer with2.5mm distal cuff relief in existing R103 region, original bracer/UV/skin/masks/materials/fingers retained. Native LBS error below0.3 micrometre.",
+    "fit_authority": "Private design_r110/INCIDENTS.md and lamellar_lance_cuff_geometry.json; failed stages/input snapshots retained in verified backup."
+  },
+  "saved_visible_horse_checks": {
+    "samples_per_action": 9,
+    "actual_source_surfaces": 26,
+    "scope": "Actual saved face geometry, cuff and held-weapon replay checks in each action framing receipt; does not certify continuous/all-body clearance."
+  },
+  "open_observed_waist_fit": {
+    "id": "R110-WAIST-FIT",
+    "status": "open",
+    "observed": "Small dark/metallic trim shapes protrude through the red sash on scale-mail in the full-speed counter-lean, visible in actual right-grip proof at frame9. Exact source piece/root cause not yet isolated; do not invent it from the pixels.",
+    "evidence": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r110\\frames\\scale_saber_gallop\\proof_grip_009.png",
+    "sha256": "2bcba15b021517bd5cfff1d51460c1c061ccd3061fcf155c96d7fcb38c32f95e",
+    "scope": "Reviewable full-speed action; this new local equipment fit concern remains open alongside inherited underarm/lining/rear seam concerns. No raster correction or source mesh removal. Do not mark full outfit/game accepted.",
+    "next": "Author reviews shown action; isolate affected native waist surface/weights and fit as a separate correction before final export."
+  }
+}
