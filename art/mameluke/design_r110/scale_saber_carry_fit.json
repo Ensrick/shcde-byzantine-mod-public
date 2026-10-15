@@ -1,0 +1,59 @@
+{
+  "selected_adjustment_deg": 0,
+  "original_Euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+  ],
+  "selected_Euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+  ],
+  "trials": [
+    {
+      "native_wrist_adjustment_deg": 0,
+      "route": "source",
+      "Euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 166,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 33,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_Lower_Helmet_R14": 276490,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {},
+        "weapon_floor_m": 1.6402825117111206
+      }
+    }
+  ],
+  "scope": "At most3-degree native End control rotation toward the current already-approved straight-wrist baseline; no anatomy/mesh/finger/limit/socket change. Full gait checks remain required."
+}

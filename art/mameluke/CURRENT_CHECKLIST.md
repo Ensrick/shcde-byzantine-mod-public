@@ -28,12 +28,23 @@ and approval records remain the authority for each source/action. Parent work it
   Two native banks are saved and reopened checks pass. Complete production
   previews are in design_r108/CURRENT_REVIEW.json; exact new author approval is
   design_r108/AUTHOR_APPROVAL_2026-10-14.json. Frozen pending receipts are historical.
-- [ ] R109: complete slow riding on both outfits with saber and lance is ready for author review.
+- [x] R109: complete slow riding on both outfits with saber and lance is author approved2026-10-14.
   Preserve approved R82/R83 timing and fitted R98 carrier, current R108 hands and
   shield arm. Four complete native candidates pass65 half-frame source/saved
   observations each;9 cuff/equipped samples each. All256 original-time loop images
   and28 angle/grip proofs are rendered and self-reviewed. Read design_r109/
-  CURRENT_REVIEW.json and SELF_REVIEW.json. Native verdict remains pending.
+  CURRENT_REVIEW.json and SELF_REVIEW.json. Exact scoped verdict is in
+  design_r109/AUTHOR_APPROVAL_2026-10-14.json; old pending receipts stay frozen.
+- [ ] R110: current-outfit full-speed saber/lance on scale/lamellar is ready for author review.
+  Reuse coordinated R76/R84 gallop and26 complete native horse/armor/tack surfaces
+  with current palette roles. Preserve original fists/meshes/limits. Native cuff
+  fit passes: scale2.5-degree native wrist roll; lamellar exact source wrist with
+  separate2.5mm cuff-relief copy. All original assets/fists/limits retained.65
+  candidate/saved half phases and9 saved26-surface/cuff/weapon observations per
+  action pass; complete original-time production loops and28 angle/grip proofs
+  plus matched cuff close-up self-reviewed. See design_r110/CURRENT_REVIEW.json.
+  Author motion/equipment verdict remains pending. New waist-trim/sash fit is
+  observed OPEN in scale frame9, recorded in design_r110/OPEN_WAIST_FIT.json.
 
 ## Next, one reviewable change at a time
 
@@ -53,7 +64,8 @@ and approval records remain the authority for each source/action. Parent work it
    R108 now carries the approved idles to the remaining scale-mail and lance
    versions; read design_r108/README.md and banks_receipt.json. Author review is
    recorded2026-10-14. R109 now checks slow riding on all four corrected outfit/
-   weapon combinations; full-speed riding follows its author review.
+   weapon combinations and is author approved2026-10-14. R110 now adopts full-speed
+   riding across those four combinations; see its README and retained gate incidents.
    Read design_r107/INCIDENT.json; failed native/media/archive remain frozen.
    Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
    Start with rest/alert idles
@@ -90,8 +102,8 @@ action. They prevent stale summary rows from sending us back to redo good motion
 | Saber/lance relaxed idles | R74 approved | R104 lamellar saber and R108 remaining style/loadout author approved2026-10-14 |
 | Saber/lance attentive idles | R77/R78 approved | R105 lamellar saber and R108 remaining style/loadout author approved2026-10-14 |
 | Looking-around saber rest | R107 approved | Lamellar source and R108 scale saber author approved2026-10-14 |
-| Saber/lance slow walk | R82/R83 approved | R109 four current-outfit/loadout natives ready for author review; R98 fitted carrier preserved |
-| Saber/lance full-speed riding | R76/R84 approved | Open |
+| Saber/lance slow walk | R82/R83 approved | R109 four current-outfit/loadout natives author approved2026-10-14; R98 fitted carrier preserved |
+| Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives ready for author review; local waist fit remains open |
 | Saber descending/upward cuts | R69 approved | Open |
 | Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | Approval evidence/review and adoption remain open |
 | Ordinary/arrow death, saber/lance | R70–R73 approved | Open |

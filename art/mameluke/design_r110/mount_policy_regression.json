@@ -1,0 +1,29 @@
+{
+  "rows": {
+    "saber": {
+      "actual_source_errors": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 1.1064112186431885e-06,
+        "Mameluke_Arabic_Lance_R42": 1.04137721657753
+      },
+      "old_blanket_source_gate": false,
+      "selected_physical_source_gate": true,
+      "mutated_active_or_stowed_mounts_rejected": [
+        "Mameluke_Sabre_Roll_Corrected_R10"
+      ]
+    },
+    "lance": {
+      "actual_source_errors": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 2.980232238769531e-07,
+        "Mameluke_Arabic_Lance_R42": 1.7285346984863281e-06
+      },
+      "old_blanket_source_gate": true,
+      "selected_physical_source_gate": true,
+      "mutated_active_or_stowed_mounts_rejected": [
+        "Mameluke_Sabre_Roll_Corrected_R10",
+        "Mameluke_Arabic_Lance_R42"
+      ]
+    }
+  },
+  "scope": "Actual R84 hidden lance is stale under its different saber carry. Canonical current hidden-lance parent still checked internally each native phase; only irrelevant donor comparison is excluded. No grip or source edits.",
+  "source_capture_sha256": "1cf401cf72ea01cb5a35fe09df2db7aa45f6ae54915c6a90ce362b2c66cdddca"
+}

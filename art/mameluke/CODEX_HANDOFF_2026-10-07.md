@@ -1,5 +1,35 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R110 — full-speed riding,2026-10-14
+
+Author approves all four R109 slow-riding combinations and requests full-speed
+riding for both armor styles and weapon loadouts. Read exact R109 approval file;
+original pending receipts/media/backups remain frozen. R110 uses already approved
+R76/R84 coordinated gallop and26 complete animated horse/body/armor/tack surfaces,
+mapped to current R109 material roles. Fitted original hands and left shield arm
+are protected. Full source/reopened/native review still required. Two preparation
+gates are retained in design_r110/INCIDENTS.md: irrelevant hidden-lance donor mount
+comparison, then actual scale/lance cuff contact at source entry. Correct actual
+fit without changing fingers/limits or relaxing exposed-hand contact rejection.
+See design_r110/README.md and live preparation receipts. No game work authorized
+by this art review step; combat/bow/death/variants/export/game remain tracked.
+
+R110 is now ready for native review: two saved/reopened banks, four complete
+0.8-second gallops, all32 native phases in game/lower-quarter views,28 static
+proofs and one extra matched original-cuff baseline. Scale native55e599b4,
+lamellar7f30487a. Original hands/source assets remain intact. Scale/lance uses
+2.5-degree native X roll reduction; lamellar keeps source wrist and uses a
+separate bracer copy,2.5mm distal relief within the original R103 cuff region.
+All original bracer data/UV/weights/masks/materials preserved, with native LBS
+reconstruction below0.3 micrometre.65 source/saved phases and9 actual saved
+26-horse-surface/cuff/weapon observations each pass. Complete decoded chronological
+motion and all proof/cuff sheets self-reviewed; no realtime/independent review
+claim. See CURRENT_REVIEW.json and verified backup receipt. Author verdict pending.
+New R110-WAIST-FIT: small trim shapes show through scale sash under counter-lean,
+frame9 actual grip proof; exact part/cause not isolated. OPEN_WAIST_FIT.json.
+Do not treat motion review as all outfit/export/game acceptance. Original lining,
+underarm and gallop seam remain open. Avoid the abandoned extended wrist route.
+
 ## Current R109 — slow riding,2026-10-14
 
 Author approves all shown R108 idles and requests complete slow riding on both
@@ -13,8 +43,9 @@ six full-model static views and a grip close-up.65 half-frame source/saved check
 and9 cuff/equipped observations each. All256 loop renders and28 static proofs
 self-reviewed through complete decoded sequences, with exact duplicate second
 cycles checked. No claim of independent/realtime playback inspection. Native and
-review backup is verified. Author verdict pending; no fast riding, sprites or
-game work before this requested review. Original fit/coats/gallery gates remain.
+review backup is verified. Subsequently author approved2026-10-14, exact quote
+and hashes in design_r109/AUTHOR_APPROVAL_2026-10-14.json. R110 is the next current
+review; original fit/coats/gallery and remaining unit/game gates remain.
 
 ## Current R108 — idle adoption, 2026-10-14
 
