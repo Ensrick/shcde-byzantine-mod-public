@@ -1,18 +1,48 @@
 # One-handed axe/shield arrow death R1
 
-WORKING; author pending. Preserve the approved axe fall and native connected cloak;
-transfer the original arrow geometry from the approved sword arrow R5. Its original
-entry remains fixed; a2-degree arrow-local Y rotation clears the dropped axe in the
-coarse selector. The full reopened321 half-frame equipped contact check remains
-mandatory, together with325 protected body/hand/cloth/prop pose fingerprints and
-original geometry/material/action preservation. No full-search pass is inferred
-from a coarse trial. Five melee blood objects are removed.
+PROPOSED complete preview; author review pending. Author request: "Ok, do it"
+after selecting the approved sword arrow fall for the one-handed axe and shield.
 
-Inspect the complete native action in game, quarter and side views, including
-the final corpse hold. No automatic approval, sprites/export/install/runtime/game/desktop.
+![Game angle](../../review/axe_arrow_death_r1/arrow_game.mp4)
 
-Sources and limits: SOURCES.json. Original source scenes/helpers/media stay frozen. Hidden below-normal4thread stages through run.py; never duplicate an owned worker.
+[Quarter view](../../review/axe_arrow_death_r1/arrow_quarter.mp4) and
+[side view](../../review/axe_arrow_death_r1/arrow_side.mp4).
+Each clip contains all163 native frames0..162 at30fps,5.433s, including settling
+and the final corpse hold. Compact320px H264 media; no Downloads scratch.
 
-Failed candidates, the real native import-list alias regression, original195
-feather/axe contact rows and interrupted duplicate search are retained in the
-ignored case area. INCIDENT.md distinguishes them from any completed result.
+The approved weighted axe fall is retained exactly: current normal hands and
+finger geometry, fitted forearm shield/band, independent axe release and R10
+connected native sewn cloak. The approved sword arrow R5 has the exact same body
+action (matrix error0). Its original shaft, feathers and UVs are preserved, with
+a2-degree arrow-local Y rotation about the unchanged chest entry to clear the
+dropped axe. Five melee blood objects are removed. The original source collapses
+the arrow to zero scale before frame2; that visibility behavior is preserved.
+
+Saved verification passes325 half-frame protected pose/mesh fingerprints,198
+original action curves and original outfit/rig/material/image metadata, plus321
+actual arrow/gear/cloth/floor half-frame samples. No reported surface crossings;
+minimum arrow floor height13.214mm, maximum torso entry distance1.851mm. Declared
+rigid-fit matrix error2.39e-7. The shaft exterior begins50mm beyond the intended
+puncture; full feathers, bare arms, fitted shield hardware, axe, head/helmet,
+torso, clothed backing, continuous cloak and chest fittings are checked.
+
+Sol inspected all489 native frames in21 chronological banks and eight native480px
+proofs. The overview banks were scaled slightly by image transport; this is
+frame-based self-review, not real-time playback or independent review. The arrow
+is readable during the fall and increasingly occluded by the body/shield later.
+The inherited quick landing board roll is unchanged.
+
+These are scoped surface/replay checks, not containment, continuous-time or
+clinical joint/physics certification. Original body physics/guided settling,
+static fingers, approximate straps and30mm board/40mm axe artist clearance fits
+are inherited from the approved axe fall. Existing garment/body contacts,
+boot/floor and transition fitting remain outside this arrow-specific acceptance.
+Two original generated/unpacked petal image pixel buffers are not hashed by the
+asset snapshot; their appearance is included in visual review. Sword9/9 and
+axe6/9 displayed motion approvals remain protected; arrow death awaits a verdict.
+No sprite/export/install/runtime/game/desktop work or complete-unit acceptance.
+
+[Sources](SOURCES.json), [preserved failures and native regressions](INCIDENT.md),
+[visual review](VISUAL_REVIEW.json), [complete receipt](REVIEW_RECEIPT.json).
+Owned hidden below-normal4thread stages use run.py; never duplicate a worker or
+restart a stage over existing evidence. Old scenes/helpers/media remain frozen.
