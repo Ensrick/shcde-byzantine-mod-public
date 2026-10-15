@@ -1,0 +1,164 @@
+{
+  "private_commit": "d14c3f5e956f21ee5c35c881d47f5df8e3fd7ae3",
+  "stage": "Native review ready; author verdict pending",
+  "R108_author_approval": {
+    "date": "2026-10-14",
+    "quote": "Looks good, let's move on to the slow riding animations for both armor types and weapon variants.",
+    "native_banks": {
+      "scale": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\Mameluke_R108_Scale_Idle_Bank.blend",
+        "sha256": "505ca42d556c2a76eed0e5dde791d26d3a68b12a233b67b341193b1a4ebb284e",
+        "presets": [
+          "scale_saber_relaxed",
+          "scale_saber_attentive",
+          "scale_saber_look",
+          "scale_lance_relaxed",
+          "scale_lance_attentive"
+        ]
+      },
+      "lamellar": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\Mameluke_R108_Lamellar_Idle_Bank.blend",
+        "sha256": "4eb1e4b966ddfe33986d0d7284ee8845c7a3187b4bd372f3553919e88a0ef3e1",
+        "presets": [
+          "lamellar_lance_relaxed",
+          "lamellar_lance_attentive"
+        ]
+      }
+    },
+    "shown_media_receipt_sha256": "fffa196861d1f0d13ebe45aeec2ba60ee824ef64f76e819c8f96b895a433da0e",
+    "verified_review_files": 95,
+    "scope": "All seven displayed R108 complete native idles approved. Earlier R104/R105/R107 lamellar saber approvals retained. No approval of later riding, variants, sprites, runtime or game.",
+    "author_native_approved": true,
+    "installed": false
+  },
+  "native_banks": {
+    "scale": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Scale_Slow_Riding.blend",
+      "sha256": "36db20642da4560095b59e27a48ebd677d6a040ca174d3ace869dc4f843498fb",
+      "presets": [
+        "scale_saber_walk",
+        "scale_lance_walk"
+      ]
+    },
+    "lamellar": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Lamellar_Slow_Riding.blend",
+      "sha256": "cadbbb6690c441a7ce1e1666260a0e345aeeafa16f8ab90a8685eca8ec7ec2bd",
+      "presets": [
+        "lamellar_saber_walk",
+        "lamellar_lance_walk"
+      ]
+    }
+  },
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\review\\index.html",
+  "backup": {
+    "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r109\\Mameluke_R109_Slow_Riding_Review_Backup.zip",
+    "archive_sha256": "6c2c889c9349d9561847113f094ddddfd78b8a152c2e68dd644cbf1925653134",
+    "bytes": 566554113,
+    "input_bytes": 581579146,
+    "disk_free_before": 108101668864,
+    "members": 411,
+    "CRC_and_all_member_sha256_verified": true,
+    "author_review": "pending",
+    "installed": false
+  },
+  "self_review": {
+    "reviewer": "Sol (ChatGPT Codex), self-review; no independent reviewer",
+    "date": "2026-10-14",
+    "all_complete_loops_and_static_proofs_inspected": true,
+    "method": "Actually opened all four chronological unique decoded sheets, covering32 native phases in both cameras per action, and all four seven-view production proof sheets via view_image. Every second complete GIF cycle is also decoded and byte-identical to the first; all9 GIF timings/counts verified. Also opened native right-grip/right-side scale saber and first scale/lamellar quarter frames. This is frame-sequence inspection, not a claim of real-time playback or author approval.",
+    "inspected_sheets": {
+      "scale_saber_walk_unique_decoded.jpg": "c33ea01c7f2d506ad30ffb4be9a85274e4249ce765e7cd3dd35007007e04412a",
+      "scale_saber_walk_proofs.jpg": "db21a50817872ae6dd907f7cc9cb85795b32aaeae0c6d2e18f9a1d67de29961a",
+      "scale_lance_walk_unique_decoded.jpg": "d037c2a32d03460b9fd6a19cd821064d4219702e7d375215ba27aec41a8c00a8",
+      "scale_lance_walk_proofs.jpg": "22cba64dfaae3aa406fd7cedc09312170b27b4a3ad27aa6288a6007e6a00b213",
+      "lamellar_saber_walk_unique_decoded.jpg": "6b3145c2a95a926e4bf163df98bea7e74d8a2530c784b582ecf7b2c10f0b7d15",
+      "lamellar_saber_walk_proofs.jpg": "269c0e21790c53957ee73ce3a27ac8e5dea7f56790d5770aa800453048d9444b",
+      "lamellar_lance_walk_unique_decoded.jpg": "e3e9d721dae1e15e547662a79bac87247b9640a50dad7dc9e9c9efea7134e80a",
+      "lamellar_lance_walk_proofs.jpg": "1826c64946173dad35b120847182edec60a45003ba04e897dea78092d9ed223a"
+    },
+    "native_banks": {
+      "scale": "36db20642da4560095b59e27a48ebd677d6a040ca174d3ace869dc4f843498fb",
+      "lamellar": "cadbbb6690c441a7ce1e1666260a0e345aeeafa16f8ab90a8685eca8ec7ec2bd"
+    },
+    "raw_loop_images": 256,
+    "static_proofs": 28,
+    "individual_complete_GIFs": 8,
+    "unique_decoded_motion_phases_inspected": 256,
+    "total_individual_GIF_decoded_frames_verified": 512,
+    "combined_comparison_GIF": true,
+    "GIFs": {
+      "all_four.gif": {
+        "sha256": "019500df38a5d169f507f48f3f806bc56e0e3af9a2c32b472a3332f7e86d6a65",
+        "bytes": 4106069,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_lance_walk_game.gif": {
+        "sha256": "e839aeb7aea11b6c9e9a8d907584df40493d5a4e0502231334c11ce76a8a4c07",
+        "bytes": 1294117,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_lance_walk_quarter.gif": {
+        "sha256": "33884554bdbe7e1351b0d51532cb7ef74aef938a9ed47db867c4f22a1e50380d",
+        "bytes": 1357151,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_saber_walk_game.gif": {
+        "sha256": "471b604943873e33aba998bc9cd8beb2e7a5efb7e30b4474a3f803914ce86f1a",
+        "bytes": 2028735,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "lamellar_saber_walk_quarter.gif": {
+        "sha256": "10d5abaeb9e0f7077f21fdc795549f73d175e7e8868f57bf88476e1f5304c16e",
+        "bytes": 2129359,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_lance_walk_game.gif": {
+        "sha256": "1e99eb3f64fe23a8153604203d7bd303252215aead8734ebf0334bd9f253d917",
+        "bytes": 1323393,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_lance_walk_quarter.gif": {
+        "sha256": "8ac0795d27bd9ef52d1d7d82e49e2e93bcf091730360c561de23bdd04bb23f04",
+        "bytes": 1383563,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_saber_walk_game.gif": {
+        "sha256": "31b925024d2dd835a536d2d1416f68ca4843fc56a284d8aa132dc704cf5c76f5",
+        "bytes": 2099305,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      },
+      "scale_saber_walk_quarter.gif": {
+        "sha256": "f0e9f799ccce3d26b02d834263a56b9a735640379088080214812c1eeca9fa70",
+        "bytes": 2202771,
+        "decoded_frames": 64,
+        "duration_ms": 1600,
+        "second_cycle_identical_to_first": true
+      }
+    },
+    "observations": "Complete walking gait and joins read continuously in the chronological frames. Rider remains seated; hand grips, shield, held/stowed weapon and original outfit textures remain stable. Full horse and lance in frame. No new visible body separation, cuff gap or uncontrolled weapon drift in these views. Native source/saved checks support sampled binding and timing preservation.",
+    "remaining": "Original covered forearm/lining overlaps and scale underarm opening remain separately OPEN; source model is retained. Sampled geometry and static sequence review are not continuous/all-body collision certification. Final coats, all palette/team variants, eight exported facings and game playback remain unverified.",
+    "author_review": "pending",
+    "installed": false
+  },
+  "checks": "Four complete0.8-second actions;65 half-frame source and saved replay observations each;40 original finger controls, native rest/limits and original appearance protected.9 actual changed-cuff/whole equipped weapon samples per action.256 complete original-time loop images plus28 native multi-angle/grip proofs, actual decoded loop self-review. Current palette roles applied to original animated walking barding and saddle underlap.",
+  "limits": "Known covered forearm/lining overlaps and underarm opening remain separately OPEN. Sampled checks are not continuous/all-body clearance. Native approval is not atlas playback or in-game acceptance. Final coats, gallery, fast riding, combat/bow/death, export and game integration remain OPEN.",
+  "author_review": "pending",
+  "installed": false,
+  "game_or_desktop_used": false
+}
