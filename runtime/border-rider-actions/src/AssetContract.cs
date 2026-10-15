@@ -30,6 +30,11 @@ namespace ByzantineBorderRiderActions
      if(BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()!=p[0])throw new InvalidDataException("Changed Border Rider asset: "+p[1]);
    }
    if(seen.Count<100)throw new InvalidDataException("Incomplete asset hash manifest.");
+   foreach(string file in Directory.GetFiles(root,"*",SearchOption.AllDirectories))
+   {
+    string relative=file.Substring(root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar).Length+1).Replace('\\','/');
+    if(relative!="sha256.tsv"&&!seen.Contains(relative))throw new InvalidDataException("Unhashed Border Rider asset: "+relative);
+   }
   }
   internal static List<Row> Table(string text,int phases,List<(int W,int H)> sizes)
   {

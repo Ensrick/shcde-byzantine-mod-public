@@ -24,6 +24,9 @@ internal static class LifecycleChecks{
   File.WriteAllText(Path.Combine(assets,"layer-contract.tsv"),layerContract.Replace("upper_pixels_in_lower\t0","upper_pixels_in_lower\t1"));bool leakRejected=false;try{AssetContract.VerifyLayerContract(assets);}catch(InvalidDataException){leakRejected=true;}Yes(leakRejected,"production refuses a layer contract with duplicate upper pixels");
   File.WriteAllText(Path.Combine(assets,"layer-contract.tsv"),layerContract);
   string fakePreview=typeof(Fixture).Assembly.Location;string hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(fakePreview))).ToLowerInvariant();File.WriteAllText(Path.Combine(assets,"preview.sha256"),hash);
+  void Hashes()=>File.WriteAllText(Path.Combine(assets,"sha256.tsv"),string.Join("\n",Directory.GetFiles(assets,"*",SearchOption.AllDirectories).Where(p=>!p.EndsWith("sha256.tsv")).Select(p=>$"{Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant()}\t{Path.GetRelativePath(assets,p).Replace('\\','/')}"))+"\n");
+  Hashes();bool noVariants=false;try{new ArtBank(assets);}catch(FileNotFoundException e){noVariants=e.FileName.EndsWith("variant-contract.tsv");}Yes(noVariants,"hash-valid complete base-only package cannot activate the variant runtime");
+  VariantFixture.Populate(assets);
   File.WriteAllText(Path.Combine(assets,"sha256.tsv"),string.Join("\n",Directory.GetFiles(assets,"*",SearchOption.AllDirectories).Where(p=>!p.EndsWith("sha256.tsv")).Select(p=>$"{Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant()}\t{Path.GetRelativePath(assets,p).Replace('\\','/')}"))+"\n");
   var log=new BepInEx.Logging.ManualLogSource();Fixture.Init();spriteLoader.instance=null;
   // Match production's assembly-adjacent art layout, then call the real Awake
@@ -79,7 +82,12 @@ internal static class LifecycleChecks{
   unit.r_UnitChimp=(eChimps)74;GameUnitManagerAPI.Instance.Set(1,unit);c.image1=c.image2=132;unit.r_AttackingUnitId=2;GameUnitManagerAPI.Instance.Set(1,unit);GameUnitManagerAPI.Instance.Set(2,new(){r_HeightElevation=40});Texture2D.FailNext=true;PaintBoth();Yes(log.Messages.Any(x=>x.Contains("frame refused")),"missing/bad texture fails closed and logs once");
   SpriteMapping.PostStock=(r,file,image)=>r.sprite=new(){name="AnotherMod"};PaintBoth();Yes(c.sprRenderer.sprite.name=="AnotherMod","another mod's sprite is retained");Fixture.Init();
   Fixture.Ghost1=new();Fixture.Ghost2=new();Fixture.Armed=true;SpriteMapping.SetBodySprite(Fixture.Ghost1,199,1204,1,false,0,0);SpriteMapping.SetBodySprite(Fixture.Ghost2,194,1204,1,false,0,0);Step();Yes(Fixture.Ghost1.sprite.name.StartsWith("BR_R138_")&&!Fixture.Ghost1.sprite.Destroyed,"paired ghost retained in cache");Fixture.Armed=false;Step();Yes(Fixture.Ghost1.sprite.name=="Stock"&&Fixture.Ghost2.sprite.name=="Stock","both disarmed ghosts restore without an extra native paint");
-  var bank=new ArtBank(assets);var loaded=bank.Get("moving_aim_0");var corrected=bank.Sprite(loaded,1,3,2);Yes(corrected.pivot.x==-1.5f&&corrected.pivot.y==-1.5f,"production pivot seat translation");loaded.Bytes=1024L*1024*1024;bank.Trim(new(){"moving_aim_0"});Yes(!corrected.Destroyed,"no eviction of active sprites");bank.Trim(new());Yes(corrected.Destroyed,"unused textures evicted");bank.Dispose();
+  var bank=new ArtBank(assets);var loaded=bank.Get("moving_aim_0");var corrected=bank.Sprite(loaded,1,3,2);Yes(corrected.pivot.x==-1.5f&&corrected.pivot.y==-1.5f,"production pivot seat translation");loaded.Bytes=1024L*1024*1024;bank.Trim(new(){"moving_aim_0"});Yes(!corrected.Destroyed,"no eviction of active sprites");bank.Trim(new());Yes(corrected.Destroyed,"unused textures evicted");
+  var lowers=new HashSet<ArtBank.Loaded>();var uppers=new HashSet<ArtBank.Loaded>();
+  for(int coat=0;coat<6;coat++)for(int shield=0;shield<7;shield++)
+  {var appearance=new Appearance(coat,shield);var lower=bank.Get("riding",0,appearance);var upper=bank.Get("riding",1,appearance);lowers.Add(lower);uppers.Add(upper);Yes(lower.Sprites[1]==null&&upper.Sprites[0]==null,"each appearance cache loads its requested layer only");}
+  Yes(lowers.Count==6&&uppers.Count==7,"all42 combinations reuse exactly13 independent layer banks, not42 full duplicated banks");
+  bank.Dispose();
   Console.WriteLine($"PASS {count} production initialization/bridge/output/lifecycle checks. Boundaries: fake Unity/MonoMod dispatch/native unit store; actual production source unchanged. Real game activation/appearance pending author.");
  }
 }

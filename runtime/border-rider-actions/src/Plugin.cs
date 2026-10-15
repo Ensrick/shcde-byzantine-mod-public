@@ -11,7 +11,7 @@ using System.Reflection;
 using UnityEngine;
 namespace ByzantineBorderRiderActions
 {
- [BepInPlugin("ByzantineBorderRiderActions","Border Rider approved action bank","0.1.2")]
+ [BepInPlugin("ByzantineBorderRiderActions","Border Rider approved action bank","0.1.3")]
  [BepInDependency("000shcdese")]
  [BepInDependency("ByzantinePreview")]
  [BepInDependency("ByzantineUnits",BepInDependency.DependencyFlags.SoftDependency)]
@@ -28,6 +28,7 @@ namespace ByzantineBorderRiderActions
  {
   private delegate void Paint(SpriteRenderer renderer,int file,int image,int colour,bool alternate,int chop,int transparency);
   private static Paint original;private static Hook hook;private static ArtBank bank;private static PreviewBridge bridge;
+  private static VariantRuntime variants;
   private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready,pairDirty;private static double scanned=-1;
   private static readonly HashSet<string> messages=new HashSet<string>();
   private static readonly HashSet<int> seenUnits=new HashSet<int>();
@@ -35,7 +36,7 @@ namespace ByzantineBorderRiderActions
   private static long cameraPasses,cameraMatches,cameraLost;
   private const double LiftSeconds=76.0/30;
   private sealed class Clock{internal int Kind=-1,NativePhase=-1,ShotPhase=-1,LastTick=-1;internal double Idle,Changed,ShotChanged;internal bool Lift,SelectionSeen,Selected;}
-  private sealed class Bound{internal int Id,Global,File,Image,Colour,Chop,Transparency,Phase,Facing,SeatPhase;internal bool Alternate,Ghost;internal Chimp Chimp;internal string Action;internal Sprite Sprite;}
+  private sealed class Bound{internal int Id,Global,File,Image,Colour,Chop,Transparency,Phase,Facing,SeatPhase,Coat,Shield;internal bool Alternate,Ghost;internal Chimp Chimp;internal string Action,CacheKey;internal Sprite Sprite;}
   private static readonly Dictionary<int,Clock> clocks=new Dictionary<int,Clock>();
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
   internal static void Begin(ManualLogSource logger,string directory)
@@ -54,13 +55,15 @@ namespace ByzantineBorderRiderActions
     {
      if(spriteLoader.instance==null || !spriteLoader.instance.spritesLoaded || Shader.Find("Unlit/TeamColour")==null){if(messages.Add("waiting"))log.LogInfo("[BR_R138] driver alive; waiting for native sprites/shader");return;}
      AssetContract.VerifyLayerContract(root);bank=new ArtBank(root);
+     variants=new VariantRuntime(bridge,engineLock,log);
      MethodInfo method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;
      Camera.onPreCull+=BeforeCamera;Camera.onPostRender+=AfterCamera;
      log.LogInfo("[BZSTAT] writer-registry writer=BorderRiderActions category=per-unit-art identity=saved-Preview-global stock=excluded nativeWrites=none");
      log.LogInfo("[BZSTAT] profile writer=BorderRiderActions clock=public-map-ticks/40 shot-gait=independent layers=paired owner=actual-player");
-     log.LogInfo("[BR_R138] art-route-ready version=0.1.2 actions=29 horse-aim=64 standing+moving exact saved identity; base=Bay/ChiRho; no gameplay/state writes; complete current assets and author QA are separate gates");
+     log.LogInfo("[BR_R138] art-route-ready version=0.1.3 actions=29 horse-aim=64 standing+moving exact saved identity; coats=6 shields=7 saved=choices+independent-pools; no native writes; complete current assets and author QA are separate gates");
     }
+    variants.Sync();
     if(Time.realtimeSinceStartup-scanned>=1 || scanned<0)
     {
      scanned=Time.realtimeSinceStartup;
@@ -88,7 +91,7 @@ namespace ByzantineBorderRiderActions
     }
     var alive=new HashSet<int>(bound.Values.Select(b=>b.Global));
     foreach(int global in clocks.Keys.Where(g=>!alive.Contains(g)).ToArray())clocks.Remove(global);
-    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.Action)));
+    bank.Trim(new HashSet<string>(bound.Values.Select(b=>b.CacheKey)));
     pairDirty=false;
    }
    catch(Exception e){Fail(e);}
@@ -110,7 +113,7 @@ namespace ByzantineBorderRiderActions
     if(!renderer.isVisible)continue; // Offscreen assignment is not a successful draw observation.
     string key=b.Global+":"+b.Action+":"+b.File+":"+match;
     if(cameraSamples.Count>=64||!cameraSamples.Add(key))continue;
-    log.LogInfo("[BZSTAT] readback writer=BorderRiderActions unit="+b.Id+" global="+b.Global+" bank="+b.Action+" layer="+b.File+" phase="+b.Phase+" facing="+b.Facing+" seat="+b.SeatPhase+" nativeImage="+b.Image);
+    log.LogInfo("[BZSTAT] readback writer=BorderRiderActions unit="+b.Id+" global="+b.Global+" bank="+b.Action+" layer="+b.File+" phase="+b.Phase+" facing="+b.Facing+" seat="+b.SeatPhase+" nativeImage="+b.Image+" coat="+VariantCatalog.Coats[b.Coat]+" shield="+VariantCatalog.Shields[b.Shield]);
     log.LogInfo("[BZSTAT] observed-outcome writer=BorderRiderActions global="+b.Global+" observation=post-camera-assignment match="+match+" rendererVisible="+renderer.isVisible+" pixelAppearance=author-QA");
    }
    if(messages.Add("camera-counters"))log.LogInfo("[BZSTAT] counters writer=BorderRiderActions cameraPasses="+cameraPasses+" assignedMatches="+cameraMatches+" assignedLost="+cameraLost+" sampleCap=64; offscreen and unsampled are unknown");
@@ -167,7 +170,9 @@ namespace ByzantineBorderRiderActions
       draw=new Draw("spear_lift",Math.Min(76,(int)Math.Floor((now-clock.Idle)*30)),draw.Facing);
      if(kind==3 && bridge.Cheer(Time.realtimeSinceStartup,out double cheerSeconds))draw=new Draw("cheer",Math.Min(47,(int)Math.Floor(cheerSeconds*12)),draw.Facing);
     }
-    int layer=file==199?0:1;ArtBank.Loaded loaded=bank.Get(draw.Action);
+    Appearance appearance=default;
+    if(!ghost&&!variants.TryAppearance(id,global,out appearance)){bound.Remove(renderer);return;}
+    int layer=file==199?0:1;ArtBank.Loaded loaded=bank.Get(draw.Action,layer,appearance);
     Row row=loaded.Track.Rows[layer][draw.Slot];Sprite s=bank.Sprite(loaded,layer,draw.Slot,lowerPhase);
     // The native horse palette is coat colour, not team colour. Both private
     // layers instead receive the rider palette for the actual owner and its
@@ -175,8 +180,8 @@ namespace ByzantineBorderRiderActions
     int remapped=owner>=0&&owner<=8?SpriteMapping.remapColours[owner]:owner;
     spriteLoader.instance.GetGMMaterial((Enums.GM)194,remapped,chop,out Color tint,transparency);
     renderer.sprite=s;renderer.sharedMaterial=loaded.Materials[layer][row.Page][chop>0?Math.Min(6,chop/4):0];renderer.color=tint;
-    bound[renderer]=new Bound{Id=id,Global=global,Chimp=c,File=file,Image=image,Colour=colour,Alternate=alternate,Ghost=ghost,Chop=chop,Transparency=transparency,Action=draw.Action,Sprite=s,Phase=draw.Phase,Facing=draw.Facing,SeatPhase=lowerPhase};
-    if(!ghost&&seenUnits.Count<64&&seenUnits.Add(global))log.LogInfo("[BZSTAT] first-sight writer=BorderRiderActions unit="+id+" global="+global+" owner="+owner+" nativeLower="+c.image1+" nativeUpper="+c.image2+" bank="+draw.Action);
+    bound[renderer]=new Bound{Id=id,Global=global,Chimp=c,File=file,Image=image,Colour=colour,Alternate=alternate,Ghost=ghost,Chop=chop,Transparency=transparency,Action=draw.Action,CacheKey=loaded.Key,Coat=appearance.Coat,Shield=appearance.Shield,Sprite=s,Phase=draw.Phase,Facing=draw.Facing,SeatPhase=lowerPhase};
+    if(!ghost&&seenUnits.Count<64&&seenUnits.Add(global))log.LogInfo("[BZSTAT] first-sight writer=BorderRiderActions unit="+id+" global="+global+" owner="+owner+" nativeLower="+c.image1+" nativeUpper="+c.image2+" bank="+draw.Action+" coat="+VariantCatalog.Coats[appearance.Coat]+" shield="+VariantCatalog.Shields[appearance.Shield]);
     if(messages.Add(draw.Action))log.LogInfo("[BR_R138] first-action="+draw.Action+" global="+global+" owner="+owner);
    }
    catch(Exception e){if(messages.Add("paint:"+e.GetType().Name))log.LogError("[BR_R138] frame refused; existing Preview frame kept: "+e);}
@@ -201,6 +206,7 @@ namespace ByzantineBorderRiderActions
    foreach(var pair in bound.ToArray())if(pair.Key!=null && ReferenceEquals(pair.Key.sprite,pair.Value.Sprite))
    {try{Restore(pair.Key,pair.Value);}catch(Exception restore){restored=false;log.LogError("[BR_R138] restoration refused: "+restore.Message);}}
    bound.Clear();clocks.Clear();
+   try{variants?.Dispose();variants=null;}catch(Exception saveCleanup){log.LogError("[BR_R138] appearance save cleanup refused: "+saveCleanup.Message);}
    // Retain delegates/assets if unhooking fails, so no renderer references freed textures.
    Camera.onPreCull-=BeforeCamera;Camera.onPostRender-=AfterCamera;
    try{hook?.Dispose();hook=null;original=null;if(restored){bank?.Dispose();bank=null;}}catch(Exception dispose){log.LogError("[BR_R138] cleanup retained assets: "+dispose.Message);}

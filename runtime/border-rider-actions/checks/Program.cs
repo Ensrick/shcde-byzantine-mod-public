@@ -1,5 +1,6 @@
 using Mono.Cecil;
 var game = args[0];
+if(game=="r166-variants"){R166VariantChecks.Run();return;}
 if(game=="r164"){R164Checks.Run(args[1]);return;}
 if(game=="r164-playback"){R164Playback.Write(args[1]);return;}
 if(game=="playback"){PlaybackPlan.Write(args[1]);return;}

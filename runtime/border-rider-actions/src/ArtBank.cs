@@ -16,7 +16,7 @@ namespace ByzantineBorderRiderActions
   }
   internal sealed class Loaded
   {
-   internal Track Track;internal double Used;internal long Bytes;
+   internal Track Track;internal string Key;internal double Used;internal long Bytes;
    internal readonly List<UnityEngine.Object> Objects=new List<UnityEngine.Object>();
    internal readonly Sprite[][] Sprites={null,null};
    internal readonly Material[][][] Materials={null,null};
@@ -26,6 +26,7 @@ namespace ByzantineBorderRiderActions
   private readonly string root;
   private readonly Dictionary<string,Track> tracks=new Dictionary<string,Track>();
   private readonly Dictionary<string,Loaded> cache=new Dictionary<string,Loaded>();
+  private readonly VariantCatalog variants;
   internal ArtBank(string root)
   {
    this.root=root;AssetContract.VerifyHashes(root);
@@ -54,30 +55,41 @@ namespace ByzantineBorderRiderActions
    }
    foreach(var t in tracks.Values.Where(t=>t.Name.StartsWith("moving_aim_")||t.Name.StartsWith("standing_aim_")))
     for(int f=0;f<8;f++)for(int phase=0;phase<t.Phases;phase++)if(!anchorKeys.Contains(t.Name+":"+phase+":"+f))throw new InvalidDataException("Missing moving-shot seat anchor.");
+   variants=new VariantCatalog(root,tracks.Values);
   }
   private string Dir(string action,int layer)=>Path.Combine(root,action,layer==0?"lower":"upper");
   internal int Phases(string action)=>tracks[action].Phases;
   internal Loaded Get(string action)
+   =>Load(action,action,-1,default);
+  internal Loaded Get(string action,int layer,Appearance appearance)
   {
-   if(cache.TryGetValue(action,out Loaded l)){l.Used=Time.realtimeSinceStartup;return l;}
-   Track t=tracks[action];l=new Loaded{Track=t,Used=Time.realtimeSinceStartup};
+   if(layer<0||layer>1)throw new ArgumentOutOfRangeException(nameof(layer));
+   string variant=layer==0?VariantCatalog.Coats[appearance.Coat]:VariantCatalog.Shields[appearance.Shield];
+   return Load(action,VariantCatalog.Key(action,layer,variant),layer,appearance);
+  }
+  private Loaded Load(string action,string key,int onlyLayer,Appearance appearance)
+  {
+   if(cache.TryGetValue(key,out Loaded l)){l.Used=Time.realtimeSinceStartup;return l;}
+   Track t=tracks[action];l=new Loaded{Track=t,Key=key,Used=Time.realtimeSinceStartup};
    try
    {
     Shader shader=Shader.Find("Unlit/TeamColour");if(shader==null)throw new InvalidOperationException("Native TeamColour shader not ready.");
     for(int layer=0;layer<2;layer++)
     {
+     if(onlyLayer>=0&&layer!=onlyLayer)continue;
+     string dir=onlyLayer<0?Dir(action,layer):variants.Directory(action,layer,appearance);
      l.Sprites[layer]=new Sprite[t.Phases*8];l.Materials[layer]=new Material[t.Sizes[layer].Count][];
      var colors=new Texture2D[t.Sizes[layer].Count];
      for(int page=0;page<colors.Length;page++)
      {
-      Texture2D c=Texture(Path.Combine(Dir(action,layer),$"page{page}.png"));l.Objects.Add(c);
-      Texture2D m=Texture(Path.Combine(Dir(action,layer),$"page{page}_m.png"));l.Objects.Add(m);colors[page]=c;
+      Texture2D c=Texture(Path.Combine(dir,$"page{page}.png"));l.Objects.Add(c);
+      Texture2D m=Texture(Path.Combine(dir,$"page{page}_m.png"));l.Objects.Add(m);colors[page]=c;
       l.Bytes+=(long)c.width*c.height*8;var mats=new Material[7];
       for(int level=0;level<7;level++){var mat=new Material(shader){hideFlags=HideFlags.HideAndDontSave};mat.SetTexture("_TeamMask",m);mat.SetFloat("_SpriteCutoff",level==0?0:(level+4f)/20);mats[level]=mat;l.Objects.Add(mat);}l.Materials[layer][page]=mats;
      }
      foreach(Row r in t.Rows[layer]){Sprite sprite=Make(colors[r.Page],r,Vector2.zero);l.Sprites[layer][r.Slot]=sprite;l.Objects.Add(sprite);}
     }
-    cache.Add(action,l);return l;
+    cache.Add(key,l);return l;
    }
    catch{l.Destroy();throw;}
   }
