@@ -1,0 +1,27 @@
+{
+  "schema": "border-rider-r166-source-checks/1",
+  "source_commit": "dd84c3d9cc97a51d3b8d4edc2e009bac32fb22b2",
+  "checked_utc": "2026-10-15T02:35:06.853190+00:00",
+  "version": "0.1.3",
+  "dll_sha256": "bf1f98ed0983f66881699e6a41a2a6a3035b9fdc70ab29a7305eda5465e46a91",
+  "checks": {
+    "abi.json": "2dfce360216a0bcce56b5e343734fbb3e519bab134dc77c0d67f9228f9942050",
+    "abi.txt": "168140ea64ec29a8e88a2e5113b3274d9be3c049ebba824d2d81e018624262ea",
+    "build.txt": "2842ddfec9682bf482b0885f01fa44858e1157503c09cc34c5c5838abdbd9c51",
+    "currency.json": "02ecdcc6aeb686233c5ba7d0be452f23df9b8c6397b052f349420b29d9178c79",
+    "currency.txt": "a73b2d594330c85dc017820d0f12aa4665eaf2ef0b43a8b7be660b0d32eb7769",
+    "lifecycle.txt": "b67e028a5054cac06d0657a532ecf06af97231be98be09f97dcfee55cf1b08b3",
+    "metadata-routing.txt": "699f8d95c80f4c2bd6f5a59b60f11f1f69543f78d603f5820ad5d44e7d79ae48",
+    "promotion-checks.json": "3e7b2729d9bb9d36c05163625c712c6f5d6808ef59422e7e3b3beae824f55cc6",
+    "promotion-checks.txt": "75318a5e2d0b6be35ab0dd8dc8aa7ab030cc7f15d41d3d4597483fc92e5c31e5",
+    "variant-runtime.txt": "6800e6b66693087ad11426abb873fcd347fd0a5cf55f9f1174fd87f7299d3367",
+    "variant-state.txt": "2abde0eefdba8a15b80df90e9fe3c32a11affc0763306d79916d1777cbbc9749"
+  },
+  "protected_installed_files": 180,
+  "protected_installed_unchanged": true,
+  "review": "self-audit; named fake native/archive/Unity boundaries; actual installed metadata and ABI inspected",
+  "native_variant_export_proven": false,
+  "full_art_package": false,
+  "installed": false,
+  "game_started": false
+}

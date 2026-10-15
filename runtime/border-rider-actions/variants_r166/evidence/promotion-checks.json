@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "complete377-entry synthetic structure accepted",
+    "base-only runtime0.1.2 refused",
+    "missing horse layer refused",
+    "duplicate shield layer refused",
+    "missing approved shield key refused",
+    "unchanged appearance placeholder refused",
+    "outside/cross-unit path refused",
+    "incomplete export refused",
+    "changed pivots refused",
+    "changed color page refused",
+    "changed mask refused",
+    "missing mask page refused",
+    "runtime/manifest selector divergence refused"
+  ],
+  "count": 13,
+  "synthetic_fixture": true,
+  "actual_export_or_pixels_proven": false,
+  "complete_structure": {
+    "actions": 29,
+    "coat_options": 6,
+    "shield_options": 7,
+    "independent_layer_entries": 377,
+    "combinations_per_action": 42,
+    "installed": false
+  },
+  "installed": false
+}

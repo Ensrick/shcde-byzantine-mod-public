@@ -1,0 +1,30 @@
+{
+  "schema": "border-rider-r166-queue-start/1",
+  "recorded_utc": "2026-10-15T02:36:27.202958+00:00",
+  "source_commit": "dd84c3d9cc97a51d3b8d4edc2e009bac32fb22b2",
+  "worker_pid": 45336,
+  "state": "waiting-for-complete-base",
+  "live_progress": "art/border_rider/production/r166/_work/progress.json",
+  "plan_sha256": "ee6b51a72a2125ed05bf37964721d9d897f098f1ea1b7ccdd3beefe5247e5b55",
+  "complete_variant_jobs": 0,
+  "expected_variant_jobs": 319,
+  "base_queue_snapshot": {
+    "schema": "border-rider-r165-capacity-queue/1",
+    "worker_pid": 53188,
+    "started_utc": "2026-10-15T01:51:48.853554+00:00",
+    "attempts": 0,
+    "capacity_archives": [
+      "art/border_rider/production/r165/_work/capacity_stops/moving_aim_1_raw_20261014-205148"
+    ],
+    "installed": false,
+    "required_available_memory_bytes": 8589934592,
+    "stable_seconds": 30,
+    "state": "waiting-for-capacity",
+    "available_memory_bytes": 4258369536,
+    "consecutive_capacity_seconds": 0,
+    "export_worker_pid": null,
+    "updated_utc": "2026-10-15T02:36:25.189344+00:00"
+  },
+  "note": "Dated actual startup snapshot; consult live paths/PIDs for current state. Waiting is not active native rendering.",
+  "installed": false
+}
