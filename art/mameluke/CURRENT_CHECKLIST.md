@@ -1,4 +1,4 @@
-# Mameluke — current work, 2026-10-14
+# Mameluke — current work, 2026-10-15
 
 This is the current summary. `TRACKER.md` retains detailed history; dated receipts
 and approval records remain the authority for each source/action. Parent work item:
@@ -35,7 +35,7 @@ and approval records remain the authority for each source/action. Parent work it
   and28 angle/grip proofs are rendered and self-reviewed. Read design_r109/
   CURRENT_REVIEW.json and SELF_REVIEW.json. Exact scoped verdict is in
   design_r109/AUTHOR_APPROVAL_2026-10-14.json; old pending receipts stay frozen.
-- [ ] R110: current-outfit full-speed saber/lance on scale/lamellar is ready for author review.
+- [x] R110: current-outfit full-speed saber/lance on scale/lamellar is author approved2026-10-15.
   Reuse coordinated R76/R84 gallop and26 complete native horse/armor/tack surfaces
   with current palette roles. Preserve original fists/meshes/limits. Native cuff
   fit passes: scale2.5-degree native wrist roll; lamellar exact source wrist with
@@ -43,10 +43,16 @@ and approval records remain the authority for each source/action. Parent work it
   candidate/saved half phases and9 saved26-surface/cuff/weapon observations per
   action pass; complete original-time production loops and28 angle/grip proofs
   plus matched cuff close-up self-reviewed. See design_r110/CURRENT_REVIEW.json.
-  Author motion/equipment verdict remains pending. New waist-trim/sash fit is
-  observed OPEN in scale frame9, recorded in design_r110/OPEN_WAIST_FIT.json.
+  Exact approval: design_r110/AUTHOR_APPROVAL_2026-10-15.json. Author accepts the
+  shown scale appearance. Original scale-frame9 waist-trim/sash finding stays
+  preserved in OPEN_WAIST_FIT.json; no geometric correction claimed. Recheck at
+  pre-export outfit inspection; it does not block this accepted motion review.
 
 ## Next, one reviewable change at a time
+
+**Immediate next:** current-outfit melee, preserving R69 saber cuts and resolving
+R66/R67 lance-thrust approval evidence. Preview complete attacks/recoveries on
+both outfits before proceeding to mounted bow, deaths/cheer and the full gallery.
 
 1. **Local lamellar fit:** shown R103 cuff fit approved; read
    `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. Original side underarm opening
@@ -103,7 +109,7 @@ action. They prevent stale summary rows from sending us back to redo good motion
 | Saber/lance attentive idles | R77/R78 approved | R105 lamellar saber and R108 remaining style/loadout author approved2026-10-14 |
 | Looking-around saber rest | R107 approved | Lamellar source and R108 scale saber author approved2026-10-14 |
 | Saber/lance slow walk | R82/R83 approved | R109 four current-outfit/loadout natives author approved2026-10-14; R98 fitted carrier preserved |
-| Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives ready for author review; local waist fit remains open |
+| Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives author approved2026-10-15; original waist finding preserved for pre-export inspection |
 | Saber descending/upward cuts | R69 approved | Open |
 | Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | Approval evidence/review and adoption remain open |
 | Ordinary/arrow death, saber/lance | R70–R73 approved | Open |

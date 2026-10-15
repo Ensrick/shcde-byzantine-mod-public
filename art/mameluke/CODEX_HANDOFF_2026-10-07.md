@@ -1,6 +1,15 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Current R110 — full-speed riding,2026-10-14
+## R110 author approval —2026-10-15
+
+Author: “It all looks good. The scale looks good. What else?” All four shown
+full-speed native clips and scale appearance accepted; exact verified inputs in
+design_r110/AUTHOR_APPROVAL_2026-10-15.json. Historical pending receipts below
+remain frozen. Waist finding accepted as shown, not geometrically fixed; preserve
+and recheck before export. Next is current-outfit saber/lance melee, using the
+existing complete sources rather than recreating them. Whole unit/game remains OPEN.
+
+## Historical R110 preparation — full-speed riding,2026-10-14
 
 Author approves all four R109 slow-riding combinations and requests full-speed
 riding for both armor styles and weapon loadouts. Read exact R109 approval file;
