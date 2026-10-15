@@ -1,0 +1,40 @@
+"""Reconstruct exact pre-scope-change code bytes against the prior peer receipt."""
+from pathlib import Path
+import hashlib
+import json
+
+OWN = Path(__file__).resolve().parent
+receipt = json.loads((OWN / 'review_code/REVIEW_RECEIPT.json').read_text(encoding='utf-8-sig'))
+replacements = {
+    'prepare_native.py': [
+        ("            visible_final_hash = n.actor_hash(visible, [])\n", ""),
+        ("                held_hash = n.actor_hash(visible, [])\n                c.require(held_hash == visible_final_hash and np.array_equal(n.binding_transform(), transforms[-1]),",
+         "                held_hash = n.actor_hash(visible, rigs)\n                c.require(held_hash == expected[-1] and np.array_equal(n.binding_transform(), transforms[-1]),"),
+        ("                terminal_holds.append({'frame': hold_frame, 'actual_visible_actor_sha256': held_hash,\n                                       'actual_all4rigs_actor_sha256': n.actor_hash(visible, rigs),\n                                       'scope': 'All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop.'})",
+         "                terminal_holds.append({'frame': hold_frame, 'actual_sha256': held_hash})"),
+    ],
+    'solve_native.py': [
+        ("            visible_final_hash = n.actor_hash(visible, [])\n", ""),
+        ("                c.require(n.actor_hash(visible, []) == visible_final_hash and np.array_equal(n.binding_transform(), data['transforms'][-1]),\n                          'Saved one-shot visible actor/binding hold differs:'+str(hold_frame))",
+         "                c.require(n.actor_hash(visible, rigs) == expected[-1], 'Saved one-shot actor hold differs:'+str(hold_frame))"),
+        ("                saved_terminal_holds.append({'frame': hold_frame, 'actual_visible_actor_sha256': visible_final_hash,\n                                            'actual_all4rigs_actor_sha256': n.actor_hash(visible, rigs), 'actual_full_shell_identical_to_end': True,\n                                            'scope': 'All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop.'})",
+         "                saved_terminal_holds.append({'frame': hold_frame, 'actual_actor_sha256': expected[-1], 'actual_full_shell_identical_to_end': True})"),
+    ],
+}
+out = OWN / 'overstrict_terminal_v1'; out.mkdir(exist_ok=False)
+records = []
+for name, pairs in replacements.items():
+    text = (OWN / name).read_text(encoding='utf-8')
+    for before, after in pairs:
+        assert text.count(before) == 1, ('Exact original reconstruction substitution missing', name)
+        text = text.replace(before, after)
+    raw = text.encode('utf-8')
+    expected = receipt['reviewed_files_sha256'][str(OWN / name)]
+    assert hashlib.sha256(raw).hexdigest() == expected, ('Old peer-reviewed bytes not reconstructed', name)
+    (out / name).write_bytes(raw)
+    records.append({'file': str(out / name), 'sha256': expected})
+(out / 'PRESERVATION.json').write_text(json.dumps({'status': 'EXACT PRIOR CODE RETAINED; unlaunched terminal preflight was overstrict for hidden reference rigs',
+                                                 'native_runs': 0, 'authority': str(OWN / 'review_code/REVIEW_RECEIPT.json'),
+                                                 'authority_sha256': hashlib.sha256((OWN / 'review_code/REVIEW_RECEIPT.json').read_bytes()).hexdigest(),
+                                                 'files': records}, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(records))

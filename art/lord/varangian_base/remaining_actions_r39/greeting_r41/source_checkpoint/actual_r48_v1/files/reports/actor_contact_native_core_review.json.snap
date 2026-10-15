@@ -1,0 +1,63 @@
+{
+  "schema": "lord_r47_native_core_peer_review/1",
+  "status": "CLEAR_BOUNDED_READ_ONLY_PRODUCTION_REVIEW",
+  "reviewer": "cape_attachment_review_r36",
+  "production_sha256": {
+    "build_chunk.py": "704c81c821b124831df4ea2509779c2b68b96bc903ac339a96eab7023c71f529",
+    "capture_chunk.py": "c8671c03aff2929af9717dbec97540a4c76b9fc62047ad2cac1005c9b4ce4ee6",
+    "contracts.py": "450deba1d44db00071b9691189c22a4bea9a7faeecb19a82e9935660f346a991",
+    "run_chunk.py": "56713ea69e42d3aa4a9a04e597e22e0fd530ccf7a71db74785343c8a9edf8733",
+    "prepare_chunks.py": "b5b12ebd04f5debab857511aa169848c7e89f9ea54b389b814b455d606aafd23",
+    "aggregate.py": "d0058f2c8ca6dfec6e5616bfcb3f485f72ed4cdf58c41d78842b8f5858a07d4a"
+  },
+  "separation_helper_sha256": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750",
+  "offline_fixture": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_offline_r1\\REVIEW.json",
+    "sha256": "5b7eda76b20ab6f90e2a8182796b1f37f0fa49fee944ce241d022947df83df0e",
+    "checks": 75,
+    "scope": "Builder fixtures inspected and rehashed; not rerun by this reviewer. Native API/BVH stand-ins and packing/control-flow only."
+  },
+  "findings": {
+    "original_evaluate_AST_exact_after_removing_declared_additions": true,
+    "only_collector_len_lt2_negative_branch_and_conditional_publication_added": true,
+    "all_original_holding_body_head_guards_retained": true,
+    "shared_positive_negative_exact_budget": {
+      "attempts": 10000,
+      "total_seconds_lt": 30,
+      "per_attempt_seconds_lt": 0.5
+    },
+    "actual_old_clean_freeze_chunk_resource_hash_pins_checked": 7,
+    "retained_source_map_sizes": [
+      650,
+      650,
+      650,
+      665,
+      665,
+      665,
+      665
+    ],
+    "original650maps_preserved_in665": true,
+    "source_and_candidate_unchanged_in_plan": true,
+    "required_domain": {
+      "clean_jobs": 14,
+      "unique_owned_samples": 565,
+      "actual_samples": 578,
+      "duplicate_contexts": 13
+    },
+    "aggregate_all13_exact_boundary_tests_preserved": true,
+    "actual_context399": {
+      "holding_witnesses": 1009,
+      "all_intersection_counts": 2,
+      "all_holding_allowed": true,
+      "no_empty_new_candidate_field": true
+    }
+  },
+  "limits": [
+    "No native launch, model save, scene probe, source edit or mathematical proof reimplementation.",
+    "Recorded original7 clean resources and fixed pins checked; new7 clean native results and actual13-context complete565 aggregation remain required.",
+    "Same native/source/resource/pin/physical guards remain mandatory; offline fixtures do not establish native geometry clearance.",
+    "Cloth, saved cloth audit, full media, visual review, author acceptance and game/export remain pending."
+  ],
+  "new_native_launches": 0,
+  "source_edits": 0
+}

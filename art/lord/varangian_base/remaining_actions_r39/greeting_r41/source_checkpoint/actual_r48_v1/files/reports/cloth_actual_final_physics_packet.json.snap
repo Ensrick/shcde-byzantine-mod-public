@@ -1,0 +1,285 @@
+{
+  "schema": "lord_r41_greeting_cloth_packet/1",
+  "status": "SCOPED_SAVED_GEOMETRY_PASS_MEDIA_AUTHOR_PENDING",
+  "collected_utc": "2026-10-15T04:46:06.948055+00:00",
+  "artifacts": {
+    "actor_receipt": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
+      "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
+    },
+    "actor_binding": {
+      "path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\ACTOR_BINDING.json",
+      "sha256": "2326961b1e2f9e328bf1d5fc1aacbf8731984ad8cf655361b28f58391952484a"
+    },
+    "source": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+      "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+    },
+    "candidate": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+      "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+    },
+    "raw": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\native_samples.npz",
+      "sha256": "7286124b8a1899f4997b6279ba050e35a8d548d5c2fb26df2dc4bfc47d0b7056"
+    },
+    "build": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\RESULTS.json",
+      "sha256": "bf201e1debbc4c48fb7211a2bdd64b6a7809b0548230b2b543b0545def1bad66"
+    },
+    "setup": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\SETUP.json",
+      "sha256": "4148ae4b666ab148aaffb02472ffd78d77be4ed4f1e07c0bc83606cdec75c8b8"
+    },
+    "physics_readback": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\PHYSICS_READBACK.json",
+      "sha256": "a2aab943cb25c64df1a36c0107e09628f51daa75f1da698b586c7e4d54a12c23"
+    },
+    "parent_freeze": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\FREEZE.json",
+      "sha256": "42b69bbcfbc3409582493d290ceeda34b327542bc305fce9e5c7da577f2ce05d"
+    },
+    "solve_freeze": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json",
+      "sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d"
+    },
+    "prepare_completed": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_prepare\\COMPLETED.json",
+      "sha256": "7a04e7b5b01b4cb2cb0a1a1626482e19954f22d650ea9fa258145da27890c939"
+    },
+    "solve_completed": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\COMPLETED.json",
+      "sha256": "48e867b8836c4b1bd8f71c410344619ba039a237417fc97a5f81b77c038e80c7"
+    },
+    "audit": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\RESULTS.json",
+      "sha256": "04b34e4fb2130ffb501e2bd7b6a8399257d054fca610637ba9d0fea205f36617"
+    },
+    "audit_freeze": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\FREEZE.json",
+      "sha256": "3caa3a998c1c355c1cc35ca8c99d59d0c50a8e5db7c0906a73bcb08789478bf2"
+    },
+    "audit_completed": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\COMPLETED.json",
+      "sha256": "0d4a05df189a85d8eb9cbe91e467d5b9e9b0117f209ff951ce008c71e97eeddb"
+    },
+    "captured_static": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\CAPTURED_STATIC.json",
+      "sha256": "82ecedd5da8bc684a039015b41bcc51ee9b7623ee2c3f8fffbbe9587234170ec"
+    },
+    "raw_replay": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\ACTUAL_HALF_REPLAY.json",
+      "sha256": "5d5ae9178aa998f74c4fdbc82baecc70d075a10056c8c33255b5435ebdabecd7"
+    },
+    "prepared_actor_phases": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\prepared\\ACTOR_PHASES.json",
+      "sha256": "d5db89c04f76b8d38b19622423232f3e3e3e5c1f0bd13d15a7a7e4c2c5696871"
+    },
+    "simulated_actor_phases": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\SIMULATED_ACTOR_PHASES.json",
+      "sha256": "c085b8b24a066c625a25d56fa6cfc2f6dda1b86962b90d1d19b65b0954340cfc"
+    },
+    "prepared_entry_gate": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\prepared\\ENTRY_GATE.json",
+      "sha256": "8ac9e92de85ba424658d5b6fdd9903ad259f445e0dc68c4c25829cef258e5a13"
+    },
+    "material_appearance_lineage": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Inspection_Cape_R40\\arm_gold\\build_r2\\MATERIAL_PATCH_PROOF.json",
+      "sha256": "a295091fb3585c34644fef52fe247e23749b559d230a7095b865f21adea77940"
+    },
+    "model_appearance_source": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Inspection_Cape_R40\\arm_gold\\build_r2\\Lord_R40_Inspection_Arm_Gold.blend",
+      "sha256": "dd831b45d6faffe68bd80f83342df0ca5d9cb3d6aa95a00931ed56cfd3005d06"
+    },
+    "prepare_started": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_prepare\\STARTED.json",
+      "sha256": "b2eafa081f649b0013c084232e3fc5a0db0055448d2fe3a42f005686208e368f"
+    },
+    "solve_started": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\STARTED.json",
+      "sha256": "b115275a0c705ebec62faba7d619129bda01fd9beb443ac09edb140e65ea1076"
+    },
+    "audit_started": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\STARTED.json",
+      "sha256": "e3f9afbfa9706e09655e8c48bb9bcb381f0e66e6759bd3b360d6ef5ce36c3be1"
+    },
+    "prepare_native_entry": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\prepared\\NATIVE_ENTRY.json",
+      "sha256": "3442c15ca67e3daa0cc1d6667917e06fb679ff3750361d79bf816f94c894cdcb"
+    },
+    "solve_native_entry": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\NATIVE_ENTRY.json",
+      "sha256": "7f5c3d118e1036d78afc983646f9995839f9b65ecd761d2716675319c58f7d03"
+    },
+    "audit_native_entry": {
+      "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\NATIVE_ENTRY.json",
+      "sha256": "d2f8657d34f7164ae4751d7acc50c81bf4557bf07339253d6bcb19d8fcf7403b"
+    }
+  },
+  "process_exit_codes": {
+    "prepare": {
+      "native": 0,
+      "caller": 0
+    },
+    "solve": {
+      "native": 0,
+      "caller": 0
+    },
+    "saved_audit": {
+      "native": 0,
+      "caller": 0
+    }
+  },
+  "revalidated_output_contracts": {
+    "prepare": {
+      "status": "PASS: completed preparation output contract",
+      "result_sha256": "662d46618ea1b1ec6c479e8066ba31303aa73aa0c2434bd4b09c620f2906e651",
+      "frames": 283
+    },
+    "solve": {
+      "status": "PASS: completed native output contract; saved audit/pixels pending",
+      "result_sha256": "bf201e1debbc4c48fb7211a2bdd64b6a7809b0548230b2b543b0545def1bad66",
+      "review_frames": 283,
+      "native_samples": 403
+    },
+    "saved_audit": {
+      "status": "PASS: completed saved observer output contract; pixels/author pending",
+      "result_sha256": "04b34e4fb2130ffb501e2bd7b6a8399257d054fca610637ba9d0fea205f36617",
+      "integer_frames": 283,
+      "half_and_integer_samples": 565
+    }
+  },
+  "coverage": {
+    "native_samples": 403,
+    "raw_review_range": [
+      120,
+      402
+    ],
+    "body_frame_range": [
+      0,
+      282
+    ],
+    "fps": 60,
+    "review_duration_seconds": 4.7,
+    "raw_half_integer_replay_samples": 565,
+    "actual_body_frames": 283,
+    "actual_self_frames": 283,
+    "physical_surface_phase_observations": 11037,
+    "total_body_crossings": 0,
+    "total_nonadjacent_self_crossings": 0,
+    "max_raw_replay_error_m": 1.2644054553268208e-07,
+    "max_pin_error_m": 5.964222016621837e-08,
+    "captured_static_categories": [
+      "meshes",
+      "bindings",
+      "armatures",
+      "actions",
+      "materials"
+    ],
+    "rehashed_phase_receipts": 283
+  },
+  "declared_profile": {
+    "fps": 60,
+    "fps_base": 1.0,
+    "frame_map_old": 100,
+    "frame_map_new": 100,
+    "unit_scale": 1.0,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "use_gravity": true,
+    "quality": 16,
+    "mass": 0.00759377211606511,
+    "air_damping": 1.099787685774947,
+    "tension_stiffness": 22.0,
+    "compression_stiffness": 22.0,
+    "shear_stiffness": 22.0,
+    "tension_damping": 3.0,
+    "compression_damping": 3.0,
+    "shear_damping": 3.0,
+    "bending_stiffness": 0.012,
+    "bending_damping": 0.002,
+    "pin_stiffness": 1.0,
+    "use_dynamic_mesh": false,
+    "collision_quality": 10,
+    "distance_min": 0.004,
+    "use_collision": true,
+    "use_self_collision": true,
+    "self_distance_min": 0.002,
+    "self_friction": 1.0,
+    "collider_thickness_outer": 0.003,
+    "collider_thickness_inner": 0.001,
+    "collider_cloth_friction": 0.025,
+    "collider_use_culling": false,
+    "wind_strength": 0.0,
+    "wind_noise": 0.0,
+    "wind_flow": 0.0,
+    "wool_thickness": 0.002,
+    "wool_offset": 0.0
+  },
+  "actual_cloth_settings": {
+    "quality": 16,
+    "mass": 0.007593771908432245,
+    "air_damping": 1.099787712097168,
+    "tension_stiffness": 22.0,
+    "compression_stiffness": 22.0,
+    "shear_stiffness": 22.0,
+    "tension_damping": 3.0,
+    "compression_damping": 3.0,
+    "shear_damping": 3.0,
+    "bending_stiffness": 0.012000000104308128,
+    "bending_damping": 0.0020000000949949026,
+    "pin_stiffness": 1.0,
+    "use_dynamic_mesh": false
+  },
+  "actual_bend_self_readback": {
+    "actual_bending_stiffness": 0.012000000104308128,
+    "actual_self_distance_min": 0.0020000000949949026,
+    "allowed_delta": {
+      "bending_stiffness": [
+        0.006,
+        0.012
+      ]
+    }
+  },
+  "body_receipt_checks": {
+    "actual_keyed_half_samples": 565,
+    "range": [
+      0,
+      282
+    ],
+    "step": 0.5,
+    "source_fidelity_failures": 0,
+    "dense_temporal_failures": 0,
+    "keyed_temporal_failures": 0,
+    "critical_violations": 0,
+    "saved_reopen": true
+  },
+  "body_receipt_preservation": {
+    "original_meshes_uv_weights": true,
+    "original_materials": true,
+    "original_action_data": true,
+    "rig_rest_constraints_bindings": true,
+    "original_fists": true,
+    "neutral_wrists_and_native_limits": true,
+    "approved_paired_carry_endpoints": true
+  },
+  "source_code_directory": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth",
+  "packet_writer": {
+    "path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\write_cloth_packet.py",
+    "sha256": "a34a7e03d36c625086ecace7646ae00a0a4fb506111d806c98b6e9fdb362279d"
+  },
+  "source_authorities_revalidated": true,
+  "author_approved": false,
+  "export_ready": false,
+  "pending": [
+    "Complete actual multiview pixels and artistic review",
+    "Author acceptance",
+    "Continuous and half-frame body/self contact coverage, coplanar and containment cases",
+    "All writable Blender controls/RNA beyond the five captured schemas",
+    "Sprite export and game acceptance"
+  ],
+  "elapsed_collection_seconds": 32.905999999988126
+}

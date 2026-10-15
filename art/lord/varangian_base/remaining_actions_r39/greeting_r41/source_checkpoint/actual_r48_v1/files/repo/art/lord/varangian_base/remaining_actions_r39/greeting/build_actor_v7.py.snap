@@ -1,0 +1,306 @@
+"""Complete current-equipped greeting from original Quaternius talking motion.
+
+Run only with a root-granted exclusive headless Blender slot. No source save,
+rig changes, opened fingers, relaxed limits, cloth replay or sprite export.
+"""
+from pathlib import Path
+import bpy,json,sys,math,hashlib
+import numpy as np
+from mathutils import Quaternion,Matrix,Vector
+from mathutils.bvhtree import BVHTree
+
+OWN=Path(__file__).resolve().parent
+REPO=Path('__R39_BIND_REPO_FWD__')
+SOURCE=Path('__R39_BIND_LEGACYBACKUP_FWD__/lord-varangian/cape_arms_r38/arm_fit_v2/Lord_R38_Arm_Cloth_Fit.blend')
+SOURCE_SHA='33d6584de44f34f1c5f1a95ccf9d529340d73b5240117ac257d48156e84d1c04'
+DONOR=REPO/'art/shared_humanoid/assets/UAL1_Standard.glb'
+DONOR_SHA='69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997'
+OUT=Path(sys.argv[sys.argv.index('--')+1])
+sys.path[:0]=[str(OWN),str(REPO/'art/tools'),str(REPO/'art/lord/varangian_base/skirt_restore_r29'),
+             str(REPO/'art/lord/varangian_base/arm_reset_r26'),str(REPO/'art/lord/varangian_base/carry_skirt_r28')]
+import anim_cookbook as ac,gear_kit as gk
+from model_signature import signature,digest
+from guard import source_guard
+from clavicle_guard import check_clavicles
+from fit_native import FreeLeftArm,fit
+from discard_new_orphans_v2 import inventory as data_inventory,discard as discard_new_orphans
+
+sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def req(ok,reason):
+    if not ok:raise RuntimeError(reason)
+def matrix(value):return [list(row) for row in value]
+def pose(rig):
+    return {p.name:dict(mode=p.rotation_mode,location=list(p.location),scale=list(p.scale),
+                        q=list(p.rotation_quaternion),e=list(p.rotation_euler)) for p in rig.pose.bones}
+def put(rig,values):
+    for name,value in values.items():
+        p=rig.pose.bones[name];req(p.rotation_mode==value['mode'],'Native rotation mode changed '+name)
+        p.location=value['location'];p.scale=value['scale']
+        if p.rotation_mode=='QUATERNION':p.rotation_quaternion=value['q']
+        else:p.rotation_euler=value['e']
+def seals(rig):
+    rows={}
+    for bone in rig.pose.bones:
+        result=[]
+        for constraint in bone.constraints:
+            values={}
+            for prop in constraint.bl_rna.properties:
+                if prop.identifier in ('rna_type','is_valid','error_location','error_rotation','active','enabled'):continue
+                value=getattr(constraint,prop.identifier)
+                if prop.type in ('BOOLEAN','INT','FLOAT','STRING','ENUM'):
+                    values[prop.identifier]=list(value) if getattr(prop,'is_array',False) else value
+                elif prop.type=='POINTER':values[prop.identifier]=value.name if value and hasattr(value,'name') else None
+            result.append(values)
+        rows[bone.name]=result
+    return rows
+def source_rotations(donor,target,names):
+    """Rest-aware local donor rotations, restricted to unchanged spine hierarchy."""
+    result={}
+    for name in names:
+        source=donor.pose.bones[name];sb=donor.data.bones[name];tb=target.data.bones[name]
+        req(sb.parent and tb.parent and sb.parent.name==tb.parent.name,'Nonmatching spine hierarchy '+name)
+        child=source.matrix.to_quaternion()@sb.matrix_local.to_quaternion().inverted()@tb.matrix_local.to_quaternion()
+        parent=donor.pose.bones[sb.parent.name].matrix.to_quaternion()@sb.parent.matrix_local.to_quaternion().inverted()@tb.parent.matrix_local.to_quaternion()
+        local_rest=tb.parent.matrix_local.inverted()@tb.matrix_local
+        result[name]=local_rest.to_quaternion().inverted()@parent.inverted()@child
+    return result
+def body_contacts(names,targets):
+    trees={}
+    for name in set(names+targets):
+        v,t=gk.world_mesh(bpy.data.objects[name]);req(len(v)>0 and len(t)>0,'Empty physical selection '+name)
+        trees[name]=BVHTree.FromPolygons(v.tolist(),t.tolist(),all_triangles=True)
+    return {left+'/'+right:len(trees[left].overlap(trees[right])) for left in names for right in targets if left!=right}
+
+def main():
+    freeze=json.loads((OWN/'ACTOR_V7_FREEZE.json').read_text(encoding='utf-8'))
+    for path,expected in freeze['sha256'].items():req(sha(path)==expected,'Frozen build dependency changed '+path)
+    req(Path(bpy.data.filepath).resolve()==SOURCE.resolve() and sha(SOURCE)==SOURCE_SHA,'Wrong approved equipped actor')
+    req(sha(DONOR)==DONOR_SHA,'Original donor changed')
+    review=json.loads((OWN/'DONOR_REVIEW.json').read_text(encoding='utf-8'))
+    req(review['source_sha256']==DONOR_SHA and review['all37_multiview_samples_inspected'],'No complete original donor audition')
+    OUT.mkdir(parents=True,exist_ok=False)
+    scene=bpy.context.scene;scene.frame_set(240);bpy.context.view_layer.update()
+    body=bpy.data.objects['Shared_Humanoid_CC0_Rig'];arms=bpy.data.objects['Lord_R26_Original_Quaternius_Arm_Rig']
+    rawarms=bpy.data.objects['Lord_R26_Original_Quaternius_Arms'];mace=bpy.data.objects['Lord_Mace']
+    reset=json.loads(Path('__R39_BIND_LEGACYBACKUP_FWD__/lord-varangian/arm_reset_r26/reset_v5/reset.json').read_text())
+    profile=json.loads(arms['R28_CLAVICLE_PROFILE'])
+    source_guard(arms,rawarms,reset);check_clavicles(arms,profile)
+    print('R39 greeting capture original full signature',flush=True);before=signature();print('R39 greeting original signature captured',flush=True);initial_objects=set(bpy.data.objects);initial_actions=set(bpy.data.actions);initial_data=data_inventory()
+    with (OUT/'ORIGINAL_STATIC_SIGNATURE.json').open('w',encoding='utf-8') as saved_signature:json.dump(before,saved_signature)
+    rigs={o.name:o for o in bpy.data.objects if o.type=='ARMATURE'}
+    original_seals={name:seals(rig) for name,rig in rigs.items()}
+    original_rest={name:digest([(b.name,b.parent.name if b.parent else None,matrix(b.matrix_local)) for b in rig.data.bones]) for name,rig in rigs.items()}
+    bindings={o.name:dict(parent=o.parent.name if o.parent else None,parent_type=o.parent_type,parent_bone=o.parent_bone,
+                        parent_inverse=matrix(o.matrix_parent_inverse),basis=matrix(o.matrix_basis)) for o in bpy.data.objects if o.type in ('MESH','ARMATURE')}
+    from capture_contact_v7 import original_source_metadata, capture
+    from greeting_critical_v7 import GreetingCritical
+    from fit_observer import record
+    original_contact_source=original_source_metadata(gk)
+    (OUT/'ORIGINAL_SOURCE_PRE_FIT.json').write_text(json.dumps(original_contact_source,indent=2),encoding='utf-8')
+    held_arms=pose(arms);source_body=pose(body)
+    digits={name:value for name,value in source_body.items() if any(word in name for word in ('thumb_','index_','middle_','ring_','pinky_'))}
+    palm=json.loads(Path('__R39_BIND_LEGACYBACKUP_FWD__/lord-varangian/carry_skirt_r28/arms_v9/candidate.json').read_text())['palms']
+    palm={side:np.asarray(value) for side,value in palm.items()}
+    # Fresh dependency graph uses actual evaluated mace/hand transforms, never
+    # the potentially stale raw bone-parented object matrix from an inventory.
+    depsgraph=bpy.context.evaluated_depsgraph_get();depsgraph.update()
+    right_source=arms.evaluated_get(depsgraph)__R39_BIND_CODE_EXPR_0_FWD___get(depsgraph).pose.bones['hand_r'].matrix
+    mace_source=mace.evaluated_get(depsgraph).matrix_world.copy()
+    right_mount=right_source.inverted()@mace_source
+    shaft_point=np.asarray(mace_source.inverted()@(right_source@Matrix(palm['r'])).translation)
+    shaft_axis=np.asarray(mace_source.inverted().to_3x3()@(right_source@Matrix(palm['r'])).to_3x3().col[2]);shaft_axis/=np.linalg.norm(shaft_axis)
+    mace_vertices,mace_triangles=gk.world_mesh(mace)
+    req(len(mace_vertices)>0 and len(mace_triangles)>0,'Empty mace physical geometry')
+    local=np.asarray([(mace_source.inverted()@Vector(v))[:] for v in mace_vertices])
+    tree=BVHTree.FromPolygons(local.tolist(),mace_triangles.tolist(),all_triangles=True)
+    cross=np.cross(shaft_axis,[1.,0,0])
+    if np.linalg.norm(cross)<.1:cross=np.cross(shaft_axis,[0.,1,0])
+    cross/=np.linalg.norm(cross);other=np.cross(shaft_axis,cross);near=[]
+    for offset in (-.015,0.,.015):
+        centre=shaft_point+shaft_axis*offset
+        for theta in np.linspace(0,2*math.pi,16,endpoint=False):
+            radial=cross*np.cos(theta)+other*np.sin(theta)
+            hit,normal,face,distance=tree.ray_cast(Vector(centre+radial*.12),Vector(-radial),.12)
+            if hit is not None:near.append(float(np.linalg.norm(np.asarray(hit)-centre)))
+    req(len(near)>=40,'Actual haft has insufficient physical ray coverage around right palm')
+    req(.002<float(np.median(near))<.035,('Actual source haft does not occupy palm channel',float(np.median(near))))
+    # Current two-handed rest's body, current safe arm/fists. Feet/root/pelvis
+    # remain this complete standing source rather than an arbitrary walk phase.
+    rest_action=bpy.data.actions['Varangian_Danish_Alert_Idle_R1'];ac.play(body,rest_action)
+    scene.frame_set(0);bpy.context.view_layer.update();put(body,digits);base=pose(body)
+    body.animation_data.action=None
+    for track in body.animation_data.nla_tracks:track.mute=True
+    put(body,base);put(arms,held_arms);bpy.context.view_layer.update()
+    model=FreeLeftArm(arms)
+    left_base=model.fk(model.initial)['hand_l']@palm['l'];left_axis=left_base[:3,2]/np.linalg.norm(left_base[:3,2])
+    elbow_base=model.fk(model.initial)['lowerarm_l'][:3,3]
+    # Only the source is imported; no constraints are removed from the target.
+    prior_actions=set(bpy.data.actions);scene.render.fps=30;scene.render.fps_base=1
+    bpy.ops.import_scene.gltf(filepath=str(DONOR))
+    imported=[o for o in bpy.data.objects if o not in initial_objects]
+    donor=next(o for o in imported if o.type=='ARMATURE')
+    action=next(a for a in bpy.data.actions if a not in prior_actions and a.name.startswith('Idle_Talking_Loop'))
+    ac.play(donor,action);f0,f1=map(float,action.frame_range)
+    req(abs(f0)<1e-5 and abs(f1-88)<1e-4,'Donor timing does not match inspected original')
+    names=['spine_01','spine_02','spine_03','neck_01','Head'];donor_samples=[]
+    for t in np.linspace(f0,f1,283):
+        scene.frame_set(math.floor(t),subframe=t%1);bpy.context.view_layer.update()
+        chest=donor.pose.bones['spine_03'].matrix
+        donor_samples.append(dict(rot=source_rotations(donor,body,names),
+            wrist=np.asarray(chest.inverted()@donor.pose.bones['hand_l'].head),
+            elbow=np.asarray(chest.inverted()@donor.pose.bones['lowerarm_l'].head),forearm=(chest.inverted()@donor.pose.bones['lowerarm_l'].matrix).to_quaternion()))
+    reference=donor_samples[0]
+    for o in imported:bpy.data.objects.remove(o,do_unlink=True)
+    for action in list(bpy.data.actions):
+        if action not in initial_actions:bpy.data.actions.remove(action)
+    discarded_donor_ids=discard_new_orphans(initial_data)
+    print('R39 greeting donor data disposed',discarded_donor_ids,flush=True)
+    scene.render.fps=60
+    # Source-chest local axes -> current original-arm coordinates at rest.
+    scene.frame_set(0);put(body,base);put(arms,held_arms);bpy.context.view_layer.update()
+    rotation=np.asarray((arms.matrix_world.inverted()@__R39_BIND_CODE_EXPR_1_FWD__['spine_03'].matrix).to_3x3())
+    keys_body={};keys_arms={};rows=[];previous=model.initial.copy();previous_quats={};temporal_failures=[];diagnostic_poses=[];source_fidelity_failures=[]
+    geometry_names=['Lord_R30_Scale_upper_l','Lord_R30_Scale_lower_l','Lord_R26_Rigid_Bracer_l',
+                    'Lord_R30_Scale_upper_r','Lord_R30_Scale_lower_r','Lord_R26_Rigid_Bracer_r','Lord_Mace']
+    targets=['Lord_R14_Lamellar_Torso','Lord_R14_Waist_Cushion','Lord_R12_Articulated_Lamellar_Skirt','Male_Peasant_Legs']
+    contact_base=body_contacts(geometry_names,targets)
+    def key(bank,path,values,frame):
+        for index,value in enumerate(values):bank.setdefault((path,index),[]).extend([frame,float(value)])
+    for index,observation in enumerate(donor_samples):
+        scene.frame_set(index);put(body,base);put(arms,held_arms)
+        recovery=min(1.,max(0.,(282-index)/28));recovery=recovery*recovery*(3-2*recovery)
+        for name in names:
+            p=body.pose.bones[name];req(p.rotation_mode=='QUATERNION','Unexpected native spine mode')
+            p.rotation_quaternion=ac.layered_rotation(Quaternion(base[name]['q']),reference['rot'][name],observation['rot'][name],.7*recovery)
+        goal=left_base[:3,3]+.8*recovery*(rotation@(observation['wrist']-reference['wrist']))
+        elbow_goal=elbow_base+.8*recovery*(rotation@(observation['elbow']-reference['elbow']))
+        rotation_q=Matrix(rotation).to_quaternion()
+        angular_delta=rotation_q@observation['forearm']@reference['forearm'].inverted()@rotation_q.inverted()
+        goal_axis=np.asarray(Quaternion().slerp(angular_delta,.8*recovery)@Vector(left_axis));goal_axis/=np.linalg.norm(goal_axis)
+        def residual(value):
+            transforms=model.fk(value);actual=transforms['hand_l']@palm['l']
+            axis=actual[:3,2]/np.linalg.norm(actual[:3,2])
+            return np.r_[12000*(actual[:3,3]-goal),1200*(axis-goal_axis),30*(transforms['lowerarm_l'][:3,3]-elbow_goal),
+                         .5*(value-model.initial),.7*(value-previous)]
+        if index in (0,282):value=model.initial.copy();cost=float(residual(value)@residual(value))
+        else:value,cost=fit(residual,previous,model.lo,model.hi)
+        model.apply(value);bpy.context.view_layer.update()
+        source_guard(arms,rawarms,reset);check_clavicles(arms,profile)
+        left_actual=np.asarray(arms.pose.bones['hand_l'].matrix)@palm['l']
+        error_mm=float(np.linalg.norm(left_actual[:3,3]-goal)*1000)
+        req(np.isfinite(value).all() and np.isfinite(error_mm),'Nonfinite source fit')
+        current_poses=dict(body=pose(body),arms=pose(arms));diagnostic_poses.append(current_poses)
+        record(OUT/'fit_checkpoints',index,gk,original_contact_source,dict(donor_frame=float(index/282*88),donor_spine_rotations={n:list(q) for n,q in observation['rot'].items()},donor_left_wrist=observation['wrist'].tolist(),donor_left_elbow=observation['elbow'].tolist(),donor_forearm_quaternion=list(observation['forearm']),left_palm_goal=goal.tolist(),left_forearm_axis_goal=goal_axis.tolist(),left_elbow_goal=elbow_goal.tolist(),left_controls=value.tolist(),left_control_names=model.params,left_control_lo=model.lo.tolist(),left_control_hi=model.hi.tolist(),error_mm=error_mm),current_poses)
+        if error_mm>=5.:
+            failure=dict(frame=index,left_trajectory_error_mm=error_mm,candidate_budget_mm=5.)
+            source_fidelity_failures.append(failure)
+            print('RED source fidelity failure retained',failure,flush=True)
+        depsgraph=bpy.context.evaluated_depsgraph_get();depsgraph.update()
+        evaluated=arms.evaluated_get(depsgraph);hand=__R39_BIND_CODE_EXPR_3_FWD__['hand_r'].matrix
+        mount=hand.inverted()@mace.evaluated_get(depsgraph).matrix_world
+        mount_error=float(np.max(abs(np.asarray(mount)-np.asarray(right_mount))))
+        req(mount_error<3e-6,('Actual mace left original right-palm mount',index,mount_error))
+        req(all(seals(rig)==original_seals[name] for name,rig in rigs.items()),'Native constraint seal changed')
+        if index%6==0 or index==282:
+            contact=body_contacts(geometry_names,targets)
+            new_pairs={name:count-contact_base[name] for name,count in contact.items() if count>contact_base[name]}
+            
+            if new_pairs:print('RED diagnostic crossings retained',index,new_pairs,flush=True)
+        else:contact=None
+        for rig,bank in [(body,keys_body),(arms,keys_arms)]:
+            for p in rig.pose.bones:
+                q=p.matrix_basis.to_quaternion();ident=(rig.name,p.name)
+                if ident in previous_quats:
+                    angle=min(q.rotation_difference(previous_quats[ident]).angle,2*math.pi-q.rotation_difference(previous_quats[ident]).angle)
+                    if math.degrees(angle)>=3.:
+                        failure=dict(rig=ident[0],bone=ident[1],frame=index,step_degrees=math.degrees(angle),gate_degrees=3.)
+                        temporal_failures.append(failure)
+                        print('RED temporal step failure retained',failure,flush=True)
+                previous_quats[ident]=q.copy()
+                path=f'pose.bones["{p.name}"].'
+                key(bank,path+('rotation_quaternion' if p.rotation_mode=='QUATERNION' else 'rotation_euler'),p.rotation_quaternion if p.rotation_mode=='QUATERNION' else p.rotation_euler,index)
+                key(bank,path+'location',p.location,index);key(bank,path+'scale',p.scale,index)
+        rows.append(dict(frame=index,donor_frame=float(index/282*88),left_trajectory_error_mm=error_mm,
+                         actual_right_mount_error=mount_error,left_params=value.tolist(),body_contacts=contact))
+        previous=value.copy()
+        if index%60==0:print('R39 greeting complete-pose fit',index,'/282',error_mm,flush=True)
+    # Only the source-driven channels become new owned actions. Lower-body,
+    # original fingers, neutral wrists and the right carrying chain stay fixed.
+    put(body,base);put(arms,held_arms);bpy.context.view_layer.update()
+    body_paths={f'pose.bones["{n}"].rotation_quaternion' for n in names}
+    arm_channels={(f'pose.bones["{n}"].rotation_euler',axis) for n,axis in model.params}
+    body_keys={k:v for k,v in keys_body.items() if k[0] in body_paths}
+    arm_keys={k:v for k,v in keys_arms.items() if k in arm_channels}
+    req(len(body_keys)==20 and len(arm_keys)==6,'Unexpected greeting key channel domain')
+    body_action=ac.write_keys('Lord_R39_UNACCEPTED_Greeting_Body',body,body_keys)
+    arm_action=ac.write_keys('Lord_R39_UNACCEPTED_Greeting_Arms',arms,arm_keys)
+    body_action.use_fake_user=True;arm_action.use_fake_user=True
+    ac.play(body,body_action);ac.play(arms,arm_action)
+    critical=GreetingCritical(gk,mace_source,shaft_point,shaft_axis)
+    critical_root=OUT/'critical_checks';critical_root.mkdir()
+    scene.frame_set(0);bpy.context.view_layer.update()
+    feet0={s:np.asarray(__R39_BIND_CODE_EXPR_1_FWD__['foot_'+s].head).copy() for s in ('l','r')}
+    digit_basis={n:np.asarray(body.pose.bones[n].matrix_basis).copy() for n in digits}
+    half_quality=[];previous_native_quats={}
+    def after_observation(index,frame,surfaces,native_pose,contact):
+        observed=critical.evaluate(surfaces)
+        observed['frame']=frame
+        (critical_root/('phase_'+str(index).zfill(3)+'.json')).write_text(json.dumps(observed),encoding='utf-8')
+        # Observations above are durable before the unchanged hard boundaries.
+        critical.enforce(observed)
+        source_guard(arms,rawarms,reset);check_clavicles(arms,profile)
+        for n,value in digit_basis.items():
+            req(np.max(abs(np.asarray(body.pose.bones[n].matrix_basis)-value))<2e-6,('Original body fist basis changed',frame,n))
+        req(all(seals(rig)==original_seals[name] for name,rig in rigs.items()),'Native constraint seal changed')
+        req(all(float(np.linalg.norm(np.asarray(__R39_BIND_CODE_EXPR_1_FWD__['foot_'+s].head)-feet0[s]))<3e-6 for s in feet0),('Planted source feet moved',frame))
+        dg=bpy.context.evaluated_depsgraph_get();dg.update();er=arms.evaluated_get(dg)
+        hand=__R39_BIND_CODE_EXPR_2_FWD__['hand_r'].matrix
+        mount=hand.inverted()@mace.evaluated_get(dg).matrix_world
+        req(float(np.max(abs(np.asarray(mount)-np.asarray(right_mount))))<3e-6,('Actual held-right mace mount changed',frame))
+        for actor in (body,arms):
+            for p in actor.pose.bones:
+                ident=(actor.name,p.name);q=p.matrix_basis.to_quaternion()
+                if ident in previous_native_quats:
+                    angle=q.rotation_difference(previous_native_quats[ident]).angle
+                    step=math.degrees(min(angle,2*math.pi-angle))
+                    if step>=3.:half_quality.append(dict(frame=frame,rig=actor.name,bone=p.name,step_degrees=step,quality='RED temporal quality; original native limits still hard'))
+                previous_native_quats[ident]=q.copy()
+    scene.frame_start=0;scene.frame_end=282;scene.render.fps=60;scene.frame_set(0);bpy.context.view_layer.update()
+    (OUT/'TEMPORAL_FAILURES.json').write_text(json.dumps(temporal_failures,indent=2),encoding='utf-8')
+    (OUT/'SOURCE_FIDELITY_FAILURES.json').write_text(json.dumps(source_fidelity_failures,indent=2),encoding='utf-8')
+    capture_report=capture(OUT/'geometry',gk,dict(source_fidelity_failures=source_fidelity_failures,temporal_failures=temporal_failures,source=str(SOURCE),source_sha256=SOURCE_SHA,recipe_sha256=sha(__file__),freeze_sha256=sha(OWN/'ACTOR_V7_FREEZE.json'),native_pose_keys='Actual native owned LINEAR action channels; UNACCEPTED private diagnostic',standing_entry_contact_baseline=contact_base),original_contact_source,diagnostic_poses,keyed=True,extra_names=critical.names,expected_triangles=critical.triangles,after_durable_sample=after_observation)
+    (OUT/'KEYED_TEMPORAL_FAILURES.json').write_text(json.dumps(half_quality,indent=2),encoding='utf-8')
+    req(sha(SOURCE)==SOURCE_SHA,'Protected source changed')
+    after=signature()
+    req(set(after['materials'])==set(before['materials']),'Unexplained new material IDs retained')
+    for category in ('meshes','materials','actions'):
+        req({name:after[category].get(name) for name in before[category]}==before[category],'Protected original '+category+' changed')
+    for name,rig in rigs.items():req(digest([(b.name,b.parent.name if b.parent else None,matrix(b.matrix_local)) for b in rig.data.bones])==original_rest[name],'Original skeleton changed '+name)
+    for name,value in bindings.items():
+        o=bpy.data.objects[name];current=dict(parent=o.parent.name if o.parent else None,parent_type=o.parent_type,parent_bone=o.parent_bone,
+                                           parent_inverse=matrix(o.matrix_parent_inverse),basis=matrix(o.matrix_basis))
+        req(current==value,'Original native attachment changed '+name)
+    with (OUT/'KEYED_STATIC_SIGNATURE.json').open('w',encoding='utf-8') as saved_signature:json.dump(after,saved_signature)
+    scene.frame_set(0);bpy.context.view_layer.update()
+    scene_path=Path('__R39_BIND_ARTBACKUP_FWD__/lord-varangian/remaining_actions_r39/greeting')/OUT.name
+    scene_path.mkdir(parents=True,exist_ok=False)
+    path=scene_path/'Lord_R39_Greeting_UNACCEPTED.blend'
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True,relative_remap=False)
+    report=dict(status='UNACCEPTED complete capeless keyed greeting diagnostic; source/temporal/armor quality RED, saved reopen/media/cloth/author pending',
+                source=str(SOURCE),source_sha256=SOURCE_SHA,candidate=str(path),candidate_sha256=sha(path),
+                actions=[body_action.name,arm_action.name],frame_range=[0,282],fps=60,
+                freeze_sha256=sha(OWN/'ACTOR_V7_FREEZE.json'),capture_sha256=sha(OUT/'geometry/CAPTURE.json'),
+                native_phase_frames=[i*6 for i in range(48)],native_five_orders=str(OWN/'NATIVE_TIMING.json'),
+                original_geometry_materials_actions_rest_constraints_bindings_preserved=True,
+                actual_hard_half_pose_checks=565,original_fists_neutral_wrists_limits_held_mount=True,
+                explicit_quality_flags=dict(source_fidelity=source_fidelity_failures,dense_temporal=temporal_failures,keyed_half_temporal=half_quality),
+                limitations='No completed animation/author acceptance, no cape solve, no game/deploy. Decorative arm/armor contacts remain RED/unresolved. Actual sampled critical gates only; no continuous/coplanar/closed-volume guarantee. Saved static/action equality and native-order rendered review remain mandatory.')
+    (OUT/'ACTOR.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    print('UNACCEPTED current greeting actor saved',path,sha(path),flush=True)
+
+if __name__=='__main__':
+    try:main()
+    except Exception as error:
+        if OUT.exists():(OUT/'FAILURE.json').write_text(json.dumps(dict(type=type(error).__name__,error=str(error),source_sha256=sha(SOURCE),native_source_saved=False),indent=2),encoding='utf-8')
+        raise

@@ -1,0 +1,223 @@
+"""Fail-closed real-authority/clock regressions; these do not certify animation."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+import contract as c
+
+
+class ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with np.load(c.INPUT, allow_pickle=False) as archive:
+            cls.pattern = {key: archive[key].copy() for key in archive.files}
+
+    def manifest(self, loop):
+        return {'action_id': 'fixture', 'actor_scene': str(c.APPROVED), 'actor_sha256': c.APPROVED_SHA,
+                'frame_start': 240, 'frame_end': 360, 'fps': 60, 'loop': loop,
+                'source_motion_provenance': {'fixture': 'Clock only; not an admissible capeless actor source.'}}
+
+    def test_real_original_pattern_contract(self):
+        c.validate_pattern(self.pattern)
+
+    def test_triangle_winding_corruption_refused(self):
+        pattern = copy.deepcopy(self.pattern); pattern['triangles'][0] = pattern['triangles'][0][::-1]
+        with self.assertRaises(ValueError):
+            c.validate_pattern(pattern)
+
+    def test_missing_binding_refused(self):
+        pattern = copy.deepcopy(self.pattern); pattern['pins'] = pattern['pins'][:-1]
+        with self.assertRaises(ValueError):
+            c.validate_pattern(pattern)
+
+    def test_incomplete_uv_corners_refused(self):
+        pattern = copy.deepcopy(self.pattern); pattern['uv'] = pattern['uv'][:-3]
+        with self.assertRaises(ValueError):
+            c.validate_pattern(pattern)
+
+    def test_warmup_and_exact_periodic_full_clock(self):
+        clock = c.make_clock(self.manifest(True))
+        self.assertTrue(np.array_equal(clock[:121], np.zeros(121, np.int64)))
+        self.assertTrue(np.array_equal(clock[120:241], np.r_[np.arange(120), 0]))
+        self.assertEqual(len(clock), 601)
+
+    def test_one_shot_has_actual_end_instead_of_wrap(self):
+        clock = c.make_clock(self.manifest(False))
+        self.assertTrue(np.array_equal(clock[120:], np.arange(121)))
+        self.assertEqual(len(clock), 241)
+
+    def test_unrecorded_timing_change_refused(self):
+        manifest = self.manifest(True); manifest['fps'] = 30
+        with self.assertRaises(ValueError):
+            c.make_clock(manifest)
+
+    def test_implicit_extra_manifest_change_refused(self):
+        manifest = self.manifest(True); manifest['wind_strength'] = 0
+        with self.assertRaises(ValueError):
+            c.validate_manifest(manifest)
+
+    def test_all_original_dependencies_inherited(self):
+        dependencies, colliders = c.dependencies()
+        original = c.read(c.R38 / 'FOLD002_V1_FREEZE.json')['dependencies']
+        self.assertTrue(all(dependencies[path] == digest for path, digest in original.items()))
+        self.assertEqual(len(colliders), 34)
+
+    def test_empty_proof_map_refused(self):
+        with self.assertRaises(ValueError):
+            c.verify_files({})
+
+    def test_one_shot_last_key_stays_active(self):
+        self.assertEqual(c.replay_key_points(240, 120, 120, False), [(359, 0.), (360, 1.)])
+        self.assertEqual(c.replay_key_points(240, 119, 120, False), [(358, 0.), (359, 1.), (360, 0.)])
+        self.assertEqual(c.replay_key_points(240, 120, 120, True), [(359, 0.), (360, 1.), (361, 0.)])
+
+    def test_terminal_hold_predicate_accepts_identical_measured_inputs(self):
+        # Pure predicate fixture: original actual R38 binding matrix, synthetic
+        # digest strings. This does not certify any Blender body held still.
+        binding = self.pattern['transforms'][0]
+        c.require_terminal_hold('a' * 64, 'a' * 64, binding, binding.copy())
+
+    def test_terminal_visible_digest_change_refused(self):
+        binding = self.pattern['transforms'][0]
+        with self.assertRaises(ValueError):
+            c.require_terminal_hold('a' * 64, 'b' * 64, binding, binding)
+
+    def test_terminal_one_mm_actual_binding_change_refused(self):
+        binding = self.pattern['transforms'][0]; moved = binding.copy(); moved[0, 3] += .001
+        with self.assertRaises(ValueError):
+            c.require_terminal_hold('a' * 64, 'a' * 64, binding, moved)
+
+    def test_terminal_empty_surface_proof_refused(self):
+        binding = self.pattern['transforms'][0]
+        with self.assertRaises(ValueError):
+            c.require_terminal_hold('', '', binding, binding)
+
+
+class FreezeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/cloth_pipeline').resolve()
+        cls.root.mkdir(parents=True, exist_ok=True)
+        cls.temp = tempfile.TemporaryDirectory(prefix='contract_fixture_', dir=cls.root)
+        cls.case = Path(cls.temp.name).resolve()
+        # Verified absolute confinement before any TemporaryDirectory cleanup.
+        c.require(cls.case.is_relative_to(cls.root) and cls.case != cls.root, 'Unsafe test fixture cleanup path')
+        cls.manifest = {'action_id': 'fixture', 'actor_scene': str(c.APPROVED), 'actor_sha256': c.APPROVED_SHA,
+                        'frame_start': 240, 'frame_end': 360, 'fps': 60, 'loop': True,
+                        'source_motion_provenance': {'fixture': 'Pure contract; not admissible capeless actor.'}}
+        cls.manifest_path = cls.case / 'ACTOR.json'; c.write(cls.manifest_path, cls.manifest)
+        deps, colliders = c.dependencies()
+        cls.freeze = {'schema': 1, 'action': cls.manifest, 'profile': c.PROFILE,
+                      'cloth_profile': 'motion_headwind', 'native_floor': None,
+                      'terminal_settle_frames': 0,
+                      'approved_cape': str(c.APPROVED), 'approved_cape_sha256': c.APPROVED_SHA,
+                      'pattern': str(c.INPUT), 'pattern_sha256': c.INPUT_SHA,
+                      'dependencies': deps, 'colliders': colliders, 'warmup': 120, 'cycles': 4,
+                      'case': str(cls.case), 'native_out': str(Path('__R39_BIND_ARTBACKUP_FWD__/lord-varangian/remaining_actions_r39/cloak') / 'fixture'),
+                      'manifest_path': str(cls.manifest_path), 'manifest_sha256': c.sha(cls.manifest_path),
+                      'status': 'Pure contract fixture; zero Blender jobs.'}
+
+    @classmethod
+    def tearDownClass(cls):
+        c.require(cls.case.is_relative_to(cls.root) and cls.case != cls.root, 'Unsafe test fixture cleanup path')
+        cls.temp.cleanup()
+
+    def test_exact_fixture_contract_passes(self):
+        c.validate_freeze(self.freeze)
+
+    def test_omitted_required_proof_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['dependencies'].pop(next(iter(freeze['dependencies'])))
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_substituted_collider_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['colliders'][0] = 'Ground'
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_changed_physics_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['profile']['wind_strength'] = 0
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_changed_clock_bound_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['warmup'] = 0
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_root_manifest_content_mismatch_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['action']['frame_start'] = 241
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_nonowned_destination_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['native_out'] = '__R39_BIND_PERSONAL_FWD__/Downloads/cloak'
+        with self.assertRaises(ValueError):
+            c.validate_freeze(freeze)
+
+    def test_prepared_proof_cannot_be_empty(self):
+        freeze = copy.deepcopy(self.freeze)
+        c.write(self.case / 'FREEZE.json', self.freeze)
+        freeze.update(prepared_sha256={}, parent_freeze=str(self.case / 'FREEZE.json'), parent_freeze_sha256=c.sha(self.case / 'FREEZE.json'))
+        with self.assertRaises(ValueError):
+            c.validate_prepared(freeze)
+
+    def test_quiet_profile_is_only_wind_zero_derivation(self):
+        profile = c.profile_for('quiet_standing')
+        self.assertEqual([key for key in profile if profile[key] != c.PROFILE[key]], ['wind_strength'])
+        self.assertEqual(profile['wind_strength'], 0)
+        self.assertIsNone(c.floor_for('quiet_standing'))
+        freeze = copy.deepcopy(self.freeze); freeze['cloth_profile'] = 'quiet_standing'; freeze['profile'] = profile
+        c.validate_freeze(freeze)
+
+    def test_death_exact_floor_and_quiet_profile(self):
+        freeze = copy.deepcopy(self.freeze); freeze['cloth_profile'] = 'death_ground'
+        freeze['action']['loop'] = False
+        c.write(self.manifest_path, freeze['action']); freeze['manifest_sha256'] = c.sha(self.manifest_path)
+        freeze['terminal_settle_frames'] = 120
+        freeze['profile'] = c.profile_for('death_ground'); freeze['native_floor'] = c.floor_for('death_ground')
+        try:
+            c.validate_freeze(freeze)
+        finally:
+            c.write(self.manifest_path, self.manifest)
+        self.assertEqual(freeze['profile']['wind_strength'], 0)
+        self.assertEqual(freeze['native_floor']['z_m'], 0)
+
+    def test_unrecorded_floor_shift_refused(self):
+        freeze = copy.deepcopy(self.freeze); freeze['cloth_profile'] = 'death_ground'
+        freeze['action']['loop'] = False; freeze['terminal_settle_frames'] = 120
+        c.write(self.manifest_path, freeze['action']); freeze['manifest_sha256'] = c.sha(self.manifest_path)
+        freeze['profile'] = c.profile_for('death_ground'); freeze['native_floor'] = copy.deepcopy(c.floor_for('death_ground'))
+        try:
+            c.validate_freeze(freeze)
+            freeze['native_floor']['vertices'][0][2] = -.1
+            with self.assertRaisesRegex(ValueError, 'Inherited profile/clock or explicit floor/terminal derivation changed'):
+                c.validate_freeze(freeze)
+        finally:
+            c.write(self.manifest_path, self.manifest)
+
+    def test_finite_floor_coverage_refuses_outside_or_empty(self):
+        floor = c.floor_for('death_ground')
+        with self.assertRaises(ValueError):
+            c.require_floor_coverage(np.asarray([[4., 0., .1]]), floor)
+        with self.assertRaises(ValueError):
+            c.require_floor_coverage(np.empty((0, 3)), floor)
+
+    def test_unknown_profile_refused(self):
+        with self.assertRaises(ValueError):
+            c.profile_for('silent_override')
+
+    def test_death_clock_contains_actual120_frame_settle(self):
+        manifest = copy.deepcopy(self.manifest); manifest['loop'] = False
+        clock = c.make_clock(manifest, terminal_settle=120)
+        self.assertEqual(len(clock), 361)
+        self.assertTrue(np.array_equal(clock[120:241], np.arange(121)))
+        self.assertTrue(np.array_equal(clock[241:], np.full(120, 120)))
+
+
+if __name__ == '__main__':
+    unittest.main()

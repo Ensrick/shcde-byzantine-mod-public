@@ -1,0 +1,369 @@
+"""Read-only semantic asset comparison between two saved Blender scenes.
+
+Animation actions, posed transforms and scene timing are deliberately outside this
+comparison. Use the retimer's mapped-pose check in addition to this asset check.
+"""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+import bpy
+
+
+MAX_DIFFERENCES = 200
+# ID lifecycle/introspection fields describe Blender's bookkeeping, not the asset.
+# session_uid was the sole differing material field in the real pilot's preserved
+# material_difference.json; excluding it is backed by that field-level diagnosis.
+BOOKKEEPING = {"rna_type", "id_data", "session_uid", "users", "use_fake_user",
+               "is_updated", "is_updated_data", "is_updated_shading", "is_evaluated",
+               "original", "is_runtime_data", "is_editable", "is_library_indirect",
+               "is_missing", "tag", "preview", "asset_data", "override_library"}
+NODE_UI = {"select", "location", "dimensions", "width", "height", "parent",
+           "show_options", "show_preview", "show_texture", "hide"}
+
+
+def sha_file(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode()).hexdigest()
+
+
+def vector(value):
+    return [float(x) for x in value]
+
+
+def matrix(value):
+    return [vector(row) for row in value]
+
+
+def id_reference(value):
+    return {"type": value.bl_rna.identifier, "name": value.name,
+            "library": bpy.path.abspath(value.library.filepath) if value.library else None}
+
+
+def plain(value):
+    if isinstance(value, bpy.types.ID):
+        return id_reference(value)
+    if value is None or isinstance(value, (bool, int, str)):
+        return value
+    if isinstance(value, float):
+        return value if math.isfinite(value) else {"nonfinite": str(value)}
+    if isinstance(value, set):
+        return sorted(value)
+    return [plain(item) for item in value]
+
+
+def rna_payload(value, path, limitations, skip=(), depth=0):
+    """Capture scalar settings and bounded nested non-ID RNA settings.
+
+    Referenced IDs use semantic names/library paths; arbitrary ID graphs are not
+    traversed. Material node trees and images are captured separately below.
+    """
+    if depth > 8:
+        limitations.append({"path": path, "reason": "nested_RNA_depth_limit"})
+        return {"not_checked": "nested_RNA_depth_limit"}
+    result = {}
+    for prop in value.bl_rna.properties:
+        name = prop.identifier
+        if name in BOOKKEEPING or name in skip:
+            continue
+        item = getattr(value, name)
+        if prop.type in {"BOOLEAN", "INT", "FLOAT", "STRING", "ENUM"}:
+            result[name] = plain(item)
+        elif prop.type == "POINTER":
+            if item is None:
+                result[name] = None
+            elif isinstance(item, bpy.types.ID):
+                result[name] = id_reference(item)
+            elif hasattr(item, "bl_rna"):
+                result[name] = rna_payload(item, path + "/" + name, limitations, depth=depth + 1)
+            else:
+                limitations.append({"path": path + "/" + name, "reason": "unsupported_pointer"})
+                result[name] = {"not_checked": "unsupported_pointer"}
+        elif prop.type == "COLLECTION":
+            entries = []
+            for index, entry in enumerate(item):
+                child_path = path + "/" + name + "/" + str(index)
+                if isinstance(entry, bpy.types.ID):
+                    entries.append(id_reference(entry))
+                elif hasattr(entry, "bl_rna"):
+                    entries.append(rna_payload(entry, child_path, limitations, depth=depth + 1))
+                else:
+                    limitations.append({"path": child_path, "reason": "unsupported_collection_item"})
+                    entries.append({"not_checked": "unsupported_collection_item"})
+            result[name] = entries
+    return result
+
+
+def node_tree_payload(tree, limitations, ancestors=()):
+    if tree is None:
+        return None
+    identity = tree.as_pointer()
+    if identity in ancestors:
+        limitations.append({"path": "node_trees/" + tree.name, "reason": "recursive_node_tree"})
+        return {"not_checked": "recursive_node_tree", "name": tree.name}
+    nodes = {}
+    for node in sorted(tree.nodes, key=lambda n: n.name):
+        path = "node_trees/" + tree.name + "/nodes/" + node.name
+        properties = rna_payload(node, path, limitations,
+                                 NODE_UI | {"inputs", "outputs", "internal_links", "node_tree"})
+        sockets = {}
+        for direction, entries in (("inputs", node.inputs), ("outputs", node.outputs)):
+            sockets[direction] = {str(index) + ":" + s.identifier: {
+                                      "identifier": s.identifier, "type": s.bl_idname,
+                                      "default_value": plain(getattr(s, "default_value", None))}
+                                  for index, s in enumerate(entries)}
+        properties["sockets"] = sockets
+        properties["internal_links"] = sorted(
+            [link.from_socket.identifier, link.to_socket.identifier] for link in node.internal_links)
+        child = getattr(node, "node_tree", None)
+        if child is not None:
+            properties["node_tree"] = node_tree_payload(child, limitations, ancestors + (identity,))
+        nodes[node.name] = properties
+    links = sorted([link.from_node.name, link.from_socket.identifier,
+                    link.to_node.name, link.to_socket.identifier, link.is_muted]
+                   for link in tree.links)
+    interface = getattr(tree, "interface", None)
+    interface_data = []
+    if interface is not None:
+        for item in interface.items_tree:
+            interface_data.append(rna_payload(item, "node_trees/" + tree.name + "/interface", limitations,
+                                              {"parent", "interface_items"}))
+    return {"name": tree.name, "nodes": nodes, "links": links, "interface": interface_data}
+
+
+def action_curves(action):
+    if getattr(action, "is_action_layered", False):
+        for layer in action.layers:
+            for strip in layer.strips:
+                for bag in getattr(strip, "channelbags", []):
+                    yield from bag.fcurves
+    else:
+        yield from action.fcurves
+
+
+def animated_paths(obj):
+    data = obj.animation_data
+    if data is None:
+        return set()
+    paths = {curve.data_path for curve in data.drivers}
+    actions = [data.action] if data.action else []
+    for track in data.nla_tracks:
+        for strip in track.strips:
+            if strip.action:
+                actions.append(strip.action)
+    for action in actions:
+        paths.update(curve.data_path for curve in action_curves(action))
+    return paths
+
+
+def snapshot(armature):
+    rig = bpy.data.objects.get(armature)
+    if rig is None or rig.type != "ARMATURE":
+        raise ValueError("--armature must identify an existing armature in both scenes")
+    unsupported = []
+    for library in bpy.data.libraries:
+        unsupported.append({"path": "libraries/" + library.name,
+                            "reason": "linked_library_assets_not_supported; names may collide and referenced contents are outside this bounded snapshot"})
+    meshes = {}
+    for obj in sorted((o for o in bpy.data.objects if o.type == "MESH"), key=lambda o: o.name):
+        mesh = obj.data
+        meshes[obj.name] = {
+            "data_name": mesh.name,
+            "coordinates": [vector(v.co) for v in mesh.vertices],
+            "edges": [list(e.vertices) for e in mesh.edges],
+            "polygons": [{"vertices": list(p.vertices), "material_index": p.material_index,
+                           "use_smooth": p.use_smooth} for p in mesh.polygons],
+            "uv_layers": {layer.name: [vector(uv.uv) for uv in layer.data] for layer in mesh.uv_layers},
+            "uv_active_render": [layer.name for layer in mesh.uv_layers if layer.active_render],
+            "vertex_groups": [[g.index, g.name, g.lock_weight] for g in obj.vertex_groups],
+            "weights": [[[g.group, g.weight] for g in v.groups] for v in mesh.vertices],
+            "material_bindings": [[s.link, s.material.name if s.material else None] for s in obj.material_slots],
+            "shape_keys": None if mesh.shape_keys is None else {
+                "use_relative": mesh.shape_keys.use_relative,
+                "key_order": [key.name for key in mesh.shape_keys.key_blocks],
+                "keys": {key.name: {"coordinates": [vector(v.co) for v in key.data],
+                                     "relative_key": key.relative_key.name if key.relative_key else None,
+                                     "vertex_group": key.vertex_group, "interpolation": key.interpolation,
+                                     "mute": key.mute, "frame": key.frame,
+                                     "slider_min": key.slider_min, "slider_max": key.slider_max}
+                         for key in mesh.shape_keys.key_blocks}},
+        }
+    materials = {}
+    for material in sorted(bpy.data.materials, key=lambda m: m.name):
+        materials[material.name] = {
+            "properties": rna_payload(material, "materials/" + material.name, unsupported,
+                                       {"node_tree", "animation_data", "texture_paint_images", "texture_paint_slots"}),
+            "node_tree": node_tree_payload(material.node_tree, unsupported),
+        }
+    images = {}
+    for image in sorted(bpy.data.images, key=lambda i: i.name):
+        packed = [hashlib.sha256(bytes(entry.packed_file.data)).hexdigest() for entry in image.packed_files]
+        if not packed and image.packed_file is not None:
+            packed = [hashlib.sha256(bytes(image.packed_file.data)).hexdigest()]
+        images[image.name] = {"size": list(image.size), "source": image.source,
+                              "colorspace": image.colorspace_settings.name,
+                              "alpha_mode": image.alpha_mode, "packed_sha256": packed}
+        if not packed:
+            images[image.name]["external_path"] = bpy.path.abspath(image.filepath, library=image.library)
+            unsupported.append({"path": "images/" + image.name,
+                                "reason": "unpacked_or_generated_image_pixels_not_hashed"})
+    objects = {}
+    for obj in sorted(bpy.data.objects, key=lambda o: o.name):
+        animated = animated_paths(obj)
+        static = {name: {"animated": True} if name in animated else plain(getattr(obj, name))
+                  for name in ("location", "rotation_euler", "rotation_quaternion", "rotation_axis_angle", "scale",
+                               "delta_location", "delta_rotation_euler", "delta_rotation_quaternion", "delta_scale")}
+        # Constraints can animate otherwise static channels; skip the posed object
+        # channels in that case while retaining its structural parent inverse.
+        if obj.constraints:
+            static = {"not_checked": "object_has_constraints"}
+        objects[obj.name] = {
+            "type": obj.type, "data": obj.data.name if obj.data else None,
+            "parent": obj.parent.name if obj.parent else None,
+            "parent_type": obj.parent_type, "parent_bone": obj.parent_bone,
+            "matrix_parent_inverse": matrix(obj.matrix_parent_inverse),
+            "rotation_mode": obj.rotation_mode, "static_transforms": static,
+        }
+    rest_bones = {bone.name: {"parent": bone.parent.name if bone.parent else None,
+                              "matrix_local": matrix(bone.matrix_local), "length": bone.length,
+                              "use_deform": bone.use_deform, "inherit_scale": bone.inherit_scale}
+                  for bone in rig.data.bones}
+    rig_data = {"name": rig.name, "data_name": rig.data.name, "bones": rest_bones,
+                "native_rotation_modes": {bone.name: bone.rotation_mode for bone in rig.pose.bones}}
+    # Constraint order/settings and modifier graphs are intentionally not asserted
+    # here; their evaluated effects belong in the separate mapped-pose validator.
+    return {"meshes": meshes, "materials": materials, "images": images,
+            "object_hierarchy": objects, "rig": rig_data}, unsupported
+
+
+def field_differences(source, candidate):
+    records = []
+    count = 0
+
+    def visit(first, second, path):
+        nonlocal count
+        if isinstance(first, dict) and isinstance(second, dict):
+            for key in sorted(set(first) | set(second)):
+                child = path + "/" + str(key).replace("~", "~0").replace("/", "~1")
+                if key not in first or key not in second:
+                    record(child, first.get(key, {"missing": True}), second.get(key, {"missing": True}))
+                else:
+                    visit(first[key], second[key], child)
+        elif isinstance(first, list) and isinstance(second, list):
+            if len(first) != len(second):
+                record(path + "/length", len(first), len(second))
+            for index, (a, b) in enumerate(zip(first, second)):
+                visit(a, b, path + "/" + str(index))
+        elif type(first) is not type(second) or first != second:
+            record(path, first, second)
+
+    def compact(value):
+        encoded = json.dumps(value, sort_keys=True, allow_nan=False)
+        if len(encoded) <= 2000:
+            return value
+        return {"sha256": digest(value), "preview": encoded[:500], "value_truncated": True}
+
+    def record(path, first, second):
+        nonlocal count
+        count += 1
+        if len(records) < MAX_DIFFERENCES:
+            records.append({"path": path, "source": compact(first), "candidate": compact(second)})
+
+    visit(source, candidate, "")
+    return records, count
+
+
+def validate_paths(source_path, candidate_path, report_path):
+    source, candidate, report = (Path(p).resolve() for p in (source_path, candidate_path, report_path))
+    for path in (source, candidate):
+        if not path.is_file() or path.suffix.lower() != ".blend":
+            raise ValueError("Source and candidate must be existing .blend files")
+    for path in (source, candidate):
+        if report == path or (report.exists() and report.samefile(path)):
+            raise ValueError("Report must be distinct from source/candidate, including same-file links")
+    if report.suffix.lower() != ".json":
+        raise ValueError("Report must be a NEW .json path")
+    if report.exists():
+        raise ValueError("Report already exists; refusing overwrite")
+    if not report.parent.is_dir():
+        raise ValueError("Report parent directory must already exist")
+    return source, candidate, report
+
+
+def compare(source_path, candidate_path, armature, report_path):
+    """Write a new receipt and return it; neither scene is saved or modified on disk."""
+    source, candidate, report_path = validate_paths(source_path, candidate_path, report_path)
+    before = {"source": sha_file(source), "candidate": sha_file(candidate)}
+    bpy.ops.wm.open_mainfile(filepath=str(source))
+    first, source_unsupported = snapshot(armature)
+    bpy.ops.wm.open_mainfile(filepath=str(candidate))
+    second, candidate_unsupported = snapshot(armature)
+    differences, count = field_differences(first, second)
+    after = {"source": sha_file(source), "candidate": sha_file(candidate)}
+    unchanged = before == after
+    coverage_complete = not source_unsupported and not candidate_unsupported
+    result = {
+        "schema_version": 1, "status": "semantic_preservation_comparison_not_animation_approval",
+        "all_passed": count == 0 and unchanged and coverage_complete,
+        "source": {"path": str(source), "sha256_before": before["source"], "sha256_after": after["source"]},
+        "candidate": {"path": str(candidate), "sha256_before": before["candidate"], "sha256_after": after["candidate"]},
+        "armature": armature, "input_files_unchanged": unchanged,
+        "summary": {"difference_count": count, "reported_differences": len(differences),
+                    "differences_truncated": count > len(differences), "coverage_complete": coverage_complete,
+                    "source_mesh_count": len(first["meshes"]), "candidate_mesh_count": len(second["meshes"]),
+                    "source_bone_count": len(first["rig"]["bones"]), "candidate_bone_count": len(second["rig"]["bones"])},
+        "category_hashes": {category: {"source": digest(first[category]), "candidate": digest(second[category])}
+                            for category in first},
+        "differences": differences,
+        "unsupported_features": {"source": source_unsupported, "candidate": candidate_unsupported},
+        "exclusions": {"RNA_bookkeeping": sorted(BOOKKEEPING), "node_editor_UI": sorted(NODE_UI),
+                       "animation": ["Action assignment, keyframes, drivers, NLA and scene timing",
+                                     "Pose-bone transforms and transform channels with action/driver/NLA curves",
+                                     "Current shape-key values"],
+                       "intent": "Allow intended action/time changes while comparing authored asset data"},
+        "limitations": [
+            "Compares all saved mesh objects/materials/images and the named rig; it does not evaluate deformation or render pixels.",
+            "Mesh corner normals, arbitrary mesh attributes/color layers, simulation caches, modifier settings and constraint settings are not covered.",
+            "Nested non-ID shader RNA is bounded to eight levels. Unhandled payloads and unpacked/generated image pixels block coverage_complete.",
+            "Referenced shader IDs use names/library paths; non-image external resources and arbitrary referenced datablock contents are not hashed.",
+            "Animated shader values are compared as saved. An animation that changes those saved values may require a phase-aligned comparator.",
+            "Static object transform vectors are compared only when no component is animated in any scanned action slot; unkeyed components of partly animated vectors and constrained object transforms are excluded. Mapped evaluated pose checks remain required.",
+            "Linked libraries block coverage_complete; this comparator does not resolve duplicate linked datablock names or external library contents.",
+            "ID custom properties, asset metadata and UI layout are excluded; no contact, anatomical, visual-quality or author-approval claim is made.",
+            "Differences are counted in full and the first 200 are reported; large added/removed values receive a hash and preview.",
+        ],
+        "author_approval": "not_reviewed",
+    }
+    # Exclusive creation also refuses a file created between validation and write.
+    with report_path.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--candidate", required=True)
+    parser.add_argument("--armature", required=True)
+    parser.add_argument("--report", required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    result = compare(args.source, args.candidate, args.armature, args.report)
+    print(json.dumps({"report": args.report, "all_passed": result["all_passed"], **result["summary"]}))
+    if not result["all_passed"]:
+        raise RuntimeError("Semantic preservation comparison did not pass; see the new report")
+
+
+if __name__ == "__main__":
+    main()

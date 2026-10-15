@@ -1,0 +1,3208 @@
+{
+  "schema": "lord_greeting_actual_three_media_compact_source_authority/1",
+  "status": "ACTUAL MEDIA INPUTS FROZEN; NATIVE MEDIA COMPLETION/PIXELS/AUTHOR PENDING",
+  "repository_root": "__R39_BIND_REPO_ESC__",
+  "source_sha256": {
+    "__R39_BIND_REPO_ESC__\\art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "__R39_BIND_REPO_ESC__\\art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\arm_reset_r26\\guard.py": "6b1262ed82fb7a9f1abc9bdc43942d910885e048bb1af4030798ee750f4d1924",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\arm_fit\\v2\\FREEZE.json": "a5c00fe85e26ba08f3d6ad711a3072660e223f6c8a21596b88d93796e806e0f6",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\AUTHOR_APPROVAL.json": "6748538baea0c7f2818ea79260b39f8e498b7909000a1c6e31945be671e7ab5c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_fold_trial.py": "6ff963adeccbdd221057876f7689df7e32e8e9877974d55555e260c35cd8167f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\build_pattern_mass_trial.py": "68f4d472a1602ef68a1c9767c94179f7ecd44ff57f750d5e66e4620e914e90fd",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\cape_pattern\\FREEZE.json": "1914d9f38d1895ee32eee6544bb00bd3fefcd03ee3a623da90baca8d56bd0e95",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\cape_pattern\\SELECTED.json": "6316bc162c98a3e7a8296ec9dd0b1388308f0639f6bff4a58ffc6a7bd27c1088",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\fold002_audit\\full121\\audit.py": "d057cd7ad63653cbc704936f1c3de8280e39049df524ad3f28e552cb42038400",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\FOLD002_V1_FREEZE.json": "9cf3841209426dc788ffff1bc6950eaeb748ca01177b74d2f2758b6891a2bd43",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\MASS4_V1_FREEZE.json": "7d18756c03dbaf3dc8c01ede12b29bc6649b345fdf16350f133677b53b50e055",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\mass_recipe_guard.py": "2397500e3aa2604e482bf021bc1cefe8b3ac114be3e3fd13be1497d2c34974aa",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\MASS_TRIAL_DERIVATION.json": "27e35010c1ebf5116aac57b19c1fb4dc841eedd6a0a5ef85ed49f2cae862eb0a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\cape_arms_r38\\pattern_audit\\generic.py": "9b5ffe8155534eb274c2a440e84ec5a285c341b6ea18c6601f157bcacaea714c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\carry_skirt_r28\\clavicle_guard.py": "de0dbf9daf0d95691144b96b6f39d3bc81598ff4935275e3685891fad11053ed",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\donor_arms_r30\\stable_signature.py": "8547ad77ed868f2bbaee1b03b79f14b5cfbdd67d2b564e8a224d216c0416ad5a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\elbow_fit_r32\\audit_join\\triangle_contact.py": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\audit_saved.py": "f694410cdf0de3bc316e46defebad0d8230c974e551182a64be39f8caf317b68",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\completed_output.py": "6a9c85ba4efc12ff0925b206d41dde0e254cf4cd1d50f09e33d190a8ba91bbb7",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\contract.py": "4f5ea2f0043139dea99a9dcebf824172ea7bd1261b7c98804ae09fa0e294e37a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch.py": "6cab2e4ecb7ea07f269071cd091f0f51bf3f1dd7dfd07c00556653868f40e3d9",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\native_common.py": "03ee5a125a079dc863a7127cdf662609216bbdca9b31c2381498a977d4f1b126",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\prepare_case.py": "61ab97d38bb320b1e5c5ca2ac879838eced5ab9a72feb68fe58ab6b9a45b8ed2",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\prepare_native.py": "c7ec43aa7cbde5925e49c6011735e609b5f0249eca82044a46fb751cd5d922e7",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\preserve_overstrict_v1.py": "a5ae7a5575eb74d796bf7ae9229a0536c41289245f8f7f524e6d0e2e0173702e",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\run_saved_audit.py": "7e0a0e1e572f204d29ac70f7ddee268bb698f952591e3d250ddfe94f08356a77",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\saved_audit_v8\\run_saved_audit_v8.py": "c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\solve_native.py": "51881b448a40b995080d521bc27b50d14c00009d996dc9bf2f3ad3683d5c8770",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\test_completed_output.py": "ebce99fea6a97a5772296c902c921be35d9d452555528ce666435e5c84982cc5",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\test_contract.py": "6f2cc5cafc044071ddc09e3b21274956d8642518ee4c5991889d0a415b1a7ac9",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\build_actor_v7.py": "223804b5cc8f31742077042c571e4de7e27d60fc355a5414391c8714a07e98d8",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\build_actor_v8.py": "b9e929a2df3b31a28bf65ed2054d36106a9dbcd99fe4c6c7d9009c805d9c45fb",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\capture_contact_v3.py": "c8510f59910d218296ab505ee30a4f1177bfed994dd06f030b10dcd0a46b7708",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\capture_contact_v7.py": "95297a6f8c232c5b92221ce7ee8772c9c3f915cf46663d359edc0a7e1445d377",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\discard_new_orphans_v2.py": "833d0916c52dfafd1cbd7f2ce5c2cb0674f2d217d3750b34f5ffe3c3a6cfb4c7",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\DONOR_REVIEW.json": "4e8b599aba5d154e056726bf9257be80fffbca8f812cbcc89e06cef74163338d",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\fit_native.py": "f5fe8c8210691a8cb63a1573bb63383492d79a7bbde145a2eabe67c0526d400a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\fit_observer.py": "edfc1204895d05989b357e646b3b9d1806fe477e4b206d67a20df64d9d0e141f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\greeting_critical_v7.py": "58f9daea4096097cbb172f312d215f6da68a575ad8d82ece7c46373049fbb20f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\greeting_critical_v8.py": "0df561fb0b786e649d42593b31a10c94089e0dcb55d1aa9303d4f695010b45fa",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\launch_gate_greeting_v10.py": "c39094122333a1695efae7ff51d3883c429ae8e58b8ab00536bd97d0e480f826",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\LAUNCHER_ACTOR_V9_FREEZE.json": "bcb9f53c96fdac88e28c2a2dc659eefc2c0b34d80106c33c39142417f964c77e",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\NATIVE_TIMING.json": "52d38b28756204be8f7c17a66affdfa093099cdddc7f39aaca525b903eb90f27",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\observe_contacts_v5.py": "263af7f3a79552c68d1259bd1b790f7ad695c6940e1e51371a0da4c1235fb0e7",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting\\test_grip_classifier_v8.py": "f9919e671a67f491dfa9eeb205bc15e28229eb8495ac057a545595ef20b84534",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\build_actor.py": "7977b8bc62b49a939e223a8929d921e3665393fda3f5fb8c9ffc06faeaa3d7bc",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\build_actor_v3.py": "ae8253b846cbaa8f1300690472b1cf7c0374fd4a99c4fbe0d70b7ba0de8984d7",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\capture_targets.py": "18e5870d930ed7451b2270dadbb75b741f40015946f79d6fb2344877a97187fe",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\contact_points_v3.py": "6f8ef152e9ea629b0ffcdfddef23219a30e75463f5583586d570787e93058b63",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\run_actor.py": "8c2bf0d3a6086b91e433c80f7c3c64aac173744445740b658001875ea20fae05",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\run_actor_v3.py": "2f72f9f5568461205cdb3d190a61c37698192ce2ad8457dccbab288a3f2aa8e8",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\run_capture.py": "f26aa89532e111a44cb49cc0cad7491e4d40bd388cf7805756dd7bb2873e65b8",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\source_bridge.py": "4ecea8ff7365e8b1560a9c645ee91d3b2f7681770f6213e08451e2c270bd9e0b",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\source_bridge_v3.py": "d65949837c1cc689453b37bf46c1650135e62100f0cfbfad23ff861aa65cca7c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor\\temporal_plan_numpy.py": "3365dbe1ecec503abdfea7bae6d38259346540dab52b38976a118b34d4c485a0",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r45\\build_chunk.py": "4a9bb21df87d54ab21afbee53baef5b2ec103af98ee17c46c44cc253a5a799bd",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r45\\capture_chunk.py": "c44645632a68c94d201aeeaad784bac00ce14558a87869ef205bb9a7bcc6205e",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r45\\contracts.py": "3e5051aa34acdc55561a8d9093b20e60541cc334b791d03dba5198ebbb4eda8f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r45\\prepare_chunks.py": "8790409b1dc66866bfb54b69c916b5114b3b40fa3c417caf4d8f087aa3d23a39",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r45\\run_chunk.py": "bfe2e8a01b7fcd17ff6681575b0e02ab0a01fd17222b211e66dde9c349401ebe",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\build_chunk.py": "f993eb1871a9955f4526f3370cc7f76b13be7da21a8a694e334e49d4e10f4b11",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\capture_chunk.py": "c3eaa6d0026a8970ab40f5eee15f4a80dcd4e033513b576d796d8643fd8b6b7f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\contracts.py": "e11d691e70557a8369f1a3dd48c4aba5dc4bd64cfe10cca1295c526014eb871b",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\prepare_chunks.py": "fc7184061abf957e02d4e72d830aaaba5e6abf21eb4dd58f05fb9bfde713ecc2",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\run_chunk.py": "671e1e8ad4c02e080fd52cc63e3ffc8299dd40fa66c31bd1736127e10f1bb870",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\aggregate.py": "d0058f2c8ca6dfec6e5616bfcb3f485f72ed4cdf58c41d78842b8f5858a07d4a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\build_chunk.py": "704c81c821b124831df4ea2509779c2b68b96bc903ac339a96eab7023c71f529",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\capture_chunk.py": "c8671c03aff2929af9717dbec97540a4c76b9fc62047ad2cac1005c9b4ce4ee6",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\contact_separation.py": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\contracts.py": "450deba1d44db00071b9691189c22a4bea9a7faeecb19a82e9935660f346a991",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\prepare_chunks.py": "b5b12ebd04f5debab857511aa169848c7e89f9ea54b389b814b455d606aafd23",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\run_chunk.py": "56713ea69e42d3aa4a9a04e597e22e0fd530ccf7a71db74785343c8a9edf8733",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_staged_r43\\common.py": "8c9955c1c4b422eac1a3a01b58156f221e08be5422f69252c6866ad5c9b08b29",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_staged_r43\\run_stage1.py": "6740dc7d89e19dafdd6158f16c938cc61f089425add5177caa1b4cff330f5cf0",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_staged_r43\\run_stage2.py": "aa6a0ca6c880fec01c966061c1fdaf7b14613bc0c8175746fa5ba610005e1126",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_staged_r43\\stage1.py": "794c5f57fe2b90fa3ef15e6a9e75ce99fd9b9ccaaaeeaaa66bd76835a97539c8",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_staged_r43\\stage2.py": "f66f8164fcdb81d6360bb4656cd8706967dfecfbdcaf2ef0455167b84dbb74c5",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\ACTOR_BINDING.json": "2326961b1e2f9e328bf1d5fc1aacbf8731984ad8cf655361b28f58391952484a",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\audit_dispatch.py": "7fd18cdd46d9b548fd81db09bbc4e2879dfb0e76c458b4b31c92e7adf10b40bc",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\case_common.py": "d0a2903533ed807208204927c724ec99b5cf1cd9b6305f6c6b45ffc42d99bd39",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\dispatch.py": "cd95bad3806a2534c888059886f29b2ee19fb12cd83c7d77b8877d1b590a4952",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\material_readback.py": "20ac92eb1319bdb4d0e09ec15766098b4a26081a9aa26acc38b9e6346361492c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\native_bootstrap.py": "8894cfc759b89adaf70658c8cefa51038a094fafbd454793382bb7ab555b6a41",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\prepare_case.py": "6df400e0178a46acb7ce99c81a9ddd6280d292b00bad8c539fc520400e474f30",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\write_cloth_packet.py": "a34a7e03d36c625086ecace7646ae00a0a4fb506111d806c98b6e9fdb362279d",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\adapter.py": "84a69dcddde6b43c7f6fbb8dc7ceeaa997a65ae6ae48306f68027a51e7472431",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\package_capture.py": "1bedcd3d3c380824b48c0ff677bb00b25440ad68d4679146f68627f22761c57b",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\package_overview.py": "46f165ac65b9c35a8d03373dd6c1cb122c46bb93baf35cc000040fae92877f1f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\prepare_bank.py": "4fff5fa37f0f8b6ec212649a44d606cffbebbd0b2bb4f8498ed08587daefe480",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\render_eevee.py": "1bf633536203f75cf5b391ae9e5d8e96b1bc6439c0657e0fde277c60bf21730f",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\run_capture.py": "253f93697e1d7801b64660713c0880c0a5c30dbd113798f58d7c0bd9d25bcbf0",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media_audit_binding_r48\\prepare_bank.py": "12d2f0181b2e3d8a042520b92b0992013974d7d8e117d65a620cab80d58b756d",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\saved_audit_r48\\native_audit.py": "c66ecedc108e34fae1d8d3500ad6a3c317be69793c0658c54634c5825b3241ab",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\saved_audit_r48\\run_audit.py": "dfd52eebfcb85ae94a3578a17fdac8aa9856d25d2d15ca5364b384f219919191",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\cape_inspection_bend012_r40_v3\\ACTOR_BINDING.json": "c8495371b1c5aba4d8fa205ba7037f04fd64081846add5a450d65bc349f29ddb",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\inspection\\head_motion_review\\terminal_grace\\owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\mapping_review\\capture_native_provenance.py": "a8da64308a54508bfc041249b2cf291aa2b8fde6c72ae07517ae17f5c6f6fcc3",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\common.py": "3c8d39bd978a9afe1b086f3cfd60127ce90f3f1cca81a48091615afc64a9f908",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\guarded_dispatch_r1\\launch_gate_media_v3.py": "9f7422060d26bf08704016136da01f5e41bf7308c105c714ad865f574cc5e1db",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\pixel_guard.py": "bae47456d070bc0e9dda9096696fe2f44ccaa84217f9c6a90b7713972349fede",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\media\\review_reel_v1\\timing_fix_v3\\build.py": "663d9339ecac744f02ce231a9ebecb647a9e55041d470b313eca7e8af4fc972d",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\lean_actor\\run_authority.py": "b33e8d47c7b144a999358d4eb41c5797224b5c75a701dad507fb7a3e40c4f6c1",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\common_eevee.py": "d1800d2d1a310c03673ed211c0b8345259733743f76f2b0bf1300fc370892806",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\package_eevee.py": "39d47b4e9824aff55e32f82d3855a605da7eb69fff64807dacf73fbc6636e908",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\render_eevee.py": "856284af962d344c1d92264c8fc921ef74131fc7f271796c65267961b750747b",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_eevee_motion_v1\\run_rest.py": "718cce0f51714d9f9376a522aa30bc5f4262a427196750ecf65df4c56b3a116c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\signature_memory\\rest_render_compare_v2\\compare_render.py": "5e730c9509f757e378928d70e8095e4c4eef6be960dfade753d9d7b359005046",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\skirt_restore_r29\\model_signature.py": "2bc2c1859be57ac2649e277c1a26326b2c787cd1ff3aff19f1fa57d281903e47",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\native_capture.py": "9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\walk_cloak_r35\\audit_review\\replay_v2.py": "86d6ffbd4b0cff45e066d5d35adb53775831d36a7baf37c286fdef5d763f618c",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\walk_cloak_r37\\uniform_input_v1\\contact_gate_uniform.py": "6d191f57d193567fc79f6e90134e94842f376d1aad7ab2b20af3ad630fcddd3d",
+    "__R39_BIND_REPO_ESC__\\art\\reference_workflow\\checks\\compare_preservation.py": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb",
+    "__R39_BIND_REPO_ESC__\\art\\shared_humanoid\\assets\\LICENSE_AnimationLibrary.txt": "7d2e0a7e8df9e277c194e7ef1891c44ddc6c5075f5171479d612c24b3605ad31",
+    "__R39_BIND_REPO_ESC__\\art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "__R39_BIND_REPO_ESC__\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e"
+  },
+  "actual_banks": [
+    {
+      "bank": "caped_greeting_front_quarter_v1",
+      "view": "front_quarter",
+      "full_freeze": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\FREEZE.json",
+        "sha256": "ef91b8494d9f919b632407449896acf38e5d462f1d1c059fb088d1425b715d64",
+        "bytes": 565422,
+        "excluded_full_payload": true,
+        "reason": "Actual full freeze exceeds512KiB authority/report cap; private original preserved; external proof/data map is hash-only."
+      },
+      "full_spec": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\SPEC.json",
+        "sha256": "3a648866efdc8f09ce5f8be67628e81b69bc885ebaa5e38b13e41cf0bb31f02c",
+        "bytes": 1144764,
+        "excluded_full_payload": true,
+        "reason": "Actual full SPEC exceeds512KiB cap and embeds proof authorities; private original preserved."
+      },
+      "repo_source_filter": {
+        "rule": "All top-level dictionary path keys under exact repository root with suffix .py/.ps1/.json/.md/.toml/.txt; no repo entry pruned for unused execution. All retained hashes cross-bank checked.",
+        "per_map_counts": {
+          "recipes": 37,
+          "input_hashes": 116
+        },
+        "unique_retained_repo_source_count": 116
+      },
+      "source_context_clock_camera_settings": {
+        "id": "caped_greeting_eevee32",
+        "purpose": "complete_source_action",
+        "source_action_range": [
+          0,
+          282
+        ],
+        "looping": false,
+        "frames": [
+          {
+            "scene_frame": 0.0,
+            "elapsed_seconds": 0.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 2.0,
+            "elapsed_seconds": 0.03333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 4.0,
+            "elapsed_seconds": 0.06666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 6.0,
+            "elapsed_seconds": 0.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 8.0,
+            "elapsed_seconds": 0.13333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 10.0,
+            "elapsed_seconds": 0.16666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 12.0,
+            "elapsed_seconds": 0.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 14.0,
+            "elapsed_seconds": 0.23333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 16.0,
+            "elapsed_seconds": 0.26666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 18.0,
+            "elapsed_seconds": 0.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 20.0,
+            "elapsed_seconds": 0.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 22.0,
+            "elapsed_seconds": 0.36666666666666664,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 24.0,
+            "elapsed_seconds": 0.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 26.0,
+            "elapsed_seconds": 0.43333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 28.0,
+            "elapsed_seconds": 0.4666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 30.0,
+            "elapsed_seconds": 0.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 32.0,
+            "elapsed_seconds": 0.5333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 34.0,
+            "elapsed_seconds": 0.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 36.0,
+            "elapsed_seconds": 0.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 38.0,
+            "elapsed_seconds": 0.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 40.0,
+            "elapsed_seconds": 0.6666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 42.0,
+            "elapsed_seconds": 0.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 44.0,
+            "elapsed_seconds": 0.7333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 46.0,
+            "elapsed_seconds": 0.7666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 48.0,
+            "elapsed_seconds": 0.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 50.0,
+            "elapsed_seconds": 0.8333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 52.0,
+            "elapsed_seconds": 0.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 54.0,
+            "elapsed_seconds": 0.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 56.0,
+            "elapsed_seconds": 0.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 58.0,
+            "elapsed_seconds": 0.9666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 60.0,
+            "elapsed_seconds": 1.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 62.0,
+            "elapsed_seconds": 1.0333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 64.0,
+            "elapsed_seconds": 1.0666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 66.0,
+            "elapsed_seconds": 1.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 68.0,
+            "elapsed_seconds": 1.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 70.0,
+            "elapsed_seconds": 1.1666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 72.0,
+            "elapsed_seconds": 1.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 74.0,
+            "elapsed_seconds": 1.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 76.0,
+            "elapsed_seconds": 1.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 78.0,
+            "elapsed_seconds": 1.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 80.0,
+            "elapsed_seconds": 1.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 82.0,
+            "elapsed_seconds": 1.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 84.0,
+            "elapsed_seconds": 1.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 86.0,
+            "elapsed_seconds": 1.4333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 88.0,
+            "elapsed_seconds": 1.4666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 90.0,
+            "elapsed_seconds": 1.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 92.0,
+            "elapsed_seconds": 1.5333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 94.0,
+            "elapsed_seconds": 1.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 96.0,
+            "elapsed_seconds": 1.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 98.0,
+            "elapsed_seconds": 1.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 100.0,
+            "elapsed_seconds": 1.6666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 102.0,
+            "elapsed_seconds": 1.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 104.0,
+            "elapsed_seconds": 1.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 106.0,
+            "elapsed_seconds": 1.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 108.0,
+            "elapsed_seconds": 1.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 110.0,
+            "elapsed_seconds": 1.8333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 112.0,
+            "elapsed_seconds": 1.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 114.0,
+            "elapsed_seconds": 1.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 116.0,
+            "elapsed_seconds": 1.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 118.0,
+            "elapsed_seconds": 1.9666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 120.0,
+            "elapsed_seconds": 2.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 122.0,
+            "elapsed_seconds": 2.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 124.0,
+            "elapsed_seconds": 2.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 126.0,
+            "elapsed_seconds": 2.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 128.0,
+            "elapsed_seconds": 2.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 130.0,
+            "elapsed_seconds": 2.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 132.0,
+            "elapsed_seconds": 2.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 134.0,
+            "elapsed_seconds": 2.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 136.0,
+            "elapsed_seconds": 2.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 138.0,
+            "elapsed_seconds": 2.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 140.0,
+            "elapsed_seconds": 2.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 142.0,
+            "elapsed_seconds": 2.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 144.0,
+            "elapsed_seconds": 2.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 146.0,
+            "elapsed_seconds": 2.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 148.0,
+            "elapsed_seconds": 2.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 150.0,
+            "elapsed_seconds": 2.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 152.0,
+            "elapsed_seconds": 2.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 154.0,
+            "elapsed_seconds": 2.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 156.0,
+            "elapsed_seconds": 2.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 158.0,
+            "elapsed_seconds": 2.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 160.0,
+            "elapsed_seconds": 2.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 162.0,
+            "elapsed_seconds": 2.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 164.0,
+            "elapsed_seconds": 2.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 166.0,
+            "elapsed_seconds": 2.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 168.0,
+            "elapsed_seconds": 2.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 170.0,
+            "elapsed_seconds": 2.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 172.0,
+            "elapsed_seconds": 2.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 174.0,
+            "elapsed_seconds": 2.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 176.0,
+            "elapsed_seconds": 2.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 178.0,
+            "elapsed_seconds": 2.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 180.0,
+            "elapsed_seconds": 3.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 182.0,
+            "elapsed_seconds": 3.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 184.0,
+            "elapsed_seconds": 3.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 186.0,
+            "elapsed_seconds": 3.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 188.0,
+            "elapsed_seconds": 3.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 190.0,
+            "elapsed_seconds": 3.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 192.0,
+            "elapsed_seconds": 3.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 194.0,
+            "elapsed_seconds": 3.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 196.0,
+            "elapsed_seconds": 3.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 198.0,
+            "elapsed_seconds": 3.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 200.0,
+            "elapsed_seconds": 3.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 202.0,
+            "elapsed_seconds": 3.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 204.0,
+            "elapsed_seconds": 3.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 206.0,
+            "elapsed_seconds": 3.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 208.0,
+            "elapsed_seconds": 3.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 210.0,
+            "elapsed_seconds": 3.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 212.0,
+            "elapsed_seconds": 3.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 214.0,
+            "elapsed_seconds": 3.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 216.0,
+            "elapsed_seconds": 3.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 218.0,
+            "elapsed_seconds": 3.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 220.0,
+            "elapsed_seconds": 3.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 222.0,
+            "elapsed_seconds": 3.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 224.0,
+            "elapsed_seconds": 3.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 226.0,
+            "elapsed_seconds": 3.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 228.0,
+            "elapsed_seconds": 3.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 230.0,
+            "elapsed_seconds": 3.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 232.0,
+            "elapsed_seconds": 3.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 234.0,
+            "elapsed_seconds": 3.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 236.0,
+            "elapsed_seconds": 3.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 238.0,
+            "elapsed_seconds": 3.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 240.0,
+            "elapsed_seconds": 4.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 242.0,
+            "elapsed_seconds": 4.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 244.0,
+            "elapsed_seconds": 4.066666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 246.0,
+            "elapsed_seconds": 4.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 248.0,
+            "elapsed_seconds": 4.133333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 250.0,
+            "elapsed_seconds": 4.166666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 252.0,
+            "elapsed_seconds": 4.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 254.0,
+            "elapsed_seconds": 4.233333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 256.0,
+            "elapsed_seconds": 4.266666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 258.0,
+            "elapsed_seconds": 4.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 260.0,
+            "elapsed_seconds": 4.333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 262.0,
+            "elapsed_seconds": 4.366666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 264.0,
+            "elapsed_seconds": 4.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 266.0,
+            "elapsed_seconds": 4.433333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 268.0,
+            "elapsed_seconds": 4.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 270.0,
+            "elapsed_seconds": 4.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 272.0,
+            "elapsed_seconds": 4.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 274.0,
+            "elapsed_seconds": 4.566666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 276.0,
+            "elapsed_seconds": 4.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 278.0,
+            "elapsed_seconds": 4.633333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 280.0,
+            "elapsed_seconds": 4.666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.7,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.733333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.766666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.8,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.833333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.866666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.9,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.933333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.966666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.0,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.033333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.066666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.1,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.133333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.166666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.2,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.233333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.266666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.3,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.333333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.366666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.4,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.433333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.466666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.5,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.533333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.566666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.6,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.633333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.666666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          }
+        ],
+        "fps": 30,
+        "source_scene_fps": 60,
+        "source_duration_seconds": 4.7,
+        "review_endpoint_hold_seconds": 1,
+        "duration_seconds": 5.7,
+        "unique_source_phases": 142,
+        "schema": "lord_r39_eevee_motion_spec/1",
+        "scene": {
+          "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+          "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+        },
+        "dimensions": [
+          480,
+          576
+        ],
+        "samples": 32,
+        "views": {
+          "front_quarter": [
+            3,
+            -4,
+            0.1
+          ],
+          "rear_quarter": [
+            -3,
+            4,
+            0.1
+          ],
+          "right_side": [
+            -4,
+            0,
+            0.1
+          ]
+        },
+        "target": [
+          0,
+          -0.04,
+          1.02
+        ],
+        "ortho_scale": 2.8,
+        "native_saves": 0,
+        "native_solves": 0,
+        "cape_object": "Lord_R39_Native_Cape_greeting_r41",
+        "cape_status": "new_action_native_replay",
+        "limitations": [
+          "Actual fresh quiet-standing Blender cloth replay on the current model/greeting; media does not simulate or save.",
+          "Approved R40 EEVEE32 cameras/lights/team tints, original materials; no postgrading or model rescale.",
+          "All42 visible mesh object IDs (including inherited empty donor placeholders) and full nonempty geometry stay in frame; complete manifest action at30Hz followed by30 actual endpoint hold frames.",
+          "For an odd60Hz source-frame span, the endpoint first appears at the next30Hz output sample (up to1/60s quantization); source samples are never retimed. The expected0..282 span has zero quantization.",
+          "Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Both hands retain the approved paired carry.",
+          "Full saved native replay/integer fullshell body+self audit separately bound. Continuous/half-body/coplanar/containment, cloth naturalness, five native game greeting orders, sprite/export and author acceptance remain pending.",
+          "Three sequential root-granted jobs:600second child cap,2CPU/BelowNormal,5.5GiB15second entry and2GiB live reserve unchanged."
+        ],
+        "render_engine": "BLENDER_EEVEE_NEXT",
+        "raytracing": false,
+        "capture_view": "front_quarter",
+        "expected_action": "Lord_R41_Greeting_Body",
+        "source_action": {
+          "action_id": "greeting_r41",
+          "actor_scene": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+          "actor_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+          "frame_start": 0,
+          "frame_end": 282,
+          "fps": 60,
+          "loop": false,
+          "source_motion_provenance": {
+            "author": "Quaternius",
+            "library": "UAL1 Standard",
+            "clip": "Idle_Talking_Loop",
+            "license": "CC0",
+            "torso_head_amplitude": 0.7,
+            "left_gesture_amplitude": 0,
+            "arm_adaptation": "Approved two-handed carry preserved; full source-led torso/head address.",
+            "verification": "565 unique actual keyed phases from fourteen clean original-handle native jobs;13 exact full context overlaps;578 actual evaluations. No failed witness reuse. Actual candidate saved/reopened in G83, unchanged throughout. Aggregate freeze is orchestration provenance, not a single native565 writer.",
+            "native_timing": "Review0..282@60 only; native table mapping/game timing/export pending."
+          }
+        },
+        "endpoint_quantization_seconds": 0.0,
+        "expected_actions": {
+          "B1_UAL1_Donor": "Lord R10 cloth clock Walk_Loop",
+          "B1_UAL2_Donor": "Lord R10 cloth clock Idle_Shield_Loop",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "Lord_R41_Greeting_Arms",
+          "Shared_Humanoid_CC0_Rig": "Lord_R41_Greeting_Body"
+        },
+        "expected_action_slots": {
+          "B1_UAL1_Donor": "OBArmature",
+          "B1_UAL2_Donor": "OBArmature",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "OBLord_R26_Original_Quaternius_Arm_Rig",
+          "Shared_Humanoid_CC0_Rig": "OBShared_Humanoid_CC0_Rig"
+        }
+      },
+      "omitted_SPEC_keys": [
+        "actor_authorities",
+        "actor_phases_authority",
+        "cape_audit_authority",
+        "cape_authorities",
+        "cape_build_authority",
+        "cape_raw_path",
+        "check_authorities",
+        "expected_visible_meshes",
+        "greeting_actor_authority",
+        "reset_authority",
+        "timing_authorities"
+      ],
+      "context_scope": "Plain settings projection only; not exact full SPEC recovery. Full native proof/config records remain external at exact SHA references."
+    },
+    {
+      "bank": "caped_greeting_rear_quarter_v1",
+      "view": "rear_quarter",
+      "full_freeze": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_rear_quarter_v1\\FREEZE.json",
+        "sha256": "36dab2ff9413352a6a1493b1f042bf71ef35d2f1351f0cbb4ca11a5e72163b8e",
+        "bytes": 565421,
+        "excluded_full_payload": true,
+        "reason": "Actual full freeze exceeds512KiB authority/report cap; private original preserved; external proof/data map is hash-only."
+      },
+      "full_spec": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_rear_quarter_v1\\SPEC.json",
+        "sha256": "799e36237124053673993fad959d04446c41b5edfafa6af622deebc26bc9b504",
+        "bytes": 1144763,
+        "excluded_full_payload": true,
+        "reason": "Actual full SPEC exceeds512KiB cap and embeds proof authorities; private original preserved."
+      },
+      "repo_source_filter": {
+        "rule": "All top-level dictionary path keys under exact repository root with suffix .py/.ps1/.json/.md/.toml/.txt; no repo entry pruned for unused execution. All retained hashes cross-bank checked.",
+        "per_map_counts": {
+          "recipes": 37,
+          "input_hashes": 116
+        },
+        "unique_retained_repo_source_count": 116
+      },
+      "source_context_clock_camera_settings": {
+        "id": "caped_greeting_eevee32",
+        "purpose": "complete_source_action",
+        "source_action_range": [
+          0,
+          282
+        ],
+        "looping": false,
+        "frames": [
+          {
+            "scene_frame": 0.0,
+            "elapsed_seconds": 0.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 2.0,
+            "elapsed_seconds": 0.03333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 4.0,
+            "elapsed_seconds": 0.06666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 6.0,
+            "elapsed_seconds": 0.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 8.0,
+            "elapsed_seconds": 0.13333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 10.0,
+            "elapsed_seconds": 0.16666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 12.0,
+            "elapsed_seconds": 0.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 14.0,
+            "elapsed_seconds": 0.23333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 16.0,
+            "elapsed_seconds": 0.26666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 18.0,
+            "elapsed_seconds": 0.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 20.0,
+            "elapsed_seconds": 0.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 22.0,
+            "elapsed_seconds": 0.36666666666666664,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 24.0,
+            "elapsed_seconds": 0.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 26.0,
+            "elapsed_seconds": 0.43333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 28.0,
+            "elapsed_seconds": 0.4666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 30.0,
+            "elapsed_seconds": 0.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 32.0,
+            "elapsed_seconds": 0.5333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 34.0,
+            "elapsed_seconds": 0.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 36.0,
+            "elapsed_seconds": 0.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 38.0,
+            "elapsed_seconds": 0.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 40.0,
+            "elapsed_seconds": 0.6666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 42.0,
+            "elapsed_seconds": 0.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 44.0,
+            "elapsed_seconds": 0.7333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 46.0,
+            "elapsed_seconds": 0.7666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 48.0,
+            "elapsed_seconds": 0.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 50.0,
+            "elapsed_seconds": 0.8333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 52.0,
+            "elapsed_seconds": 0.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 54.0,
+            "elapsed_seconds": 0.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 56.0,
+            "elapsed_seconds": 0.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 58.0,
+            "elapsed_seconds": 0.9666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 60.0,
+            "elapsed_seconds": 1.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 62.0,
+            "elapsed_seconds": 1.0333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 64.0,
+            "elapsed_seconds": 1.0666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 66.0,
+            "elapsed_seconds": 1.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 68.0,
+            "elapsed_seconds": 1.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 70.0,
+            "elapsed_seconds": 1.1666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 72.0,
+            "elapsed_seconds": 1.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 74.0,
+            "elapsed_seconds": 1.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 76.0,
+            "elapsed_seconds": 1.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 78.0,
+            "elapsed_seconds": 1.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 80.0,
+            "elapsed_seconds": 1.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 82.0,
+            "elapsed_seconds": 1.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 84.0,
+            "elapsed_seconds": 1.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 86.0,
+            "elapsed_seconds": 1.4333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 88.0,
+            "elapsed_seconds": 1.4666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 90.0,
+            "elapsed_seconds": 1.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 92.0,
+            "elapsed_seconds": 1.5333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 94.0,
+            "elapsed_seconds": 1.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 96.0,
+            "elapsed_seconds": 1.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 98.0,
+            "elapsed_seconds": 1.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 100.0,
+            "elapsed_seconds": 1.6666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 102.0,
+            "elapsed_seconds": 1.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 104.0,
+            "elapsed_seconds": 1.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 106.0,
+            "elapsed_seconds": 1.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 108.0,
+            "elapsed_seconds": 1.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 110.0,
+            "elapsed_seconds": 1.8333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 112.0,
+            "elapsed_seconds": 1.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 114.0,
+            "elapsed_seconds": 1.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 116.0,
+            "elapsed_seconds": 1.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 118.0,
+            "elapsed_seconds": 1.9666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 120.0,
+            "elapsed_seconds": 2.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 122.0,
+            "elapsed_seconds": 2.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 124.0,
+            "elapsed_seconds": 2.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 126.0,
+            "elapsed_seconds": 2.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 128.0,
+            "elapsed_seconds": 2.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 130.0,
+            "elapsed_seconds": 2.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 132.0,
+            "elapsed_seconds": 2.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 134.0,
+            "elapsed_seconds": 2.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 136.0,
+            "elapsed_seconds": 2.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 138.0,
+            "elapsed_seconds": 2.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 140.0,
+            "elapsed_seconds": 2.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 142.0,
+            "elapsed_seconds": 2.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 144.0,
+            "elapsed_seconds": 2.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 146.0,
+            "elapsed_seconds": 2.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 148.0,
+            "elapsed_seconds": 2.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 150.0,
+            "elapsed_seconds": 2.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 152.0,
+            "elapsed_seconds": 2.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 154.0,
+            "elapsed_seconds": 2.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 156.0,
+            "elapsed_seconds": 2.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 158.0,
+            "elapsed_seconds": 2.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 160.0,
+            "elapsed_seconds": 2.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 162.0,
+            "elapsed_seconds": 2.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 164.0,
+            "elapsed_seconds": 2.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 166.0,
+            "elapsed_seconds": 2.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 168.0,
+            "elapsed_seconds": 2.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 170.0,
+            "elapsed_seconds": 2.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 172.0,
+            "elapsed_seconds": 2.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 174.0,
+            "elapsed_seconds": 2.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 176.0,
+            "elapsed_seconds": 2.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 178.0,
+            "elapsed_seconds": 2.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 180.0,
+            "elapsed_seconds": 3.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 182.0,
+            "elapsed_seconds": 3.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 184.0,
+            "elapsed_seconds": 3.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 186.0,
+            "elapsed_seconds": 3.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 188.0,
+            "elapsed_seconds": 3.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 190.0,
+            "elapsed_seconds": 3.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 192.0,
+            "elapsed_seconds": 3.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 194.0,
+            "elapsed_seconds": 3.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 196.0,
+            "elapsed_seconds": 3.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 198.0,
+            "elapsed_seconds": 3.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 200.0,
+            "elapsed_seconds": 3.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 202.0,
+            "elapsed_seconds": 3.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 204.0,
+            "elapsed_seconds": 3.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 206.0,
+            "elapsed_seconds": 3.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 208.0,
+            "elapsed_seconds": 3.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 210.0,
+            "elapsed_seconds": 3.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 212.0,
+            "elapsed_seconds": 3.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 214.0,
+            "elapsed_seconds": 3.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 216.0,
+            "elapsed_seconds": 3.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 218.0,
+            "elapsed_seconds": 3.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 220.0,
+            "elapsed_seconds": 3.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 222.0,
+            "elapsed_seconds": 3.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 224.0,
+            "elapsed_seconds": 3.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 226.0,
+            "elapsed_seconds": 3.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 228.0,
+            "elapsed_seconds": 3.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 230.0,
+            "elapsed_seconds": 3.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 232.0,
+            "elapsed_seconds": 3.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 234.0,
+            "elapsed_seconds": 3.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 236.0,
+            "elapsed_seconds": 3.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 238.0,
+            "elapsed_seconds": 3.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 240.0,
+            "elapsed_seconds": 4.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 242.0,
+            "elapsed_seconds": 4.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 244.0,
+            "elapsed_seconds": 4.066666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 246.0,
+            "elapsed_seconds": 4.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 248.0,
+            "elapsed_seconds": 4.133333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 250.0,
+            "elapsed_seconds": 4.166666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 252.0,
+            "elapsed_seconds": 4.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 254.0,
+            "elapsed_seconds": 4.233333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 256.0,
+            "elapsed_seconds": 4.266666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 258.0,
+            "elapsed_seconds": 4.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 260.0,
+            "elapsed_seconds": 4.333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 262.0,
+            "elapsed_seconds": 4.366666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 264.0,
+            "elapsed_seconds": 4.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 266.0,
+            "elapsed_seconds": 4.433333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 268.0,
+            "elapsed_seconds": 4.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 270.0,
+            "elapsed_seconds": 4.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 272.0,
+            "elapsed_seconds": 4.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 274.0,
+            "elapsed_seconds": 4.566666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 276.0,
+            "elapsed_seconds": 4.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 278.0,
+            "elapsed_seconds": 4.633333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 280.0,
+            "elapsed_seconds": 4.666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.7,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.733333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.766666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.8,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.833333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.866666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.9,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.933333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.966666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.0,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.033333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.066666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.1,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.133333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.166666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.2,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.233333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.266666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.3,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.333333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.366666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.4,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.433333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.466666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.5,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.533333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.566666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.6,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.633333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.666666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          }
+        ],
+        "fps": 30,
+        "source_scene_fps": 60,
+        "source_duration_seconds": 4.7,
+        "review_endpoint_hold_seconds": 1,
+        "duration_seconds": 5.7,
+        "unique_source_phases": 142,
+        "schema": "lord_r39_eevee_motion_spec/1",
+        "scene": {
+          "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+          "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+        },
+        "dimensions": [
+          480,
+          576
+        ],
+        "samples": 32,
+        "views": {
+          "front_quarter": [
+            3,
+            -4,
+            0.1
+          ],
+          "rear_quarter": [
+            -3,
+            4,
+            0.1
+          ],
+          "right_side": [
+            -4,
+            0,
+            0.1
+          ]
+        },
+        "target": [
+          0,
+          -0.04,
+          1.02
+        ],
+        "ortho_scale": 2.8,
+        "native_saves": 0,
+        "native_solves": 0,
+        "cape_object": "Lord_R39_Native_Cape_greeting_r41",
+        "cape_status": "new_action_native_replay",
+        "limitations": [
+          "Actual fresh quiet-standing Blender cloth replay on the current model/greeting; media does not simulate or save.",
+          "Approved R40 EEVEE32 cameras/lights/team tints, original materials; no postgrading or model rescale.",
+          "All42 visible mesh object IDs (including inherited empty donor placeholders) and full nonempty geometry stay in frame; complete manifest action at30Hz followed by30 actual endpoint hold frames.",
+          "For an odd60Hz source-frame span, the endpoint first appears at the next30Hz output sample (up to1/60s quantization); source samples are never retimed. The expected0..282 span has zero quantization.",
+          "Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Both hands retain the approved paired carry.",
+          "Full saved native replay/integer fullshell body+self audit separately bound. Continuous/half-body/coplanar/containment, cloth naturalness, five native game greeting orders, sprite/export and author acceptance remain pending.",
+          "Three sequential root-granted jobs:600second child cap,2CPU/BelowNormal,5.5GiB15second entry and2GiB live reserve unchanged."
+        ],
+        "render_engine": "BLENDER_EEVEE_NEXT",
+        "raytracing": false,
+        "capture_view": "rear_quarter",
+        "expected_action": "Lord_R41_Greeting_Body",
+        "source_action": {
+          "action_id": "greeting_r41",
+          "actor_scene": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+          "actor_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+          "frame_start": 0,
+          "frame_end": 282,
+          "fps": 60,
+          "loop": false,
+          "source_motion_provenance": {
+            "author": "Quaternius",
+            "library": "UAL1 Standard",
+            "clip": "Idle_Talking_Loop",
+            "license": "CC0",
+            "torso_head_amplitude": 0.7,
+            "left_gesture_amplitude": 0,
+            "arm_adaptation": "Approved two-handed carry preserved; full source-led torso/head address.",
+            "verification": "565 unique actual keyed phases from fourteen clean original-handle native jobs;13 exact full context overlaps;578 actual evaluations. No failed witness reuse. Actual candidate saved/reopened in G83, unchanged throughout. Aggregate freeze is orchestration provenance, not a single native565 writer.",
+            "native_timing": "Review0..282@60 only; native table mapping/game timing/export pending."
+          }
+        },
+        "endpoint_quantization_seconds": 0.0,
+        "expected_actions": {
+          "B1_UAL1_Donor": "Lord R10 cloth clock Walk_Loop",
+          "B1_UAL2_Donor": "Lord R10 cloth clock Idle_Shield_Loop",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "Lord_R41_Greeting_Arms",
+          "Shared_Humanoid_CC0_Rig": "Lord_R41_Greeting_Body"
+        },
+        "expected_action_slots": {
+          "B1_UAL1_Donor": "OBArmature",
+          "B1_UAL2_Donor": "OBArmature",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "OBLord_R26_Original_Quaternius_Arm_Rig",
+          "Shared_Humanoid_CC0_Rig": "OBShared_Humanoid_CC0_Rig"
+        }
+      },
+      "omitted_SPEC_keys": [
+        "actor_authorities",
+        "actor_phases_authority",
+        "cape_audit_authority",
+        "cape_authorities",
+        "cape_build_authority",
+        "cape_raw_path",
+        "check_authorities",
+        "expected_visible_meshes",
+        "greeting_actor_authority",
+        "reset_authority",
+        "timing_authorities"
+      ],
+      "context_scope": "Plain settings projection only; not exact full SPEC recovery. Full native proof/config records remain external at exact SHA references."
+    },
+    {
+      "bank": "caped_greeting_right_side_v1",
+      "view": "right_side",
+      "full_freeze": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_right_side_v1\\FREEZE.json",
+        "sha256": "92144821f0b9fe2773de798d82f357d1802cea1a16b180d0e23a416ff7bddbf3",
+        "bytes": 565419,
+        "excluded_full_payload": true,
+        "reason": "Actual full freeze exceeds512KiB authority/report cap; private original preserved; external proof/data map is hash-only."
+      },
+      "full_spec": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_right_side_v1\\SPEC.json",
+        "sha256": "2468ce7de132c77ce3e8d00461cba051548dc983b6362935e6d506c2a683b076",
+        "bytes": 1144761,
+        "excluded_full_payload": true,
+        "reason": "Actual full SPEC exceeds512KiB cap and embeds proof authorities; private original preserved."
+      },
+      "repo_source_filter": {
+        "rule": "All top-level dictionary path keys under exact repository root with suffix .py/.ps1/.json/.md/.toml/.txt; no repo entry pruned for unused execution. All retained hashes cross-bank checked.",
+        "per_map_counts": {
+          "recipes": 37,
+          "input_hashes": 116
+        },
+        "unique_retained_repo_source_count": 116
+      },
+      "source_context_clock_camera_settings": {
+        "id": "caped_greeting_eevee32",
+        "purpose": "complete_source_action",
+        "source_action_range": [
+          0,
+          282
+        ],
+        "looping": false,
+        "frames": [
+          {
+            "scene_frame": 0.0,
+            "elapsed_seconds": 0.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 2.0,
+            "elapsed_seconds": 0.03333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 4.0,
+            "elapsed_seconds": 0.06666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 6.0,
+            "elapsed_seconds": 0.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 8.0,
+            "elapsed_seconds": 0.13333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 10.0,
+            "elapsed_seconds": 0.16666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 12.0,
+            "elapsed_seconds": 0.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 14.0,
+            "elapsed_seconds": 0.23333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 16.0,
+            "elapsed_seconds": 0.26666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 18.0,
+            "elapsed_seconds": 0.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 20.0,
+            "elapsed_seconds": 0.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 22.0,
+            "elapsed_seconds": 0.36666666666666664,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 24.0,
+            "elapsed_seconds": 0.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 26.0,
+            "elapsed_seconds": 0.43333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 28.0,
+            "elapsed_seconds": 0.4666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 30.0,
+            "elapsed_seconds": 0.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 32.0,
+            "elapsed_seconds": 0.5333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 34.0,
+            "elapsed_seconds": 0.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 36.0,
+            "elapsed_seconds": 0.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 38.0,
+            "elapsed_seconds": 0.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 40.0,
+            "elapsed_seconds": 0.6666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 42.0,
+            "elapsed_seconds": 0.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 44.0,
+            "elapsed_seconds": 0.7333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 46.0,
+            "elapsed_seconds": 0.7666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 48.0,
+            "elapsed_seconds": 0.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 50.0,
+            "elapsed_seconds": 0.8333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 52.0,
+            "elapsed_seconds": 0.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 54.0,
+            "elapsed_seconds": 0.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 56.0,
+            "elapsed_seconds": 0.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 58.0,
+            "elapsed_seconds": 0.9666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 60.0,
+            "elapsed_seconds": 1.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 62.0,
+            "elapsed_seconds": 1.0333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 64.0,
+            "elapsed_seconds": 1.0666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 66.0,
+            "elapsed_seconds": 1.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 68.0,
+            "elapsed_seconds": 1.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 70.0,
+            "elapsed_seconds": 1.1666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 72.0,
+            "elapsed_seconds": 1.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 74.0,
+            "elapsed_seconds": 1.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 76.0,
+            "elapsed_seconds": 1.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 78.0,
+            "elapsed_seconds": 1.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 80.0,
+            "elapsed_seconds": 1.3333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 82.0,
+            "elapsed_seconds": 1.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 84.0,
+            "elapsed_seconds": 1.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 86.0,
+            "elapsed_seconds": 1.4333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 88.0,
+            "elapsed_seconds": 1.4666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 90.0,
+            "elapsed_seconds": 1.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 92.0,
+            "elapsed_seconds": 1.5333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 94.0,
+            "elapsed_seconds": 1.5666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 96.0,
+            "elapsed_seconds": 1.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 98.0,
+            "elapsed_seconds": 1.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 100.0,
+            "elapsed_seconds": 1.6666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 102.0,
+            "elapsed_seconds": 1.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 104.0,
+            "elapsed_seconds": 1.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 106.0,
+            "elapsed_seconds": 1.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 108.0,
+            "elapsed_seconds": 1.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 110.0,
+            "elapsed_seconds": 1.8333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 112.0,
+            "elapsed_seconds": 1.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 114.0,
+            "elapsed_seconds": 1.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 116.0,
+            "elapsed_seconds": 1.9333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 118.0,
+            "elapsed_seconds": 1.9666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 120.0,
+            "elapsed_seconds": 2.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 122.0,
+            "elapsed_seconds": 2.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 124.0,
+            "elapsed_seconds": 2.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 126.0,
+            "elapsed_seconds": 2.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 128.0,
+            "elapsed_seconds": 2.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 130.0,
+            "elapsed_seconds": 2.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 132.0,
+            "elapsed_seconds": 2.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 134.0,
+            "elapsed_seconds": 2.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 136.0,
+            "elapsed_seconds": 2.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 138.0,
+            "elapsed_seconds": 2.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 140.0,
+            "elapsed_seconds": 2.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 142.0,
+            "elapsed_seconds": 2.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 144.0,
+            "elapsed_seconds": 2.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 146.0,
+            "elapsed_seconds": 2.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 148.0,
+            "elapsed_seconds": 2.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 150.0,
+            "elapsed_seconds": 2.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 152.0,
+            "elapsed_seconds": 2.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 154.0,
+            "elapsed_seconds": 2.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 156.0,
+            "elapsed_seconds": 2.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 158.0,
+            "elapsed_seconds": 2.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 160.0,
+            "elapsed_seconds": 2.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 162.0,
+            "elapsed_seconds": 2.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 164.0,
+            "elapsed_seconds": 2.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 166.0,
+            "elapsed_seconds": 2.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 168.0,
+            "elapsed_seconds": 2.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 170.0,
+            "elapsed_seconds": 2.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 172.0,
+            "elapsed_seconds": 2.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 174.0,
+            "elapsed_seconds": 2.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 176.0,
+            "elapsed_seconds": 2.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 178.0,
+            "elapsed_seconds": 2.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 180.0,
+            "elapsed_seconds": 3.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 182.0,
+            "elapsed_seconds": 3.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 184.0,
+            "elapsed_seconds": 3.066666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 186.0,
+            "elapsed_seconds": 3.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 188.0,
+            "elapsed_seconds": 3.1333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 190.0,
+            "elapsed_seconds": 3.1666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 192.0,
+            "elapsed_seconds": 3.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 194.0,
+            "elapsed_seconds": 3.2333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 196.0,
+            "elapsed_seconds": 3.2666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 198.0,
+            "elapsed_seconds": 3.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 200.0,
+            "elapsed_seconds": 3.3333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 202.0,
+            "elapsed_seconds": 3.3666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 204.0,
+            "elapsed_seconds": 3.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 206.0,
+            "elapsed_seconds": 3.433333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 208.0,
+            "elapsed_seconds": 3.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 210.0,
+            "elapsed_seconds": 3.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 212.0,
+            "elapsed_seconds": 3.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 214.0,
+            "elapsed_seconds": 3.566666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 216.0,
+            "elapsed_seconds": 3.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 218.0,
+            "elapsed_seconds": 3.6333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 220.0,
+            "elapsed_seconds": 3.6666666666666665,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 222.0,
+            "elapsed_seconds": 3.7,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 224.0,
+            "elapsed_seconds": 3.7333333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 226.0,
+            "elapsed_seconds": 3.7666666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 228.0,
+            "elapsed_seconds": 3.8,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 230.0,
+            "elapsed_seconds": 3.8333333333333335,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 232.0,
+            "elapsed_seconds": 3.8666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 234.0,
+            "elapsed_seconds": 3.9,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 236.0,
+            "elapsed_seconds": 3.933333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 238.0,
+            "elapsed_seconds": 3.966666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 240.0,
+            "elapsed_seconds": 4.0,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 242.0,
+            "elapsed_seconds": 4.033333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 244.0,
+            "elapsed_seconds": 4.066666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 246.0,
+            "elapsed_seconds": 4.1,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 248.0,
+            "elapsed_seconds": 4.133333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 250.0,
+            "elapsed_seconds": 4.166666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 252.0,
+            "elapsed_seconds": 4.2,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 254.0,
+            "elapsed_seconds": 4.233333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 256.0,
+            "elapsed_seconds": 4.266666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 258.0,
+            "elapsed_seconds": 4.3,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 260.0,
+            "elapsed_seconds": 4.333333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 262.0,
+            "elapsed_seconds": 4.366666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 264.0,
+            "elapsed_seconds": 4.4,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 266.0,
+            "elapsed_seconds": 4.433333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 268.0,
+            "elapsed_seconds": 4.466666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 270.0,
+            "elapsed_seconds": 4.5,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 272.0,
+            "elapsed_seconds": 4.533333333333333,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 274.0,
+            "elapsed_seconds": 4.566666666666666,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 276.0,
+            "elapsed_seconds": 4.6,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 278.0,
+            "elapsed_seconds": 4.633333333333334,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 280.0,
+            "elapsed_seconds": 4.666666666666667,
+            "note": "Actual saved greeting source-time sample"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.7,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.733333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.766666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.8,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.833333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.866666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.9,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.933333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 4.966666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.0,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.033333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.066666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.1,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.133333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.166666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.2,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.233333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.266666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.3,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.333333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.366666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.4,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.433333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.466666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.5,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.533333333333333,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.566666666666666,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.6,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.633333333333334,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          },
+          {
+            "scene_frame": 282.0,
+            "elapsed_seconds": 5.666666666666667,
+            "is_final_hold": true,
+            "note": "Declared actual endpoint hold"
+          }
+        ],
+        "fps": 30,
+        "source_scene_fps": 60,
+        "source_duration_seconds": 4.7,
+        "review_endpoint_hold_seconds": 1,
+        "duration_seconds": 5.7,
+        "unique_source_phases": 142,
+        "schema": "lord_r39_eevee_motion_spec/1",
+        "scene": {
+          "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+          "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+        },
+        "dimensions": [
+          480,
+          576
+        ],
+        "samples": 32,
+        "views": {
+          "front_quarter": [
+            3,
+            -4,
+            0.1
+          ],
+          "rear_quarter": [
+            -3,
+            4,
+            0.1
+          ],
+          "right_side": [
+            -4,
+            0,
+            0.1
+          ]
+        },
+        "target": [
+          0,
+          -0.04,
+          1.02
+        ],
+        "ortho_scale": 2.8,
+        "native_saves": 0,
+        "native_solves": 0,
+        "cape_object": "Lord_R39_Native_Cape_greeting_r41",
+        "cape_status": "new_action_native_replay",
+        "limitations": [
+          "Actual fresh quiet-standing Blender cloth replay on the current model/greeting; media does not simulate or save.",
+          "Approved R40 EEVEE32 cameras/lights/team tints, original materials; no postgrading or model rescale.",
+          "All42 visible mesh object IDs (including inherited empty donor placeholders) and full nonempty geometry stay in frame; complete manifest action at30Hz followed by30 actual endpoint hold frames.",
+          "For an odd60Hz source-frame span, the endpoint first appears at the next30Hz output sample (up to1/60s quantization); source samples are never retimed. The expected0..282 span has zero quantization.",
+          "Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Both hands retain the approved paired carry.",
+          "Full saved native replay/integer fullshell body+self audit separately bound. Continuous/half-body/coplanar/containment, cloth naturalness, five native game greeting orders, sprite/export and author acceptance remain pending.",
+          "Three sequential root-granted jobs:600second child cap,2CPU/BelowNormal,5.5GiB15second entry and2GiB live reserve unchanged."
+        ],
+        "render_engine": "BLENDER_EEVEE_NEXT",
+        "raytracing": false,
+        "capture_view": "right_side",
+        "expected_action": "Lord_R41_Greeting_Body",
+        "source_action": {
+          "action_id": "greeting_r41",
+          "actor_scene": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+          "actor_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+          "frame_start": 0,
+          "frame_end": 282,
+          "fps": 60,
+          "loop": false,
+          "source_motion_provenance": {
+            "author": "Quaternius",
+            "library": "UAL1 Standard",
+            "clip": "Idle_Talking_Loop",
+            "license": "CC0",
+            "torso_head_amplitude": 0.7,
+            "left_gesture_amplitude": 0,
+            "arm_adaptation": "Approved two-handed carry preserved; full source-led torso/head address.",
+            "verification": "565 unique actual keyed phases from fourteen clean original-handle native jobs;13 exact full context overlaps;578 actual evaluations. No failed witness reuse. Actual candidate saved/reopened in G83, unchanged throughout. Aggregate freeze is orchestration provenance, not a single native565 writer.",
+            "native_timing": "Review0..282@60 only; native table mapping/game timing/export pending."
+          }
+        },
+        "endpoint_quantization_seconds": 0.0,
+        "expected_actions": {
+          "B1_UAL1_Donor": "Lord R10 cloth clock Walk_Loop",
+          "B1_UAL2_Donor": "Lord R10 cloth clock Idle_Shield_Loop",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "Lord_R41_Greeting_Arms",
+          "Shared_Humanoid_CC0_Rig": "Lord_R41_Greeting_Body"
+        },
+        "expected_action_slots": {
+          "B1_UAL1_Donor": "OBArmature",
+          "B1_UAL2_Donor": "OBArmature",
+          "Lord_R26_Original_Quaternius_Arm_Rig": "OBLord_R26_Original_Quaternius_Arm_Rig",
+          "Shared_Humanoid_CC0_Rig": "OBShared_Humanoid_CC0_Rig"
+        }
+      },
+      "omitted_SPEC_keys": [
+        "actor_authorities",
+        "actor_phases_authority",
+        "cape_audit_authority",
+        "cape_authorities",
+        "cape_build_authority",
+        "cape_raw_path",
+        "check_authorities",
+        "expected_visible_meshes",
+        "greeting_actor_authority",
+        "reset_authority",
+        "timing_authorities"
+      ],
+      "context_scope": "Plain settings projection only; not exact full SPEC recovery. Full native proof/config records remain external at exact SHA references."
+    }
+  ],
+  "actual_packet_writer_source": {
+    "path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\write_cloth_packet.py",
+    "sha256": "a34a7e03d36c625086ecace7646ae00a0a4fb506111d806c98b6e9fdb362279d"
+  },
+  "source_filter_guarantee": "All repository text/code/config paths from every actual full media FREEZE top-level map are retained at exact hashes, including unused-but-bound entries. Prior118 source entries remain retained separately. No full freeze, SPEC, data or geometry recovery is claimed.",
+  "recovery_scope": "Source/config code bytes and selected compact settings context only. Regeneration requires separately preserved external assets, native data/proofs and original authority records. Full FREEZE and full SPEC originals are immutable private hash-only exclusions; context is not byte-exact reconstruction of their embedded proof maps.",
+  "caps": "No cap changed: explicit512KiB; original payload total8MiB; max256 payloads."
+}

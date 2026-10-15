@@ -1,0 +1,180 @@
+"""Root-only bounded Windows launcher; retained Popen handle owns the child.
+
+Preparing/importing this module never launches Blender. No PID reacquisition,
+global process kill, detached monitor or shell-built command is used.
+"""
+import argparse
+import ctypes
+import datetime
+import json
+import os
+import subprocess
+import time
+from ctypes import wintypes
+from pathlib import Path
+
+import common as c
+
+SEAL = c.OWN / 'RUNNER_FREEZE_V2.json'
+
+
+class MemoryStatus(ctypes.Structure):
+    _fields_ = [('length', wintypes.DWORD), ('load', wintypes.DWORD),
+                *[(name, ctypes.c_ulonglong) for name in ('total_phys', 'avail_phys', 'total_page', 'avail_page', 'total_virtual', 'avail_virtual', 'avail_extended')]]
+
+
+class ProcessMemory(ctypes.Structure):
+    _fields_ = [('cb', wintypes.DWORD), ('faults', wintypes.DWORD),
+                *[(name, ctypes.c_size_t) for name in ('peak_working', 'working', 'peak_paged', 'paged', 'peak_nonpaged', 'nonpaged', 'pagefile', 'peak_pagefile', 'private')]]
+
+
+def available_gib():
+    status = MemoryStatus(); status.length = ctypes.sizeof(status)
+    api = ctypes.WinDLL('kernel32', use_last_error=True).GlobalMemoryStatusEx
+    api.argtypes, api.restype = [ctypes.POINTER(MemoryStatus)], wintypes.BOOL
+    if not api(ctypes.byref(status)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return status.avail_phys / (1024 ** 3)
+
+
+def child_resources(child, set_affinity=False):
+    # _handle is the already retained CPython Windows Popen process handle.
+    # It is never reacquired from child.pid or an external process table.
+    handle = wintypes.HANDLE(int(child._handle))
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    if set_affinity:
+        own_mask, system_mask = ctypes.c_size_t(), ctypes.c_size_t()
+        get = kernel.GetProcessAffinityMask
+        get.argtypes, get.restype = [wintypes.HANDLE, ctypes.POINTER(ctypes.c_size_t), ctypes.POINTER(ctypes.c_size_t)], wintypes.BOOL
+        if not get(handle, ctypes.byref(own_mask), ctypes.byref(system_mask)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        bits = [1 << index for index in range(ctypes.sizeof(ctypes.c_size_t) * 8) if own_mask.value & (1 << index)]
+        assert len(bits) >= 2, 'Two allowed CPUs required'
+        affinity = bits[0] | bits[1]
+        set_mask = kernel.SetProcessAffinityMask
+        set_mask.argtypes, set_mask.restype = [wintypes.HANDLE, ctypes.c_size_t], wintypes.BOOL
+        if not set_mask(handle, affinity):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return affinity
+    counters = ProcessMemory(); counters.cb = ctypes.sizeof(counters)
+    get_memory = ctypes.WinDLL('psapi', use_last_error=True).GetProcessMemoryInfo
+    get_memory.argtypes, get_memory.restype = [wintypes.HANDLE, ctypes.POINTER(ProcessMemory), wintypes.DWORD], wintypes.BOOL
+    if not get_memory(handle, ctypes.byref(counters), counters.cb):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return dict(rss_gib=counters.working / 1024 ** 3, peak_rss_gib=counters.peak_working / 1024 ** 3,
+                private_gib=counters.private / 1024 ** 3)
+
+
+def validate_completed(out, freeze, freeze_sha):
+    result = json.loads((out / 'AUTHORITY.json').read_text())
+    c.completed(result, freeze_sha)
+    assert result['scope'] == freeze['scope'] and result['source'] == str(c.SOURCE)
+    started = json.loads((out / 'STARTED.json').read_text())
+    entry = json.loads((out / 'NATIVE_ENTRY.json').read_text())
+    assert started['freeze_sha256'] == entry['freeze_sha256'] == freeze_sha
+    assert Path(entry['opened_file']).resolve() == c.SOURCE.resolve() and entry['opened_file_sha256'] == c.SOURCE_SHA
+    assert set(result['evidence_sha256']) == {'STARTED.json', 'NATIVE_ENTRY.json', 'ENTRY.json', 'PHASES.jsonl'}
+    for name, expected in result['evidence_sha256'].items():
+        assert c.sha(out / name) == expected, ('Completed native receipt drift', name)
+    phases = [json.loads(line) for line in (out / 'PHASES.jsonl').read_text().splitlines()]
+    assert phases == result['phases'], 'Exact complete durable native phases required'
+    entry_fields = json.loads((out / 'ENTRY.json').read_text())
+    assert entry_fields['closure'] == result['closure'] and entry_fields['context'] == result['context']
+    assert entry_fields['static_sha256'] == result['static_sha256'] and entry_fields['guards'] == result['guards']
+    assert {row['name'] for row in result['actual_required_actions']} == set(c.ACTIONS.values())
+    assert all(row['keys'] > 0 and row['curves'] > 0 for row in result['actual_required_actions'])
+    return dict(status='PASS COMPLETE NEW NATIVE SOURCE AUTHORITY', authority_sha256=c.sha(out / 'AUTHORITY.json'),
+                phases=len(phases), actual_required_actions=result['actual_required_actions'])
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--resource-grant', required=True)
+    args = parser.parse_args()
+    assert os.name == 'nt' and args.resource_grant.strip(), 'Windows/root exclusive grant required'
+    seal_sha = c.sha(SEAL); seal = json.loads(SEAL.read_text())
+    for path, expected in seal['dependencies'].items():
+        assert c.sha(path) == expected, ('Runner seal drift', path)
+    freeze_path = Path(seal['source_freeze'])
+    freeze, freeze_sha = c.freeze_check(freeze_path)
+    assert freeze['mode'] == 'source-authority' and freeze['scope'] == 'carry-half'
+    assert freeze_sha == seal['source_freeze_sha256']
+    out = Path(freeze['out']); job = out.parent / (out.name + '_dispatch')
+    assert not out.exists() and not job.exists() and out.parent.is_dir(), 'Fresh root-prepared paths required'
+    job.mkdir()
+    record = dict(status='PRELAUNCH', resource_grant=args.resource_grant, source=str(c.SOURCE), source_sha256=c.SOURCE_SHA,
+                  original_baseline_sha256=c.BASE_SHA, freeze_sha256=freeze_sha, runner_freeze_sha256=seal_sha,
+                  started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), wall_bound_seconds=300,
+                  start_floor_gib=4, live_floor_gib=2, poll_seconds=.5, threads=2,
+                  priority='BelowNormal', native_saves=0, source_writes=0, native_launches=0,
+                  process_ownership='Only retained Popen handle; no PID reacquisition')
+    ram = available_gib(); record['available_gib_before'] = ram
+    if ram < 4:
+        record.update(status='REFUSED BEFORE LAUNCH', reason='Available memory below4GiB', native_launches=0)
+        c.write(job / 'COMPLETED.json', record)
+        raise SystemExit(2)
+    command = [seal['blender'], '--factory-startup', '--background', str(c.SOURCE), '--threads', '2',
+               '--python-exit-code', '1', '--python', str(c.OWN / 'capture_authority.py'), '--',
+               '--freeze', str(freeze_path), '--resource-grant', args.resource_grant]
+    record['command'] = command
+    start, minimum, peak = time.monotonic(), ram, 0
+    child = None
+    with (job / 'stdout.log').open('xb') as stdout, (job / 'stderr.log').open('xb') as stderr:
+        try:
+            child = subprocess.Popen(command, cwd=c.REPO, stdout=stdout, stderr=stderr,
+                                     creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+            record.update(owned_pid=child.pid, native_launches=1, status='RUNNING')
+            record['cpu_affinity_mask'] = child_resources(child, set_affinity=True)
+            c.write(job / 'STARTED.json', record)
+            print('LEAN SOURCE OWNED CHILD', child.pid, flush=True)
+            with (job / 'MEMORY.jsonl').open('x', encoding='utf-8') as memory_log:
+                while child.poll() is None:
+                    elapsed = time.monotonic() - start
+                    ram = available_gib(); minimum = min(minimum, ram)
+                    try:
+                        resources = child_resources(child)
+                    except OSError:
+                        if child.poll() is not None:
+                            break  # Exact retained child exited between poll and RSS read.
+                        raise
+                    row = dict(elapsed_seconds=elapsed, available_gib=ram, **resources)
+                    peak = max(peak, row['peak_rss_gib'])
+                    memory_log.write(json.dumps(row) + '\n'); memory_log.flush()
+                    if elapsed >= 300 or ram < 2:
+                        record['termination'] = '300s wall bound' if elapsed >= 300 else 'Live2GiB reserve fell'
+                        child.kill(); break
+                    try:
+                        child.wait(timeout=min(.5, 300 - elapsed))
+                    except subprocess.TimeoutExpired:
+                        pass
+            child_code = child.wait()
+        except BaseException as error:
+            record['monitor_error'] = repr(error)
+            if child is not None:
+                if child.poll() is None:
+                    child.kill()
+                child_code = child.wait()
+            else:
+                child_code = None
+    caller_code = 1
+    record.update(child_exit_code=child_code, elapsed_seconds=time.monotonic() - start,
+                  minimum_available_gib_observed=minimum, peak_owned_rss_gib_observed=peak)
+    try:
+        assert child_code == 0 and 'termination' not in record and 'monitor_error' not in record, 'Child failed/stopped or owned monitor failed'
+        assert minimum >= 2, 'An observed live RAM floor violation cannot pass after an exit/RSS race'
+        assert c.sha(SEAL) == seal_sha and c.freeze_check(freeze_path)[1] == freeze_sha, 'Immutable launch snapshot changed'
+        for path, expected in seal['dependencies'].items():
+            assert c.sha(path) == expected, ('Runner dependency drift after launch', path)
+        record['completed_output'] = validate_completed(out, freeze, freeze_sha)
+        record['status'] = 'PASS COMPLETE BOUNDED READ-ONLY SOURCE AUTHORITY'
+        caller_code = 0
+    except BaseException as error:
+        record.update(status='REFUSED/INCOMPLETE', completion_error=repr(error))
+    record['caller_exit_code'] = caller_code
+    c.write(job / 'COMPLETED.json', record)
+    print(json.dumps(record), flush=True)
+    raise SystemExit(caller_code)
+
+
+if __name__ == '__main__':
+    main()

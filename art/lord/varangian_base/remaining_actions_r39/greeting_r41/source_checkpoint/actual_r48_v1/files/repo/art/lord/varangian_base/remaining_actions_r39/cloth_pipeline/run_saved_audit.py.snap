@@ -1,0 +1,116 @@
+"""Freeze then root-granted bounded saved observer; no source save or solve."""
+import argparse
+import datetime
+import subprocess
+import time
+from pathlib import Path
+
+import contract as c
+import completed_output
+from dispatch import free_memory
+
+PINNED_HELPERS = {
+    c.REPO / 'art/lord/varangian_base/cape_arms_r38/pattern_audit/generic.py': '9b5ffe8155534eb274c2a440e84ec5a285c341b6ea18c6601f157bcacaea714c',
+    c.REPO / 'art/lord/varangian_base/walk_cloak_r35/audit_review/replay_v2.py': '86d6ffbd4b0cff45e066d5d35adb53775831d36a7baf37c286fdef5d763f618c',
+    c.REPO / 'art/lord/varangian_base/walk_cloak_r35/audit_review/native_capture.py': '9b2f6b3dd7e00760bec2ca02a254ec5d8b327247ad025a80dde31d5f21009319',
+}
+
+
+def required_files(solve, build, solve_freeze):
+    native = Path(solve['native_out']); build_path = native / 'RESULTS.json'
+    files = dict(solve['dependencies']); files.update(solve['prepared_sha256'])
+    for path, expected in PINNED_HELPERS.items():
+        c.require(c.sha(path) == expected, 'Old verified mapping/contact helper changed:'+str(path))
+        files[str(path)] = expected
+    for path in (Path(solve_freeze), build_path, native / 'native_samples.npz', native / 'SETUP.json',
+                 Path(build['candidate']), Path(solve['action']['actor_scene']), Path(solve['parent_freeze'])):
+        files[str(path)] = c.sha(path)
+    return files
+
+
+def validate_audit_freeze(freeze):
+    solve = c.read(freeze['solve_freeze']); c.validate_freeze(solve); c.validate_prepared(solve)
+    native = Path(solve['native_out']); build = c.read(native / 'RESULTS.json')
+    candidate = native / ('Lord_R39_' + solve['action']['action_id'] + '_Cape.blend')
+    c.require(Path(freeze['candidate']).resolve() == candidate.resolve()
+              and freeze['candidate_sha256'] == build['candidate_sha256'] == c.sha(candidate), 'Wrong saved audit candidate authority')
+    c.require(Path(freeze['build']).resolve() == (native / 'RESULTS.json').resolve()
+              and Path(freeze['raw']).resolve() == (native / 'native_samples.npz').resolve(), 'Audit files outside actual completed native proposal')
+    c.require(Path(freeze['out']).resolve().is_relative_to(Path(solve['case']).resolve()), 'Audit output outside actual owned case')
+    c.require(freeze['files_sha256'] == required_files(solve, build, freeze['solve_freeze']), 'Saved audit required proof path set or hashes changed/omitted')
+    c.verify_files(freeze['files_sha256'])
+    return solve, build
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--solve-freeze', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--resource-grant', required=True)
+    args = parser.parse_args()
+    args.solve_freeze = args.solve_freeze.resolve()
+    c.require(bool(args.resource_grant.strip()), 'Root resource grant required')
+    solve = c.read(args.solve_freeze); c.validate_freeze(solve); c.validate_prepared(solve)
+    c.require(args.out.resolve().is_relative_to(Path(solve['case']).resolve()), 'Audit output must remain within this exact owned case')
+    ram = free_memory(); c.require(ram >= 5, 'Saved observer needs5GiB free RAM before launch')
+    native = Path(solve['native_out']); build_path = native / 'RESULTS.json'; build = c.read(build_path)
+    c.require(build['status'] == 'PROPOSED: actual fresh native replay; saved contacts/static/pixels/author pending'
+              and build['freeze_sha256'] == c.sha(args.solve_freeze), 'No complete source-bound native proposal to audit')
+    c.require(c.sha(build['candidate']) == build['candidate_sha256'] and c.sha(native / 'native_samples.npz') == build['raw_sha256'], 'Saved candidate/raw bytes changed')
+    files = required_files(solve, build, args.solve_freeze)
+    job = args.out.parent / (args.out.name + '_dispatch'); job.mkdir(parents=True, exist_ok=False)
+    c.require(not args.out.exists(), 'Audit output already populated')
+    freeze = {'schema': 1, 'candidate': build['candidate'], 'candidate_sha256': build['candidate_sha256'],
+              'solve_freeze': str(args.solve_freeze.resolve()), 'build': str(build_path),
+              'raw': str(native / 'native_samples.npz'), 'files_sha256': files, 'out': str(args.out.resolve()),
+              'source_sha256': solve['action']['actor_sha256'], 'native_saves': 0, 'native_solves': 0,
+              'scope': 'All saved integer original actor/eight bindings/full2mm body and nonadjacent self contacts, linear half replay, five compact static schemas'}
+    fp = job / 'FREEZE.json'; c.write(fp, freeze)
+    validate_audit_freeze(freeze)
+    command = ['__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe', '--factory-startup', '-b',
+               build['candidate'], '-t', '2', '--python-exit-code', '1', '--python', str(c.OWN / 'audit_saved.py'), '--', str(fp)]
+    record = {'command': command, 'resource_grant': args.resource_grant, 'ram_available_gib_before': ram,
+              'freeze_sha256': c.sha(fp), 'start_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'wall_bound_seconds': 1500, 'source_writes': 0, 'native_saves': 0, 'native_solves': 0}
+    started = time.monotonic(); minimum_ram = ram
+    with (job / 'stdout.log').open('wb') as stdout, (job / 'stderr.log').open('wb') as stderr:
+        child = subprocess.Popen(command, cwd=c.REPO, stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW)
+        record['owned_pid'] = child.pid; c.write(job / 'STARTED.json', record)
+        print('R39 saved observer PID', child.pid, flush=True)
+        try:
+            while child.poll() is None:
+                left = 1500 - (time.monotonic() - started)
+                if left <= 0:
+                    record['termination'] = 'Own process handle only;1500s wall bound'; child.kill(); break
+                ram = free_memory(); minimum_ram = min(minimum_ram, ram)
+                if ram < 2:
+                    record['termination'] = 'Own process handle only;2GiB user reserve'; child.kill(); break
+                try:
+                    child.wait(timeout=min(10, left))
+                except subprocess.TimeoutExpired:
+                    pass
+            code = child.wait()
+        except Exception as error:
+            record['monitor_failure'] = repr(error)
+            if child.poll() is None:
+                child.kill()
+            code = child.wait()
+    record.update(exit_code=code, elapsed_seconds=time.monotonic() - started, minimum_available_ram_gib_observed=minimum_ram,
+                  freeze_snapshot_unchanged=c.sha(fp) == record['freeze_sha256'])
+    if code == 0:
+        try:
+            record['completed_output'] = completed_output.saved_audit(freeze, record['freeze_sha256'])
+        except Exception as error:
+            record['completed_output'] = {'status': 'REFUSED: child exit0 without complete actual observer output', 'failure': repr(error)}
+            code = 1; record['caller_exit_code'] = code
+    else:
+        record['completed_output'] = {'status': 'NOT PASSED: observer child failed or was stopped', 'child_exit_code': code}
+    c.write(job / 'COMPLETED.json', record)
+    c.require(record['freeze_snapshot_unchanged'], 'Observer frozen input changed after dispatch launch')
+    c.verify_files(files)
+    print(record, flush=True)
+    raise SystemExit(code)
+
+
+if __name__ == '__main__':
+    main()

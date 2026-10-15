@@ -1,0 +1,18 @@
+{
+  "schema": "lord_r45_static_signature_comparison/1",
+  "normalization": "json.loads(json.dumps(native_signature, allow_nan=False)); no value or category exclusions",
+  "expected_signature": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\paired_actor_r1\\KEYED_STATIC_SIGNATURE.json",
+    "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+  },
+  "actual_signature": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\output\\ACTUAL_STATIC_SIGNATURE.json",
+    "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+  },
+  "raw_equal": false,
+  "canonical_equal": true,
+  "raw_differing_categories": [
+    "meshes"
+  ],
+  "canonical_differing_categories": []
+}

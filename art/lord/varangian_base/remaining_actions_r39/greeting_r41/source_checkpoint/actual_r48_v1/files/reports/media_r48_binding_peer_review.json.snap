@@ -1,0 +1,36 @@
+{
+  "schema": "lord_r48_media_observer_binding_peer_review/1",
+  "status": "CLEAR_NARROW_OBSERVER_BINDING_REVIEW",
+  "reviewer": "cape_attachment_review_r36",
+  "reviewed_files": {
+    "prepare_bank.py": "12d2f0181b2e3d8a042520b92b0992013974d7d8e117d65a620cab80d58b756d",
+    "test_offline.py": "46856c846527167eae08ff7882432cb67363783914401b3d6b3725a49e815200",
+    "README.md": "0b2689708cadd172cec7966433a98e4234fa5c753135684eb6fe44ee04c454cf"
+  },
+  "original_media_preparer": {
+    "path": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\media\\prepare_bank.py",
+    "sha256": "4fff5fa37f0f8b6ec212649a44d606cffbebbd0b2bb4f8498ed08587daefe480"
+  },
+  "regression": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media_audit_binding_r48\\REGRESSION.json",
+    "sha256": "d36996cdeffb3d26abe36e38588cfb25bbb397d991e9862cea6689f0ca458683",
+    "synthetic_binding_fixtures": 27,
+    "all_passed": true,
+    "reviewer_reran_fixtures": false
+  },
+  "findings": {
+    "independent_actual_source_generation_restores_exact_original_after_two_hooks": true,
+    "observer_freeze_and_terminal_paths_bound_to_this_actual_audit_solve_build_raw_candidate_source": true,
+    "actual_passed_audit_and_clean_original_observer_completion_required": true,
+    "nonempty_observer_orchestration_hashes_and_wrapper_rehashed": true,
+    "extra_bound_entries_verified_before_any_bank_or_freeze_write": true,
+    "extra_paths_flow_through_original_cape_actor_check_authorities_and_freeze_recipe_input_maps": true,
+    "old_clock_model_renderer_resource_and_output_schema_logic_unchanged": true
+  },
+  "limits": [
+    "No native launch, render, original source edit or fixture rerun by reviewer.",
+    "Regression uses synthetic authorities and is not actual saved audit or media bank acceptance.",
+    "Actual successful observer output/completion and exact frozen hashes are mandatory before media preparation.",
+    "Actual image-bank completion, complete multiview visual review and author acceptance remain required."
+  ]
+}

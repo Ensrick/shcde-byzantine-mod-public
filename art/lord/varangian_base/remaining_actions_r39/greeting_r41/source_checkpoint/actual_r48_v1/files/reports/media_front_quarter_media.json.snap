@@ -1,0 +1,1219 @@
+{
+  "status": "COMPLETE VERIFIED TRANSPORT; ROOT PIXEL AND AUTHOR REVIEW PENDING",
+  "purpose": "complete_source_action",
+  "source": {
+    "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+    "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+  },
+  "spec_sha256": "3a648866efdc8f09ce5f8be67628e81b69bc885ebaa5e38b13e41cf0bb31f02c",
+  "render_sha256": "cfa96d632496f1d90114f4b9a7401d4a1370088343feb23fc4d97c5e6215b845",
+  "files": {
+    "front_quarter\\caped_greeting_eevee32_front_quarter.mp4": "9d37f8d09880e6463810a2d6cda2a1148f4c36537e688fc7e4f2f8adcc098961",
+    "front_quarter\\frames_001.jpg": "59bb4fc254d7feb2a0dda4343191b39babc9359b50e9f5e6868ccfe4674199f8",
+    "front_quarter\\frames_002.jpg": "9e3406d2be5854c3be9bf2ed3a926b7348a5ab0e461bc5762fbb127657bb77f4",
+    "front_quarter\\frames_003.jpg": "e41a26a6e19b4f1fb664140c6f2d9d18e015024083dcbc15f04e07bc4da640fa",
+    "front_quarter\\frames_004.jpg": "1b9b1ab160143afdf25551c0cf1ca41e39985e17d85a78fdbd106cc81bb70dbb",
+    "front_quarter\\frames_005.jpg": "eec36cb8567b382c81dcae4c9803003c9ded1093479212ebdedc24c3e18dddc2",
+    "front_quarter\\frames_006.jpg": "04daf10f24b50da15564505ed11e4ede6399e1cbbddab2ce1839f6f1b98da6e1",
+    "front_quarter\\frames_007.jpg": "d91ab21e6bc5a5822195d7c1346202629fca702c0fb38a65b91e19c2b1b7d63e",
+    "front_quarter\\frames_008.jpg": "ec4f25bd2279682cd1964dbb44fa9eabe4f561f6294af241916b158aad1669f5",
+    "front_quarter\\frames_009.jpg": "c1e7b0a12cca8d76ee66c54094c7cbf2567d4d5832ce37c03ec2128c7b27f88c"
+  },
+  "views": {
+    "front_quarter": {
+      "video": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\caped_greeting_eevee32_front_quarter.mp4",
+      "sha256": "9d37f8d09880e6463810a2d6cda2a1148f4c36537e688fc7e4f2f8adcc098961",
+      "bytes": 150268,
+      "probe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 480,
+            "height": 576,
+            "coded_width": 480,
+            "coded_height": 576,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "5:6",
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "color_range": "tv",
+            "color_space": "bt709",
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 4,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 87552,
+            "duration": "5.700000",
+            "bit_rate": "206823",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "171",
+            "nb_read_frames": "171",
+            "extradata_size": 50,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.100 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\caped_greeting_eevee32_front_quarter.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "5.700000",
+          "size": "150268",
+          "bit_rate": "210902",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf61.7.100"
+          }
+        }
+      },
+      "decoded_frames": 171,
+      "unique_native_pngs": 142,
+      "source_and_decoded_pixel_checks": true,
+      "every_decoded_frame_sheeted": true,
+      "sheets": [
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_001.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_002.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_003.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_004.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_005.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_006.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_007.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_008.jpg",
+        "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\front_quarter\\frames_009.jpg"
+      ],
+      "frame_mean_abs_rgb_errors": [
+        1.360669849537037,
+        1.3572964891975308,
+        1.369185233410494,
+        1.366139805169753,
+        1.3667582947530865,
+        1.3703438464506172,
+        1.3830608603395063,
+        1.3797513985339507,
+        1.3737714602623456,
+        1.3794198495370371,
+        1.3856493537808643,
+        1.382813705632716,
+        1.37529296875,
+        1.3796055169753085,
+        1.3837733892746913,
+        1.3760380497685185,
+        1.371507282021605,
+        1.3674503279320989,
+        1.368531780478395,
+        1.366603973765432,
+        1.370120804398148,
+        1.3675877700617285,
+        1.370284770447531,
+        1.3698410976080246,
+        1.3718086902006172,
+        1.3709635416666666,
+        1.3767517843364196,
+        1.3769663869598765,
+        1.3697880497685184,
+        1.377833236882716,
+        1.3756257233796296,
+        1.3749457465277777,
+        1.3672875675154321,
+        1.3658299575617283,
+        1.3687970196759258,
+        1.366798080632716,
+        1.362940055941358,
+        1.3601357542438273,
+        1.3624879436728394,
+        1.3610677083333333,
+        1.3606276523919754,
+        1.3556990258487653,
+        1.357052951388889,
+        1.3589494116512346,
+        1.3596788194444445,
+        1.3549201871141976,
+        1.357203655478395,
+        1.3546187789351851,
+        1.3594039351851852,
+        1.3561909239969137,
+        1.3579499421296297,
+        1.3568516107253086,
+        1.3590048707561728,
+        1.35532527970679,
+        1.357542438271605,
+        1.3572374131944445,
+        1.3578438464506173,
+        1.3546694155092593,
+        1.3574990354938272,
+        1.356493537808642,
+        1.3583899980709877,
+        1.3522412712191358,
+        1.3552625868055554,
+        1.3559992283950617,
+        1.357831790123457,
+        1.351783130787037,
+        1.3531418788580247,
+        1.3543113425925926,
+        1.3614619502314815,
+        1.3529911747685186,
+        1.3547538097993828,
+        1.3566743827160495,
+        1.3615306712962962,
+        1.3605516975308642,
+        1.3602924864969135,
+        1.358955439814815,
+        1.3599054783950617,
+        1.355906394675926,
+        1.359593219521605,
+        1.35693359375,
+        1.3552601755401235,
+        1.3579390914351852,
+        1.3618465470679013,
+        1.3595413773148148,
+        1.357348331404321,
+        1.3566514756944446,
+        1.355055217978395,
+        1.357518325617284,
+        1.3544728973765432,
+        1.3555181809413581,
+        1.3523943865740742,
+        1.357155430169753,
+        1.3506799768518518,
+        1.352490837191358,
+        1.350563030478395,
+        1.357030044367284,
+        1.3514178240740742,
+        1.3530852141203704,
+        1.3509910300925927,
+        1.3560715663580247,
+        1.353342013888889,
+        1.3563898533950618,
+        1.3556954089506172,
+        1.3593388310185186,
+        1.3554157021604938,
+        1.356837143132716,
+        1.355441020447531,
+        1.357886043595679,
+        1.3504943094135802,
+        1.3518735532407407,
+        1.3509319540895062,
+        1.355714699074074,
+        1.3493971836419754,
+        1.3495430652006173,
+        1.3488088348765432,
+        1.355686969521605,
+        1.350166377314815,
+        1.3526765046296296,
+        1.352218364197531,
+        1.3575460551697531,
+        1.352490837191358,
+        1.3529923804012345,
+        1.3522328317901235,
+        1.3550479841820988,
+        1.3481565875771604,
+        1.3507679880401235,
+        1.3502097800925925,
+        1.352730758101852,
+        1.34799503279321,
+        1.34946590470679,
+        1.3473741319444446,
+        1.3457875192901234,
+        1.3435691550925926,
+        1.3464687017746915,
+        1.344604793595679,
+        1.3435378086419754,
+        1.3388732156635803,
+        1.3430242091049382,
+        1.3392662519290124,
+        1.3414195119598766,
+        1.341430362654321,
+        1.343384693287037,
+        1.3424238040123457,
+        1.342312885802469,
+        1.3425214602623456,
+        1.3437138310185186,
+        1.3428337191358024,
+        1.3430844907407407,
+        1.3429639274691358,
+        1.3437934027777778,
+        1.3434003665123457,
+        1.3433774594907408,
+        1.3433726369598766,
+        1.3435185185185186,
+        1.342722800925926,
+        1.342722800925926,
+        1.342722800925926,
+        1.3430736400462964,
+        1.3432364004629629,
+        1.3432364004629629,
+        1.3432364004629629,
+        1.343384693287037,
+        1.343070023148148,
+        1.343070023148148,
+        1.343070023148148,
+        1.343091724537037,
+        1.3428988233024692,
+        1.3428988233024692,
+        1.3428988233024692,
+        1.3428988233024692,
+        1.3428988233024692
+      ],
+      "mean_abs_rgb_error": 1.3560965673732943,
+      "maximum_frame_mean_abs_error": 1.3856493537808643
+    }
+  },
+  "frames": [
+    {
+      "scene_frame": 0.0,
+      "elapsed_seconds": 0.0,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 2.0,
+      "elapsed_seconds": 0.03333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 4.0,
+      "elapsed_seconds": 0.06666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 6.0,
+      "elapsed_seconds": 0.1,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 8.0,
+      "elapsed_seconds": 0.13333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 10.0,
+      "elapsed_seconds": 0.16666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 12.0,
+      "elapsed_seconds": 0.2,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 14.0,
+      "elapsed_seconds": 0.23333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 16.0,
+      "elapsed_seconds": 0.26666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 18.0,
+      "elapsed_seconds": 0.3,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 20.0,
+      "elapsed_seconds": 0.3333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 22.0,
+      "elapsed_seconds": 0.36666666666666664,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 24.0,
+      "elapsed_seconds": 0.4,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 26.0,
+      "elapsed_seconds": 0.43333333333333335,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 28.0,
+      "elapsed_seconds": 0.4666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 30.0,
+      "elapsed_seconds": 0.5,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 32.0,
+      "elapsed_seconds": 0.5333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 34.0,
+      "elapsed_seconds": 0.5666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 36.0,
+      "elapsed_seconds": 0.6,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 38.0,
+      "elapsed_seconds": 0.6333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 40.0,
+      "elapsed_seconds": 0.6666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 42.0,
+      "elapsed_seconds": 0.7,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 44.0,
+      "elapsed_seconds": 0.7333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 46.0,
+      "elapsed_seconds": 0.7666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 48.0,
+      "elapsed_seconds": 0.8,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 50.0,
+      "elapsed_seconds": 0.8333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 52.0,
+      "elapsed_seconds": 0.8666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 54.0,
+      "elapsed_seconds": 0.9,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 56.0,
+      "elapsed_seconds": 0.9333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 58.0,
+      "elapsed_seconds": 0.9666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 60.0,
+      "elapsed_seconds": 1.0,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 62.0,
+      "elapsed_seconds": 1.0333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 64.0,
+      "elapsed_seconds": 1.0666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 66.0,
+      "elapsed_seconds": 1.1,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 68.0,
+      "elapsed_seconds": 1.1333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 70.0,
+      "elapsed_seconds": 1.1666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 72.0,
+      "elapsed_seconds": 1.2,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 74.0,
+      "elapsed_seconds": 1.2333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 76.0,
+      "elapsed_seconds": 1.2666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 78.0,
+      "elapsed_seconds": 1.3,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 80.0,
+      "elapsed_seconds": 1.3333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 82.0,
+      "elapsed_seconds": 1.3666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 84.0,
+      "elapsed_seconds": 1.4,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 86.0,
+      "elapsed_seconds": 1.4333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 88.0,
+      "elapsed_seconds": 1.4666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 90.0,
+      "elapsed_seconds": 1.5,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 92.0,
+      "elapsed_seconds": 1.5333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 94.0,
+      "elapsed_seconds": 1.5666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 96.0,
+      "elapsed_seconds": 1.6,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 98.0,
+      "elapsed_seconds": 1.6333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 100.0,
+      "elapsed_seconds": 1.6666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 102.0,
+      "elapsed_seconds": 1.7,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 104.0,
+      "elapsed_seconds": 1.7333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 106.0,
+      "elapsed_seconds": 1.7666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 108.0,
+      "elapsed_seconds": 1.8,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 110.0,
+      "elapsed_seconds": 1.8333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 112.0,
+      "elapsed_seconds": 1.8666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 114.0,
+      "elapsed_seconds": 1.9,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 116.0,
+      "elapsed_seconds": 1.9333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 118.0,
+      "elapsed_seconds": 1.9666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 120.0,
+      "elapsed_seconds": 2.0,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 122.0,
+      "elapsed_seconds": 2.033333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 124.0,
+      "elapsed_seconds": 2.066666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 126.0,
+      "elapsed_seconds": 2.1,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 128.0,
+      "elapsed_seconds": 2.1333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 130.0,
+      "elapsed_seconds": 2.1666666666666665,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 132.0,
+      "elapsed_seconds": 2.2,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 134.0,
+      "elapsed_seconds": 2.2333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 136.0,
+      "elapsed_seconds": 2.2666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 138.0,
+      "elapsed_seconds": 2.3,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 140.0,
+      "elapsed_seconds": 2.3333333333333335,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 142.0,
+      "elapsed_seconds": 2.3666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 144.0,
+      "elapsed_seconds": 2.4,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 146.0,
+      "elapsed_seconds": 2.433333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 148.0,
+      "elapsed_seconds": 2.466666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 150.0,
+      "elapsed_seconds": 2.5,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 152.0,
+      "elapsed_seconds": 2.533333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 154.0,
+      "elapsed_seconds": 2.566666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 156.0,
+      "elapsed_seconds": 2.6,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 158.0,
+      "elapsed_seconds": 2.6333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 160.0,
+      "elapsed_seconds": 2.6666666666666665,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 162.0,
+      "elapsed_seconds": 2.7,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 164.0,
+      "elapsed_seconds": 2.7333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 166.0,
+      "elapsed_seconds": 2.7666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 168.0,
+      "elapsed_seconds": 2.8,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 170.0,
+      "elapsed_seconds": 2.8333333333333335,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 172.0,
+      "elapsed_seconds": 2.8666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 174.0,
+      "elapsed_seconds": 2.9,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 176.0,
+      "elapsed_seconds": 2.933333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 178.0,
+      "elapsed_seconds": 2.966666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 180.0,
+      "elapsed_seconds": 3.0,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 182.0,
+      "elapsed_seconds": 3.033333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 184.0,
+      "elapsed_seconds": 3.066666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 186.0,
+      "elapsed_seconds": 3.1,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 188.0,
+      "elapsed_seconds": 3.1333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 190.0,
+      "elapsed_seconds": 3.1666666666666665,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 192.0,
+      "elapsed_seconds": 3.2,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 194.0,
+      "elapsed_seconds": 3.2333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 196.0,
+      "elapsed_seconds": 3.2666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 198.0,
+      "elapsed_seconds": 3.3,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 200.0,
+      "elapsed_seconds": 3.3333333333333335,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 202.0,
+      "elapsed_seconds": 3.3666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 204.0,
+      "elapsed_seconds": 3.4,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 206.0,
+      "elapsed_seconds": 3.433333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 208.0,
+      "elapsed_seconds": 3.466666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 210.0,
+      "elapsed_seconds": 3.5,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 212.0,
+      "elapsed_seconds": 3.533333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 214.0,
+      "elapsed_seconds": 3.566666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 216.0,
+      "elapsed_seconds": 3.6,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 218.0,
+      "elapsed_seconds": 3.6333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 220.0,
+      "elapsed_seconds": 3.6666666666666665,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 222.0,
+      "elapsed_seconds": 3.7,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 224.0,
+      "elapsed_seconds": 3.7333333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 226.0,
+      "elapsed_seconds": 3.7666666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 228.0,
+      "elapsed_seconds": 3.8,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 230.0,
+      "elapsed_seconds": 3.8333333333333335,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 232.0,
+      "elapsed_seconds": 3.8666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 234.0,
+      "elapsed_seconds": 3.9,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 236.0,
+      "elapsed_seconds": 3.933333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 238.0,
+      "elapsed_seconds": 3.966666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 240.0,
+      "elapsed_seconds": 4.0,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 242.0,
+      "elapsed_seconds": 4.033333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 244.0,
+      "elapsed_seconds": 4.066666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 246.0,
+      "elapsed_seconds": 4.1,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 248.0,
+      "elapsed_seconds": 4.133333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 250.0,
+      "elapsed_seconds": 4.166666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 252.0,
+      "elapsed_seconds": 4.2,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 254.0,
+      "elapsed_seconds": 4.233333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 256.0,
+      "elapsed_seconds": 4.266666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 258.0,
+      "elapsed_seconds": 4.3,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 260.0,
+      "elapsed_seconds": 4.333333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 262.0,
+      "elapsed_seconds": 4.366666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 264.0,
+      "elapsed_seconds": 4.4,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 266.0,
+      "elapsed_seconds": 4.433333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 268.0,
+      "elapsed_seconds": 4.466666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 270.0,
+      "elapsed_seconds": 4.5,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 272.0,
+      "elapsed_seconds": 4.533333333333333,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 274.0,
+      "elapsed_seconds": 4.566666666666666,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 276.0,
+      "elapsed_seconds": 4.6,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 278.0,
+      "elapsed_seconds": 4.633333333333334,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 280.0,
+      "elapsed_seconds": 4.666666666666667,
+      "note": "Actual saved greeting source-time sample"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.7,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.733333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.766666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.8,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.833333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.866666666666666,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.9,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.933333333333334,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 4.966666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.0,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.033333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.066666666666666,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.1,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.133333333333334,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.166666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.2,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.233333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.266666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.3,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.333333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.366666666666666,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.4,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.433333333333334,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.466666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.5,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.533333333333333,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.566666666666666,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.6,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.633333333333334,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    },
+    {
+      "scene_frame": 282.0,
+      "elapsed_seconds": 5.666666666666667,
+      "is_final_hold": true,
+      "note": "Declared actual endpoint hold"
+    }
+  ],
+  "fps": 30,
+  "duration_seconds": 5.7,
+  "cape_status": "new_action_native_replay",
+  "limitations": [
+    "Actual fresh quiet-standing Blender cloth replay on the current model/greeting; media does not simulate or save.",
+    "Approved R40 EEVEE32 cameras/lights/team tints, original materials; no postgrading or model rescale.",
+    "All42 visible mesh object IDs (including inherited empty donor placeholders) and full nonempty geometry stay in frame; complete manifest action at30Hz followed by30 actual endpoint hold frames.",
+    "For an odd60Hz source-frame span, the endpoint first appears at the next30Hz output sample (up to1/60s quantization); source samples are never retimed. The expected0..282 span has zero quantization.",
+    "Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Both hands retain the approved paired carry.",
+    "Full saved native replay/integer fullshell body+self audit separately bound. Continuous/half-body/coplanar/containment, cloth naturalness, five native game greeting orders, sprite/export and author acceptance remain pending.",
+    "Three sequential root-granted jobs:600second child cap,2CPU/BelowNormal,5.5GiB15second entry and2GiB live reserve unchanged."
+  ],
+  "native_saves": 0,
+  "native_solves": 0,
+  "scope": "Every original requested PNG and every decoded frame checked; exact requested phase/time order. No smoothness/contact/author approval inferred.",
+  "render_engine": "BLENDER_EEVEE_NEXT",
+  "samples": 32,
+  "raytracing": false,
+  "export_allowed": false,
+  "lighting_fidelity": "Different EEVEE body-motion review only; no shading acceptance",
+  "source_time_only": true,
+  "capture_owner": "R41 fresh cape greeting",
+  "cape_fresh_physics_replayed": true,
+  "adapter_recipe_sha256": "1bedcd3d3c380824b48c0ff677bb00b25440ad68d4679146f68627f22761c57b",
+  "transformed_helper_sha256": "a86987fe5f0002606bbfad4708f9ab69993ec132019e98f6d5101c8955d07ade"
+}

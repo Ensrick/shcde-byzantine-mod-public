@@ -1,0 +1,71 @@
+{
+  "stage": "solve",
+  "resource_grant": "ROOT_G101_GREETING_FRESH_CLOTH_SOLVE",
+  "start_utc": "2026-10-15T04:11:48.545942+00:00",
+  "disk_available_gib_before": 96.9638671875,
+  "source_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+  "source_writes": 0,
+  "native_launches": 1,
+  "status": "COMPLETED",
+  "parent_freeze_sha256": "42b69bbcfbc3409582493d290ceeda34b327542bc305fce9e5c7da577f2ce05d",
+  "dispatcher_revision": "V7 original Popen handle, clean resource outcome, prepared-input seal and native import bootstrap",
+  "dispatcher_sources_sha256": {
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch_v7\\dispatch_v7.py": "e6b3e21eb29e573cce2aab784cb3da2eb16f1e2a0c046d0422577a64a2be95b2",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\owned_process.py": "c43744a8cff3d0a6aa72c53158e184e2d753a2c755f93adc36e8b95e9d32be95",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\native_bootstrap.py": "8894cfc759b89adaf70658c8cefa51038a094fafbd454793382bb7ab555b6a41"
+  },
+  "resource_policy": {
+    "entry_gib": 6.0,
+    "stable_seconds": 15.0,
+    "gate_seconds": 300.0,
+    "reserve_gib": 2.0,
+    "poll_seconds": 0.5,
+    "priority": "BelowNormal",
+    "wall_seconds": 1500.0
+  },
+  "memory_gate_elapsed_seconds": 21.343999999997322,
+  "ram_available_gib_before": 8.12472152709961,
+  "command": [
+    "__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe",
+    "--factory-startup",
+    "-b",
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\native_bootstrap.py",
+    "--",
+    "solve",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json"
+  ],
+  "freeze_sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d",
+  "total_wall_bound_seconds": 1500,
+  "handle_authority": "Original subprocess.Popen._handle from this CreateProcess launch; no PID reacquisition",
+  "memory_samples": 1189,
+  "minimum_available_ram_gib_observed": 5.240795135498047,
+  "observed_peak_private_bytes": 2051313664,
+  "actual_peak_working_set_bytes": 2043129856,
+  "actual_pre_popen_available_gib": 7.8332061767578125,
+  "owned_pid": 25304,
+  "actual_native_identity": {
+    "pid": 25304,
+    "exe": "__R39_BIND_APPLICATIONS_ESC__\\Blender Foundation\\Blender 4.4\\blender.exe",
+    "creation_filetime": 134365111363172010
+  },
+  "priority_readback": "BelowNormal",
+  "launch_filetime": 134365111363132508,
+  "exit_code": 0,
+  "elapsed_seconds": 607.2179999999935,
+  "source_hash_unchanged": true,
+  "freeze_snapshot_unchanged": true,
+  "completed_output": {
+    "status": "PASS: completed native output contract; saved audit/pixels pending",
+    "result_sha256": "bf201e1debbc4c48fb7211a2bdd64b6a7809b0548230b2b543b0545def1bad66",
+    "review_frames": 283,
+    "native_samples": 403
+  },
+  "caller_exit_code": 0,
+  "elapsed_with_gate_seconds": 644.9839999999967
+}

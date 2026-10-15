@@ -1,0 +1,33 @@
+{
+  "schema": "lord_r48_saved_audit_import_regression/1",
+  "status": "PASS_ACTUAL_IMPORT_ONLY",
+  "observations": {
+    "old": {
+      "status": "EXPECTED_RED",
+      "failure": "cannot import name 'free_memory' from 'dispatch' (__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\dispatch.py)",
+      "dispatch": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\dispatch.py",
+      "contract_preserved": true
+    },
+    "new": {
+      "status": "GREEN_IMPORT_ONLY",
+      "actual_core_module": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\run_saved_audit.py",
+      "dispatch": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\dispatch.py",
+      "contract_preserved": true,
+      "host_restores_exact_frozen_adapter": true,
+      "source_bindings": 13,
+      "negative_refusals": [
+        "wrong host recipe hash",
+        "wrong cached contract",
+        "wrong dispatch module"
+      ],
+      "blender_launched": false,
+      "geometry_audited": false
+    }
+  },
+  "files": {
+    "run_audit.py": "dfd52eebfcb85ae94a3578a17fdac8aa9856d25d2d15ca5364b384f219919191",
+    "native_audit.py": "c66ecedc108e34fae1d8d3500ad6a3c317be69793c0658c54634c5825b3241ab",
+    "test_import_chain.py": "f006d77dcbed96de289515e9849e000d9d5acd35c034e8f9eb573153a7950f9a"
+  },
+  "scope": "Actual original case_common, cached greeting contract, core run_saved_audit and core dispatch imports; original V8 host source exact after removing two R48 additions. No Blender child, model, geometry, saved-audit or resource completion claimed."
+}

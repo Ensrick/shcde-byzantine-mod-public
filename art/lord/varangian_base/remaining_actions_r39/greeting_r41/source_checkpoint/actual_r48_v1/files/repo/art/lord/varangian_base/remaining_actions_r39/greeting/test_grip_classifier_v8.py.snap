@@ -1,0 +1,110 @@
+"""Offline tests of the exact production contact predicate and G47 geometry.
+
+No Blender, BVH recomputation, keys or scenes. Native pairs are the retained G47
+observations; the exact frozen intersection helper reconstructs every locus.
+"""
+from pathlib import Path
+import ast
+import hashlib
+import json
+import numpy as np
+
+OWN = Path(__file__).resolve().parent
+FAILED = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/greeting/actor_native_v8_run1')
+PROVENANCE = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/mapping_review/native_overhead_v12_popen_r1/output/source_provenance/SOURCE_PROVENANCE.json')
+OUT = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/greeting/grip_classifier_v8')
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert sha(PROVENANCE) == '67c574d047555a08d3f56a5e1bf17357a77c89fb39d1fb8da553596df9f7a8c2'
+meta = json.loads(PROVENANCE.read_text())
+assert sha(meta['npz']) == '9488b6b6cadea1655f445b335c3937878fed55ce891b833d8add0df36343f7dd'
+diagnosis = json.loads((FAILED/'G47_GRIP_CONTACT_DIAGNOSIS.json').read_text())
+observed = json.loads((FAILED/'critical_checks/phase_000.json').read_text())
+pose = json.loads((FAILED/'geometry/POSES_NATIVE.jsonl').read_text().splitlines()[0])
+syntax = ast.parse((OWN/'greeting_critical_v8.py').read_text())
+definition = next(n for n in syntax.body if isinstance(n, ast.ClassDef) and n.name == 'GreetingCritical')
+namespace = {'np': np}
+exec(compile(ast.Module(body=[definition], type_ignores=[]), 'exact production GreetingCritical V8', 'exec'), namespace)
+checker = namespace['GreetingCritical'].__new__(namespace['GreetingCritical'])
+checker.hand_faces = {s: set(v) for s, v in observed['original_genuine_hand_faces'].items()}
+checker.haft_faces = set(observed['calibrated_haft_face_ids']) | {2105, 9647, 9648}
+checker.shaft_point = np.asarray(diagnosis['shaft_point'])
+checker.shaft_axis = np.asarray(diagnosis['shaft_axis'])
+checker.haft_range = tuple(observed['calibrated_source_hand_axial_band_m'])
+assert checker.haft_range == tuple(diagnosis['calibrated_original_hand_band'])
+helper = Path('__R39_BIND_REPO_FWD__/art/lord/varangian_base/cape_arms_r38/fold002_audit/full121/audit.py')
+assert sha(helper) == 'd057cd7ad63653cbc704936f1c3de8280e39049df524ad3f28e552cb42038400'
+fn = next(n for n in ast.parse(helper.read_text()).body if isinstance(n, ast.FunctionDef) and n.name == 'points')
+exec(compile(ast.Module(body=[fn], type_ignores=[]), str(helper), 'exec'), namespace)
+rows = {r['name']: r for r in meta['objects']}
+hr, mr = rows['Lord_R30_Original_Closed_Hands'], rows['Lord_Mace']
+with np.load(meta['npz'], allow_pickle=False) as z:
+    ht = z[hr['prefix']+'_evaluated_triangles']
+    mt = z[mr['prefix']+'_evaluated_triangles']
+    ml = z[mr['prefix']+'_evaluated_points_local']
+actual_h = np.load(FAILED/'geometry/durable_surface_rows/Lord_R30_Original_Closed_Hands.npy', mmap_mode='r')[0]
+actual_m = np.load(FAILED/'geometry/durable_surface_rows/Lord_Mace.npy', mmap_mode='r')[0]
+inverse = np.linalg.inv(np.asarray(pose['mace_world']))
+tests, witnesses = [], []
+
+
+def expect(name, actual, wanted):
+    tests.append(dict(name=name, actual=bool(actual), expected=bool(wanted)))
+    assert bool(actual) == bool(wanted), name
+
+
+for row in diagnosis['rows']:
+    mi, hi = row['mace_triangle'], row['hand_triangle']
+    for kind, transformation in [('original_source', np.linalg.inv(np.asarray(mr['original_matrix_world']))),
+                                 ('actual_keyed_phase0', inverse)]:
+        local = np.asarray(row['source_actual_intersection'][kind]['local_points'])
+        world = (np.linalg.inv(transformation) @ np.column_stack((local, np.ones(len(local)))).T).T[:, :3]
+        expect(kind+'_'+str(mi)+'_'+str(hi), checker.holding_contact_allowed(mi, hi, world.tolist(), transformation), True)
+        witnesses.append(dict(kind=kind, mace_face=mi, hand_face=hi,
+                              locus=checker.grip_locus(world.tolist(), transformation)))
+
+# All actual native phase-zero holding pairs, not just the newly classified four.
+for mi, hi in observed['weapon_triangle_pairs']['Lord_R30_Original_Closed_Hands']:
+    points = namespace['points'](actual_m[mt[mi]], actual_h[ht[hi]])
+    expect('actual_native_pair_'+str(mi)+'_'+str(hi),
+           checker.holding_contact_allowed(mi, hi, points, inverse), True)
+
+axis = checker.shaft_axis
+normal = np.cross(axis, [1., 0, 0]); normal /= np.linalg.norm(normal)
+origin = checker.shaft_point
+
+
+def segment(radius=.012, lower=0., upper=.001):
+    return [(origin+axis*lower+normal*radius).tolist(),
+            (origin+axis*upper+normal*radius).tolist()]
+
+
+inside = segment()
+expect('radial_outside_unchanged35mm', checker.holding_contact_allowed(2105, 2946, segment(.035001), np.eye(4)), False)
+expect('one_endpoint_inside_other_outside', checker.holding_contact_allowed(2105, 2946, [inside[0], segment(.035001)[1]], np.eye(4)), False)
+expect('axial_lower_outside_unchanged_band', checker.holding_contact_allowed(2105, 2946, segment(lower=checker.haft_range[0]-.000002), np.eye(4)), False)
+expect('axial_upper_outside_unchanged_band', checker.holding_contact_allowed(2105, 2946, segment(upper=checker.haft_range[1]+.000002), np.eye(4)), False)
+axial = (ml-origin) @ axis
+radial = np.linalg.norm(ml-origin-axial[:, None]*axis, axis=1)
+head_face = int(np.argmax(radial[mt].mean(axis=1)))
+assert axial[mt[head_face]].min() > .2 and head_face not in checker.haft_faces
+expect('actual_mace_head_face_even_with_interior_test_points', checker.holding_contact_allowed(head_face, 2946, inside, np.eye(4)), False)
+excluded = int(np.where((axial[mt].min(axis=1) > .0551)
+                        & (axial[mt].max(axis=1) < .205)
+                        & (radial[mt].max(axis=1) >= .035))[0][0])
+assert excluded not in checker.haft_faces
+expect('excluded_nonshaft_decoration_even_with_interior_test_points', checker.holding_contact_allowed(excluded, 2946, inside, np.eye(4)), False)
+nonhand = next(i for i in range(len(ht)) if i not in checker.hand_faces['r'] | checker.hand_faces['l'])
+expect('nonhand_wrist_forearm_face', checker.holding_contact_allowed(2105, nonhand, inside, np.eye(4)), False)
+expect('empty_ambiguous_coplanar_or_containment_locus', checker.holding_contact_allowed(2105, 2946, [], np.eye(4)), False)
+expect('zero_length_repeated_point', checker.holding_contact_allowed(2105, 2946, [inside[0], inside[0]], np.eye(4)), False)
+expect('single_point', checker.holding_contact_allowed(2105, 2946, [inside[0]], np.eye(4)), False)
+expect('nonfinite_point', checker.holding_contact_allowed(2105, 2946, [[float('nan'), 0, 0], inside[1]], np.eye(4)), False)
+OUT.mkdir(parents=True, exist_ok=False)
+receipt = dict(status='PASS production classifier offline geometry/negative cases; no native or complete action pass',
+               source_provenance_sha256=sha(PROVENANCE), recipe_sha256=sha(OWN/'greeting_critical_v8.py'),
+               failed_actual_phase_sha256=sha(FAILED/'critical_checks/phase_000.json'),
+               tests=tests, boundary_contact_loci=witnesses,
+               excluded_head_face=head_face, excluded_nonshaft_face=excluded,
+               limitations='Retained actual phase0 BVH pairs only. Exact reported segment endpoint classifier, not closed-volume containment or full565-motion proof.')
+(OUT/'RESULT.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+print(json.dumps(dict(status=receipt['status'], cases=len(tests), receipt_sha256=sha(OUT/'RESULT.json'))))

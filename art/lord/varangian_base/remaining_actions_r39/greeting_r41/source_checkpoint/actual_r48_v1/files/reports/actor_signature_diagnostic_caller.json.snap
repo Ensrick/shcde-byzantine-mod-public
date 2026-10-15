@@ -1,0 +1,63 @@
+{
+  "status": "COMPLETE READ ONLY SIGNATURE DIAGNOSTIC; ANIMATION PASS NOT ASSERTED",
+  "resource_grant": "ROOT_G89_SIGNATURE_HISTORY_DIAGNOSTIC",
+  "frozen_capture": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_inputs_r1\\FREEZE.json",
+  "frozen_capture_sha256": "0418bc20b88d73a8c022ee45f1625862102b8eef12a20478651f1577e8441a06",
+  "native_launches": 1,
+  "whole_job_bound_seconds": 1200,
+  "launch_floor_gib": 5,
+  "sustained_seconds": 15,
+  "startup_bound_seconds": 300,
+  "reserve_gib": 2,
+  "cpu_threads": 2,
+  "priority": "BelowNormal",
+  "command": [
+    "__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe",
+    "--background",
+    "--factory-startup",
+    "-t",
+    "2",
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\signature_diag_r45_v2\\probe.py",
+    "--",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_inputs_r1\\FREEZE.json"
+  ],
+  "post_validation_gate_elapsed_seconds": 15.015999999995984,
+  "post_validation_sustained_seconds": 15.015999999995984,
+  "post_validation_memory_samples": 31,
+  "post_validation_sustained_minimum_gib": 9.018089294433594,
+  "fresh_launch_available_gib": 9.828472137451172,
+  "completed_output": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\DIAGNOSTIC.json",
+    "sha256": "8d317ba6b7ec11e2240c7c5451c967faa5db4b86d313bc97b768a9d753b39166",
+    "candidate": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+      "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+    },
+    "raw_equal": false,
+    "canonical_equal": true,
+    "all_snapshots_canonical_equal": true,
+    "status": "READ_ONLY_DIAGNOSTIC_COMPLETE; ANIMATION_PASS_NOT_ASSERTED"
+  },
+  "native_outcome": {
+    "handle_authority": "Original subprocess.Popen._handle from this CreateProcess launch; no PID reacquisition",
+    "memory_samples": 344,
+    "minimum_available_ram_gib_observed": 2.2801666259765625,
+    "observed_peak_private_bytes": 1594802176,
+    "actual_peak_working_set_bytes": 1628872704,
+    "native_launches": 1,
+    "owned_pid": 47444,
+    "actual_native_identity": {
+      "pid": 47444,
+      "exe": "__R39_BIND_APPLICATIONS_ESC__\\Blender Foundation\\Blender 4.4\\blender.exe",
+      "creation_filetime": 134364981826908141
+    },
+    "priority_readback": "BelowNormal",
+    "exit_code": 0,
+    "elapsed_seconds": 175.0940000000046
+  },
+  "elapsed_seconds": 344.2350000000006
+}

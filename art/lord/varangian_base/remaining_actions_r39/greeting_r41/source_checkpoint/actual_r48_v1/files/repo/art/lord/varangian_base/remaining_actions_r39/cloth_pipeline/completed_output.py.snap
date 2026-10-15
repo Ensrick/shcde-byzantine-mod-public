@@ -1,0 +1,188 @@
+"""Fail closed on an exit0 without a durable complete source-bound output."""
+from pathlib import Path
+import re
+import numpy as np
+
+import contract as c
+
+EMPTY_EXTRAS = {'Male_Peasant_Feet', 'Varangian_Armour_Torso'}
+
+
+def valid_sha(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+
+def launch_snapshot(freeze_path, launch_sha256, started_path):
+    """Use the in-memory SHA captured before launch, never a completion readback."""
+    c.require(valid_sha(launch_sha256) and c.sha(freeze_path) == launch_sha256,
+              'Frozen input changed after the immutable launch snapshot')
+    started = c.read(started_path)
+    c.require(started['freeze_sha256'] == launch_sha256,
+              'Durable STARTED receipt differs from the immutable launch snapshot')
+
+
+def native_entry(out, freeze_path, entry_sha256, stage, opened_path, source_sha256):
+    """Called before native source preflight; record the exact loaded-file bytes."""
+    c.require(valid_sha(entry_sha256) and c.sha(freeze_path) == entry_sha256,
+              'Frozen input changed while reading the native entry snapshot')
+    entry = {'stage': stage, 'freeze_path': str(Path(freeze_path).resolve()),
+             'freeze_sha256': entry_sha256, 'opened_path': str(Path(opened_path).resolve()),
+             'opened_sha256': c.sha(opened_path), 'source_sha256': source_sha256}
+    c.write(Path(out) / 'NATIVE_ENTRY.json', entry)
+    return c.sha(Path(out) / 'NATIVE_ENTRY.json')
+
+
+def require_native_entry(out, result, freeze_path, launch_sha256, stage, opened_path, opened_sha256, source_sha256):
+    path = Path(out) / 'NATIVE_ENTRY.json'; entry = c.read(path)
+    c.require(result['native_entry_freeze_sha256'] == launch_sha256
+              and c.sha(path) == result['native_entry_receipt_sha256']
+              and entry == {'stage': stage, 'freeze_path': str(Path(freeze_path).resolve()),
+                            'freeze_sha256': launch_sha256, 'opened_path': str(Path(opened_path).resolve()),
+                            'opened_sha256': opened_sha256, 'source_sha256': source_sha256},
+              'Actual native entry snapshot differs from the immutable launch/source authority')
+
+
+def actor_authority(authority, action):
+    frames = list(range(action['frame_start'], action['frame_end'] + 1))
+    c.require(authority['source_sha256'] == action['actor_sha256']
+              and authority['frames'] == frames and len(authority['hashes']) == len(frames)
+              and all(valid_sha(value) for value in authority['hashes']),
+              'Prepared original actor phase/hash authority incomplete')
+    rigs = authority['rigs']; visible = authority['visible']
+    c.require(len(rigs) == len(set(rigs)) == 4 and all(isinstance(name, str) and name for name in rigs)
+              and visible and len(visible) == len(set(visible))
+              and all(isinstance(name, str) and name for name in visible),
+              'Prepared original four-rig/visible authority incomplete')
+    holds = authority['actual_terminal_holds']
+    c.require(len({row['frame'] for row in holds}) == len(holds)
+              and all(isinstance(row['frame'], int) and row['frame'] > action['frame_end']
+                      and valid_sha(row['actual_all4rigs_actor_sha256'])
+                      and valid_sha(row['actual_visible_actor_sha256']) for row in holds),
+              'Prepared original terminal actor authority incomplete')
+    return {row['frame']: row for row in holds}
+
+
+def prepare(freeze, freeze_path, launch_sha256):
+    launch_snapshot(freeze_path, launch_sha256, Path(freeze['case']) / 'dispatch_prepare/STARTED.json')
+    out = Path(freeze['case']) / 'prepared'; result = c.read(out / 'RESULTS.json')
+    action = freeze['action']; count = action['frame_end'] - action['frame_start'] + 1
+    require_native_entry(out, result, freeze_path, launch_sha256, 'prepare', action['actor_scene'], action['actor_sha256'], action['actor_sha256'])
+    c.require(result['status'] == 'PASS: actual prepared entry; no animation/cloth approval'
+              and result['source_sha256'] == action['actor_sha256'] and result['freeze_sha256'] == c.sha(freeze_path), 'Preparation output is partial/refused or bound to another source/freeze')
+    c.require(result['native_solves'] == result['native_saves'] == 0 and result['frames'] == count
+              and result['eight_bindings'] is True and result['rigid_entry_placement'] is True, 'Preparation output contract incomplete')
+    for name, field in {'input.npz': 'input_sha256', 'ENTRY_GATE.json': 'gate_sha256',
+                        'ACTOR_PHASES.json': 'actor_sha256', 'STATIC_SIGNATURE.json': 'static_sha256'}.items():
+        c.require(c.sha(out / name) == result[field], 'Preparation output receipt missing/changed:'+name)
+    actor = c.read(out / 'ACTOR_PHASES.json'); gate = c.read(out / 'ENTRY_GATE.json')
+    actor_authority(actor, action)
+    c.require(actor['frames'] == list(range(action['frame_start'], action['frame_end'] + 1)) and len(actor['hashes']) == count
+              and len(actor['rigs']) == 4 and bool(actor['visible']), 'Actual prepared actor phase coverage incomplete')
+    c.require(gate['status'] == 'PASS' and gate['total_crossing_pairs'] == 0
+              and set(gate['targets']) == set(freeze['colliders']), 'Actual complete entry clearance gate missing')
+    return {'status': 'PASS: completed preparation output contract', 'result_sha256': c.sha(out / 'RESULTS.json'), 'frames': count}
+
+
+def solve(freeze, freeze_path, launch_sha256):
+    launch_snapshot(freeze_path, launch_sha256, Path(freeze['case']) / 'dispatch_solve/STARTED.json')
+    out = Path(freeze['native_out']); result = c.read(out / 'RESULTS.json'); action = freeze['action']
+    require_native_entry(out, result, freeze_path, launch_sha256, 'solve', action['actor_scene'], action['actor_sha256'], action['actor_sha256'])
+    c.require(result['status'] == 'PROPOSED: actual fresh native replay; saved contacts/static/pixels/author pending'
+              and result['source_sha256'] == action['actor_sha256'] and result['action'] == action
+              and result['freeze_sha256'] == c.sha(freeze_path), 'Native solve completion identity/status differs')
+    c.require(result['native_save_count'] == 1 and result['synthetic_closure'] is False
+              and result['filters_or_projections'] is False, 'Native solve did not complete one unfiltered save')
+    expected_candidate = out / ('Lord_R39_' + action['action_id'] + '_Cape.blend')
+    c.require(Path(result['candidate']).resolve() == expected_candidate.resolve()
+              and c.sha(expected_candidate) == result['candidate_sha256'], 'Saved native candidate missing/changed')
+    for name, field in {'native_samples.npz': 'raw_sha256', 'SETUP.json': 'setup_sha256',
+                        'SIMULATED_ACTOR_PHASES.json': 'simulated_actor_sha256'}.items():
+        c.require(c.sha(out / name) == result[field], 'Native output receipt missing/changed:'+name)
+    clock = c.make_clock(action, terminal_settle=freeze['terminal_settle_frames'])
+    duration = action['frame_end'] - action['frame_start']; count = duration + freeze['terminal_settle_frames'] + 1
+    with np.load(out / 'native_samples.npz', allow_pickle=False) as raw:
+        samples = raw['positions']; selected = result['selected']
+        c.require(samples.ndim == 3 and samples.shape[1:] == (1413, 3) and np.isfinite(samples).all(), 'Actual native samples missing/nonfinite')
+        c.require(len(samples) == result['native_samples'] and np.array_equal(raw['frames'], np.arange(len(samples)))
+                  and np.array_equal(raw['binding_phase'], clock[:len(samples)]), 'Actual native sample/clock coverage incomplete')
+        c.require((action['loop'] and freeze['warmup'] + duration + 1 <= len(samples) <= len(clock))
+                  or (not action['loop'] and len(samples) == len(clock)), 'Native solve did not cover the complete requested action')
+        c.require(len(selected) == 2 and selected[1] - selected[0] + 1 == count
+                  and 0 <= selected[0] <= selected[1] < len(samples)
+                  and np.array_equal(raw['review_positions'], samples[selected[0]:selected[1] + 1]), 'Native selected complete action not retained exactly')
+    simulated = c.read(out / 'SIMULATED_ACTOR_PHASES.json'); source = c.read(Path(freeze['case']) / 'prepared/ACTOR_PHASES.json')
+    actor_authority(source, action)
+    c.require(simulated['source_sha256'] == action['actor_sha256'] and simulated['all_actual_steps_checked'] is True
+              and simulated['frames'] == list(range(result['native_samples']))
+              and simulated['binding_phase'] == clock[:result['native_samples']].tolist()
+              and simulated['hashes'] == [source['hashes'][int(phase)] for phase in clock[:result['native_samples']]], 'Complete actual native actor correspondence receipt missing')
+    c.require(result['body_frame_end'] == action['frame_end'] and result['replay_frame_end'] == action['frame_start'] + count - 1, 'Body/replay end contract differs')
+    if freeze['native_floor'] is not None:
+        floor = c.read(out / 'ACTUAL_SAVED_FLOOR_CONTACTS.json')
+        c.require(c.sha(out / 'ACTUAL_SAVED_FLOOR_CONTACTS.json') == result['actual_saved_floor_contacts_sha256']
+                  and result['actual_saved_floor_contact_frames'] == count
+                  and [row['source_frame'] for row in floor['frames']] == list(range(action['frame_start'], result['replay_frame_end'] + 1))
+                  and all(row['crossing_pairs'] == row['below_floor_vertex_count'] == 0 for row in floor['frames']), 'Complete actual saved death-floor observations missing')
+    return {'status': 'PASS: completed native output contract; saved audit/pixels pending', 'result_sha256': c.sha(out / 'RESULTS.json'), 'review_frames': count, 'native_samples': result['native_samples']}
+
+
+def saved_audit(freeze, launch_sha256):
+    out = Path(freeze['out']); result = c.read(out / 'RESULTS.json'); solve_freeze = c.read(freeze['solve_freeze'])
+    observer_path = out.parent / (out.name + '_dispatch') / 'FREEZE.json'
+    launch_snapshot(observer_path, launch_sha256, observer_path.parent / 'STARTED.json')
+    action = solve_freeze['action']; count = action['frame_end'] - action['frame_start'] + solve_freeze['terminal_settle_frames'] + 1
+    require_native_entry(out, result, observer_path, launch_sha256, 'saved_audit', freeze['candidate'], freeze['candidate_sha256'], action['actor_sha256'])
+    authority = c.read(Path(solve_freeze['case']) / 'prepared/ACTOR_PHASES.json')
+    held_sources = actor_authority(authority, action)
+    visible = set(authority['visible']); physical = visible - EMPTY_EXTRAS
+    c.require(result['status'] == 'PASS: actual saved scoped geometry; pixels/author pending', 'Observer did not produce a complete PASS result')
+    c.require(result['candidate_sha256'] == freeze['candidate_sha256'] and result['source_sha256'] == action['actor_sha256']
+              and result['action'] == action and result['solve_freeze_sha256'] == c.sha(freeze['solve_freeze'])
+              and result['observer_freeze_sha256'] == launch_sha256, 'Observer result bound to wrong source/candidate/action/freeze')
+    c.require(result['raw_replay_half_and_integer_samples'] == 2 * count - 1
+              and result['actual_saved_integer_contact_frames'] == result['actual_self_frames'] == count
+              and result['actual_saved_floor_frames'] == (count if solve_freeze['native_floor'] is not None else 0)
+              and result['physical_surface_phase_observations'] == len(physical) * count
+              and result['total_body_crossings'] == result['total_nonadjacent_self_crossings'] == 0, 'Observer result phase/contact coverage incomplete')
+    expected_frames = list(range(action['frame_start'], action['frame_start'] + count))
+    required = {str(out / ('FRAME_' + str(frame) + '.json')) for frame in expected_frames}
+    c.require(set(result['phase_receipts_sha256']) == required, 'Complete durable integer phase receipt set missing')
+    c.verify_files(result['phase_receipts_sha256'])
+    for frame in expected_frames:
+        row = c.read(out / ('FRAME_' + str(frame) + '.json'))
+        phase = frame - action['frame_start']
+        c.require(valid_sha(row['actual_full_actor_sha256']) and valid_sha(row['actual_visible_sha256']),
+                  'Actual durable actor phase observations missing/invalid')
+        if frame <= action['frame_end']:
+            c.require(row['actual_full_actor_sha256'] == authority['hashes'][phase],
+                      'Actual durable full actor phase differs from prepared source authority')
+        else:
+            c.require(frame in held_sources
+                      and row['actual_full_actor_sha256'] == held_sources[frame]['actual_all4rigs_actor_sha256']
+                      and row['actual_visible_sha256'] == held_sources[frame]['actual_visible_actor_sha256'],
+                      'Actual durable tail actor phase differs from prepared future source authority')
+        c.require(row['frame'] == frame and set(row['targets']) == visible and row['self']['status'] == 'MEASURED'
+                  and row['self']['count'] == 0 and not row['self']['crossing_pairs'], 'Actual phase physical/self coverage missing')
+        c.require(np.isfinite(row['raw_integer_error_m']) and row['raw_integer_error_m'] < 1e-6
+                  and np.isfinite(row['eight_pin_max_error_m']) and row['eight_pin_max_error_m'] < .0001
+                  and np.isfinite(row['shell_source_mapping_error_m']) and row['shell_source_mapping_error_m'] < 1e-6,
+                  'Actual per-phase replay/pin/shell observations incomplete/failed')
+        for name, target in row['targets'].items():
+            if name in EMPTY_EXTRAS:
+                c.require(target['status'] == 'NOT CHECKED: intentionally empty original extra surface'
+                          and target['vertices'] == target['triangles'] == 0, 'Empty original extra counted as a physical pass')
+            else:
+                c.require(target['status'] == 'ACTUALLY MEASURED' and target['vertices'] > 0 and target['triangles'] > 0
+                          and target['crossing_pairs'] == 0 and not target['pairs'], 'Actual full physical surface coverage missing:'+name)
+        if solve_freeze['native_floor'] is not None:
+            c.require(row['floor']['crossing_pairs'] == row['floor']['below_floor_vertex_count'] == 0, 'Actual integer floor proof missing')
+    c.require(c.sha(out / 'ACTUAL_HALF_REPLAY.json') == result['half_replay_receipt_sha256']
+              and c.sha(out / 'CAPTURED_STATIC.json') == result['captured_static_receipt_sha256'], 'Durable half/static receipts missing or changed')
+    half = c.read(out / 'ACTUAL_HALF_REPLAY.json'); static = c.read(out / 'CAPTURED_STATIC.json')
+    source_static = c.read(Path(solve_freeze['case']) / 'prepared/STATIC_SIGNATURE.json')
+    c.require([row['frame'] for row in half] == [action['frame_start'] + sample * .5 for sample in range(2 * count - 1)]
+              and all(np.isfinite(row['actual_raw_replay_max_error_m']) and row['actual_raw_replay_max_error_m'] < 1e-6 for row in half), 'Complete actual half replay receipt missing/failed')
+    c.require(static['status'] == 'PASS' and set(static['differences']) == set(source_static)
+              and static['captured_categories'] == list(source_static) and len(source_static) == 5
+              and all(bool(value) for value in source_static.values()) and not any(static['differences'].values()), 'Actual captured static receipt incomplete/failed')
+    return {'status': 'PASS: completed saved observer output contract; pixels/author pending', 'result_sha256': c.sha(out / 'RESULTS.json'), 'integer_frames': count, 'half_and_integer_samples': 2 * count - 1}

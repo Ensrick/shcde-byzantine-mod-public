@@ -1,0 +1,320 @@
+{
+  "schema": "lord_r47_offline_review/1",
+  "status": "PASS_OFFLINE_ONLY",
+  "checks": [
+    {
+      "name": "fixed domain 0",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 1",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 2",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 3",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 4",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 5",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 6",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 7",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 8",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 9",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 10",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 11",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 12",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 13",
+      "expected_refusal": false
+    },
+    {
+      "name": "changed domain refused {'index': 1, 'start': 100, 'end': 199, 'context': None}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': 1, 'start': 99, 'end': 199, 'context': 99}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': 5, 'start': 350, 'end': 565, 'context': 349}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': True, 'start': 0, 'end': 99, 'context': None}",
+      "expected_refusal": true
+    },
+    {
+      "name": "build_chunk.py fourteen generated sources parse offline",
+      "expected_refusal": false
+    },
+    {
+      "name": "capture_chunk.py fourteen generated sources parse offline",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual capture global/local offsets chunk7",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual capture global/local offsets chunk13",
+      "expected_refusal": false
+    },
+    {
+      "name": "thirteen actual exact boundary contexts",
+      "expected_refusal": false
+    },
+    {
+      "name": "full565 actual bank packing and saved reopen",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual NPZ header dimensions",
+      "expected_refusal": false
+    },
+    {
+      "name": "wrong NPZ sample count refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "fourth rig boundary corruption refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "1nm context surface corruption refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 99",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 199",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 299",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 324",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 349",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 374",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 399",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 424",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 449",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 474",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 499",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 524",
+      "expected_refusal": true
+    },
+    {
+      "name": "exact context surface join refused 549",
+      "expected_refusal": true
+    },
+    {
+      "name": "triangle identity change at original/new join refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 0",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 0",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 1",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 1",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 2",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 2",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 3",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 3",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 4",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 4",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 5",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 5",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed original R45 freeze refused 6",
+      "expected_refusal": true
+    },
+    {
+      "name": "old producer relabel refused 6",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 0",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 1",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 2",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 3",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 4",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 5",
+      "expected_refusal": true
+    },
+    {
+      "name": "new native capture rejects old index 6",
+      "expected_refusal": true
+    },
+    {
+      "name": "complete original critical method AST exact after removing only inserted negative-proof branch",
+      "expected_refusal": false
+    },
+    {
+      "name": "unresolved 0-point BVH candidate removed only by actual exact disjoint proof",
+      "expected_refusal": false
+    },
+    {
+      "name": "unresolved 1-point BVH candidate removed only by actual exact disjoint proof",
+      "expected_refusal": false
+    },
+    {
+      "name": "crossing unresolved 0-point candidate retains original holding refusal",
+      "expected_refusal": false
+    },
+    {
+      "name": "coplanar unresolved 0-point candidate retains original holding refusal",
+      "expected_refusal": false
+    },
+    {
+      "name": "crossing unresolved 1-point candidate retains original holding refusal",
+      "expected_refusal": false
+    },
+    {
+      "name": "coplanar unresolved 1-point candidate retains original holding refusal",
+      "expected_refusal": false
+    },
+    {
+      "name": "resolved segment retains original entire dictionary and holding safe=False",
+      "expected_refusal": false
+    },
+    {
+      "name": "resolved segment retains original entire dictionary and holding safe=True",
+      "expected_refusal": false
+    },
+    {
+      "name": "no-correction critical boundary dictionary exactly original, no empty new field",
+      "expected_refusal": false
+    },
+    {
+      "name": "original weapon/body and genuine-hand/body gate retained True/False",
+      "expected_refusal": false
+    },
+    {
+      "name": "original weapon/body and genuine-hand/body gate retained False/True",
+      "expected_refusal": false
+    }
+  ],
+  "unique_owned_phases": 565,
+  "actual_sampled_phases": 578,
+  "files": {
+    "build_chunk.py": "704c81c821b124831df4ea2509779c2b68b96bc903ac339a96eab7023c71f529",
+    "capture_chunk.py": "c8671c03aff2929af9717dbec97540a4c76b9fc62047ad2cac1005c9b4ce4ee6",
+    "contracts.py": "450deba1d44db00071b9691189c22a4bea9a7faeecb19a82e9935660f346a991",
+    "run_chunk.py": "56713ea69e42d3aa4a9a04e597e22e0fd530ccf7a71db74785343c8a9edf8733",
+    "prepare_chunks.py": "b5b12ebd04f5debab857511aa169848c7e89f9ea54b389b814b455d606aafd23",
+    "aggregate.py": "d0058f2c8ca6dfec6e5616bfcb3f485f72ed4cdf58c41d78842b8f5858a07d4a",
+    "offline_checks.py": "4354598307228cfbd05167812d14e0cb161cb578aefff278a674b3998ce97b8d",
+    "contact_adapter_checks.py": "ee66d629fa7af4a9b0815938c8e201299a9963261767aa4769300b222c2cc6e8",
+    "contact_separation.py": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750"
+  },
+  "scope": "Production source adapters, fixed domains, actual generated capture loop with explicit native API/BVH stand-ins, exact four-rig boundary and NPZ packing/refusal. No Blender, original physical predicate, real model, native resource success, cloth or visual approval is established."
+}

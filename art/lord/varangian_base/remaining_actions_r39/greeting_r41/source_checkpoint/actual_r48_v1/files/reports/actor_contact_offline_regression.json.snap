@@ -1,0 +1,368 @@
+{
+  "schema": "lord_r47_exact_separation_regression/1",
+  "status": "PASS_OFFLINE_ONLY",
+  "checks": [
+    {
+      "name": "actual421 originalRED to strictdisjoint 2840",
+      "expected_refusal": false
+    },
+    {
+      "name": "same421 float32rounded positive NOT disjoint 2840",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual421 originalRED to strictdisjoint 10354",
+      "expected_refusal": false
+    },
+    {
+      "name": "same421 float32rounded positive NOT disjoint 10354",
+      "expected_refusal": false
+    },
+    {
+      "name": "positive segment remains unproved",
+      "expected_refusal": false
+    },
+    {
+      "name": "tangent endpointtouch remains unproved",
+      "expected_refusal": false
+    },
+    {
+      "name": "coplanar remains unproved",
+      "expected_refusal": false
+    },
+    {
+      "name": "parallel planes remains unproved",
+      "expected_refusal": false
+    },
+    {
+      "name": "degenerate remains unproved",
+      "expected_refusal": false
+    },
+    {
+      "name": "positive singleton cannot become disjoint",
+      "expected_refusal": false
+    },
+    {
+      "name": "touch singleton cannot become disjoint",
+      "expected_refusal": false
+    },
+    {
+      "name": "malformed short shape",
+      "expected_refusal": true
+    },
+    {
+      "name": "malformed NaN",
+      "expected_refusal": true
+    },
+    {
+      "name": "malformed infinity",
+      "expected_refusal": true
+    },
+    {
+      "name": "malformed strings",
+      "expected_refusal": true
+    },
+    {
+      "name": "input mutation refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "10001st oldsingle work refused before entry",
+      "expected_refusal": true
+    },
+    {
+      "name": "10001st separation work refused before clock",
+      "expected_refusal": true
+    },
+    {
+      "name": "combined zero budget blocks evennormal oldquery",
+      "expected_refusal": true
+    },
+    {
+      "name": "shared cumulative30seconds refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "halfsecond single attempt refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "already exhausted time refused before work",
+      "expected_refusal": true
+    }
+  ],
+  "actual421": [
+    {
+      "mace_face": 2840,
+      "hand_face": 3434,
+      "proof": {
+        "schema": "lord_r47_exact_disjoint/1",
+        "relation": "STRICT_NONCOPLANAR_DISJOINT",
+        "arithmetic": "Fraction.from_float of the original18 binary64 coordinates; no epsilon or rounding",
+        "nondegenerate_triangles": true,
+        "nonparallel_planes": true,
+        "plane_normals": [
+          [
+            {
+              "numerator_hex": "0x104a2bca4f32dc8e92f57",
+              "denominator_hex": "0x200000000000000000000000"
+            },
+            {
+              "numerator_hex": "0x18c8a01a1b8787e395ec9",
+              "denominator_hex": "0x800000000000000000000000"
+            },
+            {
+              "numerator_hex": "0x2f51988ee3ad685e91673",
+              "denominator_hex": "0x800000000000000000000000"
+            }
+          ],
+          [
+            {
+              "numerator_hex": "-0x1228cfe0c244b69680ee60ed",
+              "denominator_hex": "0x400000000000000000000000000"
+            },
+            {
+              "numerator_hex": "-0x3cc3fa21123c60c88924bf",
+              "denominator_hex": "0x20000000000000000000000000"
+            },
+            {
+              "numerator_hex": "-0x864dc584f9406eeb4a595787",
+              "denominator_hex": "0x4000000000000000000000000000"
+            }
+          ]
+        ],
+        "common_line_direction": [
+          {
+            "numerator_hex": "0x9762703e71b19f0c18a664bd0517e16880cc187f4f01",
+            "denominator_hex": "0x2000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "numerator_hex": "-0x4e159cd04e15f2c97dd4f667993902969475332e19fb",
+            "denominator_hex": "0x800000000000000000000000000000000000000000000000000"
+          },
+          {
+            "numerator_hex": "-0x2cde9bd1bf8a1bc0ceebe5180738bef789c1b40d46b",
+            "denominator_hex": "0x200000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "interval_comparison": {
+          "axis": 1,
+          "a": [
+            {
+              "numerator_hex": "-0x4d352f06a5c19ff5caa2f9037da49114e5aa60587c578b",
+              "denominator_hex": "0x117e7eb658ce53d07e3ba61657fddbdf040000000000000"
+            },
+            {
+              "numerator_hex": "-0x279f3df0aa4f94f13ff8772c3494d4f8fe5d0ee4001ae9",
+              "denominator_hex": "0x91cb165b6cab172f3c9c57f3244e2ae92c000000000000"
+            }
+          ],
+          "b": [
+            {
+              "numerator_hex": "-0x32883af85c5504e0a7f5cd51d3f0efbfc96f102775049",
+              "denominator_hex": "0xb458153a53b57be00b7813ede90695ec0000000000000"
+            },
+            {
+              "numerator_hex": "-0x1502ef82d3a2fa99e625c305088b8c4c33bebc0601179",
+              "denominator_hex": "0x4c2c8fd9d0cb0cf3ac6426b67b8ff0500000000000000"
+            }
+          ],
+          "ordered_left": "b",
+          "ordered_right": "a",
+          "left_upper": {
+            "numerator_hex": "-0x1502ef82d3a2fa99e625c305088b8c4c33bebc0601179",
+            "denominator_hex": "0x4c2c8fd9d0cb0cf3ac6426b67b8ff0500000000000000"
+          },
+          "right_lower": {
+            "numerator_hex": "-0x4d352f06a5c19ff5caa2f9037da49114e5aa60587c578b",
+            "denominator_hex": "0x117e7eb658ce53d07e3ba61657fddbdf040000000000000"
+          },
+          "strict_positive_gap": {
+            "numerator_hex": "0x60d1a7669a1388d2b5fee6101b5cdbeae9dc6a69e18f1cf749ea0ac07f08a29b93ea405d",
+            "denominator_hex": "0x14d264c1d3e9bea8324287d25c32eb07957a54b01dc5f1529017d04137d415c500000000000000"
+          }
+        },
+        "input_sha256": "a2a7c73f4593b205f51414b6834f8fa8df546c8f888ac4ef0b077bc082384002",
+        "input_triangles_binary64": [
+          [
+            [
+              0.08401084554790295,
+              -0.2694290542026252,
+              1.0706994025471488
+            ],
+            [
+              0.07160844536961442,
+              -0.27721757732430063,
+              1.0918570987480933
+            ],
+            [
+              0.08621805433498864,
+              -0.2753200450652429,
+              1.0707454976505488
+            ]
+          ],
+          [
+            [
+              0.08771772577964428,
+              -0.2812754578281414,
+              1.069578557895116
+            ],
+            [
+              0.08351190657344097,
+              -0.2799220079707526,
+              1.0774526296525069
+            ],
+            [
+              0.08091638628794226,
+              -0.2714733741071768,
+              1.0754225965409412
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "mace_face": 10354,
+      "hand_face": 3434,
+      "proof": {
+        "schema": "lord_r47_exact_disjoint/1",
+        "relation": "STRICT_NONCOPLANAR_DISJOINT",
+        "arithmetic": "Fraction.from_float of the original18 binary64 coordinates; no epsilon or rounding",
+        "nondegenerate_triangles": true,
+        "nonparallel_planes": true,
+        "plane_normals": [
+          [
+            {
+              "numerator_hex": "0xbab4d6c6fe7a60ea77cb",
+              "denominator_hex": "0x400000000000000000000000"
+            },
+            {
+              "numerator_hex": "0x2b11d215a799ba0d7c4d1",
+              "denominator_hex": "0x1000000000000000000000000"
+            },
+            {
+              "numerator_hex": "0x90b052bf568324d40ca1",
+              "denominator_hex": "0x400000000000000000000000"
+            }
+          ],
+          [
+            {
+              "numerator_hex": "-0x1228cfe0c244b69680ee60ed",
+              "denominator_hex": "0x400000000000000000000000000"
+            },
+            {
+              "numerator_hex": "-0x3cc3fa21123c60c88924bf",
+              "denominator_hex": "0x20000000000000000000000000"
+            },
+            {
+              "numerator_hex": "-0x864dc584f9406eeb4a595787",
+              "denominator_hex": "0x4000000000000000000000000000"
+            }
+          ]
+        ],
+        "common_line_direction": [
+          {
+            "numerator_hex": "-0x56c5e053b193375ebd731ceef6060ce0d1ccd3d3d937",
+            "denominator_hex": "0x4000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "numerator_hex": "-0x42440ce0e827a620fc7a84d6535e0615dd378db2e7c3",
+            "denominator_hex": "0x1000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "numerator_hex": "0x1ab94037aa4cae8d1214bc8360d09d0734de96675afd",
+            "denominator_hex": "0x400000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "interval_comparison": {
+          "axis": 2,
+          "a": [
+            {
+              "numerator_hex": "0x4b53df81050ec80e6afe50ae63e2e9840577295ebd7c49",
+              "denominator_hex": "0x45f9fad963394f41f8ee98595ff76f7c10000000000000"
+            },
+            {
+              "numerator_hex": "0x2292d5c72d7e486059d8f66c0ea82b992658d17e7829a9",
+              "denominator_hex": "0x20062676bff356f4938d9db97c049060c4000000000000"
+            }
+          ],
+          "b": [
+            {
+              "numerator_hex": "0x172bfac4d143aaeccba30894c1d57a6cf10778a689e99",
+              "denominator_hex": "0x1594406c143051b116fdfc2c16e0ebe30000000000000"
+            },
+            {
+              "numerator_hex": "0x3e34cdd4a9e91be5f9786f059051dd7d05962ba9c3471",
+              "denominator_hex": "0x39c988f90840b060944aa5c18c11f9bc0000000000000"
+            }
+          ],
+          "ordered_left": "b",
+          "ordered_right": "a",
+          "left_upper": {
+            "numerator_hex": "0x3e34cdd4a9e91be5f9786f059051dd7d05962ba9c3471",
+            "denominator_hex": "0x39c988f90840b060944aa5c18c11f9bc0000000000000"
+          },
+          "right_lower": {
+            "numerator_hex": "0x4b53df81050ec80e6afe50ae63e2e9840577295ebd7c49",
+            "denominator_hex": "0x45f9fad963394f41f8ee98595ff76f7c10000000000000"
+          },
+          "strict_positive_gap": {
+            "numerator_hex": "0x2122a6421ddbb83b48d8a5088f48e579b930614148ec5cdf1b193a870ad1eda0ec70b66b",
+            "denominator_hex": "0xfcbbf913b70a358a441c1cd186e899414f6f7898607bc77a754233875229aabc0000000000000"
+          }
+        },
+        "input_sha256": "d4e3745fe6d2d0816d5d51fe2b05149e779aeb786ae0b95f7aa7fdf04df630a7",
+        "input_triangles_binary64": [
+          [
+            [
+              0.08621805433498864,
+              -0.2753200450652429,
+              1.0707454976505488
+            ],
+            [
+              0.07160844536961442,
+              -0.27721757732430063,
+              1.0918570987480933
+            ],
+            [
+              0.08039628905592444,
+              -0.2784374095838089,
+              1.0819696973753636
+            ]
+          ],
+          [
+            [
+              0.08771772577964428,
+              -0.2812754578281414,
+              1.069578557895116
+            ],
+            [
+              0.08351190657344097,
+              -0.2799220079707526,
+              1.0774526296525069
+            ],
+            [
+              0.08091638628794226,
+              -0.2714733741071768,
+              1.0754225965409412
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "shared_stats_identity_preserved": true,
+  "unchanged_positive_v3_sha256": "6f8ef152e9ea629b0ffcdfddef23219a30e75463f5583586d570787e93058b63",
+  "sources": {
+    "contact_separation.py": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750",
+    "test_contact_separation.py": "c943aa6a9e4baa0afbbd46bdecec7d8f0b2518b3cfca00d45b1e8f44c9fd1243"
+  },
+  "authorities": {
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\output\\source_provenance\\SOURCE_PROVENANCE.json": "6baff946103640823baa881e85ce839c1f65b0d65a60f5cbb4a6797391bf409e",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\paired_actor_r1\\source_provenance\\SOURCE_PROVENANCE.npz": "9497cd21c7826cd035e6e4eb77f0c4b9aa99d56ea55282398f7b81e5696cee4f",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\output\\geometry\\durable_surface_rows\\Lord_Mace.npy": "bc623883a95ab4470229989fcbca31224940dffe2c46f03376a3c4bca96ac1f5",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\output\\geometry\\durable_surface_rows\\Lord_R30_Original_Closed_Hands.npy": "1037fb2774a539b847e5eebc1a4c5f2930d95cf548cf1a9406f4c4ccd03ce2fb",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\output\\critical_checks\\phase_421.json": "6871969153681b63152db5f5f039dc32a781c736529e693812c5e20d0938ecea"
+  },
+  "limitations": "Two actual persisted421 binary64 triangle pairs plus bounded production-helper fixtures. No Blender/BVH native run, model/source change, contact-class expansion, new native completion, full action acceptance or art approval."
+}

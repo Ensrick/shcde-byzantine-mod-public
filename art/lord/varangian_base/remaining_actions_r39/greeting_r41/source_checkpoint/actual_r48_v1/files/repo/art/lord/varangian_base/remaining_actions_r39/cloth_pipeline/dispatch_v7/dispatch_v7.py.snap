@@ -1,0 +1,127 @@
+"""V7 orchestration: original retained Popen handle and finally-protected receipt."""
+import argparse
+import datetime
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+OWN = Path(__file__).resolve().parent
+PIPELINE = OWN.parent
+sys.path.insert(0, str(PIPELINE))
+import contract as c
+import completed_output
+from owned_process import Windows, monitor_owned
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--freeze', type=Path, required=True)
+    parser.add_argument('--stage', choices=('prepare', 'solve'), required=True)
+    parser.add_argument('--resource-grant', required=True)
+    args = parser.parse_args()
+    c.require(bool(args.resource_grant.strip()), 'Root exclusive resource grant must be explicitly recorded')
+    freeze = c.read(args.freeze); c.validate_freeze(freeze)
+    c.require(c.sha(freeze['action']['actor_scene']) == freeze['action']['actor_sha256'], 'Actor source changed before dispatch')
+    api = Windows(); disk = shutil.disk_usage(Path(freeze['case']).anchor).free / 2 ** 30
+    c.require(disk >= 6, 'Insufficient destination disk: at least6GiB required')
+    job = Path(freeze['case']) / ('dispatch_' + args.stage); job.mkdir(parents=True, exist_ok=False)
+    parent_freeze_sha256 = c.sha(args.freeze)
+    record = {'stage': args.stage, 'resource_grant': args.resource_grant,
+              'start_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'disk_available_gib_before': disk, 'source_sha256': freeze['action']['actor_sha256'],
+              'source_writes': 0, 'native_launches': 0, 'status': 'WAITING_FOR_STABLE_MEMORY',
+              'parent_freeze_sha256': parent_freeze_sha256,
+              'dispatcher_revision': 'V7 original Popen handle, clean resource outcome, prepared-input seal and native import bootstrap',
+              'dispatcher_sources_sha256': {str(path): c.sha(path) for path in (Path(__file__), OWN / 'owned_process.py', OWN / 'native_bootstrap.py')},
+              'resource_policy': {'entry_gib': 6., 'stable_seconds': 15., 'gate_seconds': 600.,
+                                  'reserve_gib': 2., 'poll_seconds': .5, 'priority': 'BelowNormal', 'wall_seconds': 1500.}}
+    c.write(job / 'WAITING.json', record)
+    code = 1; gate_start = time.monotonic(); stable_start = None; last_gate_report = -10.
+    try:
+        while True:
+            now = time.monotonic(); ram = api.ram()
+            if ram >= 6:
+                stable_start = stable_start if stable_start is not None else now
+                if now - stable_start >= 15:
+                    break
+            else:
+                stable_start = None
+            if now - gate_start - last_gate_report >= 10:
+                c.write(job / 'WAITING_PROGRESS.json', {'elapsed_seconds': now - gate_start,
+                                                       'available_ram_gib': ram, 'native_launches': 0,
+                                                       'continuous_entry_seconds': 0. if stable_start is None else now - stable_start})
+                last_gate_report = now - gate_start
+            c.require(now - gate_start < 600, 'Stable6GiB memory gate did not open; no native launch')
+            time.sleep(.5)
+        c.validate_freeze(freeze)
+        c.require(c.sha(args.freeze) == parent_freeze_sha256, 'Frozen parent changed while waiting for memory')
+        record.update(memory_gate_elapsed_seconds=time.monotonic() - gate_start, ram_available_gib_before=ram)
+        if args.stage == 'solve':
+            prep = Path(freeze['case']) / 'prepared'; result = c.read(prep / 'RESULTS.json')
+            c.require(result['status'] == 'PASS: actual prepared entry; no animation/cloth approval', 'Preparation did not pass')
+            expected = {'input.npz': 'input_sha256', 'ENTRY_GATE.json': 'gate_sha256',
+                        'ACTOR_PHASES.json': 'actor_sha256', 'STATIC_SIGNATURE.json': 'static_sha256'}
+            for name, field in expected.items():
+                c.require(c.sha(prep / name) == result[field], 'Prepared receipt changed:'+name)
+            freeze['prepared_sha256'] = {str(prep / name): c.sha(prep / name) for name in (*expected.keys(), 'RESULTS.json')}
+            freeze['parent_freeze'] = str(args.freeze.resolve()); freeze['parent_freeze_sha256'] = parent_freeze_sha256
+            c.validate_prepared(freeze)
+            args.freeze = job / 'SOLVE_FREEZE.json'; c.write(args.freeze, freeze)
+        recipe = OWN / 'native_bootstrap.py'
+        command = ['__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe', '--factory-startup',
+                   '-b', freeze['action']['actor_scene'], '-t', '2', '--python-exit-code', '1', '--python', str(recipe), '--', args.stage, str(args.freeze.resolve())]
+        record.update(command=command, freeze_sha256=c.sha(args.freeze), total_wall_bound_seconds=1500,
+                      status='DISPATCHING')
+        launch_filetime = api.now()
+        with (job / 'stdout.log').open('wb') as stdout, (job / 'stderr.log').open('wb') as stderr, (job / 'MEMORY.jsonl').open('w', encoding='utf-8') as trace:
+            def factory():
+                return subprocess.Popen(command, cwd=c.REPO, stdout=stdout, stderr=stderr,
+                                        creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+
+            def publish_started(observation):
+                record.update(observation, launch_filetime=launch_filetime, status='RUNNING')
+                c.write(job / 'STARTED.json', record)
+                print('R39 direct-owned headless child', record['owned_pid'], args.stage, flush=True)
+
+            def publish_sample(row):
+                import json
+                trace.write(json.dumps(row, allow_nan=False) + '\n'); trace.flush()
+
+            outcome = monitor_owned(factory, api, command[0], launch_filetime, publish_started, publish_sample, outcome=record)
+        record.update(outcome); code = outcome['exit_code']
+        record.update(source_hash_unchanged=c.sha(freeze['action']['actor_scene']) == freeze['action']['actor_sha256'],
+                      freeze_snapshot_unchanged=c.sha(args.freeze) == record['freeze_sha256'])
+        if args.stage == 'solve':
+            c.validate_prepared(freeze)
+        c.require(not any(field in record for field in ('termination', 'monitor_failure', 'exception_cleanup_owned_child_stopped')),
+                  'Recorded resource/monitor stop cannot certify completion even with native exit0')
+        minimum = record.get('minimum_available_ram_gib_observed')
+        c.require(type(minimum) in (int, float) and c.np.isfinite(minimum) and minimum >= 2.
+                  and record.get('memory_samples', 0) > 0, 'Complete live2GiB resource observation required before output gate')
+        if code == 0:
+            try:
+                record['completed_output'] = completed_output.prepare(freeze, args.freeze, record['freeze_sha256']) if args.stage == 'prepare' else completed_output.solve(freeze, args.freeze, record['freeze_sha256'])
+            except Exception as error:
+                record['completed_output'] = {'status': 'REFUSED: child exit0 without complete actual output', 'failure': repr(error)}
+                code = 1; record['caller_exit_code'] = code
+        else:
+            record['completed_output'] = {'status': 'NOT PASSED: native child failed or was stopped', 'child_exit_code': code}
+        c.require(record['freeze_snapshot_unchanged'], 'Frozen input changed after native dispatch launch')
+        c.require(record['source_hash_unchanged'], 'Source changed during job')
+        c.verify_files(freeze['dependencies'])
+        c.verify_files(record['dispatcher_sources_sha256'])
+        record['status'] = 'COMPLETED' if code == 0 else 'NATIVE_NOT_PASSED'
+    except BaseException as error:
+        record.update(status='REFUSED', failure=repr(error))
+        code = 1
+    finally:
+        record.update(caller_exit_code=code, elapsed_with_gate_seconds=time.monotonic() - gate_start)
+        c.write(job / 'COMPLETED.json', record)
+    print('R39 V7 completion', record['status'], code, flush=True)
+    return code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

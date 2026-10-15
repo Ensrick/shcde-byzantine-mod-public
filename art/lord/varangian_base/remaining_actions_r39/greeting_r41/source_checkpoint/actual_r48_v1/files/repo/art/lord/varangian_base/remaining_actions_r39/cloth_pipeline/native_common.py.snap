@@ -1,0 +1,181 @@
+"""Scoped Blender helpers; imported only inside granted headless children."""
+import hashlib
+import sys
+
+import bpy
+import numpy as np
+
+import contract as c
+
+sys.path[:0] = [str(c.REPO / 'art/tools'),
+               str(c.REPO / 'art/reference_workflow/checks'),
+               str(c.REPO / 'art/lord/varangian_base/donor_arms_r30'),
+               str(c.REPO / 'art/lord/varangian_base/skirt_restore_r29'),
+               str(c.REPO / 'art/lord/varangian_base/walk_cloak_r37/uniform_input_v1')]
+import gear_kit as gk
+import compare_preservation as cp
+import contact_gate_uniform as contact
+from stable_signature import differences, signature
+
+
+def source_preflight(freeze):
+    c.validate_freeze(freeze)
+    c.require(freeze['profile'] == c.profile_for(freeze['cloth_profile']), 'Explicit inherited cloth profile drift')
+    action = freeze['action']
+    c.validate_manifest(action)
+    c.require(c.sha(action['actor_scene']) == action['actor_sha256'], 'Actor scene drift')
+    c.require(c.sha(freeze['manifest_path']) == freeze['manifest_sha256'], 'Root manifest drift')
+    c.require(c.sha(freeze['pattern']) == c.INPUT_SHA, 'Original garment archive drift')
+    c.require(str(bpy.data.filepath).lower().replace('\\', '/') == action['actor_scene'].lower().replace('\\', '/'), 'Wrong actual opened actor source')
+    scene = bpy.context.scene
+    c.require((scene.render.fps, scene.render.fps_base, scene.render.frame_map_old,
+               scene.render.frame_map_new, scene.unit_settings.scale_length) == (60, 1., 100, 100, 1.), 'Source clock/units differ from approved R38 profile')
+    c.require(scene.use_gravity and tuple(scene.gravity) == tuple(c.np.float32(c.PROFILE['gravity'])), 'Source gravity authority changed')
+    c.require('Lord_R38_Native_Cape_Replay' not in bpy.data.objects, 'Actor must be capeless; walking replay is not a new action cape')
+    c.require(c.FLOOR['name'] not in bpy.data.objects, 'Source already contains another case native floor; original actor source required')
+    c.require(c.RIG in bpy.data.objects and c.BONE in bpy.data.objects[c.RIG].pose.bones, 'Missing actual binding rig/bone')
+    c.require(c.MATERIAL in bpy.data.materials, 'Original accepted cape material missing')
+    for obj in bpy.data.objects:
+        visible = not obj.hide_render and not obj.hide_viewport and not obj.hide_get()
+        c.require(not (visible and (obj.name.startswith('Lord_R39_Native_Cape_') or obj.get('raw_native_cloth', False))),
+                  'Actor has another visible native cape replay; fresh action requires capeless source:'+obj.name)
+        for mod in obj.modifiers:
+            c.require(mod.type != 'CLOTH' or not (mod.show_viewport or mod.show_render), 'An active legacy Cloth modifier is not approved:'+obj.name)
+    for name in freeze['colliders']:
+        obj = bpy.data.objects[name]
+        c.require(obj.type == 'MESH' and not obj.hide_render and not obj.hide_viewport and not obj.hide_get(), 'Required equipped collision target hidden:'+name)
+        v, t = gk.world_mesh(obj)
+        contact.mesh_arrays(v, t, name)
+    return scene
+
+
+def actor_inventory():
+    visible = sorted(obj.name for obj in bpy.data.objects if obj.type == 'MESH'
+                     and not obj.hide_render and not obj.hide_viewport and not obj.hide_get())
+    rigs = sorted(obj.name for obj in bpy.data.objects if obj.type == 'ARMATURE')
+    c.require(visible and len(rigs) == 4, 'Original equipped actor/four rigs required')
+    return visible, rigs
+
+
+def actor_hash(visible, rigs):
+    h = hashlib.sha256()
+    for name in visible:
+        obj = bpy.data.objects[name]
+        c.require(not obj.hide_render and not obj.hide_viewport and not obj.hide_get(), 'Actor visibility changed:'+name)
+        vertices, triangles = gk.world_mesh(obj)
+        h.update(name.encode()); h.update(vertices.tobytes()); h.update(triangles.tobytes())
+    for name in rigs:
+        obj = bpy.data.objects[name]
+        h.update(name.encode()); h.update(np.asarray(obj.matrix_world).tobytes())
+        for bone in obj.pose.bones:
+            h.update(bone.name.encode()); h.update(np.asarray(bone.matrix).tobytes())
+    return h.hexdigest()
+
+
+def binding_transform():
+    rig = bpy.data.objects[c.RIG]
+    return np.asarray(rig.matrix_world @ rig.pose.bones[c.BONE].matrix)
+
+
+def placed_shell(positions, faces, material=False):
+    mesh = bpy.data.meshes.new('R39 temporary exact garment shell')
+    mesh.from_pydata(positions.tolist(), [], faces.tolist()); mesh.update()
+    if material:
+        mesh.materials.append(bpy.data.materials[c.MATERIAL])
+    obj = bpy.data.objects.new('R39 temporary exact garment shell', mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    fixed = obj.modifiers.new('R39 fixed oriented textile triangles', 'TRIANGULATE')
+    fixed.quad_method = 'FIXED'; fixed.ngon_method = 'CLIP'; fixed.keep_custom_normals = False
+    bpy.context.view_layer.update()
+    v, t = gk.world_mesh(obj)
+    c.require(c.triangles_sha(t) == c.TRI_SHA and np.max(np.abs(v - positions)) < 2e-7, 'Actual garment shell preflight topology/coordinates differ')
+    solid = obj.modifiers.new('R39 actual2mm textile shell', 'SOLIDIFY')
+    solid.thickness = .002; solid.offset = 0
+    bpy.context.view_layer.update()
+    return obj
+
+
+def delete_shell(obj):
+    mesh = obj.data
+    bpy.data.objects.remove(obj, do_unlink=True)
+    c.require(mesh.users == 0, 'Temporary shell unexpectedly shared')
+    bpy.data.meshes.remove(mesh)
+
+
+def dense_temporary_clock(scene, clock, start):
+    for obj in list(bpy.data.objects):
+        if not obj.animation_data or not obj.animation_data.action:
+            continue
+        original = obj.animation_data.action
+        slot = obj.animation_data.action_slot
+        duplicate = original.copy(); duplicate.name = 'R39 disposable cloth clock ' + obj.name
+        oldcurves, curves = list(cp.action_curves(original)), list(cp.action_curves(duplicate))
+        c.require(len(oldcurves) == len(curves), 'Action-slot curve copy changed')
+        for oldcurve, curve in zip(oldcurves, curves):
+            values = np.asarray([oldcurve.evaluate(start + phase) for phase in clock])
+            for modifier in list(curve.modifiers):
+                curve.modifiers.remove(modifier)
+            curve.keyframe_points.clear(); curve.keyframe_points.add(len(clock))
+            curve.keyframe_points.foreach_set('co', np.column_stack([np.arange(len(clock)), values]).ravel())
+            for key in curve.keyframe_points:
+                key.interpolation = 'LINEAR'
+            curve.update()
+        obj.animation_data.action = duplicate
+        if slot:
+            obj.animation_data.action_slot = next(candidate for candidate in duplicate.slots if candidate.identifier == slot.identifier)
+
+
+def shell_entry_gate(obj, colliders):
+    vertices, triangles = gk.world_mesh(obj)
+    contact.mesh_arrays(vertices, triangles, 'actual full2mm entry shell')
+    records = {}; total = 0
+    for name in colliders:
+        v, t = gk.world_mesh(bpy.data.objects[name])
+        contact.mesh_arrays(v, t, name)
+        pairs, broad = contact.bounded_crossings(vertices[triangles], v[t])
+        records[name] = {'crossing_pairs': len(pairs), 'pairs': [list(pair) for pair in sorted(pairs)],
+                         'world_sha256': contact.array_sha(v), 'triangle_sha256': contact.array_sha(t), 'broadphase_tested': broad}
+        total += len(pairs)
+    c.require(len(records) == 34, 'Incomplete physical entry selection')
+    return {'status': 'PASS' if total == 0 else 'REFUSED', 'targets': records, 'total_crossing_pairs': total,
+            'shell_vertices': len(vertices), 'shell_triangles': len(triangles),
+            'limits': 'Actual full2mm integer entry only; no continuous, self, coplanar, containment, moving-action or visual acceptance.'}
+
+
+def create_owned_floor(freeze, collection=None, collision=False):
+    spec = freeze['native_floor']
+    if spec is None:
+        return None
+    c.require(spec == c.FLOOR and spec['name'] not in bpy.data.objects, 'Exact owned floor geometry required')
+    mesh = bpy.data.meshes.new('R39 owned exact z0 native floor')
+    mesh.from_pydata(spec['vertices'], [], spec['faces']); mesh.update()
+    obj = bpy.data.objects.new(spec['name'], mesh)
+    (collection or bpy.context.scene.collection).objects.link(obj)
+    obj.hide_render = True; obj.hide_viewport = False; obj.hide_set(False)
+    obj['native_contact_floor'] = True; obj['cloth_case_owner'] = freeze['action']['action_id']
+    if collision:
+        obj.modifiers.new('R39 exact native death floor collision', 'COLLISION')
+        obj.collision.thickness_outer = .003; obj.collision.thickness_inner = .001
+        obj.collision.cloth_friction = .025; obj.collision.use_culling = False
+    bpy.context.view_layer.update()
+    vertices, triangles = gk.world_mesh(obj)
+    c.require(np.array_equal(vertices, np.asarray(spec['vertices'])) and np.array_equal(triangles, np.asarray(spec['faces'])), 'Actual native floor is not exact world z0 geometry')
+    return obj
+
+
+def floor_contacts(cape, floor):
+    if floor is None:
+        return None
+    vertices, triangles = gk.world_mesh(cape); fv, ft = gk.world_mesh(floor)
+    contact.mesh_arrays(vertices, triangles, 'actual full2mm garment for floor')
+    contact.mesh_arrays(fv, ft, 'actual z0 owned floor')
+    c.require_floor_coverage(vertices, c.FLOOR)
+    pairs, broad = contact.bounded_crossings(vertices[triangles], fv[ft])
+    minimum_z = float(vertices[:, 2].min())
+    below = np.flatnonzero(vertices[:, 2] < -1e-6)
+    return {'name': floor.name, 'world_sha256': contact.array_sha(fv), 'triangle_sha256': contact.array_sha(ft),
+            'crossing_pairs': len(pairs), 'pairs': [list(pair) for pair in sorted(pairs)], 'broadphase_tested': broad,
+            'minimum_full_shell_z_m': minimum_z, 'below_floor_vertex_count': len(below), 'below_floor_vertex_ids': below.tolist(),
+            'penetration_tolerance_m': 1e-6,
+            'coverage': 'Actual2mm full shell entirely within finite floorXY minus0.1m margin',
+            'limits': 'Two-sided triangle crossings at this integer frame; no coplanar/inside-volume/continuous certificate.'}

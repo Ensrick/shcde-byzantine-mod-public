@@ -1,0 +1,74 @@
+{
+  "status": "PROPOSED: actual fresh native replay; saved contacts/static/pixels/author pending",
+  "freeze_sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d",
+  "native_entry_freeze_sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d",
+  "synthetic_closure": false,
+  "filters_or_projections": false,
+  "native_save_count": 1,
+  "native_entry_receipt_sha256": "7f5c3d118e1036d78afc983646f9995839f9b65ecd761d2716675319c58f7d03",
+  "source_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+  "candidate": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+  "candidate_sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df",
+  "action": {
+    "action_id": "greeting_r41",
+    "actor_scene": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "actor_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+    "frame_start": 0,
+    "frame_end": 282,
+    "fps": 60,
+    "loop": false,
+    "source_motion_provenance": {
+      "author": "Quaternius",
+      "library": "UAL1 Standard",
+      "clip": "Idle_Talking_Loop",
+      "license": "CC0",
+      "torso_head_amplitude": 0.7,
+      "left_gesture_amplitude": 0,
+      "arm_adaptation": "Approved two-handed carry preserved; full source-led torso/head address.",
+      "verification": "565 unique actual keyed phases from fourteen clean original-handle native jobs;13 exact full context overlaps;578 actual evaluations. No failed witness reuse. Actual candidate saved/reopened in G83, unchanged throughout. Aggregate freeze is orchestration provenance, not a single native565 writer.",
+      "native_timing": "Review0..282@60 only; native table mapping/game timing/export pending."
+    }
+  },
+  "native_samples": 403,
+  "selected": [
+    120,
+    402
+  ],
+  "raw_sha256": "7286124b8a1899f4997b6279ba050e35a8d548d5c2fb26df2dc4bfc47d0b7056",
+  "setup_sha256": "4148ae4b666ab148aaffb02472ffd78d77be4ed4f1e07c0bc83606cdec75c8b8",
+  "simulated_actor_sha256": "c085b8b24a066c625a25d56fa6cfc2f6dda1b86962b90d1d19b65b0954340cfc",
+  "actual_terminal_holds": [
+    {
+      "frame": 283,
+      "actual_visible_actor_sha256": "a499df4e743b62dbcbdbda7e1c19cb939a2cef3f09a0d25e82d5d482fb767734",
+      "actual_all4rigs_actor_sha256": "bc5c3507ed5f95ae8d6cd05a0dcf4d74297f1d39a144cb0b248ef2bcef2afb54",
+      "actual_full_shell_identical_to_end": true,
+      "scope": "All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop."
+    },
+    {
+      "frame": 312,
+      "actual_visible_actor_sha256": "a499df4e743b62dbcbdbda7e1c19cb939a2cef3f09a0d25e82d5d482fb767734",
+      "actual_all4rigs_actor_sha256": "c16892c07557e384061e503a5d41bd155b4c60251917091d1a511394448eedd7",
+      "actual_full_shell_identical_to_end": true,
+      "scope": "All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop."
+    },
+    {
+      "frame": 402,
+      "actual_visible_actor_sha256": "a499df4e743b62dbcbdbda7e1c19cb939a2cef3f09a0d25e82d5d482fb767734",
+      "actual_all4rigs_actor_sha256": "03ec7d8536f300bf353c879ab73641611e482d0908e236dfd43e1482095fbade",
+      "actual_full_shell_identical_to_end": true,
+      "scope": "All visible equipped surfaces and spine attachment hold; hidden reference rig motions need not stop."
+    }
+  ],
+  "actual_saved_floor_contact_frames": 0,
+  "actual_saved_floor_contacts_sha256": null,
+  "body_frame_end": 282,
+  "replay_frame_end": 282,
+  "terminal_settle_frames": 0,
+  "terminal_final_step_max_m": null,
+  "terminal_final_step_rms_m": null,
+  "loop_max_m": null,
+  "loop_rms_m": null,
+  "elapsed_seconds": 537.1870000000054,
+  "limits": "Integer temporary actor/pins/native samples only. Separate saved whole actor/static/shell/self/subframe and visual checks required. No inherited action approval."
+}

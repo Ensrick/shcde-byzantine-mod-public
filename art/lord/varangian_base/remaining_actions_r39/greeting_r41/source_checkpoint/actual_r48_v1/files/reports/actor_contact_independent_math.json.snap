@@ -1,0 +1,111 @@
+{
+  "schema": "lord_r47_exact_separation_peer/1",
+  "status": "PASS_NARROW_EXACT_NEGATIVE_PROOF_AND_SHARED_BUDGET_CODE_SCOPE",
+  "inputs": {
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\contact_separation.py": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\test_contact_separation.py": "c943aa6a9e4baa0afbbd46bdecec7d8f0b2518b3cfca00d45b1e8f44c9fd1243",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\g85_resume_independent_review_r1\\chunk_review_r1\\r46_contact421\\peer\\EXACT_CONTACT421_PEER.json": "03f04c0f0aae6bab9d9c028a824f97346bfdc8fb7eed6682317ee45d43fa36a7",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\r47_separation_regression_r1\\REGRESSION.json": "8909fcc063a7944faef44a4a389871fda851827552b79adb606b7d91aa9c26b1"
+  },
+  "actual421_exact_fraction_comparisons": [
+    {
+      "pair": [
+        2840,
+        3434
+      ],
+      "exact_gap_matches_independent_fraction": true,
+      "full18_binary64_bit_payload_bound": true,
+      "deterministic_across_timing": true,
+      "rounded_true_positive_not_cleared": true,
+      "input_sha256": "a2a7c73f4593b205f51414b6834f8fa8df546c8f888ac4ef0b077bc082384002"
+    },
+    {
+      "pair": [
+        10354,
+        3434
+      ],
+      "exact_gap_matches_independent_fraction": true,
+      "full18_binary64_bit_payload_bound": true,
+      "deterministic_across_timing": true,
+      "rounded_true_positive_not_cleared": true,
+      "input_sha256": "d4e3745fe6d2d0816d5d51fe2b05149e779aeb786ae0b95f7aa7fdf04df630a7"
+    }
+  ],
+  "checks": [
+    {
+      "name": "true_positive",
+      "remains_unproved": true
+    },
+    {
+      "name": "exact_segment_endpoint_touch",
+      "remains_unproved": true
+    },
+    {
+      "name": "coplanar_disjoint",
+      "remains_unproved": true
+    },
+    {
+      "name": "parallel_disjoint",
+      "remains_unproved": true
+    },
+    {
+      "name": "degenerate",
+      "remains_unproved": true
+    },
+    {
+      "name": "point_section",
+      "remains_unproved": true
+    },
+    {
+      "name": "mixed_10001st_original_call_blocked_before_entry",
+      "refused": true
+    },
+    {
+      "name": "mixed_10001st_separation_attempt_blocked",
+      "refused": true
+    },
+    {
+      "name": "normal_query_refused_after_combined_exhaustion",
+      "refused": true
+    },
+    {
+      "name": "shared30_seconds",
+      "refused": true
+    },
+    {
+      "name": "single_half_second",
+      "refused": true
+    },
+    {
+      "name": "already30_seconds",
+      "refused": true
+    },
+    {
+      "name": "already_half_second_max",
+      "refused": true
+    },
+    {
+      "name": "boolean_counter",
+      "refused": true
+    },
+    {
+      "name": "nonfinite_clock_state",
+      "refused": true
+    },
+    {
+      "name": "one_ulp_mutated_snapshot_refused",
+      "refused": true
+    }
+  ],
+  "shared_diagnostics_identity_preserved": true,
+  "math_review": "Nonzero exact normals, nonparallel planes, exactlytwo distinct points per plane-cut segment, and strict rational intervalgap>0 suffice for disjointness. Positive overlap, endpointtouch, point/empty sections, coplanar/parallel/degenerate cases cannot return a proof. No epsilon, coordinate movement, source/anatomy/radius/band expansion or numerical rounding is used.",
+  "budget_review": "Combined oldpositive+newnegative counts share10000 attempts; preserved diagnostic dictionary identity; wrapper prechecks before entering oldfunction, including normalqueries afterexhaustion. Combined exacttime<30 and maxattempt<.5 remain strict. Geometric proof contains no clocks.",
+  "owner_regression": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\r47_separation_regression_r1\\REGRESSION.json",
+    "sha256": "8909fcc063a7944faef44a4a389871fda851827552b79adb606b7d91aa9c26b1",
+    "status": "PASS_OFFLINE_ONLY",
+    "check_count": 22
+  },
+  "scope": "Only new contact_separation helper and its tests. Offline actual421 pairs, independent stored rational interval results and bounded synthetic refusal/budget tests. No Blender/native, production/source/model edits, otherfiles audit or fullaction/resource/author acceptance.",
+  "script_sha256": "e8a85b748f9a06691329335d6b475e71f83e0157929cec35742c4511ceacbed1"
+}

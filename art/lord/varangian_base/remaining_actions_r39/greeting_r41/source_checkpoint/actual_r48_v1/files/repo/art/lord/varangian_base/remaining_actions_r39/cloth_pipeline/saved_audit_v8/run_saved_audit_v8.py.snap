@@ -1,0 +1,138 @@
+"""Original saved-audit authority with V6 bootstrap and retained-handle monitoring."""
+import argparse
+import datetime
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+OWN = Path(__file__).resolve().parent
+PIPELINE = OWN.parent
+sys.path.insert(0, str(PIPELINE))
+import contract as c
+import completed_output
+from run_saved_audit import required_files, validate_audit_freeze
+from owned_process import Windows, monitor_owned
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--solve-freeze', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--resource-grant', required=True)
+    args = parser.parse_args()
+    args.solve_freeze = args.solve_freeze.resolve()
+    c.require(bool(args.resource_grant.strip()), 'Root exclusive resource grant required')
+    solve = c.read(args.solve_freeze); c.validate_freeze(solve); c.validate_prepared(solve)
+    c.require(args.out.resolve().is_relative_to(Path(solve['case']).resolve()),
+              'Audit output must remain within this exact owned case')
+    c.require(not args.out.exists(), 'Audit output already populated')
+    native = Path(solve['native_out']); build_path = native / 'RESULTS.json'; build = c.read(build_path)
+    c.require(build['status'] == 'PROPOSED: actual fresh native replay; saved contacts/static/pixels/author pending'
+              and build['freeze_sha256'] == c.sha(args.solve_freeze),
+              'No complete source-bound native proposal to audit')
+    c.require(c.sha(build['candidate']) == build['candidate_sha256']
+              and c.sha(native / 'native_samples.npz') == build['raw_sha256'],
+              'Saved candidate/raw bytes changed')
+    files = required_files(solve, build, args.solve_freeze)
+    disk = shutil.disk_usage(Path(solve['case']).anchor).free / 2 ** 30
+    c.require(disk >= 6., 'Saved observer needs6GiB destination disk')
+    job = args.out.parent / (args.out.name + '_dispatch'); job.mkdir(parents=True, exist_ok=False)
+    own_sha = {str(path): c.sha(path) for path in
+               (Path(__file__), OWN / 'owned_process.py', OWN / 'native_bootstrap.py')}
+    freeze = {'schema': 1, 'candidate': build['candidate'], 'candidate_sha256': build['candidate_sha256'],
+              'solve_freeze': str(args.solve_freeze), 'build': str(build_path),
+              'raw': str(native / 'native_samples.npz'), 'files_sha256': files, 'out': str(args.out.resolve()),
+              'source_sha256': solve['action']['actor_sha256'], 'native_saves': 0, 'native_solves': 0,
+              'scope': 'All saved integer original actor/eight bindings/full2mm body and nonadjacent self contacts, linear half replay, five compact static schemas',
+              'orchestration_sha256': own_sha}
+    fp = job / 'FREEZE.json'; c.write(fp, freeze)
+    validate_audit_freeze(freeze)
+    frozen_sha = c.sha(fp)
+    record = {'stage': 'saved_audit', 'resource_grant': args.resource_grant,
+              'freeze_sha256': frozen_sha, 'dispatcher_sources_sha256': own_sha,
+              'start_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'disk_available_gib_before': disk, 'source_sha256': solve['action']['actor_sha256'],
+              'candidate_sha256': freeze['candidate_sha256'], 'source_writes': 0,
+              'native_saves': 0, 'native_solves': 0, 'native_launches': 0,
+              'status': 'WAITING_FOR_STABLE_MEMORY',
+              'resource_policy': {'entry_gib': 6., 'stable_seconds': 15., 'gate_seconds': 600.,
+                                  'reserve_gib': 2., 'poll_seconds': .5, 'priority': 'BelowNormal', 'wall_seconds': 1500.}}
+    c.write(job / 'WAITING.json', record)
+    api = Windows(); gate_start = time.monotonic(); stable_start = None; last_report = -10.
+    code = 1
+    try:
+        while True:
+            now = time.monotonic(); ram = api.ram()
+            if ram >= 6:
+                stable_start = stable_start if stable_start is not None else now
+                if now - stable_start >= 15:
+                    break
+            else:
+                stable_start = None
+            if now - gate_start - last_report >= 10:
+                c.write(job / 'WAITING_PROGRESS.json', {'elapsed_seconds': now - gate_start,
+                        'available_ram_gib': ram, 'native_launches': 0,
+                        'continuous_entry_seconds': 0. if stable_start is None else now - stable_start})
+                last_report = now - gate_start
+            c.require(now - gate_start < 600, 'Stable6GiB memory gate did not open; no native launch')
+            time.sleep(.5)
+        validate_audit_freeze(freeze)
+        c.require(c.sha(fp) == frozen_sha, 'Audit freeze changed while waiting')
+        c.verify_files(own_sha)
+        command = ['__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe', '--factory-startup',
+                   '-b', build['candidate'], '-t', '2', '--python-exit-code', '1', '--python',
+                   str(OWN / 'native_bootstrap.py'), '--', 'saved_audit', str(fp.resolve())]
+        record.update(command=command, memory_gate_elapsed_seconds=time.monotonic() - gate_start,
+                      ram_available_gib_before=ram, total_wall_bound_seconds=1500, status='DISPATCHING')
+        launch_filetime = api.now()
+        with (job / 'stdout.log').open('wb') as stdout, (job / 'stderr.log').open('wb') as stderr, \
+                (job / 'MEMORY.jsonl').open('w', encoding='utf-8') as trace:
+            def factory():
+                return subprocess.Popen(command, cwd=c.REPO, stdout=stdout, stderr=stderr,
+                                        creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+            def publish_started(observation):
+                record.update(observation, launch_filetime=launch_filetime, status='RUNNING')
+                c.write(job / 'STARTED.json', record)
+                print('R39 direct-owned saved observer', record['owned_pid'], flush=True)
+            def publish_sample(row):
+                import json
+                trace.write(json.dumps(row, allow_nan=False) + '\n'); trace.flush()
+            outcome = monitor_owned(factory, api, command[0], launch_filetime,
+                                    publish_started, publish_sample, outcome=record)
+        record.update(outcome); code = outcome['exit_code']
+        # Re-run original complete input authority after the child, including
+        # prepared/source/solve/candidate/raw/helper paths, before completion.
+        validate_audit_freeze(freeze)
+        c.require(c.sha(fp) == frozen_sha, 'Audit frozen input changed after launch')
+        c.verify_files(own_sha)
+        record['freeze_snapshot_unchanged'] = True
+        record['input_authority_revalidated'] = True
+        c.require(not any(field in record for field in ('termination', 'monitor_failure', 'exception_cleanup_owned_child_stopped')),
+                  'Recorded resource/monitor stop cannot certify completion even with native exit0')
+        minimum = record.get('minimum_available_ram_gib_observed')
+        c.require(type(minimum) in (int, float) and c.np.isfinite(minimum) and minimum >= 2.
+                  and record.get('memory_samples', 0) > 0, 'Complete live2GiB resource observation required before output gate')
+        if code == 0:
+            try:
+                record['completed_output'] = completed_output.saved_audit(freeze, frozen_sha)
+            except Exception as error:
+                record['completed_output'] = {'status': 'REFUSED: exit0 without complete actual observer output',
+                                              'failure': repr(error)}
+                code = 1
+        else:
+            record['completed_output'] = {'status': 'NOT PASSED: observer failed or stopped', 'child_exit_code': code}
+        record['status'] = 'COMPLETED' if code == 0 else 'NATIVE_NOT_PASSED'
+    except BaseException as error:
+        record.update(status='REFUSED', failure=repr(error))
+        code = 1
+    finally:
+        record.update(caller_exit_code=code, elapsed_with_gate_seconds=time.monotonic() - gate_start)
+        c.write(job / 'COMPLETED.json', record)
+    print('R39 V8 saved observer completion', record['status'], code, flush=True)
+    return code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

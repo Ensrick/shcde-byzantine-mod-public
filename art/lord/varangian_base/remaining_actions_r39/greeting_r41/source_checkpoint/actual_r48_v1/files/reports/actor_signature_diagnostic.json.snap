@@ -1,0 +1,103 @@
+{
+  "schema": "lord_r45_signature_diagnostic/1",
+  "status": "COMPLETE_READ_ONLY_SIGNATURE_DIAGNOSTIC",
+  "source": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Inspection_Cape_R40\\arm_gold\\build_r2\\Lord_R40_Inspection_Arm_Gold.blend",
+    "sha256": "dd831b45d6faffe68bd80f83342df0ca5d9cb3d6aa95a00931ed56cfd3005d06"
+  },
+  "candidate": {
+    "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+  },
+  "native_freeze": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_inputs_r1\\FREEZE.json",
+    "sha256": "0418bc20b88d73a8c022ee45f1625862102b8eef12a20478651f1577e8441a06"
+  },
+  "expected_signature": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\paired_actor_r1\\KEYED_STATIC_SIGNATURE.json",
+    "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+  },
+  "actual_signature": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ACTUAL_SIGNATURE.json",
+    "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+  },
+  "armature_details": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ARMATURE_DETAILS.json",
+    "sha256": "2e2cb4ae0d2a260f0f88ac1796d008351bb74ad19a67a40404a29c837795d54f"
+  },
+  "diff": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\DIFF.json",
+    "sha256": "ec674d8b4150c9d1f8c06bb874289e4b5fdba211fa40682774fa5827ed50734f"
+  },
+  "raw_equal": false,
+  "canonical_equal": true,
+  "snapshots": [
+    {
+      "label": "fresh0",
+      "frame_history": [
+        0
+      ],
+      "actual_signature": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ACTUAL_SIGNATURE.json",
+        "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+      },
+      "armature_details": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ARMATURE_DETAILS.json",
+        "sha256": "2e2cb4ae0d2a260f0f88ac1796d008351bb74ad19a67a40404a29c837795d54f"
+      },
+      "diff": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\DIFF.json",
+        "sha256": "ec674d8b4150c9d1f8c06bb874289e4b5fdba211fa40682774fa5827ed50734f"
+      },
+      "raw_equal": false,
+      "canonical_equal": true
+    },
+    {
+      "label": "after49_5_to0",
+      "frame_history": [
+        49.5,
+        0
+      ],
+      "actual_signature": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ACTUAL_SIGNATURE_after49_5_to0.json",
+        "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+      },
+      "armature_details": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ARMATURE_DETAILS_after49_5_to0.json",
+        "sha256": "2e2cb4ae0d2a260f0f88ac1796d008351bb74ad19a67a40404a29c837795d54f"
+      },
+      "diff": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\DIFF_after49_5_to0.json",
+        "sha256": "ec674d8b4150c9d1f8c06bb874289e4b5fdba211fa40682774fa5827ed50734f"
+      },
+      "raw_equal": false,
+      "canonical_equal": true
+    },
+    {
+      "label": "after282_to0",
+      "frame_history": [
+        282,
+        0
+      ],
+      "actual_signature": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ACTUAL_SIGNATURE_after282_to0.json",
+        "sha256": "4ca840134041213a1f8c735e46d5ea4c33e37f4079aab3f86afe75a2d827acbd"
+      },
+      "armature_details": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\ARMATURE_DETAILS_after282_to0.json",
+        "sha256": "2e2cb4ae0d2a260f0f88ac1796d008351bb74ad19a67a40404a29c837795d54f"
+      },
+      "diff": {
+        "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\signature_diag_r45_v2_run_r1\\output\\DIFF_after282_to0.json",
+        "sha256": "ec674d8b4150c9d1f8c06bb874289e4b5fdba211fa40682774fa5827ed50734f"
+      },
+      "raw_equal": false,
+      "canonical_equal": true
+    }
+  ],
+  "all_snapshots_canonical_equal": true,
+  "source_candidate_unchanged": true,
+  "no_save": true,
+  "no_render": true,
+  "scope": "Original full signature at fresh0,49.5-to0 and282-to0; all actual/type/canonical evidence retained. No100-phase physical replay, animation/model edit, acceptance, cloth, render or export."
+}

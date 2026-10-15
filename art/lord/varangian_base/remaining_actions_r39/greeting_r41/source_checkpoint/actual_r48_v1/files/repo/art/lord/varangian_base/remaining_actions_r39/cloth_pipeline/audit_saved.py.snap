@@ -1,0 +1,259 @@
+"""Read-only saved R39 raw replay/actor/static/full-shell integer contacts.
+
+No source recapture, native save, cloth solve or projection. Self contacts are
+sampled at every integer frame with original-fabric adjacency exclusions.
+"""
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+import contract as c
+import completed_output
+import native_common as n
+
+sys.path[:0] = [str(c.REPO / 'art/lord/varangian_base/cape_arms_r38/pattern_audit'),
+               str(c.REPO / 'art/lord/varangian_base/walk_cloak_r35/audit_review')]
+import generic
+import replay_v2 as shell_map
+from run_saved_audit import validate_audit_freeze
+
+
+def actual_actor(visible, rigs):
+    """One world traversal feeds exact actor hashing and all contact surfaces."""
+    digest = hashlib.sha256(); surfaces = {}
+    for name in visible:
+        obj = bpy.data.objects[name]
+        c.require(not obj.hide_render and not obj.hide_viewport and not obj.hide_get(), 'Original actor visibility changed:'+name)
+        vertices, triangles = n.gk.world_mesh(obj); surfaces[name] = (vertices, triangles)
+        digest.update(name.encode()); digest.update(vertices.tobytes()); digest.update(triangles.tobytes())
+    visible_sha = digest.copy().hexdigest()
+    for name in rigs:
+        obj = bpy.data.objects[name]
+        digest.update(name.encode()); digest.update(np.asarray(obj.matrix_world).tobytes())
+        for bone in obj.pose.bones:
+            digest.update(bone.name.encode()); digest.update(np.asarray(bone.matrix).tobytes())
+    return digest.hexdigest(), visible_sha, surfaces
+
+
+def actual_self(vertices, triangles, source_map):
+    tree = BVHTree.FromPolygons(vertices.tolist(), triangles.tolist(), all_triangles=True)
+    candidates = sorted({(a, b) for a, b in tree.overlap(tree)
+                         if a < b and not set(source_map[a]) & set(source_map[b])})
+    c.require(len(candidates) < 50000, 'Bounded self-contact candidate limit reached; cannot call this sample clear')
+    hits = []
+    if candidates:
+        ids = np.asarray(candidates, np.int64)
+        crossed = generic.paired_crossings(vertices[triangles[ids[:, 0]]], vertices[triangles[ids[:, 1]]])
+        hits = ids[crossed].tolist()
+    return {'status': 'MEASURED', 'nonadjacent_bvh_candidates': len(candidates), 'crossing_pairs': hits,
+            'count': len(hits), 'adjacency_exclusion': 'Triangles sharing an actual original fabric vertex, including opposite sheets/rim, excluded. No other exemptions.'}
+
+
+def preflight(freeze, solve, build, data, raw, cape):
+    c.validate_freeze(solve); c.validate_prepared(solve)
+    c.require(c.sha(bpy.data.filepath) == freeze['candidate_sha256'] == build['candidate_sha256'], 'Wrong saved candidate')
+    c.require(c.sha(freeze['solve_freeze']) == build['freeze_sha256'], 'Solve freeze does not match completed build')
+    c.require(c.sha(freeze['raw']) == build['raw_sha256'] and c.sha(Path(solve['native_out']) / 'SETUP.json') == build['setup_sha256'],
+              'Actual raw/setup no longer match fresh native completion')
+    c.require(build['source_sha256'] == solve['action']['actor_sha256'] and build['native_save_count'] == 1,
+              'No completed source-bound native save')
+    c.require(build['synthetic_closure'] is False and build['filters_or_projections'] is False, 'Raw provenance declares projection/filter/closure')
+    samples = raw['positions']; selected = build['selected']
+    c.require(samples.ndim == 3 and samples.shape[1:] == (1413, 3) and np.isfinite(samples).all(), 'Actual complete finite native samples missing')
+    c.require(build['native_samples'] == len(samples) and np.array_equal(raw['frames'], np.arange(len(samples))), 'Actual native time range incomplete')
+    planned = c.make_clock(solve['action'], terminal_settle=solve['terminal_settle_frames'])
+    c.require(np.array_equal(raw['binding_phase'], planned[:len(samples)]), 'Native source clock archive changed')
+    c.require(raw['triangle_connectivity_sha256'].shape == (len(samples),)
+              and np.all(raw['triangle_connectivity_sha256'] == c.TRI_SHA), 'Native oriented connectivity provenance missing')
+    for key in ('faces', 'triangles', 'pins'):
+        c.require(np.array_equal(raw[key], data[key]), 'Raw and prepared garment authority differs:'+key)
+    c.require(c.triangles_sha(data['triangles']) == c.TRI_SHA, 'Original fixed triangles changed')
+    c.require(len(selected) == 2 and 0 <= selected[0] <= selected[1] < len(samples)
+              and np.array_equal(raw['review_positions'], samples[selected[0]:selected[1] + 1]), 'Selected review samples do not match raw archive')
+    count = build['replay_frame_end'] - solve['action']['frame_start'] + 1
+    review = samples[selected[0]:selected[1] + 1]
+    c.require(len(review) == count, 'Saved replay and raw selected duration disagree')
+    c.require(cape.type == 'MESH' and cape.parent is None and not cape.constraints and not cape.vertex_groups
+              and np.array_equal(np.asarray(cape.matrix_world), np.eye(4)), 'Saved raw replay is transformed or actor-bound')
+    c.require(not cape.hide_render and not cape.hide_viewport and not cape.hide_get(), 'Current cape hidden')
+    c.require(cape.get('raw_native_cloth') is True and cape.get('team_colour_primary') is True
+              and cape.get('action_id') == solve['action']['action_id'], 'Native/team/action identity flags lost')
+    c.require([modifier.type for modifier in cape.modifiers] == ['TRIANGULATE', 'SOLIDIFY'], 'Raw replay modifiers changed')
+    fixed, solid = cape.modifiers
+    c.require(fixed.quad_method == 'FIXED' and fixed.ngon_method == 'CLIP' and not fixed.keep_custom_normals
+              and fixed.show_viewport and fixed.show_render, 'Fixed oriented triangulation differs')
+    c.require(abs(solid.thickness - .002) < 1e-9 and solid.offset == 0 and solid.show_viewport and solid.show_render,
+              'Original2mm actual shell recipe differs')
+    c.require(np.array_equal(np.asarray([tuple(poly.vertices) for poly in cape.data.polygons]), data['faces']), 'Saved replay face order changed')
+    c.require(len(cape.data.uv_layers) == 1 and cape.data.uv_layers.active.name == 'UVMap', 'Saved original UV layer missing')
+    uv = np.asarray([tuple(value.uv) for value in cape.data.uv_layers.active.data], np.float32)
+    c.require(np.array_equal(uv, data['uv'].astype(np.float32)), 'Saved garment UVs changed')
+    c.require(len(cape.material_slots) == 1 and cape.material_slots[0].material.name == c.MATERIAL, 'Accepted team-cloth material not assigned')
+    keys = cape.data.shape_keys
+    c.require(keys and keys.use_relative and keys.reference_key.name == 'Basis'
+              and len(keys.key_blocks) == count + 1, 'Raw saved key range/layout differs')
+    c.require(not keys.animation_data.nla_tracks and not keys.animation_data.drivers, 'Replay adds unsupported key NLA/drivers')
+    c.require(keys.animation_data.action_influence == 1 and keys.animation_data.action_blend_type == 'REPLACE', 'Replay blend/influence differs')
+    curves = list(n.cp.action_curves(keys.animation_data.action)); by_path = {curve.data_path: curve for curve in curves}
+    c.require(len(curves) == count and len(by_path) == count, 'Missing/duplicate saved replay curves')
+    for index, key in enumerate(keys.key_blocks):
+        prescribed = review[0] if index == 0 else review[index - 1]
+        coordinates = np.empty(1413 * 3, np.float32); key.data.foreach_get('co', coordinates)
+        c.require(np.array_equal(coordinates.reshape(1413, 3), prescribed.astype(np.float32)), 'Saved key differs from actual native sample:'+key.name)
+        c.require(not key.mute and key.relative_key == keys.reference_key and key.vertex_group == '', 'Raw key is masked/muted')
+        if index == 0:
+            continue
+        phase = index - 1
+        c.require(key.name == 'Native phase' + str(phase), 'Saved raw key identity differs')
+        path = 'key_blocks[' + json.dumps(key.name) + '].value'; curve = by_path[path]
+        c.require(curve.array_index == 0 and not curve.mute and not curve.modifiers and not curve.sampled_points,
+                  'Saved raw curve gains extra controls')
+        c.require([[float(value) for value in point.co] for point in curve.keyframe_points]
+                  == [list(value) for value in c.replay_key_points(solve['action']['frame_start'], phase, count - 1, solve['action']['loop'])], 'Saved replay key points differ')
+        c.require(curve.extrapolation == 'CONSTANT' and all(point.interpolation == 'LINEAR' for point in curve.keyframe_points), 'Saved replay is not declared linear/held playback')
+    if solve['native_floor'] is not None:
+        floor = bpy.data.objects[c.FLOOR['name']]
+        vertices, triangles = n.gk.world_mesh(floor)
+        c.require(np.array_equal(vertices, np.asarray(c.FLOOR['vertices'])) and np.array_equal(triangles, np.asarray(c.FLOOR['faces'])), 'Actual saved floor is not the prescribed world z0 square')
+        c.require(floor.hide_render and not floor.hide_viewport and floor.get('native_contact_floor') is True
+                  and floor.get('cloth_case_owner') == solve['action']['action_id'], 'Saved floor visibility/ownership changed')
+        c.require([modifier.type for modifier in floor.modifiers] == ['COLLISION']
+                  and floor.modifiers[0].show_viewport and floor.modifiers[0].show_render, 'Saved actual native floor collision is missing')
+    return review, solid
+
+
+def main():
+    started = time.monotonic(); out = None; result = {'status': 'RUNNING', 'native_saves': 0, 'native_solves': 0, 'source_recaptures': 0}
+    try:
+        audit_freeze = Path(sys.argv[-1]); entry_sha256 = c.sha(audit_freeze); freeze = c.read(audit_freeze)
+        solve, build = validate_audit_freeze(freeze)
+        out = Path(freeze['out']); out.mkdir(parents=True, exist_ok=False)
+        result['native_entry_freeze_sha256'] = entry_sha256
+        result['native_entry_receipt_sha256'] = completed_output.native_entry(out, audit_freeze, entry_sha256, 'saved_audit', bpy.data.filepath, solve['action']['actor_sha256'])
+        case = Path(solve['case']); prep = case / 'prepared'
+        data = np.load(prep / 'input.npz', allow_pickle=False); raw = np.load(freeze['raw'], allow_pickle=False)
+        authority = c.read(prep / 'ACTOR_PHASES.json'); source_signature = c.read(prep / 'STATIC_SIGNATURE.json')
+        action = solve['action']; start = action['frame_start']; duration = action['frame_end'] - start
+        cape = bpy.data.objects['Lord_R39_Native_Cape_' + action['action_id']]
+        review, solid = preflight(freeze, solve, build, data, raw, cape)
+        count = len(review); scene = bpy.context.scene; scene.frame_set(start); bpy.context.view_layer.update()
+        signature = n.signature()
+        signature['meshes'].pop(cape.name); signature['bindings'].pop(cape.name)
+        signature['actions'].pop(cape.data.shape_keys.animation_data.action.name)
+        if solve['native_floor'] is not None:
+            signature['meshes'].pop(c.FLOOR['name']); signature['bindings'].pop(c.FLOOR['name'])
+        differences = n.differences(source_signature, signature)
+        c.write(out / 'CAPTURED_STATIC.json', {'status': 'PASS' if not any(differences.values()) else 'REFUSED',
+                                            'differences': differences, 'captured_categories': list(source_signature),
+                                            'limits': 'Exact previously captured five compact schemas, not every possible Blender property; original body full audits remain separate.'})
+        c.require(not any(differences.values()), 'Original captured source meshes/rig poses/bindings/actions/materials changed')
+        visible, rigs = authority['visible'], authority['rigs']
+        actual_visible = sorted(obj.name for obj in bpy.data.objects if obj.type == 'MESH' and obj != cape
+                                and not obj.hide_render and not obj.hide_viewport and not obj.hide_get())
+        c.require(actual_visible == visible, 'Saved actor surface set differs from actual prepared source')
+        c.require(sorted(obj.name for obj in bpy.data.objects if obj.type == 'ARMATURE') == rigs, 'Saved original rig set differs')
+        half_rows = []
+        flags = solid.show_viewport, solid.show_render
+        try:
+            solid.show_viewport = solid.show_render = False
+            for sample in range(2 * count - 1):
+                phase = sample * .5; frame = start + phase
+                scene.frame_set(int(frame), subframe=frame % 1); bpy.context.view_layer.update()
+                vertices, triangles = n.gk.world_mesh(cape)
+                c.require(vertices.shape == (1413, 3) and c.triangles_sha(triangles) == c.TRI_SHA, 'Actual half replay topology changed')
+                lower, upper = sample // 2, (sample + 1) // 2
+                expected = review[lower] if lower == upper else (review[lower] + review[upper]) * .5
+                error = float(np.linalg.norm(vertices - expected, axis=1).max())
+                c.require(error < 1e-6, 'Saved integer/half replay differs from actual raw archive:'+str(frame))
+                half_rows.append({'frame': frame, 'actual_raw_replay_max_error_m': error})
+                if sample % 30 == 0:
+                    c.write(out / 'HALF_REPLAY_PROGRESS.json', {'completed_samples': len(half_rows), 'last': half_rows[-1], 'elapsed_work_seconds': time.monotonic() - started})
+                c.require(time.monotonic() - started < 1200, 'Saved observer work bound reached; preserve completed replay phases')
+        finally:
+            solid.show_viewport, solid.show_render = flags; bpy.context.view_layer.update()
+        c.write(out / 'ACTUAL_HALF_REPLAY.json', half_rows)
+        held_sources = {row['frame']: row for row in authority['actual_terminal_holds']}
+        rows = []; body_total = 0; self_total = 0; physical_observations = 0
+        for phase in range(count):
+            frame = start + phase; scene.frame_set(frame); bpy.context.view_layer.update()
+            full_hash, visible_hash, surfaces = actual_actor(visible, rigs)
+            source_phase = min(phase, duration)
+            if phase <= duration:
+                c.require(full_hash == authority['hashes'][phase], 'Actual saved full actor/source phase differs:'+str(frame))
+            else:
+                c.require(frame in held_sources and full_hash == held_sources[frame]['actual_all4rigs_actor_sha256']
+                          and visible_hash == held_sources[frame]['actual_visible_actor_sha256'], 'Actual saved tail actor/source observation differs:'+str(frame))
+            matrix = n.binding_transform()
+            c.require(np.array_equal(matrix, data['transforms'][source_phase]), 'Actual saved spine clock differs')
+            flags = solid.show_viewport, solid.show_render
+            try:
+                solid.show_viewport = solid.show_render = False; bpy.context.view_layer.update()
+                mid, mid_triangles = n.gk.world_mesh(cape)
+                c.require(c.triangles_sha(mid_triangles) == c.TRI_SHA, 'Actual raw integer topology differs')
+            finally:
+                solid.show_viewport, solid.show_render = flags; bpy.context.view_layer.update()
+            replay_error = float(np.linalg.norm(mid - review[phase], axis=1).max())
+            targets = np.einsum('ij,pj->pi', matrix, np.column_stack([data['bound'], np.ones(8)]))[:, :3]
+            pin_error = float(np.linalg.norm(mid[data['pins']] - targets, axis=1).max())
+            c.require(replay_error < 1e-6 and pin_error < .0001, 'Actual saved raw/pin geometry mismatch')
+            vertices, triangles = n.gk.world_mesh(cape)
+            c.require(vertices.shape == (2826, 3) and triangles.shape == (5648, 3), 'Actual complete2mm shell differs')
+            source_map, face_map, map_error = shell_map.solidify_source_map(vertices, triangles, mid, data['faces'])
+            sheet = np.asarray([len(set(row)) == 3 for row in source_map])
+            c.require(sheet.sum() == 5258 and (~sheet).sum() == 390, 'Actual shell sheets/rim incomplete')
+            row = {'frame': frame, 'actual_full_actor_sha256': full_hash, 'actual_visible_sha256': visible_hash,
+                   'raw_integer_error_m': replay_error, 'eight_pin_max_error_m': pin_error, 'shell_source_mapping_error_m': map_error,
+                   'targets': {}, 'self': actual_self(vertices, triangles, source_map)}
+            for name, (body, body_triangles) in surfaces.items():
+                if len(body) == 0 and len(body_triangles) == 0:
+                    c.require(name in {'Male_Peasant_Feet', 'Varangian_Armour_Torso'} and name not in solve['colliders'], 'Unexpected empty target may not be passed')
+                    row['targets'][name] = {'status': 'NOT CHECKED: intentionally empty original extra surface', 'vertices': 0, 'triangles': 0}
+                    continue
+                n.contact.mesh_arrays(body, body_triangles, name)
+                pairs, broad = n.contact.bounded_crossings(vertices[triangles], body[body_triangles])
+                row['targets'][name] = {'status': 'ACTUALLY MEASURED', 'vertices': len(body), 'triangles': len(body_triangles),
+                                        'crossing_pairs': len(pairs), 'pairs': [list(pair) for pair in sorted(pairs)], 'broadphase_tested': broad,
+                                        'role': 'Native equipped collider' if name in solve['colliders'] else 'Other visible source surface'}
+                body_total += len(pairs); physical_observations += 1
+            c.require(len(row['targets']) == len(visible) and all(row['targets'][name]['status'] == 'ACTUALLY MEASURED' for name in solve['colliders']), 'Incomplete saved contact authority')
+            if solve['native_floor'] is not None:
+                row['floor'] = n.floor_contacts(cape, bpy.data.objects[c.FLOOR['name']])
+                c.require(row['floor']['crossing_pairs'] == 0 and row['floor']['below_floor_vertex_count'] == 0, 'Actual saved floor penetration')
+            self_total += row['self']['count']; rows.append(row)
+            c.write(out / ('FRAME_' + str(frame) + '.json'), row)
+            c.write(out / 'CONTACT_PROGRESS.json', {'status': 'RUNNING', 'completed_frames': len(rows), 'total_frames': count,
+                                                  'actual_body_crossings': body_total, 'actual_nonadjacent_self_crossings': self_total,
+                                                  'physical_surface_phase_observations': physical_observations, 'elapsed_work_seconds': time.monotonic() - started})
+            c.require(time.monotonic() - started < 1200, 'Saved observer work bound reached; partial contacts retained')
+        c.verify_files(freeze['files_sha256'])
+        c.require(c.sha(audit_freeze) == entry_sha256, 'Observer frozen input changed after native entry')
+        result.update(status='PASS: actual saved scoped geometry; pixels/author pending' if body_total == self_total == 0 else 'REJECT: actual measured contact(s); no promotion',
+                      candidate_sha256=freeze['candidate_sha256'], action=action, raw_replay_half_and_integer_samples=len(half_rows),
+                      source_sha256=action['actor_sha256'], solve_freeze_sha256=c.sha(freeze['solve_freeze']), observer_freeze_sha256=entry_sha256,
+                      half_replay_receipt_sha256=c.sha(out / 'ACTUAL_HALF_REPLAY.json'), captured_static_receipt_sha256=c.sha(out / 'CAPTURED_STATIC.json'),
+                      actual_saved_floor_frames=count if solve['native_floor'] is not None else 0,
+                      actual_saved_integer_contact_frames=len(rows), actual_self_frames=len(rows), physical_surface_phase_observations=physical_observations,
+                      total_body_crossings=body_total, total_nonadjacent_self_crossings=self_total,
+                      maximum_raw_replay_error_m=max(row['actual_raw_replay_max_error_m'] for row in half_rows),
+                      maximum_pin_error_m=max(row['eight_pin_max_error_m'] for row in rows),
+                      phase_receipts_sha256={str(out / ('FRAME_' + str(row['frame']) + '.json')): c.sha(out / ('FRAME_' + str(row['frame']) + '.json')) for row in rows},
+                      elapsed_work_seconds=time.monotonic() - started,
+                      limitations='Previously captured compact static schemas, integer actor/full2mm-body/nonadjacent-self contacts and declared linear half replay. No continuous/half-body/coplanar/containment/new native half-step/pixel/author or game certificate.')
+        c.write(out / 'RESULTS.json', result)
+        print('R39 actual saved audit', result, flush=True)
+        c.require(body_total == self_total == 0, 'Actual measured saved contacts require inspection/correction')
+    except Exception as error:
+        if out is not None and out.exists():
+            result.update(status='REFUSED' if result['status'] == 'RUNNING' else result['status'], failure=repr(error), elapsed_work_seconds=time.monotonic() - started)
+            c.write(out / 'RESULTS.json', result)
+        raise
+
+
+main()

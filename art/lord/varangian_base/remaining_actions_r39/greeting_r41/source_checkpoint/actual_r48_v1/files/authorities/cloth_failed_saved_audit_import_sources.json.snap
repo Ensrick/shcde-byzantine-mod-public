@@ -1,0 +1,40 @@
+{
+  "schema": "lord_greeting_saved_cloth_import_failure_source_reference/1",
+  "status": "FAILED_IMPORT_BEFORE_SAVED_AUDIT_EVALUATION; NO CLOTH GEOMETRY VERDICT",
+  "original_private_record": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\saved_cloth_audit_import_failure_v1\\PRESERVED.json",
+    "sha256": "113bf78ad22ef8085bc7b9be44e546324f2b21793764fbd31763f35c0f7616e0",
+    "bytes": 507800,
+    "handling": "Exact immutable private record retained; duplicated native proof/freeze payload omitted from compact SOURCE-ONLY checkpoint."
+  },
+  "failure": {
+    "type": "ImportError",
+    "symbol": "free_memory",
+    "requested_module": "dispatch",
+    "resolved_wrong_module": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\dispatch.py",
+    "importing_core": "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\run_saved_audit.py",
+    "native_exit": 1,
+    "caller_exit": 1,
+    "owned_pid": 33968,
+    "native_elapsed_seconds": 2.2189999999973224,
+    "minimum_available_ram_gib": 6.1397247314453125,
+    "resource_termination": false
+  },
+  "closed_caller": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\saved_audit_v1_dispatch\\COMPLETED.json",
+    "sha256": "87ef0e78b4f339edc594dbb895a164d2c39ebc02a3500ea83a9b5d849ef26684"
+  },
+  "source_sha256": {
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\run_saved_audit.py": "7e0a0e1e572f204d29ac70f7ddee268bb698f952591e3d250ddfe94f08356a77",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\audit_saved.py": "f694410cdf0de3bc316e46defebad0d8230c974e551182a64be39f8caf317b68",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\dispatch.py": "cd95bad3806a2534c888059886f29b2ee19fb12cd83c7d77b8877d1b590a4952",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\cloth\\native_bootstrap.py": "8894cfc759b89adaf70658c8cefa51038a094fafbd454793382bb7ab555b6a41",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\cloth_pipeline\\saved_audit_v8\\run_saved_audit_v8.py": "c24c0b37380eb9330af551f4e922f8668bc3726c57b3b554d575938b3d4ccf74"
+  },
+  "immutable_actor_cape_solve": {
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d"
+  },
+  "source_scope": "Only explicitly declared actual import-chain repository sources and a compact failure summary are recoverable here. Full failed freeze/native evidence remains private at exact hash references. This is not a successful saved audit, a complete native-evidence archive or a cloth geometry rejection."
+}

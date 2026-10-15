@@ -1,0 +1,146 @@
+{
+  "status": "PASS SYNTHETIC OFFLINE BINDING REGRESSION; NO ACTUAL AUDIT/BANK ACCEPTANCE",
+  "tests": [
+    {
+      "name": "actual_production_collector_and_bound_gate_positive",
+      "passed": true,
+      "note": "Four exact synthetic fixture authorities; no audit success substituted"
+    },
+    {
+      "name": "wrong_output",
+      "passed": true,
+      "refusal": "Observer must bind this exact audit output, solve, native build and raw samples"
+    },
+    {
+      "name": "wrong_solve",
+      "passed": true,
+      "refusal": "Observer must bind this exact audit output, solve, native build and raw samples"
+    },
+    {
+      "name": "wrong_build",
+      "passed": true,
+      "refusal": "Observer must bind this exact audit output, solve, native build and raw samples"
+    },
+    {
+      "name": "wrong_raw",
+      "passed": true,
+      "refusal": "Observer must bind this exact audit output, solve, native build and raw samples"
+    },
+    {
+      "name": "wrong_candidate",
+      "passed": true,
+      "refusal": "Actual saved audit/candidate/source/observer identity differs"
+    },
+    {
+      "name": "candidate_sha_mismatch",
+      "passed": true,
+      "refusal": "Actual saved audit/candidate/source/observer identity differs"
+    },
+    {
+      "name": "source_mismatch",
+      "passed": true,
+      "refusal": "Actual saved audit/candidate/source/observer identity differs"
+    },
+    {
+      "name": "solve_sha_mismatch",
+      "passed": true,
+      "refusal": "Actual saved audit/candidate/source/observer identity differs"
+    },
+    {
+      "name": "audit_observer_sha_mismatch",
+      "passed": true,
+      "refusal": "Actual saved audit/candidate/source/observer identity differs"
+    },
+    {
+      "name": "terminal_freeze_mismatch",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "terminal_output_mismatch",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "terminal_failed",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "native_exit_unknown",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "caller_failure",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "monitor_failure",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "termination",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "cleanup_stopped_child",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "no_memory_observation",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "below_live_reserve",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "nonfinite_memory",
+      "passed": true,
+      "refusal": "Actual clean original observer completion/resource proof required"
+    },
+    {
+      "name": "audit_not_passed",
+      "passed": true,
+      "refusal": "Original saved scoped geometry audit has not passed"
+    },
+    {
+      "name": "empty_orchestration",
+      "passed": true,
+      "refusal": "Actual observer orchestration closure required"
+    },
+    {
+      "name": "changed_orchestration",
+      "passed": true,
+      "refusal": "Actual observer orchestration source changed:__R39_BIND_PERSONAL_ESC__\\AppData\\Local\\Temp\\r48_binding_fixture_mlbxe5di\\shim.py"
+    },
+    {
+      "name": "missing_bound_source",
+      "passed": true,
+      "refusal": "Actual observer/wrapper closure was not preserved in media bindings:__R39_BIND_PERSONAL_ESC__\\AppData\\Local\\Temp\\r48_binding_fixture_mlbxe5di\\shim.py"
+    },
+    {
+      "name": "wrong_bound_source",
+      "passed": true,
+      "refusal": "Actual observer/wrapper closure was not preserved in media bindings:__R39_BIND_PERSONAL_ESC__\\AppData\\Local\\Temp\\r48_binding_fixture_mlbxe5di\\shim.py"
+    },
+    {
+      "name": "exact_original_plus_only_two_pre_write_hooks_import_safe",
+      "passed": true
+    }
+  ],
+  "test_count": 27,
+  "native_launches": 0,
+  "real_banks_created": 0,
+  "wrapper_sha256": "12d2f0181b2e3d8a042520b92b0992013974d7d8e117d65a620cab80d58b756d",
+  "original_sha256": "4fff5fa37f0f8b6ec212649a44d606cffbebbd0b2bb4f8498ed08587daefe480",
+  "transformed_sha256": "225fe1d5e389a4a43c7f5e0217e3d6432d280b56cd0df857d470b9e9fe437155",
+  "test_source_sha256": "46856c846527167eae08ff7882432cb67363783914401b3d6b3725a49e815200"
+}

@@ -1,0 +1,270 @@
+"""Synthetic durable-output caller fixtures; no Blender/geometry pass claimed."""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+import completed_output as gate
+import contract as c
+
+
+class CompletedObserverTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/cloth_pipeline').resolve()
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.temp = tempfile.TemporaryDirectory(prefix='output_fixture_', dir=self.root)
+        self.case = Path(self.temp.name).resolve()
+        c.require(self.case.is_relative_to(self.root) and self.case != self.root, 'Unsafe owned fixture path')
+        self.out = self.case / 'saved_audit'; self.out.mkdir()
+        self.job = self.case / 'saved_audit_dispatch'; self.job.mkdir()
+        self.prep = self.case / 'prepared'; self.prep.mkdir()
+        self.action = {'action_id': 'fixture', 'actor_scene': 'D:/synthetic_not_a_native_scene.blend', 'actor_sha256': 'a' * 64,
+                       'frame_start': 0, 'frame_end': 2, 'fps': 60, 'loop': False, 'source_motion_provenance': 'Synthetic output-contract fixture only; no native geometry.'}
+        colliders = c.read(c.R38 / 'FOLD002_V1_FREEZE.json')['colliders']
+        self.visible = colliders + sorted(gate.EMPTY_EXTRAS) + ['Ground', 'CC0_Eyes', 'CC0_Eyebrows', 'Lord_Helmet_Lips_Jan_27', 'Lord_Mace']
+        self.solve = {'action': self.action, 'terminal_settle_frames': 0, 'native_floor': None, 'case': str(self.case)}
+        self.solve_path = self.case / 'SOLVE_FREEZE.json'; c.write(self.solve_path, self.solve)
+        self.authority = {'source_sha256': self.action['actor_sha256'], 'visible': self.visible,
+                          'rigs': ['SYNTHETIC_RIG_' + str(i) for i in range(4)], 'frames': [0, 1, 2],
+                          'hashes': [format(i + 1, '064x') for i in range(3)], 'actual_terminal_holds': []}
+        c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        source_static = {name: {'synthetic': {}} for name in ('meshes', 'bindings', 'armatures', 'actions', 'materials')}
+        c.write(self.prep / 'STATIC_SIGNATURE.json', source_static)
+        c.write(self.job / 'FREEZE.json', {'fixture': 'SYNTHETIC NO NATIVE RUN'})
+        self.launch_sha256 = c.sha(self.job / 'FREEZE.json')
+        c.write(self.job / 'STARTED.json', {'freeze_sha256': self.launch_sha256, 'fixture': 'SYNTHETIC NO NATIVE RUN'})
+        self.freeze = {'out': str(self.out), 'solve_freeze': str(self.solve_path), 'candidate_sha256': 'b' * 64,
+                       'candidate': 'D:/synthetic_candidate_scene.blend'}
+        self.result = {'status': 'PASS: actual saved scoped geometry; pixels/author pending', 'candidate_sha256': 'b' * 64,
+                       'source_sha256': 'a' * 64, 'action': self.action, 'solve_freeze_sha256': c.sha(self.solve_path),
+                       'observer_freeze_sha256': c.sha(self.job / 'FREEZE.json'), 'raw_replay_half_and_integer_samples': 5,
+                       'actual_saved_integer_contact_frames': 3, 'actual_self_frames': 3, 'actual_saved_floor_frames': 0,
+                       'physical_surface_phase_observations': 39 * 3, 'total_body_crossings': 0, 'total_nonadjacent_self_crossings': 0,
+                       'phase_receipts_sha256': {}}
+        entry = {'stage': 'saved_audit', 'freeze_path': str((self.job / 'FREEZE.json').resolve()),
+                 'freeze_sha256': self.launch_sha256, 'opened_path': str(Path(self.freeze['candidate']).resolve()),
+                 'opened_sha256': self.freeze['candidate_sha256'], 'source_sha256': self.action['actor_sha256']}
+        c.write(self.out / 'NATIVE_ENTRY.json', entry)
+        self.result['native_entry_freeze_sha256'] = self.launch_sha256
+        self.result['native_entry_receipt_sha256'] = c.sha(self.out / 'NATIVE_ENTRY.json')
+        for frame in range(3):
+            row = {'frame': frame, 'targets': {}, 'self': {'status': 'MEASURED', 'count': 0, 'crossing_pairs': []},
+                   'actual_full_actor_sha256': self.authority['hashes'][frame], 'actual_visible_sha256': 'f' * 64,
+                   'raw_integer_error_m': 0., 'eight_pin_max_error_m': 0., 'shell_source_mapping_error_m': 0.}
+            for name in self.visible:
+                row['targets'][name] = {'status': 'NOT CHECKED: intentionally empty original extra surface', 'vertices': 0, 'triangles': 0} if name in gate.EMPTY_EXTRAS else {
+                    'status': 'ACTUALLY MEASURED', 'vertices': 3, 'triangles': 1, 'crossing_pairs': 0, 'pairs': []}
+            path = self.out / ('FRAME_' + str(frame) + '.json'); c.write(path, row)
+            self.result['phase_receipts_sha256'][str(path)] = c.sha(path)
+        c.write(self.out / 'ACTUAL_HALF_REPLAY.json', [{'frame': i * .5, 'actual_raw_replay_max_error_m': 0.} for i in range(5)])
+        c.write(self.out / 'CAPTURED_STATIC.json', {'status': 'PASS', 'differences': {name: [] for name in source_static}, 'captured_categories': list(source_static),
+                                                'limitations': 'Synthetic fixture; not captured Blender data'})
+        self.result['half_replay_receipt_sha256'] = c.sha(self.out / 'ACTUAL_HALF_REPLAY.json')
+        self.result['captured_static_receipt_sha256'] = c.sha(self.out / 'CAPTURED_STATIC.json')
+        self.write_result()
+
+    def write_result(self):
+        c.write(self.out / 'RESULTS.json', self.result)
+
+    def audit(self):
+        return gate.saved_audit(self.freeze, self.launch_sha256)
+
+    def write_row(self, frame, row):
+        path = self.out / ('FRAME_' + str(frame) + '.json'); c.write(path, row)
+        self.result['phase_receipts_sha256'][str(path)] = c.sha(path); self.write_result()
+
+    def tearDown(self):
+        c.require(self.case.is_relative_to(self.root) and self.case != self.root, 'Unsafe fixture cleanup')
+        self.temp.cleanup()
+
+    def test_complete_synthetic_fixture_contract_only(self):
+        self.assertEqual(self.audit()['integer_frames'], 3)
+
+    def test_exit_zero_with_no_result_refused(self):
+        (self.out / 'RESULTS.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.audit()
+
+    def test_partial_result_refused(self):
+        self.result['status'] = 'RUNNING'; self.write_result()
+        with self.assertRaisesRegex(ValueError, 'complete PASS'):
+            self.audit()
+
+    def test_refused_result_refused(self):
+        self.result['status'] = 'REFUSED'; self.write_result()
+        with self.assertRaises(ValueError):
+            self.audit()
+
+    def test_wrong_candidate_identity_refused(self):
+        self.result['candidate_sha256'] = 'c' * 64; self.write_result()
+        with self.assertRaisesRegex(ValueError, 'wrong source/candidate'):
+            self.audit()
+
+    def test_wrong_phase_count_refused(self):
+        self.result['actual_saved_integer_contact_frames'] = 2; self.write_result()
+        with self.assertRaisesRegex(ValueError, 'coverage incomplete'):
+            self.audit()
+
+    def test_wrong_receipt_hash_refused(self):
+        path = next(iter(self.result['phase_receipts_sha256'])); self.result['phase_receipts_sha256'][path] = 'd' * 64; self.write_result()
+        with self.assertRaisesRegex(ValueError, 'drift'):
+            self.audit()
+
+    def test_missing_phase_file_refused(self):
+        (self.out / 'FRAME_1.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.audit()
+
+    def test_omitted_phase_receipt_refused(self):
+        self.result['phase_receipts_sha256'].pop(next(iter(self.result['phase_receipts_sha256']))); self.write_result()
+        with self.assertRaisesRegex(ValueError, 'receipt set missing'):
+            self.audit()
+
+    def test_body_surface_not_measured_refused(self):
+        path = self.out / 'FRAME_1.json'; row = c.read(path); row['targets']['Ground']['status'] = 'NOT CHECKED'
+        c.write(path, row); self.result['phase_receipts_sha256'][str(path)] = c.sha(path); self.write_result()
+        with self.assertRaisesRegex(ValueError, 'physical surface coverage missing'):
+            self.audit()
+
+    def test_half_receipt_missing_refused(self):
+        (self.out / 'ACTUAL_HALF_REPLAY.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.audit()
+
+    def test_empty_extra_not_counted_as_physical_pass(self):
+        path = self.out / 'FRAME_1.json'; row = c.read(path); row['targets']['Male_Peasant_Feet']['status'] = 'ACTUALLY MEASURED'
+        c.write(path, row); self.result['phase_receipts_sha256'][str(path)] = c.sha(path); self.write_result()
+        with self.assertRaisesRegex(ValueError, 'Empty original extra'):
+            self.audit()
+
+    def test_prepare_and_solve_need_their_own_completed_results(self):
+        with self.assertRaises(FileNotFoundError):
+            gate.prepare({'case': str(self.case)}, self.solve_path, c.sha(self.solve_path))
+        with self.assertRaises(FileNotFoundError):
+            gate.solve({'case': str(self.case), 'native_out': str(self.case / 'missing_native')}, self.solve_path, c.sha(self.solve_path))
+
+    def test_missing_full_actor_observation_refused(self):
+        row = c.read(self.out / 'FRAME_1.json'); row.pop('actual_full_actor_sha256'); self.write_row(1, row)
+        with self.assertRaises(KeyError):
+            self.audit()
+
+    def test_arbitrary_full_actor_observation_refused(self):
+        row = c.read(self.out / 'FRAME_1.json'); row['actual_full_actor_sha256'] = 'c' * 64; self.write_row(1, row)
+        with self.assertRaisesRegex(ValueError, 'phase differs from prepared source'):
+            self.audit()
+
+    def test_missing_visible_actor_observation_refused(self):
+        row = c.read(self.out / 'FRAME_1.json'); row.pop('actual_visible_sha256'); self.write_row(1, row)
+        with self.assertRaises(KeyError):
+            self.audit()
+
+    def test_invalid_visible_actor_observation_refused(self):
+        row = c.read(self.out / 'FRAME_1.json'); row['actual_visible_sha256'] = 'not measured'; self.write_row(1, row)
+        with self.assertRaisesRegex(ValueError, 'observations missing/invalid'):
+            self.audit()
+
+    def test_missing_prepared_actor_phase_authority_refused(self):
+        self.authority.pop('hashes'); c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        with self.assertRaises(KeyError):
+            self.audit()
+
+    def test_incomplete_prepared_source_phase_authority_refused(self):
+        self.authority['frames'].pop(); c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        with self.assertRaisesRegex(ValueError, 'authority incomplete'):
+            self.audit()
+
+    def test_duplicate_prepared_rig_authority_refused(self):
+        self.authority['rigs'][1] = self.authority['rigs'][0]; c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        with self.assertRaisesRegex(ValueError, 'four-rig/visible authority incomplete'):
+            self.audit()
+
+    def test_wrong_prepared_source_authority_refused(self):
+        self.authority['source_sha256'] = 'c' * 64; c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        with self.assertRaisesRegex(ValueError, 'authority incomplete'):
+            self.audit()
+
+    def test_changed_observer_freeze_after_launch_refused_even_if_result_updated(self):
+        c.write(self.job / 'FREEZE.json', {'fixture': 'SYNTHETIC ALTERED AFTER LAUNCH'})
+        self.result['observer_freeze_sha256'] = c.sha(self.job / 'FREEZE.json'); self.write_result()
+        with self.assertRaisesRegex(ValueError, 'changed after the immutable launch'):
+            self.audit()
+
+    def test_changed_started_snapshot_refused(self):
+        c.write(self.job / 'STARTED.json', {'freeze_sha256': 'c' * 64})
+        with self.assertRaisesRegex(ValueError, 'STARTED receipt differs'):
+            self.audit()
+
+    def test_missing_native_entry_snapshot_refused(self):
+        (self.out / 'NATIVE_ENTRY.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.audit()
+
+    def test_native_entry_freeze_snapshot_mismatch_refused(self):
+        self.result['native_entry_freeze_sha256'] = 'c' * 64; self.write_result()
+        with self.assertRaisesRegex(ValueError, 'native entry snapshot differs'):
+            self.audit()
+
+    def test_native_entry_loaded_file_mismatch_refused(self):
+        entry = c.read(self.out / 'NATIVE_ENTRY.json'); entry['opened_sha256'] = 'c' * 64
+        c.write(self.out / 'NATIVE_ENTRY.json', entry)
+        self.result['native_entry_receipt_sha256'] = c.sha(self.out / 'NATIVE_ENTRY.json'); self.write_result()
+        with self.assertRaisesRegex(ValueError, 'native entry snapshot differs'):
+            self.audit()
+
+    def test_both_native_dispatch_modes_reject_changed_launch_freeze(self):
+        launch = c.sha(self.solve_path)
+        for mode in ('prepare', 'solve'):
+            job = self.case / ('dispatch_' + mode); job.mkdir(); c.write(job / 'STARTED.json', {'freeze_sha256': launch})
+        c.write(self.solve_path, {**self.solve, 'fixture': 'changed after both launches'})
+        with self.assertRaisesRegex(ValueError, 'changed after the immutable launch'):
+            gate.prepare(self.solve, self.solve_path, launch)
+        with self.assertRaisesRegex(ValueError, 'changed after the immutable launch'):
+            gate.solve(self.solve, self.solve_path, launch)
+
+    def death_tail_fixture(self):
+        """Synthetic full120-frame tail output; no physical death claim."""
+        self.solve['terminal_settle_frames'] = 120; self.solve['native_floor'] = c.FLOOR
+        c.write(self.solve_path, self.solve); self.result['solve_freeze_sha256'] = c.sha(self.solve_path)
+        self.authority['actual_terminal_holds'] = [
+            {'frame': frame, 'actual_all4rigs_actor_sha256': format(1000 + frame, '064x'),
+             'actual_visible_actor_sha256': 'f' * 64} for frame in range(3, 123)]
+        c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        template = c.read(self.out / 'FRAME_2.json')
+        for frame in range(123):
+            row = c.read(self.out / ('FRAME_' + str(frame) + '.json')) if frame <= 2 else copy.deepcopy(template)
+            row['frame'] = frame
+            if frame > 2:
+                row['actual_full_actor_sha256'] = format(1000 + frame, '064x')
+                row['actual_visible_sha256'] = 'f' * 64
+            row['floor'] = {'crossing_pairs': 0, 'below_floor_vertex_count': 0}
+            self.write_row(frame, row)
+        c.write(self.out / 'ACTUAL_HALF_REPLAY.json', [{'frame': i * .5, 'actual_raw_replay_max_error_m': 0.} for i in range(245)])
+        self.result.update(raw_replay_half_and_integer_samples=245, actual_saved_integer_contact_frames=123,
+                           actual_self_frames=123, actual_saved_floor_frames=123, physical_surface_phase_observations=39 * 123,
+                           half_replay_receipt_sha256=c.sha(self.out / 'ACTUAL_HALF_REPLAY.json'))
+        self.write_result()
+
+    def test_complete_synthetic_death_tail_contract_only(self):
+        self.death_tail_fixture(); self.assertEqual(self.audit()['integer_frames'], 123)
+
+    def test_arbitrary_future_tail_full_actor_hash_refused(self):
+        self.death_tail_fixture()
+        row = c.read(self.out / 'FRAME_4.json'); row['actual_full_actor_sha256'] = 'c' * 64; self.write_row(4, row)
+        with self.assertRaisesRegex(ValueError, 'tail actor phase differs'):
+            self.audit()
+
+    def test_arbitrary_future_tail_visible_actor_hash_refused(self):
+        self.death_tail_fixture()
+        row = c.read(self.out / 'FRAME_4.json'); row['actual_visible_sha256'] = 'c' * 64; self.write_row(4, row)
+        with self.assertRaisesRegex(ValueError, 'tail actor phase differs'):
+            self.audit()
+
+    def test_missing_future_tail_actor_authority_refused(self):
+        self.death_tail_fixture(); self.authority['actual_terminal_holds'].pop(1)
+        c.write(self.prep / 'ACTOR_PHASES.json', self.authority)
+        with self.assertRaisesRegex(ValueError, 'tail actor phase differs'):
+            self.audit()
+
+
+if __name__ == '__main__':
+    unittest.main()

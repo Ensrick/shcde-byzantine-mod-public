@@ -1,0 +1,111 @@
+"""Finite, no-window owned child; explicit root grant plus memory/disk preflight."""
+import argparse
+import ctypes
+import datetime
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+import contract as c
+import completed_output
+
+
+class MemoryStatus(ctypes.Structure):
+    _fields_ = [('dwLength', ctypes.c_ulong), ('dwMemoryLoad', ctypes.c_ulong),
+                ('ullTotalPhys', ctypes.c_ulonglong), ('ullAvailPhys', ctypes.c_ulonglong),
+                ('ullTotalPageFile', ctypes.c_ulonglong), ('ullAvailPageFile', ctypes.c_ulonglong),
+                ('ullTotalVirtual', ctypes.c_ulonglong), ('ullAvailVirtual', ctypes.c_ulonglong),
+                ('ullAvailExtendedVirtual', ctypes.c_ulonglong)]
+
+
+def free_memory():
+    value = MemoryStatus(); value.dwLength = ctypes.sizeof(value)
+    c.require(ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(value)) != 0, 'Actual physical RAM query failed')
+    return value.ullAvailPhys / 2 ** 30
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--freeze', type=Path, required=True)
+    parser.add_argument('--stage', choices=('prepare', 'solve'), required=True)
+    parser.add_argument('--resource-grant', required=True)
+    args = parser.parse_args()
+    c.require(bool(args.resource_grant.strip()), 'Root resource grant must be explicitly recorded')
+    freeze = c.read(args.freeze)
+    c.validate_freeze(freeze)
+    c.require(c.sha(freeze['action']['actor_scene']) == freeze['action']['actor_sha256'], 'Actor source changed before dispatch')
+    ram = free_memory(); disk = shutil.disk_usage(Path(freeze['case']).anchor).free / 2 ** 30
+    c.require(ram >= 5, 'Insufficient shared memory: at least5GiB free and2GiB reserve required; actual=' + str(ram))
+    c.require(disk >= 6, 'Insufficient destination disk: at least6GiB required')
+    job = Path(freeze['case']) / ('dispatch_' + args.stage); job.mkdir(parents=True, exist_ok=False)
+    if args.stage == 'solve':
+        prep = Path(freeze['case']) / 'prepared'
+        result = c.read(prep / 'RESULTS.json')
+        c.require(result['status'] == 'PASS: actual prepared entry; no animation/cloth approval', 'Preparation did not pass')
+        expected = {'input.npz': 'input_sha256', 'ENTRY_GATE.json': 'gate_sha256',
+                    'ACTOR_PHASES.json': 'actor_sha256', 'STATIC_SIGNATURE.json': 'static_sha256'}
+        for name, field in expected.items():
+            c.require(c.sha(prep / name) == result[field], 'Prepared receipt changed:' + name)
+        freeze['prepared_sha256'] = {str(prep / name): c.sha(prep / name) for name in (*expected.keys(), 'RESULTS.json')}
+        freeze['parent_freeze'] = str(args.freeze.resolve()); freeze['parent_freeze_sha256'] = c.sha(args.freeze)
+        c.validate_prepared(freeze)
+        args.freeze = job / 'SOLVE_FREEZE.json'; c.write(args.freeze, freeze)
+    recipe = c.OWN / ('prepare_native.py' if args.stage == 'prepare' else 'solve_native.py')
+    command = ['__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe', '--factory-startup',
+               '-b', freeze['action']['actor_scene'], '-t', '2', '--python-exit-code', '1', '--python', str(recipe), '--', str(args.freeze.resolve())]
+    record = {'stage': args.stage, 'command': command, 'resource_grant': args.resource_grant,
+              'ram_available_gib_before': ram, 'disk_available_gib_before': disk,
+              'start_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'freeze_sha256': c.sha(args.freeze), 'total_wall_bound_seconds': 1500,
+              'source_sha256': freeze['action']['actor_sha256'], 'source_writes': 0}
+    start = time.monotonic()
+    with (job / 'stdout.log').open('wb') as stdout, (job / 'stderr.log').open('wb') as stderr:
+        child = subprocess.Popen(command, cwd=c.REPO, stdout=stdout, stderr=stderr,
+                                 creationflags=subprocess.CREATE_NO_WINDOW)
+        record['owned_pid'] = child.pid; c.write(job / 'STARTED.json', record)
+        print('R39 granted headless child', child.pid, args.stage, flush=True)
+        minimum_ram = ram
+        try:
+            while child.poll() is None:
+                remaining = 1500 - (time.monotonic() - start)
+                if remaining <= 0:
+                    record['termination'] = 'Own process handle only;1500s wall cap, raw/checkpoint evidence retained.'
+                    child.kill(); break
+                current_ram = free_memory(); minimum_ram = min(minimum_ram, current_ram)
+                if current_ram < 2:
+                    record['termination'] = 'Own process handle only; shared available RAM below2GiB reserve, evidence retained.'
+                    child.kill(); break
+                try:
+                    child.wait(timeout=min(10, remaining))
+                except subprocess.TimeoutExpired:
+                    pass
+            code = child.wait()
+        except Exception as error:
+            record['monitor_failure'] = repr(error)
+            if child.poll() is None:
+                child.kill()
+            code = child.wait()
+            record['termination'] = 'Own process handle only; resource monitor failed, evidence retained.'
+        record['minimum_available_ram_gib_observed'] = minimum_ram
+    record.update(exit_code=code, elapsed_seconds=time.monotonic() - start,
+                  source_hash_unchanged=c.sha(freeze['action']['actor_scene']) == freeze['action']['actor_sha256'],
+                  freeze_snapshot_unchanged=c.sha(args.freeze) == record['freeze_sha256'])
+    if code == 0:
+        try:
+            record['completed_output'] = completed_output.prepare(freeze, args.freeze, record['freeze_sha256']) if args.stage == 'prepare' else completed_output.solve(freeze, args.freeze, record['freeze_sha256'])
+        except Exception as error:
+            record['completed_output'] = {'status': 'REFUSED: child exit0 without complete actual output', 'failure': repr(error)}
+            code = 1; record['caller_exit_code'] = code
+    else:
+        record['completed_output'] = {'status': 'NOT PASSED: native child failed or was stopped', 'child_exit_code': code}
+    c.write(job / 'COMPLETED.json', record)
+    c.require(record['freeze_snapshot_unchanged'], 'Frozen input changed after native dispatch launch')
+    c.require(record['source_hash_unchanged'], 'Source changed during job')
+    c.verify_files(freeze['dependencies'])
+    print(record, flush=True)
+    raise SystemExit(code)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,208 @@
+"""Fixed R38 garment/profile and strict per-action clock; no Blender imports."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+
+OWN = Path(__file__).resolve().parent
+REPO = OWN.parents[4]
+R38 = REPO / 'art/lord/varangian_base/cape_arms_r38'
+INPUT = Path('__R39_BIND_ARTWORK_FWD__/Lord_Cape_Arms_R38/cape_pattern/candidate_v5/input.npz')
+INPUT_SHA = 'cdcbd78336e8f0e87d7cc486662082b0c7fb98996703b318633e0db4450b605a'
+APPROVED = Path('__R39_BIND_LEGACYBACKUP_FWD__/lord-varangian/cape_arms_r38/pattern_fold002_v1/Lord_R38_Tailored_Cape_Walk.blend')
+APPROVED_SHA = 'e19f0566d7da387d71f833be6d0397e2ab82d3190130e52480dd9702efaf5b53'
+FOLD_FREEZE_SHA = '9cf3841209426dc788ffff1bc6950eaeb748ca01177b74d2f2758b6891a2bd43'
+TRI_SHA = '8294d1d103ee8409c9aae64f527aa46351f0a16fc73c0b19ad9207eb6fb4153d'
+PINS = [5, 6, 23, 24, 25, 26, 42, 43]
+MATERIAL = 'team_colour_varangian_cloak_red'
+RIG = 'Shared_Humanoid_CC0_Rig'
+BONE = 'spine_03'
+PROFILE = {
+    'fps': 60, 'fps_base': 1., 'frame_map_old': 100, 'frame_map_new': 100,
+    'unit_scale': 1., 'gravity': [0., 0., -9.81], 'use_gravity': True,
+    'quality': 16, 'mass': 4 * 2.6825 / 1413, 'air_damping': 1554 / 1413,
+    'tension_stiffness': 22., 'compression_stiffness': 22., 'shear_stiffness': 22.,
+    'tension_damping': 3., 'compression_damping': 3., 'shear_damping': 3.,
+    'bending_stiffness': .006, 'bending_damping': .002,
+    'pin_stiffness': 1., 'use_dynamic_mesh': False,
+    'collision_quality': 10, 'distance_min': .004,
+    'use_collision': True, 'use_self_collision': True,
+    'self_distance_min': .002, 'self_friction': 1.,
+    'collider_thickness_outer': .003, 'collider_thickness_inner': .001,
+    'collider_cloth_friction': .025, 'collider_use_culling': False,
+    'wind_strength': 2., 'wind_noise': 0., 'wind_flow': 0.,
+    'wool_thickness': .002, 'wool_offset': 0.,
+}
+PROFILE_MODES = ('motion_headwind', 'quiet_standing', 'death_ground')
+FLOOR = {'name': 'Lord_R39_Native_Contact_Floor', 'z_m': 0.,
+         'vertices': [[-4., -4., 0.], [4., -4., 0.], [4., 4., 0.], [-4., 4., 0.]],
+         'faces': [[0, 1, 2], [0, 2, 3]], 'coverage_margin_m': .1,
+         'hide_render': True, 'collision': True, 'owner': 'R39 cloth case only; source Ground remains unchanged'}
+sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def write(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def triangles_sha(triangles):
+    value = np.asarray(triangles)
+    require(value.shape == (2629, 3) and np.issubdtype(value.dtype, np.integer), 'Exact1413v/2629tri pattern required')
+    require(value.min() >= 0 and value.max() < 1413 and np.all(np.diff(np.sort(value, axis=1), axis=1) > 0), 'Invalid triangle IDs')
+    value = value.astype(np.int64)
+    starts = np.argmin(value, axis=1)
+    value = np.take_along_axis(value, (starts[:, None] + np.arange(3)) % 3, axis=1)
+    value = np.ascontiguousarray(value[np.lexsort((value[:, 2], value[:, 1], value[:, 0]))])
+    return hashlib.sha256(value.tobytes()).hexdigest()
+
+
+def validate_pattern(data):
+    for key in ('positions', 'rest_flat'):
+        require(data[key].shape == (1413, 3) and np.isfinite(data[key]).all(), 'Invalid actual pattern:'+key)
+    require(triangles_sha(data['triangles']) == TRI_SHA and triangles_sha(data['faces']) == TRI_SHA, 'Oriented connectivity drift')
+    require(np.array_equal(data['pins'], PINS), 'Original eight remapped pins changed')
+    require(data['bound'].shape == (8, 3) and np.isfinite(data['bound']).all(), 'Missing local fastening authority')
+    require(data['uv'].shape == (2629 * 3, 2) and np.isfinite(data['uv']).all(), 'Full UV corner authority missing')
+    require(np.ptp(data['rest_flat'][:, 2]) < 1e-9, 'R38 rest must remain truly planar')
+    require(np.max(np.abs(data['positions'][PINS] - data['targets'][0])) < 2e-7, 'Original pin-to-placement authority changed')
+
+
+def validate_manifest(value):
+    required = {'action_id', 'actor_scene', 'actor_sha256', 'frame_start', 'frame_end', 'fps', 'loop', 'source_motion_provenance'}
+    require(set(value) == required, 'Manifest fields must be exactly:'+','.join(sorted(required)))
+    require(bool(re.fullmatch('[a-z][a-z0-9_]{0,47}', value['action_id'])), 'Invalid action ID')
+    require(type(value['frame_start']) is int and type(value['frame_end']) is int, 'Integer native source frames required')
+    require(2 <= value['frame_end'] - value['frame_start'] <= 720, 'Action duration outside2..720native frames')
+    require(type(value['loop']) is bool and value['fps'] == 60, 'Native60Hz loop/one-shot clock required')
+    require(bool(value['source_motion_provenance']), 'Body-motion provenance required')
+    require(bool(re.fullmatch('[0-9a-f]{64}', value['actor_sha256'])), 'Actual source hash required')
+    require(Path(value['actor_scene']).is_absolute() and Path(value['actor_scene']).suffix.lower() == '.blend', 'Absolute native actor scene required')
+
+
+def verify_files(mapping):
+    require(isinstance(mapping, dict) and bool(mapping), 'Frozen evidence/dependency map cannot be empty')
+    for path, expected in mapping.items():
+        require(sha(path) == expected, 'Frozen input/dependency drift:'+path)
+
+
+def dependencies():
+    freeze_path = R38 / 'FOLD002_V1_FREEZE.json'
+    require(sha(freeze_path) == FOLD_FREEZE_SHA, 'R38 exact frozen Fold002 recipe changed')
+    old = read(freeze_path)
+    require(old['mass_scale'] == 4 and len(old['colliders']) == 34, 'R38 physics/collider authority changed')
+    verify_files(old['dependencies'])
+    require(sha(INPUT) == INPUT_SHA and sha(APPROVED) == APPROVED_SHA, 'Approved garment/input changed')
+    result = dict(old['dependencies'])
+    for path in (freeze_path, INPUT, APPROVED, R38 / 'AUTHOR_APPROVAL.json',
+                 REPO / 'art/lord/varangian_base/walk_cloak_r37/uniform_input_v1/contact_gate_uniform.py',
+                 REPO / 'art/lord/varangian_base/elbow_fit_r32/audit_join/triangle_contact.py'):
+        result[str(path)] = sha(path)
+    for path in OWN.glob('*.py'):
+        result[str(path)] = sha(path)
+    return result, old['colliders']
+
+
+def make_clock(manifest, warmup=120, cycles=4, terminal_settle=0):
+    validate_manifest(manifest)
+    require(warmup == 120 and cycles == 4, 'R38 inherited settle/search bounds changed')
+    require(terminal_settle in (0, 120) and (not manifest['loop'] or terminal_settle == 0), 'Explicit one-shot settle must be0or120native frames')
+    duration = manifest['frame_end'] - manifest['frame_start']
+    final = warmup + (cycles * duration if manifest['loop'] else duration + terminal_settle)
+    clock = np.zeros(final + 1, dtype=np.int64)
+    after = np.arange(final - warmup)
+    clock[warmup + 1:] = ((after + 1) % duration if manifest['loop'] else np.minimum(after + 1, duration))
+    return clock
+
+
+def validate_freeze(freeze):
+    base_fields = {'schema', 'action', 'profile', 'approved_cape', 'approved_cape_sha256',
+                   'pattern', 'pattern_sha256', 'dependencies', 'colliders', 'warmup', 'cycles',
+                   'case', 'native_out', 'manifest_path', 'manifest_sha256', 'status', 'cloth_profile', 'native_floor', 'terminal_settle_frames'}
+    solve_fields = {'prepared_sha256', 'parent_freeze', 'parent_freeze_sha256'}
+    require(set(freeze) in (base_fields, base_fields | solve_fields) and freeze['schema'] == 1, 'Exact frozen case schema required')
+    validate_manifest(freeze['action'])
+    required_dependencies, required_colliders = dependencies()
+    require(freeze['dependencies'] == required_dependencies, 'Required frozen recipe/proof path set or hashes omitted/changed')
+    verify_files(freeze['dependencies'])
+    require(freeze['colliders'] == required_colliders, 'Original exact34 equipped collision selections changed')
+    require(freeze['profile'] == profile_for(freeze['cloth_profile']) and freeze['native_floor'] == floor_for(freeze['cloth_profile'])
+            and freeze['terminal_settle_frames'] == (120 if freeze['cloth_profile'] == 'death_ground' else 0)
+            and freeze['warmup'] == 120 and freeze['cycles'] == 4, 'Inherited profile/clock or explicit floor/terminal derivation changed')
+    require(freeze['cloth_profile'] != 'death_ground' or not freeze['action']['loop'], 'A death action is aone-shot plus actual terminal settle, not a loop')
+    require(freeze['approved_cape'] == str(APPROVED) and freeze['approved_cape_sha256'] == APPROVED_SHA, 'Accepted garment authority changed')
+    require(freeze['pattern'] == str(INPUT) and freeze['pattern_sha256'] == INPUT_SHA, 'Accepted planar pattern authority changed')
+    require(sha(freeze['manifest_path']) == freeze['manifest_sha256'] and read(freeze['manifest_path']) == freeze['action'], 'Root manifest and frozen action do not agree')
+    work_root = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/cloth_pipeline').resolve()
+    case = Path(freeze['case']).resolve()
+    require(case.is_relative_to(work_root) and case != work_root, 'Case must be an owned child of the R39 cloth work root')
+    expected_native = Path('__R39_BIND_ARTBACKUP_FWD__/lord-varangian/remaining_actions_r39/cloak') / freeze['action']['action_id']
+    require(Path(freeze['native_out']).resolve() == expected_native.resolve(), 'Native destination outside exact owned action directory')
+
+
+def validate_prepared(freeze):
+    require({'prepared_sha256', 'parent_freeze', 'parent_freeze_sha256'} <= set(freeze), 'Fresh solve needs complete prepared evidence')
+    parent_path = Path(freeze['case']) / 'FREEZE.json'
+    require(Path(freeze['parent_freeze']).resolve() == parent_path.resolve() and sha(parent_path) == freeze['parent_freeze_sha256'], 'Actual parent preparation freeze missing/changed')
+    parent = read(parent_path); validate_freeze(parent)
+    require('prepared_sha256' not in parent, 'Solve cannot cite another solve as preparation')
+    base = {key: value for key, value in freeze.items() if key not in ('prepared_sha256', 'parent_freeze', 'parent_freeze_sha256')}
+    require(base == parent, 'Prepared parent action/case/profile does not match solve')
+    prep = Path(freeze['case']) / 'prepared'
+    names = {'input.npz': 'input_sha256', 'ENTRY_GATE.json': 'gate_sha256',
+             'ACTOR_PHASES.json': 'actor_sha256', 'STATIC_SIGNATURE.json': 'static_sha256'}
+    required_paths = {str(prep / name) for name in (*names.keys(), 'RESULTS.json')}
+    require(set(freeze['prepared_sha256']) == required_paths, 'Required prepared proof path set omitted/changed')
+    verify_files(freeze['prepared_sha256'])
+    results = read(prep / 'RESULTS.json')
+    require(results['status'] == 'PASS: actual prepared entry; no animation/cloth approval'
+            and results['source_sha256'] == freeze['action']['actor_sha256']
+            and results['freeze_sha256'] == sha(parent_path), 'Prepared completion does not bind actual parent/source')
+    for name, field in names.items():
+        require(results[field] == sha(prep / name), 'Prepared receipt does not bind actual file:'+name)
+
+
+def replay_key_points(start, phase, duration, loop):
+    points = [(start + phase - 1, 0.), (start + phase, 1.)]
+    if loop or phase != duration:
+        points.append((start + phase + 1, 0.))
+    return points
+
+
+def require_terminal_hold(expected_visible_sha, actual_visible_sha, expected_binding, actual_binding):
+    require(bool(re.fullmatch('[0-9a-f]{64}', expected_visible_sha)) and bool(re.fullmatch('[0-9a-f]{64}', actual_visible_sha)), 'Actual full visible surface digests required')
+    expected_binding, actual_binding = np.asarray(expected_binding), np.asarray(actual_binding)
+    require(expected_binding.shape == actual_binding.shape == (4, 4) and np.isfinite(expected_binding).all() and np.isfinite(actual_binding).all(), 'Actual full spine matrices required')
+    require(expected_visible_sha == actual_visible_sha and np.array_equal(expected_binding, actual_binding), 'Visible equipped surface or actual binding terminal hold changed')
+
+
+def profile_for(mode):
+    require(mode in PROFILE_MODES, 'Explicit cloth action profile required')
+    result = dict(PROFILE)
+    if mode != 'motion_headwind':
+        result['wind_strength'] = 0.
+    return result
+
+
+def floor_for(mode):
+    require(mode in PROFILE_MODES, 'Explicit cloth action profile required')
+    return dict(FLOOR) if mode == 'death_ground' else None
+
+
+def require_floor_coverage(vertices, floor):
+    if floor is None:
+        return
+    vertices = np.asarray(vertices)
+    require(vertices.ndim == 2 and vertices.shape[1] == 3 and len(vertices) > 0 and np.isfinite(vertices).all(), 'Actual nonempty native floor-covered garment required')
+    boundary = 4 - floor['coverage_margin_m']
+    require(np.max(np.abs(vertices[:, :2])) < boundary, 'Actual garment leaves the finite owned floor coverage')

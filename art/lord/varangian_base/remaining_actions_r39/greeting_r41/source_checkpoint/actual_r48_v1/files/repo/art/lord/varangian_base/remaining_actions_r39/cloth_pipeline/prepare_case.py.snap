@@ -1,0 +1,43 @@
+"""Freeze a case without importing Blender or dispatching any process."""
+import argparse
+from pathlib import Path
+
+import contract as c
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--profile', choices=c.PROFILE_MODES, required=True)
+    args = parser.parse_args()
+    manifest = c.read(args.manifest)
+    c.validate_manifest(manifest)
+    c.require(c.sha(manifest['actor_scene']) == manifest['actor_sha256'], 'Actor source hash mismatch')
+    deps, colliders = c.dependencies()
+    with c.np.load(c.INPUT, allow_pickle=False) as archive:
+        c.validate_pattern(archive)
+    work_root = Path('__R39_BIND_ARTWORK_FWD__/Lord_Remaining_Actions_R39/cloth_pipeline').resolve()
+    c.require(args.out.resolve().is_relative_to(work_root) and args.out.resolve() != work_root, 'Case output must be inside owned R39 cloth work root')
+    native = Path('__R39_BIND_ARTBACKUP_FWD__/lord-varangian/remaining_actions_r39/cloak') / manifest['action_id']
+    c.require(not native.exists(), 'Native action output already exists')
+    args.out.mkdir(parents=True, exist_ok=False)
+    freeze = {
+        'schema': 1, 'action': manifest, 'profile': c.profile_for(args.profile),
+        'cloth_profile': args.profile, 'native_floor': c.floor_for(args.profile),
+        'terminal_settle_frames': 120 if args.profile == 'death_ground' else 0,
+        'approved_cape': str(c.APPROVED), 'approved_cape_sha256': c.APPROVED_SHA,
+        'pattern': str(c.INPUT), 'pattern_sha256': c.INPUT_SHA,
+        'dependencies': deps, 'colliders': colliders,
+        'warmup': 120, 'cycles': 4, 'case': str(args.out.resolve()),
+        'native_out': str(native), 'manifest_path': str(args.manifest.resolve()),
+        'manifest_sha256': c.sha(args.manifest),
+        'status': 'FROZEN; no Blender process, preparation or solve performed',
+    }
+    c.validate_freeze(freeze)
+    c.write(args.out / 'FREEZE.json', freeze)
+    print(str(args.out / 'FREEZE.json'))
+
+
+if __name__ == '__main__':
+    main()

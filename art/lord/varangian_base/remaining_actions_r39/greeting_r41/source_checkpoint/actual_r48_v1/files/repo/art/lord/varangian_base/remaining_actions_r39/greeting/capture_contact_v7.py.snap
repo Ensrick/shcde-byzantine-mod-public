@@ -1,0 +1,130 @@
+"""Durable exact565 greeting observations; original V3 remains unchanged.
+
+Each half-pose writes/closes its owned mapped surface rows and flushes pose and
+contact JSONL before a caller's hard checks. Only a completed domain gets final
+NPZ banks and CAPTURE; partials never become an action or completed capture.
+"""
+from pathlib import Path
+import json
+import math
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+from capture_contact_v3 import NAMES, RIGS, sha, matrix, joint_frames, original_source_metadata
+
+
+def write_new_or_atomic(path, value):
+    temporary = path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(json.dumps(value), encoding='utf-8')
+    temporary.replace(path)
+
+
+def capture(root, gk, build_info, original, diagnostic_poses,
+            keyed=False, extra_names=(), expected_triangles=None,
+            after_durable_sample=None):
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=False)
+    staging = root/'durable_surface_rows'
+    staging.mkdir()
+    names = list(NAMES)+[n for n in extra_names if n not in NAMES]
+    assert len(names) == len(set(names))
+    expected_triangles = {} if expected_triangles is None else expected_triangles
+    topology, descriptors = {}, {}
+    for n in names:
+        v, t = gk.world_mesh(bpy.data.objects[n])
+        v=np.asarray(v).reshape((-1,3));t=np.asarray(t).reshape((-1,3))
+        topology[n] = np.asarray(expected_triangles.get(n, t), dtype=np.int32)
+        assert np.array_equal(t, topology[n]), ('Entry topology differs', n)
+        path = staging/(n+'.npy')
+        buffer = np.lib.format.open_memmap(path, mode='w+', dtype=np.float64,
+                                          shape=(565, len(v), 3))
+        buffer.flush()
+        buffer._mmap.close()
+        descriptors[n] = dict(path=str(path), shape=[565, len(v), 3],
+                              dtype='float64', actual_byte_payload=565*len(v)*24)
+    (root/'ORIGINAL_SOURCE.json').write_text(json.dumps(original), encoding='utf-8')
+    (root/'DURABLE_BANK_LAYOUT.json').write_text(json.dumps(descriptors, indent=2), encoding='utf-8')
+    scene = bpy.context.scene
+    with (root/'POSES_NATIVE.jsonl').open('w', encoding='utf-8') as pose_log, \
+         (root/'CONTACTS_NATIVE.jsonl').open('w', encoding='utf-8') as contact_log:
+        for index in range(565):
+            frame = index/2
+            scene.frame_set(math.floor(frame), subframe=frame%1)
+            if not keyed:
+                from fit_observer import apply_half_phase
+                apply_half_phase(frame, diagnostic_poses)
+            bpy.context.view_layer.update()
+            surfaces = {}
+            for n in names:
+                v, t = gk.world_mesh(bpy.data.objects[n])
+                v=np.asarray(v).reshape((-1,3));t=np.asarray(t).reshape((-1,3))
+                # Persist unexpected topology before refusing the known map.
+                if v.shape != (descriptors[n]['shape'][1], 3) or not np.array_equal(t, topology[n]):
+                    np.savez_compressed(root/('TOPOLOGY_REFUSAL_'+str(index)+'_'+n+'.npz'), world=v, triangles=t)
+                    raise RuntimeError(('Actual topology changed', frame, n))
+                buffer = np.lib.format.open_memmap(staging/(n+'.npy'), mode='r+')
+                buffer[index] = v
+                buffer.flush()
+                buffer._mmap.close()
+                surfaces[n] = (v, t)
+            frames = joint_frames()
+            pose = dict(frame=frame, joints=frames,
+                        arm_basis={p.name:matrix(p.matrix_basis) for p in bpy.data.objects[RIGS[1]].pose.bones},
+                        body_basis={p.name:matrix(p.matrix_basis) for p in bpy.data.objects[RIGS[0]].pose.bones},
+                        mace_world=matrix(bpy.data.objects['Lord_Mace'].evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world))
+            # This phase's actual surfaces and joints are durable before finite,
+            # contact or model-quality decisions. JSONL retains a refused row.
+            pose_log.write(json.dumps(pose)+'\n')
+            pose_log.flush()
+            trees = {n:BVHTree.FromPolygons(v.tolist(), t.tolist(), all_triangles=True)
+                     for n, (v, t) in surfaces.items() if len(t)}
+            pairs = {a+'/'+b:[list(p) for p in sorted(trees[a].overlap(trees[b]))]
+                     for a in NAMES[:6]+NAMES[10:] for b in NAMES[6:10] if a != b}
+            contact = dict(frame=frame, triangle_pairs=pairs)
+            contact_log.write(json.dumps(contact)+'\n')
+            contact_log.flush()
+            write_new_or_atomic(root/'COMPLETE_PREFIX.json', dict(
+                status='Durable actual sampled prefix only; hard checks may still refuse this last row',
+                observed_rows=index+1, first=0., last=frame, step=.5,
+                keyed_action_sampling=keyed, planned_rows=565,
+                surface_rows=str(staging), poses='POSES_NATIVE.jsonl', contacts='CONTACTS_NATIVE.jsonl'))
+            assert all(np.isfinite(v).all() for v, _ in surfaces.values()), ('Nonfinite actual geometry', frame)
+            assert all(np.isfinite(row['world']).all() and all(np.isfinite(m).all() for m in row['pose'].values())
+                       for row in frames.values()), ('Nonfinite actual joints', frame)
+            if after_durable_sample is not None:
+                after_durable_sample(index, frame, surfaces, pose, contact)
+            if index % 120 == 0:
+                print('R39 durable actual greeting capture', index, '/564', flush=True)
+    files, critical_files = {}, {}
+    for n in names:
+        path = root/(n+'.npz')
+        buffer = np.lib.format.open_memmap(staging/(n+'.npy'), mode='r')
+        np.savez_compressed(path, world=buffer, triangles=topology[n])
+        buffer._mmap.close()
+        row = dict(sha256=sha(path), bytes=path.stat().st_size,
+                   vertices=descriptors[n]['shape'][1], triangles=len(topology[n]))
+        (files if n in NAMES else critical_files)[path.name] = row
+    for stream, destination in [('POSES_NATIVE.jsonl','POSES.json'), ('CONTACTS_NATIVE.jsonl','CONTACTS.json')]:
+        with (root/stream).open(encoding='utf-8') as source, (root/destination).open('w', encoding='utf-8') as out:
+            out.write('[')
+            count = 0
+            for line in source:
+                assert line.strip()
+                if count:
+                    out.write(',')
+                out.write(line.strip())
+                count += 1
+            out.write(']')
+        assert count == 565
+    for n in ('ORIGINAL_SOURCE.json','POSES.json','CONTACTS.json'):
+        path = root/n
+        files[n] = dict(sha256=sha(path), bytes=path.stat().st_size)
+    report = dict(status='RED complete diagnostic capture; no accepted gesture',
+                  input=build_info, frames=565, range=[0,282], step=.5,
+                  files=files, critical_files=critical_files,
+                  total_bytes=sum(v['bytes'] for v in files.values())+sum(v['bytes'] for v in critical_files.values()),
+                  source_saved=False, candidate_saved=False, rendered=False,
+                  action_curves_created=bool(keyed), durable_actual_rows=565,
+                  limits='Complete actual sampled trajectory only. Original source and geometry checkpoints persist before checks. Quality RED and unresolved decorative contacts never become acceptance; caller owns original hard guards and private actor saving.')
+    (root/'CAPTURE.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    return report

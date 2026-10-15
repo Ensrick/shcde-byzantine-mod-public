@@ -1,0 +1,150 @@
+{
+  "scope": "Fourteen original constructor calibrations and578 actual native samples;565 unique plus13 duplicate contexts. Action-only costs cannot be separated from constructor costs with current instrumentation. No failed physical witnesses reused.",
+  "budgets": "Unchanged fallback budgets reset per clean native job:10000 attempts,30 cumulative seconds,.5 seconds per attempt. No single30-second aggregate budget is claimed.",
+  "totals": {
+    "calls": 582509,
+    "single_point_exact_attempts": 8,
+    "proved_positive_rescues": 8,
+    "unproved_preserved": 0,
+    "exact_seconds": 0.010856100052478723,
+    "separation_exact_attempts": 4,
+    "proved_disjoint": 4,
+    "unproved_separation": 0,
+    "maximum_exact_seconds": 0.0013805000053253025
+  },
+  "chunks": [
+    {
+      "calls": 100766,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0
+    },
+    {
+      "calls": 101799,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0
+    },
+    {
+      "calls": 101781,
+      "single_point_exact_attempts": 6,
+      "proved_positive_rescues": 6,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.006606600014492869,
+      "maximum_exact_seconds": 0.0013805000053253025
+    },
+    {
+      "calls": 26206,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0
+    },
+    {
+      "calls": 26202,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0
+    },
+    {
+      "calls": 26200,
+      "single_point_exact_attempts": 1,
+      "proved_positive_rescues": 1,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0010143999970750883,
+      "maximum_exact_seconds": 0.0010143999970750883
+    },
+    {
+      "calls": 26205,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0
+    },
+    {
+      "calls": 26206,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0010072000150103122,
+      "maximum_exact_seconds": 0.0005345000099623576,
+      "separation_exact_attempts": 2,
+      "proved_disjoint": 2,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 26204,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0,
+      "separation_exact_attempts": 0,
+      "proved_disjoint": 0,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 26204,
+      "single_point_exact_attempts": 1,
+      "proved_positive_rescues": 1,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0010624000133248046,
+      "maximum_exact_seconds": 0.0010624000133248046,
+      "separation_exact_attempts": 0,
+      "proved_disjoint": 0,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 26206,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0,
+      "separation_exact_attempts": 0,
+      "proved_disjoint": 0,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 26198,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0,
+      "separation_exact_attempts": 0,
+      "proved_disjoint": 0,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 26206,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0011655000125756487,
+      "maximum_exact_seconds": 0.0006761000113328919,
+      "separation_exact_attempts": 2,
+      "proved_disjoint": 2,
+      "unproved_separation": 0
+    },
+    {
+      "calls": 16126,
+      "single_point_exact_attempts": 0,
+      "proved_positive_rescues": 0,
+      "unproved_preserved": 0,
+      "exact_seconds": 0.0,
+      "maximum_exact_seconds": 0.0,
+      "separation_exact_attempts": 0,
+      "proved_disjoint": 0,
+      "unproved_separation": 0
+    }
+  ]
+}

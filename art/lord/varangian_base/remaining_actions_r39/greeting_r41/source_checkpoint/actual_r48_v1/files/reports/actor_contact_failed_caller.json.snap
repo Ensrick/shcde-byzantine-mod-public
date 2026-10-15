@@ -1,0 +1,52 @@
+{
+  "status": "FAILED startup/native/resource/input/output gate",
+  "resource_grant": "ROOT_G97_R46_MEMBER_7",
+  "frozen_capture": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\FREEZE.json",
+  "frozen_capture_sha256": "da639c0fc476f8c525a38a01c128c29afa9550b7a0543c0870b2c62e143361b8",
+  "native_launches": 1,
+  "whole_job_bound_seconds": 1200,
+  "launch_floor_gib": 5,
+  "sustained_seconds": 15,
+  "startup_bound_seconds": 300,
+  "reserve_gib": 2,
+  "cpu_threads": 2,
+  "priority": "BelowNormal",
+  "command": [
+    "__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe",
+    "--background",
+    "--factory-startup",
+    "-t",
+    "2",
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r46\\build_chunk.py",
+    "--",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\FREEZE.json"
+  ],
+  "post_validation_gate_elapsed_seconds": 15.01600000000326,
+  "post_validation_sustained_seconds": 15.01600000000326,
+  "post_validation_memory_samples": 31,
+  "post_validation_sustained_minimum_gib": 9.521125793457031,
+  "fresh_launch_available_gib": 9.716251373291016,
+  "error": "AssertionError()",
+  "native_outcome": {
+    "handle_authority": "Original subprocess.Popen._handle from this CreateProcess launch; no PID reacquisition",
+    "memory_samples": 101,
+    "minimum_available_ram_gib_observed": 8.537818908691406,
+    "observed_peak_private_bytes": 1157795840,
+    "actual_peak_working_set_bytes": 1142620160,
+    "native_launches": 1,
+    "owned_pid": 49984,
+    "actual_native_identity": {
+      "pid": 49984,
+      "exe": "__R39_BIND_APPLICATIONS_ESC__\\Blender Foundation\\Blender 4.4\\blender.exe",
+      "creation_filetime": 134365084662640204
+    },
+    "priority_readback": "BelowNormal",
+    "exit_code": 1,
+    "elapsed_seconds": 51.5
+  },
+  "elapsed_seconds": 82.65699999999197
+}

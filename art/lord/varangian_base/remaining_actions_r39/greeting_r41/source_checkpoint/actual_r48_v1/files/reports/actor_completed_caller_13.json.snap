@@ -1,0 +1,84 @@
+{
+  "status": "COMPLETE GREETING CHUNK; FULL_DOMAIN_PENDING",
+  "resource_grant": "ROOT_G99_R47_MEMBER_13",
+  "frozen_capture": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\FREEZE.json",
+  "frozen_capture_sha256": "5f1e61594874d97f1be9ff9ad108af3c7040dd1ed6fbe127a5b1a74e3882c45a",
+  "native_launches": 1,
+  "whole_job_bound_seconds": 1200,
+  "launch_floor_gib": 5,
+  "sustained_seconds": 15,
+  "startup_bound_seconds": 300,
+  "reserve_gib": 2,
+  "cpu_threads": 2,
+  "priority": "BelowNormal",
+  "command": [
+    "__R39_BIND_APPLICATIONS_FWD__/Blender Foundation/Blender 4.4/blender.exe",
+    "--background",
+    "--factory-startup",
+    "-t",
+    "2",
+    "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "__R39_BIND_REPO_ESC__\\art\\lord\\varangian_base\\remaining_actions_r39\\greeting_r41\\actor_chunks_r47\\build_chunk.py",
+    "--",
+    "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\FREEZE.json"
+  ],
+  "post_validation_gate_elapsed_seconds": 15.01600000000326,
+  "post_validation_sustained_seconds": 15.01600000000326,
+  "post_validation_memory_samples": 31,
+  "post_validation_sustained_minimum_gib": 6.957401275634766,
+  "fresh_launch_available_gib": 7.214141845703125,
+  "completed_output": {
+    "path": "__R39_BIND_ARTWORK_ESC__\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\output\\CHUNK.json",
+    "sha256": "29cb8b2bbfe52a9b98cfe13984fd785e4d33a3721cc4698832d679670d1c1d55",
+    "candidate": {
+      "path": "__R39_BIND_ARTBACKUP_ESC__\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+      "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+    },
+    "chunk": {
+      "index": 13,
+      "start": 550,
+      "end": 564,
+      "context": 549
+    },
+    "actual_keyed_half_samples": 16,
+    "global_indices": [
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564
+    ]
+  },
+  "native_outcome": {
+    "handle_authority": "Original subprocess.Popen._handle from this CreateProcess launch; no PID reacquisition",
+    "memory_samples": 198,
+    "minimum_available_ram_gib_observed": 5.8787384033203125,
+    "observed_peak_private_bytes": 1601634304,
+    "actual_peak_working_set_bytes": 1628344320,
+    "native_launches": 1,
+    "owned_pid": 47132,
+    "actual_native_identity": {
+      "pid": 47132,
+      "exe": "__R39_BIND_APPLICATIONS_ESC__\\Blender Foundation\\Blender 4.4\\blender.exe",
+      "creation_filetime": 134365104957317843
+    },
+    "priority_readback": "BelowNormal",
+    "exit_code": 0,
+    "elapsed_seconds": 101.03100000000268
+  },
+  "elapsed_seconds": 134.92199999999139
+}
