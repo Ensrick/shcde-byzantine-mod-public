@@ -455,14 +455,24 @@ def close_job_cache(state, cache, stage_error, job=None):
         raise first_cleanup_error
 
 
-def fit_batch_limits(requests):
+def fit_batch_record_limit(recipe):
+    value = recipe.get('fitBatchLimit', 256)
+    require(type(value) is int and value in (256, 512)
+            and (value == 256 or recipe.get('schema') == BATCH_RECIPE_SCHEMA),
+            'Only explicit allocated-batch recipe may request512; legacy limit remains256')
+    return value
+
+
+def fit_batch_limits(requests, maximum_records=256):
     """Fixed managed JSON grammar bounds, including escaped generic ASCII IDs.
 
     Candidate maxima are 3/27/108 for the three reviewed budgets; 138 is their
     cumulative sum, never a single batch. No compression or memory saving is
     inferred from these serialized byte bounds.
     """
-    require(isinstance(requests, list) and 1 <= len(requests) <= 256, 'Bounded actual fit requests required')
+    require(type(maximum_records) is int and maximum_records in (256, 512)
+            and isinstance(requests, list) and 1 <= len(requests) <= maximum_records,
+            'Bounded actual fit requests required')
     budget = requests[0]['budget']
     require(type(budget) is dict and set(budget) == {'configurations', 'starts', 'iterations'}
             and type(budget['starts']) is int and type(budget['iterations']) is int
@@ -473,9 +483,9 @@ def fit_batch_limits(requests):
             'Mixed/malformed/unapproved fit budget')
     stage = BUDGETS.index(budget)
     candidates = (3, 27, 108)[stage]
-    # Actual Program.cs header + footer: hashes64, count<=256, bounded counters,
+    # Actual Program.cs header + footer: hashes64, count<=512, bounded counters,
     # canonical configuration arrays and two finite nonnegative double slots.
-    output_bytes = (698, 699, 773)[stage]
+    output_bytes = ((698, 699, 773) if maximum_records == 256 else (699, 700, 773))[stage]
     header = {'schema': 'troop_dds_fast_bc7_fit_batch/1', 'pixelOrder': 'native-bottom-up-x+4*y',
               'records': len(requests), **budget}
     input_bytes = len(json.dumps(header, separators=(',', ':')).encode('utf-8')) + 1
@@ -541,6 +551,7 @@ class FastFitter:
     def __init__(self, binding, folder, memory_sampler, codec):
         self.binding, self.folder, self.memory_sampler, self.codec = binding, folder, memory_sampler, codec
         self.counter = 0
+        self.maximum_batch_records = 256
         self.resource_ledger, self.resource_module = None, None
         required = {'kind', 'worker', 'dotnet', 'binarySHA256', 'runtimeVersion', 'buildReceiptSHA256', 'buildReceipt'}
         require(required <= set(binding) and binding['kind'] == 'reviewed_managed_fast_fitter',
@@ -586,9 +597,10 @@ class FastFitter:
                 check(path, expected)
 
     def fit_batch(self, requests):
-        limits = fit_batch_limits(requests)
+        limits = fit_batch_limits(requests, self.maximum_batch_records)
         if self.resource_ledger is not None:
             if isinstance(self.resource_ledger, self.resource_module.BatchLedger):
+                self.resource_ledger.maximum_batch_records = self.maximum_batch_records
                 scope = self.resource_ledger.stage_scope
                 require(scope is not None and all(r['role'] == scope['role'] for r in requests)
                         and requests[0]['budget'] == scope['budget'], 'Fitter batch differs from live job/role/budget scope')
@@ -725,6 +737,7 @@ def preflight(args):
     check(recipe_path, args.recipe_sha256)
     recipe = read_json(recipe_path)
     batch_mode = recipe.get('schema') == BATCH_RECIPE_SCHEMA
+    maximum_batch_records = fit_batch_record_limit(recipe)
     resource_mode = recipe.get('schema') in (RESOURCE_RECIPE_SCHEMA, BATCH_RECIPE_SCHEMA)
     require(recipe.get('schema') in (RECIPE_SCHEMA, RESOURCE_RECIPE_SCHEMA, BATCH_RECIPE_SCHEMA) and recipe.get('sourceCommit') == args.source_commit
             and re.fullmatch('[0-9a-f]{40}', args.source_commit), 'Bound committed corpus recipe required')
@@ -829,6 +842,7 @@ def preflight(args):
                      'allocationUnitBytes': allocation_unit, 'completionWithinQuotaGuaranteed': False,
                      'compressionSavingsAssumed': False, 'hardlinkSavingsAssumed': False}
     fitter = FastFitter(recipe['fitter'], output / 'fit-batches', pipeline.process_memory, codec)
+    fitter.maximum_batch_records = maximum_batch_records
     before.update(fitter.files)
     if args.execute:
         require(recipe.get('executionApproved') is True and recipe['fitter']['kind'] == 'reviewed_managed_fast_fitter',

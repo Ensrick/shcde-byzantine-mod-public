@@ -360,15 +360,17 @@ def fit_residual(selection, coordinates, alpha_contexts, budget, fitter, codec, 
                  context_identity, independent_decode, maximum_blocks, wall_seconds):
     """Bounded batches; source-native-byte inputs and independent selected-block proof."""
     require(len(coordinates) <= maximum_blocks, 'Residual block budget exceeded; retain RED')
+    batch_limit = getattr(fitter, 'maximum_batch_records', COORDINATE_GROUP_BLOCKS)
+    require(type(batch_limit) is int and batch_limit in (256, 512), 'Exact declared fit batch limit required')
     start, improvements = time.monotonic(), 0
-    for first_block in range(0, len(coordinates), COORDINATE_GROUP_BLOCKS):
+    for first_block in range(0, len(coordinates), batch_limit):
         require(time.monotonic() - start <= wall_seconds, 'Fit stage time cap reached; retain RED')
         group = [(bx, by, fit_request(selection, bx, by, alpha_contexts, budget, context_identity))
-                 for bx, by in coordinates[first_block:first_block + COORDINATE_GROUP_BLOCKS]]
+                 for bx, by in coordinates[first_block:first_block + batch_limit]]
         missing_by_id = {r['id']: r for _, _, requests in group for r in requests if cache.get(r['id']) is None}
         missing = list(missing_by_id.values())
-        for first in range(0, len(missing), 256):
-            batch = missing[first:first + 256]
+        for first in range(0, len(missing), batch_limit):
+            batch = missing[first:first + batch_limit]
             response = response_contract(batch, fitter.fit_batch(batch))
             for row in response:
                 cache.put(row['id'], {'options': row['options'], 'provenance': row.get('provenance', fitter.identity)})

@@ -488,6 +488,7 @@ class BatchLedger(Ledger):
     A scope confers no write permission. Only an admitted open/batch/close lease
     permits mutation; a batch stays active until the engine finishes cache.put.
     """
+    maximum_batch_records = 256
     def __init__(self, *args, **kwargs):
         self.stage_scope = None
         self.cache_tail = None
@@ -800,7 +801,9 @@ class BatchLedger(Ledger):
                         and len(batch['requestIdsSHA256']) == 64
                         and all(c in '0123456789abcdef' for c in batch['requestIdsSHA256']),
                         'Exact contiguous batch context required')
-                count = integer(batch['recordCount'], 1, 256)
+                require(type(self.maximum_batch_records) is int and self.maximum_batch_records in (256, 512),
+                        'Exact declared fit batch limit required')
+                count = integer(batch['recordCount'], 1, self.maximum_batch_records)
                 integer(batch['inputMaximumBytes'], 1, 64 * 1024 ** 2)
                 integer(batch['outputMaximumBytes'], 1, 64 * 1024 ** 2)
                 require(scope['usedRequests'] + count <= scope['maximumRequests']
