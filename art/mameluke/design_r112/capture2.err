@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\capture.py", line 37, in <module>
+    np.savez_compressed(path,names=np.array(names),horse_names=np.array(horse_names),**{k:np.array(v,dtype=np.float32 if k not in ['arrow_visible'] else bool) for k,v in data.items()})
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\capture.py", line 37, in <dictcomp>
+    np.savez_compressed(path,names=np.array(names),horse_names=np.array(horse_names),**{k:np.array(v,dtype=np.float32 if k not in ['arrow_visible'] else bool) for k,v in data.items()})
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (121,) + inhomogeneous part.
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\capture.py', exiting.

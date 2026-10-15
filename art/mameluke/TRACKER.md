@@ -1,9 +1,30 @@
 # Mameluke tracker
 
+## R111 author approval / R112 next,2026-10-15
+
+"Looks good! Let's proceed with the next thing?" approves all eight shown
+current-outfit melee clips. Exact native hashes and scope in
+`design_r111/AUTHOR_APPROVAL_2026-10-15.json`; old pending receipts remain historical.
+Existing waist fit is accepted as shown for native review, not repaired or closed.
+Next is current-outfit mounted archery; R112 preserves original R58 complete motion,
+R60 closer case and R62 diagonal conditional back lance. No game installation.
+
+## R112 forward bow review,2026-10-15
+
+Eight complete forward-shot outfit/movement/loadout combinations are available at
+`design_r112/CURRENT_REVIEW.json`; author review pending.16 original-time GIFs,
+720 selected native PNGs and4 cached native review setups. Remaining7 aiming directions
+and all clock/layer/export/game gates remain open. Actual native cuff checks find
+left-side overlaps184/184 versus right0/184; current macro proofs and lamellar underarm
+opening are linked in OPEN_FIT_OBSERVATIONS.json. Fix local outfit fit before expansion.
+A separate rational-cycle boundary correction removes the demonstrated3-piece rear
+cache reset sample mismatch, not a cloth rebake. Original sources/approved banks remain
+immutable, failures/input snapshots retained; see R112 README/INCIDENTS.
+
 **Current next-step summary:** [CURRENT_CHECKLIST.md](CURRENT_CHECKLIST.md).
-R101 shown scale wrist fit and R102 shown lamellar appearance are author approved.
-Next is the remaining local lamellar cuff/underarm-layer fit, then corrected-model
-adoption across the existing animation bank. Original source slow walks/gallops,
+R101-R110 shown native fits/idles/riding and R111 eight melee clips have scoped author
+approvals. Current R112 forward bow motion is ready for review; left-cuff and lamellar
+underarm fit remain open before the remaining bow directions. Original source slow walks/gallops,
 idles, saber cuts, deaths and cheers have approval records; do not redo them because
 an older dated summary still says pending. Bow clocks/layers, complete variant/solid
 horse-color gallery, sprites and separate-unit game integration remain open.

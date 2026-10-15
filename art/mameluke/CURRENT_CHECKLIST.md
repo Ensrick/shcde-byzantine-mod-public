@@ -48,7 +48,7 @@ and approval records remain the authority for each source/action. Parent work it
   preserved in OPEN_WAIST_FIT.json; no geometric correction claimed. Recheck at
   pre-export outfit inspection; it does not block this accepted motion review.
 
-- [ ] R111: all eight current-outfit melee clips are ready for author review2026-10-15.
+- [x] R111: all eight current-outfit melee clips are author approved2026-10-15.
   Saber descending/upward and lance forward/downward on scale and lamellar.
   Original source clocks and poses retained; separate exact-source-profile rig.
   Original fists/40 finger controls preserved. Copied cuffs gain wrist skinning
@@ -58,14 +58,31 @@ and approval records remain the authority for each source/action. Parent work it
   and actual held-weapon gates pass.600 loop PNGs/72 proofs,16 complete two-view
   GIFs plus paired comparisons are self-reviewed. Read design_r111/CURRENT_REVIEW.json
   and README.md. Existing waist-trim poke-through is visible in combat close-ups,
-  recorded OPEN in design_r111/OPEN_FIT_OBSERVATIONS.json. Native author verdict
-  pending; no sprite/runtime/game installation.
+  recorded OPEN in design_r111/OPEN_FIT_OBSERVATIONS.json. Exact author verdict: design_r111/AUTHOR_APPROVAL_2026-10-15.json. Shown fit
+  accepted as shown; historical waist observation retained for pre-export review.
+  No sprite/runtime/game installation.
+
+- [ ] R112: first current-outfit forward bow review ready2026-10-15. Eight
+  complete4s combinations: scale/lamellar, standing/riding, with/without stowed
+  lance.16 two-view GIFs,640 selected loop PNGs and80 proofs actually self-reviewed.
+  Four saved/reopened initial-pose native setups replay46 source/critical samples
+  each; these are not baked game banks. Original65-bone bow rig on copied current
+  artwork, native rest/arm/finger/seat and geometry/UV/material/declared-skin checks.
+  Corrected only two discrete float-cycle boundaries on three copied rear surfaces;
+  original source/native banks preserved. Both left metal cuffs still overlap the
+  glove (184 observed cases; all184 right cases zero), and raised lamellar arm exposes
+  its existing underarm/lining opening. These fit items remain OPEN before export;
+  see design_r112/OPEN_FIT_OBSERVATIONS.json and actual close-up proofs. No zero-contact
+  or final fit claim. Forward aim only: other seven relative aims, independent clocks,
+  all64 facing combinations/layers/joins/palettes/export/game remain open. Authority:
+  design_r112/CURRENT_REVIEW.json, SELF_REVIEW.json and README.md; author verdict pending.
 
 ## Next, one reviewable change at a time
 
-**Immediate next:** author review of the eight complete R111 melee clips.
-After that, mounted bow audit, then current-outfit deaths/cheer and the full
-finish/team/solid-horse gallery. Preserve all already approved motion sources.
+**Immediate next:** review the R112 complete forward bow motion and clean up
+left cuff/lamellar underarm fit before expanding the remaining seven relative aims.
+Then independent gait/aim clocks and layer audit, current-outfit deaths/cheer and
+full finish/team/solid-horse gallery. R111 melee is approved; preserve all originals.
 
 1. **Local lamellar fit:** shown R103 cuff fit approved; read
    `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. Original side underarm opening

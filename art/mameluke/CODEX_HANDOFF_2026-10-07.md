@@ -1,5 +1,41 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R112 current review packet —2026-10-15
+
+Read design_r112/CURRENT_REVIEW.json and README.md first. Native setup/cache replay,
+not game action banks. Eight forward shooting combinations are ready for review:
+2 outfits x standing/riding x saber/lance loadout;16 full4s GIFs/720 selected PNG
+slots. All720 source pixels inspected via24 chronological/proof sheets, plus actual
+640px hands. Original65 actor/rest, complete arm/finger/seat source poses retained;
+current artwork copied with an explicit forearm Twist-to-native skin adapter.
+
+The discrete float clock correction is selected: capture_boundary_receipt.json,
+boundary_correction.json, boundary_readback.json. Only3 rear surfaces at source72/120
+are replaced by their actual canonical gait-phase0; all other arrays/samples unchanged.
+Use scale_selected_* receipts and lamellar_* receipts in boundary_fix. Original cache,
+first native/pixels and failed coverage/seam history remain preserved.
+
+Do not promote to export. Both left cuffs still overlap glove/wrist/palm base;
+contact_audit.json retains184 positive observations, all184 right-side observations0.
+Read left_cuff_localization.json and actual macro PNGs; empty digit-weight coverage
+is unavailable, not clear. Lamellar full draw exposes its existing underarm opening.
+These local fit corrections and author motion review come before remaining7 relative
+aims, independent gait/upper clocks, facings/layers/joins and final palette gallery.
+Native raw geometry/topology/UV/materials and declared skin copies are checked in
+native_art_integrity.json; original R108-R111 files rehashed unchanged. No game writes.
+Future palette changes must mirror actual active copies via R112 setup.mapping and
+gear roles, not recolor only hidden originals. No new voice/stats/recruitment work.
+
+## Current R112 — mounted archery adoption,2026-10-15
+
+Author approves R111: "Looks good! Let's proceed with the next thing?"
+Exact scope/hashes: design_r111/AUTHOR_APPROVAL_2026-10-15.json. All eight shown
+complete current-outfit melee clips accepted. Historical pending receipts and
+waist-fit observations stay preserved; approval is not a geometric repair or
+export/game verdict. Next current work is R112 mounted archery: original approved
+R58 motion, R60 case, R62 conditional diagonal under-shield lance, current outfits.
+Read design_r112/TASK.json and current receipts; no sprites/runtime/install.
+
 ## Current R111 — complete melee review,2026-10-15
 
 All eight complete attacks/recoveries are prepared on both current outfits:

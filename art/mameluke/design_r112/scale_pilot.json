@@ -1,0 +1,310 @@
+{
+  "images": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_quarter_0.png",
+      "sha256": "4d586e1b69c4ff406bea4eb8b503b1c387e9993c78c50080fc336d7948158c23",
+      "phase": 0,
+      "view": "quarter",
+      "check": {
+        "right_palm_error": 2.086162567138672e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_right_0.png",
+      "sha256": "b46fa5b7766056ad110dcec91b2e3907b74217a409a722efe3c026e1b714170d",
+      "phase": 0,
+      "view": "right",
+      "check": {
+        "right_palm_error": 2.086162567138672e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_arm_0.png",
+      "sha256": "bf96b190189e85122fc66229940ec74a2f233e1c8a7269e5b02eae10a60ddbf1",
+      "phase": 0,
+      "view": "arm",
+      "check": {
+        "right_palm_error": 2.086162567138672e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_quarter_55.png",
+      "sha256": "ccf51582879c2bac4eef193635cac8c9b9a0c434679d860606efdd7f6f35d7e6",
+      "phase": 55,
+      "view": "quarter",
+      "check": {
+        "right_palm_error": 2.5331974029541016e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_right_55.png",
+      "sha256": "cc54289856a6609211ae4d725b314d32ad0d7991e7179811f467dd121299159c",
+      "phase": 55,
+      "view": "right",
+      "check": {
+        "right_palm_error": 2.5331974029541016e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_arm_55.png",
+      "sha256": "5b88562845154bdc15ebb5dac3097e760ef82a99bfecf9acd3557d529a6e28a3",
+      "phase": 55,
+      "view": "arm",
+      "check": {
+        "right_palm_error": 2.5331974029541016e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_quarter_99.png",
+      "sha256": "6c3b5990e09821daafa667253082e0862ef437a4b24cbbf30e6f748285431315",
+      "phase": 99,
+      "view": "quarter",
+      "check": {
+        "right_palm_error": 1.1920928955078125e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_right_99.png",
+      "sha256": "f1035199f41e6edfc38738b365a6e83586a9c152af6320a49bfa8b1522a4bdcd",
+      "phase": 99,
+      "view": "right",
+      "check": {
+        "right_palm_error": 1.1920928955078125e-07,
+        "seat_error": 0.0
+      }
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\pilot_scale_arm_99.png",
+      "sha256": "f6e2db0db0a9b93b3a1ebe93e85e8bd52b7f6fabe85f0e8a46956b4abbdfdc65",
+      "phase": 99,
+      "view": "arm",
+      "check": {
+        "right_palm_error": 1.1920928955078125e-07,
+        "seat_error": 0.0
+      }
+    }
+  ],
+  "weight_adapter": [
+    {
+      "object": "R112_scale_Cataphract_Varangian_Gloved_Hands_R2",
+      "source": "CAT_R1_ARM_R_Twist",
+      "native_deform": "lowerarm_r",
+      "vertices": 236
+    },
+    {
+      "object": "R112_scale_Cataphract_Varangian_Gloved_Hands_R2",
+      "source": "MAM_R19_ARM_L_Twist",
+      "native_deform": "lowerarm_l",
+      "vertices": 204
+    },
+    {
+      "object": "R112_scale_Mameluke_R111_Scale_Torso_Native_Forearm_Twist",
+      "source": "CAT_R1_ARM_R_Twist",
+      "native_deform": "lowerarm_r",
+      "vertices": 84
+    }
+  ],
+  "current_palette_roles": [
+    {
+      "original": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "current_role": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "matched": true,
+      "materials": [
+        "defaultMat"
+      ]
+    },
+    {
+      "original": "Kenchoo_Sphere",
+      "current_role": "Kenchoo_Sphere",
+      "matched": true,
+      "materials": [
+        "Material"
+      ]
+    },
+    {
+      "original": "Kenchoo_Sphere.001",
+      "current_role": "Kenchoo_Sphere.001",
+      "matched": true,
+      "materials": [
+        "Material.001"
+      ]
+    },
+    {
+      "original": "Cataphract_R10_Eye_Blinder_L",
+      "current_role": "Cataphract_R10_Eye_Blinder_L",
+      "matched": true,
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R10_Eye_Blinder_R",
+      "current_role": "Cataphract_R10_Eye_Blinder_R",
+      "matched": true,
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R10_Team_Leather_Bridle",
+      "current_role": "Cataphract_R10_Team_Leather_Bridle",
+      "matched": true,
+      "materials": [
+        "Cataphract_R10_Team_Leather_Bridle"
+      ]
+    },
+    {
+      "original": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "current_role": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+      ]
+    },
+    {
+      "original": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "current_role": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+      ]
+    },
+    {
+      "original": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "current_role": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_2"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Curved_Cantle",
+      "current_role": "Cataphract_R6_Curved_Cantle",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Curved_Leather_Flap_L",
+      "current_role": "Cataphract_R6_Curved_Leather_Flap_L",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Curved_Leather_Flap_R",
+      "current_role": "Cataphract_R6_Curved_Leather_Flap_R",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Curved_Pommel",
+      "current_role": "Cataphract_R6_Curved_Pommel",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Curved_Saddle_Seat",
+      "current_role": "Cataphract_R6_Curved_Saddle_Seat",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "original": "Cataphract_R6_Team_Saddle_Blanket",
+      "current_role": "Cataphract_R6_Team_Saddle_Blanket",
+      "matched": true,
+      "materials": [
+        "Cataphract_R6_Team_Blanket_Cloth"
+      ]
+    },
+    {
+      "original": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "current_role": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_3"
+      ]
+    },
+    {
+      "original": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "current_role": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_4"
+      ]
+    },
+    {
+      "original": "R51c_Rehung_R6_Straps_Stirrups",
+      "current_role": "Cataphract_R6_Original_Straps_Stirrups",
+      "matched": true,
+      "materials": [
+        "br_leather",
+        "br_felt",
+        "br_iron"
+      ]
+    },
+    {
+      "original": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "current_role": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_2"
+      ]
+    },
+    {
+      "original": "R57_Standing_Cataphract_R6_Front_Quarter_Armor",
+      "current_role": "Cataphract_R6_Front_Quarter_Armor",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_2"
+      ]
+    },
+    {
+      "original": "R57_Standing_Cataphract_R7_Hind_Quarter_Armor",
+      "current_role": "Cataphract_R7_Hind_Quarter_Armor",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_ruddy_gold_scale_2"
+      ]
+    },
+    {
+      "original": "R57_Standing_Cataphract_R10_Hind_Leather_Hem",
+      "current_role": "Cataphract_R10_Hind_Leather_Hem",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+      ]
+    },
+    {
+      "original": "R57_Standing_Cataphract_R15_Open_Front_Seam_Leather",
+      "current_role": "Cataphract_R15_Open_Front_Seam_Leather",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+      ]
+    },
+    {
+      "original": "R57_Standing_Cataphract_R15_Split_Front_Leather_Hem",
+      "current_role": "Cataphract_R15_Split_Front_Leather_Hem",
+      "matched": true,
+      "materials": [
+        "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+      ]
+    }
+  ]
+}

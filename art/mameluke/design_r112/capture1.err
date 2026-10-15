@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\capture.py", line 18, in <module>
+    exec(compile(code,str(src),'exec'),env)
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r58\review.py", line 17, in <module>
+    x=scene.build(receipt_path=H/'setup_receipt.json');g=x['g'];m=x['m'];s=x['s'];g['OUT']=O
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r57\scene.py", line 20, in build
+    exec(compile(code, str(src), 'exec'), r52)
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r52\render.py", line 18, in <module>
+    g={'__file__':str(src),'__name__':'__main__'};exec(compile(prefix,str(src),'exec'),g)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r51\render.py", line 74, in <module>
+    by, scene, rig, horse = m['by_name'], bpy.context.scene, m['rig'], m['horse']
+        ^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r51\mameluke_scene.py", line 55, in build
+    s = forward.setup()
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\riding_shot_r80.py", line 24, in setup
+    s=source.setup();rows=json.loads((c.OUT/'fit_probe.json').read_text())
+      ^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\bow_elbow_r67.py", line 61, in setup
+    s=old.setup();s['arm_weights']=selections()
+      ^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\draw_arm_r66.py", line 22, in setup
+    s=old.setup();s['diagnosis']=json.loads((OUT/'diagnosis.json').read_text())
+      ^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\bow_unroll_r65.py", line 57, in setup
+    s=c.old.setup();s['mount']=Matrix.Translation((0,-.055,0))@s['mount']
+      ^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\shoot_shield_r57.py", line 29, in setup
+    reference=prior.source.reference_snapshot()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\candidates\shared_mount\source_fist_r19.py", line 65, in reference_snapshot
+    assert Path(bpy.data.filepath).resolve()==REFERENCE.resolve()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\capture.py', exiting.

@@ -1,0 +1,31 @@
+## warrior outfit: Warrior_Outfit from warrior.blend (Warrior medieval knight holding shield and sword by den4ikk669, https://www.cgtrader.com/free-3d-models/character/fantasy-character/warrior-47fafdce-d6b2-40c2-8349-c961ccb165ce (CGTrader Royalty Free License (No AI)))
+## recurve bow: 4 meshes from recurve_bow.blend (Recurve Bow by formidabelt, https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc)
+## horse turntable [(1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0)] horse [(1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0)]
+## R19 stored arm comparison {'coordinates': True, 'weights': False, 'faces': True}
+## rest check 65 common bones, max matrix_local difference 7.599592208862305e-07
+## back carry {'back_surface_out_m': 0.2126, 'shield_inner_m': -0.0101, 'shield_shift_m': 0.2427, 'shield_scale': 0.1897, 'br_spear_length_m': 2.4001, 'lance_push_m': 0.1567, 'lance_tilt_from_vertical_deg': 32.4583}
+## bindings fixed [{"object": "Kenchoo_Barding_Collider", "armature_before": ["AnimalArmature.001"], "armature_after": ["AnimalArmature"], "parent_before": "Horse_Turntable.001", "parent_after": "Horse_Turntable", "parent_world_matrix_change": 0.0}, {"object": "Cataphract_R15_Unthickened_Front_Driver", "armature_before": ["AnimalArmature.001"], "armature_after": ["AnimalArmature"], "parent_before": "AnimalArmature.001", "parent_after": "AnimalArmature", "parent_world_matrix_change": 0.0}, {"object": "Kenchoo_Body_CC0_Gaits_PROOF.001", "armature_before": ["AnimalArmature.001"], "armature_after": ["AnimalArmature"], "parent_before": "Horse_Turntable.001", "parent_after": "Horse_Turntable", "parent_world_matrix_change": 0.0}]
+## form {"Cataphract_R6_Front_Quarter_Armor": {"boundary_edges": 140, "leather_edges_below_z": 124, "z_limit_m": 1.18, "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15", "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"}, "Cataphract_R7_Hind_Quarter_Armor": {"boundary_edges": 276, "leather_edges_below_z": 170, "z_limit_m": 1.18, "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15", "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"}} old trims ['Cataphract_R10_Hind_Leather_Hem', 'Cataphract_R15_Open_Front_Seam_Leather', 'Cataphract_R15_Split_Front_Leather_Hem']
+## boot penetration totals {'R6_l': 0, 'R6_r': 0, 'R7_l': 0, 'R7_r': 0} max depth mm {'R6_l': 0.0, 'R6_r': 0.0, 'R7_l': 0.0, 'R7_r': 0.0} per phase [] worst 0 boot mesh None
+## binding check {'phase': 8, 'barding_collider': 'Kenchoo_Barding_Collider', 'collider_vs_horse_body_max_mm': 0.0, 'front_driver': 'Cataphract_R15_Unthickened_Front_Driver', 'driver_vs_R6_without_solidify_max_mm': 0.0}
+## leg gate PASS []
+## stirrups {}
+## leg contacts over 33 samples 0 widest phase 17 hem opening mm 253.93991013284383 max any pair 254.7415437906372
+## R57 stationary surfaces [('R57_Standing_Cataphract_R6_Front_Quarter_Armor', 4154), ('R57_Standing_Cataphract_R7_Hind_Quarter_Armor', 16060), ('R57_Standing_Cataphract_R10_Hind_Leather_Hem', 972), ('R57_Standing_Cataphract_R15_Open_Front_Seam_Leather', 700), ('R57_Standing_Cataphract_R15_Split_Front_Leather_Hem', 324)]
+## R57 live underlap reproduction max error 5.959763171858867e-08
+## original bow capture stationary_forward 0
+## original bow capture stationary_forward 30
+## original bow capture stationary_forward 60
+## original bow capture stationary_forward 90
+## original bow capture stationary_forward 120
+Info: Saved "Original_stationary_Bow_Setup.blend"
+## original bow capture riding_forward 0
+## original bow capture riding_forward 30
+## original bow capture riding_forward 60
+## original bow capture riding_forward 90
+## original bow capture riding_forward 120
+Info: Saved "Original_riding_Bow_Setup.blend"
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\shared_humanoid\candidates\uniform_scale\Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+
+Blender quit

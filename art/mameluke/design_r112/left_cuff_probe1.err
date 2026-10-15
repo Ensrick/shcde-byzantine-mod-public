@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\left_cuff_probe.py", line 23, in <module>
+    gn={g.index:g.name for g in hand.vertex_groups};groups={b.name for b in r.pose.bones['hand_l'].children_recursive};kept={a.index for a in me.vertices if sum(g.weight for g in a.groups if gn[g.group] in groups)>.65};me.calc_loop_triangles();ft=np.array([list(a.vertices) for a in me.loop_triangles if all(i in kept for i in a.vertices)],np.int32);assert len(ft)>100
+                                                                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r112\left_cuff_probe.py', exiting.
