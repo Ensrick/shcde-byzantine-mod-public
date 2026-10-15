@@ -45,7 +45,10 @@ def ledger_type(resource, manifest_sha256):
                             and len(batch['requestIdsSHA256']) == 64
                             and all(c in '0123456789abcdef' for c in batch['requestIdsSHA256']),
                             'Exact contiguous batch context required')
-                    count = integer(batch['recordCount'], 1, 256)
+                    maximum_records = getattr(self, 'maximum_batch_records', 256)
+                    require(type(maximum_records) is int and maximum_records in (256, 512),
+                            'Reviewed batch limit must be exact integer256 or512')
+                    count = integer(batch['recordCount'], 1, maximum_records)
                     integer(batch['inputMaximumBytes'], 1, 64 * 1024 ** 2)
                     integer(batch['outputMaximumBytes'], 1, 64 * 1024 ** 2)
                     require(scope['usedRequests'] + count <= scope['maximumRequests']

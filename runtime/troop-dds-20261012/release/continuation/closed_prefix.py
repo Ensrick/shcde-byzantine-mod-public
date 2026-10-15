@@ -14,6 +14,7 @@ from types import ModuleType
 SOURCE_COMMIT = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE_SHA = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
 NATIVE_GUARD_SHA = '6ba3ecfff219d0cd09df85f9de1421487306d3ecbd0164213bedfb08fb883b0b'
+NATIVE_REPLAY_GUARD_SHA = '6f20cc1d01a44b228cf280c665341c913b9b0d97ee7c4a72ba1e790c44fc9ed9'
 TRANSACTION_SHA = '98e1b8c53a697a737f04917e98bf16749c3246712eb42efeea7c6997832a4d73'
 FULL_CAPS_SHA = 'b0c92c039eb35d551471397f946ea5b0ae2ae27e9b8053aa6b26746499dc17b3'
 ORCHESTRATION_MODULES = frozenset({
@@ -145,11 +146,12 @@ def _validate_structure_version(manifest, schema):
 
 
 DUAL_SCHEMA = 'troop_dds_closed_prefix_continuation/2'
-CHANGED_SOURCES = frozenset({'corpus_producer.py', 'corpus_resource.py'})
-FRESH_SOURCE_COMMIT = '36c60a0d219db9906a139c39e09423a251f0a151'
+CHANGED_SOURCES = frozenset({'corpus_engine.py', 'corpus_producer.py', 'corpus_resource.py'})
+FRESH_SOURCE_COMMIT = '5eb143c79c7dc86dc61fe1a6829447ecdd30d315'  # HOLD: genuine conditional512 commit is not yet admitted.
 FRESH_SOURCE8 = {**SOURCE8,
-    'corpus_producer.py': '39ca55b569e60c74075b8cccda646e4c194ebb0fce8a977064313ffc2da8e6ef',
-    'corpus_resource.py': '558c3de90bf44549b98c0ee4540dba5f19cecfe279f4bd73d6b9ad25bd22067a'}
+    'corpus_engine.py': '5be6db6e91ef679154e10289dcb0b2ef6c34feda4ccf32cb21822e170827cccb',
+    'corpus_producer.py': '324bbe2b9b174154950078ea5177f3453a422200ca1ca6ca28cd6312c8897313',
+    'corpus_resource.py': '53573c3ccb1a38110ac5ee5cea43e94b057eca9fb2b8986489c5fe6139a95443'}  # Exact reviewed source bytes; genuine commit/export remains HOLD.
 SOURCE_REL = 'runtime/troop-dds-20261012/conversion/'
 
 
@@ -178,13 +180,18 @@ def validate_fresh_structure(manifest):
     require(type(bindings) is dict and type(files) is dict and set(bindings) == set(files) == set(SOURCE8)
             and all(type(value) is str and re.fullmatch('[0-9a-f]{64}', value) for value in bindings.values())
             and bindings == FRESH_SOURCE8,
-            'only actual producer/resource source successors are permitted')
+            'only actual engine/producer/resource source successors are permitted')
     for name, declared in files.items():
         _protected_reference(manifest, declared)
         require(Path(declared['path']).name == name and declared['sha256'] == bindings[name]
                 and declared['bytes'] > 0, 'fresh source role/file/raw hash differs')
     require(len({path_key(row['path']) for row in files.values()}) == 8,
             'fresh source file aliases')
+    replay_guard = _protected_reference(manifest, manifest['nativeReplayGuard'])
+    require(replay_guard['sha256'] == NATIVE_REPLAY_GUARD_SHA
+            and replay_guard['bytes'] > 0
+            and path_key(replay_guard['path']) != path_key(manifest['nativeGuard']['path']),
+            'separate fixed conditional native replay guard required')
     _protected_reference(manifest, fresh['recipe'])
     _protected_reference(manifest, fresh['sourceExport'])
     require(fresh['recipe']['sha256'] != RECIPE_SHA and fresh['recipe']['bytes'] > 0,
@@ -208,14 +215,17 @@ def validate_structure(manifest):
     if is_dual(manifest):
         validate_fresh_structure(manifest)
     else:
-        require('freshAuthority' not in manifest, 'fresh identity requires typed manifest/2')
+        require('freshAuthority' not in manifest and 'nativeReplayGuard' not in manifest,
+                'fresh identity/replay guard requires typed manifest/2')
     return manifest
 
 
 def validate_dual_recipe_policy(old_recipe, recipe):
-    """Only the root-pinned dual recipe may redistribute one stage allowance."""
+    """Only root-pinned fresh512 may add batching and redistribute one stage."""
     changed = {'sourceCommit', 'sourceBindings', 'controllerSource', 'stageSeconds', 'fullExecution'}
-    require(set(old_recipe) == set(recipe)
+    require('fitBatchLimit' not in old_recipe
+            and type(recipe.get('fitBatchLimit')) is int and recipe['fitBatchLimit'] == 512
+            and set(recipe) == set(old_recipe) | {'fitBatchLimit'}
             and all(recipe[name] == value for name, value in old_recipe.items() if name not in changed),
             'fresh recipe changes quality, fitter, inputs, ranking, resource policy or limits')
     old_policy, policy = old_recipe['fullExecution'], recipe['fullExecution']

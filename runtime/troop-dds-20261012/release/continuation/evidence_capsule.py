@@ -5,7 +5,7 @@ from the complete-release adapter. Every path is still byte-bound by Evidence.
 """
 from pathlib import Path
 import zipfile
-from closed_prefix import require, relative, path_key, RECIPE_SHA
+from closed_prefix import require, relative, path_key, RECIPE_SHA, CHANGED_SOURCES
 
 
 def capsule(guard, state, output, resource, proof, *, art_inventory, before_path, command_output=None, extra_outputs=None, source_authority=None):
@@ -33,7 +33,7 @@ def capsule(guard, state, output, resource, proof, *, art_inventory, before_path
     source_names = {}
     for filename, path in state['source_paths'].items():
         name = add(path, state['recipe']['sourceBindings'][filename])
-        if source_authority is not None and source_authority['origin'] == 'historical' and filename in ('corpus_producer.py', 'corpus_resource.py'):
+        if source_authority is not None and source_authority['origin'] == 'historical' and filename in CHANGED_SOURCES:
             inputs[name].update(basis='proof-evidence', historicalSourceExport={
                 'sourceCommit': source_authority['sourceCommit'],
                 'receiptSHA256': source_authority['sourceExport']['sha256'],

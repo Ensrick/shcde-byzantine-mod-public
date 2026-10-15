@@ -20,16 +20,16 @@ COUNTS = {'mapped_paths': 983, 'source_sha_groups': 817,
           'failed_source_jobs': 338, 'affected_alias_paths': 407}
 SOURCE = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
-GUARD_SHA = '6ba3ecfff219d0cd09df85f9de1421487306d3ecbd0164213bedfb08fb883b0b'
-PARENT_CONTRACT_SHA = '28e27f8b52da85c9ffa7f98a9800fa39cd637c83f0298dba173cbd7699045eaf'
-FIXED_HELPERS = {'closed_prefix': 'cbf337016dfce2e9e09c68cffd1e9d331ecf465907658466aa01a79bb5822ab5',
+GUARD_SHA = '6f20cc1d01a44b228cf280c665341c913b9b0d97ee7c4a72ba1e790c44fc9ed9'
+PARENT_CONTRACT_SHA = '63ae6058b1c6883be7df8780f1ecb1a1f72d5c8b7fe51dbda8dec228598b493e'
+FIXED_HELPERS = {'closed_prefix': '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2d1c534a6c745569ec8c',
  'complete_gates': '7dd3e4c0035b17126392144cac0d2824c169dfcf1173d0d9464b6709fb5e2731',
- 'continuation_ledger': 'bfb9916f88535278e79e92fbc24f3a115a21ce018ede51177775241bf5f2f44f',
- 'coordinator_support': '69a13e4796dc8298cd3d1dac3387c58190a45919d2db8313643dff670ef96ff9',
- 'evidence_capsule': '5eae0461b85c6f23a6584bc468362b62aba952c0d9133ba5fcf039d9bf7682af',
+ 'continuation_ledger': 'd13f0ce96d70f646caef4494f1bfe39de85d2a27f87d563c295ce546f44a57b0',
+ 'coordinator_support': 'b340968c8a0f9909cdcfc41b9811a3daa8241307cf29945ca65408fd12694f7b',
+ 'evidence_capsule': '04df66fe224bfff57233b5a67f32ffde782e3d988afc9f86651dae481e4cc14e',
  'fresh_continuation': '5c1d9a575d26015dc8a75770db686a08a2b8df51d45a094cb3a3a49777454510',
  'immutable_inputs': 'c31c9c7985ec3c4871f3cb33090f493c6a412a647c73638acea7dc84cd6f094b',
- 'native_reuse': '8eacdee44a38b1fca17088d621ba550bee9ea174ef23c6797829cd2c1083f857',
+ 'native_reuse': '14500fd8ceb15fce9b56966bfccc435c4b6828218d5b5b917e11ac067bef4492',
  'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78'}
 ROLES = frozenset({'manifest', 'nativeValidation', 'innerClosure',
     'historicalSourceClosure', 'parentCertificate', 'registryAudit', 'parentAdmission'})
@@ -57,7 +57,7 @@ def configure(transaction, ordinary_guard, helpers, source_rows, *, expected_fre
     need(type(helpers) is dict and set(helpers) == names and set(source_rows) == names,
          'exact captured helper roles required')
     need(isinstance(ordinary_guard, ModuleType) and ordinary_guard.t is transaction
-         and ordinary_guard.__capturedSourceSHA256 == GUARD_SHA, 'exact unchanged native guard required')
+         and ordinary_guard.__capturedSourceSHA256 == GUARD_SHA, 'exact conditional native guard with legacy256 default required')
     for name, module in helpers.items():
         row = source_rows[name]
         need(isinstance(module, ModuleType) and module.__name__ == name
@@ -350,6 +350,7 @@ def historical_common_view(evidence, common, manifest, pins):
     view.generic = dict(evidence.generic, **generic)
     view.package = dict(evidence.package, generic=view.generic, sourceAuthority=expected)
     view.batch_cache = view.stored_cache = view.resource_cache = None
+    view.maximum_batch_records = 256  # Historical view never inherits fresh512.
     return view
 
 
@@ -436,6 +437,8 @@ def common_closure(stage, baseline, gates):
         named[name] = original
     if dual:
         _h['closed_prefix'].validate_dual_authorities(manifest, admission, pins)
+        evidence.maximum_batch_records = _h['native_reuse'].page_batch_limit(
+            _g, recipe, _h['closed_prefix'].page_authority(manifest, False))
         need(common.get('freshAuthority') == _h['closed_prefix'].page_authority(manifest, False),
              'common cannot choose fresh page authority')
         for name, declaration in fresh_authority['sourceFiles'].items():
@@ -596,7 +599,8 @@ def common_closure(stage, baseline, gates):
          and ledger['mode'] == 'allocated_continuation_stored_traces' and ledger['bytes'] == ledger_path.stat().st_size,
          'genuine continuation complete ledger descriptor differs')
     fresh = _h['native_reuse'].continuation_resource_ledger(_g, ledger_path, recipe, bindings, bounds, scopes,
-                                                         manifest_sha256=manifest_sha)
+                                                         manifest_sha256=manifest_sha,
+                                                         source_authority=_h['closed_prefix'].page_authority(manifest, False))
     _h['closed_prefix'].prefix_phase_span(fresh, ordered, proofs, imports=imports, finalizer=True)
     need(fresh['header']['allocationUnitBytes'] == computed['allocationUnitBytes']
          and fresh['settledLeases'] == ledger['settledLeases']

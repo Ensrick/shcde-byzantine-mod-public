@@ -43,6 +43,16 @@ def require(condition, message):
         raise RuntimeError('Generic corpus: ' + message)
 
 
+def admitted_batch_limit(value):
+    """A captured caller supplies this capability; no recipe/package selects it."""
+    require(type(value) is int and value in (256, 512), 'unreviewed explicit batch limit')
+    return value
+
+
+def evidence_batch_limit(evidence):
+    return admitted_batch_limit(getattr(evidence, 'maximum_batch_records', 256))
+
+
 def lines(path, maximum=64 * 1024 * 1024):
     require(path.stat().st_size <= maximum, 'JSONL size bound exceeded')
     def unique(pairs):
@@ -416,7 +426,7 @@ def stored_trace(evidence, trace, binding):
     header, requests = request_rows[0], request_rows[1:]
     budget = {key: header[key] for key in ('configurations', 'starts', 'iterations')}
     require(budget in BUDGETS and type(header['records']) is int and header['records'] == len(requests)
-            and 1 <= len(requests) <= 256 and {row['role'] for row in requests} <= {'colour', 'mask'}
+            and 1 <= len(requests) <= evidence_batch_limit(evidence) and {row['role'] for row in requests} <= {'colour', 'mask'}
             and len({row['role'] for row in requests}) == 1, 'stored bounded request/budget/role contract differs')
     require(lease['admit']['stage'] == BUDGETS.index(budget), 'stored source stage/budget lease differs')
     if resource.get('mode') == BATCH_RESOURCE_MODE:
@@ -452,6 +462,7 @@ class Evidence:
         self.stored_cache = None
         self.resource_cache = None
         self.bundle_root = None
+        self.maximum_batch_records = 256  # Historical and ordinary default.
 
     def named(self, name, fingerprint=None, raw=False):
         require(name in self.paths, 'missing portable role ' + str(name))
@@ -662,7 +673,7 @@ def check_batch(evidence, option, payload, binding):
     _, request_rows, result_rows, receipt = evidence.batch_cache
     header, requests = request_rows[0], request_rows[1:]
     require(header['schema'] == 'troop_dds_fast_bc7_fit_batch/1' and header['pixelOrder'] == 'native-bottom-up-x+4*y'
-            and header['records'] == len(requests) and 1 <= len(requests) <= 256, 'bounded batch input differs')
+            and header['records'] == len(requests) and 1 <= len(requests) <= evidence_batch_limit(evidence), 'bounded batch input differs')
     budget = {k: header[k] for k in ('configurations', 'starts', 'iterations')}
     require(budget in BUDGETS and budget == option['budget'], 'unreviewed/mixed fit budget')
     require(receipt['schema'] == 'troop_dds_corpus_fit_batch_receipt/1' and receipt['inputSHA256'] == input_sha
@@ -1471,11 +1482,12 @@ def batch_upper(policy, unit, batch=None):
     return resource_upper(logical, files, directories, unit, policy['directoryEntryReserveBytes'])
 
 
-def batch_declaration(batch, scope):
+def batch_declaration(batch, scope, *, maximum_records=256):
+    maximum_records = admitted_batch_limit(maximum_records)
     require(type(batch) is dict and set(batch) == {'index', 'recordCount', 'role', 'requestIdsSHA256',
                 'inputMaximumBytes', 'outputMaximumBytes'}
             and type(batch['index']) is int and batch['index'] == scope['usedBatches']
-            and type(batch['recordCount']) is int and 1 <= batch['recordCount'] <= 256
+            and type(batch['recordCount']) is int and 1 <= batch['recordCount'] <= maximum_records
             and batch['role'] == scope['role'] and re.fullmatch('[0-9a-f]{64}', batch['requestIdsSHA256'])
             and all(type(batch[k]) is int and 1 <= batch[k] <= 64 * 1024 ** 2
                     for k in ('inputMaximumBytes', 'outputMaximumBytes'))
@@ -1511,7 +1523,8 @@ def batch_scope_event(row, active, scope, scopes, expected_scopes, header, mutab
     return None
 
 
-def batch_phase_context(row, scope, mutable):
+def batch_phase_context(row, scope, mutable, *, maximum_records=256):
+    maximum_records = admitted_batch_limit(maximum_records)
     phase = row['phase']
     scoped = phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close')
     if not scoped:
@@ -1527,11 +1540,12 @@ def batch_phase_context(row, scope, mutable):
         require(scope['opened'] and not scope['closed'] and mutable and row['batch'] is None, 'scope close outside live cache')
     else:
         require(scope['opened'] and not scope['closed'] and mutable, 'batch lacks live admitted cache scope')
-        batch_declaration(row['batch'], scope)
+        batch_declaration(row['batch'], scope, maximum_records=maximum_records)
 
 
-def batch_protocol_identity(header, requests):
+def batch_protocol_identity(header, requests, *, maximum_records=256):
     """Independent exact worker /1 input and budget-aware output grammar caps."""
+    maximum_records = admitted_batch_limit(maximum_records)
     budget = {k: header[k] for k in ('configurations', 'starts', 'iterations')}
     require(budget in BUDGETS and set(header) == {'schema', 'pixelOrder', 'records', 'configurations', 'starts', 'iterations'}
             and all(type(budget[k]) is int for k in ('starts', 'iterations'))
@@ -1539,10 +1553,10 @@ def batch_protocol_identity(header, requests):
             and all(type(row) is list and len(row) == 3 and all(type(x) is int for x in row) for row in budget['configurations'])
             and header['schema'] == 'troop_dds_fast_bc7_fit_batch/1'
             and header['pixelOrder'] == 'native-bottom-up-x+4*y' and type(header['records']) is int
-            and header['records'] == len(requests) and 1 <= len(requests) <= 256, 'actual batch header/budget count differs')
+            and header['records'] == len(requests) and 1 <= len(requests) <= maximum_records, 'actual batch header/budget count differs')
     stage = BUDGETS.index(budget)
     input_size = len(json.dumps(header, separators=(',', ':')).encode()) + 1
-    output_size = (698, 699, 773)[stage]
+    output_size = ((698, 699, 773) if maximum_records == 256 else (699, 700, 773))[stage]
     identifiers, roles = [], set()
     for request in requests:
         role, identifier = request['role'], request['id']
@@ -1569,7 +1583,7 @@ def batch_trace_lease(evidence, manifest, reference, header, requests):
     require(scope is not None and scope['ended'] and scope['closed']
             and (scope['job'], scope['stage']) == (evidence.generic['jobPrefix'].split('/')[-1], lease['admit']['stage']),
             'archive source/job/scope closure differs')
-    actual, stage = batch_protocol_identity(header, requests)
+    actual, stage = batch_protocol_identity(header, requests, maximum_records=evidence_batch_limit(evidence))
     require({k: lease['admit']['batch'][k] for k in actual} == actual and stage == scope['stage']
             and scope['budget'] == {k: header[k] for k in ('configurations', 'starts', 'iterations')},
             'actual raw request digest/count/caps/budget differ from admitted batch')

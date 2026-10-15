@@ -11,6 +11,30 @@ from pathlib import Path
 from prefix_ledger import _prefix_rows
 from closed_prefix import SOURCE8, SOURCE_COMMIT, RECIPE_SHA, CHANGED_SOURCES, FRESH_SOURCE_COMMIT, FRESH_SOURCE8, ref
 
+def page_batch_limit(guard, recipe, expected=None):
+    """Select only from an independently admitted page authority, never a package."""
+    require = guard.require
+    if expected is None:
+        require('fitBatchLimit' not in recipe, 'ordinary/legacy recipe cannot select larger batches')
+        return 256
+    require(type(expected) is dict and set(expected) == {
+        'origin', 'sourceCommit', 'recipeSHA256', 'sourceBindings', 'sourceExport'}
+        and expected['origin'] in ('historical', 'fresh')
+        and recipe['sourceCommit'] == expected['sourceCommit']
+        and recipe['sourceBindings'] == expected['sourceBindings'],
+        'independently admitted recipe/source tuple required before batch policy')
+    if expected['origin'] == 'historical':
+        require(expected['sourceCommit'] == SOURCE_COMMIT and expected['recipeSHA256'] == RECIPE_SHA
+                and expected['sourceBindings'] == SOURCE8 and 'fitBatchLimit' not in recipe,
+                'historical source69 remains exact absent-field256')
+        return 256
+    require(type(expected['sourceCommit']) is str and expected['sourceCommit'] == FRESH_SOURCE_COMMIT
+            and expected['recipeSHA256'] != RECIPE_SHA and expected['sourceBindings'] == FRESH_SOURCE8
+            and type(recipe.get('fitBatchLimit')) is int and recipe['fitBatchLimit'] == 512,
+            'fresh512 requires genuine independently admitted successor/recipe')
+    return 512
+
+
 def typed_page_source_authority(guard, evidence, proof, recipe, expected):
     """The reviewed caller selects origin; a package cannot choose old authority."""
     require = guard.require
@@ -32,7 +56,7 @@ def typed_page_source_authority(guard, evidence, proof, recipe, expected):
                 and expected['sourceCommit'] == FRESH_SOURCE_COMMIT
                 and expected['recipeSHA256'] != RECIPE_SHA
                 and bindings == FRESH_SOURCE8,
-                'fresh page must use genuine two-source successor')
+                'fresh page must use genuine three-source successor')
     ref(expected['sourceExport'])
     role = evidence.generic.get('sourceExport')
     require(role in evidence.inputs, 'actual export receipt role required')
@@ -44,6 +68,7 @@ def typed_page_source_authority(guard, evidence, proof, recipe, expected):
             and exported['sourceCommit'] == expected['sourceCommit']
             and all(exported['sourceBindings'].get(guard.t.REL + '/conversion/' + name) == pin
                     for name, pin in bindings.items()), 'actual export does not bind exact executed source8')
+    evidence.maximum_batch_records = page_batch_limit(guard, recipe, expected)
     return expected
 
 
@@ -160,6 +185,7 @@ def replay_page(guard, paths, inputs, package, proof, target, item, gates, initi
     require(evidence.generic['jobPrefix'] == 'jobs/' + item['oldSHA256'], 'producer job namespace differs')
     recipe = evidence.read('recipe'); require(inputs[evidence.generic['recipe']]['sha256'] == proof['recipeSHA256'], 'actual recipe binding differs')
     prefix_source_authority(guard, evidence, proof, recipe, gates, historical_before, source_authority)
+    evidence.maximum_batch_records = page_batch_limit(guard, recipe, source_authority)
     if allocated:
         require(resource is not None, 'explicit independently validated resource span required')
         evidence.resource_cache = resource
@@ -180,9 +206,10 @@ def replay_page(guard, paths, inputs, package, proof, target, item, gates, initi
             'scope': 'Typed source/resource dispatch plus unchanged native/pixel helpers; fresh quality and whole-corpus gates remain separate'}
 
 
-def continuation_resource_ledger(guard, path, recipe, expected_bindings, expected_bounds, expected_scopes, *, manifest_sha256, cutoff=None):
+def continuation_resource_ledger(guard, path, recipe, expected_bindings, expected_bounds, expected_scopes, *, manifest_sha256, cutoff=None, source_authority=None):
     """Independent delta replay; never rehash unchanged growing payload per row."""
     require = guard.require
+    maximum_records = page_batch_limit(guard, recipe, source_authority)
     def stamp(path):
         if cutoff is None:
             return guard.stamp(path)
@@ -210,7 +237,10 @@ def continuation_resource_ledger(guard, path, recipe, expected_bindings, expecte
             require(scope is None and not mutable and row['stageScopeId'] is None and row['batch'] is None,
                     'import cannot adopt a cache/fit/batch owner')
         else:
-            guard.batch_phase_context(row, scope, mutable)
+            if maximum_records == 256:
+                guard.batch_phase_context(row, scope, mutable)
+            else:
+                guard.batch_phase_context(row, scope, mutable, maximum_records=maximum_records)
     require(recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3' and recipe.get('resourceMode') == BATCH_RESOURCE_MODE, 'explicit batch recipe/3 required')
     require(path.stat().st_size <= 256 * 1024 ** 2, 'allocated ledger byte cap exceeded')
     files, directories, inventory_sha = {}, set(), None

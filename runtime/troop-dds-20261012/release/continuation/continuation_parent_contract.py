@@ -21,10 +21,11 @@ SOURCE8 = {
     'corpus_resource.py': '4c94b4614e1f5dede38b23ad633a89c6d26b5957328d5319294adbdc4e260764',
     'pipeline.py': 'c1b223ba1a96ef3e7250795987875200d0dc26fc34a85507718e7d18ff89cb71',
     'quality.py': '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'}
-FRESH_SOURCE_COMMIT = '36c60a0d219db9906a139c39e09423a251f0a151'
+FRESH_SOURCE_COMMIT = '5eb143c79c7dc86dc61fe1a6829447ecdd30d315'  # HOLD: genuine conditional512 commit is not yet admitted.
 FRESH_SOURCE8 = {**SOURCE8,
-    'corpus_producer.py': '39ca55b569e60c74075b8cccda646e4c194ebb0fce8a977064313ffc2da8e6ef',
-    'corpus_resource.py': '558c3de90bf44549b98c0ee4540dba5f19cecfe279f4bd73d6b9ad25bd22067a'}
+    'corpus_engine.py': '5be6db6e91ef679154e10289dcb0b2ef6c34feda4ccf32cb21822e170827cccb',
+    'corpus_producer.py': '324bbe2b9b174154950078ea5177f3453a422200ca1ca6ca28cd6312c8897313',
+    'corpus_resource.py': '53573c3ccb1a38110ac5ee5cea43e94b057eca9fb2b8986489c5fe6139a95443'}
 FRESH_KEYS = frozenset(('sourceCommit', 'recipe', 'sourceExport', 'sourceBindings', 'sourceFiles'))
 CONVERSION_PATH = 'runtime/troop-dds-20261012/conversion/'
 COUNTS = {'mapped_paths': 983, 'source_sha_groups': 817, 'failed_source_jobs': 338, 'affected_alias_paths': 407}
@@ -202,7 +203,7 @@ def fresh_authority(expected, read_ref):
             and all(type(pin) is str and re.fullmatch('[0-9a-f]{64}', pin) for pin in bindings.values())
             and bindings == FRESH_SOURCE8
             and type(files) is dict and set(files) == set(SOURCE8),
-            'fresh source8 must match the exact reviewed producer/resource and unchanged six roles')
+            'fresh source8 must match exact reviewed engine/producer/resource and unchanged five roles')
     refs = [fresh['recipe'], fresh['sourceExport']]
     for name, row in files.items():
         reference(row)

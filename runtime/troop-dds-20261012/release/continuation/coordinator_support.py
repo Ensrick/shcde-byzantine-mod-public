@@ -15,10 +15,10 @@ from types import ModuleType
 from closed_prefix import (require, read, digest, relative, ref, path_key,
     validate_structure, historical_source_closure, prefix_phase_span,
     checkpoint_rows, import_bound, recompute_page_gate, SOURCE_COMMIT,
-    SOURCE8, RECIPE_SHA, COUNTS, NATIVE_GUARD_SHA, TRANSACTION_SHA,
+    SOURCE8, RECIPE_SHA, COUNTS, NATIVE_GUARD_SHA, NATIVE_REPLAY_GUARD_SHA, TRANSACTION_SHA,
     FULL_CAPS_SHA, validate_captured_orchestration, is_dual, validate_dual_authorities, page_authority)
 from prefix_ledger import batch_resource_prefix_ledger
-from native_reuse import replay_page, continuation_resource_ledger
+from native_reuse import replay_page, continuation_resource_ledger, page_batch_limit
 from continuation_ledger import ledger_type
 from evidence_capsule import capsule, native_trace_view
 from complete_gates import complete_gates
@@ -108,19 +108,22 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
     recipe_ref = fresh['recipe'] if dual else manifest['recipe']
     source_bindings = fresh['sourceBindings'] if dual else SOURCE8
     producer_ref = fresh['sourceFiles']['corpus_producer.py'] if dual else manifest['producer']
+    replay_guard_ref = manifest['nativeReplayGuard'] if dual else manifest['nativeGuard']
+    replay_guard_sha = NATIVE_REPLAY_GUARD_SHA if dual else NATIVE_GUARD_SHA
     require(args.source_commit == execution_commit and args.recipe_sha256 == recipe_ref['sha256']
             and path_key(args.out) == path_key(manifest['freshOutput'])
             and path_key(args.recipe) == path_key(recipe_ref['path'])
             and path_key(producer.__file__) == path_key(producer_ref['path'])
-            and path_key(guard.__file__) == path_key(manifest['nativeGuard']['path']), 'exact new caller/base identities')
+            and path_key(guard.__file__) == path_key(replay_guard_ref['path']), 'exact new caller/base identities')
     require(pins.fingerprint(producer.__file__) == source_bindings['corpus_producer.py']
             and manifest['nativeGuard']['sha256'] == NATIVE_GUARD_SHA
-            and pins.fingerprint(guard.__file__) == NATIVE_GUARD_SHA, 'fixed captured module file pins')
+            and replay_guard_ref['sha256'] == replay_guard_sha
+            and pins.fingerprint(guard.__file__) == replay_guard_sha, 'fixed captured module file pins')
     require(path_key(guard.t.__file__) == path_key(manifest['transaction']['path'])
             and manifest['transaction']['sha256'] == TRANSACTION_SHA
             and pins.fingerprint(guard.t.__file__) == TRANSACTION_SHA, 'fixed private transaction source')
     for module, sha in ((producer, source_bindings['corpus_producer.py']),
-                        (guard, NATIVE_GUARD_SHA), (guard.t, TRANSACTION_SHA)):
+                        (guard, replay_guard_sha), (guard.t, TRANSACTION_SHA)):
         require(getattr(module, '__capturedSourceSHA256', None) == sha,
                 'outer caller must compile the actual pinned captured source bytes')
     require(admission['limits'] == manifest['limits'] and admission['baseSourceCommit'] == SOURCE_COMMIT
@@ -168,7 +171,8 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
         old_state = historical_state(state, manifest, pins)
     else:
         old_producer, old_state = producer, state
-    state.update(fresh_authority=fresh, historical_state=old_state, historical_producer=old_producer)
+    state.update(fresh_authority=fresh, historical_state=old_state, historical_producer=old_producer,
+        maximum_batch_records=page_batch_limit(guard, state['recipe'], page_authority(manifest, False)))
     state['historical_source_closure'] = historical_source_closure(manifest, old_state, pins)
     jobs = state['plan']['jobs'][:manifest['prefixJobs']]
     declared = manifest['pageProofs']
@@ -273,7 +277,9 @@ def new_ledger(state, output):
                 extra = SHARED_EXTRA if phase == 'shared_tree' else FINAL_EXTRA
                 logical += extra['logicalBytes']; files += extra['fileSlots']; directories += extra['directorySlots']
             return super().admit(phase, logical, files, directories, job, stage, batch)
-    return AllocatedContinuationLedger(output, state['recipe']['diskPolicy'], binding(state), state['allocation_api'])
+    ledger = AllocatedContinuationLedger(output, state['recipe']['diskPolicy'], binding(state), state['allocation_api'])
+    ledger.maximum_batch_records = state['maximum_batch_records']
+    return ledger
 
 
 def current_import_work(caps, policy, outer_origin, clock, work, retain):
@@ -431,7 +437,8 @@ def validation_snapshot(state, output):
                 cutoff = {'bytes': cutoff_bytes, 'sha256': prefix.hexdigest()}
     require(cutoff is not None, 'no settled continuation checkpoint')
     resource = continuation_resource_ledger(guard, path, state['recipe'], binding(state),
-        state['new_bounds'], scopes, manifest_sha256=state['continuation_manifest_sha'], cutoff=cutoff)
+        state['new_bounds'], scopes, manifest_sha256=state['continuation_manifest_sha'], cutoff=cutoff,
+        source_authority=page_authority(state['continuation_manifest'], False))
     prefix_phase_span(resource, state['plan']['jobs'], state['all_proofs'], imports=state['import_certificates'])
     return resource
 
@@ -465,6 +472,7 @@ def final_native_dispatch(state, output, tree):
             source_authority=selected_authority)
         if not imported and not state.get('new_trace_gate_complete'):
             evidence = guard.Evidence(paths, inputs, package)
+            evidence.maximum_batch_records = page_batch_limit(guard, state['recipe'], selected_authority)
             guard.verify_all_batch_traces(evidence, state['recipe'], native_trace_view(fresh))
             evidence.close(); state['new_trace_gate_complete'] = True
     # The source69 complete mapping/frame/raw-alpha checks are replayed against
@@ -509,7 +517,8 @@ def final_native_dispatch(state, output, tree):
 def terminal_dispatch(state, output, tree, corpus):
     producer, guard = state['continuation_producer'], state['continuation_guard']
     resource = continuation_resource_ledger(guard, output / 'RESOURCE_LEDGER.jsonl', state['recipe'], binding(state),
-        state['new_bounds'], state['new_scopes'], manifest_sha256=state['continuation_manifest_sha'])
+        state['new_bounds'], state['new_scopes'], manifest_sha256=state['continuation_manifest_sha'],
+        source_authority=page_authority(state['continuation_manifest'], False))
     admitted = [value['admit'] for value in resource['leases'].values()]
     prefix_phase_span(resource, state['plan']['jobs'], state['all_proofs'],
                       imports=state['import_certificates'], finalizer=True)
