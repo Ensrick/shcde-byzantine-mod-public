@@ -18,6 +18,12 @@ their actual current palette-role materials; original idle surfaces stay present
 but hidden for these dedicated walking banks. Hand/forearm shield and held/stowed
 weapons use measured native bone-parent frames. No cumulative world offsets.
 
+These are dedicated **walking** banks. Old actions and R108 metadata are retained
+as protected source data, not a declaration that they are playable with walking
+garment visibility and prop parents. Select only `Mameluke_R109_presets` here.
+Use the frozen R108 banks for idles; future death/release and bow banks need their
+own explicit gear/visibility lifecycle. Do not export every raw action in a file.
+
 Run `run.ps1 -Script capture.py -Tag capture_1`, then `build.py` and `preview.py`
 with `-Case scale` / `-Case lamellar`, each with a new log tag. Input snapshots
 are retained. Headless Blender4.4, CPU2 for authoring, process-local OptiX for

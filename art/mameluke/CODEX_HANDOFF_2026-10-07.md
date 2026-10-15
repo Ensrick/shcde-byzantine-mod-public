@@ -7,8 +7,14 @@ armor types with both weapon loadouts. Exact scoped approval and verified source
 review hashes: design_r108/AUTHOR_APPROVAL_2026-10-14.json. Historical pending
 R108 receipt/archive text stays frozen. R109 uses current R108 fits and original
 R82/R83 slow gait via fitted R98 carrier, plus actual animated walking barding.
-See design_r109/README.md and case.json. Four native previews are in preparation;
-no fast riding, sprites or game work before this requested review.
+See design_r109/README.md, CURRENT_REVIEW.json and SELF_REVIEW.json. Four complete
+native previews are ready: two angles/full original-time loops per loadout, plus
+six full-model static views and a grip close-up.65 half-frame source/saved checks
+and9 cuff/equipped observations each. All256 loop renders and28 static proofs
+self-reviewed through complete decoded sequences, with exact duplicate second
+cycles checked. No claim of independent/realtime playback inspection. Native and
+review backup is verified. Author verdict pending; no fast riding, sprites or
+game work before this requested review. Original fit/coats/gallery gates remain.
 
 ## Current R108 — idle adoption, 2026-10-14
 

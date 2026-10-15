@@ -18,13 +18,15 @@ for style in ['scale','lamellar']:
                 assert sha(row['path'])==row['sha256'];im=picture(row['path']);ImageDraw.Draw(im).text((7,7),f"{(row['frame']-1)/40:.3f}s",fill='#ddd');images.append(im)
             name=ident+'_'+view+'.gif';images[0].save(OUT/name,save_all=True,append_images=images[1:]+images,duration=[20,30]*32,loop=0,optimize=False,disposal=2)
             with Image.open(OUT/name) as gif:
-                assert gif.n_frames==64;duration=0;sheet=Image.new('RGB',(8*160,8*180),BG);draw=ImageDraw.Draw(sheet)
+                assert gif.n_frames==64;duration=0;sheet=Image.new('RGB',(8*160,8*180),BG);draw=ImageDraw.Draw(sheet);decoded=[]
                 for i in range(gif.n_frames):
-                    gif.seek(i);duration+=gif.info['duration'];image=gif.convert('RGB');image.thumbnail((160,160));x=(i%8)*160;y=(i//8)*180;sheet.paste(image,(x,y));draw.text((x+4,y+160),f'{i%32+1} / loop {i//32+1}',fill='white')
+                    gif.seek(i);duration+=gif.info['duration'];image=gif.convert('RGB');decoded.append(hashlib.sha256(image.tobytes()).hexdigest());image.thumbnail((160,160));x=(i%8)*160;y=(i//8)*180;sheet.paste(image,(x,y));draw.text((x+4,y+160),f'{i%32+1} / loop {i//32+1}',fill='white')
                 assert duration==1600
+                assert decoded[:32]==decoded[32:],'Second complete cycle must be exactly the decoded first cycle'
             sheet.save(OUT/(ident+'_'+view+'_decoded.jpg'),quality=94)
             entry['views'][view]={'file':name,'sha256':sha(OUT/name),'frames':64,'duration_ms':1600,'unique_native_phases':32}
         a=Image.open(OUT/(ident+'_game_decoded.jpg'));b=Image.open(OUT/(ident+'_quarter_decoded.jpg'));pair=Image.new('RGB',(a.width,a.height+b.height),BG);pair.paste(a,(0,0));pair.paste(b,(0,a.height));pair.save(OUT/(ident+'_all_decoded.jpg'),quality=94)
+        unique=Image.new('RGB',(a.width,1440),BG);unique.paste(a.crop((0,0,a.width,720)),(0,0));unique.paste(b.crop((0,0,b.width,720)),(0,720));unique.save(OUT/(ident+'_unique_decoded.jpg'),quality=96)
         for row in [z for z in rows if z['id']==ident and z['stage']=='proof']:
             assert sha(row['path'])==row['sha256'];name=ident+'_'+row['view']+'.jpg';picture(row['path']).save(OUT/name,quality=96);entry['stills'].append({'view':row['view'],'file':name})
         proof=Image.new('RGB',(4*320,2*345),BG);draw=ImageDraw.Draw(proof)
@@ -41,6 +43,14 @@ overview=Image.new('RGB',(4*320,355),BG);draw=ImageDraw.Draw(overview)
 for i,e in enumerate(entries):
     im=Image.open(OUT/(e['id']+'_quarter.jpg'));im.thumbnail((320,320));overview.paste(im,(i*320,30));draw.text((i*320+8,6),e['style']+' / '+e['weapon'],fill='white')
 overview.save(OUT/'overview.jpg',quality=96)
+combined=[]
+for phase in range(32):
+    canvas=Image.new('RGB',(2*320,2*350),BG);draw=ImageDraw.Draw(canvas)
+    for i,e in enumerate(entries):
+        row=picture(O/'frames'/e['id']/('loop_quarter_'+str(phase+1).zfill(3)+'.png'));row.thumbnail((320,320));x=i%2*320;y=i//2*350;canvas.paste(row,(x,y+28));draw.text((x+8,y+7),e['style']+' / '+e['weapon'],fill='white')
+    draw.text((7,682),f'{phase/40:.3f}s',fill='#ddd');combined.append(canvas)
+combined[0].save(OUT/'all_four.gif',save_all=True,append_images=combined[1:]+combined,duration=[20,30]*32,loop=0,optimize=False,disposal=2)
+with Image.open(OUT/'all_four.gif') as gif:assert gif.n_frames==64
 files={p.name:sha(p) for p in OUT.iterdir() if p.is_file()}
 (H/'media_receipt.json').write_text(json.dumps({'review':str(OUT/'index.html'),'entries':entries,'files':files,'presentation':'Native production renders, original time; only alpha composite onto dark background, labels, resizing, GIF and review layout. No model pixel retouching.','author_review':'pending','installed':False},indent=2)+'\n',encoding='utf-8')
 print('Four complete native slow-riding previews:',OUT/'index.html')
