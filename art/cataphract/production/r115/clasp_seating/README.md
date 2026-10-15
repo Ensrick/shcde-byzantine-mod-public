@@ -52,3 +52,7 @@ Refit against that actual surface and retain original hands/actions/cloth.
 The first complete in-game test remains one approved appearance and both
 weapons, followed by cosmetic variant pools. This is a source-art proposal,
 not an installed or game-accepted Cataphract.
+
+## Author verdict2026-10-14
+
+Shown C correction **3D-APPROVED**: “Great, what's next?” Exact native/media and scope are in author_approval.json. Earlier pending text remains historical. Continue source consistency/export preparation; installation and game acceptance remain pending.

@@ -1,0 +1,16 @@
+{
+  "schema": "cataphract_approved_action_updates/1",
+  "date": "2026-10-14",
+  "frozen_inputs": "inputs.json",
+  "updates": {
+    "medium_lance": {
+      "scene": "art/cataphract/production/r115/clasp_seating/_work/native_C/Cataphract_Forward_Flat_Clasp_C.blend",
+      "scene_sha256": "d1f907d30e2a3ce805f8a03623e9987859569a5b702af9ff56a87e49927e87fd",
+      "author_approval": "clasp_seating/author_approval.json",
+      "status": "3D-APPROVED shown current fitting/clasp corrections; original approved motion retained",
+      "scope": "Geometry/clasp update only; first-test appearance/shader/atlas/playback/export gates remain"
+    }
+  },
+  "other_actions": "Original frozen native sources retained until separately prepared/checked; no blanket propagation approval",
+  "game_installation": "UNCHANGED"
+}
