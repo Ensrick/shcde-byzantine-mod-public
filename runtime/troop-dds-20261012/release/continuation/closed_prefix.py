@@ -212,6 +212,29 @@ def validate_structure(manifest):
     return manifest
 
 
+def validate_dual_recipe_policy(old_recipe, recipe):
+    """Only the root-pinned dual recipe may redistribute one stage allowance."""
+    changed = {'sourceCommit', 'sourceBindings', 'controllerSource', 'stageSeconds', 'fullExecution'}
+    require(set(old_recipe) == set(recipe)
+            and all(recipe[name] == value for name, value in old_recipe.items() if name not in changed),
+            'fresh recipe changes quality, fitter, inputs, ranking, resource policy or limits')
+    old_policy, policy = old_recipe['fullExecution'], recipe['fullExecution']
+    require(type(old_policy) is dict and type(policy) is dict
+            and set(old_policy) == set(policy)
+            and all(policy[name] == value for name, value in old_policy.items() if name != 'stageSeconds'),
+            'fresh stage allocation changes another full operator field')
+    require(type(old_recipe['stageSeconds']) is int and old_recipe['stageSeconds'] == 2400
+            and type(old_policy['stageSeconds']) is int and old_policy['stageSeconds'] == 2400
+            and type(recipe['stageSeconds']) is int and type(policy['stageSeconds']) is int
+            and recipe['stageSeconds'] == policy['stageSeconds']
+            and recipe['stageSeconds'] in (2400, 3000),
+            'only consistent integer legacy2400 or approved3000 stage allocation is permitted')
+    require((policy['aggregateFitSecondsPerJob'], policy['jobWorkSeconds'],
+             policy['subjectWorkSeconds'], policy['tailReserveSeconds'], policy['totalSeconds'])
+                == (3600, 4200, 43200, 300, 43500),
+            'original aggregate/job/subject/tail/total allowances must remain exact')
+
+
 def validate_dual_authorities(manifest, admission, pins):
     """Join a root-admitted fresh export without rewriting old source69 inputs."""
     fresh = validate_fresh_structure(manifest)
@@ -242,10 +265,7 @@ def validate_dual_authorities(manifest, admission, pins):
     require(old_recipe['sourceCommit'] == SOURCE_COMMIT and old_recipe['sourceBindings'] == SOURCE8
             and recipe['sourceCommit'] == fresh['sourceCommit']
             and recipe['sourceBindings'] == fresh['sourceBindings'], 'old/new actual recipe source identity differs')
-    changed = {'sourceCommit', 'sourceBindings', 'controllerSource'}
-    require(set(old_recipe) == set(recipe)
-            and all(recipe[name] == value for name, value in old_recipe.items() if name not in changed),
-            'fresh recipe changes quality, fitter, inputs, ranking, resource policy or limits')
+    validate_dual_recipe_policy(old_recipe, recipe)
     return fresh
 
 
