@@ -1,5 +1,10 @@
 # Rawhide Stockpile-square review, quantities 1–48
 
+> **Rejected review:** The author correctly identified that this treated the
+> four native tile images as alternatives instead of adjoining pieces of one
+> pile. Use [`r11`](../r11/README.md), which builds the whole pile and cuts it
+> into four interlocking tile sprites.
+
 This replaces the rejected `r9` bare-ground mockup. Each proposed quantity is
 now **one resource sprite on one native Stockpile-square base**, following the
 structure visible in extracted `tile_goods` sprites. It is an art and layout
