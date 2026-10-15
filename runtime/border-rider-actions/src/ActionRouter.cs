@@ -11,19 +11,36 @@ namespace ByzantineBorderRiderActions
  }
  internal static class ActionRouter
  {
-  internal static int GaitSample(int nativeSlot,bool alternate) => (((nativeSlot%128)/8*2+(alternate?1:0))*13)%32;
+  internal static int GaitSample(int nativeSlot,bool alternate,int samples=32)
+  {
+   if(samples!=32&&samples!=64)throw new ArgumentOutOfRangeException(nameof(samples));
+   // The four-second source has five complete0.8s horse cycles. Invert that
+   // permutation at the bank's actual resolution, rather than assuming32.
+   int gait=(nativeSlot%128)/8*2+(alternate?1:0);
+   return gait*(samples==64?26:13)%samples;
+  }
   // R79 continuous full-body keys: native phases 1..32 map to source key times.
   // Native phase22 is the release; sample18 no longer contains a nocked arrow.
   private static readonly int[] KeyPhases={1,4,9,12,18,21,22,26,28,32};
   private static readonly double[] KeyTimes={0,.27,.66,.82,1.82,2.05,2.20,3.0,3.18,3.875};
-  internal static int ShotSample(int phase)
+  internal static int ShotSample(int phase,double fraction=0,int samples=32)
   {
-   phase=Math.Max(1,Math.Min(32,phase));int i=0;
-   while(i<KeyPhases.Length-2 && phase>KeyPhases[i+1])i++;
-   double t=KeyTimes[i]+(KeyTimes[i+1]-KeyTimes[i])*(phase-KeyPhases[i])/(KeyPhases[i+1]-KeyPhases[i]);
-   return Math.Max(0,Math.Min(31,(int)Math.Round(t*8)));
+   phase=Math.Max(1,Math.Min(32,phase));fraction=Math.Max(0,Math.Min(.999,fraction));
+   double p=phase+fraction,t;
+   // Native aim21 is held.22 is repeated four times; the projectile is created
+   // at its second entry, two of its eight ticks after the phase first appears.
+   // Keep the nocked source frame until then instead of losing it50ms early.
+   if(phase==21||phase==22&&fraction<.25)t=2.05;
+   else if(phase==22)t=2.20+.20*(fraction-.25)/.75;
+   else if(phase==32)t=3.875+.125*fraction;
+   else
+   {
+    int i=0;while(i<KeyPhases.Length-2 && p>KeyPhases[i+1])i++;
+    t=KeyTimes[i]+(KeyTimes[i+1]-KeyTimes[i])*(p-KeyPhases[i])/(KeyPhases[i+1]-KeyPhases[i]);
+   }
+   return Math.Max(0,Math.Min(samples-1,(int)Math.Round(t*samples/4)));
   }
-  internal static bool Try(int file,int horseSlot,int riderSlot,bool alternate,bool selected,double idleSeconds,int aimBand,out Draw draw,double nativeFraction=0)
+  internal static bool Try(int file,int horseSlot,int riderSlot,bool alternate,bool selected,double idleSeconds,int aimBand,out Draw draw,double nativeFraction=0,int shotSamples=32)
   {
    draw=default;if(file!=199 && file!=194 || horseSlot<0 || horseSlot>1455)return false;
    int facing=horseSlot&7;
@@ -32,7 +49,7 @@ namespace ByzantineBorderRiderActions
     // Source aim1 is front-right (+45degrees in model Z); native facing
     // numbers run the other way. E.g. horse3(front), target2(front-right) =>1.
     bool moving=horseSlot<400;int relative=(facing-(riderSlot&7)+8)&7;
-    int sample=file==194?ShotSample((riderSlot-272)/8+1):moving?GaitSample(horseSlot-272,alternate):(horseSlot-944)/8;
+    int sample=file==194?ShotSample((riderSlot-272)/8+1,nativeFraction,shotSamples):moving?GaitSample(horseSlot-272,alternate,shotSamples):Math.Min(shotSamples-1,(int)Math.Floor(((horseSlot-944)/8+Math.Max(0,Math.Min(.999,nativeFraction)))*shotSamples/32));
     draw=new Draw((moving?"moving_aim_":"standing_aim_")+relative,sample,facing);return true;
    }
    if(horseSlot<128)

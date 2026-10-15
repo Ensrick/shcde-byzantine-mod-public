@@ -1,0 +1,7 @@
+FAIL R164 standing_aim_0: rider must remain attached at independent horse-idle/gait phases
+FAIL R164 upper shooting clock must advance independently between native rider keys
+FAIL R164 keep the nocked arrow until actual native phase22 second-entry release
+R164 1/4 focused production selector/pivot checks. Actual atlas tables/anchors; Unity texture loading is a stub.
+Unhandled exception. System.Exception: R164 production regression reproduced: 3
+   at R164Checks.Run(String assets) in <user>\source\repos\shcde-byzantine-mod\runtime\border-rider-actions\checks\R164Checks.cs:line 33
+   at Program.<Main>$(String[] args) in <user>\source\repos\shcde-byzantine-mod\runtime\border-rider-actions\checks\Program.cs:line 3

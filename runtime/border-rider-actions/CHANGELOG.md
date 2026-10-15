@@ -1,5 +1,19 @@
 # Changes
 
+## 0.1.2 source candidate (R164, 2026-10-14; NOT INSTALLED)
+
+Correct independent horse/rider simulation clocks, standing and moving seat
+anchors, native release timing, resolution-aware sampling, and late Preview
+repaint repair before the camera draws. Add bounded assignment diagnostics.
+The corrected exporter isolates lower geometry after frame evaluation; the
+native forward pilot has zero rider pixels in all 512 lower diagnostic frames.
+
+The source build and pilots are not a completed game fix. The full corrected
+29-action bank and variant export remain open. A mandatory layer contract and
+package checks refuse the old failed bank or partial pilots. No new native
+detour, gameplay/state/stat/audio write or game launch is part of this step.
+See correction_r164/README.md for evidence and stated test boundaries.
+
 ## 0.1.1 (2026-10-11)
 
 INSTALLED 2026-10-11 22:44, author verdict pending (receipt

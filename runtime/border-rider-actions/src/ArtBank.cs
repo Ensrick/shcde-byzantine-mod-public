@@ -52,10 +52,11 @@ namespace ByzantineBorderRiderActions
     int phase=AssetContract.Int(p[1]),facing=AssetContract.Int(p[2]);if(phase<0||phase>=t.Phases||facing<0||facing>7||!anchorKeys.Add(p[0]+":"+phase+":"+facing))throw new InvalidDataException("Invalid seat anchor index.");
     t.Anchors[facing][phase]=new Vector2(AssetContract.Float(p[3]),AssetContract.Float(p[4]));
    }
-   foreach(var t in tracks.Values.Where(t=>t.Name.StartsWith("moving_aim_")))
+   foreach(var t in tracks.Values.Where(t=>t.Name.StartsWith("moving_aim_")||t.Name.StartsWith("standing_aim_")))
     for(int f=0;f<8;f++)for(int phase=0;phase<t.Phases;phase++)if(!anchorKeys.Contains(t.Name+":"+phase+":"+f))throw new InvalidDataException("Missing moving-shot seat anchor.");
   }
   private string Dir(string action,int layer)=>Path.Combine(root,action,layer==0?"lower":"upper");
+  internal int Phases(string action)=>tracks[action].Phases;
   internal Loaded Get(string action)
   {
    if(cache.TryGetValue(action,out Loaded l)){l.Used=Time.realtimeSinceStartup;return l;}
@@ -82,8 +83,9 @@ namespace ByzantineBorderRiderActions
   }
   internal Sprite Sprite(Loaded l,int layer,int slot,int lowerPhase)
   {
-   Sprite ordinary=l.Sprites[layer][slot];if(layer==0 || !l.Track.Name.StartsWith("moving_aim_"))return ordinary;
-   int key=slot*32+lowerPhase;if(l.Corrected.TryGetValue(key,out Sprite s))return s;
+   Sprite ordinary=l.Sprites[layer][slot];if(layer==0 || !(l.Track.Name.StartsWith("moving_aim_")||l.Track.Name.StartsWith("standing_aim_")))return ordinary;
+   if(lowerPhase<0||lowerPhase>=l.Track.Phases)throw new ArgumentOutOfRangeException(nameof(lowerPhase));
+   int key=slot*l.Track.Phases+lowerPhase;if(l.Corrected.TryGetValue(key,out Sprite s))return s;
    int upperPhase=slot/8,facing=slot&7;
    Vector2 delta=l.Track.Anchors[facing][lowerPhase]-l.Track.Anchors[facing][upperPhase];
    Row row=l.Track.Rows[layer].First(r=>r.Slot==slot);s=Make(ordinary.texture,row,delta);l.Objects.Add(s);l.Corrected.Add(key,s);return s;

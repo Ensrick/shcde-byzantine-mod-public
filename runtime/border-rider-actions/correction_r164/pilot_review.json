@@ -1,0 +1,76 @@
+{
+  "scope": "Native sprite pilot with actual production ActionRouter counter plans; not installed or full-unit export",
+  "plan": "runtime/border-rider-actions/correction_r164/_work/playback_plan.json",
+  "plan_sha256": "0526b0975d125ab429943a877036f461a82e99dee28e69b0ee94502b76249ff8",
+  "sources": {
+    "moving_aim_0": {
+      "finished_receipt_sha256": "a26d9028b18329bafedf85d75d67e2ac187d033202fb95555ae1252d2800b100",
+      "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_sha256": "b0853ad07b2a965382c274e7eb1415a39886ef8d5172eb90f91505df08150789",
+      "phase_count": 64
+    },
+    "standing_aim_3": {
+      "finished_receipt_sha256": "ff46b08a57f6cffa731eb14b66cce8fa509bf95a7b57642f72a12279294579b4",
+      "facings": [
+        3
+      ],
+      "source_sha256": "ad1886edafb37654aee9aa7a87bcd14be6503db8015fec1b157542943450baab",
+      "phase_count": 64
+    }
+  },
+  "media": [
+    {
+      "file": "runtime/border-rider-actions/correction_r164/moving_aim_0_offset_0.gif",
+      "sha256": "d9ef027bc7fc49243436e4b4247e15afca963794d9ebc110fe46e0acb00ea729",
+      "duration_ms": 1950,
+      "frames": 78
+    },
+    {
+      "file": "runtime/border-rider-actions/correction_r164/moving_aim_0_offset_7.gif",
+      "sha256": "70068230912e4426c665481e7ab9fc983dc43b5da18b9692ea2c9119f735beaf",
+      "duration_ms": 1950,
+      "frames": 78
+    },
+    {
+      "file": "runtime/border-rider-actions/correction_r164/moving_aim_0_offset_17.gif",
+      "sha256": "7e8cbb344ca4e04fc11c688c0886296c55f69efebbfdfbc93392567681758dc7",
+      "duration_ms": 1950,
+      "frames": 78
+    },
+    {
+      "file": "runtime/border-rider-actions/correction_r164/standing_aim_3_offset_0.gif",
+      "sha256": "30b7ce57404c02bbe216428284d38f19797908a9e75c2865a7fa5c11736b71e3",
+      "duration_ms": 1950,
+      "frames": 78
+    },
+    {
+      "file": "runtime/border-rider-actions/correction_r164/standing_aim_3_offset_7.gif",
+      "sha256": "88ca3934da650cb8d4c4d3740901aced315c96e1cd724464d7c02b841b266108",
+      "duration_ms": 1950,
+      "frames": 78
+    },
+    {
+      "file": "runtime/border-rider-actions/correction_r164/standing_aim_3_offset_17.gif",
+      "sha256": "381f904a308610ec81bd7c0acdcc1833a697ea9da7cc0099aba5a1dafde62820",
+      "duration_ms": 1950,
+      "frames": 78
+    }
+  ],
+  "independent_anchor_pairs": 20480,
+  "max_integer_preview_rounding_error_px": 0.7038045133106823,
+  "anchor_check_scope": "Pivot translation math and image coverage only; not3D collision/cloth certification",
+  "upper_pivot_math": "Unity keeps exact fractional anchor offset; GIF rounds nearest native pixel",
+  "team_tint": "Illustrative red applied using actual3D mask; Unity palette/shader remains author QA",
+  "geometry_motion_edits": false,
+  "installed": false,
+  "recipe_sha256": "c68c3eb63452158968224f440e06f24f384dfe9bc3e1bc6267b87a917af6f727"
+}

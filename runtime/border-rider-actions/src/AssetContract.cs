@@ -11,6 +11,15 @@ namespace ByzantineBorderRiderActions
  }
  internal static class AssetContract
  {
+  internal static void VerifyLayerContract(string root)
+  {
+   var entries=new Dictionary<string,string>(StringComparer.Ordinal);
+   foreach(string line in File.ReadAllLines(Path.Combine(root,"layer-contract.tsv")))
+   {var p=line.Split('\t');if(p.Length!=2||entries.ContainsKey(p[0]))throw new InvalidDataException("Invalid corrected layer contract.");entries.Add(p[0],p[1]);}
+   foreach(var pair in new[]{("schema","border-rider-layers-r164/1"),("complete_actions","29"),("isolation","camera-ray-after-evaluation"),("upper_pixels_in_lower","0"),("anchor_families","standing+moving")})
+    if(!entries.TryGetValue(pair.Item1,out string value)||value!=pair.Item2)throw new InvalidDataException("Missing corrected layer proof: "+pair.Item1);
+   if(!entries.TryGetValue("inputs_sha256",out string source)||source.Length!=64||!System.Linq.Enumerable.All(source,c=>c>='0'&&c<='9'||c>='a'&&c<='f'))throw new InvalidDataException("Invalid corrected source-bank hash.");
+  }
   internal static void VerifyHashes(string root)
   {
    var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);

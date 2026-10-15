@@ -1,0 +1,4 @@
+Unhandled exception. System.Exception: FAIL same-identity late Preview repaint cannot leave one fallback layer flickering beside private art
+   at LifecycleChecks.<>c__DisplayClass0_0.<Run>g__Yes|0(Boolean pass, String note) in <user>\source\repos\shcde-byzantine-mod\runtime\border-rider-actions\checks\LifecycleChecks.cs:line 11
+   at LifecycleChecks.Run(String folder) in <user>\source\repos\shcde-byzantine-mod\runtime\border-rider-actions\checks\LifecycleChecks.cs:line 45
+   at Program.<Main>$(String[] args) in <user>\source\repos\shcde-byzantine-mod\runtime\border-rider-actions\checks\Program.cs:line 5

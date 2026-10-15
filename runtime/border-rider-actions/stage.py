@@ -24,10 +24,12 @@ def main():
  run(['dotnet','build',own/'BorderRiderActions.csproj','-c','Release','-v:q','--no-incremental',f'-p:GameDir={game}',f'-p:SourceRevisionId={commit}','-p:ContinuousIntegrationBuild=true',f'-p:PathMap={source}=/_/'],out/'build.txt')
  run(['dotnet','run','--project',own/'checks/Checks.csproj','--',game,'test',own/'assets'],out/'checks-assets.txt')
  run(['dotnet','run','--project',own/'checks/Checks.csproj','--','lifecycle',out/'lifecycle-fixture'],out/'checks-lifecycle.txt')
+ contract=own/'assets/layer-contract.tsv';assert contract.is_file(),'R164 requires the complete corrected bank, not the old failed R138 atlases or a partial proof'
  candidate=out/'candidate';candidate.mkdir();shutil.copytree(own/'assets',candidate/'art');shutil.copyfile(own/'info.json',candidate/'info.json');shutil.copyfile(own/'bin/Release/net481/ByzantineBorderRiderActions.dll',candidate/'ByzantineBorderRiderActions.dll')
  run(['dotnet',R/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll','--game',game,'--plugin',candidate/'ByzantineBorderRiderActions.dll','--native','--quiet','--json',out/'candidate-abi.json'],out/'candidate-abi.txt')
  files={p.relative_to(candidate).as_posix():sha(p) for p in candidate.rglob('*') if p.is_file()}
  preview_hash=(candidate/'art/preview.sha256').read_text().strip();assert preview_hash==sha(game/'BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll')
- plan=dict(schema='border_rider_art_install/1',version='0.1.0',source_commit=commit,built_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),game=str(game),preview_sha256=preview_hash,se_sha256=currency['installedSha256'].lower(),reference_hashes=refs,files=files,source_checks=dict(assets='checks-assets.txt',lifecycle='checks-lifecycle.txt',abi='candidate-abi.json'),acceptance='pending author; no game launch')
+ version=json.loads((own/'info.json').read_bytes())['Version']
+ plan=dict(schema='border_rider_art_install/1',version=version,source_commit=commit,built_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),game=str(game),preview_sha256=preview_hash,se_sha256=currency['installedSha256'].lower(),reference_hashes=refs,files=files,source_checks=dict(assets='checks-assets.txt',lifecycle='checks-lifecycle.txt',abi='candidate-abi.json'),acceptance='pending author; no game launch')
  (out/'plan.json').write_text(json.dumps(plan,indent=2)+'\n');print('STAGED COMMITTED',commit,'files',len(files),'DLL',files['ByzantineBorderRiderActions.dll'])
 if __name__=='__main__':main()

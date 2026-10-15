@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-14",
+  "reviewer": "Sol",
+  "independent_review": false,
+  "scope": "Offline production runtime regression and native sprite pilots; no installation or live acceptance",
+  "approved_sources_preserved": true,
+  "observations": [
+    "All eighteen final aspect-correct decoded whole-action sheets opened: three gait offsets each, moving forward all eight horse facings and standing far-right one horse facing. Draw, held aim, release, recovery covered.",
+    "No second torso/head, gross separation or missing frame observed in these pilots. Pixel audit independently finds zero upper pixels in all 512 forward lower diagnostic images.",
+    "Pivot translation/coverage checks cover 20480 independent sampled lower/upper combinations; these are not arbitrary 3D collision, cloth or other-relative-aim certification.",
+    "Initial layout aspect stretch was caught before presentation; trial media retained in ignored scratch and six final GIFs regenerated with aspect assertions.",
+    "Partial proof metadata and an incomplete standing-anchor lifecycle fixture were caught and retained. Full-grid pack guards and explicit complete fixture now cover those cases."
+  ],
+  "boundaries": [
+    "Simulated Unity texture/MonoMod/native store in lifecycle checks; actual game assemblies read for contracts and production build.",
+    "Native sprite pilots preserve original 3D masks/shadows; review red tint is illustrative, not live palette evidence.",
+    "Only moving aim0 has full 64x8 packed frames; standing aim3 pilot covers64x1, all other corrected actions and full variants still need export.",
+    "Post-camera diagnostics observe sprite assignment survival, not rendered pixels. Full release/export/install/coexistence/author QA remain open."
+  ],
+  "source_hashes": {
+    "runtime/border-rider-actions/src/ActionRouter.cs": "6da7e2bceb00dbd966c436c531ccd5dddf9422d7cce518c2f2c40fed8dad054a",
+    "runtime/border-rider-actions/src/ArtBank.cs": "f5cae1962cc4bdddfea4b0ec0b2fc52d305a50dc25846611ef4610a020a501fe",
+    "runtime/border-rider-actions/src/AssetContract.cs": "101d156db890561fba3aa65f7991d09926cb87888a6d7165225951e089cf074d",
+    "runtime/border-rider-actions/src/Plugin.cs": "dc549481deeb1b850938c5291c8c42be8dd7190d564942354c6282e7b7a0acba",
+    "runtime/border-rider-actions/src/PreviewBridge.cs": "f58befee7f1409fdb95424f7a9c36516a012732647715d6ba21792ec49761369",
+    "art/border_rider/production/r164/render.py": "7f8d1d3952ffdce06e0faf2f0faec3694af797dbfcf4e5ff302092fa73bc1727",
+    "art/border_rider/production/r164/layer_visibility.py": "094995a8c7d82451758aaa290f2d7f28140368a5ba25c2b694a55a7c6a77f5b1",
+    "art/border_rider/production/r164/export_support.py": "6c37ba92ee725055016770cc6a5c6e85a7ebda13cf926a7c2bc140dd0e3ea983",
+    "art/border_rider/production/r164/finish.py": "0d611a76b7c3d3bc80b6007d279581d352520c291a8842bb6940290054f36f28",
+    "art/border_rider/production/r164/pack.py": "6798c7dca556b63870cf72120d9536f18081183e62fb495382055824220080be",
+    "art/border_rider/production/r164/inputs.json": "fefbe33e4448665bd1b66343611bc7d790b46b68ce736038262c22cb56402478",
+    "runtime/border-rider-actions/correction_r164/review_pilot.py": "c68c3eb63452158968224f440e06f24f384dfe9bc3e1bc6267b87a917af6f727",
+    "runtime/border-rider-actions/correction_r164/build_source_candidate.py": "163a8ec28c18ebe3ddfd6fd4314334d9836a2722e86d4452d9a66aa3fe2971a8"
+  },
+  "media_receipt": "pilot_review.json",
+  "pixel_receipt": "pixel_audit.json",
+  "decoded_sheets": {
+    "moving_aim_0_offset_0_decoded_0.jpg": "0b140f15780de4a388377566cbddf18ab4b0db67bbb9cf2f9f30537a6c006124",
+    "moving_aim_0_offset_0_decoded_26.jpg": "f8f1dbb9d875cb6f2e2e8b61e5fef94704555f170c8fd74cf8763d1b674d6832",
+    "moving_aim_0_offset_0_decoded_52.jpg": "a6788b75fbf9967059ddaa9769bf1cdc5164e62d67850148e77dbfed64bb3ff2",
+    "moving_aim_0_offset_17_decoded_0.jpg": "587bd989c62924b46ac91db92fa726f9bcf888bcad18f8f6e5c14cfdc20a8c64",
+    "moving_aim_0_offset_17_decoded_26.jpg": "b3acda97986c54d239f9b0c28c41137bf2ddb18a35552c0ec9f0a014dcbf8b37",
+    "moving_aim_0_offset_17_decoded_52.jpg": "ab20f47438ae6c6fd29c1bde61db9a1a24cfff0d70729d420ae3efd9faaeee59",
+    "moving_aim_0_offset_7_decoded_0.jpg": "efc00ddae9d51aa65360f318ee59f3f106c675ea5c30d569d046010778d07334",
+    "moving_aim_0_offset_7_decoded_26.jpg": "c53c097371cb435f989ed57763663a1d314c48e2e5d4d1d15dcbadf7c2f94e14",
+    "moving_aim_0_offset_7_decoded_52.jpg": "a97e440e33573ce0314c329635d23273e841eaaed0169b99f482852526176c97",
+    "standing_aim_3_offset_0_decoded_0.jpg": "a9886fc64864470dab766a628e110ea596e48b982c5f88f45cda1352a7d02ac9",
+    "standing_aim_3_offset_0_decoded_26.jpg": "cda473b8508c2fc740de3910637a1e2bc645565a46609e0f171c01f4f67def4f",
+    "standing_aim_3_offset_0_decoded_52.jpg": "c2dae3521463797794cc3b4fe8bfcf3f42c652ea52231fa5c53b8345aed3f593",
+    "standing_aim_3_offset_17_decoded_0.jpg": "78c27e004269fa5a14e79125de224cc43d492a963eea09ef0179a8dc05023c9f",
+    "standing_aim_3_offset_17_decoded_26.jpg": "b0cd7da72cdfa11cd609e00b1350ddeda9e0867572cdc79dcccaa877895281e5",
+    "standing_aim_3_offset_17_decoded_52.jpg": "77a305733ad9492c635570626ad5d7525f7d993bd80d9b309b85fecfb8103dde",
+    "standing_aim_3_offset_7_decoded_0.jpg": "8770ac7099cb2f308ac38b258af33c686f32ec51c12efc1d8f588e65d9f94d88",
+    "standing_aim_3_offset_7_decoded_26.jpg": "94d6083c4e2911982dbf5cbe412ba5a95e6735ea7a8ee1a724a63d1268a443db",
+    "standing_aim_3_offset_7_decoded_52.jpg": "21a37b94e68b82db8cabfd394cc10771c75e0cd7540e912bb7a40703344c89a5"
+  },
+  "installed": false,
+  "game_launched": false
+}

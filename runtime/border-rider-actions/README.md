@@ -1,5 +1,18 @@
 # Border Rider R138 in-game art route
 
+**Current source: R164 / 0.1.2 candidate, not installed.** Independent playback,
+seat-pivot and layer-isolation corrections are documented in
+[correction_r164/README.md](correction_r164/README.md). The current live component
+captured there is 0.1.1, with a stale Preview pin and recorded startup refusal.
+The historical R138 description below is not a claim that the corrected bank
+has been exported or installed. Full corrected export and author live QA remain
+open; the regular packager/stager refuses incomplete or old art.
+
+For a source-only committed check, run `correction_r164/atlas_fixture.py --out
+<fresh-fixture>` and `correction_r164/build_source_candidate.py --commit <commit>
+--game <game> --out <fresh-result> --pilot-fixture <fresh-fixture>`. This performs
+no game write. The pilot fixture intentionally has no release marker.
+
 Version0.1.0 is an isolated BepInEx companion for the approved equipped action
 scenes. It leaves the installed Preview, Units, balance, audio, other troops and
 author configs intact. It draws only Preview's saved Border Rider identity, plus

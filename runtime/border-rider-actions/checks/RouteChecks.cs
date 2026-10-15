@@ -46,7 +46,12 @@ internal static class RouteChecks
    Yes(d.Phase>=0&&d.Phase<32,"valid shot/gait phase");
   }
   for(int p0=0;p0<16;p0++)foreach(bool alt in new[]{false,true}){int i=ActionRouter.GaitSample(p0*8,alt);Yes(i*5%32==p0*2+(alt?1:0),"actual sampled lower permutation");}
-  Yes(ActionRouter.ShotSample(21)<=16&&ActionRouter.ShotSample(22)>16,"nocked arrow at aim, absent at release");
+  Yes(ActionRouter.ShotSample(21)<=16&&ActionRouter.ShotSample(22,0)<=16&&ActionRouter.ShotSample(22,.25)>16,"nocked arrow held until native phase22 second entry, absent at release");
+  var timeApi=se.GetType("SHCDESE.API.GameTimeManagerAPI");
+  Yes(timeApi?.Methods.Any(x=>x.Name=="GetElapsedMapTicks"&&x.IsPublic&&!x.IsStatic&&x.ReturnType.FullName=="System.Int32"&&x.Parameters.Count==0)==true,"actual public simulation tick API");
+  using(var unity=ModuleDefinition.ReadModule(Path.Combine(game,"Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll")))
+   foreach(string name in new[]{"onPreCull","onPostRender"})Yes(unity.GetType("UnityEngine.Camera")?.Fields.Any(x=>x.Name==name&&x.IsStatic&&x.IsPublic&&x.FieldType.FullName=="UnityEngine.Camera/CameraCallback")==true,"actual public camera callback "+name);
+  foreach(int samples in new[]{32,64})for(int n=0;n<32;n++)Yes(ActionRouter.GaitSample(n/2*8,n%2!=0,samples)*5%samples==n*(samples/32),"bank-resolution-aware independent gait inverse");
   for(int n=1;n<32;n++)Yes(ActionRouter.ShotSample(n)<=ActionRouter.ShotSample(n+1),"shot clock monotone");
   foreach(int baseSlot in new[]{560,752})for(int f=0;f<8;f++){Yes(ActionRouter.Try(199,baseSlot+23*8+f,baseSlot+23*8+f,false,false,0,0,out Draw d)&&d.Phase==63,"held grounded corpse phase");}
   foreach(int baseSlot in new[]{560,752})
