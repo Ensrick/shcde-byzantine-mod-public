@@ -129,7 +129,7 @@ def main():
             'Approved R40 EEVEE32 cameras/lights/team tints, original materials; no postgrading or model rescale.',
             'All42 visible mesh object IDs (including inherited empty donor placeholders) and full nonempty geometry stay in frame; complete manifest action at30Hz followed by30 actual endpoint hold frames.',
             'For an odd60Hz source-frame span, the endpoint first appears at the next30Hz output sample (up to1/60s quantization); source samples are never retimed. The expected0..282 span has zero quantization.',
-            'Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Greeting left hand intentionally free.',
+            'Every captured body/all4rig pose must match clothprepared source signatures; supporting right-mace mount and original fists/native guards retained. Both hands retain the approved paired carry.',
             'Full saved native replay/integer fullshell body+self audit separately bound. Continuous/half-body/coplanar/containment, cloth naturalness, five native game greeting orders, sprite/export and author acceptance remain pending.',
             'Three sequential root-granted jobs:600second child cap,2CPU/BelowNormal,5.5GiB15second entry and2GiB live reserve unchanged.']
         c.validate_spec(spec); actor_result(spec); source_authorities(spec)
