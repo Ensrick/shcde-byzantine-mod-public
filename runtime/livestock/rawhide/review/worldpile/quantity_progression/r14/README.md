@@ -11,8 +11,9 @@ and composites only transparent foreground hides over them. The source image
 was generated with the built-in imagegen tool using the approved rawhide art
 as a material reference and extracted native stockpile goods for angle and
 lighting. It depicts one whole animal-shaped hide on a thin canvas sheet.
-The imagegen source is `whole_hide_on_canvas_source.png`; the script applies
-only a reproducible foreground lighting grade and scales it to 46 pixels.
+The imagegen source is `whole_hide_on_canvas_source.png` (prompt and references
+in `IMAGEGEN_PROMPT.md`); the script applies only a reproducible foreground
+lighting grade and scales it to 46 pixels.
 
 There are **four stack positions**, one on each native stockpile tile. Each
 holds up to **12 hides**, making **48 total**. Every group of four adds one
