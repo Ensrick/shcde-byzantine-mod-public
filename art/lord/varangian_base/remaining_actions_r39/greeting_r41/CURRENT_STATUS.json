@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_current_status/1",
-  "status": "OPEN / PROVISIONAL / RESOURCE-BLOCKED",
-  "updated_utc": "2026-10-15T01:23:57.870828+00:00",
+  "status": "OPEN / PROVISIONAL / QUEUED_WAITING_MEMORY",
+  "updated_utc": "2026-10-15T01:40:58.577277+00:00",
   "source_commit": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
   "capeless_actor": {
     "path": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
@@ -9,9 +9,9 @@
   },
   "preserved": "G83 save/reopen, G84 selected-pose review and prior approved R40 inspection/R38 walk remain unchanged; greeting is not author-approved.",
   "selected_plan": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
-    "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d",
-    "outcome": "FAILED at retry03; no completed565 aggregate or later selected retry plan"
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R4.json",
+    "sha256": "a4681f1e51403f9fe4140b6e9a32749c75b2a39fab2e093353425fa6c6ce7d77",
+    "outcome": "QUEUED_WAITING_MEMORY; no new native launch at this checkpoint"
   },
   "actual_clean_coverage": {
     "unique_half_phases": 300,
@@ -89,11 +89,11 @@
       {
         "index": 3,
         "freeze": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\FREEZE.json",
-          "sha256": "c7cb60abe13b1c0ada2d8930ea22a450b54e5f21a556f7c428d53af7b63294f4"
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r3\\FREEZE.json",
+          "sha256": "e8ddce60b3291b5b85fe6bc3534065a0f6202005824e560e48f1cdfc4e7fd651"
         },
-        "out": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\output",
-        "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource"
+        "out": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r3\\output",
+        "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r3\\resource"
       },
       {
         "index": 4,
@@ -114,7 +114,7 @@
         "resource_work": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_05\\resource"
       }
     ],
-    "status": "Selected R3 retry03 FAILED on live RAM reserve;04/05 were not launched. No further retry plan selected."
+    "status": "R4 fresh retry03/remainder04/05 queued behind memory readiness; no new native results. Existing clean300 unique/302 actual observations retained."
   },
   "original_chunk03_failure": {
     "preserved": {
@@ -126,21 +126,26 @@
     "driver_r2_exit": 1
   },
   "resources": {
-    "status": "RESOURCE-BLOCKED; no root native child or further retry queued",
+    "status": "Root-authorized read-only readiness wait queued; no new native launch at this checkpoint",
     "root_native_children": 0,
-    "last_owned_minimum_available_ram_gib": 1.967742919921875,
-    "current_available_ram_gib": null,
+    "readiness": {
+      "exec_session": 67108,
+      "available_ram_floor_gib": 6.5,
+      "sustained_seconds": 90,
+      "maximum_wait_seconds": 1800,
+      "next_operator": "Reviewed operatorV2, fresh driver_r4, ROOT_G94_R45 --resume-clean"
+    },
     "unchanged_actor_startup_floor_gib": 5,
     "unchanged_cloth_startup_floor_gib": 6,
     "live_reserve_gib": 2,
     "cpu_threads": 2,
     "priority": "BelowNormal",
-    "policy": "Wait for external capacity change and root direction; do not lower guards, control foreign jobs or select an unrun retry plan as current."
+    "policy": "Keep everything running and wait for memory. Do not interrupt foreign jobs or lower original guards; read-only readiness is separate from actual native caller gates."
   },
   "next_steps": [
-    "Wait for external render queue pause/completion and a confirmed uninterrupted resource window; no native job or next retry is selected.",
-    "Only if root later authorizes, prepare fresh retry03 output/resources plus a fresh selected plan; never relaunch failed R3 paths. Retain clean00/retry01/02 and all failed evidence.",
-    "Complete565 aggregate before fresh greeting cloth, saved audit, three-angle media and author review."
+    "Keep everything running and wait for authorized6.5GiB/90s readiness, max1800s; do not interrupt foreign jobs.",
+    "After readiness, run selected fresh R4 retry03 then04/05 through reviewed operator/original native gates; record actual results separately.",
+    "Complete565 aggregate before fresh greeting cloth/saved audit, complete three-angle media and author review."
   ],
   "complete_actor_receipt": null,
   "fresh_cloth": null,
@@ -175,5 +180,12 @@
     "clean_or_reusable": false
   },
   "next_native_command": null,
-  "future_retry_policy": "No failed R3 freeze is runnable as next. Only after the external render queue is paused/finished and an uninterrupted resource window is confirmed, root may explicitly authorize a fresh retry03 output/resource path and a fresh selected plan. Do not use a momentary RAM spike or automatically retry."
+  "future_retry_policy": "The explicit user directive supersedes the former external-queue-pause requirement. Selected PLAN_RETRY_R4 has fresh retry03 output/resources; no failed R3 rows are reused. Root-authorized readiness wait may start the reviewed serial operator only after its memory condition; native gates remain unchanged.",
+  "failed_selected_plan_r3": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
+    "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d",
+    "outcome": "FAILED at retry03; no completed565 aggregate or later selected retry plan"
+  },
+  "user_directive": "Keep everything running; wait for memory.",
+  "prior_tracker_proof_commit": "4802bcfdee74596564fe874885fec2d3d0642cc8"
 }
