@@ -1,299 +1,259 @@
 {
-  "schema": "lord_greeting_current_status/1",
-  "status": "OPEN / PROVISIONAL / COMPLETE_ACTOR_AND_FRESH_CLOTH_SOLVE; SAVED_AUDIT_IMPORT_FIX",
-  "updated_utc": "2026-10-15T04:29:35.267189+00:00",
-  "source_commit": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
-  "capeless_actor": {
-    "path": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
-    "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+  "schema": "lord_greeting_current_status/2",
+  "template": true,
+  "status": "PROPOSED_COMPLETE_3D_GREETING_PREVIEW; AUTHOR_PENDING",
+  "stage": "THREE_VIEW_PREVIEW_READY_FOR_AUTHOR_REVIEW",
+  "updated_utc": "2026-10-15T05:13:25.763946+00:00",
+  "source_commits": {
+    "motion": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
+    "actor_validation": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
+    "saved_audit_fix": "115bb669c7c16f8e4cc303cc9e2c7567b70ea044"
   },
-  "preserved": "G83 save/reopen, G84 selected-pose review and prior approved R40 inspection/R38 walk remain unchanged; greeting is not author-approved.",
-  "selected_plan": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\PLAN.json",
-    "sha256": "86a32d4c2698ef64e2c7511427feeb1e973f09f7eb79e00651348098d4e23151",
-    "outcome": "All14actualproducersclosed0 andcomplete565aggregationPASS,13exactcontextjoinsPASS. Freshcloth/media/authorpending."
+  "model": {
+    "appearance": {
+      "path": "D:\\CodexArtWork\\Lord_Inspection_Cape_R40\\arm_gold\\build_r2\\Lord_R40_Inspection_Arm_Gold.blend",
+      "sha256": "dd831b45d6faffe68bd80f83342df0ca5d9cb3d6aa95a00931ed56cfd3005d06"
+    },
+    "capeless_motion": {
+      "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+      "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+    },
+    "fresh_caped_candidate": {
+      "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+      "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
+    },
+    "model_and_motion_unchanged": true
   },
-  "actual_clean_coverage": {
-    "unique_half_phases": 565,
-    "index_range": [
-      0,
-      564
-    ],
-    "frame_range": [
-      0,
-      282
-    ],
-    "actual_evaluations": 578,
-    "duplicate_contexts": 13,
-    "clean_jobs": [
-      {
-        "index": 0,
-        "kind": "existing_r45",
-        "owned_indices": [
-          0,
-          99
-        ],
-        "actual_evaluations": 100,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_00\\output\\CHUNK.json",
-          "sha256": "89bf7e6c143d1d0dc114df11ec479e8a35c51f1ac1b3381ab6f2d7c5b45fb393"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_00\\resource\\COMPLETE.json",
-          "sha256": "c137b5a3f4fcfcfe95d840cf9a57606fa4f8431c98b1774a036d8787a4b99d87"
-        }
-      },
-      {
-        "index": 1,
-        "kind": "existing_r45",
-        "owned_indices": [
-          100,
-          199
-        ],
-        "actual_evaluations": 101,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_01_retry_r2\\output\\CHUNK.json",
-          "sha256": "1eec294bcbfbfb2229fe32c32d7ed3b4db8adbbe24c9d4a0902ee52991f5e5c8"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_01_retry_r2\\resource\\COMPLETE.json",
-          "sha256": "f26d12d6433db2ef67bddba4a9a2346f365104320c2a0a11271296ed8cd6e3a2"
-        }
-      },
-      {
-        "index": 2,
-        "kind": "existing_r45",
-        "owned_indices": [
-          200,
-          299
-        ],
-        "actual_evaluations": 101,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_02\\output\\CHUNK.json",
-          "sha256": "d7077e17e9faa2297a444d89f9533eb43483d95b512a1ce4f1fbcb6cce7d69a3"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_02\\resource\\COMPLETE.json",
-          "sha256": "ca1068f06bf42a0930604527cb63bb1428c76de5968eff0aeff62caf8435bdd2"
-        }
-      },
-      {
-        "index": 3,
-        "kind": "existing_r46",
-        "owned_indices": [
-          300,
-          324
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_03_retry_r2\\output\\CHUNK.json",
-          "sha256": "130692619a8e0fed42128245451d1bccfebe14525ac648586840f6de0246cb59"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_03_retry_r2\\resource\\COMPLETE.json",
-          "sha256": "f25c45911d13a7b4d7a398486fda04689a3e8e5ff47e2600a3e5c704a5eff07b"
-        }
-      },
-      {
-        "index": 4,
-        "kind": "existing_r46",
-        "owned_indices": [
-          325,
-          349
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_04\\output\\CHUNK.json",
-          "sha256": "96ddc8d009d06a47a501a05771d8704d2219ed053071110b8838f4921f1ffc82"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_04\\resource\\COMPLETE.json",
-          "sha256": "f54a3f9023e6feea707de8e8d3c3ce41cf1548f981a175eac67fa5c0a2586582"
-        }
-      },
-      {
-        "index": 5,
-        "kind": "existing_r46",
-        "owned_indices": [
-          350,
-          374
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_05\\output\\CHUNK.json",
-          "sha256": "0214897dcf392391dfc3767d821ce406552f5265e90e88a5d3053492c00e1fad"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_05\\resource\\COMPLETE.json",
-          "sha256": "8638a7625169c56303362775a41ee7ae4590f046e29b92f3578838b848de8fa5"
-        }
-      },
-      {
-        "index": 6,
-        "kind": "existing_r46",
-        "owned_indices": [
-          375,
-          399
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_06\\output\\CHUNK.json",
-          "sha256": "cf19289bf58b6c0ab67f1685b5b44cddadc27a1ec8e0183962031a51269ba5fd"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_06\\resource\\COMPLETE.json",
-          "sha256": "9d986b9b63702924325436bfd16faba73642ac6ef77844c3c983e642ac4acfb5"
-        }
-      },
-      {
-        "index": 7,
-        "kind": "new_r47",
-        "owned_indices": [
-          400,
-          424
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_07\\output\\CHUNK.json",
-          "sha256": "0a1fdc023ab977acb803aabe17a3c97d87c5bd1afe31aa1136aca4900ee452f2"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_07\\resource\\COMPLETE.json",
-          "sha256": "bec86cd33a63ee470fb3cc15e4f98637ac1349d7cc27453fc5f38cbfca77a22d"
-        }
-      },
-      {
-        "index": 8,
-        "kind": "new_r47",
-        "owned_indices": [
-          425,
-          449
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_08\\output\\CHUNK.json",
-          "sha256": "1843030fac69b3f93060c96fe1c6409abdfe897a5ef614f03af565d9abc8d699"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_08\\resource\\COMPLETE.json",
-          "sha256": "ce2583e7e6d40bc691743b84babd755a8f1253435c5c8ab4ecc88d9822d43cdf"
-        }
-      },
-      {
-        "index": 9,
-        "kind": "new_r47",
-        "owned_indices": [
-          450,
-          474
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_09\\output\\CHUNK.json",
-          "sha256": "c85619204d6d9451807acd946da7be55a7cd9ebc1fd2d2831b2863b15e58127b"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_09\\resource\\COMPLETE.json",
-          "sha256": "82cca81bde511468df5c3da5ad5d9b795420094a45ebe99b50a23888f3d9fd6e"
-        }
-      },
-      {
-        "index": 10,
-        "kind": "new_r47",
-        "owned_indices": [
-          475,
-          499
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_10\\output\\CHUNK.json",
-          "sha256": "f041e0c87fd64c35ea778bb7655bf54cca7a02428bd02aa19e49cf2a7bb107ba"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_10\\resource\\COMPLETE.json",
-          "sha256": "dc5d62ea27f4416107f0269c78581e601fa6dcf8f8308ed7be5bd0a7f2cc9cca"
-        }
-      },
-      {
-        "index": 11,
-        "kind": "new_r47",
-        "owned_indices": [
-          500,
-          524
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_11\\output\\CHUNK.json",
-          "sha256": "9e80e5257555b6ccb03447dc12939300eea1ca79421b61302fd83aaed0ffcee0"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_11\\resource\\COMPLETE.json",
-          "sha256": "9f5e4c170cd652454bbc44d87bd22bab16fa9c7898e3f5e11f4a7eedd4f8103e"
-        }
-      },
-      {
-        "index": 12,
-        "kind": "new_r47",
-        "owned_indices": [
-          525,
-          549
-        ],
-        "actual_evaluations": 26,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_12\\output\\CHUNK.json",
-          "sha256": "9a683a2619bad1928ec9a9010ecc14aa9f79f9b5c0777f7bf92206c971f6c683"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_12\\resource\\COMPLETE.json",
-          "sha256": "b5b20806e83593ac6b57967d412967c29c3a7e7e5d50222f7078c40fd311c6f9"
-        }
-      },
-      {
-        "index": 13,
-        "kind": "new_r47",
-        "owned_indices": [
-          550,
-          564
-        ],
-        "actual_evaluations": 16,
-        "chunk": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\output\\CHUNK.json",
-          "sha256": "29cb8b2bbfe52a9b98cfe13984fd785e4d33a3721cc4698832d679670d1c1d55"
-        },
-        "resource": {
-          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_13\\resource\\COMPLETE.json",
-          "sha256": "1a9d690cac71613151656a5ee75cfb2255063a1bb0f577405a3d19dd0e6af64d"
-        }
-      }
-    ]
+  "clock": {
+    "frame_start": 0,
+    "frame_end": 282,
+    "fps": 60,
+    "fps_base": 1
   },
-  "remaining": {
-    "indices": [],
-    "chunks": [],
+  "completed": {
+    "actor": {
+      "receipt": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
+        "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
+      },
+      "clean_jobs": 14,
+      "unique_half_phases": 565,
+      "actual_evaluations": 578,
+      "exact_context_joins": 13,
+      "failed_witness_reuse": false
+    },
     "fresh_cloth": {
-      "freeze": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\FREEZE.json",
-        "sha256": "42b69bbcfbc3409582493d290ceeda34b327542bc305fce9e5c7da577f2ce05d"
+      "status": "FRESH_SOLVE_AND_SCOPED_SAVED_AUDIT_COMPLETE",
+      "candidate": {
+        "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+        "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
       },
-      "stage": "prepare and fresh solve actual native/caller0; saved audit failed import before geometry evaluation; new isolated shim in progress",
-      "active_exec_session": null
+      "prepare_receipt": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_prepare\\COMPLETED.json",
+        "sha256": "7a04e7b5b01b4cb2cb0a1a1626482e19954f22d650ea9fa258145da27890c939"
+      },
+      "solve_receipt": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\COMPLETED.json",
+        "sha256": "48e867b8836c4b1bd8f71c410344619ba039a237417fc97a5f81b77c038e80c7"
+      },
+      "solve_freeze": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json",
+        "sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d"
+      },
+      "saved_audit": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\RESULTS.json",
+        "sha256": "04b34e4fb2130ffb501e2bd7b6a8399257d054fca610637ba9d0fea205f36617"
+      },
+      "cloth_packet": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\FINAL_PHYSICS_PACKET.json",
+        "sha256": "e4eb99c1946b404c764a7fc67cfe250c0b169c9d6a2bbd7681d63adf205fe4f0"
+      },
+      "failed_saved_audit": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_v1_dispatch\\COMPLETED.json",
+        "sha256": "87ef0e78b4f339edc594dbb895a164d2c39ebc02a3500ea83a9b5d849ef26684"
+      },
+      "import_failure_preservation": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\saved_cloth_audit_import_failure_v1\\PRESERVED.json",
+        "sha256": "113bf78ad22ef8085bc7b9be44e546324f2b21793764fbd31763f35c0f7616e0"
+      },
+      "r48_candidate_fix": {
+        "status": "ACTUAL_SAVED_AUDIT_COMPLETE_NATIVE_AND_CALLER_ZERO",
+        "source_commit": "115bb669c7c16f8e4cc303cc9e2c7567b70ea044",
+        "actual_freeze": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\FREEZE.json",
+          "sha256": "3caa3a998c1c355c1cc35ca8c99d59d0c50a8e5db7c0906a73bcb08789478bf2"
+        },
+        "actual_completion": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\COMPLETED.json",
+          "sha256": "0d4a05df189a85d8eb9cbe91e467d5b9e9b0117f209ff951ce008c71e97eeddb"
+        },
+        "actual_audit": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\RESULTS.json",
+          "sha256": "04b34e4fb2130ffb501e2bd7b6a8399257d054fca610637ba9d0fea205f36617"
+        },
+        "no_new_solve_or_model_change": true
+      },
+      "borrowed_inspection_or_walk_cache_allowed": false,
+      "coverage": {
+        "native_samples": 403,
+        "raw_review_range": [
+          120,
+          402
+        ],
+        "body_frame_range": [
+          0,
+          282
+        ],
+        "fps": 60,
+        "review_duration_seconds": 4.7,
+        "raw_half_integer_replay_samples": 565,
+        "actual_body_frames": 283,
+        "actual_self_frames": 283,
+        "physical_surface_phase_observations": 11037,
+        "total_body_crossings": 0,
+        "total_nonadjacent_self_crossings": 0,
+        "max_raw_replay_error_m": 1.2644054553268208e-07,
+        "max_pin_error_m": 5.964222016621837e-08,
+        "captured_static_categories": [
+          "meshes",
+          "bindings",
+          "armatures",
+          "actions",
+          "materials"
+        ],
+        "rehashed_phase_receipts": 283
+      },
+      "scope_limit": "Previously captured compact static schemas, integer actor/full2mm-body/nonadjacent-self contacts and declared linear half replay. No continuous/half-body/coplanar/containment/new native half-step/pixel/author or game certificate."
     },
-    "complete_media": null,
-    "source_archive": "Privateknownselectionready; actualfullsourcecheckpointpending",
-    "author_approved": false,
-    "export_ready": false
+    "media": {
+      "status": "ACTUAL_COMPLETE_THREE_VIEW_PREVIEW_ROOT_AND_PEER_CHRONOLOGICAL_IMAGE_REVIEW_COMPLETE_AUTHOR_PENDING",
+      "overview": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\overview_v1\\OVERVIEW.json",
+        "sha256": "aa7384b4c7d9ffdfff48c60f94e57ef0c4eb84af28f04bb8745c0ccaba6c946c"
+      },
+      "movie": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\overview_v1\\Lord_Greeting_Cloak_Three_Angles.mp4",
+        "sha256": "84c2e3f95129f29b5ba5fb20a72057470f5ef1575332fb5416e9f3f8101c35e2"
+      },
+      "report_inventory": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\FINAL_REFS.json",
+        "sha256": "886d6d36e613125de37d0b4cb5e9337ee3c482dc550de2865d82c016bb48e2cb"
+      },
+      "reports": {
+        "media_front_quarter_closed": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1_dispatch\\COMPLETED.json",
+          "sha256": "0cc89f3d208fdc020dce991d9daa23915352254776462c352db204685c264bfa"
+        },
+        "media_front_quarter_media": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_front_quarter_v1\\review\\MEDIA.json",
+          "sha256": "7b8fbbe9f20dc350a231d6b5a58ab7eebd00aa15d6e605d9d4298ebeee462a6f"
+        },
+        "media_rear_quarter_closed": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_rear_quarter_v1_dispatch\\COMPLETED.json",
+          "sha256": "e0e80ace5ca299cb956cd3634431e5425472c0599c2c3880258e6efa07dba178"
+        },
+        "media_rear_quarter_media": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_rear_quarter_v1\\review\\MEDIA.json",
+          "sha256": "540231f13a8425f0e993dc047d7d6f9836e6b3607aa353d00bf01c5017c03c53"
+        },
+        "media_right_side_closed": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_right_side_v1_dispatch\\COMPLETED.json",
+          "sha256": "e1e5c6ecb685ccd927776715ebf4c3d609b03ba0bdca60aa0cb0d5fca465024b"
+        },
+        "media_right_side_media": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\caped_greeting_right_side_v1\\review\\MEDIA.json",
+          "sha256": "016ee66fb83fcc869dac80c9927f386eb2bb9e97d3605db0ea6df5502b651c52"
+        },
+        "media_overview": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\overview_v1\\OVERVIEW.json",
+          "sha256": "aa7384b4c7d9ffdfff48c60f94e57ef0c4eb84af28f04bb8745c0ccaba6c946c"
+        },
+        "media_root_visual": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\root_visual_review\\REVIEW.json",
+          "sha256": "45492ef67915ba2657fb51249d259a6aa3775b3ebd8b762ea7e69d9fae26bf37"
+        }
+      },
+      "root_visual_review": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\root_visual_review\\REVIEW.json",
+        "sha256": "45492ef67915ba2657fb51249d259a6aa3775b3ebd8b762ea7e69d9fae26bf37"
+      },
+      "peer_visual_review": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\reviews\\media_pixel_review_v1\\FINAL_PIXEL_REVIEW.json",
+        "sha256": "6e192b34d0bfea67bc14a012bed7f28b6f2927c9261882fba6bf5c065db80b32"
+      },
+      "review_method": "Chronological native/decoded contact-sheet images and selected full-resolution frames; no actual real-time playback claimed.",
+      "actual_realtime_playback": false,
+      "native_unique_view_frames": 426,
+      "decoded_component_frames": 513,
+      "overview_panels": 513,
+      "decoded_frames_per_view": 171,
+      "source_action_seconds": 4.7,
+      "movie_seconds": 5.7,
+      "fps": 30,
+      "endpoint_hold_frames": 30,
+      "limitations": [
+        "Review used chronological decoded sheets and selected native full-resolution frames, not real-time video playback.",
+        "Gesture is very restrained and may read as an attentive idle; author must judge whether it communicates greeting clearly.",
+        "Broad shoulder mantle shape and quiet cloth motion preserve the current model; no new model acceptance is inferred.",
+        "No sprite/eight-facing/native game cadence or in-game acceptance."
+      ]
+    },
+    "source_checkpoint": {
+      "status": "COMPLETE_COMMITTED_SOURCE_CHECKPOINT_AND_EXACT_COMMITTED_BLOB_RESTORE",
+      "manifest": {
+        "path": "art/lord/varangian_base/remaining_actions_r39/greeting_r41/source_checkpoint/actual_r48_v1/MANIFEST.json",
+        "sha256": "616f6d14110442729996da13feb8520efd3a5b2855405b990854258e64ad441a"
+      },
+      "application_source_files": 137,
+      "archive_recovery_tools": 4,
+      "repo_source_files_total": 141,
+      "authority_json_payloads": 33,
+      "report_json_payloads": 81,
+      "total_payloads": 255,
+      "external_or_asset_inputs_excluded": 2697,
+      "restoration_proof": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\RECOVERY_TEST_R48_V1.json",
+        "sha256": "a1dd67a8c1a341f200e5b19c65efa30b32cc57d96a454722686a59ce3480e4ce"
+      },
+      "ready_metadata": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\ACTUAL_SOURCE_CHECKPOINT_READY_R48_v1.json",
+        "sha256": "6e74881509f3e820b22df17855bfa1309d52525c18281f428ab4d974784bf267"
+      },
+      "commit": "6df8da2f7eb63757f3548b2c9b08142076d47846",
+      "post_commit_verification": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\committed_readback_r48_v1\\POSTCOMMIT_READBACK.json",
+        "sha256": "0c505be73ebe81279a2cd6be85a8e897c8e1bb020e5da2ea8d52eda9e62e5ef6"
+      },
+      "scope": "Selected text/source/receipts and reversible path bindings only. External native/assets/dense geometry/individual CHUNK payloads/full media inputs must be separately preserved and hash-verified. Not standalone project/runtime restoration or author acceptance.",
+      "commit_owned_paths": 265,
+      "committed_blob_paths_exact": 265,
+      "archive_committed_files": 261,
+      "root_recovery_tools_committed": 4,
+      "committed_copy_payloads_restored_exactly": 255,
+      "committed_copy_crlf_files_exact": 163,
+      "committed_copy_python_syntax_checks_recorded": 122,
+      "committed_copy_expected_refusals": 3
+    }
   },
-  "original_chunk03_failure": {
-    "preserved": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_chunk03_startup_failure_v1\\PRESERVED.json",
-      "sha256": "3c37599863b7ddf055597128eb90b62e1f5c144ed2a0ce9c6c88a144ac7c44c5"
+  "author_review": {
+    "status": "PENDING; UNACCEPTED",
+    "report": null,
+    "accepted": false,
+    "question": "Does the restrained torso/head address communicate greeting clearly enough, and does the cloak move naturally?"
+  },
+  "history": {
+    "previous_tracker_bytes": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\final_docs_preparation_r2\\CURRENT_STATUS_BEFORE_PROPOSAL.json",
+      "sha256": "20ee569b195824d8b881edf71c7122b362b85361ad5ee1f9e291073a98906377"
     },
-    "startup_bound_seconds": 300,
-    "native_launches": 0,
-    "driver_r2_exit": 1
+    "retained_saved_audit_import_failure": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\saved_cloth_audit_import_failure_v1\\PRESERVED.json",
+      "sha256": "113bf78ad22ef8085bc7b9be44e546324f2b21793764fbd31763f35c0f7616e0"
+    },
+    "note": "Historical failures remain failed and retained in their exact preservation records. No failed physical witnesses are reused; no historical partial coverage is current coverage."
   },
   "resources": {
-    "status": "No active root native job. Leave foreign jobs running; wait for original admission gate.",
-    "exec_session_at_checkpoint": null,
+    "user_direction": "Keep everything running; wait for memory.",
     "actor_floor_gib": 5,
     "cloth_floor_gib": 6,
     "startup_sustained_seconds": 15,
@@ -301,317 +261,35 @@
     "live_reserve_gib": 2,
     "cpu_threads": 2,
     "priority": "BelowNormal",
-    "user_direction": "Keep everything running; wait for memory",
-    "foreign_jobs_controlled": false
+    "foreign_jobs_controlled": false,
+    "greeting_native_queue_at_checkpoint": "Complete; no further greeting native work required to present this preview."
   },
-  "next_steps": [
-    "Fix saved-audit module shadowing without changing the successful actor/model/cloth sources.",
-    "Run the full saved-file audit under unchanged resource gates.",
-    "Render and review the complete greeting from three approved camera angles; author verdict remains pending."
+  "limitations": [
+    "Review used chronological decoded sheets and selected native full-resolution frames, not real-time video playback.",
+    "Gesture is very restrained and may read as an attentive idle; author must judge whether it communicates greeting clearly.",
+    "Broad shoulder mantle shape and quiet cloth motion preserve the current model; no new model acceptance is inferred.",
+    "No sprite/eight-facing/native game cadence or in-game acceptance."
   ],
-  "complete_actor_receipt": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
-    "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
-  },
-  "fresh_cloth": {
-    "solve_freeze": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json",
-      "sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d"
-    },
-    "candidate": {
-      "path": "D:/CodexArtBackups/lord-varangian/greeting_r41/greeting_r41/Lord_R39_greeting_r41_Cape.blend",
-      "sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df"
-    },
-    "prepare_and_solve": "actual clean native/caller0",
-    "saved_audit": "failed import; no model/physics correction needed"
-  },
-  "final_media": null,
+  "selection_enabled": false,
+  "runtime_selection_enabled": false,
   "author_accepted": false,
+  "source_author_approved": false,
+  "movie_author_approved": false,
   "export_ready": false,
-  "failed_witness_reuse": false,
-  "latest_retry03_failure": {
-    "resource": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r3\\resource\\COMPLETE.json",
-      "sha256": "60f3ec4ea34bf102ffe4b23c36cbb198a9e1b16a18739648ae591b2b7e851a93"
-    },
-    "driver": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_driver_r4\\STATUS.json",
-      "sha256": "4e0df9e0b1855fec777355e1e84f05b0f2c70084c733260b2280ae0a127a5df9"
-    },
-    "preserved": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_r3_reserve_failure_v1\\PRESERVED.json",
-      "sha256": "a99dfef3bc5df73f40533894f7e57f384834ce869851b14b597bd6878a86cdf5"
-    },
-    "handoff": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_r3_reserve_failure_v1\\RESUME_HANDOFF.md",
-      "sha256": "67439557d28e9d4774592a70b7886501eaf8ebeb294d352031cdbec91ea40fd8"
-    },
-    "native_launches": 1,
-    "native_seconds": 379.43700000000536,
-    "caller_seconds": 430.17200000000594,
-    "minimum_available_ram_gib": 1.9844284057617188,
-    "termination": "Owned original Popen child only; available RAM below2GiB reserve",
-    "partial_observed_rows": 101,
-    "partial_critical_rows": 101,
-    "first_global_index": 299,
-    "last_global_index": 399,
-    "clean_or_reusable": false,
-    "accepted_or_reused": false
-  },
-  "next_native_command": null,
-  "future_retry_policy": "Keep other work running and wait for memory under unchanged original gates. Never relaunch failed output/resource paths or reuse failed witnesses; preserve any failed attempt and prepare a fresh same-domain member only through explicit root direction.",
-  "failed_selected_plan_r3": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
-    "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d",
-    "outcome": "FAILED at retry03; no completed565 aggregate or later selected retry plan"
-  },
-  "user_directive": "Keep everything running; wait for memory.",
-  "prior_tracker_proof_commit": "4802bcfdee74596564fe874885fec2d3d0642cc8",
-  "stage": "SAVED_AUDIT_IMPORT_CORRECTION",
-  "failed_selected_plan_r4": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R4.json",
-    "sha256": "a4681f1e51403f9fe4140b6e9a32749c75b2a39fab2e093353425fa6c6ce7d77",
-    "outcome": "FAILED G94/PLAN4 at retry03R3 live2GiB reserve; no active native or queue; retained as historical selection only"
-  },
-  "historical_retry03_failures": [
-    {
-      "resource": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource\\COMPLETE.json",
-        "sha256": "2eb7175856c1848f3b711b0a7e994d5ae279bb9b2485129ff8c1d0deb08c5a8a"
-      },
-      "driver": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_driver_r3\\STATUS.json",
-        "sha256": "54df70089e07e6274d7f066e13133592741adcd1ae59421508ee1daae8e24cc5"
-      },
-      "preserved": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\PRESERVED.json",
-        "sha256": "7aa48ba399bb0f94d381c17c026ea657529793ca63a56b0bbc8f16d8e12f4bc7"
-      },
-      "handoff": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\RESUME_HANDOFF.md",
-        "sha256": "d2f72bc77f8a1b66a09ad821515841cc450977d915de54827f0e6599c42c8314"
-      },
-      "native_launches": 1,
-      "native_seconds": 60.10899999999674,
-      "caller_seconds": 95.18699999999808,
-      "minimum_available_ram_gib": 1.967742919921875,
-      "termination": "Owned original Popen child only; available RAM below2GiB reserve",
-      "partial_observed_rows": 14,
-      "partial_critical_rows": 13,
-      "clean_or_reusable": false
-    }
+  "installed": false,
+  "next": [
+    "Show the completed three-angle movie and obtain the author verdict.",
+    "Keep native game timing, sprites, integration, export and installation separate/open."
   ],
-  "proposed_r46_partition": {
-    "status": "PROPOSED_ONLY; implementation/independent review in progress, no actual freeze/source acceptance",
-    "builder": "lord_calm_walk_r39",
-    "independent_reviewer": "cape_weight_diagnosis_r37",
-    "source_commit": null,
-    "source_freeze": null,
-    "retained_clean_jobs": 3,
-    "retained_unique_owned_phases": 300,
-    "retained_actual_evaluations": 302,
-    "new_jobs": 11,
-    "new_owned_phases": 265,
-    "new_actual_evaluations": 276,
-    "total_jobs": 14,
-    "total_unique_owned_phases": 565,
-    "total_actual_evaluations": 578,
-    "total_duplicate_contexts": 13,
-    "new_owned_size": 25,
-    "last_owned_size": 15,
-    "new_domains": [
-      {
-        "index": 3,
-        "owned_indices": [
-          300,
-          324
-        ],
-        "context_index": 299,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 4,
-        "owned_indices": [
-          325,
-          349
-        ],
-        "context_index": 324,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 5,
-        "owned_indices": [
-          350,
-          374
-        ],
-        "context_index": 349,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 6,
-        "owned_indices": [
-          375,
-          399
-        ],
-        "context_index": 374,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 7,
-        "owned_indices": [
-          400,
-          424
-        ],
-        "context_index": 399,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 8,
-        "owned_indices": [
-          425,
-          449
-        ],
-        "context_index": 424,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 9,
-        "owned_indices": [
-          450,
-          474
-        ],
-        "context_index": 449,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 10,
-        "owned_indices": [
-          475,
-          499
-        ],
-        "context_index": 474,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 11,
-        "owned_indices": [
-          500,
-          524
-        ],
-        "context_index": 499,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 12,
-        "owned_indices": [
-          525,
-          549
-        ],
-        "context_index": 524,
-        "actual_evaluations": 26,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      },
-      {
-        "index": 13,
-        "owned_indices": [
-          550,
-          564
-        ],
-        "context_index": 549,
-        "actual_evaluations": 16,
-        "status": "PROPOSED_NOT_FROZEN_OR_LAUNCHED"
-      }
-    ],
-    "model_candidate": {
-      "path": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
-      "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+  "git_local_recovery": {
+    "scope": "repository-local Git only",
+    "previous_core_longpaths": null,
+    "actual_core_longpaths": "true",
+    "evidence": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\git_longpaths\\APPLIED.json",
+      "sha256": "89aebbd9fdf87be7f3c839e63e0ec340d2bf18221cb0fb1301c02ddd63b30250"
     },
-    "existing650_bindings": "Unchanged and preserved; no R46 input closure or native result asserted",
-    "failed_witness_reuse": false
-  },
-  "validation_source_commit": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
-  "previous_failed_plan": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R4.json",
-    "sha256": "a4681f1e51403f9fe4140b6e9a32749c75b2a39fab2e093353425fa6c6ce7d77",
-    "outcome": "FAILED G94/PLAN4 at retry03R3 live2GiB reserve; no active native or queue; retained as historical selection only"
-  },
-  "proposed_partition": {
-    "status": "CODE REVIEWED/COMMITTED; ACTUAL PLAN FROZEN; NATIVE RESULTS PENDING",
-    "total_jobs": 14,
-    "existing_clean_jobs": 3,
-    "new_jobs": 11,
-    "unique_phases_target": 565,
-    "actual_with_contexts_target": 578,
-    "contexts": 13
-  },
-  "latest_actual_failure": {
-    "outcome": "FAILED native actual physical classifier; no capacity termination",
-    "case": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07",
-    "native_seconds": 51.5,
-    "minimum_available_gib": 8.537818908691406,
-    "partial_observations": 23,
-    "partial_critical_rows": 23,
-    "complete_chunk": false,
-    "failed_rows_reused": false,
-    "preserved_sha256": "b4243be4cc1bb1d4abeda15a0dd04de9d5cd04e644e8df44a5f4df0cdf7a134b",
-    "failed_global_index": 421,
-    "failed_source_frame": 210.5,
-    "finding": "Two float32BVH candidates strictly disjoint in sampled binary64 geometry; exacthelper correction in separateR47, no grip/model/tolerance change"
-  },
-  "contact_correction_scope": {
-    "candidate_unchanged": true,
-    "helper": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750",
-    "fresh_native_member07": {
-      "index": 7,
-      "kind": "new_r47",
-      "owned_indices": [
-        400,
-        424
-      ],
-      "actual_evaluations": 26,
-      "chunk": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_07\\output\\CHUNK.json",
-        "sha256": "0a1fdc023ab977acb803aabe17a3c97d87c5bd1afe31aa1136aca4900ee452f2"
-      },
-      "resource": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\chunk_07\\resource\\COMPLETE.json",
-        "sha256": "bec86cd33a63ee470fb3cc15e4f98637ac1349d7cc27453fc5f38cbfca77a22d"
-      }
-    },
-    "previously_failed421_violations": 0,
-    "exact_separation_proofs_at421": 2,
-    "actual_old_new399_dictionary_exact": true,
-    "full565_actor": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
-      "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
-    },
-    "fresh_cloth": null,
-    "complete_media": null,
-    "author_approved": false
-  },
-  "complete_actor": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
-    "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
-  },
-  "complete_actor_boundary_proof": {
-    "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\BOUNDARY_AGGREGATE.json",
-    "sha256": "0acfae0944c9ac774a1fb9e8cd4caf3f6b7ad3938fbb6f287e193a196284f1d2"
-  },
-  "latest_saved_audit_failure": {
-    "resource": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_v1_dispatch\\COMPLETED.json",
-    "native_exit": 1,
-    "caller_exit": 1,
-    "reason": "core run_saved_audit imports free_memory from shadowing greeting dispatch",
-    "art_geometry_evaluated": false,
-    "source_changes": false
+    "rollback": "git config --local --unset core.longpaths",
+    "global_or_game_changes": false
   }
 }

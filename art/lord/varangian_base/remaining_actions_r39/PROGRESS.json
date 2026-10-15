@@ -25,33 +25,112 @@
     },
     {
       "action": "Greeting troops",
-      "state": "OPEN / PROVISIONAL / RESOURCE-BLOCKED. Current R40 model and paired-carry scene03bb/G83/G84 unchanged. R45 clean00/retry01/02 cover300 unique half-phases0..149.5 (302 actual including2 contexts); full565 is incomplete. Selected R3 retry03 was stopped via its original handle after60.109s when available RAM fell1.967743GiB below2GiB reserve (caller95.187s,1 native launch);04/05 not launched. Failure7aa48ba3 preserved with14 partial rows/13 critical rows, not clean or reusable. No further retry selected or queued until external capacity changes. Fresh cloak, complete three-angle preview and author approval/export remain OPEN.",
+      "state": "OPEN; COMPLETE_3D_GREETING_PREVIEW_AUTHOR_PENDING.14 clean jobs565unique/578actual/13exactjoins, ACTOR977119df and unchanged03bb paired carry. Fresh cloth+scoped R48 audit04b34 native/caller0; packet e4eb99c1/caped33a653e0. All three movie views complete84c2e3f9; root45492ef6 and peer6e192b34 chronological-image review complete, no realtime playback claim. Subtle gesture may read as idle. Thin137-source checkpoint6df8da2f/manifest616f6d14 and committed-blob restore0c505be7 complete; author/native timing/sprites/export/install OPEN.",
       "owner": "lord_greeting_r41",
-      "candidate": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
-      "candidate_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
-      "candidate_scope": "PROVISIONAL; not full validated actor or export-ready",
-      "evidence": "greeting_r41/CURRENT_STATUS.json",
-      "reserve_failure": "greeting_r41/G85_RESERVE_STOP.md",
+      "candidate": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\greeting_r41\\Lord_R39_greeting_r41_Cape.blend",
+      "candidate_sha256": "33a653e0f7a7cdc5f7f09f0e72eb700a66ffadb1def141708245525b967e81df",
+      "candidate_scope": "COMPLETE_3D_GREETING_PREVIEW; AUTHOR_PENDING",
+      "capeless_reference": {
+        "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+        "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+      },
+      "completed_actor_receipt": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\aggregate_r1\\ACTOR.json",
+        "sha256": "977119df1cab4f1868d12ae0ebdd00f7f09973c26d3df04e8f67777e8f6e1008"
+      },
       "validation_plan": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
-        "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d"
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_r1\\PLAN.json",
+        "sha256": "86a32d4c2698ef64e2c7511427feeb1e973f09f7eb79e00651348098d4e23151"
       },
-      "current_startup_failure": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_chunk03_startup_failure_v1\\PRESERVED.json",
-        "sha256": "3c37599863b7ddf055597128eb90b62e1f5c144ed2a0ce9c6c88a144ac7c44c5"
+      "fresh_cloth_prepare": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_prepare\\COMPLETED.json",
+        "sha256": "7a04e7b5b01b4cb2cb0a1a1626482e19954f22d650ea9fa258145da27890c939"
       },
+      "fresh_cloth_solve": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\COMPLETED.json",
+        "sha256": "48e867b8836c4b1bd8f71c410344619ba039a237417fc97a5f81b77c038e80c7"
+      },
+      "solve_freeze": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json",
+        "sha256": "592d8728ce0810f13f60d48e3631eff12fb147add8b0d8eccbe4c4d44a4e4a1d"
+      },
+      "saved_audit_failure": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\saved_cloth_audit_import_failure_v1\\PRESERVED.json",
+        "sha256": "113bf78ad22ef8085bc7b9be44e546324f2b21793764fbd31763f35c0f7616e0"
+      },
+      "r48_candidate_fix_status": "ACTUAL_SAVED_AUDIT_COMPLETE_NATIVE_AND_CALLER_ZERO",
+      "evidence": "greeting_r41/REVIEW.json",
       "source_case": "greeting_r41/CASE.md",
-      "current_resource_failure": {
+      "historical_resource_failure": {
         "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r45_retry03_reserve_failure_v1\\PRESERVED.json",
         "sha256": "7aa48ba399bb0f94d381c17c026ea657529793ca63a56b0bbc8f16d8e12f4bc7"
       },
-      "failed_selected_plan": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\PLAN_RETRY_R3.json",
-        "sha256": "2ab8f2ec23e07a0d77c61c847e832359780aec18676b34bab3027e16b0f7d33d"
+      "author_accepted": false,
+      "export_ready": false,
+      "installed": false,
+      "saved_cloth_audit": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1\\RESULTS.json",
+        "sha256": "04b34e4fb2130ffb501e2bd7b6a8399257d054fca610637ba9d0fea205f36617"
       },
-      "driver_resource": {
-        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r45_r1\\chunk_03_retry_r2\\resource\\COMPLETE.json",
-        "sha256": "2eb7175856c1848f3b711b0a7e994d5ae279bb9b2485129ff8c1d0deb08c5a8a"
+      "saved_cloth_audit_resource": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\saved_audit_r48_v1_dispatch\\COMPLETED.json",
+        "sha256": "0d4a05df189a85d8eb9cbe91e467d5b9e9b0117f209ff951ce008c71e97eeddb"
+      },
+      "fresh_cloth_packet": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\cloth_r1\\FINAL_PHYSICS_PACKET.json",
+        "sha256": "e4eb99c1946b404c764a7fc67cfe250c0b169c9d6a2bbd7681d63adf205fe4f0"
+      },
+      "media_overview": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\overview_v1\\OVERVIEW.json",
+        "sha256": "aa7384b4c7d9ffdfff48c60f94e57ef0c4eb84af28f04bb8745c0ccaba6c946c"
+      },
+      "review_movie": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\overview_v1\\Lord_Greeting_Cloak_Three_Angles.mp4",
+        "sha256": "84c2e3f95129f29b5ba5fb20a72057470f5ef1575332fb5416e9f3f8101c35e2"
+      },
+      "root_visual_review": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\media\\root_visual_review\\REVIEW.json",
+        "sha256": "45492ef67915ba2657fb51249d259a6aa3775b3ebd8b762ea7e69d9fae26bf37"
+      },
+      "peer_visual_review": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\reviews\\media_pixel_review_v1\\FINAL_PIXEL_REVIEW.json",
+        "sha256": "6e192b34d0bfea67bc14a012bed7f28b6f2927c9261882fba6bf5c065db80b32"
+      },
+      "source_checkpoint": {
+        "status": "COMPLETE_COMMITTED_SOURCE_CHECKPOINT_AND_EXACT_COMMITTED_BLOB_RESTORE",
+        "manifest": {
+          "path": "art/lord/varangian_base/remaining_actions_r39/greeting_r41/source_checkpoint/actual_r48_v1/MANIFEST.json",
+          "sha256": "616f6d14110442729996da13feb8520efd3a5b2855405b990854258e64ad441a"
+        },
+        "application_source_files": 137,
+        "archive_recovery_tools": 4,
+        "repo_source_files_total": 141,
+        "authority_json_payloads": 33,
+        "report_json_payloads": 81,
+        "total_payloads": 255,
+        "external_or_asset_inputs_excluded": 2697,
+        "restoration_proof": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\RECOVERY_TEST_R48_V1.json",
+          "sha256": "a1dd67a8c1a341f200e5b19c65efa30b32cc57d96a454722686a59ce3480e4ce"
+        },
+        "ready_metadata": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\ACTUAL_SOURCE_CHECKPOINT_READY_R48_v1.json",
+          "sha256": "6e74881509f3e820b22df17855bfa1309d52525c18281f428ab4d974784bf267"
+        },
+        "commit": "6df8da2f7eb63757f3548b2c9b08142076d47846",
+        "post_commit_verification": {
+          "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\archive\\final_selection_r47_known_r1\\committed_readback_r48_v1\\POSTCOMMIT_READBACK.json",
+          "sha256": "0c505be73ebe81279a2cd6be85a8e897c8e1bb020e5da2ea8d52eda9e62e5ef6"
+        },
+        "scope": "Selected text/source/receipts and reversible path bindings only. External native/assets/dense geometry/individual CHUNK payloads/full media inputs must be separately preserved and hash-verified. Not standalone project/runtime restoration or author acceptance.",
+        "commit_owned_paths": 265,
+        "committed_blob_paths_exact": 265,
+        "archive_committed_files": 261,
+        "root_recovery_tools_committed": 4,
+        "committed_copy_payloads_restored_exactly": 255,
+        "committed_copy_crlf_files_exact": 163,
+        "committed_copy_python_syntax_checks_recorded": 122,
+        "committed_copy_expected_refusals": 3
       }
     },
     {
@@ -100,7 +179,7 @@
   "author_review": "Original R38 model/carry and complete R40 equipped inspection are3D-approved. Other remaining action, native timing and export scopes remain pending.",
   "updated_utc": "2026-10-15T03:06:45.705601+00:00",
   "failure_record": "All failed metadata/API/donorcleanup, numerical/contact, reserve stops and strict native guide failures retained. Lean source-authority actual7.9s refused sequence/rigidbody context before0phases. Death30Hz/60Hz mismatch and current-equipped floor problems remain explicit open blockers, not hidden by old body approval.",
-  "native_queue": "Actual R46 planf604700f selects original clean00/retry01/02 plus11 new25-owned-phase jobs(last15). First new member03 submitted; start later members only after preceding actual clean exit. No failed100phase retry queued, no new native completion claimed.",
+  "native_queue": "Greeting actor, fresh cloth, saved audit and all three native media jobs complete; no further greeting native job queued by this checkpoint. Thin137-source checkpoint6df8da2f/manifest616f6d14 and committed-blob restore0c505be7 complete. Present movie84c2e3f9 for author review; keep native game timing/export/install false and all other work running under original guards.",
   "resource_state": "Keep everything running; wait for memory. R46 retains original actor5GiB/15s/300s startup/live2GiB/CPU2/BelowNormal/1200s bounds. G94 failed at1.9844284GiB after379.437s; preservationa99dfef3 retains186 files/650unchanged inputs. All101 failed observations/critical rows are excluded. No foreign work paused or controlled.",
   "attack_mapping_findings": "Old helper wrist frames differ from the neutral current arm rig. Coherent position/axis mapping, actual cup-relative grasp and original independent axial mace slide are required. Mathematical closed grip does not establish safe geometry or a convincing complete strike",
   "source_checkpoints": [
@@ -153,7 +232,7 @@
     "native_lease": "No root native active or waiter after G56 closure."
   },
   "fresh_cape_preparation": "Calm/rest entry capture V3 reviewed after finaldeadline correction; offlineonly, nofactoryimport/geometrycapture/simulation. Sanitized exact21-original checkpoint67789e7337; native and peractionsolve/pixels remainpending.",
-  "current_focus": "R46 smaller greeting checks reviewed and committed1504ff39; actual planf604700f frozen. Same03bb/R40 paired-carry model and G83/G84 preserved. First new member03 submitted under original guards; no new clean completion claimed at checkpoint. Existing3 clean R45 producers retain300 unique/302 actual. Full565 target across14 jobs (578 actual/13 contexts), fresh cloak and complete three-angle author preview remain OPEN.",
+  "current_focus": "Lord greeting complete3D preview for author review:14clean jobs565unique/578actual/13joins, ACTOR977119df; unchanged03bb/current model. Fresh cloth and R48 scoped saved audit04b34 native/caller0; packet e4eb99c1/caped33a6. Three-view movie84c2e3f9/root45492ef6/peer6e192b34 chronological-image QA complete; not realtime playback. Thin137-source checkpoint6df8da2f/manifest616f6d14 and committed-blob restore0c505be7 complete; subtle greeting author verdict/native timing/export/install OPEN.",
   "current_walk": "CURRENT_WALK.json",
   "combined_reel_rejected": {
     "path": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4",
