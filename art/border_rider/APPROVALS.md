@@ -30,3 +30,6 @@ Author: "That's good, approved! What work remains?" Approves the shown complete 
 ## 2026-10-14 - R163 other-action equipment review approved
 
 Author: "Those look good, approved. Let's fix the horse/rider timing and sprite layering next so we don't get the flickering or double rider in-game." Shown complete fitted-case thrusts, cheer, both deaths and reused rest/attentive/lift/riding equipment are 3D-approved at this review scope. Exact source/media and preserved R163 commit: [approval receipt](review/other_actions_check_r163/approval.json). No new motion, fitting or physics claim; native clocks/layers, full variants/export/install and live acceptance remain OPEN. R164 source/pilots are separate and not installed. Claude remains general unit owner.
+## 2026-10-14 - R164 shown paired-sprite pilot accepted
+
+Author: "Looks pretty good, next?" Accepts the displayed complete moving-forward paired native-sprite playback at gait offset7 across eight horse facings. Exact shown GIF/hash/source and limited scope: [receipt](production/r165/pilot_approval.json). Other R164 counter movies remain self-review evidence, with prior 3D action approvals preserved. Full29-action base export now queued separately; this is not installation or game acceptance. Six coats/round patterns, joins and author live verdict remain OPEN; Claude general ownership retained.

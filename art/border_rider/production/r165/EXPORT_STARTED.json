@@ -1,0 +1,35 @@
+{
+  "schema": "border-rider-r165-export-started/1",
+  "captured_utc": "2026-10-15T01:46:33.660213+00:00",
+  "producer_commit": "fe6698ec14",
+  "runtime_source_commit": "16d9c4a60fe231ed0af1e8df45c24d7e883ba77b",
+  "progress_snapshot": {
+    "schema": "border-rider-r165-progress/1",
+    "worker_pid": 32012,
+    "started_utc": "2026-10-15T01:44:51.577563+00:00",
+    "source_commit": "16d9c4a60fe231ed0af1e8df45c24d7e883ba77b",
+    "completed_actions": [
+      "moving_aim_0"
+    ],
+    "processes": [],
+    "expected_actions": 29,
+    "expected_phase_facing_pairs": 13736,
+    "installed": false,
+    "state": "running",
+    "child_pid": 300,
+    "updated_utc": "2026-10-15T01:46:33.182818+00:00",
+    "stage": "moving_aim_1/raw",
+    "completed_phase_facing_pairs": 512,
+    "log": "art/border_rider/production/r165/_work/logs/moving_aim_1_raw.txt",
+    "stage_started_utc": "2026-10-15T01:44:57.057096+00:00",
+    "elapsed_stage_seconds": 96.1,
+    "available_memory_bytes": 4680921088,
+    "stage_min_available_memory_bytes": 3566366720
+  },
+  "raw_files_in_current_action": 532,
+  "state_is_dated_snapshot": true,
+  "current_progress": "art/border_rider/production/r165/_work/progress.json",
+  "current_stdout": "art/border_rider/production/r165/_work/worker_stdout.txt",
+  "installed": false,
+  "game_launched": false
+}
