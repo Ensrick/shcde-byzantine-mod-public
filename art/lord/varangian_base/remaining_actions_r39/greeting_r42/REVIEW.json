@@ -1,0 +1,125 @@
+{
+  "schema": "lord_r42_unarmed_greeting_review/1",
+  "status": "COMPLETE_THREE_ANGLE_REVIEW_DRAFT; AUTHOR_NATIVE_EXPORT_GAME_PENDING",
+  "date": "2026-10-15",
+  "direction": [
+    "Hide the mace for the entire greeting; do not invent a sheath or handoff.",
+    "Begin upright and confident, fists/hands resting at both hips.",
+    "Look over the right shoulder with the shoulders and torso turning together.",
+    "Bring both hands outward with open palms facing up, as if saying I do not know.",
+    "Look and turn toward the right again while addressing the right with the hands.",
+    "Return both hands to the hips; in the last second casually twist the shoulders and briefly look right again."
+  ],
+  "meaning_of_right": "Character anatomical right",
+  "clock": {
+    "frame_start": 0,
+    "frame_end": 432,
+    "fps": 60,
+    "fps_base": 1
+  },
+  "source": {
+    "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r41\\paired_actor_r1\\Lord_R41_Greeting_Capeless.blend",
+    "sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad"
+  },
+  "capeless_actor": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\actor_v7_keys_diagnostic\\Lord_R42_Unarmed_Greeting_Diagnostic.blend",
+    "sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf"
+  },
+  "caped_actor": {
+    "path": "D:\\CodexArtBackups\\lord-varangian\\greeting_r42\\greeting_r42\\Lord_R39_greeting_r42_Cape.blend",
+    "sha256": "fac1ca8116a77e95a35fbbff6b62d674f01f335fa962cb442514d4c9b3950d26"
+  },
+  "actor_receipt": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\actor_v8_verify\\ACTOR.json",
+    "sha256": "83bb445c037376525759b1b7cd9e3f3414f0891147d396500d91bf63ab3b36bc"
+  },
+  "saved_arm_review": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\saved_motion_v3_links\\RESULTS.json",
+    "sha256": "579f9d568d0a667e4f82c08d953eb316ab064834956d5c00036ca66e82590f73"
+  },
+  "arm_scope": "433 integer+432 half samples under original R26/R28, source-hand, neutral-wrist and original-link checks. Global FK discrepancy measured only; old checker failures preserved.",
+  "preserved": "Approved raw meshes, UVs, weights, materials, skeleton rest, original actions/native bounds. Mace hidden and human-source fingers open only in this separate greeting.",
+  "body_contact_scope": "Seven producer phases sampled only; no complete actor-to-actor continuous contact certificate.",
+  "fresh_cloth": {
+    "prepare": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\cloth\\cloth_r1\\dispatch_prepare\\COMPLETED.json",
+      "sha256": "e75d3aeeaaeba4e0769c043219e388a74dd6eb579485aaad55debd0eb59947e2"
+    },
+    "solve": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\cloth\\cloth_r1\\dispatch_solve\\COMPLETED.json",
+      "sha256": "5ca22885bf58a36d83659deafd012ca50d0997d250ba68ddb4d4686ecb3fbde2"
+    },
+    "solve_freeze": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\cloth\\cloth_r1\\dispatch_solve\\SOLVE_FREEZE.json",
+      "sha256": "9b50d19ff010f98bab4a6a9f60486d317b925e31499103760558544221488819"
+    },
+    "audit": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\cloth\\cloth_r1\\saved_audit\\RESULTS.json",
+      "sha256": "75465d9ed4d50d67d3f5b1475c58e1c56dd2aeda8853d01474af588286c78e36"
+    },
+    "native_samples": 553,
+    "selected": [
+      120,
+      552
+    ],
+    "integer_body_frames": 433,
+    "self_frames": 433,
+    "replay_integer_half_samples": 865,
+    "physical_surface_phase_observations": 16454,
+    "body_crossings": 0,
+    "nonadjacent_self_crossings": 0,
+    "max_replay_error_m": 1.2644054553268208e-07,
+    "max_pin_error_m": 5.994039701766196e-08,
+    "scope": "Previously captured compact static schemas, integer actor/full2mm-body/nonadjacent-self contacts and declared linear half replay. No continuous/half-body/coplanar/containment/new native half-step/pixel/author or game certificate."
+  },
+  "render_receipt": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\final_caped_motion_v1\\RENDER.json",
+    "sha256": "354dc81ef1fd7d17fe1474f480cd276fd698063ab2347f36f02c4b45ceb28f29"
+  },
+  "media_receipt": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\final_caped_motion_v1_media\\MEDIA.json",
+    "sha256": "7d8bed157bf20a2c5c16f73c5df0125489c1601a38a0144ed9926d8dd0ec8600"
+  },
+  "video": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\final_caped_motion_v1_media\\Lord_Unarmed_Greeting_Three_Angles.mp4",
+    "sha256": "41ff3c2b77680e3e0efca8510ea44729b3a1ac19579b2af55db2c6ba5169d4c7",
+    "bytes": 704985
+  },
+  "views": [
+    "front_quarter",
+    "rear_quarter",
+    "right_side"
+  ],
+  "source_times": 217,
+  "actual_seconds": 7.233333333333333,
+  "root_visual": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\reviews\\final_root_visual\\REVIEW.json",
+    "sha256": "5bd0b1a5ac2f1c34ddfc6aa703c61b6fe9a49fb451315a63b39088e0f5b53c65"
+  },
+  "peer_visual": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\reviews\\final_peer_visual\\REVIEW.json",
+    "sha256": "2835eeeea9de00d8419349bb4d07c39aa2330c31bccc98b2d7943bb5dae40a85"
+  },
+  "review_method": "Chronological decoded contact sheets and selected actual native frames; no real-time playback claimed.",
+  "original_global_fk_failure": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\saved_motion_v2_diagnostic\\RESULTS.json",
+    "sha256": "9bf65113eade06e2954cf63168da592e85216b7cc7b06aa0de659610d4c0bbf7"
+  },
+  "original_fk_diagnostic": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\saved_motion_v2_diagnostic\\FK_DIAGNOSTIC.json",
+    "sha256": "7adf1637db9c8ac17adb194b6fcc7f2ad3918d7a943bf5a67c9d70ea74d99493"
+  },
+  "link_check_regression": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\saved_motion_v3_links_offline_v1\\REGRESSION.json",
+    "sha256": "474d14380a1a398956201670e66048dac2c99d1b2c1b97ed599b84fcf376bd55"
+  },
+  "previous_idle_suitable": "greeting_r41/REVIEW.json",
+  "author_accepted": false,
+  "export_ready": false,
+  "installed": false,
+  "limits": [
+    "Author must judge timing, gesture and cloak visually.",
+    "No continuous or half-body/coplanar/containment cloth certificate.",
+    "Native48-pose/five-order timing, eight facings, sprites and game integration remain open."
+  ]
+}

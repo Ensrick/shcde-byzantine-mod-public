@@ -1,0 +1,42 @@
+{
+  "schema": "lord_greeting_r42_case/1",
+  "status": "IN_PROGRESS_UNARMED_FULL_BODY_GREETING",
+  "request_date": "2026-10-15",
+  "source_scene": "D:/CodexArtBackups/lord-varangian/greeting_r41/paired_actor_r1/Lord_R41_Greeting_Capeless.blend",
+  "source_sha256": "03bb307c939d519e7c86ad53e0ffaeddaca6e5599d6db91d7cffb4a5997b2dad",
+  "human_source": "art/shared_humanoid/assets/UAL1_Standard.glb",
+  "human_source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "donor_clip": "Idle_Talking_Loop",
+  "reference": "art/lord/native_greeting_comparison/REVIEW.json",
+  "meaning_of_right": "The character's anatomical right, not the viewer's right.",
+  "direction": [
+    "Hide the mace for the entire greeting; do not invent a sheath or handoff.",
+    "Begin upright and confident, fists/hands resting at both hips.",
+    "Look over the right shoulder with the shoulders and torso turning together.",
+    "Bring both hands outward with open palms facing up, as if saying I do not know.",
+    "Look and turn toward the right again while addressing the right with the hands.",
+    "Return both hands to the hips; in the last second casually twist the shoulders and briefly look right again."
+  ],
+  "review_clock_proposal": {"seconds": 7.2, "fps": 60, "start": 0, "end": 432},
+  "allowed_changes": [
+    "New whole-body greeting actions with full-body source motion and coordinated goal adjustments.",
+    "Mace hidden only in the separate greeting candidate.",
+    "Original finger bones may follow bounded human-authored open-hand poses for this greeting only.",
+    "Fresh cloak simulation for the new action after body motion is convincing."
+  ],
+  "protected": [
+    "Approved model meshes, topology, skin weights, UVs, materials, proportions and source rest skeleton.",
+    "Native shoulder, elbow, pronation, no-stretch and neutral-wrist guards.",
+    "Original R40/R41 and other actions, including closed fists and paired mace carry."
+  ],
+  "review_gates": [
+    "Whole motion and recovery, not only isolated endpoints; actual arms and armor enabled.",
+    "Opening uses original skin/rig and human source poses, with only an action-specific finger constraint exception.",
+    "Right/left direction measured from named shoulders; feet and lower-body support checked.",
+    "Complete source/model preservation, saved action readback, actual equipped clearance sampling and multi-angle visual review.",
+    "Native48pose/five-order mapping remains separate from the first complete3D motion review."
+  ],
+  "author_accepted": false,
+  "export_ready": false,
+  "installed": false
+}

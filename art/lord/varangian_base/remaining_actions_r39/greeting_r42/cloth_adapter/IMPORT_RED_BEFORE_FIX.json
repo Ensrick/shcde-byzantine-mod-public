@@ -1,0 +1,12 @@
+{
+  "schema": "lord_r42_cloth_bootstrap_import_red/1",
+  "status": "EXPECTED RED: initial native bootstrap sibling import fails in a fresh isolated process",
+  "baseline_source": "\"\"\"Root-only native entry; this file never dispatches a child itself.\"\"\"\nfrom pathlib import Path\nimport sys\n\nfrom case_common import install, case_from_freeze, stage_source, preload_core_dispatch, PIPE\n\n\ndef main():\n    stage, freeze = sys.argv[-2], Path(sys.argv[-1])\n    if stage not in ('prepare', 'solve', 'saved_audit'):\n        raise ValueError('Explicit native stage required')\n    c = install(case_from_freeze(freeze))\n    if stage == 'saved_audit':\n        core = preload_core_dispatch()\n        c.require(core.c is c, 'R48 core dispatch/contract identity differs')\n    import native_common, completed_output\n    c.require(Path(native_common.__file__).resolve() == (PIPE / 'native_common.py').resolve()\n              and Path(completed_output.__file__).resolve() == (PIPE / 'completed_output.py').resolve(),\n              'Original native/output helper identity differs')\n    if stage != 'saved_audit':\n        c.validate_freeze(c.read(freeze))\n    from verify_model import verify\n    verify(c, stage)\n    recipe, text = stage_source(stage)\n    exec(compile(text, str(recipe), 'exec'), {'__name__': '__main__', '__file__': str(recipe)})\n\n\nif __name__ == '__main__':\n    main()\n",
+  "baseline_source_sha256": "d8d13a90139fd784f69d08b70d2563d28d1422048c8cc529288fec13dd70274c",
+  "probe_scope": "Actual source text, fresh isolated Python no site/CWD path, __main__ disabled. No Blender/bpy/native import or stage execution.",
+  "returncode": 1,
+  "stderr": "Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"<r42-bootstrap-import-probe>\", line 5, in <module>\r\nModuleNotFoundError: No module named 'case_common'\r\n",
+  "stderr_sha256": "65864abea5e30c8f0ab0eed76bb9cb3b2e9d008f060bb55b60eb7add73b6383f",
+  "native_launches": 0,
+  "cases_created": 0
+}

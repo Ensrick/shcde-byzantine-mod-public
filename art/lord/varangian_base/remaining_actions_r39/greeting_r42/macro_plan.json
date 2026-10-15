@@ -1,0 +1,63 @@
+{
+  "schema": "lord_r42_directed_whole_pose_plan/1",
+  "fps": 60,
+  "seconds": 7.2,
+  "frame_start": 0,
+  "frame_end": 432,
+  "coordinate_frame": {
+    "origin": "Actual midpoint of the original native arm rig's two upperarm heads at source frame0",
+    "axes": "R=normalized anatomical right-shoulder minus left-shoulder projected horizontally; U=world Z; F=U cross R. The measured source has R=-X,F=-Y.",
+    "targets": "Metres in [own-right, forward, up] relative to that source shoulder midpoint. For chest-anchored gestures use actual animated spine_03 placement; for hips use actual spine_01 placement so the fists remain at the waist while the shoulders turn. Do not independently twist either arm root.",
+    "yaw": "Degrees toward the character's own right. Total body yaw distributes across spine_01/spine_02/spine_03 as .2/.4/.4, with neck/head additions separately."
+  },
+  "source_overlay": {
+    "clip": "Idle_Talking_Loop",
+    "source_range": [0,88],
+    "source_fps": 30,
+    "full_action_retime": "0..432 maps continuously to the complete human source0..88, both arms and torso observed together.",
+    "body_amplitude": 0.3,
+    "hand_position_amplitude": 0.3,
+    "elbow_position_amplitude": 0.3,
+    "end_envelope": "Smoothly zero fine donor delta at first/last0.3seconds; macro closing glance remains independent.",
+    "note": "Complete human motion provides coordinated fine movement. The native Lord sprites and user's direction provide the deliberate large-scale pose trajectory; no exact stock3D clip exists."
+  },
+  "states": {
+    "hips": {
+      "anchor": "spine_01",
+      "l": {"wrist": [-0.26,0.02,-0.268], "elbow": [-0.35,-0.02,-0.148], "palm_normal": [1,0,0]},
+      "r": {"wrist": [0.26,0.02,-0.268], "elbow": [0.35,-0.02,-0.148], "palm_normal": [-1,0,0]}
+    },
+    "shrug": {
+      "anchor": "spine_03",
+      "l": {"wrist": [-0.35,0.25,-0.158], "elbow": [-0.33,0.03,-0.188], "palm_normal": [0,0,1]},
+      "r": {"wrist": [0.35,0.25,-0.158], "elbow": [0.33,0.03,-0.188], "palm_normal": [0,0,1]}
+    },
+    "right_address": {
+      "anchor": "spine_03",
+      "l": {"wrist": [-0.11,0.20,-0.188], "elbow": [-0.29,0.04,-0.188], "palm_normal": [0,0.35,0.94]},
+      "r": {"wrist": [0.38,0.22,-0.09], "elbow": [0.31,0.05,-0.16], "palm_normal": [0,0.2,0.98]}
+    }
+  },
+  "keyframes": [
+    {"seconds":0.0, "state":"hips", "torso_right_deg":0, "neck_right_deg":0, "head_right_deg":0, "openness":0, "beat":"Confident upright hands/fists on hips"},
+    {"seconds":0.4, "state":"hips", "torso_right_deg":12, "neck_right_deg":10, "head_right_deg":10, "openness":0, "beat":"Shoulders and torso start the right-shoulder look"},
+    {"seconds":0.85, "state":"hips", "torso_right_deg":25, "neck_right_deg":22, "head_right_deg":18, "openness":0, "beat":"Look over own right shoulder, without a lone head snap"},
+    {"seconds":1.15, "state":"hips", "torso_right_deg":18, "neck_right_deg":10, "head_right_deg":8, "openness":0, "beat":"Turn back while preparing both hands"},
+    {"seconds":1.8, "state":"shrug", "torso_right_deg":2, "neck_right_deg":0, "head_right_deg":0, "openness":1, "beat":"Both hands open outward with palms up"},
+    {"seconds":2.5, "state":"shrug", "torso_right_deg":0, "neck_right_deg":0, "head_right_deg":0, "openness":1, "beat":"Readable I-do-not-know pause, subtle human source motion"},
+    {"seconds":3.2, "state":"right_address", "torso_right_deg":16, "neck_right_deg":10, "head_right_deg":6, "openness":1, "beat":"Look right and move shoulders/torso into the address"},
+    {"seconds":4.0, "state":"right_address", "torso_right_deg":25, "neck_right_deg":12, "head_right_deg":8, "openness":1, "beat":"Address to own right; right hand reaches, left supports the gesture"},
+    {"seconds":4.6, "state":"right_address", "torso_right_deg":18, "neck_right_deg":7, "head_right_deg":4, "openness":0.8, "beat":"Connected recovery of both arms"},
+    {"seconds":5.3, "state":"hips", "torso_right_deg":6, "neck_right_deg":2, "head_right_deg":0, "openness":0, "beat":"Both fists settle back at hips"},
+    {"seconds":6.2, "state":"hips", "torso_right_deg":0, "neck_right_deg":0, "head_right_deg":0, "openness":0, "beat":"Relaxed confident hip hold"},
+    {"seconds":6.7, "state":"hips", "torso_right_deg":8, "neck_right_deg":10, "head_right_deg":7, "openness":0, "beat":"Last-second casual shoulder twist and brief right glance"},
+    {"seconds":7.2, "state":"hips", "torso_right_deg":0, "neck_right_deg":0, "head_right_deg":0, "openness":0, "beat":"Return to confident hip stance"}
+  ],
+  "interpolation": "Continuous smooth whole-pose interpolation with eased endpoints and nonzero source fine motion; never re-solve an identical hold to a different elbow branch.",
+  "important": [
+    "Recompute signed palm normals on the retargeted ORIGINAL Male_Peasant reference using metacarpal markers; do not copy source GLTF-local axes directly.",
+    "Human palm side is identified from closed fingertip flexion; use the signed normal toward the palm, not abs(normal dot up).",
+    "Existing arm and wrist limits remain unchanged. If targets are infeasible preserve the diagnostic and revise target trajectory; do not stretch or override joints.",
+    "Initial/final fists are intentional. The explicit open-hand exception is confined to this separate greeting candidate."
+  ]
+}

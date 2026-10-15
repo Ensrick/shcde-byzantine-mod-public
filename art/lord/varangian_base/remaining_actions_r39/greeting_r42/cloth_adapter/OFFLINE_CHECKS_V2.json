@@ -1,0 +1,43 @@
+{
+  "schema": "lord_r42_cloth_offline_checks/2",
+  "status": "PASS NARROW CORRECTED SOURCE/HOST IMPORT AND SYNTHETIC CLOCK; ACTUAL ACTOR/NATIVE UNRUN",
+  "source_sha256": {
+    "audit_dispatch.py": "9e88ac3ee64ee2cc20595d4689f32fc9c87c9875fa4401deeafa413c3f9e1105",
+    "case_common.py": "ebc05fa95cb5df9b3b75b2cac2d5680370a2477602497def43f87fe3f8efd2e3",
+    "dispatch.py": "552bbb4409ae3b509211b8834cd0b850b2509f8f5dadd496722636fd47799793",
+    "native_bootstrap.py": "aeec7c2649480e2f9674373ffb004696963deb75c9729ac1a112e25ba208311c",
+    "prepare_case.py": "0f75ac3e32e744c3a596456c2c12cc5f88f095cf7a19289ec0404bf469b9a831",
+    "verify_model.py": "684afa91c7eea67513073febb53d5c2b2ce9eb29052a808f5f9ff33791b9fb1a"
+  },
+  "source_bindings_sha256": "d6c03184199df00468d441bed8ad7df8b3b6c578d6417fb2ca3e9f742356c1cc",
+  "fresh_isolated_bootstrap_import": {
+    "exit_code": 0,
+    "status": "PASS without site/CWD path; __main__ disabled",
+    "stdout": "PASS_FRESH_SIBLING_IMPORT_ONLY\r\n"
+  },
+  "preserved_baseline_red_sha256": "c44c41ef0480c656507274ed2c3ebd49b5bd2e9033c0723e74b1dc3e9fa97cca",
+  "preferred_action_inventory_without_fallback_key": "PASS expression branch only",
+  "actual_host_imports": {
+    "prepare_solve": "PASS actual host import only; no main/Windows/native",
+    "saved_audit": "PASS actual host import only; no main/Windows/native"
+  },
+  "core_dispatch_free_memory_exact": true,
+  "all_native_stage_texts_compiled": true,
+  "approved_R40_quiet_profile_matches": true,
+  "resource_adaptation": "Existing300s startup and fresh6GiB pre-Popen anchors compiled; resource/native behavior NOT RUN",
+  "clock_synthetic": {
+    "native": 553,
+    "selected": [
+      120,
+      552
+    ],
+    "integer": 433,
+    "half_integer": 865
+  },
+  "actual_actor_receipts_read": 0,
+  "actual_cases_or_freezes_created": 0,
+  "native_launches": 0,
+  "Blender_imports": 0,
+  "source_writes_outside_adapter": 0,
+  "limits": "No actual reopened actor/fit/schema reconciliation or native prepare/solve/reopen/contact/resource/pixel/author proof. BODY release and actual receipt required."
+}

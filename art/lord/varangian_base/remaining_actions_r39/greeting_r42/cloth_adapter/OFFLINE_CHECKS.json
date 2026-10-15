@@ -1,0 +1,44 @@
+{
+  "status": "PASS SOURCE SYNTAX, ACTUAL HOST IMPORT/CORE-DISPATCH RESOLUTION, APPROVED PROFILE AND SYNTHETIC CLOCK ONLY",
+  "source_sha256": {
+    "audit_dispatch.py": "9e88ac3ee64ee2cc20595d4689f32fc9c87c9875fa4401deeafa413c3f9e1105",
+    "case_common.py": "fa2b530114815fbb8224a941b10aeb0589eb97f417b5d6195a8c99e949eb9497",
+    "dispatch.py": "552bbb4409ae3b509211b8834cd0b850b2509f8f5dadd496722636fd47799793",
+    "native_bootstrap.py": "d8d13a90139fd784f69d08b70d2563d28d1422048c8cc529288fec13dd70274c",
+    "prepare_case.py": "1cd1d77d8c5fc51425e1511f008d292dbcc94766365c00bc436b90ceb762870c",
+    "verify_model.py": "684afa91c7eea67513073febb53d5c2b2ce9eb29052a808f5f9ff33791b9fb1a"
+  },
+  "source_bindings_sha256": "d6c03184199df00468d441bed8ad7df8b3b6c578d6417fb2ca3e9f742356c1cc",
+  "native_stage_text_compiles": {
+    "prepare": {
+      "compiled": true,
+      "source_sha256": "c7ec43aa7cbde5925e49c6011735e609b5f0249eca82044a46fb751cd5d922e7"
+    },
+    "solve": {
+      "compiled": true,
+      "source_sha256": "51881b448a40b995080d521bc27b50d14c00009d996dc9bf2f3ad3683d5c8770"
+    },
+    "saved_audit": {
+      "compiled": true,
+      "source_sha256": "f694410cdf0de3bc316e46defebad0d8230c974e551182a64be39f8caf317b68"
+    }
+  },
+  "original_core_dispatch_free_memory_resolved": true,
+  "both_actual_host_modules_share_R42_contract": true,
+  "quiet_profile_matches_recorded_R40": true,
+  "synthetic_clock": {
+    "samples": 553,
+    "selected": [
+      120,
+      552
+    ],
+    "saved_integer": 433,
+    "saved_half_integer": 865
+  },
+  "actual_actor_receipts_read": 0,
+  "actual_cases_or_freezes_created": 0,
+  "native_launches": 0,
+  "Blender_imports": 0,
+  "source_files_outside_owned_adapter_written": 0,
+  "limits": "No actual reopened R42 actor receipt yet; actor schema reconciliation, real stage entry, clearance, solve, saved contacts/resources, media and author review remain UNRUN."
+}
