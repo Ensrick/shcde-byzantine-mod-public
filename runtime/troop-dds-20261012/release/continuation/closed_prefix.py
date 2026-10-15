@@ -42,6 +42,15 @@ TRANSITIVE_INPUTS = {
 }
 
 
+C3_EXTENSION_SCHEMA = 'troop_dds_C3_separate_historical_authorities/1'
+C4_EXTENSION_SCHEMA = 'troop_dds_C4_separate_historical_authorities/1'
+C4_CANONICAL_READBACK_SCHEMA = 'private_C4_closed_metadata_canonical_readback/1'
+C4_READBACK_ROLES = frozenset({'oldGo', 'oldBefore', 'supervisorResult',
+    'observerCompletion', 'ledger', 'checkpoint', 'durableExit'})
+C4_EVIDENCE_ROLES = frozenset({'collectorHandoff', 'rawPreservation',
+    'independentActorReadback', 'sourceAndShutdown', 'goDataUnion', 'abiAnalysis'})
+
+
 def require(condition, message):
     if not condition:
         raise ValueError('Closed prefix: ' + message)
@@ -199,7 +208,7 @@ def validate_captured_orchestration(manifest, admission, pins, captured_modules)
             'actualCapturedBufferDigestRequired': True, 'rootAdmissionJoined': True}
 
 
-def historical_source_closure(manifest, state, pins):
+def _historical_source_closure_for_extension(manifest, state, pins, extension_schema):
     """Join original separate authorities, never fabricate producer AFTER.
 
     The original closing maps hash GO.pins plus GO itself. GO.dataInputPins are
@@ -269,8 +278,9 @@ def historical_source_closure(manifest, state, pins):
 
     extension = manifest['historicalAuthorityExtension']
     require(type(extension) is dict and set(extension) == {'schema', 'cohorts', 'durableExit', 'transitiveInputs'}
-            and extension['schema'] == 'troop_dds_C3_separate_historical_authorities/1',
-            'explicit bounded C3 authority extension required')
+            and extension['schema'] == extension_schema,
+            'explicit bounded C3 authority extension required' if extension_schema == C3_EXTENSION_SCHEMA
+            else 'explicit bounded C4 authority extension required')
     require(type(extension['transitiveInputs']) is list and len(extension['transitiveInputs']) == 2,
             'only the exact two original transitive metadata inputs are allowed')
     protected = {path_key(row['path']): row for row in manifest['protectedInputs']}
@@ -329,6 +339,44 @@ def historical_source_closure(manifest, state, pins):
             'transitiveMetadataCount': len(transitive),
             'sourceClosureBasis': 'Original GO/source closing hashes; separately declared immutable held data; exactly two COHORTS-bound metadata inputs; actual durable handle-closure return and accepted independent readback',
             'membershipBasis': 'Recorded ordinary tree scans read/hash zero payload bytes; no data AFTER map is fabricated'}
+
+
+def historical_source_closure(manifest, state, pins):
+    """Retain the C3 route; admit only explicitly typed genuine C4 metadata."""
+    extension = manifest.get('historicalAuthorityExtension')
+    review = pins.read(manifest['acceptedClosureReview'])
+    require(review.get('schema') != C4_CANONICAL_READBACK_SCHEMA
+            or (type(extension) is dict and extension.get('schema') == C4_EXTENSION_SCHEMA),
+            'C4 canonical readback requires explicit C4 authority extension')
+    if type(extension) is not dict or extension.get('schema') != C4_EXTENSION_SCHEMA:
+        return _historical_source_closure_for_extension(manifest, state, pins, C3_EXTENSION_SCHEMA)
+    require(review.get('schema') == C4_CANONICAL_READBACK_SCHEMA
+            and review.get('executionApproved') is False
+            and review.get('historicalWholeRunAccepted') is False
+            and review.get('nativePrefixAcceptance') is False
+            and review.get('prefixImportApproved') is False,
+            'genuine C4 closed-metadata-only canonical readback required')
+    declared = review.get('roleRefs')
+    require(type(declared) is dict and set(declared) == C4_READBACK_ROLES,
+            'exact C4 canonical raw role references required')
+    for name, row in declared.items():
+        ref(row)
+        expected = extension['durableExit'] if name == 'durableExit' else manifest[name]
+        require(row == expected, 'C4 canonical raw role differs from actual manifest: ' + name)
+    evidence = review.get('evidenceRefs')
+    require(type(evidence) is dict and set(evidence) == C4_EVIDENCE_ROLES,
+            'exact C4 canonical provenance references required')
+    protected = {path_key(row['path']): row for row in manifest['protectedInputs']}
+    require(len(protected) == len(manifest['protectedInputs']), 'C4 provenance protected alias/collision')
+    for row in evidence.values():
+        ref(row)
+        require(protected.get(path_key(row['path'])) == row
+                and pins.fingerprint(row['path']) == row['sha256']
+                and pins.length(row['path']) == row['bytes'],
+                'C4 canonical provenance is not exact held/protected metadata')
+    # The unchanged core independently rejoins actual original GO closing maps,
+    # separate held data, fixed COHORTS/two transitive authorities and BEFORE.
+    return _historical_source_closure_for_extension(manifest, state, pins, C4_EXTENSION_SCHEMA)
 
 
 def prefix_phase_span(resource, jobs, proofs, *, imports=None, finalizer=False):
