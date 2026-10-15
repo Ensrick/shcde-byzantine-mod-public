@@ -334,13 +334,29 @@ def current_import_work(caps, policy, outer_origin, clock, work, retain):
                 pass
 
 
+def require_retained_copy_closure(row):
+    require(type(row) is dict and row['schema'] == 'retained_copy_fresh_held_allocation/2'
+            and row['passed'] is True and row['allHandlesClosed'] is True
+            and row['postSealPassed'] is True and row['errors'] == []
+            and type(row['plannedFiles']) is int and row['plannedFiles'] > 0
+            and row['retainedFiles'] == row['plannedFiles']
+            and type(row['heldFileAcquisitions']) is int and row['heldFileAcquisitions'] >= row['retainedFiles']
+            and type(row['heldDirectoryAcquisitions']) is int and row['heldDirectoryAcquisitions'] > 0
+            and type(row['rawCloseHandleResults']) is list
+            and len(row['rawCloseHandleResults']) == row['heldFileAcquisitions'] + row['heldDirectoryAcquisitions']
+            and all(type(value) is int and value == 1 for value in row['rawCloseHandleResults']),
+            'Actual retained-copy acquisition/closure and original final seal required')
+
+
 def import_job(job, state, output, tree, fitter):
     # Start the common current-job allowance BEFORE any history-copy work or
     # import-bound/capsule construction. Ordinary repair is not wrapped here.
     context = state['import_job_context']
     return current_import_work(context['caps'], context['policy'], context['outer_origin'], context['clock'],
         lambda allowance: _import_job_body(job, state, output, tree, fitter, allowance),
-        lambda row: state['import_time_closures'].__setitem__(job['source_sha256'], row))
+        lambda row: state['import_time_closures'].__setitem__(job['source_sha256'],
+            dict(row, **({'retainedCopyAnchor': state['retained_copy_anchor_receipts'][job['source_sha256']]}
+                if job['source_sha256'] in state.get('retained_copy_anchor_receipts', {}) else {}))))
 
 
 def _import_job_body(job, state, output, tree, fitter, allowance):
@@ -352,12 +368,29 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
     bound = import_bound(state, job, copies, producer)
     state['new_bounds']['import_page', key, None] = bound
     state['resource_ledger'].admit('import_page', bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'], job=key)
-    for name, row in copies.items():
-        destination = history / relative(name)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        producer.stage_file(Path(row['path']), destination, row['sha256'], 'copy')
-        state['resource_ledger'].check()
-        allowance.finish_job()
+    if copies:
+        anchor = state['resource_ledger'].retained_copy_anchor(copies, history)
+        primary = None
+        try:
+            with anchor:
+                for name, row in copies.items():
+                    destination = history / relative(name)
+                    anchor.prepare_next(destination)
+                    producer.stage_file(Path(row['path']), destination, row['sha256'], 'copy')
+                    anchor.retain_closed(destination, row['sha256'])
+                    state['resource_ledger'].check()
+                    allowance.finish_job()
+        except BaseException as error:
+            primary = error
+            raise
+        finally:
+            try:
+                state.setdefault('retained_copy_anchor_receipts', {})[key] = anchor.receipt()
+            except BaseException:
+                if primary is None:
+                    raise
+                # Diagnostic retention must not replace the original copy/guard failure.
+        require_retained_copy_closure(state['retained_copy_anchor_receipts'][key])
     folder = output / 'imports' / key
     folder.mkdir(parents=True, exist_ok=False)
     historical = Path(manifest['historicalOutput'])
@@ -405,6 +438,9 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
         certificate.update(freshAuthority=manifest['freshAuthority'],
             executingSourceCommit=state['recipe']['sourceCommit'], executingRecipeSHA256=state['args'].recipe_sha256,
             baseSourceCommit=SOURCE_COMMIT, baseRecipeSHA256=RECIPE_SHA)
+    if copies:
+        certificate['retainedCopyAnchor'] = state['retained_copy_anchor_receipts'][key]
+        require_retained_copy_closure(certificate['retainedCopyAnchor'])
     producer.write_json(folder / 'receipt.json', certificate, 4 * 1024 ** 2)
     allowance.finish_job()
     state['resource_ledger'].settle()
@@ -453,6 +489,14 @@ def final_native_dispatch(state, output, tree):
     require(set(state['import_time_closures']) == set(state['import_certificates'])
             and all(row['passed'] is True for row in state['import_time_closures'].values()),
             'every import requires actual post-settlement current-job elapsed admission')
+    closures = {key: row['retainedCopyAnchor'] for key, row in state['import_time_closures'].items()
+                if 'retainedCopyAnchor' in row}
+    first_key = state['plan']['jobs'][0]['source_sha256']
+    require(set(closures) == {first_key} == set(state.get('retained_copy_anchor_receipts', {}))
+            and closures[first_key] == state['retained_copy_anchor_receipts'][first_key]
+            == state['import_certificates'][first_key]['retainedCopyAnchor'],
+            'Exactly one actual first-import retained-copy closure must remain durably joined')
+    require_retained_copy_closure(closures[first_key])
     fresh = validation_snapshot(state, output)
     initial = producer.read_json(state['named']['mapping']); final = producer.read_json(output / 'mapping.json')
     require(final['complete'] is True and len(final['files']) == 983 and len(final['metadata']) == 168,
