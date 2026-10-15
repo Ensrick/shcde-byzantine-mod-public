@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 from prefix_ledger import _prefix_rows
-from closed_prefix import SOURCE8, SOURCE_COMMIT, RECIPE_SHA, CHANGED_SOURCES, FRESH_SOURCE_COMMIT, FRESH_SOURCE8, ref
+from closed_prefix import SOURCE8, SOURCE_COMMIT, RECIPE_SHA, CHANGED_SOURCES, FRESH_SOURCE_COMMIT, FRESH_SOURCE8, ref, frame_adaptive_recipe
 
 def page_batch_limit(guard, recipe, expected=None):
     """Select only from an independently admitted page authority, never a package."""
@@ -107,13 +107,16 @@ def prefix_source_authority(guard, evidence, proof, recipe, gates, historical_be
     require(proof['codecIdentity'] == {'rawSHA256': t.sha(codec), 'originalNormalizedLFSHA256': hashlib.sha256(codec.read_bytes().replace(b'\r\n', b'\n')).hexdigest()}
             and proof['codecIdentity']['originalNormalizedLFSHA256'] == CODEC_ORIGINAL, 'raw export/original codec identity differs')
     require(proof['gateSettings'] == gates and proof['gateSettingsSHA256'] == recipe['gateSettingsSHA256'] == t.digest(gates), 'quality gates changed')
+    adaptive = (frame_adaptive_recipe(recipe, source_authority,
+                    engine_settings=t.literal_assignment(evidence.named(names['corpus_engine.py']), 'FRAME_ADAPTIVE_SETTINGS'))
+                if recipe.get('maskSelectionPolicy') == 'frame_adaptive_v1' else False)
     require(recipe['schema'] == ('troop_dds_corpus_repair_recipe/3' if batched else 'troop_dds_corpus_repair_recipe/2' if allocated else 'troop_dds_corpus_repair_recipe/1')
             and (recipe.get('resourceMode') == proof.get('resourceMode') == (BATCH_RESOURCE_MODE if batched else RESOURCE_MODE) if allocated
                  else 'resourceMode' not in recipe and 'resourceMode' not in proof)
             and proof['schema'] == (BATCH_RESOURCE_SCHEMA if batched else RESOURCE_SCHEMA if allocated else SCHEMA)
             and recipe['sourceCommit'] == proof['sourceCommit']
             and re.fullmatch('[0-9a-f]{40}', proof['sourceCommit']) and proof['sourceCommit'] != '0' * 40
-            and recipe['budgets'] == BUDGETS and recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse')
+            and recipe['budgets'] == BUDGETS and (recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse') or adaptive)
             and recipe['maskSecondaryPolicy'] == 'raw_alpha_sse_then_original_alpha_weighted_ba_sse', 'recipe/schema/ranking/budget differs')
     planner = evidence.named(names['corpus_repair.py'])
     census_pin = t.literal_assignment(planner, 'COHORTS_SHA')

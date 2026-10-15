@@ -21,6 +21,7 @@ COUNTS = {'mapped_paths': 983, 'source_sha_groups': 817,
 SOURCE = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
 GUARD_SHA = '6f20cc1d01a44b228cf280c665341c913b9b0d97ee7c4a72ba1e790c44fc9ed9'
+FRESH_GUARD_SHA = 'd1a115deb5087cddd3d14bfb422a2855c8be4a1439ae0c4e4887926a599d0032'
 PARENT_CONTRACT_SHA = '63ae6058b1c6883be7df8780f1ecb1a1f72d5c8b7fe51dbda8dec228598b493e'
 FIXED_HELPERS = {'closed_prefix': '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2d1c534a6c745569ec8c',
  'complete_gates': '7dd3e4c0035b17126392144cac0d2824c169dfcf1173d0d9464b6709fb5e2731',
@@ -31,6 +32,11 @@ FIXED_HELPERS = {'closed_prefix': '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2
  'immutable_inputs': 'c31c9c7985ec3c4871f3cb33090f493c6a412a647c73638acea7dc84cd6f094b',
  'native_reuse': '14500fd8ceb15fce9b56966bfccc435c4b6828218d5b5b917e11ac067bef4492',
  'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78'}
+FRESH_HELPERS = {**FIXED_HELPERS,
+    'closed_prefix': '879a2f2b548af9080df2819dfbfb2fc1c66075ebb4903e5c58969428fecaf399',
+    'native_reuse': '5bf3ca4c7fdb11fb6cc8de368ca35648fbc8c787a0a3576f793b69462ac50b64',
+    'coordinator_support': '4eb698beec363b3a8b9d68c8cc2059ba23e29f2c9a6372e27f51182151b08374',
+}
 ROLES = frozenset({'manifest', 'nativeValidation', 'innerClosure',
     'historicalSourceClosure', 'parentCertificate', 'registryAudit', 'parentAdmission'})
 _t = _g = _h = _index = _common_cache = None
@@ -56,8 +62,11 @@ def configure(transaction, ordinary_guard, helpers, source_rows, *, expected_fre
     names = {*FIXED_HELPERS, 'continuation_parent_contract'}
     need(type(helpers) is dict and set(helpers) == names and set(source_rows) == names,
          'exact captured helper roles required')
+    fresh = expected_fresh_authority is not None
+    helper_pins = FRESH_HELPERS if fresh else FIXED_HELPERS
     need(isinstance(ordinary_guard, ModuleType) and ordinary_guard.t is transaction
-         and ordinary_guard.__capturedSourceSHA256 == GUARD_SHA, 'exact conditional native guard with legacy256 default required')
+         and ordinary_guard.__capturedSourceSHA256 == (FRESH_GUARD_SHA if fresh else GUARD_SHA),
+         'exact independently selected current/legacy native guard required')
     for name, module in helpers.items():
         row = source_rows[name]
         need(isinstance(module, ModuleType) and module.__name__ == name
@@ -65,7 +74,7 @@ def configure(transaction, ordinary_guard, helpers, source_rows, *, expected_fre
              and module.__file__ == row['path']
              and module.__capturedSourceSHA256 == row['sha256'], 'actual captured helper identity differs')
         need(row['sha256'] == (PARENT_CONTRACT_SHA if name == 'continuation_parent_contract'
-                              else FIXED_HELPERS[name]), 'frozen helper source differs')
+                              else helper_pins[name]), 'frozen helper source differs')
         transaction.codec_stamp(Path(row['path']), row['sha256'], row['bytes'])
     need(helpers['native_reuse']._prefix_rows is helpers['prefix_ledger']._prefix_rows,
          'captured native/prefix import differs')
@@ -376,8 +385,9 @@ def common_closure(stage, baseline, gates):
     execution_commit = fresh_authority['sourceCommit'] if dual else SOURCE
     execution_recipe_sha = fresh_authority['recipe']['sha256'] if dual else RECIPE
     manifest_sha = evidence.inputs[common['continuationRoles']['manifest']]['sha256']
-    need(len(manifest['orchestrationSources']) == len(FIXED_HELPERS)
-         and {Path(path).stem: pin for path, pin in manifest['orchestrationSources'].items()} == FIXED_HELPERS,
+    helper_pins = FRESH_HELPERS if dual else FIXED_HELPERS
+    need(len(manifest['orchestrationSources']) == len(helper_pins)
+         and {Path(path).stem: pin for path, pin in manifest['orchestrationSources'].items()} == helper_pins,
          'actual runtime orchestration and committed replay helper bytes differ')
     manifest_ref = pins.reference(manifest['manifestPath'])
     admission_ref = pins.reference(manifest['continuationGoPath'])
@@ -601,7 +611,8 @@ def common_closure(stage, baseline, gates):
     fresh = _h['native_reuse'].continuation_resource_ledger(_g, ledger_path, recipe, bindings, bounds, scopes,
                                                          manifest_sha256=manifest_sha,
                                                          source_authority=_h['closed_prefix'].page_authority(manifest, False))
-    _h['closed_prefix'].prefix_phase_span(fresh, ordered, proofs, imports=imports, finalizer=True)
+    _h['closed_prefix'].prefix_phase_span(fresh, ordered, proofs, imports=imports, finalizer=True,
+        current_recipe=recipe, current_source_authority=_h['closed_prefix'].page_authority(manifest, False))
     need(fresh['header']['allocationUnitBytes'] == computed['allocationUnitBytes']
          and fresh['settledLeases'] == ledger['settledLeases']
          and len(fresh['scopes']) == ledger['completedFitScopes']

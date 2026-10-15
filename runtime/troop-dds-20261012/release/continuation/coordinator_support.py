@@ -15,8 +15,8 @@ from types import ModuleType
 from closed_prefix import (require, read, digest, relative, ref, path_key,
     validate_structure, historical_source_closure, prefix_phase_span,
     checkpoint_rows, import_bound, recompute_page_gate, SOURCE_COMMIT,
-    SOURCE8, RECIPE_SHA, COUNTS, NATIVE_GUARD_SHA, NATIVE_REPLAY_GUARD_SHA, TRANSACTION_SHA,
-    FULL_CAPS_SHA, validate_captured_orchestration, is_dual, validate_dual_authorities, page_authority)
+    SOURCE8, RECIPE_SHA, COUNTS, NATIVE_GUARD_SHA, NATIVE_REPLAY_GUARD_SHA, FRESH_NATIVE_REPLAY_GUARD_SHA, TRANSACTION_SHA,
+    FULL_CAPS_SHA, FRESH_FULL_CAPS_SHA, validate_captured_orchestration, is_dual, validate_dual_authorities, page_authority)
 from prefix_ledger import batch_resource_prefix_ledger
 from native_reuse import replay_page, continuation_resource_ledger, page_batch_limit
 from continuation_ledger import ledger_type
@@ -109,7 +109,7 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
     source_bindings = fresh['sourceBindings'] if dual else SOURCE8
     producer_ref = fresh['sourceFiles']['corpus_producer.py'] if dual else manifest['producer']
     replay_guard_ref = manifest['nativeReplayGuard'] if dual else manifest['nativeGuard']
-    replay_guard_sha = NATIVE_REPLAY_GUARD_SHA if dual else NATIVE_GUARD_SHA
+    replay_guard_sha = FRESH_NATIVE_REPLAY_GUARD_SHA if dual else NATIVE_GUARD_SHA
     require(args.source_commit == execution_commit and args.recipe_sha256 == recipe_ref['sha256']
             and path_key(args.out) == path_key(manifest['freshOutput'])
             and path_key(args.recipe) == path_key(recipe_ref['path'])
@@ -136,11 +136,12 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
     require(type(job_context) is dict and set(job_context) == expected_context,
         'explicit continuation-aware caller job-context interface required')
     caps = job_context['caps']
+    caps_sha = FRESH_FULL_CAPS_SHA if dual else FULL_CAPS_SHA
     require(isinstance(caps, ModuleType) and caps.__name__ == 'full_caps'
             and sys.modules.get('full_caps') is caps
             and path_key(caps.__file__) == path_key(manifest['jobAllowanceSource']['path'])
-            and pins.fingerprint(caps.__file__) == FULL_CAPS_SHA
-            and getattr(caps, '__capturedSourceSHA256', None) == FULL_CAPS_SHA
+            and pins.fingerprint(caps.__file__) == caps_sha
+            and getattr(caps, '__capturedSourceSHA256', None) == caps_sha
             and caps.JobAllowance.__module__ == 'full_caps'
             and caps.JobAllowance.__init__.__globals__ is caps.__dict__
             and caps.validate_operator.__globals__ is caps.__dict__,
@@ -439,7 +440,8 @@ def validation_snapshot(state, output):
     resource = continuation_resource_ledger(guard, path, state['recipe'], binding(state),
         state['new_bounds'], scopes, manifest_sha256=state['continuation_manifest_sha'], cutoff=cutoff,
         source_authority=page_authority(state['continuation_manifest'], False))
-    prefix_phase_span(resource, state['plan']['jobs'], state['all_proofs'], imports=state['import_certificates'])
+    prefix_phase_span(resource, state['plan']['jobs'], state['all_proofs'], imports=state['import_certificates'],
+        current_recipe=state['recipe'], current_source_authority=page_authority(state['continuation_manifest'], False))
     return resource
 
 
@@ -521,7 +523,8 @@ def terminal_dispatch(state, output, tree, corpus):
         source_authority=page_authority(state['continuation_manifest'], False))
     admitted = [value['admit'] for value in resource['leases'].values()]
     prefix_phase_span(resource, state['plan']['jobs'], state['all_proofs'],
-                      imports=state['import_certificates'], finalizer=True)
+                      imports=state['import_certificates'], finalizer=True,
+                      current_recipe=state['recipe'], current_source_authority=page_authority(state['continuation_manifest'], False))
     expected_jobs = [job['source_sha256'] for job in state['plan']['jobs']]
     actual_jobs = [row['job'] for row in admitted if row['phase'] in ('import_page', 'job_setup_official')]
     require(actual_jobs == expected_jobs and len([row for row in admitted if row['phase'] == 'checkpoint']) == 338

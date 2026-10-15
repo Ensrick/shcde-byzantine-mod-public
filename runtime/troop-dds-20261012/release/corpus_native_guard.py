@@ -918,7 +918,128 @@ def original_pixels(evidence, proof, target, item):
     require(decoder_before == decoder_snapshot(proof['dependencies']), 'executing decoder/interpreter changed before/end')
 
 
-def source_closure(evidence, proof, recipe, gates):
+FRAME_ADAPTIVE_SETTINGS = {
+    'version': 'frame_adaptive_v1', 'denominator': 64,
+    'numerators': [0, 64, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144],
+    'contributorsPerFailedFrame': 10, 'maximumAdaptiveCandidates': 13,
+    'fitBudgetIndex': 0, 'contextScore': 'sum_all_original_alias_contexts',
+    'rawAlphaPopulation': 'any_original_rgba_nonzero',
+}
+
+
+def frame_adaptive_recipe(evidence, proof, recipe, source_authority):
+    """The captured caller supplies authority; a package cannot select this mode."""
+    require(type(source_authority) is dict and set(source_authority) == {
+                'origin', 'sourceCommit', 'recipeSHA256', 'sourceBindings', 'sourceExport'}
+            and source_authority['origin'] == 'fresh'
+            and evidence.package.get('sourceAuthority') == source_authority
+            and proof['sourceCommit'] == recipe['sourceCommit'] == source_authority['sourceCommit']
+            and proof['sourceBindings'] == recipe['sourceBindings'] == source_authority['sourceBindings']
+            and proof['recipeSHA256'] == source_authority['recipeSHA256']
+                == evidence.inputs[evidence.generic['recipe']]['sha256']
+            and recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3'
+            and recipe.get('maskSelectionPolicy') == 'frame_adaptive_v1'
+            and resource_digest(recipe.get('maskFrameAdaptivePolicy')) == resource_digest(FRAME_ADAPTIVE_SETTINGS),
+            'frame_adaptive_v1 requires explicit current recipe/source authority')
+    declared = source_authority['sourceExport']; role = evidence.generic['sourceExport']
+    require(type(declared) is dict and set(declared) == {'path', 'sha256', 'bytes'}
+            and type(declared['bytes']) is int and declared['bytes'] > 0
+            and evidence.inputs[role]['basis'] == 'proof-evidence'
+            and evidence.inputs[role]['sha256'] == declared['sha256']
+            and evidence.inputs[role]['bytes'] == declared['bytes'], 'current source export receipt identity differs')
+    exported = t.codec_read(evidence.named(role, declared['sha256']))
+    require(exported.get('schema') == 'troop_dds_committed_source_export/1'
+            and exported['sourceCommit'] == source_authority['sourceCommit']
+            and all(exported['sourceBindings'].get(t.REL + '/conversion/' + name) == pin
+                    for name, pin in source_authority['sourceBindings'].items()),
+            'current source export does not bind exact source8')
+    engine = evidence.named(evidence.generic['sources']['corpus_engine.py'])
+    require(resource_digest(t.literal_assignment(engine, 'FRAME_ADAPTIVE_SETTINGS'))
+                == resource_digest(FRAME_ADAPTIVE_SETTINGS), 'actual bound engine policy literal differs')
+    return True
+
+
+def frame_adaptive_stage_skips(page, recipe):
+    """Versioned mask metadata only; final real-file/native gates remain required."""
+    stages = page['stages']
+    require(page.get('role') == 'mask' and page.get('passed') is True
+            and page.get('schema') == 'troop_dds_corpus_native_page_proof/3'
+            and page.get('DIAGNOSTIC_ONLY') is False and page.get('nativePayloadProof') is True
+            and page['gates']['passed'] is True
+            and len(stages) in (1, 2)
+            and all(type(row['stage']) is int for row in stages)
+            and [row['stage'] for row in stages] == list(range(len(stages)))
+            and all(row['gates']['passed'] is (index == len(stages) - 1)
+                    for index, row in enumerate(stages)), 'frame_adaptive_v1 native mask stage shape differs')
+    require(set(stages[-1]) == {'stage', 'gates'}, 'final adaptive stage must be an ordinary real-file gate')
+    if len(stages) == 1:
+        return set()
+    first = stages[0]
+    require(type(first['gates'].get('physicalHardHoles')) is int
+            and first['gates']['physicalHardHoles'] >= 0,
+            'adaptive physical hole count must be an exact nonnegative integer')
+    def search(value, passed):
+        require(type(value) is dict and value.get('policy') == 'frame_adaptive_v1'
+                and value.get('passed') is passed and value.get('nativePageProof') is False
+                and type(value.get('weightedGateCalls')) is int and 0 <= value['weightedGateCalls'] <= 13
+                and type(value.get('adaptiveGateCalls')) is int and 0 <= value['adaptiveGateCalls'] <= 13,
+                'actual versioned adaptive search summary differs')
+        fields = {'policy', 'weightedGateCalls', 'adaptiveGateCalls', 'passed', 'nativePageProof', 'stopReason'}
+        reason = value.get('stopReason')
+        if passed and reason == 'WEIGHTED_WHOLE_GATE_PASS':
+            require(set(value) == fields | {'numerator'} and 1 <= value['weightedGateCalls'] <= 13
+                    and value['adaptiveGateCalls'] == 0
+                    and type(value.get('numerator')) is int
+                    and value['numerator'] == FRAME_ADAPTIVE_SETTINGS['numerators'][value['weightedGateCalls'] - 1],
+                    'weighted whole-gate success ordinal differs')
+        elif passed and reason == 'ADAPTIVE_WHOLE_GATE_PASS':
+            require(set(value) == fields | {'candidateIndex', 'blockPolicySHA256'}
+                    and value['weightedGateCalls'] == 13 and value['adaptiveGateCalls'] >= 1
+                    and type(value.get('candidateIndex')) is int
+                    and value['candidateIndex'] == value['adaptiveGateCalls'] - 1
+                    and type(value.get('blockPolicySHA256')) is str
+                    and re.fullmatch('[0-9a-f]{64}', value['blockPolicySHA256']),
+                    'adaptive whole-gate success ordinal/policy differs')
+        else:
+            require(not passed and set(value) == fields and reason in {
+                'PHYSICAL_HOLES_REMAIN', 'NO_TESTED_SAFE_FRAME_PREFIX',
+                'RAW_ALPHA_RED_WITH_ALL_FRAMES_PASS', 'NO_BLOCK_POLICY_CHANGE',
+                'MAXIMUM_ADAPTIVE_CANDIDATES'}, 'unknown/unsuccessful adaptive search verdict')
+            require((reason == 'PHYSICAL_HOLES_REMAIN' and value['weightedGateCalls'] <= 12
+                        and value['adaptiveGateCalls'] == 0)
+                    or (reason == 'NO_TESTED_SAFE_FRAME_PREFIX' and value['weightedGateCalls'] == 13
+                        and value['adaptiveGateCalls'] == 0)
+                    or (reason in {'RAW_ALPHA_RED_WITH_ALL_FRAMES_PASS', 'NO_BLOCK_POLICY_CHANGE'}
+                        and value['weightedGateCalls'] == 13 and 1 <= value['adaptiveGateCalls'] <= 13)
+                    or (reason == 'MAXIMUM_ADAPTIVE_CANDIDATES' and value['weightedGateCalls'] == 13
+                        and value['adaptiveGateCalls'] == 13), 'failed official search counters differ')
+    if 'fit' not in first:
+        require(set(first) == {'stage', 'gates', 'officialAdaptiveSearch'}
+                and first['gates']['physicalHardHoles'] == 0,
+                'fit omission requires only a zero-hole official search')
+        search(first['officialAdaptiveSearch'], True)
+        return {0}
+    require(set(first) in ({'stage', 'gates', 'fit', 'adaptiveSearch'},
+                           {'stage', 'gates', 'officialAdaptiveSearch', 'fit', 'adaptiveSearch'}),
+            'fitted adaptive mask stage fields differ')
+    require(('officialAdaptiveSearch' in first) is (first['gates']['physicalHardHoles'] == 0),
+            'official search presence must match the original zero-hole gate')
+    if 'officialAdaptiveSearch' in first:
+        require(first['gates']['physicalHardHoles'] == 0, 'official search requires zero physical holes')
+        search(first['officialAdaptiveSearch'], False)
+    fit = first['fit']
+    require(type(fit) is dict and set(fit) == {
+                'blocksAttempted', 'selectionImprovements', 'elapsedSeconds', 'completeFrameProof'}
+            and type(fit['blocksAttempted']) is int and 1 <= fit['blocksAttempted'] <= recipe['maximumBlocksPerStage']
+            and type(fit['selectionImprovements']) is int and fit['selectionImprovements'] == 0
+            and type(fit['elapsedSeconds']) in (int, float) and 0 <= fit['elapsedSeconds'] < float('inf')
+            and fit['completeFrameProof'] is False,
+            'actual FIRST-budget collection result differs; it is not a complete frame proof')
+    search(first['adaptiveSearch'], True)
+    return set()
+
+
+def source_closure(evidence, proof, recipe, gates, *, source_authority=None):
     names = evidence.generic['sources']
     batched = recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3'
     allocated = batched or recipe.get('schema') == 'troop_dds_corpus_repair_recipe/2'
@@ -932,13 +1053,15 @@ def source_closure(evidence, proof, recipe, gates):
     require(proof['codecIdentity'] == {'rawSHA256': t.sha(codec), 'originalNormalizedLFSHA256': hashlib.sha256(codec.read_bytes().replace(b'\r\n', b'\n')).hexdigest()}
             and proof['codecIdentity']['originalNormalizedLFSHA256'] == CODEC_ORIGINAL, 'raw export/original codec identity differs')
     require(proof['gateSettings'] == gates and proof['gateSettingsSHA256'] == recipe['gateSettingsSHA256'] == t.digest(gates), 'quality gates changed')
+    adaptive = (frame_adaptive_recipe(evidence, proof, recipe, source_authority)
+                if recipe.get('maskSelectionPolicy') == 'frame_adaptive_v1' else False)
     require(recipe['schema'] == ('troop_dds_corpus_repair_recipe/3' if batched else 'troop_dds_corpus_repair_recipe/2' if allocated else 'troop_dds_corpus_repair_recipe/1')
             and (recipe.get('resourceMode') == proof.get('resourceMode') == (BATCH_RESOURCE_MODE if batched else RESOURCE_MODE) if allocated
                  else 'resourceMode' not in recipe and 'resourceMode' not in proof)
             and proof['schema'] == (BATCH_RESOURCE_SCHEMA if batched else RESOURCE_SCHEMA if allocated else SCHEMA)
             and recipe['sourceCommit'] == proof['sourceCommit']
             and re.fullmatch('[0-9a-f]{40}', proof['sourceCommit']) and proof['sourceCommit'] != '0' * 40
-            and recipe['budgets'] == BUDGETS and recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse')
+            and recipe['budgets'] == BUDGETS and (recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse') or adaptive)
             and recipe['maskSecondaryPolicy'] == 'raw_alpha_sse_then_original_alpha_weighted_ba_sse', 'recipe/schema/ranking/budget differs')
     planner = evidence.named(names['corpus_repair.py'])
     census_pin = t.literal_assignment(planner, 'COHORTS_SHA')
@@ -980,7 +1103,8 @@ def source_closure(evidence, proof, recipe, gates):
     t.check_codec_binding_inputs(evidence.inputs, evidence.package, evidence.package['producerProof'], before)
 
 
-def check_page(paths, inputs, package, proof, target, item, gates, initial, final, bundle_root=None, resource=None):
+def check_page(paths, inputs, package, proof, target, item, gates, initial, final, bundle_root=None, resource=None,
+               *, source_authority=None):
     """Complete portable generic page check; all global release gates still apply."""
     batched = proof.get('schema') == BATCH_RESOURCE_SCHEMA
     allocated = batched or proof.get('schema') == RESOURCE_SCHEMA
@@ -997,9 +1121,9 @@ def check_page(paths, inputs, package, proof, target, item, gates, initial, fina
     evidence.bundle_root = bundle_root
     require(evidence.generic['jobPrefix'] == 'jobs/' + item['oldSHA256'], 'producer job namespace differs')
     recipe = evidence.read('recipe'); require(inputs[evidence.generic['recipe']]['sha256'] == proof['recipeSHA256'], 'actual recipe binding differs')
-    source_closure(evidence, proof, recipe, gates)
+    source_closure(evidence, proof, recipe, gates, source_authority=source_authority)
     if allocated:
-        resource = resource if resource is not None else resource_package_closure(evidence, recipe, initial, final, proof)
+        resource = resource if resource is not None else resource_package_closure(evidence, recipe, initial, final, proof, source_authority=source_authority)
         evidence.resource_cache = resource
         lease = resource['leases'].get(proof.get('resourceLeaseId'))
         require(lease is not None and lease['settle'] is not None
@@ -1204,9 +1328,9 @@ def resource_output_membership(evidence, resource):
         t.codec_relative(name)
 
 
-def resource_package_closure(evidence, recipe, initial, final, proof):
+def resource_package_closure(evidence, recipe, initial, final, proof, *, source_authority=None):
     if recipe.get('schema') == 'troop_dds_corpus_repair_recipe/3':
-        return batch_resource_package_closure(evidence, recipe, initial, final, proof)
+        return batch_resource_package_closure(evidence, recipe, initial, final, proof, source_authority=source_authority)
     global _resource_closure_cache
     baseline_path = evidence.named(evidence.generic['recipeInputs']['baselineIndex'])
     captured_root = baseline_path.parent.parent
@@ -2032,8 +2156,10 @@ def batch_phase_bounds(evidence, recipe, initial, final=None):
                 'fileSlots': 6, 'directorySlots': 0}
     return bounds, jobs, scopes
 
-def batch_resource_package_closure(evidence, recipe, initial, final, proof):
+def batch_resource_package_closure(evidence, recipe, initial, final, proof, *, source_authority=None):
     global _resource_closure_cache
+    adaptive = (frame_adaptive_recipe(evidence, proof, recipe, source_authority)
+                if recipe.get('maskSelectionPolicy') == 'frame_adaptive_v1' else False)
     baseline_path = evidence.named(evidence.generic['recipeInputs']['baselineIndex'])
     captured_root = baseline_path.parent.parent
     output_root = recipe['outputRoot'].replace('\\', '/')
@@ -2107,10 +2233,16 @@ def batch_resource_package_closure(evidence, recipe, initial, final, proof):
                 and [stage['stage'] for stage in stages] == list(range(len(stages)))
                 and all(stage['gates']['passed'] is (number == len(stages) - 1) for number, stage in enumerate(stages)),
                 'resource original stage/result coverage differs')
+        skipped = set()
+        if adaptive:
+            require(page['sourceBindings'] == recipe['sourceBindings'] and page['role'] == job['role'],
+                    'current adaptive resource proof source/role differs')
+            if job['role'] == 'mask':
+                skipped = frame_adaptive_stage_skips(page, recipe)
         take('job_setup_official', fingerprint)
         for number in range(len(stages)):
             take('frame_gate', fingerprint, number)
-            if number < len(stages) - 1:
+            if number < len(stages) - 1 and number not in skipped:
                 opening = take('fit_stage_open', fingerprint, number)
                 owner = resource['scopes'].get(opening['stageScopeId'])
                 require(owner is not None and owner['ended'] and owner['job'] == fingerprint and owner['stage'] == number,
