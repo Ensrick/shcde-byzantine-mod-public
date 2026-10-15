@@ -5,13 +5,18 @@ GitHub #64 / S-EDITOR-02: "Selected-unit bar groups custom units with their vani
 
 ## Why it is staged here
 
-`runtime/units/src` at HEAD is the stale 0.1.50 tree and does not build against the installed
-Script Extender 2.14.1 (pre-existing CS1061 on `GameUnit.N00000569` / `N0000019A` in UnitPlacement,
-FireSiphonerCombat, IconBearerAura, VanguardPitchScoop). The installed Units (0.1.71) descends from the
-reproduced compile base 940052eb (`art/vanguard/game_ready_r135/baseline_source` + `game_ready_r137/src`,
-DLL da5e9f37) plus IL layers; see `docs/issues/rebaseline-20261012/PLAN.md`. Per the 2026-10-15 WORK_LOG
-claim, this change lands in `runtime/units/src` only with the rebaseline fold (A1 go). Until then the port
-is compiled and checked against that base.
+The installed Units is 0.1.71 (DLL 178aedb3): compiled from 940052eb
+`art/vanguard/game_ready_r135/baseline_source/runtime/units/src` overlaid with
+`art/vanguard/game_ready_r137/src` (DLL da5e9f37, reproduced byte-identically by
+`docs/issues/rebaseline-20261012/scripts/repro66.py`), plus IL layers (`docs/issues/rebaseline-20261012/PLAN.md`).
+`runtime/units/src` at HEAD is the stale 0.1.50 tree and does not build against the installed Script
+Extender 2.14.1 (pre-existing CS1061 on `GameUnit.N00000569` / `N0000019A`). **This patch lands in
+`runtime/units/src` only after the A1 rebaseline** makes the installed base the one tree; until then nothing
+in Units can be installed. The code is written and built against that base, and every base member it uses
+(`UnitPlacement.TryReadTag(int, out int, out UnitVariant, out int, out int)`, `UnitVariant.Key/Loadout/Chimp/
+DisplayName`, `UnitCatalog.Variants` (8) and `DanishAxe/SwordShield/OneHandAxe`, `UnitsPlugin.garrisonReceipts`,
+the `try { panel = new EditorPanel(...)` block, EditorPanel's `<plugin>/assets` folder) was cross-checked
+against an ilspycmd decompile of the installed 178aedb3 DLL.
 
 ## Files
 
@@ -26,8 +31,34 @@ is compiled and checked against that base.
 
 Fold: after the A1 go, `py -3 runtime/units/pending/selection-bar-64/overlay.py runtime/units`, bump the
 version (the three places must agree: `ByzantineUnits.csproj` `<Version>`, `UnitsPlugin.Version`,
-`info.json` `Version`; next unused number is 0.1.72, since 0.1.70 and 0.1.71 were installed by PERF-01),
-add the changelog entry below, then delete this folder in the same commit.
+`info.json` `Version`; installed is 0.1.71, so the next unused number is 0.1.72), add the changelog entry
+below, then remove this folder in the same commit.
+The installed 178aedb3 itself disagrees with itself: `[BepInPlugin]` 0.1.71, `UnitsPlugin.Version` const
+0.1.68, InformationalVersion/FileVersion 0.1.69, installed info.json `Version` 0.1.69 plus a stray
+`version` 0.1.68 (PLAN.md L8 "version unify").
+
+The UnitsPlugin.cs hunks overlay.py makes (the checks hunks are in overlay.py):
+
+```diff
+@@ fields, after the Garrison bridge
+         private static GarrisonReceiptBridge garrisonReceipts;
++        private static SelectionBar selectionBar;
+@@ Start(), after the failed-start catch that returns, before the editor panel
++            // #64: each Byzantine kind gets its own group on the troop selection bar. A failure here
++            // keeps native grouping and must not stop the rest of the plugin.
++            try { selectionBar = new SelectionBar(logSource, placement, unitsDirectory); }
++            catch (Exception ex)
++            {
++                selectionBar = null;
++                logSource.LogWarning("Troop selection bar split unavailable; Byzantine units stay in their carrier's group. " + ex);
++            }
+             try
+             {
+                 panel = new EditorPanel(logSource, placement, unitsDirectory);
+```
+
+The plugin has no teardown path (the game destroys the plugin object during startup), so like the other
+runtimes the bar lives for the process; `SelectionBar.Dispose` removes its hooks and buttons if called.
 
 Run: `py -3 runtime/units/pending/selection-bar-64/build_check.py <new empty dir> [--full]`.
 
