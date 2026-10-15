@@ -1,8 +1,11 @@
 # Whole-hide and canvas Stockpile trial (r14)
 
-**Status: offline visual proposal.** The author approved the idea and shape
-of an animal hide laid flat on canvas; the 1–48 game-scale progression still
-awaits visual approval. No art is installed or wired to a game resource.
+**Status: rejected game-scale progression, retained as a reference.** The
+author approved the idea and shape of an animal hide laid flat on canvas but
+rejected this 1–48 preview: it was too dark, the stacks looked like carbon
+copies, they lacked visible shadows, and their placement was too spread out.
+The r15 trial addresses that feedback. No r14 art was installed or wired to a
+game resource.
 
 The previous r13 tied tan parcels were rejected because they blended with
 the pale native platform and lacked convincing native lighting/shadows. This
