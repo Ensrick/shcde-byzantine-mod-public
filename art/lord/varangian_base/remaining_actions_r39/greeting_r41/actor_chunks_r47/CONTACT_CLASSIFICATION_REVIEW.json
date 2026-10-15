@@ -1,0 +1,135 @@
+{
+  "schema": "lord_greeting_r47_contact_incident/1",
+  "status": "OPEN_CLASSIFIER_SOURCE_REVIEWED_FRESH_NATIVE_AND_MULTIVIEW_PENDING",
+  "updated_utc": "2026-10-15T03:45:00.759577+00:00",
+  "issue_scope": "U-LORD-02/U-LORD-03 greeting preview only; no deployment",
+  "author_request": "Keep model as it is; show greeting from a few angles. Keep other jobs running and wait for memory.",
+  "failed_baseline": {
+    "source_commit": "1504ff394ebd475a294a43e40d6af2111aae0d50",
+    "selected_plan": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\PLAN_RETRY_R2.json",
+      "sha256": "7d74950b070123b516b41b3558a8c68f8f6ffe41ae7bd0da04888296db507008"
+    },
+    "freeze": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\FREEZE.json",
+      "sha256": "da639c0fc476f8c525a38a01c128c29afa9550b7a0543c0870b2c62e143361b8"
+    },
+    "resource": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\resource\\COMPLETE.json",
+      "sha256": "c97753e869d7d15255090f9e6a04755ec43e1f9e1efb859e750bdc0a1357fb16"
+    },
+    "log": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\resource\\blender.log",
+      "sha256": "0f3309bca9afbfd6f95b4cedac5b944b5e92862282ce83f082c8a05656b03f76"
+    },
+    "failed_phase": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r46_r1\\chunk_07\\output\\critical_checks\\phase_421.json",
+      "sha256": "6871969153681b63152db5f5f039dc32a781c736529e693812c5e20d0938ecea"
+    },
+    "preservation": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r46_chunk07_contact_failure_v1\\PRESERVED.json",
+      "sha256": "b4243be4cc1bb1d4abeda15a0dd04de9d5cd04e644e8df44a5f4df0cdf7a134b"
+    },
+    "global_index": 421,
+    "source_frame": 210.5,
+    "native_exit": 1,
+    "caller_exit": 1,
+    "minimum_available_gib": 8.537818908691406,
+    "capacity_termination": false,
+    "partial_rows": 23,
+    "complete_chunk": false,
+    "failed_rows_reused": false
+  },
+  "observed": {
+    "violations": "weapon_nonshaft_or_nonpalm_hand_surface",
+    "pairs": [
+      [
+        2840,
+        3434
+      ],
+      [
+        10354,
+        3434
+      ]
+    ],
+    "genuine_hand_faces": true,
+    "original_shaft_faces": true,
+    "original_point_extraction_counts": [
+      0,
+      0
+    ],
+    "prior_clean_unique_samples": 400,
+    "prior_clean_global_range": [
+      0,
+      399
+    ],
+    "prior_clean_jobs": 7
+  },
+  "causal_finding": {
+    "confidence": "High: independently reproduced offline from actual persisted binary64 triangles; native correction still pending",
+    "binary64": "Both noncoplanar plane-cut intervals strictly disjoint",
+    "plane_line_gap_um_approx": [
+      0.310555,
+      0.149282
+    ],
+    "float32_only_rounding": "Same triangle pairs acquire positive exact segments after float32 rounding; original sampled binary64 geometry has no intersection",
+    "blender_primary_source": "https://github.com/blender/blender/blob/v4.4.0/source/blender/python/mathutils/mathutils_bvhtree.cc",
+    "blender_source_observation": "PyBVHTree stores float coordinates; do not treat its rounded candidate set as an exact binary64 surface-contact result",
+    "not_inferred": "No hand, wrist, grip or model defect is established by this failure.",
+    "independent_exact_proof": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\g85_resume_independent_review_r1\\chunk_review_r1\\r46_contact421\\peer\\EXACT_CONTACT421_PEER.json",
+      "sha256": "03f04c0f0aae6bab9d9c028a824f97346bfdc8fb7eed6682317ee45d43fa36a7"
+    }
+  },
+  "requirements": {
+    "appearance": "Exact03bb model/actions preserved; no mesh, rig, material, fists, grip or time changes",
+    "contacts": "Existing genuine-palm0.90, original shaft identity, finite axial band and35mm radial bounds unchanged",
+    "new_branch": "Only an unresolved original extractor result with fewer than two points may request an exact negative proof. Original V3 true-positive singleton rescues remain intact; no holding exemption is created.",
+    "fail_closed": "Coplanar, degenerate, tangent, zero-gap, positive intersection and unproved cases still refuse the negative classification",
+    "budget": "Combined old single-point rescues plus new empty-point separation attempts<=10000; shared exact time<30s; perattempt<0.5s; finite/malformed refusal",
+    "boundary": "Oldclean context399 retains exact original critical-row dictionary when no new proof exists; compare all original geometry/rig/source/contact keys",
+    "resources": "Original launch5GiB/live2GiB/CPU2/BelowNormal/1200s ownedchild guards unchanged; no foreign process control",
+    "coverage": "No failed partials reused. New R47 remaining producers still require complete actual exits, aggregate565 and all13 exact contexts",
+    "delivery": "Fresh cloth, complete three-angle video, visual review, author verdict pending; no sprites/game/install."
+  },
+  "why_not_caught_earlier": "Sparse pose review is not full trajectory proof. The required whole-trajectory validation first reached this particular binary64/float32 disagreement at global421; it stopped before cloak/media promotion. Earlier0..399 clean evidence remains scoped to its actual coverage.",
+  "proposed_correction": "New separate R47 helper records exact noncoplanar strict-disjoint interval witnesses for unresolved empty/singleton rounded BVH candidates. Existing source files and all original positive holding criteria remain untouched.",
+  "regression": {
+    "baseline": "Actual R46 native failure retained above",
+    "offline_candidate": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r47_separation_regression_r1\\REGRESSION.json",
+      "sha256": "8909fcc063a7944faef44a4a389871fda851827552b79adb606b7d91aa9c26b1"
+    },
+    "independent_peer": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\g85_resume_independent_review_r1\\chunk_review_r1\\r46_contact421\\r47_peer\\R47_SEPARATION_PEER.json",
+      "sha256": "8eb8ebfc11e7e0e6c46fcca9f60b8a421f69f1136a6ab9c3646941e9c14d003b"
+    },
+    "actual_native_candidate": null,
+    "helper": {
+      "path": "art/lord/varangian_base/remaining_actions_r39/greeting_r41/actor_chunks_r47/contact_separation.py",
+      "sha256": "a47b6efe9bcee2028dc771fa54555a3ec9a8669042964914307121a813533750"
+    },
+    "native_core_independent_peer": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\r47_native_core_peer_r1\\REVIEW.json",
+      "sha256": "69eed1661bee5f713470c2f7b5a410ecc3908d46a761178406800b70b62fd4f7"
+    },
+    "adapter_offline": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_R41\\actor_chunks_r47_offline_r1\\REVIEW.json",
+      "sha256": "5b7eda76b20ab6f90e2a8182796b1f37f0fa49fee944ce241d022947df83df0e"
+    }
+  },
+  "installation": {
+    "game_changed": false,
+    "desktop_controlled": false,
+    "foreign_jobs_controlled": false,
+    "author_approved": false,
+    "export_ready": false
+  },
+  "remaining": [
+    "Bounded production-helper hostile fixtures and independent review",
+    "Fresh actual remaining native checks and exact565 aggregation",
+    "Fresh cloak simulation and full saved audit",
+    "Full three-angle media and visual review",
+    "Author acceptance"
+  ]
+}
