@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import capacity_resume as resume
 
 O = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('r165_queue', O / 'run_bank.py')
@@ -19,6 +20,40 @@ spec.loader.exec_module(queue)
 
 
 class QueueChecks(unittest.TestCase):
+    def test_only_memory_guard_failure_may_resume(self):
+        with self.assertRaisesRegex(AssertionError, 'Only a proven'):
+            resume.archive_capacity_stop(dict(state='stopped-needs-review', error='missing frame'))
+
+    def test_live_worker_outputs_are_protected(self):
+        with patch.object(resume, 'pid_live', return_value=True):
+            with self.assertRaisesRegex(AssertionError, 'still alive'):
+                resume.archive_capacity_stop(dict(state='stopped-needs-review', error='CAPACITY STOP:', worker_pid=999))
+
+    def test_capacity_archive_preserves_partial_and_other_actions(self):
+        with tempfile.TemporaryDirectory(dir=O / '_work') as temp:
+            root = Path(temp).resolve()
+            revision, source = root / 'r165', root / 'r164'
+            work = revision / '_work'
+            (work / 'logs').mkdir(parents=True)
+            (revision / 'plan.json').write_text(json.dumps(dict(actions=[dict(id='moving_aim_1')])))
+            raw = source / '_work/raw/moving_aim_1'
+            raw.mkdir(parents=True)
+            (raw / 'unfinished.bin').write_bytes(b'original-partial')
+            protected = source / '_work/raw/moving_aim_0/frames.json'
+            protected.parent.mkdir()
+            protected.write_bytes(b'protected-completed-action')
+            log = work / 'logs/moving_aim_1_raw.txt'
+            log.write_text('capacity fixture')
+            state = dict(state='stopped-needs-review', error='CAPACITY STOP:', worker_pid=999,
+                         child_pid=None, stage='moving_aim_1/raw', log=log.relative_to(root).as_posix())
+            with patch.multiple(resume, O=revision, S=source, W=work, R=root), patch.object(resume, 'pid_live', return_value=False):
+                receipt = resume.archive_capacity_stop(state)
+            archived = root / receipt['archive']
+            self.assertEqual((archived / 'partial/unfinished.bin').read_bytes(), b'original-partial')
+            self.assertEqual(protected.read_bytes(), b'protected-completed-action')
+            self.assertFalse(raw.exists())
+            self.assertEqual(receipt['files']['unfinished.bin'], queue.sha(archived / 'partial/unfinished.bin'))
+
     def test_status_keyword_has_no_parameter_collision(self):
         with tempfile.TemporaryDirectory(dir=O / '_work') as temp:
             with patch.object(queue, 'W', Path(temp)):

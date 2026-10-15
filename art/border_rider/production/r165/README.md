@@ -11,12 +11,23 @@ finish, atlas and semantic receipts are reused. The one-facing standing pilot
 is not substituted for a complete eight-facing action.
 
 `run_bank.py` uses one hidden Blender 4.4 process, two CPU threads and BelowNormal
-priority. Launch floor is 4 GiB available physical memory, live reserve 2 GiB;
+priority. Native launch floor is 8 GiB available physical memory (raised after
+the observed capacity stop); CPU finishing uses 3 GiB, live reserve stays 2 GiB;
 the worker stops only its own process handle if capacity drops. A missing floor
 for 15 minutes stops the queue for review. An unfinished/unreceipted action is
 preserved and refused rather than silently reused. No other process is killed.
 Every source/recipe hash is checked, and every complete block has its own
 receipts. `plan.json` records the measured disk budget and frozen inputs.
+
+The actual first native attempt hit the live reserve after 142 seconds while
+other work consumed memory. `capacity_resume.py` preserves that raw attempt and
+log intact, then waits for 8 GiB to stay available for 30 seconds before resuming.
+Only a proven memory-guard stop from an ended owned worker may take this path;
+code, image, hash or other failures still stop for review. Two capacity retries
+and a six-hour overall capacity wait are bounded. Completed receipts are reused;
+unreceipted partial pixels are archived and rerendered, never adopted silently.
+`_work/resume_status.json` is the current outer-queue state; the inner
+`progress.json` can be an older stopped attempt while the queue waits.
 
 Actual current worker/action/stage/child PID and completed counts are written
 atomically to `_work/progress.json`. `_work/worker_stdout.txt` and individual

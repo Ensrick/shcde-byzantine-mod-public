@@ -1,0 +1,46 @@
+{
+  "scope": "Actual live-memory reserve enforcement, not a completed export",
+  "producer_commit": "fe6698ec14",
+  "stopped_state": {
+    "schema": "border-rider-r165-progress/1",
+    "worker_pid": 32012,
+    "started_utc": "2026-10-15T01:44:51.577563+00:00",
+    "source_commit": "16d9c4a60fe231ed0af1e8df45c24d7e883ba77b",
+    "completed_actions": [
+      "moving_aim_0"
+    ],
+    "processes": [
+      {
+        "stage": "moving_aim_1/raw",
+        "log": "art/border_rider/production/r165/_work/logs/moving_aim_1_raw.txt",
+        "exit_code": 1,
+        "elapsed_seconds": 142.34,
+        "minimum_available_memory_bytes": 2145386496,
+        "stop_reason": "CAPACITY STOP: available RAM fell below 2 GiB reserve"
+      }
+    ],
+    "expected_actions": 29,
+    "expected_phase_facing_pairs": 13736,
+    "installed": false,
+    "state": "stopped-needs-review",
+    "child_pid": null,
+    "updated_utc": "2026-10-15T01:47:19.391404+00:00",
+    "stage": "moving_aim_1/raw",
+    "completed_phase_facing_pairs": 512,
+    "log": "art/border_rider/production/r165/_work/logs/moving_aim_1_raw.txt",
+    "stage_started_utc": "2026-10-15T01:44:57.057096+00:00",
+    "elapsed_stage_seconds": 140.2,
+    "available_memory_bytes": 2359775232,
+    "stage_min_available_memory_bytes": 2359775232,
+    "error": "AssertionError: moving_aim_1/raw: CAPACITY STOP: available RAM fell below 2 GiB reserve; see preserved moving_aim_1_raw.txt"
+  },
+  "partial_raw_pngs": 221,
+  "protected_verified_actions": [
+    "moving_aim_0"
+  ],
+  "new_native_launch_floor_bytes": 8589934592,
+  "live_reserve_unchanged_bytes": 2147483648,
+  "automatic_resume": "Only after proven ended owned memory-guard stop; wait8GiB stable30s, max2retries/6h; archive partial bytes and never adopt as complete",
+  "installed": false,
+  "foreign_processes_changed": false
+}

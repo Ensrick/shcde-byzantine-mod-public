@@ -73,11 +73,12 @@ def launch(command, label, state, plan, native=False):
     check_frozen(plan)
     assert shutil.disk_usage(S).free >= plan['minimum_free_disk_bytes'], 'Disk reserve reached; no next process'
     start_wait = time.monotonic()
-    while free_memory() < plan['launch_free_memory_bytes']:
+    launch_floor = plan['launch_free_memory_bytes'] if native else plan.get('auxiliary_launch_free_memory_bytes', plan['launch_free_memory_bytes'])
+    while free_memory() < launch_floor:
         update(state, state='waiting-for-memory', stage=label, child_pid=None,
                available_memory_bytes=free_memory())
         if time.monotonic() - start_wait > 900:
-            raise RuntimeError('CAPACITY BLOCKED: 4 GiB launch floor not available for 15 minutes')
+            raise RuntimeError(f'CAPACITY BLOCKED: {launch_floor / GiB:g} GiB launch floor not available for 15 minutes')
         time.sleep(5)
     log = W / 'logs' / (label.replace('/', '_') + '.txt')
     started = time.monotonic()
