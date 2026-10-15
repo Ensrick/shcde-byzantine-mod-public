@@ -662,7 +662,11 @@ class NoFitThroughputControls(unittest.TestCase):
 
 class SourceAndGateControls(unittest.TestCase):
     def test_actual_archived_crlf_codec_preserves_raw_and_original_lf_identity(self):
-        archived = Path(__file__).parents[3] / '_work/bc7-dds-20261012/source-f3441dc8f0/runtime/troop-dds-20261012/conversion/block_codec.py'
+        relative = Path('_work/bc7-dds-20261012/source-f3441dc8f0/runtime/troop-dds-20261012/conversion/block_codec.py')
+        archived = next((parent / relative for parent in Path(__file__).resolve().parents
+                         if (parent / relative).is_file()), None)
+        if archived is None:
+            raise AssertionError('Exact archived codec unavailable from actual repository ancestor')
         raw_sha = '895009f4af7698e00c1b283ed222c5f821a8f6a905ba8bf1901a73d2ad424a50'
         producer.check(archived, raw_sha)
         identity = producer.original_codec_identity(archived, CODEC_SHA)
@@ -735,6 +739,215 @@ class SourceAndGateControls(unittest.TestCase):
         self.assertEqual(producer.RECIPE_SCHEMA, 'troop_dds_corpus_repair_recipe/1')
         with self.assertRaises(ValueError):
             producer.parse('{"executionApproved":true,"executionApproved":false}')
+
+
+class FrameAdaptiveControls(unittest.TestCase):
+    """Native tiny controls for the new policy; unchanged gates remain the oracle."""
+
+    @staticmethod
+    def _officials(data):
+        decoded = [decode_top(item) for item in data]
+        def load(index):
+            return data[index], decoded[index], {'kind': 'official_whole_same_offset', 'name': 'official-' + str(index)}
+        return load
+
+    @staticmethod
+    def _sparse_red(quantized_red, x):
+        indices = [0] * 16
+        # Native row 3 becomes top-down row 0. Both anchors remain zero.
+        indices[12 + x] = 3
+        return codec.pack(5, 0, 0, [[0, 0, 0], [quantized_red, 0, 0]],
+                          [255, 255], indices, [0] * 16)
+
+    @staticmethod
+    def _alpha_context(hot_x):
+        indices = [0] * 16
+        indices[12 + hot_x] = 3
+        return header(4, 4) + codec.pack(5, 0, 0, [[0, 0, 0]] * 2,
+                                             [1, 255], [0] * 16, indices)
+
+    @staticmethod
+    def _gate_state(folder, original, paired_dds):
+        # Real tiny native tables, original paired PNGs and selected paired DDSs.
+        # No gate, frame-context adapter or decoded-colour dependency is mocked.
+        selector = producer.load_module(Path(__file__).with_name('block_select.py'), 'adaptive_control_selector')
+        quality = producer.load_module(Path(__file__).with_name('quality.py'), 'adaptive_control_quality')
+        with patch.dict(sys.modules, {'quality': quality}):
+            pipeline = producer.load_module(Path(__file__).with_name('pipeline.py'), 'adaptive_control_pipeline')
+        h, w = original.shape[:2]
+        tree = folder / 'selected'
+        tree.mkdir()
+        table = folder / 'frames.tsv'
+        table.write_text(selector.FRAME_HEADER + '\n0\t0\t0\t0\t0\t' + str(w) + '\t' + str(h)
+                         + '\t0\t0\t1\n', encoding='utf-8')
+        aliases, rows, contexts, alpha_index = [], {}, [], {}
+        for number, data in enumerate(paired_dds):
+            source, target = 'colour-' + str(number) + '.png', 'colour-' + str(number) + '.dds'
+            pixels = decode_top(data)
+            Image.fromarray(pixels, 'RGBA').save(folder / source)
+            (tree / target).write_bytes(data)
+            original_sha = hashlib.sha256((folder / source).read_bytes()).hexdigest()
+            rows[source] = {'source': source, 'target': target, 'oldSHA256': original_sha,
+                            'logicalWidth': w, 'logicalHeight': h, 'width': w, 'height': h}
+            aliases.append({'context': {'source': 'mask-alias-' + str(number),
+                'pairedOriginalColour': source, 'pairedOriginalColourSHA256': original_sha,
+                'frameContext': {'kind': 'atlas', 'table': 'frames.tsv',
+                    'tableSHA256': hashlib.sha256(table.read_bytes()).hexdigest(), 'page': 0, 'rowCount': 1}}})
+            contexts.append(pixels[..., 3])
+            alpha_index[original_sha] = number
+        row = {'logicalWidth': w, 'logicalHeight': h, 'width': w, 'height': h}
+        state = {'engine': engine, 'selector': selector, 'quality': quality, 'pipeline': pipeline,
+                 'baseline': folder, 'by_path': rows, 'alphaIndexByColourSHA': alpha_index,
+                 'recipe': {'stageSeconds': 60}, 'resource_ledger': None}
+        return {'aliases': aliases}, row, state, tree, contexts
+
+    def test_overlapping_context_caps_take_minimum_in_either_alias_order(self):
+        # Independent block-space golden: frame A spans the top row; frame B
+        # spans the right column. The unowned lower-left block retains index12.
+        rects, caps = [(0, 0, 2, 1), (1, 0, 2, 2)], [2, 0]
+        expected = np.array([[2, 0], [12, 0]], dtype=np.uint8)
+        self.assertTrue(np.array_equal(engine.frame_adaptive_block_policy(caps, rects, (2, 2), np), expected))
+        self.assertTrue(np.array_equal(engine.frame_adaptive_block_policy(caps[::-1], rects[::-1], (2, 2), np), expected))
+        # A second original context exchanges the constraints, rather than
+        # overwriting a shared block according to the last alias encountered.
+        other = np.array([[0, 0], [12, 2]], dtype=np.uint8)
+        self.assertTrue(np.array_equal(engine.frame_adaptive_block_policy([0, 2], rects, (2, 2), np), other))
+        for invalid in (-1, True, 13):
+            with self.assertRaises(ValueError):
+                engine.frame_adaptive_block_policy([invalid], rects[:1], (2, 2), np)
+        with self.assertRaises(ValueError):
+            engine.frame_adaptive_block_policy([0], [(0, 0, 3, 1)], (2, 2), np)
+
+    def test_raw_alpha_only_red_resolves_from_native_pool_without_fitting(self):
+        original = np.full((4, 4, 4), [0, 0, 0, 255], dtype=np.uint8)
+        bad = header(4, 4) + payload(mode=5, value=0, alpha=195)
+        good = header(4, 4) + payload(mode=5, value=2, alpha=255)
+        self.assertTrue(np.array_equal(decode_top(bad), np.full_like(original, [0, 0, 0, 195])))
+        self.assertTrue(np.array_equal(decode_top(good), np.full_like(original, [2, 2, 2, 255])))
+        load = self._officials([bad, good, bad, bad, bad, bad])
+        paired = [header(4, 4) + payload(mode=5, alpha=a) for a in (0, 8)]
+        with tempfile.TemporaryDirectory() as temp:
+            job, row, state, tree, contexts = self._gate_state(Path(temp), original, paired)
+            first = engine.frame_adaptive_project(original, contexts, load, 6, [], np.zeros((1, 1), np.int32), np)
+            gate, regions = producer.validate_selection(first, job['aliases'], row, state, tree, None)
+            self.assertEqual(gate['frameCount'], 2)
+            self.assertEqual(gate['failures'], [])
+            self.assertFalse(gate['maskRawAlphaPassed'])
+            self.assertEqual(gate['rawAlpha']['nonzeroSourcePixels'], {'samples': 16, 'mae': 60.0, 'p99': 60, 'max': 60})
+            self.assertTrue(all(all(name.startswith('rawAlpha:') for name in region['failures']) for region in regions))
+            self.assertEqual(engine.frame_adaptive_targets(first, regions, contexts, 1), [])
+            with patch.object(engine, 'fit_residual', side_effect=AssertionError('Raw-alpha selection must not fit')) as fit:
+                selected, summary = producer.frame_adaptive_search(original, contexts, load, 6, [], job, row, state, tree)
+            fit.assert_not_called()
+            self.assertTrue(summary['passed'])
+            self.assertEqual(summary['stopReason'], 'WEIGHTED_WHOLE_GATE_PASS')
+            self.assertEqual(summary['numerator'], 64)
+            self.assertEqual(summary['weightedGateCalls'], 2)
+            self.assertEqual(summary['adaptiveGateCalls'], 0)
+            self.assertEqual(selected.assembled(good[:148]), good)
+            final, unused = producer.validate_selection(selected, job['aliases'], row, state, tree, None)
+            self.assertTrue(final['passed'])
+            self.assertEqual(final['frameCount'], 2)
+
+    def test_raw_alpha_only_unsolved_stops_without_new_fit_or_relaxation(self):
+        original = np.full((4, 4, 4), [0, 0, 0, 255], dtype=np.uint8)
+        bad = header(4, 4) + payload(mode=5, value=0, alpha=195)
+        paired = [header(4, 4) + payload(mode=5, alpha=a) for a in (0, 8)]
+        with tempfile.TemporaryDirectory() as temp:
+            job, row, state, tree, contexts = self._gate_state(Path(temp), original, paired)
+            with patch.object(engine, 'fit_residual', side_effect=AssertionError('No fresh fitting inside selection')) as fit:
+                selected, summary = producer.frame_adaptive_search(original, contexts, self._officials([bad] * 6),
+                                                                  6, [], job, row, state, tree)
+            fit.assert_not_called()
+            self.assertIsNone(selected)
+            self.assertFalse(summary['passed'])
+            self.assertEqual(summary['stopReason'], 'RAW_ALPHA_RED_WITH_ALL_FRAMES_PASS')
+            self.assertEqual(summary['weightedGateCalls'], 13)
+            self.assertEqual(summary['adaptiveGateCalls'], 1)
+
+    def test_native_joint_context_winner_is_not_first_context_or_max_alpha(self):
+        original = np.full((4, 4, 4), [0, 0, 0, 255], dtype=np.uint8)
+        a = header(4, 4) + self._sparse_red(5, 0)
+        b = header(4, 4) + self._sparse_red(10, 1)
+        # Explicit native-decode goldens establish the two error coordinates.
+        expected_a, expected_b = original.copy(), original.copy()
+        expected_a[0, 0, 0], expected_b[0, 1, 0] = 10, 20
+        self.assertTrue(np.array_equal(decode_top(a), expected_a))
+        self.assertTrue(np.array_equal(decode_top(b), expected_b))
+        load = self._officials([a, b, a, b, a, b])
+        paired = [self._alpha_context(x) for x in (0, 1)]
+        with tempfile.TemporaryDirectory() as temp:
+            job, row, state, tree, contexts = self._gate_state(Path(temp), original, paired)
+            one = engine.frame_adaptive_weighted_grid(original, contexts[:1], load, 6, [], np, 0)
+            joint = engine.frame_adaptive_weighted_grid(original, contexts, load, 6, [], np, 0)
+            self.assertEqual(int(one[0, 0]), 1)
+            self.assertEqual(int(joint[0, 0]), 0)
+            # Joint RG sums (not an averaged or max-alpha context) are hand goldens.
+            self.assertEqual(int(engine.frame_adaptive_scores(original, expected_a, contexts, np, 0)[1][0][0, 0]), 64 * 6502600)
+            self.assertEqual(int(engine.frame_adaptive_scores(original, expected_b, contexts, np, 0)[1][0][0, 0]), 64 * 26010400)
+            selected, summary = producer.frame_adaptive_search(original, contexts, load, 6, [], job, row, state, tree)
+            self.assertTrue(summary['passed'])
+            self.assertEqual(summary['weightedGateCalls'], 1)
+            self.assertEqual(selected.assembled(a[:148]), a)
+            # Reversing original alias/context order preserves the native winner.
+            job['aliases'].reverse()
+            state['alphaIndexByColourSHA'] = {alias['context']['pairedOriginalColourSHA256']: i for i, alias in enumerate(job['aliases'])}
+            selected, reverse = producer.frame_adaptive_search(original, contexts[::-1], load, 6, [], job, row, state, tree)
+            self.assertTrue(reverse['passed'])
+            self.assertEqual(selected.assembled(a[:148]), a)
+
+    def test_target_budget_uses_real_frame_crop_top_ten_and_native_ties(self):
+        original = np.full((16, 16, 4), [0, 0, 0, 255], dtype=np.uint8)
+        selection = engine.Selection(original, 'mask', np)
+        selection.choice[:] = 0
+        selection.pixels[:] = original
+        selection.pixels[::4, ::4, 0] = 30
+        contexts = [np.full((16, 16), 255, np.uint8), np.zeros((16, 16), np.uint8)]
+        region = {'rect': [0, 0, 16, 16], 'failures': ['mask:redTeamTint:p99'], 'alpha_context': 0, 'tail_only': True}
+        expected = [(0, 3), (1, 3), (2, 3), (3, 3), (0, 2), (1, 2), (2, 2), (3, 2), (0, 1), (1, 1)]
+        self.assertEqual(engine.frame_adaptive_targets(selection, [region], contexts, 10), expected)
+        with self.assertRaisesRegex(ValueError, 'budget|Budget'):
+            engine.frame_adaptive_targets(selection, [region], contexts, 9)
+        invisible = dict(region, alpha_context=1)
+        raw_only = {'rect': [0, 0, 16, 16], 'failures': ['rawAlpha:mae']}
+        self.assertEqual(engine.frame_adaptive_targets(selection, [invisible, raw_only], contexts, 10), [])
+        self.assertEqual(engine.frame_adaptive_targets(selection, [invisible, region], contexts, 10),
+                         engine.frame_adaptive_targets(selection, [region, invisible], contexts, 10))
+        # Error at (4,4) is inside the partial frame; error at (0,0) is outside.
+        cropped = dict(region, rect=[3, 3, 2, 2])
+        self.assertEqual(engine.frame_adaptive_targets(selection, [cropped], contexts, 1), [(1, 1)])
+        selection.choice[0, 0] = -1
+        self.assertEqual(engine.frame_adaptive_targets(selection, [raw_only], contexts, 1), [(0, 0)])
+        for invalid in (0, True):
+            with self.assertRaises(ValueError):
+                engine.frame_adaptive_targets(selection, [], contexts, invalid)
+
+    def test_projection_keeps_only_selected_owned_entries_at_original_native_offsets(self):
+        a, b, c, d = [payload(mode=5, value=v) for v in (0, 2, 4, 6)]
+        official = header(8, 8) + c + d + a + b
+        original = decode_top(official)
+        load = self._officials([official] * 6)
+        owned = []
+        for number, (coordinate, value) in enumerate((((1, 0), 8), ((0, 1), 10), ((1, 0), 12), ((1, 1), 14))):
+            body = payload(mode=5, value=value)
+            owned.append({'coordinate': coordinate, 'payload': body, 'decoded': decode_top(header(4, 4) + body),
+                          'provenance': {'kind': 'owned_mode4_5', 'name': 'owned-' + str(number),
+                                         'payloadSHA256': hashlib.sha256(body).hexdigest()}})
+        grid = np.array([[0, 6], [7, 0]], dtype=np.int32)
+        selected = engine.frame_adaptive_project(original, [original[..., 3]], load, 6, owned, grid, np)
+        expected = header(8, 8) + owned[1]['payload'] + d + a + owned[0]['payload']
+        self.assertEqual(selected.assembled(official[:148]), expected)
+        self.assertTrue(np.array_equal(decode_top(expected), selected.pixels))
+        chosen = [(int(bx), int(by), int(selected.choice[by, bx])) for by, bx in zip(*np.nonzero(selected.choice >= 6))]
+        self.assertEqual(chosen, [(1, 0, 6), (0, 1, 7)])
+        self.assertEqual([option['name'] for option in selected.options[6:]], ['owned-0', 'owned-1'])
+        self.assertEqual(len(selected.options), 8)
+        self.assertEqual(expected[148:164], owned[1]['payload'])
+        self.assertEqual(expected[196:212], owned[0]['payload'])
+        moved = grid.copy()
+        moved[0, 0] = 6
+        with self.assertRaisesRegex(ValueError, 'moved'):
+            engine.frame_adaptive_project(original, [original[..., 3]], load, 6, owned, moved, np)
 
 
 if __name__ == '__main__':

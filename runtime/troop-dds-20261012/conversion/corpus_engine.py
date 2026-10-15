@@ -357,8 +357,11 @@ COORDINATE_GROUP_BLOCKS = 256
 
 
 def fit_residual(selection, coordinates, alpha_contexts, budget, fitter, codec, cache,
-                 context_identity, independent_decode, maximum_blocks, wall_seconds):
+                 context_identity, independent_decode, maximum_blocks, wall_seconds, *, collect_only=False):
     """Bounded batches; source-native-byte inputs and independent selected-block proof."""
+    require(type(collect_only) is bool, 'Explicit collection-mode boolean required')
+    require(not collect_only or selection.role == 'mask', 'Option collection is mask-only')
+    collected = []
     require(len(coordinates) <= maximum_blocks, 'Residual block budget exceeded; retain RED')
     batch_limit = getattr(fitter, 'maximum_batch_records', COORDINATE_GROUP_BLOCKS)
     require(type(batch_limit) is int and batch_limit in (256, 512), 'Exact declared fit batch limit required')
@@ -394,12 +397,181 @@ def fit_residual(selection, coordinates, alpha_contexts, budget, fitter, codec, 
                                   'fitRequestSHA256': request['id'], 'budget': budget, 'configuration': payload_config(payload),
                                   'fitInputTrace': cached['provenance'],
                                   'originalAlphaBlockSHA256': [digest(a[::-1].tobytes()) for a in alpha_blocks]}
-                    if selection.consider_owned(bx, by, payload, top_down, alpha_blocks, provenance):
+                    if collect_only:
+                        eligible, unused = score_blocks(selection.original[by * 4:by * 4 + 4, bx * 4:bx * 4 + 4],
+                            top_down, 'mask', alpha_blocks, selection.np, 'sse')
+                        if bool(eligible[0, 0]):
+                            require(selection.np.array_equal(independent_decode(payload), top_down),
+                                    'Collected native option differs from independent Pillow decode')
+                            collected.append({'coordinate': (bx, by), 'payload': payload,
+                                              'decoded': top_down, 'provenance': provenance})
+                    elif selection.consider_owned(bx, by, payload, top_down, alpha_blocks, provenance):
                         winner = (payload, top_down)
                         improvements += 1
             # Only the winner affects output; independently prove it before page assembly.
             if winner:
                 require(selection.np.array_equal(independent_decode(winner[0]), winner[1]),
                         'Frozen codec and independent Pillow native block differ')
-    return {'blocksAttempted': len(coordinates), 'selectionImprovements': improvements,
-            'elapsedSeconds': time.monotonic() - start, 'completeFrameProof': False}
+    result = {'blocksAttempted': len(coordinates), 'selectionImprovements': improvements,
+              'elapsedSeconds': time.monotonic() - start, 'completeFrameProof': False}
+    if collect_only:
+        result['collectedOptions'] = collected
+    return result
+
+
+# Explicit recipe-selected policy; no change to legacy scores or native fitting.
+FRAME_ADAPTIVE_SETTINGS = {
+    'version': 'frame_adaptive_v1', 'denominator': 64,
+    'numerators': [0, 64, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144],
+    'contributorsPerFailedFrame': 10, 'maximumAdaptiveCandidates': 13,
+    'fitBudgetIndex': 0, 'contextScore': 'sum_all_original_alias_contexts',
+    'rawAlphaPopulation': 'any_original_rgba_nonzero',
+}
+
+
+def frame_adaptive_targets(selection, failed_regions, alpha_contexts, maximum_blocks):
+    """Hard holes plus ten actual R/G contributors per failed frame/context."""
+    np = selection.np
+    require(selection.role == 'mask' and type(maximum_blocks) is int and maximum_blocks > 0,
+            'Bounded mask target scope required')
+    holes = {(int(bx), int(by)) for by, bx in zip(*np.nonzero(selection.choice < 0))}
+    targets = set(holes)
+    for region in failed_regions:
+        fields = region['failures']
+        channels = [c for name, c in (('redTeamTint', 0), ('greenChop', 1))
+                    if any(f == 'mask:' + name or f.startswith('mask:' + name + ':') for f in fields)]
+        if not channels:
+            continue  # In particular, global raw-alpha error never requests a fit.
+        left, top, width, height = region['rect']
+        require(min(left, top) >= 0 and min(width, height) > 0
+                and left + width <= selection.width and top + height <= selection.height,
+                'Adaptive failed frame escaped physical source')
+        index = region['alpha_context']
+        require(type(index) is int and 0 <= index < len(alpha_contexts), 'Unknown original alpha context')
+        rect = (slice(top, top + height), slice(left, left + width))
+        weight = alpha_contexts[index][rect].astype(np.int32)
+        a, b = selection.original[rect].astype(np.int32), selection.pixels[rect].astype(np.int32)
+        errors = np.stack([np.abs(a[..., c] - b[..., c]) * weight for c in channels], axis=2)
+        bound = (24 if region.get('tail_only') else 3) * 255
+        violating = np.any(errors > bound, axis=2)
+        excess = np.maximum(errors - bound, 0).sum(axis=2, dtype=np.int64)
+        # Align only this cropped frame, including partial 4x4 edge pieces.
+        bx0, by0 = left // 4, top // 4
+        bw, bh = (left + width + 3) // 4 - bx0, (top + height + 3) // 4 - by0
+        counts = np.zeros((bh * 4, bw * 4), dtype=np.uint8)
+        sums = np.zeros((bh * 4, bw * 4), dtype=np.int64)
+        y, x = top % 4, left % 4
+        counts[y:y + height, x:x + width] = violating
+        sums[y:y + height, x:x + width] = excess
+        counts = counts.reshape(bh, 4, bw, 4).sum(axis=(1, 3), dtype=np.int64)
+        sums = sums.reshape(bh, 4, bw, 4).sum(axis=(1, 3), dtype=np.int64)
+        choices = [(int(bx + bx0), int(by + by0)) for by, bx in zip(*np.nonzero(counts))]
+        choices.sort(key=lambda p: (-int(counts[p[1] - by0, p[0] - bx0]),
+                                    -int(sums[p[1] - by0, p[0] - bx0]),
+                                    native_offset(*p, selection.width, selection.height)))
+        targets.update(choices[:FRAME_ADAPTIVE_SETTINGS['contributorsPerFailedFrame']])
+        require(len(targets) <= maximum_blocks, 'Adaptive physical target budget exceeded; retain RED')
+    require(len(targets) <= maximum_blocks, 'Adaptive hard-hole budget exceeded; retain RED')
+    return sorted(targets, key=lambda p: (p not in holes, native_offset(*p, selection.width, selection.height)))
+
+
+def frame_adaptive_scores(original, decoded, alpha_contexts, np, numerator):
+    require(type(numerator) is int and numerator in FRAME_ADAPTIVE_SETTINGS['numerators'],
+            'Unreviewed adaptive penalty')
+    eligible, ranks = score_blocks(original, decoded, 'mask', alpha_contexts, np, 'sse')
+    population = np.any(original != 0, axis=2)
+    delta = np.abs(original[..., 3].astype(np.int16) - decoded[..., 3].astype(np.int16))
+    l1 = block_view((delta * population)[..., None], np)[..., 0].sum(axis=-1, dtype=np.uint64)
+    maximum = 64 * 32 * len(alpha_contexts) * 65025 ** 2 + numerator * 65025 * 16 * 255
+    require(maximum < 2 ** 64, 'Adaptive joint-context integer score overflow refused')
+    primary = np.uint64(64) * ranks[0] + np.uint64(numerator) * np.uint64(65025) * l1
+    require(int(primary.max()) <= maximum, 'Adaptive exact integer score bound differs')
+    return eligible, (primary, ranks[1], ranks[2])
+
+
+def frame_adaptive_weighted_grid(original, alpha_contexts, official_loader, official_count,
+                                 owned_options, np, numerator, boundary=lambda: None):
+    """Temporary pool ordinals only; publication always projects chosen entries."""
+    selection = Selection(original, 'mask', np)
+    require(type(official_count) is int and official_count in (6, 7), 'Six officials and optional initial seed required')
+    for index in range(official_count):
+        boundary()
+        data, decoded, provenance = official_loader(index)
+        header_contract(data, selection.width, selection.height)
+        require(decoded.shape == original.shape and decoded.dtype == np.uint8, 'Adaptive official decode layout differs')
+        selection.options.append(dict(provenance))
+        payload = np.frombuffer(data, dtype=np.uint8, offset=148).reshape(selection.height // 4, selection.width // 4, 16)[::-1]
+        for top in range(0, selection.height, 128):
+            boundary()
+            stop = min(top + 128, selection.height)
+            eligible, ranks = frame_adaptive_scores(original[top:stop], decoded[top:stop],
+                [a[top:stop] for a in alpha_contexts], np, numerator)
+            stripe = slice(top // 4, stop // 4)
+            old = [r[stripe] for r in selection.ranks]
+            use = rank_better(eligible, ranks, old, np) | (eligible & (selection.choice[stripe] < 0))
+            for score, target in zip(ranks, old):
+                target[use] = score[use]
+            selection.choice[stripe][use] = index
+    for number, option in enumerate(owned_options):
+        boundary()
+        bx, by = option['coordinate']
+        native_offset(bx, by, selection.width, selection.height)
+        payload_config(option['payload'])
+        top, left = by * 4, bx * 4
+        eligible, ranks = frame_adaptive_scores(original[top:top + 4, left:left + 4], option['decoded'],
+            [a[top:top + 4, left:left + 4] for a in alpha_contexts], np, numerator)
+        old = [r[by:by + 1, bx:bx + 1] for r in selection.ranks]
+        if bool(eligible[0, 0]) and (selection.choice[by, bx] < 0 or bool(rank_better(eligible, ranks, old, np)[0, 0])):
+            for score, target in zip(ranks, old):
+                target[0, 0] = score[0, 0]
+            selection.choice[by, bx] = official_count + number
+    return selection.choice
+
+
+def frame_adaptive_project(original, alpha_contexts, official_loader, official_count,
+                           owned_options, grid, np, boundary=lambda: None):
+    """One shared native grid; only chosen owned entries survive publication."""
+    selection = Selection(original, 'mask', np)
+    require(grid.shape == selection.choice.shape and grid.dtype == np.int32
+            and int(grid.min()) >= 0 and int(grid.max()) < official_count + len(owned_options),
+            'Adaptive grid has holes or unknown pool ordinals')
+    selection.choice[:] = grid
+    for index in range(official_count):
+        boundary()
+        data, decoded, provenance = official_loader(index)
+        header_contract(data, selection.width, selection.height)
+        require(decoded.shape == original.shape and decoded.dtype == np.uint8, 'Projected official decode layout differs')
+        selection.options.append(dict(provenance))
+        payload = np.frombuffer(data, dtype=np.uint8, offset=148).reshape(selection.height // 4, selection.width // 4, 16)[::-1]
+        use = grid == index
+        selection.payloads[use] = payload[use]
+        selection.pixels[use.repeat(4, axis=0).repeat(4, axis=1)] = decoded[use.repeat(4, axis=0).repeat(4, axis=1)]
+    for by, bx in zip(*np.nonzero(grid >= official_count)):
+        boundary()
+        option = owned_options[int(grid[by, bx]) - official_count]
+        require(option['coordinate'] == (int(bx), int(by)), 'Adaptive native option moved from its original coordinate')
+        payload_config(option['payload'])
+        require(option['provenance']['kind'] == 'owned_mode4_5'
+                and option['provenance']['payloadSHA256'] == digest(option['payload']), 'Authentic selected native provenance differs')
+        selection.choice[by, bx] = len(selection.options)
+        selection.options.append(dict(option['provenance']))
+        selection.payloads[by, bx] = np.frombuffer(option['payload'], dtype=np.uint8)
+        selection.pixels[by * 4:by * 4 + 4, bx * 4:bx * 4 + 4] = option['decoded']
+    for top in range(0, selection.height, 128):
+        boundary()
+        stop = min(top + 128, selection.height)
+        eligible, unused = score_blocks(original[top:stop], selection.pixels[top:stop], 'mask',
+            [a[top:stop] for a in alpha_contexts], np, 'sse')
+        require(bool(np.all(eligible)), 'Projected adaptive native blocks lost physical eligibility')
+    return selection
+
+
+def frame_adaptive_block_policy(frame_caps, rectangles, shape, np):
+    require(len(frame_caps) == len(rectangles) and all(type(c) is int and 0 <= c < 13 for c in frame_caps),
+            'Exact tested frame-prefix caps required')
+    policy = np.full(shape, 12, dtype=np.uint8)
+    for cap, (left, top, right, bottom) in zip(frame_caps, rectangles):
+        require(0 <= left < right <= shape[1] and 0 <= top < bottom <= shape[0], 'Adaptive frame block rectangle escaped page')
+        rect = (slice(top, bottom), slice(left, right))
+        policy[rect] = np.minimum(policy[rect], cap)
+    return policy

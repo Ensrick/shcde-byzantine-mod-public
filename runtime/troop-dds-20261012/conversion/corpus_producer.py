@@ -776,7 +776,11 @@ def preflight(args):
                              [{'mode': m, 'rotation': r, 'indexSelector': s} for m, r, s in FIRST_CONFIGS],
                              {'cohorts': sha(named['cohorts']), 'mapping': sha(named['mapping'])})
     require(recipe['expectedCounts'] == plan['counts'], 'Exact corpus/job count scope differs')
-    require(recipe['budgets'] == BUDGETS and recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse'), 'Unreviewed budget/policy')
+    require(recipe['budgets'] == BUDGETS and recipe['maskSelectionPolicy'] in ('sse', 'tail_then_sse', 'frame_adaptive_v1'), 'Unreviewed budget/policy')
+    if recipe['maskSelectionPolicy'] == 'frame_adaptive_v1':
+        require(json.dumps(recipe.get('maskFrameAdaptivePolicy'), sort_keys=True, separators=(',', ':'))
+                == json.dumps(engine.FRAME_ADAPTIVE_SETTINGS, sort_keys=True, separators=(',', ':')),
+                'Exact recipe-bound versioned frame-adaptive policy required')
     require(recipe['maskSecondaryPolicy'] == 'raw_alpha_sse_then_original_alpha_weighted_ba_sse',
             'Explicit reviewed preservation tie policy required')
     selector = load_module(source_paths['block_select.py'], 'corpus_selector_bound')
@@ -902,7 +906,7 @@ def validate_selection(selection, aliases, row, state, tree, frame_path):
     original, decoded = selection.original[top_pad:, :lw], selection.pixels[top_pad:, :lw]
     alpha_index_by_sha = state.get('alphaIndexByColourSHA', {})
     by_path = state['by_path']
-    with frame_path.open('x', encoding='utf-8') as stream:
+    with (frame_path.open('x', encoding='utf-8') if frame_path is not None else io.StringIO()) as stream:
         for alias_number, alias in enumerate(aliases):
             context = alias['context']
             entries = context_entries(context, row, state)
@@ -969,6 +973,137 @@ def tiny_decode(header, payload, state):
         return state['selector'].np.asarray(image.convert('RGBA')).copy()[::-1]
 
 
+
+def frame_adaptive_search(original, alpha_contexts, official_loader, official_count,
+                          owned_options, job, row, state, tree):
+    """Bounded tested-grid/frame-prefix heuristic; unchanged gates decide PASS."""
+    engine, np = state['engine'], state['selector'].np
+    numerators = engine.FRAME_ADAPTIVE_SETTINGS['numerators']
+    started = time.monotonic()
+    seconds = state['recipe']['stageSeconds']
+    require(type(seconds) is int and seconds > 0, 'Existing bounded stage allowance required')
+    # Search is read-only: no per-pixel full inventory scans or unleased writes.
+    # The ordinary enclosing frame/fit-close lease is observed at both ends.
+    ledger = state.get('resource_ledger')
+    if ledger is not None:
+        ledger.check()
+    def boundary():
+        require(time.monotonic() - started <= seconds, 'Adaptive search time cap reached; retain RED')
+    def finish(selection, summary):
+        if ledger is not None:
+            ledger.check()
+        boundary()
+        return selection, summary
+    frames, rectangles, failure_indices = [], [], {}
+    for alias_number, alias in enumerate(job['aliases']):
+        context = alias['context']
+        for entry in context_entries(context, row, state):
+            key = json.dumps([context['source'], entry], sort_keys=True, separators=(',', ':'))
+            failure_indices.setdefault(key, []).append(len(frames))
+            frames.append((alias_number, context['source'], context.get('pairedOriginalColourSHA256'), entry))
+            left, top = entry['x'], row['height'] - entry['y'] - entry['height']
+            right, bottom = left + entry['width'], top + entry['height']
+            rectangles.append((left // 4, top // 4, (right + 3) // 4, (bottom + 3) // 4))
+    require(frames, 'All original alias/context frames required')
+    def failed(gate):
+        require(gate['frameCount'] == len(frames), 'Adaptive gate lost an original frame/context')
+        indices = set()
+        for failure in gate['failures']:
+            key = json.dumps([failure['alias'], failure['frame']], sort_keys=True, separators=(',', ':'))
+            require(key in failure_indices, 'Adaptive gate names an unknown alias/frame')
+            indices.update(failure_indices[key])
+        return indices
+    grids, passes, summary = [], [], {'policy': 'frame_adaptive_v1', 'weightedGateCalls': 0,
+                                     'adaptiveGateCalls': 0, 'passed': False, 'nativePageProof': False}
+    for numerator in numerators:
+        boundary()
+        grid = engine.frame_adaptive_weighted_grid(original, alpha_contexts, official_loader,
+            official_count, owned_options, np, numerator, boundary)
+        if bool(np.any(grid < 0)):
+            summary['stopReason'] = 'PHYSICAL_HOLES_REMAIN'
+            return finish(None, summary)
+        selection = engine.frame_adaptive_project(original, alpha_contexts, official_loader,
+            official_count, owned_options, grid, np, boundary)
+        gate, unused = validate_selection(selection, job['aliases'], row, state, tree, None)
+        summary['weightedGateCalls'] += 1
+        if gate['passed']:
+            summary.update(passed=True, stopReason='WEIGHTED_WHOLE_GATE_PASS', numerator=numerator)
+            return finish(selection, summary)
+        bad = failed(gate)
+        grids.append(grid)
+        passes.append([number not in bad for number in range(len(frames))])
+        del selection, unused
+    frame_caps = []
+    for number in range(len(frames)):
+        safe = -1
+        for index in range(len(numerators)):
+            if not passes[index][number]:
+                break
+            safe = index
+        if safe < 0:
+            summary['stopReason'] = 'NO_TESTED_SAFE_FRAME_PREFIX'
+            return finish(None, summary)
+        frame_caps.append(safe)
+    policy = engine.frame_adaptive_block_policy(frame_caps, rectangles, grids[0].shape, np)
+    for candidate_number in range(engine.FRAME_ADAPTIVE_SETTINGS['maximumAdaptiveCandidates']):
+        boundary()
+        grid = np.empty(grids[0].shape, dtype=np.int32)
+        for index, source_grid in enumerate(grids):
+            use = policy == index
+            grid[use] = source_grid[use]
+        selection = engine.frame_adaptive_project(original, alpha_contexts, official_loader,
+            official_count, owned_options, grid, np, boundary)
+        gate, unused = validate_selection(selection, job['aliases'], row, state, tree, None)
+        summary['adaptiveGateCalls'] += 1
+        if gate['passed']:
+            summary.update(passed=True, stopReason='ADAPTIVE_WHOLE_GATE_PASS', candidateIndex=candidate_number,
+                           blockPolicySHA256=digest(policy.tobytes()))
+            return finish(selection, summary)
+        bad = failed(gate)
+        del selection, unused
+        if not bad:
+            summary['stopReason'] = 'RAW_ALPHA_RED_WITH_ALL_FRAMES_PASS'
+            return finish(None, summary)
+        next_caps = list(frame_caps)
+        for number in bad:
+            next_caps[number] = max(0, next_caps[number] - 1)
+        next_policy = engine.frame_adaptive_block_policy(next_caps, rectangles, policy.shape, np)
+        if np.array_equal(next_policy, policy):
+            summary['stopReason'] = 'NO_BLOCK_POLICY_CHANGE'
+            return finish(None, summary)
+        require(bool(np.all(next_policy <= policy)), 'Adaptive refinement increased a tested frame prefix')
+        frame_caps, policy = next_caps, next_policy
+    summary['stopReason'] = 'MAXIMUM_ADAPTIVE_CANDIDATES'
+    return finish(None, summary)
+
+
+def frame_adaptive_official_loader(selection, current, folder, row, state):
+    """Reopen only exact verified current official archives, one page at a time."""
+    provenance = [dict(option) for option in selection.options]
+    require(len(provenance) in (6, 7), 'Complete current six officials and optional seed required')
+    def load(index):
+        require(type(index) is int and 0 <= index < len(provenance), 'Unknown official pool ordinal')
+        option = provenance[index]
+        if option['kind'] == 'bound_initial_official_candidate':
+            check(current, option['sha256'])
+            data = current.read_bytes()
+            require(digest(data) == option['sha256'], 'Initial native official bytes changed')
+        else:
+            require(option['kind'] == 'official_whole_same_offset', 'Unreviewed official pool kind')
+            path = folder / option['archive']
+            state['planner'].verify_single_member_archive(path, option['archive_sha256'],
+                option['payload_sha256'], option['payload_bytes'])
+            with zipfile.ZipFile(path) as archive:
+                data = archive.read('payload.dds')
+            require(len(data) == option['payload_bytes'] and digest(data) == option['payload_sha256'],
+                    'Loaded official native bytes changed')
+        state['engine'].header_contract(data, row['width'], row['height'])
+        with state['selector'].Image.open(io.BytesIO(data)) as image:
+            decoded = state['selector'].np.asarray(image.convert('RGBA')).copy()[::-1]
+        return data, decoded, option
+    return load, len(provenance)
+
+
 def repair_job(job, state, output, tree, fitter):
     engine, np, selector, pipeline = state['engine'], state['selector'].np, state['selector'], state['pipeline']
     rows = [state['by_path'][a['context']['source']] for a in job['aliases']]
@@ -1004,7 +1139,9 @@ def repair_job(job, state, output, tree, fitter):
             state['alphaIndexByColourSHA'].setdefault(alias['context']['pairedOriginalColourSHA256'], number)
     else:
         state['alphaIndexByColourSHA'] = {}
-    selection = engine.Selection(padded, job['role'], np, state['recipe']['maskSelectionPolicy'])
+    adaptive = job['role'] == 'mask' and state['recipe']['maskSelectionPolicy'] == 'frame_adaptive_v1'
+    selection = engine.Selection(padded, job['role'], np,
+                                 'sse' if adaptive else state['recipe']['maskSelectionPolicy'])
     pool, header = [], None
     current = inside(state['root'] / state['recipe']['candidateInput'], row['target'])
     current_data = current.read_bytes()
@@ -1055,6 +1192,8 @@ def repair_job(job, state, output, tree, fitter):
                       'gateSettingsSHA256': state['gate_sha'], 'dependencies': state['dependencies']['inventorySHA256']}
     cache = (None if state.get('resource_ledger') is not None
              else engine.OptionCache(folder / 'owned-options.sqlite', cache_identity))
+    official_loader, official_count = (frame_adaptive_official_loader(selection, current, folder, row, state)
+                                       if adaptive else (None, None))
     stages = []
     stage_error = None
     try:
@@ -1065,11 +1204,25 @@ def repair_job(job, state, output, tree, fitter):
             gate_limit = (sum(a['context']['frameContext']['rowCount'] for a in job['aliases'])
                           * FRAME_ROW_MAXIMUM_BYTES + 65536 if state.get('resource_ledger') is not None else None)
             write_json(folder / ('stage-' + str(stage_number) + '-gates.json'), gate, gate_limit)
-            settle_phase(state)
             stages.append({'stage': stage_number, 'gates': gate})
-            if gate['passed'] or stage_number == 3:
+            if gate['passed'] or stage_number == 3 or (adaptive and stage_number == 1):
+                settle_phase(state)
                 break
-            blocks = engine.residual_blocks(selection, regions, alpha_contexts, stage_number)
+            if adaptive and gate['physicalHardHoles'] == 0:
+                candidate, summary = frame_adaptive_search(padded, alpha_contexts, official_loader,
+                    official_count, [], job, row, state, tree)
+                stages[-1]['officialAdaptiveSearch'] = summary
+                if candidate is not None:
+                    selection = candidate
+                    settle_phase(state)
+                    continue  # The next ordinary real-file gate must confirm this selection.
+            settle_phase(state)
+            blocks = (engine.frame_adaptive_targets(selection, regions, alpha_contexts,
+                      state['recipe']['maximumBlocksPerStage']) if adaptive else
+                      engine.residual_blocks(selection, regions, alpha_contexts, stage_number))
+            if adaptive and not blocks:
+                stages[-1]['adaptiveStopReason'] = 'NO_PHYSICAL_HOLE_OR_FAILED_RG_TARGETS'
+                break
             if state.get('batch_mode'):
                 begin_fit_scope(state, job, stage_number)
             else:
@@ -1085,13 +1238,22 @@ def repair_job(job, state, output, tree, fitter):
             stages[-1]['fit'] = engine.fit_residual(selection, blocks, alpha_contexts, BUDGETS[stage_number],
                                                   fitter, state['codec'], cache, digest(json.dumps(job, sort_keys=True).encode()),
                                                   lambda payload: tiny_decode(header, payload, state),
-                                                  state['recipe']['maximumBlocksPerStage'], state['recipe']['stageSeconds'])
+                                                  state['recipe']['maximumBlocksPerStage'], state['recipe']['stageSeconds'],
+                                                  **({'collect_only': True} if adaptive else {}))
+            owned_options = stages[-1]['fit'].pop('collectedOptions') if adaptive else None
             if state.get('resource_ledger') is not None:
                 if state.get('batch_mode'):
                     admit_phase(state, 'fit_stage_close', job, stage_number)
                 cache.close()
                 cache = None
                 state['resource_ledger'].close_mutable_cache()
+            if adaptive:
+                candidate, summary = frame_adaptive_search(padded, alpha_contexts, official_loader,
+                    official_count, owned_options, job, row, state, tree)
+                stages[-1]['adaptiveSearch'] = summary
+                if candidate is not None:
+                    selection = candidate
+                del owned_options
             settle_phase(state)
             if state.get('batch_mode'):
                 state['resource_ledger'].end_fit_scope()
