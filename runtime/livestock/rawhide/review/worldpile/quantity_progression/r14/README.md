@@ -20,6 +20,8 @@ hide to each stack: quantity 4 is one layer across all four positions,
 quantity 8 is two, and quantity 48 is twelve. The source already includes
 canvas beneath each hide, leaving pale fabric between brown hide layers.
 The upper-left surfaces are brighter and the lower/right edges darker.
+Adjacent sheets have a one-pixel left/centre/right stagger so the canvas
+edges do not form perfectly straight walls.
 
 Reproduce from the repository root:
 

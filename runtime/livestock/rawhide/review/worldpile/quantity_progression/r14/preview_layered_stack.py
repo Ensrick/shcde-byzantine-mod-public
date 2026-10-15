@@ -66,9 +66,12 @@ def hide_stack(amount: int, hide: Image.Image) -> Image.Image:
     # so 4, 8 and 12 visually differ. Drawing the top hide last retains its
     # animal-shaped silhouette; the side faces stay much darker than the top.
     offsets = list(range(amount))
-    image = Image.new("RGBA", (hide.width, hide.height + offsets[-1]))
-    for offset in reversed(offsets):
-        image.alpha_composite(hide, (0, offset))
+    image = Image.new("RGBA", (hide.width + 2, hide.height + offsets[-1]))
+    for index in reversed(range(amount)):
+        # One-pixel left/centre/right changes break up a sheer canvas wall
+        # without shifting the stack off its tile or changing its footprint.
+        x = (0, 1, 2)[index % 3]
+        image.alpha_composite(hide, (x, offsets[index]))
     bounds = image.getchannel("A").getbbox()
     if bounds is None:
         raise AssertionError("Layered stack is empty")
