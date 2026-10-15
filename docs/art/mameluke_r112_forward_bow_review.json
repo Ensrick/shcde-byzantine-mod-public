@@ -1,0 +1,169 @@
+{
+  "private_commit": "2ac09e3ca2abfd8c23fba808feb27a63ed00a2ca",
+  "stage": "First current-outfit forward mounted-bow motion review; known fit cleanup remains open",
+  "request": "Looks good! Let's proceed with the next thing?",
+  "R111_author_approval": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r111\\AUTHOR_APPROVAL_2026-10-15.json",
+    "sha256": "ee69c539840220375cc1eb69136fdc4718386b7e598ea8ff64be584c768aed56",
+    "scope": "Eight shown complete current-outfit attacks, scale and lamellar: saber downward/upward, lance forward/downward. Appearance and local cuff/sleeve fit accepted as shown. Other actions, palettes, sprites and runtime remain separate.",
+    "quote": "Looks good! Let's proceed with the next thing?"
+  },
+  "current_review": {
+    "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\review\\index.html",
+    "scope": "Eight complete forward bow previews: scale/lamellar, standing/riding, with saber/lance loadouts. Both carry a drawn bow and sheathed saber; only lance loadouts carry the diagonal under-shield back lance.",
+    "native_setups": [
+      {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\Mameluke_R112_Scale_Stationary_Forward_Review_Setup.blend",
+        "sha256": "b33cda5b6495ab0079a382077e938f87792416d4949b9a84b227a6cc7109d13e",
+        "style": "scale",
+        "mode": "stationary",
+        "cache": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\stationary_forward_source.npz",
+        "cache_sha256": "0696f350472d8ab8f987880b059265e948be8e34d210821fad04bc872e3fab09"
+      },
+      {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\boundary_fix\\Mameluke_R112_Scale_Riding_Forward_Review_Setup.blend",
+        "sha256": "1e980e0f6d8bfb53748a2791fd24e2496a8bb6af58c4cbe28a3b4913ed937e27",
+        "style": "scale",
+        "mode": "riding",
+        "cache": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\riding_forward_canonical_boundary_source.npz",
+        "cache_sha256": "7ec82b7ad2fa411e62cde457d62056417bd30efa63b2b216a0e04a8ba454fad0"
+      },
+      {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\boundary_fix\\Mameluke_R112_Lamellar_Stationary_Forward_Review_Setup.blend",
+        "sha256": "a876622517f2f1b20de9de5ed70ead76e03124d0a8959ec57afd526d8053bfc8",
+        "style": "lamellar",
+        "mode": "stationary",
+        "cache": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\stationary_forward_source.npz",
+        "cache_sha256": "0696f350472d8ab8f987880b059265e948be8e34d210821fad04bc872e3fab09"
+      },
+      {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\boundary_fix\\Mameluke_R112_Lamellar_Riding_Forward_Review_Setup.blend",
+        "sha256": "6de2e29c7e9981250aeb25ad1fc20127d3816f4c56f89ac6871bf49cfc9c8a3c",
+        "style": "lamellar",
+        "mode": "riding",
+        "cache": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\riding_forward_canonical_boundary_source.npz",
+        "cache_sha256": "7ec82b7ad2fa411e62cde457d62056417bd30efa63b2b216a0e04a8ba454fad0"
+      }
+    ],
+    "native_playback": "Initial-pose native setups; outfit.apply/replay.py plus supplied source caches reproduce captured complete actions. These files are not baked action banks.",
+    "source_motion": "Approved original complete4s R58 body/bow motion, current R111 artwork. Separate native65 rig on copied identical-rest artwork; no current guard limits disabled. Only two discrete modulo-boundary samples on three copied rear-armor surfaces are corrected; original source files remain intact.",
+    "media": {
+      "GIFs": 16,
+      "loop_PNG_slots": 640,
+      "proofs": 80,
+      "duration_seconds": 4,
+      "preview_fps": 10
+    },
+    "author_review": "pending",
+    "installed": false,
+    "self_review_receipt_sha256": "f541b12eaafca86549bc3c852253dcf3c2af3be07cbadd7bc534d9104c30b0c5",
+    "next": "Review the forward fitting; remaining seven relative aims standing/riding on both styles/loadouts, independent gait/aim phase and layer audit, then current-outfit deaths/cheer and full finish/team/solid-coat gallery before export/integration.",
+    "known_fit": {
+      "scope": "Retained/current-outfit observations for author review, not corrected by the bow source adoption.",
+      "items": [
+        {
+          "subject": "Lamellar underarm and lining",
+          "state": "open; pre-existing fit concern now exposed in raised-bow pose",
+          "prior_authority": "art/mameluke/design_r103/README.md and CURRENT_CHECKLIST.md local-fit notes",
+          "proof": "C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r112/boundary_fix/frames/lamellar_stationary_saber/proof_hands_055.png",
+          "observation": "Full draw exposes the left upper-arm/cuirass opening and dark inner lining. Current artwork is preserved; no new lining repair or continuous all-body clearance is claimed."
+        },
+        {
+          "subject": "Scale waist trim/sash",
+          "state": "prior shown appearance accepted; original geometric observation retained for pre-export inspection",
+          "authority": "art/mameluke/design_r111/OPEN_FIT_OBSERVATIONS.json",
+          "correction_claimed": false
+        },
+        {
+          "subject": "Inherited continuous rear-cloth loop join",
+          "state": "separate open source concern",
+          "authority": "art/mameluke/design_r58/README.md",
+          "observation": "The exact discrete modulo reset samples are corrected separately in R112. That does not constitute a cloth rebake or continuous-loop repair."
+        },
+        {
+          "subject": "Left metal cuff / glove join on both outfits",
+          "state": "open; localized fit cleanup needed before export",
+          "authority": "art/mameluke/design_r112/contact_audit.json and left_cuff_localization.json",
+          "observed": "184 positive left-side observations across46 source/critical phases per style/mode; all184 right-side observations zero. Actual intersections extend from the wrist toward the base of the palm. Original mitten digit-weight coverage is unavailable, so no finger-clearance certification is claimed.",
+          "proofs": [
+            "C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r112/scale_left_cuff_localization.png",
+            "C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r112/lamellar_left_cuff_localization.png"
+          ],
+          "correction_claimed": false
+        }
+      ]
+    }
+  },
+  "native_cases": 4,
+  "complete_forward_combinations": 8,
+  "media": {
+    "GIFs": 16,
+    "loop_PNG_slots": 640,
+    "proofs": 80,
+    "duration_seconds": 4,
+    "preview_fps": 10
+  },
+  "source_identity": "Separate original65-bone bow action rig, current artwork copies with explicit Twist-to-native forearm weight adapter. Original current guards are retained, not disabled. Body/arm/finger/seat source poses checked; raw geometry/topology/UV/material slots and declared skin adapter verified after native save.",
+  "sampling_correction": "Only two exact-cycle samples on three copied rear cloth surfaces use canonical source phase0. Original curves/caches/approved scenes retained. Not a cloth rebake or independent-clock result.",
+  "contact_observations": "All184 right-hand/cuff observations zero;184 left-side observations positive. Actual left macro proofs and empty digit-weight coverage remain explicit, not relabelled clear. Left cuff fit and lamellar underarm remain OPEN.",
+  "backup": {
+    "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r112\\Mameluke_R112_Forward_Bow_Review_Backup.zip",
+    "sha256": "299b5f42f8f9f62363b2b61ebffe357253024e932a59059a90b635b2300ddb42",
+    "bytes": 1944265680,
+    "members": 1098,
+    "crc_verified": true,
+    "every_member_sha256_verified": true,
+    "scope": "Current review, native setups/caches, original and corrected sampling evidence, failed logs/input snapshots, recipes and tracking. Art review backup; game export and author acceptance remain separate."
+  },
+  "evidence": {
+    "CURRENT_REVIEW.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\CURRENT_REVIEW.json",
+      "sha256": "13a7c6356fb5f118970e69df250bcfbbb4b20af6b758626a59630bbff73c899b"
+    },
+    "SELF_REVIEW.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\SELF_REVIEW.json",
+      "sha256": "f541b12eaafca86549bc3c852253dcf3c2af3be07cbadd7bc534d9104c30b0c5"
+    },
+    "native_art_integrity.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\native_art_integrity.json",
+      "sha256": "66d7cbbab89d597e291ae9c6b2372055a98c8c5dcdaa66aa7cb22de5f99b75e6"
+    },
+    "contact_audit.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\contact_audit.json",
+      "sha256": "7668476a2d5dc6b1083ed9f9b2cfa58d60c04fede58a5031468a7815c3da22e9"
+    },
+    "left_cuff_localization.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\left_cuff_localization.json",
+      "sha256": "c2d1b7236293941c921675d06ed46ca02d57c9a57c190fe3bdc20960cdc51f40"
+    },
+    "OPEN_FIT_OBSERVATIONS.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\OPEN_FIT_OBSERVATIONS.json",
+      "sha256": "0557a652ee8b70b85660807895ac66c15b0a836d4801b1e66800f4f8ee6473e3"
+    },
+    "boundary_correction.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\boundary_correction.json",
+      "sha256": "4ff69c892dae380c6f1f1567628d4f5ad2fb30575b3c275a9fdaf19b301bf3cf"
+    },
+    "boundary_readback.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\boundary_readback.json",
+      "sha256": "1abd3b1b0348ea9b91673ef1e091920fd13118640ffc696e51a0141aef6ebd50"
+    },
+    "backup_receipt.json": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\backup_receipt.json",
+      "sha256": "5032380fef4ecb17cd9ecd42f633664313ffe6dde82b10f3074f255ce40439b4"
+    },
+    "README.md": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\README.md",
+      "sha256": "08b41f0ccbd10f1a76c1bf77c0353cbdca8d7a6aa3cd57d8fc71c4b39d3a8ebe"
+    },
+    "INCIDENTS.md": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r112\\INCIDENTS.md",
+      "sha256": "d8f7e6ef2a399fb241b63c57c3eac3f6bafb5761c336c3372cc0af0eb88272d6"
+    }
+  },
+  "author_review": "pending",
+  "parent_status": "open",
+  "installed": false,
+  "game_or_desktop_used": false,
+  "next": "Author forward motion review and local left-cuff/lamellar underarm cleanup, remaining seven relative aims, independent gait/aim clocks/layers/facings, deaths/cheer and full palette/coats before export and separate-unit game integration."
+}
