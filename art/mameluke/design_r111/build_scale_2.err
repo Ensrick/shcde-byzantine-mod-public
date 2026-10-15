@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\build.py", line 126, in <module>
+    assert not all_failures,('Physical fit probe failed; retained saved candidate/contacts',len(all_failures))
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('Physical fit probe failed; retained saved candidate/contacts', 54)
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\build.py', exiting.

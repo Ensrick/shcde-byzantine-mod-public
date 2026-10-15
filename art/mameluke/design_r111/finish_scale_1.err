@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\finish_motion.py", line 22, in <module>
+    exec(compile(ast.get_source_segment(text,node),str(source)+'::recovery_layer_only','exec'),globals())
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\fit.py::recovery_layer_only", line 8, in <module>
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\finish_motion.py', exiting.

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\forearm_skin.py", line 31, in <module>
+    contact_ids=set(read('design_r111/scale_recovery_region_probe.json')['contacted_original_vertex_ids']);assert contact_ids<=set(z['id'] for z in changes)
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\forearm_skin.py', exiting.

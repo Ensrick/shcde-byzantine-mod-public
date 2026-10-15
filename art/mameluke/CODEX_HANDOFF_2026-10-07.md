@@ -1,5 +1,34 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current R111 — complete melee review,2026-10-15
+
+All eight complete attacks/recoveries are prepared on both current outfits:
+saber down/up (R69 approved source), lance forward/down (R67 retained candidates).
+Read design_r111/CURRENT_REVIEW.json, SELF_REVIEW.json, README.md and INCIDENTS.md.
+Original attack poses/clocks, original fists and forty finger controls retained.
+Use only Mameluke_R111_presets/core.activate(p); p.actor names the separate
+action rig and selects the exact original action-specific native guard profile.
+Retained R108 actions/metadata in these files are source data, not a playable bank.
+Original R108/R109/R110 native banks stay unchanged and are hash-verified.
+
+Final recipes: articulate_cuff.py (extended4mm copies), finish_motion.py for
+lamellar, forearm_skin.py for scale, then preview.py/compose.py/finalize.py.
+Scale imported sleeve missed native Twist skin;84 weighted vertices gain the
+existing guard mapping on a separate copy, reference surface error below0.5um.
+Original body/weights remain intact. No shoulder/wrist/forearm motion-offset
+trial was integrated. Do not run rejected diagnostic finish_scale/fit routes.
+Cuff and lining material roles are explicit preset mappings for later palettes.
+
+Two native banks pass604 saved/reopened half phases each.600 native loop images
+and72 proofs,16 individual GIFs plus4 paired comparisons are self-reviewed.
+Author verdict is pending, not game acceptance. Existing scale waist trim shows
+through sash in some combat close-ups: OPEN_FIT_OBSERVATIONS.json preserves it;
+no fix claimed. Original underarm/covered-lining concerns remain separate.
+Next after review: mounted bow audit using Border Rider lessons, deaths/cheer,
+full colors/solid horse coats/eight facings, then export and separate integration.
+No sprites, game files, Steam or desktop touched.
+
+
 ## R110 author approval —2026-10-15
 
 Author: “It all looks good. The scale looks good. What else?” All four shown

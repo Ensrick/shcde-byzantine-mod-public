@@ -1,0 +1,41 @@
+{
+  "known_bad_alias_fixture": "RED caught",
+  "production_recipes": [
+    {
+      "path": "core.py",
+      "sha256": "5f74f91ce6c3898421e82f54c34ea17b4c0fa2053545190ff8c65cb77d6d5c7f",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "capture.py",
+      "sha256": "98707ca48cd24e8ff27a8550f3ed612de0570cca353a51be6a1dac8f7df48941",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "build.py",
+      "sha256": "17e64cfae51bbd258346e14903e32b1593e2cd985f4bf923acc2d827ebc83bf3",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "articulate_cuff.py",
+      "sha256": "516beaa44c2a21ba213ec68bce1655935a8c660e7ecbc5a529ed9b6698cdf3e8",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "finish_motion.py",
+      "sha256": "faeee2c0a9e9d379a031413543ce0916c6143fbeecf73f8b5fc8c9bfe8cf1e9b",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "forearm_skin.py",
+      "sha256": "f9b4a3204e279a2198c309955eea3fd76db21ab4a09ff2ebabb44ad324fdb8e6",
+      "overwrites_of_contact_module_alias": []
+    },
+    {
+      "path": "preview.py",
+      "sha256": "13c98e6db85b9b364c3fbef86911fa9183bbb155dd33cce4c78d7d47a74ccf02",
+      "overwrites_of_contact_module_alias": []
+    }
+  ],
+  "scope": "Static regression for observed NumPy matrix shadowing old.cuff_contacts. Does not certify a model or native action."
+}

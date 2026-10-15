@@ -48,11 +48,24 @@ and approval records remain the authority for each source/action. Parent work it
   preserved in OPEN_WAIST_FIT.json; no geometric correction claimed. Recheck at
   pre-export outfit inspection; it does not block this accepted motion review.
 
+- [ ] R111: all eight current-outfit melee clips are ready for author review2026-10-15.
+  Saber descending/upward and lance forward/downward on scale and lamellar.
+  Original source clocks and poses retained; separate exact-source-profile rig.
+  Original fists/40 finger controls preserved. Copied cuffs gain wrist skinning
+  and4mm clearance; scale sleeve gains the missing native forearm Twist skin
+  with reference surface error below0.5micrometre. No motion-offset trial used.
+  Two banks pass604 saved/reopened half phases each; strict sampled metal-cuff
+  and actual held-weapon gates pass.600 loop PNGs/72 proofs,16 complete two-view
+  GIFs plus paired comparisons are self-reviewed. Read design_r111/CURRENT_REVIEW.json
+  and README.md. Existing waist-trim poke-through is visible in combat close-ups,
+  recorded OPEN in design_r111/OPEN_FIT_OBSERVATIONS.json. Native author verdict
+  pending; no sprite/runtime/game installation.
+
 ## Next, one reviewable change at a time
 
-**Immediate next:** current-outfit melee, preserving R69 saber cuts and resolving
-R66/R67 lance-thrust approval evidence. Preview complete attacks/recoveries on
-both outfits before proceeding to mounted bow, deaths/cheer and the full gallery.
+**Immediate next:** author review of the eight complete R111 melee clips.
+After that, mounted bow audit, then current-outfit deaths/cheer and the full
+finish/team/solid-horse gallery. Preserve all already approved motion sources.
 
 1. **Local lamellar fit:** shown R103 cuff fit approved; read
    `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. Original side underarm opening
@@ -110,8 +123,8 @@ action. They prevent stale summary rows from sending us back to redo good motion
 | Looking-around saber rest | R107 approved | Lamellar source and R108 scale saber author approved2026-10-14 |
 | Saber/lance slow walk | R82/R83 approved | R109 four current-outfit/loadout natives author approved2026-10-14; R98 fitted carrier preserved |
 | Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives author approved2026-10-15; original waist finding preserved for pre-export inspection |
-| Saber descending/upward cuts | R69 approved | Open |
-| Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | Approval evidence/review and adoption remain open |
+| Saber descending/upward cuts | R69 approved | R111 both current outfits ready for native author review2026-10-15 |
+| Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | R111 both current outfits ready for new native author review; old verdict not inferred |
 | Ordinary/arrow death, saber/lance | R70–R73 approved | Open |
 | Saber/lance cheer | R79/R80 approved | Open |
 | Standing/riding bow aims and back gear | R58/R62 source review | Current bow/layer bank audit open |

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\finish_scale.py", line 9, in <module>
+    layer=recovery_layer.fit(presets['scale_lance_medium']);checks={};expected={};failures=[]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\recovery_layer.py", line 45, in fit
+    assert selected,'No bounded6-degree recovery fit; retain evidence.'
+           ^^^^^^^^
+AssertionError: No bounded6-degree recovery fit; retain evidence.
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\finish_scale.py', exiting.

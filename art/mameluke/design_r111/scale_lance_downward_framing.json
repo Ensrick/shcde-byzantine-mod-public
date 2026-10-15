@@ -1,0 +1,882 @@
+{
+  "native": "4e73623b31e54f5c1b282b4f46e5dbdbdd97a92ddf68359b7bba417bcfe51392",
+  "actual_face_bounds": [
+    [
+      -0.571585118777723,
+      -2.3846360987018698,
+      -0.004160434938967228
+    ],
+    [
+      0.605606340464593,
+      1.0925875199811839,
+      2.5238784573481516
+    ]
+  ],
+  "face_vertices_per_part": {
+    "CC0_Eyebrows": 646,
+    "CC0_Eyes": 556,
+    "CC0_Head_Only": 1680,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 7422,
+    "Kenchoo_Sphere": 553,
+    "Kenchoo_Sphere.001": 553,
+    "Cataphract_Varangian_Gloved_Hands_R2": 2629,
+    "Cataphract_R6_Front_Quarter_Armor": 4058,
+    "Cataphract_R6_Original_Straps_Stirrups": 56,
+    "Cataphract_R6_Team_Saddle_Blanket": 2450,
+    "Cataphract_R6_Curved_Saddle_Seat": 1026,
+    "Cataphract_R6_Curved_Pommel": 1346,
+    "Cataphract_R6_Curved_Cantle": 1346,
+    "Cataphract_R6_Curved_Leather_Flap_R": 74,
+    "Cataphract_R6_Curved_Leather_Flap_L": 74,
+    "Cataphract_R7_Hind_Quarter_Armor": 15836,
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": 9106,
+    "Cataphract_R9_Joined_Poll_Face_Armor": 36358,
+    "Cataphract_R10_Eye_Blinder_L": 1558,
+    "Cataphract_R10_Eye_Blinder_R": 1558,
+    "Cataphract_R10_Team_Leather_Bridle": 10026,
+    "Cataphract_R10_Leather_Reins": 1128,
+    "Cataphract_R10_Hind_Leather_Hem": 972,
+    "Cataphract_R12_Leather_Tail_Parting_Edges": 1064,
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": 2660,
+    "Cataphract_R13_Arched_Tail_Opening_Leather": 590,
+    "Cataphract_R15_Split_Front_Leather_Hem": 324,
+    "Cataphract_R15_Open_Front_Seam_Leather": 700,
+    "Mameluke_Fitted_Tapered_Sash_R4": 9504,
+    "Mameluke_Sabre_Roll_Corrected_R10": 1252,
+    "Mameluke_CC0_Black_Beard_R11": 596,
+    "Mameluke_Lower_Helmet_R14": 138451,
+    "Mameluke_Original_Round_VikingShieldHandle_R16": 77,
+    "Mameluke_Folded_Helmet_Rim_Wrap_R24": 52992,
+    "Mameluke_Seljuk_Eagle_Shield_R28": 77068,
+    "Mameluke_R38_BR_Braced_Bowstring": 130,
+    "Mameluke_R38_BR_Cavalry_Bow": 150,
+    "Mameluke_R38_BR_Riding_Quiver": 2354,
+    "Mameluke_R38_Bow_Case_Rolled_Lip": 490,
+    "Mameluke_R38_Curved_Leather_Bow_Case": 672,
+    "Mameluke_R38_Kit_Suspension_1": 30,
+    "Mameluke_R38_Kit_Suspension_2": 30,
+    "Mameluke_R38_Kit_Suspension_3": 30,
+    "Mameluke_R38_Kit_Suspension_4": 30,
+    "Mameluke_R38_Kit_Suspension_5": 30,
+    "Mameluke_R38_Matching_Sabre_Scabbard": 1281,
+    "Mameluke_R38_Scabbard_Suspension_Ring_1": 120,
+    "Mameluke_R38_Scabbard_Suspension_Ring_2": 120,
+    "Mameluke_Arabic_Lance_R42": 460,
+    "Mameluke_R111_Underlap_lance_downward": 4018,
+    "Mameluke_R111_Scale_Articulated_Cuff": 3708,
+    "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 5994
+  },
+  "saved_equipped_contacts": [
+    {
+      "frame": 1,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 44,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8795623183250427
+      }
+    },
+    {
+      "frame": 6,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 30,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.945746898651123
+      }
+    },
+    {
+      "frame": 11,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 46,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 87,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9720175266265869
+      }
+    },
+    {
+      "frame": 16,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 50,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 87,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9833890795707703
+      }
+    },
+    {
+      "frame": 21,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 28,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9430501461029053
+      }
+    },
+    {
+      "frame": 26,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 0,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8550031781196594
+      }
+    },
+    {
+      "frame": 31,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 54,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 120,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8598150014877319
+      }
+    },
+    {
+      "frame": 36,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 54,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 118,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8626052737236023
+      }
+    },
+    {
+      "frame": 41,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 54,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 116,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.86262047290802
+      }
+    },
+    {
+      "frame": 46,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 52,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 117,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8625101447105408
+      }
+    },
+    {
+      "frame": 51,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 54,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 118,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8648591041564941
+      }
+    },
+    {
+      "frame": 56,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 54,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8541163802146912
+      }
+    },
+    {
+      "frame": 61,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 42,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 103,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8656312227249146
+      }
+    },
+    {
+      "frame": 66,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 14,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8468432426452637
+      }
+    },
+    {
+      "frame": 71,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 24,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8506757616996765
+      }
+    },
+    {
+      "frame": 76,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 44,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8558375835418701
+      }
+    },
+    {
+      "frame": 81,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 30,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8616846203804016
+      }
+    },
+    {
+      "frame": 86,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 42,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8703785538673401
+      }
+    },
+    {
+      "frame": 91,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 44,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8691134452819824
+      }
+    },
+    {
+      "frame": 96,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 44,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8699667453765869
+      }
+    },
+    {
+      "frame": 101,
+      "cuff": {
+        "Mameluke_R111_Scale_Articulated_Cuff": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 44,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Braced_Bowstring": 240,
+          "Mameluke_R38_Bow_Case_Rolled_Lip": 960,
+          "Mameluke_R38_Kit_Suspension_1": 40,
+          "Mameluke_R38_Kit_Suspension_2": 40,
+          "Mameluke_R38_Kit_Suspension_3": 40,
+          "Mameluke_R38_Kit_Suspension_4": 40,
+          "Mameluke_R38_Kit_Suspension_5": 40,
+          "Mameluke_R111_Scale_Articulated_Cuff": 4700,
+          "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": 8187
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.87956303358078
+      }
+    }
+  ],
+  "scope": "Actual visible rendered face vertices across full action; fixed whole-clip bounds with16% padding. Original-time complete action, twenty preview frames/sec."
+}

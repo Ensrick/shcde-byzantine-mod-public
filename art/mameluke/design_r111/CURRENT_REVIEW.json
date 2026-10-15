@@ -1,0 +1,31 @@
+{
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\review\\index.html",
+  "native_banks": {
+    "scale": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Scale_Melee.blend",
+      "sha256": "4e73623b31e54f5c1b282b4f46e5dbdbdd97a92ddf68359b7bba417bcfe51392",
+      "presets": [
+        "scale_saber_downward",
+        "scale_saber_upward",
+        "scale_lance_medium",
+        "scale_lance_downward"
+      ]
+    },
+    "lamellar": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Lamellar_Melee.blend",
+      "sha256": "f668644ad4ee61faa9aa16c49ac823960f0b8e055cdfe4398ff5662fb86fa3dd",
+      "presets": [
+        "lamellar_saber_downward",
+        "lamellar_saber_upward",
+        "lamellar_lance_medium",
+        "lamellar_lance_downward"
+      ]
+    }
+  },
+  "scope": "Eight complete current-outfit attacks: saber down/up and lance forward/down for scale and lamellar. Source motion and clocks retained; original hands unchanged.",
+  "native_presets": "Mameluke_R111_presets; core.activate selects p.actor and exact source guard; body/cuff palette roles mirrored.",
+  "local_fit": "Separate native wrist cuff copies with4mm relief; scale sleeve native forearm Twist weighting on a copy, complete reference surface error below0.5micrometre. No source motion layer.",
+  "author_review": "pending",
+  "installed": false,
+  "next_after_author_approval": "Mounted bow audit on both current outfits/loadouts, then deaths/cheer and full finish/team/horse gallery; see CURRENT_CHECKLIST.md."
+}

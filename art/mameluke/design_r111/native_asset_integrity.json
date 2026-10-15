@@ -1,0 +1,87 @@
+{
+  "banks": {
+    "scale": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Scale_Melee.blend",
+      "sha256": "4e73623b31e54f5c1b282b4f46e5dbdbdd97a92ddf68359b7bba417bcfe51392",
+      "original_hand_geometry_sha256": "007cb4a82fcfc82879301b7540410d702014d7ed63ace722c22ea1ce5bd633ac",
+      "original_current_rig_rest_and_guard_preserved": true,
+      "actions": {
+        "scale_saber_downward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "scale_saber_upward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "scale_lance_medium": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "scale_lance_downward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        }
+      },
+      "cuff": {
+        "derived_geometry_sha256": "360fd8fddba85fa14cbed38dc783f6d0d805b074e7bc5e7492bb1ce49c82f8b1",
+        "saved_changed_coordinate_error_m": 0.0,
+        "saved_weight_error": 0,
+        "unchanged_other_vertices": 5536,
+        "reference_surface_error_m": 4.215579019195559e-08,
+        "selected_radial_clearance_m": 0.004
+      },
+      "scale_forearm": {
+        "derived_geometry_sha256": "cb410f945c4fb0b94aff046f394c4d8154a0d51651408c9d191bc8f34d1f6f59",
+        "saved_changed_coordinate_error_m": 0.0,
+        "saved_weight_error": 2.8195249135443134e-08,
+        "changed_vertices": 84,
+        "unchanged_other_vertices": 5910,
+        "reference_complete_surface_error_m": 4.768371586472142e-07,
+        "source_motion_changed": false,
+        "contact_scope_note": "Only lowerarm-weighted contact vertices require Twist transfer; already hand-bound vertices intentionally remain unchanged."
+      }
+    },
+    "lamellar": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Lamellar_Melee.blend",
+      "sha256": "f668644ad4ee61faa9aa16c49ac823960f0b8e055cdfe4398ff5662fb86fa3dd",
+      "original_hand_geometry_sha256": "007cb4a82fcfc82879301b7540410d702014d7ed63ace722c22ea1ce5bd633ac",
+      "original_current_rig_rest_and_guard_preserved": true,
+      "actions": {
+        "lamellar_saber_downward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "lamellar_saber_upward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "lamellar_lance_medium": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        },
+        "lamellar_lance_downward": {
+          "original_finger_basis_error": 5.960464477539063e-08,
+          "exact_source_guard_profile": true,
+          "actual_visible_cuff": true
+        }
+      },
+      "cuff": {
+        "derived_geometry_sha256": "0fad9097f0465c3ff6a221e8f67deae3bd2806d0c532d190278371232b859aea",
+        "saved_changed_coordinate_error_m": 0.0,
+        "saved_weight_error": 0,
+        "unchanged_other_vertices": 4962,
+        "reference_surface_error_m": 5.308379424917575e-08,
+        "selected_radial_clearance_m": 0.004
+      }
+    }
+  },
+  "scope": "Actual final saved native files reopened read-only; original hands/fingers/idle rig and exact action profiles, fitted cuff/body coordinates and weights checked. No source saves or game/desktop use. Not author motion acceptance."
+}

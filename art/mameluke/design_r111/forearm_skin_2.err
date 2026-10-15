@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\forearm_skin.py", line 45, in <module>
+    c=old.cuff_contacts(scope(p));w=old.weapon_contacts(p['loadout']);row={'frame':float(f),'cuff':c,'weapon':w};rows.append(row)
+      ^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'cuff_contacts'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\forearm_skin.py', exiting.

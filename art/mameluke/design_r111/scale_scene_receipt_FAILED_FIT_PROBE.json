@@ -1,0 +1,5241 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Scale_Melee_FAILED_FIT_PROBE.blend",
+  "scene_sha256": "4ce76d4d0e337eacdac6fe2e9c2fde704d2fd3f510f5d0ece43c6f7bb6fd745f",
+  "appearance": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r108\\Mameluke_R108_Scale_Idle_Bank.blend",
+    "sha256": "505ca42d556c2a76eed0e5dde791d26d3a68b12a233b67b341193b1a4ebb284e",
+    "presets": [
+      "scale_saber_relaxed",
+      "scale_saber_attentive",
+      "scale_saber_look",
+      "scale_lance_relaxed",
+      "scale_lance_attentive"
+    ]
+  },
+  "sources": {
+    "saber_downward": {
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r69\\downward\\Mameluke_R69_Sabre_retimed_downward_Playable.blend",
+      "sha256": "22d36c1537f1739cea46b84ce0c32dd9113f7c61511c6f729a653a3841b133df",
+      "frames": 60,
+      "loadout": "saber",
+      "approval": "design_r69/AUTHOR_APPROVAL_2026-10-08.json"
+    },
+    "saber_upward": {
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r69\\upward\\Mameluke_R69_Sabre_retimed_upward_Playable.blend",
+      "sha256": "c3d49fb80bbfbca79f3ac877c5564904116a08f9247113a83f3f181cc8535896",
+      "frames": 40,
+      "loadout": "saber",
+      "approval": "design_r69/AUTHOR_APPROVAL_2026-10-08.json"
+    },
+    "lance_medium": {
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r67\\medium\\Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+      "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e",
+      "frames": 100,
+      "loadout": "lance",
+      "approval": "No separate Mameluke verdict located; preserved candidate for current requested review."
+    },
+    "lance_downward": {
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r67\\downward\\Mameluke_R67_downward_Lance_Thrust_Playable.blend",
+      "sha256": "fe58773878d9274f50243b2fafe3fbf8aa32c4aeb7fa32eaf27164de1edea938",
+      "frames": 100,
+      "loadout": "lance",
+      "approval": "No separate Mameluke verdict located; preserved candidate for current requested review."
+    }
+  },
+  "presets": {
+    "scale_saber_downward": {
+      "id": "scale_saber_downward",
+      "actor": "Mameluke_R111_Current_Outfit_Melee_Rig",
+      "style": "scale",
+      "loadout": "saber",
+      "stroke": "saber_downward",
+      "end": 61,
+      "fps": 40,
+      "duration_seconds": 1.5,
+      "actions": {
+        "Mameluke_R111_Current_Outfit_Melee_Rig": "R111_scale_saber_downward_Mameluke_R111_Current_Outfit_Melee_Ri",
+        "AnimalArmature": "R111_scale_saber_downward_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -0.051215291023254395,
+            -0.9522636532783508,
+            -0.11031848192214966,
+            -0.03517315164208412
+          ],
+          [
+            0.30196285247802734,
+            0.08882644027471542,
+            -0.9069330096244812,
+            0.10708621144294739
+          ],
+          [
+            0.9098327159881592,
+            -0.08308491110801697,
+            0.2947901487350464,
+            0.05776922404766083
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127926886081696,
+            0.9714232683181763,
+            -0.053349800407886505,
+            0.03967834636569023
+          ],
+          [
+            -0.9193947911262512,
+            0.23616687953472137,
+            0.31454402208328247,
+            -0.32800301909446716
+          ],
+          [
+            0.3181544542312622,
+            -0.02369755506515503,
+            0.9477424025535583,
+            -1.2652956247329712
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "underlap": "Mameluke_R111_Underlap_saber_downward",
+      "source": {
+        "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r69\\downward\\Mameluke_R69_Sabre_retimed_downward_Playable.blend",
+        "sha256": "22d36c1537f1739cea46b84ce0c32dd9113f7c61511c6f729a653a3841b133df",
+        "frames": 60,
+        "loadout": "saber",
+        "approval": "design_r69/AUTHOR_APPROVAL_2026-10-08.json"
+      },
+      "source_guard_profile": {
+        "kind": "arm",
+        "side": "r",
+        "controls": {
+          "Proximal": "CAT_R1_ARM_R_Proximal",
+          "Hinge": "CAT_R1_ARM_R_Hinge",
+          "Twist": "CAT_R1_ARM_R_Twist",
+          "End": "CAT_R1_ARM_R_End",
+          "EndDriver": "CAT_R1_ARM_R_EndDriver"
+        },
+        "originals": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ],
+        "limits_deg": {
+          "Proximal": [
+            [
+              -110,
+              -75,
+              -100
+            ],
+            [
+              110,
+              75,
+              100
+            ]
+          ],
+          "Hinge": [
+            [
+              -53.127532629449796,
+              0,
+              0
+            ],
+            [
+              71.8724673705502,
+              0,
+              0
+            ]
+          ],
+          "End": [
+            [
+              -70,
+              0,
+              -20
+            ],
+            [
+              70,
+              0,
+              30
+            ]
+          ],
+          "EndDriver": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "Twist": [
+            [
+              0,
+              -80,
+              0
+            ],
+            [
+              0,
+              80,
+              0
+            ]
+          ]
+        },
+        "rest_flex_deg": 58.127532629449796,
+        "rest_hinge": [
+          -0.9544973373413086,
+          0.2904369831085205,
+          0.0676836147904396
+        ],
+        "skin": [
+          {
+            "mesh": "Byzantine_Padded_Sleeve_R",
+            "vertices": 128
+          },
+          {
+            "mesh": "Cataphract_Varangian_Torso_R1",
+            "vertices": 486
+          },
+          {
+            "mesh": "Male_Peasant_Arms",
+            "vertices": 474
+          },
+          {
+            "mesh": "Male_Peasant_Body",
+            "vertices": 105
+          },
+          {
+            "mesh": "Sol_Lamellar_Coat",
+            "vertices": 11
+          },
+          {
+            "mesh": "Sol_Lamellar_Plates",
+            "vertices": 4
+          }
+        ],
+        "parents": {
+          "CAT_R1_ARM_R_Proximal": "clavicle_r",
+          "CAT_R1_ARM_R_Hinge": "upperarm_r",
+          "CAT_R1_ARM_R_Twist": "lowerarm_r",
+          "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+          "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+          "upperarm_r": "CAT_R1_ARM_R_Proximal",
+          "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+          "hand_r": "lowerarm_r"
+        },
+        "original_rest": {
+          "upperarm_r": [
+            [
+              -0.9846147894859314,
+              -0.1201401799917221,
+              -0.1268869936466217,
+              -0.1782909631729126
+            ],
+            [
+              0.14601273834705353,
+              -0.1667679101228714,
+              -0.9751250743865967,
+              0.0579209066927433
+            ],
+            [
+              0.09599091112613678,
+              -0.9786496758460999,
+              0.18174394965171814,
+              1.3013969659805298
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lowerarm_r": [
+            [
+              -0.9414300322532654,
+              -0.2952333688735962,
+              0.16293202340602875,
+              -0.2055528610944748
+            ],
+            [
+              0.20763403177261353,
+              -0.8882411122322083,
+              -0.40977558493614197,
+              0.020078586414456367
+            ],
+            [
+              0.2657022774219513,
+              -0.35194510221481323,
+              0.8975173234939575,
+              1.0793254375457764
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_r": [
+            [
+              -0.9661449790000916,
+              -0.16207566857337952,
+              0.20073741674423218,
+              -0.2755235433578491
+            ],
+            [
+              0.11691448837518692,
+              -0.968614935874939,
+              -0.21935436129570007,
+              -0.19043606519699097
+            ],
+            [
+              0.229989156126976,
+              -0.18845929205417633,
+              0.9547714591026306,
+              0.9959138631820679
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "source_guard_profile_sha256": "981fac377e8460be48e2a469ede2676256d4ea91c9d07030998fa48e3777dc55"
+    },
+    "scale_saber_upward": {
+      "id": "scale_saber_upward",
+      "actor": "Mameluke_R111_Current_Outfit_Melee_Rig",
+      "style": "scale",
+      "loadout": "saber",
+      "stroke": "saber_upward",
+      "end": 41,
+      "fps": 40,
+      "duration_seconds": 1.0,
+      "actions": {
+        "Mameluke_R111_Current_Outfit_Melee_Rig": "R111_scale_saber_upward_Mameluke_R111_Current_Outfit_Melee_Rig",
+        "AnimalArmature": "R111_scale_saber_upward_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -0.051215291023254395,
+            -0.9522636532783508,
+            -0.11031848192214966,
+            -0.03517315164208412
+          ],
+          [
+            0.30196285247802734,
+            0.08882644027471542,
+            -0.9069330096244812,
+            0.10708621144294739
+          ],
+          [
+            0.9098327159881592,
+            -0.08308491110801697,
+            0.2947901487350464,
+            0.05776922404766083
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127926886081696,
+            0.9714232683181763,
+            -0.053349800407886505,
+            0.03967834636569023
+          ],
+          [
+            -0.9193947911262512,
+            0.23616687953472137,
+            0.31454402208328247,
+            -0.32800301909446716
+          ],
+          [
+            0.3181544542312622,
+            -0.02369755506515503,
+            0.9477424025535583,
+            -1.2652956247329712
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "underlap": "Mameluke_R111_Underlap_saber_upward",
+      "source": {
+        "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r69\\upward\\Mameluke_R69_Sabre_retimed_upward_Playable.blend",
+        "sha256": "c3d49fb80bbfbca79f3ac877c5564904116a08f9247113a83f3f181cc8535896",
+        "frames": 40,
+        "loadout": "saber",
+        "approval": "design_r69/AUTHOR_APPROVAL_2026-10-08.json"
+      },
+      "source_guard_profile": {
+        "kind": "arm",
+        "side": "r",
+        "controls": {
+          "Proximal": "CAT_R1_ARM_R_Proximal",
+          "Hinge": "CAT_R1_ARM_R_Hinge",
+          "Twist": "CAT_R1_ARM_R_Twist",
+          "End": "CAT_R1_ARM_R_End",
+          "EndDriver": "CAT_R1_ARM_R_EndDriver"
+        },
+        "originals": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ],
+        "limits_deg": {
+          "Proximal": [
+            [
+              -110,
+              -75,
+              -100
+            ],
+            [
+              110,
+              75,
+              100
+            ]
+          ],
+          "Hinge": [
+            [
+              -53.127532629449796,
+              0,
+              0
+            ],
+            [
+              71.8724673705502,
+              0,
+              0
+            ]
+          ],
+          "End": [
+            [
+              -70,
+              0,
+              -20
+            ],
+            [
+              70,
+              0,
+              30
+            ]
+          ],
+          "EndDriver": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "Twist": [
+            [
+              0,
+              -80,
+              0
+            ],
+            [
+              0,
+              80,
+              0
+            ]
+          ]
+        },
+        "rest_flex_deg": 58.127532629449796,
+        "rest_hinge": [
+          -0.9544973373413086,
+          0.2904369831085205,
+          0.0676836147904396
+        ],
+        "skin": [
+          {
+            "mesh": "Byzantine_Padded_Sleeve_R",
+            "vertices": 128
+          },
+          {
+            "mesh": "Cataphract_Varangian_Torso_R1",
+            "vertices": 486
+          },
+          {
+            "mesh": "Male_Peasant_Arms",
+            "vertices": 474
+          },
+          {
+            "mesh": "Male_Peasant_Body",
+            "vertices": 105
+          },
+          {
+            "mesh": "Sol_Lamellar_Coat",
+            "vertices": 11
+          },
+          {
+            "mesh": "Sol_Lamellar_Plates",
+            "vertices": 4
+          }
+        ],
+        "parents": {
+          "CAT_R1_ARM_R_Proximal": "clavicle_r",
+          "CAT_R1_ARM_R_Hinge": "upperarm_r",
+          "CAT_R1_ARM_R_Twist": "lowerarm_r",
+          "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+          "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+          "upperarm_r": "CAT_R1_ARM_R_Proximal",
+          "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+          "hand_r": "lowerarm_r"
+        },
+        "original_rest": {
+          "upperarm_r": [
+            [
+              -0.9846147894859314,
+              -0.1201401799917221,
+              -0.1268869936466217,
+              -0.1782909631729126
+            ],
+            [
+              0.14601273834705353,
+              -0.1667679101228714,
+              -0.9751250743865967,
+              0.0579209066927433
+            ],
+            [
+              0.09599091112613678,
+              -0.9786496758460999,
+              0.18174394965171814,
+              1.3013969659805298
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lowerarm_r": [
+            [
+              -0.9414300322532654,
+              -0.2952333688735962,
+              0.16293202340602875,
+              -0.2055528610944748
+            ],
+            [
+              0.20763403177261353,
+              -0.8882411122322083,
+              -0.40977558493614197,
+              0.020078586414456367
+            ],
+            [
+              0.2657022774219513,
+              -0.35194510221481323,
+              0.8975173234939575,
+              1.0793254375457764
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_r": [
+            [
+              -0.9661449790000916,
+              -0.16207566857337952,
+              0.20073741674423218,
+              -0.2755235433578491
+            ],
+            [
+              0.11691448837518692,
+              -0.968614935874939,
+              -0.21935436129570007,
+              -0.19043606519699097
+            ],
+            [
+              0.229989156126976,
+              -0.18845929205417633,
+              0.9547714591026306,
+              0.9959138631820679
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "source_guard_profile_sha256": "981fac377e8460be48e2a469ede2676256d4ea91c9d07030998fa48e3777dc55"
+    },
+    "scale_lance_medium": {
+      "id": "scale_lance_medium",
+      "actor": "Mameluke_R111_Current_Outfit_Melee_Rig",
+      "style": "scale",
+      "loadout": "lance",
+      "stroke": "lance_medium",
+      "end": 101,
+      "fps": 40,
+      "duration_seconds": 2.5,
+      "actions": {
+        "Mameluke_R111_Current_Outfit_Melee_Rig": "R111_scale_lance_medium_Mameluke_R111_Current_Outfit_Melee_Rig",
+        "AnimalArmature": "R111_scale_lance_medium_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -1.7819655795392464e-07,
+            -0.9599998593330383,
+            -2.2034376456758764e-07,
+            0.37499985098838806
+          ],
+          [
+            -0.9193710088729858,
+            1.3485050942563248e-07,
+            0.2763279676437378,
+            0.12354014813899994
+          ],
+          [
+            -0.2763279378414154,
+            2.3403416093970009e-07,
+            -0.9193708896636963,
+            0.038933172821998596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127871751785278,
+            0.9714235663414001,
+            -0.05334646627306938,
+            0.0396747924387455
+          ],
+          [
+            -0.9193955659866333,
+            0.23616494238376617,
+            0.3145439624786377,
+            -0.32800352573394775
+          ],
+          [
+            0.31815436482429504,
+            -0.023700639605522156,
+            0.9477422833442688,
+            -1.2652952671051025
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "underlap": "Mameluke_R111_Underlap_lance_medium",
+      "source": {
+        "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r67\\medium\\Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+        "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e",
+        "frames": 100,
+        "loadout": "lance",
+        "approval": "No separate Mameluke verdict located; preserved candidate for current requested review."
+      },
+      "source_guard_profile": {
+        "kind": "arm",
+        "side": "r",
+        "controls": {
+          "Proximal": "CAT_R1_ARM_R_Proximal",
+          "Hinge": "CAT_R1_ARM_R_Hinge",
+          "Twist": "CAT_R1_ARM_R_Twist",
+          "End": "CAT_R1_ARM_R_End",
+          "EndDriver": "CAT_R1_ARM_R_EndDriver"
+        },
+        "originals": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ],
+        "limits_deg": {
+          "Proximal": [
+            [
+              -110,
+              -75,
+              -100
+            ],
+            [
+              110,
+              75,
+              100
+            ]
+          ],
+          "Hinge": [
+            [
+              -53.127532629449796,
+              0,
+              0
+            ],
+            [
+              71.8724673705502,
+              0,
+              0
+            ]
+          ],
+          "End": [
+            [
+              -25,
+              0,
+              -15
+            ],
+            [
+              25,
+              0,
+              15
+            ]
+          ],
+          "EndDriver": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "Twist": [
+            [
+              0,
+              -50,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ]
+          ]
+        },
+        "rest_flex_deg": 58.127532629449796,
+        "rest_hinge": [
+          -0.9544973373413086,
+          0.2904369831085205,
+          0.0676836147904396
+        ],
+        "skin": [
+          {
+            "mesh": "Byzantine_Padded_Sleeve_R",
+            "vertices": 128
+          },
+          {
+            "mesh": "Cataphract_Varangian_Torso_R1",
+            "vertices": 486
+          },
+          {
+            "mesh": "Male_Peasant_Arms",
+            "vertices": 474
+          },
+          {
+            "mesh": "Male_Peasant_Body",
+            "vertices": 105
+          },
+          {
+            "mesh": "Sol_Lamellar_Coat",
+            "vertices": 11
+          },
+          {
+            "mesh": "Sol_Lamellar_Plates",
+            "vertices": 4
+          }
+        ],
+        "parents": {
+          "CAT_R1_ARM_R_Proximal": "clavicle_r",
+          "CAT_R1_ARM_R_Hinge": "upperarm_r",
+          "CAT_R1_ARM_R_Twist": "lowerarm_r",
+          "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+          "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+          "upperarm_r": "CAT_R1_ARM_R_Proximal",
+          "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+          "hand_r": "lowerarm_r"
+        },
+        "original_rest": {
+          "upperarm_r": [
+            [
+              -0.9846147894859314,
+              -0.1201401799917221,
+              -0.1268869936466217,
+              -0.1782909631729126
+            ],
+            [
+              0.14601273834705353,
+              -0.1667679101228714,
+              -0.9751250743865967,
+              0.0579209066927433
+            ],
+            [
+              0.09599091112613678,
+              -0.9786496758460999,
+              0.18174394965171814,
+              1.3013969659805298
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lowerarm_r": [
+            [
+              -0.9414300322532654,
+              -0.2952333688735962,
+              0.16293202340602875,
+              -0.2055528610944748
+            ],
+            [
+              0.20763403177261353,
+              -0.8882411122322083,
+              -0.40977558493614197,
+              0.020078586414456367
+            ],
+            [
+              0.2657022774219513,
+              -0.35194510221481323,
+              0.8975173234939575,
+              1.0793254375457764
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_r": [
+            [
+              -0.9661449790000916,
+              -0.16207566857337952,
+              0.20073741674423218,
+              -0.2755235433578491
+            ],
+            [
+              0.11691448837518692,
+              -0.968614935874939,
+              -0.21935436129570007,
+              -0.19043606519699097
+            ],
+            [
+              0.229989156126976,
+              -0.18845929205417633,
+              0.9547714591026306,
+              0.9959138631820679
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "source_guard_profile_sha256": "453fd56425d0647caf9ac399e1d1fa765fb4beeaabebc17acefb3567b23e99e3"
+    },
+    "scale_lance_downward": {
+      "id": "scale_lance_downward",
+      "actor": "Mameluke_R111_Current_Outfit_Melee_Rig",
+      "style": "scale",
+      "loadout": "lance",
+      "stroke": "lance_downward",
+      "end": 101,
+      "fps": 40,
+      "duration_seconds": 2.5,
+      "actions": {
+        "Mameluke_R111_Current_Outfit_Melee_Rig": "R111_scale_lance_downward_Mameluke_R111_Current_Outfit_Melee_Ri",
+        "AnimalArmature": "R111_scale_lance_downward_AnimalArmature",
+        "Mameluke_Sabre_Roll_Corrected_R10": null,
+        "Mameluke_Seljuk_Eagle_Shield_R28": null,
+        "Mameluke_Arabic_Lance_R42": null
+      },
+      "mounts": {
+        "Mameluke_Seljuk_Eagle_Shield_R28": [
+          [
+            -0.04872339591383934,
+            0.17729797959327698,
+            0.0466412752866745,
+            -0.08091943711042404
+          ],
+          [
+            -0.16397777199745178,
+            -0.06372766196727753,
+            0.07095084339380264,
+            0.23747169971466064
+          ],
+          [
+            0.08198338747024536,
+            -0.022094417363405228,
+            0.1696305274963379,
+            0.010517574846744537
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Sabre_Roll_Corrected_R10": [
+          [
+            -1.7819655795392464e-07,
+            -0.9599998593330383,
+            -2.2034376456758764e-07,
+            0.37499985098838806
+          ],
+          [
+            -0.9193710088729858,
+            1.3485050942563248e-07,
+            0.2763279676437378,
+            0.12354014813899994
+          ],
+          [
+            -0.2763279378414154,
+            2.3403416093970009e-07,
+            -0.9193708896636963,
+            0.038933172821998596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "Mameluke_Arabic_Lance_R42": [
+          [
+            0.23127961158752441,
+            0.971423327922821,
+            -0.05334940552711487,
+            0.039678752422332764
+          ],
+          [
+            -0.9193941950798035,
+            0.23616661131381989,
+            0.3145442008972168,
+            -0.32800403237342834
+          ],
+          [
+            0.318154513835907,
+            -0.023698218166828156,
+            0.9477422833442688,
+            -1.2652949094772339
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "underlap": "Mameluke_R111_Underlap_lance_downward",
+      "source": {
+        "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r67\\downward\\Mameluke_R67_downward_Lance_Thrust_Playable.blend",
+        "sha256": "fe58773878d9274f50243b2fafe3fbf8aa32c4aeb7fa32eaf27164de1edea938",
+        "frames": 100,
+        "loadout": "lance",
+        "approval": "No separate Mameluke verdict located; preserved candidate for current requested review."
+      },
+      "source_guard_profile": {
+        "kind": "arm",
+        "side": "r",
+        "controls": {
+          "Proximal": "CAT_R1_ARM_R_Proximal",
+          "Hinge": "CAT_R1_ARM_R_Hinge",
+          "Twist": "CAT_R1_ARM_R_Twist",
+          "End": "CAT_R1_ARM_R_End",
+          "EndDriver": "CAT_R1_ARM_R_EndDriver"
+        },
+        "originals": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ],
+        "limits_deg": {
+          "Proximal": [
+            [
+              -110,
+              -75,
+              -100
+            ],
+            [
+              110,
+              75,
+              100
+            ]
+          ],
+          "Hinge": [
+            [
+              -53.127532629449796,
+              0,
+              0
+            ],
+            [
+              71.8724673705502,
+              0,
+              0
+            ]
+          ],
+          "End": [
+            [
+              -25,
+              0,
+              -15
+            ],
+            [
+              25,
+              0,
+              15
+            ]
+          ],
+          "EndDriver": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "Twist": [
+            [
+              0,
+              -50,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ]
+          ]
+        },
+        "rest_flex_deg": 58.127532629449796,
+        "rest_hinge": [
+          -0.9544973373413086,
+          0.2904369831085205,
+          0.0676836147904396
+        ],
+        "skin": [
+          {
+            "mesh": "Byzantine_Padded_Sleeve_R",
+            "vertices": 128
+          },
+          {
+            "mesh": "Cataphract_Varangian_Torso_R1",
+            "vertices": 486
+          },
+          {
+            "mesh": "Male_Peasant_Arms",
+            "vertices": 474
+          },
+          {
+            "mesh": "Male_Peasant_Body",
+            "vertices": 105
+          },
+          {
+            "mesh": "Sol_Lamellar_Coat",
+            "vertices": 11
+          },
+          {
+            "mesh": "Sol_Lamellar_Plates",
+            "vertices": 4
+          }
+        ],
+        "parents": {
+          "CAT_R1_ARM_R_Proximal": "clavicle_r",
+          "CAT_R1_ARM_R_Hinge": "upperarm_r",
+          "CAT_R1_ARM_R_Twist": "lowerarm_r",
+          "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+          "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+          "upperarm_r": "CAT_R1_ARM_R_Proximal",
+          "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+          "hand_r": "lowerarm_r"
+        },
+        "original_rest": {
+          "upperarm_r": [
+            [
+              -0.9846147894859314,
+              -0.1201401799917221,
+              -0.1268869936466217,
+              -0.1782909631729126
+            ],
+            [
+              0.14601273834705353,
+              -0.1667679101228714,
+              -0.9751250743865967,
+              0.0579209066927433
+            ],
+            [
+              0.09599091112613678,
+              -0.9786496758460999,
+              0.18174394965171814,
+              1.3013969659805298
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lowerarm_r": [
+            [
+              -0.9414300322532654,
+              -0.2952333688735962,
+              0.16293202340602875,
+              -0.2055528610944748
+            ],
+            [
+              0.20763403177261353,
+              -0.8882411122322083,
+              -0.40977558493614197,
+              0.020078586414456367
+            ],
+            [
+              0.2657022774219513,
+              -0.35194510221481323,
+              0.8975173234939575,
+              1.0793254375457764
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "hand_r": [
+            [
+              -0.9661449790000916,
+              -0.16207566857337952,
+              0.20073741674423218,
+              -0.2755235433578491
+            ],
+            [
+              0.11691448837518692,
+              -0.968614935874939,
+              -0.21935436129570007,
+              -0.19043606519699097
+            ],
+            [
+              0.229989156126976,
+              -0.18845929205417633,
+              0.9547714591026306,
+              0.9959138631820679
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "source_guard_profile_sha256": "453fd56425d0647caf9ac399e1d1fa765fb4beeaabebc17acefb3567b23e99e3"
+    }
+  },
+  "checks": {
+    "scale_saber_downward": {
+      "samples": 121,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "source_right_controls": 2.384185791015625e-07,
+        "source_horse_basis": 1.1920928955078125e-07,
+        "source_horse_surface": 1.3709068298339844e-06,
+        "source_underlap_surface": 0.0,
+        "original_fingers": 5.960464477539063e-08,
+        "original_joint_translations": 0.0,
+        "original_bone_scales": 1.1920928955078125e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 7.227063179016113e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 3.725290298461914e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 7.152557373046875e-07
+      },
+      "seam_errors": {
+        "basis": 0.0,
+        "horse_basis": 0.0,
+        "posed": 0.0,
+        "world": 0.0
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 134,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.1585745811462402
+          }
+        },
+        {
+          "frame": 6.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 132,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 35,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.7629770040512085
+          }
+        },
+        {
+          "frame": 11.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 156,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 74,
+              "exposed_hand_crossings": 4
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.7112114429473877
+          }
+        },
+        {
+          "frame": 16.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 176,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 97,
+              "exposed_hand_crossings": 4
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.0966756343841553
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 179,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 96,
+              "exposed_hand_crossings": 4
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.3283894062042236
+          }
+        },
+        {
+          "frame": 26.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 128,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 31,
+              "exposed_hand_crossings": 17
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.9134503602981567
+          }
+        },
+        {
+          "frame": 31.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 99,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 37,
+              "exposed_hand_crossings": 6
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Team_Saddle_Blanket": 4896,
+              "Cataphract_R10_Leather_Reins": 2248,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.3786131143569946
+          }
+        },
+        {
+          "frame": 36.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 104,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 62,
+              "exposed_hand_crossings": 12
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.0682744979858398
+          }
+        },
+        {
+          "frame": 41.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 170,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 79,
+              "exposed_hand_crossings": 8
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.114052176475525
+          }
+        },
+        {
+          "frame": 46.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 178,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 88,
+              "exposed_hand_crossings": 8
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 0.783502459526062
+          }
+        },
+        {
+          "frame": 51.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 190,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 91,
+              "exposed_hand_crossings": 6
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.313993215560913
+          }
+        },
+        {
+          "frame": 56.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 154,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 48,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.0859475135803223
+          }
+        },
+        {
+          "frame": 61.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 134,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.1585745811462402
+          }
+        }
+      ],
+      "body_transfer_bones": [
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "pelvis",
+        "clavicle_r",
+        "thigh_l",
+        "thigh_r"
+      ],
+      "source_mount_variation": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 2.816319465637207e-06,
+        "Mameluke_Seljuk_Eagle_Shield_R28": 2.5480985641479492e-06,
+        "Mameluke_Arabic_Lance_R42": 6.183981895446777e-07
+      },
+      "saved_reopened_errors": {
+        "basis": 2.384185791015625e-07,
+        "horse_basis": 1.1920928955078125e-07,
+        "posed": 1.1920928955078125e-06,
+        "world": 1.430511474609375e-06
+      }
+    },
+    "scale_saber_upward": {
+      "samples": 81,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "source_right_controls": 2.384185791015625e-07,
+        "source_horse_basis": 8.940696716308594e-08,
+        "source_horse_surface": 1.1920928955078125e-06,
+        "source_underlap_surface": 0.0,
+        "original_fingers": 5.960464477539063e-08,
+        "original_joint_translations": 0.0,
+        "original_bone_scales": 1.1920928955078125e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 6.295740604400635e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 4.6938657760620117e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 6.854534149169922e-07
+      },
+      "seam_errors": {
+        "basis": 0.0,
+        "horse_basis": 0.0,
+        "posed": 0.0,
+        "world": 0.0
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 134,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.158574342727661
+          }
+        },
+        {
+          "frame": 6.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 180,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 19,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.216393232345581
+          }
+        },
+        {
+          "frame": 11.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 108,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 46,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.5983328819274902
+          }
+        },
+        {
+          "frame": 16.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 97,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 64,
+              "exposed_hand_crossings": 12
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.1054160594940186
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 173,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 77,
+              "exposed_hand_crossings": 8
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.0851160287857056
+          }
+        },
+        {
+          "frame": 26.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 182,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 86,
+              "exposed_hand_crossings": 8
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 0.7568959593772888
+          }
+        },
+        {
+          "frame": 31.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 167,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 34,
+              "exposed_hand_crossings": 2
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 1.6318492889404297
+          }
+        },
+        {
+          "frame": 36.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 106,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 40,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.0938994884490967
+          }
+        },
+        {
+          "frame": 41.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 134,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "CC0_Eyebrows": 984,
+              "CC0_Eyes": 768,
+              "CC0_Head_Only": 3036,
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_CC0_Black_Beard_R11": 1034,
+              "Mameluke_Lower_Helmet_R14": 276490,
+              "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 43
+            },
+            "weapon_floor_m": 2.158574342727661
+          }
+        }
+      ],
+      "body_transfer_bones": [
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "pelvis",
+        "clavicle_r",
+        "thigh_l",
+        "thigh_r"
+      ],
+      "source_mount_variation": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 9.022653102874756e-06,
+        "Mameluke_Seljuk_Eagle_Shield_R28": 2.25752592086792e-06,
+        "Mameluke_Arabic_Lance_R42": 4.76837158203125e-07
+      },
+      "saved_reopened_errors": {
+        "basis": 2.384185791015625e-07,
+        "horse_basis": 1.1920928955078125e-07,
+        "posed": 1.1920928955078125e-06,
+        "world": 1.1920928955078125e-06
+      }
+    },
+    "scale_lance_medium": {
+      "samples": 201,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "source_right_controls": 2.980232238769531e-07,
+        "source_horse_basis": 1.1920928955078125e-07,
+        "source_horse_surface": 1.7881393432617188e-06,
+        "source_underlap_surface": 0.0,
+        "original_fingers": 5.960464477539063e-08,
+        "original_joint_translations": 0.0,
+        "original_bone_scales": 1.1920928955078125e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 3.948807716369629e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 5.811452865600586e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 5.960464477539062e-07
+      },
+      "seam_errors": {
+        "basis": 0.0,
+        "horse_basis": 0.0,
+        "posed": 0.0,
+        "world": 0.0
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 95,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 5
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5747920274734497
+          }
+        },
+        {
+          "frame": 6.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 77,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 18,
+              "exposed_hand_crossings": 18
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5734730958938599
+          }
+        },
+        {
+          "frame": 11.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 79,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 9,
+              "exposed_hand_crossings": 9
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5928105115890503
+          }
+        },
+        {
+          "frame": 16.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 83,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 11,
+              "exposed_hand_crossings": 7
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5978963375091553
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 83,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 10,
+              "exposed_hand_crossings": 7
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R38_BR_Riding_Quiver": 4544,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.6019660234451294
+          }
+        },
+        {
+          "frame": 26.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 79,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 9,
+              "exposed_hand_crossings": 9
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5873469114303589
+          }
+        },
+        {
+          "frame": 31.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5405528545379639
+          }
+        },
+        {
+          "frame": 36.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.585477590560913
+          }
+        },
+        {
+          "frame": 41.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.6020805835723877
+          }
+        },
+        {
+          "frame": 46.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.6056451797485352
+          }
+        },
+        {
+          "frame": 51.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.6060808897018433
+          }
+        },
+        {
+          "frame": 56.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5962482690811157
+          }
+        },
+        {
+          "frame": 61.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5794659852981567
+          }
+        },
+        {
+          "frame": 66.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5758670568466187
+          }
+        },
+        {
+          "frame": 71.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5714839696884155
+          }
+        },
+        {
+          "frame": 76.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5687289237976074
+          }
+        },
+        {
+          "frame": 81.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 16
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5687319040298462
+          }
+        },
+        {
+          "frame": 86.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 113,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 36,
+              "exposed_hand_crossings": 15
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 10
+            },
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5735549926757812
+          }
+        },
+        {
+          "frame": 91.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 101,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 20,
+              "exposed_hand_crossings": 5
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 30
+            },
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5631622076034546
+          }
+        },
+        {
+          "frame": 96.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 108,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 19,
+              "exposed_hand_crossings": 7
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 27
+            },
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5663926601409912
+          }
+        },
+        {
+          "frame": 101.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 95,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 8,
+              "exposed_hand_crossings": 5
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 1.5747920274734497
+          }
+        }
+      ],
+      "body_transfer_bones": [
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "pelvis",
+        "clavicle_r",
+        "thigh_l",
+        "thigh_r"
+      ],
+      "source_mount_variation": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 3.725290298461914e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28": 2.2314488887786865e-06,
+        "Mameluke_Arabic_Lance_R42": 0.00015051290392875671
+      },
+      "saved_reopened_errors": {
+        "basis": 2.384185791015625e-07,
+        "horse_basis": 1.1920928955078125e-07,
+        "posed": 1.1324882507324219e-06,
+        "world": 1.3113021850585938e-06
+      }
+    },
+    "scale_lance_downward": {
+      "samples": 201,
+      "maximum_source_errors": {
+        "unchanged_limbs_fingers": 1.1920928955078125e-07,
+        "source_right_controls": 2.980232238769531e-07,
+        "source_horse_basis": 1.1920928955078125e-07,
+        "source_horse_surface": 1.7881393432617188e-06,
+        "source_underlap_surface": 0.0,
+        "original_fingers": 5.960464477539063e-08,
+        "original_joint_translations": 0.0,
+        "original_bone_scales": 1.1920928955078125e-07,
+        "Mameluke_Sabre_Roll_Corrected_R10_mount": 3.203749656677246e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28_mount": 7.227063179016113e-07,
+        "Mameluke_Arabic_Lance_R42_mount": 4.172325134277344e-07
+      },
+      "seam_errors": {
+        "basis": 0.0,
+        "horse_basis": 0.0,
+        "posed": 0.0,
+        "world": 0.0
+      },
+      "contacts": [
+        {
+          "frame": 1.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 85,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8795623183250427
+          }
+        },
+        {
+          "frame": 6.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 83,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.9457470178604126
+          }
+        },
+        {
+          "frame": 11.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 89,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 51,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.9720170497894287
+          }
+        },
+        {
+          "frame": 16.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 87,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 53,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.9833886027336121
+          }
+        },
+        {
+          "frame": 21.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 81,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 31,
+              "exposed_hand_crossings": 4
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.9430499076843262
+          }
+        },
+        {
+          "frame": 26.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 77,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 18,
+              "exposed_hand_crossings": 18
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8550038933753967
+          }
+        },
+        {
+          "frame": 31.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 112,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 64,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8598147630691528
+          }
+        },
+        {
+          "frame": 36.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 118,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 65,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8626053929328918
+          }
+        },
+        {
+          "frame": 41.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 114,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 65,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8626199960708618
+          }
+        },
+        {
+          "frame": 46.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 114,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 65,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8625107407569885
+          }
+        },
+        {
+          "frame": 51.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 118,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 65,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8648583889007568
+          }
+        },
+        {
+          "frame": 56.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 110,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 61,
+              "exposed_hand_crossings": 1
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.854117214679718
+          }
+        },
+        {
+          "frame": 61.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 98,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 50,
+              "exposed_hand_crossings": 0
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8656309843063354
+          }
+        },
+        {
+          "frame": 66.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 80,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 33,
+              "exposed_hand_crossings": 11
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8468434810638428
+          }
+        },
+        {
+          "frame": 71.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 78,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 36,
+              "exposed_hand_crossings": 8
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8506757616996765
+          }
+        },
+        {
+          "frame": 76.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 85,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8558369874954224
+          }
+        },
+        {
+          "frame": 81.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 83,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 39,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8616846203804016
+          }
+        },
+        {
+          "frame": 86.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 83,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8703787922859192
+          }
+        },
+        {
+          "frame": 91.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 85,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8691130876541138
+          }
+        },
+        {
+          "frame": 96.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 85,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8699668645858765
+          }
+        },
+        {
+          "frame": 101.0,
+          "cuff": {
+            "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+              "triangles": 177,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 85,
+              "exposed_hand_crossings": 0
+            },
+            "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+              "triangles": 305,
+              "full_hand_triangles": 4145,
+              "original_right_hand_triangles": 1692,
+              "crossings": 45,
+              "exposed_hand_crossings": 3
+            }
+          },
+          "weapon": {
+            "tested_actual_mesh_triangles": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+              "Cataphract_R6_Original_Straps_Stirrups": 96,
+              "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+            },
+            "unintended_crossings": {},
+            "intentional_original_palm_grip_crossings": {
+              "Cataphract_Varangian_Gloved_Hands_R2": 77
+            },
+            "weapon_floor_m": 0.8795623183250427
+          }
+        }
+      ],
+      "body_transfer_bones": [
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "pelvis",
+        "clavicle_r",
+        "thigh_l",
+        "thigh_r"
+      ],
+      "source_mount_variation": {
+        "Mameluke_Sabre_Roll_Corrected_R10": 2.905726432800293e-07,
+        "Mameluke_Seljuk_Eagle_Shield_R28": 1.9669532775878906e-06,
+        "Mameluke_Arabic_Lance_R42": 3.516674041748047e-06
+      },
+      "saved_reopened_errors": {
+        "basis": 2.384185791015625e-07,
+        "horse_basis": 1.1920928955078125e-07,
+        "posed": 1.0728836059570312e-06,
+        "world": 1.1920928955078125e-06
+      }
+    }
+  },
+  "protected": {
+    "meshes": 125,
+    "materials": 469,
+    "actions": 48,
+    "constraints": 3,
+    "rest": 3,
+    "images": 97
+  },
+  "failed_fit_samples": [
+    {
+      "id": "scale_saber_downward",
+      "frame": 11.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 156,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 74,
+          "exposed_hand_crossings": 4
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "CC0_Head_Only": 3036,
+          "Kenchoo_Body_CC0_Gaits_PROOF": 13443,
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_Lower_Helmet_R14": 276490,
+          "Mameluke_Folded_Helmet_Rim_Wrap_R24": 105984,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.7112114429473877
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 16.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 176,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 97,
+          "exposed_hand_crossings": 4
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "CC0_Head_Only": 3036,
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 2.0966756343841553
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 21.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 179,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 96,
+          "exposed_hand_crossings": 4
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 2.3283894062042236
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 26.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 128,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 31,
+          "exposed_hand_crossings": 17
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.9134503602981567
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 31.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 99,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 37,
+          "exposed_hand_crossings": 6
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Team_Saddle_Blanket": 4896,
+          "Cataphract_R10_Leather_Reins": 2248,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.3786131143569946
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 36.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 104,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 62,
+          "exposed_hand_crossings": 12
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Riding_Quiver": 4544,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.0682744979858398
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 41.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 170,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 79,
+          "exposed_hand_crossings": 8
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.114052176475525
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 46.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 178,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 88,
+          "exposed_hand_crossings": 8
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R38_BR_Riding_Quiver": 4544,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 0.783502459526062
+      }
+    },
+    {
+      "id": "scale_saber_downward",
+      "frame": 51.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 190,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 91,
+          "exposed_hand_crossings": 6
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.313993215560913
+      }
+    },
+    {
+      "id": "scale_saber_upward",
+      "frame": 16.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 97,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 64,
+          "exposed_hand_crossings": 12
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.1054160594940186
+      }
+    },
+    {
+      "id": "scale_saber_upward",
+      "frame": 21.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 173,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 77,
+          "exposed_hand_crossings": 8
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.0851160287857056
+      }
+    },
+    {
+      "id": "scale_saber_upward",
+      "frame": 26.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 182,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 86,
+          "exposed_hand_crossings": 8
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 0.7568959593772888
+      }
+    },
+    {
+      "id": "scale_saber_upward",
+      "frame": 31.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 167,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 34,
+          "exposed_hand_crossings": 2
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 43
+        },
+        "weapon_floor_m": 1.6318492889404297
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 1.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 95,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 8,
+          "exposed_hand_crossings": 5
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5747920274734497
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 6.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 77,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 18,
+          "exposed_hand_crossings": 18
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5734730958938599
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 11.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 79,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 9,
+          "exposed_hand_crossings": 9
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5928105115890503
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 16.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 83,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 11,
+          "exposed_hand_crossings": 7
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Riding_Quiver": 4544,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5978963375091553
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 21.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 83,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 10,
+          "exposed_hand_crossings": 7
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R38_BR_Riding_Quiver": 4544,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.6019660234451294
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 26.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 79,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 9,
+          "exposed_hand_crossings": 9
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5873469114303589
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 31.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5405528545379639
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 36.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.585477590560913
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 41.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.6020805835723877
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 46.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.6056451797485352
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 51.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.6060808897018433
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 56.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5962482690811157
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 61.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5794659852981567
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 66.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5758670568466187
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 71.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5714839696884155
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 76.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5687289237976074
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 81.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 16
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5687319040298462
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 86.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 113,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 36,
+          "exposed_hand_crossings": 15
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 10
+        },
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5735549926757812
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 91.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 101,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 20,
+          "exposed_hand_crossings": 5
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 30
+        },
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5631622076034546
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 96.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 108,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 19,
+          "exposed_hand_crossings": 7
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 27
+        },
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5663926601409912
+      }
+    },
+    {
+      "id": "scale_lance_medium",
+      "frame": 101.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 95,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 8,
+          "exposed_hand_crossings": 5
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 1.5747920274734497
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 1.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8795623183250427
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 6.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 83,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9457470178604126
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 11.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 89,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 51,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9720170497894287
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 16.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 87,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 53,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9833886027336121
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 21.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 81,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 31,
+          "exposed_hand_crossings": 4
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.9430499076843262
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 26.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 77,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 18,
+          "exposed_hand_crossings": 18
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8550038933753967
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 31.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 112,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 64,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8598147630691528
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 36.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 118,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 65,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8626053929328918
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 41.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 114,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 65,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8626199960708618
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 46.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 114,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 65,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8625107407569885
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 51.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 118,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 65,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8648583889007568
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 56.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 110,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 61,
+          "exposed_hand_crossings": 1
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.854117214679718
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 66.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 80,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 33,
+          "exposed_hand_crossings": 11
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8468434810638428
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 71.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 78,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 36,
+          "exposed_hand_crossings": 8
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_Torso": 8187,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8506757616996765
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 76.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8558369874954224
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 81.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 83,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 39,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8616846203804016
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 86.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 83,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8703787922859192
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 91.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8691130876541138
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 96.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8699668645858765
+      }
+    },
+    {
+      "id": "scale_lance_downward",
+      "frame": 101.0,
+      "cuff": {
+        "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+          "triangles": 177,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 85,
+          "exposed_hand_crossings": 0
+        },
+        "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+          "triangles": 305,
+          "full_hand_triangles": 4145,
+          "original_right_hand_triangles": 1692,
+          "crossings": 45,
+          "exposed_hand_crossings": 3
+        }
+      },
+      "weapon": {
+        "tested_actual_mesh_triangles": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 4145,
+          "Cataphract_R6_Original_Straps_Stirrups": 96,
+          "Mameluke_R88_Cataphract_R83_Full_Original_boots": 4700
+        },
+        "unintended_crossings": {},
+        "intentional_original_palm_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "weapon_floor_m": 0.8795623183250427
+      }
+    }
+  ],
+  "scope": "Complete source timing and full pelvis/spine/head/clavicle/right-arm/thigh action on fitted current anatomy. Original forty finger controls, meshes, limits and shader data unchanged. Native horse breath and exact source underlap, actual held-weapon/cuff observations every5 frames. Source legacy lance mount rounding replaced by a fixed true bone-parent mount. Sampled, not continuous contact certification.",
+  "author_review": "pending",
+  "installed": false
+}

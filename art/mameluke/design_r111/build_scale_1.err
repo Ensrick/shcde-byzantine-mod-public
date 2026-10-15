@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\build.py", line 68, in <module>
+    bpy.context.view_layer.update();limits(r)
+                                    ^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\core.py", line 34, in limits
+    assert getattr(q,'min_'+axis)-2e-6<=b.rotation_euler[j]<=getattr(q,'max_'+axis)+2e-6,(b.name,axis,'original native bound')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('CAT_R1_ARM_R_Twist', 'y', 'original native bound')
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r111\build.py', exiting.

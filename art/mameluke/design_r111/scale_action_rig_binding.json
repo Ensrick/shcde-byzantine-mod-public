@@ -1,0 +1,378 @@
+{
+  "original_actor": "Mameluke_R92_Cataphract_Assembly_Rig",
+  "action_actor": "Mameluke_R111_Current_Outfit_Melee_Rig",
+  "original_native_profile": {
+    "kind": "arm",
+    "side": "r",
+    "controls": {
+      "Proximal": "CAT_R1_ARM_R_Proximal",
+      "Hinge": "CAT_R1_ARM_R_Hinge",
+      "Twist": "CAT_R1_ARM_R_Twist",
+      "End": "CAT_R1_ARM_R_End",
+      "EndDriver": "CAT_R1_ARM_R_EndDriver"
+    },
+    "originals": [
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r"
+    ],
+    "limits_deg": {
+      "Proximal": [
+        [
+          -110,
+          -75,
+          -100
+        ],
+        [
+          110,
+          75,
+          100
+        ]
+      ],
+      "Hinge": [
+        [
+          -53.127532629449796,
+          0,
+          0
+        ],
+        [
+          71.8724673705502,
+          0,
+          0
+        ]
+      ],
+      "End": [
+        [
+          -25,
+          0,
+          -15
+        ],
+        [
+          25,
+          0,
+          15
+        ]
+      ],
+      "EndDriver": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Twist": [
+        [
+          0,
+          -50,
+          0
+        ],
+        [
+          0,
+          50,
+          0
+        ]
+      ]
+    },
+    "rest_flex_deg": 58.127532629449796,
+    "rest_hinge": [
+      -0.9544973373413086,
+      0.2904369831085205,
+      0.0676836147904396
+    ],
+    "skin": [
+      {
+        "mesh": "Byzantine_Padded_Sleeve_R",
+        "vertices": 128
+      },
+      {
+        "mesh": "Cataphract_Varangian_Torso_R1",
+        "vertices": 486
+      },
+      {
+        "mesh": "Male_Peasant_Arms",
+        "vertices": 474
+      },
+      {
+        "mesh": "Male_Peasant_Body",
+        "vertices": 105
+      },
+      {
+        "mesh": "Sol_Lamellar_Coat",
+        "vertices": 11
+      },
+      {
+        "mesh": "Sol_Lamellar_Plates",
+        "vertices": 4
+      }
+    ],
+    "parents": {
+      "CAT_R1_ARM_R_Proximal": "clavicle_r",
+      "CAT_R1_ARM_R_Hinge": "upperarm_r",
+      "CAT_R1_ARM_R_Twist": "lowerarm_r",
+      "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+      "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+      "upperarm_r": "CAT_R1_ARM_R_Proximal",
+      "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+      "hand_r": "lowerarm_r"
+    },
+    "original_rest": {
+      "upperarm_r": [
+        [
+          -0.9846147894859314,
+          -0.1201401799917221,
+          -0.1268869936466217,
+          -0.1782909631729126
+        ],
+        [
+          0.14601273834705353,
+          -0.1667679101228714,
+          -0.9751250743865967,
+          0.0579209066927433
+        ],
+        [
+          0.09599091112613678,
+          -0.9786496758460999,
+          0.18174394965171814,
+          1.3013969659805298
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lowerarm_r": [
+        [
+          -0.9414300322532654,
+          -0.2952333688735962,
+          0.16293202340602875,
+          -0.2055528610944748
+        ],
+        [
+          0.20763403177261353,
+          -0.8882411122322083,
+          -0.40977558493614197,
+          0.020078586414456367
+        ],
+        [
+          0.2657022774219513,
+          -0.35194510221481323,
+          0.8975173234939575,
+          1.0793254375457764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_r": [
+        [
+          -0.9661449790000916,
+          -0.16207566857337952,
+          0.20073741674423218,
+          -0.2755235433578491
+        ],
+        [
+          0.11691448837518692,
+          -0.968614935874939,
+          -0.21935436129570007,
+          -0.19043606519699097
+        ],
+        [
+          0.229989156126976,
+          -0.18845929205417633,
+          0.9547714591026306,
+          0.9959138631820679
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "binding_remaps": [
+    [
+      "CC0_Eyebrows",
+      "Armature",
+      "Armature"
+    ],
+    [
+      "CC0_Eyebrows",
+      "parent",
+      ""
+    ],
+    [
+      "CC0_Eyes",
+      "Armature",
+      "Armature"
+    ],
+    [
+      "CC0_Eyes",
+      "parent",
+      ""
+    ],
+    [
+      "CC0_Head_Only",
+      "Armature",
+      "Armature"
+    ],
+    [
+      "CC0_Head_Only",
+      "parent",
+      ""
+    ],
+    [
+      "Cataphract_Varangian_Gloved_Hands_R2",
+      "Armature",
+      "Cataphract_native_shared_rig_R2"
+    ],
+    [
+      "Cataphract_Varangian_Gloved_Hands_R2",
+      "parent",
+      ""
+    ],
+    [
+      "Mameluke_Fitted_Tapered_Sash_R4",
+      "Armature",
+      "Pelvis_Attachment"
+    ],
+    [
+      "Mameluke_Fitted_Tapered_Sash_R4",
+      "parent",
+      ""
+    ],
+    [
+      "Mameluke_CC0_Black_Beard_R11",
+      "Armature",
+      "Hoplite head follow"
+    ],
+    [
+      "Mameluke_CC0_Black_Beard_R11",
+      "parent",
+      ""
+    ],
+    [
+      "Mameluke_Lower_Helmet_R14",
+      "parent",
+      "Head"
+    ],
+    [
+      "Mameluke_Original_Round_VikingShieldHandle_R16",
+      "parent",
+      "hand_l"
+    ],
+    [
+      "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+      "parent",
+      "Head"
+    ],
+    [
+      "Mameluke_R38_BR_Braced_Bowstring",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_BR_Cavalry_Bow",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_BR_Riding_Quiver",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Bow_Case_Rolled_Lip",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Curved_Leather_Bow_Case",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Kit_Suspension_1",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Kit_Suspension_2",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Kit_Suspension_3",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Kit_Suspension_4",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Kit_Suspension_5",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Matching_Sabre_Scabbard",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Scabbard_Suspension_Ring_1",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_R38_Scabbard_Suspension_Ring_2",
+      "parent",
+      "pelvis"
+    ],
+    [
+      "Mameluke_Arabic_Lance_R42",
+      "parent",
+      "hand_r"
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+      "Armature",
+      "Original full armor fitted to native body"
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_Torso",
+      "parent",
+      ""
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+      "Armature",
+      "Original full armor fitted to native body"
+    ],
+    [
+      "Mameluke_R88_Cataphract_R83_Full_Original_boots",
+      "parent",
+      ""
+    ]
+  ],
+  "source_profiles": {
+    "saber_downward": "981fac377e8460be48e2a469ede2676256d4ea91c9d07030998fa48e3777dc55",
+    "saber_upward": "981fac377e8460be48e2a469ede2676256d4ea91c9d07030998fa48e3777dc55",
+    "lance_medium": "453fd56425d0647caf9ac399e1d1fa765fb4beeaabebc17acefb3567b23e99e3",
+    "lance_downward": "453fd56425d0647caf9ac399e1d1fa765fb4beeaabebc17acefb3567b23e99e3"
+  },
+  "scope": "Original actor/rest/constraints preserved. Current original meshes/materials/weights retained; only armature/rigid parenting switched to identical-rest action rig. Exact separately approved saber source profiles and existing lance source profiles selected per action, not widened after trial."
+}
