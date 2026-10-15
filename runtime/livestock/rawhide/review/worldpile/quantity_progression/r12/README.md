@@ -1,5 +1,11 @@
 # Rawhide stockpile preview r12
 
+> **Rejected after review.** The four artificial pieces do not form a
+> coherent stockpile image, and the loose hides still read as floating or
+> indistinct. Do not use this preview or its script as a native stockpile
+> layout reference or as game-ready art. Refer instead to the actual SHCDE
+> screenshot at `../../actual_shcde_stockpile_reference_20260924.png`.
+
 This revision addresses the r11 review: the loose hides appeared to hover,
 and the four-hide parcels merged into a pale, indistinct surface.
 

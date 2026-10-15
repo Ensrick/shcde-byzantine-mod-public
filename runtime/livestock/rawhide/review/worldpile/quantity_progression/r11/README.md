@@ -1,5 +1,9 @@
 # Rawhide four-tile Stockpile pile, quantities 1–48
 
+> **Rejected after review.** The proposed four-piece composition was not
+> verified against an actual in-game pile and does not line up as a coherent
+> resource stack. Do not use it as a native layout reference.
+
 This replaces the rejected `r10` one-square tower. Native Stockpile resources
 are **one complete pile made from four adjoining 64-pixel tile sprites**. The
 local `tile_goods` extraction demonstrates the same four-part pattern for an
