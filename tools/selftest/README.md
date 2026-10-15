@@ -116,6 +116,21 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
   - **Identity**: a stock unit "stays stock" only when every Byzantine identity reader that could claim its
     carrier is bound (Units `TryReadTag` and both Preview readers); otherwise SKIP naming the missing reader.
   - Speed outcome (travel) is an optional SKIP: S1 orders no movement (S2 measures it).
+  - **Placement preview (#2, S-EDITOR-02)**, after the readbacks (`EditorGhostProbe.cs`; optional checks, so a SKIP
+    leaves the verdict alone, a FAIL is a FAIL): arms one item of each Byzantine kind through the same route, then
+    the stock Skirmisher and Knight tools as controls, and hovers each over one tile 6 east of the centre with no
+    click. A hook on `EditorDirector.preDLLCallActions` sets the editor's mouse tile (`mouseTileX/Y`, from
+    `GameMap.mapGameTileToTilemapCoord`) and `overNoesisUI` false for that call only, so the editor makes its own
+    hover request (mouse state 0, `PlaceMapperItem(..., constructingOnly true, 0)`); the hover is refused when the
+    editor's mouse state is not 0, and a unit created during a hover is a FAIL. Outermost hooks on
+    `SpriteMapping.SetBodySprite` (the two `GameMap.mouseCursorGO` renderers) and `GameMap.addUpdateFly` (id, file,
+    image, `gameObjectType`, info) record where the preview is drawn; LateUpdate compares what each preview renderer
+    shows with the stock sprite of its request (`SpriteMapping.getBodyImage`). Verdict (`GhostVerdict.cs`,
+    GuardTests): a Byzantine kind PASSes when no sample shows the stock sprite and FAILs when any does (the donor
+    preview of #2); a stock control PASSes only when every sample is stock; no preview drawn is SKIP. BZSTAT
+    `kind=editor_ghost` per kind. Why flies too: the Units/Preview ghost code changes only the case-5 cursor, the
+    author's logs never show it drawing, and the Expansion mod's EDITOR-01 diagnostics saw `cursorPaints=0` while
+    the armed carrier file was painted at image 1 on unbound pooled sprites.
 - **S2 measured travel speed** (P-12, [REPORT](../../docs/issues/unit-speed-20261012/REPORT.md)). S0, then on the
   editor map:
   - **Why the editor map.** Units move in the editor's simulation: the author's 19:06 session (LogOutput sha256
@@ -292,13 +307,13 @@ kill-on-close), releases the lock and writes `overall.txt`. Each step is idempot
 
 | File | Role |
 |---|---|
-| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`) |
+| `runtime/selftest/` | the test-only plugin (`ByzantineSelfTest.csproj`, `info.json`, `src/`: `ScenarioS1.cs`, `ScenarioS2.cs`, the shared editor route `EditorPlacement.cs`, S2's pure rules `S2Analysis.cs`, S1's placement-preview probe `EditorGhostProbe.cs` and its pure verdict `GhostVerdict.cs`) |
 | `s2_speed_targets.json` | S2's target table (data; every `confirmed` false until the author rules) |
 | `known_issues.json` | known Error/Fatal lines of tracked open rows, reported KNOWN and not counted (read by `runtime/selftest/src/KnownIssues.cs`) |
 | `run_headless.ps1`, `RunnerLib.ps1` | the runner (preflight, detach, run, recover, verdict) and its file-level helpers |
 | `HiddenDesktopProcess.cs` | private desktop + kill-on-close job + memory cap + the runner's own desktop (provenance header: hc/support 56c9488) |
 | `summarize.py` | run folder -> `summary.md` (verdict, SHA header, FAIL/SKIP and unmeasured checks, PERF-02 line, stall table, batch-mode scope, readback mismatches, profile, S2 section: a warning when no Byzantine unit was measured, probe, area, legs run and keys not measured, the speed table with unit ids and the axis/diagonal split, legs not paced, contradictions of tagged units apart from other S2 FAIL lines, MEASURE lines; Unity exceptions, BZSTAT counts) |
-| `GuardTests/`, `BindingCheck/`, `test_runner_lib.ps1`, `test_summarize.py`, `test_recover.ps1` | offline tests (`GuardTests`: the guard and S2's rules on synthetic samples, including a writer fight, stalls, detours, nudges, stepwise motion, dropped ticks, the before/after pair, the coverage checks and Evidence replays of a stock-only and a leg-less run, with the 2026-10-13 review's A1-A13 as regressions, and the known-issue matcher against the shipped list and the R0 line; `test_summarize.py`: S1, an S2 writer-fight run, an S2 probe-INCOMPLETE run, an S2 PASS run, the review's SA1-SA5 and a known-issue run; `test_recover.ps1`: `-Recover` end to end on a fixture game folder) |
+| `GuardTests/`, `BindingCheck/`, `test_runner_lib.ps1`, `test_summarize.py`, `test_recover.ps1` | offline tests (`GuardTests`: the guard and S2's rules on synthetic samples, including a writer fight, stalls, detours, nudges, stepwise motion, dropped ticks, the before/after pair, the coverage checks and Evidence replays of a stock-only and a leg-less run, with the 2026-10-13 review's A1-A13 as regressions, the known-issue matcher against the shipped list and the R0 line, and the placement-preview verdict (`GhostVerdictTests.cs`); `test_summarize.py`: S1, an S2 writer-fight run, an S2 probe-INCOMPLETE run, an S2 PASS run, the review's SA1-SA5 and a known-issue run; `test_recover.ps1`: `-Recover` end to end on a fixture game folder) |
 
 ## Name-bound members (verified against the installed bytes, 2026-10-12)
 

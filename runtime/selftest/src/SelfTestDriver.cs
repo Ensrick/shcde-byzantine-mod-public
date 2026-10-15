@@ -90,10 +90,14 @@ namespace ByzantineSelfTest
             _tick?.Invoke();
         }
 
+        /// <summary>Called at the end of LateUpdate while set (S1's ghost probe samples the editor cursor there).</summary>
+        internal static Action LateTick;
+
         private void LateUpdate()
         {
             _lastScriptMs = (Clock.ElapsedTicks - _thisUpdate) * 1000.0 / Stopwatch.Frequency;
             _lastWindow = LogCapture.Window;
+            LateTick?.Invoke();
         }
 
         internal static int FrameNumber => _frame;

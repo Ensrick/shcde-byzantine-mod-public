@@ -177,6 +177,28 @@ internal static class Program
         var asm = Load(path);
         if (asm == null) return;
         Field(Type(asm, "EngineInterface"), "threadLock", true, "System.Object");
+
+        // S1's placement-preview probe (runtime/selftest/src/EditorGhostProbe.cs, GitHub #2)
+        var ed = Type(asm, "EditorDirector");
+        Field(ed, "mouseTileX", false, "System.Single");
+        Field(ed, "mouseTileY", false, "System.Single");
+        Field(ed, "overNoesisUI", false, "System.Boolean");
+        Field(ed, "leftMouseStateForEngine", false, "System.Int32");
+        Field(ed, "upPending", false, "System.Boolean");
+        Method(ed, "preDLLCallActions", false, "System.Void", "System.Int32&", "System.Int32&");
+        var map = Type(asm, "GameMap");
+        Field(map, "instance", true, "GameMap");
+        Field(map, "mouseCursorGO", false, "UnityEngine.GameObject");
+        Field(map, "mouseCursorGO2", false, "UnityEngine.GameObject");
+        Field(map, "flies", false, "System.Collections.Generic.Dictionary`2<System.Int32,Fly>");
+        Method(map, "addUpdateFly", false, "System.Void", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32",
+            "System.Single", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32");
+        Method(map, "mapGameTileToTilemapCoord", false, "System.Void", "System.Int32", "System.Int32", "System.Int32&", "System.Int32&");
+        Method(map, "getMapTile", false, "GameMapTile", "System.Int32", "System.Int32");
+        var sm = Type(asm, "SpriteMapping");
+        Method(sm, "SetBodySprite", true, "System.Void", "UnityEngine.SpriteRenderer", "System.Int32", "System.Int32", "System.Int32",
+            "System.Boolean", "System.Int32", "System.Int32");
+        Method(sm, "getBodyImage", true, "UnityEngine.Sprite", "System.Int32", "System.Int32", "System.Boolean");
     }
 
     private static void CheckLayout(string path)

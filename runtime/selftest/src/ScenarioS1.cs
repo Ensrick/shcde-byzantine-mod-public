@@ -44,7 +44,9 @@
 //      r_PathPlanStateBitFlags, and the unnamed +0x2B8 (ushort) and +0x408 (byte, walk flag in the carrier notes).
 //      The offsets are verified at run time against the installed SE GameUnit layout (Marshal.OffsetOf of the
 //      named fields, size 1168); if they differ every speed field is SKIP.
-//   4. Checks. HP: the APPROVED value (profile Hp), not merely the writer's ratio; the live carrier default must
+//   4. Placement preview (#2): EditorGhostProbe.cs hovers each armed kind over one tile (no click) and checks that
+//      the preview under the mouse shows the unit's own art, not the donor's stock sprite (optional checks).
+//   5. Checks. HP: the APPROVED value (profile Hp), not merely the writer's ratio; the live carrier default must
 //      equal the profile's NativeHp (otherwise the writer's ratio lands on an unapproved value); with the roster's
 //      [General] Enabled or [Profile] Health off the stock default is expected. PERF-02 (limit -byz-stall-ms,
 //      default 100 ms): PASS only when every Byzantine kind's art path demonstrably ran (pages/sprites realized or
@@ -70,7 +72,7 @@ namespace ByzantineSelfTest
 {
     internal sealed unsafe class ScenarioS1
     {
-        private enum Phase { Bind, Place, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Checks, Done }
+        private enum Phase { Bind, Place, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Ghost, Checks, Done }
 
         internal const string CheckPerf02 = "S1 PERF-02 placement stall [batch-mode subset]";
         internal const string CheckTab = "S1 Byzantine editor tab opens through its Click handler";
@@ -118,6 +120,7 @@ namespace ByzantineSelfTest
         private int _cursor;
         private Placement _open;
         private EditorPlacer _placer;   // the shared editor route (EditorPlacement.cs)
+        private EditorGhostProbe _ghost; // the placement-preview probe (#2), after the readbacks
         private bool _layoutOk;
         private string _layoutDetail;
         private int _ticksAtFirstPlacement = -1, _ticksAtB, _waitTicks0;
@@ -129,7 +132,7 @@ namespace ByzantineSelfTest
         private int _cx = -1, _cy = -1;
         private string _centerDetail;
 
-        internal string Progress => $"S1 phase {_phase}, placement {_cursor}/{_plan.Count}";
+        internal string Progress => $"S1 phase {_phase}, placement {_cursor}/{_plan.Count}" + (_ghost != null ? ", " + _ghost.Progress : "");
 
         internal ScenarioS1(SelfTestRun run)
         {
@@ -201,6 +204,12 @@ namespace ByzantineSelfTest
                     case Phase.ReadbackB:
                         _ticksAtB = SelfTestDriver.Ticks;
                         ReadAll(_bRead, "after-ticks");
+                        _ghost = new EditorGhostProbe(_run, _b, _placer, _plan, _cx, _cy);
+                        _phase = Phase.Ghost;
+                        return false;
+
+                    case Phase.Ghost:
+                        if (!_ghost.Tick(now)) return false;
                         _phase = Phase.Checks;
                         return false;
 
@@ -224,6 +233,7 @@ namespace ByzantineSelfTest
 
         private void Dispose()
         {
+            try { _ghost?.Dispose(); } catch { }
             try { _placer?.Dispose(); } catch { }
             _placer = null;
             LogCapture.Window = -1;

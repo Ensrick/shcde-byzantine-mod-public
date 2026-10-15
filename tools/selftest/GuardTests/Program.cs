@@ -2,8 +2,8 @@
 //
 // PURPOSE: Offline proof of the self-test plugin's activation guard (runtime/selftest/src/SelfTestGuard.cs):
 //          every case below is a command line + batch-mode flag + environment + "does the run folder exist",
-//          and the decision the plugin must take; then S2's pure rules (S2AnalysisTests.cs) and the known-issue matcher
-//          (KnownIssuesTests.cs). Exit 0 when every case
+//          and the decision the plugin must take; then S2's pure rules (S2AnalysisTests.cs), the known-issue matcher
+//          (KnownIssuesTests.cs) and the placement-preview verdict (GhostVerdictTests.cs). Exit 0 when every case
 //          matches, 1 otherwise.
 //
 using System;
@@ -82,8 +82,9 @@ namespace ByzantineSelfTest.GuardTests
             Console.WriteLine($"GuardTests: {_passed} PASS, {_failed} FAIL");
             var (s2Passed, s2Failed) = S2AnalysisTests.Run();
             var (knownPassed, knownFailed) = KnownIssuesTests.Run();
-            Console.WriteLine($"All: {_passed + s2Passed + knownPassed} PASS, {_failed + s2Failed + knownFailed} FAIL");
-            return _failed == 0 && s2Failed == 0 && knownFailed == 0 ? 0 : 1;
+            var (ghostPassed, ghostFailed) = GhostVerdictTests.Run();
+            Console.WriteLine($"All: {_passed + s2Passed + knownPassed + ghostPassed} PASS, {_failed + s2Failed + knownFailed + ghostFailed} FAIL");
+            return _failed == 0 && s2Failed == 0 && knownFailed == 0 && ghostFailed == 0 ? 0 : 1;
         }
 
         private static void Case(string name, string[] args, bool batch, Dictionary<string, string> env, GuardMode expect,

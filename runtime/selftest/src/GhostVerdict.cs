@@ -1,0 +1,66 @@
+// runtime/selftest/src/GhostVerdict.cs
+//
+// PURPOSE: The verdict of S1's editor placement-preview probe (EditorGhostProbe.cs, GitHub #2), kept free of game and
+//          Unity types so tools/selftest/GuardTests compiles and tests it offline.
+//
+// RULES (one probed kind):
+//   not armed                          SKIP (the probe never hovered it)
+//   a unit created during the hover    FAIL (the hover clicked: a harness fault, never a pass)
+//   the tool disarmed during the hover SKIP (e.g. UnitPlacement.Sync left the session: not the preview defect)
+//   no engine tick saw the hover tile  SKIP (preDLLCallActions did not run, or refused the tile)
+//   no preview sample                  SKIP (the engine drew no cursor and no new fly while hovering)
+//   stock control                      PASS when every sample shows the stock sprite of its request, else FAIL
+//   Byzantine kind                     PASS when no sample shows the stock sprite of its request, else FAIL (#2:
+//                                      the preview shows the donor's own frame)
+//
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ByzantineSelfTest
+{
+    /// <summary>One LateUpdate look at a preview renderer: what it was last asked to paint and what it shows.</summary>
+    internal sealed class GhostSample
+    {
+        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2) or "fly" (GameMap.flies entry)
+        public int ObjectId = -1;    // fly object id
+        public int ObjectType = -1;  // fly gameObjectType
+        public int File, Image;      // the last SetBodySprite request on that renderer
+        public bool ShownIsStock;    // renderer.sprite == SpriteMapping.getBodyImage(File, Image, false)
+        public string Shown = "", Stock = "";
+    }
+
+    internal static class GhostVerdict
+    {
+        internal static (string Status, string Detail) Judge(bool stockControl, bool armed, string armDetail, int created,
+            int hoverCalls, int tileAccepted, IReadOnlyList<GhostSample> samples, int disarmedFrames = 0)
+        {
+            if (!armed) return ("SKIP", "not armed: " + armDetail);
+            if (created > 0) return ("FAIL", $"{created} unit(s) created during the hover: the hover clicked (harness fault)");
+            if (disarmedFrames > 0) return ("SKIP", $"the tool was not armed in {disarmedFrames} hover frame(s): the preview of a disarmed session says nothing about #2");
+            if (hoverCalls == 0) return ("SKIP", "no engine tick ran EditorDirector.preDLLCallActions during the hover");
+            if (tileAccepted == 0) return ("SKIP", $"the hover tile was refused in all {hoverCalls} ticks (mouseOverX -1)");
+            if (samples == null || samples.Count == 0)
+                return ("SKIP", $"the engine drew no placement preview (no cursor paint, no new fly) in {hoverCalls} hover ticks");
+            int stock = samples.Count(s => s.ShownIsStock);
+            string where = Describe(samples);
+            if (stockControl)
+                return stock == samples.Count
+                    ? ("PASS", $"stock preview unchanged in all {samples.Count} samples ({where})")
+                    : ("FAIL", $"a stock preview showed other art in {samples.Count - stock} of {samples.Count} samples ({where})");
+            return stock == 0
+                ? ("PASS", $"the preview showed non-stock art in all {samples.Count} samples ({where})")
+                : ("FAIL", $"the preview showed the stock (donor) sprite in {stock} of {samples.Count} samples ({where})");
+        }
+
+        /// <summary>Each distinct preview renderer: source, fly id/type, request and the last sprite shown.</summary>
+        internal static string Describe(IReadOnlyList<GhostSample> samples) =>
+            string.Join("; ", samples
+                .GroupBy(s => s.Source + "#" + s.ObjectId)
+                .Select(g =>
+                {
+                    var last = g.Last();
+                    string id = last.Source == "fly" ? $"fly {last.ObjectId} type {last.ObjectType}" : last.Source;
+                    return $"{id}: file {last.File} image {last.Image}, {g.Count(s => s.ShownIsStock)}/{g.Count()} stock, shown '{last.Shown}' (stock '{last.Stock}')";
+                }));
+    }
+}

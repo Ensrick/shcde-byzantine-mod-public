@@ -179,32 +179,11 @@ namespace ByzantineSelfTest
         /// </summary>
         internal void ArmAndPlace(PlanItem it, Placement p)
         {
-            var ed = global::EditorDirector.instance;
-            var controls = global::MainControls.instance;
-            var vm = global::CrusaderDE.MainViewModel.Instance;
-            if (ed == null || controls == null || vm == null) { p.Error = "EditorDirector, MainControls or MainViewModel missing"; return; }
-            if (global::Director.instance != null && global::Director.instance.Paused) { p.Error = "the editor simulation is paused (placeBuildingInteraction returns at once)"; return; }
-
-            try
-            {
-                if (ed.ActivePlayerID != it.Player) ed.SetEditorPlayerID(it.Player);
-            }
-            catch (Exception ex) { p.ArmDetail += "SetEditorPlayerID threw " + Inner(ex).Message + "; "; }
-
-            var sw = Stopwatch.StartNew();
-            try { Arm(it, p, ed); }
-            catch (Exception ex) { p.Error = "arm threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message; }
-            p.ArmMs = sw.Elapsed.TotalMilliseconds;
-            p.Mapper = controls.CurrentSubAction;
-            p.Player = ed.ActivePlayerID;
-            p.ArmDetail += $"MainControls action {controls.CurrentAction} sub {controls.CurrentSubAction}; editor player {p.Player}";
-            if (p.Refused != null && p.Error == null) p.Error = p.Refused;
-            if (p.Error != null || !p.Armed) { if (p.Error == null) p.Error = "did not arm (" + p.ArmDetail + ")"; return; }
-
-            bool inGame = !vm.IsMapEditorMode;
+            if (!ArmOnly(it, p)) return;
+            bool inGame = !global::CrusaderDE.MainViewModel.Instance.IsMapEditorMode;
             object gate = _run.EngineLock ?? new object();
             bool taken = false;
-            sw.Restart();
+            var sw = Stopwatch.StartNew();
             try
             {
                 Monitor.Enter(gate, ref taken);
@@ -224,6 +203,36 @@ namespace ByzantineSelfTest
                 lock (_sync) _placing = null;
                 if (taken) Monitor.Exit(gate);
             }
+        }
+
+        /// <summary>
+        /// Sets the editor player and arms <paramref name="it"/> through its route, without placing (ArmAndPlace's first
+        /// half; S1's ghost probe hovers the armed tool). True when armed; otherwise <paramref name="p"/>.Error says why.
+        /// </summary>
+        internal bool ArmOnly(PlanItem it, Placement p)
+        {
+            var ed = global::EditorDirector.instance;
+            var controls = global::MainControls.instance;
+            var vm = global::CrusaderDE.MainViewModel.Instance;
+            if (ed == null || controls == null || vm == null) { p.Error = "EditorDirector, MainControls or MainViewModel missing"; return false; }
+            if (global::Director.instance != null && global::Director.instance.Paused) { p.Error = "the editor simulation is paused (placeBuildingInteraction returns at once)"; return false; }
+
+            try
+            {
+                if (ed.ActivePlayerID != it.Player) ed.SetEditorPlayerID(it.Player);
+            }
+            catch (Exception ex) { p.ArmDetail += "SetEditorPlayerID threw " + Inner(ex).Message + "; "; }
+
+            var sw = Stopwatch.StartNew();
+            try { Arm(it, p, ed); }
+            catch (Exception ex) { p.Error = "arm threw " + Inner(ex).GetType().Name + ": " + Inner(ex).Message; }
+            p.ArmMs = sw.Elapsed.TotalMilliseconds;
+            p.Mapper = controls.CurrentSubAction;
+            p.Player = ed.ActivePlayerID;
+            p.ArmDetail += $"MainControls action {controls.CurrentAction} sub {controls.CurrentSubAction}; editor player {p.Player}";
+            if (p.Refused != null && p.Error == null) p.Error = p.Refused;
+            if (p.Error != null || !p.Armed) { if (p.Error == null) p.Error = "did not arm (" + p.ArmDetail + ")"; return false; }
+            return true;
         }
 
         private void Arm(PlanItem it, Placement p, global::EditorDirector ed)

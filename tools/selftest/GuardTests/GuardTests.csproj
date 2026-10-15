@@ -26,5 +26,8 @@
     <!-- The known-issue matcher (KnownIssues.cs uses S2Json from S2Analysis.cs). -->
     <Compile Include="..\..\..\runtime\selftest\src\KnownIssues.cs" Link="KnownIssues.cs" />
     <Compile Include="KnownIssuesTests.cs" />
+    <!-- The placement-preview probe verdict (GitHub #2). -->
+    <Compile Include="..\..\..\runtime\selftest\src\GhostVerdict.cs" Link="GhostVerdict.cs" />
+    <Compile Include="GhostVerdictTests.cs" />
   </ItemGroup>
 </Project>
