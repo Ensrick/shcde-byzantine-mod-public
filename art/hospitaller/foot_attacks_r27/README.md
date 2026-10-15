@@ -205,3 +205,9 @@ input method, not a mass/wind increase, body edit, displaced output or loosened
 contact threshold. Original deformation weights/geometry/physics are guarded.
 The matching30fps reference receives the same declared pin delta. Full source,
 hard/soft goal, native output, frozen readback, visual and author gates stay OPEN.
+
+The first L chain invocation stops before Blender: the generalized runner selected
+the L scene but still read K's recipe. The protected source-hash guard correctly
+refuses that mismatch; no output is touched. Committed df4b754fb4 preserves this
+runner. The recipe path now uses the same candidate parameter; PreparedOnly
+exercises actual K/L source selection and hash verification without any bake.

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Root, [ValidateSet('k','l')][string]$Candidate = 'k')
+param([Parameter(Mandatory)][string]$Root, [ValidateSet('k','l')][string]$Candidate = 'k', [switch]$PreparedOnly)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
 $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
@@ -6,9 +6,13 @@ $python = 'C:/Users/danjo/.cache/codex-runtimes/codex-primary-runtime/dependenci
 $stage = Join-Path $Root "cloth_$Candidate/inspection_native.blend"
 $scope = Join-Path $Root "input_scope_$Candidate/verify/receipt.json"
 $goals = Join-Path $Root 'goal_inputs_k'
-$recipe = Get-Content -Raw -LiteralPath (Join-Path $Root 'cloth_k/prepare.json') | ConvertFrom-Json
+$recipe = Get-Content -Raw -LiteralPath (Join-Path $Root "cloth_$Candidate/prepare.json") | ConvertFrom-Json
 $digest = (Get-FileHash -LiteralPath $stage -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($digest -ne $recipe.candidate_sha256) { throw 'Prepared source hash mismatch.' }
+if ($PreparedOnly) {
+    [ordered]@{ state = 'PASS prepared source selection only'; candidate = $Candidate; stage_sha256 = $digest } | ConvertTo-Json
+    return
+}
 $record = [ordered]@{
     state = 'RUNNING'; started_utc = [DateTime]::UtcNow.ToString('o')
     stage_sha256 = $digest; phase = $null; completed = @(); native_bakes = @()
