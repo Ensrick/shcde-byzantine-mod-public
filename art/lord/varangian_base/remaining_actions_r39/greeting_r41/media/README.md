@@ -17,10 +17,12 @@ frames at30fps. If the native owner retimes the source, counts and coverage are
 derived again. Odd60Hz frame spans place the endpoint at the next30Hz sample,
 with the exact quantization recorded; they do not change the sampled source time.
 
-The inspection-only fixed left-hand grip and head-yaw checks are deliberately
-absent. A greeting frees the left hand. At every captured phase, the renderer
-instead compares the exact original cloth-preparation `actor_hash`: all current
-visible world geometry and all four rigs, including both active greeting actions.
+The current paired-carry greeting keeps both hands on the mace in the approved
+carry pose, with restrained torso and head movement from UAL1 `Idle_Talking_Loop`.
+At every captured phase, the renderer compares the exact original
+cloth-preparation `actor_hash`: all current visible world geometry and all four
+rigs, including both active greeting actions. Those source signatures define the
+actual hand and head motion for this greeting.
 The actual supporting right-hand mace mount, original R26 fists/arms and R28
 clavicle limits remain checked. All42 visible mesh IDs must persist, including
 inherited empty donor placeholders; full nonempty geometry is framed.
