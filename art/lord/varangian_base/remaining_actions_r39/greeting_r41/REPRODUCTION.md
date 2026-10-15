@@ -1,5 +1,12 @@
 # Reproducing the Lord greeting preview
 
+**Superseded Stage2 instructions:** The original R43 full Stage2 and R44 chunk
+route share the native-versus-JSON signature defect described in
+[G88 signature failure](G88_SIGNATURE_FAILURE.md). Current validation uses the
+reviewed [R45 route](actor_chunks_r45/README.md), which is running and has not yet
+been accepted. Older Stage2 commands below remain historical failure-reproduction
+instructions, not a recommendation to launch that failed baseline.
+
 This is a current-model 3D review pipeline. It does not export sprites, replace
 native animations, install files, or establish author approval. Use the final
 current manifest and review receipt for the actual completed artifacts; an

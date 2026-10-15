@@ -1,0 +1,98 @@
+{
+  "schema": "lord_r44_offline_review/1",
+  "status": "PASS_OFFLINE_ONLY",
+  "checks": [
+    {
+      "name": "fixed domain 0",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 1",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 2",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 3",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 4",
+      "expected_refusal": false
+    },
+    {
+      "name": "fixed domain 5",
+      "expected_refusal": false
+    },
+    {
+      "name": "changed domain refused {'index': 1, 'start': 100, 'end': 199, 'context': None}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': 1, 'start': 99, 'end': 199, 'context': 99}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': 5, 'start': 500, 'end': 565, 'context': 499}",
+      "expected_refusal": true
+    },
+    {
+      "name": "changed domain refused {'index': True, 'start': 0, 'end': 99, 'context': None}",
+      "expected_refusal": true
+    },
+    {
+      "name": "build_chunk.py six actual generated sources parse",
+      "expected_refusal": false
+    },
+    {
+      "name": "capture_chunk.py six actual generated sources parse",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual capture global/local offsets chunk0",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual capture global/local offsets chunk1",
+      "expected_refusal": false
+    },
+    {
+      "name": "five actual exact boundary contexts",
+      "expected_refusal": false
+    },
+    {
+      "name": "full565 actual bank packing and saved reopen",
+      "expected_refusal": false
+    },
+    {
+      "name": "actual NPZ header dimensions",
+      "expected_refusal": false
+    },
+    {
+      "name": "wrong NPZ sample count refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "fourth rig boundary corruption refused",
+      "expected_refusal": true
+    },
+    {
+      "name": "1nm context surface corruption refused",
+      "expected_refusal": true
+    }
+  ],
+  "unique_owned_phases": 565,
+  "actual_sampled_phases": 570,
+  "files": {
+    "build_chunk.py": "17f3d1a7e4b0cba90f21690bdd89096475428abe0866c3ada93f5df396b215a7",
+    "capture_chunk.py": "c44645632a68c94d201aeeaad784bac00ce14558a87869ef205bb9a7bcc6205e",
+    "contracts.py": "b003d43067725ad2fb64cccc6189bbe0e562108384343ee89911b3221c03c70c",
+    "run_chunk.py": "bfe2e8a01b7fcd17ff6681575b0e02ab0a01fd17222b211e66dde9c349401ebe",
+    "prepare_chunks.py": "8790409b1dc66866bfb54b69c916b5114b3b40fa3c417caf4d8f087aa3d23a39",
+    "aggregate.py": "b21e9179a6a00e83cde34522bf5f73aa8ec3f4bcd05a871f471476dd0058f9f6",
+    "offline_checks.py": "8a0aa09096d154ba2d43e3213ee6a2cda9ad4cfa63b0711e6b87a7679d39b040"
+  },
+  "scope": "Production source adapters, fixed domains, actual generated capture loop with explicit native API/BVH stand-ins, exact four-rig boundary and NPZ packing/refusal. No Blender, original physical predicate, real model, native resource success, cloth or visual approval is established."
+}
