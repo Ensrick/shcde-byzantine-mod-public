@@ -189,3 +189,19 @@ production sparse check passes12 poses/all17 targets, including full J's
 worst413: minimum0.0552948. Full K source/goal tests and all fresh native cloth,
 freeze, paired render and author gates are still OPEN. Never use this sparse
 result as a substitute for those gates. `input_checkpoint.json` records state.
+
+K's full1921 source readback and all17 full positive cape input targets PASS.
+Its fresh C0 cloak PASS includes1921 exact carrier/contact poses, maximum native
+world readback2.38419e-7. The M0 mantle preflight FAILS before simulation:
+11 fixed collar IDs intersect/lack shell clearance at the actual Helmet during
+753.5..788.5. A read-only sparse reproduction finds19 face crossings at763;
+no author preview or successor carrier is promoted. Exact K, helper copies,
+logs and failure report are retained in native_k_m0 and mantle_diag_k.
+
+L tests releasing only those11 infeasible fixed collar anchors from pin and
+matching collision-exclusion groups, leaving112/123 hard points and both original
+front fastening patches intact. This follows the existing localized sewing
+input method, not a mass/wind increase, body edit, displaced output or loosened
+contact threshold. Original deformation weights/geometry/physics are guarded.
+The matching30fps reference receives the same declared pin delta. Full source,
+hard/soft goal, native output, frozen readback, visual and author gates stay OPEN.

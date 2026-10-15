@@ -22,10 +22,17 @@ def main():
     assert proof.get('dense_candidate_sha256', proof['warmup_source_stage_sha256']) == recipe['candidate_sha256']
     if 'input_pattern_fit' in recipe:
         assert proof['input_pattern_fit'] == recipe['input_pattern_fit']
-        assert recipe['input_pattern_fit']['source_stage_sha256'] == recipe['parent_candidate_sha256']
+        if 'input_sewing_release' not in recipe:
+            assert recipe['input_pattern_fit']['source_stage_sha256'] == recipe['parent_candidate_sha256']
     else:
         assert recipe['parent_candidate_sha256'] == template_sha
-    assert args.scope_name in ('input_scope', 'input_scope_k')
+    if 'input_sewing_release' in recipe:
+        sewing = recipe['input_sewing_release']
+        assert proof['input_sewing_release'] == sewing
+        assert sewing['source_stage_sha256'] == recipe['parent_candidate_sha256']
+        assert sewing['previous_hard'] == 123 and sewing['retained_hard'] == 112
+        assert sewing['both_front_fastening_patches_unchanged'] and sewing['input_geometry_unchanged']
+    assert args.scope_name in ('input_scope', 'input_scope_k', 'input_scope_l')
     assert hashlib.sha256(reference.read_bytes()).hexdigest() == proof['candidate_sha256']
     helper = Path('D:/SHCDE_Art_Review/hospitaller-run-cloth-r26-20261013/reviewer/dense_input_scope_t2_v1.py')
     assert hashlib.sha256(helper.read_bytes()).hexdigest() == '73b20a19a7af6526667afcd1bbd2243094598a360cef242a9000fa00eab01e86'
