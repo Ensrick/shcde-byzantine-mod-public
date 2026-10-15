@@ -73,6 +73,9 @@ namespace ByzantineSelfTest.GuardTests
             var two = new List<GhostSample> { Fly(false, 1), Fly(false, 2), Fly(false, 1) };
             var d = GhostVerdict.Describe(two);
             T("Describe lists each preview renderer once", d.Split(';').Length == 2 && d.Contains("fly 1 ") && d.Contains("fly 2 "), d);
+            var paint = new GhostSample { Source = "paint", ObjectId = 3, File = 41, Image = 1, ShownIsStock = true, Shown = "body_skirmisher_0", Stock = "body_skirmisher_0" };
+            var painted = GhostVerdict.Judge(false, true, "", 0, 9, 9, new List<GhostSample> { paint, paint });
+            T("a stock frame on an unowned painted renderer: FAIL naming it without a type", painted.Status == "FAIL" && painted.Detail.Contains("paint 3: file 41") && !painted.Detail.Contains("type -1"), painted.Detail);
         }
 
         private static void Stock()

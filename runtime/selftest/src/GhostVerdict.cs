@@ -8,7 +8,7 @@
 //   a unit created during the hover    FAIL (the hover clicked: a harness fault, never a pass)
 //   the tool disarmed during the hover SKIP (e.g. UnitPlacement.Sync left the session: not the preview defect)
 //   no engine tick saw the hover tile  SKIP (preDLLCallActions did not run, or refused the tile)
-//   no preview sample                  SKIP (the engine drew no cursor and no new fly while hovering)
+//   no preview sample                  SKIP (the engine drew no cursor, new fly, new unit entry or other new renderer)
 //   stock control                      PASS when every sample shows the stock sprite of its request, else FAIL
 //   Byzantine kind                     PASS when no sample shows the stock sprite of its request, else FAIL (#2:
 //                                      the preview shows the donor's own frame)
@@ -21,9 +21,10 @@ namespace ByzantineSelfTest
     /// <summary>One LateUpdate look at a preview renderer: what it was last asked to paint and what it shows.</summary>
     internal sealed class GhostSample
     {
-        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2), "fly" (GameMap.flies) or "chimp" (GameMap.chimps)
-        public int ObjectId = -1;    // fly or chimp object id
-        public int ObjectType = -1;  // its gameObjectType
+        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2), "fly" (GameMap.flies), "chimp" (GameMap.chimps)
+                                     // or "paint" (a renderer of no entry alive before the hover, painted during it)
+        public int ObjectId = -1;    // fly or chimp object id, or the painted renderer's probe index
+        public int ObjectType = -1;  // its gameObjectType (-1: none)
         public int File, Image;      // the last SetBodySprite request on that renderer
         public bool ShownIsStock;    // renderer.sprite == SpriteMapping.getBodyImage(File, Image, false)
         public string Shown = "", Stock = "";
@@ -40,7 +41,7 @@ namespace ByzantineSelfTest
             if (hoverCalls == 0) return ("SKIP", "no engine tick ran EditorDirector.preDLLCallActions during the hover");
             if (tileAccepted == 0) return ("SKIP", $"the hover tile was refused in all {hoverCalls} ticks (mouseOverX -1)");
             if (samples == null || samples.Count == 0)
-                return ("SKIP", $"the engine drew no placement preview (no cursor paint, no new fly or display entry) in {hoverCalls} hover ticks");
+                return ("SKIP", $"the engine drew no placement preview (no cursor paint, no new fly, display entry or other renderer) in {hoverCalls} hover ticks");
             int stock = samples.Count(s => s.ShownIsStock);
             string where = Describe(samples);
             if (stockControl)
@@ -59,7 +60,7 @@ namespace ByzantineSelfTest
                 .Select(g =>
                 {
                     var last = g.Last();
-                    string id = last.ObjectId >= 0 ? $"{last.Source} {last.ObjectId} type {last.ObjectType}" : last.Source;
+                    string id = last.ObjectId < 0 ? last.Source : last.ObjectType < 0 ? $"{last.Source} {last.ObjectId}" : $"{last.Source} {last.ObjectId} type {last.ObjectType}";
                     return $"{id}: file {last.File} image {last.Image}, {g.Count(s => s.ShownIsStock)}/{g.Count()} stock, shown '{last.Shown}' (stock '{last.Stock}')";
                 }));
     }

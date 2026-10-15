@@ -196,6 +196,9 @@ internal static class Program
             "System.Single", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32");
         Method(map, "mapGameTileToTilemapCoord", false, "System.Void", "System.Int32", "System.Int32", "System.Int32&", "System.Int32&");
         Method(map, "getMapTile", false, "GameMapTile", "System.Int32", "System.Int32");
+        Method(map, "processTestMap", false, "System.Void", "System.Int16[]", "System.Int32", "EngineInterface/PlayState", "System.Byte[]");
+        Method(Type(asm, "EngineInterface"), "PlaceMapperItem", true, "System.Void", "System.Int32", "System.Int32", "System.Int32", "System.Int32",
+            "System.Int32", "System.Boolean", "System.Boolean", "System.Int32");
         var sm = Type(asm, "SpriteMapping");
         Method(sm, "SetBodySprite", true, "System.Void", "UnityEngine.SpriteRenderer", "System.Int32", "System.Int32", "System.Int32",
             "System.Boolean", "System.Int32", "System.Int32");

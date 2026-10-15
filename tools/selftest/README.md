@@ -131,7 +131,11 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     preview of #2); a stock control PASSes only when every sample is stock; no preview drawn is SKIP. BZSTAT
     `kind=editor_ghost` per kind. Why flies too: the Units/Preview ghost code changes only the case-5 cursor, the
     author's logs never show it drawing, and the Expansion mod's EDITOR-01 diagnostics saw `cursorPaints=0` while
-    the armed carrier file was painted at image 1 on unbound pooled sprites.
+    the armed carrier file was painted at image 1 on unbound pooled sprites. So a renderer of no fly or unit entry
+    alive before the hover, painted during it, is sampled too (`paint`). Census in each detail and BZSTAT line,
+    because the 2026-10-15 run (`run-20261015-164814`) drew nothing in 360 hover ticks, stock controls included:
+    the hover's `EngineInterface.PlaceMapperItem` calls, the draw records `GameMap.processTestMap` received by type
+    (case 5 is the cursor), every `SetBodySprite` call, and the hover tile against the engine's render bounds.
 - **S2 measured travel speed** (P-12, [REPORT](../../docs/issues/unit-speed-20261012/REPORT.md)). S0, then on the
   editor map:
   - **Why the editor map.** Units move in the editor's simulation: the author's 19:06 session (LogOutput sha256

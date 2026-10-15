@@ -20,12 +20,16 @@
 //      tile to DLL_RunTick (EngineInterface.run). The mouse state stays the engine's own (0 in batch mode: no click);
 //      the probe refuses to hover when it is not 0 and FAILs the kind if a unit is created during its hover.
 //   3. Observes, through outermost hooks (they run after every plugin's hook): SpriteMapping.SetBodySprite on the
-//      two cursor renderers, and GameMap.addUpdateFly (id, file, image, gameObjectType, info); and GameMap.chimps
-//      entries that appear during the hover (no unit is created then, so a new entry is a display-only preview).
-//      In LateUpdate it samples what each preview renderer shows against the stock sprite of its last request
-//      (SpriteMapping.getBodyImage(file, image, false), the lookup SetBodySprite makes).
+//      two cursor renderers and on any renderer that belongs to no fly or unit entry alive before the hover, and
+//      GameMap.addUpdateFly (id, file, image, gameObjectType, info); and GameMap.chimps entries that appear during
+//      the hover (no unit is created then, so a new entry is a display-only preview). In LateUpdate it samples what
+//      each preview renderer shows against the stock sprite of its last request (SpriteMapping.getBodyImage(file,
+//      image, false), the lookup SetBodySprite makes).
+//      Census (the 2026-10-15 run drew nothing in 360 hover ticks, stock controls included): the hover's
+//      EngineInterface.PlaceMapperItem calls, the draw records GameMap.processTestMap receives by type (case 5 is
+//      the cursor), every SetBodySprite call, and the hover tile against the engine's render bounds.
 //   4. Verdict per kind: GhostVerdict.Judge (optional checks: a SKIP leaves S1's verdict alone; a FAIL is a FAIL).
-//      BZSTAT kind=editor_ghost per kind. All three hooks are removed when the probe ends.
+//      BZSTAT kind=editor_ghost per kind. All five hooks are removed when the probe ends.
 //
 using System;
 using System.Collections.Generic;
@@ -49,6 +53,7 @@ namespace ByzantineSelfTest
         private const float HoverMaxSeconds = 4f;
         private const float QuietMaxSeconds = 1.5f;
         private const int MaxSamples = 40;
+        private const int MaxPainted = 24;
         private const int TileOffsetX = 6;
 
         private delegate void PreDllOrig(global::EditorDirector self, ref int x, ref int y);
@@ -59,6 +64,10 @@ namespace ByzantineSelfTest
             int colour, int transparency, int layerDelay, int type, int infoType, int infoData);
         private delegate void FlyHook(FlyOrig orig, global::GameMap self, int id, int x, int y, int tileX, int tileY, float height, int file,
             int image, int colour, int transparency, int layerDelay, int type, int infoType, int infoData);
+        private delegate void PlaceOrig(int item, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState);
+        private delegate void PlaceHook(PlaceOrig orig, int item, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState);
+        private delegate void MapOrig(global::GameMap self, short[] map, int count, global::EngineInterface.PlayState state, byte[] radar);
+        private delegate void MapHook(MapOrig orig, global::GameMap self, short[] map, int count, global::EngineInterface.PlayState state, byte[] radar);
 
         private const BindingFlags Inst = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly FieldInfo FTileX = typeof(global::EditorDirector).GetField("mouseTileX", Inst);
@@ -83,6 +92,13 @@ namespace ByzantineSelfTest
             public SpriteRenderer Renderer;
         }
 
+        private sealed class PaintTrack
+        {
+            public int Index, File, Image, Calls;
+            public string Name;
+            public SpriteRenderer Renderer;
+        }
+
         private enum Step { Start, Arm, Hover, Quiet, Done }
 
         private readonly SelfTestRun _run;
@@ -92,7 +108,7 @@ namespace ByzantineSelfTest
         private readonly List<Item> _items = new List<Item>();
         private readonly int _gx, _gy;
         private int _tx = -1, _ty = -1;
-        private Hook _preHook, _paintHook, _flyHook;
+        private Hook _preHook, _paintHook, _flyHook, _placeHook, _mapHook;
         private IDisposable _createSub;
         private Step _step = Step.Start;
         private int _i = -1;
@@ -114,6 +130,15 @@ namespace ByzantineSelfTest
         private long _seq0;
         private int _cacheFrame = -1;
         private SpriteRenderer _c1, _c2;
+
+        // census (hover only): the engine's hover requests, the draw records it returns, every body-sprite paint
+        private int _placeHover, _placeClick;
+        private volatile string _placeLast = "";
+        private readonly int[] _records = new int[8]; // record types 0-6 (GameMap.processTestMap cases), 7 = any other
+        private int _buffers, _cursorRecords, _cursorRecFile, _cursorRecImage;
+        private int _paintsTotal, _paintsKnown;
+        private HashSet<SpriteRenderer> _known = new HashSet<SpriteRenderer>();
+        private readonly Dictionary<SpriteRenderer, PaintTrack> _painted = new Dictionary<SpriteRenderer, PaintTrack>();
 
         internal EditorGhostProbe(SelfTestRun run, InstalledBindings b, EditorPlacer placer, IEnumerable<PlanItem> plan, int centreX, int centreY)
         {
@@ -202,6 +227,12 @@ namespace ByzantineSelfTest
                 new[] { typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(float), typeof(int), typeof(int), typeof(int),
                         typeof(int), typeof(int), typeof(int), typeof(int), typeof(int) }, null);
             if (fly == null) missing.Add("GameMap.addUpdateFly");
+            var place = typeof(global::EngineInterface).GetMethod(nameof(global::EngineInterface.PlaceMapperItem), BindingFlags.Static | BindingFlags.Public, null,
+                new[] { typeof(int), typeof(int), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(bool), typeof(int) }, null);
+            if (place == null) missing.Add("EngineInterface.PlaceMapperItem");
+            var process = typeof(global::GameMap).GetMethod(nameof(global::GameMap.processTestMap), BindingFlags.Instance | BindingFlags.Public, null,
+                new[] { typeof(short[]), typeof(int), typeof(global::EngineInterface.PlayState), typeof(byte[]) }, null);
+            if (process == null) missing.Add("GameMap.processTestMap");
             if (global::GameMap.instance == null) missing.Add("GameMap.instance");
             if (missing.Count > 0) return SkipAll("game members not found: " + string.Join(", ", missing));
             if (_items.Count == 0) return SkipAll("no Byzantine kind was planned in S1");
@@ -217,6 +248,8 @@ namespace ByzantineSelfTest
                 _preHook = new Hook(pre, (PreDllHook)PreDll);
                 _paintHook = new Hook(paint, (PaintHook)Paint);
                 _flyHook = new Hook(fly, (FlyHook)AddUpdateFly);
+                _placeHook = new Hook(place, (PlaceHook)Place);
+                _mapHook = new Hook(process, (MapHook)ProcessMap);
                 _createSub = UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(OnUnitCreate);
                 SelfTestDriver.LateTick = Sample;
             }
@@ -225,7 +258,7 @@ namespace ByzantineSelfTest
                 Dispose();
                 return SkipAll("the probe hooks could not be installed: " + ex.GetType().Name + ": " + ex.Message);
             }
-            Ev.Note($"Editor placement-preview probe (#2): {_items.Count} kinds ({string.Join(", ", _items.Select(i => i.Plan.Label + (i.Stock ? " [stock control]" : "")))}); hover game tile {_gx},{_gy} = tilemap {_tx},{_ty}; hooks on EditorDirector.preDLLCallActions, SpriteMapping.SetBodySprite and GameMap.addUpdateFly while the probe runs");
+            Ev.Note($"Editor placement-preview probe (#2): {_items.Count} kinds ({string.Join(", ", _items.Select(i => i.Plan.Label + (i.Stock ? " [stock control]" : "")))}); hover game tile {_gx},{_gy} = tilemap {_tx},{_ty}; hooks on EditorDirector.preDLLCallActions, SpriteMapping.SetBodySprite, GameMap.addUpdateFly, EngineInterface.PlaceMapperItem and GameMap.processTestMap while the probe runs");
             return true;
         }
 
@@ -246,6 +279,12 @@ namespace ByzantineSelfTest
             _ghostChimps.Clear();
             _samples.Clear();
             _frames = _disarmed = 0;
+            _placeHover = _placeClick = 0;
+            _placeLast = "";
+            Array.Clear(_records, 0, _records.Length);
+            _buffers = _cursorRecords = _cursorRecFile = _cursorRecImage = 0;
+            _paintsTotal = _paintsKnown = 0;
+            _painted.Clear();
             _seq0 = _run.Capture.LastSeq;
             _p = new Placement { Item = it.Plan, StartUtc = Evidence.Utc() };
             bool armed = _placer.ArmOnly(it.Plan, _p);
@@ -261,6 +300,7 @@ namespace ByzantineSelfTest
                 }
                 _fliesBefore = new HashSet<int>(Flies()?.Keys ?? Enumerable.Empty<int>());
                 _chimpsBefore = new HashSet<int>(Chimps()?.Keys ?? Enumerable.Empty<int>());
+                _known = KnownRenderers();
                 _observing = true;
                 _hovering = true;
                 _stepStart = now;
@@ -289,15 +329,59 @@ namespace ByzantineSelfTest
             string flies = string.Join(" | ", _flies.Values.OrderBy(f => f.Id).Take(6).Select(f =>
                 $"id {f.Id} type {f.Type} info {f.InfoType}/{f.InfoData} file {f.File} image {f.Image} {(f.New ? "new" : "existing")} x{f.Calls}"));
             string cursors = string.Join(" | ", new[] { 1, 2 }.Where(c => _cursorReq[c]).Select(c => $"cursor{c} file {_cursorFile[c]} image {_cursorImage[c]}"));
+            string records = string.Join(" ", _records.Select((n, t) => (n, t)).Where(x => x.n > 0).Select(x => (x.t == 7 ? "other" : "t" + x.t) + ":" + x.n));
+            string painted = string.Join(" | ", _painted.Values.OrderByDescending(t => t.Calls).Take(6).Select(t =>
+                $"#{t.Index} {t.Name}{Owner(t.Renderer)} file {t.File} image {t.Image} x{t.Calls}"));
+            string place = $"{Volatile.Read(ref _placeHover)} hover / {Volatile.Read(ref _placeClick)} placing";
+            string cursorRec = _cursorRecords > 0 ? $"file {_cursorRecFile} image {_cursorRecImage}" : "";
+            string bounds = Bounds();
             string detail = v.Detail + $"; route: {(_p?.Route ?? "")}; hover ticks {Volatile.Read(ref _hoverCalls)} (tile accepted {Volatile.Read(ref _tileAccepted)}), " +
                 $"cursor paints {_cursorPaints}{(cursors.Length > 0 ? " [" + cursors + "]" : "")}, flies updated {_flies.Count}{(flies.Length > 0 ? " [" + flies + "]" : "")}" +
+                $"; census: PlaceMapperItem calls {place}{(_placeLast.Length > 0 ? " (last " + _placeLast + ")" : "")}, " +
+                $"draw records in {_buffers} buffers [{(records.Length > 0 ? records : "none")}], cursor records {_cursorRecords}{(cursorRec.Length > 0 ? " (" + cursorRec + ")" : "")}, " +
+                $"body paints {_paintsTotal} ({_paintsKnown} on entries alive before the hover; {_painted.Count} other renderer(s){(painted.Length > 0 ? ": " + painted : "")}); {bounds}" +
                 (lines.Count > 0 ? "; plugin lines: " + string.Join(" / ", lines) : "; no Byzantine cursor/ghost log line during the hover");
             Ev.Check(CheckPrefix + it.Plan.Label, v.Status, detail, required: false);
             Ev.Bz("editor_ghost", v.Status == "FAIL", "kind", it.Plan.ExpectedKey ?? ("stock:" + it.Plan.Label.ToLowerInvariant().Replace(' ', '_')),
                 "group", it.Plan.Group, "armed", _p != null && _p.Armed, "tile", $"{_gx},{_gy}", "tilemap", $"{_tx},{_ty}",
                 "hover_ticks", Volatile.Read(ref _hoverCalls), "tile_accepted", Volatile.Read(ref _tileAccepted), "cursor_paints", _cursorPaints,
                 "cursors", cursors, "flies", flies, "samples", _samples.Count, "stock_samples", _samples.Count(s => s.ShownIsStock),
-                "created", Volatile.Read(ref _created), "disarmed_frames", _disarmed, "status", v.Status);
+                "created", Volatile.Read(ref _created), "disarmed_frames", _disarmed,
+                "place_hover", Volatile.Read(ref _placeHover), "place_click", Volatile.Read(ref _placeClick), "place_last", _placeLast,
+                "buffers", _buffers, "records", records, "cursor_records", _cursorRecords, "cursor_record", cursorRec,
+                "paints", _paintsTotal, "paints_known", _paintsKnown, "painted", painted, "bounds", bounds, "status", v.Status);
+        }
+
+        /// <summary>The hover tile's row and column against the render bounds the engine was last given (DLL_RunTick).</summary>
+        private string Bounds()
+        {
+            try
+            {
+                var map = global::GameMap.instance;
+                var tile = map?.getMapTile(_tx, _ty);
+                if (map == null || tile == null) return "render bounds unknown";
+                return $"hover tile row {tile.row} column {tile.column}; render bounds columns {map.cachedRenderBoundsLeft}-{map.cachedRenderBoundsRight} " +
+                    $"rows {map.cachedRenderBoundsTop}-{map.cachedRenderBoundsBottom}; screen centre tile {map.ScreenCentreTileX},{map.ScreenCentreTileY}";
+            }
+            catch (Exception ex) { return "render bounds unreadable: " + ex.GetType().Name; }
+        }
+
+        /// <summary>Which live entry a painted renderer belongs to now, or "" (an unowned pooled renderer).</summary>
+        private string Owner(SpriteRenderer r)
+        {
+            if (r == null) return " (destroyed)";
+            int c = CursorOf(r);
+            if (c != 0) return " (cursor" + c + ")";
+            var flies = Flies();
+            if (flies != null)
+                foreach (var pair in flies)
+                    if (pair.Value != null && (pair.Value.sprRenderer == r || pair.Value.sprRenderer2 == r)) return $" (fly {pair.Key})";
+            var chimps = Chimps();
+            if (chimps != null)
+                foreach (var pair in chimps)
+                    if (pair.Value != null && ChimpRenderers(pair.Value).Contains(r))
+                        return $" (unit entry {pair.Key}{(_chimpsBefore.Contains(pair.Key) ? "" : " new")})";
+            return "";
         }
 
         // ------------------------------------------------------------------ hooks (outermost: installed after every plugin's)
@@ -334,13 +418,66 @@ namespace ByzantineSelfTest
             try
             {
                 int c = probe.CursorOf(r);
-                if (c == 0) return;
-                probe._cursorPaints++;
-                probe._cursorReq[c] = true;
-                probe._cursorFile[c] = file;
-                probe._cursorImage[c] = image;
+                if (c != 0)
+                {
+                    probe._cursorPaints++;
+                    probe._cursorReq[c] = true;
+                    probe._cursorFile[c] = file;
+                    probe._cursorImage[c] = image;
+                    return;
+                }
+                if (!probe._hovering) return;
+                probe._paintsTotal++;
+                if (probe._known.Contains(r)) { probe._paintsKnown++; return; }
+                if (!probe._painted.TryGetValue(r, out var t))
+                {
+                    if (probe._painted.Count >= MaxPainted) return;
+                    var parent = r.transform.parent;
+                    probe._painted[r] = t = new PaintTrack
+                    {
+                        Index = probe._painted.Count + 1, Renderer = r,
+                        Name = r.gameObject.name + (parent != null ? "<" + parent.name : ""),
+                    };
+                }
+                t.Calls++;
+                t.File = file;
+                t.Image = image;
             }
             catch { }
+        }
+
+        private static void Place(PlaceOrig orig, int item, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState)
+        {
+            orig(item, x, y, size, player, inGame, constructingOnly, mouseState);
+            var probe = _live;
+            if (probe == null || !probe._hovering) return;
+            if (constructingOnly) Interlocked.Increment(ref probe._placeHover);
+            else Interlocked.Increment(ref probe._placeClick);
+            probe._placeLast = $"item {item} at {x},{y} size {size} player {player} inGame {inGame} constructingOnly {constructingOnly} mouse {mouseState}";
+        }
+
+        private static void ProcessMap(MapOrig orig, global::GameMap self, short[] map, int count, global::EngineInterface.PlayState state, byte[] radar)
+        {
+            var probe = _live;
+            if (probe != null && probe._hovering && map != null)
+            {
+                try
+                {
+                    probe._buffers++;
+                    int n = Math.Min(count, map.Length / 21);
+                    for (int j = 0; j < n; j++)
+                    {
+                        int type = map[j * 21];
+                        probe._records[type >= 0 && type < 7 ? type : 7]++;
+                        if (type != 5) continue;
+                        probe._cursorRecords++;
+                        probe._cursorRecFile = map[j * 21 + 3];
+                        probe._cursorRecImage = map[j * 21 + 4];
+                    }
+                }
+                catch { }
+            }
+            orig(self, map, count, state, radar);
         }
 
         private static void AddUpdateFly(FlyOrig orig, global::GameMap self, int id, int x, int y, int tileX, int tileY, float height, int file,
@@ -383,14 +520,22 @@ namespace ByzantineSelfTest
                         Add("fly", f.Id, f.Type, f.File, f.Image, f.Renderer);
                 // A display entry the engine adds as a unit (case 2, addUpdateChimp) during a hover that created no unit.
                 var chimps = Chimps();
+                var sampled = new HashSet<SpriteRenderer>();
                 if (chimps != null)
                     foreach (var pair in chimps)
                     {
                         if (_chimpsBefore.Contains(pair.Key) || pair.Value == null || pair.Value.sprRenderer == null) continue;
                         _ghostChimps.Add(pair.Key);
+                        foreach (var r in ChimpRenderers(pair.Value)) sampled.Add(r);
                         if (pair.Value.sprRenderer.gameObject.activeInHierarchy)
                             Add("chimp", pair.Key, pair.Value.gameObjectType, pair.Value.file1, pair.Value.image1, pair.Value.sprRenderer);
                     }
+                // A renderer of no entry alive before the hover, painted during it (the Expansion's EDITOR-01 trace saw
+                // the preview on such an unbound pooled simpleSprite): what it shows against its last request.
+                foreach (var t in _painted.Values)
+                    if (t.Renderer != null && !sampled.Contains(t.Renderer) && CursorOf(t.Renderer) == 0 && !FlyRenderer(t.Renderer) &&
+                        t.Renderer.gameObject.activeInHierarchy)
+                        Add("paint", t.Index, -1, t.File, t.Image, t.Renderer);
             }
             catch { }
         }
@@ -434,6 +579,27 @@ namespace ByzantineSelfTest
 
         private bool FlyAlive(int id) => Flies()?.ContainsKey(id) == true;
 
+        private bool FlyRenderer(SpriteRenderer r)
+        {
+            var flies = Flies();
+            return flies != null && flies.Values.Any(f => f != null && (f.sprRenderer == r || f.sprRenderer2 == r));
+        }
+
+        private static SpriteRenderer[] ChimpRenderers(global::Chimp c) => new[]
+            { c.sprRenderer, c.sprRenderer2, c.sprRenderer3, c.sprRenderer4, c.sprRenderer5, c.sprRenderer6, c.sprRenderer7 };
+
+        /// <summary>Every renderer of the fly and unit entries alive now: their paints are not the preview.</summary>
+        private HashSet<SpriteRenderer> KnownRenderers()
+        {
+            var set = new HashSet<SpriteRenderer>();
+            foreach (var f in Flies()?.Values ?? Enumerable.Empty<global::Fly>())
+                if (f != null) { set.Add(f.sprRenderer); set.Add(f.sprRenderer2); }
+            foreach (var c in Chimps()?.Values ?? Enumerable.Empty<global::Chimp>())
+                if (c != null) foreach (var r in ChimpRenderers(c)) set.Add(r);
+            set.Remove(null);
+            return set;
+        }
+
         private Dictionary<int, global::Chimp> Chimps()
         {
             var map = global::GameMap.instance;
@@ -474,10 +640,12 @@ namespace ByzantineSelfTest
             SelfTestDriver.LateTick = null;
             try { _createSub?.Dispose(); } catch { }
             _createSub = null;
+            try { _mapHook?.Dispose(); } catch { }
+            try { _placeHook?.Dispose(); } catch { }
             try { _flyHook?.Dispose(); } catch { }
             try { _paintHook?.Dispose(); } catch { }
             try { _preHook?.Dispose(); } catch { }
-            _flyHook = _paintHook = null;
+            _mapHook = _placeHook = _flyHook = _paintHook = null;
             _preHook = null;
             if (ReferenceEquals(_live, this)) _live = null;
         }
