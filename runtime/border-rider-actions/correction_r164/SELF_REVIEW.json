@@ -9,7 +9,8 @@
     "No second torso/head, gross separation or missing frame observed in these pilots. Pixel audit independently finds zero upper pixels in all 512 forward lower diagnostic images.",
     "Pivot translation/coverage checks cover 20480 independent sampled lower/upper combinations; these are not arbitrary 3D collision, cloth or other-relative-aim certification.",
     "Initial layout aspect stretch was caught before presentation; trial media retained in ignored scratch and six final GIFs regenerated with aspect assertions.",
-    "Partial proof metadata and an incomplete standing-anchor lifecycle fixture were caught and retained. Full-grid pack guards and explicit complete fixture now cover those cases."
+    "Partial proof metadata and an incomplete standing-anchor lifecycle fixture were caught and retained. Full-grid pack guards and explicit complete fixture now cover those cases.",
+    "First committed build compiled cleanly and correctly refused the old art Preview pin. Historical input is preserved; new source-only runner constructs an explicit nonreleasable fixture after actual metadata checks. Byte-preserving revision attributes protect hashed export inputs/receipts."
   ],
   "boundaries": [
     "Simulated Unity texture/MonoMod/native store in lifecycle checks; actual game assemblies read for contracts and production build.",
@@ -30,7 +31,7 @@
     "art/border_rider/production/r164/pack.py": "6798c7dca556b63870cf72120d9536f18081183e62fb495382055824220080be",
     "art/border_rider/production/r164/inputs.json": "fefbe33e4448665bd1b66343611bc7d790b46b68ce736038262c22cb56402478",
     "runtime/border-rider-actions/correction_r164/review_pilot.py": "c68c3eb63452158968224f440e06f24f384dfe9bc3e1bc6267b87a917af6f727",
-    "runtime/border-rider-actions/correction_r164/build_source_candidate.py": "163a8ec28c18ebe3ddfd6fd4314334d9836a2722e86d4452d9a66aa3fe2971a8"
+    "runtime/border-rider-actions/correction_r164/build_source_candidate.py": "0961930ca713dba73e49ab31f4dd17b69aa23a8b098c0910225384991a773f8b"
   },
   "media_receipt": "pilot_review.json",
   "pixel_receipt": "pixel_audit.json",
@@ -55,5 +56,6 @@
     "standing_aim_3_offset_7_decoded_52.jpg": "21a37b94e68b82db8cabfd394cc10771c75e0cd7540e912bb7a40703344c89a5"
   },
   "installed": false,
-  "game_launched": false
+  "game_launched": false,
+  "source_hash_scope": "Canonical committed C# text; byte-preserved export recipes, inputs and review files. This self-review is not independent review."
 }

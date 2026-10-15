@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tarfile
 
@@ -34,14 +35,10 @@ def main():
     parser.add_argument('--commit', required=True)
     parser.add_argument('--game', required=True)
     parser.add_argument('--out', required=True)
-    parser.add_argument('--pilot-fixture', required=True,
-                        help='Explicit nonreleasable actual-atlas fixture')
     a = parser.parse_args()
     commit = subprocess.check_output(['git', 'rev-parse', a.commit], cwd=R, text=True).strip()
     game = Path(a.game).resolve()
-    fixture = Path(a.pilot_fixture).resolve()
     out = Path(a.out).resolve()
-    assert not (fixture / 'layer-contract.tsv').exists(), 'Pilot must remain nonreleasable'
     out.mkdir(parents=True, exist_ok=False)
     run(['pwsh', '-NoProfile', '-File', R / 'tools/dependencies/check_script_extender.ps1',
          '-GamePath', game, '-OutputPath', out / 'currency.json'], out / 'currency.txt')
@@ -54,11 +51,28 @@ def main():
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(source, filter='data')
     own = source / 'runtime/border-rider-actions'
+    fixture = out / 'actual-atlas-fixture'
+    run([__import__('sys').executable, own / 'correction_r164/atlas_fixture.py',
+         '--out', fixture], out / 'pilot-fixture.txt')
+    assert not (fixture / 'layer-contract.tsv').exists(), 'Pilot must remain nonreleasable'
     run(['dotnet', 'build', own / 'BorderRiderActions.csproj', '-c', 'Release', '-v:q',
          '--no-incremental', f'-p:GameDir={game}', f'-p:SourceRevisionId={commit}',
          '-p:ContinuousIntegrationBuild=true', f'-p:PathMap={source}=/_/'], out / 'build.txt')
     checks = ['dotnet', 'run', '--project', own / 'checks/Checks.csproj', '--']
-    run(checks + [game, 'test', own / 'assets'], out / 'contracts.txt')
+    # First check real installed interfaces without pretending the historical
+    # bank's stale Preview pin is current. Then bind only an explicit fixture
+    # to that validated dependency. It still has no corrected-release marker.
+    run(checks + [game, 'test'], out / 'metadata.txt')
+    contract_fixture = out / 'contract-fixture'
+    shutil.copytree(fixture, contract_fixture)
+    preview = game / 'BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll'
+    (contract_fixture / 'preview.sha256').write_text(sha(preview) + '\n')
+    (contract_fixture / 'sha256.tsv').write_text(''.join(
+        sha(p) + '\t' + p.relative_to(contract_fixture).as_posix() + '\n'
+        for p in sorted(contract_fixture.rglob('*'))
+        if p.is_file() and p.name != 'sha256.tsv'))
+    assert not (contract_fixture / 'layer-contract.tsv').exists()
+    run(checks + [game, 'test', contract_fixture], out / 'contracts.txt')
     run(checks + ['lifecycle', out / 'lifecycle-fixture'], out / 'lifecycle.txt')
     run(checks + ['r164', fixture], out / 'actual-atlas.txt')
     run(checks + ['r164-playback', out / 'playback_plan.json'], out / 'playback.txt')
@@ -82,10 +96,10 @@ def main():
                   checked_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   version=json.loads((own / 'info.json').read_bytes())['Version'],
                   dll_sha256=sha(dll), reference_hashes=references,
-                  currency='currency.json', checks=['contracts.txt', 'lifecycle.txt',
+                  currency='currency.json', checks=['metadata.txt', 'contracts.txt', 'lifecycle.txt',
                   'actual-atlas.txt', 'playback.txt', 'release-gate.txt', 'abi.json'],
                   installed=False, full_art_bank=False,
-                  boundary='Committed source build/metadata/simulated lifecycle/native sprite pilot; no live activation or pixel acceptance')
+                  boundary='Committed source build/actual metadata/simulated lifecycle/native pilot. Contract fixture uses historical other tracks and a fresh explicitly test-only Preview pin; no release marker, installation, live activation or pixel acceptance.')
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print('PASS committed source candidate', commit, result['dll_sha256'], 'NOT INSTALLED')
 

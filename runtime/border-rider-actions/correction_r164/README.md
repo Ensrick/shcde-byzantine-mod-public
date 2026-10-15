@@ -75,3 +75,20 @@ Next delivery work is the complete accepted facing/horse-coat/shield bank,
 remaining transitions/joins and disease variant, then a committed, guarded
 installation and author live QA. Existing variant pools, hybrid gameplay and
 other unit owners are untouched. This record does not close whole-unit delivery.
+
+## Committed-source reproduction
+
+Run `build_source_candidate.py --commit <commit> --game <game> --out <fresh-owned-work-folder>`
+with the bundled Python. It exports the committed component and production
+recipes, verifies the preserved pilot bytes, checks actual installed private
+contracts, and builds only this component. A clearly marked nonreleasable fixture
+combines the actual forward pilot with historical other tracks; its Preview pin
+is bound to the validated current dependency for tests only. It has no corrected
+layer contract and cannot activate the runtime. The old assets and live pin are
+preserved. Production `stage.py` still refuses them.
+
+The first committed build compiled without warnings, then refused the historical
+bank's stale Preview pin as designed. That failed log is retained; no gate was
+removed. The source-only runner now distinguishes that historical input from
+the explicit fixture. Revision attributes preserve hashed JSON, TSV and render
+recipe bytes across Git export; normal runtime C# uses canonical Git text.

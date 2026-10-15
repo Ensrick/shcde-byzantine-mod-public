@@ -8,10 +8,10 @@ The historical R138 description below is not a claim that the corrected bank
 has been exported or installed. Full corrected export and author live QA remain
 open; the regular packager/stager refuses incomplete or old art.
 
-For a source-only committed check, run `correction_r164/atlas_fixture.py --out
-<fresh-fixture>` and `correction_r164/build_source_candidate.py --commit <commit>
---game <game> --out <fresh-result> --pilot-fixture <fresh-fixture>`. This performs
-no game write. The pilot fixture intentionally has no release marker.
+For a source-only committed check, run
+`correction_r164/build_source_candidate.py --commit <commit> --game <game> --out <fresh-result>`.
+This creates its nonreleasable atlas fixture from the committed pilot, verifies
+its exact hashes, and performs no game write. The fixture has no release marker.
 
 Version0.1.0 is an isolated BepInEx companion for the approved equipped action
 scenes. It leaves the installed Preview, Units, balance, audio, other troops and
