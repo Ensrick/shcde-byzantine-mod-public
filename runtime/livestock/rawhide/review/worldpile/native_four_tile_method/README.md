@@ -3,9 +3,12 @@
 This is a reconstruction from the **unaltered** local `tile_goods` extraction,
 checked against the existing in-game stockpile screenshot. It replaces the
 rejected `quantity_progression/r11` and `r12` rawhide mockups as our layout
-reference. Those mockups laid rawhide over `tile_goods 005`–`008`, which are
-wood-family artwork, and cut a finished pile into four vertical regions. That
-does not reproduce the game's four overlapping tile sprites.
+reference. Those mockups laid rawhide over `tile_goods 005`–`008` and cut a
+finished pile into four vertical regions. That slicing does not reproduce the
+game's four overlapping tile sprites. The new `quantity_progression/r13`
+trial instead builds four independent 64-pixel sprites and uses `005`–`008`
+only as their individual floor layers; whether those are the appropriate
+long-term floor sprites still needs visual review.
 
 ## Verified placement
 
