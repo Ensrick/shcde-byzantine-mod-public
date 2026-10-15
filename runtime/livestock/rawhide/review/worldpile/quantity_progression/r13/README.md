@@ -1,8 +1,11 @@
 # Rawhide four-tile stockpile trial (r13)
 
-**Status: proposed offline art, awaiting author review.** Nothing here is
-installed or mapped to a game resource ID. The previous r11/r12 flat-image
-slicing was rejected.
+**Status: rejected by the author.** The tan bundles camouflaged against the
+pale platform and did not match native lighting or shadows. This record is
+kept only to explain the verified four-sprite composition method. The new
+whole-animal-hide/canvas trial is in `../r14/`. Nothing here was installed or
+mapped to a game resource ID. The previous r11/r12 flat-image slicing was
+also rejected.
 
 The main review image, `assembly_explained.png`, puts unmodified native stone
 sprites above a Rawhide trial. Both use the same 2×2 stockpile tile positions.
