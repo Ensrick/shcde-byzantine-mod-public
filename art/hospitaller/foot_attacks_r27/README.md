@@ -211,3 +211,30 @@ the L scene but still read K's recipe. The protected source-hash guard correctly
 refuses that mismatch; no output is touched. Committed df4b754fb4 preserves this
 runner. The recipe path now uses the same candidate parameter; PreparedOnly
 exercises actual K/L source selection and hash verification without any bake.
+
+L ab766ca8 saves with the11 measured collar anchors released; initial newly-free
+self radius and sparse reproduction PASS, both front fastening patches intact.
+Its fresh full1921 input verification PASS/0 drift, and exact valid K C0 is carried
+with byte-identical bank/bones/1921 contact gate and all L source assets matching.
+Full112 hard anchors/body targets and283 positive goals against C0 PASS1921 each.
+M0 native bake finishes553.44s, but its carrier gate FAILS at764.5:4 actual Body
+triangle crossings; no self/Helmet/equipment/layer contacts or containment there.
+Native bank/scene/helpers/full log and partial gate remain retained. No M0 PASS,
+C1, frozen final or author approval. The diagnostic now distinguishes actual
+native cache playback from the linear half-frame carrier before another change.
+
+`output_diag_l` reopens the saved real baked cache (present and reproducing the
+integer bank exactly). At764.25/.5/.75 both native cache and linear carrier have4
+Body pairs;765 and766 also have4. This REFUTES interpolation-only causation.
+Affected cloth faces use450/451/1113 and450/25/451, all in the released collar
+patch, against Body triangles661/724. No new mass/wind/radius/geometry correction
+is justified by that diagnostic alone. In particular, passing hard/input goals
+does not prove the now-free cloth output. No filter or output push is applied.
+
+The review boundary is the complete I body cut/recovery, still author-pending.
+`freeze_diagnostic.py` can freeze the exact FAILED C0/M0 output for an explicitly
+labelled visual motion study, with all live Cloth/Collision disabled and481
+source bone worlds checked. It cannot create a valid carrier/pass or feed C1.
+This is not a final frozen-cloth correction, export or approval. A further long
+physics/tessellation trial is deferred until the author can review this first
+motion study; the known mantle/body contact and bank/joins remain OPEN.

@@ -1,0 +1,124 @@
+{
+  "status": "BODY MOTION STUDY; CLOTH OUTPUT FAILED; AUTHOR REVIEW PENDING",
+  "action": "Shielded short descending chop and recovery, Heater1",
+  "body": "art/hospitaller/foot_attacks_r27/motion_checkpoint.json",
+  "candidate_l_stage_sha256": "ab766ca8d992093f8f36dcb740c27d78eca87a1b084d1b376bfa3cda33353215",
+  "inputs": {
+    "full_scope_poses": 1921,
+    "maximum_garment_error": {
+      "mantle": 0.0,
+      "cloak": 0.0
+    },
+    "hard_body_targets": "PASS112 anchors/1921 poses",
+    "mantle_cloak_goals": "PASS283 positive points/1921 poses"
+  },
+  "output": {
+    "c0": "PASS exact previously validated attack cloak carried across mantle-only pin edit",
+    "m0": "FAILED after completed native bake",
+    "first_failed_native_phase": 764.5,
+    "first_failed_original_phase": 142.75,
+    "first_failed_row": {
+      "phase": 764.5,
+      "self_pairs": 0,
+      "body_gear": {
+        "R26 | actual contact Foot R1 | body": 4,
+        "R26 | actual contact Belt_Buckle": 0,
+        "R26 | actual contact Helmet": 0,
+        "R26 | actual contact Foot R1 | short sheath": 0,
+        "R26 | actual contact Foot R6 | Blade_low": 0,
+        "R26 | actual contact Foot R6 | Guard_low": 0,
+        "R26 | actual contact Foot R6 | Hild_low": 0,
+        "R26 | actual contact Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+        "R26 | actual contact R6 shield | templar_heater | Handle": 0,
+        "R26 | actual contact R6 shield | templar_heater | Strap": 0,
+        "R26 | actual contact R9 board | templar_heater | Studs": 0,
+        "R26 | actual contact R9 board | templar_heater | Studs_Middle": 0,
+        "R26 | actual contact R9 support | templar_heater | Handle 0": 0,
+        "R26 | actual contact R9 support | templar_heater | Handle 1": 0,
+        "R26 | actual contact R9 support | templar_heater | Strap 0": 0,
+        "R26 | actual contact R9 support | templar_heater | Strap 1": 0,
+        "R26 | actual contact R9 board | templar_heater": 0,
+        "R26 | dense immutable cloak_0 actual surface": 0
+      },
+      "disjoint_actual_bounds": [
+        "R26 | actual contact Foot R6 | Blade_low",
+        "R26 | actual contact Foot R6 | Guard_low",
+        "R26 | actual contact Foot R6 | Hild_low",
+        "R26 | actual contact R9 support | templar_heater | Handle 1",
+        "R26 | actual contact R9 support | templar_heater | Strap 1"
+      ],
+      "zero_edges": 0,
+      "degenerate_triangles": 0,
+      "contained_vertices": {
+        "R26 | actual contact Foot R1 | body": 0,
+        "R26 | actual contact Belt_Buckle": 0,
+        "R26 | actual contact Helmet": 0,
+        "R26 | actual contact Foot R1 | short sheath": 0,
+        "R26 | actual contact Foot R6 | Blade_low": 0,
+        "R26 | actual contact Foot R6 | Guard_low": 0,
+        "R26 | actual contact Foot R6 | Hild_low": 0,
+        "R26 | actual contact Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+        "R26 | actual contact R6 shield | templar_heater | Handle": 0,
+        "R26 | actual contact R6 shield | templar_heater | Strap": 0,
+        "R26 | actual contact R9 board | templar_heater | Studs": 0,
+        "R26 | actual contact R9 board | templar_heater | Studs_Middle": 0,
+        "R26 | actual contact R9 support | templar_heater | Handle 0": 0,
+        "R26 | actual contact R9 support | templar_heater | Handle 1": 0,
+        "R26 | actual contact R9 support | templar_heater | Strap 0": 0,
+        "R26 | actual contact R9 support | templar_heater | Strap 1": 0,
+        "R26 | actual contact R9 board | templar_heater": 0,
+        "R26 | dense immutable cloak_0 actual surface": 0
+      },
+      "ambiguous_containment": []
+    },
+    "native_cache_also_fails": true,
+    "c1": "NOT STARTED; invalid mantle never becomes a collider"
+  },
+  "diagnostic": {
+    "scene": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\diagnostic_l\\inspection_diagnostic.blend",
+    "sha256": "6639c2da86cd2d5ce9cdf8fddb25486d6961004c352e6c0ad1a618f6a73ad102",
+    "source_world_error": 0.0,
+    "source_bone_poses": 481,
+    "live_physics": false,
+    "postfilter": false,
+    "projection": false,
+    "media": [
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\diagnostic_l_proof\\overhead_clothed.gif",
+        "sha256": "71e4f09afb82995f6cf9969622c5e8b3de477f764b593a28c4992976cfd291a9",
+        "state": "clothed",
+        "bytes": 3235448
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\diagnostic_l_proof\\overhead_bare.gif",
+        "sha256": "035aea60e2378ef2edcdf0bd56db485c3212143391f9533749dbb28beceaf167",
+        "state": "bare",
+        "bytes": 2964080
+      }
+    ],
+    "label": "MOTION STUDY ONLY - mantle/body contact remains - not exportable"
+  },
+  "evidence": {
+    "cloth_l/prepare.json": "8153e52e0dfbe7d2147243eeab6172a87ab9fd1e1654fa5216e19afbd5923238",
+    "input_scope_l/verify/receipt.json": "dcc3497b9a83587ab03f8304a9dde049e51b732cecdd6e446ee83d5e8a802b78",
+    "native_l_c0/pass.json": "3dc26fcad73723353ef266344568a0c0a71ddf0b6390416a1b42453b6467df82",
+    "native_l_m0/mantle_hard_targets.json": "d950b89b7ba66f4b4b4629722943c09d3b5cdb61a05c1230543b89c89d3e3149",
+    "native_l_m0/mantle_0_goals.json": "b7c418bbfa2ca388af154ba8ccf2d21ef7c9eba6bc16cd85afa94c7024bc5df0",
+    "native_l_m0/progress.json": "e3a0612b8a8d126c91fbaaeadc47fbed11853157e9a87600119a148984547293",
+    "native_l_m0/mantle_0_carrier.json": "146880f23649b1515b0632ee59039dcc3db4124c4510289710c862888809c359",
+    "native_l_m0_console.log": "03ebf349d8aa648575ca79f9548ab8a94c54875e2831fe3814958c1f2c01c424",
+    "output_diag_l/diagnostic.json": "8859a0f3e8f1a5eed8a3d8b93e151b5dd48d0680021cdc873e427bc1d03a38b1",
+    "diagnostic_l/bake.json": "33330183af5b48e3ab6417ebc7b3fa8fe0d628c3973fafdbf69539ac3aa8ee44",
+    "diagnostic_l_proof/media.json": "b018b09911ab4e30449eb1c20927844c5426be48ba149b77f8465a5cfbb13f09"
+  },
+  "review": "art/hospitaller/foot_attacks_r27/review_self.json",
+  "open": [
+    "Author motion verdict",
+    "Native free mantle/Body contacts",
+    "Final C1/readback/contacts",
+    "Garment endpoints and attack-bank joins",
+    "Other actions and shield combinations",
+    "Native mapping/timing, export/install/game acceptance"
+  ],
+  "protection": "Original I body/equipment/grips/R16 colours and accepted-for-now R26 run unchanged; no game/runtime/install/Downloads changes."
+}
