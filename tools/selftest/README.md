@@ -124,7 +124,8 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     hover request (mouse state 0, `PlaceMapperItem(..., constructingOnly true, 0)`); the hover is refused when the
     editor's mouse state is not 0, and a unit created during a hover is a FAIL. Outermost hooks on
     `SpriteMapping.SetBodySprite` (the two `GameMap.mouseCursorGO` renderers) and `GameMap.addUpdateFly` (id, file,
-    image, `gameObjectType`, info) record where the preview is drawn; LateUpdate compares what each preview renderer
+    image, `gameObjectType`, info), plus any `GameMap.chimps` entry that appears during the hover (no unit is
+    created then), record where the preview is drawn; LateUpdate compares what each preview renderer
     shows with the stock sprite of its request (`SpriteMapping.getBodyImage`). Verdict (`GhostVerdict.cs`,
     GuardTests): a Byzantine kind PASSes when no sample shows the stock sprite and FAILs when any does (the donor
     preview of #2); a stock control PASSes only when every sample is stock; no preview drawn is SKIP. BZSTAT

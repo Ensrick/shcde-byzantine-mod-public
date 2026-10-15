@@ -20,8 +20,9 @@
 //      tile to DLL_RunTick (EngineInterface.run). The mouse state stays the engine's own (0 in batch mode: no click);
 //      the probe refuses to hover when it is not 0 and FAILs the kind if a unit is created during its hover.
 //   3. Observes, through outermost hooks (they run after every plugin's hook): SpriteMapping.SetBodySprite on the
-//      two cursor renderers, and GameMap.addUpdateFly (id, file, image, gameObjectType, info). In LateUpdate it
-//      samples what each preview renderer shows against the stock sprite of its last request
+//      two cursor renderers, and GameMap.addUpdateFly (id, file, image, gameObjectType, info); and GameMap.chimps
+//      entries that appear during the hover (no unit is created then, so a new entry is a display-only preview).
+//      In LateUpdate it samples what each preview renderer shows against the stock sprite of its last request
 //      (SpriteMapping.getBodyImage(file, image, false), the lookup SetBodySprite makes).
 //   4. Verdict per kind: GhostVerdict.Judge (optional checks: a SKIP leaves S1's verdict alone; a FAIL is a FAIL).
 //      BZSTAT kind=editor_ghost per kind. All three hooks are removed when the probe ends.
@@ -68,6 +69,7 @@ namespace ByzantineSelfTest
         private static readonly FieldInfo FCursor1 = typeof(global::GameMap).GetField("mouseCursorGO", Inst);
         private static readonly FieldInfo FCursor2 = typeof(global::GameMap).GetField("mouseCursorGO2", Inst);
         private static readonly FieldInfo FFlies = typeof(global::GameMap).GetField("flies", Inst);
+        private static readonly FieldInfo FChimps = typeof(global::GameMap).GetField("chimps", Inst);
 
         // The hooks are static methods (MonoMod Hook); they reach the one live probe through this field.
         private static volatile EditorGhostProbe _live;
@@ -103,6 +105,8 @@ namespace ByzantineSelfTest
         private readonly int[] _cursorFile = new int[3], _cursorImage = new int[3];
         private readonly Dictionary<int, FlyTrack> _flies = new Dictionary<int, FlyTrack>();
         private HashSet<int> _fliesBefore = new HashSet<int>();
+        private HashSet<int> _chimpsBefore = new HashSet<int>();
+        private readonly HashSet<int> _ghostChimps = new HashSet<int>();
         private readonly List<GhostSample> _samples = new List<GhostSample>();
         private Placement _p;
         private float _stepStart;
@@ -161,7 +165,9 @@ namespace ByzantineSelfTest
 
                 case Step.Quiet:
                     // Let the engine drop the preview of this kind before the next one arms.
-                    bool gone = _flies.Values.All(f => !FlyAlive(f.Id)) && !CursorActive(1) && !CursorActive(2);
+                    var live = Chimps();
+                    bool gone = _flies.Values.All(f => !FlyAlive(f.Id)) && _ghostChimps.All(c => live == null || !live.ContainsKey(c)) &&
+                        !CursorActive(1) && !CursorActive(2);
                     if (!gone && now - _stepStart < QuietMaxSeconds) return false;
                     _observing = false;
                     _i++;
@@ -185,6 +191,7 @@ namespace ByzantineSelfTest
             if (FUpPending == null) missing.Add("EditorDirector.upPending");
             if (FCursor1 == null || FCursor2 == null) missing.Add("GameMap.mouseCursorGO/GO2");
             if (FFlies == null) missing.Add("GameMap.flies");
+            if (FChimps == null) missing.Add("GameMap.chimps");
             var pre = typeof(global::EditorDirector).GetMethod("preDLLCallActions", BindingFlags.Instance | BindingFlags.Public, null,
                 new[] { typeof(int).MakeByRefType(), typeof(int).MakeByRefType() }, null);
             if (pre == null) missing.Add("EditorDirector.preDLLCallActions(ref int, ref int)");
@@ -236,6 +243,7 @@ namespace ByzantineSelfTest
             _cursorPaints = 0;
             Array.Clear(_cursorReq, 0, 3);
             _flies.Clear();
+            _ghostChimps.Clear();
             _samples.Clear();
             _frames = _disarmed = 0;
             _seq0 = _run.Capture.LastSeq;
@@ -252,6 +260,7 @@ namespace ByzantineSelfTest
                     return;
                 }
                 _fliesBefore = new HashSet<int>(Flies()?.Keys ?? Enumerable.Empty<int>());
+                _chimpsBefore = new HashSet<int>(Chimps()?.Keys ?? Enumerable.Empty<int>());
                 _observing = true;
                 _hovering = true;
                 _stepStart = now;
@@ -372,6 +381,16 @@ namespace ByzantineSelfTest
                 foreach (var f in _flies.Values)
                     if (f.Renderer != null && f.Renderer.gameObject.activeInHierarchy && FlyAlive(f.Id))
                         Add("fly", f.Id, f.Type, f.File, f.Image, f.Renderer);
+                // A display entry the engine adds as a unit (case 2, addUpdateChimp) during a hover that created no unit.
+                var chimps = Chimps();
+                if (chimps != null)
+                    foreach (var pair in chimps)
+                    {
+                        if (_chimpsBefore.Contains(pair.Key) || pair.Value == null || pair.Value.sprRenderer == null) continue;
+                        _ghostChimps.Add(pair.Key);
+                        if (pair.Value.sprRenderer.gameObject.activeInHierarchy)
+                            Add("chimp", pair.Key, pair.Value.gameObjectType, pair.Value.file1, pair.Value.image1, pair.Value.sprRenderer);
+                    }
             }
             catch { }
         }
@@ -414,6 +433,12 @@ namespace ByzantineSelfTest
         }
 
         private bool FlyAlive(int id) => Flies()?.ContainsKey(id) == true;
+
+        private Dictionary<int, global::Chimp> Chimps()
+        {
+            var map = global::GameMap.instance;
+            return map == null ? null : FChimps.GetValue(map) as Dictionary<int, global::Chimp>;
+        }
 
         private void Cache()
         {

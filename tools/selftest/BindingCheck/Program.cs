@@ -191,6 +191,7 @@ internal static class Program
         Field(map, "mouseCursorGO", false, "UnityEngine.GameObject");
         Field(map, "mouseCursorGO2", false, "UnityEngine.GameObject");
         Field(map, "flies", false, "System.Collections.Generic.Dictionary`2<System.Int32,Fly>");
+        Field(map, "chimps", false, "System.Collections.Generic.Dictionary`2<System.Int32,Chimp>");
         Method(map, "addUpdateFly", false, "System.Void", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32",
             "System.Single", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32");
         Method(map, "mapGameTileToTilemapCoord", false, "System.Void", "System.Int32", "System.Int32", "System.Int32&", "System.Int32&");

@@ -21,9 +21,9 @@ namespace ByzantineSelfTest
     /// <summary>One LateUpdate look at a preview renderer: what it was last asked to paint and what it shows.</summary>
     internal sealed class GhostSample
     {
-        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2) or "fly" (GameMap.flies entry)
-        public int ObjectId = -1;    // fly object id
-        public int ObjectType = -1;  // fly gameObjectType
+        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2), "fly" (GameMap.flies) or "chimp" (GameMap.chimps)
+        public int ObjectId = -1;    // fly or chimp object id
+        public int ObjectType = -1;  // its gameObjectType
         public int File, Image;      // the last SetBodySprite request on that renderer
         public bool ShownIsStock;    // renderer.sprite == SpriteMapping.getBodyImage(File, Image, false)
         public string Shown = "", Stock = "";
@@ -40,7 +40,7 @@ namespace ByzantineSelfTest
             if (hoverCalls == 0) return ("SKIP", "no engine tick ran EditorDirector.preDLLCallActions during the hover");
             if (tileAccepted == 0) return ("SKIP", $"the hover tile was refused in all {hoverCalls} ticks (mouseOverX -1)");
             if (samples == null || samples.Count == 0)
-                return ("SKIP", $"the engine drew no placement preview (no cursor paint, no new fly) in {hoverCalls} hover ticks");
+                return ("SKIP", $"the engine drew no placement preview (no cursor paint, no new fly or display entry) in {hoverCalls} hover ticks");
             int stock = samples.Count(s => s.ShownIsStock);
             string where = Describe(samples);
             if (stockControl)
@@ -59,7 +59,7 @@ namespace ByzantineSelfTest
                 .Select(g =>
                 {
                     var last = g.Last();
-                    string id = last.Source == "fly" ? $"fly {last.ObjectId} type {last.ObjectType}" : last.Source;
+                    string id = last.ObjectId >= 0 ? $"{last.Source} {last.ObjectId} type {last.ObjectType}" : last.Source;
                     return $"{id}: file {last.File} image {last.Image}, {g.Count(s => s.ShownIsStock)}/{g.Count()} stock, shown '{last.Shown}' (stock '{last.Stock}')";
                 }));
     }
