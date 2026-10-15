@@ -415,6 +415,40 @@ def corpus_native_reader(path, expected):
                 raise RuntimeError('Generic native consumer source changed before/end')
 
 
+def continuation_consumer_sources():
+    """Explicit committed source inventory for the NEW typed dispatch only."""
+    root = REL + '/release/'
+    names = ('closed_prefix', 'prefix_ledger', 'native_reuse', 'continuation_ledger',
+             'evidence_capsule', 'complete_gates', 'immutable_inputs',
+             'coordinator_support', 'fresh_continuation', 'continuation_parent_contract')
+    return [root + 'continuation_reader.py', root + 'continuation_release_guard.py',
+            root + 'corpus_native_guard.py',
+            *[root + 'continuation/' + name + '.py' for name in names]]
+
+
+@contextlib.contextmanager
+def continuation_native_reader(source_root, source_bindings):
+    """Capture exact committed factory bytes; factory owns one codec closure."""
+    required = continuation_consumer_sources()
+    if any(relative not in source_bindings for relative in required):
+        raise RuntimeError('Typed continuation requires complete committed consumer sources')
+    relative = REL + '/release/continuation_reader.py'
+    path = canonical_absolute(secure(source_root, relative))
+    expected = source_bindings[relative]['exportSHA256']
+    before = codec_file_identity(path)
+    raw = path.read_bytes()
+    if (len(raw) != before[0] or codec_file_identity(path) != before
+            or hashlib.sha256(raw).hexdigest() != expected):
+        raise RuntimeError('Captured continuation factory differs from committed export')
+    module = types.ModuleType('frozen_continuation_reader_factory')
+    module.__file__, module.__capturedSourceSHA256 = str(path), expected
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    if module.source_relatives(REL) != required:
+        raise RuntimeError('Typed continuation captured source inventory differs')
+    with module.captured_reader(sys.modules[__name__], source_root, source_bindings) as reader:
+        yield reader
+
+
 def check_assets(stage, plan, baseline):
     if plan.get('schema') != 'troop_dds_install_plan/1' or plan.get('promotable') is not True:
         raise RuntimeError('A committed promotable DDS plan is required')
@@ -483,11 +517,19 @@ def check_assets(stage, plan, baseline):
     if len({r['source'] for r in mapping['files']}) != len(mapping['files']):
         raise RuntimeError('Duplicate converted PNG source')
     native_binding = plan['evidence'].get('corpusNative')
+    continuation_binding = plan['evidence'].get('corpusContinuationNative')
+    if native_binding is not None and continuation_binding is not None:
+        raise RuntimeError('Ordinary and typed continuation evidence are mutually exclusive')
     native_groups, native_files = {}, set()
     native_results = {}
     with contextlib.ExitStack() as native_context:
         native_reader = None
-        if native_binding is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
+        if continuation_binding is not None:
+            native_reader = native_context.enter_context(continuation_native_reader(
+                stage / 'src', plan['sourceBindings']))
+            native_groups, native_files = native_reader.aggregate(stage, continuation_binding, mapping,
+                                                                  plan['conversionMapping']['sha256'])
+        elif native_binding is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
             helper = REL + '/release/corpus_native_guard.py'
             if helper not in plan['sourceBindings']:
                 raise RuntimeError('Generic proof requires committed generic consumer source')
@@ -527,6 +569,8 @@ def check_assets(stage, plan, baseline):
         raise RuntimeError('Changed metadata set differs from committed registry audit')
     check_conversion_reports(stage, plan, mapping, registry_audit, baseline, art)
     expected_evidence = {'conversion', 'loader', 'measurement', 'measurementProof', 'maskChannels'} | ({'corpusNative'} if native_binding is not None else set())
+    if continuation_binding is not None:
+        expected_evidence.add('corpusContinuationNative')
     if set(plan['evidence']) != expected_evidence:
         raise RuntimeError('Named conversion/loader/measurement/mask-channel receipts required')
     for name, evidence in plan['evidence'].items():

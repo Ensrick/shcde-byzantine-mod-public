@@ -243,7 +243,48 @@ def prepare(repo, inputs_path, output, link_dds=False):
     artifacts = []
     operations, scopes = [], []
     native_binding = None
-    if inputs.get('corpusNative') is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
+    if inputs.get('corpusNative') is not None and inputs.get('corpusContinuationNative') is not None:
+        raise RuntimeError('Ordinary and typed continuation release inputs are mutually exclusive')
+    native_evidence_name = 'corpusNative'
+    if inputs.get('corpusContinuationNative') is not None:
+        native_evidence_name = 'corpusContinuationNative'
+        helper_relatives = t.continuation_consumer_sources()
+        if not set(helper_relatives).issubset(required):
+            raise RuntimeError('Typed continuation consumer/helper source inventory must be committed')
+        # The actual exported source tree running this committed builder supplies
+        # the collector bytes. Each captured raw byte buffer is also joined to its
+        # committed blob under the existing CRLF/LF source-export policy; the
+        # source-pinned factory then holds those exact bytes through collection.
+        source_root = Path(__file__).resolve().parents[3]
+        collector_bindings = {}
+        for relative in helper_relatives:
+            actual = t.secure(source_root, relative)
+            raw, blob = actual.read_bytes(), git_blob(repo, commit, relative)
+            if b'\0' in raw or raw.replace(b'\r\n', b'\n') != blob.replace(b'\r\n', b'\n'):
+                raise RuntimeError('Captured continuation collector source differs from committed blob')
+            collector_bindings[relative] = {'blobSHA256': hashlib.sha256(blob).hexdigest(),
+                                           'exportSHA256': hashlib.sha256(raw).hexdigest()}
+        native_path = pinned(inputs['corpusContinuationNative'])
+        if not native_path.is_relative_to(conversion_root):
+            raise RuntimeError('Typed continuation release index must be inside the explicit conversion root')
+        authority = inputs['corpusContinuationNative'].get('authority')
+        if (type(authority) is not dict or set(authority) != {'ownedControllerGoSHA256'}
+                or type(authority['ownedControllerGoSHA256']) is not str
+                or len(authority['ownedControllerGoSHA256']) != 64
+                or any(c not in '0123456789abcdef' for c in authority['ownedControllerGoSHA256'])):
+            raise RuntimeError('Separate exact owned-controller GO authority pin required')
+        native_binding = {'source': native_path.relative_to(conversion_root).as_posix(),
+                          'sha256': inputs['corpusContinuationNative']['sha256'],
+                          'bytes': native_path.stat().st_size, 'authority': dict(authority)}
+        with t.continuation_native_reader(source_root, collector_bindings) as module:
+            groups, native_files = module.aggregate(conversion_root, native_binding, mapping,
+                                                     inputs['conversion']['sha256'])
+            identities = module.artifact_bindings()
+            if set(identities) != native_files:
+                raise RuntimeError('Typed continuation collector complete artifact declaration differs')
+            for relative in sorted(native_files):
+                artifacts.append((t.secure(conversion_root, relative), relative, identities[relative]['sha256'], False))
+    elif inputs.get('corpusNative') is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):
         if inputs.get('corpusNative') is None:
             raise RuntimeError('Generic final mapping requires its explicit pinned release index')
         helper_relative = t.REL + '/release/corpus_native_guard.py'
@@ -422,7 +463,7 @@ def prepare(repo, inputs_path, output, link_dds=False):
                     'measurement': {'source': 'evidence/measurement.json', 'sha256': inputs['measurement']['sha256']},
                     'measurementProof': measurement_proof_binding}}
         if native_binding is not None:
-            plan['evidence']['corpusNative'] = native_binding
+            plan['evidence'][native_evidence_name] = native_binding
         if installation_binding is not None:
             plan['installationStackBaseline'] = installation_binding
         t.installation_context(output, plan, baseline, current, current_sha)
