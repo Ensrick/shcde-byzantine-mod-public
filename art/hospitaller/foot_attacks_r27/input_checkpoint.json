@@ -1,0 +1,110 @@
+{
+  "status": "INPUT PATTERN CANDIDATE; full K source/goals/native/render/author gates OPEN",
+  "body_checkpoint": "art/hospitaller/foot_attacks_r27/motion_checkpoint.json",
+  "failed_j": {
+    "scene": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\cloth_j\\inspection_native.blend",
+    "sha256": "c6fba597a0ca2fdc58d0b3c95c9c6950c6daf7b1a24c104f3dc1bb82dc1d4828",
+    "input_scope_status": "PASS all1921 dense INPUT scope gates; physics/output/appearance untested",
+    "input_scope_receipt_sha256": "549397483cbc9437e4ece091d7a44e9f2ef3344434156ec0f16bbcb240839bfb",
+    "actual_goal_phases": 1921,
+    "failed_targets": 1,
+    "source_minimum_gap": 0.04550320655107498,
+    "required_gap": 0.054999999701976776,
+    "deficits": 1764,
+    "native_bake_started": false
+  },
+  "candidate_k": {
+    "scene": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\cloth_k\\inspection_native.blend",
+    "sha256": "22d3b0a8994387bcdb321b890dcb896840c3840fd145b5bbacddb8af4c8562bd",
+    "fit_receipt_sha256": "c050f0b46c9ecd25fc82d6de321be2df044448f2106b4ac0073c099a40472e13",
+    "fit": {
+      "status": "INPUT PATTERN CANDIDATE; full clock/goal/bake/appearance pending",
+      "source_stage_sha256": "c6fba597a0ca2fdc58d0b3c95c9c6950c6daf7b1a24c104f3dc1bb82dc1d4828",
+      "source_reference30_sha256": "bbe86ec0bf56acfd355c5e1c26f7beb46f9e054c4d987d88e1660a8682faafe8",
+      "source_inputs_receipt_sha256": "dad43bb10e803f90385490067b7f3c6572ee3e01b0decd9c6ef6e01a662b3206",
+      "mesh": "Hospitaller back cape mesh.008",
+      "affected_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_phase": 420.0,
+      "source_vertex_gap": 0.04713093489408493,
+      "required_gap": 0.054999999701976776,
+      "candidate_vertex_gap_at_source_worst_phase": 0.05699703469872475,
+      "raw_input_shape_quality": {
+        "Basis": {
+          "before": {
+            "zero_edges": 0,
+            "degenerate_triangles": 0,
+            "contained_vertices": {},
+            "ambiguous_containment": []
+          },
+          "after": {
+            "zero_edges": 0,
+            "degenerate_triangles": 0,
+            "contained_vertices": {},
+            "ambiguous_containment": []
+          },
+          "added_self_pairs": 0,
+          "previous_self_pairs": 0,
+          "current_self_pairs": 0
+        },
+        "R26 | unseen gradual dressing": {
+          "before": {
+            "zero_edges": 0,
+            "degenerate_triangles": 0,
+            "contained_vertices": {},
+            "ambiguous_containment": []
+          },
+          "after": {
+            "zero_edges": 0,
+            "degenerate_triangles": 0,
+            "contained_vertices": {},
+            "ambiguous_containment": []
+          },
+          "added_self_pairs": 0,
+          "previous_self_pairs": 0,
+          "current_self_pairs": 0
+        }
+      },
+      "world_direction": [
+        -0.2618050277233124,
+        0.8857494592666626,
+        0.3832832872867584
+      ],
+      "maximum_world_shift": 0.009869065498705129,
+      "measured_maximum_world_component_shift": 0.008741557598114014,
+      "unchanged_fit_guard": 0.025,
+      "feather_radius": 0.18,
+      "delta_sha256": "a3dc910a1a5c3162a529f0f5c3b4240637ddadde3de3cf7e7c4e34de188c201f",
+      "method": "Same constant local displacement per vertex in mesh and every raw input key; smooth spatial feather. No time-dependent fit.",
+      "original_asset_deficits": [],
+      "physics_changes": [],
+      "pin_weight_changes": [],
+      "actor_changes": []
+    },
+    "sparse_goal_phases": 12,
+    "sparse_targets": 17,
+    "sparse_status": "PASS; not a full-clock gate"
+  },
+  "full_k_checks": "RUNNING; no native cloth output yet",
+  "current_review": "Codex root self-review, not independent",
+  "larger_body_preview": {
+    "path": "D:\\SHCDE_Art_Review\\hospitaller-foot-attacks-r27-20261014\\body_i_grid_v2_proof\\overhead_bare.gif",
+    "sha256": "7bd4802f919c2746c9a7c0aadbc1146c16e91f136f0e4e95c30e48cf7be91181",
+    "panel_gate": {
+      "status": "PASS exact native panels and playback timing retained",
+      "candidate_sha256": "003c5594e975f70a122bc318dc547249c8454f4640fc998634db1fa60c9dd541",
+      "frames": 41,
+      "view_panels": 246,
+      "original_media_sha256": "204f136c3b8df09fc19aa8fbb2ab8c5f578b0c2877123fe22d8cdb5e5c29b9cd",
+      "grid_media_sha256": "f7606f685b741cd8133791758a5c22aba76bddbba9421996f7b409ff54add656",
+      "failures": [],
+      "boundary": "Actual source PNG panels and decoded writer timing; not anatomy, cloth or author acceptance."
+    }
+  },
+  "protected": "Original I body/equipment, R16 colour and accepted-for-now R26 run unchanged; no game/runtime/export/install."
+}

@@ -20,8 +20,10 @@ def main():
         path = Path(row['path'])
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256']
         frames.append(Image.open(path).convert('RGB'))
-    width = frames[0].width // len(views)
-    height = frames[0].height - 58
+    layout = record.get('layout', {})
+    columns = layout.get('columns', len(views))
+    width = layout.get('panel_width', frames[0].width // len(views))
+    height = layout.get('panel_height', frames[0].height - 58)
     assert all(frame.size == frames[0].size for frame in frames)
     args.out.mkdir(parents=True, exist_ok=False)
     font = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 16)
@@ -31,7 +33,9 @@ def main():
         draw = ImageDraw.Draw(sheet)
         for index, frame in enumerate(frames):
             x, y = (index % 7) * width, (index // 7) * (height + 24)
-            sheet.paste(frame.crop((view_index * width, 58, (view_index + 1) * width, height + 58)), (x, y + 24))
+            source_x = (view_index % columns) * width
+            source_y = 58 + (view_index // columns) * (height + layout.get('row_gap', 0))
+            sheet.paste(frame.crop((source_x, source_y, source_x + width, source_y + height)), (x, y + 24))
             draw.text((x + 6, y + 2), f'{view} | {outputs[index]["source_phase"]:g}', font=font, fill='#eceff0')
         path = args.out / (view + '.png')
         sheet.save(path)

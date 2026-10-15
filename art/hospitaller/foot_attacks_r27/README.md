@@ -139,3 +139,53 @@ The body checkpoint writer first stops at Windows' implicit cp1252 read of
 the shared UTF-8 board, before any board/checklist/log mutation or commit.
 Its exact helper is retained. Explicit UTF-8 reads/writes correct only that
 recording path; the already saved motion and preview remain unchanged.
+
+I saves `003c5594e975f70a122bc318dc547249c8454f4640fc998634db1fa60c9dd541`.
+Fresh161 half-frame equipped samples pass: maximum6.83116deg, socket3.8147e-6,
+ankles1.84314e-5, recovery world0, original asset deficits0 and actual sword,
+shield and forearm intersections0. All41 supplied native bare phases in all
+six views were self-reviewed and the GIF shown as a body-only study. Current
+`motion_checkpoint.json` binds exact scene/media. No author or cloth approval.
+
+The new J cloth preparation uses original Q garments/physics, imports only
+the exact I actor action, and authors a guarded hidden startup from the old
+Q pose to current ready. Its canonical gate checks17 actual actor meshes and
+bindings,78 rest bones,51 material graphs and82 images. The original Q garment
+geometry, pins, dressing and headwind6/noise0 remain unchanged. New cache and
+input verification are mandatory; no old run output is used as attack cloth.
+
+Seven-pose input profiling finds obsolete-mesh viewport exclusion reduces
+frame-update time but barely changes total actual-surface inspection time
+(approximately0.22s to0.21s). All37 required inputs and bones are exactly equal
+in that diagnostic. No visibility optimization was applied to J on that
+limited/negligible result. It is not full-clock or physical proof.
+
+The optional two-row preview's actual-pixel regression rejects its first
+layout: seven label pixels touch the final background row of the quarter
+panel (source121, panel y431). It does not change unit geometry/colour, but
+the panel-preservation contract still fails. Exact failed media/helper and
+RED report are retained. A32px row-label band replaces16px; every native
+panel and playback duration must compare exactly before showing that layout.
+
+The corrected grid retains all246 native view panels exactly and the same
+decoded timing. Original row previews are unchanged. The actual I body
+authority samples961 source quarters; visible body endpoints121/201/241 are
+identical as well as the bones. These are body-only proofs.
+
+J prepares `c6fba597a0ca2fdc58d0b3c95c9c6950c6daf7b1a24c104f3dc1bb82dc1d4828`.
+Full saved1921-phase input scope passes with0 garment/seam/dressing/private
+Body/wind drift. Its separate full positive-goal gate FAILS: endpoint0 and
+edge0-1 of the cape lack Body shell margin, with882 vertex and882 edge
+deficits. Minimum0.0455032 at413 versus required0.055. No triangle crossing,
+containment or native physics output; this is not a weight/wind failure.
+
+K changes only five cloak input vertices and the same points in every raw
+input key, with a constant smooth-feathered shift of at most0.009869. Original
+body/gear, pins, physics, UVs, topology and shaders remain unchanged; the
+existing0.025 fit bound stays. Both raw input shapes retain0 self/degen/zero
+edge defects. Original J and Q remain immutable. The separately rebuilt30fps
+input reference receives exactly the same declared pattern delta. The same
+production sparse check passes12 poses/all17 targets, including full J's
+worst413: minimum0.0552948. Full K source/goal tests and all fresh native cloth,
+freeze, paired render and author gates are still OPEN. Never use this sparse
+result as a substitute for those gates. `input_checkpoint.json` records state.
