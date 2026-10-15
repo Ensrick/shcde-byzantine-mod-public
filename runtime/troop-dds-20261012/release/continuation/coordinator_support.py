@@ -16,7 +16,7 @@ from closed_prefix import (require, read, digest, relative, ref, path_key,
     validate_structure, historical_source_closure, prefix_phase_span,
     checkpoint_rows, import_bound, recompute_page_gate, SOURCE_COMMIT,
     SOURCE8, RECIPE_SHA, COUNTS, NATIVE_GUARD_SHA, TRANSACTION_SHA,
-    FULL_CAPS_SHA, validate_captured_orchestration)
+    FULL_CAPS_SHA, validate_captured_orchestration, is_dual, validate_dual_authorities, page_authority)
 from prefix_ledger import batch_resource_prefix_ledger
 from native_reuse import replay_page, continuation_resource_ledger
 from continuation_ledger import ledger_type
@@ -59,9 +59,27 @@ def bounds(producer, guard, state, proofs, *, continuation=False):
 
 def binding(state):
     resource = state['resource_module']
-    return {'sourceCommit': SOURCE_COMMIT, 'recipeSHA256': RECIPE_SHA,
-            'sourceBindingsSHA256': resource.binding_hash(SOURCE8),
+    return {'sourceCommit': state['recipe']['sourceCommit'], 'recipeSHA256': state['args'].recipe_sha256,
+            'sourceBindingsSHA256': resource.binding_hash(state['recipe']['sourceBindings']),
             'fitterBindingSHA256': resource.binding_hash(state['fitter'].identity)}
+
+
+def historical_state(state, manifest, pins):
+    """Exact old recipe/source/BEFORE view; no old input row is rewritten."""
+    old = dict(state)
+    old['recipe'] = pins.read(manifest['recipe'])
+    old['recipe_path'] = Path(manifest['recipe']['path'])
+    old['source_paths'] = {name: Path(row['path']) for name, row in manifest['historicalSourceFiles'].items()}
+    old['sources'] = Path(manifest['producer']['path']).parent
+    old['before'] = pins.read(manifest['oldBefore'])
+    old['args'] = copy.copy(state['args'])
+    old['args'].source_commit, old['args'].recipe_sha256 = SOURCE_COMMIT, RECIPE_SHA
+    old['args'].recipe, old['args'].source_dir = old['recipe_path'], old['sources']
+    return old
+
+
+def authority_view(state, imported):
+    return state['historical_state'] if imported else state
 
 
 def preparation(args, manifest, producer, guard, pins, captured_modules, job_context):
@@ -76,7 +94,7 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
     # creation; embedding either one's own raw SHA in itself would be circular.
     require(pins.read(pins.reference(manifest['manifestPath'])) == manifest, 'actual manifest bytes/object join')
     admission = pins.read(pins.reference(manifest['continuationGoPath']))
-    require(admission.get('schema') == 'troop_dds_continuation_root_go/1'
+    require(admission.get('schema') == ('troop_dds_continuation_root_go/2' if is_dual(manifest) else 'troop_dds_continuation_root_go/1')
             and admission.get('executionApproved') is True
             and admission.get('manifestSHA256') == pins.fingerprint(manifest['manifestPath'])
             and admission.get('sourceReviewPassed') is True and admission.get('structuralControlsPassed') is True
@@ -84,18 +102,24 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
             'genuine separately reviewed continuation admission required')
     require(admission.get('continuationAwareCallerReviewPassed') is True,
             'LAUNCH HOLD: continuation-aware captured caller/index/aggregation review is missing')
-    require(args.source_commit == SOURCE_COMMIT and args.recipe_sha256 == RECIPE_SHA
+    dual = is_dual(manifest)
+    fresh = validate_dual_authorities(manifest, admission, pins) if dual else None
+    execution_commit = fresh['sourceCommit'] if dual else SOURCE_COMMIT
+    recipe_ref = fresh['recipe'] if dual else manifest['recipe']
+    source_bindings = fresh['sourceBindings'] if dual else SOURCE8
+    producer_ref = fresh['sourceFiles']['corpus_producer.py'] if dual else manifest['producer']
+    require(args.source_commit == execution_commit and args.recipe_sha256 == recipe_ref['sha256']
             and path_key(args.out) == path_key(manifest['freshOutput'])
-            and path_key(args.recipe) == path_key(manifest['recipe']['path'])
-            and path_key(producer.__file__) == path_key(manifest['producer']['path'])
+            and path_key(args.recipe) == path_key(recipe_ref['path'])
+            and path_key(producer.__file__) == path_key(producer_ref['path'])
             and path_key(guard.__file__) == path_key(manifest['nativeGuard']['path']), 'exact new caller/base identities')
-    require(pins.fingerprint(producer.__file__) == SOURCE8['corpus_producer.py']
+    require(pins.fingerprint(producer.__file__) == source_bindings['corpus_producer.py']
             and manifest['nativeGuard']['sha256'] == NATIVE_GUARD_SHA
             and pins.fingerprint(guard.__file__) == NATIVE_GUARD_SHA, 'fixed captured module file pins')
     require(path_key(guard.t.__file__) == path_key(manifest['transaction']['path'])
             and manifest['transaction']['sha256'] == TRANSACTION_SHA
             and pins.fingerprint(guard.t.__file__) == TRANSACTION_SHA, 'fixed private transaction source')
-    for module, sha in ((producer, SOURCE8['corpus_producer.py']),
+    for module, sha in ((producer, source_bindings['corpus_producer.py']),
                         (guard, NATIVE_GUARD_SHA), (guard.t, TRANSACTION_SHA)):
         require(getattr(module, '__capturedSourceSHA256', None) == sha,
                 'outer caller must compile the actual pinned captured source bytes')
@@ -103,8 +127,10 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
             and admission['baseRecipeSHA256'] == RECIPE_SHA, 'unchanged owned controller limits/base authority')
     captured_identity = validate_captured_orchestration(manifest, admission, pins, captured_modules)
     state = producer.preflight(args)
-    require(type(job_context) is dict and set(job_context) == {
-        'caps', 'policy', 'outer_origin', 'clock', 'ordinary_repair'},
+    expected_context = {'caps', 'policy', 'outer_origin', 'clock', 'ordinary_repair'}
+    if dual:
+        expected_context.add('historical_producer')
+    require(type(job_context) is dict and set(job_context) == expected_context,
         'explicit continuation-aware caller job-context interface required')
     caps = job_context['caps']
     require(isinstance(caps, ModuleType) and caps.__name__ == 'full_caps'
@@ -128,9 +154,22 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
                  continuation_guard=guard, continuation_producer=producer,
                  captured_orchestration_identity=captured_identity, import_job_context=job_context,
                  import_time_closures={})
-    require(state['recipe']['sourceBindings'] == SOURCE8 and state['plan']['counts'] == COUNTS
+    require(state['recipe']['sourceBindings'] == source_bindings and state['plan']['counts'] == COUNTS
             and state.get('batch_mode') is True and state['recipe']['treeMode'] == 'copy', 'exact frozen batch conversion')
-    state['historical_source_closure'] = historical_source_closure(manifest, state, pins)
+    if dual:
+        old_producer = job_context['historical_producer']
+        require(isinstance(old_producer, ModuleType)
+                and path_key(old_producer.__file__) == path_key(manifest['producer']['path'])
+                and getattr(old_producer, '__capturedSourceSHA256', None) == SOURCE8['corpus_producer.py']
+                and old_producer.resource_phase_bounds.__globals__ is old_producer.__dict__
+                and {name: path_key(path) for name, path in state['source_paths'].items()}
+                    == {name: path_key(row['path']) for name, row in fresh['sourceFiles'].items()},
+                'captured actual historical/fresh producer source boundary differs')
+        old_state = historical_state(state, manifest, pins)
+    else:
+        old_producer, old_state = producer, state
+    state.update(fresh_authority=fresh, historical_state=old_state, historical_producer=old_producer)
+    state['historical_source_closure'] = historical_source_closure(manifest, old_state, pins)
     jobs = state['plan']['jobs'][:manifest['prefixJobs']]
     declared = manifest['pageProofs']
     require([row['sourceSHA256'] for row in declared] == [job['source_sha256'] for job in jobs],
@@ -148,9 +187,9 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
         require(guard.publication_selection_seal(pins.bytes(grid_path), proof['selectedOptions'], job)
                 == proof['publicationSelection'], 'actual historical publication seal')
         proofs[job['source_sha256']] = proof
-    old_bounds, scopes = bounds(producer, guard, state, proofs)
-    resource = batch_resource_prefix_ledger(guard, Path(manifest['ledger']['path']), state['recipe'],
-        binding(state), old_bounds, scopes, cutoffBytes=manifest['cutoffBytes'], cutoffSHA256=manifest['cutoffSHA256'])
+    old_bounds, scopes = bounds(old_producer, guard, old_state, proofs)
+    resource = batch_resource_prefix_ledger(guard, Path(manifest['ledger']['path']), old_state['recipe'],
+        binding(old_state), old_bounds, scopes, cutoffBytes=manifest['cutoffBytes'], cutoffSHA256=manifest['cutoffSHA256'])
     require(resource['sha256'] == manifest['ledger']['sha256'] and resource['bytes'] == manifest['ledger']['bytes'],
             'whole historical ledger binding')
     checkpoint = pins.read(manifest['checkpoint'])
@@ -315,16 +354,18 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
     folder = output / 'imports' / key
     folder.mkdir(parents=True, exist_ok=False)
     historical = Path(manifest['historicalOutput'])
-    paths, inputs, package = capsule(guard, state, historical, state['historical_resource'], proof,
-        art_inventory=Path(manifest['artInventory']['path']), before_path=Path(manifest['oldBefore']['path']))
+    old_state = state['historical_state']
+    selected_authority = page_authority(manifest, True)
+    paths, inputs, package = capsule(guard, old_state, historical, state['historical_resource'], proof,
+        art_inventory=Path(manifest['artInventory']['path']), before_path=Path(manifest['oldBefore']['path']), source_authority=selected_authority)
     candidate = historical / 'jobs' / key / proof['candidate']['source']
     item = next(row for row in state['historical_checkpoint']['files'] if row['oldSHA256'] == key)
     replay = replay_page(guard, paths, inputs, package, proof, candidate, item, state['settings'],
-        producer.read_json(state['named']['mapping']), state['historical_checkpoint'], state['before'],
-        native_trace_view(state['historical_resource']))
+        producer.read_json(state['named']['mapping']), state['historical_checkpoint'], old_state['before'],
+        native_trace_view(state['historical_resource']), source_authority=selected_authority)
     if not state['import_certificates']:
         evidence = guard.Evidence(paths, inputs, package)
-        guard.verify_all_batch_traces(evidence, state['recipe'], native_trace_view(state['historical_resource']))
+        guard.verify_all_batch_traces(evidence, old_state['recipe'], native_trace_view(state['historical_resource']))
         evidence.close()
     allowance.finish_job()
     gate = recompute_page_gate(producer, state, job, proof, candidate,
@@ -341,7 +382,7 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
         row['corpusRepair']['proof'] = 'history/' + manifest['historyId'] + '/' + raw_proof
         row['quality'] = state['pipeline'].validate_page(state['baseline'] / row['source'], destination, row['role'])
     before_certificate = allowance.finish_job()
-    certificate = {'schema': 'troop_dds_imported_closed_page/1', 'passed': True,
+    certificate = {'schema': 'troop_dds_imported_closed_page/2' if is_dual(manifest) else 'troop_dds_imported_closed_page/1', 'passed': True,
         'historicalWholeRunAccepted': False, 'fittingExecutedInContinuation': False,
         'sourceSHA256': key, 'sourceCommit': SOURCE_COMMIT, 'recipeSHA256': RECIPE_SHA,
         'historicalProofSHA256': producer.sha(history / raw_proof), 'candidateSHA256': proof['candidate']['sha256'],
@@ -353,6 +394,10 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
         'currentJobAllowanceBeforeCertificate': before_certificate,
         'currentJobWorkSecondsLimit': 4200, 'elapsedAcceptance': 'PENDING_POST_SETTLEMENT',
         'orchestrationManifestSHA256': state['continuation_manifest_sha']}
+    if is_dual(manifest):
+        certificate.update(freshAuthority=manifest['freshAuthority'],
+            executingSourceCommit=state['recipe']['sourceCommit'], executingRecipeSHA256=state['args'].recipe_sha256,
+            baseSourceCommit=SOURCE_COMMIT, baseRecipeSHA256=RECIPE_SHA)
     producer.write_json(folder / 'receipt.json', certificate, 4 * 1024 ** 2)
     allowance.finish_job()
     state['resource_ledger'].settle()
@@ -409,13 +454,15 @@ def final_native_dispatch(state, output, tree):
         imported = key in state['import_certificates']
         origin = output / 'history' / manifest['historyId'] if imported else output
         resource = state['historical_resource'] if imported else fresh
-        paths, inputs, package = capsule(guard, state, origin, resource, proof,
+        selected_state, selected_authority = authority_view(state, imported), page_authority(manifest, imported)
+        paths, inputs, package = capsule(guard, selected_state, origin, resource, proof,
             art_inventory=Path(manifest['artInventory']['path']),
             before_path=origin / 'INPUT_BINDINGS_BEFORE.json',
-            command_output=Path(manifest['historicalOutput']) if imported else output)
+            command_output=Path(manifest['historicalOutput']) if imported else output, source_authority=selected_authority)
         item = next(row for row in final['files'] if row['oldSHA256'] == key)
         results[key] = replay_page(guard, paths, inputs, package, proof, tree / item['target'], item,
-            state['settings'], initial, final, state['before'], native_trace_view(resource))
+            state['settings'], initial, final, selected_state['before'], native_trace_view(resource),
+            source_authority=selected_authority)
         if not imported and not state.get('new_trace_gate_complete'):
             evidence = guard.Evidence(paths, inputs, package)
             guard.verify_all_batch_traces(evidence, state['recipe'], native_trace_view(fresh))
@@ -432,21 +479,25 @@ def final_native_dispatch(state, output, tree):
     imported = last in state['import_certificates']
     origin = output / 'history' / manifest['historyId'] if imported else output
     resource = state['historical_resource'] if imported else fresh
-    paths, inputs, package = capsule(guard, state, origin, resource, state['all_proofs'][last],
+    selected_state, selected_authority = authority_view(state, imported), page_authority(manifest, imported)
+    paths, inputs, package = capsule(guard, selected_state, origin, resource, state['all_proofs'][last],
         art_inventory=Path(manifest['artInventory']['path']), before_path=origin / 'INPUT_BINDINGS_BEFORE.json',
-        command_output=Path(manifest['historicalOutput']) if imported else output, extra_outputs=final_outputs)
+        command_output=Path(manifest['historicalOutput']) if imported else output, extra_outputs=final_outputs, source_authority=selected_authority)
     evidence = guard.Evidence(paths, inputs, package)
     complete_gates(guard, evidence, initial, final, state['all_proofs'][last], state['recipe'],
                    {'counts': COUNTS, 'sharedSourceIdentityGroups': 817}, supplemental)
     evidence.close()
     producer.write_json(output / 'CONTINUATION_NATIVE_VALIDATION.json',
-        {'schema': 'troop_dds_continuation_native_validation/1', 'passed': True,
+        {'schema': 'troop_dds_continuation_native_validation/2' if is_dual(manifest) else 'troop_dds_continuation_native_validation/1', 'passed': True,
+         **({'freshAuthority': manifest['freshAuthority'], 'executingSourceCommit': state['recipe']['sourceCommit'],
+             'executingRecipeSHA256': state['args'].recipe_sha256} if is_dual(manifest) else {}),
          'historicalWholeRunAccepted': False, 'counts': COUNTS, 'metadataFinalizers': 168,
          'baseSourceCommit': SOURCE_COMMIT, 'baseRecipeSHA256': RECIPE_SHA,
          'orchestrationManifestSHA256': state['continuation_manifest_sha'], 'pages': results,
          'importJobAllowanceClosures': state['import_time_closures'],
          'capturedOrchestrationIdentity': state['captured_orchestration_identity'],
-         'source69FinalizerAndSupplementalExecuted': True}, 32 * 1024 ** 2)
+         **({'unchangedFinalizerAndSupplementalExecuted': True} if is_dual(manifest)
+            else {'source69FinalizerAndSupplementalExecuted': True})}, 32 * 1024 ** 2)
     # Input/source/retained-payload locks are closed only after all native checks.
     # The original root controller continues to own its independent locks/limits.
     state['input_closure'] = state['pins'].close()
@@ -500,7 +551,9 @@ def terminal_dispatch(state, output, tree, corpus):
     require(corpus['counts'] == COUNTS and corpus['allInputBindingsUnchanged'] is True
             and producer.read_json(output / 'INPUT_BINDINGS_BEFORE.json') == producer.read_json(output / 'INPUT_BINDINGS_AFTER.json'),
             'fresh source/tool input closure')
-    corpus.update(schema='troop_dds_corpus_continuation_receipt/1',
+    if is_dual(state['continuation_manifest']):
+        corpus.update(freshAuthority=state['fresh_authority'], baseSourceCommit=SOURCE_COMMIT, baseRecipeSHA256=RECIPE_SHA)
+    corpus.update(schema='troop_dds_corpus_continuation_receipt/2' if is_dual(state['continuation_manifest']) else 'troop_dds_corpus_continuation_receipt/1',
         resourceMode='allocated_continuation_stored_traces', historicalWholeRunAccepted=False,
         ordinaryV3Acceptance=False, baseConversionSourceCommit=SOURCE_COMMIT,
         orchestrationManifestSHA256=state['continuation_manifest_sha'],

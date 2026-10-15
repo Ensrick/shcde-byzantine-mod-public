@@ -9,8 +9,45 @@ import json
 import re
 from pathlib import Path
 from prefix_ledger import _prefix_rows
+from closed_prefix import SOURCE8, SOURCE_COMMIT, RECIPE_SHA, CHANGED_SOURCES, FRESH_SOURCE_COMMIT, FRESH_SOURCE8, ref
 
-def prefix_source_authority(guard, evidence, proof, recipe, gates, historical_before):
+def typed_page_source_authority(guard, evidence, proof, recipe, expected):
+    """The reviewed caller selects origin; a package cannot choose old authority."""
+    require = guard.require
+    require(type(expected) is dict and set(expected) == {
+        'origin', 'sourceCommit', 'recipeSHA256', 'sourceBindings', 'sourceExport'}
+        and expected['origin'] in ('historical', 'fresh')
+        and evidence.package.get('sourceAuthority') == expected,
+        'independently selected exact page source authority required')
+    bindings = expected['sourceBindings']
+    require(type(bindings) is dict and set(bindings) == set(SOURCE8)
+            and proof['sourceBindings'] == recipe['sourceBindings'] == bindings
+            and proof['sourceCommit'] == recipe['sourceCommit'] == expected['sourceCommit']
+            and proof['recipeSHA256'] == expected['recipeSHA256'], 'actual page source tuple differs')
+    if expected['origin'] == 'historical':
+        require(expected['sourceCommit'] == SOURCE_COMMIT and expected['recipeSHA256'] == RECIPE_SHA
+                and bindings == SOURCE8, 'historical page identity was relabeled')
+    else:
+        require(re.fullmatch('[0-9a-f]{40}', expected['sourceCommit'])
+                and expected['sourceCommit'] == FRESH_SOURCE_COMMIT
+                and expected['recipeSHA256'] != RECIPE_SHA
+                and bindings == FRESH_SOURCE8,
+                'fresh page must use genuine two-source successor')
+    ref(expected['sourceExport'])
+    role = evidence.generic.get('sourceExport')
+    require(role in evidence.inputs, 'actual export receipt role required')
+    row, declared = evidence.inputs[role], expected['sourceExport']
+    require(row['basis'] == 'proof-evidence' and row['sha256'] == declared['sha256']
+            and row['bytes'] == declared['bytes'], 'actual export raw identity differs')
+    exported = guard.t.codec_read(evidence.named(role, declared['sha256']))
+    require(exported.get('schema') == 'troop_dds_committed_source_export/1'
+            and exported['sourceCommit'] == expected['sourceCommit']
+            and all(exported['sourceBindings'].get(guard.t.REL + '/conversion/' + name) == pin
+                    for name, pin in bindings.items()), 'actual export does not bind exact executed source8')
+    return expected
+
+
+def prefix_source_authority(guard, evidence, proof, recipe, gates, historical_before, source_authority=None):
     require = guard.require
     SOURCES = guard.SOURCES
     CODEC_ORIGINAL = guard.CODEC_ORIGINAL
@@ -26,10 +63,21 @@ def prefix_source_authority(guard, evidence, proof, recipe, gates, historical_be
     allocated = batched or recipe.get('schema') == 'troop_dds_corpus_repair_recipe/2'
     sources = SOURCES | {'corpus_resource.py'} if allocated else SOURCES
     require(set(names) == sources and set(proof['sourceBindings']) == sources and recipe['sourceBindings'] == proof['sourceBindings'], 'exact executed-source closure differs')
+    if source_authority is not None:
+        typed_page_source_authority(guard, evidence, proof, recipe, source_authority)
     for filename, name in names.items():
         row = evidence.inputs[name]
-        require(row['basis'] == 'source-export' and row['source'] == t.REL + '/conversion/' + filename
-                and row['sha256'] == proof['sourceBindings'][filename], 'executed producer import differs')
+        if source_authority is not None and source_authority['origin'] == 'historical' and filename in CHANGED_SOURCES:
+            require(row['basis'] == 'proof-evidence' and row['source'].startswith('evidence/codec/')
+                    and row['sha256'] == SOURCE8[filename]
+                    and row.get('historicalSourceExport') == {'sourceCommit': SOURCE_COMMIT,
+                        'receiptSHA256': source_authority['sourceExport']['sha256'],
+                        'member': t.REL + '/conversion/' + filename},
+                    'historical producer/resource must bind exact archived old export')
+        else:
+            require(row['basis'] == 'source-export' and row['source'] == t.REL + '/conversion/' + filename
+                    and row['sha256'] == proof['sourceBindings'][filename]
+                    and 'historicalSourceExport' not in row, 'executed producer import differs')
     codec = evidence.named(names['block_codec.py'])
     require(proof['codecIdentity'] == {'rawSHA256': t.sha(codec), 'originalNormalizedLFSHA256': hashlib.sha256(codec.read_bytes().replace(b'\r\n', b'\n')).hexdigest()}
             and proof['codecIdentity']['originalNormalizedLFSHA256'] == CODEC_ORIGINAL, 'raw export/original codec identity differs')
@@ -82,7 +130,7 @@ def prefix_source_authority(guard, evidence, proof, recipe, gates, historical_be
     t.check_codec_binding_inputs(evidence.inputs, evidence.package, evidence.package['producerProof'], before)
 
 
-def replay_page(guard, paths, inputs, package, proof, target, item, gates, initial, final, historical_before, resource, bundle_root=None):
+def replay_page(guard, paths, inputs, package, proof, target, item, gates, initial, final, historical_before, resource, bundle_root=None, *, source_authority=None):
     """Complete portable generic page check; all global release gates still apply."""
     require = guard.require
     BATCH_RESOURCE_SCHEMA = guard.BATCH_RESOURCE_SCHEMA
@@ -111,7 +159,7 @@ def replay_page(guard, paths, inputs, package, proof, target, item, gates, initi
     evidence.bundle_root = bundle_root
     require(evidence.generic['jobPrefix'] == 'jobs/' + item['oldSHA256'], 'producer job namespace differs')
     recipe = evidence.read('recipe'); require(inputs[evidence.generic['recipe']]['sha256'] == proof['recipeSHA256'], 'actual recipe binding differs')
-    prefix_source_authority(guard, evidence, proof, recipe, gates, historical_before)
+    prefix_source_authority(guard, evidence, proof, recipe, gates, historical_before, source_authority)
     if allocated:
         require(resource is not None, 'explicit independently validated resource span required')
         evidence.resource_cache = resource

@@ -268,15 +268,18 @@ def prepare(repo, inputs_path, output, link_dds=False):
         if not native_path.is_relative_to(conversion_root):
             raise RuntimeError('Typed continuation release index must be inside the explicit conversion root')
         authority = inputs['corpusContinuationNative'].get('authority')
-        if (type(authority) is not dict or set(authority) != {'ownedControllerGoSHA256'}
+        if (type(authority) is not dict or set(authority) not in ({'ownedControllerGoSHA256'}, {'ownedControllerGoSHA256', 'freshAuthority'})
                 or type(authority['ownedControllerGoSHA256']) is not str
                 or len(authority['ownedControllerGoSHA256']) != 64
                 or any(c not in '0123456789abcdef' for c in authority['ownedControllerGoSHA256'])):
             raise RuntimeError('Separate exact owned-controller GO authority pin required')
+        if 'freshAuthority' in authority and type(authority['freshAuthority']) is not dict:
+            raise RuntimeError('Root-authored fresh authority tuple is required, never inferred from evidence')
         native_binding = {'source': native_path.relative_to(conversion_root).as_posix(),
                           'sha256': inputs['corpusContinuationNative']['sha256'],
                           'bytes': native_path.stat().st_size, 'authority': dict(authority)}
-        with t.continuation_native_reader(source_root, collector_bindings) as module:
+        with t.continuation_native_reader(source_root, collector_bindings,
+                expected_fresh_authority=authority.get('freshAuthority')) as module:
             groups, native_files = module.aggregate(conversion_root, native_binding, mapping,
                                                      inputs['conversion']['sha256'])
             identities = module.artifact_bindings()

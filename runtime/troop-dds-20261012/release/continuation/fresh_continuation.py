@@ -18,8 +18,9 @@ if __name__ == '__main__':
 from coordinator_support import preparation, new_ledger, stage_control, import_job, final_native_dispatch, terminal_dispatch
 
 def _fresh_run(args, manifest, producer, guard, pins, captured_modules, job_context):
-    # All calls below are exact frozen source69 functions, except the explicit
-    # continuation hooks identified in the accompanying complete diff.
+    # Existing /1 retains source69. Typed /2 calls the genuine admitted fresh
+    # producer/resource; historical proof bodies retain their old source view.
+    # Native/math/quality and limits are unchanged in both separately typed routes.
     lexical, sha, read_json = producer.lexical, producer.sha, producer.read_json
     require, write_json = producer.require, producer.write_json
     admit_phase, settle_phase = producer.admit_phase, producer.settle_phase

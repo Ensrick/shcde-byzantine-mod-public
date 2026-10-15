@@ -99,9 +99,9 @@ def ref(value):
     return value
 
 
-def validate_structure(manifest):
+def _validate_structure_version(manifest, schema):
     """Pure metadata rejection seam; never imports a codec or touches a file."""
-    require(manifest.get('schema') == 'troop_dds_closed_prefix_continuation/1', 'manifest schema')
+    require(manifest.get('schema') == schema, 'manifest schema')
     require(manifest.get('baseSourceCommit') == SOURCE_COMMIT
             and manifest.get('baseRecipeSHA256') == RECIPE_SHA
             and manifest.get('sourceBindings') == SOURCE8
@@ -142,6 +142,123 @@ def validate_structure(manifest):
         require(isinstance(row.get('sourceSHA256'), str) and re.fullmatch('[0-9a-f]{64}', row['sourceSHA256'])
                 and path_key(ref(row['proof'])['path']) in set(names), 'unprotected/noncanonical page proof')
     return manifest
+
+
+DUAL_SCHEMA = 'troop_dds_closed_prefix_continuation/2'
+CHANGED_SOURCES = frozenset({'corpus_producer.py', 'corpus_resource.py'})
+FRESH_SOURCE_COMMIT = '36c60a0d219db9906a139c39e09423a251f0a151'
+FRESH_SOURCE8 = {**SOURCE8,
+    'corpus_producer.py': '39ca55b569e60c74075b8cccda646e4c194ebb0fce8a977064313ffc2da8e6ef',
+    'corpus_resource.py': '558c3de90bf44549b98c0ee4540dba5f19cecfe279f4bd73d6b9ad25bd22067a'}
+SOURCE_REL = 'runtime/troop-dds-20261012/conversion/'
+
+
+def is_dual(manifest):
+    return manifest.get('schema') == DUAL_SCHEMA
+
+
+def _protected_reference(manifest, declared):
+    ref(declared)
+    rows = {path_key(row['path']): row for row in manifest['protectedInputs']}
+    require(len(rows) == len(manifest['protectedInputs'])
+            and rows.get(path_key(declared['path'])) == declared,
+            'dual authority is outside exact protected inputs')
+    return declared
+
+
+def validate_fresh_structure(manifest):
+    fresh = manifest.get('freshAuthority')
+    require(type(fresh) is dict and set(fresh) == {
+        'sourceCommit', 'recipe', 'sourceExport', 'sourceBindings', 'sourceFiles'},
+        'explicit independently admitted fresh authority tuple required')
+    require(type(fresh['sourceCommit']) is str and re.fullmatch('[0-9a-f]{40}', fresh['sourceCommit'])
+            and fresh['sourceCommit'] == FRESH_SOURCE_COMMIT,
+            'genuine distinct fresh source commit required')
+    bindings, files = fresh['sourceBindings'], fresh['sourceFiles']
+    require(type(bindings) is dict and type(files) is dict and set(bindings) == set(files) == set(SOURCE8)
+            and all(type(value) is str and re.fullmatch('[0-9a-f]{64}', value) for value in bindings.values())
+            and bindings == FRESH_SOURCE8,
+            'only actual producer/resource source successors are permitted')
+    for name, declared in files.items():
+        _protected_reference(manifest, declared)
+        require(Path(declared['path']).name == name and declared['sha256'] == bindings[name]
+                and declared['bytes'] > 0, 'fresh source role/file/raw hash differs')
+    require(len({path_key(row['path']) for row in files.values()}) == 8,
+            'fresh source file aliases')
+    _protected_reference(manifest, fresh['recipe'])
+    _protected_reference(manifest, fresh['sourceExport'])
+    require(fresh['recipe']['sha256'] != RECIPE_SHA and fresh['recipe']['bytes'] > 0,
+            'fresh recipe must have its own genuine raw identity')
+    _protected_reference(manifest, manifest['historicalSourceExport'])
+    historical_files = manifest.get('historicalSourceFiles')
+    require(type(historical_files) is dict and set(historical_files) == set(SOURCE8),
+            'complete exact historical source file roles required')
+    for name, declared in historical_files.items():
+        _protected_reference(manifest, declared)
+        require(Path(declared['path']).name == name and declared['sha256'] == SOURCE8[name]
+                and declared['bytes'] > 0, 'historical source69 raw file identity differs')
+    require(len({path_key(row['path']) for row in historical_files.values()}) == 8,
+            'historical source file aliases')
+    return fresh
+
+
+def validate_structure(manifest):
+    schema = DUAL_SCHEMA if is_dual(manifest) else 'troop_dds_closed_prefix_continuation/1'
+    _validate_structure_version(manifest, schema)
+    if is_dual(manifest):
+        validate_fresh_structure(manifest)
+    else:
+        require('freshAuthority' not in manifest, 'fresh identity requires typed manifest/2')
+    return manifest
+
+
+def validate_dual_authorities(manifest, admission, pins):
+    """Join a root-admitted fresh export without rewriting old source69 inputs."""
+    fresh = validate_fresh_structure(manifest)
+    require(admission.get('freshAuthority') == fresh,
+            'fresh authority must equal separately root-admitted tuple')
+    old_go = pins.read(manifest['oldGo'])
+    old_export = pins.read(manifest['historicalSourceExport'])
+    require(old_go['pins'].get(manifest['historicalSourceExport']['path'])
+                == manifest['historicalSourceExport']['sha256']
+            and old_export.get('schema') == 'troop_dds_committed_source_export/1'
+            and old_export['sourceCommit'] == SOURCE_COMMIT,
+            'historical source export is not genuine old GO-pinned source69')
+    for name, declared in manifest['historicalSourceFiles'].items():
+        require(old_go['pins'].get(declared['path']) == declared['sha256']
+                and old_export['sourceBindings'].get(SOURCE_REL + name) == SOURCE8[name]
+                and pins.fingerprint(declared['path']) == declared['sha256']
+                and pins.length(declared['path']) == declared['bytes'],
+                'historical source/export/held raw identity differs')
+    exported = pins.read(fresh['sourceExport'])
+    require(exported.get('schema') == 'troop_dds_committed_source_export/1'
+            and exported['sourceCommit'] == fresh['sourceCommit'], 'actual fresh export commit differs')
+    for name, declared in fresh['sourceFiles'].items():
+        require(exported['sourceBindings'].get(SOURCE_REL + name) == fresh['sourceBindings'][name]
+                and pins.fingerprint(declared['path']) == declared['sha256']
+                and pins.length(declared['path']) == declared['bytes'],
+                'fresh source/export/held raw identity differs')
+    old_recipe, recipe = pins.read(manifest['recipe']), pins.read(fresh['recipe'])
+    require(old_recipe['sourceCommit'] == SOURCE_COMMIT and old_recipe['sourceBindings'] == SOURCE8
+            and recipe['sourceCommit'] == fresh['sourceCommit']
+            and recipe['sourceBindings'] == fresh['sourceBindings'], 'old/new actual recipe source identity differs')
+    changed = {'sourceCommit', 'sourceBindings', 'controllerSource'}
+    require(set(old_recipe) == set(recipe)
+            and all(recipe[name] == value for name, value in old_recipe.items() if name not in changed),
+            'fresh recipe changes quality, fitter, inputs, ranking, resource policy or limits')
+    return fresh
+
+
+def page_authority(manifest, imported):
+    """Only an independently admitted imported-source membership selects origin."""
+    if not is_dual(manifest):
+        return None
+    fresh = manifest['freshAuthority']
+    return {'origin': 'historical' if imported else 'fresh',
+            'sourceCommit': SOURCE_COMMIT if imported else fresh['sourceCommit'],
+            'recipeSHA256': RECIPE_SHA if imported else fresh['recipe']['sha256'],
+            'sourceBindings': dict(SOURCE8 if imported else fresh['sourceBindings']),
+            'sourceExport': manifest['historicalSourceExport'] if imported else fresh['sourceExport']}
 
 
 def validate_captured_orchestration(manifest, admission, pins, captured_modules):

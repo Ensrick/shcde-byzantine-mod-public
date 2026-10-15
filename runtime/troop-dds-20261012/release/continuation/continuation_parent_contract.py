@@ -12,6 +12,21 @@ import re
 
 SOURCE = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
+SOURCE8 = {
+    'block_codec.py': '895009f4af7698e00c1b283ed222c5f821a8f6a905ba8bf1901a73d2ad424a50',
+    'block_select.py': 'a5e10d369e4dba04e3a91acb3b4ed737f8c6744e42ea9df6707bf1fdeed4f568',
+    'corpus_engine.py': '92f4f28c94bddb25de728847bb56f222884b1f2dbabf6e5cb00ee71ae8105c43',
+    'corpus_producer.py': '7493baea943b8ac8eac18dbc62822a7d53a616255065c234e8c855055b849c07',
+    'corpus_repair.py': 'b96e49d20efded9a3beaffec643f8c3db8427d62d0841d40a103a310c7af8cfe',
+    'corpus_resource.py': '4c94b4614e1f5dede38b23ad633a89c6d26b5957328d5319294adbdc4e260764',
+    'pipeline.py': 'c1b223ba1a96ef3e7250795987875200d0dc26fc34a85507718e7d18ff89cb71',
+    'quality.py': '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'}
+FRESH_SOURCE_COMMIT = '36c60a0d219db9906a139c39e09423a251f0a151'
+FRESH_SOURCE8 = {**SOURCE8,
+    'corpus_producer.py': '39ca55b569e60c74075b8cccda646e4c194ebb0fce8a977064313ffc2da8e6ef',
+    'corpus_resource.py': '558c3de90bf44549b98c0ee4540dba5f19cecfe279f4bd73d6b9ad25bd22067a'}
+FRESH_KEYS = frozenset(('sourceCommit', 'recipe', 'sourceExport', 'sourceBindings', 'sourceFiles'))
+CONVERSION_PATH = 'runtime/troop-dds-20261012/conversion/'
 COUNTS = {'mapped_paths': 983, 'source_sha_groups': 817, 'failed_source_jobs': 338, 'affected_alias_paths': 407}
 ROLES = frozenset(('ownedControllerGo', 'subjectResult', 'corpusReceipt', 'parentMemoryFooter', 'launcherCleanup',
     'supervisorResult', 'supervisorFinalAdmission', 'supervisorCleanup',
@@ -162,9 +177,75 @@ def cleanup(row, role, expected):
     return before_hashes
 
 
+def fresh_authority(expected, read_ref):
+    """Validate only independently admitted fresh authority; no I/O or self-choice.
+
+    The consumer must extend its held read_ref inventory by the exact admitted
+    sourceExport receipt. Source file bytes are joined later to actual actor
+    before/end reads; this pure predicate does not open source files.
+    """
+    fresh = expected.get('freshAuthority')
+    require(type(fresh) is dict and set(fresh) == FRESH_KEYS,
+            'exact independently admitted fresh authority required for /2')
+    source_commit = fresh['sourceCommit']
+    require(type(source_commit) is str and re.fullmatch('[0-9a-f]{40}', source_commit)
+            and source_commit == FRESH_SOURCE_COMMIT
+            and expected['sourceCommit'] == source_commit,
+            'fresh source commit must match the exact genuine committed successor')
+    for name in ('recipe', 'sourceExport'):
+        reference(fresh[name])
+    require(fresh['recipe']['sha256'] == expected['recipeSHA256']
+            and fresh['recipe']['sha256'] != RECIPE,
+            'fresh recipe must match its independent nonhistorical raw pin')
+    bindings, files = fresh['sourceBindings'], fresh['sourceFiles']
+    require(type(bindings) is dict and set(bindings) == set(SOURCE8)
+            and all(type(pin) is str and re.fullmatch('[0-9a-f]{64}', pin) for pin in bindings.values())
+            and bindings == FRESH_SOURCE8
+            and type(files) is dict and set(files) == set(SOURCE8),
+            'fresh source8 must match the exact reviewed producer/resource and unchanged six roles')
+    refs = [fresh['recipe'], fresh['sourceExport']]
+    for name, row in files.items():
+        reference(row)
+        require(row['sha256'] == bindings[name]
+                and row['path'].replace('\\', '/').endswith('/' + CONVERSION_PATH + name),
+                'fresh source file must join its exact conversion role and admitted raw pin')
+        refs.append(row)
+    require(len({row['path'].replace('\\', '/').casefold() for row in refs}) == len(refs),
+            'fresh source/recipe/export reference paths must be distinct')
+    exported = load(fresh['sourceExport'], read_ref)
+    require(type(exported) is dict and exported.get('schema') == 'troop_dds_committed_source_export/1'
+            and exported.get('sourceCommit') == source_commit
+            and type(exported.get('sourceBindings')) is dict
+            and all(exported['sourceBindings'].get(CONVERSION_PATH + name) == pin
+                    for name, pin in bindings.items()),
+            'actual raw committed export must bind the fresh commit and all eight source roles')
+    return fresh
+
+
+def dual_identity(row, fresh):
+    require(row.get('baseSourceCommit') == SOURCE and row.get('baseRecipeSHA256') == RECIPE
+            and row.get('freshAuthority') == fresh,
+            'typed /2 evidence must retain historical base and exact independently admitted fresh authority')
+
+
 def validate_parent(certificate, expected, read_ref):
     """Validate actual closed evidence; constructing an instance is not approval."""
-    require(expected['sourceCommit'] == SOURCE and expected['recipeSHA256'] == RECIPE
+    require(type(certificate) is dict and type(expected) is dict,
+            'typed certificate and external consumer authority required')
+    if ('freshAuthority' in expected or 'freshAuthority' in certificate
+            or certificate.get('schema') == 'private_continuation_parent_closure/2'):
+        require(certificate.get('schema') == 'private_continuation_parent_closure/2',
+                'fresh authority cannot downgrade to the historical /1 parent route')
+        fresh = fresh_authority(expected, read_ref)
+        dual_identity(certificate, fresh)
+        return _validate_parent_for_authority(certificate, expected, read_ref,
+            fresh['sourceCommit'], fresh['recipe']['sha256'], '2', fresh)
+    return _validate_parent_for_authority(certificate, expected, read_ref, SOURCE, RECIPE, '1', None)
+
+
+def _validate_parent_for_authority(certificate, expected, read_ref, source_commit, recipe_sha, version, fresh):
+    """Shared actual closure predicates; /1 remains bound to literal historical identity."""
+    require(expected['sourceCommit'] == source_commit and expected['recipeSHA256'] == recipe_sha
             and expected['counts'] == COUNTS
             and type(expected['importedSourceOrder']) is list
             and type(expected['newlyExecutedSourceOrder']) is list
@@ -174,9 +255,9 @@ def validate_parent(certificate, expected, read_ref):
             and all(type(value) is str and re.fullmatch('[0-9a-f]{64}', value)
                     for value in expected['importedSourceOrder'] + expected['newlyExecutedSourceOrder']),
             'consumer authority must come from separately pinned base manifest/recipe/plan')
-    require(certificate['schema'] == 'private_continuation_parent_closure/1'
-            and certificate['passed'] is True and certificate['sourceCommit'] == SOURCE
-            and certificate['recipeSHA256'] == RECIPE
+    require(certificate['schema'] == 'private_continuation_parent_closure/' + version
+            and certificate['passed'] is True and certificate['sourceCommit'] == source_commit
+            and certificate['recipeSHA256'] == recipe_sha
             and certificate['orchestrationManifestSHA256'] == expected['orchestrationManifestSHA256']
             and certificate['limits'] == expected['limits']
             and certificate['historicalWholeRunAccepted'] is False and certificate['ordinaryV3Acceptance'] is False,
@@ -189,15 +270,22 @@ def validate_parent(certificate, expected, read_ref):
     docs = {name: load(row, read_ref) for name, row in refs.items()}
     owned_go = docs['ownedControllerGo']
     require(refs['ownedControllerGo']['sha256'] == expected['ownedControllerGoSHA256']
-            and owned_go['schema'] == 'private_continuation_owned_controller_go/1'
+            and owned_go['schema'] == 'private_continuation_owned_controller_go/' + version
             and owned_go['executionApproved'] is True and owned_go['continuationExecutionApproved'] is True
-            and owned_go['sourceCommit'] == SOURCE and owned_go['limits'] == expected['limits']
+            and owned_go['sourceCommit'] == source_commit and owned_go['limits'] == expected['limits']
             and owned_go['continuationController']['orchestrationManifestSHA256'] == expected['orchestrationManifestSHA256']
             and owned_go['continuationController']['manifest'] == reference(expected['orchestrationManifestRef'])
             and owned_go['continuationController']['admission'] == reference(expected['continuationAdmissionRef'])
             and expected['orchestrationManifestRef']['sha256'] == expected['orchestrationManifestSHA256']
-            and owned_go['recipe']['sha256'] == RECIPE,
+            and owned_go['recipe']['sha256'] == recipe_sha,
             'execution source map must join the separately pinned approved owned-controller GO')
+    if fresh is not None:
+        dual_identity(owned_go, fresh)
+        require(owned_go['continuationController'].get('freshAuthority') == fresh
+                and owned_go['recipe'] == fresh['recipe']
+                and all(owned_go['pins'].get(row['path']) == row['sha256']
+                        for row in [fresh['recipe'], fresh['sourceExport'], *fresh['sourceFiles'].values()]),
+                'fresh authority and every raw reference must join the separately pinned owned GO')
     source_map = owned_go['continuationController']['sourceIdentityMap']
     observer_sha = owned_go['observer']['sha256']
     entry_ref = owned_go['continuationController']['durableEntry']
@@ -210,6 +298,9 @@ def validate_parent(certificate, expected, read_ref):
             and ('sourceIdentityMap' not in expected or expected['sourceIdentityMap'] == source_map)
             and ('observerSourceSHA256' not in expected or expected['observerSourceSHA256'] == observer_sha),
             'source map and observer identity must derive from the hash-matched external GO')
+    if fresh is not None:
+        require(all(source_map.get(row['path']) == row['sha256'] for row in fresh['sourceFiles'].values()),
+                'all eight admitted fresh source paths must join actual actor source identity closure')
     require(type(entry_ref) is dict and set(entry_ref) == {'path', 'sha256', 'bytes'}
             and type(entry_ref['path']) is str and entry_ref['path']
             and type(entry_ref['sha256']) is str and re.fullmatch('[0-9a-f]{64}', entry_ref['sha256'])
@@ -220,13 +311,18 @@ def validate_parent(certificate, expected, read_ref):
     expected = dict(expected, sourceIdentityMap=source_map, observerSourceSHA256=observer_sha,
                     durableEntry=entry_ref)
     subject, corpus, footer = (docs[name] for name in ('subjectResult', 'corpusReceipt', 'parentMemoryFooter'))
-    require(subject['schema'] == 'private_continuation_corpus_subject_result/1' and subject['passed'] is True
+    require(subject['schema'] == 'private_continuation_corpus_subject_result/' + version and subject['passed'] is True
             and subject['fullFreshProducerRun'] is False and subject['fullContinuationCoordinatorRun'] is True
             and subject['resumed'] is True and subject['historicalWholeRunAccepted'] is False
-            and subject['ordinaryV3Acceptance'] is False and subject['sourceCommit'] == SOURCE
-            and subject['recipeSHA256'] == RECIPE
+            and subject['ordinaryV3Acceptance'] is False and subject['sourceCommit'] == source_commit
+            and subject['recipeSHA256'] == recipe_sha
             and subject['orchestrationManifestSHA256'] == expected['orchestrationManifestSHA256'],
             'actual typed subject result differs')
+    if fresh is not None:
+        dual_identity(subject, fresh)
+        dual_identity(corpus, fresh)
+        require(corpus.get('baseConversionSourceCommit') == SOURCE,
+                'fresh corpus must retain its literal historical conversion origin')
     seams = subject['callSeams']
     require(seams['schema'] == 'private_continuation_corpus_call_seams/1' and seams['passed'] is True
             and seams['importedSourceOrder'] == expected['importedSourceOrder']
@@ -237,15 +333,15 @@ def validate_parent(certificate, expected, read_ref):
             and seams['newlyExecutedJobs'] == len(expected['newlyExecutedSourceOrder'])
             and seams['rows']['jobRows'] == 338 and seams['rows']['terminalRows'] == 1
             and seams['rows']['errors'] == [] and seams['errors'] == [], 'typed338 import/execution closure differs')
-    require(corpus['schema'] == 'troop_dds_corpus_continuation_receipt/1' and corpus['passed'] is True
-            and corpus['sourceCommit'] == SOURCE and corpus['recipeSHA256'] == RECIPE
+    require(corpus['schema'] == 'troop_dds_corpus_continuation_receipt/' + version and corpus['passed'] is True
+            and corpus['sourceCommit'] == source_commit and corpus['recipeSHA256'] == recipe_sha
             and corpus['orchestrationManifestSHA256'] == expected['orchestrationManifestSHA256']
             and corpus['counts'] == expected['counts'] and corpus['sharedSourceIdentityGroups'] == 817
             and corpus['historicalWholeRunAccepted'] is False and corpus['ordinaryV3Acceptance'] is False
             and corpus['importedJobs'] == seams['importedJobs'] and corpus['newlyExecutedJobs'] == seams['newlyExecutedJobs'],
             'raw subject/corpus join differs')
     require(footer['schema'] == 'private_full_corpus_parent_memory_footer/1' and footer['passed'] is True
-            and footer['recipeSHA256'] == RECIPE
+            and footer['recipeSHA256'] == recipe_sha
             and footer['parentFinalMemoryStatus'] == 'MEASURED_THROUGH_SUBSTANTIVE_TAIL_BEFORE_FOOTER'
             and footer['postSampleFooterAndProcessExitPeak'] == 'UNKNOWN', 'genuine unchanged wrapper memory footer required')
     supervisor, completion = docs['supervisorResult'], docs['observerCompletion']
@@ -304,8 +400,8 @@ def validate_parent(certificate, expected, read_ref):
         observed[path] = pin
     require(all(observed.get(path) == pin for path, pin in expected['sourceIdentityMap'].items()),
             'all admitted execution source bytes must join actual actor/entry before/end reads')
-    return {'schema': 'private_continuation_parent_validation/1', 'passed': True,
-        'rawEvidenceRoles': sorted(ROLES), 'sourceCommit': SOURCE, 'recipeSHA256': RECIPE,
+    result = {'schema': 'private_continuation_parent_validation/' + version, 'passed': True,
+        'rawEvidenceRoles': sorted(ROLES), 'sourceCommit': source_commit, 'recipeSHA256': recipe_sha,
         'orchestrationManifestSHA256': expected['orchestrationManifestSHA256'],
         'actualOuterHandleClosureAccepted': True, 'actualOwnedQuiescenceAccepted': True,
         'actualObserverZeroExitAccepted': True, 'historicalWholeRunAccepted': False,
@@ -313,12 +409,18 @@ def validate_parent(certificate, expected, read_ref):
         'ordinaryV3Acceptance': False, 'nativeQualityAndResourceAcceptance': 'SEPARATE_REQUIRED_GATES',
         'releaseInstallationAndLiveAcceptance': 'PENDING'}
 
+    if fresh is not None:
+        result.update(baseSourceCommit=SOURCE, baseRecipeSHA256=RECIPE,
+                      freshAuthority=copy.deepcopy(fresh))
+    return result
+
 
 def compose_parent(raw_refs, expected, read_ref):
     """Pure post-closure composition; no I/O, launch, or manufactured instance.
 
     The root calls this separately after actual actor and observer closure.
-    Its read_ref admits only the consumer's exact held raw role inventory.
+    Its read_ref admits the consumer's exact held raw role inventory and, for
+    /2 only, the independently admitted raw committed source-export receipt.
     The candidate is returned only after validate_parent accepts all twelve
     actual raw documents and externally admitted manifest/recipe/GO authority.
     """
@@ -326,12 +428,16 @@ def compose_parent(raw_refs, expected, read_ref):
             and raw_refs['ownedControllerGo']['sha256'] == expected['ownedControllerGoSHA256'],
             'composer requires exact twelve held refs and external GO authority')
     owned_go = load(raw_refs['ownedControllerGo'], read_ref)
-    candidate = {'schema': 'private_continuation_parent_closure/1', 'passed': True,
+    version = '2' if 'freshAuthority' in expected else '1'
+    candidate = {'schema': 'private_continuation_parent_closure/' + version, 'passed': True,
         'sourceCommit': expected['sourceCommit'], 'recipeSHA256': expected['recipeSHA256'],
         'orchestrationManifestSHA256': expected['orchestrationManifestSHA256'],
         'limits': copy.deepcopy(expected['limits']),
         'sourceIdentityMap': copy.deepcopy(owned_go['continuationController']['sourceIdentityMap']),
         'rawEvidence': copy.deepcopy(raw_refs), 'historicalWholeRunAccepted': False,
         'ordinaryV3Acceptance': False}
+    if version == '2':
+        candidate.update(baseSourceCommit=SOURCE, baseRecipeSHA256=RECIPE,
+                         freshAuthority=copy.deepcopy(expected['freshAuthority']))
     validate_parent(candidate, expected, read_ref)
     return candidate

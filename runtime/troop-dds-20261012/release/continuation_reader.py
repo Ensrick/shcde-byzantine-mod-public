@@ -52,7 +52,7 @@ def capture(t, source_root, bindings, relative, name, *, register=False, inject=
 
 
 @contextlib.contextmanager
-def captured_reader(t, source_root, source_bindings):
+def captured_reader(t, source_root, source_bindings, *, expected_fresh_authority=None):
     relative_root = t.REL
     required = source_relatives(relative_root)
     if any(relative not in source_bindings for relative in required):
@@ -78,7 +78,7 @@ def captured_reader(t, source_root, source_bindings):
             reader, _ = capture(t, source_root, source_bindings,
                 relative_root + '/release/continuation_release_guard.py',
                 'captured_continuation_release_guard')
-            reader.configure(t, guard, loaded, rows)
+            reader.configure(t, guard, loaded, rows, expected_fresh_authority=expected_fresh_authority)
             yield reader
         except BaseException as error:
             primary = error

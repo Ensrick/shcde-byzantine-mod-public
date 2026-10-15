@@ -21,21 +21,20 @@ COUNTS = {'mapped_paths': 983, 'source_sha_groups': 817,
 SOURCE = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
 GUARD_SHA = '6ba3ecfff219d0cd09df85f9de1421487306d3ecbd0164213bedfb08fb883b0b'
-PARENT_CONTRACT_SHA = '4e581c07376bf419a0bf5824281a119662f7d639ce75e1a6a5c876dca2ae441f'
-FIXED_HELPERS = {
-    'closed_prefix': 'be9b052a35cd268c4e3177cacb05cf2cc272e3158114b8918f865d1814038eca',
-    'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78',
-    'native_reuse': 'fa5700731d56cda77c740508cea4022817a584c35f80a3534b7e6c2677167f1a',
-    'complete_gates': '7dd3e4c0035b17126392144cac0d2824c169dfcf1173d0d9464b6709fb5e2731',
-    'coordinator_support': '8bb09a3754f24354dbea86693900860501ec949914e110003de86feda8f8411d',
-    'evidence_capsule': '9a16bae96c7c76432853913bc6c4c45115c7c0f3f7af655432067cbeb2858e52',
-    'continuation_ledger': 'd7b6df3de36bec9b887ce9fa8885cd9d144e3452cec9556a97caf8106c6830f5',
-    'fresh_continuation': '69216d3fecc8ebb73aadde63cd188f0948dfa4946be2ea6441454e444bca287a',
-    'immutable_inputs': 'c31c9c7985ec3c4871f3cb33090f493c6a412a647c73638acea7dc84cd6f094b',
-}
+PARENT_CONTRACT_SHA = '28e27f8b52da85c9ffa7f98a9800fa39cd637c83f0298dba173cbd7699045eaf'
+FIXED_HELPERS = {'closed_prefix': '2b9863fa26eb42845332355e3c2666e59873cb580454ec9fdd38d1f4d2ac22a0',
+ 'complete_gates': '7dd3e4c0035b17126392144cac0d2824c169dfcf1173d0d9464b6709fb5e2731',
+ 'continuation_ledger': 'bfb9916f88535278e79e92fbc24f3a115a21ce018ede51177775241bf5f2f44f',
+ 'coordinator_support': '69a13e4796dc8298cd3d1dac3387c58190a45919d2db8313643dff670ef96ff9',
+ 'evidence_capsule': '5eae0461b85c6f23a6584bc468362b62aba952c0d9133ba5fcf039d9bf7682af',
+ 'fresh_continuation': '5c1d9a575d26015dc8a75770db686a08a2b8df51d45a094cb3a3a49777454510',
+ 'immutable_inputs': 'c31c9c7985ec3c4871f3cb33090f493c6a412a647c73638acea7dc84cd6f094b',
+ 'native_reuse': '8eacdee44a38b1fca17088d621ba550bee9ea174ef23c6797829cd2c1083f857',
+ 'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78'}
 ROLES = frozenset({'manifest', 'nativeValidation', 'innerClosure',
     'historicalSourceClosure', 'parentCertificate', 'registryAudit', 'parentAdmission'})
 _t = _g = _h = _index = _common_cache = None
+_expected_fresh_authority = None
 _artifacts = {}
 
 
@@ -44,7 +43,7 @@ def need(value, message):
         raise RuntimeError('Continuation release: ' + message)
 
 
-def configure(transaction, ordinary_guard, helpers, source_rows):
+def configure(transaction, ordinary_guard, helpers, source_rows, *, expected_fresh_authority=None):
     """Only the reviewed captured reader supplies these source capabilities.
 
     source_rows must originate in the committed release export/plan authority,
@@ -53,7 +52,7 @@ def configure(transaction, ordinary_guard, helpers, source_rows):
     module registration afterwards. The actual loader/parent-source pin remains
     a separately reviewed integration gate in this unexecuted proposal.
     """
-    global _t, _g, _h, _index, _common_cache, _artifacts
+    global _t, _g, _h, _index, _common_cache, _artifacts, _expected_fresh_authority
     names = {*FIXED_HELPERS, 'continuation_parent_contract'}
     need(type(helpers) is dict and set(helpers) == names and set(source_rows) == names,
          'exact captured helper roles required')
@@ -72,6 +71,18 @@ def configure(transaction, ordinary_guard, helpers, source_rows):
          'captured native/prefix import differs')
     need(helpers['coordinator_support'].import_bound is helpers['closed_prefix'].import_bound,
          'captured import-bound authority differs')
+    if expected_fresh_authority is not None:
+        need(type(expected_fresh_authority) is dict and set(expected_fresh_authority) == {
+            'sourceCommit', 'recipe', 'sourceExport', 'sourceBindings', 'sourceFiles'}
+            and expected_fresh_authority['sourceCommit'] == helpers['closed_prefix'].FRESH_SOURCE_COMMIT
+            and expected_fresh_authority['sourceBindings'] == helpers['closed_prefix'].FRESH_SOURCE8,
+            'independent exact committed fresh authority configuration required')
+        for declaration in (expected_fresh_authority['recipe'], expected_fresh_authority['sourceExport'],
+                            *expected_fresh_authority['sourceFiles'].values()):
+            helpers['closed_prefix'].ref(declaration)
+        need(set(expected_fresh_authority['sourceFiles']) == set(helpers['closed_prefix'].SOURCE8),
+             'independent exact fresh8 source roles required')
+    _expected_fresh_authority = copy.deepcopy(expected_fresh_authority)
     _t, _g, _h = transaction, ordinary_guard, helpers
     _index, _common_cache, _artifacts = None, None, {}
 
@@ -112,12 +123,17 @@ def aggregate(root, binding, mapping, mapping_sha):
     need(mapping['complete'] is True and len(mapping['files']) == 983
          and len(mapping['metadata']) == 168, 'complete final mapping required')
     need(type(binding.get('authority')) is dict
-         and set(binding['authority']) == {'ownedControllerGoSHA256'}
+         and set(binding['authority']) in ({'ownedControllerGoSHA256'}, {'ownedControllerGoSHA256', 'freshAuthority'})
          and re.fullmatch('[0-9a-f]{64}', binding['authority']['ownedControllerGoSHA256']),
          'separate release-input/plan-owned controller GO pin required')
     index = _t.codec_read(artifact(root, binding))
-    need(index['schema'] == INDEX_SCHEMA and index['mappingSHA256'] == mapping_sha,
+    dual = index.get('schema') == INDEX_SCHEMA.removesuffix('/1') + '/2'
+    need(index['schema'] == (INDEX_SCHEMA.removesuffix('/1') + '/2' if dual else INDEX_SCHEMA) and index['mappingSHA256'] == mapping_sha,
          'new typed index/final mapping required')
+    need((_expected_fresh_authority is not None and set(binding['authority']) == {'ownedControllerGoSHA256', 'freshAuthority'}
+          and binding['authority']['freshAuthority'] == _expected_fresh_authority) if dual
+         else (_expected_fresh_authority is None and set(binding['authority']) == {'ownedControllerGoSHA256'}),
+         'typed v2 requires independent root-plan fresh tuple; package/index cannot supply it')
     repaired = {}
     for row in mapping['files']:
         if row.get('corpusRepair') is not None:
@@ -125,7 +141,7 @@ def aggregate(root, binding, mapping, mapping_sha):
     need(len(repaired) == 338 and sum(map(len, repaired.values())) == 407
          and set(index['groups']) == set(repaired), 'complete repaired source/alias coverage differs')
     common = _t.codec_read(artifact(root, index['common']))
-    need(common['schema'] == COMMON_SCHEMA and set(common['continuationRoles']) == ROLES,
+    need(common['schema'] == (COMMON_SCHEMA.removesuffix('/1') + '/2' if dual else COMMON_SCHEMA) and set(common['continuationRoles']) == ROLES,
          'new typed common capsule required')
     files = {binding['source'], index['common']['source']} | package_files(root, common)
     groups = {}
@@ -137,7 +153,7 @@ def aggregate(root, binding, mapping, mapping_sha):
              'mixed native/ordinary or divergent alias proof')
         package, selected = _t.codec_package(root, dict(rows[0], codecException=declaration))
         typed = package.get('continuation', {})
-        need(typed.get('schema') == PAGE_SCHEMA and typed.get('common') == index['common']
+        need(typed.get('schema') == (PAGE_SCHEMA.removesuffix('/1') + '/2' if dual else PAGE_SCHEMA) and typed.get('common') == index['common']
              and typed.get('historicalWholeRunAccepted') is False and typed.get('ordinaryV3Acceptance') is False,
              'explicit continuation page/common dispatch required')
         need(package['namedInputs'][package['generic']['finalMapping']]['sha256'] == mapping_sha,
@@ -146,7 +162,7 @@ def aggregate(root, binding, mapping, mapping_sha):
         groups[key] = {'binding': declaration, 'item': rows[0]}
     need(files == set(_artifacts), 'complete shared artifact inventory differs')
     _index = {'root': str(root), 'binding': copy.deepcopy(binding), 'index': index,
-              'mapping': mapping, 'mappingSHA256': mapping_sha, 'groups': groups, 'common': common}
+              'mapping': mapping, 'mappingSHA256': mapping_sha, 'groups': groups, 'common': common, 'dual': dual}
     return groups, files
 
 
@@ -305,6 +321,38 @@ def historical_proof_joins(manifest, prefix_jobs, proofs, final, old,
                  if row['oldSHA256'] == key), 'checkpoint proof raw hash')
 
 
+def historical_common_view(evidence, common, manifest, pins):
+    generic = common.get('historicalGeneric')
+    need(type(generic) is dict and set(generic) == {'sources', 'recipe', 'before', 'sourceExport'}
+         and type(generic['sources']) is dict and set(generic['sources']) == set(_h['closed_prefix'].SOURCE8),
+         'exact historical source/recipe/BEFORE/export common view required')
+    for field, declaration in (('recipe', manifest['recipe']), ('before', manifest['oldBefore']),
+                                ('sourceExport', manifest['historicalSourceExport'])):
+        need(generic[field] == pins.by_key[_h['closed_prefix'].path_key(declaration['path'])]
+             and evidence.inputs[generic[field]]['sha256'] == declaration['sha256']
+             and evidence.inputs[generic[field]]['bytes'] == declaration['bytes'],
+             'historical common raw role differs from original authority')
+    expected = _h['closed_prefix'].page_authority(manifest, True)
+    for name, declaration in manifest['historicalSourceFiles'].items():
+        role = generic['sources'][name]
+        row = evidence.inputs[role]
+        need(role == pins.by_key[_h['closed_prefix'].path_key(declaration['path'])]
+             and row['sha256'] == declaration['sha256'] and row['bytes'] == declaration['bytes'],
+             'actual original source8 common role differs')
+        if name in _h['closed_prefix'].CHANGED_SOURCES:
+            need(row['basis'] == 'proof-evidence' and row.get('historicalSourceExport') == {
+                'sourceCommit': SOURCE, 'receiptSHA256': manifest['historicalSourceExport']['sha256'],
+                'member': _t.REL + '/conversion/' + name}, 'original changed source must be archived proof evidence')
+        else:
+            need(row['basis'] == 'source-export' and row['source'] == _t.REL + '/conversion/' + name
+                 and 'historicalSourceExport' not in row, 'unchanged mathematical source role differs')
+    view = copy.copy(evidence)
+    view.generic = dict(evidence.generic, **generic)
+    view.package = dict(evidence.package, generic=view.generic, sourceAuthority=expected)
+    view.batch_cache = view.stored_cache = view.resource_cache = None
+    return view
+
+
 def common_closure(stage, baseline, gates):
     global _common_cache
     configured(); need(_index is not None and _index['root'] == str(stage), 'explicit typed aggregate context required')
@@ -320,6 +368,12 @@ def common_closure(stage, baseline, gates):
     evidence.bundle_root = stage / 'bundle'
     pins = PortablePins(evidence, common['privatePathRoles'])
     manifest = role(evidence, common, 'manifest'); _h['closed_prefix'].validate_structure(manifest)
+    dual = _h['closed_prefix'].is_dual(manifest)
+    need(dual == _index['dual'], 'typed index/manifest source route differs')
+    fresh_authority = _expected_fresh_authority if dual else None
+    need(not dual or manifest.get('freshAuthority') == fresh_authority, 'manifest cannot choose fresh execution identity')
+    execution_commit = fresh_authority['sourceCommit'] if dual else SOURCE
+    execution_recipe_sha = fresh_authority['recipe']['sha256'] if dual else RECIPE
     manifest_sha = evidence.inputs[common['continuationRoles']['manifest']]['sha256']
     need(len(manifest['orchestrationSources']) == len(FIXED_HELPERS)
          and {Path(path).stem: pin for path, pin in manifest['orchestrationSources'].items()} == FIXED_HELPERS,
@@ -330,7 +384,7 @@ def common_closure(stage, baseline, gates):
          'external manifest self pin differs from actual role')
     admission = pins.read(admission_ref)
     need(manifest['executionApproved'] is True
-         and admission['schema'] == 'troop_dds_continuation_root_go/1'
+         and admission['schema'] == ('troop_dds_continuation_root_go/2' if dual else 'troop_dds_continuation_root_go/1')
          and admission['executionApproved'] is True and admission['manifestSHA256'] == manifest_sha
          and admission['sourceReviewPassed'] is True and admission['structuralControlsPassed'] is True
          and admission['unchangedNativeAndQualityControlsAccepted'] is True
@@ -341,12 +395,15 @@ def common_closure(stage, baseline, gates):
          'genuine separately pinned continuation root admission differs')
     recipe, initial, final = evidence.read('recipe'), evidence.read('initialMapping'), evidence.read('finalMapping')
     corpus, before, after = evidence.read('corpusReceipt'), evidence.read('before'), evidence.read('after')
-    need(evidence.inputs[evidence.generic['recipe']]['sha256'] == RECIPE
-         and recipe['sourceCommit'] == SOURCE and recipe['sourceBindings'] == _h['closed_prefix'].SOURCE8,
+    need(evidence.inputs[evidence.generic['recipe']]['sha256'] == execution_recipe_sha
+         and recipe['sourceCommit'] == execution_commit
+         and recipe['sourceBindings'] == (fresh_authority['sourceBindings'] if dual else _h['closed_prefix'].SOURCE8),
          'unchanged actual source69/recipe authority required')
-    need(corpus['schema'] == 'troop_dds_corpus_continuation_receipt/1'
+    need(corpus['schema'] == ('troop_dds_corpus_continuation_receipt/2' if dual else 'troop_dds_corpus_continuation_receipt/1')
          and corpus['resourceMode'] == 'allocated_continuation_stored_traces' and corpus['passed'] is True
-         and corpus['sourceCommit'] == SOURCE and corpus['recipeSHA256'] == RECIPE
+         and corpus['sourceCommit'] == execution_commit and corpus['recipeSHA256'] == execution_recipe_sha
+         and (not dual or (corpus['freshAuthority'] == fresh_authority and corpus['baseSourceCommit'] == SOURCE
+                           and corpus['baseRecipeSHA256'] == RECIPE))
          and corpus['baseConversionSourceCommit'] == SOURCE and corpus['counts'] == COUNTS
          and corpus['historicalWholeRunAccepted'] is False and corpus['ordinaryV3Acceptance'] is False
          and corpus['orchestrationManifestSHA256'] == manifest_sha
@@ -377,18 +434,39 @@ def common_closure(stage, baseline, gates):
         need(pins.by_key.get(key) == evidence.generic['recipeInputs'][name]
              and pins.fingerprint(original) == declaration['sha256'], 'recipe input/root correspondence differs')
         named[name] = original
+    if dual:
+        _h['closed_prefix'].validate_dual_authorities(manifest, admission, pins)
+        need(common.get('freshAuthority') == _h['closed_prefix'].page_authority(manifest, False),
+             'common cannot choose fresh page authority')
+        for name, declaration in fresh_authority['sourceFiles'].items():
+            source_role = evidence.generic['sources'][name]
+            row = evidence.inputs[source_role]
+            need(source_role == pins.by_key[_h['closed_prefix'].path_key(declaration['path'])]
+                 and row['basis'] == 'source-export' and row['source'] == _t.REL + '/conversion/' + name
+                 and row['sha256'] == declaration['sha256'] and row['bytes'] == declaration['bytes'],
+                 'fresh source must bind actual current committed export')
+        need(evidence.generic['sourceExport'] == pins.by_key[_h['closed_prefix'].path_key(fresh_authority['sourceExport']['path'])],
+             'common fresh export role differs from root tuple')
+        old_evidence = historical_common_view(evidence, common, manifest, pins)
+        old_recipe, old_before = old_evidence.read('recipe'), old_evidence.read('before')
+    else:
+        need('freshAuthority' not in common and 'historicalGeneric' not in common, 'dual common view requires typed v2')
+        old_evidence, old_recipe, old_before = evidence, recipe, before
     historical = _h['closed_prefix'].historical_source_closure(manifest,
-        {'before': before, 'root': work_root, 'recipe': recipe, 'named': named}, pins)
+        {'before': old_before, 'root': work_root, 'recipe': old_recipe, 'named': named}, pins)
     need(historical == role(evidence, common, 'historicalSourceClosure') and historical['schema'] == 'troop_dds_historical_source_closure/2'
          and corpus['historicalSourceClosureSHA256'] == evidence.inputs[common['continuationRoles']['historicalSourceClosure']]['sha256'],
          'independent exact historical union closure/2 differs')
     bounds, jobs, scopes = _g.batch_phase_bounds(evidence, recipe, initial, final)
+    old_bounds, old_jobs, old_scopes = _g.batch_phase_bounds(old_evidence, old_recipe, initial, final) if dual else (bounds, jobs, scopes)
+    need(old_jobs == jobs and old_scopes == scopes, 'old/new geometry, alias, request, budget or context plan differs')
     ordered = sorted(jobs.values(), key=lambda job: (job['role'] == 'mask', job['source_sha256']))
     need(len(ordered) == 338, 'complete original planned338 required')
     parent_go_role = common['continuationRoles']['parentAdmission']
     need(evidence.inputs[parent_go_role]['sha256'] == _index['binding']['authority']['ownedControllerGoSHA256'],
          'independent release-input parent GO pin differs')
-    expected = {'sourceCommit': SOURCE, 'recipeSHA256': RECIPE,
+    expected = {'sourceCommit': execution_commit, 'recipeSHA256': execution_recipe_sha,
+        **({'freshAuthority': fresh_authority} if dual else {}),
         'orchestrationManifestSHA256': manifest_sha, 'limits': manifest['limits'], 'counts': COUNTS,
         'ownedControllerGoSHA256': evidence.inputs[parent_go_role]['sha256'],
         'importedSourceOrder': [job['source_sha256'] for job in ordered[:manifest['prefixJobs']]],
@@ -445,11 +523,14 @@ def common_closure(stage, baseline, gates):
         proof = _t.codec_read(proof_path)
         need(proof['aliases'] == job['aliases'] and proof['source']['sha256'] == key, 'actual proof/job context differs')
         proofs[key] = proof
-    bindings = {'sourceCommit': SOURCE, 'recipeSHA256': RECIPE,
+    bindings = {'sourceCommit': execution_commit, 'recipeSHA256': execution_recipe_sha,
         'sourceBindingsSHA256': _g.resource_digest(recipe['sourceBindings']),
         'fitterBindingSHA256': _g.resource_digest(recipe['fitter'])}
+    old_bindings = {'sourceCommit': SOURCE, 'recipeSHA256': RECIPE,
+        'sourceBindingsSHA256': _g.resource_digest(old_recipe['sourceBindings']),
+        'fitterBindingSHA256': _g.resource_digest(old_recipe['fitter'])}
     old = _h['prefix_ledger'].batch_resource_prefix_ledger(_g, pins.named(manifest['ledger']['path']),
-        recipe, bindings, bounds, scopes, cutoffBytes=manifest['cutoffBytes'], cutoffSHA256=manifest['cutoffSHA256'])
+        old_recipe, old_bindings, old_bounds, old_scopes, cutoffBytes=manifest['cutoffBytes'], cutoffSHA256=manifest['cutoffSHA256'])
     need(old['sha256'] == manifest['ledger']['sha256'] and old['bytes'] == manifest['ledger']['bytes']
          and old['header']['allocationUnitBytes'] == computed['allocationUnitBytes'],
          'whole original RED ledger raw identity/allocation unit differs')
@@ -485,9 +566,12 @@ def common_closure(stage, baseline, gates):
     need(set(common['importCertificates']) == set(imported), 'exact contiguous import certificates required')
     for index, key in enumerate(imported):
         cert = _t.codec_read(evidence.named(common['importCertificates'][key]))
-        need(cert['schema'] == 'troop_dds_imported_closed_page/1' and cert['passed'] is True
+        need(cert['schema'] == ('troop_dds_imported_closed_page/2' if dual else 'troop_dds_imported_closed_page/1') and cert['passed'] is True
              and cert['historicalWholeRunAccepted'] is False and cert['fittingExecutedInContinuation'] is False
              and cert['sourceSHA256'] == key and cert['sourceCommit'] == SOURCE and cert['recipeSHA256'] == RECIPE
+             and (not dual or (cert['freshAuthority'] == fresh_authority and cert['executingSourceCommit'] == execution_commit
+                               and cert['executingRecipeSHA256'] == execution_recipe_sha
+                               and cert['baseSourceCommit'] == SOURCE and cert['baseRecipeSHA256'] == RECIPE))
              and cert['historicalProofSHA256'] == final['files'][next(i for i,r in enumerate(final['files']) if r['oldSHA256']==key)]['corpusRepair']['proofSHA256']
              and cert['candidateSHA256'] == proofs[key]['candidate']['sha256']
              and cert['historicalLedgerSHA256'] == manifest['ledger']['sha256']
@@ -521,10 +605,13 @@ def common_closure(stage, baseline, gates):
     _g.resource_output_membership(evidence, fresh)
     terminal_membership(evidence, fresh, final)
     native = role(evidence, common, 'nativeValidation')
-    need(native['schema'] == 'troop_dds_continuation_native_validation/1' and native['passed'] is True
+    need(native['schema'] == ('troop_dds_continuation_native_validation/2' if dual else 'troop_dds_continuation_native_validation/1') and native['passed'] is True
          and native['historicalWholeRunAccepted'] is False and native['counts'] == COUNTS
          and native['metadataFinalizers'] == 168 and set(native['pages']) == set(jobs)
          and native['baseSourceCommit'] == SOURCE and native['baseRecipeSHA256'] == RECIPE
+         and (not dual or (native['freshAuthority'] == fresh_authority and native['executingSourceCommit'] == execution_commit
+                           and native['executingRecipeSHA256'] == execution_recipe_sha
+                           and native['unchangedFinalizerAndSupplementalExecuted'] is True))
          and native['orchestrationManifestSHA256'] == manifest_sha
          and corpus['nativeValidationSHA256'] == evidence.inputs[common['continuationRoles']['nativeValidation']]['sha256']
          and set(native['importJobAllowanceClosures']) == set(imported), 'actual complete native validation report differs')
@@ -535,8 +622,8 @@ def common_closure(stage, baseline, gates):
              and type(row['finalAdmission']['jobElapsedSeconds']) in (int,float)
              and 0 <= row['finalAdmission']['jobElapsedSeconds'] <= 4200, 'actual post-settlement import allowance differs')
     old_command = Path(manifest['historicalOutput']).relative_to(Path(recipe['outputRoot'])).as_posix()
-    old_view = output_view(evidence, common['historicalOutputs'], old_command)
-    _g.verify_all_batch_traces(old_view, recipe, _h['evidence_capsule'].native_trace_view(old))
+    old_view = output_view(old_evidence, common['historicalOutputs'], old_command)
+    _g.verify_all_batch_traces(old_view, old_recipe, _h['evidence_capsule'].native_trace_view(old))
     _g.verify_all_batch_traces(evidence, recipe, _h['evidence_capsule'].native_trace_view(fresh))
     last = proofs[ordered[-1]['source_sha256']]
     supplemental = evidence.read('supplemental')
@@ -544,6 +631,7 @@ def common_closure(stage, baseline, gates):
     _h['complete_gates'].complete_gates(_g, evidence, initial, final, last, recipe, corpus, supplemental)
     evidence.close()
     _common_cache = {'owner':closure,'evidence':evidence,'pins':pins,'manifest':manifest,'recipe':recipe,
+        'oldEvidence':old_evidence,'historicalRecipe':old_recipe,'historicalBefore':old_before,'dual':dual,
         'initial':initial,'final':final,'before':before,'fresh':fresh,'old':old,'ordered':ordered,
         'proofs':proofs,'imports':imports,'native':native,'parent':parent,'oldCommand':old_command}
     return _common_cache
@@ -556,7 +644,7 @@ def verify_package(stage, baseline, item, gates, binding):
     need(_index['groups'][key]['binding'] == binding, 'page was not admitted by the explicit typed index')
     package, _ = _t.codec_package(stage, dict(item, codecException=binding))
     typed = package.get('continuation', {})
-    need(typed.get('schema') == PAGE_SCHEMA and typed.get('common') == _index['index']['common'], 'typed page/common join differs')
+    need(typed.get('schema') == (PAGE_SCHEMA.removesuffix('/1') + '/2' if common['dual'] else PAGE_SCHEMA) and typed.get('common') == _index['index']['common'], 'typed page/common join differs')
     need(package['kind'] == KIND and package['baselineIndexSHA256'] == _t.sha(baseline / 'index.json')
          and package['gateSettings'] == gates and package['gateSettingsSHA256'] == _t.digest(gates)
          and package['producerSource'] == package['generic']['sources']['corpus_producer.py'],
@@ -574,16 +662,19 @@ def verify_package(stage, baseline, item, gates, binding):
     need(package['generic']['outputRelativeRoot'] == (common['oldCommand'] if imported else
          Path(common['manifest']['freshOutput']).relative_to(Path(common['recipe']['outputRoot'])).as_posix()),
          'original/new captured worker command namespace differs')
+    expected_authority = _h['closed_prefix'].page_authority(common['manifest'], imported)
+    need(not common['dual'] or (typed.get('sourceAuthority') == package.get('sourceAuthority') == expected_authority),
+         'per-page package cannot choose origin/source authority')
     target = _t.secure(stage / 'bundle', item['target'])
     result = _h['native_reuse'].replay_page(_g, paths, inputs, package, proof, target, item, gates,
-        common['initial'], common['final'], common['before'],
+        common['initial'], common['final'], common['historicalBefore'] if imported else common['before'],
         _h['evidence_capsule'].native_trace_view(common['old'] if imported else common['fresh']),
-        bundle_root=stage / 'bundle')
+        bundle_root=stage / 'bundle', source_authority=expected_authority)
     need(result == common['native']['pages'][key], 'independent native replay differs from actual retained final report')
     if imported:
         need(result == common['imports'][key]['nativeReplay'], 'actual imported native replay differs')
     need(_t.codec_package(stage, dict(item, codecException=binding))[0] == package
          and _t.codec_inputs(stage, baseline, package) == paths, 'page capsule changed before/end')
     common['evidence'].close()
-    return {**result, 'releaseDispatch':'typed-continuation/1', 'ordinaryV3Acceptance':False,
+    return {**result, 'releaseDispatch':'typed-continuation/2' if common['dual'] else 'typed-continuation/1', 'ordinaryV3Acceptance':False,
             'historicalWholeRunAccepted':False, 'liveAcceptance':'PENDING'}

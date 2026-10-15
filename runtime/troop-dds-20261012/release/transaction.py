@@ -428,7 +428,7 @@ def continuation_consumer_sources():
 
 
 @contextlib.contextmanager
-def continuation_native_reader(source_root, source_bindings):
+def continuation_native_reader(source_root, source_bindings, *, expected_fresh_authority=None):
     """Capture exact committed factory bytes; factory owns one codec closure."""
     required = continuation_consumer_sources()
     if any(relative not in source_bindings for relative in required):
@@ -446,7 +446,8 @@ def continuation_native_reader(source_root, source_bindings):
     exec(compile(raw, str(path), 'exec'), module.__dict__)
     if module.source_relatives(REL) != required:
         raise RuntimeError('Typed continuation captured source inventory differs')
-    with module.captured_reader(sys.modules[__name__], source_root, source_bindings) as reader:
+    with module.captured_reader(sys.modules[__name__], source_root, source_bindings,
+                                expected_fresh_authority=expected_fresh_authority) as reader:
         yield reader
 
 
@@ -527,7 +528,8 @@ def check_assets(stage, plan, baseline):
         native_reader = None
         if continuation_binding is not None:
             native_reader = native_context.enter_context(continuation_native_reader(
-                stage / 'src', plan['sourceBindings']))
+                stage / 'src', plan['sourceBindings'],
+                expected_fresh_authority=continuation_binding.get('authority', {}).get('freshAuthority')))
             native_groups, native_files = native_reader.aggregate(stage, continuation_binding, mapping,
                                                                   plan['conversionMapping']['sha256'])
         elif native_binding is not None or any(r.get('corpusRepair') is not None for r in mapping['files']):

@@ -93,14 +93,112 @@ def _portable_inputs(t, raw_paths, raw_inputs, target_prefix, forbidden_targets=
     return portable_inputs, [copies[key] for key in sorted(copies)]
 
 
+
+_HISTORICAL_COMMIT = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
+_HISTORICAL_RECIPE = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
+_HISTORICAL_SOURCES = {
+    'block_codec.py': '895009f4af7698e00c1b283ed222c5f821a8f6a905ba8bf1901a73d2ad424a50',
+    'block_select.py': 'a5e10d369e4dba04e3a91acb3b4ed737f8c6744e42ea9df6707bf1fdeed4f568',
+    'corpus_engine.py': '92f4f28c94bddb25de728847bb56f222884b1f2dbabf6e5cb00ee71ae8105c43',
+    'corpus_producer.py': '7493baea943b8ac8eac18dbc62822a7d53a616255065c234e8c855055b849c07',
+    'corpus_repair.py': 'b96e49d20efded9a3beaffec643f8c3db8427d62d0841d40a103a310c7af8cfe',
+    'corpus_resource.py': '4c94b4614e1f5dede38b23ad633a89c6d26b5957328d5319294adbdc4e260764',
+    'pipeline.py': 'c1b223ba1a96ef3e7250795987875200d0dc26fc34a85507718e7d18ff89cb71',
+    'quality.py': '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'}
+_SUCCESSOR_SOURCES = frozenset({'corpus_producer.py', 'corpus_resource.py'})
+_FRESH_COMMIT = '36c60a0d219db9906a139c39e09423a251f0a151'
+_FRESH_SOURCES = {**_HISTORICAL_SOURCES,
+    'corpus_producer.py': '39ca55b569e60c74075b8cccda646e4c194ebb0fce8a977064313ffc2da8e6ef',
+    'corpus_resource.py': '558c3de90bf44549b98c0ee4540dba5f19cecfe279f4bd73d6b9ad25bd22067a'}
+
+
+def _source_authority(t, raw_paths, raw_inputs, raw_package, expected, field):
+    """Validate caller-selected authority declarations; do not choose or read one.
+
+    The trusted caller derives expected from independently admitted manifest
+    membership. Equality here does not validate the actual export receipt body;
+    the separate locked-byte continuation reader owns that semantic check.
+    """
+    _require(type(expected) is dict and set(expected) == {
+        'origin', 'sourceCommit', 'recipeSHA256', 'sourceBindings', 'sourceExport'},
+        'exact independently selected source authority required')
+    origin, bindings, export = expected['origin'], expected['sourceBindings'], expected['sourceExport']
+    _require(type(origin) is str and origin in ('historical', 'fresh')
+             and type(expected['sourceCommit']) is str
+             and re.fullmatch('[0-9a-f]{40}', expected['sourceCommit']) is not None
+             and expected['sourceCommit'] != '0' * 40
+             and _hash(expected['recipeSHA256'])
+             and expected['recipeSHA256'] != '0' * 64,
+             'non-null exact authority identity required')
+    _require(type(bindings) is dict and set(bindings) == set(_HISTORICAL_SOURCES)
+             and all(_hash(value) and value != '0' * 64 for value in bindings.values()),
+             'exact eight-source authority map required')
+    if origin == 'historical':
+        _require(expected['sourceCommit'] == _HISTORICAL_COMMIT
+                 and expected['recipeSHA256'] == _HISTORICAL_RECIPE
+                 and bindings == _HISTORICAL_SOURCES,
+                 'historical source69 authority differs')
+    else:
+        _require(expected['sourceCommit'] == _FRESH_COMMIT
+                 and expected['recipeSHA256'] != _HISTORICAL_RECIPE
+                 and bindings == _FRESH_SOURCES,
+                 'fresh authority differs from exact reviewed commit/source identities')
+    _require(type(export) is dict and set(export) == {'path', 'sha256', 'bytes'}
+             and type(export['path']) is str and _hash(export['sha256'])
+             and export['sha256'] != '0' * 64 and type(export['bytes']) is int
+             and 0 < export['bytes'] <= 64 * 1024 ** 2,
+             'exact non-null source export receipt reference required')
+    _source_path(export['path'])
+    _require(type(raw_paths) is dict and type(raw_inputs) is dict
+             and raw_package.get(field) == expected,
+             'raw declaration differs from independently selected source authority')
+    generic = raw_package['generic']
+    sources, export_role = generic.get('sources'), generic.get('sourceExport')
+    _require(type(sources) is dict and set(sources) == set(bindings)
+             and all(type(role) is str and role in raw_inputs for role in sources.values())
+             and len(set(sources.values())) == len(bindings)
+             and type(export_role) is str and export_role in raw_inputs
+             and export_role in raw_paths and export_role not in sources.values(),
+             'exact raw source/export receipt roles required')
+    receipt = raw_inputs[export_role]
+    _require(type(receipt) is dict and receipt.get('basis') == 'proof-evidence'
+             and type(receipt.get('source')) is str
+             and receipt['source'].startswith('evidence/codec/')
+             and receipt.get('sha256') == export['sha256']
+             and type(receipt.get('bytes')) is int and receipt['bytes'] == export['bytes']
+             and _source_path(raw_paths[export_role]) == _source_path(export['path']),
+             'actual raw export receipt descriptor/path differs')
+    for filename, role in sources.items():
+        row = raw_inputs[role]
+        _require(type(row) is dict and row.get('sha256') == bindings[filename],
+                 'actual raw executed-source identity differs: ' + filename)
+        member = t.REL + '/conversion/' + filename
+        if origin == 'historical' and filename in _SUCCESSOR_SOURCES:
+            _require(row.get('basis') == 'proof-evidence'
+                     and type(row.get('source')) is str
+                     and row['source'].startswith('evidence/codec/')
+                     and row.get('historicalSourceExport') == {
+                         'sourceCommit': _HISTORICAL_COMMIT,
+                         'receiptSHA256': export['sha256'], 'member': member},
+                     'historical producer/resource export provenance differs: ' + filename)
+        else:
+            _require(row.get('basis') == 'source-export' and row.get('source') == member
+                     and 'historicalSourceExport' not in row,
+                     'actual source-export member differs: ' + filename)
+
+
 def portable_capsule(t, raw_paths, raw_inputs, raw_package, item,
-                     baseline_index_sha, gates, common_ref, target_prefix):
+                     baseline_index_sha, gates, common_ref, target_prefix, *,
+                     expected_authority=None):
     """Return an unmaterialized codec package and exact immutable copy plan.
 
     common_ref is exactly {source, sha256, bytes}, under evidence/codec/. The
     caller is responsible for supplying and separately copying that real common
     envelope. copy_declarations contain {path, source, sha256, bytes}; path is the
     unchanged absolute raw source, source is its exact relative artifact target.
+    expected_authority is an optional trusted, independently chosen tuple. Its
+    absence preserves the strict source69 /1 route. Its presence selects /2 and
+    must match raw sourceAuthority, eight source roles and the export receipt.
     Only identical raw path/hash/length references may deduplicate. Every proof
     input receives a deterministic private-path SHA suffix, stable across page
     and common subsets; no original identity is collapsed or rewritten.
@@ -116,10 +214,14 @@ def portable_capsule(t, raw_paths, raw_inputs, raw_package, item,
     _require(isinstance(producer_role, str) and type(raw_inputs) is dict
              and producer_role in raw_inputs, 'actual raw producer role absent')
     producer_input = raw_inputs[producer_role]
-    _require(type(producer_input) is dict and producer_input.get('basis') == 'source-export'
-             and producer_input.get('source') == t.REL + '/conversion/corpus_producer.py'
-             and producer_input.get('sha256') == '7493baea943b8ac8eac18dbc62822a7d53a616255065c234e8c855055b849c07',
-             'fixed source69 producer role differs')
+    if expected_authority is None:
+        _require(type(producer_input) is dict and producer_input.get('basis') == 'source-export'
+                 and producer_input.get('source') == t.REL + '/conversion/corpus_producer.py'
+                 and producer_input.get('sha256') == '7493baea943b8ac8eac18dbc62822a7d53a616255065c234e8c855055b849c07',
+                 'fixed source69 producer role differs')
+    else:
+        _source_authority(t, raw_paths, raw_inputs, raw_package,
+                          expected_authority, 'sourceAuthority')
     _require('producerSource' not in raw_package or raw_package['producerSource'] == producer_role,
              'top-level producer source role drifts from actual raw source')
     _require(type(item) is dict and item.get('role') in ('colour', 'mask', 'white-companion')
@@ -153,6 +255,9 @@ def portable_capsule(t, raw_paths, raw_inputs, raw_package, item,
     package['continuation'] = {'schema': 'troop_dds_continuation_page_portable/1',
         'common': copy.deepcopy(common_ref), 'historicalWholeRunAccepted': False,
         'ordinaryV3Acceptance': False}
+    if expected_authority is not None:
+        package['continuation']['schema'] = 'troop_dds_continuation_page_portable/2'
+        package['continuation']['sourceAuthority'] = copy.deepcopy(expected_authority)
     # All generic roles, logical output names, private command roots and actual
     # source/dependency correspondence keys retain their original values.
     _require(package['generic'] == raw_package['generic']
@@ -165,21 +270,31 @@ def portable_capsule(t, raw_paths, raw_inputs, raw_package, item,
     return package, copies
 
 
-def portable_common(t, raw_paths, raw_inputs, raw_common, target_prefix):
+def portable_common(t, raw_paths, raw_inputs, raw_common, target_prefix, *,
+                    expected_fresh_authority=None):
     """Return unmaterialized common metadata; no closure document is invented.
 
     The caller supplies all seven continuationRoles and the separate original
     privatePathRoles, historicalOutputs and importCertificates maps. This helper
-    validates references and portability only. The continuation reader owns
+    validates references and portability only. An explicitly supplied trusted
+    expected_fresh_authority selects /2 and must equal raw freshAuthority; None
+    retains the original /1 route. The continuation reader owns
     their exact semantic/source/resource/certificate checks after materialization.
     """
     schema = 'troop_dds_continuation_common_evidence/1'
+    if expected_fresh_authority is not None:
+        schema = 'troop_dds_continuation_common_evidence/2'
     _require(type(raw_common) is dict and type(raw_inputs) is dict
              and raw_common.get('namedInputs') == raw_inputs
              and raw_common.get('kind') == 'corpus-native-bc7-repair'
              and type(raw_common.get('generic')) is dict
              and ('schema' not in raw_common or raw_common['schema'] == schema),
              'explicit raw common native capsule required')
+    if expected_fresh_authority is not None:
+        _source_authority(t, raw_paths, raw_inputs, raw_common,
+                          expected_fresh_authority, 'freshAuthority')
+        _require(expected_fresh_authority['origin'] == 'fresh',
+                 'common v2 requires independently selected fresh authority')
     required_roles = {'manifest', 'nativeValidation', 'innerClosure', 'historicalSourceClosure',
                       'parentCertificate', 'registryAudit', 'parentAdmission'}
     roles = raw_common.get('continuationRoles')

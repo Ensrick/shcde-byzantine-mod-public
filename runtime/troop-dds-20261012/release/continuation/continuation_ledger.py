@@ -23,7 +23,8 @@ def ledger_type(resource, manifest_sha256):
         def admit(self, phase, logical, files, directories=0, job=None, stage=None, batch=None):
             require = resource.require
             integer = resource.integer
-            require(self.active is None and not self.closed and self.cache_tail is None,
+            require(self.active is None and not self.closed and self.cache_tail is None
+                    and getattr(self, 'cache_anchor_pending', None) is None,
                     'Only one serial active batch/stage lease permitted')
             scoped = phase in ('fit_stage_open', 'fit_batch', 'fit_stage_close')
             require(phase in ('shared_tree', 'job_setup_official', 'frame_gate', 'page_publish', 'checkpoint', 'finalizer', 'import_page')

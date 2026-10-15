@@ -8,7 +8,7 @@ import zipfile
 from closed_prefix import require, relative, path_key, RECIPE_SHA
 
 
-def capsule(guard, state, output, resource, proof, *, art_inventory, before_path, command_output=None, extra_outputs=None):
+def capsule(guard, state, output, resource, proof, *, art_inventory, before_path, command_output=None, extra_outputs=None, source_authority=None):
     t = guard.t
     paths, inputs, by_path = {}, {}, {}
     def add(path, sha=None, basis='proof-evidence', source=None):
@@ -33,7 +33,13 @@ def capsule(guard, state, output, resource, proof, *, art_inventory, before_path
     source_names = {}
     for filename, path in state['source_paths'].items():
         name = add(path, state['recipe']['sourceBindings'][filename])
-        inputs[name].update(basis='source-export', source=t.REL + '/conversion/' + filename)
+        if source_authority is not None and source_authority['origin'] == 'historical' and filename in ('corpus_producer.py', 'corpus_resource.py'):
+            inputs[name].update(basis='proof-evidence', historicalSourceExport={
+                'sourceCommit': source_authority['sourceCommit'],
+                'receiptSHA256': source_authority['sourceExport']['sha256'],
+                'member': t.REL + '/conversion/' + filename})
+        else:
+            inputs[name].update(basis='source-export', source=t.REL + '/conversion/' + filename)
         source_names[filename] = name
     contexts = {}
     for path, sha in state['records'].items():
@@ -43,7 +49,7 @@ def capsule(guard, state, output, resource, proof, *, art_inventory, before_path
     recipe_inputs = {name: add(path, state['recipe']['namedInputs'][name]['sha256'])
                      for name, path in state['named'].items()}
     inputs[recipe_inputs['baselineIndex']].update(basis='baseline-index', source='index.json')
-    recipe_name = add(state['recipe_path'], RECIPE_SHA)
+    recipe_name = add(state['recipe_path'], RECIPE_SHA if source_authority is None else source_authority['recipeSHA256'])
     build_path = Path(state['recipe']['fitter']['buildReceipt'])
     build_name = add(build_path, state['recipe']['fitter']['buildReceiptSHA256'])
     build = t.codec_read(build_path)
@@ -109,9 +115,15 @@ def capsule(guard, state, output, resource, proof, *, art_inventory, before_path
         'fitterInputs': fitter_inputs, 'contexts': contexts, 'outputs': outputs,
         'initialOptions': initial_options, 'jobPrefix': 'jobs/' + proof['source']['sha256'],
         'outputRelativeRoot': Path(command_output or output).relative_to(Path(state['recipe']['outputRoot'])).as_posix()}
+    if source_authority is not None:
+        export = source_authority['sourceExport']
+        generic['sourceExport'] = add(export['path'], export['sha256'])
+        require(inputs[generic['sourceExport']]['bytes'] == export['bytes'], 'source export receipt exact length')
     package = {'kind': guard.KIND, 'generic': generic, 'namedInputs': inputs,
         'producerProof': proof_name, 'baselineIndexSHA256': state['recipe']['namedInputs']['baselineIndex']['sha256'],
         'dependencyInputs': {proof_name: dependencies}, 'bindingInputs': {proof_name: binding_inputs}}
+    if source_authority is not None:
+        package['sourceAuthority'] = source_authority
     return paths, inputs, package
 
 
