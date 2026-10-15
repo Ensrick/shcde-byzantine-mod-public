@@ -1,0 +1,59 @@
+{
+  "status": "RED original one-pose-sized camera",
+  "cropped_native_frames": [
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70,
+    72
+  ],
+  "preserved": [
+    {
+      "path": "art/cataphract/production/r115/downward_current/render_receipt.json",
+      "copy": "art/cataphract/production/r115/downward_current/_work/framing_B/render_receipt.json",
+      "sha256": "de5f909fa15a3683d2e6061ed81ec22522f904bf34bd04607bb55ace70ce3e70"
+    },
+    {
+      "path": "art/cataphract/production/r115/downward_current/media_receipt.json",
+      "copy": "art/cataphract/production/r115/downward_current/_work/framing_B/media_receipt.json",
+      "sha256": "dfaa13af8f5268448089cdee3fe74d4d244458062fb472edec6ce774712adc92"
+    },
+    {
+      "path": "art/cataphract/production/r115/downward_current/audit_delivery.py",
+      "copy": "art/cataphract/production/r115/downward_current/_work/framing_B/audit_delivery.py",
+      "sha256": "1c3cb5f8a1c698143ec0d3014f7af6a58fc8a373bf4125fa5789ce0836c28a69"
+    },
+    {
+      "path": "art/cataphract/production/r115/downward_current/check_render.py",
+      "copy": "art/cataphract/production/r115/downward_current/_work/framing_B/check_render.py",
+      "sha256": "01d7a2cf08c6cc9b6f58372f80fe2c4801f9fbf273a7471095efbdf241a30483"
+    }
+  ],
+  "scene_unchanged": true,
+  "candidate_GREEN": {
+    "minimum_margin_px": 43,
+    "full_horse_phases": 51,
+    "source_sha256": "1480270fb15a2a0c314ec1e3f850430e060f813cbfea5043d81732de0368a34b",
+    "geometry_or_motion_changed": false
+  }
+}

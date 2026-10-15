@@ -15,17 +15,28 @@
     "D_preview": "REPORTED DEFECT; original D/source/media preserved. Upper collar had hip-only fallback skin inherited from the original scale outfit transfer",
     "current_candidate_F": "037d94bca52f57c8049156a63540e5a504e71261a17b1adba7f432b084ecd53a; complete27-vertex upper skin islands rebound to chest; original entry/hand/cuffs/actions/materials/physics preserved",
     "saved_checks": "201 half-phase samples, affected edge stretch42.58x to1.224x, unchanged evaluated region exact; complete material review in shoulder_follow. Author verdict pending",
-    "evidence": "shoulder_follow/README.md; shoulder_follow/INCIDENT.md; shoulder_follow/checks.json"
+    "evidence": "shoulder_follow/README.md; shoulder_follow/INCIDENT.md; shoulder_follow/checks.json",
+    "author_verdict": "Accepted within shown forward clasp C,2026-10-14; clasp_seating/author_approval.json. Original failure/trial history retained."
   },
   "clasp_review": {
     "author_feedback": "Oh I see, the claps for the clock are resting oddly on teh armor. / Seems mostly fixed, but it's not resting flat",
-    "approval_scope": "Remaining clasp correction requested; no blanket forward-source or live-game approval inferred",
+    "approval_scope": "Shown forward C source fitting/shoulder/clasp3D-approved; other action transfers and whole-unit installation/acceptance remain separate.",
     "current_candidate_C": "d1f907d30e2a3ce805f8a03623e9987859569a5b702af9ff56a87e49927e87fd;64mm face retained, depth12mm to4mm, own local surface-follow action from49 actual armor anchors",
     "preservation": "F shoulder correction and every other mesh/material/UV/original action/rig/fist/cuff/horse/cloth/plume retained",
-    "checks_and_review": "401 saved quarter-frame contacts, zero actual triangle crossings; native three-view complete material self-review. Finite back gaps3.20..16.06mm over curved armor disclosed. Author C verdict pending",
+    "checks_and_review": "401 saved quarter-frame contacts, zero triangle crossings; complete native three-view review. Shown C approved, see author_approval.json.",
     "evidence": "clasp_seating/README.md; clasp_seating/checks.json; clasp_seating/self_review.json; clasp_seating/clasp_before_after.jpg",
     "author_verdict": "3D-APPROVED shown C2026-10-14; author Great, what next; clasp_seating/author_approval.json"
   },
-  "next": "Propagate approved fitting/source appearance one action at a time, starting downward lance. Complete all-facing sprites/native playback and first one-appearance/both-weapons game test; variants later, installation/live acceptance still pending.",
-  "author_game_acceptance": "PENDING"
+  "next": "Author review of current-downward fitting B, then remaining action-source consistency and complete native-source sprites/playback for first one-appearance/both-weapons game test. Full cosmetic variants follow first test. Installation/live acceptance pending.",
+  "author_game_acceptance": "PENDING",
+  "downward_review": {
+    "status": "SELF-REVIEWED current-fitting B; author verdict pending",
+    "scene": "art/cataphract/production/r115/downward_current/_work/Cataphract_Downward_Current_B.blend",
+    "sha256": "1480270fb15a2a0c314ec1e3f850430e060f813cbfea5043d81732de0368a34b",
+    "evidence": "downward_current/README.md; self_review.json; INCIDENT.md; checks.json; media_receipt.json",
+    "original_motion": "R94/R105C complete downward attack/recovery/horse/cloth retained; no retiming or new pose",
+    "scope": "Exact compatible source-local cuff/shoulder/helmet transfer plus independently refitted4mm clasp and measured2mm seating allowance",
+    "saved_result": "401-quarter-frame source/contact pass,201-half-phase wrist/collar pass, full native-time three-view material self-review",
+    "author_verdict": "PENDING; do not add to approved_action_sources until actual review"
+  }
 }

@@ -1,0 +1,143 @@
+{
+  "status": "SELF-REVIEWED; author verdict pending",
+  "reviewer": "Codex primary agent; not independent review",
+  "date": "2026-10-14",
+  "scene": "art/cataphract/production/r115/downward_current/_work/Cataphract_Downward_Current_B.blend",
+  "scene_sha256": "1480270fb15a2a0c314ec1e3f850430e060f813cbfea5043d81732de0368a34b",
+  "actual_complete_review": {
+    "opened_all_nine_decoded_pages": [
+      {
+        "path": "art/cataphract/production/r115/downward_current/front_arms_decoded_00.jpg",
+        "sha256": "068440fec7640fe029eca08b3ea01867b8ed2c18b2463ded33a4c0409fd387b6",
+        "view": "front_arms",
+        "decoded_indices": [
+          0,
+          17
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/front_arms_decoded_18.jpg",
+        "sha256": "872083ee399e065facac6a130daa3bbc3fb08d51c53cd447f89ea5f3de955fe7",
+        "view": "front_arms",
+        "decoded_indices": [
+          18,
+          35
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/front_arms_decoded_36.jpg",
+        "sha256": "61832e4f21cb80cc45f5de37bd0444d9a788bcc3859991a27f7dd4ef9950f19c",
+        "view": "front_arms",
+        "decoded_indices": [
+          36,
+          50
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/clasp_decoded_00.jpg",
+        "sha256": "8c3a7896a83b6ae4d17f2538bc8e25fbc1648f98aea76aa5d053f26804feeb9e",
+        "view": "clasp",
+        "decoded_indices": [
+          0,
+          17
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/clasp_decoded_18.jpg",
+        "sha256": "9ded60f0fba5807b9ff82c080b89cb9d62633d45540c502c8901fcd08cb8fa51",
+        "view": "clasp",
+        "decoded_indices": [
+          18,
+          35
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/clasp_decoded_36.jpg",
+        "sha256": "4497308cd2a29b4bb6a04f03c1aa6e8250b723d3c7425dabdcfd38d66472ede5",
+        "view": "clasp",
+        "decoded_indices": [
+          36,
+          50
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/quarter_full_decoded_00.jpg",
+        "sha256": "8306c8023f064ed64373011ea6886daa4f10f3a12fd8c0a2c70e7a080cb3eee3",
+        "view": "quarter_full",
+        "decoded_indices": [
+          0,
+          17
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/quarter_full_decoded_18.jpg",
+        "sha256": "8b91fbd8d8029d6d12c07b215b5ee286ce3ef5cd20b05a3f25506f0905d80562",
+        "view": "quarter_full",
+        "decoded_indices": [
+          18,
+          35
+        ]
+      },
+      {
+        "path": "art/cataphract/production/r115/downward_current/quarter_full_decoded_36.jpg",
+        "sha256": "ff566065e4ee39e7cc80a9ffc6b0cfe6152949ede2d6c633ac9441518ef0c802",
+        "view": "quarter_full",
+        "decoded_indices": [
+          36,
+          50
+        ]
+      }
+    ],
+    "phases_per_view": 51,
+    "views": [
+      "front arms/held equipment",
+      "quarter full horse and entire lance",
+      "shoulder/clasp close-up"
+    ],
+    "source_time_seconds": 2.5,
+    "decoded_movie_frames": 150,
+    "native_endpoints": 3,
+    "additional_opened_raw_images": [
+      "quarter/000.png",
+      "front_arms/026.png",
+      "clasp/066.png",
+      "whole_fitted_B/040.png"
+    ]
+  },
+  "observations": [
+    "Original complete downward thrust and recovery retained; no new timing or hand/finger pose.",
+    "Cuffs stay joined to the original glove surfaces in front views; shoulder trim follows the turning chest.",
+    "Clasp remains shallow and follows the local armor surface through lean and recovery; gold reflections retained.",
+    "Full-horse fixed camera includes the lance tip and butt throughout the action; original horse/cape/plume motion retained.",
+    "Shield follows the original corrected forearm motion. This review is one existing teardrop/steel-scale appearance, not all future shields."
+  ],
+  "actual_saved_checks": {
+    "quarter_frame_samples": 401,
+    "clasp_torso_triangle_pairs_max": 0,
+    "back_clearance_sample_range_m": [
+      0.0005436435828439631,
+      0.02349098618095024
+    ],
+    "unchanged_body_error_m": 0.0,
+    "clasp_transform_readback_error": 5.037621296777317e-07,
+    "wrist_outer_rim_to_original_hand_max_m": {
+      "l": 0.006025206763297319,
+      "r": 0.00761116947978735
+    },
+    "collar_edges": 91,
+    "collar_maximum_edge_ratio": 1.2006911720448372,
+    "full_horse_minimum_frame_margin_px": 43
+  },
+  "retained_failures": [
+    "A actual contacts13pairs; _work/failure_A and contact_diagnosis.json. B same saved gate0pairs.",
+    "Original full-horse camera crops the lance at reach; framing_regression.json and all original media retained. Full-action camera passes43px minimum margin.",
+    "First camera helper tried unavailable Blender PIL; exact script/log retained. Corrected to native image reads; no dependency install."
+  ],
+  "limits": [
+    "Finite native contacts/strain and explicit preservation, not continuous collision or universal anatomy proof.",
+    "Rigid disk over curved engraved armor retains finite gaps0.54..23.49mm at actual back samples; not a claim of zero-gap flushness.",
+    "Original hand coordinates and deform weights preserved;80 non-deforming visibility entries intentionally follow approved C.",
+    "Author current-downward verdict, remaining source propagation, sprite banks/playback and complete first test installation remain open."
+  ],
+  "game_installation": "UNCHANGED; no game launch or desktop interaction"
+}
