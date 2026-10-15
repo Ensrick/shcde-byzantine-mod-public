@@ -1,0 +1,96 @@
+{
+  "Tool": "AbiCheck/1",
+  "CheckedAtUtc": "2026-10-15T00:26:10.4983794Z",
+  "GamePath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "SeDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\000shcdese",
+  "SeVersion": "2.14.1.0",
+  "SeSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "BaselineSeDir": null,
+  "BaselineSeVersion": null,
+  "NativeDll": "Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll",
+  "NativeSha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "SeHookPatterns": 370,
+  "SeHookMatches": 370,
+  "Summary": {
+    "Targets": 1,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 0
+  },
+  "Plugins": [
+    {
+      "Path": "<user>\\source\\repos\\shcde-byzantine-mod\\runtime\\border-rider-actions\\correction_r164\\_work\\committed_checked\\committed\\runtime\\border-rider-actions\\bin\\Release\\net481\\ByzantineBorderRiderActions.dll",
+      "Sha256": "092ED08C2AE606EE3901E93E5F2CE77F74B1B9020C7D861A000E8A43FC42B269",
+      "Assembly": "ByzantineBorderRiderActions 0.1.2.0",
+      "Status": "OK",
+      "NativeSites": 0,
+      "References": [
+        {
+          "Name": "mscorlib",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "System.Core",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.Core.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.CoreModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "BepInEx",
+          "Version": "5.4.23.5",
+          "Resolved": "BepInEx/core/BepInEx.dll",
+          "ResolvedVersion": "5.4.23.5",
+          "Note": null
+        },
+        {
+          "Name": "MonoMod.RuntimeDetour",
+          "Version": "22.1.29.1",
+          "Resolved": "BepInEx/core/MonoMod.RuntimeDetour.dll",
+          "ResolvedVersion": "22.1.29.1",
+          "Note": null
+        },
+        {
+          "Name": "Assembly-CSharp",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "SHCDESE",
+          "Version": "2.14.1.0",
+          "Resolved": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "ResolvedVersion": "2.14.1.0",
+          "Note": null
+        },
+        {
+          "Name": "System",
+          "Version": "4.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/System.dll",
+          "ResolvedVersion": "4.0.0.0",
+          "Note": null
+        },
+        {
+          "Name": "UnityEngine.ImageConversionModule",
+          "Version": "0.0.0.0",
+          "Resolved": "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll",
+          "ResolvedVersion": "0.0.0.0",
+          "Note": null
+        }
+      ],
+      "Errors": [],
+      "Warnings": []
+    }
+  ]
+}

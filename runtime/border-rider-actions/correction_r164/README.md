@@ -5,6 +5,13 @@ approved the displayed R163 non-shooting equipment/actions, then requested this
 timing/layer step. Exact art verdict is in
 `art/border_rider/review/other_actions_check_r163/approval.json`.
 
+Committed verification: source `16d9c4a60fe231ed0af1e8df45c24d7e883ba77b`,
+candidate 0.1.2, warning-free build and candidate native ABI PASS. The isolated
+committed export passed 26,057 routing/contract/atlas assertions, 43 production
+lifecycle checks, four actual-atlas regressions and four incomplete-release
+refusals. All 29 frozen scene hashes and 180 actual installed files remained
+unchanged. Exact receipts and boundaries: [VERIFICATION.json](VERIFICATION.json).
+
 ## Preserved evidence and reproduced failures
 
 `capture.json` inventories the actual installed 0.1.1 component and the latest

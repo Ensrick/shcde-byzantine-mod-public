@@ -1,0 +1,32 @@
+{
+  "schema": "border-rider-r164-source-build/1",
+  "source_commit": "16d9c4a60fe231ed0af1e8df45c24d7e883ba77b",
+  "checked_utc": "2026-10-15T00:26:11.755467+00:00",
+  "version": "0.1.2",
+  "dll_sha256": "092ed08c2ae606ee3901e93e5f2ce77f74b1b9020c7d861a000e8a43fc42b269",
+  "reference_hashes": {
+    "BepInEx/plugins/000shcdese/SHCDESE.dll": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+    "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+    "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+    "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+    "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.dll": "6abba25864b843149b594c7831dbf5eb7afe87c55d5112a4739ca4da09b91280",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll": "e468e19789d608b41e2c7fe4f367c7082fece7d1883f568e75870f6c5384cc86",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll": "1fe9119a493265849938f734e384a7a63cf6b8c75ed20c43c742feb601eba8ed",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll": "98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648"
+  },
+  "currency": "currency.json",
+  "checks": [
+    "metadata.txt",
+    "contracts.txt",
+    "lifecycle.txt",
+    "actual-atlas.txt",
+    "playback.txt",
+    "release-gate.txt",
+    "abi.json"
+  ],
+  "installed": false,
+  "full_art_bank": false,
+  "boundary": "Committed source build/actual metadata/simulated lifecycle/native pilot. Contract fixture uses historical other tracks and a fresh explicitly test-only Preview pin; no release marker, installation, live activation or pixel acceptance."
+}
