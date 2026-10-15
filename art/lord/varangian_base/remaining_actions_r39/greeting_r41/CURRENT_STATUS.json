@@ -1,8 +1,8 @@
 {
   "schema": "lord_greeting_current_status/2",
   "template": true,
-  "status": "PROPOSED_COMPLETE_3D_GREETING_PREVIEW; AUTHOR_PENDING",
-  "stage": "THREE_VIEW_PREVIEW_READY_FOR_AUTHOR_REVIEW",
+  "status": "AUTHOR_SUITABLE_FOR_IDLE; GREETING_OPEN_AWAITING_NATIVE_COMPARISON",
+  "stage": "NATIVE_LORD_GREETING_COMPARISON_REQUESTED",
   "updated_utc": "2026-10-15T05:13:25.763946+00:00",
   "source_commits": {
     "motion": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
@@ -236,10 +236,14 @@
     }
   },
   "author_review": {
-    "status": "PENDING; UNACCEPTED",
-    "report": null,
+    "status": "AUTHOR_SUITABLE_FOR_IDLE; GREETING_NOT_ACCEPTED",
+    "report": "art/lord/varangian_base/remaining_actions_r39/greeting_r41/author_verdict_2026-10-15.json",
     "accepted": false,
-    "question": "Does the restrained torso/head address communicate greeting clearly enough, and does the cloak move naturally?"
+    "classification": "SUITABLE_FOR_IDLE",
+    "greeting_accepted": false,
+    "idle_assignment_approved": false,
+    "quote": "This animation is best for an idle, let me see a preview of greetings for the Crusader, Arabian and Bedouin Lords. I need to compare our animations with the ones from the game.",
+    "next": "Compare native Crusader, Arabian and Bedouin Lord greetings; preserve this candidate pending actual idle assignment/review."
   },
   "history": {
     "previous_tracker_bytes": {
@@ -278,8 +282,8 @@
   "export_ready": false,
   "installed": false,
   "next": [
-    "Show the completed three-angle movie and obtain the author verdict.",
-    "Keep native game timing, sprites, integration, export and installation separate/open."
+    "Preview native Crusader, Arabian and Bedouin Lord greetings for direct comparison.",
+    "Preserve R41 as idle-suitable; actual idle assignment/review remains pending, with no automatic runtime/export/install change."
   ],
   "git_local_recovery": {
     "scope": "repository-local Git only",

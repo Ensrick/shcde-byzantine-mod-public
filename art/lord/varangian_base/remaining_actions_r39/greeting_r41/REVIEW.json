@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_final_review/1",
   "template": true,
-  "status": "PROPOSED_COMPLETE_3D_GREETING_PREVIEW; AUTHOR_PENDING",
+  "status": "AUTHOR_SUITABLE_FOR_IDLE; GREETING_OPEN_AWAITING_NATIVE_COMPARISON",
   "source_commit": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
   "title": "Lord greeting",
   "requested_result": "A restrained address/nod with both hands kept on the mace, followed by the original carry pose.",
@@ -209,17 +209,21 @@
       "No sprite/eight-facing/native game cadence or in-game acceptance."
     ]
   },
-  "review_prompt": "Judge the greeting readability and cape weight/motion. Both hands intentionally keep the approved mace carry; check retained gold/purple appearance, cloak continuity and return to the original carry. The reviewers used chronological images, not real-time playback.",
+  "review_prompt": "Compare the native Crusader, Arabian and Bedouin Lord greetings before choosing the next greeting motion. Retain this R41 motion as an idle-suitable candidate without automatic assignment or installation.",
   "author_review": {
-    "status": "PENDING; UNACCEPTED",
-    "report": null,
+    "status": "AUTHOR_SUITABLE_FOR_IDLE; GREETING_NOT_ACCEPTED",
+    "report": "art/lord/varangian_base/remaining_actions_r39/greeting_r41/author_verdict_2026-10-15.json",
     "accepted": false,
-    "question": "Does the restrained torso/head address communicate greeting clearly enough, and does the cloak move naturally?"
+    "classification": "SUITABLE_FOR_IDLE",
+    "greeting_accepted": false,
+    "idle_assignment_approved": false,
+    "quote": "This animation is best for an idle, let me see a preview of greetings for the Crusader, Arabian and Bedouin Lords. I need to compare our animations with the ones from the game.",
+    "next": "Compare native Crusader, Arabian and Bedouin Lord greetings; preserve this candidate pending actual idle assignment/review."
   },
   "scope": "Reviewable 3D greeting preview on the preserved current model and paired carry. Root/peer image review does not establish real-time playback, continuous contact clearance, source certification, native game cadence or author acceptance.",
   "validation_source_commit": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
   "user_directive": "Keep everything running; wait for memory.",
-  "readiness_note": "All actual 3D greeting actor, fresh cloth, scoped saved audit and three-view preview work is complete. Root and media-peer reviewed all chronological image sequences. Author verdict remains pending; the gesture is deliberately subtle and may read as idle.",
+  "readiness_note": "Author classifies the shown R41 motion as suitable for idle; greeting is not accepted. Preserve the candidate and every technical receipt. Next request is native Crusader/Arabian/Bedouin Lord greetings for comparison; actual idle assignment/review is not approved.",
   "motion_source_checkpoint": "a3c0a06adc3b5b15d4c5d8643b933a458e4a992b",
   "runtime_selection_enabled": false,
   "completed_vs_pending": {
@@ -244,7 +248,7 @@
     "exact_joins": 13,
     "pending_native_indices": [],
     "full_actor_complete": true,
-    "next": "Present the complete subtle greeting for author review. The source checkpoint and committed-blob restore are complete; native game timing/export/install remain separate/open."
+    "next": "Greeting remains open: preview native Crusader, Arabian and Bedouin Lord greetings for comparison. Preserve R41 as idle-suitable; actual idle assignment/review, native timing/export/install remain separate/unapproved."
   },
   "author_accepted": false,
   "export_ready": false,

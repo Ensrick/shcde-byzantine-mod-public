@@ -1,0 +1,38 @@
+{
+  "schema": "original_lord_greeting_comparison/1",
+  "date": "2026-10-15",
+  "status": "COMPLETE_OFFLINE_NATIVE_REFERENCE_PREVIEW",
+  "movie": "D:\\CodexArtWork\\Lord_Native_Greeting_Comparison\\reference\\Native_Lord_Greetings.mp4",
+  "movie_sha256": "86d6e338a80e74ae2be2c3683cb4483385675e8a65da2b8cc3b2aacd9268eda3",
+  "preview_receipt_sha256": "f299166c2f407b96c56021a3ee7029c27eb70d1fab381fedf5c7216c7c0912ae",
+  "extraction_receipt_sha256": "a6331e9471393e2bef9a13ef9e2d22d64cc2596ae45a9eae00cedcf90cfd9234",
+  "source_recipe_sha256": "f878a1ac9dfd905ffcedd362a4b03a8813e1bcf7c6ef4e1df0f9a872a7fa9731",
+  "native_DLL_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "native_asset_sha256": "9567ebdce10ef16baf12cf49a9cbdfa064d6b159cdbf3b2d180ea6d04c79730a",
+  "typed_original_sprites": 1152,
+  "native_greeting_orders": 5,
+  "native_table_entries": 488,
+  "nominal_duration_seconds": 48.8,
+  "video_frames": 1464,
+  "video_fps": 30,
+  "facings": [
+    3,
+    1
+  ],
+  "columns": [
+    "Crusader",
+    "Arabian",
+    "Bedouin"
+  ],
+  "visual_review": "Opened three48phase front sheets, neutral8facing sheet, two composite source stills and actual encoded movie frames at1,8,30s. No real-time playback claim.",
+  "author_verdict": "R41 motion suitable for idle; greeting not accepted. Existing model/motion unchanged.",
+  "limitations": [
+    "Base asset palette; no runtime team-color shader.",
+    "Nominal native table timing, not a live game capture.",
+    "Five alternative native play orders shown consecutively for comparison."
+  ],
+  "game_launches": 0,
+  "game_writes": 0,
+  "Blender_launches": 0,
+  "other_jobs_interrupted": false
+}

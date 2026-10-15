@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_current/1",
   "template": true,
-  "status": "PROPOSED_COMPLETE_3D_GREETING_PREVIEW; AUTHOR_PENDING",
+  "status": "AUTHOR_SUITABLE_FOR_IDLE; GREETING_OPEN_AWAITING_NATIVE_COMPARISON",
   "selection_enabled": false,
   "source_commit": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
   "action_id": "greeting_r41",
@@ -124,7 +124,7 @@
   "author_accepted": false,
   "export_ready": false,
   "installed": false,
-  "selection_note": "Complete actor, fresh cloth, scoped saved-file audit, full three-view movie and root/peer chronological image review are bound. This remains unselected pending the author verdict; native game timing, sprites, export and installation are separate open gates.",
+  "selection_note": "Author says this animation is best for an idle, rather than accepting it as greeting. Existing R40 model, paired carry and completed technical evidence remain unchanged. Preserve this candidate pending actual idle assignment/review; greeting work stays open for the requested native-Lord comparison. No automatic runtime selection, export or installation.",
   "validation_source_commit": "2dfb9d3f05d6e94d203302d3cd7577780a5e34dc",
   "user_directive": "Keep everything running; wait for memory.",
   "selected_validation_plan": {
@@ -177,7 +177,7 @@
     "exact_joins": 13,
     "pending_native_indices": [],
     "full_actor_complete": true,
-    "next": "Present the complete subtle greeting for author review. The source checkpoint and committed-blob restore are complete; native game timing/export/install remain separate/open."
+    "next": "Greeting remains open: preview native Crusader, Arabian and Bedouin Lord greetings for comparison. Preserve R41 as idle-suitable; actual idle assignment/review, native timing/export/install remain separate/unapproved."
   },
   "strict_negative_proof_scope": {
     "applicability": "Only unresolved original V3 extractor results with fewer than two points; never resolved positive segments.",
@@ -353,8 +353,8 @@
     "committed_copy_expected_refusals": 3
   },
   "remaining_author_gates": [
-    "Author verdict on whether the restrained address reads as greeting rather than attentive idle.",
-    "Author verdict on cloak naturalness/weight and full current-model appearance.",
+    "Compare native Crusader, Arabian and Bedouin Lord greetings before further greeting work.",
+    "Retain R41 as an idle-suitable candidate; actual idle assignment, loop/timing and author review remain unapproved.",
     "Eight-facing sprites, native table/game timing, game integration and export/install remain separate open work."
   ],
   "git_local_recovery": {
