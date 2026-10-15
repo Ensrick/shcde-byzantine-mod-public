@@ -1,0 +1,144 @@
+{
+  "state": "PROPOSED complete body-motion audition; author verdict pending",
+  "previous_R27": "AUTHOR REJECTED 2026-10-15: No good; preserve R27 source/media/cloth failures unchanged",
+  "candidate": "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e\\inspection_precloth.blend",
+  "candidate_sha256": "5dd53a91bc68e08d7ecf181fcb9a259a43126adec21d7dca045e6f144f68122e",
+  "source_sha256": "1f7692b15fe2bc9f49f6755587a0bfce6f2c3b782eed5555b75da47d1ebd2f7b",
+  "donor": {
+    "action": "Vanguard_Approved_Guard_Stepping_Thrust_R49",
+    "frames": [
+      1,
+      49
+    ],
+    "weapon": "Vanguard_Sword",
+    "label": "Vanguard stepping thrust"
+  },
+  "donor_sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+  "rig_compatibility": "Different rigs: source65/target78; not a direct action copy",
+  "receipts": {
+    "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e\\build.json": "d0ba22720ac153bcc563d562d9f9b89f7b42bf69d17409b29d5c4983775a1787",
+    "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e\\audit_motion.json": "9d3e360d7549e4e5bd34b24b9bdd2fb2b88c0d90ebaab1bd0bac0cee12a54ecb",
+    "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e_dense_proof\\media.json": "c9eae837ecde5d62a409beed71970b8f340556ae027e19194d0cd17755f6b99b",
+    "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e_arms_proof\\media.json": "1c9efdf3e14217a5f007139aa36d2d1a3653e0bf9c025a7c7496e51736936808"
+  },
+  "source_fidelity": {
+    "status": "NOT an exact-motion fidelity pass",
+    "maximum_hand_target_projection_scene_units": 1.1919432039804971,
+    "mean_hand_target_projection_scene_units": 0.4920395606916998,
+    "preserved": "Complete source body phases and donor-derived core thrust blade axis; existing native grip/fingers/gear and bounds",
+    "differences": "Adapted native arm path, original left forearm retained, 1.5x source duration and additional24-frame native return connector"
+  },
+  "saved_checks": {
+    "samples": 193,
+    "half_frame_degrees": 11.90992465292994,
+    "mount_matrix_error": 3.814697265625e-06,
+    "ankle_target_error": 1.066506826703312e-05,
+    "ready_return_error": 0.0,
+    "original_asset_deficits": [],
+    "sampled_equipped_failures": [],
+    "minimum_actual_sole_z": {
+      "Right": 0.011333312839269638,
+      "Left": -0.0013043016660958529
+    },
+    "ground_review_tolerance_scene_units": 0.005
+  },
+  "media": [
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-foot-byzantine-r28-20261015\\body_e_dense_proof\\byzantine_thrust_bare.gif",
+      "sha256": "1f3f09afb607a523c401510144319d1a512a14cfacac4d33ef353f869051d9bb",
+      "state": "bare",
+      "frames": 49,
+      "frame_durations_ms": [
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70
+      ],
+      "source_motion_duration_seconds": 3.2,
+      "playback_duration_seconds": 3.27,
+      "endpoint_hold_seconds": 0.07,
+      "global_palette": true
+    }
+  ],
+  "self_review": {
+    "type": "Single-agent saved numerical and chronological image-sheet review; not independent review or full-speed playback",
+    "coverage": "Complete source side/quarter sheets; target49 phases/six native RGB views plus unobstructed arm diagnostics",
+    "observations": [
+      "Preparation/step/body turn/thrust and guard recovery are visible.",
+      "Shield occludes some left-arm phases in equipped views; unobstructed diagnostic supplied.",
+      "Hand reach is substantially shortened from the donor; source holds/tempo and physical garment joins need further review."
+    ]
+  },
+  "open": [
+    "Author body verdict",
+    "Closer source hand-path/technique fidelity",
+    "Attack cadence and holds",
+    "Fresh cloth and current-look fit",
+    "Other shields/variants",
+    "Full action bank and joins",
+    "Sprites/runtime/install/game"
+  ],
+  "unchanged": [
+    "R26 run",
+    "R23 alert source",
+    "R11 gear and R16 colours",
+    "Native anatomical limits",
+    "Existing Byzantine donors"
+  ],
+  "scripts": {
+    "audit_motion.py": "91e2ab6174438c50399fe390a6213cea63564f837763a9571299652d2f09c868",
+    "closest_arm.py": "b394d58a4b92d959ce8eb5f944ebf1a99686e0adc66d67a6608c17f4d3276b7b",
+    "compare_arm_frames.py": "3e3a7d70c93a89583211f3d56e94f18acc52951261a238d19cb82720643ea57f",
+    "grip_axis_target.py": "7c10153aad426d046778442b7697369b9cb331b20b9077886c954cc3452666fb",
+    "inventory.py": "dfab1c4b47b23460f0d30aee284cb2b1832c8c56dd01b6cc7a99751dc3d7be0d",
+    "media.py": "281ba075d1000f2984511dc75d14616debf46387dd5121c6e99759ff984890bc",
+    "port_overhead.py": "a9bf328fc5cfd60231cc3c44d7931773cb1d6b99d80ad1c3c6755ab025365f64",
+    "record_checkpoint.py": "10a76234a50e0b523492b23901f6041b2b8b40724e1e6b083f071c982ba5db9a",
+    "render_body.py": "dafa919cacdb8a189204f6428c48d144a890fede0c7a800afdd7eaee2a9af448"
+  }
+}
