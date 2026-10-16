@@ -448,8 +448,10 @@ namespace ByzantineUnits
                 }
             }
             // Unity identity, not managed reference identity (the Expansion mod's EDITOR-01 finding).
+            // #2: the troop placement preview is a pixie, not a cursor (EditorPixie).
             return (cursorRenderer != null && cursorRenderer == renderer) ||
-                   (secondCursorRenderer != null && secondCursorRenderer == renderer);
+                   (secondCursorRenderer != null && secondCursorRenderer == renderer) ||
+                   EditorPixie.Is(renderer);
         }
 
         /// <summary>
