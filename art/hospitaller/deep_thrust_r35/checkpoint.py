@@ -20,6 +20,9 @@ def sha(path):
     path=Path(path)
     if not path.exists() and path.is_relative_to(OLD_ROOT):
         path=ROOT/path.relative_to(OLD_ROOT)
+    legacy=Path('D:/SHCDE_Art_Review')
+    if not path.exists() and path.is_relative_to(legacy):
+        path=Path('D:/CodexPreservedAssets/20261015/D-SHCDE_Art_Review')/path.relative_to(legacy)
     with path.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
@@ -77,7 +80,7 @@ def main():
             assert bounds
             margins.append(min(bounds[0],bounds[1],image.width-bounds[2],image.height-bounds[3]))
     assert len(margins)==222 and min(margins)>=3
-    result=dict(date='2026-10-15',work_item='X-ORDERS-03',
+    result=dict(date='2026-10-15',review_date='2026-10-16',work_item='X-ORDERS-03',
         status='PROPOSED DEEP CHAMBER THRUST; AUTHOR REVIEW OPEN',author_accepted=False,
         author_report='R34 barely draws back. The rejected version is closer, but the blade must stay straight and the weapon must pull back before the stab.',
         trial=trial,candidate_sha256=candidate,source_sha256=build['source_sha256'],

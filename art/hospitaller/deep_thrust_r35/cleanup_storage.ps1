@@ -3,6 +3,8 @@ $oldRoot = [IO.Path]::GetFullPath('D:\SHCDE_Art_Review\hospitaller-deep-thrust-r
 $review = [IO.Path]::GetFullPath('C:\CodexArtReviews\hospitaller-thrust-r35')
 $project = 'D:\CodexPreservedAssets\20261015\hospitaller-deep-thrust-r35-project'
 $removed = @()
+$manifest = Join-Path $project 'cleanup_manifest.json'
+if (Test-Path -LiteralPath $manifest) { $removed = @((Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).removed) }
 $targets = @((Join-Path $oldRoot 'body_e_render'),(Join-Path $review 'body_t_render'))
 foreach ($target in $targets) {
     $absolute = [IO.Path]::GetFullPath($target)

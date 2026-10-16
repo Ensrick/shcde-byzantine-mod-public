@@ -2,19 +2,23 @@
 
 ## Current State
 
-T scene8cdaa32c is native-tested but has NOT had its full RGB visual review.
-No new review GIF has been published. Required storage maintenance currently
-refuses operation because `initial-cleanup.inprogress` is present. Do not
-bypass that gate. See `pending_checkpoint.json` for the actual partial result.
+On2026-10-16, storage Retention/Check passed and T scene8cdaa32c completed
+single-agent inspection of all37 chronological phases in six views plus the
+same-camera R34 comparison. The level blade, actual backward preparation,
+forward extension and recovery are visible; this is not author acceptance or
+proof of natural movement. Current review: `C:/CodexArtReviews/hospitaller-thrust-r35`.
+See `checkpoint.json`. `pending_checkpoint.json` preserves the earlier blocked
+state; the initial storage-cleanup gate was not bypassed.
 
 Editable scenes, frozen recipes and112 source/evidence files were moved with
 SHA256 readback to `D:/CodexPreservedAssets/20261015/hospitaller-deep-thrust-r35-project`.
 Its `source_map.json` maps historical paths without altering frozen receipts.
-The current rendered PNGs remain in the explicitly active owned D review;
-obsolete E raw frames/composites were removed after its published GIF readback.
-New disposable delivery media should use `C:/CodexArtReviews/hospitaller-thrust-r35`
-only after the mandatory Retention/Check pass. Finish all-six-view inspection,
-checkpoint, intermediate cleanup and post-review Retention before publication.
+Current PNGs were moved to C for finishing after the storage gate. Full-frame
+intermediates are removed after verified GIF/sheet readback; editable scenes,
+frozen records and required metadata remain outside disposable review roots.
+The prior E raw frames/composites were also removed after its GIF readback.
+Author review, the inherited donor precision gate, fresh garments, joins,
+variants, export and in-game verification remain OPEN. Nothing was installed.
 
 X-ORDERS-03 remains OPEN. R34 is AUTHOR REJECTED for inadequate blade preparation
 and travel. Preserve commitfa38de46d3 and scene8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4.

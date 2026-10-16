@@ -1,0 +1,980 @@
+{
+  "date": "2026-10-15",
+  "review_date": "2026-10-16",
+  "work_item": "X-ORDERS-03",
+  "status": "PROPOSED DEEP CHAMBER THRUST; AUTHOR REVIEW OPEN",
+  "author_accepted": false,
+  "author_report": "R34 barely draws back. The rejected version is closer, but the blade must stay straight and the weapon must pull back before the stab.",
+  "trial": "body_t",
+  "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+  "source_sha256": "0246d8caa566e9d775b00688922d5e774255a2b7c24f49387272d5f5038326e5",
+  "candidate_scene": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\inspection_precloth.blend",
+  "source_relocation": {
+    "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\source_map.json",
+    "sha256": "18c89a3ce848dd29fc00ecd7b7e518847ab5f0d3e0bbdc94ee14226bb982ee24",
+    "bytes": 49772
+  },
+  "disposable_review": "C:\\CodexArtReviews\\hospitaller-thrust-r35",
+  "intermediate_policy": "Full-frame render/composite intermediates removed after verified delivery; source/evidence records stay outside the disposable root.",
+  "rejected_r34": {
+    "status": "FAIL deep chamber/travel",
+    "passed": false,
+    "actual_grip_drawback_world": -0.2616063952445984,
+    "actual_grip_drawback_relative_hips": 0.04614681005477905,
+    "actual_tip_drawback_world": -0.3762485980987549,
+    "actual_tip_drawback_relative_hips": -0.06849551200866699,
+    "actual_grip_forward_world": 0.9050266444683075,
+    "actual_grip_forward_relative_hips": 0.7006048560142517,
+    "actual_tip_forward_world": 0.9050266742706299,
+    "hip_forward": 0.20442177169024944,
+    "minimum_tip_forward_increment": 0.0006456375122070312,
+    "minimum_blade_forward_alignment": 0.9781476259231567,
+    "maximum_elbow_outward_body_relative": 0.2124047428369522,
+    "maximum_elbow_above_shoulder": -0.46404170989990234,
+    "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+    "chamber_frame": 141,
+    "contact_frame": 153,
+    "chamber_flex": 64.99999034592899,
+    "contact_flex": 8.000045078753693,
+    "reach_ratio": 0.9975934671639406,
+    "prepared": false,
+    "deep": false,
+    "progressive_extension": true,
+    "low_elbow": true,
+    "forward": false,
+    "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+  },
+  "movement": {
+    "status": "PASS deep prepared low-elbow thrust",
+    "passed": true,
+    "actual_grip_drawback_world": 0.9579343795776367,
+    "actual_grip_drawback_relative_hips": 0.9579344093799591,
+    "actual_tip_drawback_world": 0.8432919979095459,
+    "actual_tip_drawback_relative_hips": 0.8432919979095459,
+    "actual_grip_forward_world": 2.124567687511444,
+    "actual_grip_forward_relative_hips": 1.6123926937580109,
+    "actual_tip_forward_world": 2.124567747116089,
+    "hip_forward": 0.5121749639511108,
+    "minimum_tip_forward_increment": 8.440017700195312e-05,
+    "minimum_blade_forward_alignment": 0.9999999403953552,
+    "maximum_elbow_outward_body_relative": 0.21148228086531162,
+    "maximum_elbow_above_shoulder": -0.16528797149658203,
+    "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+    "chamber_frame": 143.5,
+    "contact_frame": 157,
+    "chamber_flex": 105.5555048977198,
+    "contact_flex": 7.999894949269377,
+    "reach_ratio": 0.9975935739474618,
+    "prepared": true,
+    "deep": true,
+    "progressive_extension": true,
+    "low_elbow": true,
+    "forward": true,
+    "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+  },
+  "equipped_state": "FAIL equipped motion",
+  "contact_failures": [],
+  "original_asset_deficits": [],
+  "maximum_half_frame_degrees": 14.005394246891294,
+  "speed_metric_scope": "Twice the maximum actual quarter-frame angular increment, against the unchanged15deg half-frame guard.",
+  "maximum_mount_error": 3.814697265625e-06,
+  "ready_return_error": 0.0,
+  "donor_foot_error": 5.7583153950408994e-05,
+  "unchanged_donor_gate": 2e-05,
+  "protection": {
+    "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+    "source_sha256": "0246d8caa566e9d775b00688922d5e774255a2b7c24f49387272d5f5038326e5",
+    "status": "PASS protected controls/native bounds; foot metrics separately reported",
+    "samples": 289,
+    "maximum_protected_raw_control_difference": 0.0,
+    "maximum_source_foot_position_error": 1.2097393709838043e-05,
+    "maximum_source_foot_rotation_error_degrees": 0.0005835266497750463,
+    "foot_position_gate": 2e-05,
+    "foot_support_passed": true,
+    "allowed_rotation_changes": [
+      "mixamorig:Head",
+      "mixamorig:Hips",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:RightArm",
+      "mixamorig:RightFoot",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightLeg",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightUpLeg",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2"
+    ],
+    "allowed_translation_changes": [
+      "mixamorig:Hips"
+    ],
+    "negative_native_fixtures": [
+      {
+        "fixture": "finger",
+        "rejected": true,
+        "reason": "Protected pose changed: mixamorig:RightHandIndex1"
+      },
+      {
+        "fixture": "hyperextension",
+        "rejected": true,
+        "reason": "Raw FK exceeds native limit"
+      },
+      {
+        "fixture": "disabled native hinge",
+        "rejected": true,
+        "reason": "Weakened native limit: mute"
+      }
+    ],
+    "native_bounds": {
+      "flex_min": 5,
+      "flex_max": 140,
+      "hinge_error_max": 8,
+      "upper_twist_max": 75,
+      "forearm_twist_max": 70,
+      "wrist_bend_max": 35,
+      "wrist_twist_max": 75
+    },
+    "scope": "Actual saved source/candidate controls and world foot targets. Not whole-foot skin contact, motion quality or author approval."
+  },
+  "regression": {
+    "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+    "rejected_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+    "baseline": {
+      "status": "FAIL deep chamber/travel",
+      "passed": false,
+      "actual_grip_drawback_world": -0.2616063952445984,
+      "actual_grip_drawback_relative_hips": 0.04614681005477905,
+      "actual_tip_drawback_world": -0.3762485980987549,
+      "actual_tip_drawback_relative_hips": -0.06849551200866699,
+      "actual_grip_forward_world": 0.9050266444683075,
+      "actual_grip_forward_relative_hips": 0.7006048560142517,
+      "actual_tip_forward_world": 0.9050266742706299,
+      "hip_forward": 0.20442177169024944,
+      "minimum_tip_forward_increment": 0.0006456375122070312,
+      "minimum_blade_forward_alignment": 0.9781476259231567,
+      "maximum_elbow_outward_body_relative": 0.2124047428369522,
+      "maximum_elbow_above_shoulder": -0.46404170989990234,
+      "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+      "chamber_frame": 141,
+      "contact_frame": 153,
+      "chamber_flex": 64.99999034592899,
+      "contact_flex": 8.000045078753693,
+      "reach_ratio": 0.9975934671639406,
+      "prepared": false,
+      "deep": false,
+      "progressive_extension": true,
+      "low_elbow": true,
+      "forward": false,
+      "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+    },
+    "candidate": {
+      "status": "PASS deep prepared low-elbow thrust",
+      "passed": true,
+      "actual_grip_drawback_world": 0.9579343795776367,
+      "actual_grip_drawback_relative_hips": 0.9579344093799591,
+      "actual_tip_drawback_world": 0.8432919979095459,
+      "actual_tip_drawback_relative_hips": 0.8432919979095459,
+      "actual_grip_forward_world": 2.124567687511444,
+      "actual_grip_forward_relative_hips": 1.6123926937580109,
+      "actual_tip_forward_world": 2.124567747116089,
+      "hip_forward": 0.5121749639511108,
+      "minimum_tip_forward_increment": 8.440017700195312e-05,
+      "minimum_blade_forward_alignment": 0.9999999403953552,
+      "maximum_elbow_outward_body_relative": 0.21148228086531162,
+      "maximum_elbow_above_shoulder": -0.16528797149658203,
+      "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+      "chamber_frame": 143.5,
+      "contact_frame": 157,
+      "chamber_flex": 105.5555048977198,
+      "contact_flex": 7.999894949269377,
+      "reach_ratio": 0.9975935739474618,
+      "prepared": true,
+      "deep": true,
+      "progressive_extension": true,
+      "low_elbow": true,
+      "forward": true,
+      "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+    },
+    "synthetic_classifier_fixtures": [
+      {
+        "fixture": "no chamber arm travel",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "body-only extension",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "flared elbow",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "folded finish",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "tilted blade during drive",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      }
+    ],
+    "baseline_audit_sha256": "b6ea9abf5311e92ef2a0039ddd6bd9d68a5f003978f3be8d7b77e3f3b7be4928",
+    "status": "PASS actual R34 RED / current native travel GREEN"
+  },
+  "physical_grasp_unchanged": true,
+  "native_anatomical_bounds_unchanged": true,
+  "elbow_guide_policy": "Directional optimization preference; original native anatomy, low elbow and continuous native path remain hard gates",
+  "maximum_guide_deviation": 58.09121785905926,
+  "guide_scope": "Directional guide is a soft preference, not a clinical limit. Original anatomy, low-elbow and native full-path step checks remain hard. Actual multi-angle review required.",
+  "controls": {
+    "start": [
+      -1.0578339099884033,
+      -0.08831558376550674,
+      2.5554802417755127
+    ],
+    "initial": [
+      0.3094213306903839,
+      -0.5803882479667664,
+      0.464170902967453,
+      -0.5932565927505493
+    ],
+    "normal": [
+      0.4083901047706604,
+      -0.5513894557952881,
+      0.5130631923675537,
+      -0.5157066583633423
+    ],
+    "chamber_orientation": [
+      0.4083901047706604,
+      -0.5513894557952881,
+      0.5130631923675537,
+      -0.5157066583633423
+    ],
+    "chamber": [
+      -0.8507760763168335,
+      0.804390549659729,
+      2.8499999046325684
+    ],
+    "contact": [
+      -0.6296242475509644,
+      -1.3201769590377808,
+      2.25
+    ],
+    "body_heights": {
+      "121": 3.5525448322296143,
+      "141": 3.5525448322296143,
+      "153": 3.2842295169830322,
+      "y121": 0.37106212973594666,
+      "y153": -0.4102371335029602,
+      "y141": 0.554390549659729
+    },
+    "initial_hip": -0.2217961476361925,
+    "flex_start": 55.43343281322996,
+    "flex_chamber": 105.55547219052141,
+    "flex_contact": 8.0,
+    "palm_roll": 0.0,
+    "blade_pitch": 0.0
+  },
+  "bake_step": 0.125,
+  "controller_objects": [
+    "R35 | Wrist target (baked input)",
+    "R35 | Elbow guide (baked input)",
+    "R35 | Body heading (baked input)"
+  ],
+  "body_clock": "Output121->143.5 prepares while source holds121; output143.5->157 drives source121->153 with a cubic step clock. Original feet refit at that explicit donor clock. Recovery reverses the complete control phase through output193.",
+  "action": [
+    121,
+    193
+  ],
+  "fps": 30,
+  "duration_seconds": 2.4,
+  "visual_review": {
+    "sheets": [
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\front.png",
+        "sha256": "0fc08b6a8590b27d39ea8e35f23f56ef4e47fd31721cb5e6e2e6274e96540801",
+        "frames": 37
+      },
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\right.png",
+        "sha256": "a199fc08756500562941aed945010bf9a0b7c7e93d83bdbc3dab32c561f71a76",
+        "frames": 37
+      },
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\quarter.png",
+        "sha256": "a90cf72277a8e4741dcda2b0117240aa7d1c5d6342a0ef7ccfd263f3660e5eac",
+        "frames": 37
+      },
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\game.png",
+        "sha256": "880f08f6f661465e138345c55792dc8a6a59c73809cb7a95dd11142cb59f9ebd",
+        "frames": 37
+      },
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\rear.png",
+        "sha256": "2cef269fef440a70cfa9ed2031be38cbfd0020eeef2c8c2b004bd434fa6c5afa",
+        "frames": 37
+      },
+      {
+        "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_sheets\\left.png",
+        "sha256": "b9bfd0fb63c5527166cb79432cba0a8f5166e8683f684023af9a0b466d64fa7d",
+        "frames": 37
+      }
+    ],
+    "comparison": {
+      "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+      "rejected_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+      "view": "right",
+      "same_native_camera": true,
+      "fixed_shared_crop": [
+        96,
+        140,
+        377,
+        377
+      ],
+      "frames": 37,
+      "frame_durations_ms": [
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70,
+        60,
+        70,
+        70
+      ],
+      "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_comparison\\windup_comparison.gif",
+      "sha256": "5c8e93eb52641c9c961066bf104c2d8179b74e4a020962dc946d800a35410c0b",
+      "source_rgb_evidence": [
+        {
+          "old": "9567933d46e761ad668ec516da093e3f2267db6020560ddeb32ddba3cb693f27",
+          "new": "691c1cdfda5191b20185fc0529c6381a05616412eed5b03e40cb46b7bcac8a60"
+        },
+        {
+          "old": "0b80e8bb4bef03a48791b3252674f20db039677f1c5493a5b1caaca4f5fe1932",
+          "new": "9af5eda604d5ccb3f8174bb2a722eaf4a341fa076ae09660c11bbd0c327099e8"
+        },
+        {
+          "old": "bc87a6ffc450ea9f582c29f337d40e763930a166622a363cd1bfc8f1a8d35855",
+          "new": "ba3460be0d68ef2dde430574eedca198e8e6c6115320ceb1ea2efec2cde4df3f"
+        },
+        {
+          "old": "aab839abf30c3d3362b3ad6c9ad4328016d7899db70b575a997fc67864fc9777",
+          "new": "26b30b323fbbd12a0c32a782e59f7377bb755aa530fc090d1e842e2259e33a71"
+        },
+        {
+          "old": "6c67139409fbfa0503c2bb88ffb085207045a2beb566b16d9242dc9db2246907",
+          "new": "03d71fa26e364fe269428ca92a67f71130dbc60d995b8a2097cd9104756df3f0"
+        },
+        {
+          "old": "cfe3bf85ad5fd9cc7d206c596d610de553466b873b482064e539708aee97aac4",
+          "new": "fe8b4ef828370b6772fd2787fedfc7196b65fb2d4d57d902c850edcc2ef55853"
+        },
+        {
+          "old": "c0da9ade46df8dfd48942eda82eb4953d7d135e67e93b39adb325fd45c4409b2",
+          "new": "8186367ac826cda3e36a4a3313b05adda4d4caabd74dfc43e823e78d7d74bba3"
+        },
+        {
+          "old": "44dd977c5bf45289c39c50be1aa67614170187a059564d67b1fcebb428133e1f",
+          "new": "4cfa963ce3477e87e831e4d4b3b80483a11dccfd06b830fafca5eb34be1d5693"
+        },
+        {
+          "old": "b84552eca2e323be6a85b45e968c3045dcf92fd1e524496f907f08220685fb3e",
+          "new": "afffb420d30c5bee8c26e7cfefd18c6a2ff161aad782a54dfb1d289814d28866"
+        },
+        {
+          "old": "0abff9e5e5a24b0c3470812a7529a781eec48f04de0f134db07b0511cb248674",
+          "new": "fcfc0aeff82a0cd8129f3adf3ddbf3b582e8b429a9a61da25e00aec8525c06d7"
+        },
+        {
+          "old": "57728a10bde45eac090ed7dae060d2b8f06a674cf8c100d5f6cb8f656cca249e",
+          "new": "bbb9be162efc605499f7befb13cbf7012db85bfc816426faff10f3cf6a2f5987"
+        },
+        {
+          "old": "35459dc0ce0f640d78cc358db8837f4c812469070eadd0e081e27f5c6cf8206d",
+          "new": "83ebb7a985a72cedd248ae855c81ca6828588309cd73971a446a8e272118dac4"
+        },
+        {
+          "old": "03c71be3ebbcdcf539cba33ac5d988262aa82f1d32f4d5c30c1ef712c2485f4d",
+          "new": "329597f6350bf31e3683983ae86dbaac59148ac5a02f8585182f7b97c69ea3ce"
+        },
+        {
+          "old": "30ef8c999b03b41b636f3677343ea0b1304b3a737df799d06af4c86f2012c7f4",
+          "new": "4f45917df442a1bae1c28aab1ef0a67d320eabe2bec37812dc0d308d8b4efb3c"
+        },
+        {
+          "old": "697ae0c7e44f1c0033340d93515ce68b6c1da5f9c307a3263b3d18190aaa571f",
+          "new": "645c52d5386009fe50158f1c84af361ec2f2607e0761f2bbbd2d4cccb7507ca4"
+        },
+        {
+          "old": "18caceb45f9d1e08e7ef16848e5d85c9c2a07c1aa0d17004b2b0be74d50c5a1e",
+          "new": "971b0de564e07e74f6a7490fcc3c935d63b80ad020548120a03a7a424ab3bb89"
+        },
+        {
+          "old": "a6d48262d3513176d5c9ad092a6ce3866ee78d4af63661b64fd0f9eb8c9326c0",
+          "new": "c473c3cba3519c0712a27e8cf7f93b3daa1d4a92115a00335329e5b9af205549"
+        },
+        {
+          "old": "d2f00f2c9bafc4a0b373e150003f2ce11ec3bc97ef62a343efed62dd6fbaba52",
+          "new": "2bba6647d3771d6b48b05c1563e3f1ce36153af3f75fe8c253c003f92cbf9bfb"
+        },
+        {
+          "old": "83ec7668e8fa5a5862bb1e6f7187389a8e9cbb929c608733e5791b19ccf50205",
+          "new": "9490a0d288491c184cc3d113568fa6b3d4a5e9f3c5f387426293b12f363a4096"
+        },
+        {
+          "old": "09476c2dbaea35fa1fd4781e8c9d9825d577773f561f4d308ad8b9e52fe5e066",
+          "new": "6ea8546320af26eb708dfeca521df4373e5ae2815c483348f9e1ac332413b5e3"
+        },
+        {
+          "old": "7b8f8e890d98de5fcb12fc730166b937bd74bff4e0027f58421e6f37f85578a7",
+          "new": "c780206a0ef0cf1e00fe104b72f0ade81506ea60c1852ae43a31dc766b8068bc"
+        },
+        {
+          "old": "c24d4443f8fe4f5b48bd65c68a37c13d9e49851190566893189410fca7d0d2cb",
+          "new": "b63d25149239f610370f2f8282996bb37a3d09fda74c29a1efddc9e56398d3e4"
+        },
+        {
+          "old": "b9578659cf860207a8ed1a944e67b652764dfafbaf720b29f376fa48f891010e",
+          "new": "a0c66314666dc15ee4890c6eecf729dd7ebeaaab869b874ad436a0eac0340ffb"
+        },
+        {
+          "old": "6d48d276c73d5456cd4c59fc0044ee83897b7cca1b366063c3ebe328c7ff9c95",
+          "new": "458d94a9b9393b79717faf152feb05d0fc3cf4c27d29958a333927be7dec5738"
+        },
+        {
+          "old": "fd7d91a535737d1528074d3f72b88184c12c06f7f0957575f3d7c2953138782b",
+          "new": "47d9bb524c8022a212fd7861761d4e60b9eb6dff7663e79f80a3ee42d75c4723"
+        },
+        {
+          "old": "08a363ab4c972e3f0a79373e40f93752059867bd9fdb21c914651dbf4195fc07",
+          "new": "9bc3a95eb5e8e5ed9e397a487420ebe138f5a1d03f81a552eadb382bb09b53dc"
+        },
+        {
+          "old": "f4199ccd0a0a6438722f1caa8ea5e4d998843b975d7059b5eaa74cc20cd85b3a",
+          "new": "84c55ad14ed914d031c971281607a49f187edc3a14ee3ed910039568cd4efe3c"
+        },
+        {
+          "old": "13c9cd3845300375d6e499ecca9881d1764512a81fd25de1cc86c6de8cce86c6",
+          "new": "b3a7b14a21dd8fa84b400c223fa9dc288f8782e54cdc212a299204fdcc8908f7"
+        },
+        {
+          "old": "4689071a5a6fff881a0934c70db07f57ea1c5273b20fc2c5d80065978dfc6fab",
+          "new": "566cf229085115049d1c5e5cd9c55a4777b32e42cb0dea6076b9cd5d1fda4041"
+        },
+        {
+          "old": "732a938b7f6a015da4687496fcb21126d7433026aa74a0ad4d8c80ec9cadf096",
+          "new": "9c78cc742c807185cc2cc477adf02a44cd047bbf759462169d3892065adbdf76"
+        },
+        {
+          "old": "adb07b672f0d5ef7fd6cce5cd63495f6a21629bd39b2f3289e8e1fd4e8aeea1e",
+          "new": "2c135f0f34c40f0fe610e75eb596db185b2d56c4dad1e34cbd67e96ef026b5ca"
+        },
+        {
+          "old": "d4a8d4c265bead66bfb2881ebfe1e3714e54ce103c541bd1e9da2e591ba34d61",
+          "new": "8dee1fd5c1571fdf27acf092a02e728946dc76fdc47c784e2783a7caf63f40cd"
+        },
+        {
+          "old": "74486bc57aab6dcc37d809167ba57bd9aaf9928e11ec71cbc2be24644eef01ea",
+          "new": "2b4feb5a15f3b51261432160da963ddc1575e3fe6e2289b6dca003ce50c21ac2"
+        },
+        {
+          "old": "f0d04874dbec939323cb8317d1170624284c659064041b00e291f8547780ea4d",
+          "new": "7b35d910964c8c6dee201d0bf122632187d082a77e198fd1b7436c9f313bc305"
+        },
+        {
+          "old": "a3845adff0bc50d5c9f3fc23b6cf2aa6a6f67aa29951b024a40f34fc9890a144",
+          "new": "b5b8eaf87e7fa7c2fd3dab260bfefdaec8f37be6831199a5e6d7734bcc1312ad"
+        },
+        {
+          "old": "e67314ebb293f555f897e7b277050e66ed0f67e692330be1d04f98f5d4fb9534",
+          "new": "54da19b7e331b2e1cef146ee7ccdd9e9de3f1cbe17e805eaedc07c16445cfea1"
+        },
+        {
+          "old": "ed8edd77bf37d947dffae8b759267dd1b2b497df3f93868de85ebda52301d390",
+          "new": "f18db2744e0bc00d008c9d54866957912fb92268045c58cadfda2552a965132e"
+        }
+      ],
+      "scope": "Only fixed crop/layout/labels applied to hash-verified native RGB composites; no pose edits, per-frame recentering, timing shifts or repaint."
+    },
+    "coverage": "All37 chronological native RGB phases in six views and same-camera side comparison.",
+    "scope": "Single-agent review, not independent review or author acceptance."
+  },
+  "minimum_render_alpha_margin": 41,
+  "animation": {
+    "path": "C:\\CodexArtReviews\\hospitaller-thrust-r35\\body_t_proof\\straight_thrust_bare.gif",
+    "sha256": "2601683711d5859ea711e5cdac06aaef8da4d4ed210d27e03ec8cd884a242b8a",
+    "state": "bare",
+    "frames": 37,
+    "frame_durations_ms": [
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70
+    ],
+    "source_motion_duration_seconds": 2.4,
+    "playback_duration_seconds": 2.47,
+    "endpoint_hold_seconds": 0.07,
+    "global_palette": true
+  },
+  "installed": false,
+  "exportable": false,
+  "fresh_cloth": false,
+  "source_reference": "Original human-authored CC0 KayKit Knight 1H_Melee_Attack_Stab overview re-inspected; qualitative reference, not adult anatomy or a direct transfer. Source GLB60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168.",
+  "evidence": [
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\build.json",
+      "sha256": "9bf62adbca277fe0805fdfd099ca66865fc03d69e11f7bebe4bdc641d513770e",
+      "bytes": 2312237
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\audit_motion.json",
+      "sha256": "bb5b2f5657f5e5864dc3114686ce2e9b6e87b1097e9fb5cd8a6c22a9b8c3d086",
+      "bytes": 832963
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\audit_protection.json",
+      "sha256": "51af8a76229fe25fdee8b1c7dc1c34a9eb4fb86b100a2ec31e6a15462e293336",
+      "bytes": 1828
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\regression.json",
+      "sha256": "5ba23a303cfb214f7b052ce49cd806ea7960a337eb48976db12c37a5ceb35d49",
+      "bytes": 3898
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_recipe.json",
+      "sha256": "45b7145eff4e644c23eaff157a9e2c9ab3ac74b84a6c4b092962f5497476a628",
+      "bytes": 19394
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_proof\\media.json",
+      "sha256": "99c2ff38e90c19aa9ebb3783088487f7f0e81ac99a53e3c5072249a7b77a251d",
+      "bytes": 20718
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_sheets\\sheets.json",
+      "sha256": "132fc0dd9678486aeea9a2adb77030fba1e121174c98a3641708f0f4c0ad8d63",
+      "bytes": 1458
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_comparison\\comparison.json",
+      "sha256": "7c262434013498d40ee2e098ec6df64d4f4a269d8836b4b1d498608f37321ecc",
+      "bytes": 7646
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\baseline_r34_b.json",
+      "sha256": "b6ea9abf5311e92ef2a0039ddd6bd9d68a5f003978f3be8d7b77e3f3b7be4928",
+      "bytes": 833358
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\rejected_ab_recipe.json",
+      "sha256": "568ec5a5d2bd08fb35f2703d18b1bbcb4efad1fd254e63a8ebc6baef2263f7f4",
+      "bytes": 19802
+    }
+  ],
+  "logs": [
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\baseline_r34_b_console.log",
+      "sha256": "37785e618ee8b9434a233337552537df9f33c4046fa9aaa0f455aee7962cf5a3",
+      "bytes": 1833
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\baseline_r34_console.log",
+      "sha256": "c85dfa3104ecb3e092d8b1bee92555162715a89d55adeb95e8d64d5e28733e22",
+      "bytes": 460
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_a_console.log",
+      "sha256": "09390f3d7d7856722eea336e77091278db36e4c130800ee74d50e7b15e3268d4",
+      "bytes": 3860
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_b_console.log",
+      "sha256": "24acbc87fe796f3663bba2bc4c7293030dd666395739907d6931a1cd665411ee",
+      "bytes": 4061
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_c_console.log",
+      "sha256": "a9da8fc60e93332500d13934019bb3389e125225699149ce2003fb61d1491b01",
+      "bytes": 4061
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_d_console.log",
+      "sha256": "e08e1ee2ca5be056c089cef5f6f2cfbd0a08da6963d130fdc0da4e8c384b4fe0",
+      "bytes": 4884
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_e_audit_console.log",
+      "sha256": "1ea2877b1dea7b2c66dd8acd37de0d7b83691a5bda65d2dbdbf507ae3e690942",
+      "bytes": 1845
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_e_console.log",
+      "sha256": "4e6e46137cd30dad35b1ab61685aeb63b60746e1ed6fbe95ab2337e485f11a18",
+      "bytes": 4902
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_e_protection_console.log",
+      "sha256": "9ca809d066a060d980d67d33be7aeb7ff6553e07c570fe37875568c79fa87599",
+      "bytes": 1365
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_e_render_console.log",
+      "sha256": "1ac563e730dee949cd3cf0b2364cfc53cedc8e1c6084d8aa953305ba5bb7816b",
+      "bytes": 61666
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_e_speed_console.log",
+      "sha256": "fc95435fc3d16305c63cbe7c9ce57032c80d505ec718ece58139924c802b9931",
+      "bytes": 1138
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_n_console.log",
+      "sha256": "72b933e320b24c94dd4deb44769b10704b2f5c12aa668a28c63e53ff21f5346e",
+      "bytes": 4000
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_q_console.log",
+      "sha256": "e2c202168ae7c8a4bade0546944733f109d53727c3c21ea4d39d6567bebae70d",
+      "bytes": 4115
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_s_audit_console.log",
+      "sha256": "d72e1409af227bed626429f96b5379a30abe975b88c5d9210508ae722550d420",
+      "bytes": 1841
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_s_console.log",
+      "sha256": "9bb5e481cca2cc062855d45a36e174c167ee79edf384874c95d1230a3c3f666c",
+      "bytes": 5005
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_s_speed_console.log",
+      "sha256": "0ad0edba719c06a741a132e5a647cc8f68a352fc4b2e881d7fdd20c8764eddff",
+      "bytes": 1138
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_sweep_k2_console.log",
+      "sha256": "cb2e653ba03c7f9aa4c00bad912f65d52dcf97be6c39529c814b57b989892ef5",
+      "bytes": 2224
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_sweep_k_console.log",
+      "sha256": "7e82d3e11d33f428a349a73a277c2760dd0bb7b5866a84f420d8582c7b0f88f0",
+      "bytes": 1215
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_sweep_n_console.log",
+      "sha256": "506822d89fcd26d6951a3ca01430e29925b897df3d45d17225f35f4f371713aa",
+      "bytes": 2978
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_sweep_r_console.log",
+      "sha256": "be578c3217d67294a2729ef380b6c5a1577f6f206179637c8f1d0b2f2b5c195f",
+      "bytes": 1649
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_audit_console.log",
+      "sha256": "8f05df5808c39e71db074628cd53ace0cee984d28fbcfb9ed976235d8704d0c0",
+      "bytes": 1835
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_console.log",
+      "sha256": "7d78c6cbb1b89732fba7537060a7c153c6771464904e84fc13179fbb876cea55",
+      "bytes": 5081
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_protection_console.log",
+      "sha256": "f80e085f35805e0cc7a05bd6788df9768c17eb4456ba1a8bced06abe58db6b77",
+      "bytes": 1365
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_regression_console.log",
+      "sha256": "fb9249b2f66b5db312b2bed21b4974df356a6fbfa567651321ea95bbacdae224",
+      "bytes": 156
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_render_console.log",
+      "sha256": "9d02b212c81e309671235e12638103e29a14750b0fb4ee941c6490aecd6fafa0",
+      "bytes": 61666
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_speed_preflight_console.log",
+      "sha256": "541de9ed33f376db048d41008d54cc6c2b42b1b3feabdaf6cf994963b7effc0d",
+      "bytes": 815
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_a_console.log",
+      "sha256": "bb2ee12c421113cc5f03bce338de51ff13b1873ae2b1039ea5aea31ecfe6c111",
+      "bytes": 1174
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_b_console.log",
+      "sha256": "619ccc76be133e0cd86c6925416a3a57423e9f98fded72c4738d5a59d2f0a61e",
+      "bytes": 1295
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_c_console.log",
+      "sha256": "9676e3384fce755ea391bb58c5eb08f428c60925e823ded368cbf0958d245b90",
+      "bytes": 1410
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_chamber_console.log",
+      "sha256": "90d640cccb5b325227fd316417ea49b692437836395d48a17277cfc5f6a914f4",
+      "bytes": 1026
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_early_drive_console.log",
+      "sha256": "3823db153175068bd6a9afb471165edb96e612aa32e6220080f51cf9f7f304b3",
+      "bytes": 1608
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_f_console.log",
+      "sha256": "9b8a9459a824823d4b31436a0f333cc28eddf1dc6ada2c33af75a5e3429dbc51",
+      "bytes": 1351
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_f_transition_console.log",
+      "sha256": "c63aecfeec52a0052c1a2384945590b3e64aed441239734eeb686cd6218117d8",
+      "bytes": 1159
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_g_console.log",
+      "sha256": "8d5457cb85b18fda4f9d1f9e029466db124c11598a2936692992d109dcffe71d",
+      "bytes": 2901
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_h_console.log",
+      "sha256": "e73478973c72d8e1b4fb9b8318931b3beecbc964b78cea36d3b90945a658e909",
+      "bytes": 4919
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_i_console.log",
+      "sha256": "9001d774893bbe8648f4b65e9eeab1464b3b731754c29e5f11746f76ad5628e0",
+      "bytes": 4917
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_j_console.log",
+      "sha256": "f27ea7d3e1fe6177c0296b0dd69e659bcbe5090e393210735d06fce0ff0a0c08",
+      "bytes": 662
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_l_console.log",
+      "sha256": "2b5ecadb7510915b32639d0a88341224187bb89c5ed76107f4f584836ceab034",
+      "bytes": 4913
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_m_bounds_console.log",
+      "sha256": "08b3b4b8b9e503a70afec1bec5358fab60e736ac54833937ebc2bf99ad4449a4",
+      "bytes": 687
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_m_console.log",
+      "sha256": "5a67cfb8b323107fc1695591ae65d85df8e79b659123997cb211caf5213a2c5c",
+      "bytes": 4909
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_o_console.log",
+      "sha256": "b16d110a60b755cccc1da098abf46a8c22e22842e43df36486e5e577da869f8b",
+      "bytes": 4776
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_p_console.log",
+      "sha256": "37dc3240f3aaf2699df45ea54b0658db09e1ce56faa42d08f97b53ea9ab9a505",
+      "bytes": 4411
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_prep_console.log",
+      "sha256": "a01c5b8987434e9da6676d5da4200d6f98d8c57894c88f57c57e1881d814f986",
+      "bytes": 2103
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_s_console.log",
+      "sha256": "3aa90972cc106508bf5ae694901a821392e64b7b523108c597d7bba493c36270",
+      "bytes": 5422
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_t_console.log",
+      "sha256": "465b9a40487fd76c235b09ac4ab98710624a3c63d93bfebb84ad4ae9502ea1b3",
+      "bytes": 9434
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\probe_transition_console.log",
+      "sha256": "a2fc85e57d7659a9daf477dd5209272dff41d74881439249facdb369d98aef64",
+      "bytes": 1748
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\storage_check_blocked_console.log",
+      "sha256": "70457036df87bf9f335788957000f5061291a19ef446642fe77c1c3e16babf2a",
+      "bytes": 595
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\storage_retention_blocked_console.log",
+      "sha256": "70457036df87bf9f335788957000f5061291a19ef446642fe77c1c3e16babf2a",
+      "bytes": 595
+    }
+  ],
+  "recipe_files": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\audit_motion.py",
+      "sha256": "08537f421f9f0ebc345733c22e004af50a5bda910dd5e94a7c75531fdebd37eb",
+      "bytes": 4935
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\audit_protection.py",
+      "sha256": "e849916c3ea3bf2195b7583dcfd023648b088671a6f0627e1d0d09a5909caa57",
+      "bytes": 298
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\body_speed_probe.py",
+      "sha256": "8089065dc3ae77ec26eed54f780e0a2e4134ded7a4947e80e996d364b277af92",
+      "bytes": 1647
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\body_sweep.py",
+      "sha256": "b81f37e77bd888d927eb22980835809bf1d4ed0896bc5220cdb477fbb445364d",
+      "bytes": 2746
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\build.py",
+      "sha256": "a7048895abb4329b03d0eec6b7630facfd55d95b1c35dfc17ed7b5824243ec1a",
+      "bytes": 2721
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\capture_rejected.py",
+      "sha256": "d187f967d67798b5f2beb5ef01f94ba11e29cbbc5f4d05cda7cdc71091b07f5c",
+      "bytes": 804
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\checkpoint.py",
+      "sha256": "c5cc6bf523cf093b18bc2c7cf69d09338e8e5ad7866fe84f01767ba376665a56",
+      "bytes": 7357
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\claim.py",
+      "sha256": "7b4f0670152fe24e1363ae363e0e445fd7302901bc0f32e8d99a74396bda5d81",
+      "bytes": 1009
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\compare.py",
+      "sha256": "b69ee301bf0b2eaa625de9f67a22fa64c5180f4890da63dcdfaa8a0fcfab2db4",
+      "bytes": 3587
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\deep_controls.py",
+      "sha256": "58aa11b6c4f43b6fcd3648cfb3b5798f4f7a077762e62bdc24da0e3ab43af4f3",
+      "bytes": 6676
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\media.py",
+      "sha256": "dd7df1784f4b33ce1d3c64a98d7374e70294e17e860b959f9eafab14c3023c06",
+      "bytes": 273
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\pending_review.py",
+      "sha256": "603006bfa494ccf275d12e6886cb61667121b645177f3682dba946d420a1e251",
+      "bytes": 5182
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\prepare_commit.py",
+      "sha256": "9c5100747b2347b9cd1c7fe750c98a0a636ea79656494caba0a9d50355d924ea",
+      "bytes": 4438
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\probe.py",
+      "sha256": "c9c05b47f36982f7222a256c61b1705d44a2504a80b052acdb9a0b03c723e451",
+      "bytes": 4553
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\regression.py",
+      "sha256": "a34c88e096c5d719a397e63dda19f0e937bab4f0dae123c88db308b34b5abfc4",
+      "bytes": 3495
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\render.py",
+      "sha256": "d99b38ac6416e9a918b4921a6938935ce3c504dccd45fa607fbec4b0115fe207",
+      "bytes": 281
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\deep_thrust_r35\\speed_probe.py",
+      "sha256": "55ab311dcd826d5a7cadb2d7865e097ee5b9b2b8c00c98f8cf73443b7e81c40f",
+      "bytes": 1221
+    }
+  ],
+  "open": [
+    "Author preparation/drive/elbow/body/timing verdict",
+    "Fresh cloak/mantle and common-ready joins",
+    "Remaining donor-foot/surface checks",
+    "Other variants/full bank, sprites/runtime/game acceptance"
+  ]
+}

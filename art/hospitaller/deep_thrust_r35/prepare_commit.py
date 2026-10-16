@@ -39,10 +39,10 @@ def main():
     anchor='art/hospitaller/body_thrust_r34/checkpoint.json. No runtime/install/game/desktop/Downloads changes.'
     assert head('PROJECT_WORK_ITEMS.json').count(anchor)==1
     whole=[str(path.relative_to(REPO)).replace('\\','/') for path in HERE.iterdir()
-        if path.suffix=='.py' or path.name in ('.gitignore','README.md','checkpoint.json')]
+        if path.suffix in ('.py','.ps1') or path.name in ('.gitignore','README.md','checkpoint.json')]
     spec=dict(whole=sorted(whole),rows=[
-        dict(path='WORK_LOG.md',after=None,text='2026-10-15 Sol X-ORDERS-03 '+summary),
-        dict(path='DESIGN.md',after=None,text='2026-10-15 Hospitaller R35 lesson: a near-straight finish and forward world travel did not establish a prepared thrust. R34 actual sword tip moved forward during windup; the classifier omitted preparation and hip-relative travel. Require actual evaluated handle/tip draw-back and drive independent of the step. Turn the sword-side shoulder rearward, hold the forward step until the drive and replay the entire body/arm/foot controller on its explicit donor clock. A preferred pole direction is not an anatomical bound: retain native limits and full path/low-elbow guards while reporting guide deviation honestly. Actual native geometry, classifier negatives, native guard mutations, complete RGB comparison and author acceptance remain distinct.'),
+        dict(path='WORK_LOG.md',after=None,text='2026-10-16 Sol X-ORDERS-03 '+summary),
+        dict(path='DESIGN.md',after=None,text='2026-10-16 Hospitaller R35 lesson: a near-straight finish and forward world travel did not establish a prepared thrust. R34 actual sword tip moved forward during windup; the classifier omitted preparation and hip-relative travel. Require actual evaluated handle/tip draw-back and drive independent of the step. Turn the sword-side shoulder rearward, hold the forward step until the drive and replay the entire body/arm/foot controller on its explicit donor clock. A preferred pole direction is not an anatomical bound: retain native limits and full path/low-elbow guards while reporting guide deviation honestly. Actual native geometry, classifier negatives, native guard mutations, complete RGB comparison and author acceptance remain distinct.'),
         dict(path=path,after=None,text='',replace=[[old,new]]),
         dict(path='PROJECT_WORK_ITEMS.json',after=None,text='',replace=[[anchor,anchor+' '+summary]])])
     (HERE/'commit_final.json').write_text(json.dumps(spec,indent=2)+'\n')
