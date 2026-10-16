@@ -1,7 +1,9 @@
 # One-handed axe/shield arrow death R1
 
-PROPOSED complete preview; author review pending. Author request: "Ok, do it"
-after selecting the approved sword arrow fall for the one-handed axe and shield.
+3D-APPROVED displayed complete arrow fall,2026-10-15: "Good, what's next?"
+Exact scope: [author verdict](AUTHOR_APPROVAL_2026-10-15.json). Original
+request: "Ok, do it" after selecting the approved sword arrow fall for axe/shield.
+Physical fitting and full-unit export/install/game acceptance remain open.
 
 ![Game angle](../../review/axe_arrow_death_r1/arrow_game.mp4)
 
@@ -39,7 +41,7 @@ are inherited from the approved axe fall. Existing garment/body contacts,
 boot/floor and transition fitting remain outside this arrow-specific acceptance.
 Two original generated/unpacked petal image pixel buffers are not hashed by the
 asset snapshot; their appearance is included in visual review. Sword9/9 and
-axe6/9 displayed motion approvals remain protected; arrow death awaits a verdict.
+axe7/9 displayed motion approvals remain protected; arrow death is motion-approved.
 No sprite/export/install/runtime/game/desktop work or complete-unit acceptance.
 
 [Sources](SOURCES.json), [preserved failures and native regressions](INCIDENT.md),

@@ -1,0 +1,69 @@
+{
+  "recorded_utc": "2026-10-16T03:46:22.660126+00:00",
+  "author_date": "2026-10-15 America/Chicago",
+  "author_quote": "Good, what's next?",
+  "state": "3D-APPROVED_DISPLAYED_COMPLETE_AXE_SHIELD_ARROW_DEATH_R1",
+  "candidate": "art/varangian/review/axe_arrow_death_r1/candidate_r2.blend",
+  "candidate_sha256": "53a33cf26c9c7fada7dc301ade134ca7259fe76f6ca9e72ef6f6bc21f93bc27b",
+  "prepared_receipt_sha256": "96eafc371efb07144028e4a027d88c85eace192d946c68203905f4bf1cb7904e",
+  "verified_unchanged": {
+    "files": 1052,
+    "current_helpers": 22,
+    "preserved_failure_files": 39,
+    "source_pins": 10
+  },
+  "videos": {
+    "game": {
+      "candidate_sha256": "53a33cf26c9c7fada7dc301ade134ca7259fe76f6ca9e72ef6f6bc21f93bc27b",
+      "file": "arrow_game.mp4",
+      "sha256": "26bd72731fa21784e863daf734190755ec20ebd902c2d8029645ccf9c36cac14",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "quarter": {
+      "candidate_sha256": "53a33cf26c9c7fada7dc301ade134ca7259fe76f6ca9e72ef6f6bc21f93bc27b",
+      "file": "arrow_quarter.mp4",
+      "sha256": "9e16c9c10da1f9ee21f843dc62fe8693943c4eb1679951ee03707e9eb0cf9e9e",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    },
+    "side": {
+      "candidate_sha256": "53a33cf26c9c7fada7dc301ade134ca7259fe76f6ca9e72ef6f6bc21f93bc27b",
+      "file": "arrow_side.mp4",
+      "sha256": "67496f08ed357ee1f60bf3447abd45e2247d912d19ef3dafe814d51bf56f2d66",
+      "fps": 30,
+      "frames": 163,
+      "size": [
+        320,
+        320
+      ],
+      "seconds": 5.433333333333334,
+      "native_order": true
+    }
+  },
+  "scope": [
+    "Displayed complete arrow fall, including settling and final corpse hold; no melee blood.",
+    "Approved weighted body fall, normal hands, fitted forearm band, independent axe drop and R10 connected native cloak retained.",
+    "Original approved sword R5 arrow geometry/UV retained with declared2-degree arrow-local Y fit about the unchanged chest entry.",
+    "Displayed motion approval only; source physics/garment/floor/transition and fast shield-roll limits remain documented."
+  ],
+  "still_open": [
+    "Ladder climb; shared gait/shield fitting and other unit garment, boot/floor and transition fitting.",
+    "Static fingers and approximate straps/artist clearances are inherited limitations, not a physics certificate.",
+    "Sprite export, installation, runtime and author in-game acceptance."
+  ],
+  "next_action": "One-handed axe/shield ladder climb: approximately30-degree lean, visible ascent, centered on the ladder, no ground shadow. Resolve this loadout's weapon carry during implementation.",
+  "approved_displayed_axe_required_motions": 7
+}
