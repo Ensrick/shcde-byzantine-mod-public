@@ -27,10 +27,12 @@ namespace ByzantineStats
         // (projectile slot/global, source slot/global, source owner) -> an accepted ammo
         // receipt. Null deliberately leaves Vanguard javelin bonuses disabled.
         private readonly Func<int, uint, int, uint, int, bool> verifyVanguardAmmoReceipt;
+        private readonly bool requireVanguardAmmoReceipt;
         private readonly object engineLock;
         private readonly ExactShotTracker shots = new ExactShotTracker();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private bool installed, disposed, warned;
+        private UnitTakeDamageByProjectileEventArgs frame;
 
         internal long SentinelShots { get; private set; }
         internal long BorderRiderShots { get; private set; }
@@ -41,12 +43,14 @@ namespace ByzantineStats
 
         internal ExactAttackerProjectileRuntime(ManualLogSource log,
             Func<int, uint, string> resolveExact, Func<bool> canMutate,
-            Func<int, uint, int, uint, int, bool> verifyVanguardAmmoReceipt = null)
+            Func<int, uint, int, uint, int, bool> verifyVanguardAmmoReceipt = null,
+            bool requireVanguardAmmoReceipt = true)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
             this.resolveExact = resolveExact ?? throw new ArgumentNullException(nameof(resolveExact));
             this.canMutate = canMutate ?? throw new ArgumentNullException(nameof(canMutate));
             this.verifyVanguardAmmoReceipt = verifyVanguardAmmoReceipt;
+            this.requireVanguardAmmoReceipt = requireVanguardAmmoReceipt;
             engineLock = typeof(global::EngineInterface).GetField("threadLock",
                 BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null)
                 ?? throw new MissingFieldException("EngineInterface.threadLock");
@@ -61,6 +65,8 @@ namespace ByzantineStats
             {
                 subscriptions.Add(ProjectileR3EventHooks.OnProjectileSpawn.Observable.Subscribe(OnSpawn));
                 subscriptions.Add(ProjectileR3EventHooks.OnProjectileDelete.Observable.Subscribe(OnDelete));
+                subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(args =>
+                { frame = args.Phase == EventHookPhase.Pre ? args : null; }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Subscribe(OnHit));
                 subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(args =>
                 {
@@ -81,7 +87,8 @@ namespace ByzantineStats
             }
             catch { Dispose(); throw; }
             log.LogInfo("Exact Byzantine outgoing projectiles armed: Sentinel/Border Rider arrows, " +
-                (verifyVanguardAmmoReceipt == null ? "Vanguard bonuses disabled until ammo-ledger gate is supplied" :
+                (!requireVanguardAmmoReceipt ? "Vanguard 120% damage; native ammunition behaviour retained" :
+                    verifyVanguardAmmoReceipt == null ? "Vanguard bonuses disabled until ammo-ledger gate is supplied" :
                     "Vanguard unit-target javelins gated by accepted ammo receipts") +
                 "; no carrier-wide tables changed. In-flight shots " +
                 "from a loaded save retain native damage until newly spawned.");
@@ -97,16 +104,17 @@ namespace ByzantineStats
             }
         }
 
-        internal void Reset() { lock (engineLock) shots.Clear(); }
+        internal void Reset() { lock (engineLock) { shots.Clear(); frame = null; } }
 
         private static bool TryKind(string key, eChimps carrier, ProjectileType type,
             out ExactShotKind kind)
         {
             kind = default(ExactShotKind);
-            if (type == ProjectileType.ArcherArrow && carrier == eChimps.CHIMP_TYPE_ARCHER &&
+            bool bow = type == ProjectileType.ArcherArrow || type == ProjectileType.UnkMissile24;
+            if (bow && carrier == eChimps.CHIMP_TYPE_ARCHER &&
                 string.Equals(key, "byzantine:sentinel", StringComparison.Ordinal))
             { kind = ExactShotKind.SentinelArrow; return true; }
-            if (type == ProjectileType.ArcherArrow && carrier == eChimps.CHIMP_TYPE_ARAB_HORSEMAN &&
+            if (bow && carrier == eChimps.CHIMP_TYPE_ARAB_HORSEMAN &&
                 string.Equals(key, "byzantine:border_rider", StringComparison.Ordinal))
             { kind = ExactShotKind.BorderRiderArrow; return true; }
             if (type == ProjectileType.BedouinLance && carrier == eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER &&
@@ -194,21 +202,24 @@ namespace ByzantineStats
         private void OnHit(UnitTakeDamageByProjectileExEventArgs args)
         {
             if (!Enabled || args.Phase != EventHookPhase.Pre || args.Damage <= 0 ||
-                args.ProjectileId <= 0 || args.AttackedUnitId <= 0) return;
+                frame == null) return;
             try
             {
                 lock (engineLock)
                 {
                     var projectiles = GameProjectileManagerAPI.Instance;
                     var units = GameUnitManagerAPI.Instance;
-                    if (!projectiles.IsValidId(args.ProjectileId) ||
-                        !projectiles.TryGetProjectileById(args.ProjectileId,
+                    // The plain entry hook supplies the native arguments; Ex's stack-derived
+                    // ID fields are not trusted for attribution or selecting the defender.
+                    int projectileId = frame.ProjectileId, victimId = frame.AttackedUnitId;
+                    if (!projectiles.IsValidId(projectileId) ||
+                        !projectiles.TryGetProjectileById(projectileId,
                             out GameProjectile* projectile) || projectile == null ||
-                        !shots.TryMatch(args.ProjectileId, projectile->r_GlobalId,
-                            args.AttackingUnitId, projectile->r_SourceUnitId,
+                        !shots.TryMatch(projectileId, projectile->r_GlobalId,
+                            projectile->r_SourceUnitId, projectile->r_SourceUnitId,
                             (int)projectile->r_ProjectileType, out ExactShot shot) ||
-                        !units.IsValidId(args.AttackedUnitId) ||
-                        !units.TryGetUnitById(args.AttackedUnitId, out GameUnit* victim) ||
+                        !units.IsValidId(victimId) ||
+                        !units.TryGetUnitById(victimId, out GameUnit* victim) ||
                         victim == null || victim->r_AliveState != AliveState.IsAlive) return;
 
                     // If the source still exists as the same global ID, also re-check its exact
@@ -225,14 +236,16 @@ namespace ByzantineStats
                     // An exact Vanguard tag alone is insufficient: a depleted/held unit could
                     // still emit a native Skirmisher throw through another route. The ammo
                     // ledger must have accepted this same projectile/global source at spawn.
-                    if (shot.Kind == ExactShotKind.VanguardJavelin &&
+                    if (requireVanguardAmmoReceipt && shot.Kind == ExactShotKind.VanguardJavelin &&
                         (verifyVanguardAmmoReceipt == null ||
                          projectile->r_PlayerSourceId > int.MaxValue ||
                          !verifyVanguardAmmoReceipt(shot.Slot, shot.ProjectileGlobal,
                              shot.SourceSlot, shot.SourceGlobal,
                              (int)projectile->r_PlayerSourceId))) return;
 
-                    if (!ExactProjectileRules.TryFactor(shot.Kind, Target(victim->r_UnitChimp),
+                    ExactShotTarget target = resolveExact(victimId, victim->r_GlobalId) == null
+                        ? Target(victim->r_UnitChimp) : ExactShotTarget.Other;
+                    if (!ExactProjectileRules.TryFactor(shot.Kind, target,
                         out int numerator, out int denominator)) return;
                     int liveRow = shot.Kind == ExactShotKind.VanguardJavelin
                         ? units.GetRangedJavelinDamageTo(victim->r_UnitChimp)

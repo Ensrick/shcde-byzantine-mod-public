@@ -1,5 +1,14 @@
 # Active Hoplite balance profile
 
+**2026-10-02: movement owner only.** The installed v0.2.0 plugin retains
+Hoplite's existing 3/2 ordinary-walking schedule. HP and both damage matrices
+are owned by [ByzantineRosterBalance](../roster-balance/README.md): 12,500 HP,
+arrow 500, bolt 1,000 and Spearman-level outgoing melee with explicit incoming
+protection. Health/Melee/ArrowBoltResistance switches are false; Movement
+remains true. The old HP save key is loaded by the roster for wounded-save
+migration. Preview and its ladder routes were not changed. Details below about
+the old 20,000-HP independent combat slice are historical.
+
 Requested and installed as a separate plugin on 2026-10-01. The ladder chat can
 continue changing ByzantinePreview: this plugin reads its existing exact saved
 Hoplite identity through `HoplitePlacement.ReadIdentity` and does not rebuild,

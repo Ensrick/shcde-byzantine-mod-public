@@ -16,7 +16,7 @@ namespace ByzantinePreview
     {
         private readonly HopliteAppearanceTracks[] tracks = new HopliteAppearanceTracks[HopliteAppearance.Count];
         internal HopliteAppearanceTracks ForGlobal(int global) => tracks[HopliteAppearance.ForGlobal(global)];
-        internal HopliteAppearanceTracks Default => tracks[0];
+        internal HopliteAppearanceTracks Default => tracks[HopliteAppearance.DefaultIndex];
         internal static readonly CarrierFile RunFile = new CarrierFile("body_pikeman_run", "GM_BODY_PIKEMAN", 40, 127);
         internal static readonly CarrierFile AttackFile = new CarrierFile("body_pikeman_attack", "GM_BODY_PIKEMAN", 40, HopliteAttackSequence.TotalSlots - 1);
         internal static readonly CarrierFile CombatFile = new CarrierFile("body_pikeman_combat", "GM_BODY_PIKEMAN", 40, HopliteCombatSequence.TotalSlots - 1);

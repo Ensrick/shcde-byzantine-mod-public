@@ -64,18 +64,18 @@ static class Program
         Equal(tracker.Count, 0, "map transition clears in-flight attribution");
 
         // These are exception ratios, applied to an already-modified live damage value.
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Crossbowman, 1500, 3750);
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.HorseArcher, 1250, 2000);
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Maceman, 1000, 1400);
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.CamelLancer, 1250, 1600);
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.HeavyCamel, 250, 700);
-        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Other, 1000, 1000);
-        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.HorseArcher, 3000, 4500);
-        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.CamelLancer, 3000, 4500);
-        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.HeavyCamel, 300, 1800);
-        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.Knight, 200, 1200);
-        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.Other, 2500, 2500);
-        Factor(ExactShotKind.BorderRiderArrow, ExactShotTarget.Knight, 250, 250);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Crossbowman, 1500, 2813);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.HorseArcher, 1250, 938);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Maceman, 1000, 750);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.CamelLancer, 1250, 938);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.HeavyCamel, 250, 600);
+        Factor(ExactShotKind.SentinelArrow, ExactShotTarget.Other, 1000, 750);
+        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.HorseArcher, 3000, 3600);
+        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.CamelLancer, 3000, 3600);
+        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.HeavyCamel, 300, 360);
+        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.Knight, 200, 240);
+        Factor(ExactShotKind.VanguardJavelin, ExactShotTarget.Other, 2500, 3000);
+        Factor(ExactShotKind.BorderRiderArrow, ExactShotTarget.Knight, 250, 188);
         Equal(ExactProjectileRules.Scale(2400, 3750, 1500), 6000,
             "Tweaker-adjusted live hit still receives exact-attacker multiplier");
         Equal(ExactProjectileRules.Scale(0, 6, 1), 0, "zero native damage stays zero");

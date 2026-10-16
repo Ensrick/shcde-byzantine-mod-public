@@ -4,6 +4,7 @@ using CrusaderDE;
 using R3;
 using SHCDESE.API;
 using SHCDESE.EventAPI;
+using SHCDESE.EventAPI.MapLoader;
 using SHCDESE.EventAPI.Units;
 using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
@@ -31,6 +32,9 @@ namespace ByzantinePreview
         private readonly Dictionary<int, uint> deleting = new Dictionary<int, uint>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private bool saveRegistered;
+        private bool newGameActive;
+        private bool pendingNewGame;
+        private int pendingFrames;
         private int revision;
 
         internal LordAppearanceRoute(ManualLogSource log, ConfigEntry<bool> playerChoice)
@@ -52,6 +56,7 @@ namespace ByzantinePreview
         internal void SelectByzantine()
         {
             playerChoice.Value = true;
+            if (Director.instance == null || !Director.instance.SimRunning) pendingNewGame = true;
             RefreshLocalLordChoice();
         }
 
@@ -59,7 +64,15 @@ namespace ByzantinePreview
         internal void SelectNative()
         {
             playerChoice.Value = false;
+            pendingNewGame = false;
             RefreshLocalLordChoice();
+        }
+
+        /// <summary>Retry a new game's player tag after its local player and Lord exist.</summary>
+        internal void Tick()
+        {
+            if (!newGameActive || !pendingNewGame || ++pendingFrames % 30 != 0) return;
+            if (RefreshLocalLordChoice()) pendingNewGame = false;
         }
 
         internal unsafe void Install()
@@ -69,6 +82,8 @@ namespace ByzantinePreview
                 context => Save(),
                 (bytes, context) =>
                 {
+                    newGameActive = false;
+                    pendingNewGame = false;
                     Dictionary<uint, LordAppearanceTag> loaded = LordAppearanceData.Decode(bytes);
                     lock (engineLock)
                     {
@@ -87,6 +102,36 @@ namespace ByzantinePreview
             saveRegistered = true;
             try
             {
+                subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(args =>
+                {
+                    if (args.Phase == EventHookPhase.Pre)
+                    {
+                        newGameActive = true;
+                        pendingNewGame = playerChoice.Value;
+                        pendingFrames = 0;
+                    }
+                    else if (args.Phase == EventHookPhase.Post && pendingNewGame)
+                    {
+                        RefreshLocalLordChoice(requireRunning: false);
+                        log.LogInfo($"Byzantine Lord new-game appearance pending live reconciliation; multiplayer={GameNetworkAPI.IsMultiplayerGame()}, networked={GameNetworkAPI.IsNetworkedEnvironment()}.");
+                    }
+                }));
+                subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(args =>
+                {
+                    if (args.Phase == EventHookPhase.Pre)
+                    {
+                        newGameActive = false;
+                        pendingNewGame = false;
+                    }
+                }));
+                subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(args =>
+                {
+                    if (args.Phase == EventHookPhase.Pre)
+                    {
+                        newGameActive = false;
+                        pendingNewGame = false;
+                    }
+                }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(args =>
                 {
                     if (args.Phase != EventHookPhase.Post ||
@@ -173,8 +218,7 @@ namespace ByzantinePreview
                 if (!tags.TryGetValue(global, out LordAppearanceTag tag) || tag.Owner != owner) return false;
                 if (tag.Kind == LordAppearanceKind.PlayerChoice)
                     return !GameNetworkAPI.IsMultiplayerGame() &&
-                           !GameNetworkAPI.IsNetworkedEnvironment() &&
-                           owner == GameNetworkAPI.GetLocalPlayerId() &&
+                           owner == GamePlayerManagerAPI.Instance.GetLocalPlayerId() &&
                            !GamePlayerManagerAPI.Instance.IsAIPlayer(owner);
                 return GamePlayerManagerAPI.Instance.IsAIPlayer(owner) &&
                        ResolveAI(owner) == tag.Kind;
@@ -186,13 +230,15 @@ namespace ByzantinePreview
         /// single-player Lord by exact ID. Native Options hides its Lord grid during
         /// simulation; a reload uses its own saved exact tag.
         /// </summary>
-        private unsafe void RefreshLocalLordChoice()
+        private unsafe bool RefreshLocalLordChoice(bool requireRunning = true)
         {
-            if (GameNetworkAPI.IsMultiplayerGame() || GameNetworkAPI.IsNetworkedEnvironment()) return;
-            if (Director.instance == null || !Director.instance.SimRunning) return;
-            int local = GameNetworkAPI.GetLocalPlayerId();
-            if (local < 1 || local > 8) return;
+            if (GameNetworkAPI.IsMultiplayerGame()) return false;
+            if (Director.instance == null || (requireRunning && !Director.instance.SimRunning)) return false;
+            int local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+            if (local < 1 || local > 8) return false;
             var ids = new List<int>();
+            bool found = false;
+            bool changed = false;
             lock (engineLock)
             {
                 GameUnitManagerAPI.Instance.GetAllUnits(ids, unitType: eChimps.CHIMP_TYPE_LORD);
@@ -201,25 +247,39 @@ namespace ByzantinePreview
                     if (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) ||
                         unit == null || unit->r_UnitChimp != eChimps.CHIMP_TYPE_LORD ||
                         unit->r_ControllableForPlayerId != local || unit->r_GlobalId == 0) continue;
+                    found = true;
                     if (playerChoice.Value)
                     {
                         if (tags.Count < LordAppearanceData.MaxTags || tags.ContainsKey(unit->r_GlobalId))
-                            tags[unit->r_GlobalId] = new LordAppearanceTag((byte)local, LordAppearanceKind.PlayerChoice);
+                        {
+                            if (!tags.TryGetValue(unit->r_GlobalId, out LordAppearanceTag current) ||
+                                current.Owner != local || current.Kind != LordAppearanceKind.PlayerChoice)
+                            {
+                                tags[unit->r_GlobalId] = new LordAppearanceTag((byte)local, LordAppearanceKind.PlayerChoice);
+                                changed = true;
+                                log.LogInfo($"Byzantine Lord appearance reconciled for local owner={local} global={unit->r_GlobalId}.");
+                            }
+                        }
                     }
                     else if (tags.TryGetValue(unit->r_GlobalId, out LordAppearanceTag old) &&
                              old.Kind == LordAppearanceKind.PlayerChoice)
+                    {
                         tags.Remove(unit->r_GlobalId);
+                        changed = true;
+                    }
                 }
             }
-            Interlocked.Increment(ref revision);
+            if (changed) Interlocked.Increment(ref revision);
+            return found;
         }
 
         private LordAppearanceKind? ResolveOrigin(byte owner)
         {
             if (GamePlayerManagerAPI.Instance.IsAIPlayer(owner))
                 return ResolveAI(owner);
-            if (!GameNetworkAPI.IsMultiplayerGame() && !GameNetworkAPI.IsNetworkedEnvironment() &&
-                owner == GameNetworkAPI.GetLocalPlayerId() && playerChoice.Value)
+            if (!GameNetworkAPI.IsMultiplayerGame() &&
+                newGameActive && owner == GamePlayerManagerAPI.Instance.GetLocalPlayerId() &&
+                playerChoice.Value)
                 return LordAppearanceKind.PlayerChoice;
             return null;
         }

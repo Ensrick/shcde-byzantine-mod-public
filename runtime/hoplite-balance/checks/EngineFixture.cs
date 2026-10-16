@@ -41,9 +41,12 @@ namespace SHCDESE.Interop.Enums
         CHIMP_TYPE_BEDOUIN_SKIRMISHER, CHIMP_TYPE_ARAB_HORSEMAN, CHIMP_TYPE_KNIGHT,
         CHIMP_TYPE_SWORDSMAN, CHIMP_TYPE_BEDOUIN_HEALER, CHIMP_TYPE_ARAB_GRENADIER,
         CHIMP_TYPE_ARAB_SWORDSMAN, CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL, CHIMP_TYPE_BEDOUIN_CAMEL_LANCER,
-        CHIMP_TYPE_MACEMAN, CHIMP_TYPE_ARAB_SLINGER, CHIMP_TYPE_TREBUCHET }
+        CHIMP_TYPE_MACEMAN, CHIMP_TYPE_ARAB_SLINGER, CHIMP_TYPE_TREBUCHET, CHIMP_TYPE_XBOWMAN,
+        CHIMP_TYPE_ARAB_ASSASIN, CHIMP_TYPE_ARAB_BOW, CHIMP_TYPE_ARAB_SLAVE,
+        CHIMP_TYPE_BEDOUIN_AMBUSHER, CHIMP_TYPE_BEDOUIN_DEMOLISHER, CHIMP_TYPE_BEDOUIN_EUNUCH,
+        CHIMP_TYPE_BEDOUIN_SAPPER, CHIMP_TYPE_MONK, CHIMP_TYPE_TUNNELER }
     public enum AliveState { Dead, IsAlive }
-    public enum ProjectileType { ArcherArrow, CrossbowBolt, Slinger, Javelin }
+    public enum ProjectileType { None, ArcherArrow, CrossbowBolt, Slinger, Javelin, BedouinLance, UnkMissile24, Brazier2 }
 }
 namespace SHCDESE.Interop
 {
@@ -56,7 +59,8 @@ namespace SHCDESE.Interop
         public AliveState r_AliveState;
         public eChimps r_UnitChimp;
     }
-    public struct GameProjectile { public ProjectileType r_ProjectileType; }
+    public struct GameProjectile
+    { public ProjectileType r_ProjectileType; public uint r_GlobalId, r_PlayerSourceId; public int r_SourceUnitId; }
 }
 namespace SHCDESE.EventAPI
 {
@@ -65,15 +69,38 @@ namespace SHCDESE.EventAPI
     {
         public static readonly Hook<Units.UnitTakeDamageByMeleeEventArgs> OnUnitTakeMeleeDamage = new Hook<Units.UnitTakeDamageByMeleeEventArgs>();
         public static readonly Hook<Units.UnitTakeDamageByProjectileExEventArgs> OnUnitTakeProjectileDamageEx = new Hook<Units.UnitTakeDamageByProjectileExEventArgs>();
+        public static readonly Hook<Units.UnitTakeDamageByProjectileEventArgs> OnUnitTakeProjectileDamage = new Hook<Units.UnitTakeDamageByProjectileEventArgs>();
         public sealed class Hook<T> { public readonly R3.Observable<T> Observable = new R3.Observable<T>(); }
     }
+    public static class ProjectileR3EventHooks
+    {
+        public static readonly UnitR3EventHooks.Hook<Projectiles.ProjectileSpawnEventArgs> OnProjectileSpawn = new UnitR3EventHooks.Hook<Projectiles.ProjectileSpawnEventArgs>();
+        public static readonly UnitR3EventHooks.Hook<Projectiles.ProjectileDeleteEventArgs> OnProjectileDelete = new UnitR3EventHooks.Hook<Projectiles.ProjectileDeleteEventArgs>();
+    }
+    public static class MapLoaderR3EventHooks
+    {
+        public sealed class Args { public EventHookPhase Phase; }
+        public static readonly UnitR3EventHooks.Hook<Args> OnUnloadMap = new UnitR3EventHooks.Hook<Args>();
+        public static readonly UnitR3EventHooks.Hook<Args> OnLoadMap = new UnitR3EventHooks.Hook<Args>();
+        public static readonly UnitR3EventHooks.Hook<Args> OnLoadSave = new UnitR3EventHooks.Hook<Args>();
+        public static readonly UnitR3EventHooks.Hook<Args> OnStartMap = new UnitR3EventHooks.Hook<Args>();
+    }
+}
+namespace SHCDESE.EventAPI.Projectiles
+{
+    public sealed class ProjectileSpawnEventArgs
+    { public EventAPI.EventHookPhase Phase; public long ReturnValue; public int SourceUnitId; public ProjectileType ProjectileType; }
+    public sealed class ProjectileDeleteEventArgs
+    { public EventAPI.EventHookPhase Phase; public int ProjectileId; }
 }
 namespace SHCDESE.EventAPI.Units
 {
     public sealed class UnitTakeDamageByMeleeEventArgs
     { public EventAPI.EventHookPhase Phase; public int AttackingUnitId, DamagedUnitId, Damage; }
     public sealed class UnitTakeDamageByProjectileExEventArgs
-    { public EventAPI.EventHookPhase Phase; public int AttackedUnitId, ProjectileId, Damage; }
+    { public EventAPI.EventHookPhase Phase; public int AttackedUnitId, AttackingUnitId, ProjectileId, Damage; }
+    public sealed class UnitTakeDamageByProjectileEventArgs
+    { public EventAPI.EventHookPhase Phase; public int AttackedUnitId, ProjectileId; }
 }
 namespace SHCDESE.API
 {
@@ -88,25 +115,36 @@ namespace SHCDESE.API
     public sealed unsafe class GameUnitManagerAPI
     {
         public static readonly GameUnitManagerAPI Instance = new GameUnitManagerAPI();
-        private readonly GameUnit* memory = (GameUnit*)Marshal.AllocHGlobal(sizeof(GameUnit) * 8);
-        public Span<GameUnit> GetUnitsAsSpan() => new Span<GameUnit>(memory, 8);
+        private readonly GameUnit* memory = (GameUnit*)Marshal.AllocHGlobal(sizeof(GameUnit) * 16);
+        public Span<GameUnit> GetUnitsAsSpan() => new Span<GameUnit>(memory, 16);
+        public bool IsValidId(int id) => id > 0 && id <= 16;
         public bool TryGetUnitById(int id, out GameUnit* unit)
-        { unit = id > 0 && id <= 8 ? memory + id - 1 : null; return unit != null; }
-        public uint GetDefaultHealth(eChimps type) => type == eChimps.CHIMP_TYPE_PIKEMAN ? 50000U : 10000U;
-        public int GetDefaultSpeed(eChimps type) => 2;
+        { unit = IsValidId(id) ? memory + id - 1 : null; return unit != null; }
+        public uint GetDefaultHealth(eChimps type) => type switch {
+            eChimps.CHIMP_TYPE_PIKEMAN => 50000U, eChimps.CHIMP_TYPE_SWORDSMAN => 25000U,
+            eChimps.CHIMP_TYPE_KNIGHT => 20000U, eChimps.CHIMP_TYPE_MACEMAN => 15000U, eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER => 15000U,
+            eChimps.CHIMP_TYPE_BEDOUIN_HEALER => 14000U, eChimps.CHIMP_TYPE_ARAB_GRENADIER => 7000U, _ => 10000U };
+        public int GetDefaultSpeed(eChimps type) => type switch {
+            eChimps.CHIMP_TYPE_SWORDSMAN => 4, eChimps.CHIMP_TYPE_PIKEMAN => 2,
+            eChimps.CHIMP_TYPE_ARAB_GRENADIER => 2, _ => 1 };
+        public readonly Dictionary<(eChimps Attacker, eChimps Defender), int> MeleeRows = new();
         public int GetMeleeDamageFromTo(eChimps attacker, eChimps defender) =>
+            MeleeRows.TryGetValue((attacker, defender), out int value) ? value :
             defender == eChimps.CHIMP_TYPE_ARAB_SLINGER ? (attacker == eChimps.CHIMP_TYPE_SPEARMAN ? 30 : 40) : 20;
         public int ArrowRow = 1000, BoltRow = 3000;
         public int GetRangedArrowDamageTo(eChimps type) => ArrowRow;
         public int GetRangedBoltDamageTo(eChimps type) => BoltRow;
+        public int GetRangedJavelinDamageTo(eChimps type) => 3000;
     }
     public sealed unsafe class GameProjectileManagerAPI
     {
         public static readonly GameProjectileManagerAPI Instance = new GameProjectileManagerAPI();
-        private readonly GameProjectile* memory = (GameProjectile*)Marshal.AllocHGlobal(sizeof(GameProjectile));
+        private readonly GameProjectile* memory = (GameProjectile*)Marshal.AllocHGlobal(sizeof(GameProjectile) * 6000);
+        public bool IsValidId(int id) => id > 0 && id < 6000;
         public bool TryGetProjectileById(int id, out GameProjectile* projectile)
-        { projectile = id == 1 ? memory : null; return projectile != null; }
-        public void Set(ProjectileType type) { memory->r_ProjectileType = type; }
+        { projectile = IsValidId(id) ? memory + id : null; return projectile != null; }
+        public void Set(ProjectileType type) { memory[1].r_ProjectileType = type; }
+        public void Set(int slot, GameProjectile projectile) { memory[slot] = projectile; }
     }
     public sealed class ModSaveDataAPI
     {

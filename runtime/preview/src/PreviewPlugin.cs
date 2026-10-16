@@ -530,6 +530,7 @@ namespace ByzantinePreview
                     }
                     else borderRiders?.Sync(false);
                     lordOptions?.Update();
+                    lordRoute?.Tick();
                     SpriteSwap.Refresh();
                     voices?.Tick();
                     spearAudio?.Tick();

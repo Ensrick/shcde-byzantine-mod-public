@@ -16,6 +16,14 @@ static class Program
             r_MaxHealth = 50000, r_CurrentHealth = current, r_CurrentSpeed = 2, r_CurrentSpeed2 = 2,
             r_AIState = 101, r_PathPlanStateBitFlags = 2, r_PathPlanLength = 10 };
 
+    private static void Hit(UnitTakeDamageByProjectileExEventArgs hit)
+    {
+        UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Emit(new UnitTakeDamageByProjectileEventArgs {
+            Phase = EventHookPhase.Pre, AttackedUnitId = hit.AttackedUnitId, ProjectileId = hit.ProjectileId });
+        UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit);
+        UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Emit(new UnitTakeDamageByProjectileEventArgs { Phase = EventHookPhase.Post });
+    }
+
     private static void Main(string[] arguments)
     {
         if (arguments.Length > 0) NativeSpeedChecks.Check(arguments[0]);
@@ -31,40 +39,42 @@ static class Program
         var log = new ManualLogSource();
         using var runtime = new ExactUnitStatsRuntime(log, Resolve, () => true, "fixture.ExactStats", true, false, true, true);
         runtime.Install(); GameTimeManagerAPI.Instance.Tick(1);
-        Check(units[0].r_MaxHealth == 20000 && units[0].r_CurrentHealth == 20000, "healthy Hoplite HP");
-        Check(units[2].r_MaxHealth == 20000 && units[2].r_CurrentHealth == 5000 && units[2].r_CurrentHealthPercentage == 25, "wound fraction");
+        Check(units[0].r_MaxHealth == 15000 && units[0].r_CurrentHealth == 15000, "healthy Hoplite HP");
+        Check(units[2].r_MaxHealth == 15000 && units[2].r_CurrentHealth == 3750 && units[2].r_CurrentHealthPercentage == 25, "wound fraction");
         Check(units[1].r_MaxHealth == 50000 && units[3].r_MaxHealth == 50000, "stock/carrier mismatch isolation");
         Check(units[4].r_MaxHealth == 30000 && units[4].r_CurrentHealth == 12000, "unknown prior HP modifier preserved");
-        Check(units[7].r_MaxHealth == 20000 && units[7].r_CurrentHealth == 1, "critical wound stays alive");
-        Check(20000 / 20 < 50000 / 20, "Hoplite loses equal-cadence Pikeman duel by HP budget");
+        Check(units[7].r_MaxHealth == 15000 && units[7].r_CurrentHealth == 1, "critical wound stays alive");
+        Check(15000 / 20 < 50000 / 20, "Hoplite loses equal-cadence Pikeman duel by HP budget");
         GameTimeManagerAPI.Instance.Tick(2);
-        Check(runtime.HealthApplications == 3 && units[2].r_CurrentHealth == 5000, "health applied once");
+        Check(runtime.HealthApplications == 3 && units[2].r_CurrentHealth == 3750, "health applied once");
         var handler = ModSaveDataAPI.Instance.Handlers["fixture.ExactStats"];
         byte[] saved = handler.Save(null); handler.Reset(); handler.Load(saved, null);
         GameTimeManagerAPI.Instance.Tick(3);
-        Check(runtime.HealthApplications == 3 && units[0].r_MaxHealth == 20000 && units[2].r_CurrentHealth == 5000, "save/load no rescale");
+        Check(runtime.HealthApplications == 3 && units[0].r_MaxHealth == 15000 && units[2].r_CurrentHealth == 3750, "save/load no rescale");
         handler.Load(new byte[] { 1 }, null); GameTimeManagerAPI.Instance.Tick(4);
-        Check(units[0].r_MaxHealth == 20000 && units[2].r_CurrentHealth == 5000, "malformed save retains HP");
+        Check(units[0].r_MaxHealth == 15000 && units[2].r_CurrentHealth == 3750, "malformed save retains HP");
         units[5] = Unit(106); GameNetworkAPI.Multiplayer = true; units[2].r_MaxHealth = 50000;
         GameTimeManagerAPI.Instance.Tick(5); Check(units[2].r_MaxHealth == 50000, "multiplayer inert");
-        GameNetworkAPI.Multiplayer = false; units[2].r_MaxHealth = 20000;
+        GameNetworkAPI.Multiplayer = false; units[2].r_MaxHealth = 15000;
         units[0].r_AIState = 106; units[0].r_AttackingUnitId = 7; units[6] = Unit(107, eChimps.CHIMP_TYPE_ARAB_SLINGER);
         var melee = new UnitTakeDamageByMeleeEventArgs { Phase = EventHookPhase.Pre, AttackingUnitId = 1, DamagedUnitId = 7 };
         UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Emit(melee); Check(melee.Damage == 30, "live Spearman defender-specific melee");
         melee.Damage = 73; UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Emit(melee); Check(melee.Damage == 73, "explicit melee preserved");
         melee.Damage = 0; melee.AttackingUnitId = 2; units[1].r_AIState = 106; units[1].r_AttackingUnitId = 7;
         UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Emit(melee); Check(melee.Damage == 0, "stock attacker native default");
+        melee.AttackingUnitId = 4; units[3].r_AIState = 106; units[3].r_AttackingUnitId = 7;
+        UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Emit(melee); Check(melee.Damage == 0, "mismatched carrier tag cannot affect melee");
         var hit = new UnitTakeDamageByProjectileExEventArgs { Phase = EventHookPhase.Pre, AttackedUnitId = 1, ProjectileId = 1, Damage = 1000 };
         GameProjectileManagerAPI.Instance.Set(ProjectileType.ArcherArrow);
-        UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit); Check(hit.Damage == 1100, "arrow resistance");
+        Hit(hit); Check(hit.Damage == 500, "arrow resistance");
         hit.Damage = 3000; GameProjectileManagerAPI.Instance.Set(ProjectileType.CrossbowBolt);
-        UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit); Check(hit.Damage == 1450, "bolt resistance");
+        Hit(hit); Check(hit.Damage == 1000, "bolt resistance");
         hit.Damage = 1500; GameProjectileManagerAPI.Instance.Set(ProjectileType.Javelin);
-        UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit); Check(hit.Damage == 1500, "javelins unchanged");
+        Hit(hit); Check(hit.Damage == 1500, "javelins unchanged");
         hit.AttackedUnitId = 2; hit.Damage = 1000; GameProjectileManagerAPI.Instance.Set(ProjectileType.ArcherArrow);
-        UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit); Check(hit.Damage == 1000, "stock projectile resistance");
+        Hit(hit); Check(hit.Damage == 1000, "stock projectile resistance");
         units[0].r_GlobalId = 201; GameTimeManagerAPI.Instance.Tick(6);
-        hit.AttackedUnitId = 1; UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Emit(hit); Check(hit.Damage == 1000, "recycled slot tag rejected");
+        hit.AttackedUnitId = 1; Hit(hit); Check(hit.Damage == 1000, "recycled slot tag rejected");
 
         FakePreview.Set(new FakePlacement()); var identity = HopliteIdentityReader.Bind(typeof(FakePreview));
         Check(identity.Resolve(1) == "byzantine:hoplite" && identity.Resolve(2) == null, "real reflected tag ABI");

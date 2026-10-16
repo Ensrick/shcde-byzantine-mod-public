@@ -114,27 +114,21 @@ namespace ByzantineStats
             switch (kind)
             {
                 case ExactShotKind.SentinelArrow:
+                    // Approved fallback: 75% general output at the native firing cadence.
+                    numerator = 3; denominator = 4;
                     switch (target)
                     {
-                        case ExactShotTarget.Crossbowman: numerator = 3750; denominator = 1500; break;
-                        case ExactShotTarget.HorseArcher: numerator = 2000; denominator = 1250; break;
-                        case ExactShotTarget.Maceman: numerator = 1400; denominator = 1000; break;
-                        case ExactShotTarget.CamelLancer: numerator = 1600; denominator = 1250; break;
-                        case ExactShotTarget.HeavyCamel: numerator = 700; denominator = 250; break;
+                        case ExactShotTarget.Crossbowman: numerator = 15; denominator = 8; break;
+                        case ExactShotTarget.HeavyCamel: numerator = 12; denominator = 5; break;
                     }
                     break;
                 case ExactShotKind.VanguardJavelin:
-                    switch (target)
-                    {
-                        case ExactShotTarget.HorseArcher:
-                        case ExactShotTarget.CamelLancer: numerator = 4500; denominator = 3000; break;
-                        case ExactShotTarget.HeavyCamel: numerator = 1800; denominator = 300; break;
-                        case ExactShotTarget.Knight: numerator = 1200; denominator = 200; break;
-                    }
+                    numerator = 6; denominator = 5;
                     break;
                 // The Border Rider currently uses the live Horse Archer/Archer arrow row without
                 // any target exception. It is still attributed independently for future tuning.
                 case ExactShotKind.BorderRiderArrow:
+                    numerator = 3; denominator = 4;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind));

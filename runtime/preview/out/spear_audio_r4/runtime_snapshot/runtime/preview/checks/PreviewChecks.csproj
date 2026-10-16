@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks for the preview plugin; never starts the game. Run:
+         dotnet run -c Release project runtime\preview\checks\PreviewChecks.csproj -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="HopliteAttackChecks.cs" />
+    <Compile Include="HopliteCombatChecks.cs" />
+    <Compile Include="..\src\HopliteCombatSequence.cs" Link="HopliteCombatSequence.cs" />
+    <Compile Include="..\src\HopliteAttackSequence.cs" Link="HopliteAttackSequence.cs" />
+    <Compile Include="BorderRiderVoiceChecks.cs" />
+    <Compile Include="..\src\BorderRiderVoiceNames.cs" Link="BorderRiderVoiceNames.cs" />
+    <Compile Include="..\src\BorderRiderVoicePack.cs" Link="BorderRiderVoicePack.cs" />
+    <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
+    <Compile Include="..\src\PreviewCatalog.cs" Link="PreviewCatalog.cs" />
+    <Compile Include="..\src\EditorGhostFrame.cs" Link="EditorGhostFrame.cs" />
+    <Compile Include="..\src\HopliteIdentities.cs" Link="HopliteIdentities.cs" />
+    <Compile Include="..\src\BorderRiderIdentities.cs" Link="BorderRiderIdentities.cs" />
+    <Compile Include="..\src\BorderRiderSlots.cs" Link="BorderRiderSlots.cs" />
+    <Compile Include="..\src\HopliteCelebrateSequence.cs" Link="HopliteCelebrateSequence.cs" />
+    <Compile Include="..\src\HopliteAlertSequence.cs" Link="HopliteAlertSequence.cs" />
+    <Compile Include="..\src\HopliteRestSequence.cs" Link="HopliteRestSequence.cs" />
+    <Compile Include="..\src\HopliteDigSequence.cs" Link="HopliteDigSequence.cs" />
+    <Compile Include="..\src\HopliteLadderSequence.cs" Link="HopliteLadderSequence.cs" />
+    <Compile Include="..\src\HopliteRunSequence.cs" Link="HopliteRunSequence.cs" />
+    <Compile Include="..\src\HopliteTravelSequence.cs" Link="HopliteTravelSequence.cs" />
+    <Compile Include="..\src\HopliteMeleeSequence.cs" Link="HopliteMeleeSequence.cs" />
+    <Compile Include="..\src\SpearHitShuffle.cs" Link="SpearHitShuffle.cs" />
+    <Compile Include="..\src\HopliteAppearance.cs" Link="HopliteAppearance.cs" />
+    <Compile Include="..\src\LordAppearanceData.cs" Link="LordAppearanceData.cs" />
+    <Compile Include="..\src\HopliteVoiceNames.cs" Link="HopliteVoiceNames.cs" />
+    <Compile Include="..\src\SpriteSlotSelection.cs" Link="SpriteSlotSelection.cs" />
+  </ItemGroup>
+</Project>

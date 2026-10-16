@@ -8,6 +8,9 @@ namespace ByzantinePreview
         internal static readonly string[] Patterns = { "plain", "chi_rho", "flower_border",
             "crescent_star", "tetragrammatic_cross", "four_discs_cross", "scalloped_star" };
         internal const int Count = 14;
+        // Retain the two plain asset indices for package compatibility, but never select them.
+        internal const int FirstSpawnablePattern = 1;
+        internal const int DefaultIndex = FirstSpawnablePattern * 2;
 
         private static uint Mix(uint value)
         {
@@ -23,7 +26,8 @@ namespace ByzantinePreview
         {
             if (global <= 0) throw new ArgumentOutOfRangeException(nameof(global));
             uint id = (uint)global;
-            int pattern = (int)(Mix(id ^ 0x53484945u) % (uint)Patterns.Length);
+            int pattern = FirstSpawnablePattern + (int)(Mix(id ^ 0x53484945u) %
+                (uint)(Patterns.Length - FirstSpawnablePattern));
             int beard = (int)(Mix(id ^ 0x42454152u) & 1u);
             return pattern * 2 + beard;
         }

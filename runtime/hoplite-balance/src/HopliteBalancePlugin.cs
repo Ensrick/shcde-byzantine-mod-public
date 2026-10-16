@@ -13,7 +13,7 @@ using System.Security.Cryptography;
 
 namespace ByzantineStats
 {
-    [BepInPlugin("ByzantineHopliteBalance", "Byzantine Hoplite balance", "0.1.0")]
+    [BepInPlugin("ByzantineHopliteBalance", "Byzantine Hoplite balance", "0.3.0")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview")]
     public sealed class HopliteBalancePlugin : BaseUnityPlugin
@@ -29,10 +29,10 @@ namespace ByzantineStats
         {
             log = Logger;
             balanceEnabled = Config.Bind("General", "Enabled", true, "Exact Hoplite balance only. Singleplayer. Takes effect next game start.");
-            hp = Config.Bind("Profile", "Health", true, "20,000 HP at the stock 50,000 Pikeman baseline; preserve wounds and live global health multiplier.");
-            melee = Config.Bind("Profile", "Melee", true, "Use the full live Spearman melee table for exact Hoplite default melee hits.");
-            projectiles = Config.Bind("Profile", "ArrowBoltResistance", true, "1,100 damage taken per stock arrow and 1,450 per bolt; other projectiles remain native.");
-            speed = Config.Bind("Profile", "Movement", true, "Shorten alternate ordinary walking attempts by one update: flat-ground 3/2 cadence, nominal 20% faster. Ladder and other action states remain native.");
+            hp = Config.Bind("Profile", "Health", false, "Standalone 12,500 HP profile. Leave false when ByzantineRosterBalance owns combat and HP.");
+            melee = Config.Bind("Profile", "Melee", false, "Standalone melee. Leave false when ByzantineRosterBalance owns the combined damage matrix.");
+            projectiles = Config.Bind("Profile", "ArrowBoltResistance", false, "Standalone arrow 500 / bolt 1,000. Leave false when ByzantineRosterBalance owns projectile resistance.");
+            speed = Config.Bind("Profile", "Movement", true, "Use the live Spearman base movement delay for exact Hoplites. Native terrain, formation and run/pause modifiers remain; ladder and other action states are not written. Takes effect next game start.");
             CrusaderLibrary.Instance.LibraryLoaded += _ => Start();
         }
 
@@ -46,13 +46,19 @@ namespace ByzantineStats
                 if (!Chainloader.PluginInfos.TryGetValue("ByzantinePreview", out PluginInfo preview) || preview?.Instance == null)
                     throw new InvalidOperationException("ByzantinePreview is not loaded.");
                 identity = HopliteIdentityReader.Bind(preview.Instance.GetType());
-                combat = new ExactUnitStatsRuntime(log, Resolve, () => identity != null && identity.Ready,
-                    "ByzantineHopliteBalance.ExactStats", hp.Value, speed: false, melee.Value, projectiles.Value);
-                combat.Install();
+                if (hp.Value || melee.Value || projectiles.Value)
+                {
+                    combat = new ExactUnitStatsRuntime(log, Resolve, () => identity != null && identity.Ready,
+                        "ByzantineHopliteBalance.ExactStats", hp.Value, speed: false, melee.Value, projectiles.Value);
+                    combat.Install();
+                }
                 if (speed.Value) movement = new HopliteMovementRuntime(log, Resolve);
                 GameTimeManagerAPI.Instance.OnTick += Diagnostics;
-                log.LogInfo("Hoplite profile armed: exact saved tags only; 20,000 HP, live Spearman melee, arrow 1,100 / bolt 1,450; " +
-                    "ordinary walking 3/2 trial=" + speed.Value + ". Stock Pikemen, other Byzantines and ladder route unchanged.");
+                log.LogInfo($"Hoplite route armed: standalone HP={hp.Value}, melee={melee.Value}, projectiles={projectiles.Value}; " +
+                    "live Spearman movement=" + speed.Value + ". Stock Pikemen, other Byzantines and ladder route unchanged.");
+                if (speed.Value) log.LogInfo("Hoplite Spearman-speed ready: carrier delay=" +
+                    GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_PIKEMAN) + ", target delay=" +
+                    GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_SPEARMAN) + "; displacement-based gait retained.");
             }
             catch (Exception ex)
             {
@@ -75,7 +81,7 @@ namespace ByzantineStats
         {
             if (combat == null || tick % 400 != 0 || combat.HealthApplications == 0) return;
             log.LogInfo($"Hoplite balance counters: HP={combat.HealthApplications}, melee row substitutions={combat.DefaultMeleeAdjustments}, " +
-                $"arrows={combat.ArrowResistanceHits}, bolts={combat.BoltResistanceHits}, shorter walk waits={movement?.ShortenedSteps ?? 0}.");
+                $"arrows={combat.ArrowResistanceHits}, bolts={combat.BoltResistanceHits}, Spearman-speed applications={movement?.SpeedApplications ?? 0}.");
         }
 
         private static void VerifyBuild()
@@ -88,6 +94,7 @@ namespace ByzantineStats
                     throw new InvalidOperationException("Unsupported native game build.");
             if (Marshal.SizeOf(typeof(GameUnit)) != 0x490 ||
                 Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_CurrentSpeed2)).ToInt32() != 0x346 ||
+                Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_CurrentSpeed)).ToInt32() != 0x348 ||
                 Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_AliveTicks1)).ToInt32() != 0x34C)
                 throw new InvalidOperationException("Unexpected extender unit layout.");
         }

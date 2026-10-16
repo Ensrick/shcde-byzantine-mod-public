@@ -1,5 +1,12 @@
 # Exact-attacker outgoing projectile damage (source-only candidate)
 
+**2026-10-02 implementation:** the historical exceptions below are superseded
+by the approved [roster balance runtime](../roster-balance/README.md). Sentinel
+uses the 75% general-damage fallback with Crossbow/Heavy Camel bonuses only;
+Border Rider uses 75% bow damage; Vanguard uses 120% javelin damage for all
+targets. Native ammunition remains until a depot/ammo route exists. Both
+ground/unit-target bow projectiles and native entry-hook hit IDs are used.
+
 `ExactAttackerProjectileRuntime.cs` and `ExactProjectileRules.cs` are source files for an
 owning Byzantine plugin to compile. `ExactProjectileCandidate.csproj` checks compatibility
 with the installed Script Extender but does not install a plugin. Nothing in this folder
