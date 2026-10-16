@@ -295,7 +295,8 @@ namespace ByzantinePreview
                 .Select(i => Convert.ToByte(prologueHex.Substring(i * 2, 2), 16)).ToArray();
             byte[] live = new byte[expected.Length];
             Marshal.Copy(IntPtr.Add(handle, rva), live, 0, live.Length);
-            if (!live.SequenceEqual(expected))
+            // Enumerable, as installed: LangVersion preview (FrameArt's field keyword) would bind MemoryExtensions.
+            if (!Enumerable.SequenceEqual(live, expected))
                 throw new InvalidOperationException("Another mod already detoured speech entry " + rva.ToString("X") +
                     "; Hoplite voice disabled to avoid a hook collision.");
         }
