@@ -1,5 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.73 editor preview, editor placement voice, selection bar (2026-10-16, not installed)
+
+- #2: the editor's troop placement preview (a pixie, not the cursor; S1 2026-10-15) now shows the armed Byzantine unit's idle frame (EditorPixie, UnitSprites.IsEditorCursor). Hoplite and Border Rider follow with the Preview re-baseline.
+- #3: placing a unit in the editor no longer plays its recruitment voice (Sol's 243281aa, ported); paid Garrison recruitment keeps it.
+- #64: each Byzantine kind gets its own group on the troop selection bar (SelectionBar; 75 offline checks).
+- Offline: UnitsChecks on the re-baselined checks folder. Author in-game verdicts pending for all three.
+
 ## 0.1.72 source re-baseline (2026-10-16, not installed)
 
 - runtime/units/src now rebuilds the installed 0.1.71 (178aedb3) from committed source: the r135 compile base plus every IL layer folded in as C# (quiet recipe, R80 dig selector, r139 Vanguard gait, F-07 fire planner, team heraldry, deferred art, BCrypt hash). ParityGate G1 PASS against each archived intermediate and 178aedb3 (docs/issues/rebaseline-20261012/allowlists, runtime/units/parity-allowlist.json); AbiCheck PASS, 0 warnings. One version everywhere: BepInPlugin, the Version const (the startup line said 0.1.68), assembly, file and informational version and info.json were 0.1.71/0.1.68/0.1.69. No behaviour change; installing it needs the author's go.
