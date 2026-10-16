@@ -79,6 +79,9 @@ namespace ByzantineSelfTest
         private static readonly FieldInfo FCursor2 = typeof(global::GameMap).GetField("mouseCursorGO2", Inst);
         private static readonly FieldInfo FFlies = typeof(global::GameMap).GetField("flies", Inst);
         private static readonly FieldInfo FChimps = typeof(global::GameMap).GetField("chimps", Inst);
+        // Records 8 and 9 (GameMap.addUpdatePixie): an unparented pooled troop sprite. run-20261015-193200 saw the
+        // preview painted with the donor's body sheet on such a GeneralPool sprite, with no cursor record (case 5).
+        private static readonly FieldInfo FPixies = typeof(global::GameMap).GetField("pixies", Inst);
 
         // The hooks are static methods (MonoMod Hook); they reach the one live probe through this field.
         private static volatile EditorGhostProbe _live;
@@ -122,6 +125,7 @@ namespace ByzantineSelfTest
         private readonly Dictionary<int, FlyTrack> _flies = new Dictionary<int, FlyTrack>();
         private HashSet<int> _fliesBefore = new HashSet<int>();
         private HashSet<int> _chimpsBefore = new HashSet<int>();
+        private HashSet<int> _pixiesBefore = new HashSet<int>();
         private readonly HashSet<int> _ghostChimps = new HashSet<int>();
         private readonly List<GhostSample> _samples = new List<GhostSample>();
         private Placement _p;
@@ -134,8 +138,10 @@ namespace ByzantineSelfTest
         // census (hover only): the engine's hover requests, the draw records it returns, every body-sprite paint
         private int _placeHover, _placeClick;
         private volatile string _placeLast = "";
-        private readonly int[] _records = new int[8]; // record types 0-6 (GameMap.processTestMap cases), 7 = any other
+        private readonly int[] _records = new int[OtherRecord + 1]; // record type (GameMap.processTestMap's switch), OtherRecord = out of range
+        private const int OtherRecord = 64;
         private int _buffers, _cursorRecords, _cursorRecFile, _cursorRecImage;
+        private int _pixieRecords, _pixieRecFile, _pixieRecImage, _pixieRecId;
         private int _paintsTotal, _paintsKnown;
         private HashSet<SpriteRenderer> _known = new HashSet<SpriteRenderer>();
         private readonly Dictionary<SpriteRenderer, PaintTrack> _painted = new Dictionary<SpriteRenderer, PaintTrack>();
@@ -283,6 +289,7 @@ namespace ByzantineSelfTest
             _placeLast = "";
             Array.Clear(_records, 0, _records.Length);
             _buffers = _cursorRecords = _cursorRecFile = _cursorRecImage = 0;
+            _pixieRecords = _pixieRecFile = _pixieRecImage = _pixieRecId = 0;
             _paintsTotal = _paintsKnown = 0;
             _painted.Clear();
             _seq0 = _run.Capture.LastSeq;
@@ -300,6 +307,7 @@ namespace ByzantineSelfTest
                 }
                 _fliesBefore = new HashSet<int>(Flies()?.Keys ?? Enumerable.Empty<int>());
                 _chimpsBefore = new HashSet<int>(Chimps()?.Keys ?? Enumerable.Empty<int>());
+                _pixiesBefore = new HashSet<int>(Pixies()?.Keys ?? Enumerable.Empty<int>());
                 _known = KnownRenderers();
                 _observing = true;
                 _hovering = true;
@@ -329,7 +337,8 @@ namespace ByzantineSelfTest
             string flies = string.Join(" | ", _flies.Values.OrderBy(f => f.Id).Take(6).Select(f =>
                 $"id {f.Id} type {f.Type} info {f.InfoType}/{f.InfoData} file {f.File} image {f.Image} {(f.New ? "new" : "existing")} x{f.Calls}"));
             string cursors = string.Join(" | ", new[] { 1, 2 }.Where(c => _cursorReq[c]).Select(c => $"cursor{c} file {_cursorFile[c]} image {_cursorImage[c]}"));
-            string records = string.Join(" ", _records.Select((n, t) => (n, t)).Where(x => x.n > 0).Select(x => (x.t == 7 ? "other" : "t" + x.t) + ":" + x.n));
+            string records = string.Join(" ", _records.Select((n, t) => (n, t)).Where(x => x.n > 0).Select(x => (x.t == OtherRecord ? "other" : "t" + x.t) + ":" + x.n));
+            string pixieRec = _pixieRecords > 0 ? $"id {_pixieRecId} file {_pixieRecFile} image {_pixieRecImage}" : "";
             string painted = string.Join(" | ", _painted.Values.OrderByDescending(t => t.Calls).Take(6).Select(t =>
                 $"#{t.Index} {t.Name}{Owner(t.Renderer)} file {t.File} image {t.Image} x{t.Calls}"));
             string place = $"{Volatile.Read(ref _placeHover)} hover / {Volatile.Read(ref _placeClick)} placing";
@@ -339,6 +348,7 @@ namespace ByzantineSelfTest
                 $"cursor paints {_cursorPaints}{(cursors.Length > 0 ? " [" + cursors + "]" : "")}, flies updated {_flies.Count}{(flies.Length > 0 ? " [" + flies + "]" : "")}" +
                 $"; census: PlaceMapperItem calls {place}{(_placeLast.Length > 0 ? " (last " + _placeLast + ")" : "")}, " +
                 $"draw records in {_buffers} buffers [{(records.Length > 0 ? records : "none")}], cursor records {_cursorRecords}{(cursorRec.Length > 0 ? " (" + cursorRec + ")" : "")}, " +
+                $"pixie records {_pixieRecords}{(pixieRec.Length > 0 ? " (last " + pixieRec + ")" : "")}, " +
                 $"body paints {_paintsTotal} ({_paintsKnown} on entries alive before the hover; {_painted.Count} other renderer(s){(painted.Length > 0 ? ": " + painted : "")}); {bounds}" +
                 (lines.Count > 0 ? "; plugin lines: " + string.Join(" / ", lines) : "; no Byzantine cursor/ghost log line during the hover");
             Ev.Check(CheckPrefix + it.Plan.Label, v.Status, detail, required: false);
@@ -349,6 +359,7 @@ namespace ByzantineSelfTest
                 "created", Volatile.Read(ref _created), "disarmed_frames", _disarmed,
                 "place_hover", Volatile.Read(ref _placeHover), "place_click", Volatile.Read(ref _placeClick), "place_last", _placeLast,
                 "buffers", _buffers, "records", records, "cursor_records", _cursorRecords, "cursor_record", cursorRec,
+                "pixie_records", _pixieRecords, "pixie_record", pixieRec,
                 "paints", _paintsTotal, "paints_known", _paintsKnown, "painted", painted, "bounds", bounds, "status", v.Status);
         }
 
@@ -468,7 +479,14 @@ namespace ByzantineSelfTest
                     for (int j = 0; j < n; j++)
                     {
                         int type = map[j * 21];
-                        probe._records[type >= 0 && type < 7 ? type : 7]++;
+                        probe._records[type >= 0 && type < OtherRecord ? type : OtherRecord]++;
+                        if (type == 8 || type == 9)
+                        {
+                            probe._pixieRecords++;
+                            probe._pixieRecFile = map[j * 21 + 3];
+                            probe._pixieRecImage = map[j * 21 + 4];
+                            probe._pixieRecId = map[j * 21 + 10];
+                        }
                         if (type != 5) continue;
                         probe._cursorRecords++;
                         probe._cursorRecFile = map[j * 21 + 3];
@@ -530,6 +548,17 @@ namespace ByzantineSelfTest
                         if (pair.Value.sprRenderer.gameObject.activeInHierarchy)
                             Add("chimp", pair.Key, pair.Value.gameObjectType, pair.Value.file1, pair.Value.image1, pair.Value.sprRenderer);
                     }
+                // A pixie (records 8/9, GameMap.addUpdatePixie) that appeared during the hover: what it shows against its
+                // own request (Pixie.type = file, Pixie.state = image).
+                var pixies = Pixies();
+                if (pixies != null)
+                    foreach (var pair in pixies)
+                    {
+                        if (_pixiesBefore.Contains(pair.Key) || pair.Value == null || pair.Value.sprRenderer == null) continue;
+                        sampled.Add(pair.Value.sprRenderer);
+                        if (pair.Value.sprRenderer.gameObject.activeInHierarchy)
+                            Add("pixie", pair.Key, -1, pair.Value.type, pair.Value.state, pair.Value.sprRenderer);
+                    }
                 // A renderer of no entry alive before the hover, painted during it (the Expansion's EDITOR-01 trace saw
                 // the preview on such an unbound pooled simpleSprite): what it shows against its last request.
                 foreach (var t in _painted.Values)
@@ -588,7 +617,7 @@ namespace ByzantineSelfTest
         private static SpriteRenderer[] ChimpRenderers(global::Chimp c) => new[]
             { c.sprRenderer, c.sprRenderer2, c.sprRenderer3, c.sprRenderer4, c.sprRenderer5, c.sprRenderer6, c.sprRenderer7 };
 
-        /// <summary>Every renderer of the fly and unit entries alive now: their paints are not the preview.</summary>
+        /// <summary>Every renderer of the fly, unit and pixie entries alive now: their paints are not the preview.</summary>
         private HashSet<SpriteRenderer> KnownRenderers()
         {
             var set = new HashSet<SpriteRenderer>();
@@ -596,8 +625,16 @@ namespace ByzantineSelfTest
                 if (f != null) { set.Add(f.sprRenderer); set.Add(f.sprRenderer2); }
             foreach (var c in Chimps()?.Values ?? Enumerable.Empty<global::Chimp>())
                 if (c != null) foreach (var r in ChimpRenderers(c)) set.Add(r);
+            foreach (var x in Pixies()?.Values ?? Enumerable.Empty<global::Pixie>())
+                if (x != null) set.Add(x.sprRenderer);
             set.Remove(null);
             return set;
+        }
+
+        private Dictionary<int, global::Pixie> Pixies()
+        {
+            var map = global::GameMap.instance;
+            return map == null || FPixies == null ? null : FPixies.GetValue(map) as Dictionary<int, global::Pixie>;
         }
 
         private Dictionary<int, global::Chimp> Chimps()

@@ -9,7 +9,7 @@
 //   the tool disarmed during the hover SKIP (e.g. UnitPlacement.Sync left the session: not the preview defect)
 //   no engine tick saw the hover tile  SKIP (preDLLCallActions did not run, or refused the tile)
 //   no preview sample                  SKIP (the engine drew no cursor, new fly, new unit entry or other new renderer)
-//   only marker paints                 SKIP ("paint" samples count only on a unit body sheet, stock sprite body_*: the
+//   only marker paints                 SKIP ("paint" and "pixie" samples count only on a unit body sheet, body_*: the
 //                                      2026-10-15 run saw a pooled marker, file 172 image 261 'floats_new-260', painted
 //                                      in every hover, stock controls included; it has no Byzantine art, so judging it
 //                                      would FAIL every Byzantine kind for good)
@@ -26,8 +26,9 @@ namespace ByzantineSelfTest
     /// <summary>One LateUpdate look at a preview renderer: what it was last asked to paint and what it shows.</summary>
     internal sealed class GhostSample
     {
-        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2), "fly" (GameMap.flies), "chimp" (GameMap.chimps)
-                                     // or "paint" (a renderer of no entry alive before the hover, painted during it)
+        public string Source = "";   // "cursor1", "cursor2" (GameMap.mouseCursorGO/GO2), "fly" (GameMap.flies), "chimp" (GameMap.chimps),
+                                     // "pixie" (GameMap.pixies, records 8/9) or "paint" (a renderer of no entry alive before the
+                                     // hover, painted during it)
         public int ObjectId = -1;    // fly or chimp object id, or the painted renderer's probe index
         public int ObjectType = -1;  // its gameObjectType (-1: none)
         public int File, Image;      // the last SetBodySprite request on that renderer
@@ -63,9 +64,9 @@ namespace ByzantineSelfTest
                 : ("FAIL", $"the preview showed the stock (donor) sprite in {stock} of {judged.Count} samples ({where}{note})");
         }
 
-        /// <summary>Whether a sample is judged: every cursor, fly and unit entry; a "paint" only on a unit body sheet.</summary>
+        /// <summary>Whether a sample is judged: every cursor, fly and unit entry; a "paint" or "pixie" only on a unit body sheet.</summary>
         internal static bool Judged(GhostSample s) =>
-            s.Source != "paint" || (s.Stock ?? "").StartsWith("body_", StringComparison.Ordinal);
+            (s.Source != "paint" && s.Source != "pixie") || (s.Stock ?? "").StartsWith("body_", StringComparison.Ordinal);
 
         /// <summary>Each distinct preview renderer: source, fly id/type, request and the last sprite shown.</summary>
         internal static string Describe(IReadOnlyList<GhostSample> samples) =>

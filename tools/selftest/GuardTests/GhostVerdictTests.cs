@@ -84,6 +84,10 @@ namespace ByzantineSelfTest.GuardTests
             var donorBody = GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { marker, new GhostSample { Source = "paint", ObjectId = 2, File = 212, Image = 1, ShownIsStock = true, Shown = "body_skirmisher-0", Stock = "body_skirmisher-0" } });
             T("Byzantine body paint showing the donor: FAIL counting the body sample only", donorBody.Status == "FAIL" && donorBody.Detail.Contains("1 of 1"), donorBody.Detail);
             T("marker paints only: SKIP, never PASS", GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { marker, marker }).Status == "SKIP");
+            var pixieMarker = new GhostSample { Source = "pixie", ObjectId = 7, File = 172, Image = 261, ShownIsStock = true, Shown = "floats_new-260", Stock = "floats_new-260" };
+            var pixieDonor = new GhostSample { Source = "pixie", ObjectId = 8, File = 212, Image = 1, ShownIsStock = true, Shown = "body_skirmisher-0", Stock = "body_skirmisher-0" };
+            var px = GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { pixieMarker, pixieDonor });
+            T("a pixie on the donor body sheet: FAIL naming the pixie; a marker pixie is not judged", px.Status == "FAIL" && px.Detail.Contains("pixie 8: file 212") && px.Detail.Contains("1 of 1"), px.Detail);
         }
 
         private static void Stock()
