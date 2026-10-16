@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using ByzantineStartupArt;
 using ByzantineTeamHeraldry;
 using UnityEngine;
 using GameGM = Enums.GM;
@@ -967,6 +968,8 @@ namespace ByzantinePreview
                         return;
                     }
                 }
+                // Deferred art (0fcff847): an undecodable page keeps the native frame.
+                if (!DeferredArt.IsUsable(frame)) return;
                 if (ghost)
                 {
                     if (art.Unit.Name == "BorderRider")

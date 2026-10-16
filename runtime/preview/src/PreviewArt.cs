@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineStartupArt;
 using ByzantineTeamHeraldry;
 using UnityEngine;
 
@@ -14,8 +15,9 @@ namespace ByzantinePreview
             Sprite = sprite; ChopMaterials = chopMaterials;
         }
 
-        internal Sprite Sprite { get; }
-        internal Material[] ChopMaterials { get; }
+        // Deferred art (0fcff847): a page is decoded on its first draw, not at startup.
+        internal Sprite Sprite { get => DeferredArt.GetSprite(this, field); }
+        internal Material[] ChopMaterials { get => DeferredArt.GetMaterials(this, field); }
     }
 
     /// <summary>The preview art for one stock sprite file, indexed by carrier slot.</summary>
@@ -125,66 +127,10 @@ namespace ByzantinePreview
             bool requireCompleteLord = false, bool requireCompleteBorderHorse = false,
             bool requireCompleteBorderRider = false)
         {
-            var pages = new List<(Texture2D Colour, Material[] Chop)>();
-            var sizes = new List<(int Width, int Height)>();
-            try
-            {
-                for (int page = 0; File.Exists(Path.Combine(directory, $"page{page}.png")); page++)
-                {
-                    string colourPath = Path.Combine(directory, $"page{page}.png");
-                    string maskPath = Path.Combine(directory, $"page{page}_m.png");
-                    if (!File.Exists(maskPath)) throw new FileNotFoundException("Missing mask page.", maskPath);
-                    (int width, int height) = PngSize(colourPath);
-                    if (PngSize(maskPath) != (width, height))
-                        throw new InvalidDataException($"page{page} and its mask differ in size.");
-                    if (width > SystemInfo.maxTextureSize || height > SystemInfo.maxTextureSize)
-                        throw new InvalidDataException($"page{page} is {width}x{height}; this graphics card allows {SystemInfo.maxTextureSize}.");
-                    string label = $"ByzantinePreview_{unit.Name}_{file.Name}_page{page}";
-                    Texture2D colour = LoadTexture(colourPath, label);
-                    Texture2D mask = LoadTexture(maskPath, label + "_m");
-                    pages.Add((colour, ChopMaterials(shader, mask, label)));
-                    sizes.Add((width, height));
-                }
-                if (pages.Count == 0) throw new FileNotFoundException("No page0.png.", Path.Combine(directory, "page0.png"));
-
-                string table = File.ReadAllText(Path.Combine(directory, "frames.tsv"));
-                var normal = new FrameArt[file.MaxSlot + 1];
-                var alternate = new FrameArt[file.MaxSlot + 1];
-                List<FrameEntry> entries = FrameTable.Parse(table, sizes, file.MaxSlot);
-                if (requireCompleteAlert && !HopliteAlertSequence.IsCompleteAtlas(entries))
-                    throw new InvalidDataException("Private alert atlas changed after preflight and is incomplete.");
-                if (requireCompleteRest && !HopliteRestSequence.IsCompleteAtlas(entries))
-                    throw new InvalidDataException("Private rest atlas changed after preflight and is incomplete.");
-                if (requireCompleteDig && !HopliteDigSequence.IsCompleteAtlas(entries))
-                    throw new InvalidDataException("Private dig atlas changed after preflight and is incomplete.");
-                if (requireCompleteLadder && !HopliteLadderSequence.IsCompleteAtlas(entries))
-                    throw new InvalidDataException("Private ladder atlas changed after preflight and is incomplete.");
-                if (requireCompleteLord && !IsCompleteLordAtlas(entries))
-                    throw new InvalidDataException("Private Lord atlas changed after preflight and is incomplete.");
-                if (requireCompleteBorderHorse && !BorderRiderSlots.IsCompleteHorseAtlas(entries))
-                    throw new InvalidDataException("Border Rider horse atlas changed after preflight and is incomplete.");
-                if (requireCompleteBorderRider && !BorderRiderSlots.IsCompleteRiderAtlas(entries))
-                    throw new InvalidDataException("Border Rider rider atlas changed after preflight and is incomplete.");
-                foreach (FrameEntry entry in entries)
-                {
-                    (Texture2D colour, Material[] chop) = pages[entry.Page];
-                    Sprite sprite = Sprite.Create(colour, new Rect(entry.X, entry.Y, entry.Width, entry.Height),
-                        new Vector2(entry.PivotX, entry.PivotY), entry.PixelsPerUnit, 0, SpriteMeshType.FullRect);
-                    sprite.name = $"ByzantinePreview_{file.Name}-{entry.Slot}{(entry.Alternate ? "x" : "")}";
-                    Keep(sprite);
-                    (entry.Alternate ? alternate : normal)[entry.Slot] = new FrameArt(sprite, chop);
-                }
-                return new FileArt(unit, file, normal, alternate);
-            }
-            catch
-            {
-                foreach ((Texture2D colour, Material[] chop) in pages)
-                {
-                    UnityEngine.Object.Destroy(colour);
-                    foreach (Material material in chop) UnityEngine.Object.Destroy(material);
-                }
-                throw;
-            }
+            // Deferred art (0fcff847): verified metadata now, pages on first use (DemandLoader).
+            return DemandLoader.Load(directory, unit, file, shader, requireCompleteAlert, requireCompleteRest,
+                requireCompleteDig, requireCompleteLadder, requireCompleteLord, requireCompleteBorderHorse,
+                requireCompleteBorderRider);
         }
 
         /// <summary>

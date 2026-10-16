@@ -12,7 +12,7 @@ namespace ByzantineStartupArt
 {
     // The signature matches the installed PreviewArtLoader.Load entry point.
     // Its earlier complete-atlas/appearance package gates remain in their callers.
-    public static class DemandLoader
+    internal static class DemandLoader
     {
         private static int metadataNotices;
 
@@ -169,7 +169,7 @@ namespace ByzantineStartupArt
                 height = header[20] << 24 | header[21] << 16 | header[22] << 8 | header[23];
                 length = stream.Length;
                 stream.Position = 0;
-                using (SHA256 sha = SHA256.Create())
+                using (SHA256 sha = ByzantineStartupHash.FastHash.Create())
                     hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
             }
         }

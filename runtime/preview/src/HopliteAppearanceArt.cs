@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
+using ByzantineStartupArt;
+using ByzantineStartupHash;
 using UnityEngine;
 
 namespace ByzantinePreview
@@ -83,8 +85,9 @@ namespace ByzantinePreview
             var sizes = new List<(int Width, int Height)>();
             for (int p = 0; File.Exists(Path.Combine(folder, $"page{p}.png")); p++)
             {
-                byte[] a = File.ReadAllBytes(Path.Combine(folder, $"page{p}.png"));
-                byte[] b = File.ReadAllBytes(Path.Combine(folder, $"page{p}_m.png"));
+                // BCrypt follow-up (a5a35016): the size check reads the PNG headers only.
+                byte[] a = HeaderOnly.Read(Path.Combine(folder, $"page{p}.png"));
+                byte[] b = HeaderOnly.Read(Path.Combine(folder, $"page{p}_m.png"));
                 (int Width, int Height) size = Size(a);
                 if (Size(b) != size) throw new InvalidDataException("Appearance colour/mask dimensions differ.");
                 sizes.Add(size);
@@ -138,7 +141,7 @@ namespace ByzantinePreview
                 string path = Path.GetFullPath(Path.Combine(root, parts[1]));
                 if (!path.StartsWith(resolved, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("Appearance hash path escapes its unit folder.");
-                using (SHA256 sha = SHA256.Create())
+                using (SHA256 sha = FastHash.Create())
                 using (FileStream stream = File.OpenRead(path))
                     if (!string.Equals(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", ""),
                         parts[0], StringComparison.OrdinalIgnoreCase))
@@ -153,12 +156,8 @@ namespace ByzantinePreview
             if (b != null) { made.AddRange(new[] { b.Main, b.Alert, b.Rest, b.Dig, b.Run, b.Ladder }); if (b.Attack != null) made.Add(b.Attack); if (b.Combat != null) made.Add(b.Combat); } Release(made); }
         private static void Release(List<FileArt> files)
         {
-            var objects = new HashSet<UnityEngine.Object>();
-            foreach (FileArt f in files) foreach (FrameArt[] list in new[] { f.Normal, f.Alternate })
-                foreach (FrameArt frame in list)
-                    if (frame != null) { objects.Add(frame.Sprite.texture); objects.Add(frame.Sprite);
-                        foreach (Material m in frame.ChopMaterials) { objects.Add(m.GetTexture("_TeamMask")); objects.Add(m); } }
-            foreach (UnityEngine.Object obj in objects) if (obj != null) UnityEngine.Object.Destroy(obj);
+            // Deferred art (0fcff847): the demand loader owns what it allocated.
+            DemandLoader.Release(files);
         }
     }
 }
