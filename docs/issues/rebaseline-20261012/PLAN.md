@@ -2,7 +2,7 @@
 
 2026-10-12. Repo shcde-byzantine-mod HEAD 756ea49e (main). Read-only investigation (Claude workflow: three tracers plus a synthesizer that re-ran the key checks); nothing was installed and the game was not launched. Tracer output: [TRACES.json](TRACES.json); scripts: [scripts/](scripts/).
 
-**Status: PROPOSED.** Steps A1 (author go), A2 (agreement with Sol on troop-DDS order) and A3 (parking other sessions' dirty copies) come first. Step G is done: `tools/abi/ParityGate` (schema 2, self-test 80/80, 2026-10-13); section 2 lists what changed from the first draft.
+**Status: A1 GO** (author, 2026-10-16, answering "may I start the Units/Preview source re-baseline? It covers the plan ..., parking other sessions' conflicting working copies on a preserve branch (renamed, not deleted), and freezing IL installs to Units, Preview, Icon, Roster and Hoplite until it lands": "Go"). Each install still needs its own go. A2 (agreement with Sol on troop-DDS order) and A3 (parking) are next. Step G is done: `tools/abi/ParityGate` (schema 2, self-test 80/80, 2026-10-13); section 2 lists what changed from the first draft.
 
 Goal: every installed Units, Preview and speed-writer DLL rebuilds from committed source (`tools/abi/build_plugin_from_commit.py`, git archive) with installed behaviour preserved. After that, the fixes for PERF-02, V-15 and P-12 land as ordinary source diffs.
 
