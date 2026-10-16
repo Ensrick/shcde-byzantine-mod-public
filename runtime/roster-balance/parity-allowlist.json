@@ -1,0 +1,44 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineRosterBalance",
+  "baselineSha256": "754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887",
+  "notes": "Re-baseline step 5 (docs/issues/rebaseline-20261012/PLAN.md): the committed 0.1.4 source (R78 Sentinel 17000/16/14 folded into runtime/shared/ExactUnitStatsRuntime.cs) against the installed 754c3a81, which is the 0.1.3 build (SHCDESE 2.12, BepInEx 5.4.23.4) IL-patched by art/sentinel/game_ready_r78/checks/Program.cs (constants, BepInPlugin and identity version only).",
+  "versions": [
+    {
+      "from": "0.1.3",
+      "to": "0.1.4"
+    }
+  ],
+  "dependencyVersions": [
+    {
+      "name": "SHCDESE",
+      "from": "2.12.0.0",
+      "to": "2.14.1.0"
+    },
+    {
+      "name": "BepInEx",
+      "from": "5.4.23.4",
+      "to": "5.4.23.5"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyFileVersion and AssemblyInformationalVersion 0.1.3 -> 0.1.4: the R78 IL patch set only the identity and BepInPlugin versions to 0.1.4"
+    },
+    {
+      "member": "R:SHCDESE",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.1.3 was built against SHCDESE 2.12.0.0; the source build references the installed 2.14.1.0"
+    },
+    {
+      "member": "R:BepInEx",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.1.3 was built against BepInEx 5.4.23.4; the source build references the installed 5.4.23.5"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ namespace ByzantineStats
                 50000, 15000, 1000, 500, 3000, 1000, 20, 20, 20, 20, 2, 2,
                 eChimps.CHIMP_TYPE_SPEARMAN, defenceRow: eChimps.CHIMP_TYPE_MACEMAN, incomingMaceman: 45, legacyHp: 20000),
             new StatProfile("byzantine:sentinel", eChimps.CHIMP_TYPE_ARCHER,
-                10000, 15000, 2000, 1000, 15000, 3000, 10, 14, 10, 12, 1, 2,
+                10000, 17000, 2000, 1000, 15000, 3000, 10, 16, 10, 14, 1, 2,
                 legacyHp: 18000),
             new StatProfile("byzantine:vanguard", eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER,
                 15000, 18000, 2500, 400, 12000, 1200, 100, 90, 50, 45, 1, 2,
