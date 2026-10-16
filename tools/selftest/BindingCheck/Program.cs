@@ -199,6 +199,11 @@ internal static class Program
         Field(pixie, "type", false, "System.Int32");
         Field(pixie, "state", false, "System.Int32");
         Field(Type(asm, "GameSprite"), "sprRenderer", false, "UnityEngine.SpriteRenderer");
+        // The staged #2 fix (runtime/units/pending/editor-ghost-2, EditorPixie): a pixie is a pool-0 sprite under
+        // ObjectPool.ContainerUsedObjs[0] when SetBodySprite paints it.
+        var pool = Type(asm, "ObjectPool");
+        Field(pool, "instance", true, "ObjectPool");
+        Field(pool, "ContainerUsedObjs", false, "UnityEngine.GameObject[]");
         Method(map, "addUpdateFly", false, "System.Void", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32",
             "System.Single", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32", "System.Int32");
         Method(map, "mapGameTileToTilemapCoord", false, "System.Void", "System.Int32", "System.Int32", "System.Int32&", "System.Int32&");
