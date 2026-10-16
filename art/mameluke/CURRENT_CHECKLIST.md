@@ -95,62 +95,43 @@ and approval records remain the authority for each source/action. Parent work it
   Earlier sources, body/fists/shield/pole/horse/materials and failed trials retained.
   Full contact/continuous clocks/export/game acceptance remain separate.
 
-## Next, one reviewable change at a time
+## Current request: stages1,2 and3
 
-**Immediate next:** correct the remaining bow left-cuff/glove interface on the
-current outfits, then the lamellar underarm/lining opening, as separate native
-review changes. R112/OPEN_FIT_OBSERVATIONS.json preserves the actual defects;
-the accepted shooting/carry previews do not certify those separate fit items.
-Then test independent gait/aim clocks and layer composition, adopt the approved
-ordinary/arrow death and cheer clips onto current outfits/loadouts, and prepare
-the full finish/team/solid-horse gallery. R111–R115 shown motions/carry are
-approved; do not redo accepted source animation.
+Author direction2026-10-15: “They looked fine to me. So continue with1,2 and3.”
+The visible cuff/underarm fit is accepted as seen. Preserve the observations as
+history; do not turn optional extra fit work into a prerequisite. Exact request
+and scope: `design_r116/AUTHOR_DIRECTION_2026-10-15.json`.
 
-1. **Remaining bow outfit fit:** fix the R112 left cuff/glove overlap first,
-   preserving the original fist, grip and complete bow motion; then review the
-   raised lamellar underarm/lining opening separately. Shown R103 cuff fit approved; read
-   `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. Original side underarm opening
-   and inherited lining overlaps remain open separately. All earlier natives and
-   historical receipts are preserved.
-2. **Current-model animation bank:** carry the corrected hand and latest outfit
-   setup through both styles and saber/lance loadouts. R104 complete relaxed saber
-   idle and R105 complete attentive saber idle are author approved. R106 is
-   author REJECTED: arm too far out; sword lowered using axial twist/rotation.
-   R107 complete correction is author approved2026-10-14: arm settles beside hip,
-   one measured forward wrist hinge; original forearm and shoulder axial fixed.
-   Full paused side looks/recovery;577 candidate/reopened poses and all three
-   complete native loops self-reviewed, no hand/quiver or metal-cuff crossings
-   at recorded samples. See design_r107/AUTHOR_APPROVAL_2026-10-14.json.
-   R108 now carries the approved idles to the remaining scale-mail and lance
-   versions; read design_r108/README.md and banks_receipt.json. Author review is
-   recorded2026-10-14. R109 now checks slow riding on all four corrected outfit/
-   weapon combinations and is author approved2026-10-14. R110 now adopts full-speed
-   riding across those four combinations; see its README and retained gate incidents.
-   Read design_r107/INCIDENT.json; failed native/media/archive remain frozen.
-   Relaxed lining172→175 and attentive inherited170 contacts remain open separately.
-   Start with rest/alert idles
-   and slow/full-speed riding; then combat, ordinary/arrow deaths and cheer. Keep
-   approved complete source motion; do not recreate already approved clips.
-3. **Mounted bow audit:** stationary and riding, all eight relative aims and eight
-   horse facings (64 combinations per firing bank). Check independent aim/gait
-   clocks, body-to-seat connection, hands/string, shield/armor clearance, retrieval
-   and recovery, layer occlusion and conditional diagonal stowed lance. Apply the
-   recent Border Rider lessons in `design_r98/NEXT_BOW_AUDIT.md`.
-4. **Full variant gallery:** both armor styles, all five finishes, gold/silver trim,
-   saber/lance, every team color and eight facings. Five allowed solid horse coats:
-   white, chestnut, dark brown, black and grey. Implement/check these actual coats;
-   the inherited demonstration horse is not the final palette. Preserve the R45
-   rare fire-gilded source separately; no new spawn weights are implied.
-5. **Final export:** freeze approved inputs; render unit atlases, team masks and
-   shadows; validate directions, pivots, frame/event timing, upper/lower bow layers
-   and silhouettes. Prepare recruitment/editor/selection icons from the model.
-6. **Separate-unit game integration:** unique mod identity; Arabic recruitment and
-   native editor placement/preview; weapon switching; balanced costs/stats/damage
-   and resistances; voices/bow/saber/lance effects; variant selection; AI/config
-   support. Target remains heavy Arabian cavalry, strong against camels/crossbows,
-   near the Knight in melee and stronger than the Cataphract. Preserve vanilla units.
-7. **Deployment and author QA:** committed version, rollback and install receipt;
-   author reviews the actual in-game results. No Mameluke sprites/runtime install yet.
+1. **Independent bow/gait clocks and native layer proof — IN PROGRESS (R116).**
+   Exact upper-subtree parent transport preserves the approved shooting action;
+   lower gait/horse/tack use their independent phase.1,024 matrix combinations
+   and128 complete native readbacks pass across both outfits and all eight aims.
+   Two editable native proof setups and a source-weight face partition exist.
+   Complete clock loops, held-draw gait loops and eight-facing layer composition
+   must be rendered/inspected before calling this review ready. These are sampled
+   native proofs, not continuous baked game banks or final2D runtime routing.
+2. **Current ordinary/arrow deaths and cheers — IN PROGRESS (R117).** All12
+   current-outfit/loadout native candidates are saved and source/finger checks
+   pass. Complete two-view action previews and final visual review are underway.
+   Preserve original falls, drop/blood/arrow timing, kit and corpse holds.
+3. **Armor/trim/team/solid-horse gallery — IN PROGRESS (R118).**20 approved armor
+   palettes are in one native material library. Source probes cover both outfits,
+   both weapons, all eight team colors and all five solid coats. Native eight-view
+   camera/light orbit preserves constrained joints. The bounded local viewer
+   renders selections on demand; initial coverage and actual visual QA remain
+   required. Colors/coats do not gain approval merely by passing numeric checks.
+4. **Final export — OPEN.** Freeze approved inputs; render atlases, model-derived
+   team masks and shadows; validate all64 mounted-bow facing/aim combinations,
+   pivots/events, upper/lower layers/joins and silhouettes. Recruitment/editor/
+   selection icons come from the model. Remaining motion/export fit findings
+   stay disclosed; no unrequested repair to accepted appearance.
+5. **Separate-unit game integration — OPEN.** Unique mod identity, Arabic
+   recruitment, native editor/placement preview, weapon switching, balanced
+   costs/stats/resistances, voices and effects, variant bags and AI/config support.
+   Heavy Arabian cavalry remains strong against camels/crossbows, near the Knight
+   in melee and stronger than Cataphract. Preserve vanilla units.
+6. **Deployment and author QA — OPEN.** Committed inputs, rollback/install receipt
+   and actual author review in game. No Mameluke sprite/runtime installation yet.
 
 ## Existing source clips — preserve this work
 

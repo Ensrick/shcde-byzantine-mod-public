@@ -1,0 +1,69 @@
+{
+  "status": "ready-for-author-native-review",
+  "review_url": "http://127.0.0.1:8780/clock/index.html",
+  "review": "C:\\CodexArtReviews\\shcde-mameluke-r116\\index.html",
+  "native_setups": [
+    {
+      "style": "scale",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r116\\native\\Mameluke_R116_scale_Independent_Clocks.blend",
+      "sha256": "27d0072050c46d4ad759a54acf03a1059d88e17db5c0d00248a6402ce8cb6ce0",
+      "kind": "Exact sampled independent-clock proof setup, not a continuous baked action bank"
+    },
+    {
+      "style": "lamellar",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r116\\native\\Mameluke_R116_lamellar_Independent_Clocks.blend",
+      "sha256": "e9f31a7e17a180b68d3f322d6cfbae08fd228249390bc2ecfec9c219b7fdc2e2",
+      "kind": "Exact sampled independent-clock proof setup, not a continuous baked action bank"
+    }
+  ],
+  "media_receipts": {
+    "scale": {
+      "clock": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r116\\scale_delivery.json",
+      "layers": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r116\\scale_layer_anatomy_delivery.json"
+    },
+    "lamellar": {
+      "clock": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r116\\lamellar_delivery.json",
+      "layers": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r116\\lamellar_layer_anatomy_delivery.json"
+    }
+  },
+  "source_checks": {
+    "matrix_phase_pairs": 1024,
+    "complete_native_readbacks": 128,
+    "preserved": "Original upper local bases/fingers/current geometry/UVs/materials/pole and R115 shield/sling relative placement"
+  },
+  "final_layer_checks": {
+    "full_composite_pairs": 32,
+    "worst_foreground_mean_RGB_error": 0.002796487363522856,
+    "red_upper_leaks": 0,
+    "opaque_dark_semantic_pixels": 0,
+    "anatomical_bind_waist_rule": true
+  },
+  "inspected_contacts": [
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\saber_aim0_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\saber_aim6_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\saber_eight_aims.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\layers_anatomy\\scale\\saber_layer_comparison.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\lance_aim0_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\lance_aim6_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\lance_eight_aims.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\layers_anatomy\\scale\\lance_layer_comparison.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\scale\\held_draw_all_phases.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\saber_aim0_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\saber_aim6_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\saber_eight_aims.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\layers_anatomy\\lamellar\\saber_layer_comparison.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\lance_aim0_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\lance_aim6_chronology.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\lance_eight_aims.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\layers_anatomy\\lamellar\\lance_layer_comparison.webp",
+    "C:\\CodexArtReviews\\shcde-mameluke-r116\\lamellar\\held_draw_all_phases.webp"
+  ],
+  "visual_findings": "Complete source-time shooting chronologies and all held-draw gait phases show the rider seated and equipment carried with the upper body. Eight-facing latest upper/lower comparisons reconstruct the full pose without the rejected pelvis-weighted neck traces in lower. Conditional back lance remains under the shield. Approved visible cuff/underarm fit retained as directed.",
+  "limitations": [
+    "Static chronological/contact review, not a claim of real-time playback or continuous collision clearance.",
+    "Layer proof is rear-relative aim6 at draw55/gait9 across8 horse facings, both styles/loadouts. All8 relative aims have full-draw game/back proofs and source matrix phase checks.",
+    "A continuous baked bank, final independent2D runtime routing, all64 exported facing/aim combinations and in-game acceptance remain separate."
+  ],
+  "author_review": "pending",
+  "game_export_or_install": false
+}

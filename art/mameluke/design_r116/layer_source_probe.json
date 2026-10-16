@@ -1,0 +1,1552 @@
+[
+  {
+    "style": "scale",
+    "native_sha256": "27d0072050c46d4ad759a54acf03a1059d88e17db5c0d00248a6402ce8cb6ce0",
+    "pose": {
+      "right_palm_error": 3.3527612686157227e-07,
+      "seat_error": 4.656612873077393e-10,
+      "complete_original_arm_chain_error": 4.76837158203125e-07,
+      "original_bow_forty_finger_basis_error": 7.105427357601002e-15,
+      "shot_index": 55,
+      "gait_index": 9,
+      "upper_transport": [
+        [
+          1.0000001192092896,
+          -1.1175870895385742e-08,
+          -9.313225746154785e-10,
+          -0.0018057189881801605
+        ],
+        [
+          3.725290298461914e-09,
+          0.9992914199829102,
+          0.03763580322265625,
+          -0.05246378481388092
+        ],
+        [
+          -4.656612873077393e-10,
+          -0.03763587772846222,
+          0.9992914795875549,
+          -0.013268470764160156
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "partition": [
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "upper_faces": 8568,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "R112_scale_CC0_Eyebrows",
+        "upper_faces": 984,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_CC0_Eyes",
+        "upper_faces": 768,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_CC0_Head_Only",
+        "upper_faces": 3036,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_Cataphract_Varangian_Gloved_Hands_R2",
+        "upper_faces": 5338,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_Mameluke_Fitted_Tapered_Sash_R4",
+        "upper_faces": 0,
+        "lower_faces": 4608,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_Mameluke_Sabre_Roll_Corrected_R10",
+        "upper_faces": 0,
+        "lower_faces": 2989,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_CC0_Black_Beard_R11",
+        "upper_faces": 1034,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_Mameluke_Lower_Helmet_R14",
+        "upper_faces": 138236,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment Head"
+      },
+      {
+        "object": "R112_scale_Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "upper_faces": 52992,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment Head"
+      },
+      {
+        "object": "R112_scale_Mameluke_Seljuk_Eagle_Shield_R28",
+        "upper_faces": 76784,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment spine_03"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_BR_Riding_Quiver",
+        "upper_faces": 0,
+        "lower_faces": 2272,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Bow_Case_Rolled_Lip",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Curved_Leather_Bow_Case",
+        "upper_faces": 0,
+        "lower_faces": 626,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_1",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_2",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_3",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_4",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_5",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Matching_Sabre_Scabbard",
+        "upper_faces": 0,
+        "lower_faces": 2480,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "upper_faces": 0,
+        "lower_faces": 240,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "upper_faces": 0,
+        "lower_faces": 240,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_scale_Mameluke_R111_Scale_Articulated_Cuff",
+        "upper_faces": 4654,
+        "lower_faces": 2866,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_scale_Mameluke_R111_Scale_Torso_Native_Forearm_Twist",
+        "upper_faces": 4790,
+        "lower_faces": 3397,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_riding_Gear_00",
+        "upper_faces": 0,
+        "lower_faces": 13443,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_01",
+        "upper_faces": 0,
+        "lower_faces": 960,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_02",
+        "upper_faces": 0,
+        "lower_faces": 960,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_03",
+        "upper_faces": 0,
+        "lower_faces": 1556,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_04",
+        "upper_faces": 0,
+        "lower_faces": 1556,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_05",
+        "upper_faces": 0,
+        "lower_faces": 10016,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_06",
+        "upper_faces": 0,
+        "lower_faces": 1060,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_07",
+        "upper_faces": 0,
+        "lower_faces": 588,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_08",
+        "upper_faces": 0,
+        "lower_faces": 2658,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_09",
+        "upper_faces": 0,
+        "lower_faces": 1346,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_10",
+        "upper_faces": 0,
+        "lower_faces": 39,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_11",
+        "upper_faces": 0,
+        "lower_faces": 39,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_12",
+        "upper_faces": 0,
+        "lower_faces": 1346,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_13",
+        "upper_faces": 0,
+        "lower_faces": 1088,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_14",
+        "upper_faces": 0,
+        "lower_faces": 2448,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_15",
+        "upper_faces": 0,
+        "lower_faces": 9104,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_16",
+        "upper_faces": 0,
+        "lower_faces": 36364,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_17",
+        "upper_faces": 0,
+        "lower_faces": 4096,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_18",
+        "upper_faces": 0,
+        "lower_faces": 744,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_19",
+        "upper_faces": 0,
+        "lower_faces": 18300,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_20",
+        "upper_faces": 0,
+        "lower_faces": 810,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "upper_faces": 0,
+        "lower_faces": 48,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_22",
+        "upper_faces": 0,
+        "lower_faces": 2658,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_23",
+        "upper_faces": 0,
+        "lower_faces": 588,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_24",
+        "upper_faces": 0,
+        "lower_faces": 180,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_25",
+        "upper_faces": 0,
+        "lower_faces": 4016,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_26",
+        "upper_faces": 24,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "upper_faces": 44,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "upper_faces": 892,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_Sling",
+        "upper_faces": 1796,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_Cuffs",
+        "upper_faces": 320,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      }
+    ],
+    "shader_bindings": [
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_bow_wood",
+        "derived": "R116_lower_recurve_bow_bow_wood",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_grip_leather",
+        "derived": "R116_lower_recurve_bow_grip_leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_cord",
+        "derived": "R116_lower_recurve_bow_cord",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_CC0_Eyebrows",
+        "original": "Mameluke_Black_Eyebrows_R11",
+        "derived": "R116_lower_Mameluke_Black_Eyebrows_R11",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_CC0_Eyes",
+        "original": "Mameluke_Quaternius_Brown_Eyes_R11",
+        "derived": "R116_lower_Mameluke_Quaternius_Brown_Eyes_R11",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_CC0_Head_Only",
+        "original": "Mameluke_Deeper_Brown_Skin_R14",
+        "derived": "R116_lower_Mameluke_Deeper_Brown_Skin_R14",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Cataphract_Varangian_Gloved_Hands_R2",
+        "original": "Varangian_Armour_Glove",
+        "derived": "R116_lower_Varangian_Armour_Glove",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Cataphract_Varangian_Gloved_Hands_R2",
+        "original": "Varangian_Armour_Glove",
+        "derived": "R116_lower_Varangian_Armour_Glove.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_Fitted_Tapered_Sash_R4",
+        "original": "Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "derived": "R116_lower_Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_Sabre_Roll_Corrected_R10",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_hilt",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_hil",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_CC0_Black_Beard_R11",
+        "original": "Hoplite_Black_Beard_0",
+        "derived": "R116_lower_Hoplite_Black_Beard_0",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_Lower_Helmet_R14",
+        "original": "Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mameluke_warm_Alt",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mamelu",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "original": "Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "derived": "R116_lower_Mameluke_AI_Deep_Woven_Team_Cloth_R27.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_Seljuk_Eagle_Shield_R28",
+        "original": "Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mameluke_warm_Gol",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Ma",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_BR_Riding_Quiver",
+        "original": "BR_R12_QuiverLeather",
+        "derived": "R116_lower_BR_R12_QuiverLeather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_BR_Riding_Quiver",
+        "original": "br_feather",
+        "derived": "R116_lower_br_feather",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_BR_Riding_Quiver",
+        "original": "br_wood.001",
+        "derived": "R116_lower_br_wood.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_BR_Riding_Quiver",
+        "original": "BR_R12_QuiverLining",
+        "derived": "R116_lower_BR_R12_QuiverLining",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Bow_Case_Rolled_Lip",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_bow_case_lip",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_bow",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Curved_Leather_Bow_Case",
+        "original": "Mameluke_R38_Grained_Dark_Leather",
+        "derived": "R116_lower_Mameluke_R38_Grained_Dark_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_1",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_2",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_3",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_4",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Kit_Suspension_5",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Matching_Sabre_Scabbard",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_scabbard",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_sca",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring1",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_rin",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring2",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R111_Scale_Articulated_Cuff",
+        "original": "Mameluke_R96_ruddy_gold_scale_1",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_1",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_scale_Mameluke_R111_Scale_Torso_Native_Forearm_Twist",
+        "original": "Mameluke_R97_ruddy_gold_scale_0",
+        "derived": "R116_lower_Mameluke_R97_ruddy_gold_scale_0",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_00",
+        "original": "defaultMat",
+        "derived": "R116_lower_defaultMat",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_01",
+        "original": "Material",
+        "derived": "R116_lower_Material",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_02",
+        "original": "Material.001",
+        "derived": "R116_lower_Material.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_03",
+        "original": "Cataphract_R10_Worn_Brown_Leather",
+        "derived": "R116_lower_Cataphract_R10_Worn_Brown_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_04",
+        "original": "Cataphract_R10_Worn_Brown_Leather",
+        "derived": "R116_lower_Cataphract_R10_Worn_Brown_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_05",
+        "original": "Cataphract_R10_Team_Leather_Bridle",
+        "derived": "R116_lower_Cataphract_R10_Team_Leather_Bridle",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_06",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_07",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_08",
+        "original": "Mameluke_R96_ruddy_gold_scale_2",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_2",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_09",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_10",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_11",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_12",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_13",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_14",
+        "original": "Cataphract_R6_Team_Blanket_Cloth",
+        "derived": "R116_lower_Cataphract_R6_Team_Blanket_Cloth",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_15",
+        "original": "Mameluke_R96_ruddy_gold_scale_3",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_3",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_16",
+        "original": "Mameluke_R96_ruddy_gold_scale_4",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_4",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_17",
+        "original": "Mameluke_R96_ruddy_gold_scale_2",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_2.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_18",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_19",
+        "original": "Mameluke_R96_ruddy_gold_scale_2",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_2.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_20",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "original": "br_leather",
+        "derived": "R116_lower_br_leather",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "original": "br_iron",
+        "derived": "R116_lower_br_iron",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_22",
+        "original": "Mameluke_R96_ruddy_gold_scale_2",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_2.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_23",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_24",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_25",
+        "original": "Mameluke_R96_ruddy_gold_scale_2",
+        "derived": "R116_lower_Mameluke_R96_ruddy_gold_scale_2.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_26",
+        "original": "br_string.001",
+        "derived": "R116_lower_br_string.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "br_wood.002",
+        "derived": "R116_lower_br_wood.002",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "R64_Arrowhead_Steel",
+        "derived": "R116_lower_R64_Arrowhead_Steel",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "br_feather.001",
+        "derived": "R116_lower_br_feather.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Grained_Ash",
+        "derived": "R116_lower_Mameluke_R42_Grained_Ash",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Lance_Dark_Steel",
+        "derived": "R116_lower_Mameluke_R42_Lance_Dark_Steel",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_gold_Lance_Fittings",
+        "derived": "R116_lower_Mameluke_R42_gold_Lance_Fittings",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Lance_Grip_Leather",
+        "derived": "R116_lower_Mameluke_R42_Lance_Grip_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_Sling",
+        "original": "br_strap.001",
+        "derived": "R116_lower_br_strap.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "Mameluke_R113_Cuffs",
+        "original": "br_strap.001",
+        "derived": "R116_lower_br_strap.002",
+        "legacy_surface_normalized_for_proof": true
+      }
+    ],
+    "rendered": false
+  },
+  {
+    "style": "lamellar",
+    "native_sha256": "e9f31a7e17a180b68d3f322d6cfbae08fd228249390bc2ecfec9c219b7fdc2e2",
+    "pose": {
+      "right_palm_error": 3.3527612686157227e-07,
+      "seat_error": 4.656612873077393e-10,
+      "complete_original_arm_chain_error": 4.76837158203125e-07,
+      "original_bow_forty_finger_basis_error": 7.105427357601002e-15,
+      "shot_index": 55,
+      "gait_index": 9,
+      "upper_transport": [
+        [
+          1.0000001192092896,
+          -1.1175870895385742e-08,
+          -9.313225746154785e-10,
+          -0.0018057189881801605
+        ],
+        [
+          3.725290298461914e-09,
+          0.9992914199829102,
+          0.03763580322265625,
+          -0.05246378481388092
+        ],
+        [
+          -4.656612873077393e-10,
+          -0.03763587772846222,
+          0.9992914795875549,
+          -0.013268470764160156
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "partition": [
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "upper_faces": 8568,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "R112_lamellar_CC0_Eyebrows",
+        "upper_faces": 984,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_CC0_Eyes",
+        "upper_faces": 768,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_CC0_Head_Only",
+        "upper_faces": 3036,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Cataphract_Varangian_Gloved_Hands_R2",
+        "upper_faces": 5338,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Fitted_Tapered_Sash_R4",
+        "upper_faces": 0,
+        "lower_faces": 4608,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Sabre_Roll_Corrected_R10",
+        "upper_faces": 0,
+        "lower_faces": 2989,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_CC0_Black_Beard_R11",
+        "upper_faces": 1034,
+        "lower_faces": 0,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Lower_Helmet_R14",
+        "upper_faces": 138236,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment Head"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "upper_faces": 52992,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment Head"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Seljuk_Eagle_Shield_R28",
+        "upper_faces": 76784,
+        "lower_faces": 0,
+        "reason": "Actual bone attachment spine_03"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_BR_Riding_Quiver",
+        "upper_faces": 0,
+        "lower_faces": 2272,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Bow_Case_Rolled_Lip",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Curved_Leather_Bow_Case",
+        "upper_faces": 0,
+        "lower_faces": 626,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_1",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_2",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_3",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_4",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_5",
+        "constant": 0,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Matching_Sabre_Scabbard",
+        "upper_faces": 0,
+        "lower_faces": 2480,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "upper_faces": 0,
+        "lower_faces": 240,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "upper_faces": 0,
+        "lower_faces": 240,
+        "reason": "Actual bone attachment pelvis"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamell",
+        "upper_faces": 4303,
+        "lower_faces": 2594,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_",
+        "upper_faces": 4,
+        "lower_faces": 10,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R111_Lamellar_Articulated_Cuff",
+        "upper_faces": 2403,
+        "lower_faces": 3832,
+        "reason": "Actual native deform weights, face-average upper subtree > 0.5"
+      },
+      {
+        "object": "R112_riding_Gear_00",
+        "upper_faces": 0,
+        "lower_faces": 13443,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_01",
+        "upper_faces": 0,
+        "lower_faces": 960,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_02",
+        "upper_faces": 0,
+        "lower_faces": 960,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_03",
+        "upper_faces": 0,
+        "lower_faces": 1556,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_04",
+        "upper_faces": 0,
+        "lower_faces": 1556,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_05",
+        "upper_faces": 0,
+        "lower_faces": 10016,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_06",
+        "upper_faces": 0,
+        "lower_faces": 1060,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_07",
+        "upper_faces": 0,
+        "lower_faces": 588,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_08",
+        "upper_faces": 0,
+        "lower_faces": 2658,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_09",
+        "upper_faces": 0,
+        "lower_faces": 1346,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_10",
+        "upper_faces": 0,
+        "lower_faces": 39,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_11",
+        "upper_faces": 0,
+        "lower_faces": 39,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_12",
+        "upper_faces": 0,
+        "lower_faces": 1346,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_13",
+        "upper_faces": 0,
+        "lower_faces": 1088,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_14",
+        "upper_faces": 0,
+        "lower_faces": 2448,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_15",
+        "upper_faces": 0,
+        "lower_faces": 9104,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_16",
+        "upper_faces": 0,
+        "lower_faces": 36364,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_17",
+        "upper_faces": 0,
+        "lower_faces": 4096,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_18",
+        "upper_faces": 0,
+        "lower_faces": 744,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_19",
+        "upper_faces": 0,
+        "lower_faces": 18300,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_20",
+        "upper_faces": 0,
+        "lower_faces": 810,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "upper_faces": 0,
+        "lower_faces": 48,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_22",
+        "upper_faces": 0,
+        "lower_faces": 2658,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_23",
+        "upper_faces": 0,
+        "lower_faces": 588,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_24",
+        "upper_faces": 0,
+        "lower_faces": 180,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_25",
+        "upper_faces": 0,
+        "lower_faces": 4016,
+        "reason": "Exact lower horse/armor/tack surface"
+      },
+      {
+        "object": "R112_riding_Gear_26",
+        "upper_faces": 24,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "upper_faces": 44,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "upper_faces": 892,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_Sling",
+        "upper_faces": 1796,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      },
+      {
+        "object": "Mameluke_R113_Cuffs",
+        "upper_faces": 320,
+        "lower_faces": 0,
+        "reason": "Exact upper bow/back-lance support"
+      }
+    ],
+    "shader_bindings": [
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_bow_wood",
+        "derived": "R116_lower_recurve_bow_bow_wood",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_grip_leather",
+        "derived": "R116_lower_recurve_bow_grip_leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R112_Drawn_Bow",
+        "original": "recurve_bow_cord",
+        "derived": "R116_lower_recurve_bow_cord",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_CC0_Eyebrows",
+        "original": "Mameluke_Black_Eyebrows_R11",
+        "derived": "R116_lower_Mameluke_Black_Eyebrows_R11",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_CC0_Eyes",
+        "original": "Mameluke_Quaternius_Brown_Eyes_R11",
+        "derived": "R116_lower_Mameluke_Quaternius_Brown_Eyes_R11",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_CC0_Head_Only",
+        "original": "Mameluke_Deeper_Brown_Skin_R14",
+        "derived": "R116_lower_Mameluke_Deeper_Brown_Skin_R14",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Cataphract_Varangian_Gloved_Hands_R2",
+        "original": "Varangian_Armour_Glove",
+        "derived": "R116_lower_Varangian_Armour_Glove",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Cataphract_Varangian_Gloved_Hands_R2",
+        "original": "Varangian_Armour_Glove",
+        "derived": "R116_lower_Varangian_Armour_Glove.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Fitted_Tapered_Sash_R4",
+        "original": "Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "derived": "R116_lower_Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Sabre_Roll_Corrected_R10",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_hilt",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_hil",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_CC0_Black_Beard_R11",
+        "original": "Hoplite_Black_Beard_0",
+        "derived": "R116_lower_Hoplite_Black_Beard_0",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Lower_Helmet_R14",
+        "original": "Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mameluke_warm_Alt",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mamelu",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "original": "Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+        "derived": "R116_lower_Mameluke_AI_Deep_Woven_Team_Cloth_R27.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_Seljuk_Eagle_Shield_R28",
+        "original": "Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mameluke_warm_Gol",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Ma",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_BR_Riding_Quiver",
+        "original": "BR_R12_QuiverLeather",
+        "derived": "R116_lower_BR_R12_QuiverLeather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_BR_Riding_Quiver",
+        "original": "br_feather",
+        "derived": "R116_lower_br_feather",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_BR_Riding_Quiver",
+        "original": "br_wood.001",
+        "derived": "R116_lower_br_wood.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_BR_Riding_Quiver",
+        "original": "BR_R12_QuiverLining",
+        "derived": "R116_lower_BR_R12_QuiverLining",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Bow_Case_Rolled_Lip",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_bow_case_lip",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_bow",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Curved_Leather_Bow_Case",
+        "original": "Mameluke_R38_Grained_Dark_Leather",
+        "derived": "R116_lower_Mameluke_R38_Grained_Dark_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_1",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_2",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_3",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_4",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Kit_Suspension_5",
+        "original": "Mameluke_R38_Suspension_Leather",
+        "derived": "R116_lower_Mameluke_R38_Suspension_Leather.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Matching_Sabre_Scabbard",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_scabbard",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_sca",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring1",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_rin",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring2",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R102_Lamellar_Mameluke_Dark_Metal_Lamell",
+        "original": "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31.001",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R102_Lamellar_Byzantine_Mail_Front_Slit_",
+        "original": "mail.002",
+        "derived": "R116_lower_mail.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_lamellar_Mameluke_R111_Lamellar_Articulated_Cuff",
+        "original": "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb.001",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_00",
+        "original": "defaultMat",
+        "derived": "R116_lower_defaultMat",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_01",
+        "original": "Material",
+        "derived": "R116_lower_Material",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_02",
+        "original": "Material.001",
+        "derived": "R116_lower_Material.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_03",
+        "original": "Cataphract_R10_Worn_Brown_Leather",
+        "derived": "R116_lower_Cataphract_R10_Worn_Brown_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_04",
+        "original": "Cataphract_R10_Worn_Brown_Leather",
+        "derived": "R116_lower_Cataphract_R10_Worn_Brown_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_05",
+        "original": "Cataphract_R10_Team_Leather_Bridle",
+        "derived": "R116_lower_Cataphract_R10_Team_Leather_Bridle",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_06",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_07",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_08",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Vara",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_09",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_10",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_11",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_12",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_13",
+        "original": "Cataphract_R6_Saddle_Leather",
+        "derived": "R116_lower_Cataphract_R6_Saddle_Leather.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_14",
+        "original": "Cataphract_R6_Team_Blanket_Cloth",
+        "derived": "R116_lower_Cataphract_R6_Team_Blanket_Cloth",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_15",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.004",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_16",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.005",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_17",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_18",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.001",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_19",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_20",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.002",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "original": "br_leather",
+        "derived": "R116_lower_br_leather",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_21",
+        "original": "br_iron",
+        "derived": "R116_lower_br_iron",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_22",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_23",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.003",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_24",
+        "original": "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging",
+        "derived": "R116_lower_Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Ar.004",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_25",
+        "original": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.003",
+        "derived": "R116_lower_R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_.005",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_26",
+        "original": "br_string.001",
+        "derived": "R116_lower_br_string.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "br_wood.002",
+        "derived": "R116_lower_br_wood.002",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "R64_Arrowhead_Steel",
+        "derived": "R116_lower_R64_Arrowhead_Steel",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "R112_riding_Gear_27",
+        "original": "br_feather.001",
+        "derived": "R116_lower_br_feather.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Grained_Ash",
+        "derived": "R116_lower_Mameluke_R42_Grained_Ash",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Lance_Dark_Steel",
+        "derived": "R116_lower_Mameluke_R42_Lance_Dark_Steel",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_gold_Lance_Fittings",
+        "derived": "R116_lower_Mameluke_R42_gold_Lance_Fittings",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_BR_Supported_Lance",
+        "original": "Mameluke_R42_Lance_Grip_Leather",
+        "derived": "R116_lower_Mameluke_R42_Lance_Grip_Leather",
+        "legacy_surface_normalized_for_proof": false
+      },
+      {
+        "object": "Mameluke_R113_Sling",
+        "original": "br_strap.001",
+        "derived": "R116_lower_br_strap.001",
+        "legacy_surface_normalized_for_proof": true
+      },
+      {
+        "object": "Mameluke_R113_Cuffs",
+        "original": "br_strap.001",
+        "derived": "R116_lower_br_strap.002",
+        "legacy_surface_normalized_for_proof": true
+      }
+    ],
+    "rendered": false
+  }
+]
