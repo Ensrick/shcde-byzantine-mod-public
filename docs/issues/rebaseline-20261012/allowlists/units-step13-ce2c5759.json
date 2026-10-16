@@ -1,0 +1,136 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "ce2c5759ca85335539785cf9a4177daa69c410572b8ad913c5b32f72f1b49eb1",
+  "notes": "Re-baseline step 13 (PLAN.md): L1-L6 fold against the archived intermediate ce2c5759 (plugins_archive/abi-migration-20261012-155910). Versions: BepInPlugin 0.1.70 (startup-art transform), identity/FileVersion/InformationalVersion 0.1.69 (heraldry graft), Version const 0.1.68 (fire graft); source keeps 0.1.66 until L8.",
+  "versions": [
+    {
+      "from": "0.1.70",
+      "to": "0.1.66"
+    },
+    {
+      "from": "0.1.69",
+      "to": "0.1.66"
+    },
+    {
+      "from": "0.1.68",
+      "to": "0.1.66"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.69.0 set by the heraldry graft"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "FileVersion/InformationalVersion 0.1.69 set by the heraldry graft"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupArt.CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupArt.CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DeferredArt",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Units-internal FrameArt/VariantArt (CS0050 if public)"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DemandLoader",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Units-internal FrameArt/VariantArt (CS0050 if public)"
+    },
+    {
+      "member": "F:UnityEngine.Material[] ByzantineUnits.FrameArt::<ChopMaterials>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "F:UnityEngine.Sprite ByzantineUnits.FrameArt::<Sprite>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "M:UnityEngine.Material[] ByzantineUnits.FrameArt::get_ChopMaterials()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:UnityEngine.Sprite ByzantineUnits.FrameArt::get_Sprite()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::ReleaseGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::TryDrawStockCheer(UnityEngine.SpriteRenderer,ByzantineUnits.UnitSprites/Binding,System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "T:ByzantineUnits.UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.70 set by the startup-art transform"
+    },
+    {
+      "member": "F:System.String ByzantineUnits.UnitsPlugin::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "const Version 0.1.68 set by the fire graft"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitsPlugin::Awake()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "the Version const inlined into the waiting log literal"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.68 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "inlined version literal"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.66 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "inlined version literal"
+    }
+  ]
+}
