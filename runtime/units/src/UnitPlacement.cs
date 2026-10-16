@@ -138,6 +138,25 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Read actual base movement delay for a live exact Vanguard.
+        /// Smaller native delays are faster. Exclude terrain/run bonuses held in
+        /// r_CurrentSpeed2; this is presentation, not a speed or state write.</summary>
+        internal unsafe bool TryReadVanguardMotion(int unitId, int global, out int delay, out int standardDelay)
+        {
+            delay = -1; standardDelay = -1;
+            if (unitId <= 0 || global <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
+                    !identities.TryGet(global, out UnitVariant variant) || variant.Key != "byzantine:vanguard" ||
+                    (int)unit->r_UnitChimp != variant.Chimp) return false;
+                delay = unit->r_CurrentSpeed;
+                standardDelay = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_XBOWMAN);
+                return delay >= 0 && delay <= 32767 && standardDelay >= 0 && standardDelay <= 32767;
+            }
+        }
+
         /// <summary>Read only the exact Fire Siphoner's motion and current ranged target height.</summary>
         internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
         {

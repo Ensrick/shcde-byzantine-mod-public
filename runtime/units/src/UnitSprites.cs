@@ -491,8 +491,13 @@ namespace ByzantineUnits
                     facing, speed, aimBand, -1, art.HasFrameAt);
             }
             if (live.Key == "byzantine:vanguard")
+            {
                 artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
                     route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
+                bool exactMotion = route.TryReadVanguardMotion(binding.UnitId, global, out int delay, out int standardDelay);
+                artSlot = VanguardGait.Select(binding.Image - 1, artSlot, owner, facing,
+                    delay, standardDelay, exactMotion, art.HasFrameAt);
+            }
             if (live.Key == "byzantine:cataphract")
                 artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
             if (art.IdleClipLengths != null && !(live.Key == "byzantine:vanguard" && VanguardAnimation.IsCurrentIdle(artSlot)))
@@ -619,6 +624,15 @@ namespace ByzantineUnits
                     cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
                         artSlot <= VanguardAnimation.MaxSlot;
                 }
+                int vanguardDelay = -1, vanguardStandardDelay = -1;
+                bool vanguardMotionRead = false;
+                if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
+                {
+                    vanguardMotionRead = route.TryReadVanguardMotion(binding.UnitId, global,
+                        out vanguardDelay, out vanguardStandardDelay);
+                    artSlot = VanguardGait.Select(slot, artSlot, aiState, facing,
+                        vanguardDelay, vanguardStandardDelay, vanguardMotionRead, art.HasFrameAt);
+                }
                 int[] clipLengths = ghost || cheer || binding == null ||
                     (variant.Key == "byzantine:vanguard" && artSlot >= VanguardAnimation.PassingFirst)
                     ? null : art.IdleClipLengths;
@@ -675,6 +689,14 @@ namespace ByzantineUnits
                 }
                 renderer.sprite = frame.Sprite;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
+                {
+                    VariantArt baseArt = ArtFor(variant, appearance);
+                    FrameArt baseFrame = (!cheer && alternateFrame ? baseArt.Alternate[artSlot] : null) ?? baseArt.Normal[artSlot];
+                    VanguardGait.Observe(log, global, slot, artSlot, aiState, facing, alternateFrame,
+                        vanguardDelay, vanguardStandardDelay, vanguardMotionRead,
+                        ReferenceEquals(frame, baseFrame), ReferenceEquals(renderer.sprite, frame.Sprite));
+                }
                 if (binding != null)
                 {
                     binding.Drawn = true; binding.DrawnVariant = variant; binding.DrawnGlobal = global;
