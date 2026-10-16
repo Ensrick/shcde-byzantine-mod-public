@@ -24,7 +24,7 @@ namespace ByzantinePreview
             return true;
         }
 
-        /// <summary>Every private slot 0..119 must exist exactly once as a normal frame.</summary>
+        /// <summary>Every private slot 0..479 must exist exactly once as a normal frame.</summary>
         internal static bool IsCompleteAtlas(IReadOnlyList<FrameEntry> frames)
         {
             if (frames == null || frames.Count != 480) return false;
@@ -35,12 +35,12 @@ namespace ByzantinePreview
                     return false;
                 seen[frame.Slot] = true;
             }
-            foreach (bool present in seen) if (!present) return false;
+            // R50: 480 distinct in-range slots cover every slot; no second pass.
             return true;
         }
 
         // Hoplite R50 (9fd6e0f7): four poses per native dig image, dense 480-frame atlas.
-        internal static bool DenseSlot(int nativeSlot, int state, int substep,
+        public static bool DenseSlot(int nativeSlot, int state, int substep,
             bool exact, bool alternate, out int slot)
         {
             slot = -1;
