@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-16",
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED body-only overhead review; author verdict pending",
+  "source": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\inspection_precloth.blend",
+  "source_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+  "candidate": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\inspection_precloth.blend",
+  "candidate_sha256": "d21e789dd89a21903bf5c61db18abca4d7baf968f162e4043c03dc1b7f68cf0b",
+  "source_approval": "R35 scoped body-preview verdict, commit7513e0f03c; not a new-cut approval",
+  "evidence": {
+    "recipe": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\recipe.json",
+      "sha256": "4a75f5171faf718ff28916076528db99dc8b4efa1f8f0599d4ecf14b58ac1be5"
+    },
+    "audit_motion": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\audit_motion.json",
+      "sha256": "1c08c951d422abfb27bc1d4335c2ffdc63bc545c1ed85ebc5b7e6d2d71e3b8b7"
+    },
+    "audit_protection": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\audit_protection.json",
+      "sha256": "71c1097d898203e8e44b0dcb882dfdd279d26ca44ac54d1901aecf5bde786ba6"
+    },
+    "regression": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\regression.json",
+      "sha256": "2a705b0e2bf9a540ced2859509dfbe5d794067850f813142293ce914085beccd"
+    },
+    "review_readback": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\review_readback.json",
+      "sha256": "5e8bd4a012f6f03a47696f8b03543809b4106ef81f3b6ca41cad03030b84985e"
+    },
+    "render": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\render_review.json",
+      "sha256": "5d353f6b3a884325199c6eccdd25aae035cd1c753e4405823ae4c9c0f53acc7a"
+    },
+    "media": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\media_review.json",
+      "sha256": "d7902b8ffb5a5a1497556664a6b0542b2aaa333ae0785f614d6d3e1255892943"
+    },
+    "sheets": {
+      "path": "D:\\CodexArtProjects\\hospitaller-overhead-r36\\body_c\\sheets_review.json",
+      "sha256": "1809d87c1a76c45aff2eb598c0307c09add23e443c12ad5ae3bf6a8711cb9c79"
+    }
+  },
+  "review_gif": "C:\\CodexArtReviews\\hospitaller-overhead-r36\\proof\\overhead_bare.gif",
+  "review_gif_sha256": "4c4292fe87a271f36c2ed76dc66f2b23552e36354e26ad1f67f77f73c9d49c7d",
+  "human_reference": {
+    "source": "KayKit CC0 Knight.glb",
+    "action": "1H_Melee_Attack_Chop",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "scope": "Original six-phase multi-angle clip inspected. Stylized choreography reference, not adult donor fidelity."
+  },
+  "native_samples": 305,
+  "sample_step": 0.25,
+  "contacts": 0,
+  "original_asset_deficits": 0,
+  "maximum_half_frame_degrees": 14.004946869500658,
+  "maximum_mount_error": 3.814697265625e-06,
+  "ready_return_error": 0.0,
+  "source_feet_error": 0.0,
+  "protected_raw_error": 0.0,
+  "overhead": {
+    "passed": true,
+    "hand_drop": 2.1183154582977295,
+    "high_blade": [
+      -3.7034808997304935e-08,
+      0.6427874565124512,
+      0.766044557094574
+    ],
+    "finish_blade": [
+      1.1110444830819688e-07,
+      -0.819151759147644,
+      -0.573576807975769
+    ],
+    "minimum_tip_z": 0.24374139308929443,
+    "scope": "Actual saved weapon pose/hand excursion; not anatomical or human-quality approval."
+  },
+  "native_negative_fixtures": 3,
+  "classifier_only_negative_fixtures": 4,
+  "native_frames_per_view": 39,
+  "views": [
+    "front",
+    "right",
+    "quarter",
+    "game",
+    "rear",
+    "left"
+  ],
+  "inspected": "All six chronological39-frame sheets and selected equipped frames; single-agent self-review.",
+  "open": [
+    "Author body motion/effort/elbow/timing verdict",
+    "Fresh baked garments",
+    "All shield/cosmetic fits",
+    "Action-bank joins and cadence",
+    "Full required native coverage, sprite export and in-game QA"
+  ],
+  "no_changes": [
+    "Original grip/fingers/gear/rest skeleton/native limits",
+    "Approved R35 source/old actions",
+    "Runtime, game files, Steam, desktop and Downloads"
+  ],
+  "storage": "0.5GiB Check and Retention passed; editable scene/recipes outside disposable roots; raw frames removed after readback."
+}
