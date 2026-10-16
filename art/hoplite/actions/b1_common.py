@@ -29,6 +29,7 @@ ART = ACTIONS.parents[1]
 sys.path.insert(0, str(ART / "tools"))
 import anim_cookbook as ac  # noqa: E402
 import gear_kit as gk  # noqa: E402
+from review_storage_guard import check_review_frames  # noqa: E402
 
 ASSETS = ART / "shared_humanoid" / "assets"
 ANATOMY = ART / "hoplite" / "shared_spearman" / "anatomy_map.json"
@@ -904,6 +905,7 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
     out_dir = WORK / state
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {"state": state, "tag": tag, "labels": labels, "views": {}}
+    storage_bytes = 0
     for view in views:
         cam = cams[view]
         ctx.turntable.rotation_euler.z = turn[view]
@@ -922,6 +924,7 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
         margin = 0.05
         w = int(math.ceil((b[1] - b[0] + 2 * margin) * ppm[view] / 2) * 2)
         h = int(math.ceil((b[3] - b[2] + 2 * margin) * ppm[view] / 2) * 2)
+        storage_bytes = check_review_frames(w, h, len(poses), accumulated_bytes=storage_bytes)
         target = Vector(right * 0.5 * (b[0] + b[1]) + up * 0.5 * (b[2] + b[3]))
         gk.aim_camera(cam, target, dirs[view], max(w, h) / ppm[view])
         ctx.scene.render.resolution_x, ctx.scene.render.resolution_y = w, h

@@ -17,7 +17,8 @@
     4. Rebuilds out\units\Hoplite\body_pikeman: the v1 atlas with those slots replaced
        (build_preview_assets.py --replace).
     Writes only under runtime\preview\out\ (git-ignored) and -BlenderUser; earlier folders are renamed to
-    .bak.v<n>, never deleted. Install the result with install.ps1.
+    .bak.v<n>. After successful replacement, derived backups are bounded to two generations and
+    2 GiB per family; unsafe families are left alone. Install the result with install.ps1.
 
 .PARAMETER Blocks
     Blocks to refresh, for example idle,walk,walk_x. Each must have a committed B3 file.
@@ -61,8 +62,10 @@ function Get-Commit([string]$relative) {
 
 function Set-Aside([string]$folder) {
     if (-not (Test-Path -LiteralPath $folder)) { return }
-    $n = 1
-    while (Test-Path -LiteralPath "$folder.bak.v$n") { $n++ }
+    $version = Invoke-Native 'py' @('-3.13', '-B', (Join-Path $tools 'storage_retention.py'),
+        'next-version', '--parent', (Split-Path $folder -Parent), '--basename', (Split-Path $folder -Leaf))
+    if ($version.ExitCode -ne 0) { throw "Could not allocate a backup generation: $($version.Output)" }
+    $n = [long]$version.Output.Trim()
     Rename-Item -LiteralPath $folder -NewName ((Split-Path $folder -Leaf) + ".bak.v$n")
 }
 
@@ -102,6 +105,13 @@ Write-Host ("Refreshing: {0}" -f (($chosen.Keys | ForEach-Object { "$_ ($($chose
 if ($skipped.Count) { Write-Host ("Kept from v1: {0}" -f (($skipped.Keys | ForEach-Object { "$_ ($($skipped[$_]))" }) -join ', ')) }
 
 # Earlier renders are reused only while every shared input is at the same commit.
+$storage = Join-Path $tools 'storage_retention.py'
+# Count the selected carrier block recipes without starting Blender.
+$space = Invoke-Native 'py' (@('-3.13', '-B', $storage, 'preflight', '--path', $work,
+    '--unit', 'hoplite_b3', '--width', "$($config.canvas.width)", '--height', "$($config.canvas.height)",
+    '--blocks') + @($chosen.Keys))
+Write-Host $space.Output
+if ($space.ExitCode -ne 0) { throw "Storage preflight refused refresh: $($space.Output)" }
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $stampPath = Join-Path $work 'inputs.json'
 $stamp = ($inputs | ConvertTo-Json -Compress)
@@ -158,4 +168,10 @@ Write-Json (Join-Path $work 'sources.json') ([ordered]@{
     refreshedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); blocks = $chosen; keptFromV1 = $skipped
     sharedInputs = $inputs; samples = $(if ($Samples -gt 0) { $Samples } else { 'config (64)' })
 })
+foreach ($kind in @('raw', 'frames')) {
+    $retention = Invoke-Native 'py' @('-3.13', '-B', $storage, 'prune', '--current', (Join-Path $work $kind),
+        '--kind', $kind, '--verified-success')
+    Write-Host $retention.Output
+    if ($retention.ExitCode -ne 0) { Write-Warning "Backup retention failed; replacement is valid: $($retention.Output)" }
+}
 Write-Host 'Done. Install with: pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install.ps1'

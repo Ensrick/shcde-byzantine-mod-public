@@ -14,6 +14,7 @@ Output, per sprite file (for example body_pikeman), in <out>/<Unit>/<file>/:
   frames.tsv               slot, alt, page, x, y, w, h (bottom-left, in the page), pivot x/y, ppu
   manifest.json            source hashes, counts, replacements and settings
 An earlier output folder is first moved to <out>/../old/<Unit>/<file>.bak.v<n>.
+After verified replacement, derived old generations are bounded to two copies and 2 GiB per family.
 
 By default the mask's red channel (team colour) is zeroed for the existing preview.
 Pass --preserve-team-colour for tracks that need the source mask's red channel.
@@ -37,6 +38,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from storage_retention import confined, preflight, prune_backups, next_backup_version, GIB
 
 HERE = Path(__file__).resolve().parent
 NAME = re.compile(r"^(?P<file>[a-z0-9_]+)-(?P<slot>\d+)(?P<alt>x?)$")
@@ -146,11 +148,12 @@ def set_aside(out):
     if not out.exists():
         return None
     old_root = out.parent.parent.parent / "old" / out.parent.name
+    confined(out)
+    confined(old_root)
     old_root.mkdir(parents=True, exist_ok=True)
-    n = 1
-    while (old_root / f"{out.name}.bak.v{n}").exists():
-        n += 1
+    n = next_backup_version(old_root, out.name)
     target = old_root / f"{out.name}.bak.v{n}"
+    confined(target)
     out.rename(target)
     return target
 
@@ -198,6 +201,11 @@ def main():
             if beyond:
                 raise SystemExit(f"slots past {args.max_slot}: {beyond[:10]}")
         frames.update(new)
+
+    # Account for colour+mask pages, packing slack and a full new generation.
+    output = confined(Path(args.out) / args.unit)
+    estimate = max(args.page_size ** 2 * 8, sum(f['w'] * f['h'] * 8 for f in frames.values()) * 2)
+    preflight(max(0.25, estimate / GIB * 1.25), path=output)
 
     # Unity Sprite.Create uses pixels per unit for size; the image and normalized
     # pivot remain byte-identical. Point-filtered art stays sharp at a smaller size.
@@ -275,6 +283,8 @@ def main():
             "roundTrip": "every crop read back identical",
         }
         (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+        retention = prune_backups(out, 'atlas', verified_success=True)
+        print('## storage retention', json.dumps(retention))
         print(f"{args.unit}/{file_name}: {len(group)} frames on {pages} page(s) of width {args.page_size}, "
               f"heights {page_h}; from {dict(sorted(origin.items()))}; round trip OK"
               + (f"; earlier output moved to {earlier}" if earlier else ""))

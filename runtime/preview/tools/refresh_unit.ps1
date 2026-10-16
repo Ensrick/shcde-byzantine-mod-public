@@ -15,7 +15,8 @@
        art\hoplite\sprites\finish_sprites.py (shadow, _m mask, edge refusal).
     4. Builds out\units\<Unit>\<file> from those frames alone (build_preview_assets.py, no base atlas);
        the carrier's other slots keep the stock frames in the game.
-    Writes only under runtime\preview\out\ and -BlenderUser; earlier folders are renamed to .bak.v<n>.
+    Writes only under runtime\preview\out\ and -BlenderUser. After successful replacement, derived
+    backups are bounded to two generations and 2 GiB per family; unsafe families are left alone.
     Install the result with install.ps1.
 
 .EXAMPLE
@@ -50,8 +51,10 @@ function Get-Commit([string]$relative) {
 
 function Set-Aside([string]$folder) {
     if (-not (Test-Path -LiteralPath $folder)) { return }
-    $n = 1
-    while (Test-Path -LiteralPath "$folder.bak.v$n") { $n++ }
+    $version = Invoke-Native 'py' @('-3.13', '-B', (Join-Path $tools 'storage_retention.py'),
+        'next-version', '--parent', (Split-Path $folder -Parent), '--basename', (Split-Path $folder -Leaf))
+    if ($version.ExitCode -ne 0) { throw "Could not allocate a backup generation: $($version.Output)" }
+    $n = [long]$version.Output.Trim()
     Rename-Item -LiteralPath $folder -NewName ((Split-Path $folder -Leaf) + ".bak.v$n")
 }
 
@@ -71,6 +74,13 @@ foreach ($rel in @($spec.inputs) + $shared) {
 }
 Write-Host ("{0} on {1}: blocks {2}" -f $spec.unit, $spec.file, ($Blocks -join ', '))
 $work = Join-Path $preview ('out\' + $Unit)
+$storage = Join-Path $tools 'storage_retention.py'
+$canvas = (Get-Content -LiteralPath (Join-Path $sprites 'sprite_config.json') -Raw | ConvertFrom-Json).canvas
+# Count the selected block recipes without starting Blender.
+$space = Invoke-Native 'py' (@('-3.13', '-B', $storage, 'preflight', '--path', $work,
+    '--unit', $Unit, '--width', "$($canvas.width)", '--height', "$($canvas.height)", '--blocks') + $Blocks)
+Write-Host $space.Output
+if ($space.ExitCode -ne 0) { throw "Storage preflight refused refresh: $($space.Output)" }
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 
 # 2. Render, one hidden Blender at a time ----------------------------------------------------------
@@ -135,4 +145,10 @@ Write-Json (Join-Path $work 'sources.json') ([ordered]@{
     refreshedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); unit = $spec.unit; file = $spec.file
     blocks = $Blocks; inputs = $inputs; samples = $(if ($Samples -gt 0) { $Samples } else { 'config (64)' })
 })
+foreach ($kind in @('raw', 'frames')) {
+    $retention = Invoke-Native 'py' @('-3.13', '-B', $storage, 'prune', '--current', (Join-Path $work $kind),
+        '--kind', $kind, '--verified-success')
+    Write-Host $retention.Output
+    if ($retention.ExitCode -ne 0) { Write-Warning "Backup retention failed; replacement is valid: $($retention.Output)" }
+}
 Write-Host 'Done. Install with: pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install.ps1'
