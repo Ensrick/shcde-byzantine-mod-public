@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineTeamHeraldry;
 using UnityEngine;
 
 namespace ByzantinePreview
@@ -218,7 +219,8 @@ namespace ByzantinePreview
                 UnityEngine.Object.Destroy(texture);
                 throw new InvalidDataException("Unity could not decode " + path);
             }
-            return Keep(texture);
+            // Team heraldry (b2764241 Graft.cs): the standing preview keeps this page's pixels.
+            return SpriteArtwork.CaptureFile(Keep(texture), path);
         }
 
         private static T Keep<T>(T asset) where T : UnityEngine.Object

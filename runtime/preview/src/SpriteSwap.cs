@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using ByzantineTeamHeraldry;
 using UnityEngine;
 using GameGM = Enums.GM;
 using ByzantineHorse;
@@ -674,7 +675,13 @@ namespace ByzantinePreview
             ForgetHopliteGhost();
             if (renderer != null)
             {
-                try { renderer.sprite = sprite; renderer.sharedMaterial = material; }
+                try
+                {
+                    // Team heraldry (b2764241 Graft.cs): team-colour artwork, then the standing frame/mask.
+                    renderer.sprite = SpriteArtwork.Resolve(renderer.color, sprite);
+                    renderer.sharedMaterial = material;
+                    StandingPreview.Apply(renderer);
+                }
                 catch (Exception ex) { LogFailure("editor ghost release", ex); }
             }
         }
@@ -695,7 +702,15 @@ namespace ByzantinePreview
             foreach (KeyValuePair<SpriteRenderer, GhostOriginal> pair in restore)
             {
                 if (pair.Key == null) continue;
-                try { pair.Key.sprite = pair.Value.Sprite; pair.Key.sharedMaterial = pair.Value.Material; }
+                try
+                {
+                    SpriteRenderer restored = pair.Key;
+                    Sprite original = pair.Value.Sprite;
+                    restored.sprite = SpriteArtwork.Resolve(restored.color, original);
+                    SpriteRenderer layer = pair.Key;
+                    layer.sharedMaterial = pair.Value.Material;
+                    StandingPreview.Apply(layer);
+                }
                 catch (Exception ex) { LogFailure("Border Rider editor ghost release", ex); }
             }
         }
@@ -790,7 +805,7 @@ namespace ByzantinePreview
                                             stockCheerSlot, false);
                                         if (victory != null)
                                         {
-                                            renderer.sprite = victory;
+                                            renderer.sprite = SpriteArtwork.Resolve(renderer.color, victory);
                                             binding.PreviewingCelebrate = true;
                                         }
                                     }
@@ -963,8 +978,10 @@ namespace ByzantinePreview
                         ghostNativeMaterial = renderer.sharedMaterial;
                     }
                 }
-                renderer.sprite = frame.Sprite;
+                Sprite drawn = frame.Sprite;
+                renderer.sprite = SpriteArtwork.Resolve(renderer.color, drawn);
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                StandingPreview.Apply(renderer);
                 if (previewCelebrate && bindings.TryGetValue(renderer, out Binding previewBinding))
                 {
                     if (!previewBinding.HasPreviewSelection)
