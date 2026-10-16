@@ -38,6 +38,9 @@ namespace ByzantinePreview
         private bool internalCrusaderBaseClick;
         private bool failed;
 
+        private static bool IsMultiplayerContext() => GameNetworkAPI.IsMultiplayerGame() ||
+            GameNetworkAPI.IsLobbyEnvironment();
+
         internal LordOptionsSelector(ManualLogSource log, LordAppearanceRoute route, string portraitPath)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
@@ -58,8 +61,7 @@ namespace ByzantinePreview
         {
             // Snapshot before stock handles the click: the locked Scribe tile only opens the
             // newsletter prompt and is not a successful choice of native Lord art.
-            bool singlePlayer = !GameNetworkAPI.IsMultiplayerGame() &&
-                                !GameNetworkAPI.IsNetworkedEnvironment();
+            bool singlePlayer = !IsMultiplayerContext();
             bool clearsChoice = LordAppearanceData.ClearsByzantineChoice(command,
                 FrontendMenus.newsletterSignUp, singlePlayer, internalCrusaderBaseClick);
             nativeClickOriginal(self, command);
@@ -84,11 +86,13 @@ namespace ByzantinePreview
             {
                 MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
                 HUD_Options options = vm?.HUDOptions;
-                if (!ReferenceEquals(options, attached)) Attach(options);
+                Button currentCrusaderTile = options?.FindName("CrusaderLordButton") as Button;
+                if (!ReferenceEquals(options, attached) ||
+                    !ReferenceEquals(currentCrusaderTile, nativeCrusaderTile) ||
+                    (tile != null && !ReferenceEquals(tile.Parent, lordGrid))) Attach(options);
                 if (tile == null || nativeCrusaderTile == null) return;
                 bool lordPage = options != null && options.IsVisible && nativeCrusaderTile.IsVisible;
-                bool multiplayer = GameNetworkAPI.IsMultiplayerGame() ||
-                                   GameNetworkAPI.IsNetworkedEnvironment();
+                bool multiplayer = IsMultiplayerContext();
                 // A Byzantine preference from an earlier session may still have an
                 // Arabic/Bedouin native type underneath. Reapply the Crusader base
                 // while in the frontend, before a new single-player map is created.
@@ -127,11 +131,11 @@ namespace ByzantinePreview
         {
             Detach();
             if (options == null) return;
-            attached = options;
-            nativeCrusaderTile = options.FindName("CrusaderLordButton") as Button
-                ?? throw new InvalidOperationException("The stock Lord selector is missing.");
+            nativeCrusaderTile = options.FindName("CrusaderLordButton") as Button;
+            if (nativeCrusaderTile == null) return;
             lordGrid = nativeCrusaderTile.Parent as Grid
                 ?? throw new InvalidOperationException("The stock Lord selector parent grid is missing.");
+            attached = options;
             normalBrush = new SolidColorBrush(Color.FromArgb(255, 58, 39, 69));
             selectedBrush = new SolidColorBrush(Color.FromArgb(255, 117, 81, 38));
             // The eight stock portraits are 60x60 on four columns and two rows. This
@@ -162,6 +166,7 @@ namespace ByzantinePreview
             tile.Click += OnByzantineClick;
             Panel.SetZIndex(tile, 100);
             lordGrid.Children.Add(tile);
+            log.LogInfo("Byzantine Lord Options tile attached to the current native selector.");
         }
 
         private ImageSource LoadPortrait()
@@ -181,7 +186,7 @@ namespace ByzantinePreview
 
         private void OnByzantineClick(object sender, RoutedEventArgs args)
         {
-            if (GameNetworkAPI.IsMultiplayerGame() || GameNetworkAPI.IsNetworkedEnvironment())
+            if (IsMultiplayerContext())
                 return;
             try
             {
@@ -190,6 +195,7 @@ namespace ByzantinePreview
                 // The internal command is guarded in NativeButtonClicked above.
                 ApplyCrusaderBuildingStyle();
                 route.SelectByzantine();
+                log.LogInfo("Byzantine Lord selected in pregame Options.");
                 MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
                 if (vm != null) vm.Options_CurrentLord = "Byzantine";
             }

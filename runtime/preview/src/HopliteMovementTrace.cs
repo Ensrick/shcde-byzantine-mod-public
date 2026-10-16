@@ -98,7 +98,7 @@ namespace ByzantinePreview
                         writer.Write(tick); writer.Write('\t'); writer.Write(role);
                         writer.Write('\t'); writer.Write(index + 1);
                         writer.Write('\t'); writer.Write(unit.r_GlobalId);
-                        writer.Write('\t'); writer.Write(unit.r_ControllableForPlayerId);
+                        writer.Write('\t'); writer.Write((byte)unit.r_ControllableForPlayerId);
                         writer.Write('\t'); writer.Write(unit.r_UnitSelected);
                         writer.Write('\t'); writer.Write(unit.r_AIState);
                         writer.Write('\t'); writer.Write(unit.r_PathPlanStateBitFlags);

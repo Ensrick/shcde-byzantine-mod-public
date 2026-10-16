@@ -75,7 +75,7 @@ namespace ByzantinePreview
                     !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)globalId ||
                     unit->r_AliveState != AliveState.IsAlive ||
-                    unit->r_ControllableForPlayerId != ownerPlayerId ||
+                    (byte)unit->r_ControllableForPlayerId != ownerPlayerId ||
                     unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN) return false;
                 added = identities.Add(globalId);
                 if (added) Interlocked.Increment(ref revision);
@@ -98,7 +98,7 @@ namespace ByzantinePreview
                 return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
                     unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
                     unit->r_AliveState == AliveState.IsAlive &&
-                    unit->r_ControllableForPlayerId == GamePlayerManagerAPI.Instance.GetLocalPlayerId() &&
+                    (byte)unit->r_ControllableForPlayerId == GamePlayerManagerAPI.Instance.GetLocalPlayerId() &&
                     identities.Contains(expectedGlobal) &&
                     (unit->r_TransformIntoUnitOfType == eChimps.CHIMP_TYPE_PIKEMAN ||
                      unit->r_UnitChimp == eChimps.CHIMP_TYPE_PIKEMAN);

@@ -118,8 +118,8 @@ namespace ByzantinePreview
             {
                 ref GameUnit unit = ref units[index];
                 if ((int)unit.r_AliveState == 2 && (int)unit.r_UnitChimp == chimpType &&
-                    (ushort)unit.r_UnitSelected != 0 && (ushort)unit.N0000019A == 0 &&
-                    (unit.r_ControllableForPlayerId | (unit.N00000569 << 8)) == owner) return index + 1;
+                    (ushort)unit.r_UnitSelected != 0 && (ushort)unit.r_IsKilledByProjectile == 0 &&
+                    ((byte)unit.r_ControllableForPlayerId | ((byte)(unit.r_ControllableForPlayerId >> 8) << 8)) == owner) return index + 1;
             }
             return 0;
         }

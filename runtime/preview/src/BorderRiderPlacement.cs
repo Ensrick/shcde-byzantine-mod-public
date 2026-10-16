@@ -91,7 +91,7 @@ namespace ByzantinePreview
                     !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)globalId ||
                     unit->r_AliveState != AliveState.IsAlive ||
-                    unit->r_ControllableForPlayerId != ownerPlayerId ||
+                    (byte)unit->r_ControllableForPlayerId != ownerPlayerId ||
                     unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_ARAB_HORSEMAN) return false;
                 added = identities.Add(globalId);
                 if (added)
@@ -115,7 +115,7 @@ namespace ByzantinePreview
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
                     (expectedGlobal > 0 && unit->r_GlobalId != (uint)expectedGlobal) ||
-                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    ((byte)unit->r_ControllableForPlayerId | ((byte)(unit->r_ControllableForPlayerId >> 8) << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
                     !identities.Contains((int)unit->r_GlobalId)) return false;
                 return unit->r_UnitChimp == eChimps.CHIMP_TYPE_ARAB_HORSEMAN ||
                     (paid && expectedGlobal > 0 && unit->r_TransformIntoUnitOfType == eChimps.CHIMP_TYPE_ARAB_HORSEMAN);
@@ -191,12 +191,13 @@ namespace ByzantinePreview
                         global = (int)unit->r_GlobalId;
                         if (identities.Add(global))
                         {
-                            int owner = (int)unit->r_ControllableForPlayerId;
+                            int owner = (byte)unit->r_ControllableForPlayerId;
                             coats.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             Interlocked.Increment(ref revision);
                         }
                     }
                     log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
+                    BorderRiderVoices.QueueRecruitment(log, id, global, false);
                 }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {

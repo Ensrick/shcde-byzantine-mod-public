@@ -308,7 +308,7 @@ namespace ByzantinePreview
                             logSource.LogError("Hoplite B4 rest atlas unavailable; the existing B3 rest stays: " + ex.Message);
                         }
                     }
-                    // Dig and fill share the native 482–601 slot block. This private file
+                    // Dig and fill share the native 482â€“601 slot block. This private file
                     // is absent in the default install and is loaded only for an explicit
                     // one-track QA package. Failure leaves the checked B3 dig in place.
                     directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
@@ -530,6 +530,7 @@ namespace ByzantinePreview
                     }
                     else borderRiders?.Sync(false);
                     lordOptions?.Update();
+                    lordRoute?.Tick();
                     SpriteSwap.Refresh();
                     voices?.Tick();
                     spearAudio?.Tick();

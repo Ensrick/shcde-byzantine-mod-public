@@ -109,6 +109,7 @@ namespace ByzantinePreview
                 if (queueHook.Trampoline == null || speechHook.Trampoline == null || selectHook.Trampoline == null ||
                     !queueHook.IsHooked() || !speechHook.IsHooked() || !selectHook.IsHooked())
                     throw new InvalidOperationException("Hoplite native voice trampoline unavailable.");
+                placement.HoplitePlaced += QueueEditorPlacementBark;
                 placement.HoplitePaidReserved += QueuePaidReservationBark;
                 log.LogInfo("Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags only; " +
                     "Pikemen keep native voice. Ladder speech depends on the game's order path.");
@@ -132,7 +133,7 @@ namespace ByzantinePreview
             Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
             if (unitId > units.Length) return false;
             ref GameUnit unit = ref units[unitId - 1];
-            int owner = unit.r_ControllableForPlayerId | (unit.N00000569 << 8);
+            int owner = (byte)unit.r_ControllableForPlayerId | ((byte)(unit.r_ControllableForPlayerId >> 8) << 8);
             return unit.r_GlobalId == (uint)global && (int)unit.r_AliveState == 2 &&
                 owner == GamePlayerManagerAPI.Instance.GetLocalPlayerId();
         }
@@ -146,8 +147,8 @@ namespace ByzantinePreview
             {
                 ref GameUnit unit = ref units[index];
                 if ((int)unit.r_AliveState != 2 || unit.r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
-                    (ushort)unit.r_UnitSelected == 0 || (ushort)unit.N0000019A != 0 ||
-                    (unit.r_ControllableForPlayerId | (unit.N00000569 << 8)) != owner) continue;
+                    (ushort)unit.r_UnitSelected == 0 || (ushort)unit.r_IsKilledByProjectile != 0 ||
+                    ((byte)unit.r_ControllableForPlayerId | ((byte)(unit.r_ControllableForPlayerId >> 8) << 8)) != owner) continue;
                 // Same first-selected local carrier that the native speech caller chooses.
                 return IsExactLocal(index + 1) ? index + 1 : 0;
             }
@@ -239,6 +240,13 @@ namespace ByzantinePreview
             }
         }
 
+        private void QueueEditorPlacementBark(int unitId)
+        {
+            placement.ReadIdentity(unitId, out int global, out bool tagged);
+            if (!tagged) return;
+            lock (pendingGate) pendingRecruit.Enqueue((unitId, global, false));
+        }
+
         private void QueuePaidReservationBark(int unitId, int globalId)
         {
             if (!placement.IsTaggedLocalReservation(unitId, globalId)) return;
@@ -296,6 +304,7 @@ namespace ByzantinePreview
         {
             if (disposed) return;
             disposed = true;
+            placement.HoplitePlaced -= QueueEditorPlacementBark;
             placement.HoplitePaidReserved -= QueuePaidReservationBark;
             selectHook?.Dispose();
             speechHook?.Dispose();
