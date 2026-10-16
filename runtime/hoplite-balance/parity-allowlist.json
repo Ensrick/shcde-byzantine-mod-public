@@ -1,0 +1,45 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineHopliteBalance",
+  "baselineSha256": "52242c82ff60e97798a50f86ef0db0f5fdbe7fd4374d6f43f1050a5658349717",
+  "notes": "Re-baseline step 6 (docs/issues/rebaseline-20261012/PLAN.md): the committed 0.3.0 source (art/hoplite/speed_scale_r1/runtime_patch, 367b5861) built with the current shared runtime/shared/ExactUnitStatsRuntime.cs against the installed 52242c82 (built 2026-10-03 against SHCDESE 2.12 and BepInEx 5.4.23.4 with an older copy of the shared stat table). The table's one difference is a pinned review (A3), W1's reasoning: Hoplite cfg has Health/Melee/ArrowBolt=false and Roster owns Hoplite HP, so the table's numbers are unused here.",
+  "dependencyVersions": [
+    {
+      "name": "SHCDESE",
+      "from": "2.12.0.0",
+      "to": "2.14.1.0"
+    },
+    {
+      "name": "BepInEx",
+      "from": "5.4.23.4",
+      "to": "5.4.23.5"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion 0.3.0: only the +<source revision> suffix differs"
+    },
+    {
+      "member": "M:System.Void ByzantineStats.StatProfile::.cctor()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude, under the author's A1 go on PLAN.md's W1): the shared stat table changed since the 2026-10-03 build in two rows only, Hoplite (HP 12500 -> 15000, defencePercent 30 -> defenceRow Maceman, incomingMaceman 20 -> 45; the table's current Roster values) and Sentinel (R78 17000/16/14). Dead code here: HopliteBalancePlugin.cs:49-52 builds ExactUnitStatsRuntime only when Health, Melee or ArrowBoltResistance is true, and the installed cfg has all three false (Roster owns Hoplite combat). One shared table is kept rather than a stale Hoplite-only copy. A4 refuses it because the Hoplite row's named arguments changed (instruction count).",
+      "reviewedDiffSha256": "61c4d66aa358143b70183f3cf855771ae4c2bb19aa87fba8dcdc13d55ecd2185"
+    },
+    {
+      "member": "R:SHCDESE",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.3.0 was built against SHCDESE 2.12.0.0; the source build references the installed 2.14.1.0"
+    },
+    {
+      "member": "R:BepInEx",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.3.0 was built against BepInEx 5.4.23.4; the source build references the installed 5.4.23.5"
+    }
+  ]
+}
