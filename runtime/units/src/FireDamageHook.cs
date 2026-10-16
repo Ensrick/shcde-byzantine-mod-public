@@ -79,7 +79,8 @@ namespace ByzantineUnits
             NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256, "the fire routine");
             var live = new byte[SiteBytes.Length];
             Marshal.Copy(IntPtr.Add(imageBase, SiteRva), live, 0, live.Length);
-            if (!live.SequenceEqual(SiteBytes))
+            // Enumerable, as installed: LangVersion preview (FrameArt's field keyword) would bind MemoryExtensions.
+            if (!Enumerable.SequenceEqual(live, SiteBytes))
                 throw new InvalidOperationException("The fire damage site at 0x1924DC is not the unpatched native code.");
             manager = unchecked((ulong)imageBase.ToInt64()) + UnitManagerRva;
             burn = Marshal.GetDelegateForFunctionPointer<BurnDelegate>(IntPtr.Add(imageBase, FunctionRva));

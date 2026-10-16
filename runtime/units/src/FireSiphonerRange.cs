@@ -78,7 +78,8 @@ namespace ByzantineUnits
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_PathPlanLength)).ToInt32() != 0xf8)
                 throw new InvalidOperationException("Fire Siphoner native pursuit unit layout differs.");
             var live = new byte[SearchBytes.Length]; Marshal.Copy(IntPtr.Add(imageBase, SearchSiteRva), live, 0, live.Length);
-            if (!live.SequenceEqual(SearchBytes)) throw new InvalidOperationException("Fire Siphoner range site already changed; refusing overlapping patch.");
+            // Enumerable, as installed: LangVersion preview (FrameArt's field keyword) would bind MemoryExtensions.
+            if (!Enumerable.SequenceEqual(live, SearchBytes)) throw new InvalidOperationException("Fire Siphoner range site already changed; refusing overlapping patch.");
             searchCallback = OnSearch; rangeCallback = InRange; acquireCallback = Acquire; readyCallback = OnReadyRange;
             region = ScanRegion.FromModule(imageBase, "CrusaderDE.dll (Fire Siphoner exact range)");
             transaction = new HookTransaction(region, null, new HookTransactionOptions
@@ -107,7 +108,8 @@ namespace ByzantineUnits
         private static void RequireUnchanged(IntPtr imageBase,ReadOnlySpan<byte> image,int entry)
         {
             var bytes = new byte[16]; Marshal.Copy(IntPtr.Add(imageBase,entry),bytes,0,bytes.Length);
-            if (!bytes.SequenceEqual(image.Slice(entry,16).ToArray()))
+            // Enumerable, as installed: LangVersion preview (FrameArt's field keyword) would bind MemoryExtensions.
+            if (!Enumerable.SequenceEqual(bytes, image.Slice(entry,16).ToArray()))
                 throw new InvalidOperationException("Fire Siphoner approach site already changed at " + entry.ToString("X"));
         }
 

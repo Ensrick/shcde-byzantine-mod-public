@@ -397,7 +397,8 @@ namespace ByzantineUnits
                 .Select(i => Convert.ToByte(prologue.Substring(i * 2, 2), 16)).ToArray();
             var live = new byte[expected.Length];
             Marshal.Copy(IntPtr.Add(handle, rva), live, 0, live.Length);
-            if (!live.SequenceEqual(expected))
+            // Enumerable, as installed: LangVersion preview (FrameArt's field keyword) would bind MemoryExtensions.
+            if (!Enumerable.SequenceEqual(live, expected))
                 throw new InvalidOperationException("Native order entry already detoured at 0x" + rva.ToString("X") + ".");
         }
 
