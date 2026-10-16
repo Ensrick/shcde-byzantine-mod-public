@@ -2,6 +2,8 @@
 
 ## 0.1.8 standing color test (2026-10-12)
 
+- 2026-10-16: the heraldry graft is now source (re-baseline step 7, PLAN.md): Plugin.Paint, AttackArt.Texture and Dispose call SpriteArtwork/StandingPreview directly and the csproj references ByzantineTeamHeraldry. Same behaviour: ParityGate G1 vs installed e3b90f33 PASS (parity-allowlist.json; one pinned review for Paint), AbiCheck PASS. Not reinstalled.
+
 - Install managed art callbacks from actual0.1.7, source b2764241ce0b; retain current95% size adapter across standing/white refreshes. Private attacks, Cheer, gameplay and original art preserved. Whole native ABI PASS29/8 pre-existing warnings; author standing-color verdict pending.
 
 ## 0.1.7 (2026-10-09)

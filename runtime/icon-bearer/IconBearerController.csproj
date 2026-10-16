@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.7</Version>
+    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.8</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- SDK candidate-file discovery can select an old DLL from a rollback
          folder before HintPath. Compile only against the declared game stack. -->
@@ -22,6 +22,7 @@
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineTeamHeraldry"><HintPath>$(GameDir)\BepInEx\plugins\ByzantineTeamHeraldry\ByzantineTeamHeraldry.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="RequireGame" BeforeTargets="BeforeBuild">
     <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Supply GameDir or SHCDE_GAME." />

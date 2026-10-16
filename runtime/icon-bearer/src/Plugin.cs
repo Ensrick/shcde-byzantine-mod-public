@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Logging;
+using ByzantineTeamHeraldry;
 using SHCDESE.API;
 using SHCDESE.API.LowLevel;
 using SHCDESE.Interop;
@@ -9,7 +10,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.7")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.8")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -112,7 +113,12 @@ namespace ByzantineIconBearer
                 {
                     // Native cheer, deaths and other unmapped actions retain their
                     // selected art/materials; apply the same exact-unit size only.
-                    p.Renderer.sprite = scaledSprites.Frame(p.Renderer.sprite);
+                    // Heraldry (b2764241 Graft.cs): team-colour artwork, then the standing frame/mask.
+                    SpriteRenderer native = p.Renderer;
+                    Sprite sized = scaledSprites.Frame(SpriteArtwork.Normal(p.Renderer.sprite));
+                    sized = SpriteArtwork.Resolve(native.color, sized);
+                    native.sprite = sized;
+                    StandingPreview.Apply(native);
                     continue;
                 }
                 snapshots++;
@@ -144,12 +150,21 @@ namespace ByzantineIconBearer
                 }
                 if (s == null || material == null || material.Length == 0)
                 {
-                    p.Renderer.sprite = scaledSprites.Frame(p.Renderer.sprite);
+                    SpriteRenderer fallback = p.Renderer;
+                    Sprite sized = scaledSprites.Frame(SpriteArtwork.Normal(p.Renderer.sprite));
+                    sized = SpriteArtwork.Resolve(fallback.color, sized);
+                    fallback.sprite = sized;
+                    StandingPreview.Apply(fallback);
                     diagnostics.Route("frame-unavailable-bank-" + bank + "-slot-" + selected); continue;
                 }
                 // Keep native renderer position, player tint, sorting, fading and property block.
-                p.Renderer.sprite = scaledSprites.Frame(s);
+                SpriteRenderer target = p.Renderer;
+                Sprite frame = scaledSprites.Frame(SpriteArtwork.Normal(s));
+                frame = SpriteArtwork.Resolve(target.color, frame);
+                target.sprite = frame;
+                StandingPreview.Apply(target);
                 p.Renderer.sharedMaterial = material[Math.Min(material.Length - 1, p.Chop > 0 ? Math.Min(6, p.Chop / 4) : 0)];
+                StandingPreview.Apply(p.Renderer);
                 painted++;
                 diagnostics.Paint(p.Unit, p.Global, motion.State, motion.LastBeat, motion.Speed, carrier, crossbow,
                     motion.Facing, p.Slot, selected, bank, p.Renderer, motion.Variant, motion.Counter, motion.Target, motion.Delay, motion.Started);

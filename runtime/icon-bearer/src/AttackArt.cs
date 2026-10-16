@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
+using ByzantineTeamHeraldry;
 using UnityEngine;
 
 namespace ByzantineIconBearer
@@ -76,7 +77,7 @@ namespace ByzantineIconBearer
                 throw new InvalidDataException("Attack texture exceeds device limits.");
             var t = Keep(new Texture2D(2, 2, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp });
             if (!t.LoadImage(bytes, true) || t.width != page.Width || t.height != page.Height) throw new InvalidDataException("Attack image dimensions mismatch.");
-            return t;
+            return SpriteArtwork.CaptureBytes(t, bytes);
         }
         private T Keep<T>(T o) where T : UnityEngine.Object
         { o.hideFlags = HideFlags.HideAndDontSave; UnityEngine.Object.DontDestroyOnLoad(o); assets.Add(o); return o; }
@@ -84,6 +85,6 @@ namespace ByzantineIconBearer
         { int slot = (thrust ? 0 : 512) + phase * 8 + facing; sprite = sprites[slot]; material = mats[slot]; }
         internal void FrameAt(int slot, out Sprite sprite, out Material[] material)
         { sprite = sprites[slot]; material = mats[slot]; }
-        public void Dispose() { foreach (var a in assets) UnityEngine.Object.Destroy(a); assets.Clear(); }
+        public void Dispose() { foreach (var a in assets) UnityEngine.Object.Destroy(a); assets.Clear(); SpriteArtwork.Prune(); }
     }
 }

@@ -1,0 +1,21 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineIconBearerController",
+  "baselineSha256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+  "notes": "Re-baseline step 7 (docs/issues/rebaseline-20261012/PLAN.md): HEAD runtime/icon-bearer/src (rebuilds the pre-graft 6c421265 with only the source-revision suffix different) plus the heraldry graft (runtime/team-heraldry/tools/Graft.cs at b2764241, provider Icon) written as C#: AttackArt.Texture returns SpriteArtwork.CaptureBytes, AttackArt.Dispose ends with SpriteArtwork.Prune, Plugin.Paint normalises the three scale inputs, resolves the three sprite writes and applies the standing preview after them and after the material write; version 0.1.8. The IBDIAG awake label still prints version=0.1.7, as installed.",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "Graft.cs wrote FileVersion and InformationalVersion as the bare \"0.1.8\"; the SDK writes 0.1.8.0 and 0.1.8+<source revision> (same version)"
+    },
+    {
+      "member": "M:System.Void ByzantineIconBearer.Plugin::Paint()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude, under the author's A1 go): the heraldry graft sites written as C#. With this entry as A6 the gate normalises every sprite site (Normal, Resolve, StandingPreview.Apply) and the material write to equal trees and leaves one line: after the material write the graft passes StandingPreview.Apply the renderer it duplicated before the Chop branch, the fold reads p.Renderer again. Paint.Renderer is readonly (IdentityAdapter.cs:123) and the foreach variable p is not written in between, so it is the same object; the graft's castclass Renderer->SpriteRenderer of it is a no-op. No A6 rule covers a readonly field re-read, and C# cannot keep one copy across the branch the way the graft's dup does.",
+      "reviewedDiffSha256": "0260dff97422d0d58fa9b4a122a92d3a621e0c6800102910d1c6329dcd980f55"
+    }
+  ]
+}
