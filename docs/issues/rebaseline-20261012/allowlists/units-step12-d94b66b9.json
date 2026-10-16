@@ -1,0 +1,84 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "d94b66b9a114a60b6acaba030aad1514bc77b8407fffe28c15dd748185b49734",
+  "notes": "Re-baseline step 12 (PLAN.md): L1-L5 fold against the archived intermediate d94b66b9 (plugins_archive/abi-migration-20261012-140133). The heraldry graft set the identity, BepInPlugin, FileVersion and InformationalVersion to 0.1.69; the Version const is still the fire graft's 0.1.68. Source keeps 0.1.66 until L8.",
+  "versions": [
+    {
+      "from": "0.1.69",
+      "to": "0.1.66"
+    },
+    {
+      "from": "0.1.68",
+      "to": "0.1.66"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.69.0 set by the heraldry graft"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "FileVersion/InformationalVersion 0.1.69 set by the heraldry graft"
+    },
+    {
+      "member": "T:ByzantineUnits.UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.69 set by the heraldry graft"
+    },
+    {
+      "member": "F:System.String ByzantineUnits.UnitsPlugin::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "const Version 0.1.68 set by the fire graft"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitsPlugin::Awake()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "the Version const inlined into the waiting log literal"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.68 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "inlined version literal (graft)"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.66 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "inlined version literal (source)"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::ReleaseGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::TryDrawStockCheer(UnityEngine.SpriteRenderer,ByzantineUnits.UnitSprites/Binding,System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them plainly"
+    }
+  ]
+}
