@@ -1,0 +1,32 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "9773471b01a79776bff8b180652b0914fbef002f29afd14050d88bc3ed96d0b9",
+  "notes": "Re-baseline step 10 (PLAN.md): L1-L3 fold against the archived intermediate 9773471b (plugins_archive/abi-migration-20261011-135726). Version carriers are unified once at L8; until then the intermediate's IL-patched BepInPlugin version is declared here.",
+  "versions": [
+    {
+      "from": "0.1.67",
+      "to": "0.1.66"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion 0.1.66: only the +<source revision> suffix differs"
+    },
+    {
+      "member": "T:ByzantineUnits.UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "the L3 install set only the BepInPlugin version to 0.1.67 in IL; source keeps 0.1.66 until L8"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    }
+  ]
+}
