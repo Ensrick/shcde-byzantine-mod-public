@@ -43,7 +43,7 @@ namespace ByzantineStartupArt
     /// Successful unit art retains its original process lifetime. ReleaseFrames is called only
     /// by the existing explicit Hoplite owner and never creates an owner or an eviction policy.
     /// </summary>
-    public static class DeferredArt
+    internal static class DeferredArt
     {
         private sealed class Page
         {

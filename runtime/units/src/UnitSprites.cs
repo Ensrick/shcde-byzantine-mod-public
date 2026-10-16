@@ -12,6 +12,7 @@ using System.Threading;
 using UnityEngine;
 using GameGM = Enums.GM;
 using ByzantineHorse;
+using ByzantineStartupArt;
 using ByzantineTeamHeraldry;
 
 namespace ByzantineUnits
@@ -688,6 +689,8 @@ namespace ByzantineUnits
                         return;
                     }
                 }
+                // Deferred art (0fcff847): an undecodable page keeps the native frame.
+                if (!DeferredArt.IsUsable(frame)) return;
                 if (ghost)
                 {
                     ghostRenderer = renderer;

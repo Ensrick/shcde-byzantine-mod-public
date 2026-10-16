@@ -4,7 +4,8 @@
        Every reference comes from the installed game; nothing is copied into the output. -->
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>preview</LangVersion>
+    <DefineConstants>$(DefineConstants);UNIT_LOADER</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
@@ -22,6 +23,8 @@
     <Compile Include="src\*.cs" />
     <Compile Include="..\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
+    <Compile Include="..\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
+    <Compile Include="..\startup-art-20261012\UnitsLoader.cs" Link="UnitsLoader.cs" />
     <Compile Include="..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <Compile Include="..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>

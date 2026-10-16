@@ -13,7 +13,7 @@ namespace ByzantineStartupArt
 {
     // Grafted only into the installed UnitArtLoader.Load entry point. The public
     // AtlasManifest.ReadVerified API remains unchanged for existing offline callers.
-    public static class DemandLoader
+    internal static class DemandLoader
     {
         private static int metadataNotices;
 

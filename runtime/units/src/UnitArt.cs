@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineStartupArt;
 using ByzantineTeamHeraldry;
 using UnityEngine;
 
@@ -14,8 +15,9 @@ namespace ByzantineUnits
             Sprite = sprite; ChopMaterials = chopMaterials;
         }
 
-        internal Sprite Sprite { get; }
-        internal Material[] ChopMaterials { get; }
+        // Deferred art (0fcff847): a page is decoded on its first draw, not at startup.
+        internal Sprite Sprite { get => DeferredArt.GetSprite(this, field); }
+        internal Material[] ChopMaterials { get => DeferredArt.GetMaterials(this, field); }
     }
 
     /// <summary>The art of one variant, indexed by carrier slot. A null entry keeps the native frame.</summary>
@@ -58,50 +60,8 @@ namespace ByzantineUnits
     {
         internal static VariantArt Load(string directory, UnitVariant variant, Shader shader)
         {
-            // Team heraldry (b2764241 Graft.cs): the standing preview reads this unit's atlas folder.
-            StandingPreview.SetContext(directory);
-            VerifiedAtlas atlas = AtlasManifest.ReadVerified(directory, variant);
-            var pages = new List<(Texture2D Colour, Texture2D Mask, Material[] Chop)>();
-            try
-            {
-                for (int page = 0; page < atlas.Colours.Count; page++)
-                {
-                    ManifestPage info = atlas.Manifest.Pages[page];
-                    if (info.Width > SystemInfo.maxTextureSize || info.Height > SystemInfo.maxTextureSize)
-                        throw new InvalidDataException($"page{page} is {info.Width}x{info.Height}; this graphics card allows {SystemInfo.maxTextureSize}.");
-                    string label = $"ByzantineUnits_{variant.Unit}_{variant.Loadout ?? variant.File.Name}_page{page}";
-                    Texture2D colour = LoadTexture(atlas.Colours[page], label, info);
-                    Texture2D mask;
-                    try { mask = LoadTexture(atlas.Masks[page], label + "_m", info); }
-                    catch { UnityEngine.Object.Destroy(colour); throw; }
-                    pages.Add((colour, mask, null));
-                    pages[page] = (colour, mask, ChopMaterials(shader, mask, label));
-                }
-                var normal = new FrameArt[variant.MaxArtSlot + 1];
-                var alternate = new FrameArt[variant.MaxArtSlot + 1];
-                foreach (FrameEntry entry in atlas.Frames)
-                {
-                    (Texture2D colour, Texture2D _, Material[] chop) = pages[entry.Page];
-                    Sprite sprite = Sprite.Create(colour, new Rect(entry.X, entry.Y, entry.Width, entry.Height),
-                        new Vector2(entry.PivotX, entry.PivotY),
-                        entry.PixelsPerUnit / (variant.Key == FireSiphonerFlames.Key ? FireStreamRule.SpriteScale : 1f),
-                        0, SpriteMeshType.FullRect);
-                    sprite.name = $"ByzantineUnits_{variant.File.Name}-{entry.Slot}{(entry.Alternate ? "x" : "")}";
-                    Keep(sprite);
-                    (entry.Alternate ? alternate : normal)[entry.Slot] = new FrameArt(sprite, chop);
-                }
-                return new VariantArt(variant, normal, alternate, atlas.Manifest.TeamColour);
-            }
-            catch
-            {
-                foreach ((Texture2D colour, Texture2D mask, Material[] chop) in pages)
-                {
-                    UnityEngine.Object.Destroy(colour);
-                    UnityEngine.Object.Destroy(mask);
-                    if (chop != null) foreach (Material material in chop) UnityEngine.Object.Destroy(material);
-                }
-                throw;
-            }
+            // Deferred art (0fcff847): verified metadata now, pages on first use (DemandLoader).
+            return DemandLoader.Load(directory, variant, shader);
         }
 
         /// <summary>
