@@ -78,23 +78,37 @@ and approval records remain the authority for each source/action. Parent work it
   design_r112/CURRENT_REVIEW.json, SELF_REVIEW.json and README.md; scoped new verdict in
   design_r112/AUTHOR_APPROVAL_2026-10-15.json. Historical pending receipts stay frozen.
 
-- [ ] R113: author requests current Border Rider shooting and spear-on-back positions.
-  Forward bow/horse alignment to selected R157C/R161 sources is measured; current
-  Mameluke artwork and complete shooting poses remain intact. Fit the changing
-  carrier around the Mameluke back shield/quiver and moving horse armor on separate
-  copies. Direct-copy and first moving-boundary failures are preserved. Source,
-  checks and native-preview authority: design_r113. No game installation or new
-  approval of unseen aims; native author review remains pending.
+- [x] R113 forward current-Border-Rider shooting/back carry accepted as shown;
+  scoped verdict: design_r113/AUTHOR_APPROVAL_2026-10-15.json. Original motion,
+  current outfit and failed-copy evidence preserved.
+- [x] R114 remaining seven relative shooting aims accepted as shown on both
+  outfits, standing/riding, with conditional back lance. Scoped verdict:
+  design_r114/AUTHOR_APPROVAL_BELT_CORRECTION_2026-10-15.json. The accepted native
+  review is not an independent gait/aim clock or continuous baked bank check.
+- [x] R115 belt-under-shield correction accepted as shown: “Looks good! What
+  comes next?” Exact verdict and native hashes:
+  design_r115/AUTHOR_APPROVAL_2026-10-15.json. Sling routes beneath shield;
+  sliding shaft cuffs preserve its endpoints. All8 relative aims on both outfits,
+  stationary/riding:1472 sampled shield checks,128 full native fit readbacks,
+  256 reopened pose/loadout checks. New two-angle full-draw proofs cover all8;
+  complete new visual chronology covers aim6 in all four outfit/state combinations.
+  Earlier sources, body/fists/shield/pole/horse/materials and failed trials retained.
+  Full contact/continuous clocks/export/game acceptance remain separate.
 
 ## Next, one reviewable change at a time
 
-**Immediate next:** author review of the R113 forward current-Border-Rider carry
-adoption, then the remaining seven relative aims. Existing left cuff/lamellar
-underarm observations remain open for pre-export fit review; no repair is claimed.
-Then independent gait/aim clocks and layer audit, current-outfit deaths/cheer and
-full finish/team/solid-horse gallery. R111 melee is approved; preserve all originals.
+**Immediate next:** correct the remaining bow left-cuff/glove interface on the
+current outfits, then the lamellar underarm/lining opening, as separate native
+review changes. R112/OPEN_FIT_OBSERVATIONS.json preserves the actual defects;
+the accepted shooting/carry previews do not certify those separate fit items.
+Then test independent gait/aim clocks and layer composition, adopt the approved
+ordinary/arrow death and cheer clips onto current outfits/loadouts, and prepare
+the full finish/team/solid-horse gallery. R111–R115 shown motions/carry are
+approved; do not redo accepted source animation.
 
-1. **Local lamellar fit:** shown R103 cuff fit approved; read
+1. **Remaining bow outfit fit:** fix the R112 left cuff/glove overlap first,
+   preserving the original fist, grip and complete bow motion; then review the
+   raised lamellar underarm/lining opening separately. Shown R103 cuff fit approved; read
    `design_r103/AUTHOR_APPROVAL_2026-10-13.json`. Original side underarm opening
    and inherited lining overlaps remain open separately. All earlier natives and
    historical receipts are preserved.
@@ -150,11 +164,11 @@ action. They prevent stale summary rows from sending us back to redo good motion
 | Looking-around saber rest | R107 approved | Lamellar source and R108 scale saber author approved2026-10-14 |
 | Saber/lance slow walk | R82/R83 approved | R109 four current-outfit/loadout natives author approved2026-10-14; R98 fitted carrier preserved |
 | Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives author approved2026-10-15; original waist finding preserved for pre-export inspection |
-| Saber descending/upward cuts | R69 approved | R111 both current outfits ready for native author review2026-10-15 |
-| Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | R111 both current outfits ready for new native author review; old verdict not inferred |
+| Saber descending/upward cuts | R69 approved | R111 both current outfits author approved2026-10-15 |
+| Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | R111 both current outfits author approved2026-10-15; separate new verdict retained |
 | Ordinary/arrow death, saber/lance | R70–R73 approved | Open |
 | Saber/lance cheer | R79/R80 approved | Open |
-| Standing/riding bow aims and back gear | R58/R62 source review | Current bow/layer bank audit open |
+| Standing/riding bow aims and back gear | R58/R62 source review | R112–R115 shown current-outfit shooting/carry approved; remaining fit, independent clocks/layers/export open |
 | Lance ornaments | R46/R47 approved; R48 tassel pending | Compatibility/review open |
 
 Every approval is scoped to its exact shown native source. An outfit approval,
