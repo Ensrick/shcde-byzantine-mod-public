@@ -2688,7 +2688,7 @@
     "art/hoplite/sprites/carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
     "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
     "art/tools/attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
-    "art/border_rider/production/r165/capacity_resume.py": "f58657e96410c3fb09ca39c0aeef4c21e44c3010c7f2bb404e3b4886e98026b9"
+    "art/border_rider/production/r165/capacity_resume.py": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187"
   },
   "shared_helper_git_blobs": {
     "art/hoplite/sprites/render_sprites.py": "d0354d343b3a8f1631612dd994b397d224ff5938",
@@ -2711,14 +2711,16 @@
   "estimated_full_scratch_bytes": 27917287424,
   "required_start_free_disk_bytes": 59055800320,
   "minimum_free_disk_bytes": 26843545600,
-  "launch_free_memory_bytes": 8589934592,
+  "launch_free_memory_bytes": 12884901888,
   "live_free_memory_reserve_bytes": 2147483648,
   "workers": 1,
   "cpu_threads": 2,
   "installed": false,
   "auxiliary_launch_free_memory_bytes": 3221225472,
-  "resume_free_memory_bytes": 8589934592,
+  "resume_free_memory_bytes": 12884901888,
   "capacity_stable_seconds": 30,
   "capacity_wait_limit_seconds": 21600,
-  "capacity_retry_limit": 2
+  "capacity_retry_limit": 2,
+  "capacity_recovery": "art/border_rider/production/r167/README.md",
+  "capacity_prior_plans_preserved": "art/border_rider/production/r167/_work/failure"
 }

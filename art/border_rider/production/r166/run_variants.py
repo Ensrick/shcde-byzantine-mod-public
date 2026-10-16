@@ -43,14 +43,16 @@ def ready_manifest(family, key, action):
 
 def wait_capacity(state, deadline):
     stable = None
+    floor = json.loads((O / 'plan.json').read_bytes())['launch_free_memory_bytes']
     while True:
         now = time.monotonic()
         if now > deadline:
             raise RuntimeError('Capacity deadline reached; complete receipts and partial evidence preserved')
         memory = driver.free_memory()
-        stable = (stable or now) if memory >= 8 * driver.GiB else None
+        stable = (stable or now) if memory >= floor else None
         elapsed = now - stable if stable is not None else 0
         driver.update(state, state='waiting-for-capacity', available_memory_bytes=memory,
+                      required_available_memory_bytes=floor,
                       consecutive_capacity_seconds=round(elapsed, 1), child_pid=None)
         if elapsed >= 30:
             return

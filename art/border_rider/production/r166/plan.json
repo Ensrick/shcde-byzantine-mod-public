@@ -2744,7 +2744,7 @@
     "art/hoplite/sprites/carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
     "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
     "art/tools/attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
-    "art/border_rider/production/r165/capacity_resume.py": "f58657e96410c3fb09ca39c0aeef4c21e44c3010c7f2bb404e3b4886e98026b9",
+    "art/border_rider/production/r165/capacity_resume.py": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187",
     "art/sentinel/shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
     "art/sentinel/shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
     "art/sentinel/shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
@@ -2766,23 +2766,25 @@
     "art/horse/kenchoo_coats/_work/textures/kenchoo_irongrey.png": "7bfe0b02e6ccf8e7422da39f1585f6a8ee1bd1f12904f6be3898c69000345f3b",
     "art/horse/kenchoo_coats/_work/textures/kenchoo_chestnut.png": "30fa0a2bf6fa5755dfe548b04e8a7d07f88e944c1ef8e6b040f579f5cb545a65",
     "art/border_rider/production/r166/assemble.py": "31df53b1e25ed2c073a3e6d28fe2a8fac917c15966aa833d734cbeb299bd29d9",
-    "art/border_rider/production/r166/build_plan.py": "435d1f61938732356e533c4165a5d24fa025bc2176ba047145829d061973cc1d",
+    "art/border_rider/production/r166/build_plan.py": "febf4a092178b69b826d668e6bd2b828ad50e6123ef799327ff9e607caea0c1d",
     "art/border_rider/production/r166/finish_pack.py": "73fd6e8eb45bc99eb139d26ea85163720fc829c68d75667df5e911550be1705a",
     "art/border_rider/production/r166/materials.py": "2edde44b7acaf13f30fd70c3cce82c1f0fbf2cc833fbee3b83a557ffb2aa7978",
     "art/border_rider/production/r166/render.py": "b0fe61d1920e8de25fe41ffd8cf860ce74cfc4a3cc4622ef1bde33204cf4aeca",
-    "art/border_rider/production/r166/run_variants.py": "d435518a3b0f85f4e1814d6c4196b40ef28670a757a36dec4fe9f5d614eabd34"
+    "art/border_rider/production/r166/run_variants.py": "4c4c473216e69a8c0e019f24c44c0757d543503141061540f12363e76ac24a96"
   },
   "expected_changed_layer_jobs": 319,
   "expected_total_layer_entries": 377,
   "source_model_and_motion_changed": false,
   "geometry_shadow_reused": true,
   "minimum_free_disk_bytes": 26843545600,
-  "launch_free_memory_bytes": 8589934592,
+  "launch_free_memory_bytes": 12884901888,
   "auxiliary_launch_free_memory_bytes": 3221225472,
   "live_free_memory_reserve_bytes": 2147483648,
   "workers": 1,
   "cpu_threads": 2,
   "installed": false,
   "runtime_review": "pending actual export; no base-only test promotion",
-  "estimate": "Forward base pilot raw575.8s for512 pairs. Changed layer native timing not yet measured;319 jobs can take many hours. No completion ETA asserted."
+  "estimate": "Forward base pilot raw575.8s for512 pairs. Changed layer native timing not yet measured;319 jobs can take many hours. No completion ETA asserted.",
+  "capacity_recovery": "art/border_rider/production/r167/README.md",
+  "capacity_prior_plans_preserved": "art/border_rider/production/r167/_work/failure"
 }

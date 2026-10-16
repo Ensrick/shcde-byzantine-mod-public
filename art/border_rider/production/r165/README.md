@@ -49,6 +49,14 @@ The worker never changes game files, runtime DLLs, original scenes or shared
 recipes, and never launches the game or uses the desktop. A completed export is
 not an installed or accepted unit.
 
+R167 recovery (author's2026-10-15 session): a second live RAM stop revealed that
+the controller's Windows PID check mistook an exited process with a retained
+handle for a running worker. The actual-child regression is now covered, and
+the native launch/resume floor is12GiB stable30s. The live2GiB reserve and CPU
+3GiB floor are unchanged. Prior scripts/plans/states/logs/partials are preserved;
+see `../r167/README.md` and `RECOVERY.json`. No native scene, pixel recipe,
+runtime or game change is included.
+
 `STARTUP_INCIDENT.json` preserves the first launch's parameter-name collision,
 which stopped before Blender. The corrected actual startup/status/failure-cleanup
 path and a hidden nonzero Python-child refusal pass three `test_queue.py` checks;

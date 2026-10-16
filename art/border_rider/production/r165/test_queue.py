@@ -6,6 +6,8 @@ that the machine has capacity for a native render.
 """
 import importlib.util
 import json
+import subprocess
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -20,6 +22,19 @@ spec.loader.exec_module(queue)
 
 
 class QueueChecks(unittest.TestCase):
+    def test_exited_child_retaining_windows_handle_is_not_live(self):
+        # Keep Popen's Windows handle alive after wait(). OpenProcess can still
+        # succeed here; the process object must be tested for termination.
+        child = subprocess.Popen([sys.executable, '-c', 'raise SystemExit(0)'], creationflags=0x08000000)
+        try:
+            self.assertEqual(child.wait(timeout=15), 0)
+            self.assertFalse(resume.pid_live(child.pid), 'Exited child retains a process object, not a running worker')
+            self.assertTrue(resume.pid_live(os.getpid()), 'Actual current process remains protected')
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=15)
+
     def test_only_memory_guard_failure_may_resume(self):
         with self.assertRaisesRegex(AssertionError, 'Only a proven'):
             resume.archive_capacity_stop(dict(state='stopped-needs-review', error='missing frame'))

@@ -1,0 +1,14 @@
+test_exited_child_retaining_windows_handle_is_not_live (__main__.QueueChecks.test_exited_child_retaining_windows_handle_is_not_live) ... FAIL
+
+======================================================================
+FAIL: test_exited_child_retaining_windows_handle_is_not_live (__main__.QueueChecks.test_exited_child_retaining_windows_handle_is_not_live)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\production\r165\test_queue.py", line 30, in test_exited_child_retaining_windows_handle_is_not_live
+    self.assertFalse(resume.pid_live(child.pid), 'Exited child retains a process object, not a running worker')
+AssertionError: True is not false : Exited child retains a process object, not a running worker
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (failures=1)

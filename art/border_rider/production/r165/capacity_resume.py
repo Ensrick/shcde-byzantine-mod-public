@@ -25,11 +25,22 @@ def pid_live(pid):
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.OpenProcess.argtypes = [ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong]
     kernel.OpenProcess.restype = ctypes.c_void_p
-    handle = kernel.OpenProcess(0x1000, False, int(pid))
+    # An exited process object can stay open while Popen/another observer holds
+    # a handle. Object existence is not evidence that its worker is running.
+    handle = kernel.OpenProcess(0x00100000, False, int(pid))  # SYNCHRONIZE
     if handle:
+        kernel.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+        kernel.WaitForSingleObject.restype = ctypes.c_ulong
         kernel.CloseHandle.argtypes = [ctypes.c_void_p]
-        kernel.CloseHandle(handle)
-        return True
+        try:
+            status = kernel.WaitForSingleObject(handle, 0)
+            if status == 0:  # WAIT_OBJECT_0: terminated, including retained handles
+                return False
+            if status == 258:  # WAIT_TIMEOUT: still executing
+                return True
+            raise RuntimeError('Worker termination state unknown; refuse its outputs')
+        finally:
+            kernel.CloseHandle(handle)
     if ctypes.get_last_error() == 87:
         return False
     raise RuntimeError('Worker existence unknown; refuse to touch its outputs')

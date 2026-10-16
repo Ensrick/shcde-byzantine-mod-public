@@ -48,7 +48,7 @@ def main():
         source_approvals={p: sha(R / p) for p in approval_paths}, recipe_hashes=recipes,
         expected_changed_layer_jobs=319, expected_total_layer_entries=377,
         source_model_and_motion_changed=False, geometry_shadow_reused=True,
-        minimum_free_disk_bytes=25*1024**3, launch_free_memory_bytes=8*1024**3,
+        minimum_free_disk_bytes=25*1024**3, launch_free_memory_bytes=12*1024**3,
         auxiliary_launch_free_memory_bytes=3*1024**3, live_free_memory_reserve_bytes=2*1024**3,
         workers=1, cpu_threads=2, installed=False,
         runtime_review='pending actual export; no base-only test promotion',

@@ -432,3 +432,6 @@ Author accepts shown R164 moving-forward paired native playback only (production
 ### R166 full horse/shield bank - SOURCE CANDIDATE, 2026-10-14
 
 Author requires every approved6 coat/7 Sentinel round pattern before another game test. Frozen29 sources preserved;319 changed-layer jobs and377-entry complete-package gates: production/r166/README.md. Own0.1.3 persistent independent pools and per-layer cache code have offline checks with explicit synthetic/native boundaries: runtime/border-rider-actions/variants_r166/README.md. R165 base waits for capacity; new native variant pixels/assembled review/residency/committed build/staging/install/author live verdict remain OPEN. Existing approvals retain their scope; no game/desktop/other-unit changes.
+### R167 queue recovery - 2026-10-15
+
+Second base RAM stop and retry-process-state error preserved/reproduced. Corrected actual Windows retained-handle regression;7 queue checks PASS. Own12GiB stable30s native launch floor, live2GiB reserve unchanged; all29 scenes/camera/render/material inputs retained. production/r167/README.md and RECOVERY.json. Base remains1/29 complete, new variants0/319; no installation/game/desktop changes or author test request.

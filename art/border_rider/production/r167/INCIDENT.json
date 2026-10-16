@@ -1,0 +1,31 @@
+{
+  "schema": "border-rider-r167-capacity-incident/1",
+  "collected_utc": "2026-10-16T03:45:46.583640+00:00",
+  "failure": "Second memory stop; retry incorrectly treats an exited process with retained Windows handle as live.",
+  "base_worker": 43040,
+  "base_worker_ended": true,
+  "waiter45336_stopped_without_native_child": true,
+  "protected_partial": "art/border_rider/production/r164/_work/raw/moving_aim_1",
+  "evidence_root": "art/border_rider/production/r167/_work/failure",
+  "sha256": {
+    "art/border_rider/production/r165/capacity_resume.py": "f58657e96410c3fb09ca39c0aeef4c21e44c3010c7f2bb404e3b4886e98026b9",
+    "art/border_rider/production/r165/test_queue.py": "822ac606b3944a6585118b51d7ad163bd7ff68cefcb8e48720a6a6b62f09bd0e",
+    "art/border_rider/production/r165/run_bank.py": "b880915506150ca0c5910e981067139c74c45ce1bdb0e13aacfc290a895dfa73",
+    "art/border_rider/production/r165/plan.json": "95dc56aadb3983eef85309a65c5cf20cc2c1b319eb4e3fa918a7bbb9eb16f78c",
+    "art/border_rider/production/r165/_work/resume_status.json": "3da403cfa6c270547ccfe533bad829502c428fdf5ba7a669cb91568502b64de8",
+    "art/border_rider/production/r165/_work/progress.json": "6d29bda0e52d2e3ed02f4f97cc773976cefacd596d9b00c1abcb557691954adf",
+    "art/border_rider/production/r165/_work/resume_stderr.txt": "2c71e69b94ed8320d478a6e77fdcf2e493a54adc0cbb3536824d4b5c6aa5936d",
+    "art/border_rider/production/r165/_work/worker_stderr.txt": "ff0bc8aace9dc4e1c902e0c2e6af1990661d0b3a2368857ab844870a50a2eca7",
+    "art/border_rider/production/r165/_work/worker_stdout.txt": "ccf7a5cd57de45de083a29c4f0e683882e09d4413d13060f0738e6b29e907797",
+    "art/border_rider/production/r165/_work/logs/moving_aim_1_raw.txt": "cbc3db097b2d802462f120fde08be3b0690958a52f649f199e6e768745f57818",
+    "art/border_rider/production/r166/run_variants.py": "d435518a3b0f85f4e1814d6c4196b40ef28670a757a36dec4fe9f5d614eabd34",
+    "art/border_rider/production/r166/build_plan.py": "435d1f61938732356e533c4165a5d24fa025bc2176ba047145829d061973cc1d",
+    "art/border_rider/production/r166/plan.json": "ee6b51a72a2125ed05bf37964721d9d897f098f1ea1b7ccdd3beefe5247e5b55",
+    "art/border_rider/production/r166/README.md": "a2039d54279ef7a12c0def224dc7b8f5394d7369ed2d2c0e59f61abf7c14e1f3",
+    "art/border_rider/production/r166/_work/progress.json": "ac1872dd941048bf4bd8936404e33e600bc715b3320ae5dec12e32041aaecc83",
+    "art/border_rider/production/r166/_work/worker.lock": "ae624f3f2b1c1c69f04b996a77266d9a6aa6d60ea7b0cdea1b00a2b5a025f5fb"
+  },
+  "original_native_sources_unchanged": true,
+  "installed": false,
+  "game_or_desktop_used": false
+}

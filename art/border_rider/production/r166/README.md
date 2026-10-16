@@ -42,7 +42,7 @@ before creating a fresh package under the owned runtime component. It writes
 
 `run_variants.py` waits for R165's complete29-action/zero-duplicate-layer audit,
 then runs one hidden Blender worker with two CPU threads. It uses the same
-8GiB stable30s launch floor,3GiB CPU finishing floor,2GiB live RAM reserve and
+12GiB stable30s launch floor (R167 recovery),3GiB CPU finishing floor,2GiB live RAM reserve and
 25GiB disk reserve. Initial full variant export requires50GiB free disk. It
 preserves and retries only its own proven memory-guard stops, bounded twice per
 job; other failures stop for review. The total queue wait/run is bounded48h.

@@ -1,0 +1,53 @@
+{
+  "schema": "border-rider-r167-queue-recovery/1",
+  "checked_utc": "2026-10-16T03:47:33.768708+00:00",
+  "process_regression": "Old probe RED on actual exited child with retained Popen handle; corrected actual probe GREEN for exited child and live self.",
+  "tests": 7,
+  "native_or_gpu_capacity_proven": false,
+  "review": "self-review only",
+  "revisions": {
+    "r165": {
+      "changed_controller_hashes": {
+        "art/border_rider/production/r165/capacity_resume.py": {
+          "old": "f58657e96410c3fb09ca39c0aeef4c21e44c3010c7f2bb404e3b4886e98026b9",
+          "new": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187"
+        }
+      },
+      "old_launch_floor": 8589934592,
+      "new_launch_floor": 12884901888,
+      "new_plan_sha256": "4882e9ab540269762f85cac360ce0e4052ed20dd918167062101b56a590fbc2b"
+    },
+    "r166": {
+      "changed_controller_hashes": {
+        "art/border_rider/production/r165/capacity_resume.py": {
+          "old": "f58657e96410c3fb09ca39c0aeef4c21e44c3010c7f2bb404e3b4886e98026b9",
+          "new": "69141e52b8d34d587c1783ba6c9ab1de95c28902f225fb2529d1fc5212696187"
+        },
+        "art/border_rider/production/r166/build_plan.py": {
+          "old": "435d1f61938732356e533c4165a5d24fa025bc2176ba047145829d061973cc1d",
+          "new": "febf4a092178b69b826d668e6bd2b828ad50e6123ef799327ff9e607caea0c1d"
+        },
+        "art/border_rider/production/r166/run_variants.py": {
+          "old": "d435518a3b0f85f4e1814d6c4196b40ef28670a757a36dec4fe9f5d614eabd34",
+          "new": "4c4c473216e69a8c0e019f24c44c0757d543503141061540f12363e76ac24a96"
+        }
+      },
+      "old_launch_floor": 8589934592,
+      "new_launch_floor": 12884901888,
+      "new_plan_sha256": "364ab9350cfb74ec6eef1632db88728fc1a7e327d0b38ccb01f419f9cf7889e5"
+    }
+  },
+  "all29_source_scenes_and_other_frozen_helpers_unchanged": true,
+  "previous_owned_processes_ended": [
+    43040,
+    53188,
+    45336
+  ],
+  "removed_only_ended_lock45336": true,
+  "live_reserve_bytes": 2147483648,
+  "cpu_launch_floor_bytes": 3221225472,
+  "launch_floor_bytes": 12884901888,
+  "disk_reserves_unchanged": true,
+  "installed": false,
+  "game_started": false
+}
