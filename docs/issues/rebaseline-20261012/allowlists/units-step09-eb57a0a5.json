@@ -1,0 +1,20 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "notes": "Re-baseline step 9 (PLAN.md): the committed L1+L2 fold against the archived intermediate eb57a0a5 (BepInEx/plugins_archive/abi-migration-20261011-131029).",
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion 0.1.66: only the +<source revision> suffix differs (fold commit vs 940052eb)"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    }
+  ]
+}
