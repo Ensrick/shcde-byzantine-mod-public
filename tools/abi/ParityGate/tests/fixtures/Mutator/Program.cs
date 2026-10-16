@@ -12,6 +12,7 @@
 //   remove-call-keep-args <type> <method> <callee>    quiet recipe "remove-call": the call becomes pops
 //   naturalize-heraldry [direct]          rewrites real heraldry graft sites into what C# compiles
 //   strip-dead-loads <type> <method>      deletes "loads then as many pops" runs (an L1 fold, done in IL)
+//   set-ref-version <name> <version> [token hex]   an assembly reference built against another release (A7)
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
@@ -151,6 +152,14 @@ switch (mut)
     }
     case "naturalize-heraldry":
         n = Naturalize(mod, rest.Contains("direct"));
+        break;
+    case "set-ref-version":
+        foreach (var r in mod.AssemblyReferences.Where(x => x.Name == rest[0]))
+        {
+            r.Version = Version.Parse(rest[1]);
+            if (rest.Length > 2) r.PublicKeyToken = Convert.FromHexString(rest[2]);
+            n++;
+        }
         break;
     default:
         Console.Error.WriteLine("unknown mutation " + mut);

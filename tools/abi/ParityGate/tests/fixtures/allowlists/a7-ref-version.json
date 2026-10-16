@@ -1,0 +1,20 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test a7: the mscorlib reference version 4.0.0.0 -> 4.0.0.1 (Mutator set-ref-version), declared.",
+  "dependencyVersions": [
+    {
+      "name": "mscorlib",
+      "from": "4.0.0.0",
+      "to": "4.0.0.1"
+    }
+  ],
+  "entries": [
+    {
+      "member": "R:mscorlib",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "built against another mscorlib release (stands in for SHCDESE 2.12 -> 2.14.1)"
+    }
+  ]
+}

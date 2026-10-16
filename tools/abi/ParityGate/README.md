@@ -154,6 +154,7 @@ Unreachable code is not removed.
   "plugin": "ByzantineUnits",
   "baselineSha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
   "versions": [ { "from": "0.1.66", "to": "0.1.67" } ],
+  "dependencyVersions": [ { "name": "SHCDESE", "from": "2.12.0.0", "to": "2.14.1.0" } ],
   "notes": "optional free text",
   "entries": [
     { "member": "T:ByzantineUnits.UnitsPlugin", "kind": "custom-attribute", "class": "A1", "reason": "BepInPlugin version 0.1.66 -> 0.1.67" },
@@ -166,10 +167,12 @@ Unreachable code is not removed.
 - `plugin` is required and must be the assembly name of **both** inputs (exit 1 otherwise).
 - `baselineSha256` (optional) must be the full 64-hex SHA-256; a prefix or empty string is refused.
 - `versions` declares the exact version changes A1 may excuse (2 to 4 numeric parts, `from` != `to`).
+- `dependencyVersions` (optional) declares, per referenced assembly name, the exact reference version change A7
+  may excuse (4 numeric parts, `from` != `to`, one pair per name).
 - One entry covers **one difference**: `member` and `kind` exactly as a report prints them. A duplicate
   (member, kind) is an error. There are no wildcards; a `*` that is not part of a pointer type
   (`GameUnit*`) is refused. Unknown properties are refused.
-- `class` is A1-A6 and `reason` is required. `reviewedDiffSha256` is allowed on A3 entries only.
+- `class` is A1-A7 and `reason` is required. `reviewedDiffSha256` is allowed on A3 entries only.
 - An entry that matches nothing is listed in `unusedAllowlistEntries` and as a warning.
 
 ### Classes
@@ -184,6 +187,7 @@ Each class is checked by shape. A matched entry whose difference has the wrong s
 | A3 | Owner expressions at listed sites (AbiMigrate R1/R2 vs source) | Machine-checked: the bodies are equal once a `conv.u1` right after `ldfld uint16 GameUnit::r_ControllableForPlayerId` (R1) or after its `ldc.i4 8; shr[.un]` (R2) is removed and that `shr.un` is written `shr`. Removing the R1 `conv.u1` assumes the owner's high byte is 0 (PLAN.md risk 6). Anything else is NEEDS-REVIEW, unless the entry's `reviewedDiffSha256` equals the difference's `diffSha256` (printed for every method-body difference): then it is ALLOWED, listed under `humanReviewed`, and any later change to that body needs a new review. |
 | A4 | W1: the Hoplite StatProfile table | Only when `plugin` and both assemblies are `ByzantineHopliteBalance`, only `M:System.Void ByzantineStats.StatProfile::.cctor()`, same instruction count, and every differing instruction is the same `ldc.*` whose value goes straight into a numeric (not enum, not bool) parameter of the StatProfile constructor or of a `ValueTuple<int,int>` (melee overrides). Array sizes, element indexes, carrier enums, the `eChimps?` melee source, dictionary keys and strings may not change. |
 | A5 | Leftovers of the IL injectors | Three shapes: (1) an attribute class named EmbeddedAttribute, RefSafetyRulesAttribute, Nullable(Context/PublicOnly)Attribute, IsReadOnly/IsByRefLike/IsUnmanaged/ScopedRefAttribute in a `*.CompilerMetadata` namespace, added or removed, that nothing outside that namespace references (custom attributes, signatures, IL, base types, locals, catch clauses are scanned); (2) `[CompilerGenerated]` on one side only of a property accessor whose body is equal; (3) `InitOnly` on one side only of an instance `<P>k__BackingField`. |
+| A7 | A dependency built in another release (2026-10-16) | Kind `assembly-reference-changed` only: the reference's culture, public key token and flags are equal, and its version changed by the exact pair `dependencyVersions` declares for that assembly name. For a plugin built before a dependency update (the installed Roster 754c3a81 references SHCDESE 2.12.0.0 and BepInEx 5.4.23.4) and rebuilt from source against the installed one. The plugin's own IL is still compared member by member, so a call that binds differently shows up there; whether it links against the new release is G2 (AbiCheck), not A7. |
 | A6 | Stack shapes the IL patches left | Both bodies are rebuilt as expression trees (stack simulated per block, values crossing a block boundary as `$out`/`$in`, effects kept in order by anchoring pending values in stack temporaries) and must be equal after the rules below. The report lists every rule application in `shapeNotes`, and what still differs in `shapeDiff`. |
 
 ### A6 stack-shape normalization
@@ -302,7 +306,12 @@ is 9.0.311. The game folder is only read. Nothing is deleted. Exit 0 = every cas
 | `tests/fixtures/allowlists/*` | allowlists of the fixture cases, including the misuse cases |
 | `tests/fixtures/adversarial/<case>` | the review's false-pass pairs and the new class checks: `base.cs`, `cand.cs` or `mutate.txt`, `allow.json`, `expect.json` (verdict, exit, members, statuses, the finding) |
 | `tests/fixtures/stubs` | BepInEx and SHCDESE stand-ins (only the attributes and the GameUnit fields the checks use) |
-| `tests/fixtures/Mutator` | Mono.Cecil helper that applies the injectors' IL edits (Graft.cs sprite and standing shapes, quiet recipe remove-call, PID rename, accessor metadata) and the inverse edits on real DLLs |
+| `tests/fixtures/Mutator` | Mono.Cecil helper that applies the injectors' IL edits (Graft.cs sprite and standing shapes, quiet recipe remove-call, PID rename, accessor metadata, a reference version for A7) and the inverse edits on real DLLs |
+
+Results, 2026-10-16 (A7 added): **85/85 as expected**: the 80 below plus five A7 cases (reference version
+without an entry FAILs; declared PASSes with no unused entry; an undeclared pair and a changed public key token
+are CLASS-MISMATCH; `from` equal to `to` is an allowlist ERROR), the mutated fixtures from the Mutator's new
+`set-ref-version`.
 
 Results, 2026-10-13: **80/80 as expected**, twice, from fresh work folders, with every input and output
 hash identical in both runs. SDK 9.0.311. Tool source digest (`paritygateSourceSha256`: SHA-256 over the

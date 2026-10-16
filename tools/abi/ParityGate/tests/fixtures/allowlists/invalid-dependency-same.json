@@ -1,0 +1,13 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ParityFixture",
+  "notes": "Self-test: a dependencyVersions pair whose from equals to is rejected (exit 1).",
+  "dependencyVersions": [
+    {
+      "name": "mscorlib",
+      "from": "4.0.0.0",
+      "to": "4.0.0.0"
+    }
+  ],
+  "entries": []
+}

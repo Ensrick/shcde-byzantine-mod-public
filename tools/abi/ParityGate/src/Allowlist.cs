@@ -31,6 +31,16 @@ sealed class VersionChange
     public string To { get; set; }
 }
 
+// A dependency the candidate is built against in another release (A7): the referenced assembly's name and the
+// exact reference versions, e.g. SHCDESE 2.12.0.0 -> 2.14.1.0 when an installed plugin built before the Script
+// Extender update is rebuilt from source against the installed one.
+sealed class DependencyChange
+{
+    public string Name { get; set; }
+    public string From { get; set; }
+    public string To { get; set; }
+}
+
 // What the class checks may look at besides the difference itself.
 sealed class CheckContext
 {
@@ -41,7 +51,8 @@ sealed class CheckContext
 // parity-allowlist.json (README "Allowlist format"):
 //   { "schema": "paritygate-allowlist/2", "plugin": "<assembly name>", "baselineSha256": "<optional, 64 hex>",
 //     "versions": [ { "from": "0.1.66", "to": "0.1.67" } ],
-//     "entries": [ { "member": "<exact key>", "kind": "<exact difference kind>", "class": "A1".."A6", "reason": "...",
+//     "dependencyVersions": [ { "name": "SHCDESE", "from": "2.12.0.0", "to": "2.14.1.0" } ],
+//     "entries": [ { "member": "<exact key>", "kind": "<exact difference kind>", "class": "A1".."A7", "reason": "...",
 //                    "reviewedDiffSha256": "<A3 only, optional>" } ] }
 // One entry covers exactly one difference (member + kind). There are no wildcards. An entry excuses its
 // difference only when the difference has the shape its class allows (machine-checked); otherwise the
@@ -49,17 +60,20 @@ sealed class CheckContext
 sealed class Allowlist
 {
     public const string Schema = "paritygate-allowlist/2";
-    public static readonly string[] Classes = { "A1", "A2", "A3", "A4", "A5", "A6" };
+    public static readonly string[] Classes = { "A1", "A2", "A3", "A4", "A5", "A6", "A7" };
     public const string HopliteAssembly = "ByzantineHopliteBalance";
     public const string StatProfileCctor = "M:System.Void ByzantineStats.StatProfile::.cctor()";
     public string Path, Sha256, Plugin, BaselineSha256;
     public List<AllowEntry> Entries = new();
     public List<VersionChange> Versions = new();
+    public List<DependencyChange> DependencyVersions = new();
     readonly Dictionary<(string, string), AllowEntry> byKey = new();
     Regex substitution;
     Dictionary<string, string> substitutionMap = new(StringComparer.Ordinal);
 
     static readonly Regex VersionCore = new(@"^[0-9]+(\.[0-9]+){1,3}$", RegexOptions.CultureInvariant);
+    static readonly Regex ReferenceVersion = new(@"^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$", RegexOptions.CultureInvariant);
+    static readonly Regex ReferenceLine = new(@"^version=(?<v>[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+) (?<rest>culture=.*)$", RegexOptions.CultureInvariant);
     static readonly Regex CarrierValue = new(@"^(?<core>[0-9]+(\.[0-9]+){1,3})(\+[0-9a-f]{7,64})?$", RegexOptions.CultureInvariant);
     public static readonly Regex Sha256Hex = new("^[0-9a-f]{64}$", RegexOptions.CultureInvariant);
     static readonly Regex WildcardStar = new(@"(?<![A-Za-z0-9_>\]*`])\*", RegexOptions.CultureInvariant);
@@ -75,7 +89,7 @@ sealed class Allowlist
         var root = doc.RootElement;
         if (root.ValueKind != JsonValueKind.Object) throw new FormatException("allowlist root must be an object");
         foreach (var p in root.EnumerateObject())
-            if (p.Name is not ("schema" or "plugin" or "baselineSha256" or "notes" or "versions" or "entries"))
+            if (p.Name is not ("schema" or "plugin" or "baselineSha256" or "notes" or "versions" or "dependencyVersions" or "entries"))
                 throw new FormatException("allowlist: unknown top-level property '" + p.Name + "'");
         if (!root.TryGetProperty("schema", out var schema) || schema.ValueKind != JsonValueKind.String || schema.GetString() != Schema)
             throw new FormatException("allowlist: \"schema\" must be \"" + Schema + "\"");
@@ -102,6 +116,24 @@ sealed class Allowlist
                 if (Core(from) == Core(to)) throw new FormatException(where + ": from and to are the same version");
                 if (al.Versions.Any(x => Core(x.From) == Core(from))) throw new FormatException(where + ": duplicate from " + from);
                 al.Versions.Add(new VersionChange { From = from, To = to });
+            }
+        }
+        if (root.TryGetProperty("dependencyVersions", out var deps))
+        {
+            if (deps.ValueKind != JsonValueKind.Array) throw new FormatException("allowlist: \"dependencyVersions\" must be an array");
+            int di = 0;
+            foreach (var v in deps.EnumerateArray())
+            {
+                string where = "allowlist dependencyVersions[" + di++ + "]";
+                if (v.ValueKind != JsonValueKind.Object) throw new FormatException(where + ": must be an object");
+                foreach (var p in v.EnumerateObject())
+                    if (p.Name is not ("name" or "from" or "to")) throw new FormatException(where + ": unknown property '" + p.Name + "' (only name, from, to)");
+                string name = Str(v, "name", where), from = Str(v, "from", where), to = Str(v, "to", where);
+                if (!ReferenceVersion.IsMatch(from) || !ReferenceVersion.IsMatch(to))
+                    throw new FormatException(where + ": from and to must be full assembly reference versions (4 numeric parts), got '" + from + "' -> '" + to + "'");
+                if (from == to) throw new FormatException(where + ": from and to are the same version");
+                if (al.DependencyVersions.Any(x => x.Name == name)) throw new FormatException(where + ": duplicate name " + name);
+                al.DependencyVersions.Add(new DependencyChange { Name = name, From = from, To = to });
             }
         }
         if (!root.TryGetProperty("entries", out var entries) || entries.ValueKind != JsonValueKind.Array)
@@ -211,6 +243,7 @@ sealed class Allowlist
                 case "A4": return CheckA4(d, ctx);
                 case "A5": return CheckA5(d, all, ctx);
                 case "A6": return CheckA6(d, ctx);
+                case "A7": return CheckA7(d);
             }
             return No("unknown class " + entry.Class);
         }
@@ -319,6 +352,25 @@ sealed class Allowlist
         if (ca == cb) return null;
         if (Versions.Any(v => Core(v.From) == ca && Core(v.To) == cb)) return null;
         return "version change " + ca + " -> " + cb + " is not declared in the allowlist \"versions\"";
+    }
+
+    // ------------------------------------------------------------------ A7: dependency reference version
+    // An assembly reference whose version alone changed, by a pair declared in "dependencyVersions" for that
+    // assembly name: culture, public key token and flags stay equal. What the plugin's IL calls in the dependency
+    // is still compared member by member; A7 does not show that the plugin links against the new release (G2,
+    // AbiCheck, does).
+    Verdict CheckA7(Difference d)
+    {
+        if (d.Kind != "assembly-reference-changed") return No("A7 covers only a changed assembly reference (kind assembly-reference-changed), not " + d.Kind);
+        string name = d.Member.StartsWith("R:", StringComparison.Ordinal) ? d.Member[2..] : null;
+        var a = ReferenceLine.Match(d.BaselineFull.Single());
+        var b = ReferenceLine.Match(d.CandidateFull.Single());
+        if (name == null || !a.Success || !b.Success) return No("A7: not an assembly reference line");
+        if (a.Groups["rest"].Value != b.Groups["rest"].Value) return No("A7: the reference differs beyond its version (culture, public key token or flags)");
+        string from = a.Groups["v"].Value, to = b.Groups["v"].Value;
+        return DependencyVersions.Any(x => x.Name == name && x.From == from && x.To == to)
+            ? Ok("A7 verified: " + name + " reference " + from + " -> " + to + " is a declared dependency version change")
+            : No("A7: " + name + " reference " + from + " -> " + to + " is not declared in the allowlist \"dependencyVersions\"");
     }
 
     // ------------------------------------------------------------------ A2: public -> internal

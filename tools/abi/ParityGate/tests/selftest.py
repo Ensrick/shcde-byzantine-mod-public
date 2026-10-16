@@ -343,6 +343,18 @@ class SelfTest:
         entry['ok'] = entry['ok'] and len(rep.get('unusedAllowlistEntries') or []) == 1
         self.expect_error('allowlist-wildcard-rejected', base, base, allowlist='invalid-wildcard.json')
         self.expect_error('allowlist-empty-pin-rejected', base, base, allowlist='invalid-empty-pin.json')
+
+        # A7: a dependency reference version, declared per assembly name (a rebuild against the installed SE).
+        a7 = self.mutate(base, self.work / 'mutated' / 'a7-ref-version' / 'ParityFixture.dll', 'set-ref-version', 'mscorlib', '4.0.0.1')
+        self.expect_fail('a7-ref-version-no-allowlist', base, a7, {'R:mscorlib'})
+        entry, rep = self.expect_pass('a7-ref-version-with-A7', base, a7, allowlist='a7-ref-version.json')
+        entry['ok'] = entry['ok'] and not rep.get('unusedAllowlistEntries')
+        self.expect_fail('a7-ref-version-undeclared-rejected', base, a7, {'R:mscorlib'}, allowlist='a7-ref-undeclared.json',
+                         status={'R:mscorlib': 'CLASS-MISMATCH'})
+        a7t = self.mutate(base, self.work / 'mutated' / 'a7-ref-token' / 'ParityFixture.dll', 'set-ref-version', 'mscorlib', '4.0.0.1', '0011223344556677')
+        self.expect_fail('a7-ref-token-change-rejected', base, a7t, {'R:mscorlib'}, allowlist='a7-ref-version.json',
+                         status={'R:mscorlib': 'CLASS-MISMATCH'})
+        self.expect_error('allowlist-dependency-same-version-rejected', base, base, allowlist='invalid-dependency-same.json')
         self.expect_error('allowlist-plugin-mismatch-rejected', base, base, allowlist='invalid-plugin.json')
         self.expect_error('cli-empty-pin-rejected', base, base, extra=['--baseline-sha256', ''], report_expected=False)
         self.expect_error('cli-prefix-pin-rejected', base, base, extra=['--baseline-sha256', sha256(base)[:8]], report_expected=False)
