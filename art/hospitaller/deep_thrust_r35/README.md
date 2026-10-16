@@ -2,6 +2,12 @@
 
 ## Current State
 
+Author "Good! Next?" on2026-10-16 approves the shown T bare thrust/recovery
+body preview. Exact candidate/media and exclusions are recorded in
+`author_verdict_20261016.json`; the two shown GIFs are preserved with SHA256
+readback outside disposable review storage as approval evidence. Cloth, the
+inherited precision gate, combinations, full bank and game remain OPEN.
+
 On2026-10-16, storage Retention/Check passed and T scene8cdaa32c completed
 single-agent inspection of all37 chronological phases in six views plus the
 same-camera R34 comparison. The level blade, actual backward preparation,
