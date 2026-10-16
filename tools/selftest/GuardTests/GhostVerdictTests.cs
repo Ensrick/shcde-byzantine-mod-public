@@ -76,6 +76,14 @@ namespace ByzantineSelfTest.GuardTests
             var paint = new GhostSample { Source = "paint", ObjectId = 3, File = 41, Image = 1, ShownIsStock = true, Shown = "body_skirmisher_0", Stock = "body_skirmisher_0" };
             var painted = GhostVerdict.Judge(false, true, "", 0, 9, 9, new List<GhostSample> { paint, paint });
             T("a stock frame on an unowned painted renderer: FAIL naming it without a type", painted.Status == "FAIL" && painted.Detail.Contains("paint 3: file 41") && !painted.Detail.Contains("type -1"), painted.Detail);
+            // 2026-10-15 run-20261015-193200: the pooled marker floats_new-260 is painted in every hover, stock controls included.
+            var marker = new GhostSample { Source = "paint", ObjectId = 1, File = 172, Image = 261, ShownIsStock = true, Shown = "floats_new-260", Stock = "floats_new-260" };
+            var body = new GhostSample { Source = "paint", ObjectId = 2, File = 212, Image = 1, ShownIsStock = false, Shown = "ByzantineUnits_body_vanguard-0", Stock = "body_skirmisher-0" };
+            var fixedPreview = GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { marker, marker, body });
+            T("Byzantine body paint custom beside a stock marker paint: PASS, marker not judged", fixedPreview.Status == "PASS" && fixedPreview.Detail.Contains("all 1 samples") && fixedPreview.Detail.Contains("2 marker"), fixedPreview.Detail);
+            var donorBody = GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { marker, new GhostSample { Source = "paint", ObjectId = 2, File = 212, Image = 1, ShownIsStock = true, Shown = "body_skirmisher-0", Stock = "body_skirmisher-0" } });
+            T("Byzantine body paint showing the donor: FAIL counting the body sample only", donorBody.Status == "FAIL" && donorBody.Detail.Contains("1 of 1"), donorBody.Detail);
+            T("marker paints only: SKIP, never PASS", GhostVerdict.Judge(false, true, "", 0, 4, 4, new List<GhostSample> { marker, marker }).Status == "SKIP");
         }
 
         private static void Stock()

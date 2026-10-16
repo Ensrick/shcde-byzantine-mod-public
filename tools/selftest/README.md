@@ -136,6 +136,10 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     because the 2026-10-15 run (`run-20261015-164814`) drew nothing in 360 hover ticks, stock controls included:
     the hover's `EngineInterface.PlaceMapperItem` calls, the draw records `GameMap.processTestMap` received by type
     (case 5 is the cursor), every `SetBodySprite` call, and the hover tile against the engine's render bounds.
+    The rerun (`run-20261015-193200`) found the preview there: no cursor record, but an unbound pooled `simpleSprite`
+    painted with the donor's body sheet at image 1 (Vanguard: file 212 `body_skirmisher-0`, the same as the stock
+    Skirmisher control). So a `paint` sample is judged only on a unit body sheet (stock sprite `body_*`); a pooled
+    marker painted in every hover, stock controls included (file 172 image 261 `floats_new-260`), is listed, not judged.
 - **S2 measured travel speed** (P-12, [REPORT](../../docs/issues/unit-speed-20261012/REPORT.md)). S0, then on the
   editor map:
   - **Why the editor map.** Units move in the editor's simulation: the author's 19:06 session (LogOutput sha256
