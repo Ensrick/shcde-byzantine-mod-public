@@ -4,10 +4,10 @@
   "how_to_confirm": "Only on the author's ruling: set the unit's 'confirmed' to true, put his words and the date in 'author_words', and set 'target_tolerance_confirmed' once he confirms the tolerance. S2 then turns the target into PASS/FAIL with no code change. Never set a flag from an agent's own reading.",
   "rules": {
     "oscillation_k": 4,
-    "consistency_tolerance": 0.20,
+    "consistency_tolerance": 0.2,
     "consistency_min_legs": 2,
-    "target_tolerance": 0.10,
-    "target_tolerance_confirmed": false
+    "target_tolerance": 0.1,
+    "target_tolerance_confirmed": true
   },
   "targets": [
     {
@@ -15,80 +15,80 @@
       "reference": "Crossbowman",
       "ratio": 1.0,
       "gait": "walk",
-      "confirmed": false,
-      "author_words": "Crossbowman pace, walk by default, run only when edited faster",
+      "confirmed": true,
+      "author_words": "Crossbowman pace, walk by default, run only when edited faster; Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "FAILED (P-12)",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:sentinel",
       "reference": "Crossbowman",
       "ratio": 1.0,
       "gait": "walk",
-      "confirmed": false,
-      "author_words": "walk at Crossbowman speed",
+      "confirmed": true,
+      "author_words": "walk at Crossbowman speed; Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "installed R67, pace unverified",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:icon_bearer",
       "reference": "Crossbowman",
       "ratio": 1.0,
       "gait": "walk",
-      "confirmed": false,
-      "author_words": "walk at Crossbowman speed, sprint only when edited faster",
+      "confirmed": true,
+      "author_words": "walk at Crossbowman speed, sprint only when edited faster; Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "FAILED 0.1.0/0.1.1, open",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:hoplite",
-      "reference": null,
-      "ratio": null,
+      "reference": "Spearman",
+      "ratio": 1.0,
       "gait": null,
-      "confirmed": false,
-      "author_words": "CONFLICT: needs the author's ruling (Spearman vs medium vs between Crossbowman and Maceman)",
+      "confirmed": true,
+      "author_words": "Author ruling 2026-10-16 (answer to: 'Hoplite speed: your earlier targets conflict. Which one is right?' options Spearman pace / between Crossbowman and Maceman / Crossbowman pace): \"Spearman pace\"; supersedes the earlier conflicting targets",
       "status": "unverified",
-      "source": "REPORT.md Required per unit; 'Targets drift': changed 4 times"
+      "source": "REPORT.md Required per unit; 'Targets drift': changed 4 times; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:varangian",
       "reference": "Crossbowman",
       "ratio": 1.0,
       "gait": null,
-      "confirmed": false,
-      "author_words": "about Crossbowman speed (all three kits)",
+      "confirmed": true,
+      "author_words": "about Crossbowman speed (all three kits); Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "never reviewed",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:cataphract",
       "reference": "Knight",
       "ratio": 1.0,
       "gait": null,
-      "confirmed": false,
-      "author_words": "Knight",
+      "confirmed": true,
+      "author_words": "Knight; Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "never reviewed",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:border_rider",
       "reference": "Horse Archer",
       "ratio": 1.0,
       "gait": null,
-      "confirmed": false,
-      "author_words": "Arab horsemen (Horse Archer)",
+      "confirmed": true,
+      "author_words": "Arab horsemen (Horse Archer); Author ruling 2026-10-16 (answer to: 'confirm these as the S2 pass/fail targets, within 10%? Vanguard, Sentinel, Icon Bearer and all three Varangian kits walk at Crossbowman pace; Cataphract matches the Knight; Border Rider matches the Horse Archer.'): \"Confirm all\"",
       "status": "never reviewed",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     },
     {
       "key": "byzantine:fire_siphoner",
-      "reference": null,
-      "ratio": null,
+      "reference": "Crossbowman",
+      "ratio": 1.0,
       "gait": null,
-      "confirmed": false,
-      "author_words": "not committed",
+      "confirmed": true,
+      "author_words": "Author ruling 2026-10-16 (answer to: 'Fire Siphoner speed: no target has ever been set. Which should it match?' options Fire Thrower / Crossbowman pace): \"Crossbowman pace\"",
       "status": "never reviewed",
-      "source": "REPORT.md Required per unit"
+      "source": "REPORT.md Required per unit; confirmed by the author 2026-10-16"
     }
   ]
 }
