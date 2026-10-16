@@ -1,0 +1,239 @@
+{
+  "status": "PROPOSED native-tested body candidate; full RGB review/publishing STORAGE-GATED",
+  "author_accepted": false,
+  "visual_review_complete": false,
+  "exportable": false,
+  "installed": false,
+  "fresh_cloth": false,
+  "scene": {
+    "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\inspection_precloth.blend",
+    "sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+    "bytes": 487433286
+  },
+  "movement": {
+    "status": "PASS deep prepared low-elbow thrust",
+    "passed": true,
+    "actual_grip_drawback_world": 0.9579343795776367,
+    "actual_grip_drawback_relative_hips": 0.9579344093799591,
+    "actual_tip_drawback_world": 0.8432919979095459,
+    "actual_tip_drawback_relative_hips": 0.8432919979095459,
+    "actual_grip_forward_world": 2.124567687511444,
+    "actual_grip_forward_relative_hips": 1.6123926937580109,
+    "actual_tip_forward_world": 2.124567747116089,
+    "hip_forward": 0.5121749639511108,
+    "minimum_tip_forward_increment": 8.440017700195312e-05,
+    "minimum_blade_forward_alignment": 0.9999999403953552,
+    "maximum_elbow_outward_body_relative": 0.21148228086531162,
+    "maximum_elbow_above_shoulder": -0.16528797149658203,
+    "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+    "chamber_frame": 143.5,
+    "contact_frame": 157,
+    "chamber_flex": 105.5555048977198,
+    "contact_flex": 7.999894949269377,
+    "reach_ratio": 0.9975935739474618,
+    "prepared": true,
+    "deep": true,
+    "progressive_extension": true,
+    "low_elbow": true,
+    "forward": true,
+    "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+  },
+  "equipped_status": "FAIL equipped motion",
+  "contact_failures": 0,
+  "maximum_half_frame_degrees": 14.005394246891294,
+  "legacy_donor_foot_error": 5.7583153950408994e-05,
+  "unchanged_foot_gate": 2e-05,
+  "protection": {
+    "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+    "source_sha256": "0246d8caa566e9d775b00688922d5e774255a2b7c24f49387272d5f5038326e5",
+    "status": "PASS protected controls/native bounds; foot metrics separately reported",
+    "samples": 289,
+    "maximum_protected_raw_control_difference": 0.0,
+    "maximum_source_foot_position_error": 1.2097393709838043e-05,
+    "maximum_source_foot_rotation_error_degrees": 0.0005835266497750463,
+    "foot_position_gate": 2e-05,
+    "foot_support_passed": true,
+    "allowed_rotation_changes": [
+      "mixamorig:Head",
+      "mixamorig:Hips",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:RightArm",
+      "mixamorig:RightFoot",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightLeg",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightUpLeg",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2"
+    ],
+    "allowed_translation_changes": [
+      "mixamorig:Hips"
+    ],
+    "negative_native_fixtures": [
+      {
+        "fixture": "finger",
+        "rejected": true,
+        "reason": "Protected pose changed: mixamorig:RightHandIndex1"
+      },
+      {
+        "fixture": "hyperextension",
+        "rejected": true,
+        "reason": "Raw FK exceeds native limit"
+      },
+      {
+        "fixture": "disabled native hinge",
+        "rejected": true,
+        "reason": "Weakened native limit: mute"
+      }
+    ],
+    "native_bounds": {
+      "flex_min": 5,
+      "flex_max": 140,
+      "hinge_error_max": 8,
+      "upper_twist_max": 75,
+      "forearm_twist_max": 70,
+      "wrist_bend_max": 35,
+      "wrist_twist_max": 75
+    },
+    "scope": "Actual saved source/candidate controls and world foot targets. Not whole-foot skin contact, motion quality or author approval."
+  },
+  "regression": {
+    "candidate_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+    "rejected_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+    "baseline": {
+      "status": "FAIL deep chamber/travel",
+      "passed": false,
+      "actual_grip_drawback_world": -0.2616063952445984,
+      "actual_grip_drawback_relative_hips": 0.04614681005477905,
+      "actual_tip_drawback_world": -0.3762485980987549,
+      "actual_tip_drawback_relative_hips": -0.06849551200866699,
+      "actual_grip_forward_world": 0.9050266444683075,
+      "actual_grip_forward_relative_hips": 0.7006048560142517,
+      "actual_tip_forward_world": 0.9050266742706299,
+      "hip_forward": 0.20442177169024944,
+      "minimum_tip_forward_increment": 0.0006456375122070312,
+      "minimum_blade_forward_alignment": 0.9781476259231567,
+      "maximum_elbow_outward_body_relative": 0.2124047428369522,
+      "maximum_elbow_above_shoulder": -0.46404170989990234,
+      "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+      "chamber_frame": 141,
+      "contact_frame": 153,
+      "chamber_flex": 64.99999034592899,
+      "contact_flex": 8.000045078753693,
+      "reach_ratio": 0.9975934671639406,
+      "prepared": false,
+      "deep": false,
+      "progressive_extension": true,
+      "low_elbow": true,
+      "forward": false,
+      "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+    },
+    "candidate": {
+      "status": "PASS deep prepared low-elbow thrust",
+      "passed": true,
+      "actual_grip_drawback_world": 0.9579343795776367,
+      "actual_grip_drawback_relative_hips": 0.9579344093799591,
+      "actual_tip_drawback_world": 0.8432919979095459,
+      "actual_tip_drawback_relative_hips": 0.8432919979095459,
+      "actual_grip_forward_world": 2.124567687511444,
+      "actual_grip_forward_relative_hips": 1.6123926937580109,
+      "actual_tip_forward_world": 2.124567747116089,
+      "hip_forward": 0.5121749639511108,
+      "minimum_tip_forward_increment": 8.440017700195312e-05,
+      "minimum_blade_forward_alignment": 0.9999999403953552,
+      "maximum_elbow_outward_body_relative": 0.21148228086531162,
+      "maximum_elbow_above_shoulder": -0.16528797149658203,
+      "maximum_late_elbow_above_shoulder": -0.46404170989990234,
+      "chamber_frame": 143.5,
+      "contact_frame": 157,
+      "chamber_flex": 105.5555048977198,
+      "contact_flex": 7.999894949269377,
+      "reach_ratio": 0.9975935739474618,
+      "prepared": true,
+      "deep": true,
+      "progressive_extension": true,
+      "low_elbow": true,
+      "forward": true,
+      "scope": "Saved actual blade tip/handle geometry and native body movement. Hip-relative travel removes the forward step; thresholds are action regressions, not universal anatomy or author acceptance."
+    },
+    "synthetic_classifier_fixtures": [
+      {
+        "fixture": "no chamber arm travel",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "body-only extension",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "flared elbow",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "folded finish",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      },
+      {
+        "fixture": "tilted blade during drive",
+        "rejected": true,
+        "scope": "Synthetic classifier rows only, not native pose/contact proof"
+      }
+    ],
+    "baseline_audit_sha256": "b6ea9abf5311e92ef2a0039ddd6bd9d68a5f003978f3be8d7b77e3f3b7be4928",
+    "status": "PASS actual R34 RED / current native travel GREEN"
+  },
+  "source_relocation": {
+    "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\source_map.json",
+    "sha256": "18c89a3ce848dd29fc00ecd7b7e518847ab5f0d3e0bbdc94ee14226bb982ee24",
+    "bytes": 49772
+  },
+  "rendered_frames": "All37 phases/six views rendered before the new storage instruction; NOT yet visually reviewed or published.",
+  "storage": "Required maintenance is refusing checks while initial-cleanup.inprogress exists. Do not bypass it or publish new review media. Current editable scenes/frozen records are outside disposable roots.",
+  "evidence": [
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\build.json",
+      "sha256": "9bf62adbca277fe0805fdfd099ca66865fc03d69e11f7bebe4bdc641d513770e",
+      "bytes": 2312237
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_recipe.json",
+      "sha256": "45b7145eff4e644c23eaff157a9e2c9ab3ac74b84a6c4b092962f5497476a628",
+      "bytes": 19394
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\audit_motion.json",
+      "sha256": "bb5b2f5657f5e5864dc3114686ce2e9b6e87b1097e9fb5cd8a6c22a9b8c3d086",
+      "bytes": 832963
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\audit_protection.json",
+      "sha256": "51af8a76229fe25fdee8b1c7dc1c34a9eb4fb86b100a2ec31e6a15462e293336",
+      "bytes": 1828
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\regression.json",
+      "sha256": "5ba23a303cfb214f7b052ce49cd806ea7960a337eb48976db12c37a5ceb35d49",
+      "bytes": 3898
+    },
+    {
+      "path": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t_render\\render.json",
+      "sha256": "aec7fd5296fcc112dc74d8fa1bc19da688ccc1efc9b15481edc2aac8c994120e",
+      "bytes": 8489
+    }
+  ],
+  "open": [
+    "Mandatory Retention/Check gates after global initial cleanup",
+    "Compose/review complete native RGB GIF and six chronological sheets",
+    "Remove verified full-frame intermediates; post-review Retention",
+    "Author verdict",
+    "Legacy foot precision, fresh garments/joins/variants/export/game"
+  ]
+}
