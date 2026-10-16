@@ -40,6 +40,13 @@ namespace ByzantineUnits
         private PlaceMapper placeOriginal;
         private bool saveRegistered;
         private bool coatSaveRegistered;
+        private bool shieldSaveRegistered;
+        private readonly VanguardShieldState vanguardShields = new VanguardShieldState();
+        private const string ShieldSaveKey = "ByzantineUnits.VanguardShields.v1";
+        private bool shapeSaveRegistered;
+        private readonly VanguardShapeState vanguardShapes = new VanguardShapeState();
+        private const string ShapeSaveKey = "ByzantineUnits.VanguardShieldShapes.v1";
+        internal int VanguardShieldFor(int global) => (int)vanguardShields.GetOrDefault(global) + 9 * (int)vanguardShapes.GetOrDefault(global);
         private UnitVariant arming, armed, placing;
         private int placementDepth, revision;
 
@@ -111,17 +118,19 @@ namespace ByzantineUnits
         }
 
         /// <summary>Read only the exact Sentinel's live ranged target height for its approved draw.</summary>
-        internal unsafe int SentinelAimBand(int unitId, int global)
+        internal unsafe int SentinelAimBand(int unitId, int global, out bool livingTarget)
         {
+            livingTarget = false;
             lock (engineLock)
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
-                    unit->r_GlobalId != (uint)global || !identities.TryGet(global, out UnitVariant variant) ||
+                    unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive || !identities.TryGet(global, out UnitVariant variant) ||
                     variant.Key != "byzantine:sentinel" || (int)unit->r_UnitChimp != variant.Chimp) return 0;
                 int targetId = unit->r_RangedAttackTargetUnitId;
                 if (targetId > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(targetId, out GameUnit* target) &&
                     target != null && target->r_AliveState == AliveState.IsAlive)
                 {
+                    livingTarget = true;
                     int difference = (int)target->r_HeightElevation - (int)unit->r_HeightElevation;
                     return difference >= 15 ? 1 : difference <= -15 ? -1 : 0;
                 }
@@ -162,7 +171,7 @@ namespace ByzantineUnits
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
-                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    (unit->r_ControllableForPlayerId) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
                     !identities.TryGet((int)unit->r_GlobalId, out UnitVariant variant) || (int)unit->r_UnitChimp != variant.Chimp)
                     return null;
                 return variant;
@@ -177,7 +186,7 @@ namespace ByzantineUnits
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                     unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId != (uint)globalId ||
-                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    (unit->r_ControllableForPlayerId) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
                     !identities.TryGet(globalId, out UnitVariant variant) || variant.Key != key) return false;
                 return (int)unit->r_UnitChimp == variant.Chimp ||
                     (paid && (int)unit->r_TransformIntoUnitOfType == variant.Chimp);
@@ -203,7 +212,7 @@ namespace ByzantineUnits
                         unit.r_GlobalId == 0 || unit.r_GlobalId > int.MaxValue ||
                         !identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) ||
                         !ReferenceEquals(variant, IconBearer)) continue;
-                    into.Add(new AuraSource(unit.r_ControllableForPlayerId | (unit.N00000569 << 8),
+                    into.Add(new AuraSource(unit.r_ControllableForPlayerId,
                         unit.r_CurrentWorldPositionX, unit.r_CurrentWorldPositionY));
                 }
             }
@@ -243,9 +252,9 @@ namespace ByzantineUnits
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(anchorId, out GameUnit* anchor) || anchor == null ||
                     anchor->r_AliveState != AliveState.IsAlive || anchor->r_GlobalId == 0 ||
                     anchor->r_GlobalId > int.MaxValue || (ushort)anchor->r_UnitHover == 0 ||
-                    (ushort)anchor->N0000019A != 0 || // Native selector tests the low word; high word links units sharing a tile.
+                    (ushort)anchor->r_IsKilledByProjectile != 0 || // Native selector tests the low word; high word links units sharing a tile.
                     anchor->r_TribeId != selectedTribeId ||
-                    (anchor->r_ControllableForPlayerId | (anchor->N00000569 << 8)) != local ||
+                    (anchor->r_ControllableForPlayerId) != local ||
                     !identities.TryGet((int)anchor->r_GlobalId, out UnitVariant variant) ||
                     (int)anchor->r_UnitChimp != variant.Chimp ||
                     (variant.Key != "byzantine:vanguard" && variant.Key != "byzantine:varangian")) return false;
@@ -256,8 +265,8 @@ namespace ByzantineUnits
                 foreach (GameUnit unit in units)
                 {
                     if (unit.r_AliveState != AliveState.IsAlive || (ushort)unit.r_UnitHover == 0 ||
-                        (ushort)unit.N0000019A != 0 ||
-                        (unit.r_ControllableForPlayerId | (unit.N00000569 << 8)) != local) continue;
+                        (ushort)unit.r_IsKilledByProjectile != 0 ||
+                        (unit.r_ControllableForPlayerId) != local) continue;
                     if (unit.r_GlobalId == 0 || unit.r_GlobalId > int.MaxValue ||
                         unit.r_TribeId != selectedTribeId ||
                         !identities.TryGet((int)unit.r_GlobalId, out UnitVariant selected) ||
@@ -294,7 +303,7 @@ namespace ByzantineUnits
                     !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)globalId ||
                     unit->r_AliveState != AliveState.IsAlive ||
-                    unit->r_ControllableForPlayerId != ownerPlayerId ||
+                    (byte)unit->r_ControllableForPlayerId != ownerPlayerId ||
                     (int)unit->r_TransformIntoUnitOfType != variant.Chimp ||
                     (variant.Key == "byzantine:cataphract" &&
                      (unit->r_LinkedStableBuildingId == 0 || unit->r_LinkedStableGlobalId == 0))) return false;
@@ -307,6 +316,8 @@ namespace ByzantineUnits
                 if (added)
                 {
                     if (variant.Key == "byzantine:cataphract") cataphractVariants.Assign(globalId, ownerPlayerId);
+                    if (variant.Key == "byzantine:vanguard")
+                    { vanguardShields.Assign(globalId, ownerPlayerId); vanguardShapes.Assign(globalId, ownerPlayerId); }
                     Interlocked.Increment(ref revision);
                 }
             }
@@ -346,6 +357,7 @@ namespace ByzantineUnits
                         log.LogError("Byzantine unit identities in this file were rejected; every unit keeps stock art. " + ex.Message);
                     }
                     Interlocked.Increment(ref revision);
+                    SentinelRangedAnimation.ResetSession();
                 },
                 () =>
                 {
@@ -360,6 +372,7 @@ namespace ByzantineUnits
                     // The unload event can come from a native detour off the Unity thread, so only
                     // drop the session here; UnitSprites.Refresh puts the cursor sprite back.
                     armed = null;
+                    SentinelRangedAnimation.ResetSession();
                 })) throw new InvalidOperationException($"Save handler identifier {UnitCatalog.SaveKey} is already registered.");
             saveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(CoatSaveKey,
@@ -380,6 +393,22 @@ namespace ByzantineUnits
                 throw new InvalidOperationException("Cataphract appearance save handler could not be registered.");
             }
             coatSaveRegistered = true;
+            if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShieldSaveKey,
+                context => vanguardShields.Save(),
+                (bytes, context) => { try { vanguardShields.Load(bytes); }
+                    catch (Exception ex) { vanguardShields.Clear(); log.LogWarning("Vanguard shield data rejected; default art retained. " + ex.Message); }
+                    Interlocked.Increment(ref revision); },
+                () => { vanguardShields.Clear(); Interlocked.Increment(ref revision); }))
+            { Dispose(); throw new InvalidOperationException("Vanguard shield save handler unavailable."); }
+            shieldSaveRegistered = true;
+            if (!ModSaveDataAPI.Instance.RegisterModDataHandler(ShapeSaveKey,
+                context => vanguardShapes.Save(),
+                (bytes, context) => { try { vanguardShapes.Load(bytes); }
+                    catch (Exception ex) { vanguardShapes.Clear(); log.LogWarning("Vanguard shape data rejected; native shape retained. " + ex.Message); }
+                    Interlocked.Increment(ref revision); },
+                () => { vanguardShapes.Clear(); Interlocked.Increment(ref revision); }))
+            { Dispose(); throw new InvalidOperationException("Vanguard shape save handler unavailable."); }
+            shapeSaveRegistered = true;
             try { InstallHooks(); }
             catch { Dispose(); throw; }
         }
@@ -404,9 +433,15 @@ namespace ByzantineUnits
                     {
                         if (identities.Add(global, variant))
                         {
+                            if (variant.Key == "byzantine:vanguard")
+                            {
+                                int shieldOwner = Math.Max(1, Math.Min(8, (int)unit->r_ControllableForPlayerId));
+                                vanguardShields.Assign(global, shieldOwner);
+                                vanguardShapes.Assign(global, shieldOwner);
+                            }
                             if (variant.Key == "byzantine:cataphract")
                             {
-                                int owner = (int)unit->r_ControllableForPlayerId;
+                                int owner = (byte)unit->r_ControllableForPlayerId;
                                 cataphractVariants.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             }
                             Interlocked.Increment(ref revision);
@@ -419,6 +454,12 @@ namespace ByzantineUnits
                     }
                 }
                 log.LogInfo($"{variant.DisplayName} placed in the editor: unit {id}, global {global}, tile {args.WorldTileX},{args.WorldTileY}.");
+                SentinelVoices.QueueRecruitment(id, global, variant, false);
+                VanguardVoices.QueueRecruitment(id, global, variant, false);
+                IconBearerVoices.QueueRecruitment(id, global, variant, false);
+                VarangianVoices.QueueRecruitment(id, global, variant, false);
+                FireSiphonerVoices.QueueRecruitment(id, global, variant, false);
+                CataphractVoices.QueueRecruitment(id, global, variant, false);
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
@@ -441,6 +482,8 @@ namespace ByzantineUnits
                         identities.Remove(global))
                     {
                         cataphractVariants.Remove(global);
+                        vanguardShields.Remove(global);
+                        vanguardShapes.Remove(global);
                         Interlocked.Increment(ref revision);
                     }
                 }
@@ -461,6 +504,7 @@ namespace ByzantineUnits
         public void Dispose()
         {
             Disarm();
+            SentinelRangedAnimation.ResetSession();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
             catch (Exception ex) { log.LogWarning("Place hook could not unwind: " + ex.Message); }
             try { startHook?.Dispose(); startHook = null; startOriginal = null; }
@@ -471,6 +515,18 @@ namespace ByzantineUnits
                 catch (Exception ex) { log.LogWarning("Event subscription could not unwind: " + ex.Message); }
             }
             subscriptions.Clear();
+            if (shapeSaveRegistered)
+            {
+                shapeSaveRegistered = false;
+                try { ModSaveDataAPI.Instance.UnregisterModDataHandler(ShapeSaveKey); }
+                catch (Exception ex) { log.LogWarning("Vanguard shape save handler unwind: " + ex.Message); }
+            }
+            if (shieldSaveRegistered)
+            {
+                shieldSaveRegistered = false;
+                try { ModSaveDataAPI.Instance.UnregisterModDataHandler(ShieldSaveKey); }
+                catch (Exception ex) { log.LogWarning("Vanguard shield save handler unwind: " + ex.Message); }
+            }
             if (coatSaveRegistered)
             {
                 coatSaveRegistered = false;

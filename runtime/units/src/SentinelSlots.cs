@@ -7,7 +7,7 @@ namespace ByzantineUnits
     {
         public const int BankStride = 2048, PatternCount = 7;
         public const int RelaxedFirst = 1752, DrawUpFirst = 1768, DrawDownFirst = 1832;
-        public const int LastLocal = 1895, MaxSlot = SentinelMeleeAnimation.MaxSlot;
+        public const int LastLocal = 1895, MaxSlot = SentinelRangedAnimation.MaxSlot;
 
         /// <summary>Stable per saved global ID; no random state or spawning side effects.</summary>
         public static int Pattern(int global)

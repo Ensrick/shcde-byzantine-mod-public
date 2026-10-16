@@ -184,7 +184,7 @@ namespace ByzantineUnits
             if (unitId < GameUnitManager.FirstLiveUnitId || unitId > GameUnitManager.LastLiveUnitId ||
                 !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
                 unit->r_AliveState != AliveState.IsAlive) return false;
-            return AuraRule.Covers(sources, unit->r_ControllableForPlayerId | (unit->N00000569 << 8),
+            return AuraRule.Covers(sources, unit->r_ControllableForPlayerId,
                 unit->r_CurrentWorldPositionX, unit->r_CurrentWorldPositionY);
         }
 

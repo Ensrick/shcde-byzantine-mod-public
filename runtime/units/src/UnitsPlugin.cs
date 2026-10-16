@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.50";
+        public const string Version = "0.1.66";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -204,7 +204,32 @@ namespace ByzantineUnits
                     logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
                     return;
                 }
-                UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats);
+                VariantArt[] vanguardPatterns = null;
+                VariantArt vanguardBase = loaded.Find(a => a.Variant.Key == "byzantine:vanguard");
+                if (vanguardBase != null)
+                {
+                    string[] names = { "chevrons_white", "chevrons_gold", "diagonal_white", "diagonal_gold", "cross_bs_gold", "four_discs_gold", "crescent_star", "flower_border", "chi_rho_gold" };
+                    try
+                    {
+                        var candidates = new VariantArt[18];
+                        for (int shape = 0; shape < 2; shape++)
+                        for (int pattern = 0; pattern < names.Length; pattern++)
+                        {
+                            int i = shape * names.Length + pattern;
+                            string paintDirectory = shape == 0 ? names[pattern] : "triangular/" + names[pattern];
+                            candidates[i] = UnitArtLoader.Load(Path.Combine(unitsDirectory, "Vanguard", "shields", paintDirectory, vanguardBase.Variant.File.Name), vanguardBase.Variant, shader);
+                            for (int slot = 0; slot < candidates[i].Normal.Length; slot++)
+                            {
+                                if (candidates[i].Normal[slot] == null) candidates[i].Normal[slot] = vanguardBase.Normal[slot];
+                                if (candidates[i].Alternate[slot] == null) candidates[i].Alternate[slot] = vanguardBase.Alternate[slot];
+                            }
+                        }
+                        vanguardPatterns = candidates;
+                        logSource.LogInfo("Vanguard: nine paints on two shield shapes loaded; independent saved per-player remaining-pool cycles.");
+                    }
+                    catch (Exception ex) { logSource.LogError("Vanguard shield bank rejected; base art retained. " + ex.Message); }
+                }
+                UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats, vanguardPatterns);
                 bool sentinelLoaded = false;
                 foreach (VariantArt art in loaded) if (art.Variant.Key == "byzantine:sentinel") sentinelLoaded = true;
                 if (sentinelLoaded)

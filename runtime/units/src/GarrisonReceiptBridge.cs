@@ -56,7 +56,7 @@ namespace ByzantineUnits
             EventInfo found = eventType?.GetEvent(EventName, BindingFlags.Public | BindingFlags.Static);
             MethodInfo invoke = found?.EventHandlerType?.GetMethod("Invoke");
             ParameterInfo[] parameters = invoke?.GetParameters();
-            MethodInfo register = providerType?.GetMethod("TryRegister", BindingFlags.Public | BindingFlags.Static,
+            MethodInfo register = providerType?.GetMethod("TryRegisterEquipmentV2", BindingFlags.Public | BindingFlags.Static,
                 null, new[] { typeof(string), typeof(int), typeof(Func<bool>), typeof(string).MakeByRefType() }, null);
             unregister = providerType?.GetMethod("Unregister", BindingFlags.Public | BindingFlags.Static,
                 null, new[] { typeof(string), typeof(int), typeof(Func<bool>) }, null);
@@ -67,7 +67,7 @@ namespace ByzantineUnits
                 throw new MissingMemberException("The Imperial Garrison paid receipt/provider ABI differs from the verified contract.");
             RequireProperty(receiptType, "UnitKey", typeof(string));
             RequireProperty(receiptType, "NativeCarrier", typeof(eChimps));
-            foreach (string name in new[] { "UnitId", "UnitGlobalId", "OwnerPlayerId", "GarrisonId", "GarrisonGlobalId", "GoldPaid" })
+            foreach (string name in new[] { "UnitId", "UnitGlobalId", "OwnerPlayerId", "GarrisonId", "GarrisonGlobalId", "GoldPaid", "MediumArmorPaid" })
                 RequireProperty(receiptType, name, typeof(int));
             RequireProperty(receiptType, "StableLinked", typeof(bool));
             FieldInfo goods = receiptType.GetField("GoodsPaid", BindingFlags.Public | BindingFlags.Instance);
@@ -153,9 +153,9 @@ namespace ByzantineUnits
                 int garrisonGlobal = (int)type.GetProperty("GarrisonGlobalId").GetValue(receipt, null);
                 int goldPaid = (int)type.GetProperty("GoldPaid").GetValue(receipt, null);
                 bool stableLinked = (bool)type.GetProperty("StableLinked").GetValue(receipt, null);
+                int mediumPaid = (int)(type.GetProperty("MediumArmorPaid")?.GetValue(receipt, null) ?? 0);
                 var goodsPaid = (Dictionary<eGoods, int>)type.GetField("GoodsPaid").GetValue(receipt);
-                if (goldPaid < 0 || !GoodsMatch(key, goodsPaid) ||
-                    stableLinked != (key == "byzantine:cataphract"))
+                if (goldPaid < 0 || (key == "byzantine:sentinel" && goldPaid != 20) || !GarrisonEquipmentContract.Matches(key, goodsPaid, mediumPaid, stableLinked))
                     throw new InvalidOperationException("Payment or horse evidence does not match the Byzantine unit contract.");
 
                 UnitVariant variant = key == "byzantine:varangian" ? bag.Peek(owner) : baseVariant;
@@ -171,27 +171,6 @@ namespace ByzantineUnits
                     log.LogWarning("An Imperial Garrison receipt could not be tagged; the unit retains stock behavior. " + ex.Message);
                 }
             }
-        }
-
-        private static bool GoodsMatch(string key, IDictionary<eGoods, int> paid)
-        {
-            if (paid == null) return false;
-            var expected = new Dictionary<eGoods, int>();
-            switch (key)
-            {
-                case "byzantine:sentinel": expected[eGoods.STORED_BOWS] = 1; break;
-                case "byzantine:vanguard": expected[eGoods.STORED_SWORDS] = 1; break;
-                case "byzantine:cataphract":
-                    expected[eGoods.STORED_MACES] = 1;
-                    expected[eGoods.STORED_METAL_ARMOUR] = 1;
-                    break;
-                case "byzantine:icon_bearer": expected[eGoods.STORED_SWORDS] = 1; break;
-                case "byzantine:fire_siphoner": expected[eGoods.STORED_PITCH_REFINED] = 1; break;
-                case "byzantine:varangian": break;
-                default: return false;
-            }
-            return paid.Count == expected.Count && expected.All(pair =>
-                paid.TryGetValue(pair.Key, out int amount) && amount == pair.Value);
         }
 
         public void Dispose()

@@ -42,7 +42,7 @@ namespace ByzantineUnits
         /// <summary>FUN_180193B80 pauses a path: +0xF2 = 5 and the state kept at +0x2C2, the high word
         /// of the Script Extender's N000000AB (DEC:228533-228534).</summary>
         internal const int PausedStateOffset = 0x2C2, PausedPath = 5;
-        /// <summary>The next unit on the same tile, the high word of N0000019A, as FUN_180193C20 walks
+        /// <summary>The next unit on the same tile, the high word of r_IsKilledByProjectile, as FUN_180193C20 walks
         /// the tile's units (DEC:228574-228583).</summary>
         internal const int NextOnTileOffset = 0x29E;
         private const int RedrawKind = 1;
@@ -390,7 +390,7 @@ namespace ByzantineUnits
             return false;
         }
 
-        private static int Owner(GameUnit* unit) => unit->r_ControllableForPlayerId | (unit->N00000569 << 8);
+        private static int Owner(GameUnit* unit) => unit->r_ControllableForPlayerId;
 
         private void Reset(int id, GameUnit* unit, string reason, string message)
         {

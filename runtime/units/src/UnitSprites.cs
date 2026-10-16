@@ -34,6 +34,8 @@ namespace ByzantineUnits
         private static readonly VariantArt[] artByVariant = new VariantArt[UnitCatalog.Variants.Length];
         private static VariantArt[] cataphractCoats;
         private static VariantArt[] cataphractGoldCoats;
+        private static VariantArt[] vanguardShields;
+        private static VariantArt VanguardArt(VariantArt fallback, int global) => vanguardShields == null || global <= 0 ? fallback : vanguardShields[placement.VanguardShieldFor(global)];
         private static readonly bool[] coveredFile = new bool[1024];
         private static readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private static readonly Dictionary<SpriteRenderer, Binding> bindings =
@@ -109,7 +111,7 @@ namespace ByzantineUnits
                 ? cataphractCoats[(int)appearance.Coat] : artByVariant[variant.Index];
 
         internal static void Install(ManualLogSource logSource, IEnumerable<VariantArt> art, UnitPlacement route,
-            VariantArt[] horseCoats = null, VariantArt[] goldCoats = null)
+            VariantArt[] horseCoats = null, VariantArt[] goldCoats = null, VariantArt[] shieldPatterns = null)
         {
             if (hook != null) throw new InvalidOperationException("The sprite hook is already installed.");
             log = logSource;
@@ -122,6 +124,9 @@ namespace ByzantineUnits
                 throw new ArgumentException("Cataphract gold atlases must contain all four exact variants.", nameof(goldCoats));
             cataphractCoats = horseCoats;
             cataphractGoldCoats = goldCoats;
+            if (shieldPatterns != null && (shieldPatterns.Length != 18 || Array.Exists(shieldPatterns, a => a == null || a.Variant.Key != "byzantine:vanguard")))
+                throw new ArgumentException("Vanguard requires nine exact paints on both approved shield shapes.", nameof(shieldPatterns));
+            vanguardShields = shieldPatterns;
             try
             {
                 foreach (VariantArt entry in art)
@@ -222,6 +227,7 @@ namespace ByzantineUnits
                 Array.Clear(artByVariant, 0, artByVariant.Length);
                 cataphractCoats = null;
                 cataphractGoldCoats = null;
+                vanguardShields = null;
                 Array.Clear(coveredFile, 0, coveredFile.Length);
                 bindings.Clear();
                 placement = null;
@@ -450,6 +456,7 @@ namespace ByzantineUnits
             CataphractAppearance drawnAppearance = new CataphractAppearance(
                 binding.DrawnCoat, binding.DrawnWeapon, binding.DrawnLamellar);
             VariantArt art = drawn == null ? null : ArtFor(drawn, drawnAppearance);
+            if (drawn?.Key == "byzantine:vanguard") art = VanguardArt(art, binding.DrawnGlobal);
             if (route == null || art == null) return false;
             CataphractAppearance liveAppearance;
             if (!route.TryReadTag(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
@@ -466,11 +473,15 @@ namespace ByzantineUnits
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
             if (live.Key == "byzantine:sentinel")
             {
+                int sentinelAimBand = route.SentinelAimBand(binding.UnitId, global, out bool sentinelHasTarget);
                 artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
-                    route.SentinelAimBand(binding.UnitId, global), global, false, art.HasFrameAt);
+                    sentinelAimBand, global, false, art.HasFrameAt);
                 artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
                     Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
                     facing, artSlot, art.HasFrameAt);
+                artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt, aiState);
             }
             if (live.Key == "byzantine:fire_siphoner")
             {
@@ -481,10 +492,10 @@ namespace ByzantineUnits
             }
             if (live.Key == "byzantine:vanguard")
                 artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
-                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt);
+                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt, Interlocked.Read(ref simulationTick));
             if (live.Key == "byzantine:cataphract")
                 artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
-            if (art.IdleClipLengths != null)
+            if (art.IdleClipLengths != null && !(live.Key == "byzantine:vanguard" && VanguardAnimation.IsCurrentIdle(artSlot)))
             {
                 int clipSlot = RelaxedIdle.ArtSlot(binding.Idle, live.IdleClips, art.IdleClipLengths, binding.Image - 1, owner);
                 if (clipSlot != binding.Image - 1) artSlot = clipSlot;
@@ -553,8 +564,10 @@ namespace ByzantineUnits
                     ? route.CataphractAppearanceFor(global)
                     : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
                 VariantArt art = ArtFor(variant, appearance);
+                if (variant.Key == "byzantine:vanguard") art = VanguardArt(art, ghost ? 0 : global);
                 if (art == null) return;
                 // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
+                int nativeState = aiState;
                 int slot = image - 1;
                 if (slot < 0 || slot >= art.Normal.Length) return;
                 // A tagged unit's celebrate can draw from another art slot (SlotRemap, gated on the
@@ -572,13 +585,21 @@ namespace ByzantineUnits
                     SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
                 if (variant.Key == "byzantine:sentinel")
                 {
+                    bool sentinelHasTarget = false;
+                    int sentinelAimBand = ghost || binding == null ? 0 :
+                        route.SentinelAimBand(binding.UnitId, global, out sentinelHasTarget);
                     artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
-                        ghost || binding == null ? 0 : route.SentinelAimBand(binding.UnitId, global),
-                        global, ghost, art.HasFrameAt);
+                        sentinelAimBand, global, ghost, art.HasFrameAt);
                     if (!ghost && binding != null)
+                    {
                         artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
                             Interlocked.Read(ref simulationTick), global, aiState, slot,
                             facing, artSlot, art.HasFrameAt);
+                        if (cheer) binding.SentinelRanged = default;
+                        else artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
+                            Interlocked.Read(ref simulationTick), global, aiState, slot,
+                            facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt, nativeState);
+                    }
                 }
                 if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
                 {
@@ -594,7 +615,7 @@ namespace ByzantineUnits
                 {
                     int vanguardCheer = cheerActive && VanguardAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
                     artSlot = VanguardAnimation.ArtSlot(slot, artSlot, aiState, facing,
-                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt);
+                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt, Interlocked.Read(ref simulationTick));
                     cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
                         artSlot <= VanguardAnimation.MaxSlot;
                 }
@@ -625,7 +646,7 @@ namespace ByzantineUnits
                     }
                     return;
                 }
-                if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" &&
+                if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" && variant.Key != "byzantine:sentinel" &&
                     artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
                     log.LogInfo($"{variant.DisplayName}: " + SlotRemap.Describe(file, aiState) +
                         $" request for {variant.File.Name} slot {slot} " +
@@ -656,11 +677,20 @@ namespace ByzantineUnits
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
                 if (binding != null)
                 {
-                    binding.Drawn = true; binding.DrawnVariant = variant;
+                    binding.Drawn = true; binding.DrawnVariant = variant; binding.DrawnGlobal = global;
                     binding.DrawnArtSlot = artSlot; binding.CheerDrawn = cheer;
                     binding.DrawnCoat = appearance.Coat;
                     binding.DrawnWeapon = appearance.Weapon;
                     binding.DrawnLamellar = appearance.Lamellar;
+                }
+                if (!ghost && !cheer && binding != null && variant.Key == "byzantine:sentinel")
+                {
+                    string diagnosticKey = SentinelRangedAnimation.DiagnosticKey(artSlot, nativeState, binding.SentinelRanged.Ready, slot);
+                    if (diagnosticKey != null && loggedOnce.Add(diagnosticKey))
+                    {
+                        route.SentinelAimBand(binding.UnitId, global, out bool sentinelTargetForDiagnostic);
+                        log.LogInfo($"{diagnosticKey}: first managed frame assigned (global {global}, nativeAI {nativeState}, effectiveAI {aiState}, native {slot}, art {artSlot}, direction {facing}, targetAlive {sentinelTargetForDiagnostic}); native cadence unchanged. Author game acceptance pending.");
+                    }
                 }
                 if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
                     log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
@@ -697,6 +727,7 @@ namespace ByzantineUnits
             internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
             internal bool Alternate, HasFrame, Drawn, CheerDrawn;
             internal HorseCoat DrawnCoat;
+            internal int DrawnGlobal;
             internal CataphractWeapon DrawnWeapon;
             internal CataphractLamellar DrawnLamellar;
             internal UnitVariant DrawnVariant;
@@ -705,6 +736,7 @@ namespace ByzantineUnits
             internal RelaxedIdle.State Idle;
             internal FireSiphonerAnimation.State FireAnimation;
             internal SentinelMeleeAnimation.State SentinelMelee;
+            internal SentinelRangedAnimation.State SentinelRanged;
         }
 
         private readonly struct RefreshRequest

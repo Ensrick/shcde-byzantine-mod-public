@@ -116,7 +116,7 @@ namespace ByzantineUnits
                 if (length < 1 || Math.Abs(args.SourceWorldTileX - x) > 16 || Math.Abs(args.SourceWorldTileY - y) > 16) return;
                 double height = source->r_HeightElevation + source->N0000006A + 30;
                 long tick = UnitSprites.SimulationTick;
-                var burst = new Burst(global, source->r_ControllableForPlayerId | (source->N00000569 << 8), tick,
+                var burst = new Burst(global, source->r_ControllableForPlayerId, tick,
                     x, y, height, dx / length, dy / length, (args.TargetElevation - height) / length);
                 SetGunAim(args.SourceUnitId, burst, (int)source->r_Direction);
                 burst.Target = source->r_RangedAttackTargetUnitId;
@@ -227,7 +227,7 @@ namespace ByzantineUnits
                                 " intended=" + intended + " hp_before=" + before + " hp_after=" + unit.r_CurrentHealth +
                                 " requested=" + FireStreamRule.DamagePerPulse + " hp_removed=" + applied +
                                 " burn_route=" + burns.LastStreamRoute + " applied_amount=" + burns.LastStreamAmount +
-                                " flags=" + ((ushort)unit.N0000019A));
+                                " flags=" + ((ushort)unit.r_IsKilledByProjectile));
                         }
                     }
                     IgniteReachedGround(b, age);
@@ -271,7 +271,7 @@ namespace ByzantineUnits
             reason = "identity/order/position_changed";
             if (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* source) || source == null ||
                 source->r_RangedAttackTargetUnitId != b.Target ||
-                (source->r_ControllableForPlayerId | (source->N00000569 << 8)) != b.Player ||
+                (source->r_ControllableForPlayerId) != b.Player ||
                 Math.Abs(source->r_CurrentWorldPositionX - b.X) > 2 || Math.Abs(source->r_CurrentWorldPositionY - b.Y) > 2) return false;
             double tx = source->r_LookAtWorldPositionX, ty = source->r_LookAtWorldPositionY, th = source->r_LookAtHeight + 30;
             if (b.Target > 0)
