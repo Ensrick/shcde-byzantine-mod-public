@@ -64,9 +64,10 @@ internal static class FireStreamChecks
         report(Math.Abs(FireStreamRule.SpriteScale - .9) < .000001 && FireStreamRule.RangeFine == 7 * 8,
             "Fire stream: 10% smaller sprite bounds and seven-tile contact range");
         string melee = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerMelee.cs"));
-        string art = File.ReadAllText(Path.Combine(units, "src", "UnitArt.cs"));
+        // The deferred loader (startup-art L6) builds the sprites now; it carries the Fire Siphoner scale.
+        string loader = File.ReadAllText(Path.Combine(units, "..", "startup-art-20261012", "UnitsLoader.cs"));
         string flames = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerFlames.cs"));
-        report(art.Contains("variant.Key == FireSiphonerFlames.Key ? FireStreamRule.SpriteScale : 1f") &&
+        report(loader.Contains("PixelsPerUnit = entry.PixelsPerUnit / (variant.Key == \"byzantine:fire_siphoner\" ? 0.9f : 1f)") &&
             flames.Contains("Speed = 40.0 / FireStreamRule.TravelTicks") && flames.Contains("Combat.TryGetAim(") &&
             flames.Split(new[] {"* FireStreamRule.SpriteScale"}, StringSplitOptions.None).Length == 3,
             "Fire stream: exact identity scale adjusts every sprite and both nozzle coordinates; flame travel also shorter");

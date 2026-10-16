@@ -97,7 +97,7 @@ internal static class Program
         catch (Exception ex) { Fail("info.json unreadable: " + ex.Message); }
         if (File.Exists(built))
         {
-            CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
+            CheckBuiltAssembly(built, new[] { managed, extender, core, Path.Combine(game, "BepInEx", "plugins", "ByzantineTeamHeraldry") }, version);
             CheckBalanceAbi(built);
         }
         else Fail("built plugin not found: " + built);
@@ -831,7 +831,7 @@ internal static class Program
             "Icon Bearer aura: sources are live units whose exact global ID is tagged as an Icon Bearer and that are still his carrier");
         Report(hook.Contains("NativeGuard.RequirePinnedDll(imageBase);") &&
                hook.Contains("NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256,") &&
-               hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
+               hook.Contains("if (!Enumerable.SequenceEqual(live, SiteBytes))") &&
                hook.Contains("(ulong)unit != record + UnitArrayOffset) { aura?.CountBurnRejected(); return; }") &&
                hook.Contains("FailureMode = TransactionFailureMode.RollbackAndThrow,") &&
                hook.Contains("Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX,") &&
