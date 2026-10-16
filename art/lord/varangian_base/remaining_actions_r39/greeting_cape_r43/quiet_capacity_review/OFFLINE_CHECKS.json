@@ -1,0 +1,36 @@
+{
+  "status": "PASS NARROW OFFLINE GATES AND ACTUAL READONLY FAILURE/PROCESS INVENTORY",
+  "time_utc": "2026-10-16T02:24:43.733350+00:00",
+  "checks": {
+    "status": "PASS BOUNDED SOURCE/GATE SELF CHECK ONLY",
+    "wrapper_sha256": "1798fec6de14c89cdb1057d5c39a45048c97f3c1aac0cbebe7cac8f887c6cd30",
+    "actual_transformed_host_sha256": "b316bdba17605b40ee2c25a77037e6be9f37f89440eb0773b4e4dbc4c607a78f",
+    "refused": [
+      "other_blender",
+      "low_memory",
+      "missing_failure_proof",
+      "inventory_error",
+      "expired1800s"
+    ],
+    "exact16gib_empty_process_boundary": true,
+    "actual_sustained_seconds": 60,
+    "native_wall_seconds": 1500,
+    "solve_work_seconds": 1200,
+    "live_reserve_gib": 2,
+    "cpu_threads": 2,
+    "Popen_calls": 0,
+    "actual_process_inventories": 0,
+    "native_launches": 0,
+    "limits": "Synthetic capacity/failure boundaries and actual transformed source compilation. Actual60s sampling/Toolhelp/native/cloth completion not run."
+  },
+  "parent_freeze_sha256": "355717075d1d51616560f67a4298c6b822838e0e68c052c8dc6fd906cb977372",
+  "failure_archive_files_verified": 17,
+  "source_and_prepared_bytes_unchanged": true,
+  "actual_readonly_toolhelp_snapshot": {
+    "success": true,
+    "blender_processes": []
+  },
+  "native_launches": 0,
+  "case_writes": 0,
+  "scope": "No-native synthetic gate/failure tests, actual frozen source/prepared/archive hashes and one read-only Windows Toolhelp snapshot. No sustained60s/pre-Popen/native run observed; existing queues/processes unchanged."
+}

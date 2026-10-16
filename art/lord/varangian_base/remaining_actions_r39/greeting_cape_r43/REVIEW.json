@@ -1,6 +1,6 @@
 {
   "schema": "lord_r43_cape_shoulder_review/1",
-  "status": "OPEN_COMPLETE_BAKE_PENDING_RESOURCE_QUEUE",
+  "status": "OPEN_QUIET_CAPACITY_QUEUE_COMPLETE_BAKE_PENDING",
   "date": "2026-10-15",
   "request": "Natural shoulder drape with the exact R42 body animation; complete three-angle preview.",
   "protected_body": {
@@ -40,7 +40,7 @@
   },
   "retry": {
     "policy": {
-      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\EXCLUSIVE_SOLVE_LAUNCH.json",
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\EXCLUSIVE_SOLVE_LAUNCH_memory_refused_20261016.json",
       "sha256": "4233a1201fbc770691269076e42fde9b28895d98290b48e8d6d381bf1eda99f8"
     },
     "entry_gib": 12,
@@ -49,7 +49,17 @@
     "native_work_limits_unchanged": true,
     "root_blender_jobs_parallelized": false,
     "other_jobs_controlled": false,
-    "state": "Fresh same-input solve queued or running; completion not claimed."
+    "state": "Second fresh solve REFUSED below2GiB live RAM at native510; no completed scene.",
+    "completion": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\dispatch_solve_memory_refused_exclusive_20261016\\COMPLETED.json",
+      "sha256": "bb3f5f327c7458579330cc39690e1be966f287835b405d3f4e4ebc7a92849315"
+    },
+    "archive": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\resource_failure_exclusive_r2\\AFTER_MOVE.json",
+      "sha256": "89aeb0a09fc2d8cb003cbe874154f1e47c207a408d9fd942f478fba2774c860f"
+    },
+    "minimum_available_ram_gib": 1.9997787475585938,
+    "elapsed_native_seconds": 893.1870000000054
   },
   "partial_opening_pose": {
     "snapshot": {
@@ -78,6 +88,10 @@
     {
       "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\exclusive_retry_peer\\REVIEW.json",
       "sha256": "784bc8e6e3d925b7db4fc0dda37d9e972b99d4be2ed786f07094dac15803ff69"
+    },
+    {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\exclusive_audit_peer\\REVIEW.json",
+      "sha256": "86fd827f19189da5e430ef03a5a3a48cd7caab10a835fee233d531ee9b2eaa8d"
     }
   ],
   "visual_observations": [
@@ -93,5 +107,21 @@
     "Finish fresh complete bake with original body hashes and native guards.",
     "Reopen/audit the saved result.",
     "Render/review complete front/rear/side action and recovery; present to author."
-  ]
+  ],
+  "next_capacity_condition": "No other Blender processes and at least16GiB available RAM sustained60s; fresh pre-Popen recheck. Wait only, never control another job. Same native solve from original fitted initial state; no body/physics/work-limit changes.",
+  "quiet_capacity_attempt": {
+    "policy": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\QUIET_CAPACITY_SOLVE_LAUNCH.json",
+      "sha256": "907ea45051fedf94fec75a25c34634dc64285d7c6a460af5b7744fe60d55fcf2"
+    },
+    "peer": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\quiet_capacity_peer\\REVIEW.json",
+      "sha256": "80c9225a5e1ee847168c33268010ce993a669c4901b94fd5b2b5aeba3c694fa2"
+    },
+    "entry_gib": 16,
+    "stable_seconds": 60,
+    "other_blender_processes_required": 0,
+    "pre_native_wait_seconds": 1800,
+    "state": "One bounded same-input fresh run queued; no complete action claimed."
+  }
 }

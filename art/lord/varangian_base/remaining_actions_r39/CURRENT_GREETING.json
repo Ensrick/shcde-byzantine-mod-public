@@ -90,11 +90,12 @@
   "pending_cape_correction": {
     "evidence": "greeting_cape_r43/REVIEW.json",
     "case": "greeting_cape_r43/CASE.json",
-    "state": "OPEN; no completed R43 scene or motion movie yet",
+    "state": "OPEN; two resource-stopped runs archived, one quiet-capacity fresh run queued; complete movie pending",
     "body_unchanged": true,
     "partial_opening_pose": {
       "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\Cape_after_warmup_three_angles.jpg",
       "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7"
-    }
+    },
+    "resource_policy": "No other Blender +16GiB sustained60s, freshcheck,1800s bounded prequeue; native/live bounds unchanged"
   }
 }

@@ -141,3 +141,30 @@ root and peer see the long front triangle gone. Small collar corners and a
 broad lower sheet remain visible caveats. This is a valid still-only diagnostic
 from a partial trial, not complete motion clearance. Its independent review is
 `45d2f9ed610dfab360392138200df327688ac4e0673378190273ed929984fe4c`.
+
+## Exclusive retry also refused: preserve and wait for quiet capacity
+
+The12GiB exclusive retry launched only one root Blender child. It reached
+native510 of673 before the retained-handle monitor observed1.99978GiB free
+and stopped its own process. Caller/native exit1,893.187s native wall time;
+source and freeze hashes remained unchanged. No completed scene was saved.
+The root had no concurrent native render or audit. Other machine demand was
+not isolated, so its exact cause is unknown; the observed failure is system
+available RAM below the unchanged2GiB reserve. Startup headroom alone did
+not ensure capacity throughout the action.
+
+Both mandatory failure-review guides were read again. All15 failed native
+and dispatcher files plus the original retry proof were inventoried, moved
+within verified owned roots to explicit `memory_refused_exclusive_20261016`
+archives and hash-verified after moving. Neither the valid prepared input nor
+the protected body was changed. The actual archive inventory is
+`D:/CodexArtWork/Lord_Greeting_Cape_R43/resource_failure_exclusive_r2/AFTER_MOVE.json`.
+
+A further run must wait for a genuinely quieter condition: no other Blender
+processes and16GiB available sustained60s, with both conditions checked again
+immediately before CreateProcess. This is a resource-only queue change, not
+a reason to weaken the live reserve, native deadlines, quality, body checks
+or cloth/contact checks. Keep all other work running, as the author requested.
+If those conditions do not arrive within the bounded queue, leave the task
+open rather than spend another interrupted bake or mislabel a partial sample
+as a complete preview. Full cloth state is not resumable from position banks.
