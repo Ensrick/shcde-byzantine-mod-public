@@ -30,6 +30,18 @@ its donor unit rather than the exact custom unit. This should display a current
 idle frame and facing for the armed custom unit, including Hoplite and Border
 Rider, without changing stock donor placement.
 
+Evidence 2026-10-15 (S1 `_work/selftest/run-20261015-193200`, harness b459436d, windowless): reproduced for all
+10 Byzantine kinds; the stock Skirmisher and Knight controls PASS. The editor hover reaches the engine (3-4
+`EngineInterface.PlaceMapperItem` hover calls per kind, constructingOnly) but `GameMap.processTestMap` gets no cursor
+record (case 5: 0). The preview is an unbound pooled `simpleSprite` (GeneralPool) that `SpriteMapping.SetBodySprite`
+paints with the donor's body sheet at image 1: Vanguard file 212 `body_skirmisher-0`, Sentinel 18 `body_archer-0`, Fire
+Siphoner 196 `body_arab_grenadier-0`, Cataphract 44 `body_knight-0`, Icon Bearer 209 `body_bedouin_healer-0`, Varangian
+danish_axe and sword_shield 42 `body_swordsman-0`, Border Rider 199 and 194 `body_horse_archer(_top)-0`, Hoplite 40
+`body_pikeman-0` (the controls show the same files). Varangian one_hand_axe drew no body paint in its 4 hover ticks.
+The Units/Preview ghost code changes only the case-5 cursor, which this path never uses, so the fix has to swap that
+pooled paint while a Byzantine tool is armed (it lands after the re-baseline, A1). Every hover also paints a pooled
+marker (file 172 image 261 `floats_new-260`); the probe lists it but does not judge it (f72afa38).
+
 ## Selected-unit identity (GitHub #64)
 
 The selected-unit bar and grouping currently conflate custom units that share
