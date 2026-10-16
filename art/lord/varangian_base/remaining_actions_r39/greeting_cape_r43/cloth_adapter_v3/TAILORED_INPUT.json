@@ -1,0 +1,22 @@
+{
+  "schema": "lord_r43_tailored_input_binding/3",
+  "input": {
+    "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/tailored_fit_r1/input.npz",
+    "sha256": "37ed6fb8c2fb1058f692dd1c60035234688b04c068186463ffb2344892355f51"
+  },
+  "report": {
+    "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/tailored_fit_r1/RESULTS.json",
+    "sha256": "bd04fa8ce44c9b2fa788d25f0760ee40fd2b174ef049b50d387f7c8ad2dc9a29"
+  },
+  "basis": "Actual written normalized pattern bytes are copied exactly. No native reserialization; only recomputed affine cape positions/targets are checked at original2e-7 tolerance. Every input byte and all non-affine/body fields stay exact.",
+  "sourcebody_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "status": "PROPOSED INITIAL ONLY; native full-shell/motion/author pending",
+  "normalized_pattern": {
+    "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r1/TAILORED_PATTERN.npz",
+    "sha256": "ac6356357ce21f4c54658ac3f1f00453b0794a8bf0dd9ba1d1b8a1a915be767d"
+  },
+  "normalization_origin_freeze": {
+    "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r1/FREEZE.json",
+    "sha256": "b877ab25bca1de05c91cfcaa2ee81a44eb7d10ce84778b7ab732ff3c93085f71"
+  }
+}

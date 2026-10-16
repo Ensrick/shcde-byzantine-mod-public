@@ -1,0 +1,45 @@
+{
+  "schema": "lord_r43_cape_attachment_trial/1",
+  "trial": "two_hard_front_collar_only",
+  "target_vertex_ids": [
+    5,
+    6,
+    23,
+    24,
+    25,
+    26,
+    42,
+    43
+  ],
+  "weights": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "hard_slots": [
+    0,
+    7
+  ],
+  "hard_vertex_ids": [
+    5,
+    43
+  ],
+  "released_vertex_ids": [
+    6,
+    23,
+    24,
+    25,
+    26,
+    42
+  ],
+  "hard_attachment_tolerance_m": 0.0001,
+  "initial_placement": "Exact recorded R42 review_positions[0], native120, sourcephase0; no projected or inflated coordinates.",
+  "rest_topology_uv_material": "Unchanged original approved pattern and R40 quiet profile",
+  "scope": "All eight reference goals remain measured; only two active hard bindings require exactattachment. No soft support, no newbone mapping.",
+  "status": "UNVALIDATED NATIVE TRIAL; author review required"
+}

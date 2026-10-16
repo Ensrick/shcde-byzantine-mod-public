@@ -25,10 +25,8 @@
     },
     {
       "action": "Greeting troops",
-      "state": "COMPLETE_THREE_ANGLE_REVIEW_DRAFT; AUTHOR_NATIVE_EXPORT_GAME_PENDING",
-      "owner": "lord_greeting_r42",
-      "candidate": "D:\\CodexArtBackups\\lord-varangian\\greeting_r42\\greeting_r42\\Lord_R39_greeting_r42_Cape.blend",
-      "candidate_sha256": "fac1ca8116a77e95a35fbbff6b62d674f01f335fa962cb442514d4c9b3950d26",
+      "state": "R43 CAPE CORRECTION OPEN; exact R42 body retained; actual initial entry passed; resource-stopped partial bake preserved; exclusive retry awaiting memory. Complete movie/author/export/game remain OPEN.",
+      "owner": "lord_greeting_cape_r43",
       "completed_actor_receipt": {
         "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\actor_v8_verify\\ACTOR.json",
         "sha256": "83bb445c037376525759b1b7cd9e3f3414f0891147d396500d91bf63ab3b36bc"
@@ -37,17 +35,24 @@
         "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\saved_motion_v3_links\\RESULTS.json",
         "sha256": "579f9d568d0a667e4f82c08d953eb316ab064834956d5c00036ca66e82590f73"
       },
-      "evidence": "greeting_r42/REVIEW.json",
-      "source_case": "greeting_r42/CASE.json",
-      "review_media": {
+      "evidence": "greeting_cape_r43/REVIEW.json",
+      "source_case": "greeting_cape_r43/CASE.json",
+      "author_accepted": false,
+      "export_ready": false,
+      "installed": false,
+      "historical_idle_suitable": "greeting_r41/REVIEW.json",
+      "historical_r42_review": "greeting_r42/REVIEW.json",
+      "historical_r42_candidate": "D:\\CodexArtBackups\\lord-varangian\\greeting_r42\\greeting_r42\\Lord_R39_greeting_r42_Cape.blend",
+      "historical_r42_candidate_sha256": "fac1ca8116a77e95a35fbbff6b62d674f01f335fa962cb442514d4c9b3950d26",
+      "historical_r42_media": {
         "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\final_caped_motion_v1_media\\Lord_Unarmed_Greeting_Three_Angles.mp4",
         "sha256": "41ff3c2b77680e3e0efca8510ea44729b3a1ac19579b2af55db2c6ba5169d4c7",
         "bytes": 704985
       },
-      "author_accepted": false,
-      "export_ready": false,
-      "installed": false,
-      "historical_idle_suitable": "greeting_r41/REVIEW.json"
+      "partial_opening_pose": {
+        "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\Cape_after_warmup_three_angles.jpg",
+        "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7"
+      }
     },
     {
       "action": "Building inspection and held rest",
@@ -148,7 +153,7 @@
     "native_lease": "No root native active or waiter after G56 closure."
   },
   "fresh_cape_preparation": "Calm/rest entry capture V3 reviewed after finaldeadline correction; offlineonly, nofactoryimport/geometrycapture/simulation. Sanitized exact21-original checkpoint67789e7337; native and peractionsolve/pixels remainpending.",
-  "current_focus": "R42 directed unarmed greeting complete for author review: hips/right shoulder look/palms up/right address/return/final right glance,7.2s; saved body and865 native arm phases checked; fresh cloak553samples,433integer body/self contacts and865linear replay checks; complete three-angle MP4. Preserve R41 as idle-suitable and R38/R40 approvals. Author/native timing/eight facings/sprites/export/game remain OPEN. See greeting_r42/REVIEW.json.",
+  "current_focus": "R43 cape shoulder fit OPEN; exact R42 greeting body retained and actual433 phases/static/entry gate pass. Three actual partial-bake opening views show improved drape, but no complete R43 scene/movie. Resource failure archived; exclusive12GiB same-input retry queued. Preserve prior approvals. See greeting_cape_r43/REVIEW.json.",
   "current_walk": "CURRENT_WALK.json",
   "combined_reel_rejected": {
     "path": "D:/CodexArtWork/Lord_Remaining_Actions_R39/media/review_reel_v1/Lord_R39_Completed_Body_Previews_Final.mp4",

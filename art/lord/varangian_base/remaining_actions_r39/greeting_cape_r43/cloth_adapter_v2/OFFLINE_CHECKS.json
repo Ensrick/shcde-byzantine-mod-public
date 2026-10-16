@@ -1,0 +1,43 @@
+{
+  "schema": "lord_r43_tailored_cape_offline_checks/1",
+  "status": "PASS NARROW SOURCE/HOST IMPORT, COMPILE, CLOCK AND SYNTHETIC ATTACHMENT CONTRACT ONLY",
+  "source_sha256": {
+    "attachment.py": "f80cc39ac974197cb45280ef4eb8aa7c8803f7c0aae3e211c0762c2331cea12e",
+    "audit_dispatch.py": "9d57e246464b4d9021ecccdf8dce70699bc7d9159343682b91014f3b299ac57f",
+    "case_common.py": "66151215acb6ef1cfba93cd508fdfb9525ba9f410dfabfc526c567bd05a6b510",
+    "check_offline.py": "f5b05dc20572c35736232ab71de9edac8d4708793171af59f633e24cf85849e5",
+    "dispatch.py": "6f1c28abae18e44e9a29b1e9ba72544d1f4bfac62699eea36aea2078311f58bf",
+    "make_initial_fit.py": "9deaf0431cbf03c7c2738382a5f62804712fa741230a92f494a3565b1a266760",
+    "native_bootstrap.py": "aeec7c2649480e2f9674373ffb004696963deb75c9729ac1a112e25ba208311c",
+    "prepare_case.py": "f997c62aff92d75d56276a1c9b6b0c99caef23ddf0e29181bf570f8309597b90",
+    "verify_model.py": "239ea9cd7e71658338c93892fb9b504425a4c38035a4e0cab9b2fc75b4a21e86"
+  },
+  "stage_source_sha256": {
+    "prepare": "2c92c073725c122f92cfe4bf107bc2221fc0a7e7b31805f77509afba17df453c",
+    "solve": "b5d2db14e7f8fde602af84f199118e4603e1a404677e1e7539f50d1134e6b3b7",
+    "saved_audit": "db8555649c154196142d54978495e41e2ab10487e8d99662b3e8be0a12b34c47"
+  },
+  "source_bindings_sha256": "40d0b4f64840dd5ddd9dcf1bc179805b532c1313b4a7e27c9afc68b5ebb16f22",
+  "reference_sha256": "d73fa9aefcfdc29bbba60085cd1b0adff2fad1319af879fc12ec1cbc578c4bf4",
+  "attachment_sha256": "cad16c077a1b458549e49724a6c0f7bb9883d63d7ae82af2bdeaf2a2e616ca34",
+  "original_eight_rigid_red": true,
+  "released_drift_recorded_not_hard_pass": true,
+  "actual_original_prepare_predicate_red": true,
+  "actual_corrected_prepare_predicate_green": true,
+  "prepare_predicate_negative_cases": 9,
+  "preserved_red_sha256": "ef93ac6e3e808fc1f03a6347663eb01f6c923c6adc7fa3359d49747e325f60f6",
+  "hard_drift_refused": true,
+  "actual_host_import_only": true,
+  "native_launches": 0,
+  "Blender_imports": 0,
+  "actual_cases_created": 0,
+  "native_samples_planned": 673,
+  "selected": [
+    240,
+    672
+  ],
+  "saved_integer_planned": 433,
+  "replay_half_integer_planned": 865,
+  "approved_quiet_profile_exact": true,
+  "limits": "Exact initial-fit artifact read only; no actual new source capture, shell gate, cloth solve, saved audit, resource completion or visual/author proof. Existing references were read and hashed only."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "lord_greeting_cape_r43_case/1",
+  "date": "2026-10-15",
+  "user_request": "Ok, fix the cape so it rests naturally over his shoulders. Keep the body animation as it is and show me another preview from a few angles.",
+  "baseline_commit": "cecfd83fe12077b282e66e686916326962c7fae0",
+  "body_source": "D:/CodexArtWork/Lord_Greeting_R42/actor_v7_keys_diagnostic/Lord_R42_Unarmed_Greeting_Diagnostic.blend",
+  "body_sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf",
+  "prior_caped_scene": "D:/CodexArtBackups/lord-varangian/greeting_r42/greeting_r42/Lord_R39_greeting_r42_Cape.blend",
+  "prior_caped_sha256": "fac1ca8116a77e95a35fbbff6b62d674f01f335fa962cb442514d4c9b3950d26",
+  "prior_video_sha256": "41ff3c2b77680e3e0efca8510ea44729b3a1ac19579b2af55db2c6ba5169d4c7",
+  "clock": {"frame_start": 0, "frame_end": 432, "fps": 60, "fps_base": 1},
+  "protected": ["All body mesh, armor, skin, UVs, materials, skeleton, constraints and actions", "Exact whole-body gesture, open-hand profile, neutral wrists and native limits", "Camera, lighting, team-colour appearance and action timing", "Original R42 sources and receipts"],
+  "allowed": ["Cape-only drape/placement, attachment region and cloth settings justified by actual diagnosis", "Fresh action-specific simulation and saved replay", "New complete multi-angle review media"],
+  "acceptance": ["Cape lies over shoulders without raised angular neckline or obvious tenting", "No garment tear, new clipping or body change throughout action and recovery", "Actual saved body phases match protected R42 source", "Full three-angle preview for author judgment"],
+  "author_accepted": false,
+  "export_ready": false,
+  "installed": false
+}

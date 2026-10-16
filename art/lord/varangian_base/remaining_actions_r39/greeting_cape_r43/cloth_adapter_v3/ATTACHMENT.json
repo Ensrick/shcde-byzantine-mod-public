@@ -1,0 +1,45 @@
+{
+  "schema": "lord_r43_cape_attachment_tailored_trial/2",
+  "trial": "two_hard_front_collar_only",
+  "target_vertex_ids": [
+    5,
+    6,
+    23,
+    24,
+    25,
+    26,
+    42,
+    43
+  ],
+  "weights": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "hard_slots": [
+    0,
+    7
+  ],
+  "hard_vertex_ids": [
+    5,
+    43
+  ],
+  "released_vertex_ids": [
+    6,
+    23,
+    24,
+    25,
+    26,
+    42
+  ],
+  "hard_attachment_tolerance_m": 0.0001,
+  "initial_placement": "Tailored initial world shape and consistent planar textile rest, bound by TAILORED_INPUT.json; not a projected native replay.",
+  "rest_topology_uv_material": "Tailored front-gore planar rest; same1413/2629 connectivity, UV corners, material, quiet profile and exact sourcebody.",
+  "scope": "All eight reference goals remain measured; only two active hard bindings require exactattachment. No soft support, no newbone mapping.",
+  "status": "UNVALIDATED NATIVE TRIAL; author review required"
+}

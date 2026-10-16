@@ -1,0 +1,38 @@
+{
+  "schema": "lord_r43_cape_offline_checks/1",
+  "status": "PASS NARROW SOURCE/HOST IMPORT, COMPILE, CLOCK AND SYNTHETIC ATTACHMENT CONTRACT ONLY",
+  "source_sha256": {
+    "attachment.py": "022a6a0a76ee1c9946426a0ffca31a00a9432e318c61eb1dcffb3925f538cdf8",
+    "audit_dispatch.py": "9d57e246464b4d9021ecccdf8dce70699bc7d9159343682b91014f3b299ac57f",
+    "case_common.py": "c3c30a4809c1b5a68163921f1f1764c7101d2ecd0375d1ab64d628a7c4befd80",
+    "check_offline.py": "60c829dcb2e02b67b1c880c9d35941dc9055e99529d6a6cea561124816152727",
+    "dispatch.py": "6f1c28abae18e44e9a29b1e9ba72544d1f4bfac62699eea36aea2078311f58bf",
+    "native_bootstrap.py": "aeec7c2649480e2f9674373ffb004696963deb75c9729ac1a112e25ba208311c",
+    "prepare_case.py": "5ec71b8bd2fce45d1bc71cb2bcb1ca2d5b10d4e7afb5898ea2b56a3d83474c10",
+    "verify_model.py": "239ea9cd7e71658338c93892fb9b504425a4c38035a4e0cab9b2fc75b4a21e86"
+  },
+  "stage_source_sha256": {
+    "prepare": "ccff3e66ca91d5e12bf880c5b545c18379b51520e2bb63c71df52a05651891a8",
+    "solve": "b5d2db14e7f8fde602af84f199118e4603e1a404677e1e7539f50d1134e6b3b7",
+    "saved_audit": "db8555649c154196142d54978495e41e2ab10487e8d99662b3e8be0a12b34c47"
+  },
+  "source_bindings_sha256": "40d0b4f64840dd5ddd9dcf1bc179805b532c1313b4a7e27c9afc68b5ebb16f22",
+  "reference_sha256": "d73fa9aefcfdc29bbba60085cd1b0adff2fad1319af879fc12ec1cbc578c4bf4",
+  "attachment_sha256": "82eb454278c1f402c0dcea5d5d9de35759967103f9c441d494d3b0dd1f603b4f",
+  "original_eight_rigid_red": true,
+  "released_drift_recorded_not_hard_pass": true,
+  "hard_drift_refused": true,
+  "actual_host_import_only": true,
+  "native_launches": 0,
+  "Blender_imports": 0,
+  "actual_cases_created": 0,
+  "native_samples_planned": 673,
+  "selected": [
+    240,
+    672
+  ],
+  "saved_integer_planned": 433,
+  "replay_half_integer_planned": 865,
+  "approved_quiet_profile_exact": true,
+  "limits": "No actual new source capture, shell gate, cloth solve, saved audit, resource completion or visual/author proof. Existing references were read and hashed only."
+}

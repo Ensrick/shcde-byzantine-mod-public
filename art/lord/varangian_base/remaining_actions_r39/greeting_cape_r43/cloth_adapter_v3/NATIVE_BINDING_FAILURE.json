@@ -1,0 +1,37 @@
+{
+  "schema": "lord_r43_native_pattern_binding_failure/1",
+  "status": "FAILED_NATIVE_ENTRY_PRESERVED; V3_BINDING_CORRECTION_UNRUN",
+  "stage": "Native contract dependency input authority before sourcebody capture or cloth preparation",
+  "failure": "Approved garment/input changed",
+  "actual_native_elapsed_seconds": 6.578,
+  "native_saves": 0,
+  "native_solves": 0,
+  "source_body_unchanged": true,
+  "refs": {
+    "failed_freeze": {
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r1/FREEZE.json",
+      "sha256": "b877ab25bca1de05c91cfcaa2ee81a44eb7d10ce84778b7ab732ff3c93085f71"
+    },
+    "failed_completion": {
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r1/dispatch_prepare/COMPLETED.json",
+      "sha256": "c626714324fb08963528592625f2aca1f188c3a1831ef33737d2e4ea4dc27ab2"
+    },
+    "failed_stderr": {
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/cloth_tailored_r1/dispatch_prepare/stderr.log",
+      "sha256": "5f33b36de3999a2c559eef0d66e4dde64cfa54c996a4b90d664bf28f6cf033ce"
+    },
+    "native_probe": {
+      "path": "D:/CodexArtWork/Lord_Greeting_Cape_R43/native_binding_probe_r1/RESULTS.json",
+      "sha256": "86388da3e12d065863870d2235475f36e93108c140596266e58f62a7ecf2c619"
+    }
+  },
+  "cause": {
+    "written_pattern_sha256": "ac6356357ce21f4c54658ac3f1f00453b0794a8bf0dd9ba1d1b8a1a915be767d",
+    "native_regenerated_sha256": "d1205e73985d7b8840331df587648a5ca6181551e18efe087476dc72d43b3ef5",
+    "changed_array": "positions",
+    "maximum_absolute_difference": 3.3306690738754696e-16,
+    "all_other_arrays_exact": true
+  },
+  "correction": "Copy exact SHA-bound written normalized pattern bytes; use original2e-7 tolerance only when validating recomputed cape affine positions/targets; all bytes, non-affine fields, body, guard and contact gates remain exact.",
+  "coverage": "Actual native RED and diagnostic probe; V3 native entry/shell/body/solve not yet run. No author acceptance."
+}

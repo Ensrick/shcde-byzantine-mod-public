@@ -1,0 +1,97 @@
+{
+  "schema": "lord_r43_cape_shoulder_review/1",
+  "status": "OPEN_COMPLETE_BAKE_PENDING_RESOURCE_QUEUE",
+  "date": "2026-10-15",
+  "request": "Natural shoulder drape with the exact R42 body animation; complete three-angle preview.",
+  "protected_body": {
+    "path": "D:/CodexArtWork/Lord_Greeting_R42/actor_v7_keys_diagnostic/Lord_R42_Unarmed_Greeting_Diagnostic.blend",
+    "sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf"
+  },
+  "clock": {
+    "frame_start": 0,
+    "frame_end": 432,
+    "fps": 60
+  },
+  "cape_change": "Intrinsic front-gore rest/initial shortening plus fitted clasp anchors; same topology/UV/material and quiet physics. Two hard pins, six released reference points.",
+  "actual_entry": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\prepared\\RESULTS.json",
+    "sha256": "62467873ee6589b60f31df05b84cb80d9e4ede9cc93e8109287cf1cff0e1f333"
+  },
+  "exact_body_phase_count": 433,
+  "body_phase_sha256": "5299b21f3dca04002fb967eeb2c01e01cb2b52b3a97f75d9a4593ed57b8f0ac8",
+  "static_sha256": "d32d77df15008cb46afd0c308aa3007e5028eb0c0ff692a778366f9e8efbbb02",
+  "frozen_input": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\FREEZE.json",
+    "sha256": "355717075d1d51616560f67a4298c6b822838e0e68c052c8dc6fd906cb977372"
+  },
+  "tailored_input": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\tailored_fit_r1\\input.npz",
+    "sha256": "37ed6fb8c2fb1058f692dd1c60035234688b04c068186463ffb2344892355f51"
+  },
+  "written_pattern_sha256": "ac6356357ce21f4c54658ac3f1f00453b0794a8bf0dd9ba1d1b8a1a915be767d",
+  "earlier_failures": {
+    "release_only": "Native c892 keyposes failed natural drape; original sources/receipts retained.",
+    "native_binding": "Actual3.33e-16 regenerated position discrepancy caused byte-hash refusal; v3 copies exact written input. Actual native preparation then passed.",
+    "resource": "Fresh solve stopped below2GiB after retained native420; no completed scene. All partial bytes archived and hash-verified."
+  },
+  "resource_archive": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\resource_failure_r2\\AFTER_MOVE.json",
+    "sha256": "368c407e8a277a4ba4cd530918606b3d2de65d56194b7b23ef2146ca4763ce27"
+  },
+  "retry": {
+    "policy": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\EXCLUSIVE_SOLVE_LAUNCH.json",
+      "sha256": "4233a1201fbc770691269076e42fde9b28895d98290b48e8d6d381bf1eda99f8"
+    },
+    "entry_gib": 12,
+    "stable_seconds": 15,
+    "pre_native_wait_seconds": 1800,
+    "native_work_limits_unchanged": true,
+    "root_blender_jobs_parallelized": false,
+    "other_jobs_controlled": false,
+    "state": "Fresh same-input solve queued or running; completion not claimed."
+  },
+  "partial_opening_pose": {
+    "snapshot": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_snapshot_r2\\input.npz",
+      "sha256": "f837ef59488578ede8b8f2857b1d62542132d0fe78558c021595b907f589cee9"
+    },
+    "render": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\RENDER.json",
+      "sha256": "07b98d73020ef60b8aab56eec2c563462f76c4628b54975896b0c85d1b994fe2"
+    },
+    "preview": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\Cape_after_warmup_three_angles.jpg",
+      "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7"
+    },
+    "peer": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\native240_preview_r2_peer\\REVIEW.json",
+      "sha256": "45d2f9ed610dfab360392138200df327688ac4e0673378190273ed929984fe4c"
+    },
+    "scope": "Actual native240 opening pose from the interrupted trial only; all three original images inspected. Not complete motion or saved clearance."
+  },
+  "independent_reviews": [
+    {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\v3_peer\\REVIEW.json",
+      "sha256": "d5c3d055b591cc7718dd1e93a2067cb273f3c08530d062bfe7c187317ed9e655"
+    },
+    {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\reviews\\exclusive_retry_peer\\REVIEW.json",
+      "sha256": "784bc8e6e3d925b7db4fc0dda37d9e972b99d4be2ed786f07094dac15803ff69"
+    }
+  ],
+  "visual_observations": [
+    "Long floating front triangle is gone in the opening-pose snapshot; mantle rests much closer to shoulder/chest armor.",
+    "Small turned collar edges and broad lower cape remain for full-motion review."
+  ],
+  "candidate": null,
+  "complete_motion_media": null,
+  "author_accepted": false,
+  "export_ready": false,
+  "installed": false,
+  "next": [
+    "Finish fresh complete bake with original body hashes and native guards.",
+    "Reopen/audit the saved result.",
+    "Render/review complete front/rear/side action and recovery; present to author."
+  ]
+}

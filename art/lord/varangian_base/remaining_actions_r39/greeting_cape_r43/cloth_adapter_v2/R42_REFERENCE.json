@@ -1,0 +1,46 @@
+{
+  "schema": "lord_r43_exact_r42_cape_reference/1",
+  "scope": "Immutable sourcebody/static/phase and phase-zero cape placement references; prior cape remains visually unaccepted.",
+  "files": {
+    "binding": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/ACTOR_BINDING.json",
+      "sha256": "8bf26e32fc27518f4e7d8c2f9137d59b59c67700674f815a3bdfb8feb2140c0d"
+    },
+    "actor": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/ACTOR.json",
+      "sha256": "3edb618cf78d59c0b5c3e69bc465f74a3390b7e03a9012d2cef4459de4383b14"
+    },
+    "phases": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/prepared/ACTOR_PHASES.json",
+      "sha256": "5299b21f3dca04002fb967eeb2c01e01cb2b52b3a97f75d9a4593ed57b8f0ac8"
+    },
+    "static": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/prepared/STATIC_SIGNATURE.json",
+      "sha256": "d32d77df15008cb46afd0c308aa3007e5028eb0c0ff692a778366f9e8efbbb02"
+    },
+    "prepared_input": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/prepared/input.npz",
+      "sha256": "37bb1f42933925e5b0128cb21d63de54d7081739f84e5c13002e606208f1ec2b"
+    },
+    "solve_freeze": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/dispatch_solve/SOLVE_FREEZE.json",
+      "sha256": "9b50d19ff010f98bab4a6a9f60486d317b925e31499103760558544221488819"
+    },
+    "audit": {
+      "path": "D:/CodexArtWork/Lord_Greeting_R42/cloth/cloth_r1/saved_audit/RESULTS.json",
+      "sha256": "75465d9ed4d50d67d3f5b1475c58e1c56dd2aeda8853d01474af588286c78e36"
+    },
+    "build": {
+      "path": "D:/CodexArtBackups/lord-varangian/greeting_r42/greeting_r42/RESULTS.json",
+      "sha256": "911c367e6390c51cbb0605c594f1c1aa65fe1ca6c7fd346b0b57b1c0948c9994"
+    },
+    "raw": {
+      "path": "D:/CodexArtBackups/lord-varangian/greeting_r42/greeting_r42/native_samples.npz",
+      "sha256": "445d9f587fec73ee885d07e71a240865b248027d656b28909ac35af819e4afa6"
+    },
+    "candidate": {
+      "path": "D:/CodexArtBackups/lord-varangian/greeting_r42/greeting_r42/Lord_R39_greeting_r42_Cape.blend",
+      "sha256": "fac1ca8116a77e95a35fbbff6b62d674f01f335fa962cb442514d4c9b3950d26"
+    }
+  }
+}

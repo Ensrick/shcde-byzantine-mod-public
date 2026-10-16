@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_current/1",
   "template": true,
-  "status": "COMPLETE_THREE_ANGLE_REVIEW_DRAFT; AUTHOR_NATIVE_EXPORT_GAME_PENDING",
+  "status": "R42_BODY_RETAINED; R43_CAPE_CORRECTION_OPEN",
   "selection_enabled": false,
   "runtime_selection_enabled": false,
   "action_id": "greeting_r42",
@@ -86,5 +86,15 @@
     "No continuous or half-body/coplanar/containment cloth certificate.",
     "Native48-pose/five-order timing, eight facings, sprites and game integration remain open."
   ],
-  "updated_utc": "2026-10-15T22:19:20.497707+00:00"
+  "updated_utc": "2026-10-15T22:19:20.497707+00:00",
+  "pending_cape_correction": {
+    "evidence": "greeting_cape_r43/REVIEW.json",
+    "case": "greeting_cape_r43/CASE.json",
+    "state": "OPEN; no completed R43 scene or motion movie yet",
+    "body_unchanged": true,
+    "partial_opening_pose": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\Cape_after_warmup_three_angles.jpg",
+      "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7"
+    }
+  }
 }
