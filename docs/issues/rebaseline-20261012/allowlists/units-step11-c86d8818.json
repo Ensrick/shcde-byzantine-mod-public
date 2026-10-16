@@ -12,6 +12,12 @@
   "entries": [
     {
       "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.68.0 set by the fire graft"
+    },
+    {
+      "member": "A:assembly",
       "kind": "custom-attribute",
       "class": "A1",
       "reason": "AssemblyInformationalVersion 0.1.66: only the +<source revision> suffix differs"
