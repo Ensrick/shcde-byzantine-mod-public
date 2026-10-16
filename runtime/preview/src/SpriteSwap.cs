@@ -707,9 +707,9 @@ namespace ByzantinePreview
                     SpriteRenderer restored = pair.Key;
                     Sprite original = pair.Value.Sprite;
                     restored.sprite = SpriteArtwork.Resolve(restored.color, original);
-                    SpriteRenderer layer = pair.Key;
+                    Renderer layer = pair.Key;
                     layer.sharedMaterial = pair.Value.Material;
-                    StandingPreview.Apply(layer);
+                    StandingPreview.Apply((SpriteRenderer)layer);
                 }
                 catch (Exception ex) { LogFailure("Border Rider editor ghost release", ex); }
             }
