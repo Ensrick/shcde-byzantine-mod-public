@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="PluginFixture.cs" />
+    <Compile Include="..\..\hoplite-balance\checks\EngineFixture.cs" Link="EngineFixture.cs" />
+    <Compile Include="..\..\shared\ExactUnitStatsRuntime.cs" Link="ExactUnitStatsRuntime.cs" />
+    <Compile Include="..\..\shared\ProjectileDamageRatio.cs" Link="ProjectileDamageRatio.cs" />
+    <Compile Include="..\..\stats\ExactProjectileRules.cs" Link="ExactProjectileRules.cs" />
+    <Compile Include="..\..\stats\ExactAttackerProjectileRuntime.cs" Link="ExactAttackerProjectileRuntime.cs" />
+    <Compile Include="..\src\RosterIdentity.cs" Link="RosterIdentity.cs" />
+    <Compile Include="..\src\RosterBalancePlugin.cs" Link="RosterBalancePlugin.cs" />
+  </ItemGroup>
+</Project>
