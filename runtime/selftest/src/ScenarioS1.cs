@@ -8,7 +8,11 @@
 //      profile (BZSTAT kind=profile): configured native/target HP and speed per exact key, the live carrier
 //      defaults, the approved HP, the RosterBalance config switches, and the reference defaults (Crossbowman,
 //      Spearman, Knight, Horse Archer).
-//   2. Places, one per settle window, all for editor player 1, on tiles around the game tile at the
+//   2. Waits (at most LandscapeWaitSeconds) for Landscape themes' deferred art load when that plugin is loaded: it
+//      starts 6-8 s after the editor map and holds the main thread about 7 s (ground atlas, 4144 tree frames, olive
+//      frames); run-20261015-193200 and -212710 had it inside the stock Crossbowman windows, so PERF-02 saw a 7 s
+//      stock frame and could not judge. The signal is its LPD snapshot line with "loading=0" and "art_loaded=1".
+//   3. Places, one per settle window, all for editor player 1, on tiles around the game tile at the
 //      screen centre (GameMap.ScreenCentreTileX/Y: the Byzantine units on the nearest tiles, so they are drawn and
 //      their art is realized, as under the author's mouse):
 //        stock references first (3 each): Crossbowman, Spearman, Skirmisher, Archer, Healer (Bedouin, the Icon
@@ -38,15 +42,15 @@
 //      owning assembly (ByzantineStartupArt.DeferredArt.GetStatistics deltas: pages and sprites realized,
 //      decodes, file reads; the "startup-art|stage=page-realized" notices stop after 16 per assembly) and
 //      whether each created unit is rendered (SE IsRendered).
-//   3. Reads every placed unit back right after the placements and again after up to 200 simulation ticks:
+//   4. Reads every placed unit back right after the placements and again after up to 200 simulation ticks:
 //      global id, carrier, owner, exact Byzantine key (Units identity record / Preview identity readers), max and
 //      current HP, r_CurrentSpeed (+0x348), r_CurrentSpeed2 (+0x346), r_SpeedBonus (+0x2BA), r_AIState (+0x2BC),
 //      r_PathPlanStateBitFlags, and the unnamed +0x2B8 (ushort) and +0x408 (byte, walk flag in the carrier notes).
 //      The offsets are verified at run time against the installed SE GameUnit layout (Marshal.OffsetOf of the
 //      named fields, size 1168); if they differ every speed field is SKIP.
-//   4. Placement preview (#2): EditorGhostProbe.cs hovers each armed kind over one tile (no click) and checks that
+//   5. Placement preview (#2): EditorGhostProbe.cs hovers each armed kind over one tile (no click) and checks that
 //      the preview under the mouse shows the unit's own art, not the donor's stock sprite (optional checks).
-//   5. Checks. HP: the APPROVED value (profile Hp), not merely the writer's ratio; the live carrier default must
+//   6. Checks. HP: the APPROVED value (profile Hp), not merely the writer's ratio; the live carrier default must
 //      equal the profile's NativeHp (otherwise the writer's ratio lands on an unapproved value); with the roster's
 //      [General] Enabled or [Profile] Health off the stock default is expected. PERF-02 (limit -byz-stall-ms,
 //      default 100 ms): PASS only when every Byzantine kind's art path demonstrably ran (pages/sprites realized or
@@ -72,7 +76,7 @@ namespace ByzantineSelfTest
 {
     internal sealed unsafe class ScenarioS1
     {
-        private enum Phase { Bind, Place, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Ghost, Checks, Done }
+        private enum Phase { Bind, Quiesce, Place, OpenTab, WaitTab, Settle, ReadbackA, WaitTicks, ReadbackB, Ghost, Checks, Done }
 
         internal const string CheckPerf02 = "S1 PERF-02 placement stall [batch-mode subset]";
         internal const string CheckTab = "S1 Byzantine editor tab opens through its Click handler";
@@ -84,6 +88,10 @@ namespace ByzantineSelfTest
         private const int SettleMinFrames = 15;
         private const int SettleQuietFrames = 5;
         private const float SettleMaxSeconds = 6f;
+        private const float LandscapeWaitSeconds = 45f;
+        private const float LandscapeMarginSeconds = 0.5f;
+        private const string LandscapeGuid = "LandscapeThemes";
+        private const string LandscapeSource = "Landscape themes";
         private const float TabWaitSeconds = 3f;
         private const int WaitTicks = 200;
         private const float WaitTicksSeconds = 30f;
@@ -125,6 +133,9 @@ namespace ByzantineSelfTest
         private string _layoutDetail;
         private int _ticksAtFirstPlacement = -1, _ticksAtB, _waitTicks0;
         private float _waitStart, _tabStart;
+        private float _quiesceStart = -1f, _landscapeReadyAt = -1f;
+        private long _quiesceSeq;
+        private string _landscapeReadyUtc;
         // Keyed by the created unit, not its slot: a slot freed by a dead unit is reused by a later placement
         // (run-20261014-112630: #26 Swordsman got slot 8 of the dead #7 Skirmisher), so slot keys overwrote each other.
         private readonly Dictionary<CreatedUnit, Readback> _a = new Dictionary<CreatedUnit, Readback>();
@@ -150,7 +161,12 @@ namespace ByzantineSelfTest
                 {
                     case Phase.Bind:
                         Bind();
-                        _phase = _plan.Count > 0 ? Phase.Place : Phase.Checks;
+                        _phase = _plan.Count > 0 ? Phase.Quiesce : Phase.Checks;
+                        return false;
+
+                    case Phase.Quiesce:
+                        if (!Quiet(now)) return false;
+                        _phase = Phase.Place;
                         return false;
 
                     case Phase.Place:
@@ -470,6 +486,37 @@ namespace ByzantineSelfTest
 
         private static int FrameCount() { SelfTestDriver.FramesSince(int.MaxValue, out int next); return next; }
         private static int GapCount() { SelfTestDriver.GapsSince(int.MaxValue, out int next); return next; }
+
+        /// <summary>True once no known deferred loader would land in the placement windows (see WHAT IT DOES 2).</summary>
+        private bool Quiet(float now)
+        {
+            bool landscape = BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue(LandscapeGuid, out var info) && info != null;
+            if (!landscape) return true;
+            if (_quiesceStart < 0) _quiesceStart = now;
+            if (_landscapeReadyAt < 0)
+            {
+                foreach (var l in _run.Capture.Lines(_quiesceSeq))
+                {
+                    _quiesceSeq = Math.Max(_quiesceSeq, l.Seq);
+                    if (l.Source == LandscapeSource && l.Text != null && l.Text.IndexOf("stage=snapshot", StringComparison.Ordinal) >= 0 &&
+                        l.Text.IndexOf("loading=0", StringComparison.Ordinal) >= 0 && l.Text.IndexOf("art_loaded=1", StringComparison.Ordinal) >= 0)
+                    {
+                        _landscapeReadyAt = now;
+                        _landscapeReadyUtc = l.Utc;
+                        break;
+                    }
+                }
+            }
+            if (_landscapeReadyAt >= 0)
+            {
+                if (now - _landscapeReadyAt < LandscapeMarginSeconds) return false;
+                Ev.Note($"Waited {now - _quiesceStart:0.0} s before the first placement for Landscape themes' deferred art load (snapshot loading=0 art_loaded=1 at {_landscapeReadyUtc}), so its main-thread load stays out of the PERF-02 windows");
+                return true;
+            }
+            if (now - _quiesceStart < LandscapeWaitSeconds) return false;
+            Ev.Note($"Landscape themes is loaded but logged no art_loaded=1 snapshot in {LandscapeWaitSeconds:0} s; placing anyway, so its deferred art load (about 7 s on the main thread) may fall inside a PERF-02 window");
+            return true;
+        }
 
         private bool Settled(float now)
         {

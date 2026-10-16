@@ -113,6 +113,10 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
     Byzantine windows FAIL; a stock baseline itself over the limit makes the check SKIP (inconclusive) unless a
     Byzantine window exceeds it by more than the limit (FAIL). The worst stock and Byzantine windows are printed
     side by side.
+    Before the first placement S1 waits (at most 45 s) for Landscape themes' deferred art load when that plugin is
+    loaded (its LPD snapshot line with `loading=0 art_loaded=1`): the load starts 6-8 s after the editor map, holds
+    the main thread about 7 s (ground atlas, 4144 tree frames, olive frames), and fell inside the stock Crossbowman
+    windows of run-20261015-193200 and run-20261015-212710, making both PERF-02 checks SKIP. The wait is a NOTE.
   - **Identity**: a stock unit "stays stock" only when every Byzantine identity reader that could claim its
     carrier is bound (Units `TryReadTag` and both Preview readers); otherwise SKIP naming the missing reader.
   - Speed outcome (travel) is an optional SKIP: S1 orders no movement (S2 measures it).
