@@ -1,0 +1,192 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantinePreview",
+  "baselineSha256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+  "notes": "The Preview source (docs/issues/rebaseline-20261012/PLAN.md, steps 16-21) against the installed 4f4908f8. Per-layer gates: docs/issues/rebaseline-20261012/allowlists (steps 19 and 20 gated together here: the shared DeferredArt.cs carries both).",
+  "versions": [
+    {
+      "from": "0.1.12",
+      "to": "0.1.13"
+    },
+    {
+      "from": "0.1.10",
+      "to": "0.1.13"
+    },
+    {
+      "from": "0.1.8",
+      "to": "0.1.13"
+    }
+  ],
+  "dependencyVersions": [
+    {
+      "name": "SHCDESE",
+      "from": "2.14.0.0",
+      "to": "2.14.1.0"
+    },
+    {
+      "name": "BepInEx",
+      "from": "5.4.23.4",
+      "to": "5.4.23.5"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.10.0 installed (heraldry graft); source 0.1.13"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "FileVersion/InformationalVersion 0.1.10 installed (heraldry graft); source 0.1.13"
+    },
+    {
+      "member": "R:BepInEx",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.1.8 was built against BepInEx 5.4.23.4; the source build references the installed 5.4.23.5"
+    },
+    {
+      "member": "R:SHCDESE",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "AbiMigrate kept the SHCDESE 2.14.0.0 reference; the source build references the installed 2.14.1.0"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.BorderRiderPlacement::IsLocalVoiceIdentity(System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.ByzantineVoiceBridge::FirstSelectedLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "9ad2f268659527bca20d02cc56832ae5655cb8672db0f2dad6003deec8b612ed"
+    },
+    {
+      "member": "F:UnityEngine.Material[] ByzantinePreview.FrameArt::<ChopMaterials>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "F:UnityEngine.Sprite ByzantinePreview.FrameArt::<Sprite>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "M:UnityEngine.Material[] ByzantinePreview.FrameArt::get_ChopMaterials()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:UnityEngine.Sprite ByzantinePreview.FrameArt::get_Sprite()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.HopliteAudioRuntime::IsExactLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.HopliteAudioRuntime::ResolveSpeaker()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "fa951d226bfe1398987838859a2af282b299f3a153c8291cb70f51a1661b8b22"
+    },
+    {
+      "member": "T:ByzantinePreview.PreviewPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.12 installed (startup-hash transform); source 0.1.13"
+    },
+    {
+      "member": "F:System.String ByzantinePreview.PreviewPlugin::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "Version const 0.1.8 installed (the waiting line); source 0.1.13"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.PreviewPlugin::Awake()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "the Version const inlined into the waiting log literal"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::ReleaseBorderRiderGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them with locals"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::ReleaseHopliteGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them with locals"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them with locals"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DeferredArt",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Preview-internal FrameArt/FileArt (CS0050 if public)"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DemandLoader",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Preview-internal FrameArt/FileArt (CS0050 if public)"
+    },
+    {
+      "member": "T:ByzantineStartupHash.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupHash.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced CompilerMetadata attribute type"
+    },
+    {
+      "member": "S:\"Byzantine animation preview 0.1.8 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "inlined version literal"
+    },
+    {
+      "member": "S:\"Byzantine animation preview 0.1.13 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "inlined version literal"
+    }
+  ]
+}
