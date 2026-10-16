@@ -1,0 +1,76 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantinePreview",
+  "baselineSha256": "3655b786b7e903e75d471c35f2b2dbb4787428a950478a12b78dd20e5a24798c",
+  "notes": "Re-baseline step 16 (PLAN.md): the spear_audio_r4 snapshot source plus the SE 2.14 port against 3655b786 (0.1.8.1, AbiMigrate of df7f7031; copy from _work/audio-audit-2026-10-08/installed-snapshot).",
+  "versions": [
+    {
+      "from": "0.1.8.1",
+      "to": "0.1.8"
+    }
+  ],
+  "dependencyVersions": [
+    {
+      "name": "SHCDESE",
+      "from": "2.14.0.0",
+      "to": "2.14.1.0"
+    },
+    {
+      "name": "BepInEx",
+      "from": "5.4.23.4",
+      "to": "5.4.23.5"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "InformationalVersion 0.1.8: only the +<source revision> suffix differs"
+    },
+    {
+      "member": "R:BepInEx",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.1.8 was built against BepInEx 5.4.23.4; the source build references the installed 5.4.23.5"
+    },
+    {
+      "member": "R:SHCDESE",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "AbiMigrate kept the SHCDESE 2.14.0.0 reference; the source build references the installed 2.14.1.0"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.BorderRiderPlacement::IsLocalVoiceIdentity(System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.ByzantineVoiceBridge::FirstSelectedLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "9ad2f268659527bca20d02cc56832ae5655cb8672db0f2dad6003deec8b612ed"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.HopliteAudioRuntime::IsExactLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.HopliteAudioRuntime::ResolveSpeaker()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "fa951d226bfe1398987838859a2af282b299f3a153c8291cb70f51a1661b8b22"
+    },
+    {
+      "member": "T:ByzantinePreview.PreviewPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AbiMigrate set the BepInPlugin version to 0.1.8.1"
+    }
+  ]
+}
