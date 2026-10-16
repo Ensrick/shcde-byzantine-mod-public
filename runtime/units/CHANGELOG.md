@@ -1,5 +1,9 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.72 source re-baseline (2026-10-16, not installed)
+
+- runtime/units/src now rebuilds the installed 0.1.71 (178aedb3) from committed source: the r135 compile base plus every IL layer folded in as C# (quiet recipe, R80 dig selector, r139 Vanguard gait, F-07 fire planner, team heraldry, deferred art, BCrypt hash). ParityGate G1 PASS against each archived intermediate and 178aedb3 (docs/issues/rebaseline-20261012/allowlists, runtime/units/parity-allowlist.json); AbiCheck PASS, 0 warnings. One version everywhere: BepInPlugin, the Version const (the startup line said 0.1.68), assembly, file and informational version and info.json were 0.1.71/0.1.68/0.1.69. No behaviour change; installing it needs the author's go.
+
 ## 0.1.69 standing color test (2026-10-12)
 
 - Install exact installed0.1.68 managed art callbacks for the author-selected R3 standing/idle test from b2764241ce0b. Preserve the Fire planner, Vanguard gait, all other compiled gameplay/audio and all original art. Add bounded Sentinel arrow-death final-assignment observations. Whole native ABI PASS29/8 pre-existing warnings; author color verdict and death diagnosis pending.
