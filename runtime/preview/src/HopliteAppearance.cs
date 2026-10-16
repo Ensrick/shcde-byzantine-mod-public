@@ -23,7 +23,8 @@ namespace ByzantinePreview
         {
             if (global <= 0) throw new ArgumentOutOfRangeException(nameof(global));
             uint id = (uint)global;
-            int pattern = (int)(Mix(id ^ 0x53484945u) % (uint)Patterns.Length);
+            // Hoplite R50 (9fd6e0f7): the plain pattern (index 0) is never chosen.
+            int pattern = 1 + (int)(Mix(id ^ 0x53484945u) % (uint)(Patterns.Length - 1));
             int beard = (int)(Mix(id ^ 0x42454152u) & 1u);
             return pattern * 2 + beard;
         }

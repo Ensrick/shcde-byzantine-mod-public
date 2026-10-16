@@ -50,7 +50,7 @@ namespace ByzantinePreview
         internal static readonly CarrierFile HopliteRestFile =
             new CarrierFile("body_pikeman_rest", "GM_BODY_PIKEMAN", 40, HopliteRestSequence.TotalSlots - 1);
         internal static readonly CarrierFile HopliteDigFile =
-            new CarrierFile("body_pikeman_dig", "GM_BODY_PIKEMAN", 40, HopliteDigSequence.TotalSlots - 1);
+            new CarrierFile("body_pikeman_dig", "GM_BODY_PIKEMAN", 40, 479); // Hoplite R50: dense 480-frame dig atlas
         internal static readonly CarrierFile HopliteLadderFile =
             new CarrierFile("body_pikeman_ladder", "GM_BODY_PIKEMAN", 40, HopliteLadderSequence.TotalSlots - 1);
 

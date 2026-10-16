@@ -259,8 +259,45 @@ namespace ByzantinePreview
         }
 
         /// <summary>Repaint held poses when saved identities or the temporary victory phase change.</summary>
+        // Hoplite R50 (9fd6e0f7): the dig slot comes from the unit's own dig state and native substep.
+        private static bool TryDigSlot(int nativeSlot, bool exact, bool alternate,
+            out int slot, Binding binding)
+        {
+            slot = -1;
+            if (!exact || alternate || hoplites == null || binding == null ||
+                nativeSlot < 482 || nativeSlot > 601) return false;
+            if (!hoplites.TryReadDig(binding.UnitId, binding.Global,
+                out int state, out _, out _, out int substep)) return false;
+            return HopliteDigSequence.DenseSlot(nativeSlot, state, substep, exact, alternate, out slot);
+        }
+
+        // Hoplite R50: repaint renderers that show or may show the private dig track every frame.
+        private static void RefreshDigTrack()
+        {
+            if (hopliteDigArt == null || hoplites == null) return;
+            pendingRefresh.Clear(); staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                SpriteRenderer renderer = pair.Key; Binding b = pair.Value;
+                if (renderer == null) { staleBindings.Add(renderer); continue; }
+                if (!b.HasFrame || b.File != 40) continue;
+                int native = b.Image - 1;
+                if (b.PreviewingDig || b.WasHoplite && native >= 482 && native <= 601)
+                    pendingRefresh.Add(new RefreshRequest(renderer, b));
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest r in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(r.Renderer, r.File, r.Image, r.Colour,
+                    r.Alternate, r.ChopFeet, r.Transparency); }
+                catch (Exception ex) { LogFailure("private dig track", ex); }
+            }
+            pendingRefresh.Clear(); staleBindings.Clear();
+        }
+
         internal static void Refresh()
         {
+            RefreshDigTrack();
             RefreshLords();
             RefreshBorderRiders();
             if (hoplites == null) return;
@@ -862,8 +899,8 @@ namespace ByzantinePreview
                 }
                 if (!ghost && file == 40 && art.Unit.Name == "Hoplite" && hopliteDigArt != null &&
                     bindings.TryGetValue(renderer, out Binding digBinding) &&
-                    HopliteDigSequence.TrySlot(slots.NativeSlot, digBinding.WasHoplite,
-                        alternateFrame, out int digSlot))
+                    TryDigSlot(slots.NativeSlot, digBinding.WasHoplite,
+                        alternateFrame, out int digSlot, digBinding))
                 {
                     FrameArt digFrame = digTrack.Normal[digSlot];
                     if (digFrame != null) { frame = digFrame; previewDig = true; }

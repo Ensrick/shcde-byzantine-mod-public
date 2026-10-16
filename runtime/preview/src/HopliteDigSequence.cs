@@ -27,15 +27,29 @@ namespace ByzantinePreview
         /// <summary>Every private slot 0..119 must exist exactly once as a normal frame.</summary>
         internal static bool IsCompleteAtlas(IReadOnlyList<FrameEntry> frames)
         {
-            if (frames == null || frames.Count != TotalSlots) return false;
-            var seen = new bool[TotalSlots];
+            if (frames == null || frames.Count != 480) return false;
+            var seen = new bool[480];
             foreach (FrameEntry frame in frames)
             {
-                if (frame.Alternate || frame.Slot < 0 || frame.Slot >= TotalSlots || seen[frame.Slot])
+                if (frame.Alternate || frame.Slot < 0 || frame.Slot >= 480 || seen[frame.Slot])
                     return false;
                 seen[frame.Slot] = true;
             }
             foreach (bool present in seen) if (!present) return false;
+            return true;
+        }
+
+        // Hoplite R50 (9fd6e0f7): four poses per native dig image, dense 480-frame atlas.
+        internal static bool DenseSlot(int nativeSlot, int state, int substep,
+            bool exact, bool alternate, out int slot)
+        {
+            slot = -1;
+            if (!exact || alternate || (state != 124 && state != 125) ||
+                nativeSlot < 482 || nativeSlot > 601 || substep < 0 || substep > 3)
+                return false;
+            int local = nativeSlot - 482;
+            int pose = local / 8 * 4 + (state == 125 ? 3 - substep : substep);
+            slot = pose * 8 + local % 8;
             return true;
         }
     }
