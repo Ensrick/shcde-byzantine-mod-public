@@ -1,0 +1,148 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+  "notes": "The Units source (docs/issues/rebaseline-20261012/PLAN.md, steps 8-15) against the installed 178aedb3. Every difference is allowed and machine-verified: versions (installed BepInPlugin 0.1.71, identity/FileVersion/InformationalVersion 0.1.69, Version const 0.1.68; source 0.1.72), the linked DeferredArt/DemandLoader made internal (A2), injector leftovers and field-keyword getters (A5), and graft/quiet-recipe stack shapes (A6). Per-layer gates: docs/issues/rebaseline-20261012/allowlists.",
+  "versions": [
+    {
+      "from": "0.1.71",
+      "to": "0.1.72"
+    },
+    {
+      "from": "0.1.69",
+      "to": "0.1.72"
+    },
+    {
+      "from": "0.1.68",
+      "to": "0.1.72"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.69.0 set by the heraldry graft"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "FileVersion/InformationalVersion 0.1.69 set by the heraldry graft"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupArt.CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupArt.CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DeferredArt",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Units-internal FrameArt/VariantArt (CS0050 if public)"
+    },
+    {
+      "member": "T:ByzantineStartupArt.DemandLoader",
+      "kind": "type-attributes",
+      "class": "A2",
+      "reason": "linked into the plugin as internal: it exposes Units-internal FrameArt/VariantArt (CS0050 if public)"
+    },
+    {
+      "member": "T:ByzantineStartupHash.CompilerMetadata.EmbeddedAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupHash.CompilerMetadata attribute type"
+    },
+    {
+      "member": "T:ByzantineStartupHash.CompilerMetadata.RefSafetyRulesAttribute",
+      "kind": "type-removed",
+      "class": "A5",
+      "reason": "injector leftover: unreferenced ByzantineStartupHash.CompilerMetadata attribute type"
+    },
+    {
+      "member": "F:UnityEngine.Material[] ByzantineUnits.FrameArt::<ChopMaterials>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "F:UnityEngine.Sprite ByzantineUnits.FrameArt::<Sprite>k__BackingField",
+      "kind": "field-metadata",
+      "class": "A5",
+      "reason": "backing field of the field-keyword getter: no InitOnly"
+    },
+    {
+      "member": "M:UnityEngine.Material[] ByzantineUnits.FrameArt::get_ChopMaterials()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:UnityEngine.Sprite ByzantineUnits.FrameArt::get_Sprite()",
+      "kind": "custom-attribute",
+      "class": "A5",
+      "reason": "field-keyword getter: no [CompilerGenerated]"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::ReleaseGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitSprites::TryDrawStockCheer(UnityEngine.SpriteRenderer,ByzantineUnits.UnitSprites/Binding,System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites (and in SetBodySpriteHook the DeferredArt.IsUsable guard): the transforms used dup, temporaries and leave; the fold writes them plainly"
+    },
+    {
+      "member": "T:ByzantineUnits.UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.71 installed (startup-hash transform); source 0.1.72"
+    },
+    {
+      "member": "F:System.String ByzantineUnits.UnitsPlugin::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "const Version 0.1.68 set by the fire graft"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitsPlugin::Awake()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "the Version const inlined into the waiting log literal"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.68 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "inlined version literal"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.72 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "inlined version literal"
+    }
+  ]
+}
