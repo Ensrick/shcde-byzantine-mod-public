@@ -1,0 +1,521 @@
+{
+  "date": "2026-10-15",
+  "work_item": "X-ORDERS-03",
+  "status": "PROPOSED BODY-GUIDED LOW-ELBOW THRUST; AUTHOR REVIEW OPEN",
+  "author_report": "Elbow must move down/in during a straight deep thrust and extend with coordinated body movement.",
+  "author_accepted": false,
+  "trial": "body_c",
+  "candidate_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+  "source_sha256": "0246d8caa566e9d775b00688922d5e774255a2b7c24f49387272d5f5038326e5",
+  "straight": {
+    "status": "PASS guided low-elbow near-lock stroke",
+    "passed": true,
+    "samples": 49,
+    "forward_distance": 0.9050267040729523,
+    "minimum_forward_progress": 0.0006455183029174805,
+    "maximum_wrist_line_error": 4.915124923727108e-07,
+    "maximum_actual_handle_lateral_error": 0.0689091574578963,
+    "actual_handle_forward_distance": 0.9050266444683075,
+    "minimum_actual_blade_alignment": 0.9781476259231567,
+    "maximum_normal_palm_change_degrees": 19.1878932584963,
+    "maximum_elbow_outward_body_relative": 0.2124047428369522,
+    "maximum_elbow_above_shoulder": -0.46404170989990234,
+    "maximum_hand_above_shoulder": -1.0342299938201904,
+    "chamber_flex": 64.99999034592899,
+    "contact_flex": 8.000045078753693,
+    "maximum_wrong_way_flex": -0.0048822707700466594,
+    "reach_ratio": 0.9975934671639406,
+    "low_elbow": true,
+    "near_lock": true,
+    "straight_forward": true,
+    "progressive_extension": true,
+    "scope": "Actual saved equipped/native phases; style/target regressions are not universal clinical ROM or author acceptance."
+  },
+  "equipped_state": "FAIL equipped motion",
+  "contact_failures": [],
+  "original_asset_deficits": [],
+  "maximum_half_frame_degrees": 12.99848434435343,
+  "speed_metric_scope": "Twice the maximum actual quarter-frame angular increment, against the unchanged15deg half-frame guard.",
+  "maximum_mount_error": 3.814697265625e-06,
+  "recovery_world_error": 0.0,
+  "ankle_error": 6.256802224084412e-05,
+  "unchanged_ankle_gate": 2e-05,
+  "preservation": {
+    "candidate_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+    "source_sha256": "0246d8caa566e9d775b00688922d5e774255a2b7c24f49387272d5f5038326e5",
+    "status": "PASS protected controls/native bounds; foot metrics separately reported",
+    "samples": 289,
+    "maximum_protected_raw_control_difference": 0.0,
+    "maximum_source_foot_position_error": 1.563008930196681e-05,
+    "maximum_source_foot_rotation_error_degrees": 0.00041182699090642577,
+    "foot_position_gate": 2e-05,
+    "foot_support_passed": true,
+    "allowed_rotation_changes": [
+      "mixamorig:Head",
+      "mixamorig:Hips",
+      "mixamorig:LeftFoot",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:RightArm",
+      "mixamorig:RightFoot",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:RightLeg",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightUpLeg",
+      "mixamorig:Spine",
+      "mixamorig:Spine1",
+      "mixamorig:Spine2"
+    ],
+    "allowed_translation_changes": [
+      "mixamorig:Hips"
+    ],
+    "negative_native_fixtures": [
+      {
+        "fixture": "finger",
+        "rejected": true,
+        "reason": "Protected pose changed: mixamorig:RightHandIndex1"
+      },
+      {
+        "fixture": "hyperextension",
+        "rejected": true,
+        "reason": "Raw FK exceeds native limit"
+      },
+      {
+        "fixture": "disabled native hinge",
+        "rejected": true,
+        "reason": "Weakened native limit: mute"
+      }
+    ],
+    "native_bounds": {
+      "flex_min": 5,
+      "flex_max": 140,
+      "hinge_error_max": 8,
+      "upper_twist_max": 75,
+      "forearm_twist_max": 70,
+      "wrist_bend_max": 35,
+      "wrist_twist_max": 75
+    },
+    "scope": "Actual saved source/candidate controls and world foot targets. Not whole-foot skin contact, motion quality or author approval."
+  },
+  "regression": {
+    "candidate_sha256": "8afe88ed3c9326825253609f7f136abc72902fc52453cfb6560b4be8aa309ab4",
+    "rejected_source_sha256": "6a336230c18a5f03d3628b8335214fc58538510f1ebd394b72b231e5aef921f3",
+    "baseline": {
+      "status": "FAIL guided stroke",
+      "passed": false,
+      "samples": 25,
+      "forward_distance": 2.105886697769165,
+      "minimum_forward_progress": 0.003857731819152832,
+      "maximum_wrist_line_error": 0.4072494182547621,
+      "maximum_actual_handle_lateral_error": 0.5082821829938575,
+      "actual_handle_forward_distance": 2.093443661928177,
+      "minimum_actual_blade_alignment": 0.9331599473953247,
+      "maximum_normal_palm_change_degrees": 40.039044761651155,
+      "maximum_elbow_outward_body_relative": 0.557545302901417,
+      "maximum_elbow_above_shoulder": -0.023873329162597656,
+      "maximum_hand_above_shoulder": -0.6860966682434082,
+      "chamber_flex": 110.203317961204,
+      "contact_flex": 54.239142874805296,
+      "maximum_wrong_way_flex": -0.037925780719973545,
+      "reach_ratio": 0.8914651632774118,
+      "low_elbow": false,
+      "near_lock": false,
+      "straight_forward": false,
+      "progressive_extension": true,
+      "scope": "Actual saved equipped/native phases; style/target regressions are not universal clinical ROM or author acceptance."
+    },
+    "candidate": {
+      "status": "PASS guided low-elbow near-lock stroke",
+      "passed": true,
+      "samples": 49,
+      "forward_distance": 0.9050267040729523,
+      "minimum_forward_progress": 0.0006455183029174805,
+      "maximum_wrist_line_error": 4.915124923727108e-07,
+      "maximum_actual_handle_lateral_error": 0.0689091574578963,
+      "actual_handle_forward_distance": 0.9050266444683075,
+      "minimum_actual_blade_alignment": 0.9781476259231567,
+      "maximum_normal_palm_change_degrees": 19.1878932584963,
+      "maximum_elbow_outward_body_relative": 0.2124047428369522,
+      "maximum_elbow_above_shoulder": -0.46404170989990234,
+      "maximum_hand_above_shoulder": -1.0342299938201904,
+      "chamber_flex": 64.99999034592899,
+      "contact_flex": 8.000045078753693,
+      "maximum_wrong_way_flex": -0.0048822707700466594,
+      "reach_ratio": 0.9975934671639406,
+      "low_elbow": true,
+      "near_lock": true,
+      "straight_forward": true,
+      "progressive_extension": true,
+      "scope": "Actual saved equipped/native phases; style/target regressions are not universal clinical ROM or author acceptance."
+    },
+    "synthetic_classifier_fixtures": [
+      {
+        "fixture": "folded contact",
+        "rejected": true
+      },
+      {
+        "fixture": "flared elbow",
+        "rejected": true
+      },
+      {
+        "fixture": "sideways hand path",
+        "rejected": true
+      },
+      {
+        "fixture": "backwards extension",
+        "rejected": true
+      }
+    ],
+    "status": "PASS original R33 movement RED/current saved native movement GREEN",
+    "scope": "R33 actual audit records reused after scene/receipt SHA verification; current audit freshly samples native scene. Synthetic row mutations only test the classifier, not Blender anatomy or contact."
+  },
+  "physical_grasp_unchanged": true,
+  "native_limits_unchanged": true,
+  "controller": {
+    "start": [
+      -1.0578339099884033,
+      -0.08831558376550674,
+      2.5554802417755127
+    ],
+    "initial": [
+      0.3094213306903839,
+      -0.5803882479667664,
+      0.464170902967453,
+      -0.5932565927505493
+    ],
+    "normal": [
+      0.4083901047706604,
+      -0.5513894557952881,
+      0.5130631923675537,
+      -0.5157066583633423
+    ],
+    "chamber": [
+      -0.6296242475509644,
+      -0.41515007615089417,
+      2.25
+    ],
+    "contact": [
+      -0.6296242475509644,
+      -1.3201769590377808,
+      2.25
+    ],
+    "body_heights": {
+      "121": 3.5525448322296143,
+      "141": 3.381416082382202,
+      "153": 3.2842295169830322
+    },
+    "initial_hip": -0.2217961476361925,
+    "flex_start": 55.43343281322996,
+    "flex_chamber": 65.0,
+    "flex_contact": 8.0,
+    "palm_roll": 15.0,
+    "blade_pitch": 12.0
+  },
+  "bake_step": 0.125,
+  "controller_objects": [
+    "R34 | Wrist target (baked input)",
+    "R34 | Elbow guide (baked input)",
+    "R34 | Body heading (baked input)"
+  ],
+  "controller_scope": "Coupled body heading/height, explicit elbow flex, wrist rail and moving torso pole; analytic native FK replay at each baked phase. Traces are diagnostic input curves, not live IK constraints.",
+  "action": [
+    121,
+    193
+  ],
+  "fps": 30,
+  "duration_seconds": 2.4,
+  "source_reference": {
+    "overview": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\hospitaller_normal_thrust_r33\\1H_Melee_Attack_Stab_overview.jpg",
+      "sha256": "0cd0cda44047c56ba01c5307a7880785e05d469adf2a58aa5c89a773c2826232",
+      "bytes": 106019
+    },
+    "provenance": "Original human-authored CC0 KayKit Knight 1H_Melee_Attack_Stab, read through the R33 source receipt; qualitative motion reference, not adult anatomical authority.",
+    "source_glb_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "adapted_body": "Source C0246d8ca is locally adapted Icon/Punch_Cross, not untouched fencing mocap."
+  },
+  "visual_review": {
+    "sheets": [
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\front.png",
+        "sha256": "b4a27080f78d611f0fcf4749e26f2bffe3465651a94fc932c58771f03b4c8a3b",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\right.png",
+        "sha256": "cbe9399da243a7447385a3eb1589c2e494d1a281387db13353faecabffc5001a",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\quarter.png",
+        "sha256": "a7f97ce1169fd4dc970f603e5f870eb1a824b6b6d3ac77c0ae8df04b9a224a8f",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\game.png",
+        "sha256": "652fb83f1c56e9d8b07c1dfe9d11eee7439a5b04c3179e1941722573a31cd0d7",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\rear.png",
+        "sha256": "d5aca09a57866501cc3e9d60257916f138409fd6f0c77ee0ebead65b4a3dd937",
+        "frames": 37
+      },
+      {
+        "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\left.png",
+        "sha256": "e48ef0f3935e4c4c7acec4523ef19430042a8826833adfae1608cc68fd41b332",
+        "frames": 37
+      }
+    ],
+    "coverage": "All37 chronological RGB phases in front/right/quarter/game/rear/left, including recovery.",
+    "scope": "Single-agent whole-action image review, not independent review or author acceptance."
+  },
+  "render_framing": {
+    "views": [
+      "front",
+      "right",
+      "quarter",
+      "game",
+      "rear",
+      "left"
+    ],
+    "dimensions": [
+      400,
+      480
+    ],
+    "ortho_scale": 11.2,
+    "minimum_alpha_margin": 41,
+    "samples": 222
+  },
+  "animation": {
+    "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_proof_wide\\straight_thrust_bare.gif",
+    "sha256": "313263295fd7a69b9667521b490ad7ee7abbfb9f36259f43f2c2a1a588e19385",
+    "state": "bare",
+    "frames": 37,
+    "frame_durations_ms": [
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70
+    ],
+    "source_motion_duration_seconds": 2.4,
+    "playback_duration_seconds": 2.47,
+    "endpoint_hold_seconds": 0.07,
+    "global_palette": true
+  },
+  "exportable": false,
+  "fresh_cloth": false,
+  "installed": false,
+  "recipe_files": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\audit_motion.py",
+      "sha256": "7e6a9e7bde681e25badeb2202154a0cd33a41a31540a46a40bf7abbfab9e0510",
+      "bytes": 3972
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\audit_protection.py",
+      "sha256": "f52847e2b524ecb9c4b82b07ed93158d709efae393d00b5c9aa7b4457955fbd0",
+      "bytes": 4588
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\build.py",
+      "sha256": "4f86b102b3757009cdd54f12cdeb39853a26f9970ab3d15d1c9de7c3599b6751",
+      "bytes": 11538
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\checkpoint.py",
+      "sha256": "de5a22017a48e2e2be9663389c221c2198899f9a4f0e61609cdd38d4afb3375c",
+      "bytes": 6847
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\controls.py",
+      "sha256": "26947a021294d62a20766c0c7e3b81212b3c75ffdeb33db4525f2dbe5adf97c9",
+      "bytes": 5521
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\media.py",
+      "sha256": "2e844b0701dc3e9db15144fa224509400ea6d0a7950a136eccfd6baabe8a657b",
+      "bytes": 282
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\prepare_commit.py",
+      "sha256": "d78f177663dfcd5e5e94fc130e0f7450ae732a365305489c4cacce2edd151c4c",
+      "bytes": 4454
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\probe.py",
+      "sha256": "36cc7d9770f8124debb5a89dd7aecc54e9a68e28b038816c23f4e36deeacbe70",
+      "bytes": 5242
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\regression.py",
+      "sha256": "d1b42192ce6b3d9f0e59497d9aeec436b77e11d507b8bd0bcce541b091f5f03b",
+      "bytes": 3230
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\body_thrust_r34\\render.py",
+      "sha256": "48cb929010203dd92639855121b2e04a660d7b91cfa820f4bafff5355eddcf63",
+      "bytes": 746
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c\\build.json",
+      "sha256": "785018e89f1dbfbd38cb7cb27e4c97b59760602789a96257f53cbbb64f0e6171",
+      "bytes": 2202842
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c\\audit_motion.json",
+      "sha256": "c0a4ccf9195f7f873548fc32362a72af1d6127d6fad8d888e303d821f50f672d",
+      "bytes": 726907
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c\\audit_protection.json",
+      "sha256": "ee53ec07bcfa65a7166b33cd1cda529cf1fbd2045b36fd4e8f37dc97d57fd35c",
+      "bytes": 1828
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c\\regression.json",
+      "sha256": "9b02b901a92f0d2428c7397f1e6270cbf4180bd7df5e62307281c6a0e2cc5917",
+      "bytes": 3061
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_proof_wide\\media.json",
+      "sha256": "8a433f55ef5a729952c9ec96de4e996dac04a20f93885d434c0472d4e5be4db1",
+      "bytes": 22068
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_sheets_wide\\sheets.json",
+      "sha256": "2cbfcbf16f596a93dc8c0970fd121b1a8e59b24fae4e921b679dbd54f4fcabb5",
+      "bytes": 1578
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_render_wide\\render.json",
+      "sha256": "77c3449b1ad24874cb3bf7002755dfa5a76dec0e56c8acb5d2dd58c915796dcd",
+      "bytes": 8489
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_console.log",
+      "sha256": "a729c45e16524ebcca9f6197e1bfa2eceb17c0e3bf20ac103cfb131652a48ec4",
+      "bytes": 4270
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_audit_console.log",
+      "sha256": "39e8a98b1a960437f03e2d9515fc0867527412a56a125a24ca3db716c9a57f34",
+      "bytes": 1833
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_protection_console.log",
+      "sha256": "d98ae13b21d5a8f67cb2a691517c42fd935a8742cd00bbcaecb89cba2205fdd3",
+      "bytes": 1365
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_render_wide_console.log",
+      "sha256": "dc1b39d99ce1a58218e69d576a874d431f500ae621155c3b974d719065492e75",
+      "bytes": 63886
+    }
+  ],
+  "prior_trial_logs": [
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_a_console.log",
+      "sha256": "8bdb89be98ccd7d3c9dffe952a2ee7dc8b9bcf9f9cbda59ac06be2e91339e90b",
+      "bytes": 3463
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_b_audit_console.log",
+      "sha256": "bd6dd6864e6faee3b6273cfd5d78484a33f60ca1321cd43281ee1ec0d44d283d",
+      "bytes": 1856
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_b_console.log",
+      "sha256": "b4ece9d915bdb592ba96ee48592ed5c8935e3302d8976f006bcae29157d531a0",
+      "bytes": 4269
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_b_protection_console.log",
+      "sha256": "e5baf6bf15cb77afb2caec2461ea7315478ef9e277e104d7b1509a80ca9b70f1",
+      "bytes": 1363
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_b_render_console.log",
+      "sha256": "ed1119a763984ce6d414e92cb22f8175eee914bb87be29da288074201b32434a",
+      "bytes": 61666
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\body_c_render_wide_console.log",
+      "sha256": "dc1b39d99ce1a58218e69d576a874d431f500ae621155c3b974d719065492e75",
+      "bytes": 63886
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_coupled_b_console.log",
+      "sha256": "c6946a8f36088502640dc94c25b2def768f92a0e0eb77d5d186f481b1c1d82f1",
+      "bytes": 1632
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_coupled_console.log",
+      "sha256": "19accc24f3d39aa8cf29cd33e621ecea2673836811f4bd393980a302daf4bc4e",
+      "bytes": 1158
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_flat_console.log",
+      "sha256": "2018a706c3298e0ec8299734cc1e19adb82ed3b9a268745570ab4961830032ee",
+      "bytes": 1786
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_flex_console.log",
+      "sha256": "5b99eb8633024712d99b9272ae195e9536d6eca9a2438935e6c629b1840449c2",
+      "bytes": 1786
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_low_console.log",
+      "sha256": "dd75e55e98a686d299221e0e827c0ba060d31b9594c0c35f20bc7dd2a58edd16",
+      "bytes": 2823
+    },
+    {
+      "path": "D:\\SHCDE_Art_Review\\hospitaller-body-thrust-r34-20261015\\probe_middle_console.log",
+      "sha256": "746459a201d65d63ffcf4a8574b637f91e8fbecd74a9bc9b5612f5581870e313",
+      "bytes": 791
+    }
+  ],
+  "open": [
+    "Author motion/elbow/body/timing verdict",
+    "Fresh cloak/mantle",
+    "Foot/complete-surface quality and common-ready joins",
+    "Other shield variants and complete bank",
+    "Sprites/runtime/game QA; no installation in this correction"
+  ]
+}
