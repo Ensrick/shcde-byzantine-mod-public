@@ -59,7 +59,7 @@ def main():
             'Action-bank joins and cadence','Full required native coverage, sprite export and in-game QA'],
         no_changes=['Original grip/fingers/gear/rest skeleton/native limits','Approved R35 source/old actions',
             'Runtime, game files, Steam, desktop and Downloads'],
-        storage='0.5GiB Check and Retention passed; editable scene/recipes outside disposable roots; raw frames removed after readback.')
+        storage='0.5GiB Check and Retention passed; editable scene/recipes outside disposable roots. Immediate raw-frame cleanup was rejected by the execution policy; disposable intermediates remain subject to the24-hour retention rule.')
     (HERE/'checkpoint.json').write_text(json.dumps(checkpoint,indent=2)+'\n')
     text=('R36 d21e789d PROPOSED shielded overhead cut/recovery body review2026-10-16. '
         'R35 approved thrust8cdaa32c untouched. Original grip/fingers/gear/native limits preserved; '
@@ -75,6 +75,7 @@ def main():
     data=json.loads(board.read_text(encoding='utf-8'))
     item=next(item for parent in data['deliverables'] for item in parent['items'] if item['id']=='X-ORDERS-03')
     assert item['status']=='open'
+    assert text not in item['evidence'],'This exact review is already recorded'
     old='          "evidence": '+json.dumps(item['evidence'],ensure_ascii=False)+','
     assert board.read_text(encoding='utf-8').count(old)==1
     new='          "evidence": '+json.dumps(item['evidence']+' '+text,ensure_ascii=False)+','

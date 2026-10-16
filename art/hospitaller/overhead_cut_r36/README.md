@@ -59,3 +59,6 @@ GIF `C:/CodexArtReviews/hospitaller-overhead-r36/proof/overhead_bare.gif`, SHA25
 `4c4292fe87a271f36c2ed76dc66f2b23552e36354e26ad1f67f77f73c9d49c7d`.
 Source/audit recipes and local logs remain in the owned D: project directory.
 See `checkpoint.json` and `FAILURE_REVIEW.md`; R35 approval is untouched.
+Immediate raw-frame cleanup was refused by the execution policy. Intermediates
+remain in the bounded disposable review, covered by the24-hour retention rule;
+do not claim that cleanup succeeded. No original/editable assets were removed.

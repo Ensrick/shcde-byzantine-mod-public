@@ -98,5 +98,5 @@
     "Approved R35 source/old actions",
     "Runtime, game files, Steam, desktop and Downloads"
   ],
-  "storage": "0.5GiB Check and Retention passed; editable scene/recipes outside disposable roots; raw frames removed after readback."
+  "storage": "0.5GiB Check and Retention passed; editable scene/recipes outside disposable roots. Immediate raw-frame cleanup was rejected by the execution policy; disposable intermediates remain subject to the24-hour retention rule."
 }
