@@ -1,6 +1,6 @@
 {
   "schema": "lord_r43_cape_shoulder_review/1",
-  "status": "OPEN_QUIET_CAPACITY_QUEUE_COMPLETE_BAKE_PENDING",
+  "status": "OPEN_COMPLETE_PREVIEW_WAITING_FOR_MEMORY; NO_NATIVE_QUIET_QUEUE_EXPIRED",
   "date": "2026-10-15",
   "request": "Natural shoulder drape with the exact R42 body animation; complete three-angle preview.",
   "protected_body": {
@@ -104,9 +104,9 @@
   "export_ready": false,
   "installed": false,
   "next": [
-    "Finish fresh complete bake with original body hashes and native guards.",
-    "Reopen/audit the saved result.",
-    "Render/review complete front/rear/side action and recovery; present to author."
+    "Wait for zero other Blender and16GiB sustained60s; all other work remains untouched.",
+    "Before a future fresh run, inventory and archive the no-native dispatch_solve directory and QUIET_CAPACITY_SOLVE_LAUNCH.json within their owned roots. Preserve both prior failed solve archives. The same wrapper may then queue a fresh solve; never resume raw positions as cloth state.",
+    "Verify source, frozen and prepared bytes, then finish the complete native action, saved audit and three-angle movie. Author review remains open."
   ],
   "next_capacity_condition": "No other Blender processes and at least16GiB available RAM sustained60s; fresh pre-Popen recheck. Wait only, never control another job. Same native solve from original fitted initial state; no body/physics/work-limit changes.",
   "quiet_capacity_attempt": {
@@ -122,6 +122,11 @@
     "stable_seconds": 60,
     "other_blender_processes_required": 0,
     "pre_native_wait_seconds": 1800,
-    "state": "One bounded same-input fresh run queued; no complete action claimed."
+    "state": "Bounded1800s queue expired without any native launch. No root job remains running.",
+    "completion": {
+      "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\cloth_tailored_r2\\dispatch_solve\\COMPLETED.json",
+      "sha256": "00c88cae25005b7325c869f94cadd172a8eeafe936870f7533d31ee3500f88fb"
+    },
+    "native_launches": 0
   }
 }

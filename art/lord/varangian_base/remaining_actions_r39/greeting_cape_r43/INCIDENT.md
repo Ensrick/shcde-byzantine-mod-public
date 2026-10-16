@@ -168,3 +168,22 @@ or cloth/contact checks. Keep all other work running, as the author requested.
 If those conditions do not arrive within the bounded queue, leave the task
 open rather than spend another interrupted bake or mislabel a partial sample
 as a complete preview. Full cloth state is not resumable from position banks.
+
+## Quiet-capacity queue expired without a native launch
+
+The single bounded1800s queue never obtained zero other Blender processes
+and16GiB available RAM continuously60s. It exited caller1 with native_launches0,
+without STARTED.json or a new native output directory. This is an expected
+pre-launch refusal, not a third failed cloth simulation. The exact completion
+and launch proof are referenced in REVIEW.json; the queue is no longer running.
+No other process was stopped or controlled, and the protected body remains6d442b4e.
+
+The complete corrected action and movie remain OPEN. The actual three-angle
+opening-pose snapshot is the only new visually reviewed simulated cape preview.
+For a later fresh run, preserve/hash and archive this no-native dispatch_solve
+directory and QUIET_CAPACITY_SOLVE_LAUNCH.json within the owned case before
+reusing retry_quiet_capacity.py. Preserve both actual interrupted solve archives;
+reuse prepared input only if its exact source/freeze/input checks still pass.
+Do not lower the live reserve or reinterpret positional checkpoints as a solver
+resume. After a real complete solve, run the saved audit, full three-angle bank,
+decoded-media checks and author review before promoting the corrected cape.

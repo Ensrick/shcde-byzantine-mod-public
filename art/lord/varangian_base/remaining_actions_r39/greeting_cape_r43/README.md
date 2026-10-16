@@ -56,3 +56,10 @@ ignored art workspace; no scratch files go into Downloads.
 The first trial's `cloth_adapter` is frozen with its receipts. A new fitting
 recipe must use a separate adapter and fresh case/output paths. Do not rewrite
 its sources or convert its failed visual verdict into a pass.
+
+Current state: the fitted cape improves the actual opening-pose views, but
+the complete corrected action has not finished. Two resource-stopped solves
+are preserved. The subsequent quiet-capacity queue expired without launching
+Blender. No root native job remains active. See REVIEW.json for the actual
+receipts and safe fresh-run sequence; body motion is unchanged and author
+approval, full-motion preview, sprite export and installation remain open.
