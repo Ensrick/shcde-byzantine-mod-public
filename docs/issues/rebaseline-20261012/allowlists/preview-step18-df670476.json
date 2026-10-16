@@ -1,0 +1,100 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantinePreview",
+  "baselineSha256": "df67047614f6431fef92b5764ec5fcd2ad1f5578dee970dead7d15efa7067754",
+  "notes": "Re-baseline step 18 (PLAN.md): base + SE 2.14 port + R50 + heraldry against the archived df670476 (plugins_archive/abi-migration-20261012-140133). The heraldry graft set identity, BepInPlugin, FileVersion and InformationalVersion to 0.1.10.",
+  "versions": [
+    {
+      "from": "0.1.10",
+      "to": "0.1.8"
+    }
+  ],
+  "dependencyVersions": [
+    {
+      "name": "SHCDESE",
+      "from": "2.14.0.0",
+      "to": "2.14.1.0"
+    },
+    {
+      "name": "BepInEx",
+      "from": "5.4.23.4",
+      "to": "5.4.23.5"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "assembly-identity",
+      "class": "A1",
+      "reason": "assembly version 0.1.10.0 set by the heraldry graft"
+    },
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "FileVersion/InformationalVersion 0.1.10 set by the heraldry graft"
+    },
+    {
+      "member": "T:ByzantinePreview.PreviewPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.10 set by the heraldry graft"
+    },
+    {
+      "member": "R:BepInEx",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "0.1.8 was built against BepInEx 5.4.23.4; the source build references the installed 5.4.23.5"
+    },
+    {
+      "member": "R:SHCDESE",
+      "kind": "assembly-reference-changed",
+      "class": "A7",
+      "reason": "AbiMigrate kept the SHCDESE 2.14.0.0 reference; the source build references the installed 2.14.1.0"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.BorderRiderPlacement::IsLocalVoiceIdentity(System.Int32,System.Int32,System.Boolean)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.ByzantineVoiceBridge::FirstSelectedLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "9ad2f268659527bca20d02cc56832ae5655cb8672db0f2dad6003deec8b612ed"
+    },
+    {
+      "member": "M:System.Boolean ByzantinePreview.HopliteAudioRuntime::IsExactLocal(System.Int32)",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "AbiMigrate R1/R2 owner reads: byte casts and the high byte (owner >> 8), shr.un in the rewrite"
+    },
+    {
+      "member": "M:System.Int32 ByzantinePreview.HopliteAudioRuntime::ResolveSpeaker()",
+      "kind": "method-body",
+      "class": "A3",
+      "reason": "Reviewed 2026-10-16 (Claude): AbiMigrate R2 (shr.un vs C#'s shr on the promoted owner) plus R3: the rewrite kept the source's (ushort) conversion (conv.u2) on the retargeted r_IsKilledByProjectile read, which C# drops because the value already is a ushort. No other difference.",
+      "reviewedDiffSha256": "fa951d226bfe1398987838859a2af282b299f3a153c8291cb70f51a1661b8b22"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::ReleaseBorderRiderGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them with locals"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::ReleaseHopliteGhost()",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them with locals"
+    },
+    {
+      "member": "M:System.Void ByzantinePreview.SpriteSwap::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "heraldry graft sites: Graft.cs keeps the renderer and value with dup and temporaries; the C# fold writes them with locals"
+    }
+  ]
+}
