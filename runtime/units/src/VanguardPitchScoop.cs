@@ -259,8 +259,8 @@ namespace ByzantineUnits
             {
                 if (!scoop.Sounded)
                 {
+                    // Sound quarantine (recipe ff3cefd2 "remove-call"): no dig sound.
                     scoop.Sounded = true;
-                    soundAt(IntPtr.Zero, unit->r_CurrentTilePositionX, unit->r_CurrentTilePositionY, PitchScoopRule.DigSound);
                 }
             }
             else scoop.Sounded = false;

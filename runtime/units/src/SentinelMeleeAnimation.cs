@@ -29,6 +29,25 @@ namespace ByzantineUnits
             int nativeSlot, int facing, int fallback, Func<int, bool> hasFrame)
         {
             if (hasFrame == null) throw new ArgumentNullException(nameof(hasFrame));
+            int digOwner = owner == 12 || owner == 124 ? 124 : owner == 13 || owner == 125 ? 125 : 0;
+            if (digOwner != 0 && global > 0 && facing >= 0 && facing <= 7 &&
+                nativeSlot >= 1048 && nativeSlot <= 1175)
+            {
+                int digBank = SentinelSlots.Pattern(global) * PatternStride;
+                int digFirst = First + CycleUpdates * 8;
+                if (!hasFrame(digFirst + digBank) || !hasFrame(digFirst + digBank + 511))
+                { state = default; return fallback; }
+                int nativePhase = (nativeSlot - 1048) / 8;
+                int elapsed = (digOwner == 124 ? nativePhase : 15 - nativePhase) * 4;
+                if (!state.Initialized || state.Global != global || state.Owner != digOwner || tick < state.LastTick)
+                    state = new State { Initialized = true, Global = global, Owner = digOwner,
+                        Started = tick - elapsed, LastTick = tick };
+                state.LastTick = tick;
+                int digPhase = (int)((tick - state.Started) % 64);
+                if (digOwner == 125) digPhase = 63 - digPhase;
+                int digChosen = digFirst + digBank + digPhase * 8 + facing;
+                return hasFrame(digChosen) ? digChosen : fallback;
+            }
             if (global <= 0 || (owner != 106 && owner != 107) ||
                 nativeSlot < 792 || nativeSlot > 887 || facing < 0 || facing > 7)
             {
@@ -56,3 +75,4 @@ namespace ByzantineUnits
         }
     }
 }
+

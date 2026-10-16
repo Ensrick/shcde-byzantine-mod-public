@@ -236,7 +236,8 @@ namespace ByzantineUnits
             bool screenChanged = hud.SetupNewBuildScreen(20);
             // Native troop tabs start this transition after changing screens. Switching from
             // Bedouin also changes our panel contents while retaining native screen 20.
-            if (screenChanged || !wasActive) hud.StartScrollSwish();
+            // Sound quarantine (recipe ff3cefd2 "quiet-ui"): the native page animation without its sound.
+            if (screenChanged || !wasActive) ByzantineAudioQuarantine.QuietPageTransition.Begin(hud);
             // The game may reselect its Bedouin radio while preparing screen 20. Reassert our
             // tab after setup; assigning IsChecked does not invoke either tab's Click handler.
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
