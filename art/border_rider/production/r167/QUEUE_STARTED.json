@@ -1,0 +1,38 @@
+{
+  "source_commit": "0006476037",
+  "recorded_utc": "2026-10-16T03:49:54.950167+00:00",
+  "base": {
+    "schema": "border-rider-r165-capacity-queue/1",
+    "worker_pid": 63264,
+    "started_utc": "2026-10-16T03:49:08.845483+00:00",
+    "attempts": 0,
+    "capacity_archives": [
+      "art/border_rider/production/r165/_work/capacity_stops/moving_aim_1_raw_20261015-224908"
+    ],
+    "installed": false,
+    "required_available_memory_bytes": 12884901888,
+    "stable_seconds": 30,
+    "state": "waiting-for-capacity",
+    "available_memory_bytes": 3798396928,
+    "consecutive_capacity_seconds": 0,
+    "export_worker_pid": null,
+    "updated_utc": "2026-10-16T03:49:50.371439+00:00"
+  },
+  "variants": {
+    "schema": "border-rider-r166-variant-progress/1",
+    "worker_pid": 38100,
+    "started_utc": "2026-10-16T03:49:08.861033+00:00",
+    "completed": [],
+    "expected_variant_jobs": 319,
+    "coat_options": 6,
+    "shield_options": 7,
+    "processes": [],
+    "installed": false,
+    "state": "waiting-for-complete-base",
+    "child_pid": null,
+    "updated_utc": "2026-10-16T03:49:51.119436+00:00"
+  },
+  "active_native_children": 0,
+  "note": "Dated actual restart snapshot, not current or completed rendering. Current queue paths remain authoritative.",
+  "installed": false
+}
