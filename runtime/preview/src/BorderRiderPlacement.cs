@@ -197,7 +197,6 @@ namespace ByzantinePreview
                         }
                     }
                     log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
-                    BorderRiderVoices.QueueRecruitment(log, id, global, false);
                 }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {

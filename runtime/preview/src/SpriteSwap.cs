@@ -660,6 +660,8 @@ namespace ByzantinePreview
 
         private static bool IsEditorCursor(SpriteRenderer renderer)
         {
+            // #2: the troop placement preview is a pixie, not a cursor (EditorPixie).
+            if (EditorPixie.Is(renderer)) return true;
             GameMap map = GameMap.instance;
             if (map == null || cursorField == null) return false;
             if (cursorField.GetValue(map) is GameObject first && first != null &&

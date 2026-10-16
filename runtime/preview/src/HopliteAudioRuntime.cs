@@ -109,7 +109,6 @@ namespace ByzantinePreview
                 if (queueHook.Trampoline == null || speechHook.Trampoline == null || selectHook.Trampoline == null ||
                     !queueHook.IsHooked() || !speechHook.IsHooked() || !selectHook.IsHooked())
                     throw new InvalidOperationException("Hoplite native voice trampoline unavailable.");
-                placement.HoplitePlaced += QueueEditorPlacementBark;
                 placement.HoplitePaidReserved += QueuePaidReservationBark;
                 log.LogInfo("Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags only; " +
                     "Pikemen keep native voice. Ladder speech depends on the game's order path.");
@@ -240,13 +239,6 @@ namespace ByzantinePreview
             }
         }
 
-        private void QueueEditorPlacementBark(int unitId)
-        {
-            placement.ReadIdentity(unitId, out int global, out bool tagged);
-            if (!tagged) return;
-            lock (pendingGate) pendingRecruit.Enqueue((unitId, global, false));
-        }
-
         private void QueuePaidReservationBark(int unitId, int globalId)
         {
             if (!placement.IsTaggedLocalReservation(unitId, globalId)) return;
@@ -305,7 +297,6 @@ namespace ByzantinePreview
         {
             if (disposed) return;
             disposed = true;
-            placement.HoplitePlaced -= QueueEditorPlacementBark;
             placement.HoplitePaidReserved -= QueuePaidReservationBark;
             selectHook?.Dispose();
             speechHook?.Dispose();

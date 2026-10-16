@@ -1,7 +1,7 @@
 using System.Reflection;
 using UnityEngine;
 
-namespace ByzantineUnits
+namespace ByzantinePreview
 {
     /// <summary>
     /// GitHub #2: the map editor draws a troop's placement preview as a pixie (GameMap.processTestMap
