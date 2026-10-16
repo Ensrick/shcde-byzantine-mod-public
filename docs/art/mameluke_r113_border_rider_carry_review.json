@@ -1,0 +1,75 @@
+{
+  "private_source_commit": "5bfe7eed00a9e46ae316fb7a2674e58bf1af5fc8",
+  "review": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\fitted\\review\\index.html",
+  "scope": "Forward standing/moving shooting on both current outfits; current Border Rider changing lance carry fitted around Mameluke back equipment. Saber-only source unchanged.",
+  "R112_verdict": "Shown forward motion accepted as seen; exact quote retained in private R112 approval.",
+  "motion": "Existing forward bow aligns to current selected Border Rider R157C/R161. Those current back-carrier directions are fitted on current Mameluke art.",
+  "native": [
+    {
+      "style": "scale",
+      "mode": "stationary",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\fitted\\Mameluke_R113_Scale_Stationary_BR_Carry.blend",
+      "sha256": "78f7132af306c1ed6c9732f8324c67249857aa7da4a09767cec1cf5e834bafea",
+      "offset_world_m": [
+        -0.050000000000000044,
+        0.15000000000000002,
+        0.0
+      ]
+    },
+    {
+      "style": "scale",
+      "mode": "riding",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\fitted\\moving_clearance\\Mameluke_R113_Scale_Riding_BR_Carry.blend",
+      "sha256": "6cb2bf1bbc205ae8525873c9ecb4060d402363f4e75c63199170fcfc9772e786",
+      "offset_world_m": [
+        -0.0625,
+        0.1625,
+        0.0
+      ]
+    },
+    {
+      "style": "lamellar",
+      "mode": "stationary",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\fitted\\Mameluke_R113_Lamellar_Stationary_BR_Carry.blend",
+      "sha256": "b2761e8da5f74d077b6df78e642518a19b3fdb83c1f910b5f2fa1d4f24d2efa6",
+      "offset_world_m": [
+        -0.050000000000000044,
+        0.15000000000000002,
+        0.0
+      ]
+    },
+    {
+      "style": "lamellar",
+      "mode": "riding",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\fitted\\moving_clearance\\Mameluke_R113_Lamellar_Riding_BR_Carry.blend",
+      "sha256": "b44a92da3862399d16c6bcf851712658c60b16de640560c5cc476da4b6b58e84",
+      "offset_world_m": [
+        -0.0625,
+        0.1625,
+        0.0
+      ]
+    }
+  ],
+  "sample_coverage": "46 original source and reopened equipped samples per setup, four selected setups; no observed shaft crossings in those samples.",
+  "media": "344 native PNGs,8 complete4s two-view GIFs,12 complete timeline/angle sheets self-reviewed.",
+  "reviewer": "Sol self-review; not independent; chronological images rather than realtime playback.",
+  "known_limits": [
+    "Forward relative aim only; other seven aims and eight horse facings open.",
+    "Synchronized horse/shot clocks only; independent native clocks and render layers open.",
+    "Surface crossings checked for lance; sling/cuff complete contact finishing is separate.",
+    "Existing R112 cuff/underarm/waist and continuous rear-cloth observations retained.",
+    "Native cache-driven review setups, not baked game animation banks."
+  ],
+  "backup": {
+    "archive": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r113\\Mameluke_R113_Border_Rider_Carry_Backup.zip",
+    "sha256": "9bb195a94274314d7068a8c7509f1152fe43cf5031f935da0882ff1e01562f17",
+    "bytes": 2078292730,
+    "members": 689,
+    "CRC_and_all_member_SHA_verified": true,
+    "source_bytes": 2113947003,
+    "scope": "Selected packed native setups, source caches, native media, raw failed copy evidence, all per-job source snapshots, recipes and receipts. Restore into repository layout with the preserved R112 helper; native_replay.py uses deps cache fallback. No game installation."
+  },
+  "author_review": "pending",
+  "installed": false,
+  "work_item": "X-MAMELUKE-01 remains open"
+}
