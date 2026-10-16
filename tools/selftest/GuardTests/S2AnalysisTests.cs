@@ -519,12 +519,18 @@ namespace ByzantineSelfTest.GuardTests
             T("targets: rules and entries parsed", t.Error == null && t.Targets.Count == 2 && t.Rules.OscillationK == 4 && Math.Abs(t.Rules.TargetTolerance - 0.1) < 1e-12 && !t.Rules.TargetToleranceConfirmed
                 && Math.Abs(t.Rules.ConsistencyFailShare - 0.5) < 1e-12 && t.Find("byzantine:vanguard").Reference == "Crossbowman");
 
-            // The shipped table: parses, schema byz-s2-speed-targets/1, nothing confirmed yet (P-12 REPORT, 2026-10-12).
+            // The shipped table: parses, schema byz-s2-speed-targets/1, every target as the author ruled on 2026-10-16.
             string file = FindUp("tools/selftest/s2_speed_targets.json");
             if (file == null) { T("shipped target table found", false, "tools/selftest/s2_speed_targets.json not found above " + AppContext.BaseDirectory); return; }
             var shipped = S2Targets.Parse(File.ReadAllText(file));
             T("shipped target table parses", shipped.Error == null && shipped.Targets.Count >= 8, shipped.Error ?? shipped.Targets.Count + " targets");
-            T("shipped target table confirms nothing (author's targets unconfirmed)", shipped.Targets.All(x => !x.Confirmed) && !shipped.Rules.TargetToleranceConfirmed);
+            T("shipped target table: every target and the 10% tolerance confirmed (author 2026-10-16)", shipped.Targets.All(x => x.Confirmed) && shipped.Rules.TargetToleranceConfirmed
+                && Math.Abs(shipped.Rules.TargetTolerance - 0.1) < 1e-12);
+            foreach (var (key, reference) in new[] { ("byzantine:vanguard", "Crossbowman"), ("byzantine:sentinel", "Crossbowman"), ("byzantine:icon_bearer", "Crossbowman"),
+                ("byzantine:varangian:one_hand_axe", "Crossbowman"), ("byzantine:cataphract", "Knight"), ("byzantine:border_rider", "Horse Archer"),
+                ("byzantine:hoplite", "Spearman"), ("byzantine:fire_siphoner", "Crossbowman") })
+                T($"shipped target table: {key} at x1.0 {reference}", shipped.Find(key)?.Reference == reference && Math.Abs(shipped.Find(key).Ratio - 1.0) < 1e-12,
+                    shipped.Find(key)?.Reference ?? "missing");
             foreach (string key in new[] { "byzantine:vanguard", "byzantine:sentinel", "byzantine:icon_bearer", "byzantine:hoplite", "byzantine:varangian:danish_axe", "byzantine:cataphract", "byzantine:border_rider", "byzantine:fire_siphoner" })
                 T("shipped target table covers " + key, shipped.Find(key) != null);
         }
