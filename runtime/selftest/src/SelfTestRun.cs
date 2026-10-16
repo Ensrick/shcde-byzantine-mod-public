@@ -244,6 +244,40 @@ namespace ByzantineSelfTest
 
         // ------------------------------------------------------------------ S0 census
 
+        /// <summary>
+        /// GitHub #60: each plugin loaded after this one, from its BepInEx "Loading [..]" line to the next one (its
+        /// constructor and Awake; Start runs after the chainloader), then the chainloader end to the SE frontend link.
+        /// Batch mode: no rendering, so the game's own share differs from a windowed start.
+        /// </summary>
+        private void StartupTimeline()
+        {
+            var marks = Capture.StartupMarks();
+            if (marks.Count == 0)
+            {
+                Ev.Note("Startup timeline (GitHub #60): no plugin-load line was captured (the capture starts in this plugin's Awake)");
+                return;
+            }
+            double Ms(StartupMark a, StartupMark b) => (b.StopwatchTicks - a.StopwatchTicks) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            var loads = new List<(string Name, double Ms)>();
+            for (int i = 0; i + 1 < marks.Count; i++)
+            {
+                if (!marks[i].Text.StartsWith("Loading [", StringComparison.Ordinal)) continue;
+                string name = marks[i].Text.Substring("Loading [".Length).TrimEnd(']');
+                double ms = Ms(marks[i], marks[i + 1]);
+                loads.Add((name, ms));
+                Ev.Bz("summary", false, "topic", "startup", "plugin", name, "load_ms", Math.Round(ms, 1), "utc", marks[i].Utc);
+            }
+            StartupMark done = marks.FirstOrDefault(m => m.Text.StartsWith("Chainloader startup complete", StringComparison.Ordinal));
+            StartupMark link = marks.FirstOrDefault(m => m.Text == LogCapture.MenuLinkText);
+            string tail = done != null && link != null ? $"; chainloader complete -> frontend link {Ms(done, link) / 1000:0.000} s (plugin Start, game init)"
+                : link == null ? "; frontend link not seen yet" : "";
+            string slowest = string.Join(", ", loads.OrderByDescending(l => l.Ms).Take(6).Select(l => $"{l.Name} {l.Ms:0} ms"));
+            Ev.Note($"Startup timeline (batch mode, GitHub #60): {loads.Count} plugins loaded after this one in {loads.Sum(l => l.Ms) / 1000:0.000} s " +
+                $"(constructor and Awake each); slowest: {slowest}{tail}");
+            if (done != null && link != null)
+                Ev.Bz("summary", false, "topic", "startup", "plugin", "(chainloader complete -> frontend link)", "load_ms", Math.Round(Ms(done, link), 1), "utc", done.Utc);
+        }
+
         private void Census()
         {
             // Loaded plugins.
@@ -267,6 +301,7 @@ namespace ByzantineSelfTest
                     "instance", !ReferenceEquals(p.Instance, null), "unity_alive", UnityAlive(p));
             }
             Ev.Note($"Loaded BepInEx plugins: {infos.Count} ({byzantineNames.Count} Byzantine/companion: {string.Join(", ", byzantineNames)})");
+            StartupTimeline();
 
             // Every Byzantine/companion DLL on disk, with its SHA-256, in the result header.
             var dlls = new List<string>();

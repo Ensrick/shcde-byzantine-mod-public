@@ -78,7 +78,10 @@ share; at most `max_lines` lines per run, a listener copy of a LogOutput.log lin
   without any DependencyErrors entry); a BepInPlugin GUID declared by a Byzantine/companion DLL on disk but not
   loaded with an instance; Error/Fatal lines of Byzantine/companion sources (verbatim); Unity Log and Script
   Extender errors that name a Byzantine plugin (Unity Log lines reach only a listener: `WriteUnityLog = false`;
-  the SE asset-mod "Mod has no info.json" scan line is a packaging NOTE); the `ABI guard:` line. It states the
+  the SE asset-mod "Mod has no info.json" scan line is a packaging NOTE); the `ABI guard:` line; a startup
+  timeline for #60 (NOTE plus BZSTAT `topic=startup`: each plugin loaded after the harness, from its BepInEx
+  `Loading [..]` line to the next one, that is its constructor and Awake, then chainloader complete to the SE
+  `ViewModel Linked [SEMainMenuContainer]` line; batch mode, so the game's own share differs). It states the
   batch-mode scope (see Known limits), then creates a disposable editor map (`createNewMap(160, BUILD)`, never
   saved), records whether its simulation ticks, and quits.
 - **S1 placement timing and stat readback** (PERF-02 freeze, P-12 speed). S0, then on the editor map: dumps the

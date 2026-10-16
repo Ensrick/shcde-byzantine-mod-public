@@ -39,6 +39,15 @@ namespace ByzantineSelfTest
         public bool Cross;    // a BepInEx / Unity Log / SHCDE-SE line that names a Byzantine plugin
     }
 
+    /// <summary>A startup milestone (GitHub #60): a BepInEx "Loading [..]" line, "Chainloader startup complete" or the SE
+    /// frontend link, timed by the capture's own clock.</summary>
+    internal sealed class StartupMark
+    {
+        public string Utc;
+        public long StopwatchTicks;
+        public string Text;
+    }
+
     internal sealed class LogCapture : ILogListener
     {
         private static readonly Regex CompanionName = new Regex(
@@ -77,6 +86,10 @@ namespace ByzantineSelfTest
         private readonly HashSet<string> _companions = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, int[]> _counts = new Dictionary<string, int[]>(StringComparer.Ordinal);
         private readonly List<CapturedLine> _lines = new List<CapturedLine>(8192);
+        private readonly List<StartupMark> _startup = new List<StartupMark>();
+        private bool _menuLinked;
+        internal const int MaxStartupMarks = 256;
+        internal const string MenuLinkText = "ViewModel Linked [SEMainMenuContainer]";
         private long _seq;
         private bool _capped;
         internal const int MaxLines = 200000;
@@ -118,6 +131,7 @@ namespace ByzantineSelfTest
                     if (!_counts.TryGetValue(source, out int[] c)) _counts[source] = c = new int[6];
                     c[LevelIndex(level)]++;
                 }
+                if (source == "BepInEx" || source == "SHCDE-SE") Milestone(source, eventArgs);
                 bool cross = false;
                 string text = null;
                 if (!IsCompanion(source))
@@ -148,6 +162,32 @@ namespace ByzantineSelfTest
             {
                 // A listener must never throw into BepInEx's logger.
             }
+        }
+
+        /// <summary>Keeps the plugin-load and frontend-link lines (not companion lines, so no verdict sees them).</summary>
+        private void Milestone(string source, LogEventArgs eventArgs)
+        {
+            string text = Convert.ToString(eventArgs.Data) ?? "";
+            bool keep = source == "BepInEx"
+                ? text.StartsWith("Loading [", StringComparison.Ordinal) || text.StartsWith("Chainloader startup complete", StringComparison.Ordinal)
+                : text.IndexOf(MenuLinkText, StringComparison.Ordinal) >= 0;
+            if (!keep) return;
+            lock (_sync)
+            {
+                if (source != "BepInEx")
+                {
+                    if (_menuLinked) return;
+                    _menuLinked = true;
+                    text = MenuLinkText;
+                }
+                if (_startup.Count < MaxStartupMarks)
+                    _startup.Add(new StartupMark { Utc = Evidence.Utc(), StopwatchTicks = Clock.ElapsedTicks, Text = text });
+            }
+        }
+
+        internal List<StartupMark> StartupMarks()
+        {
+            lock (_sync) return new List<StartupMark>(_startup);
         }
 
         public void Dispose() { }
