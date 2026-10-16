@@ -1,7 +1,7 @@
 {
   "schema": "lord_greeting_proposed_current/1",
   "template": true,
-  "status": "R42_BODY_RETAINED; R43_CAPE_CORRECTION_OPEN",
+  "status": "R42_BODY_RETAINED; R43_SHOULDER_FIT_APPROVED; FULL_MOTION_OPEN",
   "selection_enabled": false,
   "runtime_selection_enabled": false,
   "action_id": "greeting_r42",
@@ -86,16 +86,17 @@
     "No continuous or half-body/coplanar/containment cloth certificate.",
     "Native48-pose/five-order timing, eight facings, sprites and game integration remain open."
   ],
-  "updated_utc": "2026-10-16T02:57:03.773908+00:00",
+  "updated_utc": "2026-10-16T22:40:40.319343+00:00",
   "pending_cape_correction": {
     "evidence": "greeting_cape_r43/REVIEW.json",
     "case": "greeting_cape_r43/CASE.json",
-    "state": "OPEN; two interrupted bakes preserved, quiet-capacity queue expired without native launch; complete movie pending. No root Blender job running.",
+    "state": "Author-approved opening-pose shoulder fit only; complete cloth motion/saved audit/movie still open for capacity. No root native job running.",
     "body_unchanged": true,
     "partial_opening_pose": {
       "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\native240_preview_r2\\Cape_after_warmup_three_angles.jpg",
       "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7"
     },
-    "resource_policy": "No other Blender +16GiB sustained60s, freshcheck,1800s bounded prequeue; native/live bounds unchanged"
+    "resource_policy": "No other Blender +16GiB sustained60s, freshcheck,1800s bounded prequeue; native/live bounds unchanged",
+    "opening_pose_approval": "greeting_cape_r43/approved_shoulder_fit/AUTHOR_APPROVAL.json"
   }
 }

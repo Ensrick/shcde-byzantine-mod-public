@@ -1,0 +1,38 @@
+{
+  "schema": "lord_r43_shoulder_fit_author_approval/1",
+  "client_date": "2026-10-16",
+  "recorded_utc": "2026-10-16T22:40:40.319343+00:00",
+  "author_quote": "That's good",
+  "state": "3D_APPROVED_OPENING_POSE_SHOULDER_FIT_ONLY",
+  "reviewed": {
+    "file": "approved_opening_pose.jpg",
+    "sha256": "adf2f3022ec1732c31ae2c5e5735b33eef7302f57621684bc9e20aa65076d0d7",
+    "bytes": 82785,
+    "views": [
+      "front_quarter",
+      "rear_quarter",
+      "right_side"
+    ],
+    "native_cloth_frame": 240,
+    "body_source_phase": 0,
+    "kind": "Actual simulated warmup still from interrupted tailored bake; exact image displayed to author"
+  },
+  "protected_body": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_R42\\actor_v7_keys_diagnostic\\Lord_R42_Unarmed_Greeting_Diagnostic.blend",
+    "sha256": "6d442b4e4a01992939c1c065efba8d5774eff2333c9b9bd7c1037b35a2f0b1bf"
+  },
+  "tailored_input": {
+    "path": "D:\\CodexArtWork\\Lord_Greeting_Cape_R43\\tailored_fit_r1\\input.npz",
+    "sha256": "37ed6fb8c2fb1058f692dd1c60035234688b04c068186463ffb2344892355f51"
+  },
+  "source_checkpoint": "11b62e92538f37d863bdf3be56afff1719d7c05f",
+  "scope": "Natural shoulder fit as shown in the three-angle opening pose; retain exact body animation and fitted pattern.",
+  "excludes": [
+    "Complete greeting cloth motion and recovery",
+    "Completed saved native scene/audit",
+    "Sprite export or game integration"
+  ],
+  "complete_action_author_accepted": false,
+  "export_ready": false,
+  "installed": false
+}

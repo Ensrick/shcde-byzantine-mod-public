@@ -62,4 +62,10 @@ the complete corrected action has not finished. Two resource-stopped solves
 are preserved. The subsequent quiet-capacity queue expired without launching
 Blender. No root native job remains active. See REVIEW.json for the actual
 receipts and safe fresh-run sequence; body motion is unchanged and author
-approval, full-motion preview, sprite export and installation remain open.
+approval of complete motion, full-motion preview, sprite export and installation remain open.
+
+2026-10-16: author "That's good" approves the three-angle native240/sourcephase0
+shoulder fit only. The exact82KB reviewed image and scoped verdict are preserved
+outside disposable reviews in approved_shoulder_fit/. Retain this fit and the
+original body. Complete motion/recovery and saved clearance still await capacity;
+aggregate action acceptance, export and installation remain false.
