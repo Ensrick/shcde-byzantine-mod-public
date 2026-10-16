@@ -138,7 +138,7 @@ namespace ByzantineStartupArt
                 (width, height) = AtlasManifest.PngSize(header, name);
                 length = stream.Length;
                 stream.Position = 0;
-                using (SHA256 sha = SHA256.Create())
+                using (SHA256 sha = ByzantineStartupHash.FastHash.Create())
                     if (!string.Equals(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", ""),
                         expectedHash, StringComparison.OrdinalIgnoreCase))
                         throw new InvalidDataException(name + " does not match its manifest hash.");

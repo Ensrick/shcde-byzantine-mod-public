@@ -244,7 +244,7 @@ namespace ByzantineStartupArt
             // Neither bytes nor a verified-atlas object enter descriptor state.
             totals.FileReads++;
             byte[] png = File.ReadAllBytes(path);
-            using (SHA256 sha = SHA256.Create())
+            using (SHA256 sha = ByzantineStartupHash.FastHash.Create())
                 if (!string.Equals(BitConverter.ToString(sha.ComputeHash(png)).Replace("-", ""), hash,
                     StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("Deferred art asset hash changed: " + name);

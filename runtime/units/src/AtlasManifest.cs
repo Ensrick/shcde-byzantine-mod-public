@@ -80,7 +80,7 @@ namespace ByzantineUnits
         /// <summary>Upper-case hex SHA-256, as build_preview_assets.py writes it.</summary>
         public static string Sha256(byte[] data)
         {
-            using (SHA256 sha = SHA256.Create())
+            using (SHA256 sha = ByzantineStartupHash.FastHash.Create())
             {
                 byte[] hash = sha.ComputeHash(data);
                 var text = new StringBuilder(hash.Length * 2);

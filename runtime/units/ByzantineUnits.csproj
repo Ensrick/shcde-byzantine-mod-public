@@ -25,6 +25,9 @@
     <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="..\startup-art-20261012\DeferredArt.cs" Link="DeferredArt.cs" />
     <Compile Include="..\startup-art-20261012\UnitsLoader.cs" Link="UnitsLoader.cs" />
+    <!-- Windows BCrypt SHA-256 for the atlas checks (a5a35016); falls back to the managed one. -->
+    <Compile Include="..\startup-hash-20261012\FastHash.cs" Link="FastHash.cs" />
+    <Compile Include="..\startup-hash-20261012\HeaderOnly.cs" Link="HeaderOnly.cs" />
     <Compile Include="..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <Compile Include="..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
