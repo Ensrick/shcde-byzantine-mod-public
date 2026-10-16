@@ -1,6 +1,8 @@
 # #2 editor placement preview, staged for the Units and Preview folds
 
 State: **PROPOSED** (built offline; not installed; S1 acceptance and the author's in-game verdict pending).
+
+**2026-10-16:** the Units half is folded into the re-baselined `runtime/units` (src/EditorPixie.cs, UnitSprites.IsEditorCursor; Units 0.1.73). Only the Preview half (`overlay_preview.py`) waits here, for the Preview re-baseline (PLAN.md phase D); remove this folder with that fold.
 GitHub #2 / S-EDITOR-02: "Editor placement preview shows the donor's walk frame".
 
 ## Cause (log evidence)
