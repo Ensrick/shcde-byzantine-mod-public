@@ -102,24 +102,28 @@ The visible cuff/underarm fit is accepted as seen. Preserve the observations as
 history; do not turn optional extra fit work into a prerequisite. Exact request
 and scope: `design_r116/AUTHOR_DIRECTION_2026-10-15.json`.
 
-1. **Independent bow/gait clocks and native layer proof — IN PROGRESS (R116).**
+1. **Independent bow/gait clocks and native layer proof — READY FOR REVIEW (R116).**
    Exact upper-subtree parent transport preserves the approved shooting action;
    lower gait/horse/tack use their independent phase.1,024 matrix combinations
    and128 complete native readbacks pass across both outfits and all eight aims.
-   Two editable native proof setups and a source-weight face partition exist.
-   Complete clock loops, held-draw gait loops and eight-facing layer composition
-   must be rendered/inspected before calling this review ready. These are sampled
-   native proofs, not continuous baked game banks or final2D runtime routing.
-2. **Current ordinary/arrow deaths and cheers — IN PROGRESS (R117).** All12
+   Two editable native proof setups, complete clock/held-draw loops and32
+   eight-facing layer comparisons are verified;18 full chronology/proof sheets
+   actually inspected. Final partition uses native deform weights plus the
+   anatomical bind-waist plane to include pelvis-weighted neck/chest faces.
+   Original geometry/skin weights remain intact. These are sampled native
+   proofs, not continuous baked game banks or final2D runtime routing.
+2. **Current ordinary/arrow deaths and cheers — READY FOR REVIEW (R117).** All12
    current-outfit/loadout native candidates are saved and source/finger checks
-   pass. Complete two-view action previews and final visual review are underway.
-   Preserve original falls, drop/blood/arrow timing, kit and corpse holds.
-3. **Armor/trim/team/solid-horse gallery — IN PROGRESS (R118).**20 approved armor
+   pass.24 complete two-view clips retain original timing; all24 chronology
+   sheets actually inspected. Original falls, drop/blood/arrow timing, kit and
+   corpse holds preserved. New author verdict remains pending.
+3. **Armor/trim/team/solid-horse gallery — READY FOR REVIEW (R118).**20 approved armor
    palettes are in one native material library. Source probes cover both outfits,
    both weapons, all eight team colors and all five solid coats. Native eight-view
    camera/light orbit preserves constrained joints. The bounded local viewer
-   renders selections on demand; initial coverage and actual visual QA remain
-   required. Colors/coats do not gain approval merely by passing numeric checks.
+   renders selections on demand;24 native sets /192 direction images are verified
+   and all24 eight-facing sheets actually inspected. The full12,800-image cross
+   product is not pre-rendered. Colors/coats still need the author's verdict.
 4. **Final export — OPEN.** Freeze approved inputs; render atlases, model-derived
    team masks and shadows; validate all64 mounted-bow facing/aim combinations,
    pivots/events, upper/lower layers/joins and silhouettes. Recruitment/editor/
@@ -147,9 +151,9 @@ action. They prevent stale summary rows from sending us back to redo good motion
 | Saber/lance full-speed riding | R76/R84 approved | R110 four complete current-outfit natives author approved2026-10-15; original waist finding preserved for pre-export inspection |
 | Saber descending/upward cuts | R69 approved | R111 both current outfits author approved2026-10-15 |
 | Lance medium/downward thrusts and grip sleeve | R66/R67 candidates | R111 both current outfits author approved2026-10-15; separate new verdict retained |
-| Ordinary/arrow death, saber/lance | R70–R73 approved | Open |
-| Saber/lance cheer | R79/R80 approved | Open |
-| Standing/riding bow aims and back gear | R58/R62 source review | R112–R115 shown current-outfit shooting/carry approved; remaining fit, independent clocks/layers/export open |
+| Ordinary/arrow death, saber/lance | R70–R73 approved | R117 both current outfits/loadouts ready for native review; new author verdict pending |
+| Saber/lance cheer | R79/R80 approved | R117 both current outfits/loadouts ready for native review; new author verdict pending |
+| Standing/riding bow aims and back gear | R58/R62 source review | R112–R115 shown current-outfit shooting/carry approved; accepted visible fit retained. R116 independent native clocks/layers ready for review; final banks/export open |
 | Lance ornaments | R46/R47 approved; R48 tassel pending | Compatibility/review open |
 
 Every approval is scoped to its exact shown native source. An outfit approval,

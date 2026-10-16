@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/api/options",
+    "status": 200
+  },
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/media/../../server.py",
+    "status": 404
+  },
+  {
+    "path": "/api/status/not_a_job",
+    "status": 400
+  },
+  {
+    "invalid_selector_rejected": true,
+    "render_queue_empty": true
+  }
+]

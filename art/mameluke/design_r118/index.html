@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Mameluke review</title>
+<style>body{background:#272b30;color:#eee;font:16px system-ui;margin:25px;max-width:1500px}button,select{font:inherit;color:inherit;background:#404750;border:1px solid #747d86;padding:8px;margin:5px}label{display:inline-block}#views{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}img{width:100%;background:#33383f}figure{margin:0}#big{max-width:850px;display:none}a{color:#b8d6f4}#status{min-height:28px}.links{margin:20px 0}</style>
+<h1>Mameluke · native model review</h1><p>Both armor styles, five finishes, gold/silver trim, eight team colors and five solid horse coats. Click a facing to enlarge it. Uncached combinations render locally on request.</p>
+<div id="controls"></div><button id="render">Show eight facings</button><p id="status"></p><p id="shown"></p><img id="big"><div id="views"></div>
+<div class="links"><a href="/clock/review.html">Independent shooting / riding clocks</a> · <a href="/actions/review.html">Deaths and cheers</a></div><h2>Ready combinations</h2><div id="ready"></div>
+<script>
+let ticket=0,timer=null;
+const label=s=>s==='scale'?'Scale mail':s.replaceAll('_',' ');
+function begin(){ticket++;clearTimeout(timer);document.querySelector('#big').style.display='none';document.querySelector('#views').style.opacity='.35';return ticket}
+function show(value,token){
+ if(token!==ticket)return;
+ if(!value||value.error){document.querySelector('#status').textContent=value?.error||'Unable to read render status.';return}
+ document.querySelector('#status').textContent=value.status==='complete'?'Eight native renders ready.':value.status+(value.message?' — '+value.message:'');
+ if(value.status==='complete'){
+  document.querySelector('#shown').textContent='Showing: '+Object.values(value.selection).map(label).join(' · ');
+  document.querySelector('#views').style.opacity='1';
+  document.querySelector('#views').replaceChildren(...value.images.map((src,i)=>{let figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');img.src=src;img.alt=i*45+' degree view';img.onclick=()=>{let b=document.querySelector('#big');b.src=src;b.style.display='block'};caption.textContent=i*45+'°';figure.append(img,caption);return figure}));
+  clearTimeout(timer);catalog();
+ }else if(['queued','rendering'].includes(value.status)){
+  const key=value.key;timer=setTimeout(async()=>{try{const response=await fetch('/api/status/'+key);show(await response.json(),token)}catch(e){if(token===ticket)document.querySelector('#status').textContent='Status unavailable; retry Show eight facings.'}},2500);
+ }
+}
+async function catalog(){const rows=await(await fetch('/api/catalog')).json();document.querySelector('#ready').replaceChildren(...rows.map(row=>{let b=document.createElement('button');b.textContent=Object.values(row.selection).map(label).join(' · ');b.onclick=()=>{const token=begin();for(const[k,v]of Object.entries(row.selection))document.querySelector('#'+k).value=v;show(row,token)};return b}))}
+fetch('/api/options').then(r=>r.json()).then(data=>{for(const[k,values]of Object.entries(data.options)){let l=document.createElement('label'),s=document.createElement('select');s.id=k;for(const v of values){let o=document.createElement('option');o.value=v;o.textContent=label(v);s.append(o)}s.onchange=()=>{begin();document.querySelector('#status').textContent='Press Show eight facings to display these settings.'};l.append(label(k)+' ',s);document.querySelector('#controls').append(l)}catalog()});
+document.querySelector('#render').onclick=async()=>{const token=begin();document.querySelector('#status').textContent='Loading selection…';const selection=Object.fromEntries([...document.querySelectorAll('select')].map(s=>[s.id,s.value]));try{show(await(await fetch('/api/render',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(selection)})).json(),token)}catch(e){if(token===ticket)document.querySelector('#status').textContent='Render service unavailable.'}};
+</script>

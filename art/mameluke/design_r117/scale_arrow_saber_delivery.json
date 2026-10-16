@@ -1,0 +1,1566 @@
+{
+  "source": {
+    "native": {
+      "style": "scale",
+      "kind": "arrow_saber",
+      "source": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r71\\Mameluke_R71_Arrow_Death_Sabre_Outward_Review.blend",
+        "sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+        "frames": [
+          1,
+          233
+        ],
+        "fps": 40,
+        "receipt": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\scene_receipt.json"
+      },
+      "appearance": {
+        "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r111\\Mameluke_R111_Scale_Melee.blend",
+        "sha256": "4e73623b31e54f5c1b282b4f46e5dbdbdd97a92ddf68359b7bba417bcfe51392"
+      },
+      "actor": "R117_scale_arrow_saber_Current_Outfit_Actor",
+      "body": {
+        "CC0_Eyebrows": "R117_scale_CC0_Eyebrows",
+        "CC0_Eyes": "R117_scale_CC0_Eyes",
+        "CC0_Head_Only": "R117_scale_CC0_Head_Only",
+        "Cataphract_Varangian_Gloved_Hands_R2": "R117_scale_Cataphract_Varangian_Gloved_Hands_R2",
+        "Mameluke_Fitted_Tapered_Sash_R4": "R117_scale_Mameluke_Fitted_Tapered_Sash_R4",
+        "Mameluke_CC0_Black_Beard_R11": "R117_scale_Mameluke_CC0_Black_Beard_R11",
+        "Mameluke_Lower_Helmet_R14": "R117_scale_Mameluke_Lower_Helmet_R14",
+        "Mameluke_Folded_Helmet_Rim_Wrap_R24": "R117_scale_Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "Mameluke_R111_Scale_Articulated_Cuff": "R117_scale_Mameluke_R111_Scale_Articulated_Cuff",
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": "R117_scale_Mameluke_R111_Scale_Torso_Native_Forearm_Twist"
+      },
+      "hidden_old_body": [
+        "CC0_Eyes",
+        "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+        "Cataphract_Varangian_Gloved_Hands_R2",
+        "Mameluke_Fitted_Tapered_Sash_R4",
+        "CC0_Eyebrows",
+        "Mameluke_Dark_Metal_Lamellar_R8",
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Mameluke_CC0_Black_Beard_R11",
+        "Mameluke_Lower_Helmet_R14",
+        "CC0_Head_Only"
+      ],
+      "current_palette": [
+        {
+          "source_role": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "target": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "actual_material_slots": [
+            "defaultMat.001"
+          ]
+        },
+        {
+          "source_role": "Kenchoo_Sphere",
+          "target": "Kenchoo_Sphere",
+          "actual_material_slots": [
+            "Material.002"
+          ]
+        },
+        {
+          "source_role": "Kenchoo_Sphere.001",
+          "target": "Kenchoo_Sphere.001",
+          "actual_material_slots": [
+            "Material.003"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Front_Quarter_Armor",
+          "target": "Cataphract_R6_Front_Quarter_Armor",
+          "actual_material_slots": [
+            "Mameluke_R96_ruddy_gold_scale_2"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Original_Straps_Stirrups",
+          "target": "Cataphract_R6_Original_Straps_Stirrups",
+          "actual_material_slots": [
+            "br_leather.001",
+            "br_felt.001",
+            "br_iron.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Team_Saddle_Blanket",
+          "target": "Cataphract_R6_Team_Saddle_Blanket",
+          "actual_material_slots": [
+            "Cataphract_R6_Team_Blanket_Cloth.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Curved_Saddle_Seat",
+          "target": "Cataphract_R6_Curved_Saddle_Seat",
+          "actual_material_slots": [
+            "Cataphract_R6_Saddle_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Curved_Pommel",
+          "target": "Cataphract_R6_Curved_Pommel",
+          "actual_material_slots": [
+            "Cataphract_R6_Saddle_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Curved_Cantle",
+          "target": "Cataphract_R6_Curved_Cantle",
+          "actual_material_slots": [
+            "Cataphract_R6_Saddle_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Curved_Leather_Flap_R",
+          "target": "Cataphract_R6_Curved_Leather_Flap_R",
+          "actual_material_slots": [
+            "Cataphract_R6_Saddle_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R6_Curved_Leather_Flap_L",
+          "target": "Cataphract_R6_Curved_Leather_Flap_L",
+          "actual_material_slots": [
+            "Cataphract_R6_Saddle_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R7_Hind_Quarter_Armor",
+          "target": "Cataphract_R7_Hind_Quarter_Armor",
+          "actual_material_slots": [
+            "Mameluke_R96_ruddy_gold_scale_2"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "target": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "actual_material_slots": [
+            "Mameluke_R96_ruddy_gold_scale_3"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "target": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "actual_material_slots": [
+            "Mameluke_R96_ruddy_gold_scale_4"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R10_Eye_Blinder_L",
+          "target": "Cataphract_R10_Eye_Blinder_L",
+          "actual_material_slots": [
+            "Cataphract_R10_Worn_Brown_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R10_Eye_Blinder_R",
+          "target": "Cataphract_R10_Eye_Blinder_R",
+          "actual_material_slots": [
+            "Cataphract_R10_Worn_Brown_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R10_Team_Leather_Bridle",
+          "target": "Cataphract_R10_Team_Leather_Bridle",
+          "actual_material_slots": [
+            "Cataphract_R10_Team_Leather_Bridle.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R10_Leather_Reins",
+          "target": "Cataphract_R10_Leather_Reins",
+          "actual_material_slots": [
+            "Cataphract_R10_Worn_Brown_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R10_Hind_Leather_Hem",
+          "target": "Cataphract_R10_Hind_Leather_Hem",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "target": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "target": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "actual_material_slots": [
+            "Mameluke_R96_ruddy_gold_scale_2"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "target": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R15_Split_Front_Leather_Hem",
+          "target": "Cataphract_R15_Split_Front_Leather_Hem",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+          ]
+        },
+        {
+          "source_role": "Cataphract_R15_Open_Front_Seam_Leather",
+          "target": "Cataphract_R15_Open_Front_Seam_Leather",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_Horse_Armor_Gold_Edging"
+          ]
+        },
+        {
+          "source_role": "Mameluke_Sabre_Roll_Corrected_R10",
+          "target": "Mameluke_Sabre_Roll_Corrected_R10",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_hilt"
+          ]
+        },
+        {
+          "source_role": "Mameluke_Original_Round_VikingShieldHandle_R16",
+          "target": "Mameluke_Original_Round_VikingShieldHandle_R16",
+          "actual_material_slots": [
+            "Mameluke_Original_Round_PBR_R16.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "target": "Mameluke_Seljuk_Eagle_Shield_R28",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_R35_Ruddy_gold_Mameluke_warm_Gol"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_BR_Braced_Bowstring",
+          "target": "Mameluke_R38_BR_Braced_Bowstring",
+          "actual_material_slots": [
+            "Mameluke_R38_Bow_String.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_BR_Cavalry_Bow",
+          "target": "Mameluke_R38_BR_Cavalry_Bow",
+          "actual_material_slots": [
+            "br_bow.001",
+            "br_string.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_BR_Riding_Quiver",
+          "target": "Mameluke_R38_BR_Riding_Quiver",
+          "actual_material_slots": [
+            "BR_R12_QuiverLeather.001",
+            "br_feather.001",
+            "br_wood.002",
+            "BR_R12_QuiverLining.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "target": "Mameluke_R38_Bow_Case_Rolled_Lip",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_bow_case_lip"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Curved_Leather_Bow_Case",
+          "target": "Mameluke_R38_Curved_Leather_Bow_Case",
+          "actual_material_slots": [
+            "Mameluke_R38_Grained_Dark_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Kit_Suspension_1",
+          "target": "Mameluke_R38_Kit_Suspension_1",
+          "actual_material_slots": [
+            "Mameluke_R38_Suspension_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Kit_Suspension_2",
+          "target": "Mameluke_R38_Kit_Suspension_2",
+          "actual_material_slots": [
+            "Mameluke_R38_Suspension_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Kit_Suspension_3",
+          "target": "Mameluke_R38_Kit_Suspension_3",
+          "actual_material_slots": [
+            "Mameluke_R38_Suspension_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Kit_Suspension_4",
+          "target": "Mameluke_R38_Kit_Suspension_4",
+          "actual_material_slots": [
+            "Mameluke_R38_Suspension_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Kit_Suspension_5",
+          "target": "Mameluke_R38_Kit_Suspension_5",
+          "actual_material_slots": [
+            "Mameluke_R38_Suspension_Leather.001"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "target": "Mameluke_R38_Matching_Sabre_Scabbard",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_scabbard"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "target": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring1"
+          ]
+        },
+        {
+          "source_role": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "target": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+          "actual_material_slots": [
+            "Mameluke_R96_actual_ruddy_gold_Mameluke_R41_gold_ring2"
+          ]
+        }
+      ],
+      "neck_fitting_offset": [
+        -5.7451106840744615e-06,
+        -0.014285576244560616,
+        0.0045756617270029665
+      ],
+      "frames": [
+        1,
+        233
+      ],
+      "fps": 40,
+      "scope": "Current unchanged body/helmet meshes on copied complete original75 source action. Original source rig/props/horse/drop/blood/arrow trajectories retained with current actual material-slot bindings. New native review; no export/game.",
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r117\\native_current_palette\\Mameluke_R117_scale_arrow_saber.blend",
+      "sha256": "77bc4f9138356365d27dd537f001ad5ad76e18d1384977b65002244660c10fad",
+      "body_fingerprints": {
+        "CC0_Eyebrows": "bf6dd43c3b3e3e12e5df54a9303f63691f58366a313d7279b171e450d867bd8c",
+        "CC0_Eyes": "066767c637a3a85b1a7da23aab7bd8089d39e37c3c31a61143f305e4e59fd6cf",
+        "CC0_Head_Only": "4fc0b4f9c11d065403f6c217d94e3eb29903834ba1d24266a554f52cafc935bb",
+        "Cataphract_Varangian_Gloved_Hands_R2": "611905fc97f5fa2db752ef371a8e665bce95590b89666132e3f1b396aeca5e1e",
+        "Mameluke_Fitted_Tapered_Sash_R4": "fb3e879e16b3d74836ca00218defb6f033e9ec8a9a908a43975fa6cd457efa4e",
+        "Mameluke_CC0_Black_Beard_R11": "3de0b31d39ea49ac823dda704b7a1735cc2b8f7f79423fc5048fc8e6d8ad5d1b",
+        "Mameluke_Lower_Helmet_R14": "eec09764bb29330bc58a6053aeff5c93c08527067c4d848e9efba8ca3868f80d",
+        "Mameluke_Folded_Helmet_Rim_Wrap_R24": "e236381e1c055a4ba0e667e5ef2b5bc60c79ebdc598417a87fb7bbb2f97b3002",
+        "Mameluke_R111_Scale_Articulated_Cuff": "bd3f2efb1aee2bdb7ab20b65538b6fb8d581fab64aa072684e1529ce56371b8d",
+        "Mameluke_R111_Scale_Torso_Native_Forearm_Twist": "ba8b26329651ee020d8bc92ecca57b333cd983590453faf5bcc0bf0c68326dea"
+      },
+      "native_pose_readbacks": [
+        {
+          "frame": 1.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 8.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 15.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 22.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 30.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 37.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 44.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 51.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 59.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 66.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 73.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 80.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 88.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 95.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 102.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 109.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 117.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 124.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 131.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 138.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 146.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 153.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 160.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 167.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 175.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 182.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 189.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 196.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 204.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 211.25,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 218.5,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 225.75,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        },
+        {
+          "frame": 233.0,
+          "original_non_head_pose_error": 0.0,
+          "forty_finger_basis_error": 0.0
+        }
+      ],
+      "author_review": "pending",
+      "installed": false
+    },
+    "images": [
+      {
+        "frame": 1,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_001.png",
+        "sha256": "edca00d4edc5e8b5e1f5b89346c3336c6e4eefa37bccf2e52ec9768b3678cc14"
+      },
+      {
+        "frame": 1,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_001.png",
+        "sha256": "bf722bf7a479f2c64766bacbbe7859782b65a7ffe0928cb3ad193e6c6a25be38"
+      },
+      {
+        "frame": 5,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_005.png",
+        "sha256": "003f8400b7a410fbab659db4b781011e5b375f0bcb0a5daf186b0f8335dca1e8"
+      },
+      {
+        "frame": 5,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_005.png",
+        "sha256": "6759a3c9cd8513f9970e70559f72583639d3e0360d0bceef22a2d5ed292727df"
+      },
+      {
+        "frame": 9,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_009.png",
+        "sha256": "b38087ffefa940a834cf4a0090cd89096cbb5d13b955d4e971fd1c23e62b45ea"
+      },
+      {
+        "frame": 9,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_009.png",
+        "sha256": "000c4a83a3f15d869af07de4d9c45b8f03cbc46e8f749db92a625bf5c3e14c1d"
+      },
+      {
+        "frame": 13,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_013.png",
+        "sha256": "1c39ac0bda9893efc900b75a81fc5f9a9a43c2567efe5d19193dd0ccc839a453"
+      },
+      {
+        "frame": 13,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_013.png",
+        "sha256": "623b88ac7a28d6bcdf9b3897ec8c23ba1e71e641ee040b5a45db3832bf4a0c3b"
+      },
+      {
+        "frame": 17,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_017.png",
+        "sha256": "a56a484f2928c7ed18365f14cff6834debbc61a7d8085d1ddb8755b10d4174e5"
+      },
+      {
+        "frame": 17,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_017.png",
+        "sha256": "692046d13741bf1607bae272e2ec701f0f59e0b946b4649ddf38a1c1de9243a7"
+      },
+      {
+        "frame": 21,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_021.png",
+        "sha256": "9061d1fd65f6e8e59f1f20d4f699a2fb7ae19888a1457d26926edaaa065de286"
+      },
+      {
+        "frame": 21,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_021.png",
+        "sha256": "bdf4d5d666a9f7736ab84648e73c891b8d9a655fdac2c1a1e5f2548167117814"
+      },
+      {
+        "frame": 25,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_025.png",
+        "sha256": "e8984d7a25a8951e34ec364c2e42e7105a311ae25c5e3c2d6f5069e8100a8e3a"
+      },
+      {
+        "frame": 25,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_025.png",
+        "sha256": "a709c807dc0b956c653fb756206adde3da1a6295345dabdea9e6da7a111ada37"
+      },
+      {
+        "frame": 29,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_029.png",
+        "sha256": "c7b5b993ec082565587e6deda71c1a1e472f7a58ed9dca98446c863191f274a5"
+      },
+      {
+        "frame": 29,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_029.png",
+        "sha256": "b6654f3a4cf7a806762ce2656443b58886f152b7a80600e177d62fef84e98fdb"
+      },
+      {
+        "frame": 33,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_033.png",
+        "sha256": "040c0fc43385291a24c2dc700e4950734e334574a8275baf721d28a654cc0523"
+      },
+      {
+        "frame": 33,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_033.png",
+        "sha256": "85dadd1ed095bfb70e2dc238d49a089860f366bea9b29873982200fd7df3b70d"
+      },
+      {
+        "frame": 37,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_037.png",
+        "sha256": "17cc1f732ddfe34a13e55a240e6f9a81aeb52e2b8267ff26005becc859a8c425"
+      },
+      {
+        "frame": 37,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_037.png",
+        "sha256": "1791e1c9eb02482fc1c0f7bc1d5ee53e659a8c852e0dfc3ca64512e914892ab0"
+      },
+      {
+        "frame": 41,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_041.png",
+        "sha256": "e8f544c23a35a926a6ec3949dcf3013ac8f4904746b88f6f935ec8b9e95e5242"
+      },
+      {
+        "frame": 41,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_041.png",
+        "sha256": "4f7a6b648e2a78cdad11e53f5c4ddca9e31c4031f62a821eb98d8a58b7e065d9"
+      },
+      {
+        "frame": 45,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_045.png",
+        "sha256": "1e648f26e46e1b2a419dbcc03045adbaf43bc22383a9a27656d118ad61721102"
+      },
+      {
+        "frame": 45,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_045.png",
+        "sha256": "f8f1c1d644597aa51a5396f069faeee32a3c7b5950fa163c71be6524662adf6d"
+      },
+      {
+        "frame": 49,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_049.png",
+        "sha256": "2f3f2e4c392e0644bfd1bd4e25a24710d872f93994053d5b762b55ee5dea5d04"
+      },
+      {
+        "frame": 49,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_049.png",
+        "sha256": "251740b43efe1ace3ba17e2816a9051b65e89ec0013811dbe660c21a56c2af6d"
+      },
+      {
+        "frame": 53,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_053.png",
+        "sha256": "5805a3b834107fd132fdb4db272374f9956d57185ead5228589cc15501bad173"
+      },
+      {
+        "frame": 53,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_053.png",
+        "sha256": "b1f1678e3b4ee7891da585f463c962a6274b582ee79b75b93444a57a0bccb03a"
+      },
+      {
+        "frame": 57,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_057.png",
+        "sha256": "33deacd7c25300a420615a2df33c784798661e44fcc2bfdd1386a0c0c1dcc86a"
+      },
+      {
+        "frame": 57,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_057.png",
+        "sha256": "b97d820df51ff199374529343b7903c764708d5f7a81721dc9d26b40eecb0e7e"
+      },
+      {
+        "frame": 61,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_061.png",
+        "sha256": "fb6884cab2d959c5dae3d2cb49b6a3cffdfaa547ed437891cc3dcec7f6f7ccda"
+      },
+      {
+        "frame": 61,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_061.png",
+        "sha256": "83a71ae46a21fdc0f0dc6e87a36850948e7dd678a889a6157141b243f6c4b870"
+      },
+      {
+        "frame": 65,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_065.png",
+        "sha256": "19b0064bf5611731690db6f21aae17d9ca87b27bfb4b1a49126bf6539eceab01"
+      },
+      {
+        "frame": 65,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_065.png",
+        "sha256": "a0149a4ca72aa1ad3f56cbff65840ebc293f0c04adf5f7fecfbc66aa2095ba4c"
+      },
+      {
+        "frame": 69,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_069.png",
+        "sha256": "f1f1e68bd819f3f9d13a9735251cafc86dd4a57a7adeca7d2a6dad3496ec388d"
+      },
+      {
+        "frame": 69,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_069.png",
+        "sha256": "d86c7113ba0bffaf0655140356c7505abf34af9b05e413512d6508176c36cd76"
+      },
+      {
+        "frame": 73,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_073.png",
+        "sha256": "b99cd8689496e43ba9d581d8be2fdbb78ff0132b5671b70803fcda3b214a6b8f"
+      },
+      {
+        "frame": 73,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_073.png",
+        "sha256": "93da4a70c875fc1f7041e3e7ed6bff527c32602f2f552218472f44ffb7a1d3af"
+      },
+      {
+        "frame": 77,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_077.png",
+        "sha256": "18738cb32e0dd9fea8573302fc13d37dcabc0a57d9cac274c8c7c726df192ab3"
+      },
+      {
+        "frame": 77,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_077.png",
+        "sha256": "68514b6e99f6c3a13f8dd8523d8c0ac17dd3f91e50e6a5d2814c9527545bb7ea"
+      },
+      {
+        "frame": 81,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_081.png",
+        "sha256": "0e545029da10c600e3bc1a1c54e2dd22ef77b3b9a636083333ba15391fc68dd5"
+      },
+      {
+        "frame": 81,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_081.png",
+        "sha256": "50126dc4e6ed2870cc4b39b1b5b954ba9096b600f607c981b20c6a5e8098a098"
+      },
+      {
+        "frame": 85,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_085.png",
+        "sha256": "241bd7a4828b5f0c9fd64563af106b37e7e97ae4e587586c4914095b25542b72"
+      },
+      {
+        "frame": 85,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_085.png",
+        "sha256": "5fc0a1c5c05fa40e44dc12e5d75756bba81d20f794c9577474785233398da3c8"
+      },
+      {
+        "frame": 89,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_089.png",
+        "sha256": "064310f9653fac8a767008e4537580e2d42fb0531c9136681e117e4dd942e723"
+      },
+      {
+        "frame": 89,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_089.png",
+        "sha256": "f2628747f17139e8e4bc9adb77aab6be685db3f22366308935cd51c7e1ad0db3"
+      },
+      {
+        "frame": 93,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_093.png",
+        "sha256": "d1362d6b881abb78c0782bcce0a3b5660156411dfb8508cf67b638df09a20492"
+      },
+      {
+        "frame": 93,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_093.png",
+        "sha256": "6c2568dda78ea413b85ffac55e2f9992402b27cecb2c02eccb9e5decf54ece21"
+      },
+      {
+        "frame": 97,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_097.png",
+        "sha256": "934cdac6b26d146747866c899615816cfb0aabce61f97092bb5b29bae7a5cae4"
+      },
+      {
+        "frame": 97,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_097.png",
+        "sha256": "c6d64e296df6f6b2e70265d352000d7426003df36c170e5c00ba8612d6fb07fe"
+      },
+      {
+        "frame": 101,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_101.png",
+        "sha256": "f0e3295d963d22b520157b307338ef11365d77ff4d876b4ee0b37ecc3f0f8f96"
+      },
+      {
+        "frame": 101,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_101.png",
+        "sha256": "888fa208f30247073c137a34ad49472653df38ccbc6de7c31070898ebdc347e1"
+      },
+      {
+        "frame": 105,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_105.png",
+        "sha256": "9e138c22579a7d2954a2525ff28897526581ec97ae66dde0e368e4c09b56c0ab"
+      },
+      {
+        "frame": 105,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_105.png",
+        "sha256": "1d21e878f6a721e5e44fc6e4b0feffba812fd7afec6dc832ca441e0ec0afff82"
+      },
+      {
+        "frame": 109,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_109.png",
+        "sha256": "89345e208bfca7b22ed5cc9fe1d37644a6001446b9f1ae54525fac102a0de256"
+      },
+      {
+        "frame": 109,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_109.png",
+        "sha256": "041413d4dc0238e85ff2543d21de25b48cbe363a7b4aa203c0466bf2780a4092"
+      },
+      {
+        "frame": 113,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_113.png",
+        "sha256": "2918b61c342f73d2421cb2a8c14b9609d3040b309eb8f6f8c2617e2931d8e540"
+      },
+      {
+        "frame": 113,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_113.png",
+        "sha256": "c07bb4feadc2537713f376d23d374d545d0874ab816262ce80f2d038467d58c5"
+      },
+      {
+        "frame": 117,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_117.png",
+        "sha256": "c1bfae57cc8b3c8680ef11f0b4ab05407fc92ba4647ff325a84ffd839917979f"
+      },
+      {
+        "frame": 117,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_117.png",
+        "sha256": "b8303d9ee6fd6f0d2fe2b559a872c1a1df825005db8fe453bebe07c51f3d0013"
+      },
+      {
+        "frame": 121,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_121.png",
+        "sha256": "1b1c91f10ffcaa5a2eb777286afcb8f235447de3c7100c43fafd49bedfb6d325"
+      },
+      {
+        "frame": 121,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_121.png",
+        "sha256": "07131baf5f2ccdd0e7c35e971561c9d4930268d02b663e6e5b5cab2a0d221a37"
+      },
+      {
+        "frame": 125,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_125.png",
+        "sha256": "e631a6a63e2bc1d7d687b5c48aa4ae8f1e232a83981b44e20134beaf1a81dfc4"
+      },
+      {
+        "frame": 125,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_125.png",
+        "sha256": "601da44150beb9c2aa38d0cd1fc42d45c60f428aa49c85865f0df9fb3d05c6d4"
+      },
+      {
+        "frame": 129,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_129.png",
+        "sha256": "37f3c46436d11fffe7e7903518b833e9e6f31ff0de160b95c8555be67637bc5c"
+      },
+      {
+        "frame": 129,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_129.png",
+        "sha256": "ef382d7d574747a1da0c887f0a72e0bda6ffab222314aa9a39bbff4fa44e316d"
+      },
+      {
+        "frame": 133,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_133.png",
+        "sha256": "5ed32296d65a044d46c78d7e0b766249ecf7808acdcd8820deb481d32e6b3b15"
+      },
+      {
+        "frame": 133,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_133.png",
+        "sha256": "438490911e029f256935bcc161244903aff7c5dc2c07be683d630550df564767"
+      },
+      {
+        "frame": 137,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_137.png",
+        "sha256": "60c030b869a01411c72c93f8f06c866fe04977e502e4ebb67dfc5567dce52210"
+      },
+      {
+        "frame": 137,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_137.png",
+        "sha256": "1efa0cb7a6d28babd9492efdf05e254411fef3a6f06ba29438ef1e11541d9c4b"
+      },
+      {
+        "frame": 141,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_141.png",
+        "sha256": "9811f2609d7d54f49adc99b8e25695df015e42778f7dd95ab4f5fc97ff37ca9b"
+      },
+      {
+        "frame": 141,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_141.png",
+        "sha256": "d1b8a311b7066d937ed77fed368c9c21f82ef887bf40900c65a203b953ed84c1"
+      },
+      {
+        "frame": 145,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_145.png",
+        "sha256": "3016d3abbbc25c26c1e815cbaf093b0c189ec93d32cf311699e52dd136170d06"
+      },
+      {
+        "frame": 145,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_145.png",
+        "sha256": "42fd98b9f831fc2994bab22154035045bfec00b26d32d1ef4396f60a72f3de8c"
+      },
+      {
+        "frame": 149,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_149.png",
+        "sha256": "2cb4944c87e191da7c5ceabde9a0401973448cab138e3f10458c92dc6411c723"
+      },
+      {
+        "frame": 149,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_149.png",
+        "sha256": "74ab3aaf2f3c4d52850d80c6e056df0f5e707c9d02a1c42ccf39589cd742321d"
+      },
+      {
+        "frame": 153,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_153.png",
+        "sha256": "bcf6fb021ce5b47dea91905130c451c2be75132c7332eba3530d93db25092b6d"
+      },
+      {
+        "frame": 153,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_153.png",
+        "sha256": "db48292f26b5ac26070dc4935e678f8d02943613b7f7aae21a491c430994eaae"
+      },
+      {
+        "frame": 157,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_157.png",
+        "sha256": "3e185c62f6b5d4fb139899f6e276b5ed65c8026ab4469db83b7d2a32e677b41f"
+      },
+      {
+        "frame": 157,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_157.png",
+        "sha256": "734716c0432005639f7ff8510d23e7c890c576a44ffeb1c933e91053b5034f02"
+      },
+      {
+        "frame": 161,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_161.png",
+        "sha256": "c53f3a1ce64123d51e42e7226ef437a3814a2c6b1dbd89c72912aef0081ace99"
+      },
+      {
+        "frame": 161,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_161.png",
+        "sha256": "27a9166e63b1c84b227dfba89b9d6fcc4dd28737a6ab0dab4f8e6e76305c68ea"
+      },
+      {
+        "frame": 165,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_165.png",
+        "sha256": "472429bca0ddeed0bb976c2b48480318840845033506c06b43871654fcab382e"
+      },
+      {
+        "frame": 165,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_165.png",
+        "sha256": "6c45d70b45f0be8e7ccb88121d5657e37fddd1e1d4d075da5b77b662ba8b06d3"
+      },
+      {
+        "frame": 169,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_169.png",
+        "sha256": "0cd050bd9967c241b173ee703d34d2a2502c5e113f40cd5c43bdc97e1f31c99c"
+      },
+      {
+        "frame": 169,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_169.png",
+        "sha256": "a534b8174112dcbfbb0ed937c4d84d95afaaf0e1bffb1f88a9ddde6524b5aa30"
+      },
+      {
+        "frame": 173,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_173.png",
+        "sha256": "b12075cf60e983f44c5524d918981a4677155fd75b8641187e9bac1b58a1fc4c"
+      },
+      {
+        "frame": 173,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_173.png",
+        "sha256": "8a50fc481207df7f761735ff69c070485b16cb8f4b89aa2ba2e85dc2c266fd1e"
+      },
+      {
+        "frame": 177,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_177.png",
+        "sha256": "fc882f4b7125462ac33ddec458e748a6fd62a021eff0c541f190e7add45759fd"
+      },
+      {
+        "frame": 177,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_177.png",
+        "sha256": "5dae61d264fd3b6bc7300b840c5b8dc63676009b2837fb4978ae721e6ccf7b26"
+      },
+      {
+        "frame": 181,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_181.png",
+        "sha256": "b52f9090ceef925608e729010800b60d0b6dd17cdcc3a9c3d0f9e48cd93c7fb4"
+      },
+      {
+        "frame": 181,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_181.png",
+        "sha256": "83b4ab454211834aa93fe632dfdde53adc88a1b5af28b9b4a3af4b8b5fe8154b"
+      },
+      {
+        "frame": 185,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_185.png",
+        "sha256": "802bf6ffcf74f342d697e588e675dfa74f8b43d9558d2295892587201707103c"
+      },
+      {
+        "frame": 185,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_185.png",
+        "sha256": "747fdd17003f0761b71c473aa8899bd07f6b2a411eff2e7e3f98f0c28be339a6"
+      },
+      {
+        "frame": 189,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_189.png",
+        "sha256": "b1b18dbee47709e26c4086a1755370e96ca7c75c391804a7db5d8b714512fab4"
+      },
+      {
+        "frame": 189,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_189.png",
+        "sha256": "1a23eef0edb4da8bc18ef0be59f318a670e513ea7cf3571514f87c3de9633ac8"
+      },
+      {
+        "frame": 193,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_193.png",
+        "sha256": "6ad345e17b5040f26b3de25be8445d0d279ce9a7a60421c133121f9d975a8ac5"
+      },
+      {
+        "frame": 193,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_193.png",
+        "sha256": "057b37452335fa7bfd58a2e470cbe153b6fb075b74f664c81bcdb11b33422673"
+      },
+      {
+        "frame": 197,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_197.png",
+        "sha256": "71f6b21d2e1dcf1292b4c9eab90cdcd6e4890554eab02026495a6295459cbc25"
+      },
+      {
+        "frame": 197,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_197.png",
+        "sha256": "0ab70978720c7abe3ebf96d46010434045054e04719c838049d455afaff68eb2"
+      },
+      {
+        "frame": 201,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_201.png",
+        "sha256": "f85b632559acb0e006fdaaef54a214432fa72f03a6a359c5be05e6ce39a92f5c"
+      },
+      {
+        "frame": 201,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_201.png",
+        "sha256": "c4de774059b81767acc0e875f01b2755ff2540d4f9a4387a1a49db7f92217cb0"
+      },
+      {
+        "frame": 205,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_205.png",
+        "sha256": "064476d812a62340c06ee16d98da1fb61da6605f4672286dd0b2fd78873616f2"
+      },
+      {
+        "frame": 205,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_205.png",
+        "sha256": "b15dcc99367c51d6f58fb4fe56fac6a7fa839aa626db8881ab12fa080c704043"
+      },
+      {
+        "frame": 209,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_209.png",
+        "sha256": "12422b00baf27d1faae9205001e96d733056c9716c351b90c56c7e665f9dba0f"
+      },
+      {
+        "frame": 209,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_209.png",
+        "sha256": "da53569a4ba22d9bc4746acd003b5747e81d21a4102b62fc2c352e7c9ffaa9fb"
+      },
+      {
+        "frame": 213,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_213.png",
+        "sha256": "3bcf4e28120f25c1b6416469b2e849d26bbbcedd0b79bf081cf70eef6a268c7b"
+      },
+      {
+        "frame": 213,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_213.png",
+        "sha256": "79c5a8e236cd851a1718aeeb18ec9ad0d8e94989a756b0e90fa93adc7bba0f03"
+      },
+      {
+        "frame": 217,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_217.png",
+        "sha256": "ceb53fd3f03888d69f4dc50572590eb3fc3af14431263a6f3ca17b2adb577744"
+      },
+      {
+        "frame": 217,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_217.png",
+        "sha256": "7296f80ec4c7a6ebbffb5ba22d26560ac23102d1fab31c250e2587eeb7e89654"
+      },
+      {
+        "frame": 221,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_221.png",
+        "sha256": "8b1ac5b368b6257e1661d748693cd28b789e42d7765c82426939cbdadf431c97"
+      },
+      {
+        "frame": 221,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_221.png",
+        "sha256": "ed7d763b6960af436e9bf78ef157b1531484cab849e95dde90027945e04fcd89"
+      },
+      {
+        "frame": 225,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_225.png",
+        "sha256": "b5126b939340e81482f4ef8584c60a8eba6696b0459933dae9c521730ab14c6c"
+      },
+      {
+        "frame": 225,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_225.png",
+        "sha256": "adab8a74b459494b4692ea8dc841a272ae6d125b085184b985cd4ad806d7ab87"
+      },
+      {
+        "frame": 229,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_229.png",
+        "sha256": "2fa4e55e6112921adc012848574f7ec93b426a8fed9049f404f005b268c358e6"
+      },
+      {
+        "frame": 229,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_229.png",
+        "sha256": "276c6d595d169af701a84d0d938c3f3b046454c78594607dc7b055e14520532a"
+      },
+      {
+        "frame": 233,
+        "view": "game",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\game_233.png",
+        "sha256": "d3a4c66295023768deeaee1abb4a0acef3b9f463553f1274942e11384760e283"
+      },
+      {
+        "frame": 233,
+        "view": "quarter",
+        "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\frames\\scale_arrow_saber\\quarter_233.png",
+        "sha256": "7a1b42f6df7633b351a1d9f1d0a6951a9ad890f67623c9f2ede90b3896846917"
+      }
+    ],
+    "pose_checks": [
+      {
+        "frame": 1,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 5,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 9,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 13,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 17,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 21,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 25,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 29,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 33,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 37,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 41,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 45,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 49,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 53,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 57,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 61,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 65,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 69,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 73,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 77,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 81,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 85,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 89,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 93,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 97,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 101,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 105,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 109,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 113,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 117,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 121,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 125,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 129,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 133,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 137,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 141,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 145,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 149,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 153,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 157,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 161,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 165,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 169,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 173,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 177,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 181,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 185,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 189,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 193,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 197,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 201,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 205,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 209,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 213,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 217,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 221,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 225,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 229,
+        "non_head_source_pose_max_error": 0.0
+      },
+      {
+        "frame": 233,
+        "non_head_source_pose_max_error": 0.0
+      }
+    ],
+    "bounds": [
+      [
+        -0.8169637016808025,
+        -2.410417133490556,
+        0.0033578309785119165
+      ],
+      [
+        3.4611963728980495,
+        0.9908122813964184,
+        2.5174877547983954
+      ]
+    ],
+    "fps": 10,
+    "source_fps": 40,
+    "source_frames": [
+      1,
+      233
+    ],
+    "loop": false,
+    "duration_ms": 5825.0,
+    "scope": "Two complete native material views; unchanged source horse/drop/arrow/blood and new approved outfit. Fixed cameras include union of actual rendered-face bounds across17 source probes; not a game export."
+  },
+  "deliverables": [
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game.webp",
+      "sha256": "987f9a117626b00e7d11bd5d712c638d13c7eb648d1efb7e576ad8d90858161d",
+      "source_frames": 59,
+      "duration_ms": 5825,
+      "lossless_pixel_verified": true
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game_chronology.webp",
+      "sha256": "10fc642e96bd99f2c632abc6987985060e67c06eac9a8d57ffffa76c3be209c0",
+      "presentation_only": "Native source pixels resized on dark contact sheet; no model recoloring or correction."
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game_001.webp",
+      "sha256": "483fe6f1a96fb8e3fdc9f3577d31a226969f27577f63d0c142d7198edc432f1e",
+      "source_sha256": "edca00d4edc5e8b5e1f5b89346c3336c6e4eefa37bccf2e52ec9768b3678cc14"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game_097.webp",
+      "sha256": "44037c6993bf288026115326c85fc3e53cae2b3e8736bf5986f0283dc49e5b5b",
+      "source_sha256": "934cdac6b26d146747866c899615816cfb0aabce61f97092bb5b29bae7a5cae4"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game_193.webp",
+      "sha256": "03b711055dde5fa18c0bb5a89f9921d0156a8dee7a072a5aa41681a0fba41018",
+      "source_sha256": "6ad345e17b5040f26b3de25be8445d0d279ce9a7a60421c133121f9d975a8ac5"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\game_233.webp",
+      "sha256": "03b711055dde5fa18c0bb5a89f9921d0156a8dee7a072a5aa41681a0fba41018",
+      "source_sha256": "d3a4c66295023768deeaee1abb4a0acef3b9f463553f1274942e11384760e283"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter.webp",
+      "sha256": "fcec1b1ba6aace74c2556e5386806ad768cfb68a3ab4471cfc9b7768f2feb197",
+      "source_frames": 59,
+      "duration_ms": 5825,
+      "lossless_pixel_verified": true
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter_chronology.webp",
+      "sha256": "ccad84c36b5f59ee4fb4b6bd9098396a801f9b8c424f3be751357b8328fb5f80",
+      "presentation_only": "Native source pixels resized on dark contact sheet; no model recoloring or correction."
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter_001.webp",
+      "sha256": "effd901311aaaa629678648282a57068f1e116ef2d2999a99775838722381ba3",
+      "source_sha256": "bf722bf7a479f2c64766bacbbe7859782b65a7ffe0928cb3ad193e6c6a25be38"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter_097.webp",
+      "sha256": "01cb52eb02bed63f3b28ec0908083541679d1b8f1423560f2430e2060552b085",
+      "source_sha256": "c6d64e296df6f6b2e70265d352000d7426003df36c170e5c00ba8612d6fb07fe"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter_193.webp",
+      "sha256": "ea06d574bb9e3a12e00cf147bbbc0ae8765631af78d7560bf4d44149572e0af2",
+      "source_sha256": "057b37452335fa7bfd58a2e470cbe153b6fb075b74f664c81bcdb11b33422673"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\shcde-mameluke-r117\\scale_arrow_saber\\quarter_233.webp",
+      "sha256": "bc4c8124dfe0f0e40e62a1316a95df22c299f06523aa0569806f3f411ada780e",
+      "source_sha256": "7a1b42f6df7633b351a1d9f1d0a6951a9ad890f67623c9f2ede90b3896846917"
+    }
+  ],
+  "review": "C:\\CodexArtReviews\\shcde-mameluke-r117"
+}

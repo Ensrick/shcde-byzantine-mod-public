@@ -1,84 +1,50 @@
-# Current three-stage Mameluke request — active2026-10-16
+# Three-stage Mameluke request - native reviews ready2026-10-16
 
-User: “They looked fine to me. So continue with1,2 and3.” The accepted visible
-cuff/underarm fit stays unchanged. No sprite/runtime/game work in this task.
-Scripts/headless Blender only; never open/control the desktop or a browser.
+User: They looked fine to me. So continue with1,2 and3. Accepted visible cuff/
+underarm fit retained. No optional appearance repair, sprite export, runtime
+work or installation in this task. Headless scripted operation only.
 
-## Stage1 / R116: native review ready
+1. R116: http://127.0.0.1:8780/clock/review.html
+   Original upper local shooting bases/fingers carried through the independent
+   lower pelvis.1024 phase pairs /128 full native readbacks pass. Eight complete
+   shooting loops, four held-draw gait loops and all8aim proofs. Final anatomical
+   layer proof has32 style/loadout/facing compositions without the rejected lower
+   head traces.18 chronology/proof sheets actually viewed. Two editable sampled
+   native setups, not continuous baked/exported banks.
+2. R117: http://127.0.0.1:8780/actions/review.html
+   All12 current-outfit ordinary/arrow death and cheer natives verified. Original
+   75-bone source rig retained; current71 rest profile has a different left
+   hierarchy. Current skin/palette adopted without raw finger edits. Original
+   falls, kit/drop/arrow/blood and final corpse holds preserved. All24 complete
+   two-view clips lossless/time verified; all24 chronology sheets actually viewed.
+   Death5.825s, cheer4.5s. Click clips to replay.
+3. R118: http://127.0.0.1:8780/
+   All20 armor/trim presets plus4 crossed weapon/trim API requests complete:
+   24 native sets /192 facings, all24 eight-view sheets actually inspected.
+   Other combinations render on demand;12,800-image cross product NOT pre-rendered.
+   2outfits/5finishes/2trims/2weapons/8teams/5solidcoats. Actual OBJECT bindings,
+   protected650-material/41-image native palette library. Fixed current face/
+   fists, native team branches, leather belts/gold chest rim. White/chestnut/dark
+   brown/black/grey only; no Bay/donor blaze/black points. Camera and lights orbit
+   a fixed rig, avoiding world-constraint drift.
 
-http://127.0.0.1:8780/clock/index.html (already shared in commentary).
-CURRENT_REVIEW.json and SELF_REVIEW.json freeze actual scope and18 inspected
-contact sheets. VISUAL_SIGNOFF.json hashes actual viewed files. Original upper
-source bases/fingers and current appearance preserved;1,024 independent phase
-pairs and128 full native readbacks. Two editable sampled proof setups are NOT
-continuous baked action banks.416 clock images -> eight4s loops/four0.8s held
-draw loops, all8 aim proofs. Final anatomy layer comparisons cover32 outfit/
-loadout/facing pairs at rear-aim6 draw55/gait9. Both styles pass. Original-weight
-partition and camera-only trial are rejected: scale suit has pelvis-weighted
-neck fragments. Added normalized deform weights + spine_01 bind-waist face
-labels IN3D. No geometry/skin weights edited. Actual latest lower images have no
-head traces. Old full frames removed after verified final media; compact failed
-comparison evidence and metadata retained. Clean :rebuild recipe regenerates
-all passes from protected native inputs without disposable dependencies.
+CURRENT_REVIEW/SELF_REVIEW/VISUAL_SIGNOFF files in each round freeze exact scope
+and actual inspected hashes. None is an author verdict. Final baked banks,
+all64 mounted-bow exports,2D layer routing, joins/pivots/events, masks/shadows,
+icons, gameplay integration and in-game acceptance remain OPEN.
 
-## Stage2 / R117: rendering, not yet ready
+Only loopback server4PID33884 remains for the author; no UI was opened. Source
+server art/mameluke/design_r118/server.py with MAMELUKE_REVIEW_PORT=8780. One
+headless worker with storage and sustained capacity gates. Never stop other
+chats' processes. Viewer stale-response/selection state has a scripted Node
+probe; localHTTP/media readback is separate from GUI review.
 
-All12 native outfit/action candidates prepared and verified. Source75 skeleton
-preserved; current71 rest bones match but left hierarchy differs, so append skin
-to copied75 source, never assign curves to71. Current OBJECT palette bindings
-copied onto body AND horse/props. Source/finger/geometry checks pass.
+Media: C:/CodexArtReviews/shcde-mameluke-r116,r117,r118. Editable scenes, recipes,
+source manifests, approvals and diagnostics remain in protected project paths.
+Recognized review.html pages and media-only roots allow24hour expiry. Cache
+manifests hash-verified outside disposable roots. Verified lossless clips/sheets
+replace enumerated raw frames. No full-review ZIPs. Always run mandatory
+Retention/Check gates before regenerating review media.
 
-run_actions.ps1 active exec session13224. Scale six cases packed; lamellar ordinary
-saber native render completed around00:38 and packing. Remaining five lamellar
-cases follow automatically. Source logs full_<style>_<kind>1. Native two-view
-complete5.825s deaths/4.5s cheers. pack.py verifies lossless frames/time and removes
-owned PNGs after clip/sheets. Need inspect ALL24 complete chronology sheets and
-selected full-size poses; record real signoff/current review, make_page.py.
-Historical pilots were packed into two contact sheets and rawPNG removed.
-
-## Stage3 / R118: viewer functioning; coverage batch active
-
-Server3PID82624 at http://127.0.0.1:8780. Only loopback, no UI opened. Older owned
-servers98860/93728 verified idle and stopped by bounded direct Stop-Process;
-earlier combined restart/delete command was rejected, no files were deleted by it.
-
-20 expected jobs in coverage_jobs.json. Native gallery render/pack single worker;
-current catalog about12 sets at00:35. Do NOT use count alone: check each expected
-key/status/hash at completion. Some source-versioned pilot sets may be excluded
-or additional. All selectors:2outfits/5finishes/2trims/2weapons/8teams/5solidcoats,
-eight native views. On-demand full crossproduct, not12,800 pre-rendered images.
-Material-only packed library650materials/41unique images, all20source palettes
-verified. Protect R97 leather belts/gold chest rim. Fixed face/hair/eyes preserved.
-Native team branches only. Solid coat shader removes original white muzzle/
-markings/black points, leaves native texture detail/normal/roughness and semantic
-mane/tail/hoof/muzzle. Every actual horse OBJECT material slot is explicitly set.
-
-Current source-version helpers are stable. Do not change variant_scene.py,
-variant_materials.py, render_variant.py or palettes.json without invalidating
-queued keys/version. Source20palette audit predates the solid-muzzle/black-point
-refinement; final actual native previews are the current appearance authority.
-Need inspect all20 native eight-view sheets, confirm armor/trim/team/horse axes,
-then record signoff/current review and final localHTTP media/link check.
-
-capacity.py waits for sustained5.5GiB availableRAM/3500MiB GPU and <=1 other
-Blender. R117 wrapper before new native starts; R118 pack helper after Blender
-exits protects even this older running server worker. Future server startup also
-waits before native launch. No process control or other-job kills. Keep own
-native render concurrency bounded; do not start more speculative probes.
-
-## Storage / final delivery
-
-Initial cleanup cleared23:43; required Retention/Check now pass. ALWAYS run exact
-storage script before/after EACH review create/publish/send and Check before
-rendering. Review roots C:/CodexArtReviews/shcde-mameluke-r116,r117,r118. Max1GiB
-per review/10GiB total/20GiB free+newoutput; D uses1MiB allocation. Native sources,
-material library, scripts/recipes/approval evidence stay outside review roots in
-AppData CodexArt/private repo. No full per-review backupZIPs. Rawframes are removed
-only after verified current deliverables; originals/uncommitted source untouched.
-
-Next: finish R117/R118 renders + real visual QA and source receipts. Commit scoped
-private paths/updated CURRENT_CHECKLIST; shared X-MAMELUKE-01 evidence only and new
-own docs/art record via rowcommit, preserving DESIGN/WORK_LOG and all other chats'
-staged/dirty files. Release own R116-R118 WORK_LOG claim at end. Parent staysOPEN;
-no new author approval, continuous bank/export/game acceptance inferred. No goal
-object, new automation, subagent or external messages requested.
+Author review pending. X-MAMELUKE-01 remainsOPEN; current checklist is the scope
+authority. Next step is the author's review of these three native pages.
