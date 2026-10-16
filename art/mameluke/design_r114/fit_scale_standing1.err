@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r114\fit_bank.py", line 6, in <module>
+    case=sys.argv[sys.argv.index('--')+1];style,mode=case.split('_');assert style in ['scale','lamellar'] and mode in ['stationary','riding'];x,base=load(style,mode);records=[];boxes=[]
+                                                                                                                                                     ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r114\common.py", line 33, in load
+    path=Path(native) if native else Path(row['scene']);assert native or sha(path)==row['sha256'];bpy.ops.wm.open_mainfile(filepath=str(path));x,p=bind();assert sha(p['cache']['cache'])==p['cache']['cache_sha256'];base=npz(p['cache']['cache']);x['source']=row;x['style']=style;x['mode']=mode;x['protected']={ob.name:stamp(ob) for ob in x['copies']};return x,base
+                                                                                                                                                                                           ~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'cache_sha256'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r114\fit_bank.py', exiting.

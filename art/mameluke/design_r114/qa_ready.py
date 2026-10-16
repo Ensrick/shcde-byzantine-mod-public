@@ -8,7 +8,7 @@ def sha(p):
 def picture(p,size):
     im=Image.open(p).convert('RGBA');bg=Image.new('RGBA',im.size,(35,40,48,255));bg.alpha_composite(im);return bg.convert('RGB').resize(size,Image.Resampling.LANCZOS)
 new=[]
-for p in sorted(H.glob('*_fast_render.json')):
+for p in sorted(list(H.glob('*_fast_render.json'))+list(H.glob('*_tail_render.json'))):
     images=json.loads(p.read_text())['images']
     for aim in sorted(set(r['aim'] for r in images)):
         rows=[r for r in images if r['aim']==aim];assert len(rows)==127;case=rows[0]['style']+'_'+rows[0]['mode']+'_'+str(aim);receipt=Q/(case+'.json')

@@ -11,6 +11,11 @@ old=module('r114_unchanged_outfit_apply',H.parent/'design_r112/outfit.py')
 def sha(p):return old.sha(p)
 def npz(p):
     with np.load(p) as z:return {k:z[k] for k in z.files}
+def resolve_file(path,*fallbacks):
+    paths=[Path(path)]+[Path(p) for p in fallbacks];return next((p for p in paths if p.exists()),paths[0])
+def native_file(record):return resolve_file(record['scene'],O/'native'/Path(record['scene']).name)
+def cache(record,role):
+    name=Path(record['cache']).name;p=resolve_file(record['cache'],O/role/name,O/'deps'/name,O.parent/'deps'/name);expected=record.get('cache_sha256',record.get('sha256'));assert expected and sha(p)==expected;return npz(p)
 def surface(ob):
     ev=ob.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh()
     try:
@@ -30,10 +35,10 @@ def bind():
     p=json.loads(bpy.context.scene['Mameluke_R112_Setup']);n=json.loads(bpy.context.scene['Mameluke_R113_Setup']);x={k:bpy.data.objects[p[k]] for k in ['rig','bow','string','arrow','lance']};x.update(old_lance=bpy.data.objects[n['old_pole']],new_lance=bpy.data.objects[n['pole']],support=[bpy.data.objects[z] for z in n['support']],gear=[bpy.data.objects[z] for z in p['gear']],copies=[bpy.data.objects[z] for z in p['mapping'].values()],neck_offset=p['neck_offset']);return x,p
 def load(style,mode,native=None):
     row=next(z for z in json.loads((P/'CURRENT_REVIEW.json').read_text())['native_setups'] if z['style']==style and z['mode']==mode)
-    path=Path(native) if native else Path(row['scene']);assert native or sha(path)==row['sha256'];bpy.ops.wm.open_mainfile(filepath=str(path));x,p=bind();expected=p['cache'].get('cache_sha256',p['cache'].get('sha256'));assert expected and sha(p['cache']['cache'])==expected;base=npz(p['cache']['cache']);x['source']=row;x['style']=style;x['mode']=mode;x['protected']={ob.name:stamp(ob) for ob in x['copies']};return x,base
+    path=resolve_file(native,O/'native'/Path(native).name) if native else Path(row['scene']);assert native or sha(path)==row['sha256'];bpy.ops.wm.open_mainfile(filepath=str(path));x,p=bind();base=cache(p['cache'],'base');x['source']=row;x['style']=style;x['mode']=mode;x['protected']={ob.name:stamp(ob) for ob in x['copies']};return x,base
 def action(base,mode,aim):
-    row=next(r for r in json.loads((H/'motion_receipt.json').read_text()) if r['id']==mode+'_'+str(aim));assert sha(row['cache'])==row['sha256'];data=dict(base);data.update(npz(row['cache']));assert np.array_equal(data['indices'],base['indices'])
-    name=('standing' if mode=='stationary' else 'moving')+'_aim_'+str(aim);brrow=next(r for r in json.loads((H/'donor_receipt.json').read_text()) if r['id']==name);assert sha(brrow['cache'])==brrow['sha256'];br=npz(brrow['cache']);err=float(np.linalg.norm(data['bow_vertices']-br['bow'],axis=2).max());assert err<.00005,(name,err);return data,br,{'motion':row,'donor':brrow,'actual_bow_max_difference_m':err}
+    row=next(r for r in json.loads((H/'motion_receipt.json').read_text()) if r['id']==mode+'_'+str(aim));data=dict(base);data.update(cache(row,'motion'));assert np.array_equal(data['indices'],base['indices'])
+    name=('standing' if mode=='stationary' else 'moving')+'_aim_'+str(aim);brrow=next(r for r in json.loads((H/'donor_receipt.json').read_text()) if r['id']==name);br=cache(brrow,'donor');err=float(np.linalg.norm(data['bow_vertices']-br['bow'],axis=2).max());assert err<.00005,(name,err);return data,br,{'motion':row,'donor':brrow,'actual_bow_max_difference_m':err}
 def displacement(br,offset):
     centers=br['sling'].reshape(len(br['indices']),-1,6,3).mean(2);g=br['guide'];axis=g[:,1]-g[:,0];axis/=np.linalg.norm(axis,axis=1)[:,None];v=centers-g[:,None,0];distance=np.linalg.norm(v-np.sum(v*axis[:,None,:],axis=2)[:,:,None]*axis[:,None,:],axis=2);w=np.clip(1-distance/.18,0,1);w=w*w*(3-2*w);return np.repeat(w,6,axis=1)[:,:,None]*np.array(offset)[None,None,:]
 def apply(x,data,br,i,weapon,offset,delta=None):

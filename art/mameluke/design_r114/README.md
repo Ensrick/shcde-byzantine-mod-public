@@ -37,8 +37,15 @@ fresh tag so stdout, stderr and input snapshots cannot be overwritten:
 These are one-shot recipes and refuse existing outputs. Reproduction must use
 a fresh owned output/receipt namespace in `TASK.json` and preserve the previous
 task and artifacts first. Repeat the bank and rendering stages for
-`lamellar_stationary`, `scale_riding`, and `lamellar_riding`. `compose.py` uses
-the normal Python/Pillow runtime after all four render receipts are complete.
+`lamellar_stationary`, `scale_riding`, and `lamellar_riding`. Use the normal
+Python runtime for `select_media.py`, then `compose.py`, after all four render
+receipts are complete. `select_media.py` freezes separate complete manifests
+without replacing raw run receipts. This run also uses two-thread CPU workers
+for lamellar riding to reserve GPU memory: the original CPU batch owns aims1–4
+and `render_cpu_tail.py` owns5–7. `stop_cpu_after_four.ps1` freezes the first four
+complete actions before stopping only its matched original worker. The selector
+merges those immutable batches. A sequential all-GPU reproduction can use four
+complete `render_fast.py` receipts instead; no CPU split is required.
 
 For one exact sampled pose on an actual saved bank:
 
@@ -50,8 +57,14 @@ This opens the saved native and verifies its source/cache hashes; it does not
 save or install. Index55 is an exact sampled source phase, not frame55 of a
 baked timeline. Four reusable packed equipment scenes plus action caches avoid
 56 redundant large scene files. They are **not** continuous baked actions or
-final game banks. Reproduction requires the pinned companion/shared recipes
-and original source dependencies; review images are self-contained.
+final game banks. To replay an extracted backup, retain its `art/mameluke`
+layout and point `TASK.json`'s output at the extracted `outputs` directory.
+The replay resolves missing native paths under `outputs/native`, action/carry
+caches under `outputs/motion` and `outputs/donor`, and base caches under the
+archive's `deps` directory. Every fallback still requires the original SHA256;
+an existing wrong-hash file is rejected. Full regeneration/rendering requires
+the pinned companion/shared recipes and original source dependencies; packed
+native replay and review images do not require the original donor scenes.
 
 ## Checks and limitations
 

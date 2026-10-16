@@ -1,0 +1,13 @@
+{
+  "scope": "Original CPU batch first4 complete actions frozen; remaining5..7 assigned to separate tail batch. Native PNGs, recipes, partial images and logs preserved. No game/desktop.",
+  "render": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r114\\batch_snapshots\\cpu_first4\\render.json",
+  "readback": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r114\\batch_snapshots\\cpu_first4\\readback.json",
+  "render_sha256": "77a15b1de957107cc88dae8d7697ab87c4e35f4bad816c96d06b4f5e371c6154",
+  "readback_sha256": "29a046675e975375c3d0714833cc0ed74439e8f68745d74e956ecf37ff67f1d1",
+  "stopped_workers": [
+    {
+      "ProcessId": 62552,
+      "CommandLine": "\"C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe\" -b -t 2 --factory-startup --python-exit-code 1 --python C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r114\\render_cpu.py -- lamellar_riding"
+    }
+  ]
+}
