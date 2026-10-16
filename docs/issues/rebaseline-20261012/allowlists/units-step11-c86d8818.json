@@ -1,0 +1,56 @@
+{
+  "schema": "paritygate-allowlist/2",
+  "plugin": "ByzantineUnits",
+  "baselineSha256": "c86d8818fe18c770f77c66844a7586f878415f228d831b11f8604eddda3bb287",
+  "notes": "Re-baseline step 11 (PLAN.md): L1-L4 fold against the archived intermediate c86d8818 (plugins_archive/abi-migration-20261012-014615). The fire graft set BepInPlugin and the Version const (inlined into Awake's log literal) to 0.1.68; source keeps 0.1.66 until L8.",
+  "versions": [
+    {
+      "from": "0.1.68",
+      "to": "0.1.66"
+    }
+  ],
+  "entries": [
+    {
+      "member": "A:assembly",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "AssemblyInformationalVersion 0.1.66: only the +<source revision> suffix differs"
+    },
+    {
+      "member": "T:ByzantineUnits.UnitsPlugin",
+      "kind": "custom-attribute",
+      "class": "A1",
+      "reason": "BepInPlugin version 0.1.68 set by the fire graft"
+    },
+    {
+      "member": "F:System.String ByzantineUnits.UnitsPlugin::Version",
+      "kind": "field-metadata",
+      "class": "A1",
+      "reason": "const Version 0.1.68 set by the fire graft"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.UnitsPlugin::Awake()",
+      "kind": "method-body",
+      "class": "A1",
+      "reason": "the Version const inlined into the waiting log literal"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.68 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-removed",
+      "class": "A1",
+      "reason": "inlined version literal (graft)"
+    },
+    {
+      "member": "S:\"Byzantine units 0.1.66 waiting for the Script Extender; units switched on: \"",
+      "kind": "string-literal-added",
+      "class": "A1",
+      "reason": "inlined version literal (source)"
+    },
+    {
+      "member": "M:System.Void ByzantineUnits.VanguardPitchScoop::Drive(System.Int32,SHCDESE.Interop.GameUnit*,ByzantineUnits.VanguardPitchScoop/Scoop,System.Int32)",
+      "kind": "method-body",
+      "class": "A6",
+      "reason": "quiet recipe remove-call left the SoundAt argument loads and five pops; the fold removes the statement"
+    }
+  ]
+}
