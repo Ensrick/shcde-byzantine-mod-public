@@ -62,7 +62,7 @@ and approval records remain the authority for each source/action. Parent work it
   accepted as shown; historical waist observation retained for pre-export review.
   No sprite/runtime/game installation.
 
-- [ ] R112: first current-outfit forward bow review ready2026-10-15. Eight
+- [x] R112: shown forward bow motion accepted as seen2026-10-15. Eight
   complete4s combinations: scale/lamellar, standing/riding, with/without stowed
   lance.16 two-view GIFs,640 selected loop PNGs and80 proofs actually self-reviewed.
   Four saved/reopened initial-pose native setups replay46 source/critical samples
@@ -75,12 +75,22 @@ and approval records remain the authority for each source/action. Parent work it
   see design_r112/OPEN_FIT_OBSERVATIONS.json and actual close-up proofs. No zero-contact
   or final fit claim. Forward aim only: other seven relative aims, independent clocks,
   all64 facing combinations/layers/joins/palettes/export/game remain open. Authority:
-  design_r112/CURRENT_REVIEW.json, SELF_REVIEW.json and README.md; author verdict pending.
+  design_r112/CURRENT_REVIEW.json, SELF_REVIEW.json and README.md; scoped new verdict in
+  design_r112/AUTHOR_APPROVAL_2026-10-15.json. Historical pending receipts stay frozen.
+
+- [ ] R113: author requests current Border Rider shooting and spear-on-back positions.
+  Forward bow/horse alignment to selected R157C/R161 sources is measured; current
+  Mameluke artwork and complete shooting poses remain intact. Fit the changing
+  carrier around the Mameluke back shield/quiver and moving horse armor on separate
+  copies. Direct-copy and first moving-boundary failures are preserved. Source,
+  checks and native-preview authority: design_r113. No game installation or new
+  approval of unseen aims; native author review remains pending.
 
 ## Next, one reviewable change at a time
 
-**Immediate next:** review the R112 complete forward bow motion and clean up
-left cuff/lamellar underarm fit before expanding the remaining seven relative aims.
+**Immediate next:** author review of the R113 forward current-Border-Rider carry
+adoption, then the remaining seven relative aims. Existing left cuff/lamellar
+underarm observations remain open for pre-export fit review; no repair is claimed.
 Then independent gait/aim clocks and layer audit, current-outfit deaths/cheer and
 full finish/team/solid-horse gallery. R111 melee is approved; preserve all originals.
 

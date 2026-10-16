@@ -1,0 +1,9 @@
+"""Record the root's actual view_image sequence review, after opening the media."""
+from pathlib import Path
+import json,hashlib
+H=Path(__file__).resolve().parent;media=json.loads((H/'fitted_media_receipt.json').read_text())
+def sha(p):
+    with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+paths=media['self_review_sheets'];assert len(paths)==12
+record={'reviewer':'Sol (ChatGPT Codex), self-review, not independent','method':'All12 listed complete chronological native-image and six-angle sheets actually opened through view_image at original detail. Timeline panels224px; angle panels320px. Additional selected native640px proofs opened. GIFs decoded mechanically in composer; this is chronological image review, not real-time playback.','sheet_count':12,'sheets':[{'path':p,'sha256':sha(p)} for p in paths],'coverage':{'loop_images':320,'angle_images':24,'complete_4_second_movies':8,'outfits':['scale','lamellar'],'states':['standing forward shot','riding forward shot'],'relative_aims':1},'observations':['Complete draw/release/recovery remains coherent with the original shot. Current Mameluke appearance retained.','Carried lance follows donor changing back direction and remains close to back equipment in the shown front/rear/side angles. Native sampled shaft checks are separate from visual inspection.','Existing lamellar raised-arm opening and previous cuff/waist observations remain inherited; no repair or full fit clearance is claimed.','Small source rider/horse movement and inherited continuous rear-cloth seam are not newly authored or certified here.','Full sling/cuff contact finish, independent horse/shot clocks, remaining aims/facings, palettes/layers/export/game remain open.'],'author_review':'pending','installed':False}
+assert not (H/'SELF_REVIEW.json').exists();(H/'SELF_REVIEW.json').write_text(json.dumps(record,indent=2)+'\n');print('Recorded actual12-sheet root visual inspection.')
