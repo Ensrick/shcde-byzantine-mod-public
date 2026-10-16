@@ -11,6 +11,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="SelectionBarChecks.cs" />
+    <Compile Include="..\src\SelectionBarPolicy.cs" Link="SelectionBarPolicy.cs" />
     <Compile Include="Metadata.cs" />
     <Compile Include="TeamMaskChecks.cs" />
     <Compile Include="VoiceChecks.cs" />
@@ -38,13 +40,14 @@
     <Compile Include="..\src\UnitCatalog.cs" Link="UnitCatalog.cs" />
     <Compile Include="..\src\EditorGhostFrame.cs" Link="EditorGhostFrame.cs" />
     <Compile Include="..\src\EditorCheerSequence.cs" Link="EditorCheerSequence.cs" />
-    <Compile Include="..\src\VanguardAnimation.cs" Link="VanguardAnimation.cs" />
     <Compile Include="..\src\ByzantineEditorMenuApi.cs" Link="ByzantineEditorMenuApi.cs" />
     <Compile Include="..\src\UnitIdentities.cs" Link="UnitIdentities.cs" />
     <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
     <Compile Include="..\src\AtlasManifest.cs" Link="AtlasManifest.cs" />
+    <Compile Include="..\..\startup-hash-20261012\FastHash.cs" Link="FastHash.cs" />
     <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
     <Compile Include="..\src\SentinelSlots.cs" Link="SentinelSlots.cs" />
+    <Compile Include="..\src\SentinelRangedAnimation.cs" Link="SentinelRangedAnimation.cs" />
     <Compile Include="..\src\SentinelMeleeAnimation.cs" Link="SentinelMeleeAnimation.cs" />
     <Compile Include="SentinelSlotChecks.cs" />
     <Compile Include="..\src\SentinelGameplayRule.cs" Link="SentinelGameplayRule.cs" />
@@ -63,4 +66,4 @@
     <Compile Include="..\..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <Compile Include="..\..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
-</Project>
+<ItemGroup><Compile Include="../src/VanguardAnimation.cs" Link="VanguardAnimation.cs" /></ItemGroup></Project>

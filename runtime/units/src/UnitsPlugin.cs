@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.72";
+        public const string Version = "0.1.73";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -49,6 +49,7 @@ namespace ByzantineUnits
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
+        private static SelectionBar selectionBar;
         private static int garrisonRetryTicks;
         private static bool subscribed;
 
@@ -318,6 +319,14 @@ namespace ByzantineUnits
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
                 return;
+            }
+            // #64: each Byzantine kind gets its own group on the troop selection bar. A failure here
+            // keeps native grouping and must not stop the rest of the plugin.
+            try { selectionBar = new SelectionBar(logSource, placement, unitsDirectory); }
+            catch (Exception ex)
+            {
+                selectionBar = null;
+                logSource.LogWarning("Troop selection bar split unavailable; Byzantine units stay in their carrier's group. " + ex);
             }
             try
             {

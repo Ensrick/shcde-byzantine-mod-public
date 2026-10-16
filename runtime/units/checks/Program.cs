@@ -31,6 +31,12 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 3 && args[0] == "--selection-bar-only")
+        {
+            SelectionBarChecks.Check(args[1], args[2], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 5 && args[0] == "--voices-only")
         {
             VoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
@@ -73,6 +79,7 @@ internal static class Program
         CheckPitchScoopSources(units);
         CheckCataphractWeaponSlots();
         CheckEditorCheer();
+        SelectionBarChecks.Check(game, units, Report);
         CheckSeparation(units);
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -1240,9 +1247,11 @@ internal static class Program
         Report(se.HasField(projectile, "r_ProjectileType", false) && se.HasField(projectile, "N0000545F", false),
             "SHCDESE: GameProjectile.r_ProjectileType and N0000545F (+0xE4, the fire ballista's word)");
         TypeDefinition unitType = se.FindType("SHCDESE.Interop", "GameUnit");
-        Report(new[] { "r_CurrentWorldPositionX", "r_CurrentWorldPositionY", "r_ControllableForPlayerId", "N00000569", "r_AliveState" }
-                .All(n => se.HasField(unitType, n, false)),
-            "SHCDESE: GameUnit fine position, owner bytes and alive state");
+        Report(new[] { "r_CurrentWorldPositionX", "r_CurrentWorldPositionY", "r_ControllableForPlayerId", "r_IsKilledByProjectile", "r_AliveState" }
+                .All(n => se.HasField(unitType, n, false)) &&
+            unitType.GetFields().Select(h => se.Reader.GetFieldDefinition(h)).Single(f => se.Reader.GetString(f.Name) == "r_ControllableForPlayerId").DecodeSignature(new SignatureNames(se), null) == "UInt16" &&
+            unitType.GetFields().Select(h => se.Reader.GetFieldDefinition(h)).Single(f => se.Reader.GetString(f.Name) == "r_IsKilledByProjectile").DecodeSignature(new SignatureNames(se), null) == "UInt16",
+            "SHCDESE: GameUnit fine position, exact UInt16 owner/projectile words and alive state");
         Dictionary<string, long> slots = se.EnumValues("SHCDESE.Interop", "GameUnitManager");
         Report(slots.TryGetValue("FirstLiveUnitId", out long firstId) && firstId == 1 &&
                slots.TryGetValue("LastLiveUnitId", out long lastId) && lastId == 9999 &&
@@ -1267,11 +1276,11 @@ internal static class Program
         {
             ["r_AnimationFrame"] = 0x00, ["r_SpriteAnimationGroup"] = 0x04, ["N000000FE"] = 0x2C, ["N0000005B"] = 0x40,
             ["r_CurrentSpriteAnimationFrame"] = 0x44, ["r_Direction"] = 0x50, ["r_AliveState"] = 0x88, ["r_UnitChimp"] = 0x8A,
-            ["r_ControllableForPlayerId"] = 0x92, ["N00000569"] = 0x93, ["r_GlobalId"] = 0x94,
+            ["r_ControllableForPlayerId"] = 0x92, ["r_GlobalId"] = 0x94,
             ["r_CurrentWorldPositionX"] = 0xB2, ["r_CurrentWorldPositionY"] = 0xB4, ["r_CurrentTilePositionX"] = 0xC0,
             ["r_CurrentTilePositionY"] = 0xC2, ["r_CurrentPositionTileId"] = 0xD0, ["r_TargetTilePositionX2"] = 0xE8,
             ["r_TargetTilePositionY2"] = 0xEA, ["r_PathPlanStateBitFlags"] = 0xF2, ["r_CurrentPathPlanIndex"] = 0xF6,
-            ["r_PathPlanLength"] = 0xF8, ["r_SelectedConnectionRecordId"] = 0x290, ["N0000019A"] = 0x29C,
+            ["r_PathPlanLength"] = 0xF8, ["r_SelectedConnectionRecordId"] = 0x290, ["r_IsKilledByProjectile"] = 0x29C,
             ["r_AnimationTimer"] = 0x2AC, ["r_MovementDirection"] = 0x2B0, ["r_SpeedBonus"] = 0x2BA, ["r_AIState"] = 0x2BC,
             ["N000000AB"] = 0x2C0, ["r_TimeSinceDeathTicker"] = 0x2C4, ["r_AI_LastIssuedTribeCommand"] = 0x398,
             ["<size>"] = 0x490,
