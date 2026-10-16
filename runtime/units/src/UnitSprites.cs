@@ -12,6 +12,7 @@ using System.Threading;
 using UnityEngine;
 using GameGM = Enums.GM;
 using ByzantineHorse;
+using ByzantineTeamHeraldry;
 
 namespace ByzantineUnits
 {
@@ -410,7 +411,13 @@ namespace ByzantineUnits
             ForgetGhost();
             if (renderer != null)
             {
-                try { renderer.sprite = sprite; renderer.sharedMaterial = material; }
+                try
+                {
+                    // Team heraldry (b2764241 Graft.cs): team-colour artwork, then the standing frame/mask.
+                    renderer.sprite = SpriteArtwork.Resolve(renderer.color, sprite);
+                    renderer.sharedMaterial = material;
+                    StandingPreview.Apply(renderer);
+                }
                 catch (Exception ex) { LogFailure("editor ghost release", ex); }
             }
         }
@@ -687,8 +694,11 @@ namespace ByzantineUnits
                     ghostNativeSprite = renderer.sprite;
                     ghostNativeMaterial = renderer.sharedMaterial;
                 }
-                renderer.sprite = frame.Sprite;
+                Sprite drawn = frame.Sprite;
+                renderer.sprite = SpriteArtwork.Resolve(renderer.color, drawn);
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                SentinelDeathDiagnostics.Observe(renderer, image, chopFeet, transparency);
+                StandingPreview.Apply(renderer);
                 if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
                 {
                     VariantArt baseArt = ArtFor(variant, appearance);
@@ -739,7 +749,7 @@ namespace ByzantineUnits
             if (!ReferenceEquals(renderer.sprite, native)) return;
             Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file, cheerSlot, false);
             if (victory == null) return;
-            renderer.sprite = victory;
+            renderer.sprite = SpriteArtwork.Resolve(renderer.color, victory);
             binding.CheerDrawn = true;
         }
 

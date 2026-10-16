@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ByzantineTeamHeraldry;
 using UnityEngine;
 
 namespace ByzantineUnits
@@ -57,6 +58,8 @@ namespace ByzantineUnits
     {
         internal static VariantArt Load(string directory, UnitVariant variant, Shader shader)
         {
+            // Team heraldry (b2764241 Graft.cs): the standing preview reads this unit's atlas folder.
+            StandingPreview.SetContext(directory);
             VerifiedAtlas atlas = AtlasManifest.ReadVerified(directory, variant);
             var pages = new List<(Texture2D Colour, Texture2D Mask, Material[] Chop)>();
             try
@@ -137,7 +140,7 @@ namespace ByzantineUnits
                 UnityEngine.Object.Destroy(texture);
                 throw new InvalidDataException($"{name} decoded as {texture.width}x{texture.height}, not {info.Width}x{info.Height}.");
             }
-            return Keep(texture);
+            return SpriteArtwork.CaptureBytes(Keep(texture), png);
         }
 
         private static T Keep<T>(T asset) where T : UnityEngine.Object
