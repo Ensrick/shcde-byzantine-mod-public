@@ -769,7 +769,7 @@ def replay_native(evidence, proof, target, item, binding):
                 desc = evidence.inputs[name]
                 require(desc['storage'] == 'zip' and desc['ddsSHA256'] == option['payload_sha256'] and desc['ddsBytes'] == option['payload_bytes'], 'official archive/member identity differs')
             else:
-                name = evidence.generic['initialOptions'].get(option['path']); require(name is not None, 'initial BC7 option unbound')
+                name = evidence.generic['initialOptions'].get(option['path'].replace('\\', '/')); require(name is not None, 'initial BC7 option unbound')
                 path = evidence.named(name, option['sha256'], raw=True); desc = evidence.inputs[name]
                 initial = evidence.read('initialMapping'); recipe = evidence.read('recipe')
                 initial_rows = [r for r in initial['files'] if r['source'] == proof['source']['path']]

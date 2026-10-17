@@ -99,7 +99,7 @@ def capsule(guard, state, output, resource, proof, *, art_inventory, before_path
     initial_rows = t.codec_read(state['named']['mapping'])['files']
     for option in proof['selectedOptions']:
         if option['kind'] == 'bound_initial_official_candidate':
-            name = initial_options[option['path']]
+            name = initial_options[option['path'].replace('\\', '/')]
             item = next(row for row in initial_rows if row['source'] == proof['source']['path'])
             inputs[name].update(t.codec_raw_binding(paths[name], item))
     dependencies = {path: add(path, value['sha256']) for path, value in proof['dependencies']['files'].items()}
