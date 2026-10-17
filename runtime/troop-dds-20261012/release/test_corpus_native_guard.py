@@ -495,13 +495,180 @@ def native_orientation_controls(args):
     print(json.dumps({'passed': True, 'count': len(checks), 'receiptSHA256': t.sha(out / 'receipt.json')}))
 
 
+def fresh_guard_authority_controls(args):
+    """Real fresh metadata validator; no payload, codec, native or private data."""
+    import importlib.util
+
+    release = Path(__file__).resolve().parent
+    continuation = release / 'continuation'
+    out = Path(args.out).resolve()
+    assert not out.exists(), 'Fresh controls require a new owned receipt directory'
+    names = ('closed_prefix', 'prefix_ledger', 'native_reuse',
+             'continuation_ledger', 'evidence_capsule', 'complete_gates',
+             'immutable_inputs', 'coordinator_support')
+    source_paths = [Path(__file__).resolve(), release / 'corpus_native_guard.py',
+                    release / 'continuation_release_guard.py',
+                    *(continuation / (name + '.py') for name in names)]
+    def fingerprints():
+        return {str(path.relative_to(release)): {
+            'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'bytes': path.stat().st_size} for path in source_paths}
+    inputs_before = fingerprints()
+    guard_path = release / 'corpus_native_guard.py'
+    guard_role = {'path': str(guard_path),
+                  **inputs_before['corpus_native_guard.py']}
+    checks = []
+    def checked(name, condition):
+        assert condition, name
+        checks.append({'name': name, 'passed': True})
+    absent = object()
+    registration_before = {name: sys.modules.get(name, absent)
+                           for name in (*names, 'continuation_release_guard')}
+    with patch.dict(sys.modules):
+        modules = {}
+        for name in (*names, 'continuation_release_guard'):
+            path = (continuation if name in names else release) / (name + '.py')
+            spec = importlib.util.spec_from_file_location(name, path)
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+            modules[name] = module
+        prefix = modules['closed_prefix']
+        coordinator = modules['coordinator_support']
+        configurator = modules['continuation_release_guard']
+        def reference(path, sha, size=1):
+            return {'path': str(path), 'sha256': sha, 'bytes': size}
+        fresh_files = {name: reference(out / 'fresh-source' / name, sha)
+                       for name, sha in prefix.FRESH_SOURCE8.items()}
+        historical_files = {name: reference(out / 'historical-source' / name, sha)
+                            for name, sha in prefix.SOURCE8.items()}
+        manifest = {
+            'schema': prefix.DUAL_SCHEMA,
+            'nativeGuard': reference(out / 'historical-native-guard.py', prefix.NATIVE_GUARD_SHA),
+            'nativeReplayGuard': copy.deepcopy(guard_role),
+            'freshAuthority': {
+                'sourceCommit': prefix.FRESH_SOURCE_COMMIT,
+                'recipe': reference(out / 'fresh-recipe.json', hashlib.sha256(b'fresh recipe fixture').hexdigest()),
+                'sourceExport': reference(out / 'fresh-export.json', hashlib.sha256(b'fresh export fixture').hexdigest()),
+                'sourceBindings': copy.deepcopy(prefix.FRESH_SOURCE8),
+                'sourceFiles': fresh_files},
+            'historicalSourceExport': reference(out / 'historical-export.json', hashlib.sha256(b'historical export fixture').hexdigest()),
+            'historicalSourceFiles': historical_files}
+        fresh = manifest['freshAuthority']
+        manifest['protectedInputs'] = copy.deepcopy([
+            *fresh_files.values(), *historical_files.values(),
+            guard_role, fresh['recipe'], fresh['sourceExport'],
+            manifest['historicalSourceExport']])
+        # This is the production comparison that failed before configure().
+        # The expected SHA comes from the external guard file, never its pin.
+        checked('real-fresh-validator-accepts-external-current-guard',
+                prefix.validate_fresh_structure(manifest) is fresh)
+        def repin(changed, before, after):
+            indices = [i for i, row in enumerate(changed['protectedInputs'])
+                       if prefix.path_key(row['path']) == prefix.path_key(before['path'])]
+            assert len(indices) == 1
+            changed['protectedInputs'][indices[0]] = copy.deepcopy(after)
+        def refused(name, changed, reason):
+            try:
+                prefix.validate_fresh_structure(changed)
+            except ValueError as error:
+                assert str(error) == 'Closed prefix: ' + reason, (name, str(error), reason)
+                checks.append({'name': name, 'passed': True,
+                               'expectedRefusal': reason, 'actualRefusal': str(error)})
+            else:
+                raise AssertionError('Accepted negative control: ' + name)
+        guard_reason = 'separate fixed conditional native replay guard required'
+        protected_reason = 'dual authority is outside exact protected inputs'
+        for name, sha, size in (
+                ('reject-repinned-wrong-guard-sha', '0' * 64, guard_role['bytes']),
+                ('reject-repinned-historical-replay-guard', prefix.NATIVE_REPLAY_GUARD_SHA, guard_role['bytes']),
+                ('reject-repinned-empty-guard', guard_role['sha256'], 0)):
+            bad = copy.deepcopy(manifest); before = copy.deepcopy(bad['nativeReplayGuard'])
+            bad['nativeReplayGuard'].update(sha256=sha, bytes=size)
+            repin(bad, before, bad['nativeReplayGuard'])
+            refused(name, bad, guard_reason)
+        bad = copy.deepcopy(manifest); before = copy.deepcopy(bad['nativeReplayGuard'])
+        bad['nativeReplayGuard']['path'] = bad['nativeGuard']['path']
+        repin(bad, before, bad['nativeReplayGuard'])
+        refused('reject-repinned-historical-guard-path-alias', bad, guard_reason)
+        bad = copy.deepcopy(manifest); bad['nativeReplayGuard']['bytes'] += 1
+        refused('reject-guard-protected-tuple-mismatch', bad, protected_reason)
+        bad = copy.deepcopy(manifest)
+        bad['protectedInputs'].append(copy.deepcopy(bad['protectedInputs'][0]))
+        refused('reject-protected-path-alias', bad, protected_reason)
+        bad = copy.deepcopy(manifest); bad['freshAuthority']['sourceCommit'] = prefix.SOURCE_COMMIT
+        refused('reject-historical-commit-in-fresh-tuple', bad, 'genuine distinct fresh source commit required')
+        bad = copy.deepcopy(manifest); bad['freshAuthority']['extraAuthority'] = True
+        refused('reject-extra-fresh-tuple-authority', bad, 'explicit independently admitted fresh authority tuple required')
+        bad = copy.deepcopy(manifest); bad['freshAuthority']['sourceBindings'] = copy.deepcopy(prefix.SOURCE8)
+        refused('reject-historical-bindings-in-fresh-tuple', bad, 'only actual engine/producer/resource source successors are permitted')
+        bad = copy.deepcopy(manifest); row = bad['freshAuthority']['sourceFiles']['corpus_engine.py']
+        before = copy.deepcopy(row); row['sha256'] = '0' * 64; repin(bad, before, row)
+        refused('reject-repinned-fresh-source-file-sha', bad, 'fresh source role/file/raw hash differs')
+        bad = copy.deepcopy(manifest); row = bad['freshAuthority']['recipe']
+        before = copy.deepcopy(row); row['sha256'] = prefix.RECIPE_SHA; repin(bad, before, row)
+        refused('reject-repinned-historical-recipe-in-fresh-tuple', bad, 'fresh recipe must have its own genuine raw identity')
+        bad = copy.deepcopy(manifest); bad['freshAuthority']['sourceExport']['bytes'] += 1
+        refused('reject-fresh-export-protected-tuple-mismatch', bad, protected_reason)
+        bad = copy.deepcopy(manifest); row = bad['historicalSourceFiles']['corpus_engine.py']
+        before = copy.deepcopy(row); row['sha256'] = prefix.FRESH_SOURCE8['corpus_engine.py']; repin(bad, before, row)
+        refused('reject-repinned-fresh-source-in-historical-tuple', bad, 'historical source69 raw file identity differs')
+        checked('actual-coordinator-import-binds-current-guard',
+                coordinator.FRESH_NATIVE_REPLAY_GUARD_SHA == guard_role['sha256']
+                and coordinator.FRESH_NATIVE_REPLAY_GUARD_SHA is prefix.FRESH_NATIVE_REPLAY_GUARD_SHA
+                and coordinator.validate_structure is prefix.validate_structure
+                and coordinator.import_bound is prefix.import_bound)
+        checked('configurator-fresh-guard-pin-is-external-current-guard',
+                configurator.FRESH_GUARD_SHA == guard_role['sha256'])
+        checked('configurator-fresh-closed-prefix-pin-is-actual-source',
+                configurator.FRESH_HELPERS['closed_prefix'] == inputs_before[str(Path('continuation') / 'closed_prefix.py')]['sha256'])
+        configure_tree = ast.parse((release / 'continuation_release_guard.py').read_text(encoding='utf-8-sig'))
+        configure = next(node for node in configure_tree.body if isinstance(node, ast.FunctionDef) and node.name == 'configure')
+        choices = {(node.test.id, node.body.id, node.orelse.id)
+                   for node in ast.walk(configure) if isinstance(node, ast.IfExp)
+                   and all(isinstance(value, ast.Name) for value in (node.test, node.body, node.orelse))}
+        checked('actual-configurator-keeps-explicit-fresh-historical-selection',
+                {('fresh', 'FRESH_HELPERS', 'FIXED_HELPERS'),
+                 ('fresh', 'FRESH_GUARD_SHA', 'GUARD_SHA')} <= choices)
+        checked('historical-native-and-helper-authorities-unchanged',
+                prefix.NATIVE_GUARD_SHA == '6ba3ecfff219d0cd09df85f9de1421487306d3ecbd0164213bedfb08fb883b0b'
+                and prefix.NATIVE_REPLAY_GUARD_SHA == configurator.GUARD_SHA == '6f20cc1d01a44b228cf280c665341c913b9b0d97ee7c4a72ba1e790c44fc9ed9'
+                and configurator.FIXED_HELPERS['closed_prefix'] == '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2d1c534a6c745569ec8c'
+                and prefix.SOURCE_COMMIT == '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
+                and prefix.RECIPE_SHA == 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
+                and prefix.TRANSACTION_SHA == '98e1b8c53a697a737f04917e98bf16749c3246712eb42efeea7c6997832a4d73')
+    checked('controlled-module-registrations-restored',
+            all(sys.modules.get(name, absent) is value for name, value in registration_before.items()))
+    checked('source-before-end-stable', inputs_before == fingerprints())
+    out.mkdir(parents=True)
+    report = {'schema': 'troop_dds_fresh_guard_authority_controls/1', 'passed': True,
+              'checks': checks, 'count': len(checks), 'sourceInputs': inputs_before,
+              'externalGuardRole': guard_role, 'sourceBeforeEndStable': True,
+              'controlledModuleRegistrations': list(registration_before),
+              'moduleRegistrationsRestored': True,
+              'moduleLoadMethod': 'Actual adjacent helper sources loaded in dependency order with importlib.util inside restoring patch.dict(sys.modules); constants are not injected or overwritten',
+              'syntheticMetadataOnly': True, 'privateDataRequired': False,
+              'codecOrPayloadExecution': False, 'nativeOrSDKExecution': False,
+              'realGameWrites': False, 'actualCorpusOrPageAccepted': False,
+              'boundary': 'Actual validate_fresh_structure and coordinator import binding; configurator pins and selection AST. Only source files are read. Synthetic path/hash/length references are never opened. No full validate_structure, configure, native guard validation, codec, payload, SDK, game or production run acceptance.'}
+    t.write(out / 'receipt.json', report)
+    print(json.dumps({'passed': True, 'count': len(checks),
+                      'receiptSHA256': hashlib.sha256((out / 'receipt.json').read_bytes()).hexdigest()}))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True)
     parser.add_argument('--cohorts'); parser.add_argument('--cohorts-sha'); parser.add_argument('--original-reader')
     parser.add_argument('--native-orientation', action='store_true',
                         help='Run real-Pillow native block orientation controls; synthetic pixels, no full-page acceptance')
+    parser.add_argument('--fresh-guard-authority', action='store_true',
+                        help='Run portable fresh guard authority metadata controls; no codecs, payloads or private data')
     args = parser.parse_args()
-    if args.native_orientation:
+    if args.fresh_guard_authority and args.native_orientation:
+        parser.error('--fresh-guard-authority and --native-orientation are separate control routes')
+    if args.fresh_guard_authority:
+        fresh_guard_authority_controls(args)
+    elif args.native_orientation:
         native_orientation_controls(args)
     else:
         main(args)

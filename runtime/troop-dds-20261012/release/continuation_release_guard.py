@@ -34,7 +34,7 @@ FIXED_HELPERS = {'closed_prefix': '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2
  'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78'}
 FRESH_HELPERS = {**FIXED_HELPERS,
     'continuation_ledger': '59e2628d2344ed0dd035f371b53ddf4596eb4953b9a38d35bfb1b89ea891f7b4',
-    'closed_prefix': '715dc241947f29d90821cd8a4f2985716c1e5789e154f628f003bea5a817f246',
+    'closed_prefix': '47b82d6de76a73c85126b0c457096e19bbf9d42b11f93dae62c9fed3563ba462',
     'native_reuse': '5bf3ca4c7fdb11fb6cc8de368ca35648fbc8c787a0a3576f793b69462ac50b64',
     'coordinator_support': '2fe6f34767854f295fe5f8bf654d6de54624aafa546d2640bcb51bdbe02d6997',
     'evidence_capsule': '1567f1aca7f9b36743bdab5f7424e64ff0855e8bfe3fb358d19158fd531bd540',
