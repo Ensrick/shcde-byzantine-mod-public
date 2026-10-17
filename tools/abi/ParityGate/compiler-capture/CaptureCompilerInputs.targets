@@ -1,0 +1,26 @@
+<Project>
+  <Target Name="DdsCaptureBefore" BeforeTargets="CoreCompile" Condition="'$(DdsCaptureRoot)' != ''">
+    <Error Condition="'$(DdsCaptureRoot)' != 'C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012\root-pg2-compiler-input-capture-1' Or !Exists('$(DdsCaptureRoot)')" Text="Fixed existing owned capture root required." />
+    <Error Condition="'$(DdsCaptureTag)' != 'capture' And '$(DdsCaptureTag)' != 'build1' And '$(DdsCaptureTag)' != 'build2'" Text="Unknown capture tag." />
+    <Error Condition="'$(ProvideCommandLineArgs)' != 'true'" Text="ProvideCommandLineArgs=true required." />
+    <Error Condition="'$(NETCoreSdkVersion)' != '9.0.311'" Text="Reviewed SDK9.0.311 required." />
+    <Error Condition="('$(DdsCaptureTag)' == 'capture' And '$(SkipCompilerExecution)' != 'true') Or ('$(DdsCaptureTag)' != 'capture' And '$(SkipCompilerExecution)' != 'false')" Text="Capture skips; real builds must compile." />
+    <PropertyGroup><_DdsPrefix>$(DdsCaptureRoot)\$(MSBuildProjectName).$(DdsCaptureTag)</_DdsPrefix></PropertyGroup>
+    <Error Condition="Exists('$(_DdsPrefix).files.b64') Or Exists('$(_DdsPrefix).args.b64')" Text="Capture files must be fresh." />
+    <ItemGroup>
+      <_DdsFile Include="@(Compile);@(ReferencePathWithRefAssemblies);@(Analyzer);@(AdditionalFiles);@(EditorConfigFiles);@(_CoreCompileResourceInputs);@(CompiledLicenseFile);@(LinkResource);@(EmbeddedDocumentation);@(EmbeddedFiles);@(CustomAdditionalCompileInputs);@(AddModules);$(CompilerResponseFile);$(MSBuildAllProjects);$(MSBuildProjectFullPath);$(ApplicationIcon);$(KeyOriginatorFile);$(Win32Resource);$(Win32Manifest);$(ResolvedCodeAnalysisRuleSet);$(SourceLink);$(AppConfigForCompiler)">
+        <B64>$([MSBuild]::ConvertToBase64('%(FullPath)'))</B64>
+      </_DdsFile>
+    </ItemGroup>
+    <Error Condition="@(_DdsFile->Count()) &gt; 4096" Text="Input count bound exceeded." />
+    <WriteLinesToFile File="$(_DdsPrefix).files.b64" Lines="@(_DdsFile->'%(B64)')" Overwrite="false" Encoding="UTF-8" />
+  </Target>
+  <Target Name="DdsCaptureAfter" AfterTargets="CoreCompile" Condition="'$(DdsCaptureRoot)' != ''">
+    <Error Condition="'@(CscCommandLineArgs)' == ''" Text="No actual SDK Csc command line; capture is incomplete." />
+    <ItemGroup>
+      <_DdsArg Include="@(CscCommandLineArgs)"><B64>$([MSBuild]::ConvertToBase64('%(Identity)'))</B64></_DdsArg>
+    </ItemGroup>
+    <Error Condition="@(_DdsArg->Count()) &gt; 4096" Text="Argument count bound exceeded." />
+    <WriteLinesToFile File="$(_DdsPrefix).args.b64" Lines="@(_DdsArg->'%(B64)')" Overwrite="false" Encoding="UTF-8" />
+  </Target>
+</Project>
