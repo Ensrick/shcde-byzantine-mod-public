@@ -18,6 +18,7 @@ def sha(path):
 
 def run(command, out, expected=0, cwd=None):
     result = subprocess.run([str(value) for value in command], cwd=cwd,
+                            creationflags=subprocess.CREATE_NO_WINDOW,
                             capture_output=True, text=True, encoding="utf-8", errors="replace")
     out.write_text(result.stdout + result.stderr, encoding="utf-8")
     if expected is not None and result.returncode != expected:
