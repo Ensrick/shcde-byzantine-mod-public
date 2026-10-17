@@ -5,6 +5,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Threading;
 using UnityEngine;
+using ByzantineTroopDds;
 #if UNIT_LOADER
 using FrameArt = ByzantineUnits.FrameArt;
 #else
@@ -30,6 +31,9 @@ namespace ByzantineStartupArt
 
     // RGBA byte totals are width*height*4 per colour and mask, not measured GPU,
     // driver, process-private or working-set memory. Unity may allocate differently.
+    // DDS owner counter contract dds_owner_invocation_return_v1: legacy DecodeAttempts
+    // counts Upload invocations; legacy TextureAllocations counts validated Upload returns.
+    // Neither counts allocations hidden inside a throwing SE factory or PNG decodes.
     public sealed class ArtStatistics
     {
         public long MetadataPages, MetadataFrames, TheoreticalAllPageRgbaBytes;
@@ -176,20 +180,24 @@ namespace ByzantineStartupArt
                     throw frame.Failure;
                 }
                 Sprite sprite = null;
+                ArtOperation realization = ArtScopeGuard.BeginOriginalContext("realization", frame.Name);
                 try
                 {
                     sprite = MakeSprite(frame, page.Colour);
                     frame.Sprite = sprite;
                     totals.SpritesRealized++;
                     totals.ResidentSprites++;
+                    ArtScopeGuard.Complete(realization, 0, 0);
                     return;
                 }
                 catch (Exception error)
                 {
                     Destroy(sprite);
                     FailFrame(frame, error);
+                    ArtScopeGuard.Fail(realization, error);
                     throw frame.Failure;
                 }
+                finally { ArtScopeGuard.Dispose(realization); }
             }
 
             var timer = Stopwatch.StartNew();
@@ -197,6 +205,7 @@ namespace ByzantineStartupArt
             Material[] materials = new Material[7];
             Sprite first = null;
             string stage = "texture-limit";
+            ArtOperation realizationPage = ArtScopeGuard.BeginOriginalContext("realization", frame.Name);
             try
             {
                 if (page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
@@ -209,13 +218,24 @@ namespace ByzantineStartupArt
                 for (int level = 0; level < materials.Length; level++)
                 {
                     // Track each allocation before setters/Keep can fail.
-                    Material material = new Material(page.Shader);
-                    materials[level] = material;
-                    totals.MaterialAllocations++;
+                    Material material = null;
+                    ArtOperation creation = ArtScopeGuard.BeginOriginalContext("material-create", frame.Name);
+                    try
+                    {
+                        material = new Material(page.Shader);
+                        materials[level] = material;
+                        totals.MaterialAllocations++;
+                        ArtScopeGuard.Complete(creation, 0, 0);
+                    }
+                    catch (Exception error) { ArtScopeGuard.Fail(creation, error); throw; }
+                    finally { ArtScopeGuard.Dispose(creation); }
                     material.name = page.Label + "_chop" + level;
                     material.SetTexture("_TeamMask", mask);
                     material.SetFloat("_SpriteCutoff", level == 0 ? 0f : (level + 4f) / 20f);
-                    Keep(material);
+                    ArtOperation keep = ArtScopeGuard.Begin("keep", frame.Name);
+                    try { Keep(material); ArtScopeGuard.Complete(keep, 0, 0); }
+                    catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
+                    finally { ArtScopeGuard.Dispose(keep); }
                 }
                 stage = "sprite";
                 first = MakeSprite(frame, colour);
@@ -227,6 +247,7 @@ namespace ByzantineStartupArt
                 totals.PagesRealized++; totals.SpritesRealized++;
                 totals.ResidentPages++; totals.ResidentSprites++;
                 totals.ResidentRgbaBytes += (long)page.Width * page.Height * 8;
+                ArtScopeGuard.Complete(realizationPage, 0, 0);
                 ReadyNotice(page, timer.ElapsedMilliseconds);
             }
             catch (Exception error)
@@ -235,34 +256,45 @@ namespace ByzantineStartupArt
                 foreach (Material material in materials) Destroy(material);
                 Destroy(mask); Destroy(colour);
                 FailPage(page, error, stage);
+                ArtScopeGuard.Fail(realizationPage, error);
                 throw page.Failure;
             }
+            finally { ArtScopeGuard.Dispose(realizationPage); }
         }
 
         private static Texture2D LoadTexture(Page page, string path, string hash, string name)
         {
-            // Neither bytes nor a verified-atlas object enter descriptor state.
             totals.FileReads++;
-            byte[] png = File.ReadAllBytes(path);
-            using (SHA256 sha = ByzantineStartupHash.FastHash.Create())
-                if (!string.Equals(BitConverter.ToString(sha.ComputeHash(png)).Replace("-", ""), hash,
-                    StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("Deferred art asset hash changed: " + name);
+            byte[] data = DdsTexture.ReadVerified(path, hash, page.Width, page.Height);
             Texture2D texture = null;
             try
             {
-                texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                totals.TextureAllocations++;
-                texture.name = name; texture.filterMode = FilterMode.Point; texture.wrapMode = TextureWrapMode.Clamp;
+                // A DDS wrapper invocation, including refusal before the SE factory call.
                 totals.DecodeAttempts++;
-                if (!texture.LoadImage(png, true)) throw new InvalidDataException("Unity could not decode " + name);
-                if (texture.width != page.Width || texture.height != page.Height)
-                    throw new InvalidDataException("Decoded art dimensions changed: " + name);
-                Keep(texture);
-                // The heraldry integration has thread-local folder identity. Loading another
-                // bank between metadata and demand must never change this page's identity.
-                ByzantineTeamHeraldry.StandingPreview.SetContext(Path.GetDirectoryName(path));
-                ByzantineTeamHeraldry.SpriteArtwork.CaptureBytes(texture, png);
+                texture = DdsTexture.Upload(data, page.Width, page.Height, name);
+                // Validated texture returned to this owner; later caller failure still counts.
+                totals.TextureAllocations++;
+                ArtOperation keep = ArtScopeGuard.Begin("keep", name);
+                try { Keep(texture); ArtScopeGuard.Complete(keep, 0, 0); }
+                catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
+                finally { ArtScopeGuard.Dispose(keep); }
+                // Preserve this page's original folder identity before its transient-byte capture.
+                ArtOperation context = ArtScopeGuard.Begin("context", path);
+                try
+                {
+                    ByzantineTeamHeraldry.StandingPreview.SetContext(Path.GetDirectoryName(path));
+                    ArtScopeGuard.Complete(context, 0, 0);
+                }
+                catch (Exception error) { ArtScopeGuard.Fail(context, error); throw; }
+                finally { ArtScopeGuard.Dispose(context); }
+                ArtOperation capture = ArtScopeGuard.Begin("capture", path);
+                try
+                {
+                    ByzantineTeamHeraldry.SpriteArtwork.CaptureBytes(texture, data);
+                    ArtScopeGuard.Complete(capture, data.LongLength, 0);
+                }
+                catch (Exception error) { ArtScopeGuard.Fail(capture, error); throw; }
+                finally { ArtScopeGuard.Dispose(capture); }
                 return texture;
             }
             catch { Destroy(texture); throw; }
@@ -273,12 +305,22 @@ namespace ByzantineStartupArt
             Sprite sprite = null;
             try
             {
-                sprite = Sprite.Create(colour, new Rect(frame.X, frame.Y, frame.Width, frame.Height),
-                    new Vector2(frame.PivotX, frame.PivotY), frame.PixelsPerUnit, 0, SpriteMeshType.FullRect);
-                if (sprite == null) throw new InvalidOperationException("Unity could not create " + frame.Name);
-                totals.SpriteAllocations++;
+                ArtOperation creation = ArtScopeGuard.BeginOriginalContext("sprite-create", frame.Name);
+                try
+                {
+                    sprite = Sprite.Create(colour, new Rect(frame.X, frame.Y, frame.Width, frame.Height),
+                        new Vector2(frame.PivotX, frame.PivotY), frame.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+                    if (sprite == null) throw new InvalidOperationException("Unity could not create " + frame.Name);
+                    totals.SpriteAllocations++;
+                    ArtScopeGuard.Complete(creation, 0, 0);
+                }
+                catch (Exception error) { ArtScopeGuard.Fail(creation, error); throw; }
+                finally { ArtScopeGuard.Dispose(creation); }
                 sprite.name = frame.Name;
-                Keep(sprite);
+                ArtOperation keep = ArtScopeGuard.Begin("keep", frame.Name);
+                try { Keep(sprite); ArtScopeGuard.Complete(keep, 0, 0); }
+                catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
+                finally { ArtScopeGuard.Dispose(keep); }
                 return sprite;
             }
             catch { Destroy(sprite); throw; }
@@ -394,8 +436,9 @@ namespace ByzantineStartupArt
         private static void ReadyNotice(Page page, long elapsed)
         {
             if (readyNotices++ >= 16) return;
-            WriteNotice("startup-art|stage=page-realized|label=" + page.Label + "|context=" + page.Context +
-                "|elapsed_ms=" + elapsed + "|reads=" + totals.FileReads + "|decodes=" + totals.DecodeAttempts +
+            WriteNotice("startup-art|schema=2|format=dds|counter_semantics=dds_owner_invocation_return_v1|stage=page-realized|label=" + page.Label + "|context=" + page.Context +
+                "|elapsed_ms=" + elapsed + "|reads=" + totals.FileReads + "|upload_invocations=" + totals.DecodeAttempts +
+                "|validated_texture_returns=" + totals.TextureAllocations +
                 "|resident_pages=" + totals.ResidentPages + "|resident_sprites=" + totals.ResidentSprites +
                 "|resident_rgba_estimate_bytes=" + totals.ResidentRgbaBytes + "|pixels_observed=false");
         }
@@ -403,7 +446,7 @@ namespace ByzantineStartupArt
         private static void FailureNotice(string label, string stage, Exception error)
         {
             if (failureNotices++ >= 16) return;
-            WriteNotice("startup-art|stage=" + stage + "|FAILED|label=" + label + "|error=" +
+            WriteNotice("startup-art|schema=2|format=dds|counter_semantics=dds_owner_invocation_return_v1|stage=" + stage + "|FAILED|label=" + label + "|error=" +
                 error.GetType().Name + "|reason=" + error.Message + "|retry=false|original_route_preserved=true");
         }
 

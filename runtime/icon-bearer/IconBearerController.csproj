@@ -2,18 +2,28 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.8</Version>
+    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.9</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- SDK candidate-file discovery can select an old DLL from a rollback
          folder before HintPath. Compile only against the declared game stack. -->
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
+    <DdsRuntimeSourceRoot Condition="'$(DdsRuntimeSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</DdsRuntimeSourceRoot>
+    <DdsArtScopeGuardSource Condition="'$(DdsArtScopeGuardSource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtScopeGuard.cs</DdsArtScopeGuardSource>
+    <DdsArtTimeCapabilitySource Condition="'$(DdsArtTimeCapabilitySource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtTimeCapability2142.cs</DdsArtTimeCapabilitySource>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
-    <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
-    <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
+    <ExtenderDir Condition="'$(ExtenderDir)' == ''">$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\*.cs" />
     <Compile Include="..\units\src\NativeGuard.cs" Link="NativeGuard.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsHeader.cs" Link="DdsHeader.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsTexture.cs" Link="DdsTexture.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/ArtEvidence.cs" Link="ArtEvidence.cs" />
+    <Compile Include="$(DdsArtScopeGuardSource)" Link="DdsArtScopeGuard.cs" />
+    <Compile Include="$(DdsArtTimeCapabilitySource)" Link="ArtTimeCapability.cs" />
+    <Compile Include="$(DdsRuntimeSourceRoot)/startup-hash-20261012/FastHash.cs" Link="FastHash.cs" />
     <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SHCDESE"><HintPath>$(ExtenderDir)\SHCDESE.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)\PolyHook2.NET.dll</HintPath><Private>false</Private></Reference>
@@ -26,5 +36,10 @@
   </ItemGroup>
   <Target Name="RequireGame" BeforeTargets="BeforeBuild">
     <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Supply GameDir or SHCDE_GAME." />
+  </Target>
+  <Target Name="ValidateDdsSourceInputs" BeforeTargets="CoreCompile">
+    <Error Condition="'$(DdsRuntimeSourceRoot)' == '' or '$(DdsArtScopeGuardSource)' == '' or '$(DdsArtTimeCapabilitySource)' == ''" Text="DDS runtime, scope guard and SE 2.14.2 time-capability source bindings are required." />
+    <Error Condition="!Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsHeader.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsTexture.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/ArtEvidence.cs') or !Exists('$(DdsRuntimeSourceRoot)/startup-hash-20261012/FastHash.cs')" Text="The DDS runtime source closure is incomplete." />
+    <Error Condition="!Exists('$(DdsArtScopeGuardSource)') or !Exists('$(DdsArtTimeCapabilitySource)')" Text="Exact reviewed DDS scope/time sources are missing; no fallback is permitted." />
   </Target>
 </Project>

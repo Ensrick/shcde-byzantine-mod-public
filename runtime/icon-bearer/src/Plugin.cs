@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.8")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.9")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -32,6 +32,7 @@ namespace ByzantineIconBearer
         private void Awake()
         {
             log = Logger;
+            ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));

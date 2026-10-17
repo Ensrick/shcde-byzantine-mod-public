@@ -4,6 +4,7 @@ using System.IO;
 using System.Security.Cryptography;
 using ByzantineStartupArt;
 using ByzantineStartupHash;
+using ByzantineTroopDds;
 using UnityEngine;
 
 namespace ByzantinePreview
@@ -83,11 +84,11 @@ namespace ByzantinePreview
         private static void Preflight(string folder, CarrierFile file)
         {
             var sizes = new List<(int Width, int Height)>();
-            for (int p = 0; File.Exists(Path.Combine(folder, $"page{p}.png")); p++)
+            for (int p = 0; File.Exists(Path.Combine(folder, $"page{p}.dds")); p++)
             {
-                // BCrypt follow-up (a5a35016): the size check reads the PNG headers only.
-                byte[] a = HeaderOnly.Read(Path.Combine(folder, $"page{p}.png"));
-                byte[] b = HeaderOnly.Read(Path.Combine(folder, $"page{p}_m.png"));
+                // DDS preflight validates headers and exact file lengths.
+                byte[] a = DdsHeader.ReadPrefix(Path.Combine(folder, $"page{p}.dds"));
+                byte[] b = DdsHeader.ReadPrefix(Path.Combine(folder, $"page{p}_m.dds"));
                 (int Width, int Height) size = Size(a);
                 if (Size(b) != size) throw new InvalidDataException("Appearance colour/mask dimensions differ.");
                 sizes.Add(size);
@@ -120,10 +121,7 @@ namespace ByzantinePreview
 
         private static (int, int) Size(byte[] bytes)
         {
-            if (bytes.Length < 24 || bytes[0] != 137 || bytes[1] != 80 || bytes[2] != 78 || bytes[3] != 71)
-                throw new InvalidDataException("Invalid appearance PNG header.");
-            int width = bytes[16] << 24 | bytes[17] << 16 | bytes[18] << 8 | bytes[19];
-            int height = bytes[20] << 24 | bytes[21] << 16 | bytes[22] << 8 | bytes[23];
+            (int width, int height) = DdsHeader.Size(bytes, "appearance page");
             if (width < 1 || height < 1 || width > 4096 || height > 4096)
                 throw new InvalidDataException("Invalid appearance page dimensions.");
             return (width, height);

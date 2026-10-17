@@ -1,0 +1,191 @@
+{
+  "schema": "troop_dds_existing_time_contract/1",
+  "capability": "existing-constructed-time-provider;initialization-attempt-observed",
+  "subscriberCompletionVerified": false,
+  "SE": {
+    "assembly": "SHCDESE, Version=2.14.2.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "2f5f471f-826c-4734-8649-2b38a19691f5",
+    "sha256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
+    "type": {
+      "attributes": "Public, Sealed, BeforeFieldInit",
+      "name": "SHCDESE.API.GameTimeManagerAPI",
+      "attributeBits": 1048833
+    },
+    "fields": [
+      {
+        "token": 67120335,
+        "attributes": "Private, Static, InitOnly",
+        "name": "System.Lazy`1<SHCDESE.API.GameTimeManagerAPI> SHCDESE.API.GameTimeManagerAPI::_lazy",
+        "attributeBits": 49
+      },
+      {
+        "token": 67120347,
+        "attributes": "Private",
+        "name": "System.Int32 SHCDESE.API.GameTimeManagerAPI::_initialized",
+        "attributeBits": 1
+      }
+    ],
+    "methods": [
+      {
+        "method": "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI::get_Instance()",
+        "attributes": "Public, Static, HideBySig, SpecialName",
+        "attributeBits": 2198,
+        "token": 100666569,
+        "rva": 275954,
+        "codeSize": 11,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "11457062993c276b5f686d6ac1423410467766b82684c797d21f66c3cd535a80",
+        "rawILHex": "7ecf2c00046f0c0b000a2a"
+      },
+      {
+        "method": "System.Void SHCDESE.API.GameTimeManagerAPI::.ctor()",
+        "attributes": "Private, HideBySig, SpecialName, RTSpecialName",
+        "attributeBits": 6273,
+        "token": 100666570,
+        "rva": 275968,
+        "codeSize": 253,
+        "initLocals": true,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "bdeac9ebda7f83f6e4950956f47ddc8a18aa786eca75614ab28406999712daeb",
+        "rawILHex": "0216e07dda2c000402285800000a0273720e00067dd82c000402027bd82c000473730e00067dd92c00040228a60400067b5a28000428a60400067b2428000416281101002b7dd02c00040228a60400067b5b28000428a60400067b2428000416281101002b7dd12c00040228a60400067b5c28000428a60400067b2428000416281101002b7dd22c00040228a60400067b5d28000428a60400067b2428000416281201002b7dd32c00040228a60400067b5e28000428a60400067b2428000416281201002b7dd42c000416730f0b000a80d52c000416730f0b000a80d62c000416730f0b000a80d72c00040228a60400067b1d280004e07dda2c00042a"
+      },
+      {
+        "method": "System.Void SHCDESE.API.GameTimeManagerAPI::InitializeSubscribers()",
+        "attributes": "Assembly, Static, HideBySig",
+        "attributeBits": 147,
+        "token": 100666571,
+        "rva": 276236,
+        "codeSize": 83,
+        "initLocals": true,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "e947bfd0d08255ecc18d1cb8e6909a4421c658cd7354af4112201352af461ba6",
+        "rawILHex": "28c90c00067cdb2c000417286c03000a2c012a72a69c007072d49c0070723aae037028340300067eb22800046fe303000a7ec9320004252d132614fe06cc0c000673e403000a2580c9320004283200002b262a"
+      },
+      {
+        "method": "SHCDESE.API.Components.Timer.GameTimeStamp SHCDESE.API.GameTimeManagerAPI::CaptureTimeStamp()",
+        "attributes": "Public, HideBySig",
+        "attributeBits": 134,
+        "token": 100666588,
+        "rva": 276623,
+        "codeSize": 28,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "b04346f77fefc3efc22096000d0e7b068ef067dd56f2927e162dfafb68a6fded",
+        "rawILHex": "027bd82c00046f6f0e0006027bd82c00046f6b0e000673640e00062a"
+      },
+      {
+        "method": "System.Void SHCDESE.API.GameTimeManagerAPI::.cctor()",
+        "attributes": "Private, Static, HideBySig, SpecialName, RTSpecialName",
+        "attributeBits": 6289,
+        "token": 100666595,
+        "rva": 276841,
+        "codeSize": 27,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "7331ff7caef69fb8df524caf31bf8dc0ad538e5f59e18aa42dd8bd8a9526e6b3",
+        "rawILHex": "7eca320004fe060d16000673150b000a73160b000a80cf2c00042a"
+      },
+      {
+        "method": "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI/<>c::<.cctor>b__41_0()",
+        "attributes": "Assembly, HideBySig",
+        "attributeBits": 131,
+        "token": 100668941,
+        "rva": 372518,
+        "codeSize": 6,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "7245363f967514ac933959ce05b03873bfa8f5a9b508420ce80ba07b7d8e35dd",
+        "rawILHex": "73ca0c00062a"
+      },
+      {
+        "method": "System.Int32 SHCDESE.API.Components.Timer.StrongholdFrameProvider::get_CurrentGameTick()",
+        "attributes": "Public, HideBySig, SpecialName",
+        "attributeBits": 2182,
+        "token": 100666987,
+        "rva": 307235,
+        "codeSize": 8,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "230ae3bb623c27796ad9e0ca66a1fbfadb63f00bd227d652dd88bc5078b4a7d6",
+        "rawILHex": "027b552d0004692a"
+      },
+      {
+        "method": "System.Int64 SHCDESE.API.Components.Timer.StrongholdFrameProvider::GetCurrentGameTime()",
+        "attributes": "Public, HideBySig",
+        "attributeBits": 134,
+        "token": 100666991,
+        "rva": 307361,
+        "codeSize": 7,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "9f6292770e89a539abe9ef88c8b8b18105d71ff3ffd729bf21ec0cb4db9be092",
+        "rawILHex": "027b562d00042a"
+      },
+      {
+        "method": "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()",
+        "attributes": "Public, HideBySig, SpecialName, RTSpecialName",
+        "attributeBits": 6278,
+        "token": 100666994,
+        "rva": 307712,
+        "codeSize": 29,
+        "initLocals": false,
+        "exceptionHandlers": 0,
+        "rawILSHA256": "1257ce2e376e5e4a2bb6ebd58d3c28829bb519c865551a4ea43cbf2bfaa674e3",
+        "rawILHex": "02733e0c000a7d572d000402733e0c000a7d582d000402283f0c000a2a"
+      }
+    ]
+  },
+  "corelib": {
+    "assembly": "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "mvid": "34c8028f-8a39-4634-9d8f-0d77e409a1ae",
+    "sha256": "066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad",
+    "methods": [
+      {
+        "method": "System.Void System.Lazy`1::.ctor(System.Func`1<T>)",
+        "attributes": "Public, HideBySig, SpecialName, RTSpecialName",
+        "attributeBits": 6278,
+        "token": 100666536,
+        "rva": 207533,
+        "codeSize": 10,
+        "rawILSHA256": "7de1e68b82139e8eadca0e78f30b7a45f499184949401afc654580b3475ab23f"
+      },
+      {
+        "method": "System.Void System.Lazy`1::ViaFactory(System.Threading.LazyThreadSafetyMode)",
+        "attributes": "Private, HideBySig",
+        "attributeBits": 129,
+        "token": 100666543,
+        "rva": 207668,
+        "codeSize": 70,
+        "rawILSHA256": "001fcde4b49d34ece8e5354215d158311528eff167510dfc859acf84ae609bba"
+      },
+      {
+        "method": "System.Void System.Lazy`1::ExecutionAndPublication(System.LazyHelper,System.Boolean)",
+        "attributes": "Private, HideBySig",
+        "attributeBits": 129,
+        "token": 100666544,
+        "rva": 207768,
+        "codeSize": 54,
+        "rawILSHA256": "b0703ff06c968dbc0c39174b16fe592ea2e1edec5af743c7e2823e2204db3020"
+      },
+      {
+        "method": "System.Boolean System.Lazy`1::get_IsValueCreated()",
+        "attributes": "Public, HideBySig, SpecialName",
+        "attributeBits": 2182,
+        "token": 100666554,
+        "rva": 208263,
+        "codeSize": 12,
+        "rawILSHA256": "e794cc038c9e888b4981197e3e16746f503a7a7d11be63ba4e027182945c0b7c"
+      },
+      {
+        "method": "T System.Lazy`1::get_Value()",
+        "attributes": "Public, HideBySig, SpecialName",
+        "attributeBits": 2182,
+        "token": 100666555,
+        "rva": 208276,
+        "codeSize": 24,
+        "rawILSHA256": "b054e05e5c00fd718ad99338ee3693e343a5084e8361a5acba96576f66395a6c"
+      }
+    ]
+  }
+}

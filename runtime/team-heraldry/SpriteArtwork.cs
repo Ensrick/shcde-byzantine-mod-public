@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
 using UnityEngine;
+using ByzantineTroopDds;
 
 namespace ByzantineTeamHeraldry
 {
@@ -29,8 +30,18 @@ namespace ByzantineTeamHeraldry
 
         private static string Hash(byte[] bytes)
         {
-            using (var sha = SHA256.Create())
-                return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation operation = ArtScopeGuard.Begin("hash", "SpriteArtwork.Hash");
+            try
+            {
+                string result;
+                using (var sha = SHA256.Create())
+                    result = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+                ArtScopeGuard.Complete(operation, ArtScopeGuard.Bytes(bytes), 0);
+                return result;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
         private static void LoadRegistry()
         {
@@ -62,23 +73,41 @@ namespace ByzantineTeamHeraldry
         }
         public static Texture2D CaptureFile(Texture2D texture, string path)
         {
+            ArtScopeGuard.Bootstrap(false);
             StandingPreview.SetContext(System.IO.Path.GetDirectoryName(path));
-            return CaptureBytes(texture, File.ReadAllBytes(path));
+            byte[] bytes = ArtScopeGuard.ReadAll(path);
+            ArtOperation operation = ArtScopeGuard.Begin("capture", path);
+            try
+            {
+                Texture2D result = CaptureBytes(texture, bytes);
+                ArtScopeGuard.Complete(operation, bytes.LongLength, 0);
+                return result;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
         public static Texture2D CaptureBytes(Texture2D texture, byte[] bytes)
         {
             if (texture == null) throw new ArgumentNullException(nameof(texture));
-            LoadRegistry();
-            Prune();
-            StandingPreview.Capture(texture, bytes);
-            Pair p;
-            if (pairs.TryGetValue(Hash(bytes), out p))
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation operation = ArtScopeGuard.Begin("capture", "SpriteArtwork.CaptureBytes");
+            try
             {
-                if (texture.width != p.Width || texture.height != p.Height)
-                    throw new InvalidDataException("Heraldry source page dimensions changed");
-                declared[texture] = p;
+                LoadRegistry();
+                Prune();
+                StandingPreview.Capture(texture, bytes);
+                Pair p;
+                if (pairs.TryGetValue(Hash(bytes), out p))
+                {
+                    if (texture.width != p.Width || texture.height != p.Height)
+                        throw new InvalidDataException("Heraldry source page dimensions changed");
+                    declared[texture] = p;
+                }
+                ArtScopeGuard.Complete(operation, ArtScopeGuard.Bytes(bytes), 0);
+                return texture;
             }
-            return texture;
+            catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
         public static void Prune()
         {
@@ -107,22 +136,27 @@ namespace ByzantineTeamHeraldry
             Texture2D texture;
             if (whites.TryGetValue(normal, out texture) && texture != null) return texture;
             texture = null;
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation operation = ArtScopeGuard.Begin("companion-texture", p.Path);
             try
             {
-                byte[] png = File.ReadAllBytes(p.Path);
-                if (Hash(png) != p.Hash) throw new InvalidDataException("Heraldry white page hash changed");
-                texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                if (!texture.LoadImage(png, true) || texture.width != p.Width || texture.height != p.Height)
-                    throw new InvalidDataException("Invalid heraldry white page");
+                byte[] data = DdsTexture.ReadVerified(p.Path, p.Hash, p.Width, p.Height);
+                texture = DdsTexture.Upload(data, p.Width, p.Height, normal.name + "_yellow_artwork");
                 texture.name = normal.name + "_yellow_artwork";
                 texture.filterMode = normal.filterMode;
                 texture.wrapMode = normal.wrapMode;
                 texture.hideFlags = HideFlags.HideAndDontSave;
                 UnityEngine.Object.DontDestroyOnLoad(texture);
                 whites[normal] = texture;
+                ArtScopeGuard.Complete(operation, 0, ArtScopeGuard.DiagnosticPayloadBytes(texture));
                 return texture;
             }
-            catch (Exception error) { UnityEngine.Object.Destroy(texture); p.Failure = error; throw; }
+            catch (Exception error)
+            {
+                ArtScopeGuard.Fail(operation, error);
+                UnityEngine.Object.Destroy(texture); p.Failure = error; throw;
+            }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
         // Icon Bearer's existing size adapter must receive its own original
         // scaled sprite on later refreshes, so white clones cannot shrink again.
@@ -141,17 +175,34 @@ namespace ByzantineTeamHeraldry
             if (!TeamArtworkPolicy.IsDisplayedYellow(displayed.r, displayed.g, displayed.b)) return original;
             Pair p;
             if (!declared.TryGetValue(original.texture, out p)) return original;
-            Rect r = original.rect;
-            Sprite white = Sprite.Create(White(original.texture, p), r,
-                new Vector2(original.pivot.x / r.width, original.pivot.y / r.height),
-                original.pixelsPerUnit, 0, SpriteMeshType.FullRect, original.border);
-            white.name = original.name;
-            white.hideFlags = HideFlags.HideAndDontSave;
-            UnityEngine.Object.DontDestroyOnLoad(white);
-            f = new Frame { Normal = original, White = white };
-            frames.Add(original, f);
-            frames.Add(white, f);
-            return white;
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation operation = ArtScopeGuard.BeginOriginalContext("companion-sprite", "SpriteArtwork.Resolve");
+            try
+            {
+                Rect r = original.rect;
+                Texture2D whiteTexture = White(original.texture, p);
+                Sprite white;
+                ArtOperation create = ArtScopeGuard.BeginOriginalContext("sprite-create", "SpriteArtwork.Resolve");
+                try
+                {
+                    white = Sprite.Create(whiteTexture, r,
+                        new Vector2(original.pivot.x / r.width, original.pivot.y / r.height),
+                        original.pixelsPerUnit, 0, SpriteMeshType.FullRect, original.border);
+                    ArtScopeGuard.Complete(create, 0, 0);
+                }
+                catch (Exception error) { ArtScopeGuard.Fail(create, error); throw; }
+                finally { ArtScopeGuard.Dispose(create); }
+                white.name = original.name;
+                white.hideFlags = HideFlags.HideAndDontSave;
+                UnityEngine.Object.DontDestroyOnLoad(white);
+                f = new Frame { Normal = original, White = white };
+                frames.Add(original, f);
+                frames.Add(white, f);
+                ArtScopeGuard.Complete(operation, 0, 0);
+                return white;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(operation, error); throw; }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
     }
 }

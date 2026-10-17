@@ -4,11 +4,12 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
+using ByzantineTroopDds;
 using UnityEngine;
 
 namespace ByzantineTeamHeraldry
 {
-    // Temporary author-selected standing color test. Exact original PNG hash,
+    // Temporary author-selected standing color test. Exact declared source-page hash,
     // loader folder, sprite file and idle-slot interval are required. No native reads or writes.
     public static class StandingPreview
     {
@@ -95,21 +96,31 @@ namespace ByzantineTeamHeraldry
         }
         private static Texture2D Texture(string path,string hash)
         {
-            byte[] b=File.ReadAllBytes(path);if(Hash(b)!=hash)throw new InvalidDataException("Standing asset hash changed");
-            var t=new Texture2D(2,2,TextureFormat.RGBA32,false);
-            try {if(!t.LoadImage(b,true))throw new InvalidDataException("Standing image decode failed");
-                t.name="ByzantineStanding_R4_"+Path.GetFileName(path);t.filterMode=FilterMode.Point;t.wrapMode=TextureWrapMode.Clamp;t.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(t);return t;}
-            catch {UnityEngine.Object.Destroy(t);throw;}
+            ArtScopeGuard.Bootstrap(false);
+            var size=DdsHeader.Size(ArtScopeGuard.ReadPrefix(path),path);
+            return DdsTexture.Load(path,hash,size.Item1,size.Item2,"ByzantineStanding_R4_"+Path.GetFileName(path));
         }
         private static void Ready(Page p)
         {
             if(p.Colour!=null)return;
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation pair=ArtScopeGuard.BeginOriginalContext("texture-pair","StandingPreview.Ready");
             Texture2D c=null,m=null;
-            try {c=Texture(p.ColourPath,p.ColourHash);m=Texture(p.MaskPath,p.MaskHash);
+            try
+            {
+                c=Texture(p.ColourPath,p.ColourHash);m=Texture(p.MaskPath,p.MaskHash);
                 if(c.width!=m.width || c.height!=m.height)throw new InvalidDataException("Standing mask dimensions differ");
                 foreach(var f in p.Entries.Values)if(f.Rect.width<=0 || f.Rect.height<=0 || f.Rect.x<0 || f.Rect.y<0 || f.Rect.x+f.Rect.width>c.width || f.Rect.y+f.Rect.height>c.height)throw new InvalidDataException("Standing frame outside page");
-                SpriteArtwork.CaptureBytes(c,File.ReadAllBytes(p.ColourPath));p.Colour=c;p.Mask=m;}
-            catch {UnityEngine.Object.Destroy(c);UnityEngine.Object.Destroy(m);throw;}
+                byte[] captureBytes=ArtScopeGuard.ReadAll(p.ColourPath);
+                ArtOperation capture=ArtScopeGuard.Begin("capture","StandingPreview.Ready");
+                try {SpriteArtwork.CaptureBytes(c,captureBytes);ArtScopeGuard.Complete(capture,0,0);}
+                catch(Exception error){ArtScopeGuard.Fail(capture,error);throw;}
+                finally{ArtScopeGuard.Dispose(capture);}
+                p.Colour=c;p.Mask=m;
+                ArtScopeGuard.Complete(pair,0,0);
+            }
+            catch(Exception error){ArtScopeGuard.Fail(pair,error);UnityEngine.Object.Destroy(c);UnityEngine.Object.Destroy(m);throw;}
+            finally{ArtScopeGuard.Dispose(pair);}
         }
         public static Sprite Normal(Sprite sprite)
         {
@@ -118,6 +129,8 @@ namespace ByzantineTeamHeraldry
         public static void Apply(SpriteRenderer renderer)
         {
             if(renderer==null || renderer.sprite==null || renderer.sharedMaterial==null || failure!=null)return;
+            ArtScopeGuard.Bootstrap(false);
+            ArtOperation realization=null;
             try
             {
                 Sprite original=Normal(SpriteArtwork.Normal(renderer.sprite));Frame frame;
@@ -135,8 +148,17 @@ namespace ByzantineTeamHeraldry
                         if(int.TryParse(tail,NumberStyles.None,CultureInfo.InvariantCulture,out slot) && slot>=r.First && slot<=r.Last){selected=r;break;}
                     }
                     if(selected==null)return;
+                    realization=ArtScopeGuard.BeginOriginalContext("standing-realization","StandingPreview.Apply");
                     Page p=pages[selected.Page];Ready(p);Entry e=p.Entries[slot&7];
-                    Sprite s=Sprite.Create(p.Colour,e.Rect,e.Pivot,original.pixelsPerUnit,0,SpriteMeshType.FullRect,original.border);
+                    Sprite s;
+                    ArtOperation creation=ArtScopeGuard.BeginOriginalContext("sprite-create","StandingPreview.Apply");
+                    try
+                    {
+                        s=Sprite.Create(p.Colour,e.Rect,e.Pivot,original.pixelsPerUnit,0,SpriteMeshType.FullRect,original.border);
+                        ArtScopeGuard.Complete(creation,0,0);
+                    }
+                    catch(Exception error){ArtScopeGuard.Fail(creation,error);throw;}
+                    finally{ArtScopeGuard.Dispose(creation);}
                     s.name=original.name;s.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(s);
                     frame=new Frame {Original=original,Preview=s,Page=p};frames.Add(original,frame);frames.Add(s,frame);
                 }
@@ -145,13 +167,26 @@ namespace ByzantineTeamHeraldry
                 if(!materials.TryGetValue(current,out map)){map=new Dictionary<Page,Material>();materials.Add(current,map);}
                 Material mat;if(!map.TryGetValue(frame.Page,out mat))
                 {
-                    mat=new Material(current);mat.name=current.name+"_standing_R4";mat.SetTexture("_TeamMask",frame.Page.Mask);mat.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(mat);map.Add(frame.Page,mat);originalMaterials.Add(mat,current);
+                    ArtOperation material=ArtScopeGuard.BeginOriginalContext("standing-material","StandingPreview.Apply");
+                    try
+                    {
+                        ArtOperation creation=ArtScopeGuard.BeginOriginalContext("material-create","StandingPreview.Apply");
+                        try {mat=new Material(current);ArtScopeGuard.Complete(creation,0,0);}
+                        catch(Exception error){ArtScopeGuard.Fail(creation,error);throw;}
+                        finally{ArtScopeGuard.Dispose(creation);}
+                        mat.name=current.name+"_standing_R4";mat.SetTexture("_TeamMask",frame.Page.Mask);mat.hideFlags=HideFlags.HideAndDontSave;UnityEngine.Object.DontDestroyOnLoad(mat);map.Add(frame.Page,mat);originalMaterials.Add(mat,current);
+                        ArtScopeGuard.Complete(material,0,0);
+                    }
+                    catch(Exception error){ArtScopeGuard.Fail(material,error);throw;}
+                    finally{ArtScopeGuard.Dispose(material);}
                 }
                 Sprite result=SpriteArtwork.Resolve(renderer.color,frame.Preview);
                 renderer.sprite=result;renderer.sharedMaterial=mat;
                 if(notices++<8)Console.WriteLine("standing-color-r4|assigned=true|art="+original.name+"|yellow="+TeamArtworkPolicy.IsDisplayedYellow(renderer.color.r,renderer.color.g,renderer.color.b)+"|pixels_observed=false");
+                ArtScopeGuard.Complete(realization,0,0);
             }
-            catch(Exception e){Failed(e);}
+            catch(Exception e){ArtScopeGuard.Fail(realization,e);Failed(e);}
+            finally{ArtScopeGuard.Dispose(realization);}
         }
         public static void Prune()
         {

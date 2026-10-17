@@ -25,7 +25,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.14";
+        public const string Version = "0.1.15";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -54,6 +54,7 @@ namespace ByzantinePreview
         private void Awake()
         {
             log = Logger;
+            ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
                 "Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.");

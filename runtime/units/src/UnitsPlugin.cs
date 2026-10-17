@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.73";
+        public const string Version = "0.1.74";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -56,6 +56,7 @@ namespace ByzantineUnits
         private void Awake()
         {
             log = Logger;
+            ByzantineTroopDds.ArtScopeGuard.BootstrapOwner(this, false);
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
                 "Master switch. false = no Byzantine editor buttons and every unit keeps its stock sprites. Takes effect at the next game start.");

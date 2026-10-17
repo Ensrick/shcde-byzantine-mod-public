@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using ByzantineStartupArt;
+using ByzantineTroopDds;
 using ByzantineTeamHeraldry;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace ByzantinePreview
             Sprite = sprite; ChopMaterials = chopMaterials;
         }
 
-        // Deferred art (0fcff847): a page is decoded on its first draw, not at startup.
+        // Deferred art (0fcff847): a page is realized on its first draw, not at startup.
         internal Sprite Sprite { get => DeferredArt.GetSprite(this, field); }
         internal Material[] ChopMaterials { get => DeferredArt.GetMaterials(this, field); }
     }
@@ -45,7 +46,7 @@ namespace ByzantinePreview
     }
 
     /// <summary>
-    /// Loads one unit file's pages (pageN.png with pageN_m.png) and frames.tsv from
+    /// Loads one unit file's pages (pageN.dds with pageN_m.dds) and frames.tsv from
     /// units/&lt;Unit&gt;/&lt;file&gt;/ into sprites and materials the game's TeamColour shader can draw.
     /// Must run on the Unity thread.
     /// </summary>
@@ -105,17 +106,17 @@ namespace ByzantinePreview
             Func<IReadOnlyList<FrameEntry>, bool> isComplete, string incompleteMessage)
         {
             var sizes = new List<(int Width, int Height)>();
-            for (int page = 0; File.Exists(Path.Combine(directory, $"page{page}.png")); page++)
+            for (int page = 0; File.Exists(Path.Combine(directory, $"page{page}.dds")); page++)
             {
-                string colourPath = Path.Combine(directory, $"page{page}.png");
-                string maskPath = Path.Combine(directory, $"page{page}_m.png");
+                string colourPath = Path.Combine(directory, $"page{page}.dds");
+                string maskPath = Path.Combine(directory, $"page{page}_m.dds");
                 if (!File.Exists(maskPath)) throw new FileNotFoundException("Missing mask page.", maskPath);
-                (int width, int height) = PngSize(colourPath);
-                if (PngSize(maskPath) != (width, height))
+                (int width, int height) = DdsHeader.Size(DdsHeader.ReadPrefix(colourPath), colourPath);
+                if (DdsHeader.Size(DdsHeader.ReadPrefix(maskPath), maskPath) != (width, height))
                     throw new InvalidDataException($"page{page} and its mask differ in size.");
                 sizes.Add((width, height));
             }
-            if (sizes.Count == 0) throw new FileNotFoundException("No page0.png.", Path.Combine(directory, "page0.png"));
+            if (sizes.Count == 0) throw new FileNotFoundException("No page0.dds.", Path.Combine(directory, "page0.dds"));
             List<FrameEntry> entries = FrameTable.Parse(
                 File.ReadAllText(Path.Combine(directory, "frames.tsv")), sizes, maxSlot);
             if (!isComplete(entries)) throw new InvalidDataException(incompleteMessage);

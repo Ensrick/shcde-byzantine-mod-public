@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using ByzantineTeamHeraldry;
+using ByzantineTroopDds;
 using UnityEngine;
 
 namespace ByzantineIconBearer
@@ -20,6 +21,7 @@ namespace ByzantineIconBearer
                 throw new ArgumentException("Unknown private bank contract.");
             sprites = new Sprite[frameCount]; mats = new Material[frameCount][];
             string prefix = expectedUnit == "IconBearerVictory" ? "IconBearerVictory" : "IconBearerAttack";
+            ArtOperation bank = ArtScopeGuard.BeginOriginalContext("bank-realization", directory);
             try
             {
                 AttackManifest manifest = AttackManifest.Parse(File.ReadAllText(Path.Combine(directory, "manifest.json")));
@@ -32,14 +34,21 @@ namespace ByzantineIconBearer
                 for (int i = 0; i < manifest.Pages.Length; i++)
                 {
                     AttackManifest.Page page = manifest.Pages[i];
-                    colours[i] = Texture(Verified(directory, page.Name, page.Hash), page);
-                    var mask = Texture(Verified(directory, page.Mask, page.MaskHash), page);
+                    colours[i] = Texture(DdsTexture.ReadVerified(Path.Combine(directory, page.Name), page.Hash, page.Width, page.Height), page, page.Name);
+                    var mask = Texture(DdsTexture.ReadVerified(Path.Combine(directory, page.Mask), page.MaskHash, page.Width, page.Height), page, page.Mask);
                     materials[i] = new Material[7];
                     for (int c = 0; c < 7; c++)
                     {
-                        var m = Keep(new Material(shader)); m.name = prefix + "_" + i + "_chop" + c;
-                        m.SetTexture("_TeamMask", mask); m.SetFloat("_SpriteCutoff", c == 0 ? 0f : (c + 4f) / 20f);
-                        materials[i][c] = m;
+                        ArtOperation material = ArtScopeGuard.BeginOriginalContext("material-create", directory);
+                        try
+                        {
+                            var m = Keep(new Material(shader)); m.name = prefix + "_" + i + "_chop" + c;
+                            m.SetTexture("_TeamMask", mask); m.SetFloat("_SpriteCutoff", c == 0 ? 0f : (c + 4f) / 20f);
+                            materials[i][c] = m;
+                            ArtScopeGuard.Complete(material, 0, 0);
+                        }
+                        catch (Exception error) { ArtScopeGuard.Fail(material, error); throw; }
+                        finally { ArtScopeGuard.Dispose(material); }
                     }
                 }
                 string[] lines = System.Text.Encoding.UTF8.GetString(table).Trim().Split('\n');
@@ -53,34 +62,62 @@ namespace ByzantineIconBearer
                         x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > colours[page].width || y + h > colours[page].height ||
                         F(f[7]) < 0 || F(f[7]) > 1 || F(f[8]) < 0 || F(f[8]) > 1 || F(f[9]) != 64)
                         throw new InvalidDataException("Attack frame outside its page or contract.");
-                    Sprite s = Keep(Sprite.Create(colours[page], new Rect(x, y, w, h), new Vector2(F(f[7]), F(f[8])), 64, 0, SpriteMeshType.FullRect));
-                    s.name = prefix + "_" + slot; sprites[slot] = s; mats[slot] = materials[page];
+                    ArtOperation sprite = ArtScopeGuard.BeginOriginalContext("sprite-create", directory);
+                    try
+                    {
+                        Sprite s = Keep(Sprite.Create(colours[page], new Rect(x, y, w, h), new Vector2(F(f[7]), F(f[8])), 64, 0, SpriteMeshType.FullRect));
+                        s.name = prefix + "_" + slot; sprites[slot] = s; mats[slot] = materials[page];
+                        ArtScopeGuard.Complete(sprite, 0, 0);
+                    }
+                    catch (Exception error) { ArtScopeGuard.Fail(sprite, error); throw; }
+                    finally { ArtScopeGuard.Dispose(sprite); }
                 }
                 foreach (Sprite s in sprites) if (s == null) throw new InvalidDataException("Incomplete eight-facing attack banks.");
+                ArtScopeGuard.Complete(bank, 0, 0);
             }
-            catch { Dispose(); throw; }
+            catch (Exception error) { ArtScopeGuard.Fail(bank, error); Dispose(); throw; }
+            finally { ArtScopeGuard.Dispose(bank); }
         }
         private static int I(string s) => int.Parse(s, CultureInfo.InvariantCulture);
         private static float F(string s) => float.Parse(s, CultureInfo.InvariantCulture);
         private static byte[] Verified(string directory, string name, string expected)
         {
             if (Path.GetFileName(name) != name || string.IsNullOrEmpty(expected)) throw new InvalidDataException("Invalid atlas path/hash.");
-            byte[] bytes = File.ReadAllBytes(Path.Combine(directory, name));
-            using (var sha = SHA256.Create())
-                if (!string.Equals(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", ""), expected, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("Attack atlas checksum mismatch: " + name);
-            return bytes;
+            byte[] bytes = ArtScopeGuard.ReadAll(Path.Combine(directory, name));
+            ArtOperation hash = ArtScopeGuard.Begin("hash", name);
+            try
+            {
+                using (var sha = SHA256.Create())
+                    if (!string.Equals(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", ""), expected, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("Attack atlas checksum mismatch: " + name);
+                ArtScopeGuard.Complete(hash, bytes.LongLength, 0);
+                return bytes;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(hash, error); throw; }
+            finally { ArtScopeGuard.Dispose(hash); }
         }
-        private Texture2D Texture(byte[] bytes, AttackManifest.Page page)
+        private Texture2D Texture(byte[] bytes, AttackManifest.Page page, string name)
         {
             if (page.Width < 1 || page.Height < 1 || page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
                 throw new InvalidDataException("Attack texture exceeds device limits.");
-            var t = Keep(new Texture2D(2, 2, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp });
-            if (!t.LoadImage(bytes, true) || t.width != page.Width || t.height != page.Height) throw new InvalidDataException("Attack image dimensions mismatch.");
+            Texture2D t = DdsTexture.Upload(bytes, page.Width, page.Height, name);
+            // Upload owns failures before return. Adopt a validated return into the
+            // existing bank lifetime before CaptureBytes or any later creation.
+            try { Keep(t); }
+            catch { UnityEngine.Object.Destroy(t); throw; }
             return SpriteArtwork.CaptureBytes(t, bytes);
         }
         private T Keep<T>(T o) where T : UnityEngine.Object
-        { o.hideFlags = HideFlags.HideAndDontSave; UnityEngine.Object.DontDestroyOnLoad(o); assets.Add(o); return o; }
+        {
+            ArtOperation keep = ArtScopeGuard.Begin("keep", typeof(T).Name);
+            try
+            {
+                o.hideFlags = HideFlags.HideAndDontSave; UnityEngine.Object.DontDestroyOnLoad(o); assets.Add(o);
+                ArtScopeGuard.Complete(keep, 0, 0); return o;
+            }
+            catch (Exception error) { ArtScopeGuard.Fail(keep, error); throw; }
+            finally { ArtScopeGuard.Dispose(keep); }
+        }
         internal void Frame(int phase, int facing, bool thrust, out Sprite sprite, out Material[] material)
         { int slot = (thrust ? 0 : 512) + phase * 8 + facing; sprite = sprites[slot]; material = mats[slot]; }
         internal void FrameAt(int slot, out Sprite sprite, out Material[] material)

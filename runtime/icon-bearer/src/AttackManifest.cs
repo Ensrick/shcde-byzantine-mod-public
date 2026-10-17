@@ -26,11 +26,22 @@ namespace ByzantineIconBearer
             {
                 if (!(pages[i] is Dictionary<string, object> page)) throw new InvalidDataException("Invalid attack page.");
                 manifest.Pages[i] = new Page {
-                    Name = Text(page, "name"), Mask = Text(page, "mask"), Hash = Hash(page, "sha256"),
+                    Name = DdsName(page, "name"), Mask = DdsName(page, "mask"), Hash = Hash(page, "sha256"),
                     MaskHash = Hash(page, "maskSha256"), Width = Int(page, "width"), Height = Int(page, "height")
                 };
             }
             return manifest;
+        }
+        private static string DdsName(Dictionary<string, object> obj, string key)
+        {
+            string name = Text(obj, key);
+            // Names remain metadata-driven. Only a simple selected DDS basename is
+            // accepted; unrelated protected PNG originals may remain beside it.
+            if (Path.GetFileName(name) != name || Path.IsPathRooted(name) ||
+                name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+                !string.Equals(Path.GetExtension(name), ".dds", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("Invalid attack DDS name: " + key);
+            return name;
         }
         private static string Text(Dictionary<string, object> obj, string key)
         {

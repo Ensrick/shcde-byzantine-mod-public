@@ -50,6 +50,16 @@ namespace ByzantineUnits
         /// <summary>Parse and check the fields the plugin relies on; throws InvalidDataException.</summary>
         public static AtlasManifest Parse(string json, UnitVariant variant)
         {
+            return ParsePages(json, variant, ".png");
+        }
+
+        internal static AtlasManifest ParseDds(string json, UnitVariant variant)
+        {
+            return ParsePages(json, variant, ".dds");
+        }
+
+        private static AtlasManifest ParsePages(string json, UnitVariant variant, string suffix)
+        {
             if (!(Json.Parse(json) is Dictionary<string, object> root))
                 throw new InvalidDataException("manifest.json is not a JSON object.");
             string schema = Text(root, "schema");
@@ -67,9 +77,9 @@ namespace ByzantineUnits
                 if (!(pageList[i] is Dictionary<string, object> page)) throw new InvalidDataException($"manifest page {i} is not an object.");
                 var entry = new ManifestPage(Text(page, "name"), Text(page, "mask"), Int(page, "width"), Int(page, "height"),
                     Hash(page, "sha256"), Hash(page, "maskSha256"));
-                // The loader reads page0.png, page1.png, ... in order, so the manifest must list exactly those.
-                if (entry.Name != $"page{i}.png" || entry.Mask != $"page{i}_m.png")
-                    throw new InvalidDataException($"manifest page {i} is '{entry.Name}'/'{entry.Mask}', expected page{i}.png/page{i}_m.png.");
+                // The selected loader reads sequential pages with its fixed suffix.
+                if (entry.Name != $"page{i}{suffix}" || entry.Mask != $"page{i}_m{suffix}")
+                    throw new InvalidDataException($"manifest page {i} is '{entry.Name}'/'{entry.Mask}', expected page{i}{suffix}/page{i}_m{suffix}.");
                 pages.Add(entry);
             }
             string teamColour = root.TryGetValue("teamColour", out object colour) ? colour as string : null;
