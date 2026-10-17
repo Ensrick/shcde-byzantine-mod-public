@@ -132,7 +132,7 @@ internal sealed class HelperMerge : IDisposable
         if(guard==null)return;
         // Exact scalar-only accounting exception. No arbitrary guard state,
         // initialization, retained resources, dependency or callable surface.
-        Program.Require(guard.IsPublic&&guard.IsAbstract&&guard.IsSealed&&!guard.HasNestedTypes&&!guard.HasInterfaces&&!guard.HasEvents,"Compiled art guard type contract differs");
+        Program.Require(guard.IsNotPublic&&guard.IsAbstract&&guard.IsSealed&&!guard.HasNestedTypes&&!guard.HasInterfaces&&!guard.HasEvents,"Compiled art guard type contract differs");
         Program.Require(guard.Fields.Count==2&&guard.Fields.Select(f=>f.Name).OrderBy(n=>n,StringComparer.Ordinal).SequenceEqual(new[]{"faults","unreported"})&&guard.Fields.All(f=>f.FieldType.FullName=="System.Int64"&&f.Attributes==(FieldAttributes.Private|FieldAttributes.Static)&&!f.HasConstant&&!f.HasMarshalInfo&&!f.HasCustomAttributes&&(f.InitialValue==null||f.InitialValue.Length==0)&&f.Offset==-1),"Only the two reviewed private static Int64 guard counters permitted");
         string[] publicSignatures={
             "ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::Begin(System.String,System.String)",

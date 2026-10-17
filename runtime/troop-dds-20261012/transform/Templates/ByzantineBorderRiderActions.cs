@@ -21,7 +21,7 @@ namespace ByzantineTroopDds
 {
     // Diagnostics cannot escape into an original art transaction or cleanup path.
     // The five compiled copies are assembly-local and do not share parent IDs.
-    public static class ArtScopeGuard
+    internal static class ArtScopeGuard
     {
         private static long faults;
         private static long unreported;
