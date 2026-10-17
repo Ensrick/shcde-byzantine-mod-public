@@ -20,6 +20,8 @@ AUTHORIZATION_SHA = 'beba0b1b266bcca58dc364c3c241ce14a9ff69c5831c1dfd222e0b7d1b6
 RUNTIME_LOG_AUTHORIZATION_SHA = '87b693754dad54d0353ab1511d7f97af599d63aa22f4dc55bddd22477d328ba8'
 GENERATED_AUTHORIZATION_SHA = '1136937b9e04592272b931dce16fe30d33601958771e9b712c261202bb4fd7bd'
 LATE_AUTHORIZATION_SHA = 'acbb9f1a3b03424eec07eb46342a74e56cd1ad7e0ed0aaac00181a45641ba7df'
+PRESERVATION_AUTHORIZATION_SHA = '5cf6b52a49f078838b4ddc568c63a3d0d6fda93a927c9d103ecac328bef5225e'
+OFFICIAL_UPDATE_SHA = 'a577d18dfc4eef470c12ce778d3d8012f654b03b289b3e3d4e00f519b10e835b'
 LATE_RECEIPTS = ((
  'runtime/abi/receipts/20261013-155247.json', '2acf0eec08a47f54ddeeac0f96e2bf662863136205e93b840ab2300733ff5ad5',
  '0.2.3', 'abfb7d063e1fec54e92667874089870f6b0d8337', 'BepInEx/plugins/LandscapeAnimals/', 17), (
@@ -261,7 +263,10 @@ def late_install_changes(value):
 
 
 def validate_current_delta(old_protected, old_stack, art, current_protected, current_stack,
-                           allowed, runtime_logs=(), configs=(), logs=(), late=()):
+                           allowed, runtime_logs=(), configs=(), logs=(), late=(), preservation=None):
+    if preservation is not None:
+        return validate_preservation_delta(old_protected, old_stack, art,
+                                           current_protected, current_stack, preservation)
     if not late:
         return validate_delta(old_protected, old_stack, art, current_protected, current_stack, allowed, runtime_logs, configs, logs)
     require(len(late) == 19 and len({r['target'] for r in late}) == 19, 'Late exact target scope differs')
@@ -294,7 +299,101 @@ def validate_current_delta(old_protected, old_stack, art, current_protected, cur
     return result
 
 
+def reviewed_preservation(value, expected):
+    """One reviewed existing state, with no future drift or feature acceptance."""
+    if expected != PRESERVATION_AUTHORIZATION_SHA:
+        return None
+    require(value['schema'] == 'troop_dds_reviewed_unowned_stack_delta/5'
+            and value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA
+            and value['historicalSchema4AuthorizationSHA256'] == LATE_AUTHORIZATION_SHA,
+            'Current preservation original/historical identity differs')
+    policy = value['currentPreservation']
+    require(policy['protectedFiles'] == 5007 and policy['nativeFiles'] == 361
+            and policy['originalArtFilesUnchanged'] == 1481 and policy['targetDLLsUnchanged'] == 5
+            and policy['futureChurnAllowed'] is False and policy['wildcardsAllowed'] is False
+            and policy['liveFeatureAcceptance'] is False, 'Exact preservation scope differs')
+    require(len(policy['protectedDelta']) == 77 and len(policy['nativeDelta']) == 23,
+            'Exact preservation delta counts differ')
+    official = value['officialUpdate']
+    require(official['sourceReceipt']['sha256'] == OFFICIAL_UPDATE_SHA
+            and hashlib.sha256(official['sourceReceiptUTF8'].encode('utf-8')).hexdigest() == OFFICIAL_UPDATE_SHA,
+            'Actual official update receipt differs')
+    receipt = json.loads(official['sourceReceiptUTF8'])
+    require(receipt['schema'] == 'official_se_dependency_update/1' and receipt['version'] == '2.14.2'
+            and receipt['installedSha256'].lower() == '577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175'
+            and receipt['oldSha256'].lower() == 'b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780'
+            and receipt['completeBundle'] is True and receipt['existingConfigPreserved'] is True
+            and receipt['otherPluginsPreserved'] is True and receipt['gameStarted'] is False,
+            'Official update/preservation contract differs')
+    require(official['preservedConfigurations'] == [{'target': 'BepInEx/config/000shcdese.cfg',
+            'sha256': '22f100a795c2192dea36b4fc37f07fd74b62b2b44887ba753c1ea006c72b63ad', 'bytes': 5701}],
+            'Exact existing official configuration differs')
+    return policy
+
+
+def official_bundle_rows(value, policy):
+    if policy is None:
+        return []
+    official = value['officialUpdate']
+    rows = json.loads(official['sourceReceiptUTF8'])['bundleFiles']
+    require(type(rows) is list and len(rows) == 258
+            and len({r['path'].casefold() for r in rows}) == 258, 'Complete official bundle required')
+    preserved = {r['target']: r for r in official['preservedConfigurations']}
+    result = []
+    for row in rows:
+        relative(row['path'])
+        selected = preserved.get(row['path'], row)
+        digest = selected['sha256'].lower()
+        require(re.fullmatch('[0-9a-f]{64}', digest) and type(selected['bytes']) is int
+                and selected['bytes'] >= 0, 'Official bundle identity malformed')
+        result.append({'target': row['path'], 'sha256': digest, 'bytes': selected['bytes']})
+    return result
+
+
+def preserved_inventory(before, rows):
+    result = before.copy()
+    require(len({r['target'].casefold() for r in rows}) == len(rows), 'Preservation target alias')
+    categories = {'official_se2142', 'exact_existing_framework_backup',
+                  'exact_existing_generated_configuration', 'exact_existing_runtime_log',
+                  'exact_existing_unowned_install'}
+    for row in rows:
+        target = row['target']; relative(target)
+        require(row['category'] in categories and before.get(target) == row['beforeSHA256'],
+                'Preservation before identity/category differs: ' + target)
+        after = row['afterSHA256']
+        require((after is None and target in before and row['bytes'] is None)
+                or (isinstance(after, str) and re.fullmatch('[0-9a-f]{64}', after)
+                    and type(row['bytes']) is int and row['bytes'] >= 0), 'Preservation after identity malformed')
+        require(row['beforeSHA256'] != after, 'Unchanged preservation delta row')
+        if after is None:
+            del result[target]
+        else:
+            result[target] = after
+    dictionaries(result)
+    return result
+
+
+def validate_preservation_delta(old_protected, old_stack, art, protected, stack, policy):
+    dictionaries(protected); dictionaries(stack)
+    require(protected == preserved_inventory(old_protected, policy['protectedDelta'])
+            and stack == preserved_inventory(old_stack, policy['nativeDelta'])
+            and len(protected) == policy['protectedFiles'] and len(stack) == policy['nativeFiles'],
+            'Unlisted current protected/native drift')
+    require(all(protected.get(p) == h for p, h in art.items()), 'Original troop art drift refused')
+    require(all(stack.get(p) == h and protected.get(p) == h for p, h in TARGET_HASHES.items()),
+            'Target DLL drift refused')
+    require(all(stack[p] == protected[p] for p in stack if p in protected), 'Protected/native disagreement')
+    return {'schema': 'troop_dds_exact_current_preservation_drift/1',
+            'actualChangedFiles': len(policy['protectedDelta']), 'nativeChangedFiles': len(policy['nativeDelta']),
+            'changes': policy['protectedDelta'], 'nativeChanges': policy['nativeDelta'],
+            'originalArtFilesUnchanged': len(art), 'targetDLLsUnchanged': len(TARGET_HASHES),
+            'existingUnownedStatePreservedOnly': True, 'liveFeatureAcceptance': False}
+
+
 def reviewed_runtime_logs(value, expected):
+    if expected == PRESERVATION_AUTHORIZATION_SHA:
+        reviewed_preservation(value, expected)
+        return []
     if expected == LATE_AUTHORIZATION_SHA:
         return reviewed_runtime_logs(late_predecessor(value), GENERATED_AUTHORIZATION_SHA)
     require(value['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA, 'Unreviewed authorization original context')
@@ -332,8 +431,21 @@ def reviewed_runtime_logs(value, expected):
 
 
 def authorization_context(repo, path, expected):
-    require(expected in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA, LATE_AUTHORIZATION_SHA) and sha(path) == expected, 'Unreviewed authorization hash')
+    require(expected in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA,
+                        LATE_AUTHORIZATION_SHA, PRESERVATION_AUTHORIZATION_SHA)
+            and sha(path) == expected, 'Unreviewed authorization hash')
     value = read(path)
+    preservation = reviewed_preservation(value, expected)
+    if preservation is not None:
+        receipt = value['sourceReceipt']
+        receipt_path = within(repo, receipt['path'])
+        require(receipt['sha256'] == RECEIPT_SHA and sha(receipt_path) == RECEIPT_SHA,
+                'Historical source receipt changed')
+        for row in [*value['evidence'], value['officialUpdate']['sourceReceipt']]:
+            source = canonical(row['path'])
+            require(source.is_relative_to(repo) and sha(source) == row['sha256']
+                    and source.stat().st_size == row['bytes'], 'Current review evidence changed')
+        return value, receipt_path
     reviewed_runtime_logs(value, expected)
     reviewed_generated(value, expected)
     if expected == LATE_AUTHORIZATION_SHA:
@@ -373,6 +485,9 @@ def generated_config_bytes(row):
 
 
 def reviewed_generated(value, expected):
+    if expected == PRESERVATION_AUTHORIZATION_SHA:
+        reviewed_preservation(value, expected)
+        return [], []
     if expected == LATE_AUTHORIZATION_SHA:
         return reviewed_generated(late_predecessor(value), GENERATED_AUTHORIZATION_SHA)
     if expected != GENERATED_AUTHORIZATION_SHA:
@@ -614,7 +729,8 @@ def validate_context(original, current=None, expected=None):
                             ('source-receipt.json', 'sourceReceiptSHA256'), ('journal.jsonl', 'journalSHA256'),
                             ('original-owned-identity.json', 'originalOwnedIdentitySHA256')):
             require(sha(root / name) == value[field], 'Current context bound artifact changed: ' + name)
-        require(value['reviewedAuthorizationSHA256'] in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA, GENERATED_AUTHORIZATION_SHA, LATE_AUTHORIZATION_SHA)
+        require(value['reviewedAuthorizationSHA256'] in (AUTHORIZATION_SHA, RUNTIME_LOG_AUTHORIZATION_SHA,
+                GENERATED_AUTHORIZATION_SHA, LATE_AUTHORIZATION_SHA, PRESERVATION_AUTHORIZATION_SHA)
                 and value['sourceReceiptSHA256'] == RECEIPT_SHA, 'Unreviewed current drift evidence')
         selected = dictionaries(read(root / 'executable-stack.json'))
         protected = dictionaries(read(root / 'protected-inventory.json'))
@@ -625,12 +741,15 @@ def validate_context(original, current=None, expected=None):
                 and len(identity['sourceMetadataHashes']) == 168 and identity['allOriginalOwnedInputsUnchanged'] is True
                 and all(art.get(p) == h == protected.get(p) for p, h in (identity['sourcePNGHashes'] | identity['sourceMetadataHashes']).items()), 'Original-owned identity attestation differs')
         authorization = read(root / 'reviewed-unowned-stack-delta.json')
+        preservation = reviewed_preservation(authorization, value['reviewedAuthorizationSHA256'])
+        require(preservation is None or preservation['game'] == index['game'], 'Preservation game differs')
         runtime_logs = reviewed_runtime_logs(authorization, value['reviewedAuthorizationSHA256'])
         validate_runtime_log_evidence(root, value, runtime_logs)
         configs, logs = reviewed_generated(authorization, value['reviewedAuthorizationSHA256'])
         validate_generated_evidence(root, value, configs, logs)
         late = late_install_changes(authorization) if value['reviewedAuthorizationSHA256'] == LATE_AUTHORIZATION_SHA else ()
-        drift = validate_current_delta(old_protected, old_stack, art, protected, selected, authorization['allowedChanges'], runtime_logs, configs, logs, late)
+        drift = validate_current_delta(old_protected, old_stack, art, protected, selected,
+                                       authorization['allowedChanges'], runtime_logs, configs, logs, late, preservation)
         require(read(root / 'drift.json') == drift and len(selected) == value['executableFiles']
                 and len(protected) == value['protectedFiles'], 'Current drift/count mismatch')
         records = value['records']
@@ -670,12 +789,24 @@ def capture(args):
     old_index, old_protected, old_stack, art = original_context(original)
     require(str(game) == old_index['game'], 'Current game path differs from historical baseline')
     auth, receipt = authorization_context(repo, authorization, args.authorization_sha)
+    preservation = reviewed_preservation(auth, args.authorization_sha)
+    require(preservation is None or preservation['game'] == str(game), 'Preservation game differs')
     runtime_logs = reviewed_runtime_logs(auth, args.authorization_sha)
     configs, logs = reviewed_generated(auth, args.authorization_sha)
     late = late_install_changes(auth) if args.authorization_sha == LATE_AUTHORIZATION_SHA else ()
     identity = owned_identity(repo, old_index, art)
     journal = within(game, 'BepInEx/byzantine-install-journal.jsonl')
     provenance = {str(p): fingerprint(p) for p in (authorization, receipt, journal, Path(__file__).resolve(), original / 'index.json')}
+    if preservation is not None:
+        for row in [*auth['evidence'], auth['officialUpdate']['sourceReceipt']]:
+            source = canonical(row['path'])
+            provenance[str(source)] = fingerprint(source)
+        for row in official_bundle_rows(auth, preservation):
+            source = within(game, row['target'])
+            actual = fingerprint(source)
+            require(actual['sha256'] == row['sha256'] and actual['bytes'] == row['bytes'],
+                    'Official bundle/current preserved configuration changed: ' + row['target'])
+            provenance[str(source)] = actual
     for item in auth.get('lateCommittedInstalls', ()):
         source = within(repo, item['sourceReceipt']['path'])
         provenance[str(source)] = fingerprint(source)
@@ -701,10 +832,13 @@ def capture(args):
         protected_before = protected_inventory(game, args.workers)
         current_protected = {p: r['sha256'] for p, r in protected_before.items()}
         members = executable_paths(game)
-        require(members == set(old_stack), 'Complete native executable path set changed')
+        expected_members = (set(old_stack) if preservation is None else
+                            set(preserved_inventory(old_stack, preservation['nativeDelta'])))
+        require(members == expected_members, 'Complete native executable path set changed')
         native_before = {p: fingerprint(within(game, p)) for p in sorted(members)}
         current_stack = {p: r['sha256'] for p, r in native_before.items()}
-        drift = validate_current_delta(old_protected, old_stack, art, current_protected, current_stack, auth['allowedChanges'], runtime_logs, configs, logs, late)
+        drift = validate_current_delta(old_protected, old_stack, art, current_protected, current_stack,
+                                       auth['allowedChanges'], runtime_logs, configs, logs, late, preservation)
         for row in runtime_logs:
             require(runtime_log_file(within(game, row['target']), row) == protected_before[row['target']], 'Runtime log initial fingerprint changed')
         for row in (*configs, *logs):
