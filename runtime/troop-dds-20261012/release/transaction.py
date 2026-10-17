@@ -332,7 +332,9 @@ def installation_context(stage, plan, original, current=None, expected=None):
     return current, read(current / 'protected-inventory.json'), stack
 
 
-def check_dds(path, row):
+def check_dds(path, row, *, canonical_mask=False):
+    if type(canonical_mask) is not bool:
+        raise RuntimeError('DDS mask capability must be an explicit boolean')
     with path.open('rb') as stream:
         header = stream.read(148)
     if len(header) != 148 or header[:4] != b'DDS ' or struct.unpack_from('<I', header, 4)[0] != 124:
@@ -356,7 +358,8 @@ def check_dds(path, row):
         raise RuntimeError('DDS must use a reviewed DX10 block format')
     fmt, dimension, misc, array_size, alpha = struct.unpack_from('<IIIII', header, 128)
     formats = {'BC7_UNORM': (98, 16), 'BC3_UNORM': (77, 16), 'BC1_UNORM': (71, 8)}
-    if row['format'] not in formats or fmt != formats[row['format']][0] or dimension != 3 or array_size != 1 or misc != 0 or alpha not in (0, 1):
+    allowed_alpha = (0, 1, 3) if canonical_mask and row['role'] == 'mask' else (0, 1)
+    if row['format'] not in formats or fmt != formats[row['format']][0] or dimension != 3 or array_size != 1 or misc != 0 or alpha not in allowed_alpha:
         raise RuntimeError('Unsupported DDS format/dimension/array')
     if row['role'] != 'mask' and row['format'] != 'BC7_UNORM':
         raise RuntimeError('Color/white troop pages require reviewed BC7_UNORM')
@@ -436,6 +439,22 @@ def continuation_consumer_sources():
     return [root + 'continuation_reader.py', root + 'continuation_release_guard.py',
             root + 'corpus_native_guard.py',
             *[root + 'continuation/' + name + '.py' for name in names]]
+
+
+@contextlib.contextmanager
+def colour_cache_reader(path, expected):
+    """Capture the separately committed cache adapter, without old-run admission."""
+    path = canonical_absolute(path)
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise RuntimeError('Colour cache adapter differs from committed export')
+    module = types.ModuleType('committed_colour_cache')
+    module.__file__, module.t = str(path), sys.modules[__name__]
+    with (contextlib.nullcontext() if _codec_closure is not None else codec_immutable_closure()):
+        codec_stamp(path, expected, len(raw))
+        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        yield module
+        codec_stamp(path, expected, len(raw))
 
 
 @contextlib.contextmanager
@@ -531,10 +550,26 @@ def check_assets(stage, plan, baseline):
         raise RuntimeError('Duplicate converted PNG source')
     native_binding = plan['evidence'].get('corpusNative')
     continuation_binding = plan['evidence'].get('corpusContinuationNative')
+    cache_binding = plan['evidence'].get('colourCache')
     if native_binding is not None and continuation_binding is not None:
         raise RuntimeError('Ordinary and typed continuation evidence are mutually exclusive')
     native_groups, native_files = {}, set()
     native_results = {}
+    cache_results, cache_files = {}, set()
+    if cache_binding is not None or mapping.get('colourCache') is not None:
+        if (cache_binding != mapping.get('colourCache') or cache_binding is None
+                or native_binding is not None or continuation_binding is not None
+                or any(row.get('corpusRepair') is not None for row in mapping['files'])):
+            raise RuntimeError('Direct colour cache cannot inherit old corpus/continuation acceptance')
+        relative = REL + '/release/colour_cache.py'
+        if relative not in plan['sourceBindings']:
+            raise RuntimeError('Colour cache requires its exact committed adapter source')
+        with colour_cache_reader(secure(stage / 'src', relative),
+                plan['sourceBindings'][relative]['exportSHA256']) as cache:
+            cache_results = cache.verify(stage, baseline, mapping, cache_binding)
+            cache_files = set(cache.collect(stage, cache_binding, mapping))
+    elif any(row.get('colourCache') is not None for row in mapping['files']):
+        raise RuntimeError('Colour cache row lacks its exact independently replayed index')
     with contextlib.ExitStack() as native_context:
         native_reader = None
         if continuation_binding is not None:
@@ -551,14 +586,16 @@ def check_assets(stage, plan, baseline):
                 secure(stage / 'src', helper), plan['sourceBindings'][helper]['exportSHA256']))
             native_groups, native_files = native_reader.aggregate(stage, native_binding, mapping,
                                                                   plan['conversionMapping']['sha256'])
+        mask_policy = native_context.enter_context(canonical_mask_reader(stage, mapping))
         check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gates,
-                         native_reader, native_groups, native_results)
+                         native_reader, native_groups, native_results, mask_policy=mask_policy,
+                         cache_results=cache_results)
     required_archives = {r['source'] for r in mapping['files']}
     required_adds = {r['target'] for r in mapping['files']}
     if ({r['target'] for r in rows if r['kind'] == 'archive'} != required_archives
             or {r['target'] for r in rows if r['kind'] == 'add'} != required_adds):
         raise RuntimeError('DDS/archive operation set differs from complete mapping')
-    codec_files = set(native_files)
+    codec_files = set(native_files) | cache_files
     for item in mapping['files']:
         codec_files.update(codec_evidence_files(stage, item))
     codec_root = secure(stage, 'evidence/codec')
@@ -585,6 +622,8 @@ def check_assets(stage, plan, baseline):
     expected_evidence = {'conversion', 'loader', 'measurement', 'measurementProof', 'maskChannels'} | ({'corpusNative'} if native_binding is not None else set())
     if continuation_binding is not None:
         expected_evidence.add('corpusContinuationNative')
+    if cache_binding is not None:
+        expected_evidence.add('colourCache')
     if set(plan['evidence']) != expected_evidence:
         raise RuntimeError('Named conversion/loader/measurement/mask-channel receipts required')
     for name, evidence in plan['evidence'].items():
@@ -966,7 +1005,7 @@ def check_same_host_measurement(stage, plan, mapping, measurement, art):
 
 
 def check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gates,
-                     native_reader, native_groups, native_results):
+                     native_reader, native_groups, native_results, *, mask_policy=None, cache_results=None):
     for item in mapping['files']:
         source, target = item['source'], item['target']
         if (source not in art or Path(source).suffix != '.png' or Path(target).suffix != '.dds'
@@ -982,7 +1021,20 @@ def check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gate
         if item['role'] == 'mask':
             if item['format'] == 'BC1_UNORM' and scope[source]['fractionalAlphaPixels'] != 0:
                 raise RuntimeError('BC1 mask cannot discard captured fractional alpha')
-        if item.get('corpusRepair') is not None:
+        canonical_mask = mask_policy is not None and item['role'] == 'mask'
+        if canonical_mask:
+            module, binding = mask_policy
+            module.require_encoding(item, binding)
+            if item.get('codecException') is not None or item.get('corpusRepair') is not None:
+                raise RuntimeError('Canonical R/G masks cannot inherit old codec/repair acceptance')
+        elif item.get('maskEncoding') is not None:
+            raise RuntimeError('Canonical mask encoding requires its explicit committed policy')
+        elif item.get('colourCache') is not None:
+            if (item['role'] not in ('colour', 'white-companion')
+                    or item['oldSHA256'] not in (cache_results or {})
+                    or item.get('codecException') is not None or item.get('corpusRepair') is not None):
+                raise RuntimeError('Colour cache row lacks independent native replay or mixes provenance')
+        elif item.get('corpusRepair') is not None:
             if item['oldSHA256'] not in native_groups or native_reader is None:
                 raise RuntimeError('Generic row has no exact release group')
             if item['oldSHA256'] not in native_results:
@@ -996,7 +1048,7 @@ def check_asset_rows(stage, baseline, mapping, scope, art, rows, by_target, gate
                 or by_target[source]['before'] != item['oldSHA256']
                 or by_target[target]['after'] != item['newSHA256']):
             raise RuntimeError('Every DDS must pair with exact archived source PNG')
-        check_dds(secure(stage / 'bundle', target), item)
+        check_dds(secure(stage / 'bundle', target), item, canonical_mask=canonical_mask)
 
 
 def literal_assignment(path, name, replacements=None):
@@ -1127,10 +1179,48 @@ def bound_receipt(stage, row):
     return read(path)
 
 
+@contextlib.contextmanager
+def canonical_mask_reader(stage, mapping):
+    """Only the explicit current shader policy qualifies derived mask inputs."""
+    fields = ('maskPolicy', 'maskPolicySource', 'maskShaderProof')
+    if not any(name in mapping for name in fields):
+        yield None
+        return
+    if not all(name in mapping for name in fields):
+        raise RuntimeError('Complete canonical mask policy/source/shader binding required')
+    relative = REL + '/conversion/mask_policy.py'
+    path = secure(stage / 'src', relative)
+    raw = path.read_bytes()
+    expected = {'source': relative, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+    if mapping['maskPolicySource'] != expected:
+        raise RuntimeError('Canonical mask policy differs from exact committed export')
+    proof = mapping['maskShaderProof']
+    if (type(proof) is not dict or set(proof) != {'path', 'sha256', 'bytes'}
+            or not Path(proof['path']).is_absolute()):
+        raise RuntimeError('Canonical mask needs the exact original shader comparison reference')
+    module = types.ModuleType('committed_mask_policy')
+    module.__file__ = str(path)
+    with (contextlib.nullcontext() if _codec_closure is not None else codec_immutable_closure()):
+        codec_stamp(path, expected['sha256'], expected['bytes'])
+        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        binding = {'policy': mapping['maskPolicy'], 'policySource': expected, 'shaderProof': proof}
+        module.require_policy(binding)
+        staged_proof = secure(stage, 'evidence/mask-channels/shader-proof.json')
+        codec_stamp(staged_proof, proof['sha256'], proof['bytes'])
+        checked = module.shader_policy(staged_proof)
+        if checked['policy'] != binding['policy'] or checked['policySource'] != expected:
+            raise RuntimeError('Canonical mask shader comparison/policy differs')
+        yield module, binding
+        codec_stamp(path, expected['sha256'], expected['bytes'])
+        codec_stamp(staged_proof, proof['sha256'], proof['bytes'])
+
+
 def check_mask_channels(stage, plan, mapping, baseline, art):
     row = plan['evidence']['maskChannels']
     receipt = bound_receipt(stage, row)
-    if (receipt.get('schema') != 'troop_dds_mask_channels/1' or receipt.get('passed') is not True
+    canonical = any(key in mapping for key in ('maskPolicy', 'maskPolicySource', 'maskShaderProof'))
+    schema = 'troop_dds_mask_channels/2' if canonical else 'troop_dds_mask_channels/1'
+    if (receipt.get('schema') != schema or receipt.get('passed') is not True
             or receipt.get('failedCount') != 0 or receipt.get('failureTypes') != {} or receipt.get('firstFailures') != []
             or any(receipt.get(k) is not False for k in ('rawReportsRecomputed', 'imagesChanged', 'actualShaderExecuted',
                       'nativeGameExecuted', 'physicalMemoryOrDiskIOMeasured'))):
@@ -1143,11 +1233,23 @@ def check_mask_channels(stage, plan, mapping, baseline, art):
     bindings = {k: {'sha256': sha(p), 'bytes': p.stat().st_size} for k, p in paths.items()}
     bindings.update({k: {'sha256': sha(stage / 'src' / REL / p)} for k, p in
                      (('supplementalSource', 'conversion/mask_channels.py'), ('committedCensus', 'design/ASSET_CENSUS.json'))})
+    if canonical:
+        with canonical_mask_reader(stage, mapping) as selected:
+            module, binding = selected
+            for item in mapping['files']:
+                if item['role'] == 'mask':
+                    module.require_encoding(item, binding)
+        if (receipt.get('policy') != mapping['maskPolicy']
+                or receipt.get('unreadChannelsDiagnosticOnly') != ['blue', 'alpha']):
+            raise RuntimeError('Canonical mask receipt must retain the explicit shader channel boundary')
+        bindings.update(shaderProof=mapping['maskShaderProof'], maskPolicySource=mapping['maskPolicySource'])
     if receipt.get('bindings') != bindings:
         raise RuntimeError('Supplemental mask-channel inputs differ from exact committed/candidate report bytes')
     limits = mapping['gateSettings']['limits']
-    thresholds = {'visibleWeightedBlueAlpha': {'mae': limits['weightedMaskMae'], 'p99': limits['weightedMaskP99']},
-                  'maskPageRawAlpha': {'max': limits['alphaMax'], 'mae': limits['alphaMae'], 'p99': limits['alphaP99']}}
+    thresholds = ({'visibleWeightedRG': {'mae': limits['weightedMaskMae'], 'p99': limits['weightedMaskP99']}}
+                  if canonical else
+                  {'visibleWeightedBlueAlpha': {'mae': limits['weightedMaskMae'], 'p99': limits['weightedMaskP99']},
+                   'maskPageRawAlpha': {'max': limits['alphaMax'], 'mae': limits['alphaMae'], 'p99': limits['alphaP99']}})
     if receipt.get('thresholds') != thresholds:
         raise RuntimeError('Supplemental mask-channel limits differ from original strict gates')
     frames, frame_tables, standing, standing_tables = {}, {}, {}, {}

@@ -1,5 +1,45 @@
 # Troop DDS capture and transaction
 
+## Direct conversion with the current mask shader
+
+The explicit `troop_dds_native_team_mask_rg/1` route uses the independently
+captured current `Unlit/TeamColour` program: mask R controls tint and G controls
+cutaway. Its encoder input retains original R/G and derives B=0/A=255. Original
+PNG identity, RGBA pixel identity, geometry and transparent padding provenance
+remain recorded separately from this derived representation. Colour and white
+alpha, matte, coverage, erased/raised pixels and paired-alpha limits are unchanged.
+
+`maskChannels/2` binds the committed policy source, exact shader-comparison bytes,
+all original/candidate mask hashes and every captured frame/standing identity.
+R/G retains MAE 3 and p99 24. Seven-cutoff CPU alpha measurements are diagnostics;
+they do not grant shader, rendering or gameplay acceptance. Mask B/A and raw mask
+alpha are diagnostic channels under this explicit policy. The old `/1` receipt
+and codec exception rules remain separate; they cannot be relabeled as `/2`.
+
+Only a mask validated against that policy can use DDS OPAQUE alpha mode 3 in the
+release consumer. Default colour/white admission remains UNKNOWN/STRAIGHT 0/1;
+PREMULTIPLIED 2, CUSTOM 4 and reserved values remain refused. No DDS header or
+payload is rewritten to obtain admission. The final installed set still requires
+all 983 DDS paths, 168 metadata files, exact aliases/registries, committed loader
+evidence, full frame/paired/standing quality and the existing installation gates.
+
+The optional colour cache independently replays 49 completed colour candidates
+from the stopped source `8a89e198d9655acf0fa86229eeca3593592445f6`, recipe
+`a74b04eeeeb60b26bc195804c83521e16c9bb0d26aca537a78cba7496883c8f2`,
+checkpoint 0049. Historical page receipts stay byte-for-byte unchanged. A cache
+index and per-row `colourCache` reference carry this separate lineage; no imported
+row carries `corpusRepair` acceptance from the aborted run. Existing native block,
+fitter build, frame, original-pixel and alias replay checks run again. The new
+direct conversion then recomputes complete quality and registry gates against the
+new masks. A cache is neither old-prefix nor old-whole-run acceptance, and no
+missing producer AFTER/final receipt is manufactured. It performs no fitting.
+
+For a cache-backed release stage, release inputs explicitly pin `colourCacheRoot`
+and `colourCache` (absolute index path, SHA-256 and byte length). The mapping binds
+the same relative index. The builder includes only its declared portable evidence;
+the release transaction independently validates the staged witnesses. Live visual
+acceptance and measured game loading/memory remain separate results.
+
 PROPOSED tooling. No DDS files or loader changes have been installed by this
 work. The root session owns committed exports, independent review and promotion.
 

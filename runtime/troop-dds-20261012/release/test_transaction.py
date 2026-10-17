@@ -1263,6 +1263,19 @@ def main():
         valid = bytearray(dds())
         struct.pack_into('<I', valid, 24, depth)
         t.check_dds(put(stage, 'dds-2d-depth-' + str(depth) + '.dds', valid), item)
+    opaque = bytearray(dds())
+    struct.pack_into('<I', opaque, 144, 3)
+    opaque_path = put(stage, 'dds-opaque-mask.dds', opaque)
+    mask_item = dict(item, role='mask')
+    refused(lambda: t.check_dds(opaque_path, mask_item), 'Unsupported DDS')
+    refused(lambda: t.check_dds(opaque_path, item, canonical_mask=True), 'Unsupported DDS')
+    t.check_dds(opaque_path, mask_item, canonical_mask=True)
+    for alpha in (2, 4, 5, 8):
+        invalid_alpha = bytearray(opaque)
+        struct.pack_into('<I', invalid_alpha, 144, alpha)
+        invalid_path = put(stage, 'dds-canonical-mask-alpha-' + str(alpha) + '.dds', invalid_alpha)
+        refused(lambda: t.check_dds(invalid_path, mask_item, canonical_mask=True), 'Unsupported DDS')
+    results.append('Opaque3 needs the validated canonical mask branch; colour/default/premultiplied/custom/reserved alpha refuse: PASS')
     for offset, value, marker in ((28, 2, 'header geometry'), (28, 0, 'header geometry'),
                                   (128, 99, 'Unsupported DDS'), (128, 80, 'Unsupported DDS'),
                                   (128, 83, 'Unsupported DDS'), (16, 5, 'header geometry'),

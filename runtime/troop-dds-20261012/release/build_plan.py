@@ -269,6 +269,30 @@ def prepare(repo, inputs_path, output, link_dds=False):
     artifacts = []
     operations, scopes = [], []
     native_binding = None
+    cache_binding = mapping.get('colourCache')
+    if cache_binding is not None:
+        if inputs.get('corpusNative') is not None or inputs.get('corpusContinuationNative') is not None:
+            raise RuntimeError('Direct colour cache is separate from old whole-corpus/continuation acceptance')
+        cache_root = canonical(inputs['colourCacheRoot'])
+        cache_path = pinned(inputs['colourCache'])
+        if (cache_root.is_relative_to(game) or output.is_relative_to(cache_root)
+                or cache_path != t.secure(cache_root, cache_binding['source'])
+                or inputs['colourCache']['sha256'] != cache_binding['sha256']
+                or cache_path.stat().st_size != cache_binding['bytes']
+                or inputs['colourCache'].get('bytes') != cache_binding['bytes']):
+            raise RuntimeError('Exact independent colour-cache root/index binding required')
+        relative = t.REL + '/release/colour_cache.py'
+        if relative not in required:
+            raise RuntimeError('Colour-cache adapter must be committed in this release')
+        helper = t.secure(Path(__file__).resolve().parents[3], relative)
+        raw, blob = helper.read_bytes(), git_blob(repo, commit, relative)
+        if raw.replace(b'\r\n', b'\n') != blob.replace(b'\r\n', b'\n'):
+            raise RuntimeError('Executing colour-cache adapter differs from committed source')
+        with t.colour_cache_reader(helper, hashlib.sha256(raw).hexdigest()) as cache:
+            for relative, row in cache.collect(cache_root, cache_binding, mapping).items():
+                artifacts.append((row['path'], relative, row['sha256'], False))
+    elif inputs.get('colourCache') is not None or inputs.get('colourCacheRoot') is not None:
+        raise RuntimeError('Unexpected colour-cache release inputs without mapped cache rows')
     if inputs.get('corpusNative') is not None and inputs.get('corpusContinuationNative') is not None:
         raise RuntimeError('Ordinary and typed continuation release inputs are mutually exclusive')
     native_evidence_name = 'corpusNative'
@@ -418,6 +442,12 @@ def prepare(repo, inputs_path, output, link_dds=False):
     failure = mask_receipt['failureEvidence']
     artifacts.append((t.secure(mask_path.parent, failure['source']),
                       'evidence/mask-channels/' + failure['source'], failure['sha256'], False))
+    if 'maskPolicy' in mapping:
+        shader = mapping['maskShaderProof']
+        shader_path = pinned(shader)
+        if shader_path.stat().st_size != shader['bytes']:
+            raise RuntimeError('Canonical mask shader proof byte length differs')
+        artifacts.append((shader_path, 'evidence/mask-channels/shader-proof.json', shader['sha256'], False))
     # One concrete companion packages already captured actual build/test/run/raw logs.
     # No decoder or worker is executed by the builder or scalar consumer.
     measurement_proof_binding, measurement_artifacts = measurement_proof_artifacts(inputs, game, output)
@@ -514,6 +544,8 @@ def prepare(repo, inputs_path, output, link_dds=False):
                     'measurementProof': measurement_proof_binding}}
         if native_binding is not None:
             plan['evidence'][native_evidence_name] = native_binding
+        if cache_binding is not None:
+            plan['evidence']['colourCache'] = cache_binding
         if kind == 'owning-source':
             plan['loaderBuildKind'] = kind
         if installation_binding is not None:
