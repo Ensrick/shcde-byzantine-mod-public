@@ -7,20 +7,20 @@ from xml.sax.saxutils import quoteattr
 W = Path(r"C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012")
 HERE = Path(__file__).absolute().parent
 SOURCE_ROOT = HERE.parents[3]
-ROOT = W / "root-pg2-compiler-input-capture-2"
-BUILD = W / "root-pg2-compiler-capture-build-2"
+ROOT = W / "root-pg2-compact-compiler-input-capture-1"
+BUILD = W / "root-pg2-compact-compiler-capture-build-1"
 SDK = Path(r"C:\Program Files\dotnet\sdk\9.0.311")
 HOST = Path(r"C:\Program Files\dotnet\dotnet.exe")
 TARGET = HERE / "CaptureCompilerInputs.targets"
 TARGET_SHA = "1abfe2db77ccc9e477fbfa6ba51edb2783f7a76b75abc84d08a1cf0614a84a59"
 CAPTURE_PLAN = TARGET.parent / "ROOT_CAPTURE_PLAN_DATA.json"
-CAPTURE_PLAN_SHA = "fb87e68d486079d5f79db3af0e865362dce003f65cadb7485b1aa2412a4ca817"
+CAPTURE_PLAN_SHA = "1d239e3c2157fa5329e4d4cdafec4542313f09726e1565ca8329ef859ed8b809"
 ANALYZER_TARGET = SOURCE_ROOT / "tools/abi/ParityGate/ParityGateCaptureNoAnalyzers.targets"
 ANALYZER_SHA = "dccf897fb1eec03a8cecded1f7218b2e7c65a4ce48b078423fa7a33dfb8a98ea"
-PG_COMMIT = "f292413746c0bc67fd60d6bb782f0d3daed00b5d"
+PG_COMMIT = "c7b4745a5d22d7815b1b1fc292e7cec3960d3fb2"
 PG_PROJECT = "tools/abi/ParityGate/ParityGate.csproj"
-PG_SOURCES = {'tools/abi/ParityGate/ParityGate.csproj': 'fbc0d82cf389170a8d5a3a146c815ceaaeb672719608f44c5719cbc8e0a19f83', 'tools/abi/ParityGate/Program.cs': '2370f06f772265121d4b11617cbf086bc6e9128ac6747c3641ef30410be06f14', 'tools/abi/ParityGate/src/Allowlist.cs': '0ca0482ab48a09e4a69389ff636629296843340603a56bfe90e4f686d0c3cc00', 'tools/abi/ParityGate/src/Compare.cs': '0de414ac4a365bf49f7b72806f73383f36ad09b5909ed5b8a5a28560696321a9', 'tools/abi/ParityGate/src/Decompile.cs': 'cdb2d8a47e0e39acdbffffeb6af16fe133b9931b011f9de56dbeb1b12b04df13', 'tools/abi/ParityGate/src/Il.cs': '2d2f26d32171e6516b8ac82db40ae6041dc994c13d47c9f44c30264f722f3b17', 'tools/abi/ParityGate/src/Inventory.cs': '3bec3974910a9a0df902daf966ed28b189dd5701c348397e8d5925daf55b871f', 'tools/abi/ParityGate/src/InventoryJson.cs': '6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834', 'tools/abi/ParityGate/src/Metadata.cs': '164d773defb81fd525295a93ce0482458d494e00ece73317ecd0ec6302436245', 'tools/abi/ParityGate/src/Naming.cs': 'ee1c2d2878b4d76e6f2524921ba5569a3a2916d6cb0f2aa3407688ed6d36c1a7', 'tools/abi/ParityGate/src/Render.cs': 'dd049fb0b317660855aefac71c5d26a48810ffc709d86a41e4f53d0bfb5acbed', 'tools/abi/ParityGate/src/StackShape.cs': '9cb12b563e2612b458a7c02c156b7ad8f72b3745fac4406bf9939bcccff93253', 'tools/abi/ParityGate/src/TextDiff.cs': 'd450e03ea783de885eaf8ee0c1df926d57226fa45a595381792b5f453650bcc4'}
-PG_SOURCE_BYTES = {'tools/abi/ParityGate/ParityGate.csproj': 952, 'tools/abi/ParityGate/Program.cs': 19525, 'tools/abi/ParityGate/src/Allowlist.cs': 40099, 'tools/abi/ParityGate/src/Compare.cs': 10955, 'tools/abi/ParityGate/src/Decompile.cs': 5954, 'tools/abi/ParityGate/src/Il.cs': 8251, 'tools/abi/ParityGate/src/Inventory.cs': 13327, 'tools/abi/ParityGate/src/InventoryJson.cs': 2508, 'tools/abi/ParityGate/src/Metadata.cs': 8454, 'tools/abi/ParityGate/src/Naming.cs': 18134, 'tools/abi/ParityGate/src/Render.cs': 13937, 'tools/abi/ParityGate/src/StackShape.cs': 32248, 'tools/abi/ParityGate/src/TextDiff.cs': 5731}
+PG_SOURCES = {'tools/abi/ParityGate/ParityGate.csproj': 'fbc0d82cf389170a8d5a3a146c815ceaaeb672719608f44c5719cbc8e0a19f83', 'tools/abi/ParityGate/Program.cs': '2370f06f772265121d4b11617cbf086bc6e9128ac6747c3641ef30410be06f14', 'tools/abi/ParityGate/src/Allowlist.cs': '0ca0482ab48a09e4a69389ff636629296843340603a56bfe90e4f686d0c3cc00', 'tools/abi/ParityGate/src/Compare.cs': '0de414ac4a365bf49f7b72806f73383f36ad09b5909ed5b8a5a28560696321a9', 'tools/abi/ParityGate/src/Decompile.cs': 'cdb2d8a47e0e39acdbffffeb6af16fe133b9931b011f9de56dbeb1b12b04df13', 'tools/abi/ParityGate/src/Il.cs': '2d2f26d32171e6516b8ac82db40ae6041dc994c13d47c9f44c30264f722f3b17', 'tools/abi/ParityGate/src/Inventory.cs': '3bec3974910a9a0df902daf966ed28b189dd5701c348397e8d5925daf55b871f', 'tools/abi/ParityGate/src/InventoryJson.cs': 'c865beb7387f980ca765dee8f94f8d71e33d58927c6a3319a3df6b3d86caf731', 'tools/abi/ParityGate/src/Metadata.cs': '164d773defb81fd525295a93ce0482458d494e00ece73317ecd0ec6302436245', 'tools/abi/ParityGate/src/Naming.cs': 'ee1c2d2878b4d76e6f2524921ba5569a3a2916d6cb0f2aa3407688ed6d36c1a7', 'tools/abi/ParityGate/src/Render.cs': 'dd049fb0b317660855aefac71c5d26a48810ffc709d86a41e4f53d0bfb5acbed', 'tools/abi/ParityGate/src/StackShape.cs': '9cb12b563e2612b458a7c02c156b7ad8f72b3745fac4406bf9939bcccff93253', 'tools/abi/ParityGate/src/TextDiff.cs': 'd450e03ea783de885eaf8ee0c1df926d57226fa45a595381792b5f453650bcc4'}
+PG_SOURCE_BYTES = {'tools/abi/ParityGate/ParityGate.csproj': 952, 'tools/abi/ParityGate/Program.cs': 19525, 'tools/abi/ParityGate/src/Allowlist.cs': 40099, 'tools/abi/ParityGate/src/Compare.cs': 10955, 'tools/abi/ParityGate/src/Decompile.cs': 5954, 'tools/abi/ParityGate/src/Il.cs': 8251, 'tools/abi/ParityGate/src/Inventory.cs': 13327, 'tools/abi/ParityGate/src/InventoryJson.cs': 2509, 'tools/abi/ParityGate/src/Metadata.cs': 8454, 'tools/abi/ParityGate/src/Naming.cs': 18134, 'tools/abi/ParityGate/src/Render.cs': 13937, 'tools/abi/ParityGate/src/StackShape.cs': 32248, 'tools/abi/ParityGate/src/TextDiff.cs': 5731}
 KERNEL = HERE / "capture_kernel.py"
 KERNEL_SHA = "21728ea59be51d2697e63891c1889abcf26d74d2297b2301bb706a1f6f60de79"
 MAX_ITEMS, MAX_SIDECAR, MAX_PP, MAX_LOG = 4096, 2**21, 2**24, 2**18
@@ -636,7 +636,7 @@ def main():
                     {'path':str(ANALYZER_TARGET),'sha256':ANALYZER_SHA,'bytes':1516},
                     {'path':str(TARGET),'sha256':TARGET_SHA,'bytes':2627},ref(args.approval)):
             held.add(Path(row['path']),row)
-        held.add(CAPTURE_PLAN,{'path':str(CAPTURE_PLAN),'sha256':CAPTURE_PLAN_SHA,'bytes':8542})
+        held.add(CAPTURE_PLAN,{'path':str(CAPTURE_PLAN),'sha256':CAPTURE_PLAN_SHA,'bytes':8590})
         for name,path in recipe['sourcePaths'].items():
             held.add(Path(path),{'path':path,'sha256':PG_SOURCES[name],'bytes':PG_SOURCE_BYTES[name]})
         record['phaseCwd']=str(cwd);record['projectRecipe']=approval['projectRecipe']

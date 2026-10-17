@@ -15,16 +15,16 @@ BASE = Path(__file__).absolute().parent
 SOURCE_ROOT = BASE.parents[3]
 WORK = Path(r"C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012")
 REPO = WORK.parents[1]
-PLAN = WORK / 'pg2-committed-capture-binding-2/SOURCE_PLAN.json'
-RUN = WORK / 'root-pg2-compiler-input-capture-outer2'
-INNER = WORK / 'root-pg2-compiler-input-capture-2'
+PLAN = WORK / 'pg2-compact-complete-source-preparation-1/tool-build/SOURCE_PLAN.json'
+RUN = WORK / 'root-pg2-compact-compiler-capture-outer-1'
+INNER = WORK / 'root-pg2-compact-compiler-input-capture-1'
 RESULT = INNER / 'RESULT.json'
 PY = Path('C:/Users/danjo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe')
-PY_SHA = 'b847bb9f4e48c19f585c8bf7d8b355f3f8c6d2125717ece9c9d7e16fb9f09de8'
+PY_SHA = '7d938c92a08d6495421f2f1076ccd7198aec0b288471abc0a55e90b1150d96a1'
 ENVELOPE = BASE / 'resource_envelope.py'
 ENVELOPE_SHA = 'de71e9476ed529487618bd758db7a856c168047829bba247faa1c30c7519f69a'
 CALLER = BASE / 'run_capture.py'
-CALLER_SHA = 'b2e73beb09318eecc97676809632b3ce24ed775a666befc1462ac32f17b564d6'
+CALLER_SHA = 'ffad85878e839e5143e6196e7cb67b7032a59de59010cb2510791a0b291eefbc'
 LIMITS = {'workSeconds': 120, 'tailSeconds': 5, 'totalSeconds': 125,
           'processCommitBytes': 1073741824, 'jobCommitBytes': 1073741824,
           'logBytes': 262144, 'resultBytes': 16777216}
@@ -93,7 +93,7 @@ def main():
     require(Path(sources['envelope']['path']) == ENVELOPE and sources['envelope']['sha256'] == ENVELOPE_SHA
             and Path(sources['captureCaller']['path']) == CALLER
             and sources['captureCaller']['sha256'] == CALLER_SHA
-            and sources['captureCaller']['bytes'] == 53061, 'Only sealed caller/envelope allowed')
+            and sources['captureCaller']['bytes'] == 53077, 'Only sealed caller/envelope allowed')
     inner_approval = json.loads(exact(go['innerApproval'], 2097152))
     require(inner_approval['executionApproved'] is True and Path(inner_approval['root']) == INNER
             and inner_approval['selfSource'] == sources['captureCaller']
