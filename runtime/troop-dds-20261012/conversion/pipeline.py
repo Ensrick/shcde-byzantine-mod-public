@@ -18,10 +18,12 @@ import statistics
 import struct
 import subprocess
 import time
+from types import ModuleType
 
 import numpy as np
 from PIL import Image
 from quality import frame_report, paired_alpha_report, LIMITS
+from mask_policy import MASK_POLICY, canonical_mask, pixel_sha, shader_policy, require_policy, require_encoding
 
 PROVIDERS = {'ByzantinePreview': 'units', 'ByzantineUnits': 'units', 'ByzantineTeamHeraldry': '.',
              'ByzantineBorderRiderActions': 'art', 'ByzantineIconBearerController': '.'}
@@ -82,8 +84,8 @@ def dds_info(path):
         code, dimension, misc, array, alpha = struct.unpack_from('<IIIII', header, 128)
         if code not in FORMAT_CODES or dimension != 3 or misc != 0 or array != 1:
             raise ValueError('Unsupported DDS format, array or cube')
-        if alpha not in (0, 1):
-            raise ValueError('DDS alpha metadata must be unknown or explicitly straight')
+        if alpha not in (0, 1, 3):
+            raise ValueError('DDS alpha metadata must be unknown, straight or opaque')
         format_name, block_bytes = FORMAT_CODES[code]
         offset = 148
     else:
@@ -293,15 +295,14 @@ def discover(source):
     return rows
 
 
-def convert_one(source, out, encoder, row, backend, alpha_weight=32, timing_probe=False, force_format=None):
+def convert_one(source, out, encoder, row, backend, alpha_weight=32, timing_probe=False, force_format=None,
+                mask_policy=None):
     path = within(source, row['source'])
     if sha(path) != row['oldSHA256']:
         raise ValueError('Immutable source changed before encoding')
     format_name = 'BC7_UNORM'
     if row['role'] == 'mask':
-        with Image.open(path) as image:
-            alpha = np.asarray(image.convert('RGBA'))[:, :, 3]
-            format_name = 'BC1_UNORM' if np.all(alpha == 255) else 'BC3_UNORM'
+        require_policy(mask_policy)
     if force_format:
         if force_format != 'BC7_UNORM' or row['role'] != 'mask':
             raise ValueError('Only the explicitly gated BC7 mask exception is allowed')
@@ -310,6 +311,7 @@ def convert_one(source, out, encoder, row, backend, alpha_weight=32, timing_prob
     padded_dir = out / 'padded-input'
     padded_dir.mkdir(parents=True, exist_ok=False)
     padded = padded_dir / path.name
+    mask_encoding = None
     with Image.open(path) as original:
         original = original.convert('RGBA')
         image = Image.new('RGBA', (physical_width, physical_height), (0, 0, 0, 0))
@@ -319,20 +321,53 @@ def convert_one(source, out, encoder, row, backend, alpha_weight=32, timing_prob
                                                         row['width'], physical_height)).tobytes()).hexdigest()
         if original_pixels_sha != cropped_pixels_sha:
             raise ValueError('Padding changed or moved original logical pixels')
+        if row['role'] == 'mask':
+            original_pixels = np.asarray(original)
+            original_padded = np.asarray(image)
+            derived = canonical_mask(original_padded)
+            logical = derived[physical_height - row['height']:, :row['width']]
+            mask_encoding = {'schema': 'troop_dds_canonical_mask_encoding/1',
+                'policy': MASK_POLICY, 'shaderProof': mask_policy['shaderProof'],
+                'policySource': mask_policy['policySource'],
+                'originalSourceSHA256': row['oldSHA256'],
+                'originalLogicalRGBA_SHA256': original_pixels_sha,
+                'originalPaddedRGBA_SHA256': pixel_sha(original_padded),
+                'originalLogicalRG_SHA256': pixel_sha(original_pixels[:, :, :2]),
+                'derivedLogicalRGBA_SHA256': pixel_sha(logical),
+                'derivedLogicalRG_SHA256': pixel_sha(logical[:, :, :2]),
+                'derivedPhysicalRGBA_SHA256': pixel_sha(derived),
+                'derivedBlue': 0, 'derivedAlpha': 255,
+                'originalPaddingPreservesLogicalRGBA': True,
+                'paddingTop': physical_height - row['height'], 'paddingRight': physical_width - row['width'],
+                'encoderInputPreservesAllLogicalRGBA': False, 'sourceArtChanged': False}
+            image = Image.fromarray(derived)
         image.save(padded, compress_level=1)
+    image.close()
+    original.close()
+    if mask_encoding is not None:
+        del original_pixels, original_padded, derived, logical
+    if mask_encoding is not None:
+        mask_encoding['derivedInputPNG_SHA256'] = sha(padded)
     encoded, timing = run_encoder(encoder, padded, out / 'encoder', format_name, backend, alpha_weight)
+    encoded_sha = sha(encoded)
     info = dds_info(encoded)
     if (info['width'], info['height'], info['format']) != (physical_width, physical_height, format_name):
         raise ValueError('Encoded DDS metadata changed')
     quality = validate_page(path, encoded, row['role'])
+    if sha(encoded) != encoded_sha:
+        raise ValueError('Independent validation changed DDS header/payload bytes')
+    if mask_encoding is not None:
+        if sha(padded) != mask_encoding['derivedInputPNG_SHA256']:
+            raise ValueError('Canonical mask encoder input changed')
+        mask_encoding['ddsHeaderPayloadUnmodified'] = True
     if sha(path) != row['oldSHA256']:
         raise ValueError('Immutable source changed during encoding')
     return dict(row, target=str(Path(row['source']).with_suffix('.dds')).replace('\\', '/'),
                 logicalWidth=row['width'], logicalHeight=row['height'],
                 width=physical_width, height=physical_height,
-                newSHA256=sha(encoded), format=format_name, dds=info, encoderTiming=timing,
+                newSHA256=encoded_sha, format=format_name, dds=info, encoderTiming=timing,
                 payloadBytes=info['payloadBytes'], logicalPixelSHA256=original_pixels_sha,
-                paddingPreservesAllLogicalPixels=True,
+                paddingPreservesAllLogicalPixels=row['role'] != 'mask', maskEncoding=mask_encoding,
                 quality=quality, benchmark=benchmark(path, encoded) if timing_probe else None)
 
 
@@ -554,6 +589,9 @@ def gated_page(source, candidate, colour, mask, entries, out, encoder, backend, 
     m = np.asarray(Image.open(source / mask['source']).convert('RGBA'))
     n = logical_pixels(candidate / mask['target'], mask)
     reports = page_reports(a, b, m, n, entries, colour['logicalHeight'])
+    if mask.get('maskEncoding') is not None:
+        # The direct shader-R/G route never invokes historical B/A-driven fits or codec exceptions.
+        return reports
     if not mask_exception_allowed(reports, mask['format']) or encoder is None:
         return reports
     # The author authorized this narrow fallback after a failed uniform BC3
@@ -767,7 +805,32 @@ def registry_identity_gate(source, candidate, mapping):
             'duplicatePairsCompatible': True, 'standingFolderAndAmbiguitySelectorsPreserved': True}
 
 
-def batch(source, output, encoder, backend, alpha_weight, records, pin, rows, scope, environment):
+def load_colour_cache(index_path, fingerprint, rows):
+    if not fingerprint or sha(index_path) != fingerprint:
+        raise ValueError('Colour-cache index must have its exact Root-approved SHA256')
+    index = read_json(index_path)
+    helper_path = Path(__file__).resolve().parent.parent / 'release/colour_cache.py'
+    helper_raw = helper_path.read_bytes()
+    declared = index.get('helperSource', {})
+    if (declared.get('source') != 'runtime/troop-dds-20261012/release/colour_cache.py'
+            or declared.get('sha256') != hashlib.sha256(helper_raw).hexdigest()
+            or declared.get('bytes') != len(helper_raw)):
+        raise ValueError('Colour-cache verifier differs from the committed stage source')
+    helper = ModuleType('direct_conversion_colour_cache')
+    helper.__file__ = str(helper_path)
+    exec(compile(helper_raw, str(helper_path), 'exec'), helper.__dict__)
+    planned_rows = [dict(row, target=Path(row['source']).with_suffix('.dds').as_posix(),
+                        logicalWidth=row['width'], logicalHeight=row['height'],
+                        width=(row['width'] + 3) // 4 * 4, height=(row['height'] + 3) // 4 * 4)
+                    for row in rows]
+    cache = helper.load_cache(index_path, planned_rows)
+    if sha(index_path) != fingerprint or cache['binding']['sha256'] != fingerprint:
+        raise ValueError('Colour-cache index changed during validation')
+    return cache
+
+
+def batch(source, output, encoder, backend, alpha_weight, records, pin, rows, scope, environment,
+          colour_cache=None):
     expected_bytes = sum(((r['width'] + 3) // 4) * ((r['height'] + 3) // 4) * 16 + 148 for r in rows)
     if shutil.disk_usage(output).free < expected_bytes + 4 * 1024 ** 3:
         raise ValueError('Insufficient space for candidate DDS plus 4-GiB reserve')
@@ -782,7 +845,10 @@ def batch(source, output, encoder, backend, alpha_weight, records, pin, rows, sc
         shutil.copy2(source / relative, target)
         if sha(target) != fingerprint:
             raise ValueError('Non-art bytes changed during capture copy')
-    mapping, cache = [], {}
+    mapping, cache, reused_colours, encoder_invocations = [], {}, set(), 0
+    colour_entries = colour_cache['entries'] if colour_cache else {}
+    if colour_cache:
+        environment['colourCache'] = colour_cache['binding']
     for index, row in enumerate(rows):
         if shutil.disk_usage(output).free < 4 * 1024 ** 3:
             raise ValueError('Conversion stopped before the 4-GiB free-space reserve')
@@ -794,14 +860,38 @@ def batch(source, output, encoder, backend, alpha_weight, records, pin, rows, sc
             result = dict(prior, source=row['source'],
                           target=Path(row['source']).with_suffix('.dds').as_posix(),
                           reusedExactSourceIdentity=prior['source'])
+        elif row['role'] != 'mask' and row['oldSHA256'] in colour_entries:
+            entry = colour_entries[row['oldSHA256']]
+            prior = copy.deepcopy(entry['row'])
+            if (entry['sourceSHA256'] != row['oldSHA256'] or prior.get('oldSHA256') != row['oldSHA256']
+                    or prior['role'] != row['role'] or prior['format'] != 'BC7_UNORM'
+                    or (prior['logicalWidth'], prior['logicalHeight']) != (row['width'], row['height'])
+                    or sha(entry['candidatePath']) != entry['candidateSHA256']
+                    or prior['newSHA256'] != entry['candidateSHA256']
+                    or dds_info(entry['candidatePath']) != prior['dds']):
+                raise ValueError('Reused colour differs from exact original-source/layout/DDS identity')
+            for historical in ('corpusRepair', 'codecException', 'priorEncoderTiming', 'reusedExactSourceIdentity'):
+                prior.pop(historical, None)
+            result = dict(prior, source=row['source'], target=Path(row['source']).with_suffix('.dds').as_posix(),
+                colourCache={'sourceSHA256': entry['sourceSHA256'], 'proofSHA256': entry['proofSHA256']},
+                quality=validate_page(source / row['source'], entry['candidatePath'], row['role']))
+            cache[cache_key] = result
+            reused_colours.add(row['oldSHA256'])
         else:
             work = output / 'work' / str(index)
-            result = convert_one(source, work, encoder, row, backend, alpha_weight)
+            result = convert_one(source, work, encoder, row, backend, alpha_weight,
+                                 mask_policy=environment.get('maskPolicy'))
+            encoder_invocations += 1
             cache[cache_key] = result
         target = within(candidate, result['target'])
         target.parent.mkdir(parents=True, exist_ok=True)
         if cache_key in cache and 'reusedExactSourceIdentity' in result:
             shutil.copy2(candidate / cache[cache_key]['target'], target)
+        elif result.get('colourCache'):
+            prior_path = colour_entries[row['oldSHA256']]['candidatePath']
+            shutil.copy2(prior_path, target)
+            if sha(prior_path) != result['newSHA256'] or sha(target) != result['newSHA256']:
+                raise ValueError('Fresh colour-cache copy changed exact DDS bytes')
         else:
             generated = work / 'encoder' / (Path(row['source']).stem + '.dds')
             shutil.copy2(generated, target)
@@ -816,15 +906,27 @@ def batch(source, output, encoder, backend, alpha_weight, records, pin, rows, sc
                    'uniqueEncodes': len(cache), 'latest': result['target']})
         print('CONVERT', index + 1, '/', len(rows), result['format'], result['target'], flush=True)
     metadata, frames = regenerate_metadata(source, candidate, mapping, scope)
+    if colour_cache and reused_colours != set(colour_entries):
+        raise ValueError('Not all exact reviewed colour-cache source identities were reused')
+    environment['encoderInvocations'] = encoder_invocations
+    environment['reusedColourSourceIdentities'] = len(reused_colours)
     write_json(output / 'mapping-partial.json', {'schema': 'troop_dds_conversion/1',
                 'complete': False, 'files': mapping, 'metadata': metadata, 'encoder': pin,
-                'designScope': scope, 'backend': backend, 'encoderEnvironment': environment})
+                'designScope': scope, 'backend': backend, 'encoderEnvironment': environment,
+                'colourCache': colour_cache['binding'] if colour_cache else None})
     return finish(source, output, encoder, backend, alpha_weight, records, pin, mapping, scope,
                   environment, len(cache), frames)
 
 
 def finish(source, output, encoder, backend, alpha_weight, records, pin, mapping, scope,
            environment, unique_encodes, frames):
+    policy = environment.get('maskPolicy')
+    require_policy(policy)
+    if shader_policy(policy['shaderProof']['path']) != policy:
+        raise ValueError('Current shader proof changed during conversion')
+    for row in mapping:
+        if row['role'] == 'mask':
+            require_encoding(row, policy)
     candidate = output / 'art'
     converted = {row['source'] for row in mapping}
     quality = validate_frame_fidelity(source, candidate, mapping, frames, output, encoder, backend, alpha_weight)
@@ -847,11 +949,15 @@ def finish(source, output, encoder, backend, alpha_weight, records, pin, mapping
     plan = {'schema': 'troop_dds_conversion/1', 'complete': True, 'files': mapping, 'metadata': metadata,
             'preserved': preserved, 'quality': quality, 'encoder': pin, 'backend': backend,
             'designScope': scope, 'encoderEnvironment': environment,
+            'maskPolicy': MASK_POLICY, 'maskShaderProof': policy['shaderProof'],
+            'maskPolicySource': policy['policySource'],
+            'colourCache': environment.get('colourCache'),
             'gateSettings': GATE_SETTINGS, 'gateSettingsSHA256': GATE_SHA,
             'uniqueEncodes': unique_encodes, 'sourcePngRetainedInCapture': True,
             'companionQuality': companions,
             'identityQuality': identities,
-            'unchangedFrameTables': True, 'padding': 'Transparent right/top only in Unity bottom-left coordinates',
+            'unchangedFrameTables': True,
+            'padding': 'Right/top only in Unity bottom-left coordinates: original RGBA and colour input transparent; canonical mask input R/G unchanged, B0/A255 including padding',
             'installed': False, 'liveAcceptance': 'PENDING'}
     write_json(output / 'mapping.json', plan)
     return plan
@@ -867,6 +973,11 @@ def finalize(source, output, encoder, backend, alpha_weight, records, pin, rows,
             or partial.get('encoder') != pin or partial.get('designScope') != scope):
         raise ValueError('Partial output is not bound to the exact source/audit/encoder')
     mapping = partial['files']
+    policy = environment.get('maskPolicy')
+    if any(row['role'] == 'mask' for row in mapping):
+        require_policy(policy)
+        if partial.get('encoderEnvironment', {}).get('maskPolicy') != policy:
+            raise ValueError('Partial output is not a canonical shader-R/G conversion')
     expected = {r['source']: r for r in rows}
     if len(mapping) != len(expected) or {r['source'] for r in mapping} != set(expected):
         raise ValueError('Incomplete or foreign partial candidate source set')
@@ -889,8 +1000,10 @@ def finalize(source, output, encoder, backend, alpha_weight, records, pin, rows,
             raise ValueError('Partial candidate bytes/header changed: ' + target)
         if row['role'] != 'mask' and row['format'] != 'BC7_UNORM':
             raise ValueError('Partial colour/white page changed from BC7')
-        if row['role'] == 'mask' and row['format'] == 'BC7_UNORM' and not row.get('codecException'):
-            raise ValueError('Partial BC7 mask lacks its failed/passing codec controls')
+        if row['role'] == 'mask':
+            require_encoding(row, policy)
+            if row.get('codecException'):
+                raise ValueError('Canonical R/G route cannot import historical codec-exception claims')
         if row.get('codecException'):
             controls = row['codecException']
             reports = []
@@ -915,7 +1028,8 @@ def finalize(source, output, encoder, backend, alpha_weight, records, pin, rows,
             raise ValueError('Explicit repair page is outside the committed census')
         row = next(r for r in mapping if r['source'] == repair_page)
         work = output / 'work' / ('repair-' + str(time.time_ns()))
-        replacement = convert_one(source, work, encoder, expected[repair_page], backend, alpha_weight)
+        replacement = convert_one(source, work, encoder, expected[repair_page], backend, alpha_weight,
+                                  mask_policy=policy)
         generated = work / 'encoder' / (Path(repair_page).stem + '.dds')
         # CaptureBytes registries identify exact source bytes. Keep all copies
         # of that same source identity coherent with this one explicit repair.
@@ -952,6 +1066,9 @@ def main():
     parser.add_argument('--page', help='Exact PNG source: probe input or explicitly requested finalize repair')
     parser.add_argument('--backend', choices=('cpu', 'gpu'), default='cpu')
     parser.add_argument('--alpha-weight', type=float, default=32)
+    parser.add_argument('--mask-shader-proof', help='Exact current installed Unlit/TeamColour comparison JSON')
+    parser.add_argument('--colour-cache', type=Path, help='Optional separately reviewed 49-colour cache index')
+    parser.add_argument('--colour-cache-sha', help='Exact Root-approved colour-cache index SHA256')
     parser.add_argument('--index', help='Canonical baseline index, convert mode only')
     parser.add_argument('--baseline-sha', help='Agreed SHA256 of the complete baseline index')
     args = parser.parse_args()
@@ -993,6 +1110,10 @@ def main():
     environment = {'gpuAdapters': adapters, 'adapterIndex': 0 if args.backend == 'gpu' else None,
                    'encoderSha256': pin['sha256'], 'alphaWeight': args.alpha_weight,
                    'crossGpuDriverBitwiseReproducibilityClaimed': False}
+    if any(row['role'] == 'mask' for row in rows):
+        if not args.mask_shader_proof:
+            raise ValueError('Masks require --mask-shader-proof for the explicit canonical R/G policy')
+        environment['maskPolicy'] = shader_policy(args.mask_shader_proof)
     if args.mode in ('convert', 'finalize'):
         if not args.index or not args.baseline_sha:
             raise ValueError('Full conversion requires immutable --index and --baseline-sha')
@@ -1002,11 +1123,19 @@ def main():
             raise ValueError('Committed census references a different capture')
         runner = batch if args.mode == 'convert' else finalize
         extra = {'repair_page': args.page} if args.mode == 'finalize' else {}
+        if bool(args.colour_cache) != bool(args.colour_cache_sha):
+            raise ValueError('Colour cache requires both index path and SHA256')
+        if args.colour_cache:
+            cache = load_colour_cache(args.colour_cache, args.colour_cache_sha, rows)
+            environment['colourCache'] = cache['binding']
+            if args.mode == 'convert':
+                extra['colour_cache'] = cache
         result = runner(source, output, encoder, args.backend, args.alpha_weight, records, pin, rows, scope, environment, **extra)
         print('CONVERSION PASS:', len(result['files']), 'DDS files;', result['uniqueEncodes'], 'unique encodes')
         return
     row = next(r for r in rows if r['source'] == args.page)
-    report = convert_one(source, output, encoder, row, args.backend, args.alpha_weight, timing_probe=True)
+    report = convert_one(source, output, encoder, row, args.backend, args.alpha_weight, timing_probe=True,
+                         mask_policy=environment.get('maskPolicy'))
     write_json(output / 'probe.json', {'schema': 'troop_dds_probe/1', 'encoder': pin, 'file': report,
                                       'encoderEnvironment': environment,
                                       'installed': False, 'liveAcceptance': 'PENDING'})

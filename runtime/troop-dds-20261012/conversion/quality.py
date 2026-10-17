@@ -1,5 +1,6 @@
 """Frame-local lossy-compression guard. No claim of native shader/GPU acceptance."""
 import numpy as np
+from mask_policy import CUTOFFS, MASK_POLICY
 
 PALETTE = {
     'red': (.800, .109, .219), 'blue': (.058, .572, .831),
@@ -23,6 +24,26 @@ def metrics(values):
         return {'samples': 0, 'mae': 0., 'p99': 0., 'max': 0.}
     return {'samples': int(len(values)), 'mae': float(np.mean(values)),
             'p99': float(np.quantile(values, .99)), 'max': float(np.max(values))}
+
+
+def shader_outputs(colour, mask, team, cutoff, vertex_alpha=1.):
+    """CPU equation from the linked DXBC, not GPU sampling or native rendering."""
+    c, m = colour.astype(np.float32) / 255., mask.astype(np.float32) / 255.
+    t = np.clip(10. * (m[:, :, 1:2] + cutoff - 1.), 0., 1.)
+    alpha = vertex_alpha * np.clip(c[:, :, 3:4] - t * t * (3. - 2. * t), 0., 1.)
+    rgb = c[:, :, :3] * (1. - m[:, :, 0:1] + m[:, :, 0:1] * np.asarray(team, dtype=np.float32))
+    return rgb, alpha
+
+
+def cutaway_alpha(colour_alpha, mask_green, cutoff, vertex_alpha=1.):
+    """Alpha-only equivalent; inputs are float32 planes already divided by255."""
+    t = np.clip(10. * (mask_green + cutoff - 1.), 0., 1.)
+    return vertex_alpha * np.clip(colour_alpha - t * t * (3. - 2. * t), 0., 1.)
+
+
+def tinted_rgb(colour_rgb, mask_red, team):
+    """Cutoff-independent RGB equivalent over normalized float32 planes."""
+    return colour_rgb * (1. - mask_red + mask_red * np.asarray(team, dtype=np.float32))
 
 
 def frame_report(original, decoded, mask_original=None, mask_decoded=None, palettes=False):
@@ -59,10 +80,38 @@ def frame_report(original, decoded, mask_original=None, mask_decoded=None, palet
         channels = {name: metrics((np.abs(m[:, :, index] - n[:, :, index]) * weight)[visible])
                     for index, name in enumerate(('redTeamTint', 'greenChop', 'blue', 'alpha'))}
         result['maskVisibleWeighted'] = channels
+        result['maskPolicySchema'] = MASK_POLICY['schema']
+        result['maskUnreadChannelsDiagnosticOnly'] = ['blue', 'alpha']
         for name in ('redTeamTint', 'greenChop'):
             if (channels[name]['mae'] > LIMITS['weightedMaskMae']
                     or channels[name]['p99'] > LIMITS['weightedMaskP99']):
                 failures.append('mask:' + name)
+        cutoff_alpha, composites, alpha_planes = {}, {}, {}
+        source_a, decoded_a = a[:, :, 3:4] / 255., b[:, :, 3:4] / 255.
+        source_g, decoded_g = m[:, :, 1:2] / 255., n[:, :, 1:2] / 255.
+        for cutoff in CUTOFFS:
+            # Alpha is independent of team RGB. Measure all seven native material cutoffs on every frame.
+            source_alpha = cutaway_alpha(source_a, source_g, cutoff)
+            decoded_alpha = cutaway_alpha(decoded_a, decoded_g, cutoff)
+            cutoff_alpha[str(cutoff)] = metrics(np.abs(source_alpha - decoded_alpha) * 255.)
+            if palettes:
+                alpha_planes[cutoff] = (source_alpha, decoded_alpha)
+                composites[str(cutoff)] = {}
+        if palettes:
+            source_c, decoded_c = a[:, :, :3] / 255., b[:, :, :3] / 255.
+            source_r, decoded_r = m[:, :, 0:1] / 255., n[:, :, 0:1] / 255.
+            for name, team in PALETTE.items():
+                source_rgb = tinted_rgb(source_c, source_r, team)
+                decoded_rgb = tinted_rgb(decoded_c, decoded_r, team)
+                for cutoff, (source_alpha, decoded_alpha) in alpha_planes.items():
+                    composites[str(cutoff)][name] = {
+                        background: metrics(np.abs(source_rgb * source_alpha + value * (1. - source_alpha)
+                            - decoded_rgb * decoded_alpha - value * (1. - decoded_alpha)) * 255.)
+                        for background, value in (('black', 0.), ('white', 1.))}
+        result['sevenCutoffAlphaCPU'] = cutoff_alpha
+        result['cutawayDiagnosticScope'] = 'CPU shader equation, vertexAlpha1; no new numerical hard gate or native acceptance'
+        if palettes:
+            result['eightPaletteCutawayCompositeCPU'] = composites
         proxies = {}
         for name, colour in PALETTE.items() if palettes else ():
             # Diagnostic proxy only: ordinary RGB tint interpolated by mask R.

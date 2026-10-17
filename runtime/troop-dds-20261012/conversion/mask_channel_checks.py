@@ -24,20 +24,21 @@ def run(quality):
             return
         raise AssertionError(label)
     original, limits = gate.thresholds(quality)
-    check(limits['visibleWeightedBlueAlpha'] == {'mae': 3.0, 'p99': 24}, 'Exact original weighted bounds')
-    check(limits['maskPageRawAlpha'] == {'max': 64, 'mae': 2.0, 'p99': 24}, 'Exact original raw alpha bounds')
+    check(limits == {'visibleWeightedRG': {'mae': 3.0, 'p99': 24}}, 'Exact original weighted R/G bounds')
     channel = {'samples': 10, 'mae': 0.0, 'p99': 0.0, 'max': 0.0}
     row = {'bank': 'bank', 'page': 0, 'slot': 7, 'alternate': 0, 'passed': True, 'failures': [],
            'alpha': dict(channel, samples=12),
+           'maskPolicySchema': gate.MASK_POLICY['schema'],
+           'sevenCutoffAlphaCPU': {str(value): dict(channel, samples=12) for value in gate.CUTOFFS},
            'maskVisibleWeighted': {name: dict(channel) for name in gate.CHANNELS}}
-    check(gate.channel_failures(row, 12, limits) == [], 'Exact blue/alpha passes')
-    for name in ('blue', 'alpha'):
+    check(gate.channel_failures(row, 12, limits) == [], 'Exact R/G passes')
+    for name in ('redTeamTint', 'greenChop'):
         for field, value in (('mae', 3.01), ('p99', 24.01)):
             changed = copy.deepcopy(row)
             changed['maskVisibleWeighted'][name].update({field: value, 'max': 100.0})
             check(name + ':' + field in gate.channel_failures(changed, 12, limits), 'Channel overbound refuses')
     boundary = copy.deepcopy(row)
-    for name in ('blue', 'alpha'):
+    for name in ('redTeamTint', 'greenChop'):
         boundary['maskVisibleWeighted'][name].update(mae=3.0, p99=24.0, max=24.0)
     check(gate.channel_failures(boundary, 12, limits) == [], 'Boundary values do not relax bounds')
     page = {'source': 'mask.png', 'logicalWidth': 3, 'logicalHeight': 4,
@@ -48,7 +49,13 @@ def run(quality):
         for key, value in (('max', 65.0), ('mae', 2.01), ('p99', 25.0)):
             changed = copy.deepcopy(page)
             changed['quality'][scope][3].update({key: value, 'max': max(value, 65.0)})
-            check(bool(gate.page_alpha_failures(changed, limits)), 'Raw page alpha overbound refuses')
+            check(gate.page_alpha_failures(changed, limits) == [], 'Unread raw mask alpha is diagnostic only')
+    for name in ('blue', 'alpha'):
+        changed = copy.deepcopy(row)
+        changed['maskVisibleWeighted'][name].update(mae=255., p99=255., max=255.)
+        check(gate.channel_failures(changed, 12, limits) == [], 'Unread B/A cannot reject a valid R/G report')
+    changed = copy.deepcopy(row); del changed['sevenCutoffAlphaCPU']['0.5']
+    refuses(lambda: gate.channel_failures(changed, 12, limits), 'Missing cutaway coverage accepted')
     changed = copy.deepcopy(page); changed['quality']['allPixels'][3]['samples'] = 11
     refuses(lambda: gate.page_alpha_failures(changed, limits), 'Wrong logical page area accepted')
     changed = copy.deepcopy(page); del changed['quality']['nonzeroSourcePixels']
@@ -107,6 +114,6 @@ def run(quality):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--quality-source', required=True, help='Exact ce5af committed production export quality.py')
+    parser.add_argument('--quality-source', required=True, help='Exact current committed production export quality.py')
     args = parser.parse_args()
     print('PASS:', run(Path(args.quality_source).resolve()), 'supplemental mask-channel controls; no conversion/game execution')

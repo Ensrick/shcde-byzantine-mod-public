@@ -1,4 +1,4 @@
-"""Supplemental blue/alpha preservation gate over the frozen conversion reports.
+"""Shader-R/G mask receipt over the complete direct-conversion reports.
 
 No image, metadata or loader is changed. All raw report identities must match
 the original captured frame tables. Recorded metrics are consumed, not decoded
@@ -11,9 +11,10 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from mask_policy import CUTOFFS, MASK_POLICY, require_encoding, shader_policy
 
 BASELINE_SHA = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
-QUALITY_SHA = '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'
+QUALITY_SHA = '6795a66d07d0545da7de1dbc68f2117976b6260a70ce3f0c913bb597c60fe0b1'
 FRAME_HEADER = 'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu'
 CHANNELS = ('redTeamTint', 'greenChop', 'blue', 'alpha')
 
@@ -74,8 +75,7 @@ def thresholds(path):
                 'alphaMax': 64, 'alphaMae': 2.0, 'alphaP99': 24}
     if any(limits[key] != value for key, value in expected.items()):
         raise ValueError('Original numerical limits changed')
-    return limits, {'visibleWeightedBlueAlpha': {'mae': limits['weightedMaskMae'], 'p99': limits['weightedMaskP99']},
-                    'maskPageRawAlpha': {'max': limits['alphaMax'], 'mae': limits['alphaMae'], 'p99': limits['alphaP99']}}
+    return limits, {'visibleWeightedRG': {'mae': limits['weightedMaskMae'], 'p99': limits['weightedMaskP99']}}
 
 
 def metric(value, maximum_samples):
@@ -107,8 +107,13 @@ def channel_failures(row, area, limits):
     channels = {name: metric(weighted[name], area) for name in CHANNELS}
     if len({m['samples'] for m in channels.values()}) != 1:
         raise ValueError('Mask channels do not cover the same original visible pixels')
-    return [name + ':' + key for name in ('blue', 'alpha') for key in ('mae', 'p99')
-            if channels[name][key] > limits['visibleWeightedBlueAlpha'][key]]
+    cutoffs = row.get('sevenCutoffAlphaCPU')
+    if (row.get('maskPolicySchema') != MASK_POLICY['schema'] or not isinstance(cutoffs, dict)
+            or set(cutoffs) != {str(value) for value in CUTOFFS}
+            or any(metric(value, area)['samples'] != area for value in cutoffs.values())):
+        raise ValueError('Missing complete seven-cutoff CPU diagnostics')
+    return [name + ':' + key for name in ('redTeamTint', 'greenChop') for key in ('mae', 'p99')
+            if channels[name][key] > limits['visibleWeightedRG'][key]]
 
 
 def page_alpha_failures(row, limits):
@@ -124,11 +129,8 @@ def page_alpha_failures(row, limits):
         alpha = channels[3]
         if scope == 'allPixels' and alpha['samples'] != area:
             raise ValueError('Mask-page alpha samples differ from original logical pixels')
-        violations = ['rawAlpha:' + key for key, bound_value in limits['maskPageRawAlpha'].items()
-                      if alpha[key] > bound_value]
-        if violations:
-            failures.append({'scope': 'mask-page-logical-' + scope, 'mask': row['source'],
-                             'failures': violations, 'alpha': alpha})
+        # Validate the diagnostic record/coverage, but mask A is unread by this shader.
+        # Its magnitude cannot cause fitting, rejection or a fabricated old raw-A PASS.
     return failures
 
 
@@ -278,7 +280,8 @@ def consume_report(path, expected, limits, kind, failure_sink):
             if failures:
                 failure_sink({'scope': kind + '-visible-original-colour-alpha-weighted',
                               'identity': identity, 'mask': mask_path, 'failures': failures,
-                              'blue': row['maskVisibleWeighted']['blue'], 'alpha': row['maskVisibleWeighted']['alpha']})
+                              'redTeamTint': row['maskVisibleWeighted']['redTeamTint'],
+                              'greenChop': row['maskVisibleWeighted']['greenChop']})
             count += 1
     missing = sum(len(v) for v in expected.values()) if kind == 'frame' else len(expected)
     if missing:
@@ -300,6 +303,11 @@ def run(args):
                 'supplementalSource': {'sha256': sha(Path(__file__))}}
     original_limits, limits = thresholds(quality_path)
     mapping = read_json(map_path)
+    policy = shader_policy(args.mask_shader_proof)
+    if mapping.get('maskPolicy') != MASK_POLICY or mapping.get('maskShaderProof') != policy['shaderProof']:
+        raise ValueError('Map is not bound to the reviewed canonical shader-R/G route')
+    bindings['shaderProof'] = policy['shaderProof']
+    bindings['maskPolicySource'] = policy['policySource']
     if mapping.get('gateSettings', {}).get('limits') != original_limits:
         raise ValueError('Map original gate settings differ from the exact frozen quality source')
     census_path = Path(__file__).resolve().parent.parent / 'design/ASSET_CENSUS.json'
@@ -328,6 +336,7 @@ def run(args):
             raise ValueError('Mask page count differs from the reviewed original scope')
         mask_bindings = {}
         for row in masks:
+            require_encoding(row, policy)
             old = bound(within(source, row['source']), row['oldSHA256'])
             new = bound(within(candidate, row['target']), row['newSHA256'])
             mask_bindings[row['source']] = {'original': old, 'candidate': new}
@@ -341,7 +350,10 @@ def run(args):
         bound(within(source, relative), fingerprint)
     bound(census_path, bindings['committedCensus']['sha256'])
     bound(Path(__file__), bindings['supplementalSource']['sha256'])
-    result = {'schema': 'troop_dds_mask_channels/1', 'passed': failures == 0,
+    if shader_policy(args.mask_shader_proof) != policy:
+        raise ValueError('Shader proof changed during complete mask comparison')
+    result = {'schema': 'troop_dds_mask_channels/2', 'passed': failures == 0,
+              'policy': MASK_POLICY, 'unreadChannelsDiagnosticOnly': ['blue', 'alpha'],
               'failedCount': failures, 'failureTypes': dict(failure_types), 'firstFailures': first_failures,
               'bindings': bindings, 'thresholds': limits,
               'coverage': {'frames': frame_count, 'standingFacings': standing_count, 'maskPages': len(masks),
@@ -349,7 +361,7 @@ def run(args):
                            'frameTables': frame_tables, 'standingTables': standing_tables},
               'maskBindings': mask_bindings,
               'failureEvidence': {'source': failure_path.name, 'sha256': sha(failure_path)},
-              'metricsScope': 'Recorded frozen-converter weighted blue/alpha errors on original visible frame pixels; recorded raw logical mask alpha errors on all/nonzero page pixels',
+              'metricsScope': 'Original-colour-alpha-weighted R/G acceptance; B/A/raw mask-alpha diagnostics only. Colour alpha/matte gates and all frame/page identities remain required.',
               'rawReportsRecomputed': False, 'imagesChanged': False, 'actualShaderExecuted': False,
               'nativeGameExecuted': False, 'physicalMemoryOrDiskIOMeasured': False}
     write_json(output / 'receipt.json', result)
@@ -361,7 +373,7 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('source', 'candidate', 'mapping', 'map-sha', 'index', 'quality-source',
-                 'frames', 'frames-sha', 'standing', 'standing-sha', 'out'):
+                 'frames', 'frames-sha', 'standing', 'standing-sha', 'mask-shader-proof', 'out'):
         parser.add_argument('--' + name, required=True)
     args = parser.parse_args()
     try:
