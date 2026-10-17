@@ -18,6 +18,7 @@ import contextlib
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 from types import ModuleType, SimpleNamespace
@@ -346,7 +347,7 @@ def _replay(g, evidence, proof, item, initial, mapping, resource, target):
         historicalPrefixAccepted=False)
 
 
-def _verify(root, baseline, index, mapping, *, source_root=None, markers=True):
+def _verify(root, baseline, index, mapping, *, source_root=None, markers=True, progress=None):
     g = _guard()
     _join(index, mapping['files'], markers)
     all_paths = _paths(root, baseline, index['namedInputs'], source_root, index['sourceExportCopies'])
@@ -375,6 +376,9 @@ def _verify(root, baseline, index, mapping, *, source_root=None, markers=True):
         target = t.codec_ref(Path(root), entry['candidate'])
         results[sha] = _replay(g, evidence, proof, entry['row'], evidence.read('initialMapping'),
             mapping, resource, target)
+        if progress is not None:
+            progress({'event': 'colour-cache-page-verified', 'completedPages': len(results),
+                'totalPages': len(index['entries'])})
     return results
 
 
@@ -542,7 +546,57 @@ def _page_capsule(g, state, resource, proof, refs):
     return paths, inputs, package
 
 
-def _prepare(spec_path, output, reuse_failed_path=None):
+def _index_bytes(index):
+    raw = (json.dumps(index, separators=(',', ':')) + '\n').encode('utf-8')
+    require(len(raw) <= 64 * 1024 ** 2, 'portable cache index exceeds metadata cap')
+    return raw
+
+
+def _recovery_inventory(output, declarations, supplementary, directories):
+    observed_files, observed_dirs = set(), set()
+    for path in output.rglob('*'):
+        path = t.canonical_absolute(path)
+        relative = path.relative_to(output).as_posix()
+        if path.is_dir():
+            observed_dirs.add(relative)
+        else:
+            require(path.is_file(), 'failed cache contains a nonordinary path: ' + relative)
+            observed_files.add(relative)
+    require(set(declarations) - supplementary <= observed_files <= set(declarations)
+        and observed_dirs <= directories, 'failed cache file/directory membership differs from rederived original declarations')
+    for target in sorted(observed_files):
+        row = declarations[target]
+        try:
+            t.codec_stamp(t.secure(output, target), row['sha256'], row['bytes'])
+        except RuntimeError as error:
+            raise RuntimeError('Failed cache reuse ' + target + ': ' + str(error)) from error
+    return observed_files, observed_dirs
+
+
+def _pending_index(output, baseline, index, checkpoint, reserve, progress=None):
+    # Refuse already oversized metadata before the complete native replay.
+    preflight_bytes = len(_index_bytes(index))
+    if progress is not None:
+        progress({'event': 'colour-cache-index-preflight', 'compactBytes': preflight_bytes,
+            'maximumBytes': 64 * 1024 ** 2})
+    results = _verify(output, baseline, index, checkpoint, source_root=Path(__file__).resolve().parents[3],
+        markers=False, progress=progress)
+    index['nativeReplay'] = {'passed': True, 'pageCount': len(results),
+        'frameVisits': sum(row['frameVisits'] for row in results.values()),
+        'historicalWholeRunAccepted': False, 'historicalPrefixAccepted': False}
+    raw = _index_bytes(index)
+    t.ensure_space(output, 65 * 1024 ** 2, 'colour cache pending index', reserve_bytes=reserve)
+    path = t.secure(output, PREFIX + '/index.pending.json')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    pin = t.codec_stamp(path)
+    return path, {'source': INDEX_SOURCE, 'sha256': pin[0], 'bytes': pin[1]}
+
+
+def _prepare(spec_path, output, reuse_failed_path=None, progress=None):
     """Return a pending index; publication waits for actual immutable closure."""
     t.codec_stamp(Path(spec_path))
     spec = t.codec_read(Path(spec_path))
@@ -747,25 +801,9 @@ def _prepare(spec_path, output, reuse_failed_path=None):
         t.ensure_space(output.parent, planned, 'colour cache complete output', reserve_bytes=reserve)
         output.mkdir()
     else:
-        observed_files, observed_dirs = set(), set()
-        for path in output.rglob('*'):
-            path = t.canonical_absolute(path)
-            relative = path.relative_to(output).as_posix()
-            if path.is_dir():
-                observed_dirs.add(relative)
-            else:
-                require(path.is_file(), 'failed cache contains a nonordinary path: ' + relative)
-                observed_files.add(relative)
-        require(observed_files == set(declarations) - supplementary
-            and observed_dirs <= directories, 'failed cache file/directory membership differs from rederived original declarations')
-        for target in sorted(observed_files):
-            row = declarations[target]
-            try:
-                t.codec_stamp(t.secure(output, target), row['sha256'], row['bytes'])
-            except RuntimeError as error:
-                raise RuntimeError('Failed cache reuse ' + target + ': ' + str(error)) from error
+        observed_files, observed_dirs = _recovery_inventory(output, declarations, supplementary, directories)
         additional = sum(max(unit, ((declarations[target]['bytes'] + unit - 1) // unit) * unit)
-            for target in supplementary) + len(directories - observed_dirs) * unit + 65 * unit
+            for target in set(declarations) - observed_files) + len(directories - observed_dirs) * unit + 65 * unit
         t.ensure_space(output, additional, 'colour cache recovery new sidecars/index only', reserve_bytes=reserve)
     for target, declaration in sorted(declarations.items()):
         source = Path(declaration['path'])
@@ -799,24 +837,14 @@ def _prepare(spec_path, output, reuse_failed_path=None):
         index['recoveredFailedPreparation'] = {'refs': recovery_roles, 'oldExecutionAcceptedAsSuccess': False,
             'existingPayloadsRehashed': len(observed_files), 'payloadCopiesRepeated': 0,
             'conservativeAdditionalAllocatedBytes': additional}
-    results = _verify(output, baseline, index, checkpoint, source_root=Path(__file__).resolve().parents[3], markers=False)
-    index['nativeReplay'] = {'passed': True, 'pageCount': len(results),
-        'frameVisits': sum(row['frameVisits'] for row in results.values()),
-        'historicalWholeRunAccepted': False, 'historicalPrefixAccepted': False}
-    require(len(json.dumps(index, indent=2).encode('utf-8')) + 1 <= 64 * unit,
-        'portable cache index exceeds metadata cap')
-    t.ensure_space(output, 65 * unit, 'colour cache pending index', reserve_bytes=reserve)
-    path = t.secure(output, PREFIX + '/index.pending.json')
-    t.write(path, index)
-    pin = t.codec_stamp(path)
-    return path, {'source': INDEX_SOURCE, 'sha256': pin[0], 'bytes': pin[1]}
+    return _pending_index(output, baseline, index, checkpoint, reserve, progress)
 
 
-def prepare(spec_path, output, *, reuse_failed_path=None):
+def prepare(spec_path, output, *, reuse_failed_path=None, progress=None):
     """Publish only after the real read-sharing closure has successfully closed."""
     require(t._codec_closure is None, 'prepare must own its publication closure')
     with t.codec_immutable_closure():
-        pending, binding = _prepare(spec_path, output, reuse_failed_path)
+        pending, binding = _prepare(spec_path, output, reuse_failed_path, progress)
     target = t.secure(Path(output).resolve(), INDEX_SOURCE)
     require(not target.exists(), 'cache index publication would overwrite a file')
     pending.replace(target)
@@ -831,8 +859,11 @@ def main():
     command.add_argument('--spec', required=True)
     command.add_argument('--out', required=True)
     command.add_argument('--reuse-failed-preparation')
+    command.add_argument('--progress', action='store_true', help='Flush bounded JSONL preflight/page counts; no acceptance claim')
     args = parser.parse_args()
-    print(json.dumps(prepare(args.spec, args.out, reuse_failed_path=args.reuse_failed_preparation), sort_keys=True))
+    progress = (lambda row: print(json.dumps(row, separators=(',', ':')), flush=True)) if args.progress else None
+    print(json.dumps(prepare(args.spec, args.out, reuse_failed_path=args.reuse_failed_preparation,
+        progress=progress), sort_keys=True))
 
 
 if __name__ == '__main__':
