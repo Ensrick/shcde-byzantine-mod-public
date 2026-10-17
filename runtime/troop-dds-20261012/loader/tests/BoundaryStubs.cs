@@ -163,4 +163,15 @@ namespace ByzantineTroopDds
 
         internal static void ObserveOriginalArtContext() { }
     }
+
+    // Current DeferredArt diagnostics only. These no-op scopes deliberately do
+    // not establish logging, identity, time, readiness or instrumentation behavior.
+    internal static class ArtScopeGuard
+    {
+        public static ArtOperation Begin(string stage, string asset) { return new ArtOperation(); }
+        public static ArtOperation BeginOriginalContext(string stage, string asset) { return new ArtOperation(); }
+        public static void Complete(ArtOperation operation, long bytes, long payloadBytes) { }
+        public static void Fail(ArtOperation operation, Exception error) { }
+        public static void Dispose(ArtOperation operation) { }
+    }
 }
