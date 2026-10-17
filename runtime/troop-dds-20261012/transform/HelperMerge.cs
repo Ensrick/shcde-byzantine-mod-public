@@ -267,6 +267,10 @@ internal sealed class HelperMerge : IDisposable
         if (original.TryGetValue(c.FullName, out var existing))
         {
             Program.Require(c.FullName.StartsWith("ByzantineStartupHash.", StringComparison.Ordinal) || c.FullName.StartsWith("<ByzantineStartupHash.PrivateImplementationDetails>", StringComparison.Ordinal), "DDS helper type collision: " + c.FullName);
+            // The pinned Preview/Units originals expose these two reviewed crypto types.
+            // Preserve that existing visibility in the expected clone; final full metadata/IL equality remains mandatory.
+            if (s.FullName is "ByzantineStartupHash.FastHash" or "ByzantineStartupHash.WindowsSha256" && s.IsNotPublic && existing.IsPublic)
+                c.Attributes = (c.Attributes & ~TypeAttributes.VisibilityMask) | TypeAttributes.Public;
             types.Add(s, existing); copies.Add(s, c); reused.Add(s);
         }
         else
