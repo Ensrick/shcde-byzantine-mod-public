@@ -16,7 +16,7 @@ SOURCE_COMMIT = '69fdbcf9cc4c522486a9c3aca10edcd774117a95'
 RECIPE_SHA = 'eabb7d3a02edf7630438cddc0c4c88d4760c1a1c8e5d744f17efd8a31230f19e'
 NATIVE_GUARD_SHA = '6ba3ecfff219d0cd09df85f9de1421487306d3ecbd0164213bedfb08fb883b0b'
 NATIVE_REPLAY_GUARD_SHA = '6f20cc1d01a44b228cf280c665341c913b9b0d97ee7c4a72ba1e790c44fc9ed9'
-FRESH_NATIVE_REPLAY_GUARD_SHA = 'd1a115deb5087cddd3d14bfb422a2855c8be4a1439ae0c4e4887926a599d0032'
+FRESH_NATIVE_REPLAY_GUARD_SHA = '02fa77d4fc0a12293ac8587d28f6ce6c1b924253cb875da4571082a94672b596'
 TRANSACTION_SHA = '98e1b8c53a697a737f04917e98bf16749c3246712eb42efeea7c6997832a4d73'
 FULL_CAPS_SHA = 'b0c92c039eb35d551471397f946ea5b0ae2ae27e9b8053aa6b26746499dc17b3'
 FRESH_FULL_CAPS_SHA = 'd2aa85428c62f460de03a694df78af542db50638d77b84a11ae22c1d41c3cac3'
@@ -145,6 +145,9 @@ def _validate_structure_version(manifest, schema):
     for row in manifest['pageProofs']:
         require(isinstance(row.get('sourceSHA256'), str) and re.fullmatch('[0-9a-f]{64}', row['sourceSHA256'])
                 and path_key(ref(row['proof'])['path']) in set(names), 'unprotected/noncanonical page proof')
+    if 'readOnlyHistoryInput' in manifest:
+        row = ref(manifest['readOnlyHistoryInput'])
+        require(protected.get(path_key(row['path'])) == row, 'Readonly INPUT descriptor must be exact protected metadata')
     return manifest
 
 

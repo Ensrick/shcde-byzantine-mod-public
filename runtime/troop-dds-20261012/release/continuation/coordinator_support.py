@@ -22,6 +22,7 @@ from native_reuse import replay_page, continuation_resource_ledger, page_batch_l
 from continuation_ledger import ledger_type
 from evidence_capsule import capsule, native_trace_view
 from complete_gates import complete_gates
+from immutable_inputs import ReadOnlyHistory
 
 SHARED_EXTRA = {'logicalBytes': 32 * 1024 ** 2, 'fileSlots': 3, 'directorySlots': 2}
 FINAL_EXTRA = {'logicalBytes': 64 * 1024 ** 2, 'fileSlots': 3, 'directorySlots': 0}
@@ -244,6 +245,8 @@ def preparation(args, manifest, producer, guard, pins, captured_modules, job_con
     state.update(imported_jobs=jobs, historical_proofs=proofs, historical_resource=resource,
                  historical_checkpoint=checkpoint, historical_rows=check_rows, historical_retained=retained,
                  import_certificates={}, all_proofs=dict(proofs), input_closure=None)
+    if 'readOnlyHistoryInput' in manifest:
+        state['readonly_history'] = ReadOnlyHistory(pins, manifest, retained)
     state['new_bounds'], state['new_scopes'] = bounds(producer, guard, state, proofs, continuation=True)
     # Admission of the enlarged *new orchestration* control allowance still uses
     # exactly the existing quota, allocation and free/finalizer reserve values.
@@ -362,13 +365,16 @@ def import_job(job, state, output, tree, fitter):
 def _import_job_body(job, state, output, tree, fitter, allowance):
     producer, guard = state['continuation_producer'], state['continuation_guard']
     manifest = state['continuation_manifest']; key = job['source_sha256']; proof = state['historical_proofs'][key]
-    history = output / 'history' / manifest['historyId']
+    readonly = state.get('readonly_history')
+    history = readonly.root if readonly is not None else output / 'history' / manifest['historyId']
+    if readonly is not None:
+        readonly.check()
     # Copy retained immutable evidence once, charged to the first import_page.
     copies = state['historical_retained'] if not state['import_certificates'] else {}
     bound = import_bound(state, job, copies, producer)
     state['new_bounds']['import_page', key, None] = bound
     state['resource_ledger'].admit('import_page', bound['logicalBytes'], bound['fileSlots'], bound['directorySlots'], job=key)
-    if copies:
+    if copies and readonly is None:
         anchor = state['resource_ledger'].retained_copy_anchor(copies, history)
         primary = None
         try:
@@ -393,11 +399,12 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
         require_retained_copy_closure(state['retained_copy_anchor_receipts'][key])
     folder = output / 'imports' / key
     folder.mkdir(parents=True, exist_ok=False)
-    historical = Path(manifest['historicalOutput'])
+    historical = history if readonly is not None else Path(manifest['historicalOutput'])
     old_state = state['historical_state']
     selected_authority = page_authority(manifest, True)
     paths, inputs, package = capsule(guard, old_state, historical, state['historical_resource'], proof,
-        art_inventory=Path(manifest['artInventory']['path']), before_path=Path(manifest['oldBefore']['path']), source_authority=selected_authority)
+        art_inventory=Path(manifest['artInventory']['path']), before_path=Path(manifest['oldBefore']['path']),
+        command_output=Path(manifest['historicalOutput']) if readonly is not None else None, source_authority=selected_authority)
     candidate = historical / 'jobs' / key / proof['candidate']['source']
     item = next(row for row in state['historical_checkpoint']['files'] if row['oldSHA256'] == key)
     replay = replay_page(guard, paths, inputs, package, proof, candidate, item, state['settings'],
@@ -438,7 +445,10 @@ def _import_job_body(job, state, output, tree, fitter, allowance):
         certificate.update(freshAuthority=manifest['freshAuthority'],
             executingSourceCommit=state['recipe']['sourceCommit'], executingRecipeSHA256=state['args'].recipe_sha256,
             baseSourceCommit=SOURCE_COMMIT, baseRecipeSHA256=RECIPE_SHA)
-    if copies:
+    if readonly is not None:
+        certificate.update(readOnlyHistoryInput=readonly.spec_ref, readOnlyHistoryTupleDigest=readonly.tuple_digest,
+            readOnlyHistoryState='HELD_PENDING_FINAL_CLOSE', historicalEvidenceOwnedByFreshOutput=False)
+    if copies and readonly is None:
         certificate['retainedCopyAnchor'] = state['retained_copy_anchor_receipts'][key]
         require_retained_copy_closure(certificate['retainedCopyAnchor'])
     producer.write_json(folder / 'receipt.json', certificate, 4 * 1024 ** 2)
@@ -453,7 +463,8 @@ def validation_snapshot(state, output):
     producer, guard = state['continuation_producer'], state['continuation_guard']
     for job in state['plan']['jobs']:
         key = job['source_sha256']; proof = state['all_proofs'][key]
-        root = (output / 'history' / state['continuation_manifest']['historyId']
+        root = ((state['readonly_history'].root if state.get('readonly_history') is not None
+                 else output / 'history' / state['continuation_manifest']['historyId'])
                 if key in state['import_certificates'] else output)
         grid = root / 'jobs' / key / relative(proof['nativeChoiceGrid']['source'])
         require(guard.t.codec_stamp(grid, proof['nativeChoiceGrid']['sha256'])[0] == proof['nativeChoiceGrid']['sha256']
@@ -492,11 +503,21 @@ def final_native_dispatch(state, output, tree):
     closures = {key: row['retainedCopyAnchor'] for key, row in state['import_time_closures'].items()
                 if 'retainedCopyAnchor' in row}
     first_key = state['plan']['jobs'][0]['source_sha256']
-    require(set(closures) == {first_key} == set(state.get('retained_copy_anchor_receipts', {}))
-            and closures[first_key] == state['retained_copy_anchor_receipts'][first_key]
-            == state['import_certificates'][first_key]['retainedCopyAnchor'],
-            'Exactly one actual first-import retained-copy closure must remain durably joined')
-    require_retained_copy_closure(closures[first_key])
+    readonly = state.get('readonly_history')
+    if readonly is None:
+        require(set(closures) == {first_key} == set(state.get('retained_copy_anchor_receipts', {}))
+                and closures[first_key] == state['retained_copy_anchor_receipts'][first_key]
+                == state['import_certificates'][first_key]['retainedCopyAnchor'],
+                'Exactly one actual first-import retained-copy closure must remain durably joined')
+        require_retained_copy_closure(closures[first_key])
+    else:
+        require(not closures and not state.get('retained_copy_anchor_receipts')
+            and all(row.get('readOnlyHistoryInput') == readonly.spec_ref
+                and row.get('readOnlyHistoryTupleDigest') == readonly.tuple_digest
+                and row.get('readOnlyHistoryState') == 'HELD_PENDING_FINAL_CLOSE'
+                for row in state['import_certificates'].values()),
+            'Exact external INPUT lifetime must replace, never impersonate, an owned copy receipt')
+        readonly._inventory()
     fresh = validation_snapshot(state, output)
     initial = producer.read_json(state['named']['mapping']); final = producer.read_json(output / 'mapping.json')
     require(final['complete'] is True and len(final['files']) == 983 and len(final['metadata']) == 168,
@@ -505,7 +526,7 @@ def final_native_dispatch(state, output, tree):
     for job in state['plan']['jobs']:
         key = job['source_sha256']; proof = state['all_proofs'][key]
         imported = key in state['import_certificates']
-        origin = output / 'history' / manifest['historyId'] if imported else output
+        origin = (readonly.root if readonly is not None else output / 'history' / manifest['historyId']) if imported else output
         resource = state['historical_resource'] if imported else fresh
         selected_state, selected_authority = authority_view(state, imported), page_authority(manifest, imported)
         paths, inputs, package = capsule(guard, selected_state, origin, resource, proof,
@@ -531,7 +552,7 @@ def final_native_dispatch(state, output, tree):
         final_outputs[name] = path
     last = state['plan']['jobs'][-1]['source_sha256']
     imported = last in state['import_certificates']
-    origin = output / 'history' / manifest['historyId'] if imported else output
+    origin = (readonly.root if readonly is not None else output / 'history' / manifest['historyId']) if imported else output
     resource = state['historical_resource'] if imported else fresh
     selected_state, selected_authority = authority_view(state, imported), page_authority(manifest, imported)
     paths, inputs, package = capsule(guard, selected_state, origin, resource, state['all_proofs'][last],
@@ -609,6 +630,9 @@ def terminal_dispatch(state, output, tree, corpus):
             'fresh source/tool input closure')
     if is_dual(state['continuation_manifest']):
         corpus.update(freshAuthority=state['fresh_authority'], baseSourceCommit=SOURCE_COMMIT, baseRecipeSHA256=RECIPE_SHA)
+    if state.get('readonly_history') is not None:
+        corpus.update(readOnlyHistoryInput=state['readonly_history'].spec_ref,
+            historicalEvidenceOwnedByFreshOutput=False, portableHistoryPackagingAcceptance='PENDING')
     corpus.update(schema='troop_dds_corpus_continuation_receipt/2' if is_dual(state['continuation_manifest']) else 'troop_dds_corpus_continuation_receipt/1',
         resourceMode='allocated_continuation_stored_traces', historicalWholeRunAccepted=False,
         ordinaryV3Acceptance=False, baseConversionSourceCommit=SOURCE_COMMIT,
