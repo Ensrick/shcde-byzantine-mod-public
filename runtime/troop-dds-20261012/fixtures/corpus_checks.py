@@ -17,7 +17,7 @@ def sha(path):
 
 
 def invoke(command, log):
-    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
     log.write_text(result.stdout + result.stderr, encoding="utf-8")
     if result.returncode:
         raise RuntimeError(f"Corpus exit {result.returncode}; see {log}")
@@ -191,7 +191,7 @@ def main():
                "-p:ProvideCommandLineArgs=true", "-p:SkipCompilerExecution=false",
                "-p:FixtureCaptureRoot=" + capture.as_posix()]
     for command, log in [(restore, host_work / "restore.log"), (compile, out / "build.log")]:
-        result = subprocess.run(command, cwd=out, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        result = subprocess.run(command, cwd=out, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
         log.write_text(result.stdout + result.stderr, encoding="utf-8")
         if result.returncode:
             raise RuntimeError(f"Offline fixture build exit {result.returncode}; see {log}")
