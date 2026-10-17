@@ -629,6 +629,100 @@ def validate_tool_build(producer, policy, source_bindings, document):
             'toolSHA256':producer['toolSHA256'],'sourceCount':13}
 
 
+def current_compiler_input_closure(row, wanted, policy, source_bindings, document):
+    """Join new actual builds to the reviewed unchanged source basis.
+
+    The semantic source review keeps its genuine basis commit. The new compiler
+    commit is independently read from original capture evidence, never relabelled.
+    """
+    mode = policy.get('currentCompilerInputClosure')
+    if mode is None:
+        return None
+    require(mode == {'schema': 'troop_dds_current_compiler_input_closure/1',
+                    'sourceEquality': 'exact-reviewed-basis-and-current-export-bytes',
+                    'stableInformationalVersion': True, 'freshActualCaptureRequired': True},
+            'exact current compiler input policy')
+    closure = document(binding(row['compilerClosure']))
+    capture = document(binding(closure['capture']))
+    evidence = capture['rawClosedEvidence']
+    canonical = document(binding(evidence['canonicalInputs']))
+    actual = document(binding(evidence['captureResult']))
+    independent = document(binding(evidence['independentClosedCapturePeer']))
+    commit = canonical['sourceCommit']
+    require(type(commit) is str and COMMIT.fullmatch(commit) is not None
+            and commit != policy['sourceCommit'] and actual['canonicalSourceCommit'] == commit
+            and actual['canonicalOwner'] == canonical['owner']
+            and actual['componentPassed'] is True and actual['declaredCompilerInputClosurePassed'] is True
+            and independent.get('schema') == 'troop_dds_current_five_capture_peer/1'
+            and independent.get('passed') is True and independent.get('sourceCommit') == commit
+            and independent.get('actualCaptureAccepted') is True
+            and independent.get('actualDeterministicTwoBuildsAccepted') is True
+            and independent['producerResult']['sha256'] == evidence['captureResult']['sha256']
+            and independent['producerResult']['bytes'] == evidence['captureResult']['bytes']
+            and independent['canonicalInputs']['sha256'] == evidence['canonicalInputs']['sha256'],
+            'new actual committed compiler capture and exact independent raw-evidence review required')
+    argv = canonical['argv']
+    require(type(argv) is list and all(type(x) is str for x in argv)
+            and argv.count('-p:SourceRevisionId=' + commit) == 1
+            and argv.count('-p:IncludeSourceRevisionInInformationalVersion=false') == 1
+            and argv.count('-p:InformationalVersion=' + wanted['informationalVersion']) == 1
+            and sum(x.startswith('-p:SourceRevisionId=') for x in argv) == 1
+            and sum(x.startswith('-p:IncludeSourceRevisionInInformationalVersion=') for x in argv) == 1
+            and sum(x.startswith('-p:InformationalVersion=') for x in argv) == 1,
+            'actual committed source revision and stable informational-version flags')
+    require(actual['closure']['passed'] is True
+            and actual['inputsBefore'] == actual['closure']['finalInputs'], 'actual compiler input closure changed')
+    owners = {'ByzantineTeamHeraldry': 'heraldry', 'ByzantineBorderRiderActions': 'border',
+              'ByzantinePreview': 'preview', 'ByzantineUnits': 'units',
+              'ByzantineIconBearerController': 'icon'}
+    require(row['provider'] in owners and canonical['owner'] == owners[row['provider']]
+            and independent['owner'] == canonical['owner'] and closure['project'] == row['project']
+            and row['project'] == wanted['project'], 'actual compiler owner/project role differs')
+    root = absolute_path(canonical['sourceRoot'])
+    project_path = ntpath.join(root, wanted['project'].replace('/', '\\'))
+    require(canonical['project']['path'] == project_path
+            and canonical['project']['sha256'] == wanted['sourceFiles'][wanted['project']],
+            'actual committed compiler project identity differs')
+    require(closure['importPaths'] == actual['imports']
+            and closure['inputsBefore'] == closure['inputsAfter']
+            and type(actual['fileUnion']) is list and type(actual['configuredDependencyFiles']) is list
+            and set(actual['fileUnion']) <= set(closure['inputsBefore'])
+            and set(actual['configuredDependencyFiles']) <= set(closure['inputsBefore'])
+            and set(closure['committedInputPaths']) == set(wanted['sourceFiles']),
+            'actual normalized compiler imports/closure domain differs')
+    for physical, item in closure['inputsBefore'].items():
+        require(item == {key: actual['inputsBefore'][physical][key] for key in ('sha256', 'bytes')},
+                'normalized compiler input differs from actual held input')
+    for relative, expected in wanted['sourceFiles'].items():
+        physical = ntpath.join(root, relative.replace('/', '\\'))
+        require(closure['committedInputPaths'][relative] == physical
+                and actual['inputsBefore'][physical]['sha256'] == expected
+                and source_bindings[relative]['blobSHA256'] == expected
+                and source_bindings[relative]['exportSHA256'] == expected,
+                'current literal compiler input differs from reviewed/committed source')
+    builds = [document(binding(value)) for value in row['builds']]
+    admission = document(binding(closure['admission']))
+    require([value['tag'] for value in actual['builds']] == ['build1', 'build2']
+            and [value['tag'] for value in builds] == ['build1', 'build2']
+            and [value['tag'] for value in independent['phases']] == ['capture', 'build1', 'build2']
+            and admission['rawClosedEvidence'] == evidence,
+            'actual capture/build phase identities differ')
+    for execution, phase in zip([capture] + builds, independent['phases']):
+        require(execution['tag'] == phase['tag'] and execution['rawClosedEvidence'] == evidence,
+                'normalized phase is not derived from the same actual capture')
+        document(binding(execution['rawPhase']))
+        for normalized, original in ((execution['rawPhase'], phase['phase']),
+                                     (execution['arguments'], phase['argsSidecar']),
+                                     (execution['files'], phase['filesSidecar'])):
+            require(all(normalized[key] == original[key] for key in ('sha256', 'bytes')),
+                    'actual original phase/sidecar raw identity differs')
+    for execution, produced in zip(builds, actual['builds']):
+        require(produced['dll']['sha256'] == row['afterSHA256'] == execution['outputDLLSHA256']
+                and produced['pdb']['sha256'] == execution['outputPDBSHA256'],
+                'actual deterministic output differs from normalized candidate/build metadata')
+    return commit
+
+
 def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, document):
     """Return derived admission facts, or raise. No generic pass/claims input."""
     require(type(scope) is dict and scope.get('schema')=='troop_dds_owning_source_scope/2', 'scope schema')
@@ -636,7 +730,8 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
                         'sourceCommit','rawParity','fullInventory','sourcePack','review','producer','baselineQualification'},
             'exact scope keys')
     policy=recipe['scopeAdmission']; provider_policy=wanted['scopeAdmission']
-    require(COMMIT.fullmatch(policy['sourceCommit']) is not None and policy['sourceCommit'].startswith('16f7c5e4a5'),
+    current_compiler_commit = current_compiler_input_closure(row, wanted, policy, source_bindings, document)
+    require(COMMIT.fullmatch(policy['sourceCommit']) is not None and policy['sourceCommit']=='f9a0bdc771322e0becaef72d96f11781757ece08',
             'exact committed final5 source authority')
     require(scope['sourceCommit']==policy['sourceCommit'], 'scope source commit')
     for key in ('provider','beforeSHA256','afterSHA256','recipeSHA256'):
@@ -698,8 +793,8 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
             review['sourceDomain']=={k:source_bindings[k] for k in expected}, 'review committed source domain')
     require(review['sourceEvidence']==policy['sourceEvidence'] and
             {x['sha256'] for x in review['sourceEvidence']}=={
-                'c1964db6bf2a6f544e7d864f5216bb276654657b7e9e8df296447f4692e1631e',
-                '2bfbef85d88d6a976e3f68aa6d521459e87e30d92710e926e6b5f41e7f45a0ae'}, 'frozen fold/review authority')
+                'ce3d227ea43403a8ce33bc7c2125e32cfaed30551d849b96425616acf6802172',
+                '56235e574a22d304ecb7e2b923d9e8ec8797ad36e389e3853b27f0e00deed994'}, 'frozen fold/review authority')
     for evidence in review['sourceEvidence']: document(binding(evidence))
     behavior=review['expectedBehaviorScope']
     require(type(behavior) is dict and set(behavior)=={'allowedChanges','protectedBehavior','forbiddenChanges'}, 'sanitized behavior scope fields')
@@ -795,8 +890,11 @@ def validate_owning_source_scope(scope, row, wanted, recipe, source_bindings, do
         '--inventory-json',producer['fullInventoryPath']]+(['--keep-nops'] if command['keepNops'] else [])
     require(producer['argv']==wanted_argv, 'exact supported argv only: host/tool/reference/side positions')
     tool_build=validate_tool_build(producer,policy,source_bindings,document)
-    return {'scope':'exact-reviewed-owning-source-delta','provider':row['provider'],'sourceCommit':scope['sourceCommit'],
+    facts = {'scope':'exact-reviewed-owning-source-delta','provider':row['provider'],'sourceCommit':scope['sourceCommit'],
             'recipeSHA256':scope['recipeSHA256'],'rawParitySHA256':scope['rawParity']['sha256'],
             'fullInventorySHA256':scope['fullInventory']['sha256'],'reviewSHA256':scope['review']['sha256'],
             'rawParityVerdict':raw['verdict'],'rawDeltaCount':len(rows),'fullInventoryDeltaCount':len(expected_delta),
             'protectedEqualSelectorCount':len(selectors),'producerBuild':tool_build,'limitations':LIMITATIONS}
+    if current_compiler_commit is not None:
+        facts['actualCompilerSourceCommit'] = current_compiler_commit
+    return facts
