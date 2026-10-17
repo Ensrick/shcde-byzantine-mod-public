@@ -42,7 +42,7 @@ static class InventoryJson
             baselineInventory = Side(a), candidateInventory = Side(b),
         }, new JsonSerializerOptions
         {
-            WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            WriteIndented = false, PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         }) + "\n");
         if (bytes.Length > 8 * 1024 * 1024)
