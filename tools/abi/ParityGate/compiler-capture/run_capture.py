@@ -12,9 +12,9 @@ BUILD = W / "root-pg2-compact-compiler-capture-build-1"
 SDK = Path(r"C:\Program Files\dotnet\sdk\9.0.311")
 HOST = Path(r"C:\Program Files\dotnet\dotnet.exe")
 TARGET = HERE / "CaptureCompilerInputs.targets"
-TARGET_SHA = "1abfe2db77ccc9e477fbfa6ba51edb2783f7a76b75abc84d08a1cf0614a84a59"
+TARGET_SHA = "886eac2e21ff5d9ab82f064f033386d4164b4f67e001a5e82a3b477d13da23de"
 CAPTURE_PLAN = TARGET.parent / "ROOT_CAPTURE_PLAN_DATA.json"
-CAPTURE_PLAN_SHA = "1d239e3c2157fa5329e4d4cdafec4542313f09726e1565ca8329ef859ed8b809"
+CAPTURE_PLAN_SHA = "d4d81711f70befa6496b82d18ebc39e03e8af8645185b96fa2692836d248d8ca"
 ANALYZER_TARGET = SOURCE_ROOT / "tools/abi/ParityGate/ParityGateCaptureNoAnalyzers.targets"
 ANALYZER_SHA = "dccf897fb1eec03a8cecded1f7218b2e7c65a4ce48b078423fa7a33dfb8a98ea"
 PG_COMMIT = "c7b4745a5d22d7815b1b1fc292e7cec3960d3fb2"
@@ -634,7 +634,7 @@ def main():
     try:
         for row in (approval['selfSource'],kernel_ref,approval['projectRecipe'],recipe['sourceExport'],
                     {'path':str(ANALYZER_TARGET),'sha256':ANALYZER_SHA,'bytes':1516},
-                    {'path':str(TARGET),'sha256':TARGET_SHA,'bytes':2627},ref(args.approval)):
+                    {'path':str(TARGET),'sha256':TARGET_SHA,'bytes':2635},ref(args.approval)):
             held.add(Path(row['path']),row)
         held.add(CAPTURE_PLAN,{'path':str(CAPTURE_PLAN),'sha256':CAPTURE_PLAN_SHA,'bytes':8590})
         for name,path in recipe['sourcePaths'].items():

@@ -24,7 +24,7 @@ PY_SHA = '7d938c92a08d6495421f2f1076ccd7198aec0b288471abc0a55e90b1150d96a1'
 ENVELOPE = BASE / 'resource_envelope.py'
 ENVELOPE_SHA = 'de71e9476ed529487618bd758db7a856c168047829bba247faa1c30c7519f69a'
 CALLER = BASE / 'run_capture.py'
-CALLER_SHA = 'ffad85878e839e5143e6196e7cb67b7032a59de59010cb2510791a0b291eefbc'
+CALLER_SHA = '45804fbd79fca0125fee1e3d0e236df2ef339ca826f5e5568c1f57f94992fb65'
 LIMITS = {'workSeconds': 120, 'tailSeconds': 5, 'totalSeconds': 125,
           'processCommitBytes': 1073741824, 'jobCommitBytes': 1073741824,
           'logBytes': 262144, 'resultBytes': 16777216}
