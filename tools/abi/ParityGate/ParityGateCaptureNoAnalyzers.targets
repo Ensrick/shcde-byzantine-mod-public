@@ -1,0 +1,20 @@
+<Project>
+  <!-- Explicit capture-only PG2 opt-in. Empty/default leaves Analyzer untouched. -->
+  <Target Name="ParityGateCaptureRemoveAnalyzers"
+          BeforeTargets="DdsCaptureBefore;CoreCompile"
+          Condition="'$(DdsParityGateCaptureNoAnalyzers)' == 'true'">
+    <Error Condition="'$(AssemblyName)' != 'ParityGate' Or '$(TargetFramework)' != 'net9.0' Or '$(NETCoreSdkVersion)' != '9.0.311'" Text="Reviewed ParityGate net9.0 / SDK9.0.311 capture only." />
+    <Error Condition="'$(DdsCaptureRoot)' == '' Or '$(ProvideCommandLineArgs)' != 'true' Or '$(UseSharedCompilation)' != 'false' Or '$(EnableNETAnalyzers)' != 'false'" Text="Explicit owned capture, actual command-line recording, no shared compilation and EnableNETAnalyzers=false required." />
+    <Error Condition="'$(DdsCaptureTag)' != 'capture' And '$(DdsCaptureTag)' != 'build1' And '$(DdsCaptureTag)' != 'build2'" Text="Only the three reviewed capture/build phases are allowed." />
+    <ItemGroup>
+      <_ParityGateCaptureRemovedAnalyzer Include="@(Analyzer)" />
+      <Analyzer Remove="@(Analyzer)" />
+    </ItemGroup>
+    <Error Condition="'@(Analyzer)' != ''" Text="Actual Analyzer item removal failed." />
+  </Target>
+  <Target Name="ParityGateCaptureVerifyNoAnalyzers"
+          AfterTargets="CoreCompile" BeforeTargets="DdsCaptureAfter"
+          Condition="'$(DdsParityGateCaptureNoAnalyzers)' == 'true'">
+    <Error Condition="'@(Analyzer)' != ''" Text="Actual Analyzer items reappeared; capture is refused." />
+  </Target>
+</Project>
