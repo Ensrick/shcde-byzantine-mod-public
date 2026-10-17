@@ -17,6 +17,11 @@ motion checks and six-view game-RGB review before reporting a candidate ready.
 
 ## Body D Review
 
+2026-10-17: author approves the exact shown body preview, "Good, next?".
+See author_verdict_20261017.json. The proposed checkpoint below is retained as
+the original pre-verdict evidence, not the current author status. Cloth and
+full-bank/game acceptance remain open.
+
 Saved fda32e65 is PROPOSED, author verdict pending. The upper arm carries a
 120.816deg diagonal arc, with bounded spine turn and partial head following;
 original grip, equipment, source feet, native joint bounds and ready return
