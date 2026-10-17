@@ -5,6 +5,7 @@ renderer, compression quality or live installation is claimed by these tests.
 """
 import argparse
 import copy
+import contextlib
 import datetime
 import importlib.util
 import json
@@ -69,6 +70,135 @@ def dds():
     header[84:88] = b'DX10'
     # This is a header/payload fixture, not a valid BC7 quality reference.
     return bytes(header) + bytes(16)
+
+
+FIXTURE_MEASUREMENT_SCHEMA = 'troop_dds_fixture_measurement_boundary/1'
+
+
+def fixture_measurement_document(proof, mapping, mapping_sha, measurement, measurement_sha,
+                                 baseline_art, candidate):
+    """Validate genuine tiny-file joins; do not simulate a measured worker run."""
+    expected = [{'source': row['source'], 'target': row['target'], 'original': row['oldSHA256'],
+                 'candidate': row['newSHA256']} for row in mapping['files']]
+    if (proof.get('schema') != FIXTURE_MEASUREMENT_SCHEMA or proof.get('fixtureOnly') is not True
+            or proof.get('realMeasurementAccepted') is not False
+            or proof.get('mappingSHA256') != mapping_sha
+            or proof.get('measurementSHA256') != measurement_sha
+            or proof.get('files') != expected or measurement['totals']['files'] != len(expected)):
+        raise RuntimeError('Explicit nondeployable fixture measurement boundary differs')
+    for row in expected:
+        if (t.file_hash(baseline_art, row['source']) != row['original']
+                or t.file_hash(candidate, row['target']) != row['candidate']):
+            raise RuntimeError('Actual fixture measurement file/hash identity differs')
+
+
+def fixture_same_host_measurement(stage, plan, mapping, measurement, art):
+    """Named test-only boundary replacing the actual worker/companion consumer."""
+    row = plan['evidence']['measurementProof']
+    path = t.secure(stage, row['source'])
+    if path.stat().st_size != row['bytes']:
+        raise RuntimeError('Fixture measurement proof length differs')
+    proof = t.bound_receipt(stage, row)
+    # The immutable baseline art argument is not available at this seam. The
+    # original PNG bytes were already checked by real check_assets; the named
+    # proof retains those same identities and candidate bytes are checked here.
+    expected = [{'source': item['source'], 'target': item['target'], 'original': item['oldSHA256'],
+                 'candidate': item['newSHA256']} for item in mapping['files']]
+    if (proof.get('schema') != FIXTURE_MEASUREMENT_SCHEMA or proof.get('fixtureOnly') is not True
+            or proof.get('realMeasurementAccepted') is not False or proof.get('files') != expected
+            or proof.get('mappingSHA256') != t.sha(t.secure(stage, plan['conversionMapping']['source']))
+            or proof.get('measurementSHA256') != t.sha(t.secure(stage, plan['evidence']['measurement']['source']))
+            or measurement['totals']['files'] != len(expected)
+            or any(art[item['source']]['sha256'] != item['oldSHA256'] for item in mapping['files'])
+            or any(t.file_hash(stage / 'bundle', item['target']) != item['newSHA256'] for item in mapping['files'])):
+        raise RuntimeError('Actual fixture-only measurement correspondence differs')
+
+
+def fixture_measurement_artifacts(inputs, game, output):
+    """Copy a plainly synthetic boundary receipt, never five fabricated runs."""
+    row = inputs['measurementProof']
+    path = Path(row['path'])
+    if t.sha(path) != row['sha256'] or path.stat().st_size != row['bytes']:
+        raise RuntimeError('Fixture measurement companion byte binding differs')
+    mapping_path, measurement_path = Path(inputs['conversion']['path']), Path(inputs['measurement']['path'])
+    fixture_measurement_document(t.read(path), t.read(mapping_path), t.sha(mapping_path),
+        t.read(measurement_path), t.sha(measurement_path), Path(inputs['baseline']) / 'art',
+        Path(inputs['conversionRoot']) / 'art')
+    binding = {'source': 'evidence/measurement/proof.json', 'sha256': row['sha256'], 'bytes': row['bytes']}
+    return binding, [(path, binding['source'], binding['sha256'], False)]
+
+
+def fixture_coverage_sources(destination):
+    """Use exact committed coverage blobs in the isolated Git export fixture."""
+    repository = next((parent for parent in Path(__file__).resolve().parents
+                       if (parent / '.git').exists()), None)
+    if repository is None:
+        raise RuntimeError('Explicit enclosing committed source repository unavailable for fixture metadata')
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(repository), *args])
+    commit = git('rev-parse', 'HEAD').decode().strip()
+    coverage = git('ls-tree', '-r', '--name-only', commit, '--', 'tools/art_coverage').decode().splitlines()
+    required = set(t.COVERAGE_FILES) | set(coverage) | {t.REL + '/release/dds_coverage.py'}
+    for relative in sorted(required):
+        raw = git('show', commit + ':' + relative)
+        if relative == t.COVERAGE_MANIFEST:
+            assert t.hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest() == t.COVERAGE_MANIFEST_SHA
+        put(destination, relative, raw)
+    return {'sourceCommit': commit, 'files': sorted(required), 'actualArtApproval': False}
+
+
+class FixtureCoverageLifecycle:
+    """Named fake-art lifecycle; actual tiny-file/hash/lock order stays real."""
+    def __init__(self, repo, stage, planfile, baseline, review, lock_calls):
+        self.stage, self.planfile, self.baseline = map(Path, (stage, planfile, baseline))
+        self.plan_sha = t.sha(self.planfile)
+        self.plan = t.read(self.planfile)
+        self.protected, self.stack = t.check_assets(self.stage, self.plan, self.baseline)
+        self.lock_calls, self.phases, self.closed = lock_calls, [], False
+
+    def revalidate(self):
+        if self.closed or t.sha(self.planfile) != self.plan_sha:
+            raise RuntimeError('Fixture coverage lifecycle plan changed or closed')
+        assert t.check_assets(self.stage, self.plan, self.baseline) == (self.protected, self.stack)
+
+    def check(self, game, phase, output, expect=None):
+        self.revalidate()
+        if phase not in ('candidate', 'under-lock', 'installed'):
+            raise RuntimeError('Unknown fixture coverage phase')
+        if phase == 'candidate':
+            assert self.phases == [] and self.lock_calls == []
+        else:
+            assert self.lock_calls and self.lock_calls[-1] == 'acquired'
+        if phase == 'installed':
+            assert self.phases == ['candidate', 'under-lock'] and expect['phase'] == 'under-lock'
+            expected = dict(self.protected)
+            for row in self.plan['operations']:
+                if row['after'] is None:
+                    expected.pop(row['target'], None)
+                else:
+                    expected[row['target']] = row['after']
+            assert t.inventory(game) == expected
+            t.check_owned(game, self.plan['operations'], after=True)
+        else:
+            assert t.inventory(game) == self.protected
+            t.check_owned(game, self.plan['operations'])
+        self.phases.append(phase)
+        return {'schema': 'troop_dds_fixture_coverage_boundary/1', 'phase': phase,
+                'actualArtApproval': False, 'actualNativeOrRenderAcceptance': False,
+                'operationsSHA256': t.digest(self.plan['operations'])}
+
+    def summary(self, *observations):
+        assert all(row['schema'] == 'troop_dds_fixture_coverage_boundary/1' for row in observations)
+        return {'schema': 'troop_dds_fixture_coverage_boundary/1', 'phases': [row['phase'] for row in observations],
+                'actualArtApproval': False, 'actualNativeOrRenderAcceptance': False}
+
+    def close(self):
+        self.closed = True  # Python fixture lifecycle only; no fabricated native handles.
+
+
+def fixture_coverage_factory(lock_calls):
+    return types.SimpleNamespace(create=lambda repo, stage, planfile, baseline, review:
+        FixtureCoverageLifecycle(repo, stage, planfile, baseline, review, lock_calls))
 
 
 def fixture(root, number):
@@ -263,8 +393,14 @@ def fixture(root, number):
                    (('measurement_script_sha256', 'measure.py'), ('measurement_program_source_sha256', 'Program.cs'),
                     ('measurement_project_source_sha256', 'ParserBench.csproj'))},
         'game_started_or_controlled': False, 'live_acceptance': 'PENDING'})
+    measurement_proof = evidence_file('evidence/measurement/proof.json', {
+        'schema': FIXTURE_MEASUREMENT_SCHEMA, 'fixtureOnly': True, 'realMeasurementAccepted': False,
+        'mappingSHA256': t.sha(stage / 'mapping.json'), 'measurementSHA256': measurement['sha256'],
+        'files': [{'source': row['source'], 'target': row['target'], 'original': row['oldSHA256'],
+                   'candidate': row['newSHA256']} for row in mapping['files']]})
+    measurement_proof['bytes'] = (stage / measurement_proof['source']).stat().st_size
     evidence = {'conversion': {'source': 'mapping.json', 'sha256': t.sha(stage / 'mapping.json')},
-                'loader': loader, 'measurement': measurement}
+                'loader': loader, 'measurement': measurement, 'measurementProof': measurement_proof}
     reports = {}
     frame_result = {'passed': True, 'bank': Path(frames).parent.as_posix(), 'page': 0, 'slot': 0, 'alternate': 0}
     for name, data in (('frame-quality.jsonl', (json.dumps(frame_result) + '\n').encode()), ('paired-alpha-quality.jsonl', b''),
@@ -962,6 +1098,23 @@ def canonical_header_census(args):
         exec(compile(path.read_bytes(), str(path), 'exec'), module.__dict__)
         return module
     old, new = actual_reader(original, 'original_dds_reader'), actual_reader(candidate, 'corrected_dds_reader')
+    policy_fields = ('maskPolicy', 'maskPolicySource', 'maskShaderProof')
+    canonical = any(name in mapping for name in policy_fields)
+    policy, binding = None, None
+    if canonical:
+        if not all(name in mapping for name in policy_fields) or not args.mask_shader_proof:
+            raise RuntimeError('Canonical mask census requires complete policy and --mask-shader-proof')
+        policy_path = t.canonical_absolute(candidate.parent.parent / 'conversion' / 'mask_policy.py')
+        proof_path = t.canonical_absolute(args.mask_shader_proof)
+        if any(out.is_relative_to(p) or p.is_relative_to(out) for p in (policy_path, proof_path)):
+            raise RuntimeError('Fresh census output overlaps canonical policy/shader inputs')
+        sources.update({str(p): t.sha(p) for p in (policy_path, proof_path)})
+        policy = actual_reader(policy_path, 'committed_census_mask_policy')
+        binding = policy.shader_policy(proof_path)
+        if binding != {'policy': mapping['maskPolicy'], 'policySource': mapping['maskPolicySource'],
+                       'shaderProof': mapping['maskShaderProof']}:
+            raise RuntimeError('Census mask policy/shader differs from actual committed export and exact proof')
+        policy.require_policy(binding)
     records, combinations = [], {}
     for row in rows:
         path = t.secure(art, row['target'])
@@ -970,14 +1123,26 @@ def canonical_header_census(args):
             header = stream.read(148)
         if len(header) != 148:
             raise RuntimeError('Truncated canonical header')
+        qualified_mask = canonical and row['role'] == 'mask'
+        if qualified_mask:
+            policy.require_encoding(row, binding)
+        elif row.get('maskEncoding') is not None:
+            raise RuntimeError('Census mask encoding requires the qualified canonical mask policy')
         error = None
         try:
             old.check_dds(path, row)
         except RuntimeError as failure:
             error = str(failure)
-        if error != 'DDS compressed 2D flags/caps/reserved data invalid':
-            raise RuntimeError('Original canonical depth rejection differs: ' + str(error))
-        new.check_dds(path, row)
+        alpha = struct.unpack_from('<I', header, 144)[0]
+        expected_error = ('Unsupported DDS format/dimension/array' if qualified_mask and alpha == 3 else None)
+        if not canonical:
+            expected_error = 'DDS compressed 2D flags/caps/reserved data invalid'
+        if error != expected_error:
+            raise RuntimeError('Original reader census control differs: ' + str(error))
+        if qualified_mask:
+            new.check_dds(path, row, canonical_mask=True)
+        else:
+            new.check_dds(path, row)
         depth = struct.unpack_from('<I', header, 24)[0]
         flags = struct.unpack_from('<I', header, 8)[0]
         dimension = struct.unpack_from('<I', header, 132)[0]
@@ -989,7 +1154,9 @@ def canonical_header_census(args):
             raise RuntimeError('Canonical unused2D depth/header contract differs')
         records.append({'target': row['target'], 'format': row['format'], 'bytes': before.st_size,
             'mtimeNs': before.st_mtime_ns, 'headerSHA256': t.hashlib.sha256(header).hexdigest(),
-            'mappedPayloadFileSHA256NotRecomputed': row['newSHA256'], 'originalRED': error, 'correctedGREEN': True})
+            'mappedPayloadFileSHA256NotRecomputed': row['newSHA256'], 'originalRED': error,
+            'originalPASS': error is None, 'canonicalMaskQualified': qualified_mask,
+            'alphaMode': alpha, 'correctedGREEN': True})
     for row in records:
         path = t.secure(art, row['target'])
         state = path.stat()
@@ -1004,7 +1171,11 @@ def canonical_header_census(args):
         raise RuntimeError('Reader source or pinned canonical map changed during census')
     out.mkdir(parents=True, exist_ok=False)
     report = {'schema': 'troop_dds_canonical_header_census/1', 'result': 'PASS', 'headers': 983,
-        'originalREDCount': 983, 'correctedGREENCount': 983, 'inputSources': sources,
+        'originalREDCount': sum(r['originalRED'] is not None for r in records),
+        'originalPASSCount': sum(r['originalPASS'] for r in records),
+        'correctedGREENCount': 983, 'inputSources': sources,
+        'controlMode': 'canonical-mask-opaque3' if canonical else 'legacy-unused-depth',
+        'canonicalMaskPolicy': binding,
         'mapSHA256Before': args.map_sha, 'mapSHA256After': t.sha(mapping_path),
         'mapAndFileStatStable': True, 'headerBytesBeforeAfterStable': True,
         'mappingComplete': mapping.get('complete'), 'combinations': combinations, 'records': records,
@@ -1012,7 +1183,8 @@ def canonical_header_census(args):
             'Only148-byte headers and file stats read; mapped full DDS payload SHA256 values are not independently recomputed',
             'No loader, Pfim, Unity, GPU, native ABI or game execution; no canonical artifact mutation'], 'realGameWrites': False}
     t.write(out / 'header-census.json', report)
-    print('PASS:983 canonical headers originalRED/correctedGREEN; preserved no-volume guards; header/stat-only boundary')
+    print('PASS:983 canonical headers; originalPASS=' + str(report['originalPASSCount'])
+          + ', originalRED=' + str(report['originalREDCount']) + ', correctedGREEN=983; header/stat-only boundary')
 
 
 
@@ -1143,7 +1315,7 @@ def main():
     for name in ('adapter-receipt', 'adapter-receipt-sha', 'adapter-source-export',
                  'adapter-source-export-receipt', 'adapter-source-export-receipt-sha'):
         ap.add_argument('--' + name)
-    for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha'):
+    for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha', 'mask-shader-proof'):
         ap.add_argument('--' + name)
     a = ap.parse_args()
     if a.adapter_portable_paths:
@@ -1152,6 +1324,13 @@ def main():
     if a.canonical_headers:
         canonical_header_census(a)
         return
+    with contextlib.ExitStack() as boundaries:
+        real_measurement = t.check_same_host_measurement
+        boundaries.enter_context(patch.object(t, 'check_same_host_measurement', fixture_same_host_measurement))
+        return transaction_fixture_checks(a, boundaries, real_measurement)
+
+
+def transaction_fixture_checks(a, boundaries, real_measurement):
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     test_source_inputs = {name: t.sha(Path(__file__).with_name(name)) for name in
@@ -1163,6 +1342,21 @@ def main():
         nonlocal number
         number += 1
         return fixture(out, number)
+
+    game, stage, base, rows, original, plan, mapping = next_fixture()
+    measurement = t.read(stage / plan['evidence']['measurement']['source'])
+    refused(lambda: real_measurement(stage, plan, mapping, measurement,
+            t.read(base / 'art-inventory.json')), 'Same-host measurement:')
+    t.check_assets(stage, plan, base)
+    changed = t.read(stage / plan['evidence']['measurementProof']['source'])
+    changed['realMeasurementAccepted'] = True
+    t.write(stage / 'evidence/measurement/rejected-fixture.json', changed)
+    bad = copy.deepcopy(plan)
+    rejected = stage / 'evidence/measurement/rejected-fixture.json'
+    bad['evidence']['measurementProof'] = {'source': rejected.relative_to(stage).as_posix(),
+        'sha256': t.sha(rejected), 'bytes': rejected.stat().st_size}
+    refused(lambda: t.check_assets(stage, bad, base), 'fixture-only measurement correspondence')
+    results.append('Actual measurement gate refuses synthetic data; named boundary enforces real fixture hashes/counts and no measurement acceptance: PASS')
 
     for cut in (None, *range(1, 9)):
         game, stage, base, rows, original, plan, mapping = next_fixture()
@@ -1413,13 +1607,15 @@ def main():
         release=lambda game, token: lock_calls.append('released-' + token) or True)
     original_secure = t.secure
     def setup_failure(root, relative):
-        if Path(root) == stage and relative.startswith('gates/'):
+        if (Path(root) == stage and relative.startswith('gates/')
+                and not relative.startswith('gates/coverage-candidate-')):
             raise RuntimeError('Injected post-acquisition setup failure')
         return original_secure(root, relative)
     argv = ['transaction.py', 'verify', '--repo', str(stage), '--game', str(game),
             '--plan', str(stage / 'plan.json'), '--baseline', str(base), '--review', str(stage / 'review.md')]
     with patch.object(sys, 'argv', argv), patch.dict(sys.modules, {'install_lock': lock, 'install_abi_migration': Guard()}), \
             patch.object(t, 'check_assets', return_value=(original, t.read(base / 'executable-stack.json'))), \
+            patch.object(t, '_load_coverage_factory', return_value=fixture_coverage_factory(lock_calls)), \
             patch.object(t, 'check_review'), patch.object(t, 'check_source'), patch.object(t, 'secure', setup_failure):
         refused(t.main, 'post-acquisition setup failure')
     assert lock_calls == ['acquired', 'released-fixture-token']
@@ -1523,6 +1719,8 @@ def main():
     results.append('absolute roots and exact captured game path refused before lock or live operation: PASS')
 
     import build_plan as builder
+    real_measurement_artifacts = builder.measurement_proof_artifacts
+    boundaries.enter_context(patch.object(builder, 'measurement_proof_artifacts', fixture_measurement_artifacts))
     game, stage, base, rows, original, plan, mapping = next_fixture()
     case = game.parent
     conversion, transform, private_repo = case / 'conversion', case / 'transform', case / 'committed-fixture-repo'
@@ -1559,6 +1757,7 @@ def main():
     for relative in t.EXTRA:
         if not (private_repo / relative).exists():
             put(private_repo, relative, b'Nondeployable shared tool fixture')
+    committed_coverage_sources = fixture_coverage_sources(private_repo)
     def git(*args):
         return subprocess.check_output(['git', '-C', str(private_repo), *args], stderr=subprocess.STDOUT)
     git('init')
@@ -1571,9 +1770,13 @@ def main():
               'transformRoot': str(transform), 'conversion': pin(conversion / 'mapping.json'),
               'transform': pin(transform / 'receipt.json'), 'adapter': pin(stage / 'evidence/adapter.json'),
               'measurement': pin(stage / 'evidence/measurement.json'), 'conversionReports': reports,
+              'measurementProof': dict(pin(stage / 'evidence/measurement/proof.json'),
+                                       bytes=(stage / 'evidence/measurement/proof.json').stat().st_size),
               'entrypoints': pin(stage / 'evidence/entrypoints/receipt.json'), 'corpus': pin(stage / 'evidence/corpus/receipt.json'),
               'maskChannels': pin(stage / 'evidence/mask-channels/receipt.json')}
     t.write(case / 'inputs.json', inputs)
+    refused(lambda: real_measurement_artifacts(inputs, game, case / 'unused-real-measurement-stage'),
+            'Exact same-host actual measurement proof required')
     candidate = builder.prepare(private_repo, case / 'inputs.json', case / 'copy-stage')
     t.check_assets(case / 'copy-stage', candidate, base)
     assert t.read(case / 'copy-stage/build-state.json')['state'] == 'COMPLETE'
@@ -1663,6 +1866,7 @@ def main():
             raise RuntimeError('Injected backup-only fixture failure')
         backup_action = failed_backup if fault == 'backup-only' else real_backup
         with patch.dict(sys.modules, {'install_lock': lock, 'install_abi_migration': guard}), \
+                patch.object(t, '_load_coverage_factory', return_value=fixture_coverage_factory(lock_calls)), \
                 patch.object(t, 'check_source'), patch.object(t, 'run', gate), patch.object(t, 'prepare_backup', backup_action):
             with patch.object(sys, 'argv', args):
                 if fault == 'none':
@@ -1691,7 +1895,11 @@ def main():
     report = {'schema': 'troop_dds_transaction_tests/1', 'result': 'PASS', 'fixtureCases': number,
               'groups': results, 'boundaries': ['Process states are stubs', 'No real shared lock/currency/ABI invoked',
               'No loader/render/GPU or compression quality tested', 'Fixture DDS payload is nondeployable',
+              'Same-host worker/companion gates use the explicitly named fixture measurement boundary',
+              'Retained-art lifecycle uses the named fake-art adapter; tiny-file hashes and lock order are real',
               'Only retained fake game directories under requested private test output are modified'],
+              'realMeasurementAccepted': False, 'realArtApproval': False, 'nativeOrRenderAccepted': False,
+              'coverageSourceMetadata': committed_coverage_sources,
               'realGameWrites': False, 'inputs': test_source_inputs}
     if any(t.sha(Path(__file__).with_name(name)) != fingerprint for name, fingerprint in test_source_inputs.items()):
         raise RuntimeError('Release source changed during fixture tests')
