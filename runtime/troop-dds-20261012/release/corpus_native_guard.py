@@ -314,7 +314,7 @@ def byte_lines(raw):
 
 def stored_trace(evidence, trace, binding):
     """Replay exact closed raw bytes; never extract or follow historical paths."""
-    recipe = evidence.read('recipe')
+    recipe, recipe_digest = evidence._trace_recipe()
     require(recipe.get('schema') in ('troop_dds_corpus_repair_recipe/2', 'troop_dds_corpus_repair_recipe/3')
             and recipe.get('resourceMode') == (BATCH_RESOURCE_MODE if recipe['schema'].endswith('/3') else RESOURCE_MODE), 'stored traces require explicit matching resource mode')
     descriptors = [trace[k] for k in ('input', 'output', 'receipt')]
@@ -339,7 +339,7 @@ def stored_trace(evidence, trace, binding):
             'stored trace outer raw/manifest/header cap exceeded before hashing')
     _, path = evidence.output(reference['source'], reference['sha256'])
     require(path.stat().st_size == reference['bytes'], 'stored trace archive length differs')
-    cache_key = (stamp(path), t.digest(descriptors), t.digest(recipe), t.digest(binding))
+    cache_key = (stamp(path), t.digest(descriptors), recipe_digest, t.digest(binding))
     if evidence.stored_cache is not None and evidence.stored_cache[0] == cache_key:
         return evidence.stored_cache[1]
     raw_archive = path.read_bytes()
@@ -461,6 +461,7 @@ class Evidence:
         self.batch_cache = None
         self.stored_cache = None
         self.resource_cache = None
+        self._trace_recipe_memo = None
         self.bundle_root = None
         self.maximum_batch_records = 256  # Historical and ordinary default.
 
@@ -477,6 +478,27 @@ class Evidence:
 
     def read(self, name):
         return t.codec_read(self.role(name))
+
+    def _trace_recipe(self):
+        # Only stored_trace/check_batch consume this private read-only object.
+        # Other read() calls keep their existing fresh-object behavior.
+        role = self.generic['recipe']
+        path = self.role('recipe')
+        closure = t._codec_closure
+        if closure is None:
+            recipe = t.codec_read(path)
+            return recipe, t.digest(recipe)
+        descriptor = self.inputs[role]
+        length = descriptor.get('bytes', self.before[role][1])
+        key = (closure, role, str(path), descriptor['sha256'], length)
+        memo = self._trace_recipe_memo
+        if memo is not None and memo[:5] == key:
+            return memo[5], memo[6]
+        t.codec_stamp(path, descriptor['sha256'], length)
+        recipe = t.codec_read(path)
+        fingerprint = t.digest(recipe)
+        self._trace_recipe_memo = (*key, recipe, fingerprint)
+        return recipe, fingerprint
 
     def output(self, relative, fingerprint=None, raw=False, job=False):
         t.codec_relative(relative)
@@ -685,7 +707,8 @@ def check_batch(evidence, option, payload, binding):
     relative_root = evidence.generic['outputRelativeRoot']; t.codec_relative(relative_root)
     require(relative_root.startswith('conversion/corpus-repairs/') and len(relative_root.split('/')) >= 3,
             'actual producer output is outside reviewed corpus namespace')
-    output_root = evidence.read('recipe')['outputRoot'].replace('\\', '/').rstrip('/') + '/' + relative_root
+    recipe = evidence._trace_recipe()[0] if stored else evidence.read('recipe')
+    output_root = recipe['outputRoot'].replace('\\', '/').rstrip('/') + '/' + relative_root
     require(command[9].replace('\\', '/') == output_root + '/' + trace['input']['source']
             and command[11].replace('\\', '/') == output_root + '/' + trace['output']['source'],
             'actual fit command input/output is unrelated to retained trace')
