@@ -27,6 +27,14 @@ class _RetainedCopyAnchor:
         self.post_seal_passed = False
         self.queries = self.ledger_queries = 0
         self.close_results, self.errors = [], []
+        self._path_cache_enabled = (type(ledger.root) is self._relative_path_type
+                                    and type(ledger.path) is self._relative_path_type)
+        self._leaf_paths, self._held_file_keys, self._held_directory_keys = {}, set(), set()
+        self.path_cache_hits = self.path_cache_misses = self.ledger_path_cache_hits = 0
+        self._ledger_leaf_key = ((str(ledger.path.parent), ledger.path.name)
+                                 if self._path_cache_enabled else None)
+        self._ledger_relative_key = (self._relative_key(ledger.root, ledger.path)
+                                     if self._path_cache_enabled else None)
         self.pid, self.thread = os.getpid(), threading.get_ident()
         require = resource.require
         require(os.name == 'nt' and isinstance(self.api, resource.WindowsAllocation),
@@ -106,6 +114,15 @@ class _RetainedCopyAnchor:
         if expected is not None:
             r(after.st_size == expected['bytes'], 'Retained copy initial length differs')
         (self.dirs if directory else self.files)[path] = item
+        #Pure lexical cache only, registered after all original held acquisition
+        #checks. No observed metadata, allocation, namespace or PASS is cached.
+        if self._path_cache_enabled and type(path) is self._relative_path_type:
+            if directory:
+                if path != self.ledger.root and path.is_relative_to(self.ledger.root):
+                    self._held_directory_keys.add(self._relative_key(self.ledger.root, path))
+            else:
+                self._leaf_paths[(str(path.parent), path.name)] = path
+                self._held_file_keys.add(self._relative_key(self.ledger.root, path))
         return item
 
     def _hold_parents(self, path, create=False):
@@ -221,16 +238,35 @@ class _RetainedCopyAnchor:
             self._relative_keys[key] = value
         return value
 
+    def _cached_leaf_path(self, folder, name):
+        if (not self._path_cache_enabled or type(folder) is not self._relative_path_type
+                or type(name) is not str):
+            return folder / name  #Original evaluation before any string conversion.
+        key = (str(folder), name)
+        if key == self._ledger_leaf_key:
+            self.ledger_path_cache_hits += 1
+            return self.ledger.path
+        path = self._leaf_paths.get(key)
+        if path is None:
+            self.path_cache_misses += 1
+            self.resource.require(False, 'Unexpected or escaping retained owned leaf')
+        self.path_cache_hits += 1
+        return path
+
     def observe(self):
         # One fresh complete observation per original per-file guard. Directory
         # ancestry and closure use the genuine single-scan WalkValidation.
         self._phase()
         l, r = self.ledger, self.resource.require
         r(self.api.unit(l.root) == l.unit, 'Allocation unit drift')
-        expected_files = {self._relative_key(l.root, p) for p in self.files}
-        expected_files.add(self._relative_key(l.root, l.path))
-        expected_dirs = {'.'} | {self._relative_key(l.root, p) for p in self.dirs
-            if p != l.root and p.is_relative_to(l.root)}
+        if self._path_cache_enabled:
+            expected_files = self._held_file_keys | {self._ledger_relative_key}
+            expected_dirs = {'.'} | self._held_directory_keys
+        else:
+            expected_files = {self._relative_key(l.root, p) for p in self.files}
+            expected_files.add(self._relative_key(l.root, l.path))
+            expected_dirs = {'.'} | {self._relative_key(l.root, p) for p in self.dirs
+                if p != l.root and p.is_relative_to(l.root)}
         logical = allocated = files = 0
         directories, rows = ['.'], {}
         with self.resource.WalkValidation(l.root) as scope:
@@ -241,7 +277,7 @@ class _RetainedCopyAnchor:
                     r(self.resource.walk_path(path, scope).is_dir(), 'Owned directory type differs')
                     directories.append(self.resource.relative(l.root, path, scope))
                 for name in filenames:
-                    path = folder / name
+                    path = self._cached_leaf_path(folder, name)
                     if path == l.path:
                         # The mutable ledger keeps the exact original leaf/query path.
                         path = self.resource.walk_path(path, scope)
