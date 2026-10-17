@@ -49,6 +49,7 @@ internal static class ArtEvidenceApiChecks
         Check(scope.GetProperty("AssetContractSHA256").GetString()==root.GetProperty("assetContractSHA256").GetString()&&recipe.GetProperty("assetContractSHA256").GetString()==root.GetProperty("assetContractSHA256").GetString()&&IlHash(Path.Combine(directory,"asset-contract.json"))==root.GetProperty("assetContractSHA256").GetString(),"same actual classic asset contract");
         foreach(string field in new[]{"originalDefinitionTokensLayoutsApiResourcesPreserved","managedReferencesPreservedExceptExplicitHeraldrySeBepInEx","originalStaticInitializersAndGameNativeHooksPreserved","originalTokensLayoutsApiMetadataResourcesReferencesPreserved","originalStaticInitializersAndNativeHooksPreserved","exactInjectedAndReusedSourceVerified"})Check(scope.GetProperty(field).GetBoolean(),"required original/injected Tool preservation: "+field);
         Check(!scope.GetProperty("diagnosticTickReadiness").GetBoolean(),"no unproven tick readiness");
+        Check(Types(module.Types).Single(t=>t.FullName=="ByzantineTroopDds.ArtScopeGuard").IsNotPublic,"classic injected art scope guard is internal");
         using var original=ModuleDefinition.ReadModule(Path.Combine(stack,target),new ReaderParameters{InMemory=true});
         Check(original.Assembly.Name.Name==provider&&module.Assembly.Name.Name==original.Assembly.Name.Name,"before/after provider assembly identity");
         var union=original.AssemblyReferences.Select(r=>r.FullName).ToList();bool heraldry=provider=="ByzantineTeamHeraldry";
