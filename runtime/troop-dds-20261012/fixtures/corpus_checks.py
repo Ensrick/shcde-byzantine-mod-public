@@ -17,8 +17,11 @@ def sha(path):
 
 
 def invoke(command, log):
-    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
-    log.write_text(result.stdout + result.stderr, encoding="utf-8")
+    with log.open("wb") as output:
+        result = subprocess.run(command, creationflags=subprocess.CREATE_NO_WINDOW,
+                                stdout=output, stderr=subprocess.STDOUT)
+    result.stdout = log.read_text(encoding="utf-8", errors="replace")
+    result.stderr = ""
     if result.returncode:
         raise RuntimeError(f"Corpus exit {result.returncode}; see {log}")
 
@@ -191,8 +194,11 @@ def main():
                "-p:ProvideCommandLineArgs=true", "-p:SkipCompilerExecution=false",
                "-p:FixtureCaptureRoot=" + capture.as_posix()]
     for command, log in [(restore, host_work / "restore.log"), (compile, out / "build.log")]:
-        result = subprocess.run(command, cwd=out, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW)
-        log.write_text(result.stdout + result.stderr, encoding="utf-8")
+        with log.open("wb") as output:
+            result = subprocess.run(command, cwd=out, creationflags=subprocess.CREATE_NO_WINDOW,
+                                    stdout=output, stderr=subprocess.STDOUT)
+        result.stdout = log.read_text(encoding="utf-8", errors="replace")
+        result.stderr = ""
         if result.returncode:
             raise RuntimeError(f"Offline fixture build exit {result.returncode}; see {log}")
     compiler_capture = {}
