@@ -17,10 +17,12 @@ def sha(path):
 
 
 def run(command, out, expected=0, cwd=None):
-    result = subprocess.run([str(value) for value in command], cwd=cwd,
-                            creationflags=subprocess.CREATE_NO_WINDOW,
-                            capture_output=True, text=True, encoding="utf-8", errors="replace")
-    out.write_text(result.stdout + result.stderr, encoding="utf-8")
+    with out.open("wb") as output:
+        result = subprocess.run([str(value) for value in command], cwd=cwd,
+                                creationflags=subprocess.CREATE_NO_WINDOW,
+                                stdout=output, stderr=subprocess.STDOUT)
+    result.stdout = out.read_text(encoding="utf-8", errors="replace")
+    result.stderr = ""
     if expected is not None and result.returncode != expected:
         raise RuntimeError(f"Exit {result.returncode}: {command}; see {out}")
     return result
