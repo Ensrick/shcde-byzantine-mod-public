@@ -7,21 +7,21 @@ from xml.sax.saxutils import quoteattr
 W = Path(r"C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012")
 HERE = Path(__file__).absolute().parent
 SOURCE_ROOT = HERE.parents[3]
-ROOT = W / "root-pg2-compiler-input-capture-1"
-BUILD = W / "root-pg2-compiler-capture-build-1"
+ROOT = W / "root-pg2-compiler-input-capture-2"
+BUILD = W / "root-pg2-compiler-capture-build-2"
 SDK = Path(r"C:\Program Files\dotnet\sdk\9.0.311")
 HOST = Path(r"C:\Program Files\dotnet\dotnet.exe")
 TARGET = HERE / "CaptureCompilerInputs.targets"
-TARGET_SHA = "5ef69d8ae2280187b4b425555354b06044c09f557907d345f84bf5e431a635be"
+TARGET_SHA = "1abfe2db77ccc9e477fbfa6ba51edb2783f7a76b75abc84d08a1cf0614a84a59"
 CAPTURE_PLAN = TARGET.parent / "ROOT_CAPTURE_PLAN_DATA.json"
-CAPTURE_PLAN_SHA = "e7b2b741eb6ee703195fcdd4a1d33d5c0fce6dfdf3f1739b8b0d74424c73375d"
+CAPTURE_PLAN_SHA = "fb87e68d486079d5f79db3af0e865362dce003f65cadb7485b1aa2412a4ca817"
 ANALYZER_TARGET = SOURCE_ROOT / "tools/abi/ParityGate/ParityGateCaptureNoAnalyzers.targets"
 ANALYZER_SHA = "dccf897fb1eec03a8cecded1f7218b2e7c65a4ce48b078423fa7a33dfb8a98ea"
 PG_COMMIT = "f292413746c0bc67fd60d6bb782f0d3daed00b5d"
 PG_PROJECT = "tools/abi/ParityGate/ParityGate.csproj"
 PG_SOURCES = {'tools/abi/ParityGate/ParityGate.csproj': 'fbc0d82cf389170a8d5a3a146c815ceaaeb672719608f44c5719cbc8e0a19f83', 'tools/abi/ParityGate/Program.cs': '2370f06f772265121d4b11617cbf086bc6e9128ac6747c3641ef30410be06f14', 'tools/abi/ParityGate/src/Allowlist.cs': '0ca0482ab48a09e4a69389ff636629296843340603a56bfe90e4f686d0c3cc00', 'tools/abi/ParityGate/src/Compare.cs': '0de414ac4a365bf49f7b72806f73383f36ad09b5909ed5b8a5a28560696321a9', 'tools/abi/ParityGate/src/Decompile.cs': 'cdb2d8a47e0e39acdbffffeb6af16fe133b9931b011f9de56dbeb1b12b04df13', 'tools/abi/ParityGate/src/Il.cs': '2d2f26d32171e6516b8ac82db40ae6041dc994c13d47c9f44c30264f722f3b17', 'tools/abi/ParityGate/src/Inventory.cs': '3bec3974910a9a0df902daf966ed28b189dd5701c348397e8d5925daf55b871f', 'tools/abi/ParityGate/src/InventoryJson.cs': '6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834', 'tools/abi/ParityGate/src/Metadata.cs': '164d773defb81fd525295a93ce0482458d494e00ece73317ecd0ec6302436245', 'tools/abi/ParityGate/src/Naming.cs': 'ee1c2d2878b4d76e6f2524921ba5569a3a2916d6cb0f2aa3407688ed6d36c1a7', 'tools/abi/ParityGate/src/Render.cs': 'dd049fb0b317660855aefac71c5d26a48810ffc709d86a41e4f53d0bfb5acbed', 'tools/abi/ParityGate/src/StackShape.cs': '9cb12b563e2612b458a7c02c156b7ad8f72b3745fac4406bf9939bcccff93253', 'tools/abi/ParityGate/src/TextDiff.cs': 'd450e03ea783de885eaf8ee0c1df926d57226fa45a595381792b5f453650bcc4'}
 PG_SOURCE_BYTES = {'tools/abi/ParityGate/ParityGate.csproj': 952, 'tools/abi/ParityGate/Program.cs': 19525, 'tools/abi/ParityGate/src/Allowlist.cs': 40099, 'tools/abi/ParityGate/src/Compare.cs': 10955, 'tools/abi/ParityGate/src/Decompile.cs': 5954, 'tools/abi/ParityGate/src/Il.cs': 8251, 'tools/abi/ParityGate/src/Inventory.cs': 13327, 'tools/abi/ParityGate/src/InventoryJson.cs': 2508, 'tools/abi/ParityGate/src/Metadata.cs': 8454, 'tools/abi/ParityGate/src/Naming.cs': 18134, 'tools/abi/ParityGate/src/Render.cs': 13937, 'tools/abi/ParityGate/src/StackShape.cs': 32248, 'tools/abi/ParityGate/src/TextDiff.cs': 5731}
-KERNEL = SOURCE_ROOT / "runtime/troop-dds-20261012/release/transaction.py"
+KERNEL = HERE / "capture_kernel.py"
 KERNEL_SHA = "21728ea59be51d2697e63891c1889abcf26d74d2297b2301bb706a1f6f60de79"
 MAX_ITEMS, MAX_SIDECAR, MAX_PP, MAX_LOG = 4096, 2**21, 2**24, 2**18
 
@@ -361,6 +361,30 @@ def absolute(value, cwd):
     return safe(p if p.is_absolute() else cwd / p)
 
 
+
+def quoted_generated_embed_rows(arguments,cwd):
+    # The one observed SDK /embed file has a comma in its filename. Preserve
+    # quote evidence per raw token; never infer it after Windows tokenization.
+    generated=BUILD/'obj/Release/net9.0/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs'
+    raw_words=[];quoted=[];ordinary_count=0
+    for row in arguments:
+        words=windows_words(row);position=len(raw_words);raw_words.extend(words)
+        need(len(raw_words)<=MAX_ITEMS,'Raw argument count bound')
+        if len(words)!=1:
+            continue
+        word=words[0]
+        if word and not word.startswith(('/','-','@')) and absolute(word,cwd)==generated:
+            ordinary_count+=1
+        if row.startswith('/embed:"') and row.endswith('"') and row.count('"')==2:
+            value=row[len('/embed:"'):-1]
+            if words==['/embed:'+value] and absolute(value,cwd)==generated and generated.name=='.NETCoreApp,Version=v9.0.AssemblyAttributes.cs':
+                quoted.append(position)
+    # This fixed exception never authorizes RSP-derived tokens, unquoted copies,
+    # duplicate embeds or a file not also present once as an ordinary source.
+    allowed=set(quoted) if len(quoted)==1 and ordinary_count==1 and not any(x.startswith('@') for x in raw_words) else set()
+    return raw_words,allowed
+
+
 def compiler_inputs(arguments, cwd):
     files, outputs, analyzers, seen_rsp = set(), set(), [], set()
     def expand(words, depth):
@@ -379,7 +403,8 @@ def compiler_inputs(arguments, cwd):
                 result.append(word)
             need(len(result) <= MAX_ITEMS, 'Expanded args exceed4096')
         return result
-    flattened = expand([v for item in arguments for v in windows_words(item)], 0)
+    raw_words,quoted_generated=quoted_generated_embed_rows(arguments,cwd)
+    flattened = expand(raw_words, 0)
     file_switches = {'reference','r','link','l','addmodule','resource','res','linkresource',
                      'analyzer','a','additionalfile','additionalfiles','analyzerconfig','embed',
                      'ruleset','keyfile','win32res','win32icon','win32manifest','sourcelink','appconfig'}
@@ -395,7 +420,7 @@ def compiler_inputs(arguments, cwd):
                       'pathmap','features','subsystemversion','filealign','baseaddress',
                       'main','m','moduleassemblyname','modulename','instrument','preferreduilang'}
     no_config = False
-    for word in flattened:
+    for position,word in enumerate(flattened):
         if word.lower() in ('/noconfig','-noconfig'):
             no_config = True
         if not word.startswith(('/', '-')):
@@ -406,10 +431,16 @@ def compiler_inputs(arguments, cwd):
             # Only unambiguous one-file forms are admitted. Alias references may
             # have one alias prefix. Comma resource metadata is not a file path.
             if name in ('reference','r','link','l') and '=' in value:
-                value = value.split('=',1)[1]
+                alias,separator,operand=value.partition('=')
+                need(value.count('=')==1 and bool(operand) and
+                     re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',alias) is not None,
+                     'Only one plain ASCII reference alias with a file is admitted')
+                value=operand
             if name in ('resource','res','linkresource'):
                 value = value.split(',',1)[0]
-            need(';' not in value and (',' not in value), 'Ambiguous multi-file operand requires root parser revision')
+            one_prepared_embed=name=='embed' and position in quoted_generated
+            need(';' not in value and (',' not in value or one_prepared_embed),
+                 'Ambiguous multi-file operand requires root parser revision')
             p = absolute(value, cwd); files.add(p)
             if name in ('analyzer','a'):
                 analyzers.append(str(p))
@@ -605,7 +636,7 @@ def main():
                     {'path':str(ANALYZER_TARGET),'sha256':ANALYZER_SHA,'bytes':1516},
                     {'path':str(TARGET),'sha256':TARGET_SHA,'bytes':2627},ref(args.approval)):
             held.add(Path(row['path']),row)
-        held.add(CAPTURE_PLAN,{'path':str(CAPTURE_PLAN),'sha256':CAPTURE_PLAN_SHA,'bytes':7985})
+        held.add(CAPTURE_PLAN,{'path':str(CAPTURE_PLAN),'sha256':CAPTURE_PLAN_SHA,'bytes':8542})
         for name,path in recipe['sourcePaths'].items():
             held.add(Path(path),{'path':path,'sha256':PG_SOURCES[name],'bytes':PG_SOURCE_BYTES[name]})
         record['phaseCwd']=str(cwd);record['projectRecipe']=approval['projectRecipe']

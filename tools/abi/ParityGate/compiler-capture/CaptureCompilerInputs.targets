@@ -1,6 +1,6 @@
 <Project>
   <Target Name="DdsCaptureBefore" BeforeTargets="CoreCompile" Condition="'$(DdsCaptureRoot)' != ''">
-    <Error Condition="'$(DdsCaptureRoot)' != 'C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012\root-pg2-compiler-input-capture-1' Or !Exists('$(DdsCaptureRoot)')" Text="Fixed existing owned capture root required." />
+    <Error Condition="'$(DdsCaptureRoot)' != 'C:\Users\danjo\source\repos\shcde-byzantine-mod\_work\bc7-dds-20261012\root-pg2-compiler-input-capture-2' Or !Exists('$(DdsCaptureRoot)')" Text="Fixed existing owned capture root required." />
     <Error Condition="'$(DdsCaptureTag)' != 'capture' And '$(DdsCaptureTag)' != 'build1' And '$(DdsCaptureTag)' != 'build2'" Text="Unknown capture tag." />
     <Error Condition="'$(ProvideCommandLineArgs)' != 'true'" Text="ProvideCommandLineArgs=true required." />
     <Error Condition="'$(NETCoreSdkVersion)' != '9.0.311'" Text="Reviewed SDK9.0.311 required." />
