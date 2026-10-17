@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-16",
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED whole-arm overhead body review; author verdict pending",
+  "candidate": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\inspection_precloth.blend",
+  "candidate_sha256": "f596a2ea81711d9c3f8cdf9972c49b54d89f7b0ccc5bb0aac01edd44261debb1",
+  "source": "D:\\CodexPreservedAssets\\20261015\\hospitaller-deep-thrust-r35-project\\body_t\\inspection_precloth.blend",
+  "source_sha256": "8cdaa32ca45b73bde9d4396b5f4c804690b83897118c0c78cf6bdb504db3de54",
+  "rejected_r36_sha256": "d21e789dd89a21903bf5c61db18abca4d7baf968f162e4043c03dc1b7f68cf0b",
+  "original_human_reference": "KayKit CC0 1H_Melee_Attack_Chop original overview re-inspected; qualitative, not adult donor fidelity.",
+  "evidence": {
+    "recipe": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\recipe.json",
+      "sha256": "916fb8e89ee88375db307f29b4bc7c62bd7bd8a917ceea14722ea89184fe781a"
+    },
+    "audit_motion": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\audit_motion.json",
+      "sha256": "493afecb2e9dac5c1a29c501b8db910cc20ff62bf3d747477066b823d2b1a225"
+    },
+    "audit_protection": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\audit_protection.json",
+      "sha256": "713891ce3c49216faa475d39067c6ba2b81ade3477f6643fc1c064b99f241982"
+    },
+    "audit_dense": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\audit_dense.json",
+      "sha256": "6663af558800cb5224b3c0ba89a9d9a1bef122600e4cda69d86c3af4cef0898c"
+    },
+    "regression": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\regression.json",
+      "sha256": "398df02ae52c40630c8227828b30591435704f4884f753b106b53d0015a7fe51"
+    },
+    "review_readback": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\review_readback.json",
+      "sha256": "d8ee5a94313bc537cc5c71140e481e8fdaededc33660fd2900d06198a6a92957"
+    },
+    "render_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\render_review.json",
+      "sha256": "b8a213c2851d6d58bad53b6549fa2dc19083ea5e59a568681e281bb1ea3bf555"
+    },
+    "media_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\media_review.json",
+      "sha256": "147f1554a408cdd6837ecc0b487697aeebde43a1d16af078dc1f70c769db1d29"
+    },
+    "sheets_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\sheets_review.json",
+      "sha256": "8df6279d2043eba5eb27d2657705bc03b6e72516d171562c9a2f7e4085a119e3"
+    },
+    "comparison_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\comparison_review.json",
+      "sha256": "914020f82cbad2d51a084a7ce3d18d4e92e7d74db5f58c1a5760a07b0e77c3f5"
+    }
+  },
+  "whole_arm": {
+    "passed": true,
+    "upper_arm_endpoint_sweep_degrees": 131.0000173406623,
+    "upper_arm_direction_path_degrees": 157.20346175681635,
+    "shoulder_relative_elbow_drop": 1.1196441650390625,
+    "finish_elbow_relative_z": -0.5458376407623291,
+    "blade_sweep_degrees": 164.99999252865018,
+    "scope": "Action-specific whole-arm contribution diagnostic, not anatomy/contacts/timing/author approval."
+  },
+  "equipped_samples": 305,
+  "equipped_contact_failures": 0,
+  "dense_joint_samples": 609,
+  "native_negative_fixtures": 3,
+  "classifier_only_negative_fixtures": 3,
+  "maximum_half_frame_degrees": 14.004946869500658,
+  "maximum_mount_error": 3.814697265625e-06,
+  "source_foot_error": 0.0,
+  "protected_raw_error": 0.0,
+  "ready_world_return_error": 0.0,
+  "media": [
+    {
+      "path": "C:\\CodexArtReviews\\hospitaller-whole-arm-r37\\overhead_bare.gif",
+      "sha256": "80f9d4a4b9194d3e6e7146c7d049254f8574b5e62f48fbf3c00d68e40cf03eac"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\hospitaller-whole-arm-r37\\comparison.gif",
+      "sha256": "ed39d660b024c6fd395c293d1317e7128f738cb0deaf753ef04fb3f0c4945aca"
+    }
+  ],
+  "inspected": "All six39-frame native RGB chronological sheets and selected raised/mid/finish equipment frames; single-agent self-review, not full-speed playback.",
+  "open": [
+    "Author motion/elbow/effort/timing verdict",
+    "Fresh baked cloak/mantle",
+    "Other shield/cosmetic fits",
+    "Action joins/full bank/export/game"
+  ],
+  "no_changes": [
+    "Original grip, fingers, equipment, materials, rest skeleton and native bounds",
+    "Approved R35 action/source",
+    "Runtime/install/Steam/desktop/Downloads"
+  ],
+  "storage": "Retention and0.5GiB Check passed; verified raw render/composite trees removed using checked literal paths; editable scene/recipes/audits outside disposable roots."
+}
