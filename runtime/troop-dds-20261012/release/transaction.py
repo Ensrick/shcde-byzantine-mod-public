@@ -1809,6 +1809,9 @@ def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bin
                 or admission.get('sourceFiles') != wanted['sourceFiles']):
             raise RuntimeError('Actual compiler capture reconciliation not admitted')
         derived_scope = admit_scope(scope, row, wanted, recipe, source_bindings, document)
+        if (recipe.get('scopeAdmission', {}).get('currentCompilerInputClosure') is not None
+                and derived_scope.get('actualCompilerSourceCommit') != receipt['sourceCommit']):
+            raise RuntimeError('Actual compiler source commit differs from source-build receipt')
         actual_scope_admission = document(row['sourceScopeAdmission'])
         expected_scope_admission = {
             'schema': 'troop_dds_owning_source_scope_admission/1',

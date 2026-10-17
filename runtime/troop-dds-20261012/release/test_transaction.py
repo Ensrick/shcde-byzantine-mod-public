@@ -279,6 +279,15 @@ def fixture(root, number):
                        (t.REL + '/conversion/mask_channels.py', b'Nondeployable supplemental source binding fixture')):
         put(stage / 'src', path, data)
         bindings[path] = {'blobSHA256': t.sha(stage / 'src' / path), 'exportSHA256': t.sha(stage / 'src' / path)}
+    # Exercise the actual complete loader membership gate with real tiny-file
+    # hashes. These explicitly synthetic source files are never compiled.
+    for path in sorted(t.loader_source_paths()):
+        target = stage / 'src' / path
+        if not target.exists():
+            data = (Path(t.__file__).read_bytes() if path == t.REL + '/release/transaction.py'
+                    else b'Nondeployable complete loader input fixture')
+            put(stage / 'src', path, data)
+        bindings[path] = {'blobSHA256': t.sha(target), 'exportSHA256': t.sha(target)}
     def evidence_file(path, value):
         t.write(stage / path, value)
         return {'source': path, 'sha256': t.sha(stage / path)}
@@ -326,14 +335,14 @@ def fixture(root, number):
     transform = evidence_file('evidence/transform.json', {
         'schema': 'troop_dds_transform_release/1', 'mode': 'build', 'deployable': True,
         'baselineIndexSHA256': t.sha(base / 'index.json'), 'assetContractSHA256': t.sha(stage / 'mapping.json'),
-        'sourceHashes': {path: row['exportSHA256'] for path, row in bindings.items()
-                         if path.endswith('/FastHash.cs') or (path.endswith('/Fixture.cs') and
-                             any('/' + prefix + '/' in path for prefix in ('transform', 'loader')))}, 'providers': providers})
+        'sourceHashes': {path: bindings[path]['exportSHA256'] for path in sorted(t.loader_source_paths())},
+        'providers': providers})
     adapter = evidence_file('evidence/adapter.json', {
         'schema': 'troop_dds_loader_checks/1', 'passed': True, 'actual_helper_source_compiled': True,
         'exact_se_reference_compile': True, 'source_adapter_fixture': True, 'installed_transform_coverage': False,
-        'stack': {'se_sha256': protected[se]}, 'inputs': {'Fixture.cs': bindings[t.REL + '/loader/Fixture.cs']['exportSHA256'],
-                                                      'README.md': bindings[t.REL + '/loader/README.md']['exportSHA256']},
+        'stack': {'se_sha256': protected[se]},
+        'inputs': {path[len(t.REL + '/loader/'):]: row['exportSHA256'] for path, row in bindings.items()
+                   if path.startswith(t.REL + '/loader/')},
         'deferred_art_source_sha256': bindings['runtime/startup-art-20261012/DeferredArt.cs']['exportSHA256'],
         'fast_hash_source_sha256': bindings['runtime/startup-hash-20261012/FastHash.cs']['exportSHA256']})
     entrypoints = evidence_file('evidence/entrypoints/receipt.json', {
@@ -1811,6 +1820,12 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
     mask['bindings']['committedCensus']['sha256'] = t.hashlib.sha256(exports[census_source]).hexdigest()
     t.write(stage / 'evidence/mask-channels/crlf-receipt.json', mask)
     inputs['maskChannels'] = pin(stage / 'evidence/mask-channels/crlf-receipt.json')
+    # The real complete loader gate now binds generated design JSON as well.
+    # Rebind this explicit fixture receipt to the actual CRLF export bytes.
+    release['sourceHashes'] = {path: t.hashlib.sha256(exports[path]).hexdigest()
+                               for path in sorted(t.loader_source_paths())}
+    t.write(transform / 'crlf-receipt.json', release)
+    inputs['transform'] = pin(transform / 'crlf-receipt.json')
     t.write(case / 'crlf-inputs.json', inputs)
     crlf = builder.prepare(private_repo, case / 'crlf-inputs.json', case / 'crlf-stage')
     assert crlf['sourceBindings'][census_source] == {'blobSHA256': t.hashlib.sha256(blob).hexdigest(),

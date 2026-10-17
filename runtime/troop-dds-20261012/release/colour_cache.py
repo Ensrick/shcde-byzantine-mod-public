@@ -174,6 +174,14 @@ def _index(root, binding):
         host = value['consumerSources']['transaction']
         require((host['sha256'], host['bytes']) == _BOOTSTRAP_TRANSACTION,
             'executed bootstrap transaction bytes differ from pinned consumer')
+    source_copies = value['sourceExportCopies']
+    require(set(source_copies) == {name for name, row in value['namedInputs'].items()
+        if row['basis'] == 'source-export'}, 'historical source-export storage membership differs')
+    for name, stored in source_copies.items():
+        row = value['namedInputs'][name]
+        require(stored == {'source': PREFIX + '/source-export/' + row['sha256'] + '-' + str(row['bytes']) + '.bin',
+            'sha256': row['sha256'], 'bytes': row['bytes']}, 'historical source-export storage identity differs')
+        t.codec_ref(Path(root), stored)
     for sha, entry in value['entries'].items():
         row = entry['row']
         require(entry['sourceSHA256'] == row['oldSHA256'] == sha
@@ -200,11 +208,22 @@ def _index(root, binding):
     return value
 
 
-def _paths(root, baseline, inputs, source_root=None):
+def _paths(root, baseline, inputs, source_root=None, source_copies=None):
     roots = {'proof-evidence': Path(root), 'baseline-art': Path(baseline) / 'art',
         'baseline-index': Path(baseline),
         'source-export': Path(source_root) if source_root else Path(root) / 'src'}
-    return {name: t.codec_ref(roots[row['basis']], row) for name, row in inputs.items()}
+    result = {}
+    for name, row in inputs.items():
+        bound = (source_copies or {}).get(name)
+        try:
+            result[name] = t.codec_ref(Path(root), bound) if bound is not None else t.codec_ref(roots[row['basis']], row)
+        except RuntimeError as error:
+            raise RuntimeError('Colour cache input ' + name + ' basis=' + row['basis']
+                + ' source=' + row['source'] + ' expectedSHA=' + row['sha256']
+                + ' expectedBytes=' + str(row['bytes']) + ' resolvedPath='
+                + str(Path(root) / bound['source'] if bound is not None else roots[row['basis']] / row['source'])
+                + ': ' + str(error)) from error
+    return result
 
 
 def _source_authority(g, evidence, proof, recipe):
@@ -227,6 +246,11 @@ def _source_authority(g, evidence, proof, recipe):
         and export.get('sourceCommit') == SOURCE_COMMIT
         and all(export['sourceBindings'].get(t.REL + '/conversion/' + name) == pin
             for name, pin in SOURCE_BINDINGS.items()), 'historical raw export receipt differs')
+    encoder_pin = evidence.inputs[evidence.generic['encoderPin']]
+    require(encoder_pin['basis'] == 'source-export'
+        and encoder_pin['source'] == t.REL + '/conversion/encoder-pin.json'
+        and encoder_pin['sha256'] == export['sourceBindings'].get(encoder_pin['source']),
+        'historical encoder pin differs from its original raw export')
     codec = evidence.named(names['block_codec.py'])
     require(proof['codecIdentity'] == {'rawSHA256': SOURCE_BINDINGS['block_codec.py'],
         'originalNormalizedLFSHA256': hashlib.sha256(codec.read_bytes().replace(b'\r\n', b'\n')).hexdigest()}
@@ -325,7 +349,7 @@ def _replay(g, evidence, proof, item, initial, mapping, resource, target):
 def _verify(root, baseline, index, mapping, *, source_root=None, markers=True):
     g = _guard()
     _join(index, mapping['files'], markers)
-    all_paths = _paths(root, baseline, index['namedInputs'], source_root)
+    all_paths = _paths(root, baseline, index['namedInputs'], source_root, index['sourceExportCopies'])
     checkpoint = t.codec_read(all_paths[index['refs']['checkpoint']])
     require(t.codec_stamp(all_paths[index['refs']['checkpoint']], CHECKPOINT_SHA256), 'checkpoint raw pin differs')
     t.codec_stamp(all_paths[index['refs']['artInventory']], ART_INVENTORY_SHA256)
@@ -378,6 +402,7 @@ def _collect(root, binding, mapping):
     _join(index, mapping['files'], markers=True)
     artifacts = {INDEX_SOURCE: {'path': t.codec_ref(root, binding), **binding}}
     rows = [r for r in index['namedInputs'].values() if r['basis'] == 'proof-evidence']
+    rows += list(index['sourceExportCopies'].values())
     rows += [e['candidate'] for e in index['entries'].values()]
     for row in rows:
         require(row['source'].startswith(PREFIX + '/'), 'cache artifact escapes owned subtree')
@@ -517,7 +542,7 @@ def _page_capsule(g, state, resource, proof, refs):
     return paths, inputs, package
 
 
-def _prepare(spec_path, output):
+def _prepare(spec_path, output, reuse_failed_path=None):
     """Return a pending index; publication waits for actual immutable closure."""
     t.codec_stamp(Path(spec_path))
     spec = t.codec_read(Path(spec_path))
@@ -526,7 +551,54 @@ def _prepare(spec_path, output):
     budget = spec['maximumAdditionalBytes']
     require(type(budget) is int and 0 < budget <= 1024 ** 4, 'explicit bounded cache storage budget required')
     output = Path(output).resolve()
-    require(not output.exists() and output.parent.is_dir(), 'cache output must be fresh with an existing parent')
+    require(output.parent.is_dir() and (not output.exists() if reuse_failed_path is None else output.is_dir()),
+        'fresh cache output or explicitly qualified failed preparation required')
+    recovery = None
+    if reuse_failed_path is not None:
+        t.codec_stamp(Path(reuse_failed_path))
+        recovery = t.codec_read(Path(reuse_failed_path))
+        require(recovery.get('schema') == 'troop_dds_colour_cache_failed_prepare_recovery/1'
+            and recovery.get('approvedByRoot') is True, 'exact Root failed-preparation recovery required')
+        require(set(recovery['refs']) == {'execution', 'stderr', 'helper', 'transaction', 'sourceExport', 'args', 'spec'},
+            'complete original failed-preparation references required')
+        recovered_refs = {}
+        for name, row in recovery['refs'].items():
+            require(set(row) == {'path', 'sha256', 'bytes'}, 'exact original failure raw reference required')
+            path = Path(row['path']).resolve()
+            t.codec_stamp(path, row['sha256'], row['bytes'])
+            recovered_refs[name] = path
+        failed = t.codec_read(recovered_refs['execution'])
+        audit, popen = failed['handleAudit'], failed['popenClose']
+        require(failed.get('schema') == 'root_direct_entry_contained_execution/1' and failed.get('passed') is False
+            and type(failed.get('exitCode')) is int and failed['exitCode'] == 1
+            and failed.get('ownedJobActiveZero') is True and failed.get('cleanupErrors') == []
+            and failed.get('logErrors') == [] and failed.get('logsExceeded') is False
+            and failed.get('declaredInputsStableBeforeAndAfter') is True
+            and audit.get('passed') is True and audit.get('closureComplete') is True
+            and audit.get('recordingFailed') is False and audit.get('errors') == []
+            and audit['acquiredCount'] == audit['closedCount'] == audit['closeAttemptCount']
+            and len(audit['rawCloseHandleResults']) == audit['acquiredCount']
+            and all(type(v) is int and v == 1 for v in audit['rawCloseHandleResults'])
+            and popen.get('passed') is True and type(popen.get('rawCloseHandleResult')) is int
+            and popen['rawCloseHandleResult'] == 1, 'original failed execution did not close safely')
+        old_export = t.codec_read(recovered_refs['sourceExport'])
+        require(recovered_refs['helper'] == Path(old_export['export']).resolve() / HELPER_SOURCE
+            and old_export['sourceBindings'][HELPER_SOURCE] == recovery['refs']['helper']['sha256']
+            and recovered_refs['transaction'] == recovered_refs['helper'].with_name('transaction.py')
+            and old_export['sourceBindings'][t.REL + '/release/transaction.py'] == recovery['refs']['transaction']['sha256']
+            and failed['sourceCommit'] == old_export['sourceCommit'] and failed['entryRelative'] == HELPER_SOURCE,
+            'original genuine failed helper/host export differs')
+        require(recovered_refs['spec'] == Path(spec_path).resolve()
+            and failed['sourceManifest'] == {key: recovery['refs']['sourceExport'][key] for key in ('path', 'sha256')}
+            and failed['argsJSON'] == {key: recovery['refs']['args'][key] for key in ('path', 'sha256')},
+            'original failed preparation binding differs')
+        arguments = t.codec_read(recovered_refs['args'])
+        require(len(arguments) == 5 and arguments[:2] == ['prepare', '--spec'] and arguments[3] == '--out'
+            and Path(arguments[2]).resolve() == Path(spec_path).resolve()
+            and Path(arguments[4]).resolve() == output, 'original failed preparation argv differs')
+        require('Codec bound file length differs before hashing' in recovered_refs['stderr'].read_text(encoding='utf-8')
+            and not (output / INDEX_SOURCE).exists()
+            and not (output / (PREFIX + '/index.pending.json')).exists(), 'only the preserved pre-index portability failure is reusable')
     refs, captured = {}, {}
     for name, row in spec['refs'].items():
         require(set(row) == {'path', 'sha256', 'bytes'}, 'exact Root path/hash/bytes ref required')
@@ -597,7 +669,8 @@ def _prepare(spec_path, output):
     resource = parser.batch_resource_prefix_ledger(proxy, refs['ledger'], recipe,
         bindings, bounds, scopes, cutoffBytes=CUTOFF_BYTES, cutoffSHA256=CUTOFF_SHA256)
     portable = _module(Path(__file__).with_name('continuation_portable_capsule.py'))
-    global_inputs, declarations, entries = {}, {}, {}
+    global_inputs, declarations, entries, source_copies = {}, {}, {}, {}
+    supplementary = set()
     def add(path, pin=None, length=None):
         path = Path(path).resolve()
         identity = t.codec_stamp(path, pin, length)
@@ -608,6 +681,12 @@ def _prepare(spec_path, output):
         return role
     ref_roles = {name: add(path, captured[name]['sha256'], captured[name]['bytes']) for name, path in refs.items()}
     ref_roles['preparationSpec'] = add(Path(spec_path))
+    if recovery is not None:
+        recovery_roles = {name: add(path, recovery['refs'][name]['sha256'], recovery['refs'][name]['bytes'])
+            for name, path in recovered_refs.items()}
+        recovery_roles['recoveryBinding'] = add(Path(reuse_failed_path))
+        supplementary.update(global_inputs[name]['source'] for name in recovery_roles.values()
+            if name != ref_roles['preparationSpec'])
     for sha, row in rows.items():
         proof = proofs[sha]
         needed = {row['source'], *(a['context']['frameContext']['table'] for a in proof['aliases'])}
@@ -632,6 +711,16 @@ def _prepare(spec_path, output):
             role = rename[name]
             require(role not in global_inputs or global_inputs[role] == descriptor, 'input identity collision')
             global_inputs[role] = descriptor
+            if descriptor['basis'] == 'source-export':
+                stored = {'source': PREFIX + '/source-export/' + descriptor['sha256'] + '-' + str(descriptor['bytes']) + '.bin',
+                    'sha256': descriptor['sha256'], 'bytes': descriptor['bytes']}
+                require(role not in source_copies or source_copies[role] == stored, 'historical source storage collision')
+                source_copies[role] = stored
+                declaration = {'path': raw_paths[name], **stored}
+                require(stored['source'] not in declarations or declarations[stored['source']] == declaration,
+                    'historical source copy collision')
+                declarations[stored['source']] = declaration
+                supplementary.add(stored['source'])
         for declaration in copies:
             prior = declarations.setdefault(declaration['source'], declaration)
             require(prior == declaration, 'portable copy collision')
@@ -654,12 +743,37 @@ def _prepare(spec_path, output):
         for row in declarations.values()) + len(directories) * unit + 65 * unit
     reserve = max(20 * 1024 ** 3, recipe['diskPolicy']['reserveBytes'])
     require(planned <= budget, 'conservative allocated cache output exceeds explicit budget')
-    t.ensure_space(output.parent, planned, 'colour cache complete output', reserve_bytes=reserve)
-    output.mkdir()
+    if recovery is None:
+        t.ensure_space(output.parent, planned, 'colour cache complete output', reserve_bytes=reserve)
+        output.mkdir()
+    else:
+        observed_files, observed_dirs = set(), set()
+        for path in output.rglob('*'):
+            path = t.canonical_absolute(path)
+            relative = path.relative_to(output).as_posix()
+            if path.is_dir():
+                observed_dirs.add(relative)
+            else:
+                require(path.is_file(), 'failed cache contains a nonordinary path: ' + relative)
+                observed_files.add(relative)
+        require(observed_files == set(declarations) - supplementary
+            and observed_dirs <= directories, 'failed cache file/directory membership differs from rederived original declarations')
+        for target in sorted(observed_files):
+            row = declarations[target]
+            try:
+                t.codec_stamp(t.secure(output, target), row['sha256'], row['bytes'])
+            except RuntimeError as error:
+                raise RuntimeError('Failed cache reuse ' + target + ': ' + str(error)) from error
+        additional = sum(max(unit, ((declarations[target]['bytes'] + unit - 1) // unit) * unit)
+            for target in supplementary) + len(directories - observed_dirs) * unit + 65 * unit
+        t.ensure_space(output, additional, 'colour cache recovery new sidecars/index only', reserve_bytes=reserve)
     for target, declaration in sorted(declarations.items()):
         source = Path(declaration['path'])
         t.codec_stamp(source, declaration['sha256'], declaration['bytes'])
         destination = t.secure(output, target)
+        if recovery is not None and destination.exists():
+            t.codec_stamp(destination, declaration['sha256'], declaration['bytes'])
+            continue
         allocated = max(unit, ((declaration['bytes'] + unit - 1) // unit) * unit)
         t.ensure_space(output, allocated + unit, 'colour cache immutable copy', reserve_bytes=reserve)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -678,9 +792,13 @@ def _prepare(spec_path, output):
         'helperSource': {'source': HELPER_SOURCE, 'sha256': own[0], 'bytes': own[1]},
         'consumerSources': consumers,
         'historicalWholeRunAccepted': False, 'historicalPrefixAccepted': False,
-        'refs': ref_roles, 'namedInputs': global_inputs, 'entries': entries,
+        'refs': ref_roles, 'namedInputs': global_inputs, 'entries': entries, 'sourceExportCopies': source_copies,
         'diskBudget': {'maximumAdditionalBytes': budget, 'conservativeAllocatedBytes': planned,
             'allocationAccountingUnitBytes': unit, 'reserveBytes': reserve}}
+    if recovery is not None:
+        index['recoveredFailedPreparation'] = {'refs': recovery_roles, 'oldExecutionAcceptedAsSuccess': False,
+            'existingPayloadsRehashed': len(observed_files), 'payloadCopiesRepeated': 0,
+            'conservativeAdditionalAllocatedBytes': additional}
     results = _verify(output, baseline, index, checkpoint, source_root=Path(__file__).resolve().parents[3], markers=False)
     index['nativeReplay'] = {'passed': True, 'pageCount': len(results),
         'frameVisits': sum(row['frameVisits'] for row in results.values()),
@@ -694,11 +812,11 @@ def _prepare(spec_path, output):
     return path, {'source': INDEX_SOURCE, 'sha256': pin[0], 'bytes': pin[1]}
 
 
-def prepare(spec_path, output):
+def prepare(spec_path, output, *, reuse_failed_path=None):
     """Publish only after the real read-sharing closure has successfully closed."""
     require(t._codec_closure is None, 'prepare must own its publication closure')
     with t.codec_immutable_closure():
-        pending, binding = _prepare(spec_path, output)
+        pending, binding = _prepare(spec_path, output, reuse_failed_path)
     target = t.secure(Path(output).resolve(), INDEX_SOURCE)
     require(not target.exists(), 'cache index publication would overwrite a file')
     pending.replace(target)
@@ -712,8 +830,9 @@ def main():
     command = commands.add_parser('prepare')
     command.add_argument('--spec', required=True)
     command.add_argument('--out', required=True)
+    command.add_argument('--reuse-failed-preparation')
     args = parser.parse_args()
-    print(json.dumps(prepare(args.spec, args.out), sort_keys=True))
+    print(json.dumps(prepare(args.spec, args.out, reuse_failed_path=args.reuse_failed_preparation), sort_keys=True))
 
 
 if __name__ == '__main__':

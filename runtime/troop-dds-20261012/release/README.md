@@ -289,10 +289,22 @@ these fixtures.
 `test_transaction.py --canonical-headers` additionally compares the actual
 frozen original and corrected readers against all 983 mapped canonical headers.
 It binds their source hashes, the exact partial-map hash, every header hash and
-stable file size/mtime before and after. This is an original RED/corrected GREEN
+stable file size/mtime before and after. Legacy mappings retain the original
+unused-depth RED control. Canonical R/G mappings authenticate the committed
+policy plus `--mask-shader-proof`, and count baseline colour PASS and opaque3
+mask RED separately before requiring all corrected headers GREEN. This is a
 header inventory, not full payload verification or runtime acceptance. The mode
 requires `--original-reader`, `--candidate-reader`, `--mapping`, `--art`,
 `--map-sha` and a fresh private `--out`; it never modifies canonical art.
+
+The 49-colour cache retains historical source-export identities separately from
+its current consumer sources. Exact fitter and encoder-pin bytes travel as
+portable evidence sidecars. A failed preparation with no published index may be
+reused only with `--reuse-failed-preparation` and a Root-approved closed-failure
+binding, using the unchanged original `--spec`. Recovery re-derives the complete
+file map, hashes every existing copy, rejects missing or extra files, adds only
+new sidecars/evidence, and runs the full native49 replay before publication.
+It never accepts the interrupted whole run or a historical prefix.
 
 ## Remaining gates
 
