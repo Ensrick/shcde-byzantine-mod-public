@@ -1,0 +1,57 @@
+{
+  "schema": "sanitized_official_se_install_evidence/1",
+  "state": "INSTALLED_AUTHOR_RUNTIME_ACCEPTANCE_PENDING",
+  "installedAtUtc": "2026-10-17T18:20:15.6895374Z",
+  "version": "2.14.2",
+  "previousVersion": "2.14.1.0",
+  "officialRelease": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.2",
+  "officialSourceCommit": "10628df85cd432184742a50a1dee3969a66cf89e",
+  "officialArchiveSHA256": "4b5dc30912c2b063a3fe568e64a2fc6d0ae2c6154520403e622d4e4c8af6ff65",
+  "installedSE_SHA256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
+  "previousSE_SHA256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+  "installer": "tools/dependencies/update_script_extender.ps1",
+  "installerSHA256": "402ccc2d0137d9e4285fc86de04807def58394d341ec994f01c8bbba1bcd66ee",
+  "completeOfficialBundleFiles": 258,
+  "dependentBundle": null,
+  "candidateGate": {
+    "targets": 32,
+    "broken": 0,
+    "errors": 0,
+    "warnings": 14,
+    "sdkChecksPassed": 11
+  },
+  "postWholeNativeABI": "PASS: 32 assemblies link against SE 2.14.2.0; 14 warnings.",
+  "postOfficialCurrencyCurrent": true,
+  "protectedFileCount": 4768,
+  "protectedBeforeAndAfterIdentical": true,
+  "protectedInventorySHA256": "27b6fb9c3b5065abba6b4146a933e9cd284449ee1ade75a42ab0f3430b1d9737",
+  "userSettingsPreserved": true,
+  "outerInstallLockHeldAcrossGateUpdateAndPostchecks": true,
+  "finalInstallLockFree": true,
+  "gameLaunched": false,
+  "runtimeActivation": "Pending author launch; installation and static checks do not establish gameplay acceptance.",
+  "rawEvidenceDirectory": "_work/bc7-dds-20261012/se2142-priority-update-20261017-1820",
+  "rawUpdateReceipt": {
+    "file": "UPDATE_RECEIPT.json",
+    "sha256": "a577d18dfc4eef470c12ce778d3d8012f654b03b289b3e3d4e00f519b10e835b",
+    "bytes": 54572
+  },
+  "postNativeABI": {
+    "file": "POST_NATIVE_ABI.json",
+    "sha256": "acb9a08a2e727d51a74b5f4d466d533dd3aded1a1fff8f708b538f62d2fb063b",
+    "bytes": 102479
+  },
+  "finalLockReadback": {
+    "file": "FINAL_LOCK_STATUS.txt",
+    "sha256": "6d8d3fc5bde45200e06d9e068f2d312653be1bc3585ff4baec1e0c9cbc7d80d4",
+    "bytes": 1506
+  },
+  "rollbackDirectory": "_work/bc7-dds-20261012/se2142-priority-update-20261017-1820/rollback-se2141",
+  "conversionIndependence": "Exact active GO aa805bae and recipe a74b04ee contain no installed game/SE/BepInEx or ABI-tool inputs. Standalone texconv is the encoder. The latest explicit update request superseded the conservative earlier after-conversion sequence; converter inputs and caps were not changed.",
+  "ddsAssetsInstalled": false,
+  "independentClosedDataReview": {
+    "path": "_work/bc7-dds-20261012/review/loader/se2142-priority-update-closed-data-peer-1/RECEIPT.json",
+    "sha256": "2a3d8895496b06f5bb3ffd765043bc5de83ffdcb0854560fd7da359e7b448b09",
+    "bytes": 22625
+  }
+}

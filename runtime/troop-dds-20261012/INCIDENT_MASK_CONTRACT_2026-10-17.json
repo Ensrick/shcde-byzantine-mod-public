@@ -1,0 +1,42 @@
+{
+  "schema": "dds_native_mask_contract_incident/1",
+  "date": "2026-10-17",
+  "issue": 60,
+  "state": "OPEN_INCORRECT_OFFLINE_REPAIR_REQUIREMENT_CONFIRMED",
+  "authorReport": "Get the script extender updated and why does this take so long? It doesn't seem like something that would take several days. I convert things between dds and png all the time. This is very strange.",
+  "requestedBehavior": "Game-compatible compressed troop atlases and masks, preserved sprites/team colours, correct loader wiring, and measured memory/loading changes.",
+  "ddsDeliveryState": "Not installed; no measured game loading or resident-memory improvement yet.",
+  "facts": [
+    "The frozen repair source8a89e198d9655acf0fa86229eeca3593592445f6 preserves raw mask alpha and weighted blue/alpha even though they are unused by the current serialized Unlit/TeamColour shader.",
+    "Root executed a read-only UnityPy typetree/program comparison against the installed resources.assets. The complete shader typetree equals the preserved shader, including all bindings, render state and compressed program bytes.",
+    "Mask red controls team tint; mask green controls cutaway. Mask blue and mask alpha do not enter this fragment program. Colour alpha remains required.",
+    "No elapsed-time savings have been measured. The incorrect requirement does not by itself quantify the entire multi-day delay.",
+    "The approved official SE2.14.2 update is separately installed and verified; its files are independent of the running converter inputs."
+  ],
+  "currentShaderComparison": {"path": "_work/bc7-dds-20261012/root-current-teamcolour-shader-comparison-1/CURRENT_SHADER_COMPARISON.json", "sha256": "96034e2b1995ef3e6e30e38db428faadf4750014c5513168b3eafa9d71fd9df9", "bytes": 4047},
+  "currentResourcesAssetsSHA256": "9567ebdce10ef16baf12cf49a9cbdfa064d6b159cdbf3b2d180ea6d04c79730a",
+  "preservedShaderTypetreeSHA256": "b585dc92211685560a5c953f08556d1712e059f9722bf15b907148515e072c40",
+  "decompressedProgramSHA256": "0f57fdd37ba17c4f729fc3342ba8719e625e544a3728cf487b33b20c1994e78a",
+  "fragmentDisassembly": "../ranger-sprite-prototype/output/vanilla-style-reference/TeamColour-dxbc-1.txt",
+  "fragmentDisassemblySHA256": "0373bd054a0f2b5c8da0d06195b6ac145fb42d4fb010a88af0ff329dbc09128e",
+  "affectedFrozenSources": [
+    {"path": "conversion/corpus_repair.py", "line": 269, "problem": "Mask-alpha hard eligibility"},
+    {"path": "conversion/block_select.py", "line": 285, "problem": "Weighted mask blue/alpha fidelity gates"},
+    {"path": "conversion/corpus_producer.py", "line": 1369, "problem": "Final raw mask-alpha decode/check"}
+  ],
+  "remainingProofLimits": [
+    "Static installed shader identity does not observe the live Shader.Find return or exclude same-name external shader overrides.",
+    "Preserving red/green compression fidelity and green cutaway remains mandatory; BC1 sufficiency is not assumed.",
+    "No current-run output is automatically accepted or reusable merely because a checkpoint exists."
+  ],
+  "nextChecks": [
+    "Preserve the current run and obtain observed owned-process closure before replacing its repair contract.",
+    "Reproduce the old contract rejecting B/A-only mask changes whose shader-visible R/G behavior is identical.",
+    "Correct the smallest complete set of mask selection/finalization/render-proxy checks; retain colour-alpha and red/green fidelity including cutaway.",
+    "Run the actual old/new production regression and representative page measurements, then decide the required conversion work from observed results.",
+    "Preserve existing source approvals and geometry, complete final DDS/loader checks and guarded installation, then measure loading/memory without disturbing the author."
+  ],
+  "repairCorrectionImplemented": false,
+  "runRetired": false,
+  "authorLiveAcceptance": false
+}
