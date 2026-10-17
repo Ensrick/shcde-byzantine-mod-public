@@ -28,3 +28,24 @@ remain unchanged.
 
 Source is committed; conversion and release validation are in progress.
 Nothing from this release is installed yet. PERF-01 / GitHub #60 remains open.
+
+## Retained-copy preparation — 2026-10-16 (PROPOSED)
+
+- Reuse successful pure relative-path strings for exact concrete Path inputs,
+  keyed by both root and path spelling. Rebuild expected membership from the
+  current held maps on every original guard; custom types retain the original
+  expression. Every filesystem observation, identity/allocation query, phase,
+  quota, timeout and closure check remains unchanged.
+- Bind only the fresh release guard to the new helper hash. Keep the frozen
+  converter and its original helper pins unchanged. Add a separately bounded
+  pure regression for lexical, map mutation, custom-type and failure behavior.
+- Actual fixed-order Windows controls preserve all query counts, scalar
+  results and typed handle closure. In the 256-file/16-copy fixture, guard time
+  fell from 0.810570 to 0.600311 seconds; including acquisition and closure,
+  phase time fell from 1.337254 to 1.103431 seconds. These are synthetic
+  component results, with no complete-import or game-loading claim.
+
+Committed-export entry controls, the complete 3,983-file import and all final
+corpus, image, runtime, measurement, installation and author gates remain
+pending. See review/RETAINED_COPY_ROOT5_INCIDENT_20261016.md. No DDS package
+from this work is installed; issue #60 stays open.

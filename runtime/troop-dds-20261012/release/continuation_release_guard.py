@@ -33,7 +33,7 @@ FIXED_HELPERS = {'closed_prefix': '2f2aea8af3c310c975eb15439d5fd9f2da4bca3542df2
  'native_reuse': '14500fd8ceb15fce9b56966bfccc435c4b6828218d5b5b917e11ac067bef4492',
  'prefix_ledger': '4dd6aec3a4244fb47c051f738e686a29868892c5ac5b7c58ae6843e550eb8a78'}
 FRESH_HELPERS = {**FIXED_HELPERS,
-    'continuation_ledger': 'f804bfa81216588b8f5c74854101e613727a4f0e28fc3082834cc6aaee0d69cc',
+    'continuation_ledger': '3f3fb3789f4696512c472ae2755c998bc24a8e7cad039eb6b6192f3c9775af87',
     'closed_prefix': '879a2f2b548af9080df2819dfbfb2fc1c66075ebb4903e5c58969428fecaf399',
     'native_reuse': '5bf3ca4c7fdb11fb6cc8de368ca35648fbc8c787a0a3576f793b69462ac50b64',
     'coordinator_support': 'bf846957d12b67c36053f5e01bd5fe4cb7a861261795c51cde4fca1ec1233f43',

@@ -94,3 +94,52 @@ Review: independent closed-data audit above; private incident DATA draft
 `ece9f9a1ed5a6237a9e2e6fa3899021f20dc1e8262e10785fbeacb2fcb194db1`
 also received an independent finite DATA review. This shortened Markdown
 promotion is root's self-review, not a new native or performance acceptance.
+
+## Bounded measured correction, October 16 Chicago
+
+Worker and supervisor profiles both completed under their separate standalone
+30-second metadata envelopes, with stable saved source/executable snapshots
+and cleaned synthetic fixtures. They establish no Job/memory envelope or
+coupled full-import result. Worker profile readback:
+`73b6c0a274086da09537e4565b9870a7f39b4c5b17cee6327a9eb624e3d62db8`;
+supervisor profile readback:
+`3093942c0395f0860efa35b687db23f0c4ba137d0af38129fee5905d64d152a4`.
+The worker's published profile includes 4,296 relative_to calls in sixteen
+checks. Cumulative rows overlap and profiler overhead affects these times.
+The supervisor profile preserves all original work; no supervisor correction
+or changed monitoring interval is selected.
+
+The PROPOSED ledger `3f3fb3789f4696512c472ae2755c998bc24a8e7cad039eb6b6192f3c9775af87`
+memoizes only successful pure relative-key strings. Exact concrete Path types
+use exact root/path spelling keys; other types call the original expression.
+Every current file/directory map and directory filter is still evaluated.
+Original filesystem/native checks and their order are byte-identical.
+The fresh-only release guard becomes
+`ff37f0197b46d25c66b3498c88e8e94e04fb5656a9b245da5374792b6554c79d`;
+its fixed original helper map is unchanged. Independent complete source review:
+`efba73088fd371bbf6fcd994c8ecf4be7c9bc2b0ee79a7a0595ca7b608b82fd4`.
+
+A source-extracted pure regression passed 22 functional/failure cases and
+forwarded 32 genuine relative_to calls for the old repeated-work contract
+versus four for the candidate. This is an operation-count RED/GREEN, not an old
+functional failure or native-entry proof. Actual result:
+`ee01528af0e42e6498d994b96f7bd4b1cebb84898a90a51c086b223bf16ee551`.
+Root self-reviewed this actual result; independent review covered its source.
+
+Separate unchanged real-Windows controls use the original d13 comparator in
+both runs and select f804 versus the private candidate for the held role.
+All five cases preserve native query counts, per-check file/query counts,
+original scalar parity and actual typed-one handle closes. The 256-file
+sixteen-check sum is 0.8105696 to 0.6003109 seconds (25.94% lower); its phase
+including acquisition/closure is 1.3372542 to 1.1034312 seconds (17.49% lower).
+The original comparator's timings also varied. Fixed order, synthetic flat
+geometry and warm state prevent extrapolation to a full import or startup.
+Independent closed-data readback:
+`ccadfc1e4f77b4d69c4dfeb225c4115f7beaadbd9abd9339c39eb8d54323b2e4`.
+
+This accepts a source candidate for committed-export verification, not a full
+correction, memory-exhaustion equivalence or deployment. Cache memory grows
+with distinct successful lexical pairs during the anchor lifetime; real peak
+memory remains subject to the original limits. Committed-export focused-entry
+and reader controls, the full-size import under 4,200 seconds and every final
+gate above remain required. Failed ROOT5 evidence stays unchanged.

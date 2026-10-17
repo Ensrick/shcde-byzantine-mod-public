@@ -18,6 +18,7 @@ class _RetainedCopyAnchor:
         self.ledger, self.resource = ledger, resource
         self.api, self.kernel = ledger.api, ledger.api.kernel
         self.history = Path(os.path.abspath(history))
+        self._relative_path_type, self._relative_keys = type(self.history), {}
         self.plan = []
         self.files, self.dirs, self.handles = {}, {}, []
         self.next_index, self.pending = 0, None
@@ -210,15 +211,25 @@ class _RetainedCopyAnchor:
     def free(self, path):
         return self.api.free(path)
 
+    def _relative_key(self, root, path):
+        if type(root) is not self._relative_path_type or type(path) is not self._relative_path_type:
+            return path.relative_to(root).as_posix()
+        key = (str(root), str(path))
+        value = self._relative_keys.get(key)
+        if value is None:
+            value = path.relative_to(root).as_posix()
+            self._relative_keys[key] = value
+        return value
+
     def observe(self):
         # One fresh complete observation per original per-file guard. Directory
         # ancestry and closure use the genuine single-scan WalkValidation.
         self._phase()
         l, r = self.ledger, self.resource.require
         r(self.api.unit(l.root) == l.unit, 'Allocation unit drift')
-        expected_files = {p.relative_to(l.root).as_posix() for p in self.files}
-        expected_files.add(l.path.relative_to(l.root).as_posix())
-        expected_dirs = {'.'} | {p.relative_to(l.root).as_posix() for p in self.dirs
+        expected_files = {self._relative_key(l.root, p) for p in self.files}
+        expected_files.add(self._relative_key(l.root, l.path))
+        expected_dirs = {'.'} | {self._relative_key(l.root, p) for p in self.dirs
             if p != l.root and p.is_relative_to(l.root)}
         logical = allocated = files = 0
         directories, rows = ['.'], {}
