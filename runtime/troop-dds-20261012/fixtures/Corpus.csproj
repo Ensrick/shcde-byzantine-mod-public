@@ -1,8 +1,9 @@
 <Project>
   <PropertyGroup><BaseIntermediateOutputPath>$(FixtureWork)/obj/</BaseIntermediateOutputPath><MSBuildProjectExtensionsPath>$(FixtureWork)/obj/</MSBuildProjectExtensionsPath></PropertyGroup>
+  <PropertyGroup><ExistingFixtureSource Condition="'$(ExistingFixtureSource)' == ''">C:/Users/danjo/source/repos/shcde-byzantine-mod/runtime/troop-dds-20261012/fixtures</ExistingFixtureSource></PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><AssemblyName>TroopDdsCorpus</AssemblyName><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><Deterministic>true</Deterministic><EnableDefaultCompileItems>false</EnableDefaultCompileItems><OutputPath>$(FixtureWork)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath></PropertyGroup>
-  <ItemGroup><PackageReference Include="Mono.Cecil" Version="0.11.6"/><Compile Include="EntryHost.cs"/><Compile Include="AncillaryAudit.cs"/><Compile Include="CorpusTrace.cs"/><Compile Include="CorpusHost.cs"/><Compile Include="CorpusProgram.cs"/></ItemGroup>
+  <ItemGroup><PackageReference Include="Mono.Cecil" Version="0.11.6"/><Compile Include="EntryHost.cs"/><Compile Include="AncillaryAudit.cs"/><Compile Include="$(ExistingFixtureSource)/CorpusTrace.cs"/><Compile Include="CorpusHost.cs"/><Compile Include="CorpusProgram.cs"/><Compile Include="$(ExistingFixtureSource)/ArtEvidenceIntegration.cs"/><Compile Include="$(ExistingFixtureSource)/ArtEvidenceBoundaries.cs"/></ItemGroup>
   <Target Name="ValidateFixtureWork" BeforeTargets="BeforeBuild"><Error Condition="'$(FixtureWork)' == ''" Text="Explicit isolated FixtureWork is required." /></Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

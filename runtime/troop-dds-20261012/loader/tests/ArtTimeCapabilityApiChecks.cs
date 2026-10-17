@@ -37,6 +37,16 @@ internal static class ArtTimeCapabilityApiChecks
     }
     public static void Main(string[] args)
     {
+        bool owning=args.Length==5&&args[3]=="--owner-module";
+        if(args.Length!=3&&!owning)throw new ArgumentException("Expected helper, time contract, frozen stack, optionally --owner-module owningQAmanifest.");
+        if(owning)
+        {
+            using var inputs=JsonDocument.Parse(File.ReadAllText(args[4]));
+            Check(inputs.RootElement.GetProperty("schema").GetString()=="current5_owning_source_qa_inputs/1","owning QA manifest schema");
+            var timeRef=inputs.RootElement.GetProperty("timeContract");
+            Check(Path.GetFullPath(args[1])==Path.GetFullPath(timeRef.GetProperty("path").GetString())&&new FileInfo(args[1]).Length==timeRef.GetProperty("bytes").GetInt64()&&Hash(args[1])==timeRef.GetProperty("sha256").GetString(),"exact current time contract raw/path pin");
+            Check(inputs.RootElement.GetProperty("providers").EnumerateArray().Count(r=>r.GetProperty("candidate").GetProperty("sha256").GetString()==Hash(args[0]))==1,"exact owning candidate image pin");
+        }
         using var contract=JsonDocument.Parse(File.ReadAllText(args[1]));
         var data=contract.RootElement;
         Check(data.GetProperty("schema").GetString()=="troop_dds_existing_time_contract/1"&&!data.GetProperty("subscriberCompletionVerified").GetBoolean(),"narrow explicit capability contract");
@@ -44,6 +54,7 @@ internal static class ArtTimeCapabilityApiChecks
         Contract(data.GetProperty("corelib"),Path.Combine(args[2],"Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll"));
         using var helper=ModuleDefinition.ReadModule(args[0],new ReaderParameters{InMemory=true});
         var own=Types(helper.Types).Where(t=>t.Namespace=="ByzantineTroopDds"||t.FullName.StartsWith("ByzantineTroopDds.",StringComparison.Ordinal)).ToArray();
+        if(owning)own=own.Where(t=>t.FullName=="ByzantineTroopDds.IArtTimeMetadata"||t.FullName=="ByzantineTroopDds.ArtTimeCapability"||t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata"||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability/",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata/",StringComparison.Ordinal)).ToArray();
         Check(own.Length>=4,"actual production time adapter types compiled");
         Check(!own.SelectMany(t=>t.Methods).Any(m=>m.HasPInvokeInfo),"no native imports in time adapter");
         Check(!own.SelectMany(t=>t.Fields).Any(f=>f.FieldType.FullName.Contains("Unity")||f.FieldType.FullName=="System.Byte[]"),"no art/native buffer retention");
@@ -63,6 +74,6 @@ internal static class ArtTimeCapabilityApiChecks
         Check(strings.Contains(data.GetProperty("SE").GetProperty("sha256").GetString())&&strings.Contains(data.GetProperty("corelib").GetProperty("sha256").GetString()),"actual production source dependency hash pins compiled");
         foreach(var group in new[]{"SE","corelib"})foreach(var method in data.GetProperty(group).GetProperty("methods").EnumerateArray())
             Check(strings.Contains(method.GetProperty("rawILSHA256").GetString()),"all exact raw IL guards compiled");
-        Console.WriteLine(JsonSerializer.Serialize(new{schema="troop_dds_time_api_checks/1",passed=true,checks,metadataOnly=true,actualGameApiExecution=false}));
+        Console.WriteLine(JsonSerializer.Serialize(new{schema=owning?"troop_dds_owning_source_time_api_checks/1":"troop_dds_time_api_checks/1",passed=true,checks,metadataOnly=true,actualGameApiExecution=false}));
     }
 }

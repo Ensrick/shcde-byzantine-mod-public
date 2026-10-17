@@ -4,6 +4,7 @@ import hashlib
 import json
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -26,7 +27,121 @@ def source_inventory(source):
     return {path.relative_to(source).as_posix(): sha(path) for path in sorted(source.rglob("*")) if path.is_file()}
 
 
+def owning_main():
+    import importlib.util
+    helper_path = Path(__file__).resolve().with_name("owning_source_inputs.py")
+    spec = importlib.util.spec_from_file_location("_exact_owning_source_inputs", helper_path)
+    helper = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    load = helper.load
+    unchanged = helper.unchanged
+    new_receipt = helper.new_receipt
+    read_ref = helper.read_ref
+    parser = argparse.ArgumentParser(description="Actual owning-source complete Units/Preview metadata corpus")
+    for name in ["source", "stack", "baseline", "converted", "owning-source-manifest", "mapping", "out"]:
+        parser.add_argument("--" + name, type=Path, required=True)
+    args = parser.parse_args()
+    source, stack, baseline, converted, mapping, out = (getattr(args, n).resolve() for n in
+        ["source", "stack", "baseline", "converted", "mapping", "out"])
+    if Path(__file__).resolve() != source / "corpus_checks.py":
+        raise RuntimeError("Execute the exact private fixture source runner.")
+    data, identities, existing, fixture_inputs = load(args.owning_source_manifest, stack, source)
+    corpus = data["corpus"]
+    read_ref(corpus["baselineIndex"], helper.JSON_BYTE_CAP); read_ref(corpus["mapping"], helper.JSON_BYTE_CAP)
+    if Path(corpus["baselineIndex"]["path"]).resolve() != baseline / "index.json" or Path(corpus["mapping"]["path"]).resolve() != mapping or Path(corpus["convertedRoot"]).resolve() != converted:
+        raise RuntimeError("Complete corpus roots differ from explicit bindings.")
+    index = helper.read_json_ref(corpus["baselineIndex"]); final_map = helper.read_json_ref(corpus["mapping"])
+    build_receipt = helper.read_json_ref(data["compilerBuilds"])
+    if build_receipt["assetContractSHA256"] != corpus["mapping"]["sha256"]:
+        raise RuntimeError("Final mapping is not the actual pre-QA compiler-build asset contract.")
+    if not index["complete"] or not final_map["complete"]:
+        raise RuntimeError("Complete immutable baseline and final conversion map required.")
+    if set(corpus["banks"]) != {"ByzantinePreview", "ByzantineUnits"}:
+        raise RuntimeError("This metadata corpus covers exactly Units and Preview; other three providers require separate real-cohort evidence.")
+    identities[str(baseline / "index.json")] = sha(baseline / "index.json"); identities[str(mapping)] = sha(mapping)
+    if any(out == root or root in out.parents for root in [source, stack, baseline, converted]):
+        raise RuntimeError("Corpus output must be outside all frozen source/dependency/art roots.")
+    sources = source_inventory(source); out.mkdir(parents=True, exist_ok=True); work = out / "host"
+    invoke(["dotnet", "build", str(source / "Corpus.csproj"), "-c", "Release", "--nologo",
+            f"-p:FixtureWork={work.as_posix()}", f"-p:ExistingFixtureSource={existing}",
+            *helper.compile_capture_properties(source, work)], out / "build.log")
+    compiled = helper.read_compile_capture(source, work, data, "corpus")
+    host = work / "bin/TroopDdsCorpus.dll"; runs = []; reports = {}; signatures = {}
+    rows = {r["provider"]: r for r in data["providers"]}
+    for sample in range(4):
+        for provider in ["ByzantinePreview", "ByzantineUnits"]:
+            row = rows[provider]
+            for label, key, art in [("original", "original", baseline / "art"), ("candidate", "candidate", converted)]:
+                run = out / f"sample-{sample}" / provider / label; run.mkdir(parents=True, exist_ok=True)
+                invoke(["dotnet", str(host), row[key]["path"], str(run), str(stack), str(art), "owning-source"], run / "checks.log")
+                report = helper.read_json_path(run / "report.json")
+                if not report["passed"] or report["provider"] != provider or report["inputKind"] != "actual-owning-source" or report["input_sha256"] != row[key]["sha256"]:
+                    raise RuntimeError("Actual source corpus outcome/identity mismatch.")
+                if not report["trace_observation_controls_passed"] or report["host_platform"]["captured_platform_assemblies_loaded"]:
+                    raise RuntimeError("Corpus observation/platform boundary failed.")
+                if any(report["native_boundary_snapshot"][k] for k in ["Textures", "Materials", "Sprites", "Decodes", "Live"]):
+                    raise RuntimeError("Metadata corpus allocated art or crossed upload boundary.")
+                if report["trace_totals"]["algorithms"] != ["ByzantineStartupHash.WindowsSha256"]:
+                    raise RuntimeError("Actual BCrypt provider changed.")
+                expected_skips = corpus["skippedCatalogEntries"].get(provider, [])
+                if json.dumps(report["skipped_catalog_entries"], sort_keys=True) != json.dumps(expected_skips, sort_keys=True):
+                    raise RuntimeError("Unexpected missing catalog bank; named skips must match frozen corpus.")
+                banks = report["coverage"]
+                expected = corpus["banks"][provider]
+                if len(expected) != len(set(expected)) or sorted(v["folder"] for v in banks) != sorted(expected):
+                    raise RuntimeError("Full named-bank cohort differs; a bank count alone is insufficient.")
+                signature = json.dumps(banks, sort_keys=True)
+                if provider in signatures and signatures[provider] != signature:
+                    raise RuntimeError("Original/new/repeated bank, frame, flag or alias coverage differs.")
+                signatures[provider] = signature
+                trace = json.dumps({"totals": report["trace_totals"], "visits": report["file_hash_visits"]}, sort_keys=True)
+                k = provider, label
+                if k in reports and reports[k]["trace"] != trace:
+                    raise RuntimeError("Repeated file/hash accounting differs.")
+                reports[k] = {"trace": trace, "report": report}
+                runs.append({"provider": provider, "outcome": label, "sample": sample,
+                             "cache_request": "uncontrolled" if sample == 0 else "warm-requested",
+                             "input": row[key], "target": "BepInEx/plugins/" + provider + "/" + provider + ".dll",
+                             "input_sha256": row[key]["sha256"], "passed": True, "trace_totals": report["trace_totals"],
+                             "report": (run / "report.json").relative_to(out).as_posix(), "report_sha256": sha(run / "report.json"),
+                             "coverage_banks": len(banks), "elapsed_us": report["elapsed_us"], "memory": report["memory"]})
+    # Preserve post-measurement independent full-file digest binding, never prewarm sample0.
+    assets = {}; frozen = {r["source"]: r for r in index["records"] if r["copy"].startswith("art/")}
+    for label, art in [("original", baseline / "art"), ("candidate", converted)]:
+        paths = sorted({v["path"] for (provider, outcome), record in reports.items() if outcome == label
+                        for v in record["report"]["file_hash_visits"] if not v["path"].startswith("<")})
+        assets[label] = {name: {"sha256": sha(art / name), "bytes": (art / name).stat().st_size} for name in paths}
+        for (provider, outcome), record in reports.items():
+            if outcome != label: continue
+            for visit in record["report"]["file_hash_visits"]:
+                if visit["path"].startswith("<"):
+                    if "ByzantineStartupHash.FastHash::Create()" not in visit["entrypoint"]: raise RuntimeError("Hash path attribution lost.")
+                    continue
+                actual = assets[label][visit["path"]]
+                if visit["hash_calls"] and (visit["hashed_bytes"] != actual["bytes"] * visit["hash_calls"] or visit["digests"] != [actual["sha256"].upper()]):
+                    raise RuntimeError("Observed full-file hash/length differs.")
+        if label == "original":
+            for name, actual in assets[label].items():
+                if name not in frozen or any(frozen[name][k] != actual[k] for k in ["sha256", "bytes"]): raise RuntimeError("Original asset differs from immutable capture.")
+    if source_inventory(source) != sources: raise RuntimeError("Private corpus source changed.")
+    unchanged(identities)
+    summary = []
+    for provider in ["ByzantinePreview", "ByzantineUnits"]:
+        medians = {label: statistics.median(r["elapsed_us"] for r in runs if r["provider"] == provider and r["outcome"] == label and r["sample"] > 0) for label in ["original", "candidate"]}
+        summary.append({"provider": provider, "warm_requested_median_us": medians, "original_over_candidate_time_ratio": medians["original"] / medians["candidate"]})
+    receipt = new_receipt(data, runs, fixture_inputs, sources)
+    receipt.update(schema="troop_dds_owning_source_metadata_corpus_checks/1", passed=True,
+                   host_dll_sha256=sha(host), fixture_compiler_inputs=compiled, asset_inputs=assets, summary=summary,
+                   baseline_index_sha256=corpus["baselineIndex"]["sha256"], mapping_sha256=corpus["mapping"]["sha256"],
+                   full_file_hash_length_and_independent_digest_checks_passed=True,
+                   ancillaryRealCorpusAccepted=False, limits="Actual full named Units/Preview metadata banks and real BCrypt; fixture process memory/API reads only, no native/physical IO/GPU/live-startup or five-provider full-corpus claim.")
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"passed": True, "runs": len(runs), "receipt": str(out / "receipt.json")}, indent=2))
+
+
 def main():
+    if "--owning-source-manifest" in sys.argv:
+        return owning_main()
     parser = argparse.ArgumentParser()
     for name in ["source", "stack", "baseline", "converted", "candidates", "mapping", "out"]:
         parser.add_argument("--" + name, type=Path, required=True)

@@ -26,7 +26,7 @@ internal static class FixtureHost
 
     // Exit 1 is the required eager-loading RED for an unchanged installed input.
     // Unexpected CLR/behavior errors also return 1 and are recorded separately.
-    internal static int Run(string inputModule, string outputDirectory, string dependencyRoot,bool materialGapRed=false,bool artEvidenceMode=false,bool guardUnaccountedRed=false)
+    internal static int Run(string inputModule, string outputDirectory, string dependencyRoot,bool materialGapRed=false,bool artEvidenceMode=false,bool guardUnaccountedRed=false,string sourceRole=null)
     {
         string input = Path.GetFullPath(inputModule), output = Path.TrimEndingDirectorySeparator(Path.GetFullPath(outputDirectory));
         string dependencies = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dependencyRoot));
@@ -49,6 +49,8 @@ internal static class FixtureHost
             originalBodies=ArtEvidenceIntegration.BodyInventory(module);
             provider = module.Assembly.Name.Name;
             candidate = module.Types.Any(t => t.FullName == "ByzantineTroopDds.DdsHeader");
+            if(sourceRole!=null&&candidate!=(sourceRole=="owning-source-candidate"))
+                throw new InvalidDataException("Explicit owning-source role disagrees with the input DDS helper presence.");
             diagnosticHelperPresent = module.Types.Any(t => t.FullName == "ByzantineTroopDds.ArtEvidence");
             if (provider != "ByzantineUnits" && provider != "ByzantinePreview"&&provider!="ByzantineBorderRiderActions"&&provider!="ByzantineIconBearerController"&&provider!="ByzantineTeamHeraldry") throw new ArgumentException("Unsupported troop art provider.");
             var host = (AssemblyNameReference)module.ImportReference(typeof(FixtureHost)).Scope;
@@ -82,7 +84,7 @@ internal static class FixtureHost
             if(artEvidenceMode && diagnosticHelperPresent) diagnostics=ArtEvidenceIntegration.Start(assembly,provider,output,Check,guardUnaccountedRed);
             if(provider!="ByzantineUnits"&&provider!="ByzantinePreview")
             {
-                AncillaryAudit.Run(assembly,provider,output,Check,materialGapRed);
+                AncillaryAudit.Run(assembly,provider,output,Check,materialGapRed,sourceRole!=null,sourceRole=="owning-source-original");
                 demandLoaded=true;
                 goto Audited;
             }
@@ -94,7 +96,7 @@ internal static class FixtureHost
             WriteAtlas(atlasPath);
             UnityEngine.FixtureUnity.Reset();
             object art = Load(assembly, loader, atlasPath, provider);
-            if (candidate) AuditMetadataEntryPoints(assembly, atlasPath, provider, Check);
+            if (candidate) AuditMetadataEntryPoints(assembly, atlasPath, provider, Check,sourceRole!=null);
             Array normal = (Array)Get(art, "Normal"), alternate = (Array)Get(art, "Alternate");
             object first = normal.GetValue(0), otherPage = normal.GetValue(2), samePage = alternate.GetValue(0);
             stages.Add("afterLoad", UnityEngine.FixtureUnity.Snapshot());
@@ -266,6 +268,8 @@ internal static class FixtureHost
         catch (Exception error) { failure = Unwrap(error).ToString(); Console.Error.WriteLine("FAIL " + failure); }
         finally { context.Unload(); }
         bool expectedRed=!candidate&&failure!=null&&(failure.Contains("expected page",StringComparison.Ordinal)||failure.Contains("no pages",StringComparison.Ordinal)||failure.Contains("No page0.png",StringComparison.Ordinal)||failure.Contains("PNG decoding is forbidden",StringComparison.Ordinal)||failure.Contains("Incomplete/invalid Border Rider table",StringComparison.Ordinal)||failure.Contains("Expected baseline material ownership RED",StringComparison.Ordinal));
+        if(sourceRole!=null)
+            expectedRed=!candidate&&failure!=null&&(failure.Contains("expected page",StringComparison.Ordinal)||failure.Contains("no pages",StringComparison.Ordinal)||failure.Contains("No page0.png",StringComparison.Ordinal)||failure.Contains("PNG decoding is forbidden",StringComparison.Ordinal)||materialGapRed&&failure.Contains("Expected baseline material ownership RED",StringComparison.Ordinal));
         bool expectedArtEvidenceRed=artEvidenceMode&&!diagnosticHelperPresent&&failure==null;
         bool expectedGuardUnaccountedRed=guardUnaccountedRed&&diagnostics!=null&&failure==null;
         expectedRed|=expectedArtEvidenceRed||expectedGuardUnaccountedRed;
@@ -279,6 +283,14 @@ internal static class FixtureHost
             fixtureHostPlatform=new { hostCoreLibrary=typeof(object).Assembly.FullName, context.PlatformAssemblyNames,context.PlatformSubstitutions,context.CapturedPlatformAssembliesLoaded },
             limits = "Nondeployable .NET CLR fixture. Declared Unity art types, SE TextureExtensions.LoadDds, Heraldry capture types and named managed BepInEx/SE diagnostic identity/time types retarget to host stubs. Art evidence mode appends one nondeployable IArtClock implementation and installs an explicit controlled session through a listed private scalar-field boundary; actual merged helper and transformed provider method bodies are retained. Synthetic DDS-only files and original input manifest/table/parser/preflight/hash/metadata/getter/cleanup bodies execute. Full hashes use the actual merged FastHash real Windows BCrypt path, not a digest stub. Captured Mono BCL is never executed inside this .NET host. Actual Awake/native replay, real production time-capability success, Pfim parsing, GPU upload/pixels/native destruction timing, complete original asset/map identity, hooks/native forwarding, live startup/memory, Heraldry rendering and author acceptance are unproven. Units has no explicit runtime release owner: tests call the existing helper directly; Preview exercises actual owner Release. ResidentRgbaBytes is a historical theoretical RGBA estimate, not DDS residency; stub Decodes denotes compressed upload attempts."
         }, new JsonSerializerOptions { WriteIndented = true }) + "\n");
+        if(sourceRole!=null)
+        {
+            string reportPath=Path.Combine(output,"report.json");
+            var report=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(reportPath)).AsObject();
+            report["schema"]="troop_dds_owning_source_entrypoint_clr_fixture/1";report["inputKind"]=sourceRole;
+            report["providerTokenPreservationClaimed"]=false;
+            File.WriteAllText(reportPath,report.ToJsonString(new JsonSerializerOptions{WriteIndented=true})+"\n");
+        }
         return passed ? 0 : 1;
     }
 
@@ -361,7 +373,7 @@ internal static class FixtureHost
     }
     private static void Little(byte[] bytes, int offset, uint value) { for (int i = 0; i < 4; i++) bytes[offset + i] = (byte)(value >> (8 * i)); }
 
-    private static void AuditMetadataEntryPoints(Assembly assembly,string atlas,string provider,Action<bool,string> check)
+    private static void AuditMetadataEntryPoints(Assembly assembly,string atlas,string provider,Action<bool,string> check,bool owningSource=false)
     {
         if(provider=="ByzantineUnits")
         {
@@ -369,6 +381,50 @@ internal static class FixtureHost
             object file=Activator.CreateInstance(fileType,new object[]{"body_fixture","GM_FIXTURE",1,4,Array.CreateInstance(blocks,0)});
             Type variant=assembly.GetType(provider+".UnitVariant",true);
             object unit=variant.GetConstructors(Members).Single().Invoke(new object[]{0,"fixture",null,"Fixture","Fixture","Fixture","Fixture","Fixture",1,"MAPPER_FIXTURE",1,file,"fixture",null});
+            if(owningSource)
+            {
+                Type manifest=assembly.GetType(provider+".AtlasManifest",true);
+                MethodInfo parseDds=manifest.GetMethod("ParseDds",Members),parsePng=manifest.GetMethod("Parse",Members);
+                string json=File.ReadAllText(Path.Combine(atlas,"manifest.json"));
+                object parsed=parseDds.Invoke(null,new object[]{json,unit});
+                check(((IEnumerable)Get(parsed,"Pages")).Cast<object>().Count()==2,"metadata/internal_DDS_manifest_real_pages");
+                check(Rejects(()=>parsePng.Invoke(null,new object[]{json,unit}),typeof(InvalidDataException)),"metadata/public_PNG_Parse_does_not_accept_DDS");
+                MethodInfo verified=manifest.GetMethod("ReadVerified",Members);
+                check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_PNG_ReadVerified_remains_PNG_only");
+                // Structural PNG metadata only: exercise the preserved public parser,
+                // full-file hashes and real FrameTable without a PNG decoder/native call.
+                string pngRoot=Path.Combine(Path.GetDirectoryName(atlas),"public-png-api");Directory.CreateDirectory(pngRoot);
+                byte[] png=new byte[24];png[0]=137;png[1]=80;png[2]=78;png[3]=71;png[12]=73;png[13]=72;png[14]=68;png[15]=82;png[19]=16;png[23]=16;
+                var pngManifest=System.Text.Json.Nodes.JsonNode.Parse(json).AsObject();
+                foreach(var page in pngManifest["pages"].AsArray())
+                {
+                    string colour=page["name"].GetValue<string>().Replace(".dds",".png"),mask=page["mask"].GetValue<string>().Replace(".dds",".png");
+                    File.WriteAllBytes(Path.Combine(pngRoot,colour),png);File.WriteAllBytes(Path.Combine(pngRoot,mask),png);
+                    page["name"]=colour;page["mask"]=mask;page["sha256"]=Hash(Path.Combine(pngRoot,colour));page["maskSha256"]=Hash(Path.Combine(pngRoot,mask));
+                }
+                File.Copy(Path.Combine(atlas,"frames.tsv"),Path.Combine(pngRoot,"frames.tsv"),true);
+                File.WriteAllText(Path.Combine(pngRoot,"manifest.json"),pngManifest.ToJsonString());
+                object verifiedPng=verified.Invoke(null,new[]{(object)pngRoot,unit});
+                check(((IEnumerable)Get(verifiedPng,"Frames")).Cast<object>().Count()==3,"metadata/public_PNG_ReadVerified_full_hash_and_real_FrameTable_preserved");
+                // The main entry already executes actual Load/FrameTable/counts. Avoid
+                // creating a second set of deferred descriptors before its counter assertions.
+                Type table=assembly.GetType(provider+".FrameTable",true);
+                object frames=table.GetMethod("Parse",Members).Invoke(null,new object[]{File.ReadAllText(Path.Combine(atlas,"frames.tsv")),new List<(int Width,int Height)>{(16,16),(16,16)},4});
+                check(((IEnumerable)frames).Cast<object>().Count()==3,"metadata/actual_source_FrameTable_preserves_all_three_frames");
+                MethodInfo readPage=assembly.GetType("ByzantineStartupArt.DemandLoader",true).GetMethod("ReadPage",Members);
+                string maskPath=Path.Combine(atlas,"page0_m.dds");object[] args={maskPath,"page0_m.dds",Hash(maskPath),0,0,0L};
+                readPage.Invoke(null,args);
+                check((int)args[3]==16&&(int)args[4]==16&&(long)args[5]==new FileInfo(maskPath).Length,"metadata/actual_DDS_ReadPage_validates_full_pair_identity");
+                byte[] original=File.ReadAllBytes(Path.Combine(atlas,"page0_m.dds"));
+                try
+                {
+                    File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original[..^1]);
+                    check(Rejects(()=>readPage.Invoke(null,args),typeof(InvalidDataException)),"metadata/actual_DDS_ReadPage_rejects_corrupt_pair");
+                }
+                finally{File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original);}
+            }
+            else
+            {
             MethodInfo verified=assembly.GetType(provider+".AtlasManifest",true).GetMethod("ReadVerified",Members);
             object result=verified.Invoke(null,new[]{(object)atlas,unit});
             byte[][] colours=((IEnumerable)Get(result,"Colours")).Cast<byte[]>().ToArray();
@@ -380,6 +436,7 @@ internal static class FixtureHost
             File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original[..^1]);
             check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/ReadVerified_rejects_corrupt_pair_hash");
             File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original);
+            }
         }
         else
         {

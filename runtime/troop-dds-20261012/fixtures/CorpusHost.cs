@@ -12,7 +12,7 @@ internal static class CorpusHost
     private static string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
     private static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> types)
     { foreach(TypeDefinition type in types){yield return type;foreach(TypeDefinition nested in Types(type.NestedTypes))yield return nested;} }
-    internal static int Run(string input,string output,string stack,string artRoot)
+    internal static int Run(string input,string output,string stack,string artRoot,bool owningSource=false)
     {
         input=Path.GetFullPath(input);output=Path.GetFullPath(output);stack=Path.GetFullPath(stack);artRoot=Path.GetFullPath(artRoot);
         Directory.CreateDirectory(output);
@@ -75,6 +75,12 @@ internal static class CorpusHost
             limits="Actual metadata/parser/preflight/load bodies with explicit file/hash observation operands and declared managed Unity/SE/Heraldry boundaries. Actual merged Windows BCrypt HashAlgorithm computes all hashes in the .NET host. Returned file bytes measure host API reads, not OS physical disk IO. No art getters, PNG decode, Pfim/GPU upload, game/native hooks, Start or live Unity/Mono execution. Worker memory includes the fixture CLR, metadata and instrumentation; it is not GPU residency or live startup memory. Explicit installed catalog coverage is not an observed default startup subset."};
         File.WriteAllText(Path.Combine(output,"report.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true})+"\n");
         Console.WriteLine(JsonSerializer.Serialize(new{passed,provider,elapsed_us=elapsed,coverage_calls=coverage.Count,failure}));
+        if(owningSource)
+        {
+            string path=Path.Combine(output,"report.json");var doc=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path)).AsObject();
+            doc["schema"]="troop_dds_owning_source_metadata_corpus_run/1";doc["inputKind"]="actual-owning-source";doc["providerTokenPreservationClaimed"]=false;
+            File.WriteAllText(path,doc.ToJsonString(new JsonSerializerOptions{WriteIndented=true})+"\n");
+        }
         context.Unload();return passed?0:1;
     }
     private static void Bank(object art,string provider,string method,string path,object unit,object file,bool[] flags,List<object> coverage,int? appearance=null)

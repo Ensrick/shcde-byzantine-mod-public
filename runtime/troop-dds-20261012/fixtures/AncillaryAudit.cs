@@ -10,9 +10,9 @@ using UnityEngine;
 internal static class AncillaryAudit
 {
     private const BindingFlags Members=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance|BindingFlags.Static;
-    internal static void Run(Assembly assembly,string provider,string output,Action<bool,string> check,bool materialGapRed=false)
+    internal static void Run(Assembly assembly,string provider,string output,Action<bool,string> check,bool materialGapRed=false,bool owningSource=false,bool owningOriginal=false)
     {
-        if(provider=="ByzantineBorderRiderActions")Border(assembly,output,check,materialGapRed);
+        if(provider=="ByzantineBorderRiderActions")Border(assembly,output,check,materialGapRed,owningSource,owningOriginal);
         else if(provider=="ByzantineIconBearerController")Icon(assembly,output,check);
         else Heraldry(assembly,output,check);
     }
@@ -27,7 +27,7 @@ internal static class AncillaryAudit
     private static string Table(int count)=>"slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu\n"+
         string.Concat(Enumerable.Range(0,count).Select(slot=>$"{slot}\t0\t0\t2\t3\t4\t5\t0.25\t0.75\t64\n"));
 
-    private static void Border(Assembly assembly,string output,Action<bool,string> check,bool materialGapRed)
+    private static void Border(Assembly assembly,string output,Action<bool,string> check,bool materialGapRed,bool owningSource=false,bool owningOriginal=false)
     {
         string root=Path.Combine(output,"border-art");Directory.CreateDirectory(root);
         string[] actions=Enumerable.Range(0,29).Select(index=>index==0?"idle":"fixture"+index).ToArray();
@@ -37,9 +37,9 @@ internal static class AncillaryAudit
             foreach(string layer in new[]{"lower","upper"})
             {
                 string folder=Path.Combine(root,action,layer);Directory.CreateDirectory(folder);
-                string extension=materialGapRed?".png":".dds";
-                File.WriteAllBytes(Path.Combine(folder,"page0"+extension),materialGapRed?PngHeader():FixtureHost.Dds(16,16,7,false));
-                File.WriteAllBytes(Path.Combine(folder,"page0_m"+extension),materialGapRed?PngHeader():FixtureHost.Dds(16,16,8,true));
+                string extension=materialGapRed||owningOriginal?".png":".dds";
+                File.WriteAllBytes(Path.Combine(folder,"page0"+extension),materialGapRed||owningOriginal?PngHeader():FixtureHost.Dds(16,16,7,false));
+                File.WriteAllBytes(Path.Combine(folder,"page0_m"+extension),materialGapRed||owningOriginal?PngHeader():FixtureHost.Dds(16,16,8,true));
                 File.WriteAllText(Path.Combine(folder,"frames.tsv"),Table(16),new UTF8Encoding(false));
             }
         void Inventory()=>File.WriteAllLines(Path.Combine(root,"sha256.tsv"),Directory.EnumerateFiles(root,"*",SearchOption.AllDirectories)
@@ -49,6 +49,11 @@ internal static class AncillaryAudit
         object Load(object bank,string action)=>owner.GetMethod("Get",Members).Invoke(bank,new object[]{action});
         FixtureUnity.Reset();FixtureUnity.AllowPngDecode=materialGapRed;object bank=New();
         check(FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0),"border/actual_ctor_verifies_complete_29_action_metadata_without_art_allocations");
+        if(owningSource)
+        {
+            IDictionary declared=(IDictionary)Field(bank,"tracks");
+            check(declared.Count==29&&declared.Values.Cast<object>().All(track=>(int)Field(track,"Phases")==2&&((Array)Field(track,"Rows")).Cast<object>().All(layer=>((ICollection)layer).Count==16)),"border/installed3f_29_base_actions_two_phases_16_rows_each_no_future_variants");
+        }
         if(materialGapRed)
         {
             FixtureUnity.FailMaterialLevel=3;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Security.Cryptography;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 internal static class ArtEvidenceApiChecks
@@ -13,6 +14,20 @@ internal static class ArtEvidenceApiChecks
     private static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> roots){foreach(var type in roots){yield return type;foreach(var nested in Types(type.NestedTypes))yield return nested;}}
     public static void Main(string[] args)
     {
+        bool owning=args.Length==5&&args[3]=="--owner-module";
+        if(args.Length!=3&&!owning)throw new ArgumentException("Expected helper, frozen stack, time contract, optionally --owner-module owningQAmanifest.");
+        JsonElement ownerRow=default;
+        if(owning)
+        {
+            using var inputs=JsonDocument.Parse(File.ReadAllText(args[4]));
+            Check(inputs.RootElement.GetProperty("schema").GetString()=="current5_owning_source_qa_inputs/1","owning QA manifest schema");
+            string hash=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(args[0]))).ToLowerInvariant();
+            var timeRef=inputs.RootElement.GetProperty("timeContract");
+            Check(Path.GetFullPath(args[2])==Path.GetFullPath(timeRef.GetProperty("path").GetString()),"exact current time contract path");
+            byte[] contractBytes=File.ReadAllBytes(args[2]);
+            Check(contractBytes.LongLength==timeRef.GetProperty("bytes").GetInt64()&&Convert.ToHexString(SHA256.HashData(contractBytes)).ToLowerInvariant()==timeRef.GetProperty("sha256").GetString(),"exact current time contract raw pin");
+            ownerRow=inputs.RootElement.GetProperty("providers").EnumerateArray().Single(r=>r.GetProperty("candidate").GetProperty("sha256").GetString()==hash).Clone();
+        }
         var resolver=new DefaultAssemblyResolver();
         resolver.AddSearchDirectory(Path.Combine(args[1],"BepInEx/core"));
         resolver.AddSearchDirectory(Path.Combine(args[1],"BepInEx/plugins/000shcdese"));
@@ -20,11 +35,17 @@ internal static class ArtEvidenceApiChecks
         using var module=ModuleDefinition.ReadModule(args[0],new ReaderParameters{AssemblyResolver=resolver,InMemory=true});
         var references=module.AssemblyReferences.Select(r=>r.Name).ToArray();
         var allowed=new[]{"mscorlib","System","System.Core","UnityEngine.CoreModule","BepInEx","SHCDESE"};
+        if(owning)
+        {
+            allowed=ownerRow.GetProperty("assemblyReferences").EnumerateArray().Select(v=>v.GetString()).ToArray();
+            Check(allowed.Length==allowed.Distinct().Count()&&references.OrderBy(v=>v).SequenceEqual(allowed.OrderBy(v=>v)),"exact frozen owning assembly reference set");
+        }
         Check(references.All(allowed.Contains),"unapproved managed dependency; Unity facade must be compile-only");
         Check(references.Contains("BepInEx")&&references.Contains("SHCDESE"),"actual BepInEx and SE references linked");
         string[] timeNames={"ByzantineTroopDds.IArtTimeMetadata","ByzantineTroopDds.ArtTimeCapability","ByzantineTroopDds.ArtTimeCapability/<>c__DisplayClass4_0","ByzantineTroopDds.RuntimeArtTimeMetadata"};
         var all=Types(module.Types).ToArray();
-        Check(timeNames.All(name=>all.Count(t=>t.FullName==name)==1),"exact four reviewed production time types linked");
+        if(owning)timeNames=all.Where(t=>t.FullName=="ByzantineTroopDds.IArtTimeMetadata"||t.FullName=="ByzantineTroopDds.ArtTimeCapability"||t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata"||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability/",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata/",StringComparison.Ordinal)).Select(t=>t.FullName).ToArray();
+        Check(timeNames.Length==4&&timeNames.All(name=>all.Count(t=>t.FullName==name)==1),"exact four reviewed production time types linked");
         var art=all.Where(t=>t.Namespace=="ByzantineTroopDds"&&!t.Name.StartsWith("Dds",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.ArtEvidence/",StringComparison.Ordinal)||timeNames.Contains(t.FullName)).ToArray();
         Check(art.Length>5,"actual art evidence types present");
         Check(!art.SelectMany(t=>t.Methods).Any(m=>m.Name=="SetChecksSession"),"test seam cannot ship");
@@ -55,7 +76,7 @@ internal static class ArtEvidenceApiChecks
         var begin=evidence.Methods.Single(m=>m.Name=="Begin");
         Check(!begin.Body.Instructions.Any(i=>i.Operand is MethodReference m&&(m.Name=="BindTick"||m.Name=="ObserveOriginalArtContext")),"generic Begin never grants time context");
         var contextCallers=all.SelectMany(t=>t.Methods).Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName==evidence.FullName&&mr.Name=="ObserveOriginalArtContext")).Select(m=>m.FullName).ToArray();
-        Check(contextCallers.Length==2&&contextCallers.All(s=>s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(",StringComparison.Ordinal)||s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(",StringComparison.Ordinal)),"only exact two owned DDS factories observe original context in plain helper");
+        Check(contextCallers.Length==(owning?3:2)&&contextCallers.All(s=>s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(",StringComparison.Ordinal)||s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(",StringComparison.Ordinal)||owning&&s.StartsWith("ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(",StringComparison.Ordinal)),"only exact DDS factories and source-owner guard observe original context");
         var runtime=all.Single(t=>t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata");
         var strings=runtime.Methods.Where(m=>m.HasBody).SelectMany(m=>m.Body.Instructions).Where(i=>i.OpCode.Code==Code.Ldstr).Select(i=>(string)i.Operand).ToArray();
         using var contract=JsonDocument.Parse(File.ReadAllText(args[2]));
@@ -69,6 +90,6 @@ internal static class ArtEvidenceApiChecks
         var kernel=all.Single(t=>t.FullName=="ByzantineTroopDds.ArtTimeCapability").Methods.Single(m=>m.Name=="TryBindCore");
         var instructions=kernel.Body.Instructions.ToList();int created=instructions.FindIndex(i=>i.Operand is MethodReference m&&m.Name=="get_IsValueCreated"),value=instructions.FindIndex(i=>i.Operand is MethodReference m&&m.Name=="get_Value");
         Check(created>=0&&value>created&&instructions.Skip(created+1).Take(value-created-1).Any(i=>i.OpCode.FlowControl==FlowControl.Cond_Branch),"reviewed noncreating Lazy predicate precedes Value");
-        Console.WriteLine(JsonSerializer.Serialize(new{schema="troop_art_api_checks/1",passed=true,checks,references,publicApiCalls=publicCalls.Select(m=>m.FullName).Distinct().ToArray(),metadataOnly=true,nativeExecution=false}));
+        Console.WriteLine(JsonSerializer.Serialize(new{schema=owning?"troop_owning_source_art_api_checks/1":"troop_art_api_checks/1",passed=true,checks,references,publicApiCalls=publicCalls.Select(m=>m.FullName).Distinct().ToArray(),metadataOnly=true,nativeExecution=false}));
     }
 }

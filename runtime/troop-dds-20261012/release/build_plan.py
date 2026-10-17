@@ -199,18 +199,21 @@ def measurement_proof_artifacts(inputs, game, output):
 
 def prepare(repo, inputs_path, output, link_dds=False):
     repo, inputs_path, output = map(canonical, (repo, inputs_path, output))
-    inputs = t.read(inputs_path)
+    inputs = t.source_build_pinned_json(inputs_path, t.sha(inputs_path))
     if inputs.get('schema') != 'troop_dds_release_inputs/1':
         raise RuntimeError('Explicit pinned DDS release inputs required')
+    kind = t.loader_build_kind(inputs)
+    build_key = 'sourceBuild' if kind == 'owning-source' else 'transform'
+    root_key = 'sourceBuildRoot' if kind == 'owning-source' else 'transformRoot'
     commit = inputs['sourceCommit']
     if len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit):
         raise RuntimeError('Exact source commit required')
-    required = t.required_source_paths(repo, commit)
+    required = t.required_source_paths(repo, commit, kind == 'owning-source')
     own = git_blob(repo, commit, t.REL + '/release/build_plan.py')
     if Path(__file__).read_bytes().replace(b'\r\n', b'\n') != own.replace(b'\r\n', b'\n'):
         raise RuntimeError('Execute the committed plan builder')
     baseline = canonical(inputs['baseline'])
-    index = t.read(baseline / 'index.json')
+    index = t.source_build_pinned_json(baseline / 'index.json', inputs['baselineIndexSHA256'])
     if index.get('complete') is not True or t.sha(baseline / 'index.json') != inputs['baselineIndexSHA256']:
         raise RuntimeError('Canonical captured baseline index differs/incomplete')
     game = canonical(index['game'])
@@ -222,24 +225,47 @@ def prepare(repo, inputs_path, output, link_dds=False):
     if current is not None:
         if t.sha(current / 'index.json') != current_sha:
             raise RuntimeError('Explicit installation stack index hash differs')
-        current_index = t.read(current / 'index.json')
+        current_index = t.source_build_pinned_json(current / 'index.json', current_sha)
         installation_binding = {'indexSHA256': current_sha, 'schema': current_index.get('schema'),
             'originalArtBaselineIndexSHA256': current_index.get('originalArtBaselineIndexSHA256'),
             'reviewedAuthorizationSHA256': current_index.get('reviewedAuthorizationSHA256')}
-    conversion_root, transform_root = map(canonical, (inputs['conversionRoot'], inputs['transformRoot']))
+    conversion_root, transform_root = map(canonical, (inputs['conversionRoot'], inputs[root_key]))
     if output.exists() or output.is_relative_to(game):
         raise RuntimeError('Use a fresh private stage outside the game')
     for root in (baseline, conversion_root, transform_root, *([current] if current is not None else [])):
         if root.is_relative_to(game) or output.is_relative_to(root):
             raise RuntimeError('Artifacts/output must be outside the game and distinct')
-    conversion_path, transform_path = pinned(inputs['conversion']), pinned(inputs['transform'])
+    conversion_path, transform_path = pinned(inputs['conversion']), pinned(inputs[build_key])
     if conversion_path != conversion_root / 'mapping.json' or transform_path != transform_root / 'receipt.json':
         raise RuntimeError('Mapping/transform receipt must be at the explicit final root')
-    mapping, transform = t.read(conversion_path), t.read(transform_path)
-    if mapping.get('complete') is not True or transform.get('deployable') is not True or transform.get('mode') != 'build':
+    if kind == 'owning-source':
+        mapping = t.source_build_pinned_json(conversion_path, inputs['conversion']['sha256'])
+        transform = t.source_build_pinned_json(transform_path, inputs[build_key]['sha256'])
+    else:
+        mapping, transform = t.read(conversion_path), t.read(transform_path)
+    if (mapping.get('complete') is not True or transform.get('deployable') is not True
+            or transform.get('mode') != ('source-build' if kind == 'owning-source' else 'build')):
         raise RuntimeError('Partial conversion or nondeployable transform cannot be staged')
     if transform['assetContractSHA256'] != inputs['conversion']['sha256']:
         raise RuntimeError('Transform was not built against this exact final conversion mapping')
+    if kind == 'owning-source':
+        committed_recipe = t.source_build_json_bytes(git_blob(repo, commit, t.SOURCE_BUILD_RECIPE))
+        input_paths = t.loader_source_paths(kind, committed_recipe)
+        source_bindings_for_build = {}
+        binary_sources = set(committed_recipe.get('binarySources', []))
+        for relative in sorted(input_paths):
+            blob = git_blob(repo, commit, relative)
+            exported = (Path(__file__).resolve().parents[3] / relative).read_bytes()
+            if (blob != exported if relative in binary_sources else blob.replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n')):
+                raise RuntimeError('Executing owning-source export differs from declared commit')
+            source_bindings_for_build[relative] = {'blobSHA256': hashlib.sha256(blob).hexdigest(),
+                                                   'exportSHA256': hashlib.sha256(exported).hexdigest()}
+        from capture_stack import validate_context
+        _, compiler_stack, context = validate_context(baseline, current, current_sha)
+        if transform.get('sourceCommit') != commit:
+            raise RuntimeError('Owning-source build commit differs')
+        t.source_build_evidence(transform_root, transform, compiler_stack, inputs['conversion']['sha256'], source_bindings_for_build)
+
     artifacts = []
     operations, scopes = [], []
     native_binding = None
@@ -341,30 +367,45 @@ def prepare(repo, inputs_path, output, link_dds=False):
         artifacts.append((t.secure(conversion_root / 'art', row['target']), 'bundle/' + row['target'], row['newSHA256'], False))
         operations.append({'kind': 'replace', 'target': row['target'], 'before': row['oldSHA256'],
                            'after': row['newSHA256'], 'source': row['target']})
-    for provider in transform['providers']:
-        target, name = provider['target'], Path(provider['target']).stem
-        recipe_path = t.secure(transform_root, name + '.recipe.json')
-        if t.sha(recipe_path) != provider['recipeSHA256']:
-            raise RuntimeError('Transform recipe differs from exact build receipt')
-        recipe = t.read(recipe_path)
-        artifacts.append((t.secure(transform_root, name + '/candidate/' + name + '.dll'),
-                          'bundle/' + target, provider['afterSHA256'], False))
-        operations.append({'kind': 'replace', 'target': target, 'before': provider['beforeSHA256'],
-                           'after': provider['afterSHA256'], 'source': target, 'version': recipe['afterVersion']})
-        relative = 'evidence/scopes/' + name + '.json'
-        artifacts.append((t.secure(transform_root, name + '/scope.json'), relative, provider['scopeSHA256'], False))
-        scopes.append({'target': target, 'source': relative, 'sha256': provider['scopeSHA256']})
-        artifacts.append((recipe_path, 'evidence/recipes/' + name + '.json', provider['recipeSHA256'], False))
+    if kind == 'owning-source':
+        for item in transform['artifacts']:
+            artifacts.append((t.source_build_file(transform_root, item),
+                              'evidence/source-build/' + item['source'], item['sha256'], False))
+        for provider in transform['providers']:
+            target, name = provider['target'], provider['provider']
+            artifacts.append((t.secure(transform_root, name + '/candidate/' + name + '.dll'),
+                              'bundle/' + target, provider['afterSHA256'], False))
+            operations.append({'kind': 'replace', 'target': target, 'before': provider['beforeSHA256'],
+                               'after': provider['afterSHA256'], 'source': target, 'version': provider['version']})
+            scopes.append({'target': target, 'source': 'evidence/source-build/' + provider['sourceScope']['source'],
+                           'sha256': provider['sourceScopeSHA256']})
+    else:
+        for provider in transform['providers']:
+            target, name = provider['target'], Path(provider['target']).stem
+            recipe_path = t.secure(transform_root, name + '.recipe.json')
+            if t.sha(recipe_path) != provider['recipeSHA256']:
+                raise RuntimeError('Transform recipe differs from exact build receipt')
+            recipe = t.read(recipe_path)
+            artifacts.append((t.secure(transform_root, name + '/candidate/' + name + '.dll'),
+                              'bundle/' + target, provider['afterSHA256'], False))
+            operations.append({'kind': 'replace', 'target': target, 'before': provider['beforeSHA256'],
+                               'after': provider['afterSHA256'], 'source': target, 'version': recipe['afterVersion']})
+            relative = 'evidence/scopes/' + name + '.json'
+            artifacts.append((t.secure(transform_root, name + '/scope.json'), relative, provider['scopeSHA256'], False))
+            scopes.append({'target': target, 'source': relative, 'sha256': provider['scopeSHA256']})
+            artifacts.append((recipe_path, 'evidence/recipes/' + name + '.json', provider['recipeSHA256'], False))
     operations.sort(key=lambda r: r['target'])
     entrypoint_path = pinned(inputs['entrypoints'])
-    entrypoint_receipt = t.read(entrypoint_path)
+    entrypoint_receipt = (t.source_build_pinned_json(entrypoint_path, inputs['entrypoints']['sha256'])
+                          if kind == 'owning-source' else t.read(entrypoint_path))
     entrypoints = {'source': 'evidence/entrypoints/receipt.json', 'sha256': inputs['entrypoints']['sha256']}
     artifacts.append((entrypoint_path, entrypoints['source'], entrypoints['sha256'], False))
     for run in entrypoint_receipt['runs']:
         artifacts.append((t.secure(entrypoint_path.parent, run['report']),
                           'evidence/entrypoints/' + run['report'], run['report_sha256'], False))
     corpus_path = pinned(inputs['corpus'])
-    corpus_receipt = t.read(corpus_path)
+    corpus_receipt = (t.source_build_pinned_json(corpus_path, inputs['corpus']['sha256'])
+                      if kind == 'owning-source' else t.read(corpus_path))
     corpus = {'source': 'evidence/corpus/receipt.json', 'sha256': inputs['corpus']['sha256']}
     artifacts.append((corpus_path, corpus['source'], corpus['sha256'], False))
     for run in corpus_receipt['runs']:
@@ -381,8 +422,9 @@ def prepare(repo, inputs_path, output, link_dds=False):
     # No decoder or worker is executed by the builder or scalar consumer.
     measurement_proof_binding, measurement_artifacts = measurement_proof_artifacts(inputs, game, output)
     artifacts.extend(measurement_artifacts)
-    for name, row in (('transform', inputs['transform']), ('adapter', inputs['adapter']), ('measurement', inputs['measurement'])):
-        artifacts.append((pinned(row), 'evidence/' + name + '.json', row['sha256'], False))
+    for name, row in ((build_key, inputs[build_key]), ('adapter', inputs['adapter']), ('measurement', inputs['measurement'])):
+        destination = 'evidence/source-build/receipt.json' if name == 'sourceBuild' else 'evidence/' + name + '.json'
+        artifacts.append((pinned(row), destination, row['sha256'], False))
     artifacts.append((conversion_path, 'mapping.json', inputs['conversion']['sha256'], False))
     reports = {}
     for name in t.CONVERSION_REPORTS:
@@ -401,9 +443,12 @@ def prepare(repo, inputs_path, output, link_dds=False):
         unique[target] = (source, fingerprint, is_dds)
     blobs = {relative: git_blob(repo, commit, relative) for relative in sorted(required)}
     exports = git_export(repo, commit, required)
-    if any(b'\0' in b for b in (*blobs.values(), *exports.values())):
+    binary_sources = set(committed_recipe.get('binarySources', [])) if kind == 'owning-source' else set()
+    if not binary_sources.issubset(set(committed_recipe['sourceFiles']) if kind == 'owning-source' else set()):
+        raise RuntimeError('Binary resource source outside explicit compiler source domain')
+    if any(b'\0' in value for p in required - binary_sources for value in (blobs[p], exports[p])):
         raise RuntimeError('Source export inventory must contain text only')
-    if any(blobs[p].replace(b'\r\n', b'\n') != exports[p].replace(b'\r\n', b'\n') for p in required):
+    if any((blobs[p] != exports[p] if p in binary_sources else blobs[p].replace(b'\r\n', b'\n') != exports[p].replace(b'\r\n', b'\n')) for p in required):
         raise RuntimeError('Archive export substituted committed source beyond CRLF/LF normalization')
     parent = output.parent
     while not parent.exists():
@@ -444,14 +489,16 @@ def prepare(repo, inputs_path, output, link_dds=False):
                 print('Verified stage artifacts:', number, '/', len(unique), flush=True)
         loader = {'schema': 'troop_dds_loader_release_evidence/1', 'sourceCommit': commit,
             'baselineIndexSHA256': inputs['baselineIndexSHA256'], 'conversionMappingSHA256': inputs['conversion']['sha256'],
-            'operationsSHA256': t.digest(operations), 'transform': {'source': 'evidence/transform.json', 'sha256': inputs['transform']['sha256']},
+            'operationsSHA256': t.digest(operations), build_key: {'source': 'evidence/source-build/receipt.json' if kind == 'owning-source' else 'evidence/transform.json', 'sha256': inputs[build_key]['sha256']},
             'adapter': {'source': 'evidence/adapter.json', 'sha256': inputs['adapter']['sha256']},
             'scopes': scopes, 'entrypoints': entrypoints, 'corpus': corpus,
-            'claims': {'exactTransformScopes': True, 'loaderAdapterChecks': True,
+            'claims': {'exactSourceBuildScopes' if kind == 'owning-source' else 'exactTransformScopes': True, 'loaderAdapterChecks': True,
                        'productionFiveProviderEntryPoints': True, 'completeMetadataCorpus': True},
             'nativeGameExecution': False, 'liveAcceptance': 'PENDING',
             'boundaries': ['Production five-provider CLR fixtures retain declared managed native/Unity boundaries',
                            'No GPU pixels, shader execution, native hooks/coexistence or author gameplay acceptance claimed']}
+        if kind == 'owning-source':
+            loader['loaderBuildKind'] = kind
         if installation_binding is not None:
             loader['installationStackBaseline'] = installation_binding
         t.write(output / 'evidence/loader.json', loader)
@@ -467,6 +514,8 @@ def prepare(repo, inputs_path, output, link_dds=False):
                     'measurementProof': measurement_proof_binding}}
         if native_binding is not None:
             plan['evidence'][native_evidence_name] = native_binding
+        if kind == 'owning-source':
+            plan['loaderBuildKind'] = kind
         if installation_binding is not None:
             plan['installationStackBaseline'] = installation_binding
         t.installation_context(output, plan, baseline, current, current_sha)

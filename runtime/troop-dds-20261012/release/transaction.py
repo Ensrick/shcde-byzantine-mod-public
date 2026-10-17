@@ -4,6 +4,8 @@ The root session prepares/reviews the plan. This module never discovers extra
 install targets, launches the game, changes dependencies, or deletes assets.
 """
 import argparse
+import base64
+import ntpath
 import ast
 import contextlib
 import ctypes
@@ -307,8 +309,13 @@ def installation_context(stage, plan, original, current=None, expected=None):
               'schema': context['installationStackBaselineSchema'],
               'originalArtBaselineIndexSHA256': context['originalArtBaselineIndexSHA256'],
               'reviewedAuthorizationSHA256': index['reviewedAuthorizationSHA256']}
-    aggregate = bound_receipt(stage, plan['evidence']['loader'])
-    transform = bound_receipt(stage, aggregate['transform'])
+    aggregate = (source_build_bound_receipt(stage, plan['evidence']['loader'])
+                 if loader_build_kind(plan) == 'owning-source' else bound_receipt(stage, plan['evidence']['loader']))
+    kind = loader_build_kind(plan)
+    if loader_build_kind(aggregate) != kind:
+        raise RuntimeError('Loader build kind differs from reviewed plan')
+    transform = (source_build_bound_receipt(stage, aggregate['sourceBuild']) if kind == 'owning-source'
+                 else bound_receipt(stage, aggregate['transform']))
     transform_context = transform.get('installationStackBaseline', {})
     if (transform_context.get('indexSHA256') != expected or transform_context.get('schema') != binding['schema']
             or canonical_absolute(transform_context.get('path', '')) != current):
@@ -1190,8 +1197,571 @@ def check_mask_channels(stage, plan, mapping, baseline, art):
         raise RuntimeError('Supplemental mask-channel failure evidence is nonempty or changed')
 
 
+
+SOURCE_BUILD_PROVIDERS = frozenset(('ByzantineUnits', 'ByzantinePreview',
+    'ByzantineBorderRiderActions', 'ByzantineIconBearerController', 'ByzantineTeamHeraldry'))
+SOURCE_BUILD_RECIPE = REL + '/transform/owning-source-recipe.json'
+
+
+def loader_build_kind(value):
+    kind = value.get('loaderBuildKind', 'il-transform')
+    if kind not in ('il-transform', 'owning-source'):
+        raise RuntimeError('Unknown loader build kind')
+    forbidden = ('transform', 'transformRoot') if kind == 'owning-source' else ('sourceBuild', 'sourceBuildRoot')
+    if any(key in value for key in forbidden):
+        raise RuntimeError('Mixed loader build kinds')
+    return kind
+
+
+def loader_source_paths(kind='il-transform', recipe=None):
+    if kind == 'il-transform':
+        paths = {REL + '/transform/' + name for name in
+                 ('Program.cs', 'Metadata.cs', 'HelperMerge.cs', 'Tool.csproj', 'Templates.csproj',
+                  'release.py', 'asset_gate.py', 'header_controls.py')}
+        paths |= {REL + '/transform/Templates/' + name + '.cs' for name in SOURCE_BUILD_PROVIDERS}
+        paths |= {REL + '/loader/' + name for name in
+                  ('DdsHeader.cs', 'DdsTexture.cs', 'ArtEvidence.cs', 'ArtTimeCapability.cs', 'Helpers.csproj')}
+        paths.add('runtime/startup-hash-20261012/FastHash.cs')
+        paths.add(REL + '/release/transaction.py')
+    elif kind == 'owning-source':
+        if (type(recipe) is not dict or recipe.get('schema') != 'troop_dds_source_build_recipe/1'
+                or type(recipe.get('sourceFiles')) is not dict or not recipe['sourceFiles']):
+            raise RuntimeError('Committed owning-source recipe/input domain required')
+        binary = recipe.get('binarySources', [])
+        if (type(binary) is not list or not set(binary).issubset(recipe['sourceFiles'])
+                or any(Path(p).suffix in SUFFIXES for p in binary)):
+            raise RuntimeError('Explicit binary compiler resources cannot relabel code/config sources')
+        paths = set(recipe['sourceFiles']) | {SOURCE_BUILD_RECIPE, SOURCE_BUILD_ABI_ADAPTER, SOURCE_BUILD_SCOPE_VALIDATOR, REL + '/release/transaction.py',
+            REL + '/release/build_plan.py', REL + '/transform/release.py', REL + '/transform/asset_gate.py'}
+    else:
+        raise RuntimeError('Unknown loader source domain')
+    paths |= {REL + '/design/' + name for name in
+              ('ASSET_CENSUS.json', 'MANIFEST_REGISTRY_AUDIT.json', 'METHOD_MIGRATION_SITES.json', 'PROVIDER_BASELINES.json')}
+    paths.add(REL + '/release/capture_stack.py')
+    if any(type(p) is not str or '\\' in p or ':' in p or p.startswith('/') or '..' in Path(p).parts for p in paths):
+        raise RuntimeError('Noncanonical committed compiler source path')
+    if len(paths) > 4096 or len({p.casefold() for p in paths}) != len(paths):
+        raise RuntimeError('Compiler source inventory bound/collision')
+    return paths
+
+
+def source_build_file(root, binding):
+    if (type(binding) is not dict or set(binding) != {'source', 'sha256', 'bytes'}
+            or type(binding['bytes']) is not int or not 0 <= binding['bytes'] <= 64 * 1024 * 1024
+            or not re.fullmatch('[0-9a-f]{64}', binding['sha256'])):
+        raise RuntimeError('Exact source-build artifact declaration required')
+    codec_relative(binding['source'])
+    path = secure(root, binding['source'])
+    if path.stat().st_size != binding['bytes'] or sha(path) != binding['sha256']:
+        raise RuntimeError('Source-build artifact bytes differ')
+    return path
+
+
+SOURCE_BUILD_JSON_CAP = 8 * 1024 * 1024
+SOURCE_BUILD_ABI_ADAPTER = REL + '/release/source_build_abi_adapter.py'
+SOURCE_BUILD_SCOPE_VALIDATOR = REL + '/release/validate_owning_source_scope.py'
+
+
+def source_scope_admitter(source_bindings):
+    # Only the owning-source route loads this additional committed module.
+    # Capture and verify its source bytes before any code is evaluated.
+    path = Path(__file__).with_name('validate_owning_source_scope.py')
+    info = path.lstat()
+    expected = source_bindings[SOURCE_BUILD_SCOPE_VALIDATOR]['exportSHA256']
+    if (not stat.S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400
+            or not 0 < info.st_size <= SOURCE_BUILD_JSON_CAP
+            or not re.fullmatch('[0-9a-f]{64}', expected)):
+        raise RuntimeError('Ordinary bounded committed source-scope validator required')
+    with path.open('rb') as stream:
+        raw = stream.read(SOURCE_BUILD_JSON_CAP + 1)
+    if len(raw) != info.st_size or hashlib.sha256(raw).hexdigest() != expected:
+        raise RuntimeError('Committed source-scope validator raw bytes differ')
+    module = types.ModuleType('troop_dds_captured_owning_source_scope')
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    return module.validate_owning_source_scope
+
+
+def source_build_json_bytes(raw):
+    if type(raw) is not bytes or len(raw) > SOURCE_BUILD_JSON_CAP:
+        raise RuntimeError('Source-build JSON exceeds byte bound before parsing')
+    def unique(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise RuntimeError('Duplicate source-build JSON key')
+            result[key] = value
+        return result
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def source_build_document(root, binding):
+    if (type(binding) is not dict or type(binding.get('bytes')) is not int
+            or not 0 <= binding['bytes'] <= SOURCE_BUILD_JSON_CAP):
+        raise RuntimeError('Source-build JSON byte bound required before initial read/parse')
+    path = source_build_file(root, binding)
+    with path.open('rb') as stream:
+        raw = stream.read(SOURCE_BUILD_JSON_CAP + 1)
+    if len(raw) != binding['bytes'] or hashlib.sha256(raw).hexdigest() != binding['sha256']:
+        raise RuntimeError('Source-build JSON bytes changed while reading')
+    return source_build_json_bytes(raw)
+
+
+def source_build_bound_receipt(root, binding):
+    if type(binding) is not dict or set(binding) not in ({'source', 'sha256'}, {'source', 'sha256', 'bytes'}):
+        raise RuntimeError('Exact source-build receipt binding required')
+    path = secure(root, codec_relative(binding['source']))
+    actual = dict(binding, bytes=path.stat().st_size)
+    if 'bytes' in binding and actual['bytes'] != binding['bytes']:
+        raise RuntimeError('Source-build receipt byte declaration differs')
+    return source_build_document(root, actual)
+
+
+def source_build_pinned_json(path, fingerprint):
+    path = canonical_absolute(path)
+    return source_build_document(path.parent, {'source': path.name,
+        'sha256': fingerprint, 'bytes': path.stat().st_size})
+
+
+def source_static_abi_facts(report, execution, providers, stack, recipe, report_sha):
+    """Validate unchanged raw AbiCheck/1 data; no assembly load or target call."""
+    def fingerprint(value):
+        if type(value) is not str or not re.fullmatch('[0-9a-fA-F]{64}', value):
+            raise RuntimeError('ABI SHA-256 required')
+        return value.lower()
+    def pathkey(value):
+        if (type(value) is not str or not value or len(value) > 4096 or chr(0) in value
+                or not ntpath.isabs(value)):
+            raise RuntimeError('ABI path must be explicit absolute metadata')
+        return ntpath.normcase(ntpath.normpath(value))
+    def pins(value):
+        if type(value) is not dict or not 1 <= len(value) <= 4096:
+            raise RuntimeError('Bounded actual ABI input snapshots required')
+        result = {}
+        for path, value in value.items():
+            key = pathkey(path)
+            if key in result:
+                raise RuntimeError('ABI snapshot path collision')
+            result[key] = fingerprint(value)
+        return result
+    if (type(report) is not dict or report.get('Tool') != 'AbiCheck/1'
+            or type(execution) is not dict or execution.get('schema') != 'root_dds_five_abi_actual/1'
+            or execution.get('exitCode') != 0 or execution.get('stopCause') is not None
+            or execution.get('stable') is not True or execution.get('reportSHA256') != report_sha
+            or execution.get('metadataOnly') is not True or execution.get('nativeExecutionOrGameOrInstall') is not False
+            or execution.get('externalTimeoutSeconds') != 30
+            or type(execution.get('elapsedSeconds')) not in (int, float)
+            or not 0 < execution['elapsedSeconds'] < 30):
+        raise RuntimeError('Closed exact actual ABI report/execution required')
+    before, after = pins(execution.get('pinsBefore')), pins(execution.get('pinsAfter'))
+    if before != after:
+        raise RuntimeError('ABI input snapshots changed')
+    argv = execution.get('argv')
+    if (type(argv) is not list or not 4 <= len(argv) <= 128
+            or any(type(a) is not str or not a or len(a) > 4096 or chr(0) in a for a in argv)):
+        raise RuntimeError('Bounded exact actual ABI argv required')
+    options, native = {}, False
+    i = 2
+    while i < len(argv):
+        option = argv[i]
+        if option == '--native':
+            if native:
+                raise RuntimeError('Duplicate ABI native flag')
+            native = True
+            i += 1
+        elif option == '--quiet':
+            if option in options:
+                raise RuntimeError('Duplicate ABI quiet flag')
+            options[option] = []
+            i += 1
+        elif option in ('--game', '--se-dir', '--baseline-se-dir', '--plugin', '--env', '--json'):
+            if i + 1 >= len(argv):
+                raise RuntimeError('Incomplete ABI argument')
+            options.setdefault(option, []).append(argv[i + 1])
+            i += 2
+        else:
+            raise RuntimeError('Unknown/filtered ABI argv is not admitted')
+    if (not native or any(len(options.get(k, [])) != 1 for k in ('--game', '--se-dir', '--json'))
+            or len(options.get('--baseline-se-dir', [])) > 1
+            or any(len(options.get(k, [])) != 5 for k in ('--plugin', '--env'))):
+        raise RuntimeError('Exact five plugin/env roles and native check required')
+    game, se_dir = options['--game'][0], options['--se-dir'][0]
+    report_output = pathkey(options['--json'][0])
+    if report_output != pathkey(recipe.get('abiReportOutputPath')):
+        raise RuntimeError('ABI physical JSON output differs from committed recipe/original trace')
+    if pathkey(report['GamePath']) != pathkey(game) or pathkey(report['SeDir']) != pathkey(se_dir):
+        raise RuntimeError('ABI game/SE argv differs from raw report')
+    if (options.get('--baseline-se-dir', []) != ([] if report.get('BaselineSeDir') is None else [report['BaselineSeDir']])):
+        raise RuntimeError('ABI baseline-SE argument differs from raw report')
+    if type(recipe) is not dict or recipe.get('schema') != 'troop_dds_source_build_recipe/1':
+        raise RuntimeError('Committed source-build recipe required for ABI tool/warning expectations')
+    toolchain = pins(recipe.get('abiToolchain'))
+    required_tools = ('dotnet.exe', 'abicheck.dll', 'mono.cecil.dll',
+                      'abicheck.deps.json', 'abicheck.runtimeconfig.json')
+    if (not 5 <= len(toolchain) <= 16 or any(not any(ntpath.basename(p) == name for p in toolchain) for name in required_tools)
+            or pathkey(argv[0]) not in toolchain or pathkey(argv[1]) not in toolchain
+            or ntpath.basename(pathkey(argv[0])) != 'dotnet.exe' or ntpath.basename(pathkey(argv[1])) != 'abicheck.dll'
+            or any(before.get(p) != value for p, value in toolchain.items())):
+        raise RuntimeError('Actual ABI host/tool/Cecil/config pins differ from committed recipe')
+    se_key = 'BepInEx/plugins/000shcdese/SHCDESE.dll'
+    native_key = 'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll'
+    se_path = pathkey(ntpath.join(se_dir, 'SHCDESE.dll'))
+    native_path = pathkey(ntpath.join(game, native_key))
+    if (fingerprint(report.get('SeSha256')) != stack.get(se_key)
+            or before.get(se_path) != stack.get(se_key)
+            or report.get('NativeDll') != native_key
+            or fingerprint(report.get('NativeSha256')) != stack.get(native_key)
+            or before.get(native_path) != stack.get(native_key)
+            or type(report.get('SeHookPatterns')) is not int or report['SeHookPatterns'] <= 0
+            or report.get('SeHookMatches') != report['SeHookPatterns']):
+        raise RuntimeError('Actual staged SE/native hash or positive native pattern coverage differs')
+    if type(providers) is not list or len(providers) != 5:
+        raise RuntimeError('Finite exact five source-build provider rows required')
+    if type(stack) is not dict or not 1 <= len(stack) <= 4096:
+        raise RuntimeError('Bounded explicit current executable stack required')
+    rows = {row['provider']: row for row in providers}
+    for name, row in rows.items():
+        target = 'BepInEx/plugins/' + name + '/' + name + '.dll'
+        if (name not in SOURCE_BUILD_PROVIDERS or row.get('target') != target
+                or row.get('beforeSHA256') != stack.get(target)
+                or fingerprint(row.get('afterSHA256')) != row['afterSHA256']):
+            raise RuntimeError('Static ABI target/current-before/candidate rows differ')
+    plugins = report.get('Plugins')
+    if (len(rows) != 5 or set(rows) != SOURCE_BUILD_PROVIDERS or len(providers) != 5
+            or type(plugins) is not list or len(plugins) != 5):
+        raise RuntimeError('Exactly five managed ABI provider targets required')
+    found, facts, warnings = {}, [], []
+    for plugin in plugins:
+        if type(plugin) is not dict or type(plugin.get('Assembly')) is not str:
+            raise RuntimeError('Managed ABI assembly identity missing')
+        name, separator, version = plugin['Assembly'].partition(' ')
+        if not separator or name not in rows or name in found:
+            raise RuntimeError('Unknown/duplicate ABI assembly name')
+        row = rows[name]
+        parts = row['version'].split('.')
+        if not 2 <= len(parts) <= 4 or any(not p.isdecimal() for p in parts):
+            raise RuntimeError('Reviewed assembly version must be numeric')
+        expected_version = '.'.join(parts + ['0'] * (4 - len(parts)))
+        errors, notices, references = plugin.get('Errors'), plugin.get('Warnings'), plugin.get('References')
+        if (version != expected_version or fingerprint(plugin.get('Sha256')) != row['afterSHA256']
+                or errors != [] or type(notices) is not list or len(notices) > 256
+                or plugin.get('Status') != ('OK-WITH-WARNINGS' if notices else 'OK')
+                or type(plugin.get('NativeSites')) is not int or plugin['NativeSites'] < 0
+                or type(references) is not list or not 1 <= len(references) <= 512):
+            raise RuntimeError('ABI managed status/version/candidate identity differs')
+        raw_path = plugin['Path']
+        resolved_path = pathkey(raw_path if ntpath.isabs(raw_path) else ntpath.join(game, raw_path))
+        if before.get(resolved_path) != row['afterSHA256']:
+            raise RuntimeError('Actual ABI candidate input pin differs')
+        found[name] = resolved_path
+        facts.append({'provider': name, 'path': resolved_path, 'sha256': row['afterSHA256'],
+                      'assembly': plugin['Assembly'], 'status': plugin['Status'], 'nativeSites': plugin['NativeSites']})
+        for notice in notices:
+            if (type(notice) is not dict or set(notice) != {'Kind', 'Member', 'UsedBy'}
+                    or notice['Kind'] != 'NATIVE-SITE-SHARED' or type(notice['Member']) is not str
+                    or len(notice['Member']) > 16384 or notice['UsedBy'] is not None
+                    or 'present with the baseline SE too' not in notice['Member']):
+                raise RuntimeError('Unclassified ABI warning requires a separate source decision')
+            warnings.append({'provider': name, 'classification': 'baseline-shared-native-site', 'problem': notice})
+    plugin_args = [pathkey(p) for p in options['--plugin']]
+    env_args = [pathkey(p) for p in options['--env']]
+    if (set(found) != SOURCE_BUILD_PROVIDERS or len(set(plugin_args)) != 5 or len(set(env_args)) != 5
+            or set(plugin_args) != set(found.values()) or set(env_args) != set(found.values())):
+        raise RuntimeError('ABI plugin/env arguments do not identify exact five candidate images')
+    expected_stack = {}
+    for role, value in stack.items():
+        codec_relative(role)
+        folded = role.casefold()
+        if folded in expected_stack:
+            raise RuntimeError('Case-colliding current stack reference role')
+        expected_stack[folded] = (role, fingerprint(value))
+    game_prefix = ntpath.join(pathkey(game), '')
+    se_prefix = ntpath.join(pathkey(se_dir), '')
+    reference_bindings, version_changes = [], []
+    def version(value):
+        if (type(value) is not str or len(value.split('.')) != 4 or
+                any(not part.isascii() or not part.isdecimal() or int(part) > 65535 for part in value.split('.'))):
+            raise RuntimeError('ABI reference metadata version must have four unsigned components')
+        return value
+    for plugin in plugins:
+        seen_refs = set()
+        provider = plugin['Assembly'].split(' ', 1)[0]
+        for reference in plugin['References']:
+            if (type(reference) is not dict or not reference.get('Name') or reference['Name'] in seen_refs
+                    or not reference.get('Resolved')):
+                raise RuntimeError('ABI reference resolution missing/ambiguous')
+            target = reference['Name']
+            seen_refs.add(target)
+            raw_path = reference['Resolved']
+            # Runtime facades have no physical input hash; they require a separate
+            # reviewed policy, never an invented current-stack image binding.
+            if raw_path == '(runtime facade)':
+                raise RuntimeError('Unbound ABI runtime facade requires separate admission')
+            resolved = pathkey(raw_path if ntpath.isabs(raw_path) else ntpath.join(game, raw_path))
+            requested, loaded = version(reference.get('Version')), version(reference.get('ResolvedVersion'))
+            if target in found:
+                if resolved != found[target]:
+                    raise RuntimeError('ABI selected a different candidate peer image')
+                stack_role, expected_sha, basis = rows[target]['target'], rows[target]['afterSHA256'], 'candidate-env'
+                expected_version = next(item['assembly'].split(' ', 1)[1] for item in facts if item['provider'] == target)
+                if loaded != expected_version:
+                    raise RuntimeError('ABI candidate peer resolved version differs')
+            else:
+                if resolved.startswith(se_prefix):
+                    relative = ntpath.relpath(resolved, pathkey(se_dir)).replace(chr(92), '/')
+                    role, basis = 'BepInEx/plugins/000shcdese/' + relative, 'staged-SE-bundle'
+                elif resolved.startswith(game_prefix):
+                    role = ntpath.relpath(resolved, pathkey(game)).replace(chr(92), '/')
+                    basis = 'current-game-stack'
+                else:
+                    raise RuntimeError('ABI reference escaped current game/candidate/declared SE bundle')
+                codec_relative(role)
+                if role.casefold() not in expected_stack:
+                    raise RuntimeError('ABI resolved reference has no exact current-stack role')
+                stack_role, expected_sha = expected_stack[role.casefold()]
+            if before.get(resolved) != expected_sha:
+                raise RuntimeError('ABI resolved reference hash absent/different in stable actual snapshots')
+            if target == 'SHCDESE' and (resolved != se_path or loaded != report['SeVersion']):
+                raise RuntimeError('ABI SE reference selected a different path/version')
+            difference = requested != loaded
+            expected_note = 'version differs (simple-name binding)' if difference else None
+            if reference.get('Note') != expected_note:
+                raise RuntimeError('ABI reference version note differs from raw tool semantics')
+            if difference:
+                version_changes.append({'provider': provider, 'reference': target,
+                                        'requested': requested, 'resolved': loaded})
+            reference_bindings.append({'provider': provider, 'reference': target,
+                'requestedVersion': requested, 'resolvedVersion': loaded, 'path': resolved,
+                'stackRole': stack_role, 'sha256': expected_sha, 'basis': basis,
+                'versionBinding': 'reviewed-simple-name-binding' if difference else 'exact'})
+        if 'SHCDESE' not in seen_refs:
+            raise RuntimeError('ABI SE reference absent')
+    version_changes.sort(key=lambda row: (row['provider'], row['reference']))
+    if recipe.get('abiReferenceVersionOverrides') != version_changes:
+        raise RuntimeError('ABI version differences do not match exact reviewed recipe pairs')
+    reference_bindings.sort(key=lambda row: (row['provider'], row['reference']))
+    warnings.sort(key=lambda row: (row['provider'], row['problem']['Member']))
+    summary = {'Targets': 5, 'Broken': 0, 'Errors': 0, 'Warnings': len(warnings)}
+    if (report.get('Summary') != summary or execution.get('summary') != summary
+            or recipe.get('abiWarningsSHA256') != digest(warnings)):
+        raise RuntimeError('Raw ABI summary/classified warning inventory differs')
+    return {'providers': sorted(facts, key=lambda row: row['provider']), 'summary': summary,
+            'seSHA256': stack[se_key], 'seVersion': report['SeVersion'], 'sePath': se_path,
+            'nativeSHA256': stack[native_key], 'nativePatterns': report['SeHookPatterns'],
+            'nativeMatches': report['SeHookMatches'], 'warnings': warnings,
+            'rawReportOriginalPath': report_output, 'toolchain': toolchain,
+            'referenceBindings': reference_bindings}
+
+
+def source_static_abi_control(root, control, stack, providers, recipe, document, source_bindings, stack_index):
+    if (type(control) is not dict or set(control) != {'schema', 'evidenceKind', 'installationStackIndexSHA256',
+            'adapterSourceSHA256', 'validatorSourceSHA256', 'rawReport', 'execution', 'facts'}
+            or control.get('schema') != 'troop_dds_source_static_abi_control/1'
+            or control.get('evidenceKind') != 'actual-closed-AbiCheck-report'
+            or control.get('installationStackIndexSHA256') != stack_index
+            or control.get('adapterSourceSHA256') != source_bindings[SOURCE_BUILD_ABI_ADAPTER]['exportSHA256']
+            or control.get('validatorSourceSHA256') != source_bindings[REL + '/release/transaction.py']['exportSHA256']):
+        raise RuntimeError('Exact source-bound static ABI control required')
+    report, execution = document(control['rawReport']), document(control['execution'])
+    facts = source_static_abi_facts(report, execution, providers, stack, recipe, control['rawReport']['sha256'])
+    if control.get('facts') != facts:
+        raise RuntimeError('Canonical ABI facts do not match unchanged raw actual records')
+    return facts
+
+
+def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
+    if (loader_build_kind(receipt) != 'owning-source'
+            or receipt.get('schema') != 'troop_dds_source_compiler_builds/1' or receipt.get('mode') != 'source-build'
+            or any(k in receipt for k in ('deployable', 'finalQA', 'qa', 'compilerBuilds', 'entrypoints', 'corpus',
+                                         'sourceBuildReceipt', 'sourceBuildReceiptSHA256'))
+            or receipt.get('assetContractSHA256') != mapping_sha):
+        raise RuntimeError('Pre-QA actual compiler/build record required')
+    artifacts = receipt.get('artifacts')
+    if type(artifacts) is not list or not artifacts or len(artifacts) > 512:
+        raise RuntimeError('Bounded complete source-build artifact set required')
+    if sum(item.get('bytes', 0) for item in artifacts) > 256 * 1024 * 1024:
+        raise RuntimeError('Source-build proof byte bound exceeded')
+    declared = {}
+    for item in artifacts:
+        path = source_build_file(root, item)
+        if item['source'].casefold() in {p.casefold() for p in declared}:
+            raise RuntimeError('Duplicate/colliding source-build artifact')
+        declared[item['source']] = item
+    def document(binding):
+        if declared.get(binding.get('source')) != binding or binding['bytes'] > 8 * 1024 * 1024:
+            raise RuntimeError('Source-build document outside exact artifact inventory')
+        return source_build_document(root, binding)
+    recipe = document(receipt['sourceRecipe'])
+    paths = loader_source_paths('owning-source', recipe)
+    if (set(receipt.get('sourceHashes', {})) != paths or
+            any(p not in source_bindings or receipt['sourceHashes'][p] != source_bindings[p]['exportSHA256'] for p in paths)
+            or receipt['sourceRecipe']['sha256'] != source_bindings[SOURCE_BUILD_RECIPE]['exportSHA256']):
+        raise RuntimeError('Exact owning-source committed/export input union differs')
+    if any(recipe['sourceFiles'][p] != source_bindings[p]['exportSHA256'] for p in recipe['sourceFiles']):
+        raise RuntimeError('Compiler recipe source fingerprints differ')
+    admit_scope = source_scope_admitter(source_bindings)
+    if (type(recipe.get('providers')) is not list or len(recipe['providers']) != 5
+            or type(receipt.get('providers')) is not list or len(receipt['providers']) != 5):
+        raise RuntimeError('Bounded exactly five source recipe/build provider rows required')
+    expected = {p['provider']: p for p in recipe['providers']}
+    providers = {p['provider']: p for p in receipt['providers']}
+    if (set(expected) != SOURCE_BUILD_PROVIDERS or len(expected) != len(recipe['providers'])
+            or set(providers) != SOURCE_BUILD_PROVIDERS or len(providers) != len(receipt['providers'])):
+        raise RuntimeError('Exactly five owning-source projects/providers required')
+    protected = recipe.get('protectedRoles', {})
+    if set(protected) != {'Hoplite', 'Roster'}:
+        raise RuntimeError('Explicit current protected Hoplite/Roster roles required')
+    for binding in protected.values():
+        if binding['target'] not in stack or stack[binding['target']] != binding['sha256']:
+            raise RuntimeError('Protected current role differs')
+    for name in sorted(SOURCE_BUILD_PROVIDERS):
+        row, wanted = providers[name], expected[name]
+        target = 'BepInEx/plugins/' + name + '/' + name + '.dll'
+        if (row['target'] != target or wanted['target'] != target or row['beforeSHA256'] != stack.get(target)
+                or row['project'] != wanted['project'] or row['project'] not in recipe['sourceFiles']
+                or row['version'] != wanted['version'] or row['informationalVersion'] != wanted['informationalVersion']
+                or target in {p['target'] for p in protected.values()}):
+            raise RuntimeError('Owning-source project/current target/version differs')
+        candidate = secure(root, name + '/candidate/' + name + '.dll')
+        if (sha(candidate) != row['afterSHA256'] or row['afterSHA256'] == row['beforeSHA256']
+                or declared.get(name + '/candidate/' + name + '.dll') !=
+                   {'source': name + '/candidate/' + name + '.dll', 'sha256': row['afterSHA256'], 'bytes': candidate.stat().st_size}):
+            raise RuntimeError('Owning-source candidate byte identity/inventory differs')
+        provider_recipe = document(row['recipe'])
+        scope = document(row['sourceScope'])
+        closure = document(row['compilerClosure'])
+        if (row['recipeSHA256'] != row['recipe']['sha256'] or row['sourceScopeSHA256'] != row['sourceScope']['sha256']
+                or provider_recipe != wanted or not wanted.get('sourceFiles') or
+                any(p not in recipe['sourceFiles'] or recipe['sourceFiles'][p] != h for p, h in wanted['sourceFiles'].items())
+                or scope.get('schema') != 'troop_dds_owning_source_scope/2'
+                or scope.get('provider') != name or scope.get('beforeSHA256') != row['beforeSHA256']
+                or scope.get('afterSHA256') != row['afterSHA256'] or scope.get('recipeSHA256') != row['recipeSHA256']
+                or scope.get('compilerClosureSHA256') != row['compilerClosure']['sha256']):
+            raise RuntimeError('Actual owning-source scope/recipe differs')
+        if (closure.get('schema') != 'troop_dds_evaluated_compiler_closure/1'
+                or closure.get('project') != row['project'] or closure.get('sourceFiles') != wanted['sourceFiles']
+                or closure.get('inputsBefore') != closure.get('inputsAfter')
+                or type(closure.get('inputsBefore')) is not dict or not closure['inputsBefore']
+                or len(closure['inputsBefore']) > 4096
+                or closure.get('captureTargetSHA256') != wanted['captureTargetSHA256']
+                or closure.get('argumentInputPaths') is None or closure.get('importPaths') is None):
+            raise RuntimeError('Actual evaluated compiler closure required')
+        before = closure['inputsBefore']
+        for path, item in before.items():
+            if (not Path(path).is_absolute() or set(item) != {'sha256', 'bytes'} or type(item['bytes']) is not int
+                    or item['bytes'] < 0 or not re.fullmatch('[0-9a-f]{64}', item['sha256'])):
+                raise RuntimeError('Compiler input path/hash/length differs')
+        executions = [document(b) for b in row['builds']]
+        if len(executions) != 2 or [b.get('tag') for b in executions] != ['build1', 'build2']:
+            raise RuntimeError('Two distinct actual deterministic build records required')
+        args, files = [], []
+        for execution in executions:
+            if (execution.get('schema') != 'troop_dds_source_owner_build_execution/1'
+                    or execution.get('exitCode') != 0 or execution.get('stopCause') is not None
+                    or execution.get('compilerInvoked') is not True or execution.get('skipCompilerExecution') is not False
+                    or execution.get('project') != row['project'] or execution.get('recipeSHA256') != row['recipeSHA256']
+                    or execution.get('compilerClosureSHA256') != row['compilerClosure']['sha256']
+                    or execution.get('outputDLLSHA256') != row['afterSHA256']
+                    or not re.fullmatch('[0-9a-f]{64}', execution.get('outputPDBSHA256', ''))):
+                raise RuntimeError('Capture-only/failed/unbound build cannot be promoted')
+            arg_path = source_build_file(root, execution['arguments'])
+            file_path = source_build_file(root, execution['files'])
+            if declared.get(execution['arguments']['source']) != execution['arguments'] or declared.get(execution['files']['source']) != execution['files']:
+                raise RuntimeError('Compiler capture artifacts not inventoried')
+            args.append(arg_path.read_bytes()); files.append(file_path.read_bytes())
+        if not args[0] or args[0] != args[1] or files[0] != files[1] or executions[0]['outputPDBSHA256'] != executions[1]['outputPDBSHA256']:
+            raise RuntimeError('Deterministic compiler arguments/inputs/outputs differ')
+        def decoded_lines(data):
+            return [base64.b64decode(line, validate=True).decode('utf-8')
+                    for line in data.decode('utf-8-sig').splitlines()]
+        decoded_arguments = decoded_lines(args[0])
+        evaluated_paths = decoded_lines(files[0])
+        if (not decoded_arguments or len(decoded_arguments) > 4096 or len(evaluated_paths) > 4096
+                or set(evaluated_paths) | set(closure['argumentInputPaths']) | set(closure['importPaths']) != set(before)
+                or len({p.casefold() for p in before}) != len(before)):
+            raise RuntimeError('Captured compiler/import/response path union differs')
+        committed_paths = closure.get('committedInputPaths', {})
+        if (set(committed_paths) != set(wanted['sourceFiles']) or
+                any(path not in before or before[path]['sha256'] != wanted['sourceFiles'][relative]
+                    for relative, path in committed_paths.items())):
+            raise RuntimeError('Compiled owning-source bytes differ from committed source domain')
+        capture = document(closure['capture'])
+        if (capture.get('schema') != 'troop_dds_compiler_capture_execution/1' or capture.get('tag') != 'capture'
+                or capture.get('exitCode') != 0 or capture.get('skipCompilerExecution') is not True
+                or capture.get('compilerInvoked') is not False or capture.get('project') != row['project']
+                or source_build_file(root, capture['arguments']).read_bytes() != args[0]
+                or source_build_file(root, capture['files']).read_bytes() != files[0]):
+            raise RuntimeError('Exact capture-first before real compiler invocation required')
+        # Actual collector admission must reconcile SDK captures, nested response files,
+        # imports and all source/ref/analyzer/resource/tool inputs, not a Compile regex.
+        admission = document(closure['admission'])
+        if (admission.get('schema') != 'troop_dds_compiler_capture_admission/1' or admission.get('passed') is not True
+                or admission.get('captureTargetSHA256') != wanted['captureTargetSHA256']
+                or admission.get('argumentsSHA256') != executions[0]['arguments']['sha256']
+                or admission.get('filesSHA256') != executions[0]['files']['sha256']
+                or admission.get('inputsSHA256') != digest(before)
+                or admission.get('sourceFiles') != wanted['sourceFiles']):
+            raise RuntimeError('Actual compiler capture reconciliation not admitted')
+        derived_scope = admit_scope(scope, row, wanted, recipe, source_bindings, document)
+        actual_scope_admission = document(row['sourceScopeAdmission'])
+        expected_scope_admission = {
+            'schema': 'troop_dds_owning_source_scope_admission/1',
+            'provider': name, 'sourceScope': row['sourceScope'],
+            'validatorSource': SOURCE_BUILD_SCOPE_VALIDATOR,
+            'validatorSourceSHA256': source_bindings[SOURCE_BUILD_SCOPE_VALIDATOR]['exportSHA256'],
+            'facts': derived_scope}
+        if actual_scope_admission != expected_scope_admission:
+            raise RuntimeError('Actual source-scope admission does not match recomputed exact raw evidence')
+    control = document(receipt['staticABI'])
+    source_static_abi_control(root, control, stack, receipt['providers'], recipe, document,
+                              source_bindings, receipt['installationStackBaseline']['indexSHA256'])
+    # Scope facts were independently recomputed for all five actual providers;
+    # later source_build_evidence still requires both completed lifecycle QA gates.
+    return recipe
+
+def source_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
+    if (loader_build_kind(receipt) != 'owning-source'
+            or receipt.get('schema') != 'troop_dds_source_build_release/1'
+            or receipt.get('mode') != 'source-build' or receipt.get('deployable') is not True):
+        raise RuntimeError('Final owning-source release receipt required')
+    artifacts = receipt.get('artifacts')
+    if (type(artifacts) is not list or not artifacts or len(artifacts) > 512
+            or sum(item.get('bytes', 0) for item in artifacts) > 256 * 1024 * 1024):
+        raise RuntimeError('Bounded final source-build artifact inventory required')
+    declared = {}
+    for item in artifacts:
+        source_build_file(root, item)
+        if item['source'].casefold() in {p.casefold() for p in declared}:
+            raise RuntimeError('Final source-build artifact collision')
+        declared[item['source']] = item
+    def document(binding):
+        if declared.get(binding.get('source')) != binding or binding['bytes'] > 8 * 1024 * 1024:
+            raise RuntimeError('Final source-build document not inventoried')
+        return source_build_document(root, binding)
+    compiler = document(receipt['compilerBuilds'])
+    recipe = source_compiler_build_evidence(root, compiler, stack, mapping_sha, source_bindings)
+    fields = ('sourceCommit', 'baselineIndexSHA256', 'originalArtBaseline', 'installationStackBaseline',
+              'assetContractSHA256', 'sourceRecipe', 'sourceHashes', 'providers', 'staticABI')
+    if any(receipt.get(k) != compiler.get(k) for k in fields):
+        raise RuntimeError('Final release differs from immutable pre-QA compiler/build evidence')
+    if any(declared.get(item['source']) != item for item in compiler['artifacts']):
+        raise RuntimeError('Final release omits/changes pre-QA compiler artifacts')
+    qa = receipt.get('qa', {})
+    if set(qa) != {'entrypoints', 'corpus'}:
+        raise RuntimeError('Both completed current owning-source QA receipts required')
+    for key, schema in (('entrypoints', 'troop_dds_owning_source_entrypoint_checks/1'),
+                        ('corpus', 'troop_dds_owning_source_metadata_corpus_checks/1')):
+        result = document(qa[key])
+        if (result.get('schema') != schema or result.get('passed') is not True
+                or result.get('source_and_module_identities_stable') is not True
+                or result.get('sourceCompilerBuildsSHA256') != receipt['compilerBuilds']['sha256']
+                or result.get('sourceCompilerBuilds') != receipt['compilerBuilds']):
+            raise RuntimeError('QA does not bind exact pre-QA compiler/build record')
+    return recipe
+
 def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
-    aggregate = bound_receipt(stage, plan['evidence']['loader'])
+    aggregate = (source_build_bound_receipt(stage, plan['evidence']['loader'])
+                 if loader_build_kind(plan) == 'owning-source' else bound_receipt(stage, plan['evidence']['loader']))
     if (aggregate.get('schema') != 'troop_dds_loader_release_evidence/1'
             or aggregate.get('sourceCommit') != plan['sourceCommit']
             or aggregate.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
@@ -1200,55 +1770,86 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
             or aggregate.get('liveAcceptance') != 'PENDING'
             or aggregate.get('nativeGameExecution') is not False):
         raise RuntimeError('Loader aggregate is not bound to exact source/plan/offline boundary')
-    transform = bound_receipt(stage, aggregate['transform'])
-    if (transform.get('schema') != 'troop_dds_transform_release/1' or transform.get('mode') != 'build'
-            or transform.get('deployable') is not True
-            or transform.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
-            or transform.get('assetContractSHA256') != plan['conversionMapping']['sha256']):
-        raise RuntimeError('Exact loader transform build receipt required')
-    if plan.get('installationStackBaseline') is not None:
-        current = plan['installationStackBaseline']
-        if (aggregate.get('installationStackBaseline') != current
-                or transform.get('originalArtBaseline', {}).get('indexSHA256') != plan['baselineIndexSHA256']
-                or transform.get('installationStackBaseline', {}).get('indexSHA256') != current['indexSHA256']
-                or transform.get('installationStackBaseline', {}).get('schema') != current['schema']):
-            raise RuntimeError('Loader evidence original/current stack context differs')
-    required_inputs = {p for p in plan['sourceBindings'] if
-                       (p.startswith(REL + '/transform/') and Path(p).suffix in ('.cs', '.csproj', '.py'))
-                       or (p.startswith(REL + '/loader/') and Path(p).parent.as_posix() == REL + '/loader' and Path(p).suffix == '.cs')}
-    required_inputs.add('runtime/startup-hash-20261012/FastHash.cs')
-    if set(transform.get('sourceHashes', {})) != required_inputs:
-        raise RuntimeError('Complete committed transform/helper input hash set differs')
-    for relative, fingerprint in transform['sourceHashes'].items():
-        if relative not in plan['sourceBindings'] or sha(secure(stage / 'src', relative)) != fingerprint:
-            raise RuntimeError('Transform build source differs from frozen committed source')
-    dll_rows = {k: r for k, r in by_target.items() if Path(k).suffix == '.dll'}
-    provider_rows = {r['target']: r for r in transform['providers']}
-    if not dll_rows or len(provider_rows) != len(transform['providers']) or set(provider_rows) != set(dll_rows):
-        raise RuntimeError('Transform candidate DLL set differs from exact operations')
-    for target, row in dll_rows.items():
-        provider = provider_rows[target]
-        if provider['beforeSHA256'] != row['before'] or provider['afterSHA256'] != row['after']:
-            raise RuntimeError('Transform candidate DLL hashes differ')
-    scopes = {r['target']: r for r in aggregate['scopes']}
-    if len(scopes) != len(aggregate['scopes']) or set(scopes) != set(dll_rows):
-        raise RuntimeError('Exact per-provider transform scope receipts required')
-    for target, row in scopes.items():
-        scope = bound_receipt(stage, row)
-        provider = provider_rows[target]
-        if (row['sha256'] != provider['scopeSHA256']
-                or scope.get('schema') != 'troop_dds_transform_scope/1' or scope.get('result') != 'PASS'
-                or scope.get('beforeSHA256') != provider['beforeSHA256']
-                or scope.get('afterSHA256') != provider['afterSHA256']
-                or scope.get('helperSHA256') != provider['helperSHA256']
-                or scope.get('recipeSHA256') != provider['recipeSHA256']
-                or scope.get('AssetContractSHA256') != plan['conversionMapping']['sha256']
-                or scope.get('AfterVersion') != dll_rows[target]['version']
-                or scope.get('originalTokensLayoutsApiMetadataResourcesReferencesPreserved') is not True
-                or scope.get('originalStaticInitializersAndNativeHooksPreserved') is not True
-                or scope.get('exactInjectedAndReusedSourceVerified') is not True):
-            raise RuntimeError('Provider transform scope differs from exact reviewed candidate')
-    adapter = bound_receipt(stage, aggregate['adapter'])
+    kind = loader_build_kind(plan)
+    if loader_build_kind(aggregate) != kind:
+        raise RuntimeError('Loader build kind differs from plan')
+    if kind == 'owning-source':
+        build_binding = aggregate['sourceBuild']
+        build_root = secure(stage, build_binding['source']).parent
+        build = source_build_bound_receipt(stage, build_binding)
+        if (build.get('sourceCommit') != plan['sourceCommit']
+                or build.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
+                or build.get('originalArtBaseline', {}).get('indexSHA256') != plan['baselineIndexSHA256']
+                or aggregate.get('installationStackBaseline') != plan.get('installationStackBaseline')
+                or build.get('installationStackBaseline', {}).get('indexSHA256') != plan['installationStackBaseline']['indexSHA256']):
+            raise RuntimeError('Owning-source original/current stack context differs')
+        source_build_evidence(build_root, build, stack, plan['conversionMapping']['sha256'], plan['sourceBindings'])
+        dll_rows = {k: r for k, r in by_target.items() if Path(k).suffix == '.dll'}
+        expected = {r['target']: r for r in build['providers']}
+        scopes = {r['target']: r for r in aggregate['scopes']}
+        if set(dll_rows) != set(expected) or len(scopes) != len(aggregate['scopes']) or set(scopes) != set(expected):
+            raise RuntimeError('Owning-source provider operations/scopes differ')
+        for target, row in dll_rows.items():
+            provider = expected[target]
+            if (row['before'] != provider['beforeSHA256'] or row['after'] != provider['afterSHA256']
+                    or row['version'] != provider['version']
+                    or scopes[target]['sha256'] != provider['sourceScopeSHA256']
+                    or secure(stage, scopes[target]['source']) != secure(build_root, provider['sourceScope']['source'])):
+                raise RuntimeError('Owning-source candidate/scope differs from operations')
+        for key in ('entrypoints', 'corpus'):
+            result = source_build_bound_receipt(stage, aggregate[key])
+            if (aggregate[key]['sha256'] != build['qa'][key]['sha256']
+                    or result.get('sourceCompilerBuildsSHA256') != build['compilerBuilds']['sha256']
+                    or result.get('sourceCompilerBuilds') != build['compilerBuilds']):
+                raise RuntimeError('Current owning-source QA differs from final release/pre-QA compiler evidence')
+    else:
+        transform = bound_receipt(stage, aggregate['transform'])
+        if (transform.get('schema') != 'troop_dds_transform_release/1' or transform.get('mode') != 'build'
+                or transform.get('deployable') is not True
+                or transform.get('baselineIndexSHA256') != plan['baselineIndexSHA256']
+                or transform.get('assetContractSHA256') != plan['conversionMapping']['sha256']):
+            raise RuntimeError('Exact loader transform build receipt required')
+        if plan.get('installationStackBaseline') is not None:
+            current = plan['installationStackBaseline']
+            if (aggregate.get('installationStackBaseline') != current
+                    or transform.get('originalArtBaseline', {}).get('indexSHA256') != plan['baselineIndexSHA256']
+                    or transform.get('installationStackBaseline', {}).get('indexSHA256') != current['indexSHA256']
+                    or transform.get('installationStackBaseline', {}).get('schema') != current['schema']):
+                raise RuntimeError('Loader evidence original/current stack context differs')
+        required_inputs = loader_source_paths()
+        if set(transform.get('sourceHashes', {})) != required_inputs:
+            raise RuntimeError('Complete committed transform/helper input hash set differs')
+        for relative, fingerprint in transform['sourceHashes'].items():
+            if relative not in plan['sourceBindings'] or sha(secure(stage / 'src', relative)) != fingerprint:
+                raise RuntimeError('Transform build source differs from frozen committed source')
+        dll_rows = {k: r for k, r in by_target.items() if Path(k).suffix == '.dll'}
+        provider_rows = {r['target']: r for r in transform['providers']}
+        if not dll_rows or len(provider_rows) != len(transform['providers']) or set(provider_rows) != set(dll_rows):
+            raise RuntimeError('Transform candidate DLL set differs from exact operations')
+        for target, row in dll_rows.items():
+            provider = provider_rows[target]
+            if provider['beforeSHA256'] != row['before'] or provider['afterSHA256'] != row['after']:
+                raise RuntimeError('Transform candidate DLL hashes differ')
+        scopes = {r['target']: r for r in aggregate['scopes']}
+        if len(scopes) != len(aggregate['scopes']) or set(scopes) != set(dll_rows):
+            raise RuntimeError('Exact per-provider transform scope receipts required')
+        for target, row in scopes.items():
+            scope = bound_receipt(stage, row)
+            provider = provider_rows[target]
+            if (row['sha256'] != provider['scopeSHA256']
+                    or scope.get('schema') != 'troop_dds_transform_scope/1' or scope.get('result') != 'PASS'
+                    or scope.get('beforeSHA256') != provider['beforeSHA256']
+                    or scope.get('afterSHA256') != provider['afterSHA256']
+                    or scope.get('helperSHA256') != provider['helperSHA256']
+                    or scope.get('recipeSHA256') != provider['recipeSHA256']
+                    or scope.get('AssetContractSHA256') != plan['conversionMapping']['sha256']
+                    or scope.get('AfterVersion') != dll_rows[target]['version']
+                    or scope.get('originalTokensLayoutsApiMetadataResourcesReferencesPreserved') is not True
+                    or scope.get('originalStaticInitializersAndNativeHooksPreserved') is not True
+                    or scope.get('exactInjectedAndReusedSourceVerified') is not True):
+                raise RuntimeError('Provider transform scope differs from exact reviewed candidate')
+    adapter = (source_build_bound_receipt(stage, aggregate['adapter']) if kind == 'owning-source'
+               else bound_receipt(stage, aggregate['adapter']))
     if (adapter.get('schema') != 'troop_dds_loader_checks/1' or adapter.get('passed') is not True
             or adapter.get('actual_helper_source_compiled') is not True
             or adapter.get('exact_se_reference_compile') is not True
@@ -1280,14 +1881,18 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
             raise RuntimeError('External loader fixture source differs')
     check_entrypoint_evidence(stage, plan, aggregate['entrypoints'], dll_rows)
     check_corpus_evidence(stage, plan, aggregate['corpus'], by_target, baseline, art)
-    required_claims = {'exactTransformScopes', 'loaderAdapterChecks', 'productionFiveProviderEntryPoints', 'completeMetadataCorpus'}
+    required_claims = {'exactSourceBuildScopes' if kind == 'owning-source' else 'exactTransformScopes',
+                       'loaderAdapterChecks', 'productionFiveProviderEntryPoints', 'completeMetadataCorpus'}
     if set(aggregate.get('claims', {})) != required_claims or any(v is not True for v in aggregate['claims'].values()):
         raise RuntimeError('Explicit loader evidence claims missing/failed')
 
 
 def check_entrypoint_evidence(stage, plan, binding, dll_rows):
-    combined = bound_receipt(stage, binding)
-    if (combined.get('schema') != 'troop_dds_actual_entrypoint_checks/1' or combined.get('passed') is not True
+    combined = (source_build_bound_receipt(stage, binding) if loader_build_kind(plan) == 'owning-source'
+                else bound_receipt(stage, binding))
+    expected_schema = ('troop_dds_owning_source_entrypoint_checks/1' if loader_build_kind(plan) == 'owning-source'
+                       else 'troop_dds_actual_entrypoint_checks/1')
+    if (combined.get('schema') != expected_schema or combined.get('passed') is not True
             or combined.get('source_and_module_identities_stable') is not True):
         raise RuntimeError('Combined actual five-provider entrypoint receipt required')
     providers = {'ByzantinePreview', 'ByzantineUnits', 'ByzantineBorderRiderActions',
@@ -1319,8 +1924,9 @@ def check_entrypoint_evidence(stage, plan, binding, dll_rows):
         entry_path = secure(receipt_root, run['report'])
         if sha(entry_path) != run['report_sha256']:
             raise RuntimeError('Actual provider detailed report hash differs')
-        entry = read(entry_path)
-        if (entry.get('schema') != 'troop_dds_actual_entrypoint_clr_fixture/1'
+        entry = (source_build_pinned_json(entry_path, run['report_sha256'])
+                 if loader_build_kind(plan) == 'owning-source' else read(entry_path))
+        if (entry.get('schema') != ('troop_dds_owning_source_entrypoint_clr_fixture/1' if loader_build_kind(plan) == 'owning-source' else 'troop_dds_actual_entrypoint_clr_fixture/1')
                 or entry.get('provider') != run['provider'] or entry.get('passed') is not True
                 or entry.get('candidate') is not green or entry.get('expectedRed') is not (not green)
                 or entry.get('inputSha256') != fingerprint
@@ -1338,8 +1944,11 @@ def check_entrypoint_evidence(stage, plan, binding, dll_rows):
 
 def check_corpus_evidence(stage, plan, binding, by_target, baseline, art):
     """Bind the declared metadata corpus without promoting fixture timing to live evidence."""
-    combined = bound_receipt(stage, binding)
-    if (combined.get('schema') != 'troop_dds_metadata_corpus_checks/1' or combined.get('passed') is not True
+    combined = (source_build_bound_receipt(stage, binding) if loader_build_kind(plan) == 'owning-source'
+                else bound_receipt(stage, binding))
+    expected_schema = ('troop_dds_owning_source_metadata_corpus_checks/1' if loader_build_kind(plan) == 'owning-source'
+                       else 'troop_dds_metadata_corpus_checks/1')
+    if (combined.get('schema') != expected_schema or combined.get('passed') is not True
             or combined.get('baseline_index_sha256') != plan['baselineIndexSHA256']
             or combined.get('mapping_sha256') != plan['conversionMapping']['sha256']
             or combined.get('full_file_hash_length_and_independent_digest_checks_passed') is not True
@@ -1373,8 +1982,9 @@ def check_corpus_evidence(stage, plan, binding, by_target, baseline, art):
         detail_path = secure(receipt_root, run['report'])
         if sha(detail_path) != run['report_sha256']:
             raise RuntimeError('Corpus detailed report hash differs')
-        report = read(detail_path)
-        if (report.get('schema') != 'troop_dds_metadata_corpus_run/1' or report.get('passed') is not True
+        report = (source_build_pinned_json(detail_path, run['report_sha256'])
+                  if loader_build_kind(plan) == 'owning-source' else read(detail_path))
+        if (report.get('schema') != ('troop_dds_owning_source_metadata_corpus_run/1' if loader_build_kind(plan) == 'owning-source' else 'troop_dds_metadata_corpus_run/1') or report.get('passed') is not True
                 or report.get('trace_observation_controls_passed') is not True
                 or report.get('provider') != provider or report.get('input_sha256') != fingerprint
                 or report.get('host_platform', {}).get('captured_platform_assemblies_loaded') is not False
@@ -2317,7 +2927,7 @@ def check_codec_exception(stage, baseline, item, gates):
         raise RuntimeError('Codec package/input bindings changed during guard')
 
 
-def required_source_paths(repo, commit):
+def required_source_paths(repo, commit, owning_source=False):
     files = subprocess.check_output(['git', '-C', str(repo), 'ls-tree', '-r', '--name-only',
                                      commit, '--', REL], text=True, encoding='utf-8').splitlines()
     required = {p for p in files if p.endswith(SUFFIXES) and
@@ -2331,12 +2941,20 @@ def required_source_paths(repo, commit):
             or not {'tools/art_coverage/coverage_gate.py', 'tools/art_coverage/registry.json'}.issubset(coverage)
             or REL + '/release/dds_coverage.py' not in required):
         raise RuntimeError('Exact retained-art transport contract and complete coverage sources required')
+    if owning_source:
+        recipe = source_build_json_bytes(subprocess.check_output(['git', '-C', str(repo), 'show', commit + ':' + SOURCE_BUILD_RECIPE]))
+        required |= loader_source_paths('owning-source', recipe)
     return required | set(coverage)
 
 
 def check_source(repo, stage, plan):
     frozen = stage / 'src'
-    required = required_source_paths(repo, plan['sourceCommit'])
+    owning = loader_build_kind(plan) == 'owning-source'
+    required = required_source_paths(repo, plan['sourceCommit'], owning)
+    binary_sources = set(source_build_bound_receipt(frozen, {'source': SOURCE_BUILD_RECIPE,
+        'sha256': plan['sourceBindings'][SOURCE_BUILD_RECIPE]['exportSHA256']}).get('binarySources', [])) if owning else set()
+    if not binary_sources.issubset(required):
+        raise RuntimeError('Binary compiler resource source outside committed union')
     if set(plan['sourceBindings']) != required:
         raise RuntimeError('Complete child/tool source inventory differs')
     dirty_tools = subprocess.check_output(['git', '-C', str(repo), 'status', '--porcelain', '--', *EXTRA, 'tools/art_coverage'],
@@ -2347,8 +2965,8 @@ def check_source(repo, stage, plan):
         blob = subprocess.check_output(['git', '-C', str(repo), 'show', plan['sourceCommit'] + ':' + relative])
         exported = secure(frozen, relative).read_bytes()
         binding = {'blobSHA256': hashlib.sha256(blob).hexdigest(), 'exportSHA256': hashlib.sha256(exported).hexdigest()}
-        if (blob.replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n')
-                or b'\0' in blob or plan['sourceBindings'][relative] != binding):
+        equal = blob == exported if relative in binary_sources else blob.replace(b'\r\n', b'\n') == exported.replace(b'\r\n', b'\n')
+        if (not equal or (relative not in binary_sources and b'\0' in blob) or plan['sourceBindings'][relative] != binding):
             raise RuntimeError('Committed/export source differs: ' + relative)
         if (relative in EXTRA or relative.startswith('tools/art_coverage/')) and (repo / relative).read_bytes().replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n'):
             raise RuntimeError('Executing shared tool differs from reviewed export')

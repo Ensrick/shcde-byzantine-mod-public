@@ -1,0 +1,16 @@
+<Project>
+  <Target Name="DdsFixtureCaptureBefore" BeforeTargets="CoreCompile" Condition="'$(FixtureCaptureRoot)' != ''">
+    <Error Condition="'$(FixtureCaptureRoot)' != '$(FixtureWork)/compile-capture' Or !Exists('$(FixtureCaptureRoot)')" Text="Exact existing owned fixture capture root required." />
+    <Error Condition="'$(ProvideCommandLineArgs)' != 'true' Or '$(UseSharedCompilation)' != 'false' Or '$(SkipCompilerExecution)' != 'false'" Text="Actual explicit Csc invocation and argument capture required." />
+    <Error Condition="Exists('$(FixtureCaptureRoot)/files.b64') Or Exists('$(FixtureCaptureRoot)/args.b64')" Text="Fresh fixture compiler capture sidecars required." />
+    <ItemGroup><_DdsFixtureSource Include="@(Compile)"><B64>$([MSBuild]::ConvertToBase64('%(FullPath)'))</B64></_DdsFixtureSource></ItemGroup>
+    <Error Condition="@(_DdsFixtureSource-&gt;Count()) &gt; 4096" Text="Fixture source count bound exceeded." />
+    <WriteLinesToFile File="$(FixtureCaptureRoot)/files.b64" Lines="@(_DdsFixtureSource-&gt;'%(B64)')" Overwrite="false" Encoding="UTF-8" />
+  </Target>
+  <Target Name="DdsFixtureCaptureAfter" AfterTargets="CoreCompile" Condition="'$(FixtureCaptureRoot)' != ''">
+    <Error Condition="'@(CscCommandLineArgs)' == ''" Text="Actual Csc arguments required; skipped compiler is not proof." />
+    <ItemGroup><_DdsFixtureArgument Include="@(CscCommandLineArgs)"><B64>$([MSBuild]::ConvertToBase64('%(Identity)'))</B64></_DdsFixtureArgument></ItemGroup>
+    <Error Condition="@(_DdsFixtureArgument-&gt;Count()) &gt; 4096" Text="Fixture argument count bound exceeded." />
+    <WriteLinesToFile File="$(FixtureCaptureRoot)/args.b64" Lines="@(_DdsFixtureArgument-&gt;'%(B64)')" Overwrite="false" Encoding="UTF-8" />
+  </Target>
+</Project>

@@ -4,7 +4,7 @@ Prepare compiles reviewed helpers/templates against public compile-only copies o
 frozen providers. Build additionally requires the real converter mapping and runs
 the strict transform, exact scope, deterministic repeat and negative controls.
 """
-import argparse, hashlib, json, pathlib, subprocess, sys
+import argparse, hashlib, json, pathlib, shutil, subprocess, sys
 sys.dont_write_bytecode=True
 from asset_gate import validate as validate_assets
 
@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0,str(HERE.parent/'release'))
 from capture_stack import canonical, validate_context
+import transaction as release_guard
 PROVIDERS = {
     'ByzantinePreview': ('0.1.12', '0.1.13'),
     'ByzantineUnits': ('0.1.71', '0.1.72'),
@@ -46,18 +47,69 @@ def run(command,log):
         raise RuntimeError(f'Command failed ({result.returncode}); preserved {log}')
 
 def source_hashes():
-    files=[HERE/name for name in ('Program.cs','Metadata.cs','HelperMerge.cs','Tool.csproj','Templates.csproj','release.py','asset_gate.py','header_controls.py')]
-    files += [HERE/'Templates'/f'{provider}.cs' for provider in PROVIDERS]
-    files += [HERE.parent/'loader'/name for name in ('DdsHeader.cs','DdsTexture.cs','ArtEvidence.cs','ArtTimeCapability.cs','Helpers.csproj')]
-    files += [HERE.parent/'design'/name for name in ('ASSET_CENSUS.json','MANIFEST_REGISTRY_AUDIT.json','METHOD_MIGRATION_SITES.json','PROVIDER_BASELINES.json')]
-    files += [REPO/'runtime/startup-hash-20261012/FastHash.cs']
-    files += [HERE.parent/'release'/'capture_stack.py']
-    return {p.relative_to(REPO).as_posix():sha(p) for p in sorted(files)}
+    return {p: sha(REPO / p) for p in sorted(release_guard.loader_source_paths())}
+
+def source_build_package(args, out, stack, dependencies, original_binding, installation_binding):
+    if (args.mapping is None or args.source_build_evidence is None or args.source_build_evidence_sha is None
+            or args.repo is None or args.source_commit is None or out.exists()):
+        raise RuntimeError('Fresh source-build output and explicit actual proof/repository/commit required')
+    if not release_guard.re.fullmatch('[0-9a-f]{40}', args.source_commit):
+        raise RuntimeError('Exact committed owning-source identity required')
+    evidence_path = canonical(args.source_build_evidence)
+    if sha(evidence_path) != args.source_build_evidence_sha:
+        raise RuntimeError('Actual source-build evidence manifest differs')
+    evidence = release_guard.source_build_pinned_json(evidence_path, args.source_build_evidence_sha)
+    if evidence.get('schema') != 'troop_dds_source_build_evidence/1' or evidence.get('sourceCommit') != args.source_commit:
+        raise RuntimeError('Explicit actual owning-source build evidence required')
+    compiler = release_guard.source_build_document(evidence_path.parent, evidence['compilerBuilds'])
+    recipe = release_guard.source_build_document(evidence_path.parent, compiler['sourceRecipe'])
+    paths = release_guard.loader_source_paths('owning-source', recipe)
+    bindings = {}
+    for relative in sorted(paths):
+        exported = (REPO / relative).read_bytes()
+        blob = subprocess.check_output(['git', '-C', str(args.repo), 'show', args.source_commit + ':' + relative])
+        binary = relative in set(recipe.get('binarySources', []))
+        if (blob != exported if binary else blob.replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n')):
+            raise RuntimeError('Actual compiler source is not the declared committed export')
+        bindings[relative] = {'blobSHA256': hashlib.sha256(blob).hexdigest(), 'exportSHA256': sha(REPO / relative)}
+    mapping = release_guard.source_build_pinned_json(args.mapping, sha(args.mapping))
+    if mapping.get('schema') != 'troop_dds_conversion/1' or mapping.get('complete') is not True:
+        raise RuntimeError('Accepted complete physical mapping required')
+    asset_binding = validate_assets(canonical(args.mapping), canonical(args.baseline), HERE.parent / 'design')
+    receipt = dict(compiler)
+    receipt.update(schema='troop_dds_source_build_release/1', mode='source-build', deployable=True,
+                   artifacts=evidence['artifacts'], compilerBuilds=evidence['compilerBuilds'], qa=evidence['qa'],
+                   loaderBuildKind='owning-source',
+                   sourceCommit=args.source_commit, baselineIndexSHA256=original_binding['indexSHA256'],
+                   originalArtBaseline=original_binding, installationStackBaseline=installation_binding,
+                   assetContractSHA256=sha(args.mapping),
+                   sourceHashes={p: bindings[p]['exportSHA256'] for p in sorted(paths)},
+                   authorAcceptance='PENDING')
+    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings)
+    if any(item['source'].casefold() in ('receipt.json', 'asset-binding.json') for item in receipt['artifacts']):
+        raise RuntimeError('Producer receipt/asset binding cannot be imported artifacts')
+    out.mkdir(parents=True, exist_ok=False)
+    for item in receipt['artifacts']:
+        source = release_guard.source_build_file(evidence_path.parent, item)
+        destination = release_guard.secure(out, item['source'])
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        release_guard.source_build_file(out, item)
+    write(out / 'asset-binding.json', asset_binding)
+    release_guard.source_build_evidence(out, receipt, dependencies, sha(args.mapping), bindings)
+    validate_context(canonical(args.baseline), args.installation_stack_baseline, args.installation_stack_sha)
+    if sha(evidence_path) != args.source_build_evidence_sha or any(sha(REPO / p) != bindings[p]['exportSHA256'] for p in paths):
+        raise RuntimeError('Source-build inputs changed at final closure')
+    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings)
+    write(out / 'receipt.json', receipt)
+
 
 def main():
     if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
-    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['prepare','check','build']);ap.add_argument('--baseline',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,required=True);ap.add_argument('--mapping',type=pathlib.Path)
+    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['prepare','check','build','source-build']);ap.add_argument('--baseline',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,required=True);ap.add_argument('--mapping',type=pathlib.Path)
     ap.add_argument('--installation-stack-baseline',type=pathlib.Path);ap.add_argument('--installation-stack-sha')
+    ap.add_argument('--source-build-evidence',type=pathlib.Path);ap.add_argument('--source-build-evidence-sha')
+    ap.add_argument('--repo',type=pathlib.Path);ap.add_argument('--source-commit')
     args=ap.parse_args();baseline=canonical(args.baseline.absolute());out=canonical(args.out.absolute())
     assert (args.installation_stack_baseline is None)==(args.installation_stack_sha is None),'Current stack root and SHA must be explicitly supplied together'
     assert sha(baseline/'index.json')==BASELINE_HASH,'Frozen baseline index differs'
@@ -70,6 +122,11 @@ def main():
     stack,dependencies,source_context=validate_context(baseline,args.installation_stack_baseline,args.installation_stack_sha)
     original_binding={'path':str(baseline),'indexSHA256':BASELINE_HASH,'schema':'troop_dds_baseline/1'}
     installation_binding={'path':source_context['installationStackBaseline'],'indexSHA256':source_context['installationStackBaselineIndexSHA256'],'schema':source_context['installationStackBaselineSchema']}
+    if args.mode == 'source-build':
+        source_build_package(args, out, stack, dependencies, original_binding, installation_binding)
+        return
+    if any(x is not None for x in (args.source_build_evidence, args.source_build_evidence_sha, args.repo, args.source_commit)):
+        raise RuntimeError('Source-build arguments mixed with legacy transform mode')
     managed=next(stack.glob('*_Data/Managed'))
     tool=out/'tool/TroopDdsTransform.dll'
     run(['dotnet','build',HERE/'Tool.csproj','-c','Release','-nologo','-v','q',f'-p:BaseIntermediateOutputPath={out}/tool-obj/',f'-p:OutputPath={out}/tool/'],out/'tool-build.log')

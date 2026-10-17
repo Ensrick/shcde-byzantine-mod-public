@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 PROVIDERS = ["ByzantinePreview", "ByzantineUnits", "ByzantineBorderRiderActions",
@@ -24,7 +25,85 @@ def source_inventory(source):
     return {path.relative_to(source).as_posix(): sha(path) for path in sorted(source.rglob("*")) if path.is_file()}
 
 
+def owning_main():
+    import importlib.util
+    helper_path = Path(__file__).resolve().with_name("owning_source_inputs.py")
+    spec = importlib.util.spec_from_file_location("_exact_owning_source_inputs", helper_path)
+    helper = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(helper)
+    load = helper.load
+    unchanged = helper.unchanged
+    new_receipt = helper.new_receipt
+    parser = argparse.ArgumentParser(description="Actual owning-source branch; no IL graft or adapters")
+    for name in ["source", "stack", "owning-source-manifest", "out"]:
+        parser.add_argument("--" + name, type=Path, required=True)
+    args = parser.parse_args()
+    source, stack, out = args.source.resolve(), args.stack.resolve(), args.out.resolve()
+    if Path(__file__).resolve() != source / "entry_checks.py":
+        raise RuntimeError("Execute the exact private fixture source runner.")
+    data, identities, existing, fixture_inputs = load(args.owning_source_manifest, stack, source)
+    if any(out == root or root in out.parents for root in [source, stack]):
+        raise RuntimeError("Isolated output must be outside frozen source/dependency roots.")
+    out.mkdir(parents=True, exist_ok=True)
+    sources = source_inventory(source)
+    work = out / "host"
+    invoke(["dotnet", "build", str(source / "Fixtures.csproj"), "-c", "Release", "--nologo",
+            f"-p:FixtureWork={work.as_posix()}", f"-p:ExistingFixtureSource={existing}",
+            *helper.compile_capture_properties(source, work)], out / "build.log")
+    compiled = helper.read_compile_capture(source, work, data, "entrypoints")
+    host = work / "bin/TroopDdsFixtures.dll"
+    runs = []
+    for row in data["providers"]:
+        for label, key, role in [("original-red", "original", "owning-source-original"),
+                                 ("candidate-green", "candidate", "owning-source-candidate")]:
+            module = Path(row[key]["path"])
+            run = out / row["provider"] / label
+            run.mkdir(parents=True, exist_ok=True)
+            invoke(["dotnet", str(host), str(module), str(run), str(stack), role], run / "checks.log")
+            report = helper.read_json_path(run / "report.json")
+            if (not report["passed"] or report["provider"] != row["provider"] or report["inputKind"] != role or
+                    report["expectedRed"] != (key == "original") or
+                    report["inputSha256"].lower() != row[key]["sha256"]):
+                raise RuntimeError("Actual owning-source entry outcome/identity mismatch.")
+            if report["fixtureHostPlatform"]["CapturedPlatformAssembliesLoaded"] or any(report[k] for k in
+                    ["loaderBodyReplacedByFixture", "parserBodyReplacedByFixture", "getterBodyReplacedByFixture", "previewReleaseBodyReplacedByFixture"]):
+                raise RuntimeError("Entry fixture crossed its declared boundary.")
+            runs.append({"provider": row["provider"], "outcome": label, "input": row[key], "target": "BepInEx/plugins/" + row["provider"] + "/" + row["provider"] + ".dll",
+                         "input_sha256": row[key]["sha256"], "expected_red": key == "original",
+                         "final_live_owned_stub_resources": report["finalBoundarySnapshot"]["Live"],
+                         "duplicate_destroy_requests": report["duplicateDestroyRequests"],
+                         "report": (run / "report.json").relative_to(out).as_posix(), "report_sha256": sha(run / "report.json"),
+                         "checks": len(report["checks"]), "passed": True})
+        if row["provider"] == "ByzantineBorderRiderActions":
+            run = out / row["provider"] / "material-order-original-red"
+            run.mkdir(parents=True, exist_ok=True)
+            invoke(["dotnet", str(host), row["original"]["path"], str(run), str(stack),
+                    "owning-source-material-red"], run / "checks.log")
+            report = helper.read_json_path(run / "report.json")
+            if (not report["passed"] or report["provider"] != row["provider"] or report["inputKind"] != "owning-source-material-red" or not report["materialGapRed"] or not report["expectedRed"] or
+                    report["finalBoundarySnapshot"]["Live"] != 1 or
+                    report["inputSha256"].lower() != row["original"]["sha256"]):
+                raise RuntimeError("Installed3f material ownership RED did not reproduce.")
+            runs.append({"provider": row["provider"], "outcome": "material-order-original-red",
+                         "target": "BepInEx/plugins/" + row["provider"] + "/" + row["provider"] + ".dll",
+                         "input_sha256": row["original"]["sha256"], "expected_red": True,
+                         "final_live_owned_stub_resources": report["finalBoundarySnapshot"]["Live"],
+                         "duplicate_destroy_requests": report["duplicateDestroyRequests"],
+                         "report": (run / "report.json").relative_to(out).as_posix(), "report_sha256": sha(run / "report.json"),
+                         "checks": len(report["checks"]), "passed": True})
+    if source_inventory(source) != sources:
+        raise RuntimeError("Exact private fixture sources changed.")
+    unchanged(identities)
+    receipt = new_receipt(data, runs, fixture_inputs, sources)
+    receipt.update(schema="troop_dds_owning_source_entrypoint_checks/1", passed=True,
+                   fixture_compiler_inputs=compiled, host_dll_sha256=sha(host), boundary="Actual owning input IL with declared fixture type-reference retargets only; no provider token-preservation or native acceptance.")
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"passed": True, "providers": 5, "receipt": str(out / "receipt.json")}, indent=2))
+
+
 def main():
+    if "--owning-source-manifest" in sys.argv:
+        return owning_main()
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--stack", type=Path, required=True)
