@@ -14,3 +14,19 @@ Own this directory, D:/CodexArtProjects/hospitaller-diagonal-left-r38 and
 C:/CodexArtReviews/hospitaller-diagonal-left-r38, plus exact evidence rows.
 No runtime/install/game/desktop/Downloads changes. Complete native source/contact/
 motion checks and six-view game-RGB review before reporting a candidate ready.
+
+## Body D Review
+
+Saved fda32e65 is PROPOSED, author verdict pending. The upper arm carries a
+120.816deg diagonal arc, with bounded spine turn and partial head following;
+original grip, equipment, source feet, native joint bounds and ready return
+are preserved.305 quarter-frame equipped samples have zero tested contacts;
+609 eighth-frame native joint samples and protected-source checks pass.
+See checkpoint.json and FAILURE_REVIEW.md for exact evidence and limitations.
+
+All39 rendered phases in six native game-RGB views were inspected as chronological
+sheets, plus raised/mid/finish equipment frames. GIF framing, decoding and timing
+were checked separately, not claimed as full-speed human playback. Disposable
+full-frame render/composite/reference trees were removed after verification.
+The new diagonal is body-only: fresh cloak/mantle, other shield/cosmetic fits,
+joins/full bank/export/game remain OPEN. Nothing installed or launched.

@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-16",
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED opposite diagonal body review; author verdict pending",
+  "candidate": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\inspection_precloth.blend",
+  "candidate_sha256": "fda32e65547a3b69327f6c12bd613b89113cbb459484da395f2cef5a999ddb63",
+  "source": "D:\\CodexArtProjects\\hospitaller-whole-arm-r37\\body_b\\inspection_precloth.blend",
+  "source_sha256": "f596a2ea81711d9c3f8cdf9972c49b54d89f7b0ccc5bb0aac01edd44261debb1",
+  "source_approval": "art/hospitaller/whole_arm_overhead_r37/author_verdict_20261016.json",
+  "reference": "KayKit CC0 Knight60428e3a, original 1H_Melee_Attack_Slice_Diagonal; five-angle overview and all13 front/right samples inspected; adult adaptation, not donor fidelity.",
+  "evidence": {
+    "recipe": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\recipe.json",
+      "sha256": "1a799aac0ddeb3aad38afb8dd989c29c102ff93bb7c7e8021ce706b9669121bf"
+    },
+    "audit_motion": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\audit_motion.json",
+      "sha256": "00275da87bda3137dc2737c17b0bf11a3d9d4875e4b39a9ba5fc1ed50539d8fe"
+    },
+    "audit_protection": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\audit_protection.json",
+      "sha256": "8ef162acb4dc378a6241657f8503965388f7f52f8da63c10fa47ceb3f657c369"
+    },
+    "audit_dense": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\audit_dense.json",
+      "sha256": "0fef3ee4639a771ff43c74a5ace6b389c29b016bb997fba0aaa5dca98afa9390"
+    },
+    "regression": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\regression.json",
+      "sha256": "19f08067b9585d5fd9088c7b124f19b35efed4c93d15c6839298e62157d09cee"
+    },
+    "review_readback": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\review_readback.json",
+      "sha256": "25178cab243708124ee7ddfa09badd6790ad839ad70f72078216f8c9afc45ae5"
+    },
+    "render_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\render_review.json",
+      "sha256": "00eb2a37406efa904c2242e2eb2d025832fe54a303fbd46663a0f6b4c38b712a"
+    },
+    "media_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\media_review.json",
+      "sha256": "cd7c49dbdd79858e709c9f87f07e7428b228c2000b81a928351fc00e82f01501"
+    },
+    "sheets_review": {
+      "path": "D:\\CodexArtProjects\\hospitaller-diagonal-left-r38\\body_d\\sheets_review.json",
+      "sha256": "de490ace9ba9f3749fcb6107b32713454c1b41259177f22213e64e08098485c5"
+    }
+  },
+  "diagonal": {
+    "passed": true,
+    "upper_arm_sweep_degrees": 120.81635771002522,
+    "hand_descent": 2.1041200160980225,
+    "hand_left_to_right_travel": 1.4094770848751068,
+    "high_blade": [
+      0.4924037456512451,
+      0.6427878737449646,
+      0.5868239998817444
+    ],
+    "finish_blade": [
+      -0.36868783831596375,
+      -0.8191518783569336,
+      -0.4393852651119232
+    ],
+    "minimum_tip_z": 0.8207905292510986,
+    "scope": "Actual saved direction/excursion diagnostic only; no universal anatomy or author motion approval."
+  },
+  "equipped_samples": 305,
+  "equipped_contact_failures": 0,
+  "dense_joint_samples": 609,
+  "native_negative_fixtures": 3,
+  "classifier_only_negative_fixtures": 4,
+  "actual_failed_contact_control": {
+    "candidate_sha256": "4442068f3709009c4d54a628d8fdfd8e08896bfc8c903b193f4a1391c48ae210",
+    "failed_contact_phases": 13,
+    "current_failed_phases": 0
+  },
+  "approved_overhead_direction_negative_control": {
+    "passed": false,
+    "upper_arm_sweep_degrees": 131.00001734066228,
+    "hand_descent": 2.8430166244506836,
+    "hand_left_to_right_travel": 0.1420208215713501,
+    "high_blade": [
+      -1.481392928326386e-07,
+      0.6427874565124512,
+      0.766044557094574
+    ],
+    "finish_blade": [
+      7.406965352174666e-08,
+      -0.8191519975662231,
+      -0.5735765099525452
+    ],
+    "minimum_tip_z": 0.012548208236694336,
+    "scope": "Actual saved direction/excursion diagnostic only; no universal anatomy or author motion approval."
+  },
+  "maximum_half_frame_degrees": 14.004946869500658,
+  "maximum_mount_error": 3.814697265625e-06,
+  "source_foot_error": 0.0,
+  "protected_raw_error": 0.0,
+  "ready_world_return_error": 0.0,
+  "media": [
+    {
+      "path": "C:\\CodexArtReviews\\hospitaller-diagonal-left-r38\\diagonal_left_bare.gif",
+      "sha256": "7a905f6e4496f7e0c408f03b3d5c81ae4acea6e23032de5009cbae1b836542d5"
+    }
+  ],
+  "inspected": "All six39-frame native game-RGB chronological sheets and raised145/mid155/finish161 equipment frames; single-agent self-review, not full-speed playback. GIF decoding/timing/framing checked separately.",
+  "open": [
+    "Author body/elbow/effort/timing verdict",
+    "Fresh baked cloak/mantle",
+    "Other shield/cosmetic fits",
+    "Action joins/full bank/export/game"
+  ],
+  "no_changes": [
+    "Original grip/fingers/equipment/materials/rest skeleton/native bounds",
+    "Approved R37 action/source and feet",
+    "Runtime/install/Steam/desktop/Downloads"
+  ],
+  "storage": "Retention and0.5GiB Check passed; verified full-frame render/composite/reference intermediates removed using checked literal paths; editable scene/recipes/audits outside disposable roots."
+}
