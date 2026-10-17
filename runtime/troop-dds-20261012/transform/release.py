@@ -39,12 +39,36 @@ def write(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf-8')
 
-def run(command,log):
-    result=subprocess.run([str(x) for x in command],cwd=REPO,capture_output=True,text=True)
+def run(command,log,cwd=None):
+    result=subprocess.run([str(x) for x in command],cwd=REPO if cwd is None else cwd,capture_output=True,text=True)
     log.parent.mkdir(parents=True,exist_ok=True);log.write_text(result.stdout+result.stderr,encoding='utf-8')
     if result.returncode:
         write(log.with_suffix('.failure.json'),{'command':[str(x) for x in command],'exit':result.returncode,'sourceHashes':source_hashes()})
         raise RuntimeError(f'Command failed ({result.returncode}); preserved {log}')
+
+def offline_build(args, project, work, properties, log, out):
+    """Build only from the explicitly frozen offline cache and capture real Csc."""
+    work.mkdir(parents=True,exist_ok=True)
+    capture=work/'compile-capture'
+    capture.mkdir(exist_ok=False)
+    common=[
+        '-p:ImportDirectoryBuildProps=false','-p:ImportDirectoryBuildTargets=false',
+        '-p:UseSharedCompilation=false','-p:BuildInParallel=false','-p:TreatWarningsAsErrors=true',
+        '-p:NuGetAudit=false','-p:RestoreFallbackFolders=',
+        '-p:RestoreUseStaticGraphEvaluation=false',*properties]
+    run([args.dotnet_host,'restore',project,'--disable-parallel','--no-cache',
+         '--configfile',args.offline_config,'--packages',args.nuget_packages,*common],
+        work/'restore.log',cwd=out)
+    run([args.dotnet_host,'build',project,'-c','Release','--nologo','-v','q',
+         '--no-restore','--disable-build-servers','-m:1','-nr:false',*common,
+         '-p:CustomAfterMicrosoftCSharpTargets='+str(HERE.parent/'fixtures/CaptureFixtureCompilerInputs.targets'),
+         '-p:ProvideCommandLineArgs=true','-p:SkipCompilerExecution=false',
+         '-p:FixtureWork='+work.as_posix(),'-p:FixtureCaptureRoot='+capture.as_posix()],log,cwd=out)
+    for name in ('files.b64','args.b64'):
+        sidecar=capture/name
+        if not sidecar.is_file() or not 0<sidecar.stat().st_size<=2*1024*1024:
+            raise RuntimeError('Actual bounded Csc source/argument capture is required')
+
 
 def source_hashes():
     return {p: sha(REPO / p) for p in sorted(release_guard.loader_source_paths())}
@@ -110,6 +134,8 @@ def main():
     ap.add_argument('--installation-stack-baseline',type=pathlib.Path);ap.add_argument('--installation-stack-sha')
     ap.add_argument('--source-build-evidence',type=pathlib.Path);ap.add_argument('--source-build-evidence-sha')
     ap.add_argument('--repo',type=pathlib.Path);ap.add_argument('--source-commit')
+    ap.add_argument('--dotnet-host',type=pathlib.Path);ap.add_argument('--offline-config',type=pathlib.Path)
+    ap.add_argument('--nuget-packages',type=pathlib.Path);ap.add_argument('--sdk-version');ap.add_argument('--runtime-version')
     args=ap.parse_args();baseline=canonical(args.baseline.absolute());out=canonical(args.out.absolute())
     assert (args.installation_stack_baseline is None)==(args.installation_stack_sha is None),'Current stack root and SHA must be explicitly supplied together'
     assert sha(baseline/'index.json')==BASELINE_HASH,'Frozen baseline index differs'
@@ -127,9 +153,23 @@ def main():
         return
     if any(x is not None for x in (args.source_build_evidence, args.source_build_evidence_sha, args.repo, args.source_commit)):
         raise RuntimeError('Source-build arguments mixed with legacy transform mode')
+    if any(value is None for value in (args.dotnet_host,args.offline_config,args.nuget_packages,args.sdk_version,args.runtime_version)):
+        raise RuntimeError('Explicit dotnet host, offline config/cache, SDK and runtime versions are required')
+    args.dotnet_host=canonical(args.dotnet_host.absolute());args.offline_config=canonical(args.offline_config.absolute())
+    args.nuget_packages=canonical(args.nuget_packages.absolute())
+    if not args.dotnet_host.is_file() or not args.offline_config.is_file() or not args.nuget_packages.is_dir():
+        raise RuntimeError('Declared offline build prerequisites are missing')
+    if not all(release_guard.re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',value) for value in (args.sdk_version,args.runtime_version)):
+        raise RuntimeError('Exact stable SDK/runtime versions are required')
+    if out.exists():raise RuntimeError('Fresh owned transform output is required')
+    out.mkdir(parents=True,exist_ok=False)
+    write(out/'global.json',{'sdk':{'version':args.sdk_version,'rollForward':'disable','allowPrerelease':False}})
     managed=next(stack.glob('*_Data/Managed'))
     tool=out/'tool/TroopDdsTransform.dll'
-    run(['dotnet','build',HERE/'Tool.csproj','-c','Release','-nologo','-v','q',f'-p:BaseIntermediateOutputPath={out}/tool-obj/',f'-p:OutputPath={out}/tool/'],out/'tool-build.log')
+    offline_build(args,HERE/'Tool.csproj',out/'tool',[
+        f'-p:BaseIntermediateOutputPath={out}/tool-obj/',f'-p:MSBuildProjectExtensionsPath={out}/tool-obj/',
+        f'-p:OutputPath={out}/tool/','-p:AppendTargetFrameworkToOutputPath=false',
+        '-p:RuntimeFrameworkVersion='+args.runtime_version,'-p:TargetLatestRuntimePatch=true'],out/'tool-build.log',out)
     contract={'schema':'troop_dds_prepare_contract/1','baselineIndexSHA256':BASELINE_HASH,'originalArtBaseline':original_binding,'installationStackBaseline':installation_binding,'deployable':False,'sourceHashes':source_hashes()}
     if args.mode=='build':
         assert args.mapping is not None,'Real converted asset mapping required'
@@ -140,7 +180,7 @@ def main():
     for provider,(old,new) in PROVIDERS.items():
         target=next(n for n in dependencies if n.endswith('/'+provider+'.dll'))
         before=stack/target;work=out/provider;work.mkdir(parents=True,exist_ok=True)
-        audit=work/'audit.json';run(['dotnet',tool,'audit',stack,before,audit],work/'audit.log');data=json.loads(audit.read_text())
+        audit=work/'audit.json';run([args.dotnet_host,tool,'audit',stack,before,audit],work/'audit.log',cwd=out);data=json.loads(audit.read_text())
         recipe={'schema':'troop_dds_transform/1','provider':provider,'beforeSHA256':dependencies[target],'beforeVersion':old,'afterVersion':new,'target':target,'versionKind':'library' if provider=='ByzantineTeamHeraldry' else 'plugin','addSeReference':provider=='ByzantineTeamHeraldry','helperSHA256':'','helperAssemblyName':'ByzantineTroopDds.Helpers','dependencies':dependencies,'assetContractPath':'asset-contract.json','assetContractSHA256':sha(out/'asset-contract.json'),'assetContractSchema':contract['schema'],'edits':[],'bodies':[]}
         recipe.update(originalArtBaselinePath=str(baseline),originalArtBaselineIndexSHA256=BASELINE_HASH,installationStackBaselinePath=source_context['installationStackBaseline'],installationStackBaselineIndexSHA256=source_context['installationStackBaselineIndexSHA256'],installationStackBaselineSchema=source_context['installationStackBaselineSchema'])
         # Exact audit recommendations are validated independently by the transform;
@@ -174,8 +214,8 @@ def main():
                 # labels therefore have no remaining operand-edit target.
         recipepath=out/(provider+'.recipe.json');write(recipepath,recipe)
         public=work/'public-ref'/before.name
-        run(['dotnet',tool,'ref',stack,before,public,recipepath],work/'public-ref.log')
-        run(['dotnet','build',HERE/'Templates.csproj','-c','Release','-nologo','-v','q',f'-p:HelperWork={work}/helper',f'-p:StackPath={stack}',f'-p:ManagedPath={managed}',f'-p:PublicReference={public}',f'-p:Provider={provider}'],work/'helper-build.log')
+        run([args.dotnet_host,tool,'ref',stack,before,public,recipepath],work/'public-ref.log',cwd=out)
+        offline_build(args,HERE/'Templates.csproj',work/'helper',[f'-p:HelperWork={work}/helper',f'-p:StackPath={stack}',f'-p:ManagedPath={managed}',f'-p:PublicReference={public}',f'-p:Provider={provider}'],work/'helper-build.log',out)
         helper=work/'helper/bin/ByzantineTroopDds.Helpers.dll';recipe['helperSHA256']=sha(helper)
         # Template signatures are deterministic source contracts, not inferred runtime behavior.
         for body in recipe['bodies']:
@@ -185,10 +225,10 @@ def main():
         write(recipepath,recipe)
         if args.mode!='prepare':
             candidate=work/'candidate'/before.name;scope=work/'scope.json'
-            run(['dotnet',tool,'patch',stack,before,candidate,helper,recipepath,scope],work/'patch.log')
+            run([args.dotnet_host,tool,'patch',stack,before,candidate,helper,recipepath,scope],work/'patch.log',cwd=out)
             repeat=work/'repeat'/before.name
-            run(['dotnet',tool,'patch',stack,before,repeat,helper,recipepath,work/'repeat-scope.json'],work/'repeat.log');assert sha(candidate)==sha(repeat),'Non-deterministic output'
-            run(['dotnet',tool,'test',stack,before,candidate,helper,recipepath,scope],work/'negative-controls.log')
+            run([args.dotnet_host,tool,'patch',stack,before,repeat,helper,recipepath,work/'repeat-scope.json'],work/'repeat.log',cwd=out);assert sha(candidate)==sha(repeat),'Non-deterministic output'
+            run([args.dotnet_host,tool,'test',stack,before,candidate,helper,recipepath,scope],work/'negative-controls.log',cwd=out)
             receipts.append({'target':target,'beforeSHA256':sha(before),'afterSHA256':sha(candidate),'recipeSHA256':sha(recipepath),'helperSHA256':sha(helper),'scopeSHA256':sha(scope)})
         print(provider,'prepared' if args.mode=='prepare' else 'verified',flush=True)
     validate_context(baseline,args.installation_stack_baseline,args.installation_stack_sha)
