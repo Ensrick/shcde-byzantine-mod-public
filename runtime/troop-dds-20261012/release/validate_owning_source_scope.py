@@ -435,6 +435,48 @@ def compiler_path(value,cwd):
     return absolute_path(ntpath.normpath(result))
 
 
+def verify_pg_msbuild_opt_ins(spec, policy, mechanism, before, document):
+    # Preserve the existing literal-inline route. The new route recognizes only
+    # the one actual canonical PG globals.rsp, never generic MSBuild expansion.
+    flags=('-p:DdsParityGateCaptureNoAnalyzers=true','-p:EnableNETAnalyzers=false')
+    if all(all(flag in argv for flag in flags) for argv in spec['argv'].values()):
+        return
+    response=document(binding(spec['msbuildGlobalsResponse']))
+    require(type(response) is dict and set(response)=={'schema','path','sha256','bytes','base64','properties'} and
+            response['schema']=='pg2_fixed_msbuild_globals_response/1', 'fixed actual PG MSBuild globals evidence')
+    ns=mechanism['namespace'];path=ntpath.join(ns['innerRoot'],'globals.rsp')
+    require(response['path']==path and type(response['bytes']) is int and 0<response['bytes']<=2*1024*1024 and
+            pin(response['sha256']) and before.get(path)=={'sha256':response['sha256'],'bytes':response['bytes']},
+            'exact held PG globals response input')
+    raw=base64.b64decode(response['base64'],validate=True)
+    require(base64.b64encode(raw).decode()==response['base64'] and len(raw)==response['bytes'] and
+            hashlib.sha256(raw).hexdigest()==response['sha256'], 'actual PG globals raw bytes/hash/length')
+    obj=absolute_path(spec['ownedIntermediateRoot']);binroot=absolute_path(spec['ownedOutputRoot'])
+    require(binroot==ntpath.join(ntpath.dirname(obj),'bin'), 'canonical PG owned output root')
+    properties=['-p:Configuration=Release','-p:BaseIntermediateOutputPath='+obj+'/',
+        '-p:MSBuildProjectExtensionsPath='+obj+'/',
+        '-p:IntermediateOutputPath='+ntpath.join(obj,'Release','net9.0')+'/',
+        '-p:BaseOutputPath='+binroot+'/',
+        '-p:OutputPath='+ntpath.join(binroot,'Release','net9.0')+'/',
+        '-p:Deterministic=true','-p:ContinuousIntegrationBuild=true','-p:DebugType=portable',
+        '-p:DebugSymbols=true','-p:UseSharedCompilation=false','-p:EnableNETAnalyzers=false',
+        '-p:DdsParityGateCaptureNoAnalyzers=true','-p:SourceRevisionId='+policy['producerSourceCommit']]
+    words=[compiler_words(line) for line in raw.decode('utf-8-sig').splitlines()]
+    require(len(words)==14 and all(len(row)==1 for row in words) and
+            [row[0] for row in words]==properties and response['properties']==properties and
+            spec['globalProperties']==properties, 'exact canonical14 PG globals, no duplicate/override/extra response seam')
+    require(set(spec['argv'])=={'capture','build1','build2'}, 'fixed three PG phase commands')
+    for tag,argv in spec['argv'].items():
+        expected=[spec['host']['path'],spec['msbuild']['path'],spec['sourcePaths'][spec['project']],
+            '-nologo','-m:1','-nr:false','-v:quiet','@'+path,
+            '-p:CustomAfterMicrosoftCSharpTargets='+ntpath.join(ns['innerRoot'],'OwnedCapture.targets'),
+            '-p:ProvideCommandLineArgs=true','-p:UseSharedCompilation=false',
+            '-p:DdsCaptureRoot='+ns['innerRoot'],'-t:PrepareResources,Compile',
+            '-p:SkipCompilerExecution='+('true' if tag=='capture' else 'false'),
+            '-p:DdsCaptureTag='+tag,'-getItem:Analyzer,EmbeddedResource']
+        require(argv==expected, 'exact raw PG MSBuild argv, one held globals response and no overrides')
+
+
 def validate_tool_build(producer, policy, source_bindings, document):
     build=document(binding(producer['build']))
     require(build.get('schema')=='troop_dds_pg2_tool_source_build/1' and
@@ -579,9 +621,7 @@ def validate_tool_build(producer, policy, source_bindings, document):
             inner['analyzers']==[] and not any(x.lower().startswith(('/analyzer:','-analyzer:','/a:','-a:')) for x in decoded_args[0]),
             'actual raw evaluated Analyzer items and Csc analyzer file operands are both empty')
     helper=mechanism['analyzerTarget'];require(before[helper['path']]['sha256']==helper['sha256'], 'actual held analyzer opt-in import')
-    for argv in spec['argv'].values():
-        require('-p:DdsParityGateCaptureNoAnalyzers=true' in argv and '-p:EnableNETAnalyzers=false' in argv,
-                'explicit actual recipe/phase opt-in, no filtered analyzer report')
+    verify_pg_msbuild_opt_ins(spec, policy, mechanism, before, document)
     require([x['tag'] for x in inner['builds']]==['build1','build2'] and
             all(x['dll']['sha256']==producer['toolSHA256'] and x['pdb']['sha256']==executions[0]['outputPDBSHA256']
                 for x in inner['builds']), 'actual inner deterministic output DLL is the compared generated tool')
