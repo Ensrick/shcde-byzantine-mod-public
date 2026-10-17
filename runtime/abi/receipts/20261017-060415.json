@@ -1,0 +1,33 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-17T06:04:33.561211-05:00",
+  "toolsCommit": "e1354e72226b70930c97ca39e0ffb39e99be584d",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261017-060415",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/LandscapeThemes/LandscapeThemes.dll",
+      "sha256": "0A954BE0F417C9E438E571F26904268BB50AF3797E158344088AB17FA3E07557",
+      "inputSha256": "A944C7C400C04D14F1BD95138F29158351C27502E1C6A0BF187A7A4099C5D017",
+      "sourceCommit": "86903deab81da0d5d2072e1a32898eb8869c76b1",
+      "version": "0.4.2.1",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/LandscapeThemes/info.json",
+      "sha256": "40AC1E67684BACAB2D4869340F6FA7D49384F63FAF6D1FB7E4D9536BF3039945",
+      "inputSha256": "3943F226424AD478AFE800F68AFBF83E7688D0B270C100C5BFDA22419A5E3F9E",
+      "sourceCommit": "86903deab81da0d5d2072e1a32898eb8869c76b1",
+      "version": "0.4.2.1",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 5001,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 32 assemblies link against SE 2.14.1.0; 14 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}
