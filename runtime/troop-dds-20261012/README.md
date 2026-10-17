@@ -161,3 +161,25 @@ historical failure path omitted its final measurement. A separate tail-aware
 measurement correction is under review. These are conversion-worker results,
 not game startup, Unity/GPU residency or final accepted-asset measurements.
 No DDS release is installed; PERF-01 and GitHub #60 remain open.
+
+## Current-only IL bundle — 2026-10-17
+
+The current IL bundle accepts only the exact reviewed schema-5 preservation
+context: stack index `1d3b738b…`, authorization `5cf6b52a…`, official SE
+2.14.2 `577f9aab…`, and the captured existing BepInEx bytes. The historical
+schema-1–4 code remains as provenance; this bundle refuses those contexts.
+Historical bundles retain their historical dependency contracts.
+
+The existing loader path contains the byte-exact reviewed SE-2.14.2 time
+capability source. Its gate requires the four genuine `Tool.Metadata.TypeSig`
+plus method/body fingerprints from that source, with no generic hash bypass.
+The capability still checks the already-created Lazy value and observed
+initialization attempt; it never calls the creating Instance getter or claims
+subscriber completion. The four plugins declare SE minimum 2.14.2. Original
+assembly references remain intact; Heraldry adds its explicitly reviewed
+SE-2.14.2 reference. The 23-path loader source domain is unchanged.
+
+Current source changes remain pending independent review, the committed build,
+and the targeted historical-identity refusal/current-identity checks. No
+runtime, author, release or installation acceptance follows from this source
+qualification.

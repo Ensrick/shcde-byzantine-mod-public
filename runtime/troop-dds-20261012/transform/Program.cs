@@ -41,6 +41,7 @@ internal static class Program
     private static Recipe recipe;
     private static string[] arguments;
     private static bool assetConversionComplete;
+    private static bool currentPreservationContext;
     private const string BaselineIndexHash="43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064";
 
     internal static int Main(string[] args)
@@ -284,6 +285,7 @@ internal static class Program
 
     private static void ValidateDependencies(Recipe value)
     {
+        currentPreservationContext=false;
         string root=Path.GetDirectoryName(Path.GetFullPath(arguments[1]));
         bool explicitContext=value.OriginalArtBaselinePath.Length+value.OriginalArtBaselineIndexSHA256.Length+value.InstallationStackBaselinePath.Length+value.InstallationStackBaselineIndexSHA256.Length+value.InstallationStackBaselineSchema.Length>0;
         string original=explicitContext?value.OriginalArtBaselinePath:root;
@@ -311,7 +313,13 @@ internal static class Program
         using var document=JsonDocument.Parse(File.ReadAllText(index));var selected=document.RootElement;
         string schema=selected.GetProperty("schema").GetString();
         Require(!explicitContext||schema==value.InstallationStackBaselineSchema,"Selected stack schema differs");
-        if(schema=="troop_dds_installation_stack_baseline/1")
+        if(schema=="troop_dds_installation_stack_baseline/1"&&selected.TryGetProperty("reviewedAuthorizationSHA256",out var preservationAuthorization)&&preservationAuthorization.GetString()=="5cf6b52a49f078838b4ddc568c63a3d0d6fda93a927c9d103ecac328bef5225e")
+        {
+            Require(explicitContext,"Schema5 requires the explicit original/current context");
+            frozen=ContextPreservation(root,original,selected,old,art.RootElement,oldStack,oldProtected,selectedHash);
+            currentPreservationContext=true;
+        }
+        else if(schema=="troop_dds_installation_stack_baseline/1")
         {
             Require(explicitContext&&selected.GetProperty("complete").GetBoolean()&&selected.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash,"Incomplete/unbound current stack context");
             Require(selected.GetProperty("game").GetString()==old.GetProperty("game").GetString()&&selected.GetProperty("artCopyFiles").GetInt32()==0,"Current game/no-art-copy contract differs");
@@ -399,13 +407,122 @@ internal static class Program
             foreach(var row in records)Require(row.GetProperty("copy").GetString()=="stack/"+row.GetProperty("source").GetString()&&row.GetProperty("stableDuringCopy").GetBoolean()&&row.GetProperty("copyMatchesSource").GetBoolean()&&row.GetProperty("sourceSha256Before").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceSha256After").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceStatBefore").GetRawText()==row.GetProperty("sourceStatAfter").GetRawText(),"Unstable native copy record");
         }
         else Require(schema=="troop_dds_baseline/1"&&selectedHash==BaselineIndexHash&&Path.GetFullPath(original)==root,"Unexpected legacy/current context schema");
+        Require(currentPreservationContext,"This current-only IL bundle requires the exact reviewed schema5 SE2.14.2 context; historical contexts require their historical bundle");
         foreach(var release in Releases)Require(frozen.Single(p=>Path.GetFileNameWithoutExtension(p.Key)==release.Key).Value==release.Value.Hash,"Original five-provider hard pin differs");
-        Require(frozen.TryGetValue("BepInEx/plugins/000shcdese/SHCDESE.dll",out string se)&&se=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780","Approved current SE dependency differs");
+        Require(frozen.TryGetValue("BepInEx/plugins/000shcdese/SHCDESE.dll",out string se)&&se==(currentPreservationContext?"577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175":"b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"),"Approved current SE dependency differs");
         Require(ContextEqual(frozen,value.Dependencies),"Exact selected stack dependency binding set differs");
         Require(ContextFiles(arguments[1]).SetEquals(frozen.Keys),"Selected copied executable/native path set differs");
         Require(Path.GetFullPath(arguments[2])==Path.GetFullPath(Within(arguments[1],value.Target)),"Provider input is outside the selected source context");
         foreach(var pair in value.Dependencies){string path=Within(arguments[1],pair.Key);ContextNoReparse(path);Require(Hash(path)==pair.Value,"Pinned dependency differs: "+pair.Key);}
         Require(Hash(index)==selectedHash&&Hash(originalIndex)==BaselineIndexHash,"Selected/original context index churned");
+    }
+
+    // Exact schema5 preservation of the already captured current stack. This is
+    // not permission for future churn, unowned installation or live acceptance.
+    private static Dictionary<string,string> ContextPreservation(string root,string original,JsonElement selected,JsonElement old,JsonElement art,Dictionary<string,string> oldStack,Dictionary<string,string> oldProtected,string selectedHash)
+    {
+        const string authorizationHash="5cf6b52a49f078838b4ddc568c63a3d0d6fda93a927c9d103ecac328bef5225e";
+        const string receiptHash="9350a6e5198aebd5815230d2904827db5721fc1890cc7aad33c048bc05c11968";
+        const string officialHash="a577d18dfc4eef470c12ce778d3d8012f654b03b289b3e3d4e00f519b10e835b";
+        const string membershipHash="9f143898156c2fa2a41d0f7c49b182c9c3fc6f6b9d75bede7a77477b754e265f";
+        Require(selectedHash=="1d3b738b40d816cf0f13cd65ee2a26850498bd061e80f0bafe0db0dec9b632fc"&&selected.GetProperty("complete").GetBoolean()&&selected.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash,"Exact schema5 current capture differs");
+        string game=selected.GetProperty("game").GetString();
+        Require(game==old.GetProperty("game").GetString()&&Path.GetFullPath(selected.GetProperty("originalArtBaseline").GetString())==Path.GetFullPath(original)&&selected.GetProperty("artCopyFiles").GetInt32()==0&&!selected.GetProperty("gameWrites").GetBoolean()&&!selected.GetProperty("gameStartedOrControlled").GetBoolean(),"Schema5 original/game/no-art-copy boundary differs");
+        var provenance=selected.GetProperty("sourceBindingsBefore");
+        Require(selected.GetProperty("sourceAndInventoriesStable").GetBoolean()&&ContextJsonEqual(provenance,selected.GetProperty("sourceBindingsAfter"))&&provenance.EnumerateObject().Count()==273&&provenance.EnumerateObject().Select(p=>p.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count()==273,"Schema5 provenance before/end differs");
+        foreach(var item in provenance.EnumerateObject())
+            Require(Path.IsPathFullyQualified(item.Name)&&ContextHash(item.Value.GetProperty("sha256").GetString())&&item.Value.GetProperty("bytes").GetInt64()>=0&&item.Value.GetProperty("mtimeNs").GetInt64()>=0,"Malformed schema5 source fingerprint");
+        void Provenance(string path,string digest,long? bytes=null)
+        {
+            Require(Path.IsPathFullyQualified(path)&&provenance.TryGetProperty(path,out var item)&&item.GetProperty("sha256").GetString()==digest&&(!bytes.HasValue||item.GetProperty("bytes").GetInt64()==bytes.Value),"Schema5 closed source provenance differs: "+path);
+        }
+        string statePath=Within(root,"capture-state.json");ContextNoReparse(statePath);
+        using var state=JsonDocument.Parse(File.ReadAllText(statePath));var stateRoot=state.RootElement;
+        Require(stateRoot.GetProperty("schema").GetString()=="troop_dds_stack_capture_state/1"&&stateRoot.GetProperty("state").GetString()=="COMPLETE"&&stateRoot.GetProperty("indexSHA256").GetString()==selectedHash&&!stateRoot.GetProperty("gameWrites").GetBoolean(),"Schema5 capture is not closed COMPLETE");
+        Require(selected.GetProperty("reviewedAuthorizationSHA256").GetString()==authorizationHash&&selected.GetProperty("sourceReceiptSHA256").GetString()==receiptHash,"Schema5 authorization/source receipt differs");
+        foreach(var binding in new[]{("reviewed-unowned-stack-delta.json",authorizationHash),("source-receipt.json",receiptHash),("journal.jsonl",selected.GetProperty("journalSHA256").GetString()),("drift.json",selected.GetProperty("driftSHA256").GetString()),("original-owned-identity.json",selected.GetProperty("originalOwnedIdentitySHA256").GetString())})
+        {string path=Within(root,binding.Item1);ContextNoReparse(path);Require(ContextHash(binding.Item2)&&Hash(path)==binding.Item2,"Schema5 bound metadata differs: "+binding.Item1);}
+        var stack=ContextInventory(root,"executable-stack.json",selected.GetProperty("executableStackSHA256").GetString());
+        var protectedFiles=ContextInventory(root,"protected-inventory.json",selected.GetProperty("protectedInventorySHA256").GetString());
+        Require(stack.Count==361&&protectedFiles.Count==5007&&selected.GetProperty("executableFiles").GetInt32()==361&&selected.GetProperty("protectedFiles").GetInt32()==5007,"Schema5 inventory counts differ");
+        using var authorization=JsonDocument.Parse(File.ReadAllText(Within(root,"reviewed-unowned-stack-delta.json")));var value=authorization.RootElement;
+        Require(value.GetProperty("schema").GetString()=="troop_dds_reviewed_unowned_stack_delta/5"&&value.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&value.GetProperty("historicalSchema4AuthorizationSHA256").GetString()=="acbb9f1a3b03424eec07eb46342a74e56cd1ad7e0ed0aaac00181a45641ba7df"&&value.GetProperty("sourceReceipt").GetProperty("sha256").GetString()==receiptHash,"Schema5 historical authority differs");
+        var policy=value.GetProperty("currentPreservation");
+        Require(policy.GetProperty("game").GetString()==game&&policy.GetProperty("protectedFiles").GetInt32()==5007&&policy.GetProperty("nativeFiles").GetInt32()==361&&policy.GetProperty("originalArtFilesUnchanged").GetInt32()==1481&&policy.GetProperty("targetDLLsUnchanged").GetInt32()==5&&!policy.GetProperty("futureChurnAllowed").GetBoolean()&&!policy.GetProperty("wildcardsAllowed").GetBoolean()&&!policy.GetProperty("liveFeatureAcceptance").GetBoolean(),"Schema5 preservation scope differs");
+        Require(ContextEqual(protectedFiles,ContextPreservedInventory(root,oldProtected,policy.GetProperty("protectedDelta"),77))&&ContextEqual(stack,ContextPreservedInventory(root,oldStack,policy.GetProperty("nativeDelta"),23)),"Unlisted schema5 protected/native drift");
+        Require(art.EnumerateObject().Count()==1481,"Schema5 original art count differs");
+        foreach(var asset in art.EnumerateObject())Require(protectedFiles.TryGetValue(asset.Name,out string digest)&&digest==asset.Value.GetProperty("sha256").GetString(),"Schema5 original art drift: "+asset.Name);
+        foreach(var release in Releases)
+        {
+            string target="BepInEx/plugins/"+release.Key+"/"+release.Key+".dll";
+            Require(stack.TryGetValue(target,out string native)&&native==release.Value.Hash&&protectedFiles.TryGetValue(target,out string owned)&&owned==native,"Schema5 original provider drift: "+target);
+        }
+        foreach(var item in stack)if(protectedFiles.TryGetValue(item.Key,out string digest))Require(item.Value==digest,"Schema5 native/protected disagreement");
+        using var ownedDocument=JsonDocument.Parse(File.ReadAllText(Within(root,"original-owned-identity.json")));var identity=ownedDocument.RootElement;
+        Require(identity.GetProperty("schema").GetString()=="troop_dds_original_owned_identity/1"&&identity.GetProperty("originalArtBaselineIndexSHA256").GetString()==BaselineIndexHash&&identity.GetProperty("originalArtInventorySHA256").GetString()==old.GetProperty("artInventorySHA256").GetString()&&identity.GetProperty("allOriginalOwnedInputsUnchanged").GetBoolean(),"Schema5 original-owned identity differs");
+        Require(identity.GetProperty("sourcePNGHashes").EnumerateObject().Count()==983&&identity.GetProperty("sourceMetadataHashes").EnumerateObject().Count()==168&&identity.GetProperty("targetDLLHashes").EnumerateObject().Count()==5&&identity.GetProperty("originalArtFilesUnchanged").GetInt32()==1481,"Schema5 original983/168/5/1481 counts differ");
+        foreach(var item in identity.GetProperty("sourcePNGHashes").EnumerateObject().Concat(identity.GetProperty("sourceMetadataHashes").EnumerateObject()))Require(art.GetProperty(item.Name).GetProperty("sha256").GetString()==item.Value.GetString()&&protectedFiles[item.Name]==item.Value.GetString(),"Schema5 original PNG/metadata identity differs");
+        foreach(var item in identity.GetProperty("targetDLLHashes").EnumerateObject())Require(Releases[Path.GetFileNameWithoutExtension(item.Name)].Hash==item.Value.GetString()&&stack[item.Name]==item.Value.GetString()&&protectedFiles[item.Name]==item.Value.GetString(),"Schema5 original target identity differs");
+        var design=identity.GetProperty("designHashes");
+        Require(design.EnumerateObject().Count()==3&&design.GetProperty("ASSET_CENSUS.json").GetString()=="ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197"&&design.GetProperty("MANIFEST_REGISTRY_AUDIT.json").GetString()=="a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9"&&design.GetProperty("PROVIDER_BASELINES.json").GetString()=="5e056926826e706e482156636aef1300c7172ce318155df89fbf1df21313a8d6","Schema5 original design identity differs");
+        Provenance(Path.Combine(original,"index.json"),BaselineIndexHash);
+        foreach(var evidence in value.GetProperty("evidence").EnumerateArray())Provenance(evidence.GetProperty("path").GetString(),evidence.GetProperty("sha256").GetString(),evidence.GetProperty("bytes").GetInt64());
+        var membership=value.GetProperty("evidence").EnumerateArray().Single(r=>r.GetProperty("sha256").GetString()==membershipHash);
+        string membershipPath=membership.GetProperty("path").GetString();ContextNoReparse(membershipPath);
+        Require(membership.GetProperty("bytes").GetInt64()==2416777&&new FileInfo(membershipPath).Length==2416777&&Hash(membershipPath)==membershipHash,"Closed schema5 membership audit differs");
+        using var audit=JsonDocument.Parse(File.ReadAllText(membershipPath));var auditRoot=audit.RootElement;
+        Require(auditRoot.GetProperty("schema").GetString()=="troop_dds_readonly_current_stack_inventory_audit/1"&&auditRoot.GetProperty("game").GetString()==game&&!auditRoot.GetProperty("gameWrites").GetBoolean()&&!auditRoot.GetProperty("processOrNativeOrCodecExecuted").GetBoolean()&&auditRoot.GetProperty("oldProtectedCount").GetInt32()==oldProtected.Count&&auditRoot.GetProperty("oldStackCount").GetInt32()==oldStack.Count&&auditRoot.GetProperty("currentProtectedCount").GetInt32()==5007&&auditRoot.GetProperty("currentStackCount").GetInt32()==361,"Closed schema5 membership audit scope differs");
+        var auditedProtected=auditRoot.GetProperty("protected").EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString(),StringComparer.Ordinal);
+        var auditedStack=auditRoot.GetProperty("stack").EnumerateObject().ToDictionary(p=>p.Name,p=>p.Value.GetString(),StringComparer.Ordinal);
+        Require(ContextEqual(protectedFiles,auditedProtected)&&ContextEqual(stack,auditedStack)&&auditRoot.GetProperty("protectedChanges").GetArrayLength()==77&&auditRoot.GetProperty("stackChanges").GetArrayLength()==23,"Captured membership differs from closed schema5 audit");
+        var official=value.GetProperty("officialUpdate");var officialRef=official.GetProperty("sourceReceipt");string officialText=official.GetProperty("sourceReceiptUTF8").GetString();
+        Require(officialRef.GetProperty("sha256").GetString()==officialHash&&ContextTextHash(officialText)==officialHash&&Encoding.UTF8.GetByteCount(officialText)==officialRef.GetProperty("bytes").GetInt64(),"Official schema5 update raw receipt differs");
+        Provenance(officialRef.GetProperty("path").GetString(),officialHash,officialRef.GetProperty("bytes").GetInt64());
+        using var officialDocument=JsonDocument.Parse(officialText);var receipt=officialDocument.RootElement;
+        Require(receipt.GetProperty("schema").GetString()=="official_se_dependency_update/1"&&receipt.GetProperty("version").GetString()=="2.14.2"&&receipt.GetProperty("installedSha256").GetString().ToLowerInvariant()=="577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175"&&receipt.GetProperty("oldSha256").GetString().ToLowerInvariant()=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"&&receipt.GetProperty("completeBundle").GetBoolean()&&receipt.GetProperty("existingConfigPreserved").GetBoolean()&&receipt.GetProperty("otherPluginsPreserved").GetBoolean()&&!receipt.GetProperty("gameStarted").GetBoolean(),"Official schema5 dependency/preservation contract differs");
+        var configurations=official.GetProperty("preservedConfigurations").EnumerateArray().ToArray();
+        Require(configurations.Length==1&&configurations[0].GetProperty("target").GetString()=="BepInEx/config/000shcdese.cfg"&&configurations[0].GetProperty("sha256").GetString()=="22f100a795c2192dea36b4fc37f07fd74b62b2b44887ba753c1ea006c72b63ad"&&configurations[0].GetProperty("bytes").GetInt64()==5701,"Official existing configuration differs");
+        var bundle=receipt.GetProperty("bundleFiles").EnumerateArray().ToArray();
+        Require(bundle.Length==258&&bundle.Select(r=>r.GetProperty("path").GetString()).Distinct(StringComparer.OrdinalIgnoreCase).Count()==258,"Complete official bundle membership differs");
+        foreach(var row in bundle)
+        {
+            string target=row.GetProperty("path").GetString();Within(root,target);Require(!target.Contains('\\')&&!target.Contains(':'),"Invalid official bundle path");
+            var chosen=target=="BepInEx/config/000shcdese.cfg"?configurations[0]:row;
+            string digest=chosen.GetProperty("sha256").GetString().ToLowerInvariant();long bytes=chosen.GetProperty("bytes").GetInt64();
+            Require(ContextHash(digest)&&bytes>=0,"Malformed official bundle tuple");
+            Provenance(Path.Combine(game,target.Replace('/',Path.DirectorySeparatorChar)),digest,bytes);
+            if(stack.TryGetValue(target,out string native))Require(native==digest,"Official native bundle hash differs");
+            if(protectedFiles.TryGetValue(target,out string owned))Require(owned==digest,"Official protected bundle hash differs");
+        }
+        Require(stack.TryGetValue("BepInEx/core/BepInEx.dll",out string framework)&&framework=="8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70","Schema5 existing BepInEx differs");
+        using var driftDocument=JsonDocument.Parse(File.ReadAllText(Within(root,"drift.json")));var drift=driftDocument.RootElement;
+        Require(drift.GetProperty("schema").GetString()=="troop_dds_exact_current_preservation_drift/1"&&drift.GetProperty("actualChangedFiles").GetInt32()==77&&drift.GetProperty("nativeChangedFiles").GetInt32()==23&&drift.GetProperty("originalArtFilesUnchanged").GetInt32()==1481&&drift.GetProperty("targetDLLsUnchanged").GetInt32()==5&&drift.GetProperty("existingUnownedStatePreservedOnly").GetBoolean()&&!drift.GetProperty("liveFeatureAcceptance").GetBoolean()&&ContextJsonEqual(drift.GetProperty("changes"),policy.GetProperty("protectedDelta"))&&ContextJsonEqual(drift.GetProperty("nativeChanges"),policy.GetProperty("nativeDelta")),"Exact schema5 drift record differs");
+        var records=selected.GetProperty("records").EnumerateArray().ToArray();
+        Require(records.Length==361&&ContextEqual(records.ToDictionary(r=>r.GetProperty("source").GetString(),r=>r.GetProperty("sha256").GetString(),StringComparer.Ordinal),stack),"Complete schema5 native record set differs");
+        foreach(var row in records)
+        {
+            string source=row.GetProperty("source").GetString();var evidence=auditRoot.GetProperty("rows").GetProperty(source);
+            Require(row.GetProperty("copy").GetString()=="stack/"+source&&row.GetProperty("stableDuringCopy").GetBoolean()&&row.GetProperty("copyMatchesSource").GetBoolean()&&row.GetProperty("sourceSha256Before").GetString()==row.GetProperty("sha256").GetString()&&row.GetProperty("sourceSha256After").GetString()==row.GetProperty("sha256").GetString()&&ContextJsonEqual(row.GetProperty("sourceStatBefore"),row.GetProperty("sourceStatAfter"))&&row.GetProperty("sourceStatBefore").GetProperty("bytes").GetInt64()==row.GetProperty("bytes").GetInt64()&&row.GetProperty("bytes").GetInt64()==evidence.GetProperty("bytes").GetInt64()&&row.GetProperty("sha256").GetString()==evidence.GetProperty("sha256").GetString(),"Schema5 native copy/hash/size/stability record differs");
+        }
+        Require(Hash(membershipPath)==membershipHash,"Closed schema5 membership audit churned");
+        return stack;
+    }
+    private static Dictionary<string,string> ContextPreservedInventory(string root,Dictionary<string,string> before,JsonElement rows,int count)
+    {
+        Require(rows.GetArrayLength()==count,"Exact schema5 delta count differs");
+        var result=new Dictionary<string,string>(before,StringComparer.Ordinal);var paths=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var categories=new HashSet<string>(StringComparer.Ordinal){"official_se2142","exact_existing_framework_backup","exact_existing_generated_configuration","exact_existing_runtime_log","exact_existing_unowned_install"};
+        foreach(var row in rows.EnumerateArray())
+        {
+            string target=row.GetProperty("target").GetString();Within(root,target);
+            Require(!target.Contains('\\')&&!target.Contains(':')&&paths.Add(target)&&categories.Contains(row.GetProperty("category").GetString()),"Schema5 relative path/category/alias differs");
+            string prior=row.GetProperty("beforeSHA256").GetString(),after=row.GetProperty("afterSHA256").GetString();before.TryGetValue(target,out string actual);
+            Require(actual==prior&&prior!=after,"Schema5 delta before identity differs: "+target);
+            if(after==null)Require(actual!=null&&row.GetProperty("bytes").ValueKind==JsonValueKind.Null&&result.Remove(target),"Invalid schema5 removal");
+            else
+            {Require(ContextHash(after)&&row.GetProperty("bytes").TryGetInt64(out long bytes)&&bytes>=0,"Invalid schema5 after hash/size");result[target]=after;}
+        }
+        Require(result.Keys.Distinct(StringComparer.OrdinalIgnoreCase).Count()==result.Count,"Schema5 resulting path alias");return result;
     }
 
     private static Dictionary<string,(string Before,string After)> ContextLateAuthorization(JsonElement value,Dictionary<string,string> oldProtected)
@@ -582,7 +699,7 @@ internal static class Program
         {
             Require(!module.AssemblyReferences.Any(r=>r.Name=="SHCDESE"), "Heraldry already has unexpected SE reference");
             using var se=ModuleDefinition.ReadModule(Within(arguments[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"),read);
-            Require(se.Assembly.Name.Version.ToString()=="2.14.1.0" && Hash(Within(arguments[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"))=="b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780", "Approved Heraldry SE reference differs");
+            Require(se.Assembly.Name.Version.ToString()==(currentPreservationContext?"2.14.2.0":"2.14.1.0") && Hash(Within(arguments[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"))==(currentPreservationContext?"577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175":"b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780"), "Approved Heraldry SE reference differs");
             module.AssemblyReferences.Add(AssemblyNameReference.Parse(se.Assembly.Name.FullName));
         }
         if(recipe.AddBepInExReference)
@@ -825,7 +942,7 @@ internal static class Program
         Require(!candidate.AssemblyReferences.Any(r=>r.Name==compiled.Assembly.Name.Name), "Helper assembly dependency escaped injection");
         if(report)
         {
-            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,allowedArtDiagnostics=recipe.ArtDiagnostics,allowedOriginalArtTimeContexts=recipe.ArtDiagnostics.Where(IsOriginalContext).ToArray(),originalArtTimeContextAllocationSHA256=OriginalContextAllocationSHA256,allowedOwnerBootstraps=recipe.ArtBootstraps,diagnosticTickReadiness=false,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.1":null,heraldrySeReferenceAdded=recipe.AddSeReference,heraldryBepInExReferenceAdded=recipe.AddBepInExReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"||recipe.ArtEvidenceIntegration?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySeBepInEx=true,originalStaticInitializersAndGameNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
+            Write(arguments[6],new {schema="troop_dds_transform_scope/1",result="PASS",recipe.Provider, beforeSHA256=Hash(arguments[2]),afterSHA256=Hash(arguments[3]),helperSHA256=Hash(arguments[4]),recipeSHA256=Hash(arguments[5]),recipe.AssetContractSHA256,recipe.BeforeVersion,recipe.AfterVersion,recipe.VersionKind,assetConversionComplete,currentInstallationStackOnly=currentPreservationContext,changedOriginalMethods=changed,preservedMethods=preserved,injectedMethods=injected,allowedOperandEdits=recipe.Edits,allowedBodyTemplates=recipe.Bodies,allowedArtDiagnostics=recipe.ArtDiagnostics,allowedOriginalArtTimeContexts=recipe.ArtDiagnostics.Where(IsOriginalContext).ToArray(),originalArtTimeContextAllocationSHA256=OriginalContextAllocationSHA256,allowedOwnerBootstraps=recipe.ArtBootstraps,diagnosticTickReadiness=false,approvedBorderIlChanges=recipe.Provider=="ByzantineBorderRiderActions"?new {cachePayloadExpression="PayloadBytes(colour)+PayloadBytes(mask)",originalBudgetInstructionIndices="105..114",materialOwnershipBeforeSetters=true,originalMaterialStoreIndex=128,originalRegistrationInstructionIndices="150..153",trimLruInUseBodyPreserved=true}:null,allowedMetadataChanges=new {pluginSeMinimumVersion=recipe.VersionKind=="plugin"?"2.14.2":null,heraldrySeReferenceAdded=recipe.AddSeReference,heraldryBepInExReferenceAdded=recipe.AddBepInExReference,fileVersion=recipe.VersionKind=="library"?recipe.AfterVersion:null,informationalVersion=recipe.VersionKind=="library"||recipe.ArtEvidenceIntegration?recipe.AfterInformationalVersion:null},allowedNativeAdditions=candidate.ModuleReferences.Where(r=>!original.ModuleReferences.Any(x=>x.Name==r.Name)).Select(r=>r.Name),originalDefinitionTokensLayoutsApiResourcesPreserved=true,managedReferencesPreservedExceptExplicitHeraldrySeBepInEx=true,originalStaticInitializersAndGameNativeHooksPreserved=true,originalTokensLayoutsApiMetadataResourcesReferencesPreserved=true,originalStaticInitializersAndNativeHooksPreserved=true,exactInjectedAndReusedSourceVerified=true,liveAcceptance="PENDING"});
             Console.WriteLine($"PASS {recipe.Provider}: {changed} approved original methods; {preserved} preserved methods; exact injected/reused helper source and original metadata/tokens/resources/native hooks protected");
         }
     }
@@ -864,7 +981,7 @@ internal static class Program
         Require(prior.Constructor.FullName=="System.Void BepInEx.BepInDependency::.ctor(System.String,BepInEx.BepInDependency/DependencyFlags)" && prior.ConstructorArguments.Count==2 && (int)prior.ConstructorArguments[1].Value==1 && !prior.HasFields && !prior.HasProperties,"Exact prior SE hard dependency attribute differs");
         var ctor=new MethodReference(".ctor",module.TypeSystem.Void,prior.AttributeType){HasThis=true};ctor.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));ctor.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
         Require(ctor.Resolve()!=null,"Captured BepInEx lacks supported minimum-version constructor");
-        var replacement=new CustomAttribute(ctor);replacement.ConstructorArguments.Add(new CustomAttributeArgument(module.TypeSystem.String,"000shcdese"));replacement.ConstructorArguments.Add(new CustomAttributeArgument(module.TypeSystem.String,"2.14.1"));
+        var replacement=new CustomAttribute(ctor);replacement.ConstructorArguments.Add(new CustomAttributeArgument(module.TypeSystem.String,"000shcdese"));replacement.ConstructorArguments.Add(new CustomAttributeArgument(module.TypeSystem.String,"2.14.2"));
         owner.CustomAttributes[owner.CustomAttributes.IndexOf(prior)]=replacement;
     }
 
