@@ -282,12 +282,33 @@ def producer_source_domain(policy, source_bindings, document):
             'positive producer basis, not failed scope acceptance')
     document(binding(review['positiveProducerReview']))
     current=canonical_source_bytes(document(binding(review['sourcePack'])),files,source_bindings)
+    qualification=policy.get('producerSourceQualification')
+    compact={
+        'schema':'pg2_compact_complete_source_qualification/1',
+        'source':'tools/abi/ParityGate/src/InventoryJson.cs',
+        'basisSHA256':'6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834',
+        'candidateSHA256':'c865beb7387f980ca765dee8f94f8d71e33d58927c6a3319a3df6b3d86caf731',
+        'literalBefore':'WriteIndented = true,', 'literalAfter':'WriteIndented = false,',
+        'literalCount':1, 'maximumInventoryBytes':8*1024*1024}
+    require(qualification is None or qualification==compact,
+            'only exact reviewed compact complete inventory serialization qualification')
+    if qualification is not None:
+        require(files[compact['source']]==compact['candidateSHA256']
+                and review.get('sourceQualification')==compact,
+                'actual compact source pin and explicit independent source-review qualification')
     require(set(review['basisSourceBase64'])==set(files), 'complete known positive producer source basis')
     for path,encoded in review['basisSourceBase64'].items():
         old=base64.b64decode(encoded,validate=True)
-        require(hashlib.sha256(old).hexdigest()==PRODUCER_BASIS_SHA256[path] and
-                old.replace(b'\r\n',b'\n')==current[path].replace(b'\r\n',b'\n'),
-                'reviewed producer/project implementation preserved across explicit newline domains')
+        require(hashlib.sha256(old).hexdigest()==PRODUCER_BASIS_SHA256[path],
+                'exact unchanged positive producer source basis')
+        expected=old
+        if qualification is not None and path==compact['source']:
+            before=compact['literalBefore'].encode('ascii');after=compact['literalAfter'].encode('ascii')
+            require(hashlib.sha256(old).hexdigest()==compact['basisSHA256']
+                    and old.count(before)==1, 'unique compact serialization basis expression')
+            expected=old.replace(before,after)
+        require(expected.replace(b'\r\n',b'\n')==current[path].replace(b'\r\n',b'\n'),
+                'all producer bytes preserved except the exact qualified indentation flag')
     return files
 
 

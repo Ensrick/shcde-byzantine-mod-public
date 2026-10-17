@@ -1675,6 +1675,23 @@ def source_static_abi_control(root, control, stack, providers, recipe, document,
     return facts
 
 
+def source_compiler_commit_evidence(receipt, recipe, actual_compiler_commit):
+    """Keep actual compiler origin distinct from a later helper-only commit."""
+    mode = recipe.get('scopeAdmission', {}).get('currentCompilerInputClosure')
+    explicit = 'compilerSourceCommit' in receipt
+    if mode is None:
+        if explicit:
+            raise RuntimeError('Compiler source commit requires current input closure authority')
+        return
+    shipping = receipt.get('sourceCommit')
+    declared = receipt.get('compilerSourceCommit', shipping)
+    if (type(shipping) is not str or re.fullmatch('[0-9a-f]{40}', shipping) is None
+            or type(declared) is not str or re.fullmatch('[0-9a-f]{40}', declared) is None
+            or (explicit and receipt.get('productionSourceCommit') != declared)
+            or actual_compiler_commit != declared):
+        raise RuntimeError('Actual compiler source commit differs from explicit source-build origin')
+
+
 def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
     if (loader_build_kind(receipt) != 'owning-source'
             or receipt.get('schema') != 'troop_dds_source_compiler_builds/1' or receipt.get('mode') != 'source-build'
@@ -1809,9 +1826,7 @@ def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bin
                 or admission.get('sourceFiles') != wanted['sourceFiles']):
             raise RuntimeError('Actual compiler capture reconciliation not admitted')
         derived_scope = admit_scope(scope, row, wanted, recipe, source_bindings, document)
-        if (recipe.get('scopeAdmission', {}).get('currentCompilerInputClosure') is not None
-                and derived_scope.get('actualCompilerSourceCommit') != receipt['sourceCommit']):
-            raise RuntimeError('Actual compiler source commit differs from source-build receipt')
+        source_compiler_commit_evidence(receipt, recipe, derived_scope.get('actualCompilerSourceCommit'))
         actual_scope_admission = document(row['sourceScopeAdmission'])
         expected_scope_admission = {
             'schema': 'troop_dds_owning_source_scope_admission/1',
@@ -1849,7 +1864,8 @@ def source_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
         return source_build_document(root, binding)
     compiler = document(receipt['compilerBuilds'])
     recipe = source_compiler_build_evidence(root, compiler, stack, mapping_sha, source_bindings)
-    fields = ('sourceCommit', 'baselineIndexSHA256', 'originalArtBaseline', 'installationStackBaseline',
+    fields = ('sourceCommit', 'compilerSourceCommit', 'productionSourceCommit',
+              'baselineIndexSHA256', 'originalArtBaseline', 'installationStackBaseline',
               'assetContractSHA256', 'sourceRecipe', 'sourceHashes', 'providers', 'staticABI')
     if any(receipt.get(k) != compiler.get(k) for k in fields):
         raise RuntimeError('Final release differs from immutable pre-QA compiler/build evidence')

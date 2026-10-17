@@ -188,7 +188,7 @@
     "tools/abi/ParityGate/src/Decompile.cs": "cdb2d8a47e0e39acdbffffeb6af16fe133b9931b011f9de56dbeb1b12b04df13",
     "tools/abi/ParityGate/src/Il.cs": "2d2f26d32171e6516b8ac82db40ae6041dc994c13d47c9f44c30264f722f3b17",
     "tools/abi/ParityGate/src/Inventory.cs": "3bec3974910a9a0df902daf966ed28b189dd5701c348397e8d5925daf55b871f",
-    "tools/abi/ParityGate/src/InventoryJson.cs": "6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834",
+    "tools/abi/ParityGate/src/InventoryJson.cs": "c865beb7387f980ca765dee8f94f8d71e33d58927c6a3319a3df6b3d86caf731",
     "tools/abi/ParityGate/src/Metadata.cs": "164d773defb81fd525295a93ce0482458d494e00ece73317ecd0ec6302436245",
     "tools/abi/ParityGate/src/Naming.cs": "ee1c2d2878b4d76e6f2524921ba5569a3a2916d6cb0f2aa3407688ed6d36c1a7",
     "tools/abi/ParityGate/src/Render.cs": "dd049fb0b317660855aefac71c5d26a48810ffc709d86a41e4f53d0bfb5acbed",
@@ -512,9 +512,9 @@
   },
   "scopeAdmission": {
     "producerBuildRecipe": {
-      "source": "pg2-real-tool-build-admission-source-preparation-1/PG_TOOL_BUILD_ADMISSION_RECIPE.json",
-      "sha256": "945686b3682c8d21834b710b83ad7b8556cebda908bdae037dbe3eac54e10c9a",
-      "bytes": 12634
+      "source": "fresh-five-build-20261017-1/root-pg2-compact-tool-metadata-normalization-1/PG_TOOL_BUILD_ADMISSION_RECIPE.json",
+      "sha256": "fb6c1e994f30575887cb19475445a1a45f9035539fdedd3c7943bfe5941c6df8",
+      "bytes": 12939
     },
     "producerSourcePins": {
       "tools/abi/ParityGate/ParityGate.csproj": "fbc0d82cf389170a8d5a3a146c815ceaaeb672719608f44c5719cbc8e0a19f83",
@@ -524,21 +524,21 @@
       "tools/abi/ParityGate/src/Decompile.cs": "cdb2d8a47e0e39acdbffffeb6af16fe133b9931b011f9de56dbeb1b12b04df13",
       "tools/abi/ParityGate/src/Il.cs": "2d2f26d32171e6516b8ac82db40ae6041dc994c13d47c9f44c30264f722f3b17",
       "tools/abi/ParityGate/src/Inventory.cs": "3bec3974910a9a0df902daf966ed28b189dd5701c348397e8d5925daf55b871f",
-      "tools/abi/ParityGate/src/InventoryJson.cs": "6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834",
+      "tools/abi/ParityGate/src/InventoryJson.cs": "c865beb7387f980ca765dee8f94f8d71e33d58927c6a3319a3df6b3d86caf731",
       "tools/abi/ParityGate/src/Metadata.cs": "164d773defb81fd525295a93ce0482458d494e00ece73317ecd0ec6302436245",
       "tools/abi/ParityGate/src/Naming.cs": "ee1c2d2878b4d76e6f2524921ba5569a3a2916d6cb0f2aa3407688ed6d36c1a7",
       "tools/abi/ParityGate/src/Render.cs": "dd049fb0b317660855aefac71c5d26a48810ffc709d86a41e4f53d0bfb5acbed",
       "tools/abi/ParityGate/src/StackShape.cs": "9cb12b563e2612b458a7c02c156b7ad8f72b3745fac4406bf9939bcccff93253",
       "tools/abi/ParityGate/src/TextDiff.cs": "d450e03ea783de885eaf8ee0c1df926d57226fa45a595381792b5f453650bcc4"
     },
-    "producerSourceCommit": "f292413746c0bc67fd60d6bb782f0d3daed00b5d",
+    "producerSourceCommit": "c7b4745a5d22d7815b1b1fc292e7cec3960d3fb2",
     "compareCommand": {
       "host": {
         "path": "C:\\Program Files\\dotnet\\dotnet.exe",
         "sha256": "cbb1746f9b08dd9825129d451d99869e84e9024e62c804dede22c9fb61e0291d",
         "bytes": 167208
       },
-      "toolPath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\bc7-dds-20261012\\root-pg2-compiler-capture-build-2\\obj\\Release\\net9.0\\ParityGate.dll",
+      "toolPath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\bc7-dds-20261012\\root-pg2-compact-compiler-capture-build-2\\obj\\Release\\net9.0\\ParityGate.dll",
       "refs": [
         "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\bc7-dds-20261012\\current-installation-stack-capture-actual-20261017-1\\stack\\Stronghold Crusader Definitive Edition_Data\\Managed",
         "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\bc7-dds-20261012\\current-installation-stack-capture-actual-20261017-1\\stack\\BepInEx\\core",
@@ -549,19 +549,19 @@
     },
     "capturePython": {
       "path": "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
-      "sha256": "b847bb9f4e48c19f585c8bf7d8b355f3f8c6d2125717ece9c9d7e16fb9f09de8",
+      "sha256": "7d938c92a08d6495421f2f1076ccd7198aec0b288471abc0a55e90b1150d96a1",
       "bytes": 107312
     },
-    "captureSourceCommit": "e1354e72226b70930c97ca39e0ffb39e99be584d",
+    "captureSourceCommit": "1cd15e4bf059391384802b7aa7ee14415b964d17",
     "captureSourceExport": {
-      "source": "source-export-pg2-capture-e1354e7222.json",
-      "sha256": "c5dfcbf406080c18a085f69f5ba43b18e9d34c1e70ce5fd8ed586935dc299543",
-      "bytes": 2522
+      "source": "source-export-pg2-compact-capture-1cd15e4bf0-raw-1.json",
+      "sha256": "db5a999bda59e879ba233519cdddce9a3967b202525c33a138f1469225026323",
+      "bytes": 4219
     },
     "captureSourceDomain": {
-      "source": "pg2-committed-capture-binding-2/CAPTURE_SOURCE_DOMAIN.json",
-      "sha256": "474a1d264a4ebd8313159d7f7383fc6ab89f76686b5ea74c03901aae73dbdfbf",
-      "bytes": 2289
+      "source": "pg2-compact-complete-source-preparation-1/tool-build/committed-q13-c7-binding-3/CAPTURE_SOURCE_DOMAIN.json",
+      "sha256": "9bed239a01db380d503299746bd953a403ba5c30bd1309fcc677b3f1a1ead520",
+      "bytes": 2351
     },
     "sourceCommit": "f9a0bdc771322e0becaef72d96f11781757ece08",
     "sourceEvidence": [
@@ -576,22 +576,32 @@
         "bytes": 216391
       }
     ],
-    "producerToolSHA256": "734f3e3ba8c8c469b879a459889b20ffd536abd414db13d42d5e4ae53039befc",
+    "producerToolSHA256": "d04903a1cb3c4763b04dea65901797512d8fb49dcce31a4091c4dcb3d884080f",
     "producerSourceExport": {
-      "source": "source-export-pg2-f292413746-compiler.json",
-      "sha256": "db6bdd80d9ff32405635ce7c582e32f855141c4af2deec8084db5c78e64e566b",
-      "bytes": 3200
+      "source": "source-export-pg2-compact-c7b4745a5d-raw-1.json",
+      "sha256": "a64a23b34dc46fec5d23c87fbc494f0652a3a7dca20dfe3b0f11d9c1882c473d",
+      "bytes": 6373
     },
     "producerSourceReview": {
-      "source": "qualifications/pg2-committed-producer-source-review.json",
-      "sha256": "9523ca656d735504d0ae867a1e44e1cc632c280eed0e6c64d94f7b7794c76d49",
-      "bytes": 248689
+      "source": "fresh-five-build-20261017-1/compact-Q-producer-source-qualification-data-1/qualifications/pg2-committed-producer-source-review.json",
+      "sha256": "95f6289811e5727817ca74b54d7f833a48aad6b949ef54aedb7e503699e481b7",
+      "bytes": 249919
     },
     "currentCompilerInputClosure": {
       "schema": "troop_dds_current_compiler_input_closure/1",
       "sourceEquality": "exact-reviewed-basis-and-current-export-bytes",
       "stableInformationalVersion": true,
       "freshActualCaptureRequired": true
+    },
+    "producerSourceQualification": {
+      "schema": "pg2_compact_complete_source_qualification/1",
+      "source": "tools/abi/ParityGate/src/InventoryJson.cs",
+      "basisSHA256": "6ea5e6b71e0e6b36a1c17c04fd238c50aa932b484f603742c91b63e8a9ec8834",
+      "candidateSHA256": "c865beb7387f980ca765dee8f94f8d71e33d58927c6a3319a3df6b3d86caf731",
+      "literalBefore": "WriteIndented = true,",
+      "literalAfter": "WriteIndented = false,",
+      "literalCount": 1,
+      "maximumInventoryBytes": 8388608
     }
   },
   "abiReportOutputPath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\_work\\bc7-dds-20261012\\fresh-five-current-20261017-actual-1\\postbuild-five-native-abi.json",
