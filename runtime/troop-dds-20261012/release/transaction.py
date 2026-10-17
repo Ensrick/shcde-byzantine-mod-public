@@ -146,7 +146,11 @@ def read(path):
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8', newline='\n')
+    text = json.dumps(value, indent=2) + '\n'
+    with path.open('w', encoding='utf-8', newline='\n') as stream:
+        stream.write(text)
+        stream.flush()
+        os.fsync(stream.fileno())
 
 
 def digest(value):
