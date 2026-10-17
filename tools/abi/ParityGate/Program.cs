@@ -24,7 +24,7 @@ static class Cli
 
     sealed class Options
     {
-        public string Baseline, Candidate, Allowlist, Out, DecompileDiff, Ilspycmd, BaselineSha, CandidateSha;
+        public string Baseline, Candidate, Allowlist, Out, DecompileDiff, Ilspycmd, BaselineSha, CandidateSha, InventoryJson;
         public List<string> Refs = new();
         public bool KeepNops;
     }
@@ -53,6 +53,7 @@ static class Cli
                 case "--candidate": o.Candidate = Next(); break;
                 case "--allowlist": o.Allowlist = Next(); break;
                 case "--out": o.Out = Next(); break;
+                case "--inventory-json": o.InventoryJson = Next(); break;
                 case "--decompile-diff": o.DecompileDiff = Next(); break;
                 case "--ilspycmd": o.Ilspycmd = Next(); break;
                 case "--baseline-sha256": o.BaselineSha = Pin(a, Next()); break;
@@ -192,6 +193,13 @@ static class Cli
         report.NeedsReview = diffs.Where(d => d.Status == "NEEDS-REVIEW").Select(d => new ReviewItem { Member = d.Member, Kind = d.Kind, DiffSha256 = d.DiffSha256 }).ToList();
         report.HumanReviewed = diffs.Where(d => d.HumanReviewed).Select(d => new ReviewItem { Member = d.Member, Kind = d.Kind, DiffSha256 = d.DiffSha256 }).ToList();
         report.Verdict = report.UnexplainedMembers.Count > 0 ? "FAIL" : report.NeedsReview.Count > 0 ? "REVIEW" : "PASS";
+        if (o.InventoryJson != null)
+        {
+            if (string.Equals(Path.GetFullPath(o.InventoryJson), Path.GetFullPath(o.Out), StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("--inventory-json and --out must be different files");
+            InventoryJson.Write(o.InventoryJson, report.Tool, report.Baseline, report.Candidate,
+                                report.Normalization, o.KeepNops, ia, ib);
+        }
 
         if (o.DecompileDiff != null)
         {
