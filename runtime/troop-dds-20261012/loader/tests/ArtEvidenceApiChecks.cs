@@ -12,10 +12,63 @@ internal static class ArtEvidenceApiChecks
     private static int checks;
     private static void Check(bool value,string label){checks++;if(!value)throw new InvalidDataException(label);}
     private static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> roots){foreach(var type in roots){yield return type;foreach(var nested in Types(type.NestedTypes))yield return nested;}}
+    // Root supplies the raw SHA of a closed classic transform receipt, not an owning-source manifest.
+    private static string IlHash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+    private static string[] IlModule(string image,string stack,string time,string receiptPath,string receiptHash,ModuleDefinition module)
+    {
+        Check(receiptHash.Length==64&&receiptHash.All(c=>"0123456789abcdef".Contains(c))&&IlHash(receiptPath)==receiptHash,"explicit closed classic receipt raw pin");
+        using var receipt=JsonDocument.Parse(File.ReadAllText(receiptPath));var root=receipt.RootElement;
+        string mode=root.GetProperty("mode").GetString();
+        Check(root.GetProperty("schema").GetString()=="troop_dds_transform_release/1"&&(mode=="check"||mode=="build")&&root.GetProperty("deployable").GetBoolean()==(mode=="build"),"actual classic transform; prepare/source-build cannot qualify");
+        Check(root.GetProperty("baselineIndexSHA256").GetString()=="43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064","original provider baseline authority");
+        Check(root.GetProperty("sourceHashes").GetProperty("runtime/troop-dds-20261012/loader/ArtTimeCapability.cs").GetString()=="19981bb26066ce131bbcc022acc03e4ec937b5959ea2cef4dcd7c4d4161b883a","current-only reviewed time source in classic source union");
+        Check(IlHash(time)=="639ad8e532de9076c8f809975d481b4a50654743e4a2d01c789312f376915eb6","exact current SE2142 time contract");
+        var installation=root.GetProperty("installationStackBaseline");string installationRoot=installation.GetProperty("path").GetString();
+        Check(Path.GetFullPath(stack).TrimEnd(Path.DirectorySeparatorChar)==Path.GetFullPath(Path.Combine(installationRoot,"stack")).TrimEnd(Path.DirectorySeparatorChar)&&IlHash(Path.Combine(installationRoot,"index.json"))==installation.GetProperty("indexSHA256").GetString(),"exact captured installation stack and index");
+        var providers=root.GetProperty("providers").EnumerateArray().ToArray();
+        Check(providers.Length==5&&providers.Select(r=>r.GetProperty("target").GetString()).Distinct().Count()==5,"five distinct actual classic provider rows");
+        string after=IlHash(image);var row=providers.Single(r=>r.GetProperty("afterSHA256").GetString()==after);
+        string target=row.GetProperty("target").GetString(),provider=Path.GetFileNameWithoutExtension(target),directory=Path.GetDirectoryName(Path.GetFullPath(receiptPath));
+        string beforeHash=provider switch {
+            "ByzantinePreview"=>"4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+            "ByzantineUnits"=>"178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+            "ByzantineBorderRiderActions"=>"ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",
+            "ByzantineIconBearerController"=>"e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+            "ByzantineTeamHeraldry"=>"cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+            _=>throw new InvalidDataException("unapproved classic provider")};
+        Check(target=="BepInEx/plugins/"+provider+"/"+provider+".dll"&&row.GetProperty("beforeSHA256").GetString()==beforeHash&&IlHash(Path.Combine(stack,target))==beforeHash,"exact original provider path and raw identity");
+        string recipePath=Path.Combine(directory,provider+".recipe.json"),scopePath=Path.Combine(directory,provider,"scope.json");
+        Check(IlHash(recipePath)==row.GetProperty("recipeSHA256").GetString()&&IlHash(scopePath)==row.GetProperty("scopeSHA256").GetString()&&IlHash(Path.Combine(directory,provider,"helper/bin/ByzantineTroopDds.Helpers.dll"))==row.GetProperty("helperSHA256").GetString(),"actual classic recipe, scope and compiled helper pins");
+        using var recipeDocument=JsonDocument.Parse(File.ReadAllText(recipePath));var recipe=recipeDocument.RootElement;
+        using var scopeDocument=JsonDocument.Parse(File.ReadAllText(scopePath));var scope=scopeDocument.RootElement;
+        Check(recipe.GetProperty("schema").GetString()=="troop_dds_transform/1"&&recipe.GetProperty("provider").GetString()==provider&&recipe.GetProperty("target").GetString()==target&&recipe.GetProperty("artEvidenceIntegration").GetBoolean(),"classic art integration recipe identity");
+        Check(scope.GetProperty("schema").GetString()=="troop_dds_transform_scope/1"&&scope.GetProperty("result").GetString()=="PASS"&&scope.GetProperty("Provider").GetString()==provider&&scope.GetProperty("currentInstallationStackOnly").GetBoolean(),"actual current classic Tool scope");
+        foreach(string field in new[]{"beforeSHA256","afterSHA256","helperSHA256","recipeSHA256"})Check(scope.GetProperty(field).GetString()==row.GetProperty(field).GetString(),"scope/provider raw join: "+field);
+        foreach(string field in new[]{"beforeSHA256","helperSHA256"})Check(recipe.GetProperty(field).GetString()==row.GetProperty(field).GetString(),"recipe/provider raw join: "+field);
+        Check(recipe.GetProperty("dependencies").GetProperty(target).GetString()==beforeHash&&scope.GetProperty("BeforeVersion").GetString()==recipe.GetProperty("beforeVersion").GetString()&&scope.GetProperty("AfterVersion").GetString()==recipe.GetProperty("afterVersion").GetString(),"original dependency and classic version joins");
+        Check(scope.GetProperty("AssetContractSHA256").GetString()==root.GetProperty("assetContractSHA256").GetString()&&recipe.GetProperty("assetContractSHA256").GetString()==root.GetProperty("assetContractSHA256").GetString()&&IlHash(Path.Combine(directory,"asset-contract.json"))==root.GetProperty("assetContractSHA256").GetString(),"same actual classic asset contract");
+        foreach(string field in new[]{"originalDefinitionTokensLayoutsApiResourcesPreserved","managedReferencesPreservedExceptExplicitHeraldrySeBepInEx","originalStaticInitializersAndGameNativeHooksPreserved","originalTokensLayoutsApiMetadataResourcesReferencesPreserved","originalStaticInitializersAndNativeHooksPreserved","exactInjectedAndReusedSourceVerified"})Check(scope.GetProperty(field).GetBoolean(),"required original/injected Tool preservation: "+field);
+        Check(!scope.GetProperty("diagnosticTickReadiness").GetBoolean(),"no unproven tick readiness");
+        using var original=ModuleDefinition.ReadModule(Path.Combine(stack,target),new ReaderParameters{InMemory=true});
+        Check(original.Assembly.Name.Name==provider&&module.Assembly.Name.Name==original.Assembly.Name.Name,"before/after provider assembly identity");
+        var union=original.AssemblyReferences.Select(r=>r.FullName).ToList();bool heraldry=provider=="ByzantineTeamHeraldry";
+        var metadata=scope.GetProperty("allowedMetadataChanges");
+        foreach(var addition in new[]{(Flag:"addSeReference",Scope:"heraldrySeReferenceAdded",Name:"SHCDESE",Path:"BepInEx/plugins/000shcdese/SHCDESE.dll"),(Flag:"addBepInExReference",Scope:"heraldryBepInExReferenceAdded",Name:"BepInEx",Path:"BepInEx/core/BepInEx.dll")})
+        {
+            Check(recipe.GetProperty(addition.Flag).GetBoolean()==heraldry&&metadata.GetProperty(addition.Scope).GetBoolean()==heraldry,"only explicit Heraldry reference addition");
+            string dependency=Path.Combine(stack,addition.Path);
+            Check(IlHash(dependency)==recipe.GetProperty("dependencies").GetProperty(addition.Path).GetString(),"captured reference dependency raw pin");
+            if(heraldry){Check(!original.AssemblyReferences.Any(r=>r.Name==addition.Name),"Heraldry addition absent from original");using var added=ModuleDefinition.ReadModule(dependency,new ReaderParameters{InMemory=true});union.Add(added.Assembly.Name.FullName);}
+        }
+        Check(IlHash(Path.Combine(stack,"BepInEx/plugins/000shcdese/SHCDESE.dll"))=="577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175"&&IlHash(Path.Combine(stack,"Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll"))=="066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad","actual current SE and corelib raw images");
+        Check(module.AssemblyReferences.Select(r=>r.FullName).SequenceEqual(union),"exact original reference prefix plus declared current additions; no foreign dependency");
+        return module.AssemblyReferences.Select(r=>r.Name).ToArray();
+    }
     public static void Main(string[] args)
     {
+        bool il=args.Length==6&&args[3]=="--il-module";
         bool owning=args.Length==5&&args[3]=="--owner-module";
-        if(args.Length!=3&&!owning)throw new ArgumentException("Expected helper, frozen stack, time contract, optionally --owner-module owningQAmanifest.");
+        if(args.Length!=3&&!owning&&!il)throw new ArgumentException("Expected helper, frozen stack, time contract, optionally --owner-module owningQAmanifest or --il-module classicReceipt receiptSHA256.");
         JsonElement ownerRow=default;
         if(owning)
         {
@@ -40,13 +93,20 @@ internal static class ArtEvidenceApiChecks
             allowed=ownerRow.GetProperty("assemblyReferences").EnumerateArray().Select(v=>v.GetString()).ToArray();
             Check(allowed.Length==allowed.Distinct().Count()&&references.OrderBy(v=>v).SequenceEqual(allowed.OrderBy(v=>v)),"exact frozen owning assembly reference set");
         }
+        if(il)allowed=IlModule(args[0],args[1],args[2],args[4],args[5],module);
         Check(references.All(allowed.Contains),"unapproved managed dependency; Unity facade must be compile-only");
         Check(references.Contains("BepInEx")&&references.Contains("SHCDESE"),"actual BepInEx and SE references linked");
         string[] timeNames={"ByzantineTroopDds.IArtTimeMetadata","ByzantineTroopDds.ArtTimeCapability","ByzantineTroopDds.ArtTimeCapability/<>c__DisplayClass4_0","ByzantineTroopDds.RuntimeArtTimeMetadata"};
         var all=Types(module.Types).ToArray();
-        if(owning)timeNames=all.Where(t=>t.FullName=="ByzantineTroopDds.IArtTimeMetadata"||t.FullName=="ByzantineTroopDds.ArtTimeCapability"||t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata"||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability/",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata/",StringComparison.Ordinal)).Select(t=>t.FullName).ToArray();
+        if(owning||il)timeNames=all.Where(t=>t.FullName=="ByzantineTroopDds.IArtTimeMetadata"||t.FullName=="ByzantineTroopDds.ArtTimeCapability"||t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata"||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability/",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata/",StringComparison.Ordinal)).Select(t=>t.FullName).ToArray();
         Check(timeNames.Length==4&&timeNames.All(name=>all.Count(t=>t.FullName==name)==1),"exact four reviewed production time types linked");
         var art=all.Where(t=>t.Namespace=="ByzantineTroopDds"&&!t.Name.StartsWith("Dds",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.ArtEvidence/",StringComparison.Ordinal)||timeNames.Contains(t.FullName)).ToArray();
+        if(il)
+        {
+            string[] evidenceNames={"ArtEvidenceStatistics","IArtClock","RuntimeArtClock","ArtEvidence","ArtOwnerIdentity","ArtStamp","ArtEvidenceSession","ArtRecordedOperation","ArtOperation","ArtScopeGuard"};
+            Check(evidenceNames.All(n=>all.Count(t=>t.FullName=="ByzantineTroopDds."+n)==1),"exact classic art evidence and scope guard types");
+            art=art.Where(t=>timeNames.Contains(t.FullName)||evidenceNames.Any(n=>t.FullName=="ByzantineTroopDds."+n||t.FullName.StartsWith("ByzantineTroopDds."+n+"/",StringComparison.Ordinal))).ToArray();
+        }
         Check(art.Length>5,"actual art evidence types present");
         Check(!art.SelectMany(t=>t.Methods).Any(m=>m.Name=="SetChecksSession"),"test seam cannot ship");
         foreach(var field in art.SelectMany(t=>t.Fields))
@@ -76,7 +136,7 @@ internal static class ArtEvidenceApiChecks
         var begin=evidence.Methods.Single(m=>m.Name=="Begin");
         Check(!begin.Body.Instructions.Any(i=>i.Operand is MethodReference m&&(m.Name=="BindTick"||m.Name=="ObserveOriginalArtContext")),"generic Begin never grants time context");
         var contextCallers=all.SelectMany(t=>t.Methods).Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>i.Operand is MethodReference mr&&mr.DeclaringType.FullName==evidence.FullName&&mr.Name=="ObserveOriginalArtContext")).Select(m=>m.FullName).ToArray();
-        Check(contextCallers.Length==(owning?3:2)&&contextCallers.All(s=>s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(",StringComparison.Ordinal)||s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(",StringComparison.Ordinal)||owning&&s.StartsWith("ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(",StringComparison.Ordinal)),"only exact DDS factories and source-owner guard observe original context");
+        Check(contextCallers.Length==((owning||il)?3:2)&&contextCallers.All(s=>s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Load(",StringComparison.Ordinal)||s.StartsWith("UnityEngine.Texture2D ByzantineTroopDds.DdsTexture::Upload(",StringComparison.Ordinal)||(owning||il)&&s.StartsWith("ByzantineTroopDds.ArtOperation ByzantineTroopDds.ArtScopeGuard::BeginOriginalContext(",StringComparison.Ordinal)),"only exact DDS factories and source-owner guard observe original context");
         var runtime=all.Single(t=>t.FullName=="ByzantineTroopDds.RuntimeArtTimeMetadata");
         var strings=runtime.Methods.Where(m=>m.HasBody).SelectMany(m=>m.Body.Instructions).Where(i=>i.OpCode.Code==Code.Ldstr).Select(i=>(string)i.Operand).ToArray();
         using var contract=JsonDocument.Parse(File.ReadAllText(args[2]));
@@ -90,6 +150,6 @@ internal static class ArtEvidenceApiChecks
         var kernel=all.Single(t=>t.FullName=="ByzantineTroopDds.ArtTimeCapability").Methods.Single(m=>m.Name=="TryBindCore");
         var instructions=kernel.Body.Instructions.ToList();int created=instructions.FindIndex(i=>i.Operand is MethodReference m&&m.Name=="get_IsValueCreated"),value=instructions.FindIndex(i=>i.Operand is MethodReference m&&m.Name=="get_Value");
         Check(created>=0&&value>created&&instructions.Skip(created+1).Take(value-created-1).Any(i=>i.OpCode.FlowControl==FlowControl.Cond_Branch),"reviewed noncreating Lazy predicate precedes Value");
-        Console.WriteLine(JsonSerializer.Serialize(new{schema=owning?"troop_owning_source_art_api_checks/1":"troop_art_api_checks/1",passed=true,checks,references,publicApiCalls=publicCalls.Select(m=>m.FullName).Distinct().ToArray(),metadataOnly=true,nativeExecution=false}));
+        Console.WriteLine(JsonSerializer.Serialize(new{schema=il?"troop_il_module_art_api_checks/1":owning?"troop_owning_source_art_api_checks/1":"troop_art_api_checks/1",passed=true,checks,references,publicApiCalls=publicCalls.Select(m=>m.FullName).Distinct().ToArray(),metadataOnly=true,nativeExecution=false}));
     }
 }
