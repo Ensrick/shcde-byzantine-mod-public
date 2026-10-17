@@ -727,6 +727,32 @@ def measurement_ref(stage, declaration, json_value=False):
     return bound_receipt(stage, declaration) if json_value else path
 
 
+def measurement_tested_source_inputs(stage, proof, build, source_export):
+    # Preserve the original tested byte identities. A raw Git export may differ
+    # only by the exact CRLF-to-LF representation demonstrated by these artifacts.
+    names = {REL + '/measurement/' + name for name in MEASURE_SOURCES}
+    tested = build.get('sourceInputs')
+    measurement_require(type(tested) is dict and set(tested) == names,
+                        'exact eight tested source inputs required')
+    current_bytes = {REL + '/measurement/' + name:
+        secure(stage / 'src', REL + '/measurement/' + name).read_bytes() for name in MEASURE_SOURCES}
+    actual = {name: hashlib.sha256(value).hexdigest() for name, value in current_bytes.items()}
+    measurement_require(all(source_export['sourceBindings'].get(name) == measurement_sha(value)
+                            for name, value in tested.items()), 'tested source/export raw identity differs')
+    original_names = {'tested-source/' + name for name in MEASURE_SOURCES} if tested != actual else set()
+    supplied = {name for name in proof['artifacts'] if name.startswith('tested-source/')}
+    measurement_require(supplied == original_names, 'exact original-eight source artifact membership differs')
+    for name in MEASURE_SOURCES if original_names else ():
+        relative = REL + '/measurement/' + name
+        original_path = measurement_ref(stage, proof['artifacts']['tested-source/' + name])
+        original = original_path.read_bytes()
+        normalized = original.replace(b'\r\n', b'\n')
+        measurement_require(hashlib.sha256(original).hexdigest() == tested[relative]
+            and b'\r' not in current_bytes[relative] and b'\r' not in normalized
+            and normalized == current_bytes[relative], 'original tested source is not exact CRLF-to-LF current source')
+    return actual, dict(tested), original_names
+
+
 def check_same_host_samples(mapping, measurement, art):
     same = measurement.get('same_dotnet_host')
     measurement_require(type(same) is dict and same.get('enabled') is True and same.get('immutable_read_handles_closed') is True,
@@ -845,8 +871,8 @@ def check_same_host_measurement(stage, plan, mapping, measurement, art):
     measurement_require(build['schema'] == 'troop_dds_measurement_worker_build/1' and build['workerSHA256'] == MEASURE_TESTED['worker']
         and build['pngChecksSHA256'] == MEASURE_TESTED['checks'] and build['gameStartedOrControlled'] is False,
         'actual tested worker build differs')
-    actual_sources = {REL + '/measurement/' + name: sha(stage / 'src' / REL / 'measurement' / name) for name in MEASURE_SOURCES}
-    measurement_require(build['sourceInputs'] == actual_sources and all(source_export['sourceBindings'].get(k) == v for k, v in actual_sources.items())
+    actual_sources, tested_sources, original_source_artifacts = measurement_tested_source_inputs(stage, proof, build, source_export)
+    measurement_require(build['sourceInputs'] == tested_sources and all(source_export['sourceBindings'].get(k) == v for k, v in tested_sources.items())
         and source_export['sourceCommit'] == build['sourceCommit'] == tiny['sourceCommit'] == build_run['sourceCommit']
         and build['sourceExportReceiptSHA256'] == build_run['exportReceiptSHA256'] == proof['receipts']['sourceExport']['sha256']
         and build_run['archiveSHA256'] == source_export['archiveSHA256'], 'committed eight-file source/build/export join differs')
@@ -868,7 +894,7 @@ def check_same_host_measurement(stage, plan, mapping, measurement, art):
              'execution/subject-closure.json', 'execution/controller-stdio.json', 'execution/go.json', 'execution/resource-envelope.py'}
     logs = {f'page-{index}-{mode}-{sample}.log' for index in range(len(chosen)) for mode in ('png', 'dds') for sample in range(count)}
     logs |= {f'audit-{mode}-{sample}.log' for mode in ('png', 'dds') for sample in range(count)} | {'audit-png-job.json', 'audit-dds-job.json'}
-    measurement_require(set(proof['artifacts']) == fixed | logs, 'exact worker/test/raw page+audit artifact membership differs')
+    measurement_require(set(proof['artifacts']) == fixed | logs | original_source_artifacts, 'exact worker/test/raw page+audit artifact membership differs')
     files = {name: measurement_ref(stage, ref) for name, ref in proof['artifacts'].items()}
     measurement_require(sha(files['worker/ParserBench.dll']) == build['workerSHA256'] and sha(files['checks/PngPreparationChecks.dll']) == build['pngChecksSHA256']
         and sha(files['worker/Pfim.dll']) == build['pfimSHA256'], 'actual binaries differ from tested build')
