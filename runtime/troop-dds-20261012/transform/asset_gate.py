@@ -1,5 +1,5 @@
 """Independent, read-only binding gate for the converter's completed output."""
-import hashlib, json, pathlib, struct
+import hashlib, json, pathlib, struct, types
 DESIGN_HASHES={'ASSET_CENSUS.json':'ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197','MANIFEST_REGISTRY_AUDIT.json':'a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9'}
 
 def sha(path):
@@ -12,6 +12,50 @@ def within(root,name):
 
 def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 
+def _mask_dependency_bytes(path,fingerprint,size):
+    with path.open('rb') as stream:raw=stream.read(size+1)
+    assert len(raw)==size and hashlib.sha256(raw).hexdigest()==fingerprint,'Canonical mask dependency bytes changed'
+    return raw
+
+def canonical_mask_policy(mapping):
+    """Authenticate the exact direct-mask helper and current shader proof."""
+    fields=('maskPolicy','maskPolicySource','maskShaderProof')
+    if not any(name in mapping for name in fields):return None
+    assert all(name in mapping for name in fields),'Incomplete canonical mask policy'
+    source=pathlib.Path(__file__).resolve().parent.parent/'conversion'/'mask_policy.py'
+    source_ref={'source':'runtime/troop-dds-20261012/conversion/mask_policy.py','sha256':'161ba8f3f42b999c1faae6159e06b560911088724f626a3e75036a6b155f7a1a','bytes':5217}
+    assert mapping['maskPolicySource']==source_ref,'Canonical mask policy source differs'
+    source_raw=_mask_dependency_bytes(source,source_ref['sha256'],source_ref['bytes'])
+    helper=types.ModuleType('_troop_dds_transform_mask_policy');helper.__file__=str(source)
+    exec(compile(source_raw,str(source),'exec'),helper.__dict__)
+    binding={'policy':mapping['maskPolicy'],'policySource':mapping['maskPolicySource'],'shaderProof':mapping['maskShaderProof']}
+    helper.require_policy(binding)
+    proof_ref=binding['shaderProof']
+    assert set(proof_ref)=={'path','sha256','bytes'} and isinstance(proof_ref['path'],str),'Malformed canonical shader proof reference'
+    proof=pathlib.Path(proof_ref['path'])
+    assert proof.is_absolute(),'Canonical shader proof must name its original absolute path'
+    proof_raw=_mask_dependency_bytes(proof,helper.SHADER_PROOF_SHA256,4047)
+    assert helper.shader_policy(proof)==binding,'Canonical shader proof binding differs'
+    context={'helper':helper,'binding':binding,'source':source,'sourceRaw':source_raw,'proof':proof,'proofRaw':proof_raw}
+    canonical_mask_bookend(context)
+    return context
+
+def validate_mask_policy_row(row,format_,context):
+    """Select the explicit canonical route; legacy mask controls remain separate."""
+    if row['role']!='mask' or context is None:
+        assert 'maskEncoding' not in row,'Mask encoding requires an explicit canonical mask policy and mask role'
+        return False
+    assert format_==row['format']=='BC7_UNORM','Canonical mask must use BC7'
+    assert 'codecException' not in row and 'corpusRepair' not in row,'Canonical mask cannot claim legacy codec or repair controls'
+    context['helper'].require_policy(context['binding'])
+    context['helper'].require_encoding(row,context['binding'])
+    return True
+
+def canonical_mask_bookend(context):
+    if context is None:return
+    source_ref=context['binding']['policySource'];proof_ref=context['binding']['shaderProof']
+    assert _mask_dependency_bytes(context['source'],source_ref['sha256'],source_ref['bytes'])==context['sourceRaw'],'Canonical mask policy changed during asset binding'
+    assert _mask_dependency_bytes(context['proof'],proof_ref['sha256'],proof_ref['bytes'])==context['proofRaw'],'Canonical shader proof changed during asset binding'
 def validate_dds_header(header,row,file_bytes):
     """Exact2D DX10 header/payload contract, independently callable by controls."""
     formats={71:('BC1_UNORM',8),77:('BC3_UNORM',16),98:('BC7_UNORM',16)}
@@ -32,6 +76,7 @@ def validate_dds_header(header,row,file_bytes):
 def validate(mapping_path,baseline,design):
     if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
     mapping=read(mapping_path);assert mapping['schema']=='troop_dds_conversion/1' and mapping['complete'] is True
+    mask_context=canonical_mask_policy(mapping)
     for name,fingerprint in DESIGN_HASHES.items():assert sha(design/name)==fingerprint,'Exact committed design input changed'
     census=read(design/'ASSET_CENSUS.json');audit=read(design/'MANIFEST_REGISTRY_AUDIT.json')
     rows=mapping['files'];assets={r['path']:r for r in census['assets']}
@@ -45,10 +90,11 @@ def validate(mapping_path,baseline,design):
     assert mapping['unchangedFrameTables'] is True and mapping['installed'] is False and mapping['liveAcceptance']=='PENDING'
     assert mapping['quality']['passed'] is True and mapping['quality']['failedFrameCount']==0 and not mapping['quality']['failures']
     assert mapping['companionQuality']['passed'] is True and mapping['companionQuality']['failedCount']==0 and not mapping['companionQuality']['failures']
-    assert mapping['padding']=='Transparent right/top only in Unity bottom-left coordinates'
+    expected_padding=('Right/top only in Unity bottom-left coordinates: original RGBA and colour input transparent; canonical mask input R/G unchanged, B0/A255 including padding' if mask_context else 'Transparent right/top only in Unity bottom-left coordinates')
+    assert mapping['padding']==expected_padding
     assert mapping['sourcePngRetainedInCapture'] is True
     art=mapping_path.parent/'art';source=baseline/'art';formats={71:('BC1_UNORM',8),77:('BC3_UNORM',16),98:('BC7_UNORM',16)}
-    aliases={};exceptions=[]
+    aliases={};exceptions=[];canonical_masks=[]
     for row in rows:
         before=assets[row['source']]
         assert row['target']==str(pathlib.PurePosixPath(row['source']).with_suffix('.dds'))
@@ -58,7 +104,9 @@ def validate(mapping_path,baseline,design):
         file=within(art,row['target']);assert sha(file)==row['newSHA256'].lower(),'Candidate DDS hash changed'
         with file.open('rb') as stream:header=stream.read(148)
         format_,payload=validate_dds_header(header,row,file.stat().st_size)
+        canonical=validate_mask_policy_row(row,format_,mask_context)
         if row['role']!='mask':assert format_=='BC7_UNORM','Colour/white role must use BC7'
+        elif canonical:canonical_masks.append(row['target'])
         elif format_=='BC7_UNORM':
             exception=row['codecException'];assert exception['reason']
             controls=[]
@@ -90,4 +138,8 @@ def validate(mapping_path,baseline,design):
     assert mapping['preserved']==preserved,'Protected source/output scope differs'
     for name,fingerprint in preserved.items():
         assert sha(within(source,name))==fingerprint and sha(within(art,name))==fingerprint,'Protected frame/GUI/art bytes changed'
-    return {'schema':'troop_dds_transform_asset_binding/1','result':'PASS','mappingSHA256':sha(mapping_path),'ddsFiles':len(rows),'metadataFiles':len(metadata),'preservedFiles':len(preserved),'bc7MaskExceptions':exceptions,'physicalPadding':'right/top','logicalFramesPreserved':True,'pixelQualityEvidenceBound':True,'liveAcceptance':'PENDING'}
+    canonical_mask_bookend(mask_context)
+    result={'schema':'troop_dds_transform_asset_binding/1','result':'PASS','mappingSHA256':sha(mapping_path),'ddsFiles':len(rows),'metadataFiles':len(metadata),'preservedFiles':len(preserved),'bc7MaskExceptions':exceptions,'physicalPadding':'right/top','logicalFramesPreserved':True,'pixelQualityEvidenceBound':True,'liveAcceptance':'PENDING'}
+    if mask_context:
+        result.update({'maskPolicy':mapping['maskPolicy'],'maskPolicySource':mapping['maskPolicySource'],'maskShaderProof':mapping['maskShaderProof'],'canonicalMaskPages':canonical_masks})
+    return result
