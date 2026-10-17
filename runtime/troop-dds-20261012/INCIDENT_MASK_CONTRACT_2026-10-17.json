@@ -10,7 +10,7 @@
     "The frozen repair source8a89e198d9655acf0fa86229eeca3593592445f6 preserves raw mask alpha and weighted blue/alpha even though they are unused by the current serialized Unlit/TeamColour shader.",
     "Root executed a read-only UnityPy typetree/program comparison against the installed resources.assets. The complete shader typetree equals the preserved shader, including all bindings, render state and compressed program bytes.",
     "Mask red controls team tint; mask green controls cutaway. Mask blue and mask alpha do not enter this fragment program. Colour alpha remains required.",
-    "No elapsed-time savings have been measured. The incorrect requirement does not by itself quantify the entire multi-day delay.",
+    "Single-atlas encodes each took about 3 seconds and the complete comparison about 20 seconds. Canonical B=0/A=255 preserved source R/G and passed all 1,092 R/G frame checks, versus 870 failures for ordinary RGBA. This does not quantify all prior delay or establish whole-corpus/native acceptance.",
     "The approved official SE2.14.2 update is separately installed and verified; its files are independent of the running converter inputs."
   ],
   "currentShaderComparison": {"path": "_work/bc7-dds-20261012/root-current-teamcolour-shader-comparison-1/CURRENT_SHADER_COMPARISON.json", "sha256": "96034e2b1995ef3e6e30e38db428faadf4750014c5513168b3eafa9d71fd9df9", "bytes": 4047},
@@ -30,13 +30,16 @@
     "No current-run output is automatically accepted or reusable merely because a checkpoint exists."
   ],
   "nextChecks": [
-    "Preserve the current run and obtain observed owned-process closure before replacing its repair contract.",
+    "Keep the stopped conversion/output immutable; do not infer prefix reuse or producer/wrapper cleanup from the observed outer process closure.",
     "Reproduce the old contract rejecting B/A-only mask changes whose shader-visible R/G behavior is identical.",
     "Correct the smallest complete set of mask selection/finalization/render-proxy checks; retain colour-alpha and red/green fidelity including cutaway.",
     "Run the actual old/new production regression and representative page measurements, then decide the required conversion work from observed results.",
     "Preserve existing source approvals and geometry, complete final DDS/loader checks and guarded installation, then measure loading/memory without disturbing the author."
   ],
   "repairCorrectionImplemented": false,
-  "runRetired": false,
+  "runRetired": true,
+  "runRetirement": "Forced original subject exit observed; original owned Job0 and original owner exit recorded. Producer/wrapper finally bypassed; conversion/prefix remains unaccepted.",
+  "measurementRecord": "runtime/troop-dds-20261012/MASK_CONTRACT_MEASUREMENT_2026-10-17.json",
+  "singleAtlasMeasurement": {"dimensions": [4096, 4064], "frames": 1092, "ordinaryRGFailedFrames": 870, "canonicalRGFailedFrames": 0, "ordinaryEncodeSeconds": 3.0561550999991596, "canonicalEncodeSeconds": 3.0715144999558106, "productionGateChanged": false, "nativeAcceptance": false},
   "authorLiveAcceptance": false
 }

@@ -1,0 +1,177 @@
+{
+  "schema": "dds_mask_contract_retirement_and_measurement/1",
+  "date": "2026-10-17",
+  "issue": 60,
+  "state": "ISOLATED_REPRODUCTION_AND_CANONICAL_MASK_COMPARISON_COMPLETE_PRODUCTION_CORRECTION_PENDING",
+  "retirement": {
+    "deliberateSubjectExitCode": 3770448385,
+    "rawTerminateProcessResult": 1,
+    "producerWrapperFinallyBypassed": true,
+    "originalOwnedJobObservedActiveProcesses": 0,
+    "originalOwnerObservedExitCode": 1,
+    "completedFilesPreserved": true,
+    "conversionOrPrefixAccepted": false,
+    "action": {
+      "path": "_work/bc7-dds-20261012/rootb-original-subject-retirement-root-execution-1/action/CONTROLLED_RETIREMENT_RESULT.json",
+      "sha256": "b121c0bb5765d8faef3f520fef25128b0b80a852d2eddaa7b41fc7af7a230f85",
+      "bytes": 6015
+    },
+    "utilityClosure": {
+      "path": "_work/bc7-dds-20261012/rootb-original-subject-retirement-root-execution-1/ROOT_EXECUTION.json",
+      "sha256": "6414bce9bce5a94901997480b0bdce5a1e2829ff1cbe30725b736e66825f8173",
+      "bytes": 31688
+    },
+    "originalSupervisorClosure": {
+      "path": "_work/bc7-dds-20261012/finalC4-dual-continuation-8a89-frame-adaptive-rootb/controller/supervisor-journal/SUPERVISOR_RESULT.json",
+      "sha256": "e1a1d10fb704dc8c9c8f4bf72a87ee3d089314138055ba8cc71c57115805d765",
+      "bytes": 1173105
+    },
+    "originalOwnerExit": {
+      "path": "_work/bc7-dds-20261012/rootb-readonly-owner-observation-actual-1/OWNER_EXIT_OBSERVATION.json",
+      "sha256": "85164933033a5f20d32cb5f8b4467f7b43bef17d3cf5b70c44a5bed4922e6e0a",
+      "bytes": 5269
+    },
+    "lastCheckpoint": {
+      "path": "_work/bc7-dds-20261012/conversion/corpus-repairs/finalC4-dual-continuation-8a89-frame-adaptive-rootb/mapping-checkpoint-0096.json",
+      "sha256": "76a99befe88fbdc0240bdc62a6ad7d0aeca9d114b5c920958aa5ed2d3a7679f7",
+      "bytes": 3795112
+    },
+    "qualification": "Intentional forced subject termination; original controllers exited after their failed-work cleanup. The conversion remains RED and its prefix is not certified for reuse."
+  },
+  "experiment": {
+    "sourceMaskSHA256": "23e36f308b26f650305d96c02f5346c467806bbda6f07cd7245ac5257f975263",
+    "dimensions": [
+      4096,
+      4064
+    ],
+    "frameCount": 1092,
+    "encoder": "Pinned official texconv, BC7_UNORM, GPU0, alpha weight32, single mip, original orientation restored for software comparison",
+    "derivation": "Mask B=0/A=255; original R/G bytes preserved exactly; paired colour RGBA unchanged",
+    "variants": {
+      "ordinary": {
+        "encodeSeconds": 3.0561550999991596,
+        "decodeSeconds": 0.3072662999620661,
+        "allFrameGateSeconds": 3.8276100999792106,
+        "observedAlphaMode": 1,
+        "rgFailedFrameCount": 870,
+        "rgPassed": false,
+        "rgWorstMetrics": {
+          "redTeamTint": {
+            "mae": 3.8054773807525635,
+            "p99": 84.840087890625,
+            "max": 171.0
+          },
+          "greenChop": {
+            "mae": 4.383778095245361,
+            "p99": 87.34735107421875,
+            "max": 171.0
+          }
+        },
+        "headerPayloadUnchangedDuringValidation": true,
+        "shaderDiagnosticMaxAlphaErrorBytes": 255.0,
+        "shaderDiagnosticMaxBlackCompositeErrorBytes": 255.0,
+        "shaderDiagnosticMaxWhiteCompositeErrorBytes": 236.11456298828125
+      },
+      "canonical": {
+        "encodeSeconds": 3.0715144999558106,
+        "decodeSeconds": 0.27937800000654534,
+        "allFrameGateSeconds": 3.5506584999966435,
+        "observedAlphaMode": 3,
+        "rgFailedFrameCount": 0,
+        "rgPassed": true,
+        "rgWorstMetrics": {
+          "redTeamTint": {
+            "mae": 0.4556833803653717,
+            "p99": 8.0,
+            "max": 21.0
+          },
+          "greenChop": {
+            "mae": 0.4807509183883667,
+            "p99": 6.0,
+            "max": 22.0
+          }
+        },
+        "headerPayloadUnchangedDuringValidation": true,
+        "shaderDiagnosticMaxAlphaErrorBytes": 116.87812042236328,
+        "shaderDiagnosticMaxBlackCompositeErrorBytes": 56.54549026489258,
+        "shaderDiagnosticMaxWhiteCompositeErrorBytes": 114.69823455810547
+      }
+    },
+    "sourceRGExact": true,
+    "unreadChannelShaderEquationInvariance": true,
+    "colourRGBAUnchanged": true,
+    "inputBookendsEqual": true,
+    "selectedShaderDiagnosticFrameIndices": [
+      0,
+      546,
+      1091,
+      749,
+      755,
+      752
+    ],
+    "shaderDiagnosticCutoffs": [
+      0,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "paletteCount": 8,
+    "shaderDiagnosticScope": "CPU equation on selected frames; no native renderer or live Shader.Find observation; no new cutaway acceptance threshold",
+    "totalOuterSeconds": 19.867786199960392,
+    "pythonProcessPeakWorkingSetBytes": 642039808,
+    "pythonProcessPeakCommitBytes": 630849536,
+    "threadLimits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "threadLimitsScope": "Probe process and its new children only; no parent/global environment edit",
+    "alphaMode3Scope": "Probe-only reader admits standard opaque DDS metadata. Production reader/loader unchanged; DDS headers and payloads were not rewritten.",
+    "successfulCodecIntermediatesRemoved": true,
+    "keptNumericBytesBeforeFinalReceipt": 2569525,
+    "initialFailure": {
+      "reason": "Frozen reader rejects canonical opaque DDS alphaMode3",
+      "receipt": {
+        "path": "_work/bc7-dds-20261012/rootb-mask-rg-single-atlas-root-execution-1/probe/NUMERIC_RECEIPT.json",
+        "sha256": "e45acd5c9716db268b70ccb4f21b8cf6afc76ac490706723c243c819d3c2efde",
+        "bytes": 200031
+      },
+      "failedCodecFilesRetained": true
+    },
+    "numericReceipt": {
+      "path": "_work/bc7-dds-20261012/rootb-mask-rg-single-atlas-root-execution-2/probe/NUMERIC_RECEIPT.json",
+      "sha256": "1cffa5d627cf38a0a6166ef0490dee5e55a49571dc3e5cb0a3e00667aa1228ce",
+      "bytes": 252886
+    },
+    "outerExecution": {
+      "path": "_work/bc7-dds-20261012/rootb-mask-rg-single-atlas-root-execution-2/ROOT_EXECUTION.json",
+      "sha256": "ad20d7b3c0da87afa453f7aad6f4019cc89462db259515790fe4451d04e574fc",
+      "bytes": 25851
+    },
+    "probeSource": {
+      "path": "_work/bc7-dds-20261012/rootb-mask-rg-probe-source-1/run_mask_rg_probe_ALPHA3_THREADS_SUCCESSOR_3.py",
+      "sha256": "6801bf2f9c5bec50064d5ec156f8c934e2e5be83a183a2419512dd47edd6462b",
+      "bytes": 19607
+    },
+    "probeOuterSource": {
+      "path": "_work/bc7-dds-20261012/rootb-mask-rg-probe-root-preparation-1/run_contained_probe.py",
+      "sha256": "df401db26060b0d775aa45f790bfca518b046bfa08f4fde73fa87153ad9b4e3c",
+      "bytes": 6823
+    }
+  },
+  "productionCorrectionImplemented": false,
+  "ddsInstalled": false,
+  "gameLaunched": false,
+  "liveLoadingOrResidentMemoryImprovementMeasured": false,
+  "authorLiveAcceptance": false,
+  "conclusion": "The single-atlas comparison confirms that unused mask-channel content can degrade ordinary BC7 R/G fidelity and trigger unnecessary repair work. It does not quantify all previous delay or establish whole-corpus/native acceptance.",
+  "nextWork": [
+    "Implement explicit shader-bound mask preparation/acceptance and opaque DDS handling in production, preserving colour-alpha protection and R/G/cutaway checks.",
+    "Measure representative remaining atlases before deciding full conversion/repair work; avoid rerunning the obsolete repair contract.",
+    "Complete loader, release, art and installation checks, then measure actual game loading/memory within the author testing preference."
+  ]
+}
