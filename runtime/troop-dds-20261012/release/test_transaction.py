@@ -961,6 +961,7 @@ def validate_context(original,current,expected):
     plan['installationStackBaseline'] = context
     loader = t.bound_receipt(stage, plan['evidence']['loader'])
     transform = t.bound_receipt(stage, loader['transform'])
+    transform['sourceHashes'][t.REL + '/release/capture_stack.py'] = t.sha(helper)
     transform['installationStackBaseline'] = {'path': str(current), 'indexSHA256': context['indexSHA256'],
                                              'schema': context['schema']}
     transform['originalArtBaseline'] = {'path': str(original), 'indexSHA256': plan['baselineIndexSHA256'],
@@ -1016,7 +1017,9 @@ def validate_context(original,current,expected):
     refused(lambda: t.installation_context(stage, changed, original, current, context['indexSHA256']), 'exact binding/source')
     log_path = current / log_rows[0]['copy']; original_log = log_path.read_bytes()
     log_path.write_bytes(b'Changed log')
-    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file differs')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file length differs before hashing')
+    log_path.write_bytes(b'X' * len(original_log))
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec exact byte capture differs')
     log_path.write_bytes(original_log)
     mutated_log = helper_data.replace(b"    value=json.loads", ("    (current/'" + log_rows[0]['copy'] + "').write_bytes(b'changed')\n    value=json.loads").encode())
     helper.write_bytes(mutated_log)
@@ -1067,7 +1070,9 @@ def validate_context(original,current,expected):
     repin_generated(generated)
     generated_copy = current / generated['configChanges'][0]['beforeCopy']; saved_generated = generated_copy.read_bytes()
     generated_copy.write_bytes(b'Wrong original bytes')
-    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file differs')
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec bound file length differs before hashing')
+    generated_copy.write_bytes(b'X' * len(saved_generated))
+    refused(lambda: t.installation_context(stage, plan, original, current, context['indexSHA256']), 'Codec exact byte capture differs')
     generated_copy.write_bytes(saved_generated)
     mutation = ("    (current/'" + generated['runtimeLogReplacements'][0]['afterCopy'] + "').write_bytes(b'changed')\n    value=json.loads").encode()
     helper.write_bytes(helper_data.replace(b'    value=json.loads', mutation))
@@ -1771,6 +1776,7 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
         return subprocess.check_output(['git', '-C', str(private_repo), *args], stderr=subprocess.STDOUT)
     git('init')
     git('config', 'core.autocrlf', 'false')
+    git('config', 'core.longpaths', 'true')
     git('add', '--', '.')
     git('-c', 'user.name=DDS Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-m', 'Nondeployable isolated DDS plan fixture')
     commit = git('rev-parse', 'HEAD').decode().strip()
@@ -1824,8 +1830,8 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
     # Rebind this explicit fixture receipt to the actual CRLF export bytes.
     release['sourceHashes'] = {path: t.hashlib.sha256(exports[path]).hexdigest()
                                for path in sorted(t.loader_source_paths())}
-    t.write(transform / 'crlf-receipt.json', release)
-    inputs['transform'] = pin(transform / 'crlf-receipt.json')
+    t.write(transform / 'receipt.json', release)
+    inputs['transform'] = pin(transform / 'receipt.json')
     t.write(case / 'crlf-inputs.json', inputs)
     crlf = builder.prepare(private_repo, case / 'crlf-inputs.json', case / 'crlf-stage')
     assert crlf['sourceBindings'][census_source] == {'blobSHA256': t.hashlib.sha256(blob).hexdigest(),
