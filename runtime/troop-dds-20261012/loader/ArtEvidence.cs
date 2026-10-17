@@ -15,7 +15,7 @@ using ByzantineStartupHash;
 
 namespace ByzantineTroopDds
 {
-    public sealed class ArtEvidenceStatistics
+    internal sealed class ArtEvidenceStatistics
     {
         public long Started, Completed, Failed, Slow, Emitted, Suppressed, SampleStops;
         public long Unbound, IdentityFailures, TickUnknown, SinkFailures, RecursiveDrops, ClockFailures, ConfigFailures, RecordDrops, TextTruncations, DetailFailures;
@@ -39,7 +39,7 @@ namespace ByzantineTroopDds
 
     // This helper owns scalar diagnostics only. It never owns an atlas buffer,
     // texture/page/frame, Unity callback, worker, native hook or simulated tick.
-    public static class ArtEvidence
+    internal static class ArtEvidence
     {
         private static readonly object bindingGate = new object();
         private static readonly IArtClock runtimeClock = new RuntimeArtClock();
@@ -529,7 +529,7 @@ namespace ByzantineTroopDds
         { Stage=stage;Asset=asset;Id=id;ParentId=parentId;Success=success;Reason=reason;Bytes=bytes;PayloadBytes=payload;Elapsed=elapsed;ValidClock=valid;Slow=slow;Stamp=stamp; }
     }
 
-    public sealed class ArtOperation : IDisposable
+    internal sealed class ArtOperation : IDisposable
     {
         private static long serial;
         internal readonly ArtEvidenceSession Session;

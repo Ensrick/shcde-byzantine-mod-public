@@ -6,7 +6,7 @@ namespace ByzantineStartupHash
 {
     // Verified artwork hashing. Only initialization failures may choose the original BCL
     // provider. After any input has reached CNG, failure is terminal for that instance.
-    public static class FastHash
+    internal static class FastHash
     {
         private static readonly object gate = new object();
         private static bool checkedProvider, available;
@@ -89,7 +89,7 @@ namespace ByzantineStartupHash
         }
     }
 
-    public sealed class WindowsSha256 : SHA256
+    internal sealed class WindowsSha256 : SHA256
     {
         private readonly ICngApi api;
         private IntPtr provider, hash;

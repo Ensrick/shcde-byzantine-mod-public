@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>ByzantineTeamHeraldry</AssemblyName><Version>0.1.1</Version></PropertyGroup>
+  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>ByzantineTeamHeraldry</AssemblyName><Version>0.1.2</Version></PropertyGroup>
   <PropertyGroup>
     <DdsRuntimeSourceRoot Condition="'$(DdsRuntimeSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</DdsRuntimeSourceRoot>
     <DdsArtScopeGuardSource Condition="'$(DdsArtScopeGuardSource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtScopeGuard.cs</DdsArtScopeGuardSource>

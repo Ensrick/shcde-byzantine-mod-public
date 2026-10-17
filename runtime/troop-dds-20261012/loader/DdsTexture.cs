@@ -8,12 +8,12 @@ using UnityEngine;
 
 namespace ByzantineTroopDds
 {
-    public sealed class DdsStatistics
+    internal sealed class DdsStatistics
     {
         public long FileReads, FileBytes, HashAttempts, UploadAttempts, TexturesCreated, UploadedCompressedBytes, Failures;
     }
 
-    public static class DdsTexture
+    internal static class DdsTexture
     {
         private static long fileReads, fileBytes, hashAttempts, uploadAttempts, texturesCreated, uploadBytes, failures;
 

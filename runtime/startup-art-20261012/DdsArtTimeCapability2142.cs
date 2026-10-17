@@ -17,7 +17,7 @@ namespace ByzantineTroopDds
 
     /// <summary>Reads only an already constructed, contract-guarded SE manager.
     /// Never establishes subscriber completion or creates the manager.</summary>
-    public static class ArtTimeCapability
+    internal static class ArtTimeCapability
     {
         public const string Capability = "existing-constructed-time-provider;initialization-attempt-observed";
         public const bool SubscriberCompletionVerified = false;

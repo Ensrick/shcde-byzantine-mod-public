@@ -1,5 +1,13 @@
 # Byzantine Team Heraldry
 
+## 0.1.2 (2026-10-17)
+
+- SOURCE PREPARED: keep the shared DDS diagnostics, time, header, texture and
+  hash implementation types internal to each owning assembly. This prevents
+  duplicate public helper imports when another owner references rebuilt Heraldry.
+- Supersedes the private 0.1.1 candidate; rebuild, deterministic compiler closure,
+  ABI/owner/corpus QA, installation and author in-game acceptance remain pending.
+
 ## 0.1.0 (2026-10-12)
 
 - Install the author-selected standing/idle R3 color test for Hoplite, Sentinel,

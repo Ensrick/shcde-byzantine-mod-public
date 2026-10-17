@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ByzantineTroopDds
 {
-    public sealed class DdsInfo
+    internal sealed class DdsInfo
     {
         public readonly int Width, Height, HeaderBytes, BlockBytes;
         public readonly long PayloadBytes;
@@ -19,7 +19,7 @@ namespace ByzantineTroopDds
     // The package conversion gate binds straight-alpha, bottom-up pixels and logical
     // frame rectangles to these physical dimensions. DDS has no row-orientation flag;
     // header validation cannot establish the authored pixels' orientation or fidelity.
-    public static class DdsHeader
+    internal static class DdsHeader
     {
         private const uint Dxt1 = 0x31545844, Dxt5 = 0x35545844, Dx10 = 0x30315844;
         private const uint RequiredFlags = 0x81007, AllowedFlags = RequiredFlags | 0x20000;
