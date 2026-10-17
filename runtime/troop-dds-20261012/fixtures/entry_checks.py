@@ -105,6 +105,11 @@ def main():
     if "--owning-source-manifest" in sys.argv:
         return owning_main()
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dotnet-host", type=Path, required=True)
+    parser.add_argument("--offline-config", type=Path, required=True)
+    parser.add_argument("--nuget-packages", type=Path, required=True)
+    parser.add_argument("--sdk-version", required=True)
+    parser.add_argument("--runtime-version", required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--stack", type=Path, required=True)
     parser.add_argument("--candidates", type=Path, required=True)
@@ -114,11 +119,45 @@ def main():
                                     [args.source, args.stack, args.candidates, args.out])
     if Path(__file__).resolve() != source / "entry_checks.py":
         raise RuntimeError("Execute the runner from the exact exported fixture source directory")
-    out.mkdir(parents=True, exist_ok=True)
+    args.dotnet_host, args.offline_config, args.nuget_packages = (value.resolve() for value in
+        [args.dotnet_host, args.offline_config, args.nuget_packages])
+    if not args.dotnet_host.is_file() or not args.offline_config.is_file() or not args.nuget_packages.is_dir():
+        raise RuntimeError("Explicit existing offline host/config/cache required")
+    if any(len(value.split(".")) != 3 or not all(part.isdecimal() for part in value.split("."))
+           for value in [args.sdk_version, args.runtime_version]):
+        raise RuntimeError("Exact stable SDK/runtime versions required")
+    if out.exists() or any(out == root or root in out.parents for root in [source, stack, candidates]):
+        raise RuntimeError("Fresh isolated fixture output outside frozen inputs required")
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "global.json").write_text(json.dumps({"sdk": {"version": args.sdk_version,
+        "rollForward": "disable", "allowPrerelease": False}}, indent=2) + "\n", encoding="utf-8")
     source_inputs = source_inventory(source)
     build = out / "host"
-    invoke(["dotnet", "build", str(source / "Fixtures.csproj"), "-c", "Release", "--nologo",
-            f"-p:FixtureWork={build}"], out / "build.log")
+    capture = build / "compile-capture"
+    capture.mkdir(parents=True, exist_ok=False)
+    common = ["-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+              "-p:UseSharedCompilation=false", "-p:BuildInParallel=false", "-p:TreatWarningsAsErrors=true",
+              "-p:NuGetAudit=false", "-p:RestoreFallbackFolders=", "-p:RestoreUseStaticGraphEvaluation=false",
+              "-p:FixtureWork=" + build.as_posix(), "-p:ExistingFixtureSource=" + source.as_posix(),
+              "-p:RuntimeFrameworkVersion=" + args.runtime_version, "-p:TargetLatestRuntimePatch=true"]
+    restore = [str(args.dotnet_host), "restore", str(source / "Fixtures.csproj"), "--disable-parallel", "--no-cache",
+               "--configfile", str(args.offline_config), "--packages", str(args.nuget_packages), *common]
+    compile = [str(args.dotnet_host), "build", str(source / "Fixtures.csproj"), "-c", "Release", "--nologo", "-v", "q",
+               "--no-restore", "--disable-build-servers", "-m:1", "-nr:false", *common,
+               "-p:CustomAfterMicrosoftCSharpTargets=" + str(source / "CaptureFixtureCompilerInputs.targets"),
+               "-p:ProvideCommandLineArgs=true", "-p:SkipCompilerExecution=false",
+               "-p:FixtureCaptureRoot=" + capture.as_posix()]
+    for command, log in [(restore, build / "restore.log"), (compile, out / "build.log")]:
+        result = subprocess.run(command, cwd=out, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        log.write_text(result.stdout + result.stderr, encoding="utf-8")
+        if result.returncode:
+            raise RuntimeError(f"Offline fixture build exit {result.returncode}; see {log}")
+    compiler_capture = {}
+    for name in ["files.b64", "args.b64"]:
+        sidecar = capture / name
+        if not sidecar.is_file() or not 0 < sidecar.stat().st_size <= 2 * 1024 * 1024:
+            raise RuntimeError("Actual bounded Csc source/argument capture required")
+        compiler_capture[name] = {"path": str(sidecar), "sha256": sha(sidecar), "bytes": sidecar.stat().st_size}
     host = build / "bin/TroopDdsFixtures.dll"
     runs, module_inputs = [], {}
     for provider in PROVIDERS:
@@ -133,7 +172,7 @@ def main():
             module_inputs[module] = module_identity
             work = out / provider / label
             work.mkdir(parents=True, exist_ok=True)
-            invoke(["dotnet", str(host), str(module), str(work), str(stack)], work / "checks.log")
+            invoke([str(args.dotnet_host), str(host), str(module), str(work), str(stack)], work / "checks.log")
             report = json.loads((work / "report.json").read_text())
             if (not report["passed"] or report["expectedRed"] != expected_red
                     or report["inputSha256"].lower() != module_identity or sha(module) != module_identity):
@@ -156,7 +195,7 @@ def main():
                 raise RuntimeError("Original Border module changed before material-order control")
             work = out / provider / "material-order-original-red"
             work.mkdir(parents=True, exist_ok=True)
-            invoke(["dotnet", str(host), str(original), str(work), str(stack), "material-red"], work / "checks.log")
+            invoke([str(args.dotnet_host), str(host), str(original), str(work), str(stack), "material-red"], work / "checks.log")
             report = json.loads((work / "report.json").read_text())
             if (not report["passed"] or not report["materialGapRed"] or not report["expectedRed"]
                     or report["finalBoundarySnapshot"]["Live"] != 1 or report["inputSha256"].lower() != module_identity
@@ -174,7 +213,7 @@ def main():
         raise RuntimeError("Original/candidate module changed after its fixture execution")
     receipt = {"schema": "troop_dds_actual_entrypoint_checks/1", "passed": True, "runs": runs,
                "source_inputs": source_inputs, "source_and_module_identities_stable": True,
-               "host_dll_sha256": sha(host),
+               "host_dll_sha256": sha(host), "fixture_compiler_capture": compiler_capture,
                "boundary": "Actual input IL bodies with only explicit Unity art/SE upload/Heraldry type-reference retargets; platform framework resolution is the .NET host inventory, never captured Mono corelib.",
                "limits": "Synthetic DDS and frame-table/registry corpus; real conversion map and native GPU/Pfim/Mono/game/startup/visual acceptance remain separate gates. Native hooks and forwarding are not invoked."}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
