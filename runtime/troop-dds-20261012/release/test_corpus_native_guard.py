@@ -364,7 +364,144 @@ def actual_alpha_alias_control(args, out):
         'realGameWrites': False, 'boundary': 'Actual immutable census metadata and actual producer first-occurrence dedup contract; no pixel decode, encoded output, fitter or complete page/corpus acceptance.'})
 
 
+def native_orientation_controls(args):
+    """Optional real-Pillow block regression with controlled upstream boundaries.
+
+    Calls the actual guard, with synthetic source/padding/paired-alpha fixtures.
+    The fixed asymmetric BC7 payload has an independent native RGBA reference.
+    This is neither a historical-page replay nor a source-to-fit provenance test.
+    """
+    from PIL import Image
+    import tempfile
+    assert not any((args.cohorts, args.cohorts_sha, args.original_reader))
+    out = t.canonical_absolute(args.out); assert not out.exists(); out.mkdir(parents=True)
+    source_paths = (Path(__file__), Path(g.__file__), Path(t.__file__), Path(fixture.__file__))
+    inputs_before = {p.name: t.sha(p) for p in source_paths}
+    payload = bytes.fromhex('109a6eba29a06b6000003a0104000000')
+    native_reference = bytes.fromhex(
+        'd6dede21c6cbcbeba5a5a588d6dede00d6dede00d6dede00a5a5a521d6dede00'
+        'd6dede00d6dede00d6dede00d6dede00d6dede00d6dede00d6dede00d6dede00')
+    def digest(data):
+        return hashlib.sha256(data).hexdigest()
+    def reverse_rows(data, row_bytes):
+        assert len(data) == row_bytes * 4
+        return b''.join(data[row * row_bytes:(row + 1) * row_bytes] for row in (3, 2, 1, 0))
+    def mutate_one(data):
+        return bytes([data[0] ^ 1]) + data[1:]
+    assert len(payload) == 16 and len(native_reference) == 64
+    canonical_reference = reverse_rows(native_reference, 16)
+    assert native_reference != canonical_reference
+    header = bytearray(fixture.dds()[:148]); struct.pack_into('<I', header, 144, 1)
+    assert struct.unpack_from('<III', header, 12) == (4, 4, 16)
+    assert struct.unpack_from('<IIIII', header, 128) == (98, 3, 0, 1, 1)
+    header = bytes(header); checks = []
+    def run(name, mask=False, fault=None):
+        # Each temporary fixture stays below 64 KiB of logical file content.
+        # TemporaryDirectory owns and removes this fresh descendant on all exits.
+        with tempfile.TemporaryDirectory(prefix='native-orientation-', dir=out) as temporary:
+            folder = Path(temporary).resolve(); assert folder.is_relative_to(out)
+            logical = bytes((i * 29 + 17) % 256 for i in range(3 * 3 * 4))
+            physical = bytes(16) + b''.join(logical[y * 12:(y + 1) * 12] + bytes(4) for y in range(3))
+            source_native = reverse_rows(physical, 16)
+            original_path, prepared_path = folder / 'original.png', folder / 'prepared.png'
+            Image.frombytes('RGBA', (3, 3), mutate_one(logical) if fault == 'source_pixel' else logical).save(original_path)
+            Image.frombytes('RGBA', (4, 4), mutate_one(physical) if fault == 'padding' else physical).save(prepared_path)
+            target = folder / 'tiny.dds'; target.write_bytes(header + payload)
+            alpha_rgba = b''.join(bytes((31, 47, 59, a)) for a in (0, 33, 255, 64, 128, 200, 17, 224, 99))
+            alpha = alpha_rgba[3::4]
+            padded_alpha = bytes(4) + b''.join(alpha[y * 3:(y + 1) * 3] + bytes(1) for y in range(3))
+            alpha_path, alpha_cache = folder / 'paired.png', folder / 'alpha.u8'
+            Image.frombytes('RGBA', (3, 3), alpha_rgba).save(alpha_path)
+            alpha_cache.write_bytes(mutate_one(padded_alpha) if fault == 'alpha_padding' else padded_alpha)
+            alpha_file_sha, source_file_sha = t.sha(alpha_path), t.sha(original_path)
+            originals = {'source': (original_path, source_file_sha), 'paired': (alpha_path, alpha_file_sha)}
+            outputs = {'prepared': prepared_path, 'owned': folder / 'owned.jsonl', 'alpha': alpha_cache}
+            alpha_native_sha = digest(reverse_rows(padded_alpha, 4))
+            owned = {'nativeByteOffset': 148, 'payloadHex': payload.hex(), 'configuration': [4, 0, 0],
+                     'sourceNativePixelSHA256': digest(source_native),
+                     'originalAlphaBlockSHA256': [alpha_native_sha, alpha_native_sha] if mask else []}
+            if fault == 'source_native_hash':
+                owned['sourceNativePixelSHA256'] = '0' * 64
+            if fault == 'alpha_block_hash':
+                owned['originalAlphaBlockSHA256'][1] = '0' * 64
+            outputs['owned'].write_text(json.dumps(owned) + '\n', encoding='utf-8')
+            proof = {'source': {'path': 'source', 'sha256': source_file_sha, 'pixelSHA256': digest(logical)},
+                     'physicalEncoderInput': {'exactOriginalPixelsPlusTransparentPadding': True,
+                                              'source': 'prepared', 'sha256': t.sha(prepared_path)},
+                     'ownedSelectedBlocks': {'source': 'owned', 'sha256': t.sha(outputs['owned'])},
+                     'fitter': {'controlledBoundary': True}, 'dependencies': {'controlledBoundary': True},
+                     'role': 'mask' if mask else 'colour',
+                     'aliases': [{'context': {'pairedOriginalColourSHA256': alpha_file_sha,
+                                              'pairedOriginalColour': 'paired'}} for _ in range(2)],
+                     'pairedOriginalAlphaContexts': [],
+                     'candidate': {'decodedPixelSHA256': digest(canonical_reference)}}
+            if mask:
+                proof['pairedOriginalAlphaContexts'] = [{'source': 'paired', 'originalSHA256': alpha_file_sha,
+                    'originalAlphaSHA256': digest(alpha), 'cache': 'alpha', 'physicalAlphaSHA256': t.sha(alpha_cache)}]
+            if fault == 'final_pixel_hash':
+                proof['candidate']['decodedPixelSHA256'] = '0' * 64
+            class Evidence:
+                def original(self, key, fingerprint):
+                    path, expected = originals[key]
+                    assert fingerprint == expected == t.sha(path)
+                    return path
+                def output(self, key, fingerprint, job=False):
+                    path = outputs[key]; assert job and fingerprint == t.sha(path)
+                    return key, path
+            def check_batch(evidence, row, given_payload, binding):
+                assert given_payload == payload and row['payloadHex'] == payload.hex()
+                assert row['configuration'] == [4, 0, 0] and binding == proof['fitter']
+                assert row['sourceNativePixelSHA256'] == digest(source_native)
+                return mutate_one(native_reference) if fault == 'native_reference' else native_reference
+            identity = {'controlledDependencyIdentity': True}
+            message = None
+            with patch.object(g, 'host_decoder', return_value=(Image, identity)), \
+                    patch.object(g, 'decoder_snapshot', return_value=identity), \
+                    patch.object(g, 'check_batch', side_effect=check_batch) as batch:
+                try:
+                    g.original_pixels(Evidence(), proof, target,
+                        {'logicalWidth': 3, 'logicalHeight': 3, 'width': 4, 'height': 4})
+                except RuntimeError as error:
+                    message = str(error)
+                assert batch.call_count == (0 if fault in ('source_pixel', 'padding', 'source_native_hash') else 1)
+            wanted = {
+                'source_pixel': 'original logical RGBA identity differs',
+                'padding': 'prepared input resampled/changed original pixels or padding',
+                'source_native_hash': 'owned original native RGBA differs',
+                'native_reference': 'intact owned block independent native decode differs',
+                'alpha_padding': 'physical original alpha/padding differs',
+                'alpha_block_hash': 'joint original native alpha block differs',
+                'final_pixel_hash': 'actual complete DDS pixels differ'}.get(fault)
+            assert message == ('Generic corpus: ' + wanted if wanted else None), (name, message, wanted)
+            assert sum(path.stat().st_size for path in folder.iterdir()) < 64 * 1024
+            checks.append({'name': name, 'passed': True, 'mask': mask,
+                           'expectedRefusal': wanted, 'actualRefusal': message})
+    run('asymmetric-native-block-direct-RGBA')
+    run('asymmetric-native-block-two-alias-mask', mask=True)
+    for fault in ('native_reference', 'source_pixel', 'padding', 'source_native_hash', 'final_pixel_hash'):
+        run('reject-' + fault, fault=fault)
+    for fault in ('alpha_padding', 'alpha_block_hash'):
+        run('reject-' + fault, mask=True, fault=fault)
+    assert inputs_before == {p.name: t.sha(p) for p in source_paths}
+    assert not any(out.iterdir()), 'Owned temporary fixtures were not removed'
+    report = {'schema': 'troop_dds_native_orientation_controls/1', 'passed': True, 'checks': checks,
+              'count': len(checks), 'sourceInputs': inputs_before, 'sourceBeforeEndStable': True,
+              'Pillow': Image.__version__, 'payloadSHA256': digest(payload),
+              'nativeReferenceSHA256': digest(native_reference), 'syntheticPixels': True,
+              'maximumFixtureLogicalBytes': 64 * 1024, 'temporaryFixturesRemoved': True,
+              'realGameWrites': False, 'actualFullPageAccepted': False, 'actualCorpusOrPageAccepted': False,
+              'boundary': 'Actual original_pixels/native_pixels/paired_original_sources and JSONL reader; real Pillow DDS decoding. Synthetic 3x3 source/4x4 padded pixels and paired alpha. Evidence, check_batch fit provenance/worker execution, and dependency inventory are controlled. No historical page replay, source-to-fit binding, full-page quality, corpus or deployment acceptance.'}
+    t.write(out / 'receipt.json', report)
+    print(json.dumps({'passed': True, 'count': len(checks), 'receiptSHA256': t.sha(out / 'receipt.json')}))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True)
     parser.add_argument('--cohorts'); parser.add_argument('--cohorts-sha'); parser.add_argument('--original-reader')
-    main(parser.parse_args())
+    parser.add_argument('--native-orientation', action='store_true',
+                        help='Run real-Pillow native block orientation controls; synthetic pixels, no full-page acceptance')
+    args = parser.parse_args()
+    if args.native_orientation:
+        native_orientation_controls(args)
+    else:
+        main(args)

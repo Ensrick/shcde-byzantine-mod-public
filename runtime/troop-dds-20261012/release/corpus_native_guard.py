@@ -886,7 +886,9 @@ def original_pixels(evidence, proof, target, item):
         import io
         with Image.open(io.BytesIO(bytes(tiny_header) + bytes.fromhex(row['payloadHex']))) as tiny:
             tiny.load()
-            require(tiny.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes() == decoded_native,
+            # Tiny DDS bytes and worker bytes share native block row order.
+            # The complete page below is flipped separately into canonical order.
+            require(tiny.tobytes() == decoded_native,
                     'intact owned block independent native decode differs')
     del rgba
     aliases = proof['aliases']
