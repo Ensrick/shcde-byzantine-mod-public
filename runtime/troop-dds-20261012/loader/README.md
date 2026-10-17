@@ -49,8 +49,12 @@ writes one. The DDS depth flag, volume/cube caps, DX10 non-2D dimension, arrays 
 mip chains remain forbidden, and depth values above one are refused. Header and
 compressed payload bytes are preserved rather than normalized.
 Typeless, sRGB-tagged, premultiplied-alpha and unsupported DXGI formats are refused.
-Unknown/straight/opaque DX10 alpha declarations are accepted; the conversion gate
-proves the original alpha interpretation. Partial native resources are destroyed
+Exact DX10 alpha declarations 0 (unknown), 1 (straight) and 3 (opaque) are accepted.
+Premultiplied (2), custom (4), reserved values and extra high bits are refused.
+The conversion/release gate proves the original alpha and role interpretation:
+colour coverage remains intact, and an opaque mask declaration requires the
+explicit converter mask policy. Header validation neither decodes opacity nor
+changes compressed channels or payload bytes. Partial native resources are destroyed
 before an exception escapes. No texture or source buffer is cached by this helper.
 
 The proposed DeferredArt seam replaces only its texture factory body: ReadVerified,
@@ -86,3 +90,21 @@ uses captured encoder headers and file lengths for an original RED/corrected GRE
 control, checks the unchanged bytes returned by `ReadPrefix`, and tests forbidden
 depth/volume/cube/dimension/array/mip layouts. It reads no compressed payload and
 does not establish pixel quality, native upload behavior or final package acceptance.
+
+The dedicated alpha-mode check compiles only the exact `DdsHeader.cs` with a
+`TextureFormat` enum boundary. It exercises modes 0/1/3 for BC1/BC3/BC7, rejects
+premultiplied/custom/reserved declarations, retains opaque-header layout and
+payload-length refusals, and verifies unchanged tiny synthetic DDS bytes.
+It performs no image decode, Unity/SE call, native upload or game execution.
+The canonical header already admits mode 3, so this regression should be GREEN
+on the unchanged source; do not manufacture an old-source RED.
+
+Run it separately in a fresh isolated directory (Root serializes compiler use):
+
+```powershell
+$work = [IO.Path]::GetFullPath('_work/opaque-alpha-header-checks-current-1')
+$header = [IO.Path]::GetFullPath('runtime/troop-dds-20261012/loader/DdsHeader.cs')
+dotnet build runtime/troop-dds-20261012/loader/tests/OpaqueAlphaHeaderChecks.csproj `
+  -c Release --nologo "-p:TestWork=$work" "-p:HeaderSource=$header"
+dotnet "$work/bin/OpaqueAlphaHeaderChecks.dll" "$work/report.json"
+```
