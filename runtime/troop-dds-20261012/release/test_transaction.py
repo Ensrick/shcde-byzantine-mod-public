@@ -1392,7 +1392,7 @@ def proof_composition_checks(output, original_reader=None):
     t.write(stage / plan['evidence']['measurementProof']['source'], proof)
     plan['evidence']['measurementProof'].update(sha256=t.sha(stage / plan['evidence']['measurementProof']['source']),
         bytes=(stage / plan['evidence']['measurementProof']['source']).stat().st_size)
-    calls, checks = [], []
+    calls, checks, reader_entries, metadata_calls = [], [], [], []
     failure = None
 
     class CacheBoundary:
@@ -1422,22 +1422,40 @@ def proof_composition_checks(output, original_reader=None):
 
     @contextlib.contextmanager
     def cache_reader(path, expected):
+        reader_entries.append('cache')
         assert expected == t.sha(path)
         yield CacheBoundary()
 
     @contextlib.contextmanager
     def native_reader(path, expected):
+        reader_entries.append('native')
         assert expected == t.sha(path)
         yield NativeBoundary()
 
-    def exercise(module, actual_plan=plan):
+    def exercise(module, actual_plan=plan, metadata_failure=None):
+        def receipt_boundary(name):
+            def verify(*args):
+                metadata_calls.append(name)
+                if metadata_failure == name:
+                    raise RuntimeError('Named metadata failure: ' + name)
+                if (metadata_failure == 'late_check_conversion_reports' and name == 'check_conversion_reports'
+                        and metadata_calls.count(name) == 2):
+                    raise RuntimeError('Named second conversion-report failure')
+            return verify
+
+        def measurement_boundary(*args):
+            metadata_calls.append('check_same_host_measurement')
+            if metadata_failure == 'check_same_host_measurement':
+                raise RuntimeError('Named metadata failure: check_same_host_measurement')
+            return fixture_same_host_measurement(*args)
+
         with contextlib.ExitStack() as boundaries:
             boundaries.enter_context(patch.object(module, 'colour_cache_reader', cache_reader))
             boundaries.enter_context(patch.object(module, 'corpus_native_reader', native_reader))
             # Orthogonal receipt suites stay in the full transaction tests.
             for name in ('check_conversion_reports', 'check_mask_channels', 'check_loader_evidence'):
-                boundaries.enter_context(patch.object(module, name, lambda *args: None))
-            boundaries.enter_context(patch.object(module, 'check_same_host_measurement', fixture_same_host_measurement))
+                boundaries.enter_context(patch.object(module, name, receipt_boundary(name)))
+            boundaries.enter_context(patch.object(module, 'check_same_host_measurement', measurement_boundary))
             return module.check_assets(stage, actual_plan, base)
 
     if original_reader:
@@ -1452,7 +1470,26 @@ def proof_composition_checks(output, original_reader=None):
     exercise(t)
     assert calls == ['cache.verify', 'cache.collect', 'native.aggregate', 'native.verify_package']
     checks.append('Actual check_assets invokes both independent proof readers and only native row package dispatch: GREEN')
-    calls.clear()
+    assert reader_entries == ['cache', 'native']
+    assert metadata_calls == ['check_conversion_reports', 'check_conversion_reports',
+                              'check_mask_channels', 'check_loader_evidence', 'check_same_host_measurement']
+    checks.append('Conversion reports checked both before proof readers and at original late metadata gate')
+    for name in ('check_conversion_reports', 'check_mask_channels', 'check_loader_evidence', 'check_same_host_measurement'):
+        calls.clear(); reader_entries.clear(); metadata_calls.clear()
+        refused(lambda: exercise(t, metadata_failure=name), 'Named metadata failure: ' + name)
+        if name == 'check_conversion_reports':
+            assert calls == [] and reader_entries == [] and metadata_calls == [name]
+            checks.append('Early conversion-report failure precedes both proof reader entries')
+        else:
+            assert calls == ['cache.verify', 'cache.collect', 'native.aggregate', 'native.verify_package']
+            assert reader_entries == ['cache', 'native'] and metadata_calls.count('check_conversion_reports') == 2
+            checks.append('Original late metadata failure follows proof readers: ' + name)
+    calls.clear(); reader_entries.clear(); metadata_calls.clear()
+    refused(lambda: exercise(t, metadata_failure='late_check_conversion_reports'), 'Named second conversion-report failure')
+    assert calls == ['cache.verify', 'cache.collect', 'native.aggregate', 'native.verify_package']
+    assert reader_entries == ['cache', 'native'] and metadata_calls == ['check_conversion_reports', 'check_conversion_reports']
+    checks.append('Second conversion-report refusal propagates after one proof-reader pass; no successful return')
+    calls.clear(); reader_entries.clear(); metadata_calls.clear()
     bad = copy.deepcopy(plan); bad['evidence'].pop('corpusNative')
     refused(lambda: exercise(t, bad), 'explicit release index before cache replay')
     assert calls == []
@@ -1513,6 +1550,152 @@ def proof_composition_checks(output, original_reader=None):
         'realMeasurementAccepted': False, 'realArtApproval': False, 'nativeOrRenderAccepted': False, 'realGameWrites': False}
     t.write(out / 'tests.json', report)
     return report
+
+
+def captured_pair_registry_checks(stage, base, plan, mapping):
+    """Real captured pair subset; remaining tiny scope is explicitly fixture-only.
+
+    Original registry f0f6b150/21408 has111 rows. This verbatim first row and
+    quality JSONL record are frozen test data, not a new release-quality proof.
+    No original PNG/DDS is copied, opened or decoded by these focused cases.
+    """
+    heraldry = 'BepInEx/plugins/ByzantineTeamHeraldry/'
+    fields = ['90c601273e7aa3c662b311fd1257dcd398953687318acce72cc6251a56c3db24', 'Hoplite__chi_rho__black__alert_private_white.png', '75870676549a7cd07b8c4c2e826dea54c50cd7c9c201dc0a41ad40c2625dea3a', '400', '172']
+    normal = 'BepInEx/plugins/ByzantineTeamHeraldry/Hoplite__chi_rho__black__alert_private.png'
+    white = heraldry + fields[1]
+    normal_art, white_art = {'sha256': '90c601273e7aa3c662b311fd1257dcd398953687318acce72cc6251a56c3db24', 'bytes': 64672, 'width': 400, 'height': 172, 'bitDepth': 8, 'colorType': 6}, {'sha256': '75870676549a7cd07b8c4c2e826dea54c50cd7c9c201dc0a41ad40c2625dea3a', 'bytes': 63716, 'width': 400, 'height': 172, 'bitDepth': 8, 'colorType': 6}
+    captured_report = zlib.decompress(bytes.fromhex(
+        '78daed5ddb6edb48127d5f60ff81d0b357e9eeea6be66926338bd9a735e6b2fbb018081d89b689a1480d2525f606fef7ada6'
+        '2c918a6e344d0ec4450508e048e9d35554f19c6eb14ff9cb282f92fb24f3e9b7e9e2c17f9fdcddc5459c4de3d1fb2fa3a59f'
+        '2fd278397aafad65ec6634f7f8321be34f0be75e7e9afbc7f2a7e79bd12c9ee6b378f60a202638682d8ce34c2b6bb8394006'
+        '5d42fbd92c5925398679eb93a263f0855f2ee3d9e8fdaa58c737a3cf0fc92afe7be1e701f23f5f463ea4b3378f61a29a062c'
+        '33da09219c91c618f13289dd4d22a09c649a7f8a0b7f1f7f1fa72bff93c764364132c3ad96d681734e580eea66942ffc1feb'
+        'f836798cd3e50f852f6343b4691afb62f3ea4f3ec157bffd88985a966fcefd6a555e8d8fa99ffebe17aed34abe842bc68c2b'
+        'ed9cd520012cd897687915aedc845b5e85d33061acb28e3b2e411bbdc37163218c32000e2f8602570355d231ce0530a9ad51'
+        'cfcfe1ade5efff4a96c9c734fe779cdc3fac42a25f46453cfb25f6f35f926cb5170070eb2ed6e07d11c7d987877cf1faa11f'
+        'd375fcfa5187e5d160d84bf2b7799a4c9f7e9e3ec4738418ad8a3c5f4c66b3e524c3faf8144f56781926e13f4e8afb777cb4'
+        '19f46b56c47ef6e1c1671956c2f789bfcff2e52a99fe334b9fb06037696ce3faed66b48c3fe11559aff2bbbbf2cefc70fb6b'
+        '0817c3786351873fca08c1a47298101b0bd53522740ed87988b273c0ce43ec143050d97ae53ffba7aaf47e9ee60b841b6169'
+        '45cb073f8b8b28fe631d382ebb8990f656f163597afc9b28cba32cfe1c65eb795c24539f460fbe9845f77e154779116dea3e'
+        'f2d369bc58f9c0ef37a392196e7d1a23c17dd8ccfc219f2ff22512d47e2d171bfe386440810a50e5ec84c47c9c505a29d06a'
+        '4b5d622c01198d492b81830b6f9c27c43a2a1f33270c6a8cb6815fa5862dac1c1b60e1d25921902c95daa344ebf05d0bd269'
+        'fe5ca3a001a790173ebb1f7a124f719ae69f079ec4625d20f6e0ef8897d0079c431a182cfa3fb8b7cbc5d5a073a8ad53482d'
+        '482d482d482d482d482dcea9059058905890589058905890585c140bda5a905a905a905a905a905a5c540b49624162416241'
+        '624162416271512c686b416a416a416a416a416a71512d482c482c482c482c482c482cce8ac5f3fe09db70eafeb6c81f9f6a'
+        'fa5159009436959300c01965316a2ead3eed24383856df0aa562d1b7e15444f6369c8a4bde7a750eec1a6d60f6efa8b761ed'
+        '8afa2d30a5ada6aca8ede1f097028b3e798c7219dd15f93c9ae6f379822fceb627bf67c97291faa778f6b7699ee6eb225a94'
+        '16896fa215d665749717f375eaa36419f92ccaefeed2248ba34528d79b28cb575b94ed19f4c778ba0e87d04737a33b9fa4eb'
+        'a2b4f4fcf6b5e3e7ce4f93ec1e6fd3e79ba3761fadaa1b593265ad006595e24c0447cc267d5e9d9867e7fd3eda58ee54f0e0'
+        '48d0ccf2cefd3e9c71cd771f9710c83dce2929046880eae3729807b20e43a63020e54bf44a8f41092741227ff0e0163aca43'
+        'fb736850dc22d308a18c764c566e20693473802184c985dd5688ac3c30af310001c8b606a026430f0d404d461d31005d1e76'
+        '8d06a026658e4a56fe61a836286656d68afea21fa8f309a06ffcbe13907de3f79d409ff87fbad3a88946f0131a6195a83247'
+        'd6535a6b2e0c66625d6db9d7d0148a17cc22c54a708187b9ea432394addc9c8ce3125271631c377227e966acb806ad9db29a'
+        '5bae659dbe4fa8420dd57229f1afd3988ae350898211d238fc9c81636edcbc5914747b51d0ad4441b713053d40516854d7fc'
+        'd42dddc425dafd0cd0fb04bda7207b9fa0f7147a9de02ab5419cd00666abe5a014983c2e92b5e4d668b135dcba31c72dbcc0'
+        'd7545385e0bcbc48b810b7aa74ee762e11001599e346c06894002d0c334a54648e511b291458a904df7dd1a0421f00cc5431'
+        '173e6aa14ee8457d0a1d56090c5541027ed2b06dd720f01dc371d3a4c0b9f22a6d27710793b4910fc75acb4783a147e4a3c1'
+        'a863f27171d8553615685cfa0cabfff5e2d1353ef40cdf73f8b267f89ec3ef11fe2a05031a08066883fb280746584c50087d'
+        'd0a201c48506334c3ac31858630090a4bb6f3063b5dc7d278d2a6170cd2f9460cab91d8b975f38e10ec36d9bc0984b9b891a'
+        '2aca0fee50c2d72aa07057a9dc7633292a066cbb7d10b275539926430ff9bfc9a823fc7f79d8b5f37f834a7e59ff59bc9f71'
+        '3b8a032e927e6b50e803b38f40651f987d04da35e6303bcd88da3ec7726318ae9951853887ea7b7118233902b38ea39a4975'
+        '910af7519d514a49a44119042f3c40d83ef5538e23c70a90e1c902a8af98f1dcf3d6eb8dfafcf189eb8dfbfc8989eb8dfbfc'
+        '21896baeee33e722ae37eccb4721ae37f6b3a71fae35ec661d6088c589c589c589c589c5af98c581489c489c489c489c487c'
+        'c0244e4b7162716271627162f101b3b8241227122712271227121f3089d3529c589c589c589c587cc02c4e244e244e244e24'
+        '4e243e50127f55470e234d75f4da0a0b82098d7369616b367cb61ff8619f885630c77a72b4023ad694a315d0b1ae1c2dafd0'
+        'c121f75638a7fa72b4023bd298a305ce103b73c8e34609cbb8ae9d3186b29105378eabb2a1c58b4364e7b9b6e77c127df8e7'
+        '78ad6b8a443210c8059a71cbf4f600b4a8fa86a8d3aeea3a50b0d939612c805266e7aafe1aa7851142b2d6468826430f8d10'
+        '4d461d31425c1e7685468826956a4f995fed65235ce7f8d0337ccfe1cb9ee17b0ebf47f8ab34c2a913fc2e6bbfcf3d744863'
+        '0ed98f3b2b8c30553f911dc1cbf3463850c059b876e1126a1bfa3174ed8473b6626ac02bce5870b3082e75e558935a5be570'
+        'c9a998b4162a37f3091f5c1dd322a4e28e59e970992a2a8b34a271167eafbbb0b806ad63b6f1c4edba78bcde13d760e8114f'
+        '5c8351c73c7117875da31434286a77ea6e969bbb192b00eb183f6d382a06ddcf00bd4fd07b0ab2f7097a4fa1d709ae5218f4'
+        '0987b474d59d8ffb72a642e64c1bee9c39d2924ffdc92b7fa12aca1660c1e2de0c429b4f556dcbec18293bbc2224beeaf4d6'
+        '08a94f6e03eaa81a17ffd268547415b607b5cd9ed328f59ae1065086a9b7b0662c4de8326a7031a1cbbe7e6d9a656c3a94b6'
+        '6a96d160e89166190d461d6b967171d8359aa59b14f5c9ee699b123f344b77020a7d60f611a8ec03b38f40bbc61ca4595a48'
+        '57358e6022b446d5e0246a98a89a19c389b44f12e53e2c5e478d6b625c1a0b08dfef6e61d518ac639a853ec9521b63be224a'
+        '157adf2923c585275383c9e1ec73aac16471f6a9d560b238fb0c6b4077c5e9275a8349e2e2f3adc16472ee69d740926864ce'
+        '26d520d520d520d520d520d5a854034834483448344834483448341a8b066d35483548354835483548351aab8624d120d120'
+        'd120d120d120d1682c1ab4d520d520d520d520d520d568ac1a241a241a241a241a241a241a8d44e335cd0338634e553e0583'
+        'f9e0ec42391d306bbfb82dfc53301e9a2338fe55520767f63b413dd25aa013dc239d063ac13dd278a0a3ab7b682ee900f644'
+        '5b824eb00fbb1474003bc4a605e619dfca700e9f62bcdfc58b7f643f3cbe5ba4ebfb245bbefbeee9bf3ec330e2e0b4f9312e'
+        '7c3a2b9edefd982f522489c964fa904c8a877c32292b6032c16c8bd56451249ffc2a1e2f107fc7279d424f4ad07282e7bffe'
+        'e57f3a2d7734'))
+    assert len(captured_report) == 47646
+    pair_path = 'evidence/conversion/captured-pair.jsonl'
+    put(stage, pair_path, captured_report)
+    assert t.sha(stage / pair_path) == '4a53cd7b41da107aec6bb44a41516c9d6fae65c006695e3c65d0fa44a8ca9bc9'
+    decoded_report = json.loads(captured_report)
+    assert (decoded_report['normal'], decoded_report['white']) == (normal, white)
+    art = t.read(base / 'art-inventory.json')
+    art.update({normal: normal_art, white: white_art})
+    paired = copy.deepcopy(mapping)
+    paired['files'].extend([
+        dict(source=normal, role='colour', oldSHA256=fields[0],
+             logicalWidth=normal_art['width'], logicalHeight=normal_art['height']),
+        dict(source=white, role='white-companion', oldSHA256=fields[2],
+             logicalWidth=white_art['width'], logicalHeight=white_art['height'])])
+    paired['companionQuality']['pairCount'] = 1
+    registry = t.read(stage / 'src' / t.REL / 'design/MANIFEST_REGISTRY_AUDIT.json')
+    registry['heraldryRegistries'] = [{'path': heraldry + 'pairs.tsv', 'records': 1}]
+    actual_plan = copy.deepcopy(plan)
+    actual_plan['conversionReports']['paired-alpha-quality.jsonl'] = {
+        'source': pair_path, 'sha256': t.sha(stage / pair_path)}
+    summary = actual_plan['conversionReports']['companion-quality-summary.json']['source']
+    t.write(stage / summary, paired['companionQuality'])
+    actual_plan['conversionReports']['companion-quality-summary.json']['sha256'] = t.sha(stage / summary)
+    results = []
+
+    def exercise(values=None, *, mapped_white=None, captured_white=None,
+                 mapped_normal=None, omit_white=False, duplicate=False, report=None):
+        case_art, case_mapping = copy.deepcopy(art), copy.deepcopy(paired)
+        case_plan = copy.deepcopy(actual_plan)
+        if captured_white is not None:
+            case_art[white].update(captured_white)
+        if omit_white:
+            del case_art[white]
+        if mapped_white is not None:
+            case_mapping['files'][-1].update(mapped_white)
+        if mapped_normal is not None:
+            case_mapping['files'][-2].update(mapped_normal)
+        line = '\t'.join(fields if values is None else values) + '\n'
+        path = put(base / 'art', heraldry + 'pairs.tsv', (line * (2 if duplicate else 1)).encode())
+        case_art[heraldry + 'pairs.tsv'] = {'sha256': t.sha(path), 'bytes': path.stat().st_size}
+        if report is not None:
+            put(stage, pair_path, (json.dumps(report) + '\n').encode())
+            case_plan['conversionReports']['paired-alpha-quality.jsonl']['sha256'] = t.sha(stage / pair_path)
+        else:
+            put(stage, pair_path, captured_report)
+        return t.check_conversion_reports(stage, case_plan, case_mapping, registry, base, case_art)
+
+    exercise()
+    results.append('actual captured five-field row and eight-facing paired report accepted')
+
+    def reject(label, values=None, marker='Captured paired-alpha', **changes):
+        refused(lambda: exercise(values, **changes), marker)
+        results.append(label)
+
+    reject('dimensionless three-field row refused', fields[:3])
+    reject('four-field row refused', fields[:4])
+    reject('six-field row refused', fields + ['extra'])
+    reject('unknown normal hash refused', ['0' * 64, *fields[1:]])
+    reject('missing white name refused', [fields[0], 'missing.png', *fields[2:]])
+    reject('unsafe white name refused', [fields[0], '../escape.png', *fields[2:]])
+    reject('registry white hash substitution refused', [*fields[:2], '0' * 64, *fields[3:]])
+    reject('captured white hash substitution refused', captured_white={'sha256': '0' * 64})
+    reject('mapped white hash substitution refused', mapped_white={'oldSHA256': '0' * 64})
+    reject('wrong white role refused', mapped_white={'role': 'colour'})
+    reject('missing captured white refused', omit_white=True)
+    reject('noninteger width refused', [*fields[:3], 'bad', fields[4]])
+    reject('zero width refused', [*fields[:3], '0', fields[4]])
+    reject('negative height refused', [*fields[:4], '-1'])
+    reject('registry logical dimension substitution refused', [*fields[:3], str(int(fields[3]) + 1), fields[4]])
+    reject('mapped white logical dimension substitution refused', mapped_white={'logicalWidth': int(fields[3]) + 1})
+    reject('mapped normal logical dimension substitution refused', mapped_normal={'logicalHeight': int(fields[4]) + 1})
+    reject('captured white dimension substitution refused', captured_white={'height': int(fields[4]) + 1})
+    reject('duplicate captured pair identity refused', duplicate=True, marker='Duplicate captured heraldry quality identity')
+    bad_report = copy.deepcopy(decoded_report)
+    bad_report['whiteFrames'][0]['facing'] = bad_report['whiteFrames'][1]['facing']
+    reject('existing eight-facing quality requirement retained', report=bad_report, marker='White companion quality must cover all eight original facings')
+    return {'count': len(results), 'groups': results, 'realReleaseOrNativeQualityAccepted': False}
 
 
 def admission_context_digest_checks(stage, base, rows, plan):
@@ -1667,6 +1850,11 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
     admission = admission_context_digest_checks(stage, base, rows, plan)
     results.append('Adapter current-stack selection and strict CLR SHA64 spelling: PASS ('
                    + str(admission['count']) + ' controls; explicit unit authentication boundary)')
+
+    game, stage, base, rows, original, plan, mapping = next_fixture()
+    pairs = captured_pair_registry_checks(stage, base, plan, mapping)
+    results.append('Canonical five-field captured pair provenance and logical dimensions: PASS ('
+                   + str(pairs['count']) + ' focused metadata-only controls)')
 
     game, stage, base, rows, original, plan, mapping = next_fixture()
     measurement = t.read(stage / plan['evidence']['measurement']['source'])

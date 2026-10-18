@@ -577,6 +577,7 @@ def check_assets(stage, plan, baseline):
     check_proof_composition(mapping, native_binding, continuation_binding, cache_binding)
     if native_binding is not None and continuation_binding is not None:
         raise RuntimeError('Ordinary and typed continuation evidence are mutually exclusive')
+    check_conversion_reports(stage, plan, mapping, registry_audit, baseline, art)
     native_groups, native_files = {}, set()
     native_results = {}
     cache_results, cache_files = {}, set()
@@ -1155,6 +1156,7 @@ def check_conversion_reports(stage, plan, mapping, registry, baseline, art):
     heraldry = 'BepInEx/plugins/ByzantineTeamHeraldry/'
     expected_standing, expected_pairs = set(), set()
     colour_by_hash = {r['oldSHA256']: r['source'] for r in mapping['files'] if r['role'] == 'colour'}
+    paired_sources = {r['source']: r for r in mapping['files']}
     for filename in ('standing-frames.tsv', 'pairs.tsv'):
         relative = heraldry + filename
         if relative not in art:
@@ -1174,9 +1176,30 @@ def check_conversion_reports(stage, plan, mapping, registry, baseline, art):
                 identity = (fields[0], int(fields[1]))
                 identities = expected_standing
             else:
-                if len(fields) != 3 or fields[0].lower() not in colour_by_hash:
+                if (len(fields) != 5 or re.fullmatch('[0-9a-fA-F]{64}', fields[0]) is None
+                        or fields[0].lower() not in colour_by_hash):
                     raise RuntimeError('Captured paired-alpha registry schema/source differs')
-                identity = (colour_by_hash[fields[0].lower()], heraldry + fields[1])
+                white_relative = fields[1].replace('\\', '/')
+                if (not white_relative or white_relative.startswith('/') or ':' in white_relative
+                        or '..' in white_relative.split('/')):
+                    raise RuntimeError('Captured paired-alpha white source/hash/dimensions differ')
+                normal_source, white_source = colour_by_hash[fields[0].lower()], heraldry + white_relative
+                normal, white = paired_sources[normal_source], paired_sources.get(white_source, {})
+                normal_art, white_art = art.get(normal_source, {}), art.get(white_source, {})
+                try:
+                    dimensions = int(fields[3]), int(fields[4])
+                except ValueError as error:
+                    raise RuntimeError('Captured paired-alpha white source/hash/dimensions differ') from error
+                if (re.fullmatch('[0-9a-fA-F]{64}', fields[2]) is None or min(dimensions) <= 0
+                        or white.get('role') != 'white-companion'
+                        or white.get('oldSHA256', '').lower() != fields[2].lower()
+                        or white_art.get('sha256', '').lower() != fields[2].lower()
+                        or any((value.get('logicalWidth'), value.get('logicalHeight')) != dimensions
+                               for value in (normal, white))
+                        or any((value.get('width'), value.get('height')) != dimensions
+                               for value in (normal_art, white_art))):
+                    raise RuntimeError('Captured paired-alpha white source/hash/dimensions differ')
+                identity = (normal_source, white_source)
                 identities = expected_pairs
             if identity in identities:
                 raise RuntimeError('Duplicate captured heraldry quality identity')
