@@ -140,7 +140,7 @@ else:
             return result
         load = lambda value: json.loads(value, object_pairs_hook=unique)
         spec = load(raw); roles = ('requestContexts','baselineInput','baselineOutput','closedContext','baselineResult','baselineFitterBinding','baselineBuild')
-        if set(spec) != {'schema',*roles} or spec['schema'] != 'troop_dds_directed_alpha_controls_inputs/1':
+        if set(spec) not in ({'schema',*roles},{'schema',*roles,'budgetRegression'}) or spec['schema'] != 'troop_dds_directed_alpha_controls_inputs/1':
             raise RuntimeError('Exact directed-alpha closed-input descriptor required')
         expected = {path:hashlib.sha256(raw).hexdigest()}; documents = {}
         def read(ref):
@@ -153,6 +153,17 @@ else:
             expected[target] = ref['sha256']; return data
         for role in roles:
             data = read(spec[role]); documents[role] = [load(line) for line in data.splitlines()] if role in ('baselineInput','baselineOutput') else load(data)
+        budget_data = None
+        if 'budgetRegression' in spec:
+            budget_spec = load(read(spec['budgetRegression']))
+            budget_roles = ('producerSource','incidentClosedData','incidentInput','incidentOutput','fullInput','fullOutput')
+            if set(budget_spec) != {'schema',*budget_roles} or budget_spec['schema'] != 'troop_dds_budget_cap_regression_inputs/1':
+                raise RuntimeError('Exact budget-cap regression source/closed-data roles required')
+            budget_documents = {}
+            for role in budget_roles:
+                raw_role = read(budget_spec[role])
+                budget_documents[role] = raw_role if role=='producerSource' else [load(line) for line in raw_role.splitlines()] if role in ('incidentInput','incidentOutput','fullInput','fullOutput') else load(raw_role)
+            budget_data = {'spec':budget_spec,'documents':budget_documents}
         binding,build = documents['baselineFitterBinding'],documents['baselineBuild']
         if (binding['binarySHA256'] != 'eae45f2e36f611e7741e7f377fb5011e397a359cd1b5a461ee081492d77bc1d1' or
                 spec['baselineBuild']['sha256'] != binding['buildReceiptSHA256'] or
@@ -166,7 +177,7 @@ else:
             read({'path':str(target),**row})
         worker = early_absolute(binding['worker'])
         if expected.get(worker) != binding['binarySHA256']: raise RuntimeError('Original worker absent from build artifact inventory')
-        return {'spec':spec,'documents':documents,'expected':expected,'worker':worker,'workerSHA256':binding['binarySHA256']}
+        return {'spec':spec,'documents':documents,'expected':expected,'worker':worker,'workerSHA256':binding['binarySHA256'],'budgetRegression':budget_data}
 
     def directed_alpha_controls(data,b,binary,binary_sha,batch,fit_checks,pillow,codec,np,check,out):
         """Independent adjacent-index oracle; never reads art, pages or current game state."""
@@ -188,8 +199,8 @@ else:
             for i in range(64): objective += (decoded[i]-source[i])**2*(16.0 if i%4==3 else source[4*(i//4)+3]/255.0)
             bad = sum(delta[i]>64 or (source[4*i+3]==0 and decoded[4*i+3]>64) or (source[4*i+3]>=224 and decoded[4*i+3]<160) for i in range(16))
             return {'payloadHex':payload.hex(),'mode':4,'rotation':0,'indexSelector':payload[0]>>7,'decodedNativeRGBAHex':decoded.hex(),'objective':objective,'fitObjective':objective+1e12*bad+1e7*flips,'hardAlpha':hard}
-        def reference(source,base,role='colour'):
-            check(len(base)<=108 and len({c['payloadHex'] for c in base})==len(base),'directed base unique/cap')
+        def reference(source,base,role='colour',cap=108):
+            check(cap in (3,12,27,108) and len(base)<=cap and len({c['payloadHex'] for c in base})==len(base),'directed base unique/budget cap')
             if role!='colour': return sorted(base,key=lambda c:(not c['hardAlpha']['passed'],0,c['objective'],c['payloadHex'])),{}
             present = {c['payloadHex'] for c in base}; additions = {}; origins = {}
             for parent in base:
@@ -207,10 +218,10 @@ else:
                         if not c['hardAlpha']['passed'] or pixels[4*i+3]==parent_pixels[4*i+3] or c['payloadHex'] in present: continue
                         check((int.from_bytes(payload,'little')^word)&~mask==0 and pixels[:4*i+3]==parent_pixels[:4*i+3] and pixels[4*i+4:]==parent_pixels[4*i+4:],'directed endpoints/RGB/otherpixels unchanged')
                         additions[c['payloadHex']] = c; origins[c['payloadHex']] = {'parentPayloadHex':parent['payloadHex'],'pixel':i,'indexBefore':old,'indexAfter':index,'scalarBits':width,'bitOffset':offset}
-            chosen = sorted(additions.values(),key=key)[:108-len(base)]
+            chosen = sorted(additions.values(),key=key)[:cap-len(base)]
             return sorted(base+chosen,key=key),{c['payloadHex']:origins[c['payloadHex']] for c in chosen}
-        def verify(source,base,actual,role='colour'):
-            expected,origins = reference(source,base,role); check([c['payloadHex'] for c in actual]==[c['payloadHex'] for c in expected],'directed exact full pool/order/cap')
+        def verify(source,base,actual,role='colour',cap=108):
+            expected,origins = reference(source,base,role,cap); check([c['payloadHex'] for c in actual]==[c['payloadHex'] for c in expected],'directed exact full pool/order/cap')
             original = {c['payloadHex']:c for c in base}
             check(all(c in actual for c in base),'directed every original member and capacity slot retained')
             for got,wanted in zip(actual,expected):
@@ -264,6 +275,51 @@ else:
         for request,old,new in zip(manufactured,manufactured_old,manufactured_new):
             verify(bytes.fromhex(request['rgbaHex']),old['candidates'],new['candidates'],request['role'])
             if request['role']=='mask' or request['id']!='directed-mixed': check(old==new,'directed excluded input/MASK original rows content exact '+request['id'])
+        budget_report = None
+        if data['budgetRegression'] is not None:
+            regression = data['budgetRegression']; spec = regression['spec']; closed = regression['documents']
+            producer = b.execute_captured(early_absolute(spec['producerSource']['path']),closed['producerSource'],'unchanged_budget_cap_producer',spec['producerSource']['sha256'])
+            def production_requests(records,budget):
+                return [{'id':r['id'],'role':r['role'],'originalRGBANativeHex':r['rgbaHex'],'pairedOriginalAlphaNativeHex':r.get('pairedAlphaHex'),'budget':budget} for r in records]
+            def capture_green(records,budget,expected_cap):
+                limits = producer.fit_batch_limits(production_requests(records,budget))
+                check(limits['maxCandidatesPerRecord']==expected_cap,'budget canonical producer candidate bound '+str(expected_cap))
+                check(batch.last_input.stat().st_size==limits['maximumInputBytes'],'budget actual serialized input bound '+str(expected_cap))
+                captured,raw_sha = producer.capture_fit_output(batch.last_output,limits)
+                check(raw_sha==b.sha(batch.last_output),'budget unchanged producer actual captured bytes '+str(expected_cap))
+                return captured,limits
+            incident_header,*incident_records = closed['incidentInput']; incident_budget = {k:incident_header[k] for k in ('configurations','starts','iterations')}
+            incident_limits = producer.fit_batch_limits(production_requests(incident_records,incident_budget))
+            observed_counts = [len(r['candidates']) for r in closed['incidentOutput'][1:-1]]
+            check(incident_budget==producer.BUDGETS[0] and incident_limits['maxCandidatesPerRecord']==3 and incident_limits['maximumOutputBytes']==3814,'budget exact first-stage incident admission')
+            check(observed_counts==[15,3] and spec['incidentInput']==closed['incidentClosedData']['input'] and spec['incidentOutput']==closed['incidentClosedData']['output'] and spec['producerSource']==closed['incidentClosedData']['producerSource'],'budget exact closed incident source/output joins')
+            try: producer.capture_fit_output(early_absolute(spec['incidentOutput']['path']),incident_limits)
+            except ValueError as exc: check(str(exc)=='Fitter output exceeds budget-aware byte bound','budget actual old RED byte-bound refusal')
+            else: raise AssertionError('Old over-bound actual output accepted')
+            check(closed['fullInput'][1:]==requests and {k:closed['fullInput'][0][k] for k in ('configurations','starts','iterations')}==producer.BUDGETS[2],'budget exact prior full-stage six source inputs')
+            check(closed['fullOutput'][1:-1]==new_rows,'budget full-stage complete result rows unchanged excluding binary header/timing footer')
+            check(closed['fullOutput'][0]['inputSHA256']==closed['fullOutput'][-1]['inputSHA256']==spec['fullInput']['sha256'] and closed['fullOutput'][-1]['completed']==6,'budget closed full-stage trace joins')
+            first,incident_new,_ = batch('fit',incident_records,producer.FIRST_CONFIGS,1,1);fit_checks(incident_new,incident_records)
+            captured,limits = capture_green(incident_records,producer.BUDGETS[0],3)
+            check(captured[1:-1]==incident_new,'budget repaired incident parsed row equality')
+            canonical = []
+            # Same six original whites plus one original MASK control at both smaller canonical budgets.
+            small_records = [*requests,manufactured[-1]]
+            for budget,cap in zip(producer.BUDGETS[:2],(3,27)):
+                _,base,_ = batch('fit',small_records,budget['configurations'],budget['starts'],budget['iterations'],worker=data['worker'],worker_sha=data['workerSHA256'])
+                _,actual,_ = batch('fit',small_records,budget['configurations'],budget['starts'],budget['iterations']);fit_checks(actual,small_records)
+                captured,limits = capture_green(small_records,budget,cap)
+                check(captured[1:-1]==actual,'budget current parsed exact candidate rows '+str(cap))
+                for request,old,now in zip(small_records,base,actual):
+                    verify(bytes.fromhex(request['rgbaHex']),old['candidates'],now['candidates'],request['role'],cap)
+                    if request['role']=='mask':check(old==now,'budget canonical MASK row content unchanged '+str(cap))
+                _,repeat,_ = batch('fit',small_records,budget['configurations'],budget['starts'],budget['iterations'])
+                capture_green(small_records,budget,cap);check(actual==repeat,'budget deterministic canonical fresh-process repeat '+str(cap))
+                canonical.append({'budget':budget,'maxCandidatesPerRecord':cap,'actualCounts':[len(r['candidates']) for r in actual],'producerCapturePassed':True,'allOriginalMembersPreserved':True,'maskRowsContentExact':True,'deterministicRepeat':True})
+            full_limits = producer.fit_batch_limits(production_requests(requests,producer.BUDGETS[2]))
+            check(full_limits['maxCandidatesPerRecord']==108,'budget canonical full cap unchanged')
+            producer.capture_fit_output(early_absolute(spec['fullOutput']['path']),full_limits)
+            budget_report = {'executed':True,'passed':True,'closedInputs':spec,'oldCapturedByteBoundRefused':True,'oldObservedCandidateCounts':observed_counts,'oldCountRefusalBranchClaimed':False,'repairedIncidentCapturePassed':True,'canonicalBudgets':canonical,'priorFullStageCapturePassed':True,'priorFullStageAllResultRowsExact':True,'headersOrTimingsClaimedByteEqual':False}
         # Two focused protocol refusals; both retain partial private evidence and forbid success footers.
         for label in ('colour-paired-alpha','unknown-header'):
             bad_header = dict(header,records=1); bad_record = dict(requests[0])
@@ -281,7 +337,7 @@ else:
         for i in range(108):
             c = dict(base[0]); c['payloadHex'] = (int.from_bytes(bytes.fromhex(c['payloadHex']),'little')^(i<<8)).to_bytes(16,'little').hex(); full.append(c)
         expected,_ = reference(source,full); check(len(expected)==108 and all(c in expected for c in full),'directed full108 base retains all slots without truncation')
-        report = {'schema':'troop_dds_directed_alpha_focused_controls/1','passed':True,'closedInputs':data['spec'],'cases':summaries,'oldRed':True,'newGreen':True,'manufacturedInputs':len(manufactured),'manufacturedMaskRowsContentExact':True,'fullPageOrFrameOrGlobalPairMAEProof':False,'artOrNormalCacheOrThresholdsModified':False,'gameExecuted':False}
+        report = {'schema':'troop_dds_directed_alpha_focused_controls/1','passed':True,'closedInputs':data['spec'],'cases':summaries,'oldRed':True,'newGreen':True,'manufacturedInputs':len(manufactured),'manufacturedMaskRowsContentExact':True,'fullPageOrFrameOrGlobalPairMAEProof':False,'artOrNormalCacheOrThresholdsModified':False,'gameExecuted':False,'budgetRegression':budget_report}
         b.write(out/'directed-alpha-controls.json',report); return report
     def main(args):
         source = early_absolute(args.source); root = early_absolute(args.root); repo = early_absolute(args.repo)
@@ -361,7 +417,9 @@ else:
             if mode == 'fit': header.update(pixelOrder='native-bottom-up-x+4*y', configurations=configs or [[4,0,0],[4,0,1],[5,0,0]], starts=starts, iterations=iterations)
             with path.open('w',encoding='utf-8',newline='\n') as f:
                 for row in [header, *records]: f.write(json.dumps(row,separators=(',',':'))+'\n')
-            return b.run(binary if worker is None else worker,binary_sha if worker_sha is None else worker_sha,mode,path,target)
+            response = b.run(binary if worker is None else worker,binary_sha if worker_sha is None else worker_sha,mode,path,target)
+            batch.last_input,batch.last_output = path,target
+            return response
         def pillow(payload):
             fields=[124,0xA1007,4,4,16,1,1]+[0]*11+[32,4,int.from_bytes(b'DX10','little'),0,0,0,0,0,0x1000,0,0,0,0]
             data=b'DDS '+struct.pack('<31I',*fields)+struct.pack('<5I',98,3,0,1,1)+payload

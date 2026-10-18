@@ -185,8 +185,9 @@ internal static class Codec
             var sf=FitStream(scalars,scalarWeights,1,ab,sb,alphaColumn==3?0:-1,role=="colour",starts,iterations);
             foreach(var v in vf)foreach(var s in sf){byte[] payload=Pack(mode,rotation,selector,v.Q,s.Q,v.Indices,s.Indices);byte[] decoded=Decode(payload);double objective=0;for(int i=0;i<64;i++){double d=decoded[i]-values[i];objective+=d*d*weights[i];}string hex=Hex(payload);results[hex]=new(hex,mode,rotation,selector,Hex(decoded),objective,v.Score+s.Score,Alpha(source,decoded));}
         }
-        if(role=="colour"&&results.Count<108){
-            Candidate[] originals=results.Values.ToArray();int capacity=108-originals.Length;
+        int retainedFits=Math.Min(starts,3),candidateCap=Math.Min(108,configurations.Length*retainedFits*retainedFits);
+        if(role=="colour"&&results.Count<candidateCap){
+            Candidate[] originals=results.Values.ToArray();int capacity=candidateCap-originals.Length;
             var adjacent=AdjacentAlpha(source,weights,originals).OrderBy(c=>!c.HardAlpha.Passed)
                 .ThenBy(c=>c.HardAlpha.Alpha128ClassificationChanges).ThenBy(c=>c.Objective)
                 .ThenBy(c=>c.PayloadHex,StringComparer.Ordinal).Take(capacity);
