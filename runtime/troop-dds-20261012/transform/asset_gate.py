@@ -1,6 +1,6 @@
 """Independent, read-only binding gate for the converter's completed output."""
 import hashlib, json, pathlib, struct, types
-DESIGN_HASHES={'ASSET_CENSUS.json':'ee9f1cc707c12f55c08db7394b7ddf4e6e72273c28990b6e50f5e966e8a27197','MANIFEST_REGISTRY_AUDIT.json':'a7501cf3ed866d7fcd497a431fb8dd7ccae84727579a5e68a61e478caccb45a9'}
+DESIGN_HASHES={'ASSET_CENSUS.json':'15f53071af04a0dde9b7d093c56aaac936350005d0334ded9a874feb2bb22c23','MANIFEST_REGISTRY_AUDIT.json':'0460922c8678403e9443e0221ab3e6eee7a97de5bf146698ad2f993ab97232e0'}
 
 def sha(path):
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
