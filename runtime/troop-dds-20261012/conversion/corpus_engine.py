@@ -153,7 +153,19 @@ class Selection:
         eligible, ranks = score_blocks(self.original[top:top + 4, left:left + 4], decoded_top_down,
                                        self.role, alpha_blocks, np, self.policy)
         previous = [r[by:by + 1, bx:bx + 1] for r in self.ranks]
-        if not bool(eligible[0, 0]) or not (self.choice[by, bx] < 0 or bool(rank_better(eligible, ranks, previous, np)[0, 0])):
+        white_targets = getattr(self, 'white_pair_targets', None)
+        current_pair_valid = True
+        if white_targets is not None:
+            require(self.role == 'colour' and white_targets, 'Explicit white-only paired targets required')
+            for target in white_targets:
+                require(target.shape == self.original.shape[:2] and target.dtype == np.int16,
+                        'Fixed-normal paired target layout differs')
+                block = target[top:top + 4, left:left + 4]
+                if int(np.max(np.abs(decoded_top_down[:, :, 3].astype(np.int16) - block))) > 64:
+                    return False
+                current_pair_valid &= int(np.max(np.abs(self.pixels[top:top + 4, left:left + 4, 3].astype(np.int16) - block))) <= 64
+        if not bool(eligible[0, 0]) or not (self.choice[by, bx] < 0 or not current_pair_valid
+                or bool(rank_better(eligible, ranks, previous, np)[0, 0])):
             return False
         for rank, target in zip(ranks, previous):
             target[0, 0] = rank[0, 0]

@@ -898,10 +898,100 @@ def context_entries(context, row, state):
     return entries
 
 
+def prepare_white_pair_selection(selection, job, row, state, tree):
+    """White-only fixed-normal comparison context; original fitter pixels are unchanged."""
+    require(job['role'] == 'colour' and job['alias_roles'] == ['white-companion']
+            and all(alias['role'] == 'white-companion' for alias in job['aliases']),
+            'Fixed-normal paired selection is white-companion only')
+    np = state['selector'].np
+    top = row['height'] - row['logicalHeight']
+    white = selection.original[top:, :row['logicalWidth']]
+    contexts, targets, shared = [], [], {}
+    for alias in job['aliases']:
+        context, frame = alias['context'], alias['context']['frameContext']
+        registry = frame['pageRegistryRow']
+        require(frame['kind'] == 'standing' and len(registry) == 5 and registry[0] == frame['bank'],
+                'White pair requires its authentic standing page registry row')
+        parent = Path(context['source']).parent
+        page_registry_path = inside(state['baseline'], (parent / 'standing-pages.tsv').as_posix())
+        check(page_registry_path, frame['pageRegistrySHA256'])
+        page_rows = [line.split('\t') for line in page_registry_path.read_text(encoding='utf-8-sig').splitlines()
+                     if line and not line.startswith('#')]
+        require(page_rows.count(registry) == 1, 'Standing page registry row differs from authentic normal/mask metadata')
+        normal_name = (parent / registry[1]).as_posix()
+        declared = frame['companionRows']
+        matches = [pair for pair in declared if len(pair) == 5 and pair[0] == registry[2]
+                   and (parent / pair[1].replace('\\', '/')).as_posix() == context['source']]
+        require(len(matches) == 1, 'White companion registry relation is missing or ambiguous')
+        companion = matches[0]
+        require(companion[2] == context['oldSHA256'] == row['oldSHA256']
+                and tuple(map(int, companion[3:5])) == (row['logicalWidth'], row['logicalHeight']),
+                'White companion registry source/hash/dimensions differ')
+        pair_registry_path = inside(state['baseline'], (parent / 'pairs.tsv').as_posix())
+        check(pair_registry_path, frame['companionRegistrySHA256'])
+        pair_rows = [line.split('\t') for line in pair_registry_path.read_text(encoding='utf-8-sig').splitlines()
+                     if line and not line.startswith('#')]
+        require(pair_rows.count(companion) == 1, 'White companion row differs from authentic pairs registry')
+        require(normal_name in state['by_path'], 'White pair normal is absent from the bound initial mapping')
+        normal = state['by_path'][normal_name]
+        require(normal['source'] == normal_name and normal['oldSHA256'] == registry[2]
+                and normal['role'] == 'colour' and normal['format'] == 'BC7_UNORM'
+                and all(normal[k] == row[k] for k in ('width', 'height', 'logicalWidth', 'logicalHeight')),
+                'White pair normal registry/layout identity differs')
+        normal_path = inside(tree, normal['target'])
+        check(normal_path, normal['newSHA256'])
+        key = (normal['oldSHA256'], normal['newSHA256'])
+        if key not in shared:
+            original, unused = original_rgba(inside(state['baseline'], normal_name), normal, state)
+            del unused
+            decoded = state['pipeline'].logical_pixels(normal_path, normal)
+            require(decoded.shape == original.shape == white.shape and decoded.dtype == np.uint8,
+                    'White pair normal decoded layout differs')
+            target = np.zeros(selection.original.shape[:2], dtype=np.int16)
+            target[top:, :row['logicalWidth']] = (decoded[:, :, 3].astype(np.int16)
+                - (original[:, :, 3].astype(np.int16) - white[:, :, 3].astype(np.int16)))
+            shared[key] = (original, decoded, len(targets))
+            targets.append(target)
+        original, decoded, index = shared[key]
+        check(inside(state['baseline'], normal_name), normal['oldSHA256'])
+        check(normal_path, normal['newSHA256'])
+        contexts.append({'alias': context['source'], 'normalOriginal': original, 'normalDecoded': decoded,
+                         'normalPath': normal_path, 'normalSource': normal_name,
+                         'normalOriginalSHA256': normal['oldSHA256'], 'normalDDS_SHA256': normal['newSHA256'],
+                         'pageRegistryPath': page_registry_path, 'pageRegistrySHA256': frame['pageRegistrySHA256'],
+                         'pairRegistryPath': pair_registry_path, 'pairRegistrySHA256': frame['companionRegistrySHA256'],
+                         'proof': {'alias': context['source'], 'pageRegistryRow': registry,
+                                   'companionRegistryRow': companion, 'pageRegistrySHA256': frame['pageRegistrySHA256'],
+                                   'companionRegistrySHA256': frame['companionRegistrySHA256'],
+                                   'normalSource': normal_name, 'normalOriginalSHA256': normal['oldSHA256'],
+                                   'normalDDS': normal['target'], 'normalDDS_SHA256': normal['newSHA256'],
+                                   'normalOriginalRGBASHA256': digest(original.tobytes()),
+                                   'normalDecodedRGBASHA256': digest(decoded.tobytes()),
+                                   'targetAlphaInt16SHA256': digest(targets[index].astype('<i2').tobytes())}})
+    selection.white_pair_targets, selection.white_pair_contexts = targets, contexts
+
+
+def white_pair_repair_blocks(selection, gate):
+    """Only exact pair-MAX violating blocks; no whole-page/frame-SSE broadening."""
+    require(gate['standalonePassed'] and gate['physicalHardHoles'] == 0,
+            'White-only paired repair refuses unrelated standalone frame/hard-hole failures')
+    np = selection.np
+    invalid = np.zeros(selection.original.shape[:2], dtype=bool)
+    for target in selection.white_pair_targets:
+        invalid |= np.abs(selection.pixels[:, :, 3].astype(np.int16) - target) > 64
+    blocks = invalid.reshape(selection.height // 4, 4, selection.width // 4, 4).any(axis=(1, 3))
+    result = [(int(bx), int(by)) for by, bx in zip(*np.nonzero(blocks))]
+    require(result or gate['whitePairPassed'],
+            'White-only pair-MAE failure without pair-MAX targets is outside the finite repair scope')
+    return sorted(result, key=lambda xy: (-xy[1], xy[0]))  # Exact native bottom-up row order.
+
+
 def validate_selection(selection, aliases, row, state, tree, frame_path):
     """Every original alias frame, supplement and raw alpha; no fits inside gates."""
     np, quality, selector = state['selector'].np, state['quality'], state['selector']
     failed_regions, failures, count = [], [], 0
+    white_contexts = getattr(selection, 'white_pair_contexts', None)
+    pair_reports = []
     top_pad, lw, lh = row['height'] - row['logicalHeight'], row['logicalWidth'], row['logicalHeight']
     original, decoded = selection.original[top_pad:, :lw], selection.pixels[top_pad:, :lw]
     alpha_index_by_sha = state.get('alphaIndexByColourSHA', {})
@@ -945,6 +1035,18 @@ def validate_selection(selection, aliases, row, state, tree, frame_path):
                         region['tail_only'] = all(channels[name]['mae'] <= 3 for name in
                                                   ('redTeamTint', 'greenChop', 'blue', 'alpha'))
                     failed_regions.append(region)
+            if white_contexts is not None:
+                require(selection.role == 'colour' and len(white_contexts) == len(aliases),
+                        'Complete white-only pair contexts required')
+                pair = white_contexts[alias_number]
+                require(pair['alias'] == context['source'], 'White paired alias order differs')
+                check(inside(state['baseline'], pair['normalSource']), pair['normalOriginalSHA256'])
+                check(pair['normalPath'], pair['normalDDS_SHA256'])
+                check(pair['pageRegistryPath'], pair['pageRegistrySHA256'])
+                check(pair['pairRegistryPath'], pair['pairRegistrySHA256'])
+                paired = quality.paired_alpha_report(pair['normalOriginal'], original, pair['normalDecoded'], decoded)
+                paired.update(alias=context['source'], normal=pair['normalSource'])
+                pair_reports.append(paired)
             if selection.role == 'mask':
                 del a, b
     raw = selector.raw_alpha_metrics(original, decoded, quality)
@@ -954,9 +1056,14 @@ def validate_selection(selection, aliases, row, state, tree, frame_path):
                                'failures': ['rawAlpha:' + k for v in raw.values() for k, limit in
                                             (('max', 64), ('mae', 2), ('p99', 24)) if v[k] > limit]})
     holes = int(np.count_nonzero(selection.choice < 0))
-    return {'frameCount': count, 'failures': failures, 'failedFrameCount': len(failures),
+    gate = {'frameCount': count, 'failures': failures, 'failedFrameCount': len(failures),
             'rawAlpha': raw, 'maskRawAlphaPassed': raw_passed if selection.role == 'mask' else None,
-            'physicalHardHoles': holes, 'passed': not failures and not holes and (selection.role != 'mask' or raw_passed)}, failed_regions
+            'physicalHardHoles': holes, 'passed': not failures and not holes and (selection.role != 'mask' or raw_passed)}
+    if white_contexts is not None:
+        gate.update(standalonePassed=gate['passed'], whitePairAlphaReports=pair_reports,
+                    whitePairPassed=all(report['passed'] for report in pair_reports))
+        gate['passed'] = gate['passed'] and gate['whitePairPassed']
+    return gate, failed_regions
 
 
 def archive_official(path, destination, planner):
@@ -1142,6 +1249,9 @@ def repair_job(job, state, output, tree, fitter):
     adaptive = job['role'] == 'mask' and state['recipe']['maskSelectionPolicy'] == 'frame_adaptive_v1'
     selection = engine.Selection(padded, job['role'], np,
                                  'sse' if adaptive else state['recipe']['maskSelectionPolicy'])
+    white_pair = job['role'] == 'colour' and job['alias_roles'] == ['white-companion']
+    if white_pair:
+        prepare_white_pair_selection(selection, job, row, state, tree)
     pool, header = [], None
     current = inside(state['root'] / state['recipe']['candidateInput'], row['target'])
     current_data = current.read_bytes()
@@ -1152,6 +1262,9 @@ def repair_job(job, state, output, tree, fitter):
                                {'kind': 'bound_initial_official_candidate', 'path': str(current.relative_to(state['root'])),
                                 'sha256': row['newSHA256'], 'mappingSHA256': sha(state['named']['mapping'])})
         del decoded
+    if white_pair:
+        require(header is not None and np.all(selection.choice >= 0),
+                'White-only repair requires an intact hard-eligible bound initial BC7 base')
     del current_data
     input_png = folder / 'exact-physical-input.png'
     selector.Image.fromarray(padded).save(input_png, compress_level=1)
@@ -1180,7 +1293,10 @@ def repair_job(job, state, output, tree, fitter):
         provenance = {'kind': 'official_whole_same_offset', 'alphaWeight': weight, 'archive': archive_path.name,
                       **archived, 'encoder': state['recipe']['encoder'], 'timing': timing}
         pool.append(provenance)
-        selection.add_official(data, decoded, alpha_contexts, provenance)
+        if white_pair:
+            selection.options.append(dict(provenance))  # Genuine retained pool, not applied to this fixed base.
+        else:
+            selection.add_official(data, decoded, alpha_contexts, provenance)
         del data, decoded
         # Only this positively owned raw encoder output is removed after verified lossless archive closure.
         check(encoded, archived['payload_sha256'])
@@ -1217,7 +1333,10 @@ def repair_job(job, state, output, tree, fitter):
                     settle_phase(state)
                     continue  # The next ordinary real-file gate must confirm this selection.
             settle_phase(state)
-            blocks = (engine.frame_adaptive_targets(selection, regions, alpha_contexts,
+            if white_pair:
+                blocks = white_pair_repair_blocks(selection, gate)
+            else:
+                blocks = (engine.frame_adaptive_targets(selection, regions, alpha_contexts,
                       state['recipe']['maximumBlocksPerStage']) if adaptive else
                       engine.residual_blocks(selection, regions, alpha_contexts, stage_number))
             if adaptive and not blocks:
@@ -1341,6 +1460,20 @@ def repair_job(job, state, output, tree, fitter):
                'frameReport': {'source': 'actual-native-frames.jsonl', 'sha256': sha(folder / 'actual-native-frames.jsonl')},
                'passed': True, 'liveAcceptance': 'PENDING',
                'limits': 'Actual DDS software decode and all declared alias contexts; no Unity/GPU/shader/game execution.'}
+    if white_pair:
+        receipt['whitePairedAlphaPolicy'] = {
+            'schema': 'troop_dds_white_fixed_normal_pair_selection/1', 'scope': 'white-companion-only',
+            'pairAlphaMax': state['quality'].LIMITS['pairAlphaMax'],
+            'pairAlphaMae': state['quality'].LIMITS['pairAlphaMae'], 'gateSettingsSHA256': state['gate_sha'],
+            'fixedNormalContexts': [context['proof'] for context in selection.white_pair_contexts],
+            'fixedNormalHashesCheckedBeforeAndAfter': True, 'originalFitterRGBAUnchanged': True,
+            'selectionBase': 'bound_initial_official_candidate', 'officialPoolRetainedButNotApplied': True,
+            'repairTargets': 'only blocks containing pair-MAX violating pixels',
+            'candidateEligibility': 'all 16 pixels and every original pair context; existing colour hard gates retained',
+            'pairInvalidCurrentMayYieldToWorseSourceSSE': True,
+            'pairValidRanking': 'unchanged classification then black/white source SSE',
+            'fullStandaloneFramesAndWholePagePairMAEMAXRechecked': True,
+            'scopeLimits': 'Unrelated frame/hole and pair-MAE-only failures are refused; no normal reencoding.'}
     if state.get('resource_ledger') is not None:
         receipt['resourceMode'] = state['recipe']['resourceMode']
         receipt['resourceLeaseId'] = state['resource_ledger'].active['leaseId']
@@ -1492,9 +1625,16 @@ def run(args):
                     frames[bank] = state['pipeline'].validate_frames(state['baseline'] / relative, pages)
         scope = {'metadata': metadata, 'censusSha256': sha(state['named']['assetCensus']),
                  'auditSha256': sha(state['named']['registryAudit']), 'baselineIndexSha256': sha(state['named']['baselineIndex'])}
+        environment = {'corpusRepairRecipeSHA256': args.recipe_sha256}
+        if state['plan']['jobs'] and all(job['alias_roles'] == ['white-companion'] for job in state['plan']['jobs']):
+            environment = copy.deepcopy(state['mapping']['encoderEnvironment'])
+            require(isinstance(environment, dict) and 'maskPolicy' in environment
+                    and environment.get('colourCache') == state['mapping'].get('colourCache'),
+                    'White-only finalization requires truthful initial mask policy and exact independent colour-cache binding')
+            environment['corpusRepairRecipeSHA256'] = args.recipe_sha256
         result = state['pipeline'].finish(state['baseline'], output, None, 'gpu', 32, state['records'],
                                            state['recipe']['encoder'], state['mapping']['files'], scope,
-                                           {'corpusRepairRecipeSHA256': args.recipe_sha256}, len(groups), frames)
+                                           environment, len(groups), frames)
         require(result['complete'] is True, 'Final mapping not complete')
         supplemental = final_supplemental_gate(state, output, tree)
         fitter.boundary(complete=True)
