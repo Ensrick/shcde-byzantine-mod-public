@@ -43,7 +43,7 @@ def canonical_mask_policy(mapping):
 def validate_mask_policy_row(row,format_,context):
     """Select the explicit canonical route; legacy mask controls remain separate."""
     if row['role']!='mask' or context is None:
-        assert 'maskEncoding' not in row,'Mask encoding requires an explicit canonical mask policy and mask role'
+        assert row.get('maskEncoding') is None,'Mask encoding requires an explicit canonical mask policy and mask role'
         return False
     assert format_==row['format']=='BC7_UNORM','Canonical mask must use BC7'
     assert 'codecException' not in row and 'corpusRepair' not in row,'Canonical mask cannot claim legacy codec or repair controls'
