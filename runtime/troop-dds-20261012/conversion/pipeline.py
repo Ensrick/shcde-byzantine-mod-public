@@ -981,6 +981,25 @@ def finalize(source, output, encoder, backend, alpha_weight, records, pin, rows,
     expected = {r['source']: r for r in rows}
     if len(mapping) != len(expected) or {r['source'] for r in mapping} != set(expected):
         raise ValueError('Incomplete or foreign partial candidate source set')
+    if repair_page is None or repair_page == '':
+        repair_pages = []
+    elif isinstance(repair_page, str):
+        repair_pages = [repair_page]
+    elif isinstance(repair_page, (list, tuple)):
+        repair_pages = list(repair_page)
+    else:
+        raise ValueError('Explicit repair pages must be exact PNG source strings')
+    requested = {}
+    for page in repair_pages:
+        if not isinstance(page, str) or page not in expected:
+            raise ValueError('Explicit repair page is outside the committed census')
+        original = expected[page]
+        identity = (original['oldSHA256'], original['role'])
+        aliases = [row for row in mapping if (row['oldSHA256'], row['role']) == identity]
+        if any('colourCache' in row for row in aliases):
+            raise ValueError('Explicit repair cannot reencode a fixed colour-cache identity')
+        requested.setdefault(identity, page)
+    repair_pages = list(requested.values())
     candidate = output / 'art'
     metadata_paths = set(scope['metadata'])
     targets = set()
@@ -1023,9 +1042,7 @@ def finalize(source, output, encoder, backend, alpha_weight, records, pin, rows,
     for relative in originals - metadata_paths:
         if sha(within(candidate, relative)) != records[relative]:
             raise ValueError('Partial protected non-art bytes changed')
-    if repair_page:
-        if repair_page not in expected:
-            raise ValueError('Explicit repair page is outside the committed census')
+    for repair_page in repair_pages:
         row = next(r for r in mapping if r['source'] == repair_page)
         work = output / 'work' / ('repair-' + str(time.time_ns()))
         replacement = convert_one(source, work, encoder, expected[repair_page], backend, alpha_weight,
@@ -1063,7 +1080,7 @@ def main():
     parser.add_argument('--source', required=True, help='Complete immutable baseline art root')
     parser.add_argument('--out', required=True, help='Fresh isolated output outside source/game')
     parser.add_argument('--encoder')
-    parser.add_argument('--page', help='Exact PNG source: probe input or explicitly requested finalize repair')
+    parser.add_argument('--page', action='append', help='Exact PNG source: one probe input or repeatable finalize repairs')
     parser.add_argument('--backend', choices=('cpu', 'gpu'), default='cpu')
     parser.add_argument('--alpha-weight', type=float, default=32)
     parser.add_argument('--mask-shader-proof', help='Exact current installed Unlit/TeamColour comparison JSON')
@@ -1081,8 +1098,9 @@ def main():
     else:
         output.mkdir(parents=True, exist_ok=False)
     if args.mode == 'probe':
-        if not args.page:
-            raise ValueError('Probe requires --page')
+        if not args.page or len(args.page) != 1:
+            raise ValueError('Probe requires exactly one --page')
+        args.page = args.page[0]
         path = within(source, args.page)
         width, height = png_size(path)
         rows = [{'source': args.page, 'oldSHA256': sha(path), 'width': width, 'height': height,
@@ -1090,8 +1108,13 @@ def main():
                  'blockAligned': width % 4 == 0 and height % 4 == 0}]
     else:
         rows = discover(source)
-    write_json(output / 'inventory.json', {'schema': 'troop_dds_source_inventory/1', 'files': rows,
-                'unaligned': [r['source'] for r in rows if not r['blockAligned']]})
+        if args.mode == 'finalize' and args.page:
+            expected_pages = {row['source'] for row in rows}
+            if any(page not in expected_pages for page in args.page):
+                raise ValueError('Explicit repair page is outside the committed census')
+    if args.mode != 'finalize':
+        write_json(output / 'inventory.json', {'schema': 'troop_dds_source_inventory/1', 'files': rows,
+                    'unaligned': [r['source'] for r in rows if not r['blockAligned']]})
     if args.mode == 'inventory':
         print('INVENTORY:', len(rows), 'PNGs;', sum(not r['blockAligned'] for r in rows), 'unaligned')
         return
