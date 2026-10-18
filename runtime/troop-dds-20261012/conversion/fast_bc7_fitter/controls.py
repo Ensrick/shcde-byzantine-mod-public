@@ -309,7 +309,7 @@ else:
         if directed:
             if args.directed_alpha_only: expected = dict(directed['expected'])
             else: expected.update(directed['expected'])
-        package_roots = {'numpy': early_absolute(Path(sys.executable).parent / 'Lib/site-packages/numpy'), 'PIL': early_absolute(repo / '_work/editor-spear-20261010/deps/PIL')}
+        package_roots = {'numpy': early_absolute(Path(sys.executable).parent / 'Lib/site-packages/numpy'), 'PIL': early_absolute(Path(sys.executable).parent / 'Lib/site-packages/PIL' if args.directed_alpha_only else repo / '_work/editor-spear-20261010/deps/PIL')}
         tree_roots = [*package_roots.values(), package_roots['numpy'].parent / 'numpy.libs']
         dependencies = [early_absolute(sys.executable), *package_files(tree_roots)]
         paths = [*source_paths, codec_path, binary, *expected, *dependencies]
