@@ -102,5 +102,41 @@ Unchanged conversion/cache/native proofs and BUILD5 binaries keep their original
 receipts; the normal builder must generate a fresh source-bound plan and
 aggregate from the new committed export. No historical receipt is relabelled.
 
-Committed-source suite, normal stage/install validation, exact-plan review,
-installation and actual after-DDS timings remain pending.
+At source review, the committed-source suite, normal stage/install validation,
+exact-plan review, installation and actual after-DDS timings were still pending.
+
+## Actual deployment result — 2026-10-18
+
+Source O `a19df96b5816443e8b7cea91bb623f8ec31968b5` passed its committed
+39-case, 31-group default suite with all 11 production-adapter controls in
+64.183 seconds. Its normal-copy stage passed in 4160.352 seconds, and the
+independent exact-plan review passed plan
+`f3113d0e95ecc97004df1d8a2d1f98f1f609b8f8ba0ad1330fd10cf9e7698762`.
+The 2139 operations remain byte-for-byte identical to the reviewed Source N
+operation set; only the coverage adapter and its regression changed.
+
+The actual guarded installer completed successfully at 20:55:12 UTC after
+13368.228 seconds. All 983 DDS pages and five loaders are installed on
+SE 2.14.2. Both durable receipts record INSTALLED, the original process exited
+0, its owned job is empty, all 1293 typed handle closes succeeded, and the
+shared install lock was released. Whole-install ABI passed all 32 assemblies
+with zero errors and the same 14 preexisting warnings. All five installed DLL
+hashes equal the reviewed plan. Original-file backups and the failed Source N
+execution remain preserved.
+
+Candidate, under-lock and installed coverage all passed format-transport
+preservation, with zero unknown slots and identical strict coverage metadata.
+The preexisting strict Vanguard artwork RED is preserved; it is not a new
+artwork approval. No game was started by the installer.
+
+[Root closed-install acceptance](../../../_work/bc7-dds-20261012/final-source-o-stage-install-preparation-20261018-1/ROOT_ACTUAL_INSTALL_CLOSED_ACCEPTANCE.json)
+SHA-256: `3e51ae605d5823e3114e828a7c78311aaf04c637863dd2745cc5a27239bec8f9`.
+Receipt SHA-256: `3123cef5704331596bebaf90d6b2dba37b2909c8ffcb1fbb53acf09366d15780`.
+Actual postwrite ABI/coverage intake:
+`09ec65a39e88e16316be84d30bd690381741bfee4fe07d48079ab7946bc4a25c`.
+
+Conversion is complete. Startup and RAM improvement still require the actual
+windowless S0/S1 measurements against the recorded PNG baseline; the existing
+11 GiB available-RAM guard has not yet passed. The author is freeing memory.
+PERF-01 / #60 remains OPEN pending measurements and the author’s startup,
+artwork and gameplay verdict.
