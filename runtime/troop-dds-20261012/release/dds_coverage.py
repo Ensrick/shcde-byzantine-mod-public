@@ -311,7 +311,11 @@ class DdsCoverageContext:
             for row, leaf, field in ((c,page['name'],'sha256'),(m,page['mask'],'maskSha256')):
                 e = view.get(f'{rel}/{leaf}'); require(e is not None, 'Missing DDS page')
                 require(hasher.file(e['path']).lower() == row['newSHA256'] == page[field].lower(), 'DDS bytes changed from accepted native proof')
-                self.guard.check_dds(ordinary(e['path']), row)
+                # The real factory qualified and pinned these mask rows through full check_assets.
+                try:
+                    self.guard.check_dds(ordinary(e['path']), row, canonical_mask=row['role'] == 'mask')
+                except RuntimeError as error:
+                    raise RuntimeError(f'DDS coverage bank {name}, {rel}/{leaf} ({row["role"]}): {error}') from error
                 info[field] = row['newSHA256'].upper()
                 info['sourceSHA256' if field=='sha256' else 'sourceMaskSHA256'] = row['oldSHA256'].upper()
                 info['origin' if field=='sha256' else 'maskOrigin'] = e['origin']

@@ -1802,6 +1802,111 @@ def admission_context_digest_checks(stage, base, rows, plan):
             'boundary': 'Only unit installation_context is stubbed; synthetic tiny receipts are explicitly nondeployable.'}
 
 
+def dds_coverage_bank_checks(root):
+    """Real bank/header/frame readers; constructed context is NOT factory-issued."""
+    root = Path(root).resolve(); root.mkdir(parents=True, exist_ok=False)
+    coverage_path = Path(__file__).with_name('dds_coverage.py')
+    gate_path = next(parent / 'tools/art_coverage/coverage_gate.py'
+                    for parent in Path(__file__).resolve().parents
+                    if (parent / 'tools/art_coverage/coverage_gate.py').is_file())
+    def module(name, path):
+        value = types.ModuleType(name); value.__file__ = str(path)
+        exec(compile(path.read_bytes(), str(path), 'exec'), value.__dict__)
+        return value
+    coverage = module('_fixture_dds_bank_context', coverage_path)
+    gate = module('_fixture_dds_bank_gate', gate_path)
+    bank, rel = 'fixture-bank', 'body_fixture'
+    page_root = coverage.ROOT + '/' + rel
+    frames = (gate.FRAMES_HEADER + '\n0\t0\t0\t0\t0\t4\t4\t0\t0\t1\n'
+              '0\t1\t0\t0\t0\t4\t4\t0\t0\t1\n').encode()
+    normal, alternate = gate.parse_frames(frames.decode(), [(4, 4)], 0, bank)
+    put(root, page_root + '/frames.tsv', frames)
+    context = object.__new__(coverage.DdsCoverageContext)
+    context.guard = t
+    context._frames = {bank: {'sha256': t.hashlib.sha256(frames).hexdigest(),
+                              'normal': normal, 'alt': alternate}}
+    # Rows stand in for the factory's fully authenticated, pinned mapping only.
+    # No issuer is forged; real gate admission below must reject this object.
+    def configure(colour_alpha=0, mask_alpha=3):
+        rows = {}; page = {'name': 'page0.dds', 'mask': 'page0_m.dds', 'width': 4, 'height': 4}
+        for role, suffix, alpha, field, old in (
+                ('colour', '', colour_alpha, 'sha256', '1'), ('mask', '_m', mask_alpha, 'maskSha256', '2')):
+            payload = bytearray(dds()); struct.pack_into('<I', payload, 144, alpha)
+            target = page_root + '/page0' + suffix + '.dds'
+            path = put(root, target, payload); page[field] = t.sha(path)
+            rows[target] = {'source': target[:-4] + '.png', 'target': target,
+                'oldSHA256': old * 64, 'newSHA256': page[field], 'logicalWidth': 4, 'logicalHeight': 4,
+                'width': 4, 'height': 4, 'format': 'BC7_UNORM', 'role': role, 'payloadBytes': 16}
+        context.rows = rows
+        t.write(root / page_root / 'manifest.json', {'schema': gate.ATLAS_SCHEMA, 'unit': 'Vanguard',
+            'file': 'fixture', 'pages': [page], 'framesSha256': gate.sha_bytes(frames), 'normal': 1, 'alternate': 1})
+        return gate.View(root, coverage.ROOT)
+    def load(view):
+        return context.load_bank(gate, view, gate.Hasher(), bank, rel, 'fixture', 'Vanguard', 0)
+    cases = []
+    def reject(action, marker, chain=False):
+        try:
+            action()
+        except RuntimeError as error:
+            assert marker in str(error), (marker, str(error))
+            if chain:
+                assert isinstance(error.__cause__, RuntimeError)
+                assert 'Unsupported DDS' in str(error.__cause__)
+            cases.append(marker); return
+        raise AssertionError('Expected refusal: ' + marker)
+    view = configure()
+    result = load(view)  # Old adapter fails here because it drops the mask capability.
+    assert result['normal'] == normal and result['alt'] == alternate
+    assert len(result['pages']) == 1 and result['pages'][0]['frames'] == 2
+    assert result['pages'][0]['sourceSHA256'] == '1' * 64
+    assert result['pages'][0]['sourceMaskSHA256'] == '2' * 64
+    cases.append('Actual load_bank projects opaque3 mask and exact original frames')
+    mask_row = context.rows[page_root + '/page0_m.dds']
+    reject(lambda: t.check_dds(root / page_root / 'page0_m.dds', mask_row), 'Unsupported DDS')
+    for alpha in (2, 4, 5, 8):
+        view = configure(mask_alpha=alpha)
+        reject(lambda: load(view), f'DDS coverage bank {bank}, {rel}/page0_m.dds (mask):', chain=True)
+    view = configure(colour_alpha=3)
+    reject(lambda: load(view), f'DDS coverage bank {bank}, {rel}/page0.dds (colour):', chain=True)
+    view = configure(); context.rows[page_root + '/page0_m.dds']['role'] = 'colour'
+    reject(lambda: load(view), 'Native source color/mask/logical/physical geometry differs')
+    view = configure()
+    with (root / page_root / 'page0_m.dds').open('ab') as handle:
+        handle.write(b'changed')
+    reject(lambda: load(view), 'DDS bytes changed from accepted native proof')
+    view = configure()
+    with patch.dict(sys.modules, {'dds_coverage': coverage}):
+        try:
+            gate.load_bank(view, gate.Hasher(), bank, rel, 'fixture', 'Vanguard', 0, format_context=context)
+        except gate.GateError as error:
+            assert 'Unissued DDS transport format context' in str(error)
+        else:
+            raise AssertionError('Constructed context must never pass real gate admission')
+    cases.append('Constructed context rejected by real issued-context gate')
+    stage = root / 'factory-stage'; relative = t.REL + '/release/dds_coverage.py'
+    own = put(stage / 'src', relative, coverage_path.read_bytes()); planfile = stage / 'plan.json'
+    t.write(planfile, {'schema': 'troop_dds_install_plan/1', 'promotable': True,
+        'sourceCommit': '0' * 40, 'operationsSHA256': '0' * 64,
+        'sourceBindings': {relative: {'exportSHA256': t.sha(own)}}})
+    review = put(stage, 'review.md', b'Named source/review boundary, not an accepted review')
+    calls = []
+    def failed_assets(*arguments):
+        calls.append('check_assets'); raise RuntimeError('Named failed full asset qualification boundary')
+    guard = types.SimpleNamespace(sha=t.sha, check_review=lambda *args: calls.append('check_review'),
+        check_source=lambda *args: calls.append('check_source'), check_assets=failed_assets)
+    with patch.object(coverage, '__file__', str(own)), patch.object(coverage, '_real_guard', return_value=guard), \
+            patch.object(coverage, '_construct') as construct:
+        reject(lambda: coverage.create(root, stage, planfile, root, review), 'Named failed full asset qualification boundary')
+        construct.assert_not_called()
+    assert calls == ['check_review', 'check_source', 'check_assets']
+    return {'cases': cases, 'count': len(cases),
+        'inputs': {str(path): t.sha(path) for path in (coverage_path, Path(t.__file__), gate_path)},
+        'boundaries': ['Actual load_bank/check_dds/View/Hasher/JSON/frame parsers on tiny nondeployable DDS',
+            'Constructed rows/frame context bypasses issuance; real gate rejects it',
+            'Factory refusal uses named guard/source/review stubs; no real native/lease qualification',
+            'No decode, artwork/quality/native/GPU/install acceptance or real game writes']}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
@@ -1834,8 +1939,11 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     test_source_inputs = {name: t.sha(Path(__file__).with_name(name)) for name in
-              ('transaction.py', 'build_plan.py', 'test_transaction.py')}
+              ('transaction.py', 'build_plan.py', 'dds_coverage.py', 'test_transaction.py')}
     results = []
+    bank_projection = dds_coverage_bank_checks(out / 'dds-coverage-bank')
+    results.append('Actual DDS coverage bank capability/header/frame regression: PASS ('
+                   + str(bank_projection['count']) + ' controls; explicitly unissued fixture context)')
     number = 0
     composition = proof_composition_checks(out / 'proof-composition')
     results.append('Disjoint cache/native composition and overlap/continuation/failure controls: PASS ('
@@ -2425,6 +2533,7 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
               'Only retained fake game directories under requested private test output are modified'],
               'realMeasurementAccepted': False, 'realArtApproval': False, 'nativeOrRenderAccepted': False,
               'coverageSourceMetadata': committed_coverage_sources,
+              'ddsCoverageBankRegression': bank_projection,
               'realGameWrites': False, 'inputs': test_source_inputs}
     if any(t.sha(Path(__file__).with_name(name)) != fingerprint for name, fingerprint in test_source_inputs.items()):
         raise RuntimeError('Release source changed during fixture tests')
