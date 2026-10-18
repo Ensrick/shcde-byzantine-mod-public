@@ -18,7 +18,7 @@ from pathlib import Path, PurePosixPath
 SCHEMA = "troop_dds_corpus_repair_plan/1"
 CENSUS_SCHEMA = "troop_dds_repair_generalization_metadata_census/1"
 MAPPING_SCHEMA = "troop_dds_conversion/1"
-COHORTS_SHA = "a8cbef79a3a35e31fe31d5375b01fd2bd81b5f385dd44dac032fad005a726581"
+COHORTS_SHA = "bb302e1e7b39fd74c09fdb31b136e04da993d7f712a6b6c5243df2b4bf8c9693"
 CONTRACTS = {
     "codec": "e78316766594da52ed9b393b234e15fdb96494936541b1cb107801930fa6850f",
     "quality_source": "325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492",
