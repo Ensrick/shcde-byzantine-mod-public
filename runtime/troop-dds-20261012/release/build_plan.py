@@ -270,9 +270,9 @@ def prepare(repo, inputs_path, output, link_dds=False):
     operations, scopes = [], []
     native_binding = None
     cache_binding = mapping.get('colourCache')
+    t.check_proof_composition(mapping, inputs.get('corpusNative'),
+                              inputs.get('corpusContinuationNative'), cache_binding)
     if cache_binding is not None:
-        if inputs.get('corpusNative') is not None or inputs.get('corpusContinuationNative') is not None:
-            raise RuntimeError('Direct colour cache is separate from old whole-corpus/continuation acceptance')
         cache_root = canonical(inputs['colourCacheRoot'])
         cache_path = pinned(inputs['colourCache'])
         if (cache_root.is_relative_to(game) or output.is_relative_to(cache_root)

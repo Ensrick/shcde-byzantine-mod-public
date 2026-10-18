@@ -481,6 +481,29 @@ def continuation_native_reader(source_root, source_bindings, *, expected_fresh_a
         yield reader
 
 
+def check_proof_composition(mapping, native_binding, continuation_binding, cache_binding):
+    """Allow independent cache/native proofs only for disjoint original pages."""
+    cache_rows = [row for row in mapping['files'] if row.get('colourCache') is not None]
+    native_rows = [row for row in mapping['files'] if row.get('corpusRepair') is not None]
+    if continuation_binding is not None and (native_binding is not None
+            or cache_binding is not None or mapping.get('colourCache') is not None or cache_rows):
+        raise RuntimeError('Typed continuation is mutually exclusive with colour cache and ordinary native evidence')
+    if any('colourCache' in row and 'corpusRepair' in row for row in mapping['files']):
+        raise RuntimeError('One page cannot carry both colour-cache and native-repair proof classes')
+    if any('codecException' in row and ('colourCache' in row or 'corpusRepair' in row)
+           for row in mapping['files']):
+        raise RuntimeError('Cache/native repair cannot carry a second codec proof class')
+    if native_rows and native_binding is None and continuation_binding is None:
+        raise RuntimeError('Native-repair rows require their explicit release index before cache replay')
+    if native_binding is not None and not native_rows:
+        raise RuntimeError('Ordinary native evidence requires native-repair rows before cache replay')
+    for key in ('source', 'target', 'oldSHA256'):
+        cached = {row[key].casefold() for row in cache_rows}
+        native = {row[key].casefold() for row in native_rows}
+        if cached & native:
+            raise RuntimeError('Colour-cache and native-repair pages overlap in ' + key)
+
+
 def check_assets(stage, plan, baseline):
     if plan.get('schema') != 'troop_dds_install_plan/1' or plan.get('promotable') is not True:
         raise RuntimeError('A committed promotable DDS plan is required')
@@ -551,16 +574,15 @@ def check_assets(stage, plan, baseline):
     native_binding = plan['evidence'].get('corpusNative')
     continuation_binding = plan['evidence'].get('corpusContinuationNative')
     cache_binding = plan['evidence'].get('colourCache')
+    check_proof_composition(mapping, native_binding, continuation_binding, cache_binding)
     if native_binding is not None and continuation_binding is not None:
         raise RuntimeError('Ordinary and typed continuation evidence are mutually exclusive')
     native_groups, native_files = {}, set()
     native_results = {}
     cache_results, cache_files = {}, set()
     if cache_binding is not None or mapping.get('colourCache') is not None:
-        if (cache_binding != mapping.get('colourCache') or cache_binding is None
-                or native_binding is not None or continuation_binding is not None
-                or any(row.get('corpusRepair') is not None for row in mapping['files'])):
-            raise RuntimeError('Direct colour cache cannot inherit old corpus/continuation acceptance')
+        if cache_binding != mapping.get('colourCache') or cache_binding is None:
+            raise RuntimeError('Colour cache requires its exact independently replayed index binding')
         relative = REL + '/release/colour_cache.py'
         if relative not in plan['sourceBindings']:
             raise RuntimeError('Colour cache requires its exact committed adapter source')

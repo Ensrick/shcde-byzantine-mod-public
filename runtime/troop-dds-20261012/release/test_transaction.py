@@ -1321,17 +1321,216 @@ def adapter_portable_path_checks(args):
     print('PASS:11 focused real adapter-consumer cases; actual Windows33 receipt/source hashes; no art/native/game')
 
 
+def proof_composition_checks(output, original_reader=None):
+    """Real admission/dispatch and tiny-file guards; proof readers are named stubs."""
+    out = Path(output).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    game, stage, base, rows, protected, plan, mapping = fixture(out, 1)
+    cache_item = mapping['files'][0]
+    cache_item['role'] = 'colour'
+    cache_item['colourCache'] = {'sourceSHA256': cache_item['oldSHA256'], 'proofSHA256': 'c' * 64}
+    native_item = copy.deepcopy(cache_item)
+    native_item.pop('colourCache')
+    native_item.update(source=cache_item['source'].replace('page0.png', 'page1.png'),
+                       target=cache_item['target'].replace('page0.dds', 'page1.dds'), role='white-companion')
+    # These bytes exercise hashes/headers, never compression or image fidelity.
+    native_png = png() + b'Nondeployable native composition fixture'
+    put(game, native_item['source'], native_png)
+    put(base / 'art', native_item['source'], native_png)
+    put(stage / 'bundle', native_item['target'], dds()[:-1] + b'\1')
+    native_item.update(oldSHA256=t.sha(base / 'art' / native_item['source']),
+                       newSHA256=t.sha(stage / 'bundle' / native_item['target']))
+    native_item['corpusRepair'] = {'proof': 'jobs/' + native_item['oldSHA256'] + '/receipt.json',
+        'proofSHA256': 'd' * 64, 'sourceSHA256': native_item['oldSHA256']}
+    mapping['files'].append(native_item)
+    art = t.read(base / 'art-inventory.json')
+    art[native_item['source']] = {'sha256': native_item['oldSHA256'], 'bytes': len(native_png), 'width': 4, 'height': 4}
+    t.write(base / 'art-inventory.json', art)
+    protected[native_item['source']] = native_item['oldSHA256']
+    t.write(base / 'protected-inventory.json', protected)
+    index = t.read(base / 'index.json')
+    index.update(artInventorySHA256=t.sha(base / 'art-inventory.json'),
+                 protectedInventorySHA256=t.sha(base / 'protected-inventory.json'))
+    t.write(base / 'index.json', index)
+    plan['baselineIndexSHA256'] = t.sha(base / 'index.json')
+    census = t.read(stage / 'src' / t.REL / 'design/ASSET_CENSUS.json')
+    census.update(baselineIndexSha256=plan['baselineIndexSHA256'], assets=[
+        {'path': item['source'], 'role': item['role'], 'sha256': item['oldSHA256'], 'fractionalAlphaPixels': 1}
+        for item in mapping['files']])
+    t.write(stage / 'src' / t.REL / 'design/ASSET_CENSUS.json', census)
+    registry = t.read(stage / 'src' / t.REL / 'design/MANIFEST_REGISTRY_AUDIT.json')
+    registry['baselineIndexSha256'] = plan['baselineIndexSHA256']
+    t.write(stage / 'src' / t.REL / 'design/MANIFEST_REGISTRY_AUDIT.json', registry)
+    for field, relative in (('colourCache', 'evidence/codec/cache/index.json'),
+                            ('corpusNative', 'evidence/codec/native/index.json')):
+        path = put(stage, relative, ('Named nondeployable ' + field + ' reader boundary').encode())
+        plan['evidence'][field] = {'source': relative, 'sha256': t.sha(path), 'bytes': path.stat().st_size}
+    mapping['colourCache'] = plan['evidence']['colourCache']
+    t.write(stage / 'mapping.json', mapping)
+    plan['conversionMapping']['sha256'] = t.sha(stage / 'mapping.json')
+    plan['evidence']['conversion'] = copy.deepcopy(plan['conversionMapping'])
+    rows += [{'kind': 'archive', 'target': native_item['source'], 'before': native_item['oldSHA256'], 'after': None, 'source': None},
+             {'kind': 'add', 'target': native_item['target'], 'before': None, 'after': native_item['newSHA256'], 'source': native_item['target']}]
+    plan['operations'] = sorted(rows, key=lambda row: row['target'])
+    plan['operationsSHA256'] = t.digest(plan['operations'])
+    for name in ('colour_cache.py', 'corpus_native_guard.py'):
+        relative = t.REL + '/release/' + name
+        path = put(stage / 'src', relative, b'Named proof-reader stub; never executed')
+        plan['sourceBindings'][relative] = {'blobSHA256': t.sha(path), 'exportSHA256': t.sha(path)}
+    measurement = t.read(stage / plan['evidence']['measurement']['source'])
+    measurement['totals'].update(baseline_index_sha256=plan['baselineIndexSHA256'],
+        mapping_sha256=plan['conversionMapping']['sha256'], files=2,
+        source_png_disk_bytes=sum(art[item['source']]['bytes'] for item in mapping['files']),
+        candidate_dds_disk_bytes=328, compressed_base_level_bytes_if_all_mapped_pages_loaded=32)
+    t.write(stage / plan['evidence']['measurement']['source'], measurement)
+    plan['evidence']['measurement']['sha256'] = t.sha(stage / plan['evidence']['measurement']['source'])
+    proof = t.read(stage / plan['evidence']['measurementProof']['source'])
+    proof.update(mappingSHA256=plan['conversionMapping']['sha256'],
+        measurementSHA256=plan['evidence']['measurement']['sha256'], files=[
+            {'source': item['source'], 'target': item['target'], 'original': item['oldSHA256'], 'candidate': item['newSHA256']}
+            for item in mapping['files']])
+    t.write(stage / plan['evidence']['measurementProof']['source'], proof)
+    plan['evidence']['measurementProof'].update(sha256=t.sha(stage / plan['evidence']['measurementProof']['source']),
+        bytes=(stage / plan['evidence']['measurementProof']['source']).stat().st_size)
+    calls, checks = [], []
+    failure = None
+
+    class CacheBoundary:
+        def verify(self, actual_stage, actual_base, actual_mapping, binding):
+            calls.append('cache.verify')
+            assert (actual_stage, actual_base, actual_mapping, binding) == (stage, base, mapping, plan['evidence']['colourCache'])
+            if failure == 'cache.verify': raise RuntimeError('Named cache reader failure')
+            return {cache_item['oldSHA256']: {'fixtureOnly': True}}
+
+        def collect(self, actual_stage, binding, actual_mapping):
+            calls.append('cache.collect')
+            assert (actual_stage, binding, actual_mapping) == (stage, plan['evidence']['colourCache'], mapping)
+            return {binding['source']: {'path': stage / binding['source'], 'sha256': binding['sha256']}}
+
+    class NativeBoundary:
+        def aggregate(self, actual_stage, binding, actual_mapping, mapping_sha):
+            calls.append('native.aggregate')
+            assert (actual_stage, binding, actual_mapping, mapping_sha) == (stage, plan['evidence']['corpusNative'], mapping, plan['conversionMapping']['sha256'])
+            if failure == 'native.aggregate': raise RuntimeError('Named native aggregate failure')
+            return {native_item['oldSHA256']: {'item': native_item, 'binding': binding}}, {binding['source']}
+
+        def verify_package(self, actual_stage, actual_base, item, gates, binding):
+            calls.append('native.verify_package')
+            assert (actual_stage, actual_base, item, gates, binding) == (stage, base, native_item, mapping['gateSettings'], plan['evidence']['corpusNative'])
+            if failure == 'native.verify_package': raise RuntimeError('Named native package failure')
+            return {'fixtureOnly': True}
+
+    @contextlib.contextmanager
+    def cache_reader(path, expected):
+        assert expected == t.sha(path)
+        yield CacheBoundary()
+
+    @contextlib.contextmanager
+    def native_reader(path, expected):
+        assert expected == t.sha(path)
+        yield NativeBoundary()
+
+    def exercise(module, actual_plan=plan):
+        with contextlib.ExitStack() as boundaries:
+            boundaries.enter_context(patch.object(module, 'colour_cache_reader', cache_reader))
+            boundaries.enter_context(patch.object(module, 'corpus_native_reader', native_reader))
+            # Orthogonal receipt suites stay in the full transaction tests.
+            for name in ('check_conversion_reports', 'check_mask_channels', 'check_loader_evidence'):
+                boundaries.enter_context(patch.object(module, name, lambda *args: None))
+            boundaries.enter_context(patch.object(module, 'check_same_host_measurement', fixture_same_host_measurement))
+            return module.check_assets(stage, actual_plan, base)
+
+    if original_reader:
+        original_path = Path(original_reader).resolve(strict=True)
+        original_sha = t.sha(original_path)
+        original_spec = importlib.util.spec_from_file_location('proof_composition_original', original_path)
+        original = importlib.util.module_from_spec(original_spec)
+        original_spec.loader.exec_module(original)
+        refused(lambda: exercise(original), 'Direct colour cache cannot inherit old corpus/continuation acceptance')
+        assert calls == [] and t.sha(original_path) == original_sha
+        checks.append('Actual old check_assets rejects disjoint cache/native before either reader: expected RED')
+    exercise(t)
+    assert calls == ['cache.verify', 'cache.collect', 'native.aggregate', 'native.verify_package']
+    checks.append('Actual check_assets invokes both independent proof readers and only native row package dispatch: GREEN')
+    calls.clear()
+    bad = copy.deepcopy(plan); bad['evidence'].pop('corpusNative')
+    refused(lambda: exercise(t, bad), 'explicit release index before cache replay')
+    assert calls == []
+    checks.append('Missing native index refused before either proof reader executes')
+    for key in ('source', 'target', 'oldSHA256'):
+        bad = copy.deepcopy(mapping)
+        bad['files'][1][key] = bad['files'][0][key].swapcase()
+        refused(lambda: t.check_proof_composition(bad, plan['evidence']['corpusNative'], None, mapping['colourCache']), 'overlap in ' + key)
+        checks.append('Case-insensitive cross-partition ' + key + ' overlap refused')
+    for row_number, key in ((0, 'corpusRepair'), (1, 'colourCache')):
+        for value in (None, {'fixtureOnly': True}):
+            bad = copy.deepcopy(mapping); bad['files'][row_number][key] = value
+            refused(lambda: t.check_proof_composition(bad, plan['evidence']['corpusNative'], None, mapping['colourCache']), 'both colour-cache and native-repair')
+            checks.append('Dual proof key ' + key + ' including null refused')
+    for row_number in (0, 1):
+        for value in (None, {'fixtureOnly': True}):
+            bad = copy.deepcopy(mapping); bad['files'][row_number]['codecException'] = value
+            refused(lambda: t.check_proof_composition(bad, plan['evidence']['corpusNative'], None, mapping['colourCache']), 'second codec proof class')
+            checks.append('Cache/native row codec proof key including null refused')
+    native_only = {'files': [copy.deepcopy(native_item)]}
+    cache_only = {'files': [copy.deepcopy(cache_item)], 'colourCache': mapping['colourCache']}
+    for actual_mapping, native_binding, cache_binding in ((mapping, plan['evidence']['corpusNative'], mapping['colourCache']),
+            (cache_only, None, mapping['colourCache']), (native_only, plan['evidence']['corpusNative'], None)):
+        refused(lambda: t.check_proof_composition(actual_mapping, native_binding, {'fixtureOnly': True}, cache_binding), 'mutually exclusive')
+        checks.append('Continuation combination refused')
+    t.check_proof_composition(cache_only, None, None, mapping['colourCache'])
+    t.check_proof_composition(native_only, plan['evidence']['corpusNative'], None, None)
+    t.check_proof_composition(native_only, None, {'fixtureOnly': True}, None)
+    checks.append('Existing cache-only, ordinary-native-only and typed-continuation-only partitions retained')
+    refused(lambda: t.check_proof_composition(cache_only, plan['evidence']['corpusNative'], None, mapping['colourCache']),
+            'requires native-repair rows before cache replay')
+    checks.append('Unexpected native index without repaired rows refused before replay')
+    for bad_binding in (None, dict(plan['evidence']['colourCache'], sha256='f' * 64)):
+        bad = copy.deepcopy(plan)
+        if bad_binding is None: bad['evidence'].pop('colourCache')
+        else: bad['evidence']['colourCache'] = bad_binding
+        refused(lambda: exercise(t, bad), 'exact independently replayed index binding')
+        checks.append('Missing or mismatched exact cache index refused')
+    for name, marker in (('colour_cache.py', 'exact committed adapter source'), ('corpus_native_guard.py', 'committed generic consumer source')):
+        bad = copy.deepcopy(plan); bad['sourceBindings'].pop(t.REL + '/release/' + name)
+        refused(lambda: exercise(t, bad), marker)
+        checks.append('Missing committed proof-reader source refused: ' + name)
+    for failure, marker in (('cache.verify', 'Named cache reader failure'),
+                            ('native.aggregate', 'Named native aggregate failure'),
+                            ('native.verify_package', 'Named native package failure')):
+        refused(lambda: exercise(t), marker)
+        checks.append('Independent reader failure propagates: ' + failure)
+    failure = None
+    put(stage, 'evidence/codec/undeclared.bin', b'Nondeployable extra proof file')
+    refused(lambda: exercise(t), 'Codec evidence contains undeclared/missing files')
+    checks.append('Real codec evidence union rejects undeclared file')
+    report = {'schema': 'troop_dds_transaction_tests/1', 'result': 'PASS', 'fixtureCases': 1,
+        'groups': checks, 'inputs': {name: t.sha(Path(__file__).with_name(name)) for name in
+            ('transaction.py', 'build_plan.py', 'test_transaction.py')},
+        'boundaries': ['Cache/native proof readers and orthogonal receipt consumers are explicitly named stubs',
+            'Actual partition, per-row dispatch, mapping/operations, tiny-file hashes, DDS headers and codec-file membership run',
+            'No real cache49/native4 proof, compression quality, worker, game, native or installation acceptance'],
+        'realMeasurementAccepted': False, 'realArtApproval': False, 'nativeOrRenderAccepted': False, 'realGameWrites': False}
+    t.write(out / 'tests.json', report)
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--canonical-headers', action='store_true')
     ap.add_argument('--adapter-portable-paths', action='store_true')
+    ap.add_argument('--proof-composition', action='store_true')
     for name in ('adapter-receipt', 'adapter-receipt-sha', 'adapter-source-export',
                  'adapter-source-export-receipt', 'adapter-source-export-receipt-sha'):
         ap.add_argument('--' + name)
     for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha', 'mask-shader-proof'):
         ap.add_argument('--' + name)
     a = ap.parse_args()
+    if a.proof_composition:
+        report = proof_composition_checks(a.out, a.original_reader)
+        print('PASS: ' + str(len(report['groups'])) + ' focused disjoint-proof controls; named proof-reader boundaries')
+        return
     if a.adapter_portable_paths:
         adapter_portable_path_checks(a)
         return
@@ -1351,6 +1550,9 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
               ('transaction.py', 'build_plan.py', 'test_transaction.py')}
     results = []
     number = 0
+    composition = proof_composition_checks(out / 'proof-composition')
+    results.append('Disjoint cache/native composition and overlap/continuation/failure controls: PASS ('
+                   + str(len(composition['groups'])) + ' focused named-reader controls)')
 
     def next_fixture():
         nonlocal number
@@ -1792,6 +1994,11 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
     t.write(case / 'inputs.json', inputs)
     refused(lambda: real_measurement_artifacts(inputs, game, case / 'unused-real-measurement-stage'),
             'Exact same-host actual measurement proof required')
+    with patch.object(builder.t, 'check_proof_composition', side_effect=RuntimeError('Named builder composition admission boundary')):
+        refused(lambda: builder.prepare(private_repo, case / 'inputs.json', case / 'rejected-composition-boundary'),
+                'Named builder composition admission boundary')
+    assert not (case / 'rejected-composition-boundary').exists()
+    results.append('Actual committed plan builder calls shared composition admission before creating stage: PASS')
     candidate = builder.prepare(private_repo, case / 'inputs.json', case / 'copy-stage')
     t.check_assets(case / 'copy-stage', candidate, base)
     assert t.read(case / 'copy-stage/build-state.json')['state'] == 'COMPLETE'
