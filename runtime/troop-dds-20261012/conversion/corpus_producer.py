@@ -788,7 +788,7 @@ def preflight(args):
     require(dependencies['inventorySHA256'] == recipe['dependencyInventorySHA256'], 'Actual decoder inventory differs')
     require({str(lexical(r['path'])): r['sha256'] for r in dependency_files}
             == {path: value['sha256'] for path, value in dependencies['files'].items()}, 'Declared decoder inventory incomplete')
-    quality, settings, gate_sha = selector.load_quality(source_paths['quality.py'])
+    quality, settings, gate_sha = selector.load_quality(source_paths['quality.py'], named.get('maskPolicySource'))
     sys.modules['quality'] = quality  # pipeline's import is the same verified source module.
     pipeline = load_module(source_paths['pipeline.py'], 'corpus_pipeline_bound')
     codec = load_module(source_paths['block_codec.py'], 'corpus_codec_bound')

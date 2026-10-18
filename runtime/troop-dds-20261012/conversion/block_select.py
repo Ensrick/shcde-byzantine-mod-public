@@ -23,6 +23,8 @@ from PIL import Image
 
 BASELINE_SHA = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
 QUALITY_SHA = '325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492'
+CURRENT_QUALITY_SHA = '6795a66d07d0545da7de1dbc68f2117976b6260a70ce3f0c913bb597c60fe0b1'
+CURRENT_MASK_POLICY_SHA = '161ba8f3f42b999c1faae6159e06b560911088724f626a3e75036a6b155f7a1a'
 ENCODER_SHA = '563d9eca9882207438fe9bf39a03802c987692360da86f1aacab361f40ba904c'
 FRAME_HEADER = 'slot\talt\tpage\tx\ty\tw\th\tpivot_x\tpivot_y\tppu'
 POLICY = {'schema': 'troop_dds_official_bc7_block_selection/1',
@@ -217,18 +219,46 @@ def match_layout(header,width,height,common_header,physical_w,physical_h):
         raise ValueError('Official candidate headers/layouts differ')
 
 
-def load_quality(path):
-    if sha(path) != QUALITY_SHA:
-        raise ValueError('Requires exact frozen production quality source')
+def load_quality(path, current_policy=None):
     path=lexical_path(path)
+    observed = sha(path)
+    if observed not in (QUALITY_SHA, CURRENT_QUALITY_SHA):
+        raise ValueError('Requires exact frozen production quality source')
+    current = observed == CURRENT_QUALITY_SHA
+    if current:
+        if current_policy is None or lexical_path(current_policy) != path.with_name('mask_policy.py'):
+            raise ValueError('Current quality requires its explicitly bound sibling mask policy')
+        policy_path = lexical_path(current_policy)
+        policy_raw, quality_raw = policy_path.read_bytes(), path.read_bytes()
+        if (len(policy_raw) != 5217 or hashlib.sha256(policy_raw).hexdigest() != CURRENT_MASK_POLICY_SHA
+                or hashlib.sha256(quality_raw).hexdigest() != CURRENT_QUALITY_SHA):
+            raise ValueError('Current quality or mask policy captured source differs')
+        loaded = sys.modules.get('mask_policy')
+        if loaded is not None and (not isinstance(getattr(loaded, '__file__', None), str)
+                                   or lexical_path(loaded.__file__) != policy_path):
+            raise ValueError('Preloaded mask policy origin differs from the bound sibling')
+        policy_spec = importlib.util.spec_from_file_location('mask_policy', policy_path)
+        policy_module = importlib.util.module_from_spec(policy_spec)
+        exec(compile(policy_raw, str(policy_path), 'exec'), policy_module.__dict__)
+        sys.modules['mask_policy'] = policy_module
     spec = importlib.util.spec_from_file_location('frozen_dds_quality', path)
     module = importlib.util.module_from_spec(spec)
     previous=sys.dont_write_bytecode
     try:
         sys.dont_write_bytecode=True
-        spec.loader.exec_module(module)
+        if current:
+            exec(compile(quality_raw, str(path), 'exec'), module.__dict__)
+        else:
+            spec.loader.exec_module(module)
     finally:
         sys.dont_write_bytecode=previous
+    if current:
+        if (sys.modules.get('mask_policy') is not policy_module
+                or module.CUTOFFS is not policy_module.CUTOFFS
+                or module.MASK_POLICY is not policy_module.MASK_POLICY
+                or lexical_path(policy_module.__file__) != policy_path
+                or policy_path.read_bytes() != policy_raw or path.read_bytes() != quality_raw):
+            raise ValueError('Current quality or mask policy source/origin changed during load')
     settings = {'schema': 'troop_dds_frame_gate/1', 'limits': module.LIMITS,
                 'coverageAlpha': 128, 'opaqueOriginalAlpha': 224,
                 'erasedDecodedAlpha': 160, 'clearHaloAlpha': 64}

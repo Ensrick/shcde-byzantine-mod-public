@@ -21,7 +21,7 @@ MAPPING_SCHEMA = "troop_dds_conversion/1"
 COHORTS_SHA = "bb302e1e7b39fd74c09fdb31b136e04da993d7f712a6b6c5243df2b4bf8c9693"
 CONTRACTS = {
     "codec": "e78316766594da52ed9b393b234e15fdb96494936541b1cb107801930fa6850f",
-    "quality_source": "325b16559ba9a57d33f0f078b1391afbe42e03c28a5742ee888d3def029fa492",
+    "quality_source": "6795a66d07d0545da7de1dbc68f2117976b6260a70ce3f0c913bb597c60fe0b1",
     "gate_settings": "5e218c49d970e7aee298c7443ffbb0bbec5ebc7d56e5224353a72634db6843c3",
     "mask_channels_source": "102f366f88627ef72260ef2644f53e3f5de347a8f4fa7be6cbf9af490903e1f3",
     "official_encoder": "563d9eca9882207438fe9bf39a03802c987692360da86f1aacab361f40ba904c",
