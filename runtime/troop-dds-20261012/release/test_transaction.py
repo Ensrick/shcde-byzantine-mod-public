@@ -1515,6 +1515,110 @@ def proof_composition_checks(output, original_reader=None):
     return report
 
 
+def admission_context_digest_checks(stage, base, rows, plan):
+    """Tiny real loader/entrypoint consumers; current-stack authentication is a unit stub.
+
+    The separate actual SourceM controls exercise the unmodified authentication
+    helper and captured native files. These default-suite cases prove selection,
+    refusal propagation and digest spelling without installing or loading code.
+    """
+    aggregate = t.bound_receipt(stage, plan['evidence']['loader'])
+    transform = t.bound_receipt(stage, aggregate['transform'])
+    adapter = t.bound_receipt(stage, aggregate['adapter'])
+    stack = t.read(base / 'executable-stack.json')
+    dll_rows = {r['target']: r for r in rows if Path(r['target']).suffix == '.dll'}
+    se = 'BepInEx/plugins/000shcdese/SHCDESE.dll'
+    selected = dict(stack, **{se: 'a' * 64})
+    current_path = str(stage.parent / 'unit-current-stack')
+    binding = {'indexSHA256': 'b' * 64, 'schema': 'troop_dds_installation_stack_baseline/1',
+               'originalArtBaselineIndexSHA256': plan['baselineIndexSHA256'],
+               'reviewedAuthorizationSHA256': 'c' * 64}
+    cases = []
+
+    def evidence(relative, value):
+        t.write(stage / relative, value)
+        return {'source': relative, 'sha256': t.sha(stage / relative)}
+
+    def loader_case(label, current=True, wrong_se=False, missing_path=False,
+                    wrong_index=False, wrong_authorization=False, refusal=None):
+        local, release, ad, build = map(copy.deepcopy, (plan, aggregate, adapter, transform))
+        if current:
+            local['installationStackBaseline'] = copy.deepcopy(binding)
+            if wrong_index:
+                local['installationStackBaseline']['indexSHA256'] = '0' * 64
+            if wrong_authorization:
+                local['installationStackBaseline']['reviewedAuthorizationSHA256'] = '0' * 64
+            release['installationStackBaseline'] = copy.deepcopy(local['installationStackBaseline'])
+            build['originalArtBaseline'] = {'indexSHA256': local['baselineIndexSHA256']}
+            build['installationStackBaseline'] = dict(local['installationStackBaseline'], path=current_path)
+            if missing_path:
+                del build['installationStackBaseline']['path']
+            ad['stack']['se_sha256'] = stack[se] if wrong_se else selected[se]
+        elif wrong_se:
+            ad['stack']['se_sha256'] = selected[se]
+        release['transform'] = evidence('evidence/admission-transform.json', build)
+        release['adapter'] = evidence('evidence/admission-adapter.json', ad)
+        local['evidence']['loader'] = evidence('evidence/admission-loader.json', release)
+
+        def authenticated_context(actual_stage, actual_plan, original, selected_path, expected):
+            if (actual_stage != stage or original != base or selected_path != current_path
+                    or expected != binding['indexSHA256']
+                    or actual_plan['installationStackBaseline'] != binding):
+                raise RuntimeError('Unit current-stack authentication refused')
+            return stage.parent / 'unit-current-stack', {}, selected
+
+        with patch.object(t, 'installation_context', side_effect=authenticated_context) as context:
+            action = lambda: t.check_loader_evidence(stage, local, dll_rows, stack, base, {})
+            if refusal:
+                refused(action, refusal)
+            else:
+                action()
+            if current:
+                context.assert_called_once()
+            else:
+                context.assert_not_called()
+        cases.append(label)
+
+    loader_case('current-authenticated-selection')
+    loader_case('current-old-SE-refused', wrong_se=True,
+                refusal='Actual loader adapter checks/boundaries')
+    loader_case('current-missing-path-refused', missing_path=True,
+                refusal='Unit current-stack authentication refused')
+    loader_case('current-wrong-index-refused', wrong_index=True,
+                refusal='Unit current-stack authentication refused')
+    loader_case('current-wrong-authorization-refused', wrong_authorization=True,
+                refusal='Unit current-stack authentication refused')
+    loader_case('legacy-original-stack-fallback', current=False)
+    loader_case('legacy-unplanned-new-SE-refused', current=False, wrong_se=True,
+                refusal='Actual loader adapter checks/boundaries')
+
+    original_entries = t.bound_receipt(stage, aggregate['entrypoints'])
+    run = original_entries['runs'][0]
+    report_path = t.secure(stage, aggregate['entrypoints']['source']).parent / run['report']
+    original_report = t.read(report_path)
+    fingerprint = run['input_sha256']
+    assert fingerprint.upper() != fingerprint
+    for label, value, accepted in (
+            ('uppercase', fingerprint.upper(), True), ('lowercase', fingerprint, True),
+            ('wrong-digest', '0' * 64, False), ('nonhex', 'z' * 64, False),
+            ('short', fingerprint[:-1], False), ('long', fingerprint + '0', False),
+            ('null', None, False), ('integer', 7, False), ('boolean', False, False),
+            ('object', {}, False), ('array', [], False)):
+        report, entries = copy.deepcopy(original_report), copy.deepcopy(original_entries)
+        report['inputSha256'] = value
+        t.write(report_path, report)
+        entries['runs'][0]['report_sha256'] = t.sha(report_path)
+        entry_binding = evidence('evidence/entrypoints/admission-receipt.json', entries)
+        action = lambda: t.check_entrypoint_evidence(stage, plan, entry_binding, dll_rows)
+        if accepted:
+            action()
+        else:
+            refused(action, 'Actual production entrypoint detailed fixture failed or boundary differs')
+        cases.append('detail-SHA64-' + label)
+    return {'cases': cases, 'count': len(cases),
+            'boundary': 'Only unit installation_context is stubbed; synthetic tiny receipts are explicitly nondeployable.'}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
@@ -1558,6 +1662,11 @@ def transaction_fixture_checks(a, boundaries, real_measurement):
         nonlocal number
         number += 1
         return fixture(out, number)
+
+    game, stage, base, rows, original, plan, mapping = next_fixture()
+    admission = admission_context_digest_checks(stage, base, rows, plan)
+    results.append('Adapter current-stack selection and strict CLR SHA64 spelling: PASS ('
+                   + str(admission['count']) + ' controls; explicit unit authentication boundary)')
 
     game, stage, base, rows, original, plan, mapping = next_fixture()
     measurement = t.read(stage / plan['evidence']['measurement']['source'])

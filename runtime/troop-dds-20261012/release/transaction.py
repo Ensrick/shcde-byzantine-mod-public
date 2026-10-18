@@ -2021,6 +2021,13 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
                     or scope.get('originalStaticInitializersAndNativeHooksPreserved') is not True
                     or scope.get('exactInjectedAndReusedSourceVerified') is not True):
                 raise RuntimeError('Provider transform scope differs from exact reviewed candidate')
+    adapter_stack = stack
+    if plan.get('installationStackBaseline') is not None:
+        context_build = build if kind == 'owning-source' else transform
+        current_context = context_build.get('installationStackBaseline', {})
+        _, _, adapter_stack = installation_context(
+            stage, plan, baseline, current_context.get('path'),
+            plan['installationStackBaseline'].get('indexSHA256'))
     adapter = (source_build_bound_receipt(stage, aggregate['adapter']) if kind == 'owning-source'
                else bound_receipt(stage, aggregate['adapter']))
     if (adapter.get('schema') != 'troop_dds_loader_checks/1' or adapter.get('passed') is not True
@@ -2028,7 +2035,7 @@ def check_loader_evidence(stage, plan, by_target, stack, baseline, art):
             or adapter.get('exact_se_reference_compile') is not True
             or adapter.get('source_adapter_fixture') is not True
             or adapter.get('installed_transform_coverage') is not False
-            or adapter.get('stack', {}).get('se_sha256') != stack['BepInEx/plugins/000shcdese/SHCDESE.dll']):
+            or adapter.get('stack', {}).get('se_sha256') != adapter_stack['BepInEx/plugins/000shcdese/SHCDESE.dll']):
         raise RuntimeError('Actual loader adapter checks/boundaries failed or changed')
     expected_adapter = {p[len(REL + '/loader/'):] for p in plan['sourceBindings'] if p.startswith(REL + '/loader/')}
     adapter_inputs = adapter.get('inputs')
@@ -2102,7 +2109,9 @@ def check_entrypoint_evidence(stage, plan, binding, dll_rows):
         if (entry.get('schema') != ('troop_dds_owning_source_entrypoint_clr_fixture/1' if loader_build_kind(plan) == 'owning-source' else 'troop_dds_actual_entrypoint_clr_fixture/1')
                 or entry.get('provider') != run['provider'] or entry.get('passed') is not True
                 or entry.get('candidate') is not green or entry.get('expectedRed') is not (not green)
-                or entry.get('inputSha256') != fingerprint
+                or type(entry.get('inputSha256')) is not str
+                or re.fullmatch('[0-9A-Fa-f]{64}', entry['inputSha256']) is None
+                or entry['inputSha256'].lower() != fingerprint
                 or entry.get('fixtureHostPlatform', {}).get('CapturedPlatformAssembliesLoaded') is not False
                 or any(entry.get(k) is not False for k in ('loaderBodyReplacedByFixture', 'parserBodyReplacedByFixture',
                            'getterBodyReplacedByFixture', 'previewReleaseBodyReplacedByFixture'))
