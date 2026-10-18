@@ -1568,7 +1568,7 @@ def admission_context_digest_checks(stage, base, rows, plan):
             return stage.parent / 'unit-current-stack', {}, selected
 
         with patch.object(t, 'installation_context', side_effect=authenticated_context) as context:
-            action = lambda: t.check_loader_evidence(stage, local, dll_rows, stack, base, t.read(base / 'art-inventory.json'))
+            action = lambda: t.check_loader_evidence(stage, local, {r['target']: r for r in rows}, stack, base, t.read(base / 'art-inventory.json'))
             if refusal:
                 refused(action, refusal)
             else:
