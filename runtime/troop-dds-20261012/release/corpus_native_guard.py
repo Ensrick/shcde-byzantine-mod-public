@@ -1477,6 +1477,107 @@ def resource_package_closure(evidence, recipe, initial, final, proof, *, source_
     return resource
 
 
+def _mask_diagnostic_metric(value, maximum_samples):
+    if not isinstance(value, dict) or set(value) != {'samples', 'mae', 'p99', 'max'}:
+        raise ValueError('Malformed recorded channel metric')
+    samples = value['samples']
+    if type(samples) is not int or samples < 0 or samples > maximum_samples:
+        raise ValueError('Recorded channel sample count is outside its original rectangle')
+    for key in ('mae', 'p99', 'max'):
+        number = value[key]
+        if type(number) not in (int, float) or not math.isfinite(number) or not 0 <= number <= 255:
+            raise ValueError('Invalid recorded channel error')
+    if value['p99'] > value['max'] or value['mae'] > value['max']:
+        raise ValueError('Recorded percentile/mean exceeds the maximum')
+    if samples == 0 and any(value[k] != 0 for k in ('mae', 'p99', 'max')):
+        raise ValueError('A zero-sample metric contains errors')
+    return value
+
+
+def _canonical_corpus_supplemental(evidence, final, supplemental, proof):
+    """Required physical-stage closure; never a prestage constructor permission."""
+    require(evidence.bundle_root is not None and evidence.bundle_root.name == 'bundle' and evidence.bundle_root.is_dir(),
+            'Canonical corpus closure requires actual physical stage/bundle')
+    with t.canonical_mask_reader(evidence.bundle_root.parent, final) as selected:
+        require(selected is not None, 'Complete canonical mask context required')
+        module, binding = selected
+        require(supplemental['schema'] == 'troop_dds_corpus_supplemental_gate/2' and supplemental['passed'] is True
+                and supplemental['failures'] == [] and supplemental['liveAcceptance'] == 'PENDING'
+                and supplemental['gateSettingsSHA256'] == proof['gateSettingsSHA256']
+                and all(supplemental[k] == binding[k] for k in ('policy', 'policySource', 'shaderProof'))
+                and final['encoderEnvironment']['maskPolicy'] == binding
+                and supplemental['unreadChannelsDiagnosticOnly'] == ['blue', 'alpha'] and supplemental['rawMaskAlphaDiagnosticOnly'] is True
+                and supplemental['thresholds'] == {'visibleWeightedRG': {'mae': 3.0, 'p99': 24}}, 'Current supplemental policy/source/shader/verdict differs')
+        masks = {}
+        for row in final['files']:
+            if row['role'] == 'mask':
+                module.require_encoding(row, binding)
+                require(row.get('corpusRepair') is None and row.get('codecException') is None, 'Canonical masks cannot inherit legacy repair acceptance')
+                masks.setdefault((row['oldSHA256'], row['newSHA256']), []).append(row)
+        visits, legacy_ba = 0, 0
+        for filename, fingerprint in supplemental['frameReports'].items():
+            require(filename in ('frame-quality.jsonl', 'standing-frame-quality.jsonl'), 'unknown final report')
+            _, path = evidence.output(filename, fingerprint)
+            for row in lines(path, maximum=8 * 1024 ** 3):
+                require(row['passed'] is True and row['failures'] == [], 'final original frame gate RED')
+                require(row.get('maskPolicySchema') == binding['policy']['schema'] and row.get('maskUnreadChannelsDiagnosticOnly') == ['blue', 'alpha'], 'current frame mask boundary missing')
+                area = row['alpha']['samples']; require(type(area) is int and area > 0, 'original frame sample area missing')
+                _mask_diagnostic_metric(row['alpha'], area)
+                require(type(row.get('maskVisibleWeighted')) is dict and set(row['maskVisibleWeighted']) == {'redTeamTint', 'greenChop', 'blue', 'alpha'}, 'Exact four mask channels required')
+                cutoffs = row.get('sevenCutoffAlphaCPU')
+                require(type(cutoffs) is dict and set(cutoffs) == {str(value) for value in module.CUTOFFS}, 'Complete seven-cutoff diagnostic domain required')
+                require(all(_mask_diagnostic_metric(value, area)['samples'] == area for value in cutoffs.values()), 'Seven-cutoff diagnostics must cover the full frame area')
+                channels = {k: _mask_diagnostic_metric(row['maskVisibleWeighted'][k], area) for k in ('redTeamTint', 'greenChop', 'blue', 'alpha')}
+                require(len({v['samples'] for v in channels.values()}) == 1, 'mask visible sample coverage differs')
+                for k in ('redTeamTint', 'greenChop'):
+                    require(channels[k]['mae'] <= 3 and channels[k]['p99'] <= 24, 'current mask R/G gate RED')
+                legacy_ba += any(channels[k]['mae'] > 3 or channels[k]['p99'] > 24 for k in ('blue', 'alpha')); visits += 1
+        require(set(supplemental['frameReports']) == {'frame-quality.jsonl', 'standing-frame-quality.jsonl'} and visits == supplemental['frameVisits'], 'supplementary frame coverage differs')
+        _, raw_path = evidence.output('final-mask-raw-alpha.jsonl', supplemental['maskRawAlphaReportSHA256'])
+        observed, legacy_alpha = set(), 0
+        for row in lines(raw_path):
+            key = row['sourceSHA256'], row['candidateSHA256']
+            require(key in masks and key not in observed and row.get('rawAlphaDiagnosticOnly') is True
+                    and row['source'] in {r['source'] for r in masks[key]}, 'diagnostic mask omitted/duplicate/foreign')
+            observed.add(key); area = masks[key][0]['logicalWidth'] * masks[key][0]['logicalHeight']
+            require(set(row['rawAlpha']) == {'allPixels', 'nonzeroSourcePixels'}, 'raw alpha scopes omitted')
+            metrics = {scope: _mask_diagnostic_metric(value, area) for scope, value in row['rawAlpha'].items()}
+            require(metrics['allPixels']['samples'] == area, 'actual logical mask coverage differs')
+            legacy_passed = all(v['max'] <= 64 and v['mae'] <= 2 and v['p99'] <= 24 for v in metrics.values())
+            require(row.get('legacyRawAlphaPassed') is legacy_passed and 'passed' not in row, 'legacy raw alpha verdict relabelled')
+            legacy_alpha += not legacy_passed
+        require(observed == set(masks) and len(observed) == supplemental['uniqueActualMaskDecodes'], 'raw diagnostic mask source/candidate coverage differs')
+        require(supplemental['legacyDiagnostics'] == {'blueAlphaFailedFrameVisits': legacy_ba, 'rawAlphaFailedSourceGroups': legacy_alpha}, 'legacy diagnostic counts differ')
+
+
+def _legacy_corpus_supplemental(evidence, final, supplemental, proof):
+    require(supplemental['schema'] == 'troop_dds_corpus_supplemental_gate/1' and supplemental['passed'] is True
+            and supplemental['failures'] == [] and supplemental['liveAcceptance'] == 'PENDING'
+            and supplemental['gateSettingsSHA256'] == proof['gateSettingsSHA256'], 'supplementary corpus verdict differs')
+    visits = 0
+    for filename, fingerprint in supplemental['frameReports'].items():
+        require(filename in ('frame-quality.jsonl', 'standing-frame-quality.jsonl'), 'unknown final report')
+        _, path = evidence.output(filename, fingerprint)
+        for row in lines(path, maximum=8 * 1024 ** 3):
+            require(row['passed'] is True and row['failures'] == [], 'final original frame gate RED')
+            for channel in ('blue', 'alpha'):
+                metric = row['maskVisibleWeighted'][channel]
+                require(0 <= metric['mae'] <= 3 and 0 <= metric['p99'] <= 24, 'final mask B/A gate RED')
+            visits += 1
+    require(set(supplemental['frameReports']) == {'frame-quality.jsonl', 'standing-frame-quality.jsonl'}
+            and visits == supplemental['frameVisits'], 'supplementary frame coverage differs')
+    _, raw_path = evidence.output('final-mask-raw-alpha.jsonl', supplemental['maskRawAlphaReportSHA256'])
+    masks = {(r['oldSHA256'], r['newSHA256']) for r in final['files'] if r['role'] == 'mask'}
+    observed = set()
+    for row in lines(raw_path):
+        key = row['sourceSHA256'], row['candidateSHA256']
+        require(key in masks and key not in observed and row['passed'] is True, 'raw final mask omitted/duplicate/foreign')
+        observed.add(key)
+        require(set(row['rawAlpha']) == {'allPixels', 'nonzeroSourcePixels'}, 'raw alpha scopes omitted')
+        for metrics in row['rawAlpha'].values():
+            require(0 <= metrics['max'] <= 64 and 0 <= metrics['mae'] <= 2 and 0 <= metrics['p99'] <= 24, 'raw final alpha gate RED')
+    require(observed == masks and len(observed) == supplemental['uniqueActualMaskDecodes'], 'raw mask source/candidate coverage differs')
+
 def corpus_closure(evidence, initial, final, proof):
     """Bind real receipts, complete aliases and raw-alpha reports, not PASS labels."""
     global _corpus_closure_cache
@@ -1520,32 +1621,10 @@ def corpus_closure(evidence, initial, final, proof):
             and corpus['counts']['failed_source_jobs'] == len(repaired_sources)
             and corpus['counts']['affected_alias_paths'] == sum(r['oldSHA256'] in repaired_sources for r in final_rows.values()),
             'complete corpus count differs')
-    require(supplemental['schema'] == 'troop_dds_corpus_supplemental_gate/1' and supplemental['passed'] is True
-            and supplemental['failures'] == [] and supplemental['liveAcceptance'] == 'PENDING'
-            and supplemental['gateSettingsSHA256'] == proof['gateSettingsSHA256'], 'supplementary corpus verdict differs')
-    visits = 0
-    for filename, fingerprint in supplemental['frameReports'].items():
-        require(filename in ('frame-quality.jsonl', 'standing-frame-quality.jsonl'), 'unknown final report')
-        _, path = evidence.output(filename, fingerprint)
-        for row in lines(path, maximum=8 * 1024 ** 3):
-            require(row['passed'] is True and row['failures'] == [], 'final original frame gate RED')
-            for channel in ('blue', 'alpha'):
-                metric = row['maskVisibleWeighted'][channel]
-                require(0 <= metric['mae'] <= 3 and 0 <= metric['p99'] <= 24, 'final mask B/A gate RED')
-            visits += 1
-    require(set(supplemental['frameReports']) == {'frame-quality.jsonl', 'standing-frame-quality.jsonl'}
-            and visits == supplemental['frameVisits'], 'supplementary frame coverage differs')
-    _, raw_path = evidence.output('final-mask-raw-alpha.jsonl', supplemental['maskRawAlphaReportSHA256'])
-    masks = {(r['oldSHA256'], r['newSHA256']) for r in final['files'] if r['role'] == 'mask'}
-    observed = set()
-    for row in lines(raw_path):
-        key = row['sourceSHA256'], row['candidateSHA256']
-        require(key in masks and key not in observed and row['passed'] is True, 'raw final mask omitted/duplicate/foreign')
-        observed.add(key)
-        require(set(row['rawAlpha']) == {'allPixels', 'nonzeroSourcePixels'}, 'raw alpha scopes omitted')
-        for metrics in row['rawAlpha'].values():
-            require(0 <= metrics['max'] <= 64 and 0 <= metrics['mae'] <= 2 and 0 <= metrics['p99'] <= 24, 'raw final alpha gate RED')
-    require(observed == masks and len(observed) == supplemental['uniqueActualMaskDecodes'], 'raw mask source/candidate coverage differs')
+    if any(k in final for k in ('maskPolicy', 'maskPolicySource', 'maskShaderProof')):
+        _canonical_corpus_supplemental(evidence, final, supplemental, proof)
+    else:
+        _legacy_corpus_supplemental(evidence, final, supplemental, proof)
     computed = evidence.read('diskPlan')
     if allocated:
         resource_package_closure(evidence, recipe, initial, final, proof)

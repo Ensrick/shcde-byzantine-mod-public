@@ -1502,7 +1502,85 @@ def repair_job(job, state, output, tree, fitter):
     return receipt
 
 
-def final_supplemental_gate(state, output, tree):
+def _mask_diagnostic_metric(value, maximum_samples):
+    if not isinstance(value, dict) or set(value) != {'samples', 'mae', 'p99', 'max'}:
+        raise ValueError('Malformed recorded channel metric')
+    samples = value['samples']
+    if type(samples) is not int or samples < 0 or samples > maximum_samples:
+        raise ValueError('Recorded channel sample count is outside its original rectangle')
+    for key in ('mae', 'p99', 'max'):
+        number = value[key]
+        if type(number) not in (int, float) or not math.isfinite(number) or not 0 <= number <= 255:
+            raise ValueError('Invalid recorded channel error')
+    if value['p99'] > value['max'] or value['mae'] > value['max']:
+        raise ValueError('Recorded percentile/mean exceeds the maximum')
+    if samples == 0 and any(value[k] != 0 for k in ('mae', 'p99', 'max')):
+        raise ValueError('A zero-sample metric contains errors')
+    return value
+
+
+def _canonical_final_supplemental_gate(state, output, tree, mapping):
+    """Authenticated current R/G acceptance; unread B/A stay measured diagnostics."""
+    selector, pipeline = state['selector'], state['pipeline']
+    require(mapping.get('schema') == 'troop_dds_conversion/1' and mapping.get('complete') is True
+            and mapping['files'] == state['mapping']['files'], 'Actual complete final mapping required')
+    binding = {'policy': mapping['maskPolicy'], 'policySource': mapping['maskPolicySource'], 'shaderProof': mapping['maskShaderProof']}
+    pipeline.require_policy(binding)
+    require(mapping['encoderEnvironment']['maskPolicy'] == binding and pipeline.shader_policy(binding['shaderProof']['path']) == binding,
+            'Current mask policy/source/shader binding differs')
+    masks = [row for row in mapping['files'] if row['role'] == 'mask']
+    for row in masks:
+        pipeline.require_encoding(row, binding)
+        require(row.get('corpusRepair') is None and row.get('codecException') is None, 'Canonical masks cannot inherit legacy repair acceptance')
+    visits, failures, legacy_ba = 0, [], 0
+    for name in ('frame-quality.jsonl', 'standing-frame-quality.jsonl'):
+        require((output / name).is_file(), 'Final complete frame report missing')
+        with (output / name).open('r', encoding='utf-8') as stream:
+            for line in stream:
+                row = parse(line)
+                require(row['passed'] is True and row['failures'] == [], 'Original final frame gate is RED')
+                require(row.get('maskPolicySchema') == binding['policy']['schema'] and row.get('maskUnreadChannelsDiagnosticOnly') == ['blue', 'alpha'], 'Current frame mask boundary missing')
+                area = row['alpha']['samples']; require(type(area) is int and area > 0, 'Original frame sample area missing')
+                _mask_diagnostic_metric(row['alpha'], area)
+                require(type(row.get('maskVisibleWeighted')) is dict and set(row['maskVisibleWeighted']) == {'redTeamTint', 'greenChop', 'blue', 'alpha'}, 'Exact four mask channels required')
+                cutoffs = row.get('sevenCutoffAlphaCPU')
+                require(type(cutoffs) is dict and set(cutoffs) == {str(value) for value in state['quality'].CUTOFFS}, 'Complete seven-cutoff diagnostic domain required')
+                require(all(_mask_diagnostic_metric(value, area)['samples'] == area for value in cutoffs.values()), 'Seven-cutoff diagnostics must cover the full frame area')
+                channels = {k: _mask_diagnostic_metric(row['maskVisibleWeighted'][k], area) for k in ('redTeamTint', 'greenChop', 'blue', 'alpha')}
+                require(len({v['samples'] for v in channels.values()}) == 1, 'Mask visible sample coverage differs')
+                extra = ['mask:' + k for k in ('redTeamTint', 'greenChop') if channels[k]['mae'] > 3 or channels[k]['p99'] > 24]
+                legacy_ba += bool(selector.supplemental_failures(row)); visits += 1
+                if extra: failures.append({'report': name, 'frame': visits, 'failures': extra})
+    groups, legacy_alpha = {}, 0
+    with (output / 'final-mask-raw-alpha.jsonl').open('x', encoding='utf-8') as stream:
+        for row in masks:
+            key = (row['oldSHA256'], row['newSHA256'])
+            if key in groups: continue
+            check(tree / row['target'], row['newSHA256'])
+            measured = pipeline.validate_page(state['baseline'] / row['source'], tree / row['target'], 'mask')
+            area = row['logicalWidth'] * row['logicalHeight']
+            alpha = {scope: _mask_diagnostic_metric(measured[scope][3], area) for scope in ('allPixels', 'nonzeroSourcePixels')}
+            require(alpha['allPixels']['samples'] == area, 'Actual logical mask sample coverage differs')
+            legacy_passed = selector.alpha_metrics_pass(alpha); legacy_alpha += not legacy_passed
+            groups[key] = {'source': row['source'], 'sourceSHA256': row['oldSHA256'], 'candidateSHA256': row['newSHA256'],
+                           'rawAlpha': alpha, 'legacyRawAlphaPassed': legacy_passed, 'rawAlphaDiagnosticOnly': True}
+            stream.write(json.dumps(groups[key], separators=(',', ':')) + '\n')
+    receipt = {'schema': 'troop_dds_corpus_supplemental_gate/2', 'passed': not failures, 'frameVisits': visits,
+        'uniqueActualMaskDecodes': len(groups), 'failures': failures,
+        'maskRawAlphaReportSHA256': sha(output / 'final-mask-raw-alpha.jsonl'),
+        'frameReports': {name: sha(output / name) for name in ('frame-quality.jsonl', 'standing-frame-quality.jsonl')},
+        'gateSettingsSHA256': state['gate_sha'], 'liveAcceptance': 'PENDING', **binding,
+        'unreadChannelsDiagnosticOnly': ['blue', 'alpha'], 'rawMaskAlphaDiagnosticOnly': True,
+        'thresholds': {'visibleWeightedRG': {'mae': 3.0, 'p99': 24}},
+        'legacyDiagnostics': {'blueAlphaFailedFrameVisits': legacy_ba, 'rawAlphaFailedSourceGroups': legacy_alpha}}
+    write_json(output / 'SUPPLEMENTAL_RECEIPT.json', receipt)
+    require(receipt['passed'], 'Final current-policy R/G supplemental gate is RED')
+    return receipt
+
+
+def final_supplemental_gate(state, output, tree, final_mapping=None):
+    if final_mapping is not None and any(k in final_mapping for k in ('maskPolicy', 'maskPolicySource', 'maskShaderProof')):
+        return _canonical_final_supplemental_gate(state, output, tree, final_mapping)
     """Fresh final corpus B/A frame metrics and actual logical mask-alpha decode."""
     selector, pipeline = state['selector'], state['pipeline']
     frame_count, failures = 0, []
@@ -1636,7 +1714,7 @@ def run(args):
                                            state['recipe']['encoder'], state['mapping']['files'], scope,
                                            environment, len(groups), frames)
         require(result['complete'] is True, 'Final mapping not complete')
-        supplemental = final_supplemental_gate(state, output, tree)
+        supplemental = final_supplemental_gate(state, output, tree, result)
         fitter.boundary(complete=True)
         for path, expected in state['before'].items():
             check(path, expected)
