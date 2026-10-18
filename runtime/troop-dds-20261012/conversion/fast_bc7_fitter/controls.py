@@ -127,11 +127,170 @@ else:
         b.write(private/'receipt.json',{'passed':True,'checks':labels,'oldSourceLoaderAcceptedSubstitutedExecution':True,'newSourceLoaderExecutedCapturedBytes':True,'allFixturesPrivate':True})
         return labels
 
+    def directed_alpha_inputs(args):
+        """Only explicitly named closed metadata and the original worker's inventoried artifacts."""
+        path = early_absolute(args.directed_alpha_controls); raw = path.read_bytes()
+        if len(raw) > 8*1024*1024 or hashlib.sha256(raw).hexdigest() != args.directed_alpha_controls_sha256:
+            raise RuntimeError('Directed-alpha descriptor differs')
+        def unique(pairs):
+            result = {}
+            for key,value in pairs:
+                if key in result: raise RuntimeError('Duplicate directed-alpha JSON key')
+                result[key] = value
+            return result
+        load = lambda value: json.loads(value, object_pairs_hook=unique)
+        spec = load(raw); roles = ('requestContexts','baselineInput','baselineOutput','closedContext','baselineResult','baselineFitterBinding','baselineBuild')
+        if set(spec) != {'schema',*roles} or spec['schema'] != 'troop_dds_directed_alpha_controls_inputs/1':
+            raise RuntimeError('Exact directed-alpha closed-input descriptor required')
+        expected = {path:hashlib.sha256(raw).hexdigest()}; documents = {}
+        def read(ref):
+            if type(ref) is not dict or set(ref) != {'path','sha256','bytes'} or type(ref['bytes']) is not int or not 0 <= ref['bytes'] <= 8*1024*1024:
+                raise RuntimeError('Bounded exact directed-alpha raw descriptor required')
+            target = early_absolute(ref['path']); data = target.read_bytes()
+            if len(data) != ref['bytes'] or hashlib.sha256(data).hexdigest() != ref['sha256']:
+                raise RuntimeError('Named directed-alpha input differs')
+            if target in expected and expected[target] != ref['sha256']: raise RuntimeError('Directed-alpha pin conflict')
+            expected[target] = ref['sha256']; return data
+        for role in roles:
+            data = read(spec[role]); documents[role] = [load(line) for line in data.splitlines()] if role in ('baselineInput','baselineOutput') else load(data)
+        binding,build = documents['baselineFitterBinding'],documents['baselineBuild']
+        if (binding['binarySHA256'] != 'eae45f2e36f611e7741e7f377fb5011e397a359cd1b5a461ee081492d77bc1d1' or
+                spec['baselineBuild']['sha256'] != binding['buildReceiptSHA256'] or
+                early_absolute(spec['baselineBuild']['path']) != early_absolute(binding['buildReceipt']) or
+                build.get('passed') is not True or build.get('sourceAndCompilerRuntimeStable') is not True or
+                build['binarySHA256'] != binding['binarySHA256'] or early_absolute(build['binary']) != early_absolute(binding['worker'])):
+            raise RuntimeError('Exact original closed fitter build/worker required')
+        for name,row in build['artifacts'].items():
+            target = early_absolute(name)
+            if type(row) is not dict or set(row) != {'sha256','bytes'}: raise RuntimeError('Original worker artifact descriptor shape')
+            read({'path':str(target),**row})
+        worker = early_absolute(binding['worker'])
+        if expected.get(worker) != binding['binarySHA256']: raise RuntimeError('Original worker absent from build artifact inventory')
+        return {'spec':spec,'documents':documents,'expected':expected,'worker':worker,'workerSHA256':binding['binarySHA256']}
+
+    def directed_alpha_controls(data,b,binary,binary_sha,batch,fit_checks,pillow,codec,np,check,out):
+        """Independent adjacent-index oracle; never reads art, pages or current game state."""
+        docs = data['documents']; header,*requests = docs['baselineInput']; old_header,*old_tail = docs['baselineOutput']; old_rows,old_footer = old_tail[:-1],old_tail[-1]
+        configs = [[4,r,s] for r in range(4) for s in range(2)]+[[5,r,0] for r in range(4)]
+        check(header == {'schema':'troop_dds_fast_bc7_fit_batch/1','pixelOrder':'native-bottom-up-x+4*y','records':6,'configurations':configs,'starts':12,'iterations':8},'directed exact closed six input header')
+        check(len(requests)==len(old_rows)==6 and len({r['id'] for r in requests})==6,'directed six unique identities')
+        check(old_header['inputSHA256']==old_footer['inputSHA256']==data['spec']['baselineInput']['sha256'] and old_header['binarySHA256']==old_footer['binarySHA256']==data['workerSHA256'] and old_footer['completed']==6,'directed original output input/worker/footer joins')
+        check(docs['baselineResult'].get('collectionComplete') is True and docs['baselineResult'].get('allHeldInputsBeforeEndStable') is True and docs['closedContext'].get('passed') is True and docs['closedContext'].get('allHeldInputsBeforeEndStable') is True,'directed original closed context/results')
+        for name in ('baselineInput','baselineOutput'):
+            check(docs['baselineResult']['traces']['input.jsonl' if name=='baselineInput' else 'output.jsonl']==data['spec'][name],'directed original trace '+name)
+        def key(c): return (not c['hardAlpha']['passed'],c['hardAlpha']['alpha128ClassificationChanges'],c['objective'],c['payloadHex'])
+        def candidate(payload,source):
+            decoded = codec.decode(payload).tobytes(); delta = [abs(source[4*i+3]-decoded[4*i+3]) for i in range(16)]
+            clear = sum(source[4*i+3]==0 and decoded[4*i+3]>64 for i in range(16)); opaque = sum(source[4*i+3]>=224 and decoded[4*i+3]<160 for i in range(16))
+            flips = sum((source[4*i+3]>=128)!=(decoded[4*i+3]>=128) for i in range(16))
+            hard = {'alphaMax':max(delta),'clearPixelsRaisedAbove64':clear,'opaquePixelsErased':opaque,'alpha128ClassificationChanges':flips,'passed':max(delta)<=64 and clear==0 and opaque==0}
+            objective = 0.0
+            for i in range(64): objective += (decoded[i]-source[i])**2*(16.0 if i%4==3 else source[4*(i//4)+3]/255.0)
+            bad = sum(delta[i]>64 or (source[4*i+3]==0 and decoded[4*i+3]>64) or (source[4*i+3]>=224 and decoded[4*i+3]<160) for i in range(16))
+            return {'payloadHex':payload.hex(),'mode':4,'rotation':0,'indexSelector':payload[0]>>7,'decodedNativeRGBAHex':decoded.hex(),'objective':objective,'fitObjective':objective+1e12*bad+1e7*flips,'hardAlpha':hard}
+        def reference(source,base,role='colour'):
+            check(len(base)<=108 and len({c['payloadHex'] for c in base})==len(base),'directed base unique/cap')
+            if role!='colour': return sorted(base,key=lambda c:(not c['hardAlpha']['passed'],0,c['objective'],c['payloadHex'])),{}
+            present = {c['payloadHex'] for c in base}; additions = {}; origins = {}
+            for parent in base:
+                raw = bytes.fromhex(parent['payloadHex']); word = int.from_bytes(raw,'little')
+                if word&127 != 16: continue  # exact Mode4 rotation0, either selector
+                check((parent['mode'],parent['rotation'],parent['indexSelector'])==(4,0,word>>7&1),'directed parent payload metadata')
+                selector = word>>7&1; width = 3 if selector==0 else 2; parent_pixels = codec.decode(raw).tobytes()
+                for i in range(1,16):
+                    if not 0<source[4*i+3]<255: continue
+                    offset = 80+3*i if selector==0 else 49+2*i; mask = ((1<<width)-1)<<offset; old = word>>offset&((1<<width)-1)
+                    for step in (-1,1):
+                        index = old+step
+                        if not 0<=index<1<<width: continue
+                        payload = ((word&~mask)|(index<<offset)).to_bytes(16,'little'); c = candidate(payload,source); pixels = bytes.fromhex(c['decodedNativeRGBAHex'])
+                        if not c['hardAlpha']['passed'] or pixels[4*i+3]==parent_pixels[4*i+3] or c['payloadHex'] in present: continue
+                        check((int.from_bytes(payload,'little')^word)&~mask==0 and pixels[:4*i+3]==parent_pixels[:4*i+3] and pixels[4*i+4:]==parent_pixels[4*i+4:],'directed endpoints/RGB/otherpixels unchanged')
+                        additions[c['payloadHex']] = c; origins[c['payloadHex']] = {'parentPayloadHex':parent['payloadHex'],'pixel':i,'indexBefore':old,'indexAfter':index,'scalarBits':width,'bitOffset':offset}
+            chosen = sorted(additions.values(),key=key)[:108-len(base)]
+            return sorted(base+chosen,key=key),{c['payloadHex']:origins[c['payloadHex']] for c in chosen}
+        def verify(source,base,actual,role='colour'):
+            expected,origins = reference(source,base,role); check([c['payloadHex'] for c in actual]==[c['payloadHex'] for c in expected],'directed exact full pool/order/cap')
+            original = {c['payloadHex']:c for c in base}
+            check(all(c in actual for c in base),'directed every original member and capacity slot retained')
+            for got,wanted in zip(actual,expected):
+                if got['payloadHex'] in original: check(got==original[got['payloadHex']],'directed original candidate fields unchanged')
+                else:
+                    check(set(got)==set(wanted) and all(got[k]==wanted[k] for k in wanted if k not in ('objective','fitObjective')),'directed exact new payload/metrics shape')
+                    for name in ('objective','fitObjective'): check(math.isclose(got[name],wanted[name],rel_tol=1e-12,abs_tol=1e-7),'directed truthful '+name)
+                    check(pillow(bytes.fromhex(got['payloadHex'])).tobytes()==bytes.fromhex(got['decodedNativeRGBAHex']),'directed new independent Pillow decode')
+            return origins
+        _,new_rows,_ = batch('fit',requests,configs,12,8); fit_checks(new_rows,requests)
+        _,repeat,_ = batch('fit',requests,configs,12,8); check(new_rows==repeat,'directed six deterministic fresh-process repeat')
+        summaries = []; old_cases = {x['requestId']:x for x in docs['baselineResult']['cases']}; contexts = {x['id']:x for x in docs['requestContexts']}
+        block_contexts = {}
+        for case in docs['closedContext']['cases']:
+            for violation in case['allViolationsAbove64']:
+                block = violation['rgbaBlockContext']; identity = (case['name'],block['nativeBlockX0'],block['nativeBlockY0'])
+                check(identity not in block_contexts or block_contexts[identity]==block,'directed duplicate context consistency'); block_contexts[identity]=block
+        def eligible(c,source,normal):
+            pixels = bytes.fromhex(c['decodedNativeRGBAHex']); matte = []
+            for i in range(16):
+                a,da = source[4*i+3],pixels[4*i+3]
+                for channel in range(3):
+                    black = pixels[4*i+channel]*da-source[4*i+channel]*a
+                    matte.extend((abs(black),abs(black-255*(da-a))))
+            colour = max(abs(pixels[4*i+3]-source[4*i+3]) for i in range(16))<=64 and max(matte)<=128*255
+            pair = max(abs(pixels[4*i+3]-normal[4*i+3]) for i in range(16))<=64
+            return c['hardAlpha']['passed'],colour,pair
+        for request,old,new in zip(requests,old_rows,new_rows):
+            check(request['role']=='colour' and set(request)=={'id','role','rgbaHex'} and old['id']==new['id']==request['id'],'directed source role/id exact')
+            source = bytes.fromhex(request['rgbaHex']); context = contexts[request['id']]; identity = context['contextIdentity']; block = block_contexts[(identity['name'],identity['nativeBlockX0'],identity['nativeBlockY0'])]
+            source_context = bytes(v for pixel in block['sourceWhite']['rgba16NativeRowMajor'] for v in pixel); normal = bytes(v for pixel in block['fixedNormal']['rgba16NativeRowMajor'] for v in pixel)
+            check(context['originalRGBANativeHex']==request['rgbaHex'] and source==source_context and hashlib.sha256(source).hexdigest()==identity['sourceNativeRGBA_SHA256'] and hashlib.sha256(normal).hexdigest()==identity['fixedNormalNativeRGBA_SHA256'] and identity['closedContextSHA256']==data['spec']['closedContext']['sha256'],'directed exact original source and fixed normal closed bytes')
+            check(old['sourceRGBA_SHA256']==new['sourceRGBA_SHA256']==hashlib.sha256(source).hexdigest(),'directed original input byte hash unchanged')
+            origins = verify(source,old['candidates'],new['candidates'])
+            old_flags = [eligible(c,source,normal) for c in old['candidates']]; new_flags = [eligible(c,source,normal) for c in new['candidates']]
+            counts = {'candidateCount':len(old_flags),'hardAlphaPassedCount':sum(x[0] for x in old_flags),'colourEligibleCount':sum(x[1] for x in old_flags),'pairMax64PassedCount':sum(x[2] for x in old_flags),'viableCount':sum(all(x) for x in old_flags)}
+            check(all(old_cases[request['id']][k]==v for k,v in counts.items()),'directed recomputed closed old RED counts')
+            viable = [c['payloadHex'] for c,flags in zip(new['candidates'],new_flags) if all(flags)]
+            summaries.append({'id':request['id'],'oldViableCount':counts['viableCount'],'newViableCount':len(viable),'newViableIntactMembers':viable,'addedParentFacts':origins})
+        check(any(x['oldViableCount']==0 for x in summaries),'directed old RED genuine missing member')
+        check(all(x['newViableCount']>0 for x in summaries),'directed new GREEN all six have intact hard-alpha/matte/pairMAX64 member')
+        # Small old/new worker controls: anchor-only partial alpha, all-clear/opaque, mixed alpha and MASK.
+        pixels = bytearray(v for i in range(16) for v in (i*13,(15-i)*11,i*7,128 if i==0 else (255 if i%2 else 0)))
+        manufactured = [{'id':'directed-anchor-only','role':'colour','rgbaHex':bytes(pixels).hex()}]
+        for value in (0,255):
+            p = bytearray(pixels); p[3::4] = bytes([value]*16); manufactured.append({'id':'directed-alpha-'+str(value),'role':'colour','rgbaHex':bytes(p).hex()})
+        p = bytearray(pixels); p[3::4] = bytes([0,64,65,127,128,159,160,223,224,255,0,255,32,192,96,16]); manufactured.append({'id':'directed-mixed','role':'colour','rgbaHex':bytes(p).hex()})
+        manufactured.append({'id':'directed-mask-unchanged','role':'mask','rgbaHex':bytes(p).hex(),'pairedAlphaHex':bytes(range(0,256,17)).hex()})
+        _,manufactured_old,_ = batch('fit',manufactured,configs,6,8,worker=data['worker'],worker_sha=data['workerSHA256'])
+        _,manufactured_new,_ = batch('fit',manufactured,configs,6,8); fit_checks(manufactured_new,manufactured)
+        for request,old,new in zip(manufactured,manufactured_old,manufactured_new):
+            verify(bytes.fromhex(request['rgbaHex']),old['candidates'],new['candidates'],request['role'])
+            if request['role']=='mask' or request['id']!='directed-mixed': check(old==new,'directed excluded input/MASK original rows content exact '+request['id'])
+        # Two focused protocol refusals; both retain partial private evidence and forbid success footers.
+        for label in ('colour-paired-alpha','unknown-header'):
+            bad_header = dict(header,records=1); bad_record = dict(requests[0])
+            if label=='colour-paired-alpha': bad_record['pairedAlphaHex']='ff'*16
+            else: bad_header['unexpectedDirectedField']=True
+            bad_input=out/('directed-refusal-'+label+'.jsonl'); bad_output=out/('directed-refusal-'+label+'-output.jsonl')
+            bad_input.write_text(json.dumps(bad_header)+'\n'+json.dumps(bad_record)+'\n',encoding='utf-8')
+            check(b.sha(binary)==binary_sha,'directed refusal current binary pin '+label)
+            result=subprocess.run(b.worker_command(binary,'fit',bad_input,bad_output),capture_output=True,text=True,env=dict(os.environ,DOTNET_TieredCompilation='0'),timeout=30,creationflags=subprocess.CREATE_NO_WINDOW)
+            check(result.returncode!=0,'directed focused protocol refused '+label)
+            check(not bad_output.exists() or 'troop_dds_fast_bc7_batch_complete/1' not in bad_output.read_text(encoding='utf-8'),'directed focused refusal has no success footer '+label)
+        # Exercise independent reference refusal boundaries even if actual fits do not fill108 slots.
+        source = bytes.fromhex(manufactured[-2]['rgbaHex']); base = manufactured_old[-2]['candidates']; check(bool(base),'directed manufactured base exists')
+        full = []
+        for i in range(108):
+            c = dict(base[0]); c['payloadHex'] = (int.from_bytes(bytes.fromhex(c['payloadHex']),'little')^(i<<8)).to_bytes(16,'little').hex(); full.append(c)
+        expected,_ = reference(source,full); check(len(expected)==108 and all(c in expected for c in full),'directed full108 base retains all slots without truncation')
+        report = {'schema':'troop_dds_directed_alpha_focused_controls/1','passed':True,'closedInputs':data['spec'],'cases':summaries,'oldRed':True,'newGreen':True,'manufacturedInputs':len(manufactured),'manufacturedMaskRowsContentExact':True,'fullPageOrFrameOrGlobalPairMAEProof':False,'artOrNormalCacheOrThresholdsModified':False,'gameExecuted':False}
+        b.write(out/'directed-alpha-controls.json',report); return report
     def main(args):
         source = early_absolute(args.source); root = early_absolute(args.root); repo = early_absolute(args.repo)
         own = early_absolute(__file__)
         if own != source / 'controls.py': raise RuntimeError('Declared controls source differs from executed runner')
         if any(name == 'numpy' or name.startswith('numpy.') or name == 'PIL' or name.startswith('PIL.') or name == 'defusedxml' or name.startswith('defusedxml.') for name in sys.modules): raise RuntimeError('Preloaded unbound package refused')
+        if bool(args.directed_alpha_controls) != bool(args.directed_alpha_controls_sha256) or (args.directed_alpha_only and not args.directed_alpha_controls):
+            raise RuntimeError('Directed-alpha descriptor/hash required together; focused-only requires descriptor')
+        directed = directed_alpha_inputs(args) if args.directed_alpha_controls else None
         source_paths = [early_absolute(p) for p in sorted(source.iterdir())]
         if any(not p.is_file() or p.suffix not in ('.py','.cs','.csproj','.json','.md') for p in source_paths): raise RuntimeError('Unexpected source member')
         source_bytes = {p: p.read_bytes() for p in source_paths}
@@ -147,6 +306,9 @@ else:
             colour_path:'5f8f71429a33d8a8c714340dafd892afc5be36969861b15673a3c8c5396bb872',
             mask_input:'3b02dc04928779f27dcf74c1b5d62d5914e2ddc74208027c2cb0293e13025843',
             colour_input:'096e1bc324fe141a3007c0602049bdad961c6d5a5266832024e32ce771866fa1'}
+        if directed:
+            if args.directed_alpha_only: expected = dict(directed['expected'])
+            else: expected.update(directed['expected'])
         package_roots = {'numpy': early_absolute(Path(sys.executable).parent / 'Lib/site-packages/numpy'), 'PIL': early_absolute(repo / '_work/editor-spear-20261010/deps/PIL')}
         tree_roots = [*package_roots.values(), package_roots['numpy'].parent / 'numpy.libs']
         dependencies = [early_absolute(sys.executable), *package_files(tree_roots)]
@@ -187,23 +349,49 @@ else:
                 sys.meta_path.remove(finder)
 
     def _run_controls(args,ctx):
-        b,source,repo,out,binary,binary_sha,paths,before,toolchain_before,codec,np,Image,mask_path,colour_path,mask_input,colour_input,source_bytes,package_roots,tree_roots,finder = [ctx[k] for k in ('b','source','repo','out','binary','binary_sha','paths','before','toolchain_before','codec','np','Image','mask_path','colour_path','mask_input','colour_input','source_bytes','package_roots','tree_roots','finder')]
+        b,source,repo,out,binary,binary_sha,paths,before,toolchain_before,codec,np,Image,mask_path,colour_path,mask_input,colour_input,source_bytes,package_roots,tree_roots,finder,directed = [ctx[k] for k in ('b','source','repo','out','binary','binary_sha','paths','before','toolchain_before','codec','np','Image','mask_path','colour_path','mask_input','colour_input','source_bytes','package_roots','tree_roots','finder','directed')]
         tests = []; batch_number = 0
         def check(value, label):
             b.require(value, label); tests.append(label)
-        tests.extend(closure_controls(b,out,source,args))
-        def batch(mode, records, configs=None, starts=6, iterations=8):
+        if not args.directed_alpha_only: tests.extend(closure_controls(b,out,source,args))
+        def batch(mode, records, configs=None, starts=6, iterations=8, worker=None, worker_sha=None):
             nonlocal batch_number
             batch_number += 1; path = out / f'input-{batch_number:04}.jsonl'; target = out / f'output-{batch_number:04}.jsonl'
             header = {'schema':f'troop_dds_fast_bc7_{mode}_batch/1','records':len(records)}
             if mode == 'fit': header.update(pixelOrder='native-bottom-up-x+4*y', configurations=configs or [[4,0,0],[4,0,1],[5,0,0]], starts=starts, iterations=iterations)
             with path.open('w',encoding='utf-8',newline='\n') as f:
                 for row in [header, *records]: f.write(json.dumps(row,separators=(',',':'))+'\n')
-            return b.run(binary,binary_sha,mode,path,target)
+            return b.run(binary if worker is None else worker,binary_sha if worker_sha is None else worker_sha,mode,path,target)
         def pillow(payload):
             fields=[124,0xA1007,4,4,16,1,1]+[0]*11+[32,4,int.from_bytes(b'DX10','little'),0,0,0,0,0,0x1000,0,0,0,0]
             data=b'DDS '+struct.pack('<31I',*fields)+struct.pack('<5I',98,3,0,1,1)+payload
             with Image.open(io.BytesIO(data)) as im: return np.asarray(im.convert('RGBA')).copy()
+        def fit_checks(rows,inputs):
+            for row,original in zip(rows,inputs):
+                src=np.frombuffer(bytes.fromhex(original['rgbaHex']),dtype=np.uint8).reshape(4,4,4)
+                for candidate in row['candidates']:
+                    payload=bytes.fromhex(candidate['payloadHex']); decoded=codec.decode(payload)
+                    check(decoded.tobytes()==bytes.fromhex(candidate['decodedNativeRGBAHex'])==pillow(payload).tobytes(),'new fitted independent decoder parity '+row['id'])
+                    hard=codec.hard_alpha(src[:,:,3],decoded[:,:,3]);check(hard==candidate['hardAlpha'],'new hard-alpha metadata equality '+row['id'])
+                    weights=np.ones((4,4,4),dtype=np.float64)
+                    if original['role']=='colour':weights[:,:,:3]=src[:,:,3:4]/255.;weights[:,:,3]=16.
+                    else:
+                        paired=np.frombuffer(bytes.fromhex(original['pairedAlphaHex']),dtype=np.uint8).reshape(4,4)
+                        weights[:,:,:2]=(paired[:,:,None]/255.)**2;weights[:,:,2]=.01;weights[:,:,3]=.05
+                    expected_objective=float(np.sum((decoded.astype(np.float64)-src)**2*weights))
+                    check(math.isclose(expected_objective,candidate['objective'],rel_tol=1e-11,abs_tol=1e-7),'independent objective equality '+row['id'])
+        directed_report = None
+        if directed:
+            directed_report = directed_alpha_controls(directed,b,binary,binary_sha,batch,fit_checks,pillow,codec,np,check,out)
+            if args.directed_alpha_only:
+                after=b.inventory(paths); toolchain_after=b.toolchain(source)
+                check(before==after and toolchain_before==toolchain_after,'focused source/compiler/runtime/package/input/binary closure')
+                check(set(b.sources(source))==set(source_bytes),'focused source membership closure')
+                check(set(package_files(tree_roots))==set(p for p in paths if any(p.is_relative_to(r) for r in tree_roots)),'focused package membership closure')
+                check(b.sha(Path(__file__))==hashlib.sha256(_CAPTURED_SELF).hexdigest(),'focused own captured source closure')
+                b.write(out/'inputs-after.json',{'files':after,'toolchain':toolchain_after})
+                report={'schema':'troop_dds_fast_bc7_independent_controls/1','passed':True,'focusedDirectedAlphaOnly':True,'checks':len(tests),'directedAlpha':directed_report,'sourceAndDependenciesStable':True,'sourceBindings':b.inventory(b.sources(source)),'binarySHA256':binary_sha,'contracts':tests,'legacy2083FitCohortRerun':False,'fullPageOrFrameProof':False,'pageDDSWritten':False,'gameExecuted':False}
+                b.write(out/'receipt.json',report); print(json.dumps({'passed':True,'focusedDirectedAlphaOnly':True,'checks':len(tests)})); return
         # Pack all configurations/anchors from independent expanded endpoint expectations.
         pack_rows=[]; pack_expected=[]; configurations=[]
         for mode in (4,5):
@@ -251,20 +439,6 @@ else:
         rgba=np.zeros((4,4,4),dtype=np.uint8);rgba[:,:,0]=np.arange(16,dtype=np.uint8).reshape(4,4)*13;rgba[:,:,1]=rgba[::-1,:,0];rgba[:,:,3]=np.array([0,64,65,127,128,159,160,223,224,255,0,255,32,192,96,16]).reshape(4,4)
         alpha=np.array([0,255,32,224,128,0,255,64,255,128,0,16,32,255,192,0],dtype=np.uint8)
         manufactured=[{'id':'manufactured-colour','role':'colour','rgbaHex':rgba.tobytes().hex()}, {'id':'manufactured-mask','role':'mask','rgbaHex':rgba.tobytes().hex(),'pairedAlphaHex':alpha.tobytes().hex()}]
-        def fit_checks(rows,inputs):
-            for row,original in zip(rows,inputs):
-                src=np.frombuffer(bytes.fromhex(original['rgbaHex']),dtype=np.uint8).reshape(4,4,4)
-                for candidate in row['candidates']:
-                    payload=bytes.fromhex(candidate['payloadHex']); decoded=codec.decode(payload)
-                    check(decoded.tobytes()==bytes.fromhex(candidate['decodedNativeRGBAHex'])==pillow(payload).tobytes(),'new fitted independent decoder parity '+row['id'])
-                    hard=codec.hard_alpha(src[:,:,3],decoded[:,:,3]);check(hard==candidate['hardAlpha'],'new hard-alpha metadata equality '+row['id'])
-                    weights=np.ones((4,4,4),dtype=np.float64)
-                    if original['role']=='colour':weights[:,:,:3]=src[:,:,3:4]/255.;weights[:,:,3]=16.
-                    else:
-                        paired=np.frombuffer(bytes.fromhex(original['pairedAlphaHex']),dtype=np.uint8).reshape(4,4)
-                        weights[:,:,:2]=(paired[:,:,None]/255.)**2;weights[:,:,2]=.01;weights[:,:,3]=.05
-                    expected_objective=float(np.sum((decoded.astype(np.float64)-src)**2*weights))
-                    check(math.isclose(expected_objective,candidate['objective'],rel_tol=1e-11,abs_tol=1e-7),'independent objective equality '+row['id'])
         for starts,iterations in ((1,1),(6,8),(12,8)):
             _,rows,_=batch('fit',manufactured,configurations,starts,iterations);fit_checks(rows,manufactured)
             _,repeat,_=batch('fit',manufactured,configurations,starts,iterations);check(rows==repeat,'fresh-process deterministic fit '+str(starts))
@@ -344,7 +518,8 @@ else:
         check(b.sha(Path(__file__))==hashlib.sha256(_CAPTURED_SELF).hexdigest(),'captured own source before-end closure')
         b.write(out/'inputs-after.json',{'files':after,'toolchain':toolchain_after})
         report={'schema':'troop_dds_fast_bc7_independent_controls/1','passed':True,'checks':len(tests),'cohortRecords':cohort_records,'cohortPayloads':cohort_payloads,'manufacturedPacked':len(packed),'actualFitBlocks':len(actual_fit),'actualFitTiming':json.loads((out/'actual-fit-summary.json').read_text()),'sourceAndDependenciesStable':True,'executedCapturedPythonModules':finder.executed,'ownBootstrapSHA256':_RAW_BOOTSTRAP_SHA256,'executedOwnCapturedSHA256':hashlib.sha256(_CAPTURED_SELF).hexdigest(),'nativeLoadingBoundary':'Interpreter/stdlib/bootstrap trusted; all declared source/package/native/compiler/runtime/input files held Windows read-sharing-only locks while external code executes; native extension loading remains the Python/OS loader.','inputSnapshotSHA256':b.sha(out/'inputs-before.json'),'sourceBindings':b.inventory(b.sources(source)),'frozenPythonCodecSHA256':b.sha(repo/'runtime/troop-dds-20261012/conversion/block_codec.py'),'binarySHA256':binary_sha,'contracts':tests,'fullPageOrFrameProof':False,'pageDDSWritten':False,'gameExecuted':False}
+        if directed_report is not None: report['directedAlpha']=directed_report
         b.write(out/'receipt.json',report);print(json.dumps({k:report[k] for k in ('passed','checks','cohortRecords','cohortPayloads','actualFitTiming')}))
 
     if __name__=='__main__':
-        ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--repo',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--binary',type=Path,required=True);ap.add_argument('--binary-sha256',required=True);main(ap.parse_args())
+        ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--root',type=Path,required=True);ap.add_argument('--repo',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--binary',type=Path,required=True);ap.add_argument('--binary-sha256',required=True);ap.add_argument('--directed-alpha-controls',type=Path);ap.add_argument('--directed-alpha-controls-sha256');ap.add_argument('--directed-alpha-only',action='store_true');main(ap.parse_args())

@@ -137,6 +137,39 @@ internal static class Codec
         }
         return best.Values.OrderBy(x=>x.Score).ThenBy(x=>x.Q,Comparer<int[]>.Create(Lex)).Take(3).ToList();
     }
+    // Spare-slot search only: original candidates and mask results are never replaced.
+    private static IEnumerable<Candidate> AdjacentAlpha(byte[] source,double[] weights,Candidate[] originals)
+    {
+        var originalPayloads=originals.Select(c=>c.PayloadHex).ToHashSet(StringComparer.Ordinal);
+        var alternatives=new Dictionary<string,Candidate>(StringComparer.Ordinal);
+        foreach(Candidate parent in originals.Where(c=>c.Mode==4&&c.Rotation==0).OrderBy(c=>c.PayloadHex,StringComparer.Ordinal)){
+            byte[] priorPayload=Convert.FromHexString(parent.PayloadHex),priorDecoded=Decode(priorPayload);
+            UInt128 word=0;for(int i=0;i<16;i++)word|=(UInt128)priorPayload[i]<<(8*i);
+            Require((word&31)==16&&((word>>5)&3)==0&&(int)((word>>7)&1)==parent.IndexSelector,"Adjacent alpha parent configuration");
+            int scalarBits=parent.IndexSelector==0?3:2;
+            for(int pixel=1;pixel<16;pixel++){
+                // Clear/fully opaque source texels and the anchor are never changed.
+                if(source[4*pixel+3]==0||source[4*pixel+3]==255)continue;
+                int offset=parent.IndexSelector==0?80+3*pixel:49+2*pixel;
+                UInt128 mask=((UInt128)1<<scalarBits)-1;int prior=(int)((word>>offset)&mask);
+                foreach(int step in Steps){
+                    int next=prior+step;if(next<0||next>=(1<<scalarBits))continue;
+                    UInt128 changed=(word&~(mask<<offset))|((UInt128)next<<offset);
+                    byte[] payload=new byte[16];for(int i=0;i<16;i++)payload[i]=(byte)(changed>>(8*i));
+                    string hex=Hex(payload);if(originalPayloads.Contains(hex)||alternatives.ContainsKey(hex))continue;
+                    byte[] decoded=Decode(payload);
+                    for(int i=0;i<64;i++)Require(i==4*pixel+3||decoded[i]==priorDecoded[i],"Adjacent alpha changed RGB or another texel");
+                    if(decoded[4*pixel+3]==priorDecoded[4*pixel+3])continue;
+                    HardAlpha hard=Alpha(source,decoded);if(!hard.Passed)continue;
+                    double objective=0;for(int i=0;i<64;i++){double d=decoded[i]-source[i];objective+=d*d*weights[i];}
+                    double fitObjective=objective;
+                    for(int i=3;i<64;i+=4){int a=source[i],b=decoded[i];if(Math.Abs(a-b)>64||(a==0&&b>64)||(a>=224&&b<160))fitObjective+=1e12;if((a>=128)!=(b>=128))fitObjective+=1e7;}
+                    alternatives.Add(hex,new(hex,4,0,parent.IndexSelector,Hex(decoded),objective,fitObjective,hard));
+                }
+            }
+        }
+        return alternatives.Values;
+    }
     internal static List<Candidate> Encode(byte[] source,string role,byte[]? paired,int[][] configurations,int starts,int iterations)
     {
         Require(source.Length==64&&(role=="colour"||role=="mask"),"Source/role differs");Require(role=="colour"?paired==null:paired?.Length==16,"Original paired alpha contract");
@@ -151,6 +184,13 @@ internal static class Codec
             var vf=FitStream(vectors,vectorWeights,3,cb,vb,alphaColumn<3?alphaColumn:-1,role=="colour",starts,iterations);
             var sf=FitStream(scalars,scalarWeights,1,ab,sb,alphaColumn==3?0:-1,role=="colour",starts,iterations);
             foreach(var v in vf)foreach(var s in sf){byte[] payload=Pack(mode,rotation,selector,v.Q,s.Q,v.Indices,s.Indices);byte[] decoded=Decode(payload);double objective=0;for(int i=0;i<64;i++){double d=decoded[i]-values[i];objective+=d*d*weights[i];}string hex=Hex(payload);results[hex]=new(hex,mode,rotation,selector,Hex(decoded),objective,v.Score+s.Score,Alpha(source,decoded));}
+        }
+        if(role=="colour"&&results.Count<108){
+            Candidate[] originals=results.Values.ToArray();int capacity=108-originals.Length;
+            var adjacent=AdjacentAlpha(source,weights,originals).OrderBy(c=>!c.HardAlpha.Passed)
+                .ThenBy(c=>c.HardAlpha.Alpha128ClassificationChanges).ThenBy(c=>c.Objective)
+                .ThenBy(c=>c.PayloadHex,StringComparer.Ordinal).Take(capacity);
+            foreach(Candidate candidate in adjacent)results.Add(candidate.PayloadHex,candidate);
         }
         return results.Values.OrderBy(c=>!c.HardAlpha.Passed).ThenBy(c=>role=="colour"?c.HardAlpha.Alpha128ClassificationChanges:0).ThenBy(c=>c.Objective).ThenBy(c=>c.PayloadHex,StringComparer.Ordinal).ToList();
     }
