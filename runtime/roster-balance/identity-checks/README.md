@@ -21,7 +21,8 @@ bytes for a Hoplite hit; 36,001,664 -> 2,400,000 for a Border hit; 61,603,328 ->
 for a Units miss. These are controlled .NET measurements: reflected readiness
 and Units allocations remain. No Mono, Unity, FPS or live unit-count claim is
 made. The earlier closed-delegate Mono proof is separate; it was not repeated.
-This maintained project/driver still needs one fresh committed port qualification.
+The exact ea8feab7 committed project port passed all 41 controls; see the
+dated [identity report](../../../docs/issues/unit-speed-20261012/REPORT.md).
 
 Use existing offline dependencies and a fresh ignored directory. Build the owner
 and checks independently with private output/obj directories. From repo root:

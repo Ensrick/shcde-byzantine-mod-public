@@ -78,3 +78,11 @@ idle request even if a new AI order briefly precedes its repaint, matching
 the six Units stock routes. Private AI-state/slot/art/timing/ladder logic is
 unchanged. The broader all-stock coverage/policy limits remain in
 `docs/issues/stock-cheer-20261019/REPORT.md`.
+## Committed port qualification, 2026-10-19
+
+The explicit 71261017/4196ab44 driver pair passed its expected-result gate:
+current 277,865 checks GREEN, original facing/sit and identity failures RED.
+Two owned processes closed and all 39 declared input bookends matched.
+This qualifies the maintained selected-source port; full plugin/hook/native,
+Unity materials/pixels, installation and author acceptance are separate.
+See the dated [stock-Cheer report](../../../../docs/issues/stock-cheer-20261019/REPORT.md).

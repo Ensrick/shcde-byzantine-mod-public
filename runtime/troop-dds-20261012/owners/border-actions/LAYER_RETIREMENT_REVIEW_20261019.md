@@ -64,3 +64,25 @@ Source admission does not install this owner. Whole owning-five compilation,
 dependency/coexistence gates and author action-transition validation remain
 separate; B-03 stays open for those requirements and the remaining art/native
 behavior. Current installed SE 2.14.2 and approved assets are untouched.
+## Committed maintained-project check, 2026-10-19
+
+The previously pending project wiring is now qualified from exact commit
+`6d5a8112d3073f52403c314c9606891836e7ff8c`: the maintained project linked the
+actual three owner sources and both existing boundary projects, compiled all
+three projects with the normal SDK, and passed 52/52 checks. Build and runtime
+both returned zero; all input and generated-consumer pins stayed stable, the
+owned Job reached zero active processes, and all typed handles closed. The
+bounded run took 8.141 seconds with 204,296,192 bytes peak owned commit, under
+1 GiB / 30 seconds. Actual three Csc invocation lines, input readback and the
+MSBuild binlog are retained under ignored `_work/bc7-dds-20261012/b03-port1`.
+Generated compiler inputs/analyzers not in the finite preexecution lock set are
+explicitly post-build evidence; no complete SDK-import freeze is claimed.
+
+The first committed-path attempt is preserved as a real MSB3883 build failure:
+Windows refused to start the main compiler in its overlong working directory.
+No main check executed there. The continuation changed only the private output
+root to a shorter owned path; all ten committed source/project bytes and the
+maintained project itself remained identical. The source fix, original eight
+old failures and explicit fake-world/nonloading-art boundaries are unchanged.
+No full owner/SDK provider rebuild, game, native/GPU acceptance or installation
+was performed by this check. Whole owning-five and author QA remain separate.

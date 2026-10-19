@@ -94,3 +94,27 @@ The maintained sibling `runtime/hoplite-balance/identity-checks` links the real 
 The installed Roster DLL `754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887` uses three-argument reflection arrays for Hoplite and Border probes before its separate Units fallback. Three enabled HP runtimes resolve common identities before filtering their accepted families; stable eligible carriers therefore repeat these probes. The private candidate binds typed delegates for only the two known Preview signatures, explicitly rejects widened malformed slot types, and preserves owner `Ready`, priority/global checks, exception-to-null behavior and the complete unknown-variant Units path. It changes no native/stat/movement/target rules.
 
 Actual selected-source .NET controls produced two old ABI failures versus 41 candidate passes. For 100,000 warmed calls, Hoplite-hit allocations fell 19,200,832 to 2,400,000B; Border-hit 36,001,664 to 2,400,000B; Units-miss 61,603,328 to 28,000,832B. Reflected readiness and Units costs remain. Separate controlled owners and a named profile-lookup boundary do not establish native identity/stat semantics, Mono behavior or Unity/FPS improvement. The maintained sibling `runtime/roster-balance/identity-checks` uses standard explicit projects and requires a fresh committed port build/run. No game/install/cohort run occurred; P-12/PERF-02 stay open.
+## 2026-10-19 UTC: committed identity regression ports
+
+The Hoplite sibling project passed all 23 controls from exact db6a4bed source,
+using two real captured Csc builds and a separate controlled owner. Its warmed
+100,000-call .NET measurement reports zero allocations. The earlier actual-owner
+Mono result remains uninformative (zero for both adapters), and its failed
+reduction collector remains a failure. No Mono/FPS improvement is inferred.
+
+The Roster sibling project likewise passed all 41 controls from exact ea8feab7
+source. Its two original committed Csc builds and binlogs were reused unchanged
+for the final runtime check. The separate raw report records 2,400,000 bytes for
+100,000 Hoplite hits, 2,400,000 for Border hits and 28,000,832 for Units misses;
+reflected readiness and the unknown-variant path retain their existing costs.
+The initial wrong runtime filename failed after compilation without executing
+checks. A subsequent run passed checks but its collector overwrote the raw
+report through a Windows case-insensitive name collision. Both defective runs
+remain recorded; the final run uses distinct raw/summary paths and retains the
+actual raw report. No raw result was reconstructed and no compiler was repeated.
+
+These tests execute the actual adapters with separately controlled owners and
+an explicit profile-label boundary. They do not establish native identity/stat
+semantics, live speed, Mono performance or Unity frame time. Installed stats,
+movement, configuration and protected Roster/Hoplite DLLs remain unchanged.
+P-12/PERF-02 and the author/native benchmark gates remain open.

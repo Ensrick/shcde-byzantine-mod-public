@@ -172,3 +172,15 @@ Refusal preserves HEAD, all staged entries and the seven known working-file byte
 snapshots. This is not a claim about raw index/stat-cache bytes or all Git internals.
 An independent mechanical source/result review found no blocker. No game,
 installation, asset or gameplay change is included.
+## 2026-10-19 UTC: committed Preview test-port qualification
+
+The maintained driver executed exact commit 71261017 with the 4196ab44 baseline.
+The current selected-source path passes 277,865 checks, including 277,760 grid
+draws; baseline retains its 117,600 facing and 143,360 sit-grid failures.
+Both owned processes closed, 39 declared inputs stayed stable, and the run took
+3.953 seconds with 91,410,432 bytes peak owned commit. The port is qualified
+within its declared CLR doubles and source-extraction boundaries. Baseline
+standalone checks using candidate support do not prove complete old-hook behavior.
+Full hook/event/native/Unity/private-art/pixel and author acceptance remain open.
+No install or game execution occurred. The separate d116 documentation omission
+and row-helper correction remain recorded above; they were not source failures.

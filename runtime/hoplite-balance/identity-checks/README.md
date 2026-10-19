@@ -48,8 +48,8 @@ dotnet "$work/checks/bin/IdentityChecks.dll" "$work/result.json"
 
 Agent qualification uses the existing contained command/Job runner, private
 outputs, source/compiler bookends and captured Csc/binlogs. This project adds no
-process runner or SDK/cache management. A fresh committed project build/run must
-qualify this maintained port; the private proof is distinct. No movement, stat,
+process runner or SDK/cache management. The exact db6a4bed committed project
+port passed 23 controls with actual Csc/binlogs; the private proof is distinct. No movement, stat,
 configuration, Roster identity, game installation, native API or target changes
 are part of this adapter correction. P-12 and PERF-02 remain open for their other
 requirements and runtime/author acceptance.
