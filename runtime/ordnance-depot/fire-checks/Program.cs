@@ -8,6 +8,9 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using ByzantineOrdnance;
 
+if (args.Length > 0 && args[0] == "--ordnance-projectile-baseline")
+{ Environment.ExitCode = RunActualOrdnanceBaseline(args); return; }
+
 if (args.Length != 3) throw new ArgumentException("candidate Units DLL, game folder, receipt");
 string game = Path.GetFullPath(args[1]);
 AssemblyLoadContext.Default.Resolving += (context, name) => {
@@ -96,4 +99,107 @@ unsafe void Run()
     }
     finally { supply?.Dispose(); ((IDisposable)combat).Dispose(); ((IDisposable)flames).Dispose(); }
     Check(!(bool)api.GetProperty("FireBackendAvailable").GetValue(null), "dispose_withdraws_fire_backend_capability");
+}
+
+
+static int RunActualOrdnanceBaseline(string[] options)
+{
+    if (options.Length != 5) throw new ArgumentException("--ordnance-projectile-baseline UnitsDLL OrdnanceDLL game receipt");
+    string unitsPath = Path.GetFullPath(options[1]), subjectPath = Path.GetFullPath(options[2]), gameRoot = Path.GetFullPath(options[3]);
+    AssemblyLoadContext.Default.Resolving += (context, name) => {
+        foreach (string folder in new[] { "BepInEx/core", "BepInEx/plugins/000shcdese", "Stronghold Crusader Definitive Edition_Data/Managed", "BepInEx/plugins/ByzantineSdk" }) {
+            string path = Path.Combine(gameRoot, folder, name.Name + ".dll"); if (File.Exists(path)) return context.LoadFromAssemblyPath(path);
+        } return null;
+    };
+    var checks = new List<object>(); var observations = new List<object>(); var contractFailures = new List<string>();
+    string infrastructure = null; StartupFixture fixture = null;
+    var eventTrace = new List<object>(); string eventCase = null; bool firstSignature = false, secondSignature = false;
+    void Require(bool ok, string note) { checks.Add(new { name = note, passed = ok }); if (!ok) throw new InvalidOperationException(note); }
+    object Field(object host, string name) => StartupFixture.Get(host, name);
+    object Call(object host, string name, params object[] values) => host.GetType().GetMethod(name, StartupFixture.Fields).Invoke(host, values);
+    int Count(object host) { object[] a = { 10, null, null }; Require((bool)Call(host, "Read", a), "real_runtime_read"); return (int)Field(a[2], "Count"); }
+    bool Receipt(object host, uint id) => ((IDictionary)Field(Field(host, "Ledger"), "projectiles")).Contains(id);
+    int Captures(object host) => ((IDictionary)Field(host, "beforeShot")).Count;
+    object Fresh(Assembly subject)
+    {
+        Type type = subject.GetType("ByzantineOrdnance.OrdnanceRuntime", true);
+        MethodInfo callback = type.GetMethod("OnProjectile", StartupFixture.Fields, null, new[] { typeof(SHCDESE.EventAPI.Projectiles.ProjectileSpawnEventArgs) }, null);
+        Require(callback != null && callback.DeclaringType == type && callback.ReturnType == typeof(void), "exact_actual_callback_signature");
+        object host = System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(type);
+        StartupFixture.Set(host, "log", fixture.Log);
+        StartupFixture.Set(host, "Ledger", Activator.CreateInstance(subject.GetType("ByzantineOrdnance.SupplyLedger", true), new object[] { 6 }));
+        StartupFixture.Set(host, "identity", Activator.CreateInstance(subject.GetType("ByzantineOrdnance.SupplyIdentityBridge", true), true));
+        foreach (string name in new[] { "beforeShot", "refill" })
+            StartupFixture.Set(host, name, Activator.CreateInstance(type.GetField(name, StartupFixture.Fields).FieldType));
+        object[] read = { 10, null, null };
+        Require((bool)Call(host, "Read", read), "actual_bridge_accepts_positive_Vanguard");
+        object soldier = read[1];
+        Require((uint)Field(soldier, "Global") == 1010 && (int)Field(soldier, "Owner") == 1 &&
+            Convert.ToInt32(Field(soldier, "Kind")) == 1, "actual_bridge_global_owner_Javelins");
+        Require((int)Field(read[2], "Count") == 0, "actual_observe_starts_empty");
+        object ledger = Field(host, "Ledger");
+        Require((bool)Call(ledger, "TagDepot", (uint)10), "fixture_only_depot_tag_setup");
+        object depot = Activator.CreateInstance(subject.GetType("ByzantineOrdnance.Arsenal", true), new object[] { (uint)10, 1, true, true });
+        Require((bool)Call(ledger, "Refill", soldier, depot, null) && Count(host) == 3, "fixture_only_three_round_setup");
+        return host;
+    }
+    void Event(object host, SHCDESE.EventAPI.EventHookPhase phase, bool lance, long result = 0)
+    {
+        var a = new SHCDESE.EventAPI.Projectiles.ProjectileSpawnEventArgs(phase, 10, 1, 1, 800, 800, 0, 840, 800, 30,
+            lance ? SHCDESE.Interop.Enums.ProjectileType.BedouinLance : (SHCDESE.Interop.Enums.ProjectileType)0, 0);
+        a.ReturnValue = result;
+        if (!lance && phase == SHCDESE.EventAPI.EventHookPhase.Pre) a.SkipOriginalFunction = true;
+        int beforeCapture = Captures(host);
+        Call(host, "OnProjectile", a);
+        eventTrace.Add(new { scenario = eventCase, phase = phase.ToString(), source = a.SourceUnitId, type = (int)a.ProjectileType, callerReturn = result, observedReturn = a.ReturnValue, skipped = a.SkipOriginalFunction, beforeCapture, afterCapture = Captures(host) });
+    }
+    try
+    {
+        fixture = StartupFixture.CreateRecordOnly(gameRoot, unitsPath);
+        Assembly subject = AssemblyLoadContext.Default.LoadFromAssemblyPath(subjectPath);
+        eventCase = "single_pair_sensitivity"; object control = Fresh(subject);
+        Event(control, SHCDESE.EventAPI.EventHookPhase.Pre, true); fixture.RecordProjectile(25, 7001);
+        Event(control, SHCDESE.EventAPI.EventHookPhase.Post, true, 25);
+        Require(Count(control) == 2 && Receipt(control, 7001) && Captures(control) == 0, "single_actual_callback_pair_debits_and_cleans");
+
+        eventCase = "outer_confirmed_inner_unrelated_skipped"; fixture.ClearRecordProjectiles(); object first = Fresh(subject);
+        object[] read = { 10, null, null }; Require((bool)Call(first, "Read", read), "case1_exact_identity");
+        object ledger = Field(first, "Ledger");
+        Require((bool)Call(ledger, "CommitJavelin", read[1], (uint)1010, (uint)8001, true) &&
+            (bool)Call(ledger, "CommitJavelin", read[1], (uint)1010, (uint)8002, true) && Count(first) == 1, "case1_fixture_only_one_round_setup");
+        Event(first, SHCDESE.EventAPI.EventHookPhase.Pre, true);
+        Event(first, SHCDESE.EventAPI.EventHookPhase.Pre, false); // Constructed unrelated skipped call: deliberately no inner Post.
+        fixture.RecordProjectile(25, 5001); Event(first, SHCDESE.EventAPI.EventHookPhase.Post, true, 25);
+        int firstCount = Count(first); bool firstReceipt = Receipt(first, 5001); int firstCaptures = Captures(first);
+        bool firstContract = firstCount == 0 && firstReceipt && firstCaptures == 0;
+        firstSignature = firstCount == 1 && !firstReceipt && firstCaptures == 0;
+        observations.Add(new { name = "outer_confirmed_inner_unrelated_skipped", expectedCount = 0, actualCount = firstCount, projectileRecorded = firstReceipt, captures = firstCaptures, contractPassed = firstContract, predictedSourceSignature = firstSignature });
+        if (!firstContract) contractFailures.Add("outer_confirmed_inner_unrelated_skipped");
+
+        eventCase = "two_successful_nested_same_source"; fixture.ClearRecordProjectiles(); object second = Fresh(subject);
+        Event(second, SHCDESE.EventAPI.EventHookPhase.Pre, true); Event(second, SHCDESE.EventAPI.EventHookPhase.Pre, true);
+        fixture.RecordProjectile(25, 5001); Event(second, SHCDESE.EventAPI.EventHookPhase.Post, true, 25);
+        fixture.RecordProjectile(26, 5002); Event(second, SHCDESE.EventAPI.EventHookPhase.Post, true, 26);
+        int secondCount = Count(second); bool innerReceipt = Receipt(second, 5001), outerReceipt = Receipt(second, 5002); int secondCaptures = Captures(second);
+        bool secondContract = secondCount == 1 && innerReceipt && outerReceipt && secondCaptures == 0;
+        secondSignature = secondCount == 2 && innerReceipt && !outerReceipt && secondCaptures == 0;
+        observations.Add(new { name = "two_successful_nested_same_source", expectedCount = 1, actualCount = secondCount, innerRecorded = innerReceipt, outerRecorded = outerReceipt, captures = secondCaptures, contractPassed = secondContract, predictedSourceSignature = secondSignature });
+        if (!secondContract) contractFailures.Add("two_successful_nested_same_source");
+    }
+    catch (Exception e) { infrastructure = e.ToString(); }
+    finally
+    {
+        if (fixture != null) try { fixture.Dispose(); } catch (Exception e) { infrastructure = (infrastructure ?? "") + "\nCLEANUP: " + e; }
+    }
+    string state = infrastructure != null ? "INCONCLUSIVE" : firstSignature && secondSignature ? "BASELINE_SOURCE_RED" : contractFailures.Count == 0 ? "BASELINE_NO_REPRO" : "BASELINE_DIFFERENT_FAILURE";
+    File.WriteAllText(options[4], JsonSerializer.Serialize(new {
+        state, infrastructure, checks, observations, eventTrace, contractFailures,
+        predictedSourceSignature = firstSignature && secondSignature,
+        omittedControls = "Stock/wrong-owner/global/empty/held/producer mutation/fault controls are not executed in this minimal baseline mode.",
+        subjectSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(subjectPath))),
+        identityOwnerSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(unitsPath))),
+        boundary = "Actual original-project OnProjectile/identity/ledger; controlled non-executable records and direct callback sequence, not actual native spawning/order, startup, refill arrival/payment, provider/native/gameplay acceptance. No corrected subject or GREEN."
+    }, new JsonSerializerOptions { WriteIndented = true }) + "\n");
+    Console.WriteLine(state);
+    return infrastructure != null ? 2 : contractFailures.Count > 0 ? 1 : 0;
 }

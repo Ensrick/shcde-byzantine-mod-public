@@ -17,7 +17,7 @@ preserve the author's later can-dig instruction in
 | H-06, H-08 | Reuse the active ladder/Cheer corrections and their parent acceptance gates; avoid duplicate route changes. |
 | B-03 | Join current action source, approved art/anchor contracts and installed provenance; isolate one failing transition in existing lifecycle checks. |
 | B-05, P-06 | Current exact combat profile/fallback exists. Stealth and remaining native navigation rules need separate exact-ID contracts; movement work stays with P-12. |
-| V-02, V-05, P-10 | Connect the existing source-only ammo ledger through exact unit/projectile witnesses. Native throw ordering, genuine Depot arrival, command UI and return orders remain distinct adapters. |
+| V-02, V-05, P-10 | Connect the existing source-only ammo ledger through exact unit/projectile witnesses. Native throw ordering, genuine Depot arrival, command UI and return orders remain distinct adapters. [Actual-callback baseline](../vanguard-depot-callback-20261019/REPORT.md) reproduced lost outer-shot captures in two constructed nested sequences; qualify producer lifetime/correlation before an actual consumer GREEN. |
 | V-03 | Reconcile the current clip catalog with both idle routes before changing cadence; source scheduling does not create approved clips. |
 | V-04 | Current requirement is native digging/filling and command-speech QA; preserve ordinary Skirmishers. |
 | S-02 | Current action/voice routes exist. Select one current failing surface; projectile drawing is separate from body-slot animation. |

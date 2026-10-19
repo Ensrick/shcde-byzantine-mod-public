@@ -51,6 +51,141 @@ public sealed unsafe class StartupFixture : IDisposable
     [DllImport("kernel32", SetLastError=true)] private static extern IntPtr VirtualAlloc(IntPtr address, UIntPtr size, uint type, uint protect);
     [DllImport("kernel32")] private static extern bool VirtualFree(IntPtr address, UIntPtr size, uint type);
 
+
+    // Opt-in callback accounting fixture. No default constructor, mapped image,
+    // HookTransaction, SE Original, plugin constructor or default teardown runs.
+    private bool recordOnly, recordDisposed;
+    private System.Collections.Generic.List<Action> recordRestore;
+    private IntPtr recordUnits, recordProjectiles;
+    public object RecordSyncRoot { get; private set; }
+    public GameProjectileManagerAPI RecordProjectileAPI { get; private set; }
+
+    public static StartupFixture CreateRecordOnly(string game, string candidate)
+    {
+        var f = (StartupFixture)RuntimeHelpers.GetUninitializedObject(typeof(StartupFixture));
+        f.recordOnly = true;
+        f.recordRestore = new System.Collections.Generic.List<Action>();
+        try
+        {
+            static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+            if (Hash(typeof(object).Assembly.Location) != "244401a6d0b58b4c93fca78cc96a8b46916f401438c14246e6076adf1c05385a")
+                throw new InvalidOperationException("Record-only fixture requires pinned NET9.0.13 CoreLib.");
+            if (Hash(typeof(GameUnitManagerAPI).Assembly.Location) != "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175" ||
+                Hash(Path.Combine(game, "BepInEx/plugins/000shcdese/SHCDESE.dll")) != "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175")
+                throw new InvalidOperationException("Record-only fixture requires exact installed SE577.");
+            if (Hash(candidate) != "ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7")
+                throw new InvalidOperationException("Record-only fixture identity owner changed.");
+            string sdkPath = Path.Combine(game, "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll");
+            if (Hash(sdkPath) != "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0")
+                throw new InvalidOperationException("Record-only fixture SDK changed.");
+            var sdk = AssemblyLoadContext.Default.LoadFromAssemblyPath(sdkPath);
+            f.RecordSyncRoot = sdk.GetType("ByzantineSdk.GameSimulationAPI", true).GetProperty("SyncRoot", Fields).GetValue(null);
+            if (f.RecordSyncRoot == null) throw new InvalidOperationException("Missing actual SDK lock.");
+            var gameAssembly = AssemblyLoadContext.Default.LoadFromAssemblyName(new AssemblyName("Assembly-CSharp"));
+            var mp = gameAssembly.GetType("Platform_Multiplayer", true);
+            if ((bool)mp.GetProperty("MPGameActive", Fields).GetValue(null)) throw new InvalidOperationException("MP must be false.");
+            if (!ReferenceEquals(gameAssembly.GetType("Director", true).GetField("instance", Fields).GetValue(null), null))
+                throw new InvalidOperationException("Director must be genuinely null.");
+            if (GameNetworkAPI.IsMultiplayerGame()) throw new InvalidOperationException("Network guard must remain false.");
+
+            Set(f, nameof(Candidate), AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(candidate)));
+            Set(f, nameof(Log), new ManualLogSource("offline_actual_ordnance_callback"));
+            if (typeof(ManualLogSource).GetField("LogEvent", Fields).GetValue(f.Log) != null)
+                throw new InvalidOperationException("Fixture logger must be unregistered and have no listeners.");
+            f.recordUnits = Marshal.AllocHGlobal(checked(sizeof(GameUnit) * 128));
+            new Span<byte>((void*)f.recordUnits, checked(sizeof(GameUnit) * 128)).Clear();
+            f.recordProjectiles = Marshal.AllocHGlobal(checked(sizeof(GameProjectile) * 128));
+            new Span<byte>((void*)f.recordProjectiles, checked(sizeof(GameProjectile) * 128)).Clear();
+            var unitAPI = (GameUnitManagerAPI)RuntimeHelpers.GetUninitializedObject(typeof(GameUnitManagerAPI));
+            Set(unitAPI, "_unitArray", new SimpleNativeArray<GameUnit>((byte*)f.recordUnits, 128, false, false));
+            Set(f, nameof(UnitsAPI), unitAPI);
+            f.SupplyRecordLazy(unitAPI);
+            f.RecordProjectileAPI = (GameProjectileManagerAPI)RuntimeHelpers.GetUninitializedObject(typeof(GameProjectileManagerAPI));
+            Set(f.RecordProjectileAPI, "_projectileArray", new SimpleNativeArray<GameProjectile>((byte*)f.recordProjectiles, 128, false, false));
+            f.SupplyRecordLazy(f.RecordProjectileAPI);
+            Set(f, nameof(Placement), RuntimeHelpers.GetUninitializedObject(f.Candidate.GetType("ByzantineUnits.UnitPlacement", true)));
+            Set(f, nameof(Identities), Activator.CreateInstance(f.Candidate.GetType("ByzantineUnits.UnitIdentities", true), true));
+            Set(f.Placement, "engineLock", f.RecordSyncRoot);
+            Set(f.Placement, "identities", f.Identities);
+            Set(f.Placement, "saveRegistered", true);
+            var host = f.Candidate.GetType("ByzantineUnits.UnitsPlugin", true).GetField("placement", Fields);
+            object previous = host.GetValue(null);
+            f.recordRestore.Add(() => host.SetValue(null, previous));
+            host.SetValue(null, f.Placement);
+            f.RecordVanguard(10, 1010);
+            return f;
+        }
+        catch (Exception setup)
+        {
+            try { f.DisposeRecordOnly(); }
+            catch (Exception cleanup) { throw new AggregateException("Record-only setup and restoration failed.", setup, cleanup); }
+            throw;
+        }
+    }
+
+    private void SupplyRecordLazy<T>(T supplied)
+    {
+        object lazy = typeof(T).GetField("_lazy", Fields).GetValue(null);
+        var type = lazy.GetType();
+        if ((bool)type.GetProperty("IsValueCreated").GetValue(lazy)) throw new InvalidOperationException("Manager Lazy already evaluated.");
+        var state = type.GetField("_state", Fields); var factory = type.GetField("_factory", Fields); var value = type.GetField("_value", Fields);
+        if (state == null || factory == null || value == null || state.IsInitOnly || factory.IsInitOnly || value.IsInitOnly)
+            throw new InvalidOperationException("Pinned NET9 manager Lazy shape changed.");
+        object oldState = state.GetValue(lazy), oldFactory = factory.GetValue(lazy), oldValue = value.GetValue(lazy);
+        if (oldState == null || oldFactory == null) throw new InvalidOperationException("Manager Lazy is not an unevaluated factory.");
+        recordRestore.Add(() => {
+            value.SetValue(lazy, oldValue); factory.SetValue(lazy, oldFactory);
+            System.Threading.Thread.MemoryBarrier(); state.SetValue(lazy, oldState);
+            if (!ReferenceEquals(state.GetValue(lazy), oldState) || !ReferenceEquals(factory.GetValue(lazy), oldFactory) ||
+                !ReferenceEquals(value.GetValue(lazy), oldValue)) throw new InvalidOperationException("Manager Lazy restoration failed.");
+        });
+        SupplyLazy(supplied); // Existing owner seam; only these two factories are supplied.
+    }
+
+    public void RecordVanguard(int slot, int global)
+    {
+        if (!recordOnly || recordDisposed || slot != 10 || global != 1010) throw new InvalidOperationException("Record-only unit bounds.");
+        object[] lookup = { "byzantine:vanguard", null, null };
+        if (!(bool)Candidate.GetType("ByzantineUnits.UnitCatalog", true).GetMethod("TryFind", Fields).Invoke(null, lookup))
+            throw new InvalidOperationException("Actual Vanguard catalog entry missing.");
+        var unit = Unit(slot); *unit = default;
+        unit->r_GlobalId = (uint)global; unit->r_CurrentHealth = 100;
+        unit->r_AliveState = SHCDESE.Interop.Enums.AliveState.IsAlive;
+        unit->r_UnitChimp = (eChimps)(int)lookup[2].GetType().GetProperty("Chimp", Fields).GetValue(lookup[2]);
+        unit->r_AIState = 11; unit->r_ControllableForPlayerId = 1;
+        if (!(bool)Identities.GetType().GetMethod("Add", Fields).Invoke(Identities, new[] { (object)global, lookup[2] }))
+            throw new InvalidOperationException("Exact Vanguard tag was not newly created.");
+    }
+
+    public void ClearRecordProjectiles()
+    {
+        if (!recordOnly || recordDisposed) throw new InvalidOperationException("Not an active record-only fixture.");
+        new Span<byte>((void*)recordProjectiles, checked(sizeof(GameProjectile) * 128)).Clear();
+    }
+
+    public void RecordProjectile(int slot, uint global)
+    {
+        if (!recordOnly || recordDisposed || slot < 25 || slot > 26 || global == 0 ||
+            !RecordProjectileAPI.TryGetProjectileById(slot, out GameProjectile* p) || p == null)
+            throw new InvalidOperationException("Record-only projectile bounds.");
+        *p = default; p->r_GlobalId = global; p->r_SourceUnitId = 10; p->r_PlayerSourceId = 1;
+        p->r_ProjectileType = SHCDESE.Interop.Enums.ProjectileType.BedouinLance;
+    }
+
+    private void DisposeRecordOnly()
+    {
+        if (recordDisposed) return;
+        recordDisposed = true;
+        var errors = new System.Collections.Generic.List<Exception>();
+        if (recordRestore != null) for (int i = recordRestore.Count - 1; i >= 0; i--)
+            try { recordRestore[i](); } catch (Exception e) { errors.Add(e); }
+        if (errors.Count != 0) throw new AggregateException("Record roots were not restored; retain buffers until process exit.", errors);
+        if (recordUnits != IntPtr.Zero) { Marshal.FreeHGlobal(recordUnits); recordUnits = IntPtr.Zero; }
+        if (recordProjectiles != IntPtr.Zero) { Marshal.FreeHGlobal(recordProjectiles); recordProjectiles = IntPtr.Zero; }
+        // Fresh unregistered ManualLogSource owns no external handle. Do not call
+        // unrelated default fixture, manager, Runtime or logger teardown methods.
+    }
+
     public StartupFixture(string game, string candidate, string nativePath=null)
     {
         string runtimeSE=typeof(GameUnitManagerAPI).Assembly.Location;
@@ -201,6 +336,7 @@ public sealed unsafe class StartupFixture : IDisposable
     }
     public void Dispose()
     {
+        if (recordOnly) { DisposeRecordOnly(); return; }
         plannerTransaction?.Dispose(); region?.Dispose();
         Marshal.FreeHGlobal(PlannerData); Marshal.FreeHGlobal(rows); VirtualFree(ImageBase,UIntPtr.Zero,0x8000); Log.Dispose();
         Marshal.FreeHGlobal(IgnitionData); Marshal.FreeHGlobal(ProjectileData);
