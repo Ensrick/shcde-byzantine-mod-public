@@ -82,3 +82,34 @@ READBACK dbad0aad and FOUR_BINDING_STAGE_PROPOSAL fb47edd0. Fresh projected
 metadata registration and legacy-hash execution are not claimed. A private
 stage must bind those exact artifacts explicitly; the coordinated dependency
 bundle, SE3 approval, native/multiplayer and author gates remain open.
+## Coordinated dependency-bundle target selection, 2026-10-19
+
+The SE checker previously appended DLLs from `new-files.json` while still
+scanning the installed predecessors they replace. Its original actual-main
+control reproduces that wrong old-plus-new target list; the old checker exit0
+is retained as a controlled false-PASS boundary, not a real ABI verdict.
+
+The correction checks safe relative source and plugin-target containment,
+unique targets, source hashes and exact installed preimages or required
+absence. An existing DLL is substituted in place; a genuine addition remains
+additional. Metadata does not become an ABI target or resolver entry. The
+migration-receipt route and existing native/SDK checks remain required. Both
+checker and installer currently refuse new-files targets outside plugins;
+this change does not authorize config-file deployment.
+
+The existing bounded Python route passed the old RED diagnostic and24 actual
+checker-main cases, including early path/hash/preimage/duplicate refusals and
+recorded ABI/SDK failure propagation. Both phases exited0, quiesced to Job0,
+closed all four process/job handles with raw1 and retained exact21 input
+bookends. The test verifies its temporary cleanup root before any recursive
+removal. Evidence: `_work/bc7-dds-20261012/checker-new-files-selection-controls-1/`
+`RESULT.json`66555876, `BASELINE_RED.json`5f50adfe and
+`CANDIDATE_GREEN.json`740433f8; finite closed readback is under
+`owning5-fullyheld-c1-1/checker-new-files-selection-source-admission-3/`.
+
+Git queries, builds and ABI/SDK child calls are recording doubles over tiny
+non-PE fixtures. No SDK, actual ABI/native check, registration, installer or
+game ran in these controls. The full coordinated dependency gate, fresh
+currency, separately sourced selected-owner metadata, SE3 approval and
+native/author acceptance remain pending. C1 qualification origins f98
+production, EF tools and db6 recipe are unchanged.
