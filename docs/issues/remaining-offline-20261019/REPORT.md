@@ -68,3 +68,16 @@ Unity render proof or native acceptance. Exact inputs, hashes, per-bank counts,
 proof limits and read-only peer review are in
 `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/v03-idle-audit-1/{REPORT.md,AUDIT.json,REVIEW.md}`.
 
+### P-02 projectile identity audit — 2026-10-19
+
+P-02 remains **open**. The pinned current native FBCB9319, SE 577f9aab and managed bc8b6a39 evidence confirms ordinary type-3 Fly `objectID` is the low 16 bits of the native projectile slot. The separate shadow path uses `slot + 10000` (preserved native C, corroborated by current managed handling). The render-state cache omits global generation and suppresses unchanged rows. Unity consumes queued buffers outside the engine lock; a later live-slot lookup cannot identify an older row.
+
+Writer-side `MemoryBuffers.returnBuffer(MemBuffer)` entry, gated by `beingFilled` and ownership of the actual `EngineInterface.threadLock`, is a concrete buffer/frame publication seam. It does not establish row generation: native call/lifetime ordering between emission and tick return remains unproved, so publication-time current-slot lookup is also unsafe without a lifetime proof. The candidate exact-shot ledger retains projectile/source globals but has no render-buffer witness; it is not proof of deployed projectile art.
+
+Next gates:
+
+- Continue offline source API/hook contract design against these pinned inputs. Specify the exact writer signature, x64 register/stack widths, original/pre/post/return semantics and lock/thread lifetime before implementing a callback.
+- Validate the actual native writer callback and coexistence with other detours, binding emission generation to the producing buffer/frame before cache suppression; cover delayed consumption, slot reuse, deletion/reset, shadow exclusion and stock fallback. No unsupported callback is installed.
+- Then verify the actual Unity Fly route, approved projectile art/team colors and author in-game acceptance. Existing art approvals, quarantine and native writer registry remain protected.
+
+Evidence: `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/projectile-draw-owner-audit-1/native-producer-1/HANDOFF.json` (`01849a81`), identity audit `032c9d75`, independent review `4de21cb6`; exactly 3,072 native bytes read. The separate private Fire guard proof passed 148 managed checks using a diagnostic IL clone; its proposed C# guard remains uncompiled/unadmitted and does not complete P-02. No game launch, production provider build, install or art acceptance was performed.
