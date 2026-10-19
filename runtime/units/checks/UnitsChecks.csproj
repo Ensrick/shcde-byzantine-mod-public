@@ -66,4 +66,8 @@
     <Compile Include="..\..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <Compile Include="..\..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
-<ItemGroup><Compile Include="../src/VanguardAnimation.cs" Link="VanguardAnimation.cs" /></ItemGroup></Project>
+<ItemGroup><Compile Include="../src/VanguardAnimation.cs" Link="VanguardAnimation.cs" /></ItemGroup><ItemGroup>
+    <Compile Include="EditorPixieChecks.cs" />
+    <Compile Include="../src/EditorPixie.cs" Link="UnitsEditorPixie.cs" />
+    <Compile Include="../../preview/src/EditorPixie.cs" Link="PreviewEditorPixie.cs" />
+  </ItemGroup></Project>

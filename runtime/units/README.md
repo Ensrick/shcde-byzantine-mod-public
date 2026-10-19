@@ -470,3 +470,20 @@ under what. The Vanguard's pitch scoop has not run in game: the frames at game s
 chaining, and whether an enemy ditch shows from its second pass. The offline
 checks prove only the catalog, the save format, the game and Script Extender members, the built DLL's
 references, the atlases and the voice route's tables and pack.
+## Editor placement cache source correction (2026-10-19)
+
+GitHub #2 / S-EDITOR-02 remains OPEN. `EditorPixie` in Units and Preview now caches the
+GeneralPool parent by both frame and reference-identical current `ObjectPool` owner. A null or
+destroyed owner clears the cached parent; the normal same-owner frame snapshot is unchanged.
+The actual old helper copies fail six same-frame replacement/null/destroyed-owner checks.
+Both corrected copies pass all 53 focused checks, including seven exact metadata contracts
+read from the captured game and Unity assemblies. Run the maintained checks with
+`UnitsChecks --editor-pixie-only <game>` after building the existing checks project.
+
+These are controlled CLR/reflection checks with explicit Unity null/lifetime and ObjectPool
+models. They do not execute native placement callbacks or real Unity lifetime handling, prove
+what the physical GeneralPool contains, or establish the requested current idle/facing pixels.
+This is a source correction only; it is not installed and does not close the author's issue.
+The private RED/GREEN handoff is
+`_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/owning-units-body-semantic-review-1/editor-pixie-actual-1/FINAL_HANDOFF.json`
+(SHA-256 `9cf52e72256e9752ae8212d07b1415544736cf9ee7d6b75719a87ed3419a2682`).

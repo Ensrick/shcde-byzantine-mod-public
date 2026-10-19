@@ -31,6 +31,12 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--editor-pixie-only")
+        {
+            EditorPixieChecks.Check(args[1], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 3 && args[0] == "--selection-bar-only")
         {
             SelectionBarChecks.Check(args[1], args[2], Report);

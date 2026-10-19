@@ -16,6 +16,7 @@ namespace ByzantineUnits
     {
         private static readonly FieldInfo usedField = typeof(ObjectPool).GetField("ContainerUsedObjs", BindingFlags.Instance | BindingFlags.NonPublic);
         private static int cacheFrame = -1;
+        private static ObjectPool cacheOwner;
         private static Transform generalPool;
 
         /// <summary>The member this needs, or null when it is bound; a missing member keeps the cursor-only ghost.</summary>
@@ -29,15 +30,23 @@ namespace ByzantineUnits
             return pool != null && renderer.transform.parent == pool;
         }
 
-        /// <summary>The general pool's used-objects container, read once per frame.</summary>
+        /// <summary>The general pool's used-objects container, read once per frame and current pool owner.</summary>
         private static Transform GeneralPool()
         {
-            int frame = Time.frameCount;
-            if (frame == cacheFrame) return generalPool;
-            cacheFrame = frame;
-            generalPool = null;
             ObjectPool pool = ObjectPool.instance;
-            if (pool != null && usedField != null && usedField.GetValue(pool) is GameObject[] used && used.Length > 0 && used[0] != null)
+            if (pool == null)
+            {
+                cacheFrame = -1;
+                cacheOwner = null;
+                generalPool = null;
+                return null;
+            }
+            int frame = Time.frameCount;
+            if (frame == cacheFrame && object.ReferenceEquals(pool, cacheOwner)) return generalPool;
+            cacheFrame = frame;
+            cacheOwner = pool;
+            generalPool = null;
+            if (usedField != null && usedField.GetValue(pool) is GameObject[] used && used.Length > 0 && used[0] != null)
                 generalPool = used[0].transform;
             return generalPool;
         }

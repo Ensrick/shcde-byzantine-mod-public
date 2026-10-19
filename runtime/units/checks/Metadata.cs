@@ -103,6 +103,8 @@ internal sealed class Md : IDisposable
         type.GetFields().Select(h => Reader.GetFieldDefinition(h)).Any(f => Reader.GetString(f.Name) == name &&
             ((f.Attributes & FieldAttributes.Static) != 0) == isStatic);
 
+    public string FieldSignature(FieldDefinition field) => field.DecodeSignature(new Names(this), null);
+
     public string Signature(MethodDefinition method)
     {
         MethodSignature<string> s = method.DecodeSignature(new Names(this), null);
