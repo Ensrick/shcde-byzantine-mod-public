@@ -30,11 +30,30 @@ preserve the author's later can-dig instruction in
 | L-00 | Use companion brush/lifecycle controls for one unmet requirement; preserve active L-20 and pending author tree/save/growth checks. |
 | ARM-GOODS-01 | Implement one native scoring/frontend/starting-goods surface at a time, preserving native array bounds and trade/equipment independence. |
 
-Fire's current `Combat.OnTick` scans the native unit span per due burst, and
-`TraceRay` can query the same tile's collision height repeatedly while stepping
-in fine units. These are concrete operation-count leads, not measured stalls.
-A bounded actual-source fixture should establish costs and native callee
-semantics before any cache or shared snapshot is proposed.
+Fire operation-count evidence is now observed, while performance remains open.
+The unchanged installed ee793d47 Combat.OnTick passed six controlled rows:
+with128 synthetic unit-span rows, due bursts B=0/1/2/8 made
+0/127/254/1016 no-damage branch calls and0/180/360/1440 counted height-leaf calls.
+B8 not-due and invalid-source controls made zero additional calls. Span
+acquisitions B and slot visits128B are source/IL-derived, not directly
+instrumented. All rows preserved HP and had zero effect-tripwire attempts.
+
+One probe compile and one six-row run closed in2.812s, Job0, under the existing
+1GiB/30s limits; peak owned job commit324,861,952B. All488 inputs stayed stable
+and typed handle closes succeeded. The separate historical78-case ray fixture
+observed3,777 height calls/3,288 repeated input tuples and was not rerun. The
+captured native callees are read-only over mutable world grids; that does not
+prove data stability across callbacks.
+
+This full managed StartupFixture maps a private image and configures synthetic
+hooks. Disposed burn/inactive burst guards and managed effect leaves exclude
+active native effects. Real burst/unit counts, native callee latency, frame
+cost, cache/shared-snapshot safety and speedup remain unmeasured. No production
+optimization or acceptance follows. Evidence under
+_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/remaining-offline-audit-1/fire-ray-contract-1/ontick-count-source-1/:
+COUNTS 6a04a4f1, RESULT 5ac9ea2d, EXECUTION 695c51ec, portable actual
+summary67eb5560. The earlier prediction and diagnostic memory incident remain
+preserved separately.
 
 Authority and ownership remain [ISSUES.md](../../../ISSUES.md),
 [PROJECT_WORK_ITEMS.json](../../../PROJECT_WORK_ITEMS.json) and
