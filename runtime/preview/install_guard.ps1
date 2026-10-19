@@ -39,6 +39,9 @@ function Assert-HopliteArtPreserved($Plan, $Previous, [string]$Target, [bool]$Al
             $changes.Add("replace $($item.path)")
         }
     }
+    foreach ($item in $planFiles) {
+        if (-not $known.Contains($item.path)) { $changes.Add("add $($item.path)") }
+    }
     $hopliteFolder = Join-Path $Target 'units\Hoplite'
     if (Test-Path -LiteralPath $hopliteFolder -PathType Container) {
         foreach ($file in (Get-ChildItem -LiteralPath $hopliteFolder -Recurse -File -Force)) {
@@ -51,9 +54,9 @@ function Assert-HopliteArtPreserved($Plan, $Previous, [string]$Target, [bool]$Al
     if ($changes.Count -gt 0 -and -not $AllowChange) {
         $shown = @($changes | Select-Object -First 8) -join '; '
         if ($changes.Count -gt 8) { $shown += "; and $($changes.Count - 8) more" }
-        throw "Full install would change installed Hoplite art ($shown). Use install_hoplite_art.ps1 for a reviewed Hoplite swap, or pass -AllowHopliteArtChange to deliberately replace/remove it. The game was not touched."
+        throw "Full install would change installed Hoplite art ($shown). Use install_hoplite_art.ps1 for a reviewed Hoplite swap, or pass -AllowHopliteArtChange to deliberately add/replace/remove it. The game was not touched."
     }
     if ($changes.Count -gt 0) {
-        Write-Warning "Explicit Hoplite art change requested: $($changes.Count) installed file(s) will be replaced or removed."
+        Write-Warning "Explicit Hoplite art change requested: $($changes.Count) installed file(s) will be added, replaced or removed."
     }
 }

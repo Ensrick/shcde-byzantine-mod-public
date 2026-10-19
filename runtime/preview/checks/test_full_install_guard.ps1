@@ -9,8 +9,10 @@ if (-not $root.StartsWith($outRoot + [IO.Path]::DirectorySeparatorChar,
     [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe fixture path.' }
 if (Test-Path -LiteralPath $root) { throw "Fixture already exists: $root" }
 function Expect-Blocked([scriptblock]$action, [string]$fragment) {
-    try { & $action; throw "Expected guard refusal: $fragment" }
-    catch { if ($_.Exception.Message -notlike "*$fragment*") { throw } }
+    $failure = $null
+    try { & $action } catch { $failure = $_ }
+    if ($null -eq $failure) { throw "Expected guard refusal: $fragment" }
+    if ($failure.Exception.Message -notlike "*$fragment*") { throw $failure }
 }
 try {
     $target = Join-Path $root 'ByzantinePreview'
@@ -30,6 +32,11 @@ try {
     })
     Assert-HopliteArtPreserved $plan $receipt $target $false
     Expect-Blocked { Assert-HopliteArtPreserved @($plan[0]) $receipt $target $false } 'remove'
+    $added = @($plan) + [pscustomobject]@{
+        path = 'units\Hoplite\body_pikeman_ladder\page0.dds'; sha256 = ('A' * 64)
+    }
+    Expect-Blocked { Assert-HopliteArtPreserved $added $receipt $target $false } 'add units\Hoplite'
+    Assert-HopliteArtPreserved $added $receipt $target $true
     $changed = @($plan | ForEach-Object { [pscustomobject]@{ path = $_.path; sha256 = $_.sha256 } })
     $changed[0].sha256 = 'DIFFERENT'
     Expect-Blocked { Assert-HopliteArtPreserved $changed $receipt $target $false } 'replace'
@@ -40,7 +47,7 @@ try {
     $extra = Join-Path $target 'units\Hoplite\body_pikeman\extra.png'
     [IO.File]::WriteAllText($extra, 'unknown')
     Expect-Blocked { Assert-HopliteArtPreserved $plan $receipt $target $true } 'Unreceipted Hoplite art'
-    Write-Host 'Full-install Hoplite preservation guard: matching, removal, replacement, explicit override, drift, and extra-file checks passed.'
+    Write-Host 'Full-install Hoplite preservation guard: matching, removal, addition, replacement, explicit override, drift, and extra-file checks passed.'
 }
 finally {
     if (Test-Path -LiteralPath $root) {
