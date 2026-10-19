@@ -14,11 +14,11 @@ sys.path.insert(0,str(HERE.parent/'release'))
 from capture_stack import canonical, validate_context
 import transaction as release_guard
 PROVIDERS = {
-    'ByzantinePreview': ('0.1.12', '0.1.13'),
+    'ByzantinePreview': ('0.1.12', '0.1.14'),
     'ByzantineUnits': ('0.1.71', '0.1.72'),
-    'ByzantineBorderRiderActions': ('0.1.1', '0.1.2'),
-    'ByzantineIconBearerController': ('0.1.8', '0.1.9'),
-    'ByzantineTeamHeraldry': ('0.1.0.0', '0.1.1.0'),
+    'ByzantineBorderRiderActions': ('0.1.1', '0.1.3'),
+    'ByzantineIconBearerController': ('0.1.8', '0.1.10'),
+    'ByzantineTeamHeraldry': ('0.1.0.0', '0.1.2.0'),
 }
 BASELINE_HASH = '43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064'
 BODY_NAMES = {
@@ -192,7 +192,7 @@ def main():
         assert len(versions)==1,'Captured provider informational-version identity must be unique'
         recipe.update(artEvidenceIntegration=True,addBepInExReference=provider=='ByzantineTeamHeraldry',
                       beforeInformationalVersion=versions[0],
-                      afterInformationalVersion=('0.1.1' if provider=='ByzantineTeamHeraldry' else new)+'+troop-dds-20261012',
+                      afterInformationalVersion=('0.1.2' if provider=='ByzantineTeamHeraldry' else new)+'+troop-dds-20261012',
                       artDiagnostics=diagnostics,artBootstraps=bootstraps)
         notice_bodies={row['method']:row for row in notices}
         assert len(notice_bodies)==len(notices),'Duplicate art notice body recommendation'

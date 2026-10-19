@@ -61,23 +61,26 @@ namespace ByzantineTroopDdsTemplates
         public static void ReadPage(string path,string name,string expectedHash,out int width,out int height,out long length)
         {
             if(!File.Exists(path))throw new FileNotFoundException("Missing "+name+".",path);
-            var size=DdsHeader.Size(ArtScopeGuard.ReadPrefix(path),name);width=size.Item1;height=size.Item2;
-            using(var stream=File.OpenRead(path))
+            if(expectedHash==null||expectedHash.Length!=64)
+                throw new InvalidDataException(name+" has an invalid manifest hash.");
+            foreach(char value in expectedHash)
+                if(!((value>='0'&&value<='9')||(value>='a'&&value<='f')||(value>='A'&&value<='F')))
+                    throw new InvalidDataException(name+" has an invalid manifest hash.");
+            // The manifest hash remains in PageSpec. DeferredTexture verifies the
+            // complete current file before first upload; metadata reads only its header.
+            ArtOperation operation=ArtScopeGuard.Begin("header-read",path);
+            try
             {
-                length=stream.Length;
-                ArtOperation operation=ArtScopeGuard.Begin("hash",name);
-                try
+                using(var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
                 {
-                    string hash;
-                    using(System.Security.Cryptography.SHA256 sha=ByzantineStartupHash.FastHash.Create())
-                        hash=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
-                    if(!string.Equals(hash,expectedHash,StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidDataException(name+" does not match its manifest hash.");
-                    ArtScopeGuard.Complete(operation,length,0);
+                    byte[] prefix=DdsHeader.ReadPrefix(stream);
+                    DdsInfo info=DdsHeader.Validate(prefix,stream.Length,name);
+                    width=info.Width;height=info.Height;length=stream.Length;
+                    ArtScopeGuard.Complete(operation,prefix.LongLength,0);
                 }
-                catch(Exception error){ArtScopeGuard.Fail(operation,error);throw;}
-                finally{ArtScopeGuard.Dispose(operation);}
             }
+            catch(Exception error){ArtScopeGuard.Fail(operation,error);throw;}
+            finally{ArtScopeGuard.Dispose(operation);}
         }
         public static void DeferredReadyNotice(DeferredArt.Page page,long elapsed)
         {

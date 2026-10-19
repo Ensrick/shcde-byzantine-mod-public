@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>FireManifestStartupRegression</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="StartupRegression.cs" />
+    <Compile Include="../../../units/fire-startup-check/StartupFixture.cs" Link="StartupFixture.cs" />
+    <Reference Include="SHCDESE"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/SHCDESE.dll</HintPath></Reference>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)/BepInEx/core/BepInEx.dll</HintPath></Reference>
+    <Reference Include="R3"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/R3.dll</HintPath></Reference>
+    <Reference Include="RedBird.Core"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/RedBird.Core.dll</HintPath></Reference>
+    <Reference Include="RedBird.Abstractions"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/RedBird.Abstractions.dll</HintPath></Reference>
+    <Reference Include="RedBird.X64"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/RedBird.X64.dll</HintPath></Reference>
+    <Reference Include="RedBird.Backends.NativeX64"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/RedBird.Backends.NativeX64.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/Microsoft.Extensions.Logging.Abstractions.dll</HintPath></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/System.Text.Json.dll</HintPath></Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/System.Diagnostics.DiagnosticSource.dll</HintPath></Reference>
+    <Reference Include="System.IO.Pipelines"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/System.IO.Pipelines.dll</HintPath></Reference>
+    <Reference Include="System.Text.Encodings.Web"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/System.Text.Encodings.Web.dll</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="RequireCapturedDependencies" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(GameDir)' == ''" Text="GameDir must explicitly name the maintained, hash-pinned game-shaped dependency capture." />
+    <Error Condition="!Exists('$(GameDir)/BepInEx/plugins/000shcdese/SHCDESE.dll')" Text="The explicitly selected Script Extender dependency is missing." />
+  </Target>
+</Project>

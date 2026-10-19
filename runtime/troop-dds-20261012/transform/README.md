@@ -1,10 +1,14 @@
 # Frozen troop DDS assembly transform
 
 This tool rewrites only five captured installed providers: Preview 0.1.12 →
-0.1.13, Units 0.1.71 → 0.1.72, Border Rider Actions 0.1.1 → 0.1.2, Icon Bearer
-Controller 0.1.8 → 0.1.9, and Team Heraldry file version 0.1.0.0 → 0.1.1.0.
+0.1.14, Units 0.1.71 → 0.1.72, Border Rider Actions 0.1.1 → 0.1.3, Icon Bearer
+Controller 0.1.8 → 0.1.10, and Team Heraldry file version 0.1.0.0 → 0.1.2.0.
 Heraldry keeps assembly identity 0.1.0.0; its informational version becomes
-`0.1.1+troop-dds-20261012`. The frozen index fingerprint is hardcoded. No live
+`0.1.2+troop-dds-20261012`. Units 0.1.72 is an intermediate: the separate
+[exact manifest repair](../repairs/FOLLOWUP_20261018.md) produces final 0.1.73.
+These version changes identify the October 18 follow-up; prior BUILD5 receipts
+and binaries retain their original versions and remain immutable.
+The frozen index fingerprint is hardcoded. No live
 game path is a build input or output, and the tool never loads a game assembly
 for execution.
 

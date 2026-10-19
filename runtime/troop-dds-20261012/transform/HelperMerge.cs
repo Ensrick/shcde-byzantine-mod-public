@@ -184,13 +184,14 @@ internal sealed class HelperMerge : IDisposable
     internal static void ValidateTimeCapability(ModuleDefinition source)
     {
         // Exact current 2.14.2 type fingerprints read independently from all five prepared helpers
-        // in TIME_SHAPE_READBACK.json (c07af80dd5d9b874b5a2af6a903d41cdb655ab459c26f2cc2a92a9ea81cbe905).
+        // Constructor-resolution successor readback: dds-followups-20261018-1/time/integration/TIME_SHAPE_READBACK.json.
+        // The three other type shapes remain byte-exact; the reflected SE contracts are unchanged.
         // This names the sole private-field reflection exception; it never grants a generic bypass.
         var contracts=new Dictionary<string,string>(StringComparer.Ordinal){
             ["ByzantineTroopDds.IArtTimeMetadata"]="5528de3bcb31bfa54c1afb782bc4fa9e4757f68381738d3b50802f13355aa6c0",
             ["ByzantineTroopDds.ArtTimeCapability"]="320ee21b0dc61a1bb77dca163329234bc2ee1c79555aaefa7c218d3c0e694ecc",
             ["ByzantineTroopDds.ArtTimeCapability/<>c__DisplayClass4_0"]="59f2bd52ebe7c0a4eb3dbd8fe433e9d42877a7a4a6cd774719fdfe69a998847a",
-            ["ByzantineTroopDds.RuntimeArtTimeMetadata"]="844f6fbc4d0b921f7f6bc034ae35bcc24cf976cba9884195606569d58625c20f",
+            ["ByzantineTroopDds.RuntimeArtTimeMetadata"]="902dd0f28906cc620091afe0b0bb7610b225ad22f2e4f8e1daa935acc2a9a863",
         };
         var types=Program.Types(source.Types).Where(t=>t.FullName.StartsWith("ByzantineTroopDds.IArtTimeMetadata",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.ArtTimeCapability",StringComparison.Ordinal)||t.FullName.StartsWith("ByzantineTroopDds.RuntimeArtTimeMetadata",StringComparison.Ordinal)).ToArray();
         Program.Require(types.Length==contracts.Count&&types.All(t=>contracts.ContainsKey(t.FullName)),"Exact four named time capability types required");

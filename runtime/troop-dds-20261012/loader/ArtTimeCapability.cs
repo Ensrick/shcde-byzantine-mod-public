@@ -91,7 +91,7 @@ namespace ByzantineTroopDds
                     lazy.MetadataToken != 67120335 || attempt.MetadataToken != 67120347)
                 { reason = "time-field-contract"; return false; }
                 Type factory = type.GetNestedType("<>c", BindingFlags.NonPublic);
-                if (factory == null || !ContractBody(type.GetConstructor(Declared, null, Type.EmptyTypes, null), 100666570, 6273,
+                if (factory == null || !ContractBody(InstanceConstructor(type), 100666570, 6273,
                         "System.Void SHCDESE.API.GameTimeManagerAPI::.ctor()",
                         "bdeac9ebda7f83f6e4950956f47ddc8a18aa786eca75614ab28406999712daeb") ||
                     !ContractBody(type.TypeInitializer, 100666595, 6289, "System.Void SHCDESE.API.GameTimeManagerAPI::.cctor()", "7331ff7caef69fb8df524caf31bf8dc0ad538e5f59e18aa42dd8bd8a9526e6b3") ||
@@ -101,7 +101,7 @@ namespace ByzantineTroopDds
                     !ContractBody(type.GetMethod("CaptureTimeStamp", Declared), 100666588, 134, "SHCDESE.API.Components.Timer.GameTimeStamp SHCDESE.API.GameTimeManagerAPI::CaptureTimeStamp()", "b04346f77fefc3efc22096000d0e7b068ef067dd56f2927e162dfafb68a6fded") ||
                     !ContractBody(typeof(StrongholdFrameProvider).GetMethod("GetCurrentGameTime", Declared), 100666991, 134, "System.Int64 SHCDESE.API.Components.Timer.StrongholdFrameProvider::GetCurrentGameTime()", "9f6292770e89a539abe9ef88c8b8b18105d71ff3ffd729bf21ec0cb4db9be092") ||
                     !ContractBody(typeof(StrongholdFrameProvider).GetMethod("get_CurrentGameTick", Declared), 100666987, 2182, "System.Int32 SHCDESE.API.Components.Timer.StrongholdFrameProvider::get_CurrentGameTick()", "230ae3bb623c27796ad9e0ca66a1fbfadb63f00bd227d652dd88bc5078b4a7d6") ||
-                    !ContractBody(typeof(StrongholdFrameProvider).GetConstructor(Declared, null, Type.EmptyTypes, null), 100666994, 6278, "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()", "1257ce2e376e5e4a2bb6ebd58d3c28829bb519c865551a4ea43cbf2bfaa674e3"))
+                    !ContractBody(InstanceConstructor(typeof(StrongholdFrameProvider)), 100666994, 6278, "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()", "1257ce2e376e5e4a2bb6ebd58d3c28829bb519c865551a4ea43cbf2bfaa674e3"))
                 { reason = "time-method-contract"; return false; }
                 lazyField = lazy; attemptField = attempt;
                 validated = true;
@@ -127,6 +127,13 @@ namespace ByzantineTroopDds
 
         internal static bool FieldContract(FieldInfo field, Type owner, Type value, FieldAttributes flags)
         { return field != null && field.DeclaringType == owner && field.FieldType == value && field.Attributes == flags; }
+
+        internal static ConstructorInfo InstanceConstructor(Type type)
+        {
+            // Mono considers both .ctor and .cctor when Static and Instance are
+            // combined. The static initializer has its own separate body guard.
+            return type.GetConstructor(Declared & ~BindingFlags.Static, null, Type.EmptyTypes, null);
+        }
 
         internal static bool AssemblyContract(Assembly assembly, string fullName, string mvid, string hash)
         {

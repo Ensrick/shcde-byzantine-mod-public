@@ -375,12 +375,45 @@ internal sealed class ArtEvidenceIntegration
         object New()=>FixtureHost.Load(assembly,loader,root,provider);
         object First(object art)=>((Array)FixtureHost.Get(art,"Normal")).GetValue(0);
         void Release(object art)=>FixtureHost.Release(assembly,art,helper,frameType,provider);
+        Dictionary<string,long> DdsCounters()
+        {
+            object counters=assembly.GetType("ByzantineTroopDds.DdsTexture",true)
+                .GetMethod("GetStatistics",Members).Invoke(null,null);
+            return new[]{"FileReads","FileBytes","HashAttempts"}.ToDictionary(name=>name,
+                name=>(long)counters.GetType().GetField(name,Members).GetValue(counters));
+        }
+        Dictionary<string,long> ddsBeforeMetadata=provider=="ByzantineUnits"?DdsCounters():null;
+        Dictionary<string,long> ddsAfterMetadata=null,ddsAfterDemand=null;
         Session(true);FixtureUnity.Reset();object art=New();
         check(FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0)&&Count("metadata")>0&&Count("realization")==0,
             "art-evidence/metadata_records_precede_first_request_and_allocate_no_art");
+        if(provider=="ByzantineUnits")
+        {
+            ddsAfterMetadata=DdsCounters();
+            var hashes=Records().Where(row=>row["stage"]=="hash").ToArray();
+            var headers=Records().Where(row=>row["stage"]=="header-read"&&row["result"]=="ok").ToArray();
+            long hashBytes=hashes.Sum(row=>long.Parse(row["bytes"],System.Globalization.CultureInfo.InvariantCulture));
+            Console.WriteLine("PERF01 units metadata hash_calls="+hashes.Length+" hash_bytes="+hashBytes+
+                " header_calls="+headers.Length);
+            check(hashes.Length==0&&hashBytes==0,"perf01/units_metadata_reads_zero_full_payload_hashes");
+            check(headers.Length==4&&headers.All(row=>row["bytes"]=="128"||row["bytes"]=="148"),
+                "perf01/units_metadata_retains_four_bounded_colour_mask_headers");
+            check(ddsAfterMetadata.All(pair=>pair.Value==ddsBeforeMetadata[pair.Key]),
+                "perf01/units_metadata_never_calls_ReadVerified");
+        }
         object first=First(art);FixtureHost.Get(first,"Sprite");
         check(Count("realization","ready")==1&&FixtureUnity.Snapshot()==new FixtureSnapshot(2,7,1,2,0,10),
             "art-evidence/fresh_actual_page_completion_follows_full_publication");
+        if(provider=="ByzantineUnits")
+        {
+            ddsAfterDemand=DdsCounters();
+            long bytes=new FileInfo(Path.Combine(root,"page0.dds")).Length+
+                       new FileInfo(Path.Combine(root,"page0_m.dds")).Length;
+            check(ddsAfterDemand["FileReads"]-ddsAfterMetadata["FileReads"]==2&&
+                  ddsAfterDemand["HashAttempts"]-ddsAfterMetadata["HashAttempts"]==2&&
+                  ddsAfterDemand["FileBytes"]-ddsAfterMetadata["FileBytes"]==bytes,
+                  "perf01/units_first_demand_ReadVerified_reads_and_hashes_each_pair_member_once");
+        }
         int realizations=Count("realization"),sprites=Count("sprite-create"),records=Records().Length;
         FixtureSnapshot before=FixtureUnity.Snapshot();FixtureHost.Get(first,"Sprite");FixtureHost.Get(first,"ChopMaterials");
         check(before==FixtureUnity.Snapshot()&&Count("realization")==realizations&&Records().Length==records,
@@ -388,6 +421,9 @@ internal sealed class ArtEvidenceIntegration
         FixtureHost.Get(((Array)FixtureHost.Get(art,"Alternate")).GetValue(0),"Sprite");
         check(FixtureUnity.Snapshot().Textures==2&&FixtureUnity.Snapshot().Sprites==2&&Count("sprite-create")>sprites&&Count("realization")==realizations+1,
             "art-evidence/new_frame_on_cached_page_times_actual_sprite_without_reupload");
+        if(provider=="ByzantineUnits")
+            check(DdsCounters().All(pair=>pair.Value==ddsAfterDemand[pair.Key]),
+                "perf01/units_cached_sibling_never_rereads_or_rehashes_payloads");
         Release(art);SaveSection("deferred-publication-cache");
         foreach(string fault in new[]{"keep","capture","material","sprite","read","hash"})
         {
@@ -403,6 +439,46 @@ internal sealed class ArtEvidenceIntegration
             check(ReferenceEquals(error,Error(()=>FixtureHost.Get(first,"Sprite")))&&before==FixtureUnity.Snapshot()&&phases==Records().Length,
                 "art-evidence/original_exception_and_terminal_no_retry_preserved_"+fault);
             Release(art);SaveSection("deferred-fault-"+fault);
+        }
+        if(provider=="ByzantineUnits")
+        {
+            foreach(string fault in new[]{"same-length-restored-mtime","wrong-manifest-sha"})
+            {
+                Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);
+                string colour=Path.Combine(root,"page0.dds");
+                if(fault=="wrong-manifest-sha")
+                {
+                    string path=Path.Combine(root,"manifest.json");
+                    var manifest=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path)).AsObject();
+                    var page=manifest["pages"].AsArray()[0];
+                    string expected=page["sha256"].GetValue<string>();
+                    page["sha256"]=(expected[0]=='0'?"1":"0")+expected.Substring(1);
+                    File.WriteAllText(path,manifest.ToJsonString());
+                }
+                art=New();first=First(art);
+                Dictionary<string,long> countsBefore=DdsCounters();
+                if(fault=="same-length-restored-mtime")
+                {
+                    DateTime stamp=File.GetLastWriteTimeUtc(colour);byte[] bytes=File.ReadAllBytes(colour);
+                    long length=bytes.LongLength;bytes[^1]^=1;File.WriteAllBytes(colour,bytes);
+                    File.SetLastWriteTimeUtc(colour,stamp);
+                    check(new FileInfo(colour).Length==length&&File.GetLastWriteTimeUtc(colour)==stamp,
+                        "perf01/controlled_payload_mutation_preserves_length_and_restores_mtime");
+                }
+                Exception error=Error(()=>FixtureHost.Get(first,"Sprite"));
+                check(error is InvalidDataException&&FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0),
+                    "perf01/first_demand_refuses_before_Unity_"+fault);
+                Dictionary<string,long> countsAfter=DdsCounters();
+                check(countsAfter["FileReads"]-countsBefore["FileReads"]==1&&
+                      countsAfter["HashAttempts"]-countsBefore["HashAttempts"]==1,
+                    "perf01/full_colour_verification_actually_runs_"+fault);
+                int phases=Records().Length;
+                check(ReferenceEquals(error,Error(()=>FixtureHost.Get(first,"Sprite")))&&
+                      ReferenceEquals(error,Error(()=>FixtureHost.Get(first,"ChopMaterials")))&&
+                      phases==Records().Length&&DdsCounters().All(pair=>pair.Value==countsAfter[pair.Key]),
+                    "perf01/terminal_integrity_failure_never_retries_"+fault);
+                Release(art);SaveSection("perf01-units-"+fault);
+            }
         }
         FixtureHost.WriteAtlas(root);
         RunMany(()=>{art=New();FixtureHost.Get(First(art),"Sprite");Release(art);},check,"deferred");

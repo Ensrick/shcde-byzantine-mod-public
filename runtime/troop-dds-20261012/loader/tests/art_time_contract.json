@@ -3,9 +3,9 @@
   "capability": "existing-constructed-time-provider;initialization-attempt-observed",
   "subscriberCompletionVerified": false,
   "SE": {
-    "assembly": "SHCDESE, Version=2.14.1.0, Culture=neutral, PublicKeyToken=null",
-    "mvid": "f1042e4d-8691-4789-b3a9-904738899fbd",
-    "sha256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+    "assembly": "SHCDESE, Version=2.14.2.0, Culture=neutral, PublicKeyToken=null",
+    "mvid": "2f5f471f-826c-4734-8649-2b38a19691f5",
+    "sha256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
     "type": {
       "attributes": "Public, Sealed, BeforeFieldInit",
       "name": "SHCDESE.API.GameTimeManagerAPI",
@@ -13,13 +13,13 @@
     },
     "fields": [
       {
-        "token": 67120334,
+        "token": 67120335,
         "attributes": "Private, Static, InitOnly",
         "name": "System.Lazy`1<SHCDESE.API.GameTimeManagerAPI> SHCDESE.API.GameTimeManagerAPI::_lazy",
         "attributeBits": 49
       },
       {
-        "token": 67120346,
+        "token": 67120347,
         "attributes": "Private",
         "name": "System.Int32 SHCDESE.API.GameTimeManagerAPI::_initialized",
         "attributeBits": 1
@@ -30,109 +30,109 @@
         "method": "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI::get_Instance()",
         "attributes": "Public, Static, HideBySig, SpecialName",
         "attributeBits": 2198,
-        "token": 100666566,
-        "rva": 275386,
+        "token": 100666569,
+        "rva": 275954,
         "codeSize": 11,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "0b6aa12a0e4a4625b961d2009f671092a92fccfb58dd15c4909bdd4965e28b08",
-        "rawILHex": "7ece2c00046f010b000a2a"
+        "rawILSHA256": "11457062993c276b5f686d6ac1423410467766b82684c797d21f66c3cd535a80",
+        "rawILHex": "7ecf2c00046f0c0b000a2a"
       },
       {
         "method": "System.Void SHCDESE.API.GameTimeManagerAPI::.ctor()",
         "attributes": "Private, HideBySig, SpecialName, RTSpecialName",
         "attributeBits": 6273,
-        "token": 100666567,
-        "rva": 275400,
+        "token": 100666570,
+        "rva": 275968,
         "codeSize": 253,
         "initLocals": true,
         "exceptionHandlers": 0,
-        "rawILSHA256": "d88614afb1f79013f230f5540234bbfb0e13e5d00ba5fbfc7af087b7afabd4d6",
-        "rawILHex": "0216e07dd92c000402285700000a02736f0e00067dd72c000402027bd72c000473700e00067dd82c00040228a60400067b5a28000428a60400067b2428000416281101002b7dcf2c00040228a60400067b5b28000428a60400067b2428000416281101002b7dd02c00040228a60400067b5c28000428a60400067b2428000416281101002b7dd12c00040228a60400067b5d28000428a60400067b2428000416281201002b7dd22c00040228a60400067b5e28000428a60400067b2428000416281201002b7dd32c00041673040b000a80d42c00041673040b000a80d52c00041673040b000a80d62c00040228a60400067b1d280004e07dd92c00042a"
+        "rawILSHA256": "bdeac9ebda7f83f6e4950956f47ddc8a18aa786eca75614ab28406999712daeb",
+        "rawILHex": "0216e07dda2c000402285800000a0273720e00067dd82c000402027bd82c000473730e00067dd92c00040228a60400067b5a28000428a60400067b2428000416281101002b7dd02c00040228a60400067b5b28000428a60400067b2428000416281101002b7dd12c00040228a60400067b5c28000428a60400067b2428000416281101002b7dd22c00040228a60400067b5d28000428a60400067b2428000416281201002b7dd32c00040228a60400067b5e28000428a60400067b2428000416281201002b7dd42c000416730f0b000a80d52c000416730f0b000a80d62c000416730f0b000a80d72c00040228a60400067b1d280004e07dda2c00042a"
       },
       {
         "method": "System.Void SHCDESE.API.GameTimeManagerAPI::InitializeSubscribers()",
         "attributes": "Assembly, Static, HideBySig",
         "attributeBits": 147,
-        "token": 100666568,
-        "rva": 275668,
+        "token": 100666571,
+        "rva": 276236,
         "codeSize": 83,
         "initLocals": true,
         "exceptionHandlers": 0,
-        "rawILSHA256": "8b865b45697a488461e029f717ba29aca0415a911548e48f7dbc31e368831112",
-        "rawILHex": "28c60c00067cda2c000417286b03000a2c012a72a69c007072d49c0070726ead037028340300067eb22800046fe203000a7ec5320004252d132614fe06c90c000673e303000a2580c5320004283200002b262a"
+        "rawILSHA256": "e947bfd0d08255ecc18d1cb8e6909a4421c658cd7354af4112201352af461ba6",
+        "rawILHex": "28c90c00067cdb2c000417286c03000a2c012a72a69c007072d49c0070723aae037028340300067eb22800046fe303000a7ec9320004252d132614fe06cc0c000673e403000a2580c9320004283200002b262a"
       },
       {
         "method": "SHCDESE.API.Components.Timer.GameTimeStamp SHCDESE.API.GameTimeManagerAPI::CaptureTimeStamp()",
         "attributes": "Public, HideBySig",
         "attributeBits": 134,
-        "token": 100666585,
-        "rva": 276055,
+        "token": 100666588,
+        "rva": 276623,
         "codeSize": 28,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "f22d721b78a8173bc157b77212cd763253ad50f2a141294d059540f15f133ed0",
-        "rawILHex": "027bd72c00046f6c0e0006027bd72c00046f680e000673610e00062a"
+        "rawILSHA256": "b04346f77fefc3efc22096000d0e7b068ef067dd56f2927e162dfafb68a6fded",
+        "rawILHex": "027bd82c00046f6f0e0006027bd82c00046f6b0e000673640e00062a"
       },
       {
         "method": "System.Void SHCDESE.API.GameTimeManagerAPI::.cctor()",
         "attributes": "Private, Static, HideBySig, SpecialName, RTSpecialName",
         "attributeBits": 6289,
-        "token": 100666592,
-        "rva": 276273,
+        "token": 100666595,
+        "rva": 276841,
         "codeSize": 27,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "2952a0681ae2b6620c9e67caa01c5750eb7cd524af41200c70fb3a9606a13b63",
-        "rawILHex": "7ec6320004fe0608160006730a0b000a730b0b000a80ce2c00042a"
+        "rawILSHA256": "7331ff7caef69fb8df524caf31bf8dc0ad538e5f59e18aa42dd8bd8a9526e6b3",
+        "rawILHex": "7eca320004fe060d16000673150b000a73160b000a80cf2c00042a"
       },
       {
         "method": "SHCDESE.API.GameTimeManagerAPI SHCDESE.API.GameTimeManagerAPI/<>c::<.cctor>b__41_0()",
         "attributes": "Assembly, HideBySig",
         "attributeBits": 131,
-        "token": 100668936,
-        "rva": 371846,
+        "token": 100668941,
+        "rva": 372518,
         "codeSize": 6,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "861c75c254e171f05b2d0ccaa859e54bd7f32761fcb6345d1564f52e33757c1a",
-        "rawILHex": "73c70c00062a"
+        "rawILSHA256": "7245363f967514ac933959ce05b03873bfa8f5a9b508420ce80ba07b7d8e35dd",
+        "rawILHex": "73ca0c00062a"
       },
       {
         "method": "System.Int32 SHCDESE.API.Components.Timer.StrongholdFrameProvider::get_CurrentGameTick()",
         "attributes": "Public, HideBySig, SpecialName",
         "attributeBits": 2182,
-        "token": 100666984,
-        "rva": 306667,
+        "token": 100666987,
+        "rva": 307235,
         "codeSize": 8,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "5958579a18ad5fdc31d4b810a82486724a23e5a3b5843584017e83307739fab1",
-        "rawILHex": "027b542d0004692a"
+        "rawILSHA256": "230ae3bb623c27796ad9e0ca66a1fbfadb63f00bd227d652dd88bc5078b4a7d6",
+        "rawILHex": "027b552d0004692a"
       },
       {
         "method": "System.Int64 SHCDESE.API.Components.Timer.StrongholdFrameProvider::GetCurrentGameTime()",
         "attributes": "Public, HideBySig",
         "attributeBits": 134,
-        "token": 100666988,
-        "rva": 306793,
+        "token": 100666991,
+        "rva": 307361,
         "codeSize": 7,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "9ae22499d246a721022edde0416a86bd1a2581b65f3c8e6ac048603cc560680b",
-        "rawILHex": "027b552d00042a"
+        "rawILSHA256": "9f6292770e89a539abe9ef88c8b8b18105d71ff3ffd729bf21ec0cb4db9be092",
+        "rawILHex": "027b562d00042a"
       },
       {
         "method": "System.Void SHCDESE.API.Components.Timer.StrongholdFrameProvider::.ctor()",
         "attributes": "Public, HideBySig, SpecialName, RTSpecialName",
         "attributeBits": 6278,
-        "token": 100666991,
-        "rva": 307144,
+        "token": 100666994,
+        "rva": 307712,
         "codeSize": 29,
         "initLocals": false,
         "exceptionHandlers": 0,
-        "rawILSHA256": "a0ac037057ef2a2f6eea6c160c534deb1175613824c0d507dda9fb118ab8861d",
-        "rawILHex": "0273330c000a7d562d00040273330c000a7d572d00040228340c000a2a"
+        "rawILSHA256": "1257ce2e376e5e4a2bb6ebd58d3c28829bb519c865551a4ea43cbf2bfaa674e3",
+        "rawILHex": "02733e0c000a7d572d000402733e0c000a7d582d000402283f0c000a2a"
       }
     ]
   },

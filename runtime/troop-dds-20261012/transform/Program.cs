@@ -9,11 +9,11 @@ internal static class Program
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     private static readonly HashSet<string> Providers = new(StringComparer.Ordinal) { "ByzantinePreview", "ByzantineUnits", "ByzantineBorderRiderActions", "ByzantineIconBearerController", "ByzantineTeamHeraldry" };
     private static readonly Dictionary<string,(string Hash,string Before,string After)> Releases=new(){
-        ["ByzantinePreview"]=("4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73","0.1.12","0.1.13"),
+        ["ByzantinePreview"]=("4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73","0.1.12","0.1.14"),
         ["ByzantineUnits"]=("178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec","0.1.71","0.1.72"),
-        ["ByzantineBorderRiderActions"]=("ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559","0.1.1","0.1.2"),
-        ["ByzantineIconBearerController"]=("e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2","0.1.8","0.1.9"),
-        ["ByzantineTeamHeraldry"]=("cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f","0.1.0.0","0.1.1.0")};
+        ["ByzantineBorderRiderActions"]=("ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559","0.1.1","0.1.3"),
+        ["ByzantineIconBearerController"]=("e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2","0.1.8","0.1.10"),
+        ["ByzantineTeamHeraldry"]=("cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f","0.1.0.0","0.1.2.0")};
     private static readonly HashSet<string> Methods = new(StringComparer.Ordinal) {
         "ByzantinePreview.HopliteAppearanceArt::Preflight", "ByzantinePreview.HopliteAppearanceArt::Size",
         "ByzantinePreview.PreviewArtLoader::PreflightCompletePrivateAtlas", "ByzantinePreview.PreviewArtLoader::LoadTexture", "ByzantinePreview.PreviewArtLoader::PngSize",
@@ -98,8 +98,8 @@ internal static class Program
         Require((string)Version(module).ConstructorArguments[VersionIndex].Value == recipe.BeforeVersion && recipe.BeforeVersion != recipe.AfterVersion, "Release version scope differs");
         if (recipe.VersionKind == "library")
         {
-            Require(module.Assembly.Name.Version.ToString() == "0.1.0.0" && recipe.BeforeVersion == "0.1.0.0" && recipe.AfterVersion == "0.1.1.0", "Heraldry assembly identity/file version scope differs");
-            Require((string)InformationalVersion(module).ConstructorArguments[0].Value == recipe.BeforeInformationalVersion && recipe.AfterInformationalVersion == "0.1.1+troop-dds-20261012", "Heraldry informational version scope differs");
+            Require(module.Assembly.Name.Version.ToString() == "0.1.0.0" && recipe.BeforeVersion == "0.1.0.0" && recipe.AfterVersion == "0.1.2.0", "Heraldry assembly identity/file version scope differs");
+            Require((string)InformationalVersion(module).ConstructorArguments[0].Value == recipe.BeforeInformationalVersion && recipe.AfterInformationalVersion == "0.1.2+troop-dds-20261012", "Heraldry informational version scope differs");
         }
         Require(recipe.Edits.Length + recipe.Bodies.Length > 0, "No DDS migration operations declared");
         Require(recipe.Edits.Select(x => (x.Method, x.Index)).Distinct().Count() == recipe.Edits.Length, "Duplicate operand edit");
@@ -211,7 +211,7 @@ internal static class Program
         ValidateOriginalContexts(module);
         Require(recipe.AddBepInExReference==(recipe.Provider=="ByzantineTeamHeraldry"),"Only Heraldry may add the reviewed BepInEx reference");
         Require((string)InformationalVersion(module).ConstructorArguments[0].Value==ArtInformation[recipe.Provider]&&recipe.BeforeInformationalVersion==ArtInformation[recipe.Provider],"Exact original informational version differs");
-        string after=recipe.VersionKind=="library"?"0.1.1+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
+        string after=recipe.VersionKind=="library"?"0.1.2+troop-dds-20261012":recipe.AfterVersion+"+troop-dds-20261012";
         Require(recipe.AfterInformationalVersion==after,"Exact five-provider art informational version differs");
         Require(recipe.ArtDiagnostics.All(d=>!recipe.Bodies.Any(b=>b.Method==d.Method)),"Diagnostic insertion may not target a replacement body");
     }

@@ -155,6 +155,15 @@ public static class ArtTimeCapabilityFixture
               RuntimeArtTimeMetadata.Signature(method), new string('0',64)), "actual metadata token mutation refused");
         Check(!RuntimeArtTimeMetadata.ContractBody(method, method.MetadataToken, (int)method.Attributes,
               "wrong-signature", new string('0',64)), "actual method signature mutation refused");
+        bool ambiguousConstructor = false;
+        try { owner.GetConstructor(flags | BindingFlags.Public, null, Type.EmptyTypes, null); }
+        catch (AmbiguousMatchException) { ambiguousConstructor = true; }
+        Check(ambiguousConstructor, "baseline mixed Static/Instance constructor lookup is ambiguous on actual Mono");
+        ConstructorInfo constructor = RuntimeArtTimeMetadata.InstanceConstructor(owner);
+        Check(constructor != null && !constructor.IsStatic && constructor.DeclaringType == owner && constructor.GetParameters().Length == 0,
+              "production instance-only lookup selects .ctor when .cctor is present without invoking either");
+        Check(RuntimeArtTimeMetadata.InstanceConstructor(typeof(string)) == null,
+              "production instance-only lookup refuses missing parameterless .ctor");
         bool mono = Type.GetType("Mono.Runtime") != null;
         bool actualCore = RuntimeArtTimeMetadata.ValidateCore();
         Check(mono ? actualCore : !actualCore, "captured game Mono corelib/lazy raw-IL contract verified only on pinned runtime");

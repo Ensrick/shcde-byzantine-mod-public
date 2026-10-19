@@ -26,6 +26,7 @@ PINS={
  'BepInEx/plugins/000shcdese/SHCDESE.dll':'b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780',
  'Stronghold Crusader Definitive Edition_Data/Managed/mscorlib.dll':'066a409f9228c9478d506d769978f0065fa42f9ccc97bfa266ee4451f4cbafad',
 }
+SE_CANDIDATE_SHA256='577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175'
 
 def lexical(value):
     path=Path(value)
@@ -79,6 +80,12 @@ def frozen(args):
         if rel in PINS and expected!=PINS[rel]:raise ValueError('Hard contract pin differs')
         if sha(path)!=expected:raise ValueError('Frozen runtime reference changed: '+rel)
         identities[str(path)]=expected
+    # Keep the original immutable capture as Mono/BCL authority. Explicitly
+    # overlay only the current SE compile/metadata input; never execute it here.
+    candidate_se=lexical(args.se_candidate)
+    if sha(candidate_se)!=SE_CANDIDATE_SHA256:raise ValueError('Exact reviewed SE2.14.2 candidate differs')
+    bind(candidate_se,identities)
+    paths['BepInEx/plugins/000shcdese/SHCDESE.dll']=candidate_se
     for rel in FILES:identities[str(lexical(source/rel))]=sha(source/rel)
     identities[str(index)]=sha(index)
     return source,stack,paths,identities
@@ -311,7 +318,7 @@ def prepare(args):
     for artifact in sorted((api_work/'bin').iterdir()):
         generated[str(artifact)]=bind(artifact,identities)
     if sha(api_work/'bin/Mono.Cecil.dll')!=identities[str(cecil)]:raise ValueError('Actual checker Cecil copy differs')
-    api_result=command([host,str(api_work/'bin/ArtTimeCapabilityApiChecks.dll'),str(api_dll),str(source/'tests/art_time_contract.json'),str(stack)],out,'metadata-run',bindings=identities,boundaries=boundaries)
+    api_result=command([host,str(api_work/'bin/ArtTimeCapabilityApiChecks.dll'),str(api_dll),str(source/'tests/art_time_contract.json'),str(stack),'--se-candidate',str(paths['BepInEx/plugins/000shcdese/SHCDESE.dll'])],out,'metadata-run',bindings=identities,boundaries=boundaries)
     api_report=json.loads(api_result.stdout.strip());write(out/'api-receipt.json',api_report)
     (out/'mono.config').write_text('<configuration/>',encoding='utf8')
     generated[str(out/'mono.config')]=bind(out/'mono.config',identities)
@@ -319,6 +326,7 @@ def prepare(args):
     write(manifest,{'schema':'troop_dds_art_time_execution_bindings/1','bindings':dict(identities),'generatedInputs':generated})
     manifest_sha=bind(manifest,identities)
     command([sys.executable,'-B',str(source/'tests/art_time_checks.py'),'--execute','--source',str(source),'--stack',str(stack),'--out',str(out),
+             '--se-candidate',str(lexical(args.se_candidate)),
              '--execution-bindings',str(manifest),'--execution-bindings-sha256',manifest_sha],out,'mono-run',bindings=identities,boundaries=boundaries)
     report=json.loads((out/'mono-receipt.json').read_text())
     for path,digest in identities.items():
@@ -340,6 +348,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,required=True);parser.add_argument('--stack',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True);parser.add_argument('--cecil',type=Path)
+    parser.add_argument('--se-candidate',type=Path,required=True)
     parser.add_argument('--fast-hash-source',type=Path);parser.add_argument('--execute',action='store_true')
     parser.add_argument('--execution-bindings',type=Path);parser.add_argument('--execution-bindings-sha256')
     parser.add_argument('--provenance-controls',action='store_true');parser.add_argument('--previous-runner',type=Path)

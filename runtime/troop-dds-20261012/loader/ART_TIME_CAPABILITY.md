@@ -1,10 +1,10 @@
-# Isolated noncreating time adapter, proposed
+# Noncreating time adapter and constructor-resolution correction
 
-`ArtTimeCapability.cs` implements only the reviewed named time capability. Its
-production source remains unchanged. The proposed consumer candidate includes
-it in Helpers/Templates projects and uses it from ArtEvidence.BindTick at the
-separately reviewed original-art contexts. It is not installed. No event,
-worker, timer, native game call or broader initialization claim is added.
+`ArtTimeCapability.cs` implements only the reviewed named time capability.
+The DDS consumer is installed, but the constructor-resolution correction below
+is a source candidate, not an installed or accepted correction. Helpers/Templates
+use it from ArtEvidence.BindTick at the reviewed original-art contexts. No
+event, worker, timer, native game call or broader initialization claim is added.
 
 The capability label is
 `existing-constructed-time-provider;initialization-attempt-observed`.
@@ -17,8 +17,18 @@ The runtime metadata adapter verifies the actual SE and game corelib full hashes
 assembly signatures, MVIDs, the time type's exact flags, two exact named private
 fields and their attributes/tokens, and14 exact method signatures/tokens/flags/raw
 IL hashes. The source contract is `tests/art_time_contract.json`. All expected
-values were extracted from the captured SE2.14.1 and game Mono BCL; no guessed
+values describe the captured SE2.14.2 and game Mono BCL; the historical SE2.14.1
+contract remains in its original captures/exports. No guessed
 native address or unnamed reverse-engineered member is used.
+
+DDS-REG-02 was reproduced against the actual captured Mono and SE2.14.2 metadata:
+the parameterless manager `.ctor` and `.cctor` both match the old combined
+Static/Instance constructor lookup. Mono throws AmbiguousMatchException before
+the capability can validate. The correction removes Static only for the two
+instance-constructor queries. The static initializer retains its own exact
+TypeInitializer/body guard; every assembly, field, token, signature, flag and
+IL hash requirement is unchanged. The existing success cache can then engage.
+No new caching, signature fallback or unknown-tick substitute is introduced.
 
 Only the declared private static readonly `_lazy` and private instance Int32
 `_initialized` are read. Static field access may initialize the guarded scalar
@@ -53,11 +63,13 @@ detector for unsupported live disk swaps or arbitrary native detours.
 The isolated runner:
 
 ```text
-python -B tests/art_time_checks.py --source <exact-loader-source> --stack <original-captured-stack> --cecil <pinned-Mono.Cecil.dll> --fast-hash-source <frozen-FastHash.cs> --out <fresh-private-output>
+python -B tests/art_time_checks.py --source <exact-loader-source> --stack <original-captured-stack> --se-candidate <captured-SE2.14.2.dll> --cecil <pinned-Mono.Cecil.dll> --fast-hash-source <frozen-FastHash.cs> --out <fresh-private-output>
 ```
 
-It compiles the actual adapter against captured SE/BCL references without invoking
-them and checks the resulting IL with Cecil. It separately compiles the same
+The original immutable stack continues to bind Mono/BCL and historical SE ancestry.
+An explicit full-hash-pinned SE2.14.2 overlay supplies only the compile/metadata
+reference. The runner compiles the actual adapter against those references without
+invoking them and checks the resulting IL with Cecil. It separately compiles the same
 production kernel with owned SHCDESE-namespace doubles into a tiny fixture.
 That fixture executes in the exact copied native Mono and corelib, through the
 already approved standalone Mono embedding pattern, in a separate Python console
@@ -74,6 +86,21 @@ field/signature/token/IL refusal helpers, and narrower partial-subscriber semant
 A test-only blocked-factory worker is explicitly released and joined. No worker
 exists in production. The actual copied corelib runtime body guard must pass;
 a .NET9 manufactured Lazy alone is not accepted as the game's implementation.
+Three additional controls reproduce the old mixed constructor ambiguity on the
+copied Mono, verify that the production instance-only resolver selects `.ctor`
+without invoking it, and refuse a type missing a parameterless instance constructor.
+The current isolated suite passes61 runtime,63 metadata and30 raw-contract checks.
+
+A separate bounded metadata-only replay of actual RuntimeArtTimeMetadata.Validate
+uses the real captured SE2.14.2, copied Mono/BCL and a test-only BCL SHA256 factory.
+It invokes none of the SE methods or constructors and never calls TryBind,
+ReadLazy, GetValue or Instance. The old production source is RED with the exact
+GetConstructor exception stack; the corrected source is GREEN with
+time-contract-verified. Local raw source, input bookends, loaded-assembly inventory,
+Job limits/peaks and results are preserved under
+`_work/bc7-dds-20261012/dds-followups-20261018-1/time/actual-{baseline,candidate}-1/`.
+This closes the reflection-contract gap missed by the earlier fake-SE fixture;
+it still does not prove live provider creation, tick availability or startup savings.
 
 Receipts bind all executed/consumed source, compiler, metadata tool and captured
 native/BCL bytes before and after, the fixture/API module hashes, raw contract

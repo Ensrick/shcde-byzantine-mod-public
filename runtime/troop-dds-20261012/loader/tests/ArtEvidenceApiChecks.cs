@@ -14,14 +14,15 @@ internal static class ArtEvidenceApiChecks
     private static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> roots){foreach(var type in roots){yield return type;foreach(var nested in Types(type.NestedTypes))yield return nested;}}
     // Root supplies the raw SHA of a closed classic transform receipt, not an owning-source manifest.
     private static string IlHash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
-    private static string[] IlModule(string image,string stack,string time,string receiptPath,string receiptHash,ModuleDefinition module)
+    private static string[] IlModule(string image,string stack,string time,string receiptPath,string receiptHash,ModuleDefinition module,bool timeSuccessor)
     {
         Check(receiptHash.Length==64&&receiptHash.All(c=>"0123456789abcdef".Contains(c))&&IlHash(receiptPath)==receiptHash,"explicit closed classic receipt raw pin");
         using var receipt=JsonDocument.Parse(File.ReadAllText(receiptPath));var root=receipt.RootElement;
         string mode=root.GetProperty("mode").GetString();
         Check(root.GetProperty("schema").GetString()=="troop_dds_transform_release/1"&&(mode=="check"||mode=="build")&&root.GetProperty("deployable").GetBoolean()==(mode=="build"),"actual classic transform; prepare/source-build cannot qualify");
         Check(root.GetProperty("baselineIndexSHA256").GetString()=="43343f686598ff6fa44f3c2792f3aeeabfcef693c870054467255f0d95a43064","original provider baseline authority");
-        Check(root.GetProperty("sourceHashes").GetProperty("runtime/troop-dds-20261012/loader/ArtTimeCapability.cs").GetString()=="19981bb26066ce131bbcc022acc03e4ec937b5959ea2cef4dcd7c4d4161b883a","current-only reviewed time source in classic source union");
+        string expectedTimeSource=timeSuccessor?"3717750c5e2964a593212c81260b7ffd18bce58c78bdff4ffbea55e5c34c3562":"19981bb26066ce131bbcc022acc03e4ec937b5959ea2cef4dcd7c4d4161b883a";
+        Check(root.GetProperty("sourceHashes").GetProperty("runtime/troop-dds-20261012/loader/ArtTimeCapability.cs").GetString()==expectedTimeSource,timeSuccessor?"exact constructor-resolution successor time source in classic source union":"exact historical time source in classic source union");
         Check(IlHash(time)=="639ad8e532de9076c8f809975d481b4a50654743e4a2d01c789312f376915eb6","exact current SE2142 time contract");
         var installation=root.GetProperty("installationStackBaseline");string installationRoot=installation.GetProperty("path").GetString();
         Check(Path.GetFullPath(stack).TrimEnd(Path.DirectorySeparatorChar)==Path.GetFullPath(Path.Combine(installationRoot,"stack")).TrimEnd(Path.DirectorySeparatorChar)&&IlHash(Path.Combine(installationRoot,"index.json"))==installation.GetProperty("indexSHA256").GetString(),"exact captured installation stack and index");
@@ -67,9 +68,10 @@ internal static class ArtEvidenceApiChecks
     }
     public static void Main(string[] args)
     {
-        bool il=args.Length==6&&args[3]=="--il-module";
+        bool timeSuccessor=args.Length==6&&args[3]=="--il-module-time-successor";
+        bool il=args.Length==6&&(args[3]=="--il-module"||timeSuccessor);
         bool owning=args.Length==5&&args[3]=="--owner-module";
-        if(args.Length!=3&&!owning&&!il)throw new ArgumentException("Expected helper, frozen stack, time contract, optionally --owner-module owningQAmanifest or --il-module classicReceipt receiptSHA256.");
+        if(args.Length!=3&&!owning&&!il)throw new ArgumentException("Expected helper, frozen stack, time contract, optionally --owner-module owningQAmanifest, --il-module historicalReceipt receiptSHA256 or --il-module-time-successor successorReceipt receiptSHA256.");
         JsonElement ownerRow=default;
         if(owning)
         {
@@ -94,7 +96,7 @@ internal static class ArtEvidenceApiChecks
             allowed=ownerRow.GetProperty("assemblyReferences").EnumerateArray().Select(v=>v.GetString()).ToArray();
             Check(allowed.Length==allowed.Distinct().Count()&&references.OrderBy(v=>v).SequenceEqual(allowed.OrderBy(v=>v)),"exact frozen owning assembly reference set");
         }
-        if(il)allowed=IlModule(args[0],args[1],args[2],args[4],args[5],module);
+        if(il)allowed=IlModule(args[0],args[1],args[2],args[4],args[5],module,timeSuccessor);
         Check(references.All(allowed.Contains),"unapproved managed dependency; Unity facade must be compile-only");
         Check(references.Contains("BepInEx")&&references.Contains("SHCDESE"),"actual BepInEx and SE references linked");
         string[] timeNames={"ByzantineTroopDds.IArtTimeMetadata","ByzantineTroopDds.ArtTimeCapability","ByzantineTroopDds.ArtTimeCapability/<>c__DisplayClass4_0","ByzantineTroopDds.RuntimeArtTimeMetadata"};
