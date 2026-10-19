@@ -28,9 +28,29 @@ Evidence resides in
 `_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/metadata-audit/`.
 `CANONICAL_SOURCE_THREE_VERSION_ALIGNMENT.json` pins all three exact forward
 and inverse source edits. The existing deserialization probe accepts all
-candidate JSON and tests property case/default behavior. Actual full
-registration and legacy-hash qualification remain separate work; failed private
-host attempts are preserved rather than reported as registration passes.
+candidate JSON and tests property case/default behavior. The unchanged actual
+public registration entry then passed 91 checks on both installed SE 2.14.2
+and staged official 2.14.3. All nine GUID/name/version/Manifest/NetworkMode
+values, directories and provider sets were read back; refusal, duplicate
+handling and unload were exercised. These console fixtures use genuine
+dependencies with the host's default BCL. They do not initialize a game,
+bootstrapper, configuration or network session. Earlier private-host failures
+remain preserved.
+
+A separate fixture compiles the exact official legacy-hash method with
+controlled catalogs and the genuine shipped XxHash64 implementation. It passes
+52 checks: seven version replacements and two metadata additions change the
+constructed catalog from 47 to 49 entries and its hash from
+`134C538AD579A936` to `29F0191943CDEADA`. This is not a measured live lobby hash.
+The method's signature, locals, instructions and exception handlers match in
+the two exact SE releases. No claim of full network behavior follows.
+
+`FROZEN_CURRENT_NINE_METADATA_SOURCE_AUDIT.json` pins the closed audit and
+`source-data-proposal/release-source-map.current-installed-frozen.json` pins
+the nine current proposals. They are explicitly nondeployable: the planned
+2.14.3 migration also requires five DDS diagnostic helpers to be refreshed.
+Their new DLL hashes and versions will invalidate five current overlays;
+rebase the metadata against the final selected cohort before admission.
 
 Existing ABI migration supports metadata files, prior-hash/absence checks,
 locking and rollback. It does not enforce the proposal's extra DLL-binding map;
