@@ -1,0 +1,145 @@
+{
+  "schema": "troop_dds_source_build_candidate_authorization/2",
+  "contextSchema": "troop_dds_source_build_stack_candidate/2",
+  "contextKind": "offline-source-build-candidate",
+  "deployable": false,
+  "installed": false,
+  "gameWrites": false,
+  "liveAcceptance": false,
+  "admission": "Source-bound policy DATA only; Root admission of these exact source/DATA bytes is required before actual use. This is not an installation grant.",
+  "version": "2.14.3",
+  "officialCommit": "4014ca67c96974a5e6d697665baf5351cbfebde6",
+  "archiveSHA256": "c271d8c934f243018b2c93821e42e8ac7943ba4c9f29c869c48860a72f21f56b",
+  "archiveBytes": 60308634,
+  "memberCount": 270,
+  "fileCount": 258,
+  "directoryCount": 12,
+  "signedMemberCount": 237,
+  "signerKeyId": "1fb745bf953f5ed8",
+  "signerPublicKey": "3cdd0af8fef42b8a4c6f9c8f2bfb4c6e1a9c99e32959f7c880ac48c052c3dde0",
+  "manifestSHA256": "23cda2508dea927fee7d584fedcdaca1407b4fd0d917d670e7afebc24c325257",
+  "signatureSHA256": "8bddd06e7408969ac59ec5c28af8453057c53663a67101ab6b7baf025fc1ce29",
+  "guids": [
+    "000shcdese",
+    "uuimgui"
+  ],
+  "grantedGuids": [
+    "000shcdese",
+    "uuimgui",
+    "fixes"
+  ],
+  "seTarget": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+  "seDirectory": "BepInEx/plugins/000shcdese",
+  "installedSE_SHA256": "577f9aab5de504be0bfa2193c7deb734b26076ecbbaf0a408fc9abc4cc5e7175",
+  "candidateSE_SHA256": "5cb1c33be5463086505a17f5c48aaa357d733cfff7240e101c821f0e3c668498",
+  "seBytes": 1585152,
+  "nativeTarget": "Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/CrusaderDE.dll",
+  "nativeSHA256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "nativeBytes": 3451392,
+  "gameRoles": [
+    "installed-game",
+    "captured-parent-stack"
+  ],
+  "proofs": {
+    "OFFLINE_REVIEW_PROPOSAL.json": {
+      "sha256": "2b24de0b47509ee5e64fa631bf483530476c1de76de28408f3a33860518de3f7",
+      "bytes": 27619
+    },
+    "OFFICIAL_PACKAGE_MEMBERS_VERIFIED.json": {
+      "sha256": "4d697e58d971aed7f4953b9ef60907fe16c43411ce53c4c551d4013c9ea20afc",
+      "bytes": 72018
+    },
+    "OFFICIAL_BUNDLE_DELTA.json": {
+      "sha256": "32a205dabfb76f906516aac3c4d73d12536683ecd0e71a8c7b303c6ac725f37d",
+      "bytes": 9843
+    },
+    "ED25519_SIGNATURE_VERIFICATION.json": {
+      "sha256": "dac4691d4b2e47627f0290ab960f0173ccae432573a3752b4bc007f39d1102f5",
+      "bytes": 732
+    },
+    "BLAKE3_MANIFEST_VERIFICATION_V2.json": {
+      "sha256": "3d94f32fcd3ca8243ae7f92bc5e2545ce144e7315c800cd4d227f7df10f7c81f",
+      "bytes": 370
+    }
+  },
+  "postDdsParent": {
+    "schema": "troop_dds_source_build_post_dds_parent_authorization/1",
+    "gameRole": "installed-game",
+    "legacyExecutableCount": 361,
+    "sourceOOperationCount": 2139,
+    "sourceOCommit": "a19df96b5816443e8b7cea91bb623f8ec31968b5",
+    "repairCommit": "e612ad4e334c8e6210e5889df53e736b8bb17f00",
+    "authorities": {
+      "legacyIndex": {
+        "sha256": "1d3b738b40d816cf0f13cd65ee2a26850498bd061e80f0bafe0db0dec9b632fc",
+        "bytes": 451938
+      },
+      "legacyExecutables": {
+        "sha256": "c9316044b7bec6387796c08e20e9f9807682ed7bb11f0467866971269f618a1e",
+        "bytes": 52899
+      },
+      "sourceOPlan": {
+        "sha256": "f3113d0e95ecc97004df1d8a2d1f98f1f609b8f8ba0ad1330fd10cf9e7698762",
+        "bytes": 761307
+      },
+      "sourceOReceipt": {
+        "sha256": "3123cef5704331596bebaf90d6b2dba37b2909c8ffcb1fbb53acf09366d15780",
+        "bytes": 706935
+      },
+      "repairPlan": {
+        "sha256": "c467732936874e2f020545c73ff97f487b8c105dc15f4cc3b2d55a4d2b0fe675",
+        "bytes": 107494
+      },
+      "repairReceipt": {
+        "sha256": "cdd1cf2351ac17e2e123530fbae960b0cd460ba8431a58da7889c9e467b1db2d",
+        "bytes": 2993
+      },
+      "rootAcceptance": {
+        "sha256": "6fa9cb60ece3cd4c5231e7214854ba04ddcd431c189da919757015a7194311b0",
+        "bytes": 2786
+      }
+    },
+    "protectedRoles": {
+      "BepInEx/plugins/ByzantineHopliteBalance/ByzantineHopliteBalance.dll": "52242c82ff60e97798a50f86ef0db0f5fdbe7fd4374d6f43f1050a5658349717",
+      "BepInEx/plugins/ByzantineRosterBalance/ByzantineRosterBalance.dll": "754c3a81a1cb714d0352e4e3e4703622011139f28d34f03481704cf127519887"
+    },
+    "transitions": [
+      {
+        "target": "BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll",
+        "legacySHA256": "ccc69aa48d0866cce8f118533930a637fed0c35ce2a86ebb8e6bd3bab3a85559",
+        "sourceO_SHA256": "75aeccb5c996e29ebff5f341ea0f35d2a426de34f3ed6dcf580417026edbfdc1",
+        "currentSHA256": "93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669",
+        "bytes": 78336
+      },
+      {
+        "target": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+        "legacySHA256": "e3b90f33a454da2423bc1ad935c8319efdf3889c7ef6bfcd7ae684556b71a0c2",
+        "sourceO_SHA256": "d61ce688d010ec5f8a9cddd4538b45941e6d7ecb59d13c36f8a455c6551e1c5b",
+        "currentSHA256": "070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05",
+        "bytes": 92672
+      },
+      {
+        "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+        "legacySHA256": "4f4908f844a624e2e6ded617fe1f21232029faf11f0d0008c5ef25f293f5af73",
+        "sourceO_SHA256": "6c1ef07483223ef3ab55f36b21edce826f89ba77bd732ee3890cf2ffbd0962da",
+        "currentSHA256": "390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928",
+        "bytes": 245760
+      },
+      {
+        "target": "BepInEx/plugins/ByzantineTeamHeraldry/ByzantineTeamHeraldry.dll",
+        "legacySHA256": "cbf9e74f547e1213d0f1b79ad2d4af88364ea7c5aae867fc4c974597dd857b2f",
+        "sourceO_SHA256": "10a6ea07b64cb28423a2073f50bd1ef31c5906fe7578d91df2a0fd1cca3a6a8f",
+        "currentSHA256": "d33c2e0d5fd26e11bb4d20be758aa6f4824b342fef714fd212a6180eba2d11aa",
+        "bytes": 68608
+      },
+      {
+        "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+        "legacySHA256": "178aedb3bfcd4a1db5be05b9d41338410c76bcb199068be4a69d00c672efb3ec",
+        "sourceO_SHA256": "b7015cd7476f0022fdfaed2bcdcac44fdca03caf1cdb7d3842413ceac140ee69",
+        "currentSHA256": "ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7",
+        "bytes": 406016
+      }
+    ]
+  },
+  "installedSEBytes": 1585152
+}

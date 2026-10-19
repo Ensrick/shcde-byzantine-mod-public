@@ -1913,12 +1913,21 @@ def main():
     ap.add_argument('--canonical-headers', action='store_true')
     ap.add_argument('--adapter-portable-paths', action='store_true')
     ap.add_argument('--proof-composition', action='store_true')
+    ap.add_argument('--source-candidate-metadata', action='store_true')
     for name in ('adapter-receipt', 'adapter-receipt-sha', 'adapter-source-export',
                  'adapter-source-export-receipt', 'adapter-source-export-receipt-sha'):
         ap.add_argument('--' + name)
     for name in ('original-reader', 'candidate-reader', 'mapping', 'art', 'map-sha', 'mask-shader-proof'):
         ap.add_argument('--' + name)
     a = ap.parse_args()
+    if a.source_candidate_metadata:
+        helper_path = Path(__file__).with_name('test_source_candidate_metadata.py')
+        focused_spec = importlib.util.spec_from_file_location('source_candidate_metadata_regression', helper_path)
+        focused = importlib.util.module_from_spec(focused_spec)
+        focused_spec.loader.exec_module(focused)
+        report = focused.run(t, a.out)
+        print('PASS: ' + str(report['count']) + ' focused candidate metadata controls; explicit authority/process boundaries')
+        return
     if a.proof_composition:
         report = proof_composition_checks(a.out, a.original_reader)
         print('PASS: ' + str(len(report['groups'])) + ' focused disjoint-proof controls; named proof-reader boundaries')

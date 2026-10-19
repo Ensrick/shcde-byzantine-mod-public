@@ -25,13 +25,24 @@ def main():
     data = t.source_build_pinned_json(source, args.input_sha256)
     required = {'schema', 'sourceRecipe', 'rawReport', 'execution', 'providers',
                 'stack', 'installationStackBaseline', 'sourceBindings'}
-    if type(data) is not dict or set(data) != required or data['schema'] != 'troop_dds_source_abi_adapter_inputs/1':
+    candidate = type(data) is dict and data.get('schema') == 'troop_dds_source_abi_adapter_inputs/2'
+    if candidate:
+        required |= {'originalArtBaseline', 'candidateStackContext'}
+    if (type(data) is not dict or set(data) != required
+            or data['schema'] != ('troop_dds_source_abi_adapter_inputs/2' if candidate
+                                  else 'troop_dds_source_abi_adapter_inputs/1')):
         raise RuntimeError('Explicit actual ABI adapter inputs required')
     recipe = t.source_build_document(root, data['sourceRecipe'])
     report = t.source_build_document(root, data['rawReport'])
     execution = t.source_build_document(root, data['execution'])
+    selected = None
+    if candidate:
+        _, selected = t.source_candidate_stack_context(root, data['candidateStackContext'],
+            data['originalArtBaseline'], data['installationStackBaseline'], recipe, data['sourceBindings'], data['stack'])
     facts = t.source_static_abi_facts(report, execution, data['providers'], data['stack'],
                                      recipe, data['rawReport']['sha256'])
+    if selected is not None:
+        t.source_candidate_abi_paths(report, facts, selected)
     physical_report = t.secure(root, data['rawReport']['source'])
     original = t.ntpath.normcase(t.ntpath.normpath(str(physical_report)))
     if original != facts['rawReportOriginalPath']:
@@ -46,6 +57,13 @@ def main():
                'installationStackIndexSHA256': data['installationStackBaseline']['indexSHA256'],
                'adapterSourceSHA256': actual_adapter, 'validatorSourceSHA256': actual_validator,
                'rawReport': data['rawReport'], 'execution': data['execution'], 'facts': facts}
+    if selected is not None:
+        control.update(schema='troop_dds_source_static_abi_control/2',
+                       candidateStackContextSHA256=data['candidateStackContext']['sha256'])
+        if t.source_candidate_stack_context(root, data['candidateStackContext'],
+                data['originalArtBaseline'], data['installationStackBaseline'], recipe,
+                data['sourceBindings'], data['stack'])[1] != selected:
+            raise RuntimeError('Candidate context changed at adapter closure')
     for key in ('sourceRecipe', 'rawReport', 'execution'):
         t.source_build_document(root, data[key])
     t.source_build_pinned_json(source, args.input_sha256)

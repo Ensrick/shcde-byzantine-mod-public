@@ -925,3 +925,422 @@ if __name__ == '__main__':
     parser.add_argument('--out', required=True)
     parser.add_argument('--workers', type=int, default=2)
     capture(parser.parse_args())
+
+
+# Separate offline source-build selection. Nothing above this line is changed.
+# This profile cannot produce an installation capture or deployment authority.
+CANDIDATE_SCHEMA = 'troop_dds_source_build_stack_candidate/2'
+CANDIDATE_AUTHORIZATION_FILE = 'source-build-candidate-policy.json'
+CANDIDATE_AUTHORIZATION_SHA = 'b530143bdb6cc81153a4b1ac3128eba03f10e7a2b376ea120d3a46532ec85d89'
+
+
+def _candidate_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
+                                     allow_nan=False).encode('utf-8')).hexdigest()
+
+
+def _candidate_directory(value):
+    path = canonical(value)
+    require(path.is_dir(), 'Candidate directory missing: ' + str(path))
+    return path
+
+
+def _candidate_document(path):
+    path = canonical(path)
+    info = fingerprint(path)
+    return {'source': str(path), 'sha256': info['sha256'], 'bytes': info['bytes']}
+
+
+def _candidate_package_paths(root):
+    files = paths(root)
+    directories = set()
+    for directory, names, _ in os.walk(root, followlinks=False):
+        for name in names:
+            path = Path(directory) / name
+            no_reparse(path)
+            require(path.is_dir(), 'Nonregular package directory')
+            directories.add(path.relative_to(root).as_posix())
+    return files, directories
+
+
+def _candidate_parent(original, installed_root, installed_sha):
+    require(installed_root is not None and isinstance(installed_sha, str)
+            and re.fullmatch('[0-9a-f]{64}', installed_sha), 'Explicit installed parent required')
+    stack_root, selected, context = validate_context(original, installed_root, installed_sha)
+    require(context['installationStackBaselineSchema'] == SCHEMA,
+            'A candidate requires a validated actual installation parent')
+    original, installed_root = canonical(original), canonical(installed_root)
+    index = read(installed_root / 'index.json')
+    return original, installed_root, canonical(stack_root), selected, context, index
+
+
+def _candidate_authority(authority_files, expected_authorization_sha):
+    # An expected hash chosen by a caller is not an authorization bootstrap.
+    require(expected_authorization_sha == CANDIDATE_AUTHORIZATION_SHA,
+            'Candidate authorization is not the fixed source-bound policy')
+    policy_path = Path(__file__).absolute().with_name(CANDIDATE_AUTHORIZATION_FILE)
+    policy_document = _candidate_document(policy_path)
+    require(policy_document['sha256'] == CANDIDATE_AUTHORIZATION_SHA,
+            'Source-bound candidate policy bytes changed')
+    policy = read(policy_path)
+    require(policy['schema'] == 'troop_dds_source_build_candidate_authorization/2'
+            and policy['contextSchema'] == CANDIDATE_SCHEMA
+            and policy['contextKind'] == 'offline-source-build-candidate'
+            and all(policy[k] is False for k in ('deployable', 'installed', 'gameWrites', 'liveAcceptance')),
+            'Candidate policy profile differs')
+    require(type(authority_files) is dict and set(authority_files) == set(policy['proofs']),
+            'Exact five source-bound official proof documents required')
+    documents, proof_fingerprints, proof_values = {}, {}, {}
+    for name, expected in policy['proofs'].items():
+        path = canonical(authority_files[name])
+        info = fingerprint(path)
+        require(info['sha256'] == expected['sha256'] and info['bytes'] == expected['bytes'],
+                'Official proof bytes changed: ' + name)
+        proof_values[name] = read(path)
+        require(fingerprint(path) == info, 'Official proof churn: ' + name)
+        documents[name], proof_fingerprints[name] = str(path), info
+    members = proof_values['OFFICIAL_PACKAGE_MEMBERS_VERIFIED.json']
+    require(members['archiveSha256'] == members['publishedSha256'] == policy['archiveSHA256']
+            and members['archiveBytes'] == policy['archiveBytes']
+            and members['fullMemberCount'] == len(members['entries']) == policy['memberCount']
+            and all(members[k] is True for k in ('checksumMatches', 'safeUniquePaths', 'stageAllMembersVerified', 'noLiveInstallWrites')),
+            'Complete official package authority differs')
+    signature = proof_values['ED25519_SIGNATURE_VERIFICATION.json']
+    require(signature['algorithm'] == 'Ed25519' and signature['signatureValid'] is True
+            and signature['corruptedSignatureRefused'] == 'InvalidSignature'
+            and signature['officialTrustKeyId'] == policy['signerKeyId']
+            and signature['officialTrustPublicKey'] == policy['signerPublicKey']
+            and signature['manifestSha256'] == policy['manifestSHA256']
+            and signature['signatureSha256'] == policy['signatureSHA256']
+            and signature['guidsWithinGrant'] is True, 'Official signature/grant proof differs')
+    signed = proof_values['BLAKE3_MANIFEST_VERIFICATION_V2.json']
+    require(signed['passed'] is True and signed['manifestSchema'] == 2
+            and signed['manifestFileCount'] == policy['signedMemberCount']
+            and signed['fileHashFailures'] == signed['fileSetDiff'] == []
+            and signed['keyId'] == policy['signerKeyId'] and signed['keyIdMatches'] is True
+            and signed['guids'] == policy['guids'] and signed['grantedGuids'] == policy['grantedGuids'],
+            'Complete signed member/grant proof differs')
+    review = proof_values['OFFLINE_REVIEW_PROPOSAL.json']
+    require(review['schema'] == 'official_se_2.14.3_offline_update_review/1'
+            and review['official']['commit'] == policy['officialCommit']
+            and review['official']['archive']['sha256'] == policy['archiveSHA256']
+            and review['candidateSE']['sha256'] == policy['candidateSE_SHA256']
+            and review['installedSE']['sha256'] == policy['installedSE_SHA256']
+            and review['native']['sha256'] == policy['nativeSHA256'], 'Official reviewed role identity differs')
+    delta = proof_values['OFFICIAL_BUNDLE_DELTA.json']
+    require(delta['candidateArchiveSha256'] == policy['archiveSHA256']
+            and delta['candidateMembers'] == delta['baselineMembers'] == policy['memberCount']
+            and delta['added'] == delta['removed'] == [] and len(delta['changed']) == 9
+            and delta['unchangedMemberCount'] == 261, 'Official complete-bundle succession differs')
+    require(_candidate_document(policy_path) == policy_document, 'Candidate policy churn')
+    return policy, policy_document, documents, proof_fingerprints, proof_values
+
+
+def _candidate_post_dds_documents(authority_files, policy):
+    """Read only the seven exact fixed-policy metadata authorities, bounded before parse."""
+    require(type(authority_files) is dict and set(authority_files) == set(policy['authorities']),
+            'Exact seven post-DDS parent authorities required')
+    values, documents, identities = {}, {}, {}
+    for role, expected in policy['authorities'].items():
+        require(set(expected) == {'sha256', 'bytes'} and type(expected['bytes']) is int
+                and 0 < expected['bytes'] <= 8 * 1024 * 1024, 'Bounded fixed post-DDS authority required')
+        path = canonical(authority_files[role])
+        before = fingerprint(path)
+        require(before['sha256'] == expected['sha256'] and before['bytes'] == expected['bytes'],
+                'Post-DDS authority bytes differ: ' + role)
+        with path.open('rb') as stream:
+            raw = stream.read(expected['bytes'] + 1)
+        require(len(raw) == expected['bytes'] and hashlib.sha256(raw).hexdigest() == expected['sha256'],
+                'Post-DDS authority changed during bounded read: ' + role)
+        def unique(rows):
+            result = {}
+            for key, value in rows:
+                require(key not in result, 'Duplicate post-DDS authority JSON key')
+                result[key] = value
+            return result
+        values[role] = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique)
+        require(fingerprint(path) == before, 'Post-DDS authority source churn: ' + role)
+        documents[role] = {'source': str(path), 'sha256': before['sha256'], 'bytes': before['bytes']}
+        identities[role] = before
+    return values, documents, identities
+
+
+def _candidate_parent_selection(legacy, policy, authority_files, game_role):
+    """The one candidate-only selector over an already strictly validated legacy parent.
+
+    The optional post-DDS result is a five-role overlay, never a new capture.
+    The caller obtains ``legacy`` only from unchanged _candidate_parent.
+    """
+    if authority_files is None:
+        return legacy, None
+    spec = policy['postDdsParent']
+    require(spec['schema'] == 'troop_dds_source_build_post_dds_parent_authorization/1'
+            and game_role == 'installed-game' and spec['gameRole'] == game_role,
+            'Post-DDS parent permits only explicit installed-game physical roles')
+    original, installed_root, stack_root, installed, context, index = legacy
+    values, documents, identities = _candidate_post_dds_documents(authority_files, spec)
+    require(canonical(documents['legacyIndex']['source']) == installed_root / 'index.json'
+            and canonical(documents['legacyExecutables']['source']) == installed_root / 'executable-stack.json'
+            and documents['legacyIndex']['sha256'] == context['installationStackBaselineIndexSHA256']
+            and values['legacyIndex'] == index
+            and index['schema'] == SCHEMA and index['complete'] is True
+            and index['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA
+            and index['executableStackSHA256'] == documents['legacyExecutables']['sha256']
+            and values['legacyExecutables'] == installed and len(installed) == spec['legacyExecutableCount'],
+            'Post-DDS exact legacy parent/index/executable join differs')
+    require(all(installed.get(target) == digest for target, digest in TARGET_HASHES.items()),
+            'Post-DDS overlay must start at exact historical five')
+    expected = {row['target']: row for row in spec['transitions']}
+    require(len(spec['transitions']) == len(expected) == 5 and set(expected) == set(TARGET_HASHES)
+            and all(row['legacySHA256'] == TARGET_HASHES[target] for target, row in expected.items()),
+            'Post-DDS fixed transition domain differs')
+    for target, digest in spec['protectedRoles'].items():
+        require(target not in expected and installed.get(target) == digest, 'Post-DDS protected role differs')
+    source_plan, source_receipt = values['sourceOPlan'], values['sourceOReceipt']
+    repair_plan, repair_receipt, acceptance = values['repairPlan'], values['repairReceipt'], values['rootAcceptance']
+    game = _candidate_directory(index['game'])
+    require(source_plan['schema'] == 'troop_dds_install_plan/1' and source_plan['promotable'] is True
+            and source_plan['sourceCommit'] == source_receipt['sourceCommit'] == spec['sourceOCommit']
+            and source_plan['baselineIndexSHA256'] == source_receipt['baselineIndexSHA256'] == ORIGINAL_SHA
+            and source_plan['installationStackBaseline'] == source_receipt['installationStackBaseline']
+            and source_plan['installationStackBaseline']['indexSHA256'] == documents['legacyIndex']['sha256']
+            and source_plan['installationStackBaseline']['schema'] == SCHEMA
+            and source_plan['installationStackBaseline']['originalArtBaselineIndexSHA256'] == ORIGINAL_SHA
+            and source_plan['installationStackBaseline']['reviewedAuthorizationSHA256'] == index['reviewedAuthorizationSHA256']
+            and source_receipt['schema'] == 'troop_dds_install_receipt/1' and source_receipt['state'] == 'INSTALLED'
+            and source_receipt['planSHA256'] == documents['sourceOPlan']['sha256']
+            and canonical(source_receipt['game']) == game
+            and source_receipt['gameStartedOrControlled'] is False
+            and source_receipt['coverageReadHandlesClosed'] is True
+            and source_receipt['executableFiles'] == len(installed),
+            'Post-DDS SourceO installed receipt/context authority differs')
+    operations = source_plan['operations']
+    require(type(operations) is list and len(operations) == spec['sourceOOperationCount']
+            and source_receipt['operations'] == operations
+            and _candidate_digest(operations) == source_plan['operationsSHA256']
+            and len({row['target'].casefold() for row in operations}) == len(operations),
+            'Post-DDS SourceO exact operation closure differs')
+    executable = {row['target']: row for row in operations if PurePosixPath(row['target']).suffix.lower() in EXECUTABLE}
+    require(len(executable) == 5 and set(executable) == set(expected), 'Post-DDS SourceO has extra/missing executable transition')
+    after_source = installed.copy()
+    for target, wanted in expected.items():
+        row = executable[target]
+        require(row['kind'] == 'replace' and row['source'] == target
+                and row['before'] == installed[target] == wanted['legacySHA256']
+                and row['after'] == wanted['sourceO_SHA256'], 'Post-DDS SourceO before/after differs')
+        after_source[target] = row['after']
+    require(repair_plan['schema'] == 'troop_dds_dll_repair_plan/1' and repair_plan['promotable'] is True
+            and repair_plan['sourceCommit'] == spec['repairCommit'] and repair_plan['gameWrites'] is False
+            and repair_plan['buildStack'] == after_source and set(repair_plan['stackSourceOverrides']) == set(expected)
+            and repair_receipt['schema'] == 'byzantine_abi_migration_install/1'
+            and repair_receipt['items'] == [] and repair_receipt['gameStarted'] is False
+            and repair_receipt['abicheckAfterExit'] == 0
+            and repair_receipt['seSha256'].lower() == policy['installedSE_SHA256']
+            and canonical(repair_receipt['game']) == game,
+            'Post-DDS repair plan/actual installer context differs')
+    rows = {row['target']: row for row in repair_plan['files']}
+    installed_rows = {row['target']: row for row in repair_receipt['newFiles']}
+    require(len(rows) == len(repair_plan['files']) == len(installed_rows) == len(repair_receipt['newFiles']) == 5
+            and set(rows) == set(installed_rows) == set(expected), 'Post-DDS repair requires exactly five executable replacements')
+    effective = after_source.copy()
+    transitions = []
+    for target, wanted in sorted(expected.items()):
+        row, receipt_row = rows[target], installed_rows[target]
+        require(row['sourceCommit'] == receipt_row['sourceCommit'] == spec['repairCommit']
+                and row['replaces'] == receipt_row['inputSha256'] == after_source[target] == wanted['sourceO_SHA256']
+                and row['sha256'] == receipt_row['sha256'].lower() == wanted['currentSHA256']
+                and row['version'] == receipt_row['version'], 'Post-DDS repair input/output/source/version differs')
+        effective[target] = row['sha256']
+        transitions.append(dict(wanted))
+    def exact_ref(actual, role):
+        expected_document = documents[role]
+        return (type(actual) is dict and set(actual) == {'path', 'sha256', 'bytes'}
+                and canonical(actual['path']) == canonical(expected_document['source'])
+                and actual['sha256'] == expected_document['sha256'] and actual['bytes'] == expected_document['bytes'])
+    require(acceptance['schema'] == 'root_dds_followup_actual_install_closure/1' and acceptance['passed'] is True
+            and acceptance['originalSessionExitCode'] == 0 and acceptance['sourceCommit'] == spec['repairCommit']
+            and exact_ref(acceptance['plan'], 'repairPlan') and exact_ref(acceptance['actualInstallerReceipt'], 'repairReceipt')
+            and acceptance['gameLaunchedByInstaller'] is False and acceptance['sharedLockObservedFree'] is True
+            and acceptance['rollbackDryRun'] == 'PASS'
+            and acceptance['protectedFileCount'] == repair_receipt['otherFilesPreserved']
+            and acceptance['actualOwnedDLLsAndSE'] == dict(
+                {target: effective[target] for target in expected}, **{policy['seTarget']: policy['installedSE_SHA256']}),
+            'Post-DDS closed Root acceptance differs')
+    physical = {target: fingerprint(within(game, target)) for target in sorted(effective)}
+    require(all(physical[target]['sha256'] == digest for target, digest in effective.items())
+            and physical[policy['seTarget']]['bytes'] == policy['installedSEBytes']
+            and physical[policy['nativeTarget']]['bytes'] == policy['nativeBytes']
+            and all(physical[target]['bytes'] == row['bytes'] for target, row in expected.items()),
+            'Post-DDS current/inherited physical executable differs')
+    _, after_documents, after_identities = _candidate_post_dds_documents(authority_files, spec)
+    require(documents == after_documents and identities == after_identities, 'Post-DDS authority churn during physical selection')
+    result = {'schema': 'troop_dds_source_build_post_dds_parent/1', 'contextKind': 'offline-post-dds-parent-overlay',
+              'deployable': False, 'installed': False, 'gameWrites': False, 'liveAcceptance': False,
+              'legacyInstallationParent': {'path': str(installed_root), 'indexSHA256': documents['legacyIndex']['sha256'], 'schema': SCHEMA},
+              'authorityFiles': {role: row['source'] for role, row in documents.items()},
+              'authorityDocuments': documents, 'authorityFilesBefore': identities, 'authorityFilesAfter': after_identities,
+              'transitions': transitions, 'gamePath': str(game), 'retainedExecutableCount': len(effective),
+              'effectiveStackSHA256': _candidate_digest(effective),
+              'physicalFilesBefore': physical, 'physicalFilesAfter': dict(physical)}
+    return (original, installed_root, stack_root, effective, context, index), result
+
+
+def _candidate_post_dds_closure(post, policy):
+    if post is None:
+        return
+    _, documents, identities = _candidate_post_dds_documents(post['authorityFiles'], policy['postDdsParent'])
+    physical = {target: fingerprint(within(Path(post['gamePath']), target)) for target in post['physicalFilesBefore']}
+    require(documents == post['authorityDocuments'] and identities == post['authorityFilesBefore']
+            and physical == post['physicalFilesBefore'], 'Post-DDS authority/physical executable terminal churn')
+    post['authorityFilesAfter'], post['physicalFilesAfter'] = identities, physical
+
+
+def _candidate_material(original, installed_root, installed_sha, package_root, authority_files,
+                        expected_authorization_sha, game_role, post_dds_authority=None):
+    source_before = _candidate_document(Path(__file__).absolute())
+    legacy = _candidate_parent(original, installed_root, installed_sha)
+    policy, authorization, proof_paths, proof_before, proofs = _candidate_authority(
+        authority_files, expected_authorization_sha)
+    selected_parent, post_dds = _candidate_parent_selection(legacy, policy, post_dds_authority, game_role)
+    original, installed_root, stack_root, installed, context, parent_index = selected_parent
+    require(game_role in policy['gameRoles'], 'Only installed-game or captured-parent-stack may supply game roles')
+    game = _candidate_directory(parent_index['game'] if game_role == 'installed-game' else stack_root)
+    package = _candidate_directory(package_root)
+    live_game = canonical(parent_index['game'])
+    require(all(not package.is_relative_to(p) and not p.is_relative_to(package)
+                for p in (original, installed_root, live_game)), 'Package/parent/original/game overlap')
+    require(installed.get(policy['seTarget']) == policy['installedSE_SHA256']
+            and installed.get(policy['nativeTarget']) == policy['nativeSHA256']
+            and all(installed.get(p) == h for p, h in (TARGET_HASHES if post_dds is None else
+                {row['target']: row['currentSHA256'] for row in post_dds['transitions']}).items()),
+            'Installed SE/native/provider preimages differ')
+    package_before, members, official = {}, [], {}
+    entries = proofs['OFFICIAL_PACKAGE_MEMBERS_VERIFIED.json']['entries']
+    require(len({r['path'].casefold() for r in entries}) == len(entries), 'Official member alias')
+    expected_files, expected_directories, directory_count = set(), set(), 0
+    for row in entries:
+        require(type(row['directory']) is bool and type(row['bytes']) is int and row['bytes'] >= 0
+                and re.fullmatch('[0-9a-f]{64}', row['sha256']), 'Malformed official member')
+        name = row['path']; relative(name[:-1] if row['directory'] else name)
+        require(name.endswith('/') == row['directory'], 'Official directory marker differs')
+        member_path = PurePosixPath(name.rstrip('/'))
+        expected_directories.update(p.as_posix() for p in member_path.parents if p.as_posix() != '.')
+        source = within(package, name[:-1] if row['directory'] else name)
+        if row['directory']:
+            require(source.is_dir() and row['bytes'] == 0, 'Official directory missing')
+            expected_directories.add(member_path.as_posix())
+            directory_count += 1
+        else:
+            expected_files.add(name)
+            info = fingerprint(source)
+            require(info['sha256'] == row['sha256'] and info['bytes'] == row['bytes'],
+                    'Official package member bytes differ: ' + name)
+            package_before[name] = info
+            if PurePosixPath(name).suffix.lower() in EXECUTABLE:
+                require(name not in TARGET_HASHES and name != policy['nativeTarget'],
+                        'Official package cannot replace owning/protected roles')
+                official[name] = row
+        members.append({'path': name, 'source': str(source), 'directory': row['directory'],
+                        'bytes': row['bytes'], 'sha256': row['sha256']})
+    require(len(expected_files) == policy['fileCount'] and directory_count == policy['directoryCount']
+            and _candidate_package_paths(package) == (expected_files, expected_directories),
+            'Complete physical official package membership differs')
+    changed = {r['path']: r for r in proofs['OFFICIAL_BUNDLE_DELTA.json']['changed']}
+    overlay, effective, physical, dependency_before = [], installed.copy(), {}, {}
+    for target, row in sorted(official.items()):
+        before = changed[target]['baseline']['sha256'] if target in changed else row['sha256']
+        require(installed.get(target) == before, 'Official executable preimage differs: ' + target)
+        effective[target] = row['sha256']
+        overlay.append({'target': target, 'beforeSHA256': before, 'afterSHA256': row['sha256'],
+                        'bytes': row['bytes'], 'source': str(within(package, target))})
+    require(effective[policy['seTarget']] == policy['candidateSE_SHA256']
+            and official[policy['seTarget']]['bytes'] == policy['seBytes'], 'Selected SE must be exact 2.14.3')
+    for target, digest in sorted(effective.items()):
+        path = within(package if target in official else game, target)
+        info = package_before[target] if target in official else fingerprint(path)
+        require(info['sha256'] == digest, 'Physical selected dependency differs: ' + target)
+        if target == policy['nativeTarget']:
+            require(info['bytes'] == policy['nativeBytes'], 'Physical selected native size differs')
+        physical[target], dependency_before[target] = str(path), info
+    package_after = {p: fingerprint(within(package, p)) for p in sorted(expected_files)}
+    dependency_after = {p: fingerprint(Path(path)) for p, path in physical.items()}
+    proof_after = {name: fingerprint(Path(path)) for name, path in proof_paths.items()}
+    require(package_before == package_after and dependency_before == dependency_after
+            and proof_before == proof_after
+            and _candidate_package_paths(package) == (expected_files, expected_directories),
+            'Selected package/dependency/authority source churn')
+    _candidate_post_dds_closure(post_dds, policy)
+    require(_candidate_document(Path(__file__).absolute()) == source_before
+            and _candidate_document(Path(__file__).absolute().with_name(CANDIDATE_AUTHORIZATION_FILE)) == authorization,
+            'Candidate source/policy terminal churn')
+    dictionaries(effective)
+    authorization['schema'] = policy['schema']
+    value = {'schema': CANDIDATE_SCHEMA, 'contextKind': 'offline-source-build-candidate',
+             'deployable': False, 'installed': False, 'gameWrites': False, 'liveAcceptance': False,
+             'originalArtBaseline': {'path': str(original), 'indexSHA256': ORIGINAL_SHA, 'schema': 'troop_dds_baseline/1'},
+             'installationParent': {'path': str(installed_root), 'indexSHA256': installed_sha, 'schema': SCHEMA},
+             'authorization': authorization, 'authorityFiles': proof_paths, 'packageRoot': str(package),
+             'selectedPaths': {'gamePath': str(game), 'gameRole': game_role,
+                               'seDir': str(_candidate_directory(within(package, policy['seDirectory'])))},
+             'members': members, 'executableOverlay': overlay, 'effectiveStackSHA256': _candidate_digest(effective),
+             'selectionEvidence': {'schema': 'troop_dds_source_build_candidate_selection/2',
+                                   'packageFilesBefore': package_before, 'packageFilesAfter': package_after,
+                                   'dependencyFilesBefore': dependency_before, 'dependencyFilesAfter': dependency_after,
+                                   'sourceProofsBefore': proof_before, 'sourceProofsAfter': proof_after}}
+    if post_dds is not None:
+        value['postDdsParent'] = post_dds
+    return value, effective, physical, policy
+
+
+def validate_source_build_candidate(original, installed_root, installed_sha, candidate_manifest,
+                                    candidate_sha, expected_authorization_sha):
+    """Validate a nondeployable /2 dependency selection; never reinterpret installed /1."""
+    require(isinstance(candidate_sha, str) and re.fullmatch('[0-9a-f]{64}', candidate_sha),
+            'Explicit candidate manifest SHA required')
+    manifest = canonical(candidate_manifest)
+    document = _candidate_document(manifest)
+    require(document['sha256'] == candidate_sha and document['bytes'] <= 2 * 1024 * 1024,
+            'Candidate manifest SHA/size differs')
+    value = read(manifest)
+    require(type(value) is dict and value.get('schema') == CANDIDATE_SCHEMA
+            and value.get('contextKind') == 'offline-source-build-candidate'
+            and all(value.get(k) is False for k in ('deployable', 'installed', 'gameWrites', 'liveAcceptance')),
+            'Only the distinct nondeployable candidate /2 profile is allowed')
+    expected, effective, physical, policy = _candidate_material(
+        original, installed_root, installed_sha, value['packageRoot'], value['authorityFiles'],
+        expected_authorization_sha, value['selectedPaths']['gameRole'],
+        value['postDdsParent']['authorityFiles'] if 'postDdsParent' in value else None)
+    require(value == expected, 'Candidate exact authority/parent/selection/overlay/evidence differs')
+    require(_candidate_document(manifest) == document, 'Candidate manifest churn')
+    document['schema'] = CANDIDATE_SCHEMA
+    binding = {'schema': 'troop_dds_source_build_candidate_binding/2',
+               'contextKind': 'offline-source-build-candidate', 'deployable': False, 'installed': False,
+               'gameWrites': False, 'liveAcceptance': False,
+               'originalArtBaseline': expected['originalArtBaseline'], 'originalArtBaselineIndexSHA256': ORIGINAL_SHA,
+               'installationParent': expected['installationParent'], 'candidateStackContext': document,
+               'authorization': expected['authorization'], 'selectedPaths': expected['selectedPaths'],
+               'physicalDependencies': physical, 'effectiveStackSHA256': expected['effectiveStackSHA256'],
+               'officialBundle': {'archiveSHA256': policy['archiveSHA256'], 'memberCount': policy['memberCount'],
+                                  'signedMemberCount': policy['signedMemberCount'], 'executableMemberCount': len(expected['executableOverlay']),
+                                  'SE_SHA256': policy['candidateSE_SHA256']}}
+    if 'postDdsParent' in expected:
+        binding['postDdsParent'] = expected['postDdsParent']
+    return effective, binding
+
+
+def produce_source_build_candidate(original, installed_root, installed_sha, package_root, authority_files,
+                                   output, expected_authorization_sha, game_role='captured-parent-stack', *, post_dds_authority=None):
+    """Create one fresh selection document from real files; no stack/art copying or fake capture state."""
+    output = canonical(output)
+    require(not output.exists(), 'Fresh candidate manifest output required')
+    value, _, _, _ = _candidate_material(original, installed_root, installed_sha, package_root,
+                                          authority_files, expected_authorization_sha, game_role, post_dds_authority)
+    roots = (canonical(original), canonical(installed_root), canonical(package_root),
+             canonical(value['selectedPaths']['gamePath']))
+    require(all(not output.is_relative_to(root) for root in roots), 'Candidate output overlaps selected source')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    no_reparse(output)
+    with output.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(json.dumps(value, indent=2, allow_nan=False) + '\n')
+    return validate_source_build_candidate(original, installed_root, installed_sha, output, sha(output),
+                                            expected_authorization_sha)

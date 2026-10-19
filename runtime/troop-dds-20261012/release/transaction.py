@@ -1730,10 +1730,77 @@ def source_static_abi_facts(report, execution, providers, stack, recipe, report_
             'referenceBindings': reference_bindings}
 
 
-def source_static_abi_control(root, control, stack, providers, recipe, document, source_bindings, stack_index):
-    if (type(control) is not dict or set(control) != {'schema', 'evidenceKind', 'installationStackIndexSHA256',
-            'adapterSourceSHA256', 'validatorSourceSHA256', 'rawReport', 'execution', 'facts'}
-            or control.get('schema') != 'troop_dds_source_static_abi_control/1'
+def source_candidate_stack_context(root, context_ref, original, installation, recipe, source_bindings, stack=None):
+    """Resolve an explicit offline candidate through the exact source-bound helper."""
+    expected_keys = {'path', 'indexSHA256', 'schema'}
+    if (type(original) is not dict or set(original) != expected_keys
+            or original.get('schema') != 'troop_dds_baseline/1'
+            or type(installation) is not dict or set(installation) != expected_keys
+            or installation.get('schema') != 'troop_dds_installation_stack_baseline/1'):
+        raise RuntimeError('Explicit original and actual installed parent bindings required')
+    context_path = source_build_file(root, context_ref)
+    if (recipe.get('candidateStackContextSHA256') != context_ref['sha256']
+            or not re.fullmatch('[0-9a-f]{64}', recipe.get('candidateStackAuthorizationSHA256', ''))):
+        raise RuntimeError('Candidate context/authority differs from committed source recipe')
+    helper_path = canonical_absolute(Path(__file__).with_name('capture_stack.py'))
+    helper_role = REL + '/release/capture_stack.py'
+    helper_stamp = codec_file_identity(helper_path)
+    helper_bytes = helper_path.read_bytes()
+    helper_sha = hashlib.sha256(helper_bytes).hexdigest()
+    if (source_bindings.get(helper_role, {}).get('exportSHA256') != helper_sha
+            or recipe.get('sourceFiles', {}).get(helper_role) != helper_sha):
+        raise RuntimeError('Candidate helper is not the committed recipe/export source')
+    helper = types.ModuleType('exact_source_build_candidate_context')
+    helper.__file__ = str(helper_path)
+    exec(compile(helper_bytes, str(helper_path), 'exec'), helper.__dict__)
+    policy_role = REL + '/release/' + helper.CANDIDATE_AUTHORIZATION_FILE
+    policy_path = canonical_absolute(helper_path.with_name(helper.CANDIDATE_AUTHORIZATION_FILE))
+    policy_stamp = codec_file_identity(policy_path)
+    if (sha(policy_path) != helper.CANDIDATE_AUTHORIZATION_SHA
+            or source_bindings.get(policy_role, {}).get('exportSHA256') != helper.CANDIDATE_AUTHORIZATION_SHA
+            or recipe.get('sourceFiles', {}).get(policy_role) != helper.CANDIDATE_AUTHORIZATION_SHA
+            or recipe['candidateStackAuthorizationSHA256'] != helper.CANDIDATE_AUTHORIZATION_SHA):
+        raise RuntimeError('Candidate authority is not exact committed policy DATA')
+    effective, selected = helper.validate_source_build_candidate(original['path'], installation['path'],
+        installation['indexSHA256'], context_path, context_ref['sha256'],
+        recipe['candidateStackAuthorizationSHA256'])
+    if (original['indexSHA256'] != selected['originalArtBaselineIndexSHA256']
+            or selected['installationParent'] != installation or (stack is not None and effective != stack)):
+        raise RuntimeError('Candidate effective stack or actual parent differs')
+    if (sha(helper_path) != helper_sha or sha(policy_path) != helper.CANDIDATE_AUTHORIZATION_SHA
+            or codec_file_identity(helper_path) != helper_stamp or codec_file_identity(policy_path) != policy_stamp):
+        raise RuntimeError('Candidate helper/policy changed during selection')
+    source_build_file(root, context_ref)
+    return effective, selected
+
+
+def source_candidate_abi_paths(report, facts, selected):
+    """Candidate path roles must match selection, in addition to existing ABI hashes."""
+    key = lambda p: ntpath.normcase(ntpath.normpath(p))
+    paths = selected['selectedPaths']
+    if (key(report.get('GamePath', '')) != key(paths['gamePath'])
+            or key(report.get('SeDir', '')) != key(paths['seDir'])):
+        raise RuntimeError('Candidate ABI game/SE physical role differs')
+    physical = selected['physicalDependencies']
+    for row in facts['referenceBindings']:
+        if row['basis'] != 'candidate-env':
+            if row['stackRole'] not in physical or key(row['path']) != key(physical[row['stackRole']]):
+                raise RuntimeError('Candidate ABI reference selected a different physical dependency')
+
+
+def source_static_abi_control(root, control, stack, providers, recipe, document, source_bindings, stack_index, candidate=None):
+    required = {'schema', 'evidenceKind', 'installationStackIndexSHA256',
+                'adapterSourceSHA256', 'validatorSourceSHA256', 'rawReport', 'execution', 'facts'}
+    schema = 'troop_dds_source_static_abi_control/1'
+    if type(control) is not dict:
+        raise RuntimeError('Exact source-bound static ABI control required')
+    if candidate is not None:
+        required.add('candidateStackContextSHA256')
+        schema = 'troop_dds_source_static_abi_control/2'
+        if control.get('candidateStackContextSHA256') != candidate['candidateStackContext']['sha256']:
+            raise RuntimeError('Static ABI candidate selection differs')
+    if (type(control) is not dict or set(control) != required
+            or control.get('schema') != schema
             or control.get('evidenceKind') != 'actual-closed-AbiCheck-report'
             or control.get('installationStackIndexSHA256') != stack_index
             or control.get('adapterSourceSHA256') != source_bindings[SOURCE_BUILD_ABI_ADAPTER]['exportSHA256']
@@ -1741,6 +1808,8 @@ def source_static_abi_control(root, control, stack, providers, recipe, document,
         raise RuntimeError('Exact source-bound static ABI control required')
     report, execution = document(control['rawReport']), document(control['execution'])
     facts = source_static_abi_facts(report, execution, providers, stack, recipe, control['rawReport']['sha256'])
+    if candidate is not None:
+        source_candidate_abi_paths(report, facts, candidate)
     if control.get('facts') != facts:
         raise RuntimeError('Canonical ABI facts do not match unchanged raw actual records')
     return facts
@@ -1763,7 +1832,12 @@ def source_compiler_commit_evidence(receipt, recipe, actual_compiler_commit):
         raise RuntimeError('Actual compiler source commit differs from explicit source-build origin')
 
 
-def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
+def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bindings, *, allow_candidate=False):
+    if type(allow_candidate) is not bool or ('candidateStackContext' in receipt and not allow_candidate):
+        raise RuntimeError('Candidate compiler context requires explicit offline admission')
+    if 'candidateStackContext' in receipt and any(receipt.get(k, False) is not False
+            for k in ('installed', 'gameWrites', 'liveAcceptance')):
+        raise RuntimeError('Candidate compiler record cannot claim installed/live execution')
     if (loader_build_kind(receipt) != 'owning-source'
             or receipt.get('schema') != 'troop_dds_source_compiler_builds/1' or receipt.get('mode') != 'source-build'
             or any(k in receipt for k in ('deployable', 'finalQA', 'qa', 'compilerBuilds', 'entrypoints', 'corpus',
@@ -1786,6 +1860,11 @@ def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bin
             raise RuntimeError('Source-build document outside exact artifact inventory')
         return source_build_document(root, binding)
     recipe = document(receipt['sourceRecipe'])
+    selected_context = None
+    if 'candidateStackContext' in receipt:
+        document(receipt['candidateStackContext'])
+        _, selected_context = source_candidate_stack_context(root, receipt['candidateStackContext'],
+            receipt['originalArtBaseline'], receipt['installationStackBaseline'], recipe, source_bindings, stack)
     paths = loader_source_paths('owning-source', recipe)
     if (set(receipt.get('sourceHashes', {})) != paths or
             any(p not in source_bindings or receipt['sourceHashes'][p] != source_bindings[p]['exportSHA256'] for p in paths)
@@ -1909,15 +1988,21 @@ def source_compiler_build_evidence(root, receipt, stack, mapping_sha, source_bin
             raise RuntimeError('Actual source-scope admission does not match recomputed exact raw evidence')
     control = document(receipt['staticABI'])
     source_static_abi_control(root, control, stack, receipt['providers'], recipe, document,
-                              source_bindings, receipt['installationStackBaseline']['indexSHA256'])
+                              source_bindings, receipt['installationStackBaseline']['indexSHA256'], selected_context)
     # Scope facts were independently recomputed for all five actual providers;
     # later source_build_evidence still requires both completed lifecycle QA gates.
     return recipe
 
-def source_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
-    if (loader_build_kind(receipt) != 'owning-source'
-            or receipt.get('schema') != 'troop_dds_source_build_release/1'
-            or receipt.get('mode') != 'source-build' or receipt.get('deployable') is not True):
+def source_build_evidence(root, receipt, stack, mapping_sha, source_bindings, *, allow_candidate=False):
+    candidate = 'candidateStackContext' in receipt
+    if type(allow_candidate) is not bool or (candidate and not allow_candidate):
+        raise RuntimeError('Candidate release is offline-only and not installation evidence')
+    expected_schema = ('troop_dds_source_build_candidate_release/2' if candidate
+                       else 'troop_dds_source_build_release/1')
+    if (loader_build_kind(receipt) != 'owning-source' or receipt.get('schema') != expected_schema
+            or receipt.get('mode') != 'source-build' or receipt.get('deployable') is not (not candidate)
+            or (candidate and (receipt.get('contextKind') != 'offline-source-build-candidate'
+                or any(receipt.get(k) is not False for k in ('installed', 'gameWrites', 'liveAcceptance'))))):
         raise RuntimeError('Final owning-source release receipt required')
     artifacts = receipt.get('artifacts')
     if (type(artifacts) is not list or not artifacts or len(artifacts) > 512
@@ -1934,14 +2019,24 @@ def source_build_evidence(root, receipt, stack, mapping_sha, source_bindings):
             raise RuntimeError('Final source-build document not inventoried')
         return source_build_document(root, binding)
     compiler = document(receipt['compilerBuilds'])
-    recipe = source_compiler_build_evidence(root, compiler, stack, mapping_sha, source_bindings)
+    if ('candidateStackContext' in compiler) != candidate:
+        raise RuntimeError('Candidate compiler/release context profiles differ')
+    recipe = source_compiler_build_evidence(root, compiler, stack, mapping_sha, source_bindings,
+                                            allow_candidate=allow_candidate)
     fields = ('sourceCommit', 'compilerSourceCommit', 'productionSourceCommit',
               'baselineIndexSHA256', 'originalArtBaseline', 'installationStackBaseline',
               'assetContractSHA256', 'sourceRecipe', 'sourceHashes', 'providers', 'staticABI')
+    if candidate:
+        fields += ('candidateStackContext',)
     if any(receipt.get(k) != compiler.get(k) for k in fields):
         raise RuntimeError('Final release differs from immutable pre-QA compiler/build evidence')
     if any(declared.get(item['source']) != item for item in compiler['artifacts']):
         raise RuntimeError('Final release omits/changes pre-QA compiler artifacts')
+    if candidate:
+        source_candidate_qa_evidence(root, receipt, compiler, recipe, stack, mapping_sha, source_bindings, document)
+        for item in artifacts:
+            source_build_file(root, item)
+        return recipe
     qa = receipt.get('qa', {})
     if set(qa) != {'entrypoints', 'corpus'}:
         raise RuntimeError('Both completed current owning-source QA receipts required')
@@ -3726,5 +3821,611 @@ def main():
             finally: _coverage_context = None
 
 
+def source_candidate_module_roles(root, compiler, selected):
+    """Derive three module roles from authenticated context and actual pre-QA rows."""
+    original = compiler['originalArtBaseline']
+    baseline = canonical_absolute(original['path'])
+    index_path = baseline / 'index.json'
+    if (original.get('schema') != 'troop_dds_baseline/1'
+            or original['indexSHA256'] != compiler['baselineIndexSHA256']
+            or original['indexSHA256'] != selected['originalArtBaselineIndexSHA256']):
+        raise RuntimeError('Candidate historical baseline differs from authenticated context')
+    index = source_build_pinned_json(index_path, original['indexSHA256'])
+    if index.get('schema') != 'troop_dds_baseline/1' or index.get('complete') is not True:
+        raise RuntimeError('Complete authenticated historical baseline required')
+    records = {r['source']: r for r in index['records']}
+    if (len(records) != len(index['records'])
+            or len({p.casefold() for p in records}) != len(records)):
+        raise RuntimeError('Historical baseline record collision')
+    providers = {r['provider']: r for r in compiler['providers']}
+    if len(providers) != 5 or len(compiler['providers']) != 5 or set(providers) != SOURCE_BUILD_PROVIDERS:
+        raise RuntimeError('Exact five pre-QA providers required for candidate module roles')
+    roles, paths = {}, set()
+    for name, row in sorted(providers.items()):
+        target = 'BepInEx/plugins/' + name + '/' + name + '.dll'
+        old = records.get(target)
+        if row['target'] != target or not old or old['copy'] != 'stack/' + target:
+            raise RuntimeError('Historical/current provider role differs')
+        values = [('historicalPng', secure(baseline, old['copy']), old['sha256'], old['bytes']),
+                  ('currentDds', canonical_absolute(selected['physicalDependencies'][target]), row['beforeSHA256'], None),
+                  ('candidateDds', secure(root, name + '/candidate/' + name + '.dll'), row['afterSHA256'], None)]
+        roles[name] = {}
+        for label, path, fingerprint, size in values:
+            folded = str(path).casefold()
+            actual_size = path.stat().st_size
+            if (folded in paths or sha(path) != fingerprint
+                    or size is not None and size != actual_size):
+                raise RuntimeError('Candidate module-role physical bytes/path mismatch')
+            paths.add(folded)
+            roles[name][label] = {'sha256': fingerprint, 'bytes': actual_size}
+    return roles
+
+
+def source_candidate_dependency_binding(value, selected, stack):
+    """Bind declared fixture metadata dependencies to the selected physical map.
+
+    FixtureContext still refuses executable SE/game/BepInEx. This records selected
+    metadata authority; it does not certify those executables ran in the host.
+    """
+    if (canonical_absolute(value['dependencyRoot']) != canonical_absolute(selected['selectedPaths']['gamePath'])
+            or value.get('dependencyContextSHA256') != selected['candidateStackContext']['sha256']
+            or value.get('runtimeTimeCapabilityAccepted') is not False):
+        raise RuntimeError('Candidate QA dependency root/context/runtime boundary differs')
+    refs = value.get('dependencySelection')
+    if type(refs) is not dict or not refs or len(refs) > 512:
+        raise RuntimeError('Bounded selected physical metadata dependency table required')
+    names, paths = {}, set()
+    for role, ref in refs.items():
+        codec_relative(role)
+        if (role not in selected['physicalDependencies'] or role not in stack
+                or set(ref) != {'path', 'sha256', 'bytes'}
+                or type(ref['bytes']) is not int or ref['bytes'] < 0):
+            raise RuntimeError('Selected metadata dependency role/descriptor differs')
+        path = canonical_absolute(ref['path'])
+        if (path != canonical_absolute(selected['physicalDependencies'][role])
+                or ref['sha256'] != stack[role] or sha(path) != ref['sha256']
+                or path.stat().st_size != ref['bytes'] or str(path).casefold() in paths):
+            raise RuntimeError('Selected metadata dependency physical bytes/path differs')
+        paths.add(str(path).casefold())
+        names.setdefault(path.name.casefold(), []).append(role)
+    for name in ('shcdese.dll', 'bepinex.dll', 'mscorlib.dll', 'unityengine.coremodule.dll'):
+        if len(names.get(name, [])) != 1:
+            raise RuntimeError('Exact selected SE/BepInEx/corelib/Unity metadata roles required')
+    return refs
+
+
+def _source_candidate_entry_descriptor(value):
+    if (type(value) is not dict or set(value) != {'source', 'sha256', 'bytes'}
+            or not _source_candidate_entry_relative(value.get('source'))
+            or type(value.get('sha256')) is not str
+            or re.fullmatch('[0-9a-f]{64}', value['sha256']) is None
+            or type(value.get('bytes')) is not int
+            or not 0 <= value['bytes'] <= 8 * 1024 * 1024):
+        raise RuntimeError('Candidate entry evidence requires a canonical bounded inventoried descriptor')
+    return value
+
+
+def _source_candidate_entry_relative(value):
+    return (type(value) is str and 0 < len(value) <= 1024 and '\\' not in value
+            and ':' not in value and not value.startswith('/')
+            and all(part not in ('', '.', '..') for part in value.split('/')))
+
+
+def source_candidate_entrypoint_evidence(root, combined, document, roles,
+                                        compiler_binding, selected, fixture_inputs):
+    """Join exact sixteen /2 runs to already-authenticated candidate authorities.
+
+    ``root`` is the evidence root captured by ``document``. Both combined and
+    detailed JSON are read only through that callback, never by an unbound read.
+    Report paths are canonical names relative to combined.source's directory.
+    No installed/deployment profile invokes this separate candidate consumer.
+    """
+    _source_candidate_entry_descriptor(combined)
+    _source_candidate_entry_descriptor(compiler_binding)
+    providers = frozenset(('ByzantinePreview', 'ByzantineUnits',
+        'ByzantineBorderRiderActions', 'ByzantineIconBearerController', 'ByzantineTeamHeraldry'))
+    role_names = frozenset(('historicalPng', 'currentDds', 'candidateDds'))
+    if type(roles) is not dict or set(roles) != providers:
+        raise RuntimeError('Candidate entry module authority must cover the exact five providers')
+    for role_table in roles.values():
+        if type(role_table) is not dict or set(role_table) != role_names:
+            raise RuntimeError('Candidate entry requires all three independently authenticated module roles')
+        for identity in role_table.values():
+            if (type(identity) is not dict or set(identity) != {'sha256', 'bytes'}
+                    or type(identity.get('sha256')) is not str
+                    or re.fullmatch('[0-9a-f]{64}', identity['sha256']) is None
+                    or type(identity.get('bytes')) is not int or identity['bytes'] <= 0):
+                raise RuntimeError('Candidate entry module role SHA/length authority is invalid')
+    if (type(fixture_inputs) is not dict or not fixture_inputs or len(fixture_inputs) > 128
+            or any(not _source_candidate_entry_relative(name) or type(value) is not str
+                   or re.fullmatch('[0-9a-f]{64}', value) is None
+                   for name, value in fixture_inputs.items())
+            or len({name.casefold() for name in fixture_inputs}) != len(fixture_inputs)):
+        raise RuntimeError('Candidate entry exact canonical fixture hash authority is invalid')
+    try:
+        baseline_sha = selected['originalArtBaselineIndexSHA256']
+        context_sha = selected['candidateStackContext']['sha256']
+        dependency_root = selected['selectedPaths']['gamePath']
+    except (KeyError, TypeError):
+        raise RuntimeError('Candidate entry requires the authenticated selected context') from None
+    if (any(type(value) is not str or re.fullmatch('[0-9a-f]{64}', value) is None
+            for value in (baseline_sha, context_sha))
+            or type(dependency_root) is not str or not ntpath.isabs(dependency_root)):
+        raise RuntimeError('Candidate entry selected context identities are invalid')
+    receipt = document(combined)
+    if (type(receipt) is not dict
+            or receipt.get('schema') != 'troop_dds_owning_source_entrypoint_checks/2'
+            or receipt.get('kind') != 'actual-owning-source'
+            or receipt.get('loaderBuildKind') != 'owning-source'
+            or receipt.get('passed') is not True
+            or receipt.get('source_and_module_identities_stable') is not True
+            or receipt.get('legacyGraftReceiptReused') is not False
+            or receipt.get('providerTokenPreservationClaimed') is not False
+            or receipt.get('sourceCompilerBuilds') != compiler_binding
+            or receipt.get('sourceCompilerBuildsSHA256') != compiler_binding['sha256']
+            or receipt.get('source_inputs') != fixture_inputs
+            or receipt.get('moduleRoleSchema') != 'historical-png-current-dds-candidate-dds/1'
+            or receipt.get('moduleRoles') != roles
+            or receipt.get('historicalBaselineIndexSHA256') != baseline_sha):
+        raise RuntimeError('Candidate /2 entry receipt differs from authenticated compiler/role/source authorities')
+    # bool compares equal to int in Python; validate byte types independently of
+    # dictionary equality so caller-supplied true cannot impersonate length one.
+    published_roles = receipt['moduleRoles']
+    if any(type(published_roles[name][role].get('bytes')) is not int
+           for name in providers for role in role_names):
+        raise RuntimeError('Candidate entry published module lengths must be integers')
+    vector = {
+        'historical-png-red': ('historicalPng', 'owning-source-historical-png', False, False),
+        'current-dds-green': ('currentDds', 'owning-source-current-dds', True, False),
+        'candidate-dds-green': ('candidateDds', 'owning-source-candidate-dds', True, False),
+        'historical-png-material-red': ('historicalPng', 'owning-source-historical-material-red', False, True)}
+    expected = {(name, outcome) for name in providers
+                for outcome in ('historical-png-red', 'current-dds-green', 'candidate-dds-green')}
+    expected.add(('ByzantineBorderRiderActions', 'historical-png-material-red'))
+    runs = receipt.get('runs')
+    if type(runs) is not list or len(runs) != 16 or any(type(run) is not dict for run in runs):
+        raise RuntimeError('Candidate entry requires exactly sixteen distinct captured role runs')
+    pairs = [(run.get('provider'), run.get('outcome')) for run in runs]
+    if any(type(p) is not str or type(o) is not str for p, o in pairs):
+        raise RuntimeError('Candidate entry run provider/outcome must be explicit strings')
+    if set(pairs) != expected or len(set(pairs)) != len(pairs):
+        raise RuntimeError('Candidate entry exact historical/current/candidate/material run coverage differs')
+    reports = set()
+    counts = {}
+    for run in runs:
+        name, outcome = run['provider'], run['outcome']
+        module_role, host_role, green, material = vector[outcome]
+        fingerprint = roles[name][module_role]['sha256']
+        target = 'BepInEx/plugins/' + name + '/' + name + '.dll'
+        checks = run.get('checks')
+        live = run.get('final_live_owned_stub_resources')
+        duplicates = run.get('duplicate_destroy_requests')
+        if (run.get('target') != target or run.get('input_sha256') != fingerprint
+                or run.get('moduleRole') != module_role or run.get('passed') is not True
+                or run.get('expected_red') is not (not green)
+                or type(checks) is not int or checks < 0 or checks > 65536
+                or type(live) is not int or live < 0
+                or type(duplicates) is not int or duplicates < 0
+                or (green and (checks <= 0 or live != 0))
+                or (material and live != 1)
+                or type(run.get('dependencyRoot')) is not str
+                or ntpath.normcase(ntpath.normpath(run['dependencyRoot'])) != ntpath.normcase(ntpath.normpath(dependency_root))
+                or run.get('dependencyContextSHA256') != context_sha
+                or run.get('runtimeTimeCapabilityAccepted') is not False):
+            raise RuntimeError('Candidate entry run role, module, cleanup or selected dependency binding differs')
+        report = run.get('report')
+        if not _source_candidate_entry_relative(report):
+            raise RuntimeError('Candidate entry detailed report path is not canonical relative evidence')
+        source = (Path(combined['source']).parent / report).as_posix()
+        if source.casefold() in reports:
+            raise RuntimeError('Candidate entry runs reuse a detailed report artifact')
+        reports.add(source.casefold())
+        ref = _source_candidate_entry_descriptor({'source': source,
+            'sha256': run.get('report_sha256'), 'bytes': run.get('report_bytes')})
+        entry = document(ref)
+        if (type(entry) is not dict
+                or entry.get('schema') != 'troop_dds_owning_source_entrypoint_clr_fixture/2'
+                or entry.get('provider') != name or entry.get('inputKind') != host_role
+                or entry.get('moduleRole') != module_role or entry.get('passed') is not True
+                # candidate is the legacy DDS-helper predicate, true for BOTH DDS roles.
+                or entry.get('candidate') is not green or entry.get('expectedRed') is not (not green)
+                or type(entry.get('inputSha256')) is not str
+                or re.fullmatch('[0-9A-Fa-f]{64}', entry['inputSha256']) is None
+                or entry['inputSha256'].lower() != fingerprint
+                or entry.get('artEvidenceMode') is not False
+                or entry.get('materialGapRed') is not material
+                or entry.get('providerTokenPreservationClaimed') is not False
+                or any(entry.get(key) is not False for key in ('loaderBodyReplacedByFixture',
+                    'parserBodyReplacedByFixture', 'getterBodyReplacedByFixture', 'previewReleaseBodyReplacedByFixture',
+                    'expectedArtEvidenceRed', 'guardUnaccountedRed', 'expectedGuardUnaccountedRed'))
+                or type(entry.get('fixtureHostPlatform')) is not dict
+                or entry['fixtureHostPlatform'].get('CapturedPlatformAssembliesLoaded') is not False
+                or entry.get('timeCapabilityEvidence') != 'unproven; managed art fixture, no production owner/start/native time session'):
+            raise RuntimeError('Candidate entry raw detailed role, input, preserved body or managed boundary differs')
+        detail_checks = entry.get('checks')
+        snapshot = entry.get('finalBoundarySnapshot')
+        if (type(detail_checks) is not list or len(detail_checks) != checks
+                or any(type(check) is not dict or set(check) != {'name', 'passed'}
+                       or type(check.get('name')) is not str or not check['name']
+                       or type(check.get('passed')) is not bool for check in detail_checks)
+                or type(snapshot) is not dict or type(snapshot.get('Live')) is not int
+                or snapshot['Live'] != live
+                or type(entry.get('duplicateDestroyRequests')) is not int
+                or entry['duplicateDestroyRequests'] != duplicates):
+            raise RuntimeError('Candidate entry raw detailed check/count/resource accounting differs')
+        if green:
+            if (entry.get('demandLoaded') is not True or entry.get('behaviorPassed') is not True
+                    or entry.get('failure') is not None or not detail_checks
+                    or any(check['passed'] is not True for check in detail_checks)):
+                raise RuntimeError('Candidate entry detailed DDS GREEN checks or cleanup failed')
+        else:
+            failure = entry.get('failure')
+            reasons = (('Expected baseline material ownership RED',) if material else
+                       ('expected page', 'no pages', 'No page0.png', 'PNG decoding is forbidden'))
+            if (type(failure) is not str or not any(reason in failure for reason in reasons)
+                    or entry.get('behaviorPassed') is not False):
+                raise RuntimeError('Candidate entry historical RED is not the intended source/material refusal')
+        counts[outcome] = counts.get(outcome, 0) + 1
+    return {'schema': 'troop_dds_source_candidate_entrypoint_facts/2',
+        'runs': 16, 'outcomeCounts': counts, 'sourceCompilerBuildsSHA256': compiler_binding['sha256'],
+        'historicalBaselineIndexSHA256': baseline_sha, 'candidateStackContextSHA256': context_sha,
+        'moduleRoles': roles, 'runtimeTimeCapabilityAccepted': False}
+
+
+def source_candidate_qa_evidence(root, receipt, compiler, recipe, stack, mapping_sha,
+                                 source_bindings, document):
+    """Deep /2 QA admission, called only by explicit nondeployable candidate mode."""
+    _, selected = source_candidate_stack_context(root, compiler['candidateStackContext'],
+        compiler['originalArtBaseline'], compiler['installationStackBaseline'], recipe, source_bindings, stack)
+    roles = source_candidate_module_roles(root, compiler, selected)
+    fixtures = {p[len(REL + '/fixtures/'):]: h for p, h in compiler['sourceHashes'].items()
+                if p.startswith(REL + '/fixtures/')}
+    qa = receipt.get('qa', {})
+    if set(qa) != {'entrypoints', 'corpus'}:
+        raise RuntimeError('Both distinct candidate role QA receipts required')
+    entry, corpus = (document(qa[key]) for key in ('entrypoints', 'corpus'))
+    for value in (entry, corpus):
+        source_candidate_dependency_binding(value, selected, stack)
+    if entry['dependencySelection'] != corpus['dependencySelection']:
+        raise RuntimeError('Entry/corpus selected physical metadata dependencies differ')
+    binding = corpus.get('corpusBinding')
+    if type(binding) is not dict or set(binding) != {'baselineIndex', 'mapping', 'convertedRoot', 'banks', 'skippedCatalogEntries'}:
+        raise RuntimeError('Exact candidate corpus roots/named bank authority required')
+    original = compiler['originalArtBaseline']
+    baseline = canonical_absolute(original['path'])
+    for key, expected_sha in (('baselineIndex', original['indexSHA256']), ('mapping', mapping_sha)):
+        ref = binding[key]
+        if (type(ref) is not dict or set(ref) != {'path', 'source', 'sha256', 'bytes'}
+                or type(ref['bytes']) is not int or not 0 < ref['bytes'] <= SOURCE_BUILD_JSON_CAP
+                or ref['sha256'] != expected_sha):
+            raise RuntimeError('Candidate corpus baseline/mapping descriptor differs')
+        codec_relative(ref['source'])
+        path = canonical_absolute(ref['path'])
+        if path.stat().st_size != ref['bytes'] or (key == 'baselineIndex' and path != baseline / 'index.json'):
+            raise RuntimeError('Candidate corpus baseline/mapping physical identity differs')
+    index = source_build_pinned_json(binding['baselineIndex']['path'], original['indexSHA256'])
+    mapping = source_build_pinned_json(binding['mapping']['path'], mapping_sha)
+    converted = canonical_absolute(binding['convertedRoot'])
+    if not converted.is_dir() or converted == baseline or converted.is_relative_to(baseline) or baseline.is_relative_to(converted):
+        raise RuntimeError('Candidate converted DDS root must be separate from original art')
+    runtime = entry.get('entry_runtime_inputs')
+    contract = {k: binding['mapping'][k] for k in ('path', 'sha256', 'bytes')}
+    if (type(runtime) is not dict or runtime.get('schema') != 'entry_runtime_environment_inputs/1'
+            or runtime.get('contract') != contract
+            or runtime.get('owningInputSchema') != 'current5_owning_source_qa_inputs/2'
+            or runtime.get('requiredByCurrentOwningInput') is not True
+            or runtime.get('environmentOverrideNames') != ['PREVIEW_TRUSTED_PAGE_CONTRACT']
+            or runtime.get('explicitEnvironmentAndNamedInputsStable') is not True
+            or runtime.get('environmentValuesRecorded') is not False
+            or runtime.get('processEnvironmentMutated') is not False
+            or any(type(runtime.get(k)) is not str or re.fullmatch('[0-9a-f]{64}', runtime[k]) is None
+                   for k in ('environmentSHA256', 'inheritedEnvironmentSHA256'))):
+        raise RuntimeError('Candidate entry explicit accepted contract environment is unbound')
+    runtime_recipe = runtime.get('recipe', {})
+    physical_compiler = runtime_recipe.get('compilerBuilds', {})
+    if (runtime_recipe.get('mapping') != binding['mapping']
+            or {k: physical_compiler.get(k) for k in ('source', 'sha256', 'bytes')} != receipt['compilerBuilds']
+            or sha(canonical_absolute(physical_compiler.get('path', ''))) != receipt['compilerBuilds']['sha256']
+            or canonical_absolute(physical_compiler['path']).stat().st_size != receipt['compilerBuilds']['bytes']):
+        raise RuntimeError('Candidate entry environment recipe differs from pre-QA compiler/mapping')
+    pins = runtime.get('sourcePins', {})
+    if (type(pins) is not dict or len(pins) != 2
+            or {Path(p).name for p in pins} != {'entry_checks.py', 'EntryHost.cs'}
+            or any(h != fixtures.get(Path(p).name) or sha(canonical_absolute(p)) != h for p, h in pins.items())):
+        raise RuntimeError('Candidate entry environment source authority differs')
+    entry_facts = source_candidate_entrypoint_evidence(root, qa['entrypoints'], document, roles,
+        receipt['compilerBuilds'], selected, fixtures)
+    corpus_facts = source_candidate_corpus_evidence(root, qa['corpus'], document, roles,
+        receipt['compilerBuilds'], selected, fixtures, index, mapping)
+    if (source_build_pinned_json(binding['baselineIndex']['path'], original['indexSHA256']) != index
+            or source_build_pinned_json(binding['mapping']['path'], mapping_sha) != mapping
+            or sha(canonical_absolute(physical_compiler['path'])) != receipt['compilerBuilds']['sha256']
+            or canonical_absolute(physical_compiler['path']).stat().st_size != receipt['compilerBuilds']['bytes']
+            or any(sha(canonical_absolute(p)) != h for p, h in pins.items())):
+        raise RuntimeError('Candidate QA baseline/mapping/environment source authority changed')
+    # Re-run actual selected authority and physical/module bookends after details.
+    _, after = source_candidate_stack_context(root, compiler['candidateStackContext'],
+        compiler['originalArtBaseline'], compiler['installationStackBaseline'], recipe, source_bindings, stack)
+    if after != selected or source_candidate_module_roles(root, compiler, after) != roles:
+        raise RuntimeError('Candidate QA selected context/module roles changed during admission')
+    for value in (entry, corpus):
+        source_candidate_dependency_binding(value, after, stack)
+    return {'entrypoints': entry_facts, 'corpus': corpus_facts, 'runtimeTimeCapabilityAccepted': False}
+
+
+
+
+def _source_candidate_corpus_relative(value):
+    from pathlib import PurePosixPath
+    if (type(value) is not str or not value or ':' in value or '\\' in value
+            or any(p in ('', '.', '..') for p in value.split('/'))
+            or PurePosixPath(value).is_absolute() or PurePosixPath(value).as_posix() != value):
+        raise RuntimeError('Candidate corpus path must be canonical relative metadata')
+    return value
+
+
+def _source_candidate_corpus_hash(value):
+    import re
+    if type(value) is not str or not re.fullmatch('[0-9a-f]{64}', value):
+        raise RuntimeError('Candidate corpus lowercase SHA-256 required')
+    return value
+
+
+def _source_candidate_corpus_digest(value):
+    import hashlib
+    import json
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+
+def _source_candidate_corpus_authority(mapping, baseline_index):
+    if (mapping.get('schema') != 'troop_dds_conversion/1' or mapping.get('complete') is not True
+            or baseline_index.get('schema') != 'troop_dds_baseline/1' or baseline_index.get('complete') is not True):
+        raise RuntimeError('Candidate corpus requires authenticated complete map and historical index')
+    frozen = {r['source']: r for r in baseline_index['records'] if r['copy'].startswith('art/')}
+    result, folded = {}, set()
+    def add(name, fingerprint, size, kind):
+        _source_candidate_corpus_relative(name)
+        if (name.casefold() in folded or type(fingerprint) is not str
+                or (size is not None and (type(size) is not int or size < 0))):
+            raise RuntimeError('Candidate corpus accepted asset alias/length')
+        fingerprint = _source_candidate_corpus_hash(fingerprint.lower())
+        folded.add(name.casefold()); result[name] = {'sha256': fingerprint, 'bytes': size, 'kind': kind}
+    for row in mapping['files']:
+        header, payload = row['dds']['headerBytes'], row['dds']['payloadBytes']
+        if (not row['target'].endswith('.dds') or type(header) is not int or header not in (128, 148)
+                or type(payload) is not int or payload <= 0
+                or ('payloadBytes' in row and row['payloadBytes'] != payload)):
+            raise RuntimeError('Candidate corpus accepted DDS size differs')
+        add(row['target'], row['newSHA256'], header + payload, 'converted-dds')
+    for row in mapping['metadata']:
+        add(row['target'], row['newSHA256'], None, 'regenerated-metadata')
+    for name, fingerprint in mapping['preserved'].items():
+        original = frozen.get(name)
+        if original is None or original['sha256'].lower() != fingerprint.lower():
+            raise RuntimeError('Candidate corpus preserved asset lacks historical binding')
+        add(name, fingerprint, original['bytes'], 'preserved')
+    return result
+
+
+def source_candidate_corpus_evidence(root, combined_binding, document, roles, compiler_binding,
+                                     selected, fixture_inputs, baseline_index, mapping):
+    """Recompute candidate /2 corpus facts under the caller's exact document/context authority."""
+    import hashlib
+    import math
+    import ntpath
+    from pathlib import Path, PurePosixPath
+    import stat
+    import statistics
+    key = lambda value: ntpath.normcase(ntpath.normpath(value))
+    providers = {'ByzantinePreview', 'ByzantineUnits', 'ByzantineBorderRiderActions',
+                 'ByzantineIconBearerController', 'ByzantineTeamHeraldry'}
+    role_names = {'historicalPng', 'currentDds', 'candidateDds'}
+    if type(roles) is not dict or set(roles) != providers:
+        raise RuntimeError('Candidate corpus exact five module-role authorities required')
+    for provider_roles in roles.values():
+        if type(provider_roles) is not dict or set(provider_roles) != role_names:
+            raise RuntimeError('Candidate corpus exact three module roles required')
+        for identity in provider_roles.values():
+            if (type(identity) is not dict or set(identity) != {'sha256', 'bytes'}
+                    or type(identity['bytes']) is not int or identity['bytes'] < 0):
+                raise RuntimeError('Candidate corpus module identity malformed')
+            _source_candidate_corpus_hash(identity['sha256'])
+    combined = document(combined_binding)
+    context_sha = _source_candidate_corpus_hash(selected['candidateStackContext']['sha256'])
+    baseline_sha = _source_candidate_corpus_hash(selected['originalArtBaselineIndexSHA256'])
+    dependency_root = selected['selectedPaths']['gamePath']
+    if (combined.get('schema') != 'troop_dds_owning_source_metadata_corpus_checks/2'
+            or combined.get('passed') is not True or combined.get('kind') != 'actual-owning-source'
+            or combined.get('loaderBuildKind') != 'owning-source'
+            or combined.get('sourceCompilerBuilds') != compiler_binding
+            or combined.get('sourceCompilerBuildsSHA256') != compiler_binding['sha256']
+            or combined.get('moduleRoles') != roles
+            or combined.get('historicalBaselineIndexSHA256') != baseline_sha
+            or combined.get('baseline_index_sha256') != baseline_sha
+            or combined.get('source_inputs') != fixture_inputs
+            or combined.get('source_and_module_identities_stable') is not True
+            or combined.get('full_file_hash_length_and_independent_digest_checks_passed') is not True
+            or combined.get('legacyGraftReceiptReused') is not False
+            or combined.get('providerTokenPreservationClaimed') is not False
+            or combined.get('runtimeTimeCapabilityAccepted') is not False
+            or combined.get('ancillaryRealCorpusAccepted') is not False
+            or combined.get('dependencyContextSHA256') != context_sha
+            or type(combined.get('dependencyRoot')) is not str
+            or key(combined['dependencyRoot']) != key(dependency_root)):
+        raise RuntimeError('Candidate corpus outer profile/source/module/context authority differs')
+    for fingerprint in fixture_inputs.values(): _source_candidate_corpus_hash(fingerprint)
+    host_sha = _source_candidate_corpus_hash(combined['host_dll_sha256'])
+    corpus = combined.get('corpusBinding')
+    if (type(corpus) is not dict or corpus['baselineIndex']['sha256'] != baseline_sha
+            or corpus['mapping']['sha256'] != combined.get('mapping_sha256')
+            or type(corpus.get('convertedRoot')) is not str
+            or type(combined.get('convertedRoot')) is not str
+            or key(corpus['convertedRoot']) != key(combined['convertedRoot'])):
+        raise RuntimeError('Candidate corpus accepted roots/mapping declaration differs')
+    _source_candidate_corpus_hash(corpus['mapping']['sha256'])
+    counts = {'ByzantinePreview': 123, 'ByzantineUnits': 34}
+    if set(corpus['banks']) != set(counts) or set(corpus['skippedCatalogEntries']) - set(counts):
+        raise RuntimeError('Candidate corpus exact Units/Preview declaration required')
+    for provider, count in counts.items():
+        if (type(corpus['banks'][provider]) is not list or len(corpus['banks'][provider]) != count
+                or any(type(n) is not str for n in corpus['banks'][provider])
+                or len(set(corpus['banks'][provider])) != count):
+            raise RuntimeError('Candidate corpus complete named bank declaration differs')
+    authority = _source_candidate_corpus_authority(mapping, baseline_index)
+    expected_runs = {(p, o, n) for p in counts for o in ('current-dds', 'candidate-dds') for n in range(4)}
+    runs = combined.get('runs')
+    if (type(runs) is not list or len(runs) != 16
+            or {(r['provider'], r['outcome'], r['sample']) for r in runs} != expected_runs
+            or any(type(r['sample']) is not int for r in runs)):
+        raise RuntimeError('Candidate corpus exact sixteen role/sample runs required')
+    combined_source = PurePosixPath(_source_candidate_corpus_relative(combined_binding['source']))
+    report_sources, coverage, trace = set(), {}, {}
+    visited = {'current-dds': set(), 'candidate-dds': set()}
+    assets = combined.get('asset_inputs')
+    if type(assets) is not dict or set(assets) != set(visited):
+        raise RuntimeError('Candidate corpus asset labels differ')
+    fields = ('file_opens', 'read_calls', 'returned_bytes', 'full_byte_array_reads', 'hash_calls', 'hashed_bytes')
+    algorithm = ['ByzantineStartupHash.WindowsSha256']
+    for run in runs:
+        provider, outcome, sample = run['provider'], run['outcome'], run['sample']
+        role = 'currentDds' if outcome == 'current-dds' else 'candidateDds'
+        identity = roles[provider][role]
+        if (run.get('moduleRole') != role or run.get('input_sha256') != identity['sha256']
+                or type(run.get('input')) is not dict
+                or {k: run['input'].get(k) for k in ('sha256', 'bytes')} != identity
+                or run.get('target') != 'BepInEx/plugins/' + provider + '/' + provider + '.dll'
+                or run.get('passed') is not True or run.get('coverage_banks') != counts[provider]
+                or run.get('cache_request') != ('uncontrolled' if sample == 0 else 'warm-requested')
+                or run.get('runtimeTimeCapabilityAccepted') is not False
+                or run.get('dependencyContextSHA256') != context_sha
+                or type(run.get('dependencyRoot')) is not str
+                or key(run['dependencyRoot']) != key(dependency_root)
+                or type(run.get('report_bytes')) is not int or not 0 < run['report_bytes'] <= 8 * 1024**2):
+            raise RuntimeError('Candidate corpus run role/identity/context/cache differs')
+        relative = f'sample-{sample}/{provider}/{outcome}/report.json'
+        if run.get('report') != relative:
+            raise RuntimeError('Candidate corpus detail report is not its canonical sample/role path')
+        source = (combined_source.parent / relative).as_posix()
+        if source.casefold() in report_sources: raise RuntimeError('Candidate corpus detail reused')
+        report_sources.add(source.casefold())
+        reference = {'source': source, 'sha256': _source_candidate_corpus_hash(run['report_sha256']), 'bytes': run['report_bytes']}
+        report = document(reference)
+        if (report.get('schema') != 'troop_dds_owning_source_metadata_corpus_run/1'
+                or report.get('passed') is not True or report.get('inputKind') != 'actual-owning-source'
+                or report.get('failure') is not None
+                or report.get('provider') != provider or report.get('input_sha256') != identity['sha256']
+                or report.get('fixture_sha256') != host_sha
+                or ('moduleRole' in report and report['moduleRole'] != role)
+                or ('runtimeTimeCapabilityAccepted' in report and report['runtimeTimeCapabilityAccepted'] is not False)
+                or report.get('trace_observation_controls_passed') is not True
+                or report.get('host_platform', {}).get('captured_platform_assemblies_loaded') is not False
+                or any(type(report.get('native_boundary_snapshot', {}).get(k)) is not int
+                       or report['native_boundary_snapshot'][k] != 0 for k in ('Textures', 'Materials', 'Sprites', 'Decodes', 'Live'))
+                or any(report.get(k) != run.get(k) for k in ('elapsed_us', 'trace_totals', 'memory'))):
+            raise RuntimeError('Candidate corpus actual detailed identity/platform/no-art/accounting differs')
+        if (type(run['elapsed_us']) not in (int, float) or not math.isfinite(run['elapsed_us']) or run['elapsed_us'] <= 0
+                or type(run['memory']) is not dict
+                or set(run['memory']) != {'initial_private_bytes', 'end_private_bytes', 'peak_working_set_bytes', 'peak_virtual_bytes'}
+                or any(type(v) is not int or v < 0 for v in run['memory'].values())):
+            raise RuntimeError('Candidate corpus detailed time/memory metadata malformed')
+        banks = report.get('coverage')
+        if (type(banks) is not list or len(banks) != counts[provider]
+                or [v.get('order') for v in banks] != list(range(len(banks)))
+                or any(type(v.get('order')) is not int for v in banks)
+                or any(v.get('provider') != provider for v in banks)
+                or sorted(v['folder'] for v in banks) != sorted(corpus['banks'][provider])
+                or report.get('skipped_catalog_entries') != corpus['skippedCatalogEntries'].get(provider, [])):
+            raise RuntimeError('Candidate corpus named/ordered complete coverage differs')
+        for bank in banks:
+            numbers = ('normal_count', 'alternate_count', 'normal_length', 'alternate_length', 'wrapper_references', 'unique_wrappers', 'alias_references')
+            if (any(type(bank.get(k)) is not int or bank[k] < 0 for k in numbers)
+                    or type(bank.get('flags')) is not list or any(type(v) is not bool for v in bank['flags'])
+                    or bank['unique_wrappers'] > bank['wrapper_references']
+                    or bank['alias_references'] != bank['wrapper_references'] - bank['unique_wrappers']
+                    or bank['wrapper_references'] > bank['normal_length'] + bank['alternate_length']):
+                raise RuntimeError('Candidate corpus frame/flag/alias accounting malformed')
+        signature = _source_candidate_corpus_digest(banks)
+        if provider in coverage and coverage[provider] != signature:
+            raise RuntimeError('Candidate corpus role/repeated complete coverage differs')
+        coverage[provider] = signature
+        totals, visits = report['trace_totals'], report.get('file_hash_visits')
+        if (type(totals) is not dict or type(visits) is not list or not visits
+                or totals.get('algorithms') != algorithm or type(totals.get('unique_paths')) is not int
+                or totals['unique_paths'] != len({v['path'] for v in visits})
+                or len({(v['path'], v['entrypoint']) for v in visits}) != len(visits)):
+            raise RuntimeError('Candidate corpus trace routes/unique paths differ')
+        for field in fields:
+            if (any(type(v.get(field)) is not int or v[field] < 0 for v in visits)
+                    or type(totals.get(field)) is not int or totals[field] != sum(v[field] for v in visits)):
+                raise RuntimeError('Candidate corpus trace count sum differs')
+        union_algorithms = set()
+        for visit in visits:
+            path = visit['path']; algorithms, digests = visit.get('algorithms'), visit.get('digests')
+            if type(path) is not str or type(visit.get('entrypoint')) is not str:
+                raise RuntimeError('Candidate corpus trace path/entrypoint malformed')
+            if visit['hash_calls']:
+                if (algorithms != algorithm or type(digests) is not list or not digests
+                        or len(set(digests)) != len(digests) or len(digests) > visit['hash_calls']):
+                    raise RuntimeError('Candidate corpus observed hash provider/digests differ')
+                for value in digests: _source_candidate_corpus_hash(value.lower())
+            elif algorithms != [] or digests != [] or visit['hashed_bytes']:
+                raise RuntimeError('Candidate corpus unhashed visit claims a hash')
+            union_algorithms.update(algorithms)
+            if path.startswith('<'):
+                if (path != '<unattributed-buffer>' or any(visit[k] for k in fields[:4])
+                        or 'ByzantineStartupHash.FastHash::Create()' not in visit['entrypoint']):
+                    raise RuntimeError('Candidate corpus unattributed file read refused')
+                continue
+            _source_candidate_corpus_relative(path); visited[outcome].add(path)
+            identity_asset = assets[outcome].get(path)
+            if identity_asset is None: raise RuntimeError('Candidate corpus visited asset unbound')
+            if visit['hash_calls'] and (digests != [identity_asset['sha256'].upper()]
+                    or visit['hashed_bytes'] != identity_asset['bytes'] * visit['hash_calls']):
+                raise RuntimeError('Candidate corpus observed digest/length differs from accepted bytes')
+        if sorted(union_algorithms) != algorithm: raise RuntimeError('Candidate corpus trace algorithm union differs')
+        signature = _source_candidate_corpus_digest({'totals': totals, 'visits': visits})
+        route = provider, outcome
+        if route in trace and trace[route] != signature: raise RuntimeError('Candidate corpus repeated trace differs')
+        trace[route] = signature
+    converted = Path(combined['convertedRoot'])
+    if not converted.is_absolute() or not converted.is_dir(): raise RuntimeError('Candidate corpus converted root missing')
+    for outcome, names in visited.items():
+        if set(assets[outcome]) != names or not any(p.endswith('.dds') for p in names):
+            raise RuntimeError('Candidate corpus complete visited DDS asset union differs')
+        for name, identity in assets[outcome].items():
+            _source_candidate_corpus_relative(name)
+            expected = authority.get(name)
+            if (type(identity) is not dict or set(identity) != {'sha256', 'bytes'}
+                    or type(identity['bytes']) is not int or identity['bytes'] < 0
+                    or expected is None or identity['sha256'] != expected['sha256']
+                    or (expected['bytes'] is not None and identity['bytes'] != expected['bytes'])
+                    or (name.endswith('.dds') and expected['kind'] != 'converted-dds')):
+                raise RuntimeError('Candidate corpus asset is outside exact accepted map/baseline authority')
+            path = converted / name
+            for ancestor in (path, *path.parents):
+                info = ancestor.lstat()
+                if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+                    raise RuntimeError('Candidate corpus asset reparse ancestry refused')
+                if ancestor == converted: break
+            before = path.stat()
+            if not stat.S_ISREG(before.st_mode) or before.st_size != identity['bytes']:
+                raise RuntimeError('Candidate corpus asset is not exact regular bytes')
+            with path.open('rb') as stream: fingerprint = hashlib.file_digest(stream, 'sha256').hexdigest()
+            after = path.stat()
+            if ((before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)
+                    or fingerprint != identity['sha256']):
+                raise RuntimeError('Candidate corpus accepted physical asset changed')
+    summaries = []
+    for provider in counts:
+        medians = {label: statistics.median(r['elapsed_us'] for r in runs if r['provider'] == provider
+                   and r['outcome'] == label and r['sample'] > 0) for label in visited}
+        summaries.append({'provider': provider, 'warm_requested_median_us': medians,
+                          'currentDDS_over_candidateDDS': medians['current-dds'] / medians['candidate-dds']})
+    if combined.get('summary') != summaries: raise RuntimeError('Candidate corpus warm DDS-only summary differs')
+    return combined
+
+
 if __name__ == '__main__':
     main()
+
+

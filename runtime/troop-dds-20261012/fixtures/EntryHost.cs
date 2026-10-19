@@ -49,7 +49,7 @@ internal static class FixtureHost
             originalBodies=ArtEvidenceIntegration.BodyInventory(module);
             provider = module.Assembly.Name.Name;
             candidate = module.Types.Any(t => t.FullName == "ByzantineTroopDds.DdsHeader");
-            if(sourceRole!=null&&candidate!=(sourceRole=="owning-source-candidate"))
+            if(sourceRole!=null&&candidate!=(sourceRole=="owning-source-candidate"||sourceRole=="owning-source-current-dds"||sourceRole=="owning-source-candidate-dds"))
                 throw new InvalidDataException("Explicit owning-source role disagrees with the input DDS helper presence.");
             diagnosticHelperPresent = module.Types.Any(t => t.FullName == "ByzantineTroopDds.ArtEvidence");
             if (provider != "ByzantineUnits" && provider != "ByzantinePreview"&&provider!="ByzantineBorderRiderActions"&&provider!="ByzantineIconBearerController"&&provider!="ByzantineTeamHeraldry") throw new ArgumentException("Unsupported troop art provider.");
@@ -86,7 +86,7 @@ internal static class FixtureHost
             if(artEvidenceMode && diagnosticHelperPresent) diagnostics=ArtEvidenceIntegration.Start(assembly,provider,output,Check,guardUnaccountedRed);
             if(provider!="ByzantineUnits"&&provider!="ByzantinePreview")
             {
-                AncillaryAudit.Run(assembly,provider,output,Check,materialGapRed,sourceRole!=null,sourceRole=="owning-source-original");
+                AncillaryAudit.Run(assembly,provider,output,Check,materialGapRed,sourceRole!=null,sourceRole=="owning-source-original"||sourceRole=="owning-source-historical-png");
                 demandLoaded=true;
                 goto Audited;
             }
@@ -291,7 +291,13 @@ internal static class FixtureHost
         {
             string reportPath=Path.Combine(output,"report.json");
             var report=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(reportPath)).AsObject();
-            report["schema"]="troop_dds_owning_source_entrypoint_clr_fixture/1";report["inputKind"]=sourceRole;
+            bool roles2=sourceRole=="owning-source-historical-png"||sourceRole=="owning-source-current-dds"||sourceRole=="owning-source-candidate-dds"||sourceRole=="owning-source-historical-material-red";
+            report["schema"]=roles2?"troop_dds_owning_source_entrypoint_clr_fixture/2":"troop_dds_owning_source_entrypoint_clr_fixture/1";report["inputKind"]=sourceRole;
+            if(roles2)
+            {
+                report["moduleRole"]=sourceRole=="owning-source-current-dds"?"currentDds":sourceRole=="owning-source-candidate-dds"?"candidateDds":"historicalPng";
+                report["timeCapabilityEvidence"]="unproven; managed art fixture, no production owner/start/native time session";
+            }
             report["providerTokenPreservationClaimed"]=false;
             File.WriteAllText(reportPath,report.ToJsonString(new JsonSerializerOptions{WriteIndented=true})+"\n");
         }

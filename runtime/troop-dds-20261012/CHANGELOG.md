@@ -49,3 +49,16 @@ Committed-export entry controls, the complete 3,983-file import and all final
 corpus, image, runtime, measurement, installation and author gates remain
 pending. See review/RETAINED_COPY_ROOT5_INCIDENT_20261016.md. No DDS package
 from this work is installed; issue #60 stays open.
+## Offline owning-source release validation — 2026-10-19
+
+- Add explicit nondeployable `/2` historical-PNG/current-DDS/candidate-DDS roles,
+  complete official SE candidate context, and receipt-authenticated five-DLL
+  post-DDS parent selection. Keep legacy/default installation validation strict.
+- Reuse one offline fixture builder for classic/owning entry and corpus routes;
+  bind the Preview trusted contract explicitly and retain final artifact rehashes.
+- Add the existing-harness focused regression mode: 39 controls pass. One real
+  private producer/internal-validator also passes against 361 dependencies and
+  all 270 official members. Private-path evidence is not committed-path admission.
+- Reuse the unchanged five-provider6d5a binaries and deterministic build records.
+  Committed context, exact-path ABI, genuine16+16, release/native/author gates
+  remain pending. No sprite reconversion, runtime install or game test.

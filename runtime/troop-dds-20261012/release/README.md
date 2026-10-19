@@ -328,3 +328,41 @@ pixels, shader execution, live native coexistence or the author's verdict.
 Author startup, artwork and gameplay acceptance remains pending until the author
 tests the corrected installed release. This tooling does not launch the game or
 send game input.
+## Offline owning-source candidate validation, 2026-10-19
+
+The explicit nondeployable `/2` source-build profile separates historical PNG
+controls, installed DDS preimages and newly compiled DDS candidates. The legacy
+`/1` installation context and its default refusal rules remain unchanged. No
+candidate context is an installed-stack receipt or permission to update SE.
+
+A post-DDS parent is an explicit five-DLL overlay over the validated historical
+parent: exact installed SourceO plan/receipt, then the exact e612 repair
+plan/receipt and closed acceptance. All 361 dependency paths remain; five hashes
+advance and 356 remain equal before the complete authenticated official package
+overlay. The source-bound policy fixes the seven parent authorities and five
+package proofs. Physical path/hash/size/stat and authority bookends are required.
+The authorization JSON has a `-text` attribute because its exact bytes are pinned.
+Installed and candidate SE byte-length roles are separate even when equal.
+
+Classic and owning entry/corpus callers share one offline build helper and the
+existing compiler-capture properties. `--preview-trusted-page-contract` explicitly
+binds the accepted mapping before entry runs; ambient conflicting values refuse.
+`/2` entry and corpus reports require genuine 16-run role matrices and bind every
+consumed detail to the final artifact inventory; final validation rehashes that
+inventory after callbacks. No PNG/DDS auto-detection, guard retarget or fallback is
+introduced. Default metadata CLR checks do not execute the real SE clock guard.
+
+Run the focused maintained regressions with:
+
+```text
+python -B runtime/troop-dds-20261012/release/test_transaction.py --source-candidate-metadata --out <fresh-owned-output>
+```
+
+The private candidate3 run passed 39 focused controls and one real producer with
+its internal validator. That run used private source and policy paths. A fresh
+committed-export context must therefore be produced after source admission;
+the private JSON cannot be retargeted. Exact-path five-target ABI and genuine
+`/2` entry16/corpus16 remain required. Provider binaries and their two real6d5a
+compiler records can be reused with explicit currentCompilerInputClosure binding.
+Raw PG2 FAIL/798 and prior failed callers remain preserved. No installation,
+gameplay, shader/pixel, native coexistence or performance acceptance is granted.

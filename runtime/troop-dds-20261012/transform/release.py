@@ -139,7 +139,7 @@ def source_build_package(args, out, stack, dependencies, original_binding, insta
     if sha(evidence_path) != args.source_build_evidence_sha:
         raise RuntimeError('Actual source-build evidence manifest differs')
     evidence = release_guard.source_build_pinned_json(evidence_path, args.source_build_evidence_sha)
-    if evidence.get('schema') != 'troop_dds_source_build_evidence/1' or evidence.get('sourceCommit') != args.source_commit:
+    if evidence.get('schema') not in ('troop_dds_source_build_evidence/1', 'troop_dds_source_build_evidence/2') or evidence.get('sourceCommit') != args.source_commit:
         raise RuntimeError('Explicit actual owning-source build evidence required')
     compiler = release_guard.source_build_document(evidence_path.parent, evidence['compilerBuilds'])
     recipe = release_guard.source_build_document(evidence_path.parent, compiler['sourceRecipe'])
@@ -152,12 +152,29 @@ def source_build_package(args, out, stack, dependencies, original_binding, insta
         if (blob != exported if binary else blob.replace(b'\r\n', b'\n') != exported.replace(b'\r\n', b'\n')):
             raise RuntimeError('Actual compiler source is not the declared committed export')
         bindings[relative] = {'blobSHA256': hashlib.sha256(blob).hexdigest(), 'exportSHA256': sha(REPO / relative)}
+    candidate = 'candidateStackContext' in compiler
+    candidate_path = getattr(args, 'candidate_stack_context', None)
+    candidate_sha = getattr(args, 'candidate_stack_sha', None)
+    if (candidate_path is None) != (candidate_sha is None):
+        raise RuntimeError('Candidate stack context and SHA must be supplied together')
+    if candidate != (candidate_path is not None):
+        raise RuntimeError('Candidate compiler evidence requires exact explicit offline context selection')
+    expected_evidence = 'troop_dds_source_build_evidence/2' if candidate else 'troop_dds_source_build_evidence/1'
+    if evidence['schema'] != expected_evidence:
+        raise RuntimeError('Source-build evidence/context profiles differ')
+    if candidate:
+        context_file = release_guard.source_build_file(evidence_path.parent, compiler['candidateStackContext'])
+        if canonical(candidate_path) != canonical(context_file) or candidate_sha != compiler['candidateStackContext']['sha256']:
+            raise RuntimeError('Explicit candidate context path/SHA differs from inventoried compiler proof')
+        dependencies, _ = release_guard.source_candidate_stack_context(evidence_path.parent,
+            compiler['candidateStackContext'], original_binding, installation_binding, recipe, bindings)
     mapping = release_guard.source_build_pinned_json(args.mapping, sha(args.mapping))
     if mapping.get('schema') != 'troop_dds_conversion/1' or mapping.get('complete') is not True:
         raise RuntimeError('Accepted complete physical mapping required')
     asset_binding = validate_assets(canonical(args.mapping), canonical(args.baseline), HERE.parent / 'design')
     receipt = dict(compiler)
-    receipt.update(schema='troop_dds_source_build_release/1', mode='source-build', deployable=True,
+    receipt.update(schema=('troop_dds_source_build_candidate_release/2' if candidate else 'troop_dds_source_build_release/1'),
+                   mode='source-build', deployable=not candidate,
                    artifacts=evidence['artifacts'], compilerBuilds=evidence['compilerBuilds'], qa=evidence['qa'],
                    loaderBuildKind='owning-source',
                    sourceCommit=args.source_commit, baselineIndexSHA256=original_binding['indexSHA256'],
@@ -165,7 +182,10 @@ def source_build_package(args, out, stack, dependencies, original_binding, insta
                    assetContractSHA256=sha(args.mapping),
                    sourceHashes={p: bindings[p]['exportSHA256'] for p in sorted(paths)},
                    authorAcceptance='PENDING')
-    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings)
+    if candidate:
+        receipt.update(contextKind='offline-source-build-candidate', installed=False,
+                       gameWrites=False, liveAcceptance=False)
+    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings, allow_candidate=candidate)
     if any(item['source'].casefold() in ('receipt.json', 'asset-binding.json') for item in receipt['artifacts']):
         raise RuntimeError('Producer receipt/asset binding cannot be imported artifacts')
     out.mkdir(parents=True, exist_ok=False)
@@ -176,11 +196,11 @@ def source_build_package(args, out, stack, dependencies, original_binding, insta
         shutil.copyfile(source, destination)
         release_guard.source_build_file(out, item)
     write(out / 'asset-binding.json', asset_binding)
-    release_guard.source_build_evidence(out, receipt, dependencies, sha(args.mapping), bindings)
+    release_guard.source_build_evidence(out, receipt, dependencies, sha(args.mapping), bindings, allow_candidate=candidate)
     validate_context(canonical(args.baseline), args.installation_stack_baseline, args.installation_stack_sha)
     if sha(evidence_path) != args.source_build_evidence_sha or any(sha(REPO / p) != bindings[p]['exportSHA256'] for p in paths):
         raise RuntimeError('Source-build inputs changed at final closure')
-    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings)
+    release_guard.source_build_evidence(evidence_path.parent, receipt, dependencies, sha(args.mapping), bindings, allow_candidate=candidate)
     write(out / 'receipt.json', receipt)
 
 
@@ -188,11 +208,16 @@ def main():
     if not __debug__:raise RuntimeError('Optimized Python is forbidden for release gates')
     ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['prepare','check','build','source-build']);ap.add_argument('--baseline',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,required=True);ap.add_argument('--mapping',type=pathlib.Path)
     ap.add_argument('--installation-stack-baseline',type=pathlib.Path);ap.add_argument('--installation-stack-sha')
+    ap.add_argument('--candidate-stack-context',type=pathlib.Path);ap.add_argument('--candidate-stack-sha')
     ap.add_argument('--source-build-evidence',type=pathlib.Path);ap.add_argument('--source-build-evidence-sha')
     ap.add_argument('--repo',type=pathlib.Path);ap.add_argument('--source-commit')
     ap.add_argument('--dotnet-host',type=pathlib.Path);ap.add_argument('--offline-config',type=pathlib.Path)
     ap.add_argument('--nuget-packages',type=pathlib.Path);ap.add_argument('--sdk-version');ap.add_argument('--runtime-version')
     args=ap.parse_args();baseline=canonical(args.baseline.absolute());out=canonical(args.out.absolute())
+    if (args.candidate_stack_context is None) != (args.candidate_stack_sha is None):
+        raise RuntimeError('Candidate context/SHA must be supplied together')
+    if args.candidate_stack_context is not None and args.mode != 'source-build':
+        raise RuntimeError('Candidate stack is admitted only for offline source-build')
     assert (args.installation_stack_baseline is None)==(args.installation_stack_sha is None),'Current stack root and SHA must be explicitly supplied together'
     assert sha(baseline/'index.json')==BASELINE_HASH,'Frozen baseline index differs'
     # The committed source may be an export checkout; the immutable baseline's

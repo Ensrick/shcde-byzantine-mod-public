@@ -85,3 +85,60 @@ not substitute for behavioral review. Successor semantics, explicit module/conte
 roles, maintained offline runner, full corpus/cohort/native and author gates
 remain work. Nothing was installed, no game ran, and no performance gain is
 claimed. Source/runtime approval for SE 2.14.3 has not been inferred.
+## Explicit release roles and private current-parent qualification, 2026-10-19
+
+The reviewed source successor adds an explicitly nondeployable `/2` release path.
+Historical PNG RED controls are distinct from current DDS preimages and candidate
+DDS outputs; the old `/1` consumers and default installed-context refusal remain.
+A shared offline builder serves all four classic/owning entry/corpus call sites.
+The maintained runner now requires a validated explicit Preview contract for `/2`
+entry calls instead of depending on the one-off environment fix described above.
+
+The original private eleven-source packet had 232 bounded Python controls with
+named context, document, process and CLR callback boundaries. The coherent
+successor has 13 source/test/doc paths and 39 focused maintained controls. A prior
+fixture alias-reset failure and a mistaken 66-character label for the actual
+Units SHA are preserved; the current test asserts the exact 64-character
+`ee793d47...` identity. The installed/candidate SE size fields are distinct; both
+actual files happen to be 1,585,152 bytes, so this is role clarity, not an observed
+size failure. Independent reviews retain authorship and boundary disclosures.
+
+Actual readiness initially refused: legacy parent authority fixed the five
+PNG-era DLLs while currentDDS required installed e612 DDS bytes. The existing raw
+five-target ABI report also named a different GamePath/SeDir. The correction does
+not loosen those identities. One shared selector validates the genuine legacy
+parent, exact SourceO installed plan/receipt, e612 repair plan/receipt and closed
+acceptance, then derives only five executable transitions. The existing complete
+270-member official package overlay follows; no capture/index is manufactured.
+
+The one real PRIVATE producer/internal-validator closed successfully in 21.791
+seconds (28.423-second owned execution, Job0, both raw closes1, no cleanup or
+source/input drift). Its post-DDS parent preserves all361 paths, changes five
+hashes and retains356; the final selection has96 official-package physical
+dependencies and265 installed-game physical dependencies. All package, physical,
+authority and source bookends match. Current five DDS, protected Hoplite/Roster,
+native image and installed SE577 roles were verified separately from selected
+candidate SE5cb. No mock authority/hash/path function was used in this run.
+
+This proves functional private-source readiness only. The strict context records
+its exact private policy path, so source admission requires a genuine new
+committed-export context, not edits to the old JSON. That selected context then
+needs exact-physical-path five-target ABI and genuine role-aware entry16 and
+corpus16 results. Existing531 and earlier512/163 controls remain separate history.
+The source6d5a provider binaries/two actual builds are reusable; fresh recipe,
+compiler/scope/admission and QA bindings must be issued from real artifacts.
+
+A separate raw whole32 scan of the new five plus qualified Mounted/Landscape
+linked all32 targets with zero errors/BROKEN,15 warning objects identical to the
+prior qualified cohort and370/370 patterns. Its surrounding checker retained a
+FAIL because it resolved relative report paths against its own cwd. A bounded
+readback against report.GamePath joined every actual target hash without rerun;
+that raw tool result is not a typed candidate-profile or whole-release PASS.
+Raw PG2 FAIL798/earlier481, the missing-contract caller failure and all failed
+collectors remain unmodified. No game, install, live clock/native hook, rendering,
+startup/RAM/FPS or author acceptance is claimed by this source work.
+
+Local immutable evidence (under `_work/bc7-dds-20261012`): final source handoff
+`3ffa2fee`, independent source review `c05aa324`, private actual outer `60c26e36`,
+context `74af7ada`, binding `6169bd12`, physical-role intake `3574a8e0`, unchanged
+provider reuse inventory `f216bfdf`, and raw whole32 `ab0febfe`/outer FAIL `ad7bf29b`.
