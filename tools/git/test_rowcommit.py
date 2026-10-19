@@ -5,7 +5,7 @@
 Scenario: another session has STAGED a ledger/other-file change and further UNSTAGED ledger edits.
 We commit owned text, binary PCM and explicitly opaque data plus one row. Text stores LF; binary
 bytes survive exactly. Other owners' staged/unstaged work is retained. LF multiline replacements
-work in CRLF ledgers, and a missing anchor fails without moving HEAD.
+work in CRLF ledgers; blank row markers and missing anchors refuse without mutation.
 """
 import io, json, os, subprocess, sys, tempfile, wave
 from pathlib import Path
@@ -93,6 +93,27 @@ with tempfile.TemporaryDirectory(prefix='rowcommit-test-') as tmp:
         head = git(repo, 'rev-parse', 'HEAD').decode().strip()
     check(git(repo, 'show', f'{head}:CRLF.md') == b'changed' + CR + LF + b'second' + CR + LF,
           'multiline replacement preserves ledger CRLF bytes')
+
+    # Blank first-line markers must refuse the whole operation before changing
+    # HEAD, the shared index, or any working file, even with a whole-file edit.
+    for number, prefix in enumerate(('\n', '\r\n', ' \t\n')):
+        (repo / 'MINE.md').write_bytes(('owned change ' + str(number)).encode() + LF)
+        before_head = git(repo, 'rev-parse', 'HEAD')
+        before_index = git(repo, 'ls-files', '--stage', '-z')
+        paths = ['LEDGER.md', 'CRLF.md', 'OTHER.md', 'MINE.md', 'MINE.wav', 'MINE.opaque', '.gitattributes']
+        before_work = {path: (repo / path).read_bytes() for path in paths}
+        spec.write_text(json.dumps({'whole': ['MINE.md'], 'rows': [
+            {'path': 'LEDGER.md', 'after': None, 'text': prefix + '## New section\ncontent'}]}), encoding='utf-8')
+        r = subprocess.run([sys.executable, str(TOOL), str(repo), str(spec), str(msg)], capture_output=True, text=True)
+        check(r.returncode != 0 and 'nonblank marker' in r.stderr,
+              'blank first-line marker refuses with explicit diagnostic: ' + repr(prefix))
+        check(git(repo, 'rev-parse', 'HEAD') == before_head and
+              git(repo, 'ls-files', '--stage', '-z') == before_index and
+              {path: (repo / path).read_bytes() for path in paths} == before_work,
+              'refusal preserves HEAD, complete shared index and working bytes: ' + repr(prefix))
+    # Rebase the existing missing-anchor assertion only onto the actual current
+    # HEAD. This also allows the baseline regression to finish and report RED.
+    head = git(repo, 'rev-parse', 'HEAD').decode().strip()
 
     # A missing anchor must fail before HEAD moves.
     spec.write_text(json.dumps({'rows': [{'path': 'LEDGER.md', 'after': '| NO-SUCH-ROW |', 'text': '| X |'}]}), encoding='utf-8')

@@ -154,3 +154,21 @@ Units routes. It does not complete every stock troop: Arabian Archer's victory
 range overlaps shooting art, five other victory-state types reuse idle art,
 and the other audited troop/siege handlers lack this native victory trigger.
 Their gesture/art policy and visible acceptance remain open.
+## 2026-10-19 UTC: prevent silent blank-marker omission
+
+Source commit d116fbd passed its source/test byte checks but its path-set assertion
+caught the omitted report: the row helper considered an empty first-line marker
+already present in every blob. The omitted section was added separately in
+71261017. Both historical commits and the original failed post-check remain intact.
+
+The maintained row helper now rejects nonempty text whose first line is blank,
+before creating an index, hashing files or calling Git. Empty replacement-only
+text remains valid. Its specification documents the marker requirement.
+The existing throwaway-repository test reproduces the old failure with LF, CRLF
+and whitespace first lines, each combined with an owned whole-file change.
+The old helper fails six assertions; the candidate passes all 22 assertions,
+including existing shared-ledger, binary/opaque, CRLF and missing-anchor controls.
+Refusal preserves HEAD, all staged entries and the seven known working-file byte
+snapshots. This is not a claim about raw index/stat-cache bytes or all Git internals.
+An independent mechanical source/result review found no blocker. No game,
+installation, asset or gameplay change is included.

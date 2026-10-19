@@ -10,7 +10,7 @@ time anyone commits it. This tool avoids all three (written 2026-10-08, used for
 
 spec.json: {"whole": ["path", ...],                     # files entirely mine: committed from the working tree
             "rows": [{"path": "...", "after": "<substring of the anchor line>" | null (append),
-                      "text": "<row, one or more lines, no trailing newline>",
+                      "text": "<row, nonblank first line, no trailing newline>",
                       "replace": [["old", "new"], ...]}]}  # optional exact replacements on unchanged lines
 For each row file the same edit is applied to three versions: HEAD's blob (-> the commit), the shared
 index's staged blob (so another session's staged work keeps my row and is otherwise unchanged) and the
@@ -25,6 +25,11 @@ CRLF, LF = bytes([13, 10]), bytes([10])  # spelled as byte values so no tool can
 
 repo, spec_path, msg_path = sys.argv[1], sys.argv[2], sys.argv[3]
 spec = json.load(open(spec_path, encoding='utf-8'))
+# A blank marker matches every blob and would silently skip the requested row.
+# Validate before creating a temporary index, hashing files, or changing Git state.
+for row in spec.get('rows', []):
+    if row['text'] and not row['text'].splitlines()[0].strip():
+        raise SystemExit(f"{row['path']}: row text must start with a nonblank marker line")
 
 
 def git(*args, inp=None, env=None):
