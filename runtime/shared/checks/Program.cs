@@ -8,6 +8,9 @@ static void Must(bool condition, string message)
     if (!condition) throw new Exception(message);
 }
 
+static bool SameCataphractAppearance(CataphractAppearance left, CataphractAppearance right) =>
+    left.Coat == right.Coat && left.Weapon == right.Weapon && left.Lamellar == right.Lamellar;
+
 var original = new HorseCoatState();
 HorseCoat[] first = Enumerable.Range(1, 4).Select(id => original.Assign(id, 1)).ToArray();
 Must(first.Distinct().Count() == 4, "a bag repeated a coat before all four appeared");
@@ -112,4 +115,59 @@ Must(loadedVariants.Count == countBeforeReject, "a rejected Cataphract payload c
 Must(loadedVariants.Remove(101) && !loadedVariants.Has(101), "deleted Cataphract kept its appearance");
 loadedVariants.Clear();
 Must(loadedVariants.Count == 0, "map unload kept exact Cataphract appearances");
+// A v1 import must survive a later valid v2 save while its new-recruit deck is in use.
+var migratedVariants = new CataphractVariantState(new Random(1701));
+migratedVariants.Load(oldCoats.Save());
+CataphractAppearance[] migratedNew = Enumerable.Range(2000, 23)
+    .Select(id => migratedVariants.Assign(id, 2)).ToArray();
+byte[] migratedSave = migratedVariants.Save();
+var restoredMigration = new CataphractVariantState(new Random(999));
+restoredMigration.Load(migratedSave);
+
+// Full fields matter: the recruit Card encoding cannot distinguish these two values.
+var legacyNative = new CataphractAppearance(HorseCoat.Bay,
+    CataphractWeapon.Native, CataphractLamellar.Steel);
+var modernGold = new CataphractAppearance(HorseCoat.Bay,
+    CataphractWeapon.Mace, CataphractLamellar.Gold);
+Must(!SameCataphractAppearance(legacyNative, modernGold) &&
+    restoredMigration.Count == 26 &&
+    Enumerable.Range(101, 3).All(id => SameCataphractAppearance(
+        restoredMigration.GetOrDefault(id), new CataphractAppearance(old[id - 101],
+            CataphractWeapon.Native, CataphractLamellar.Steel))) &&
+    Enumerable.Range(0, 23).All(i => SameCataphractAppearance(
+        restoredMigration.GetOrDefault(2000 + i), migratedNew[i])),
+    "v1-to-v2 roundtrip changed a full legacy or new-recruit appearance");
+
+Must(restoredMigration.Save().SequenceEqual(migratedSave),
+    "valid migrated v2 save changed on immediate reserialization");
+
+byte[] beforeOwnerReceipt = restoredMigration.Save();
+CataphractAppearance ownerReceipt = restoredMigration.Assign(101, 3);
+Must(SameCataphractAppearance(ownerReceipt, new CataphractAppearance(old[0],
+        CataphractWeapon.Native, CataphractLamellar.Steel)) &&
+    restoredMigration.Save().SequenceEqual(beforeOwnerReceipt),
+    "another-owner receipt rerolled an imported exact ID or consumed a deck card");
+
+CataphractAppearance[] migratedRemainder = Enumerable.Range(2023, 33)
+    .Select(id => migratedVariants.Assign(id, 2)).ToArray();
+CataphractAppearance[] restoredRemainder = Enumerable.Range(2023, 33)
+    .Select(id => restoredMigration.Assign(id, 2)).ToArray();
+Must(Enumerable.Range(0, 33).All(i => SameCataphractAppearance(
+        migratedRemainder[i], restoredRemainder[i])),
+    "migrated v2 save did not preserve the partly used new-recruit deck");
+CheckCataphractCycle(migratedNew.Concat(restoredRemainder).ToArray());
+
+byte[] beforeMigrationReject = restoredMigration.Save();
+byte[] corruptMigration = (byte[])migratedSave.Clone();
+corruptMigration[0] = 0;
+try { restoredMigration.Load(corruptMigration);
+    throw new Exception("corrupt migrated v2 payload was accepted"); }
+catch (InvalidDataException) { }
+try { restoredMigration.Load(migratedSave.Take(migratedSave.Length - 1).ToArray());
+    throw new Exception("truncated migrated v2 deck was accepted"); }
+catch (InvalidDataException) { }
+Must(restoredMigration.Save().SequenceEqual(beforeMigrationReject),
+    "rejected migrated v2 payload changed exact appearances or deck state");
+Console.WriteLine("CATAPHRACT MIGRATION CONTRACTS PASSED (5 groups)");
+
 Console.WriteLine("HORSE COAT AND CATAPHRACT VARIANT CHECKS PASSED");
