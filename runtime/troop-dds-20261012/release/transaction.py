@@ -4084,6 +4084,16 @@ def source_candidate_qa_evidence(root, receipt, compiler, recipe, stack, mapping
     if set(qa) != {'entrypoints', 'corpus'}:
         raise RuntimeError('Both distinct candidate role QA receipts required')
     entry, corpus = (document(qa[key]) for key in ('entrypoints', 'corpus'))
+    artifacts = receipt.get('artifacts')
+    if type(artifacts) is not list:
+        raise RuntimeError('Candidate corpus rewritten copies require the source-build artifact inventory')
+    host_reference = _source_candidate_corpus_host_reference(qa['corpus'], corpus)
+    if sum(item == host_reference for item in artifacts) != 1:
+        raise RuntimeError('Candidate corpus host must occur exactly once in the artifact inventory')
+    for run in corpus.get('runs', []):
+        reference = _source_candidate_corpus_rewritten_reference(qa['corpus'], run)
+        if sum(item == reference for item in artifacts) != 1:
+            raise RuntimeError('Candidate corpus rewritten copy must occur exactly once in the artifact inventory')
     for value in (entry, corpus):
         source_candidate_dependency_binding(value, selected, stack)
     if entry['dependencySelection'] != corpus['dependencySelection']:
@@ -4207,6 +4217,40 @@ def _source_candidate_corpus_authority(mapping, baseline_index):
     return result
 
 
+def _source_candidate_corpus_host_reference(combined_binding, combined):
+    """Bind the distinct actual compiled host under the same corpus receipt."""
+    from pathlib import PurePosixPath
+    reference = combined.get('hostBinary')
+    if (type(reference) is not dict or set(reference) != {'source', 'sha256', 'bytes'}
+            or reference['source'] != 'host/bin/TroopDdsCorpus.dll'
+            or type(reference['bytes']) is not int or not 0 < reference['bytes'] <= 64 * 1024**2):
+        raise RuntimeError('Candidate corpus exact canonical host reference required')
+    fingerprint = _source_candidate_corpus_hash(reference['sha256'])
+    if combined.get('host_dll_sha256') != fingerprint:
+        raise RuntimeError('Candidate corpus host scalar differs from its physical reference')
+    source = PurePosixPath(_source_candidate_corpus_relative(combined_binding['source']))
+    return dict(reference, source=(source.parent / reference['source']).as_posix())
+
+
+def _source_candidate_corpus_rewritten_reference(combined_binding, run):
+    """Expand one canonical /2 verification-copy reference under its receipt."""
+    from pathlib import PurePosixPath
+    provider, outcome, sample = run.get('provider'), run.get('outcome'), run.get('sample')
+    if (provider not in ('ByzantinePreview', 'ByzantineUnits')
+            or outcome not in ('current-dds', 'candidate-dds')
+            or type(sample) is not int or not 0 <= sample < 4):
+        raise RuntimeError('Candidate corpus rewritten copy has a noncanonical role/sample')
+    reference = run.get('rewrittenFixture')
+    relative = f'sample-{sample}/{provider}/{outcome}/NONDEPLOYABLE-CORPUS.dll'
+    if (type(reference) is not dict or set(reference) != {'source', 'sha256', 'bytes'}
+            or reference['source'] != relative
+            or type(reference['bytes']) is not int or not 0 < reference['bytes'] <= 64 * 1024**2):
+        raise RuntimeError('Candidate corpus exact canonical rewritten-copy reference required')
+    _source_candidate_corpus_hash(reference['sha256'])
+    source = PurePosixPath(_source_candidate_corpus_relative(combined_binding['source']))
+    return dict(reference, source=(source.parent / relative).as_posix())
+
+
 def source_candidate_corpus_evidence(root, combined_binding, document, roles, compiler_binding,
                                      selected, fixture_inputs, baseline_index, mapping):
     """Recompute candidate /2 corpus facts under the caller's exact document/context authority."""
@@ -4254,7 +4298,9 @@ def source_candidate_corpus_evidence(root, combined_binding, document, roles, co
             or key(combined['dependencyRoot']) != key(dependency_root)):
         raise RuntimeError('Candidate corpus outer profile/source/module/context authority differs')
     for fingerprint in fixture_inputs.values(): _source_candidate_corpus_hash(fingerprint)
-    host_sha = _source_candidate_corpus_hash(combined['host_dll_sha256'])
+    host_reference = _source_candidate_corpus_host_reference(combined_binding, combined)
+    source_build_file(root, host_reference)
+    host_sha = host_reference['sha256']
     corpus = combined.get('corpusBinding')
     if (type(corpus) is not dict or corpus['baselineIndex']['sha256'] != baseline_sha
             or corpus['mapping']['sha256'] != combined.get('mapping_sha256')
@@ -4310,12 +4356,30 @@ def source_candidate_corpus_evidence(root, combined_binding, document, roles, co
         report_sources.add(source.casefold())
         reference = {'source': source, 'sha256': _source_candidate_corpus_hash(run['report_sha256']), 'bytes': run['report_bytes']}
         report = document(reference)
+        rewritten = _source_candidate_corpus_rewritten_reference(combined_binding, run)
+        source_build_file(root, rewritten)
+        owner_boundary = ({'kind': 'relocated-corpus-generated-owner-root-only',
+            'method': 'System.String ByzantineTroopDds.TrustedPageIndexData::OwnerRoot()',
+            'original': 'dirname(executing assembly.Location)',
+            'replacement': str((Path(combined['convertedRoot']) / 'BepInEx' / 'plugins' / provider).resolve()),
+            'productionRowsLookupDimensionsAndCctorUnchanged': True,
+            'productionArtCopiedOrModified': False}
+            if provider == 'ByzantinePreview' and role == 'candidateDds' else None)
+        if ('trustedOwnerRootBoundary' not in run or 'trusted_owner_root_boundary' not in report
+                or run['trustedOwnerRootBoundary'] != owner_boundary
+                or report['trusted_owner_root_boundary'] != owner_boundary
+                or (owner_boundary is not None and any(
+                    type(value) is not dict or type(value.get('productionRowsLookupDimensionsAndCctorUnchanged')) is not bool
+                    or type(value.get('productionArtCopiedOrModified')) is not bool
+                    for value in (run['trustedOwnerRootBoundary'], report['trusted_owner_root_boundary'])))):
+            raise RuntimeError('Candidate corpus explicit generated owner-root boundary differs')
         if (report.get('schema') != 'troop_dds_owning_source_metadata_corpus_run/1'
                 or report.get('passed') is not True or report.get('inputKind') != 'actual-owning-source'
                 or report.get('failure') is not None
                 or report.get('provider') != provider or report.get('input_sha256') != identity['sha256']
-                or report.get('fixture_sha256') != host_sha
-                or ('moduleRole' in report and report['moduleRole'] != role)
+                or report.get('host_sha256') != host_sha
+                or report.get('fixture_sha256') != rewritten['sha256']
+                or report.get('moduleRole') != role
                 or ('runtimeTimeCapabilityAccepted' in report and report['runtimeTimeCapabilityAccepted'] is not False)
                 or report.get('trace_observation_controls_passed') is not True
                 or report.get('host_platform', {}).get('captured_platform_assemblies_loaded') is not False

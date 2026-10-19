@@ -12,13 +12,17 @@ internal static class CorpusHost
     private static string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
     private static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> types)
     { foreach(TypeDefinition type in types){yield return type;foreach(TypeDefinition nested in Types(type.NestedTypes))yield return nested;} }
-    internal static int Run(string input,string output,string stack,string artRoot,bool owningSource=false)
+    internal static int Run(string input,string output,string stack,string artRoot,bool owningSource=false,string sourceRole=null)
     {
         input=Path.GetFullPath(input);output=Path.GetFullPath(output);stack=Path.GetFullPath(stack);artRoot=Path.GetFullPath(artRoot);
+        if(sourceRole!=null&&sourceRole!="owning-source-current-dds"&&sourceRole!="owning-source-candidate-dds")
+            throw new ArgumentException("Unknown explicit corpus DDS role.");
         Directory.CreateDirectory(output);
         CorpusTrace.AssertObservation(output);
         var seams=new List<object>();var boundaries=new List<string>();
+        var instrumentedMethods=new HashSet<MethodDefinition>();
         string provider,fixture=Path.Combine(output,"NONDEPLOYABLE-CORPUS.dll");
+        object trustedOwnerRootBoundary=null;
         using(var module=ModuleDefinition.ReadModule(input))
         {
             provider=module.Assembly.Name.Name;
@@ -45,7 +49,17 @@ internal static class CorpusHost
                 instruction.OpCode=OpCodes.Ldstr;instruction.Operand=entry;
                 method.Body.GetILProcessor().InsertAfter(instruction,Instruction.Create(OpCodes.Call,module.ImportReference(seam)));
                 seams.Add(new{method=entry,offset,original=called.FullName,adapter=seam.ToString()});
+                instrumentedMethods.Add(method);
             }
+            // Trace labels lengthen IL. Reuse the maintained transform's complete
+            // short-branch encoding map; targets, conditions and EH objects stay intact.
+            foreach(var method in instrumentedMethods)
+            {
+                foreach(var i in method.Body.Instructions)i.OpCode=i.OpCode.Code switch {Code.Br_S=>OpCodes.Br,Code.Brfalse_S=>OpCodes.Brfalse,Code.Brtrue_S=>OpCodes.Brtrue,Code.Beq_S=>OpCodes.Beq,Code.Bge_S=>OpCodes.Bge,Code.Bge_Un_S=>OpCodes.Bge_Un,Code.Bgt_S=>OpCodes.Bgt,Code.Bgt_Un_S=>OpCodes.Bgt_Un,Code.Ble_S=>OpCodes.Ble,Code.Ble_Un_S=>OpCodes.Ble_Un,Code.Blt_S=>OpCodes.Blt,Code.Blt_Un_S=>OpCodes.Blt_Un,Code.Bne_Un_S=>OpCodes.Bne_Un,Code.Leave_S=>OpCodes.Leave,_=>i.OpCode};
+                if(method.Body.Instructions.Any(i=>i.OpCode.OperandType==OperandType.ShortInlineBrTarget))
+                    throw new InvalidProgramException("Trace branch encoding remained short: "+method.FullName);
+            }
+            trustedOwnerRootBoundary=BindCorpusOwnerRoot(module,provider,sourceRole,artRoot);
             module.Write(fixture);
         }
         var context=new FixtureHost.FixtureContext(stack);
@@ -66,9 +80,10 @@ internal static class CorpusHost
         }
         catch(Exception error){while(error is TargetInvocationException&&error.InnerException!=null)error=error.InnerException;failure=error.ToString();}
         process.Refresh();
-        var report=new{schema="troop_dds_metadata_corpus_run/1",passed,provider,input_sha256=Hash(input),fixture_sha256=Hash(fixture),
+        var report=new{schema="troop_dds_metadata_corpus_run/1",passed,provider,input_sha256=Hash(input),fixture_sha256=Hash(fixture),host_sha256=Hash(typeof(CorpusHost).Assembly.Location),
             failure,trace_observation_controls_passed=true,elapsed_us=elapsed,coverage,skipped_catalog_entries=skipped,trace_totals=CorpusTrace.Totals(),file_hash_visits=CorpusTrace.Snapshot(),
             native_boundary_snapshot=UnityEngine.FixtureUnity.Snapshot(),boundaries=boundaries.OrderBy(value=>value).ToArray(),trace_seams=seams,
+            trusted_owner_root_boundary=trustedOwnerRootBoundary,
             host_platform=new{core_library=typeof(object).Assembly.Location,captured_platform_assemblies_loaded=context.CapturedPlatformAssembliesLoaded,substitutions=context.PlatformSubstitutions},
             memory=new{initial_private_bytes=initialPrivate,end_private_bytes=process.PrivateMemorySize64,peak_working_set_bytes=process.PeakWorkingSet64,peak_virtual_bytes=process.PeakVirtualMemorySize64},
             release_policy="Keep all 112 Hoplite appearance metadata banks until real package Dispose; release each subsequently explicit Preview bank with real DemandLoader.Release; release each explicit Units bank through existing DeferredArt.ReleaseFrames. Units has no production release owner. This bounded fixture disposal policy is not a live plugin lifetime simulation.",
@@ -79,9 +94,42 @@ internal static class CorpusHost
         {
             string path=Path.Combine(output,"report.json");var doc=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path)).AsObject();
             doc["schema"]="troop_dds_owning_source_metadata_corpus_run/1";doc["inputKind"]="actual-owning-source";doc["providerTokenPreservationClaimed"]=false;
+            if(sourceRole!=null)doc["moduleRole"]=sourceRole=="owning-source-current-dds"?"currentDds":"candidateDds";
             File.WriteAllText(path,doc.ToJsonString(new JsonSerializerOptions{WriteIndented=true})+"\n");
         }
         context.Unload();return passed?0:1;
+    }
+    private static object BindCorpusOwnerRoot(ModuleDefinition module,string provider,string sourceRole,string artRoot)
+    {
+        const string typeName="ByzantineTroopDds.TrustedPageIndexData";
+        TypeDefinition data=module.Types.SingleOrDefault(type=>type.FullName==typeName);
+        bool required=provider=="ByzantinePreview"&&sourceRole=="owning-source-candidate-dds";
+        if(!required)
+        {
+            if(provider=="ByzantinePreview"&&sourceRole=="owning-source-current-dds"&&data!=null)
+                throw new InvalidDataException("Current DDS role unexpectedly contains the candidate trusted index.");
+            return null; // Existing legacy/default transport is unchanged.
+        }
+        if(data==null)throw new InvalidDataException("Candidate Preview corpus requires generated trusted-page data.");
+        MethodDefinition owner=data.Methods.Single(method=>method.Name=="OwnerRoot");
+        string[] expected={"System.Reflection.Assembly System.Reflection.Assembly::GetExecutingAssembly()",
+            "System.String System.Reflection.Assembly::get_Location()","System.String System.IO.Path::GetDirectoryName(System.String)"};
+        if(!data.IsAbstract||!data.IsSealed||!owner.IsStatic||owner.HasGenericParameters||owner.Parameters.Count!=0||owner.ReturnType.FullName!="System.String"||
+            !owner.HasBody||owner.Body.Variables.Count!=0||owner.Body.ExceptionHandlers.Count!=0||owner.Body.Instructions.Count!=4||
+            owner.Body.Instructions[0].OpCode!=OpCodes.Call||owner.Body.Instructions[1].OpCode!=OpCodes.Callvirt||
+            owner.Body.Instructions[2].OpCode!=OpCodes.Call||owner.Body.Instructions[3].OpCode!=OpCodes.Ret||
+            !owner.Body.Instructions.Take(3).Select(i=>(i.Operand as MethodReference)?.FullName).SequenceEqual(expected))
+            throw new InvalidDataException("Generated Preview OwnerRoot differs from the qualified four-instruction data method.");
+        string package=Path.GetFullPath(Path.Combine(artRoot,"BepInEx","plugins",provider));
+        if(!Directory.Exists(package))throw new DirectoryNotFoundException("Actual accepted Preview package root is absent: "+package);
+        // This data-root boundary changes only the generated location method.
+        // Rows/.cctor and Lookup/Dimensions stay intact; existing trace seams remain declared.
+        owner.Body.Instructions.Clear();
+        owner.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr,package));
+        owner.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+        return new{kind="relocated-corpus-generated-owner-root-only",method=owner.FullName,
+            original="dirname(executing assembly.Location)",replacement=package,
+            productionRowsLookupDimensionsAndCctorUnchanged=true,productionArtCopiedOrModified=false};
     }
     private static void Bank(object art,string provider,string method,string path,object unit,object file,bool[] flags,List<object> coverage,int? appearance=null)
     {

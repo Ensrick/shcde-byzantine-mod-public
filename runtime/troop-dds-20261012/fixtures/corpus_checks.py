@@ -129,6 +129,8 @@ def owning_main():
     helper.build_offline_host(args, source, existing, work, out, "Corpus.csproj", invoke)
     compiled = helper.read_compile_capture(source, work, data, "corpus")
     host = work / "bin/TroopDdsCorpus.dll"; runs = []; reports = {}; signatures = {}
+    host_sha = sha(host); identities[str(host)] = host_sha
+    host_binary = {"source": host.relative_to(out).as_posix(), "sha256": host_sha, "bytes": host.stat().st_size}
     rows = {r["provider"]: r for r in data["providers"]}
     for sample in range(4):
         for provider in ["ByzantinePreview", "ByzantineUnits"]:
@@ -137,13 +139,31 @@ def owning_main():
                        if successor else [("original", "original", baseline / "art"), ("candidate", "candidate", converted)])
             for label, key, art in modules:
                 run = out / f"sample-{sample}" / provider / label; run.mkdir(parents=True, exist_ok=True)
-                invoke([str(args.dotnet_host), str(host), row[key]["path"], str(run), str(stack), str(art), "owning-source"], run / "checks.log")
+                role = ("owning-source-current-dds" if key == "currentDds" else "owning-source-candidate-dds") if successor else "owning-source"
+                invoke([str(args.dotnet_host), str(host), row[key]["path"], str(run), str(stack), str(art), role], run / "checks.log")
                 report = helper.read_json_path(run / "report.json")
                 if not report["passed"] or report["provider"] != provider or report["inputKind"] != "actual-owning-source" or report["input_sha256"] != row[key]["sha256"]:
                     raise RuntimeError("Actual source corpus outcome/identity mismatch.")
                 if successor and (report.get("schema") != "troop_dds_owning_source_metadata_corpus_run/1"
-                        or ("moduleRole" in report and report["moduleRole"] != key)):
+                        or report.get("moduleRole") != key):
                     raise RuntimeError("Detailed DDS corpus schema/module role differs.")
+                rewritten_fixture = None
+                if successor:
+                    fixture_path = run / "NONDEPLOYABLE-CORPUS.dll"
+                    rewritten_fixture = {"source": fixture_path.relative_to(out).as_posix(),
+                                         "sha256": sha(fixture_path), "bytes": fixture_path.stat().st_size}
+                    if report.get("host_sha256") != host_sha or report.get("fixture_sha256") != rewritten_fixture["sha256"]:
+                        raise RuntimeError("Corpus host/rewritten-copy identities differ from their distinct physical binaries.")
+                    identities[str(fixture_path)] = rewritten_fixture["sha256"]
+                    owner_boundary = ({"kind": "relocated-corpus-generated-owner-root-only",
+                        "method": "System.String ByzantineTroopDds.TrustedPageIndexData::OwnerRoot()",
+                        "original": "dirname(executing assembly.Location)",
+                        "replacement": str((art / "BepInEx" / "plugins" / provider).resolve()),
+                        "productionRowsLookupDimensionsAndCctorUnchanged": True,
+                        "productionArtCopiedOrModified": False}
+                        if provider == "ByzantinePreview" and key == "candidateDds" else None)
+                    if report.get("trusted_owner_root_boundary") != owner_boundary:
+                        raise RuntimeError("Corpus generated owner-root boundary differs from the explicit DDS role and accepted root.")
                 if not report["trace_observation_controls_passed"] or report["host_platform"]["captured_platform_assemblies_loaded"]:
                     raise RuntimeError("Corpus observation/platform boundary failed.")
                 if any(report["native_boundary_snapshot"][k] for k in ["Textures", "Materials", "Sprites", "Decodes", "Live"]):
@@ -178,7 +198,8 @@ def owning_main():
                 if successor:
                     run_record.update(moduleRole=key, report_bytes=(run / "report.json").stat().st_size,
                                       dependencyRoot=str(stack), dependencyContextSHA256=data["dependencyContextSHA256"],
-                                      runtimeTimeCapabilityAccepted=False)
+                                      runtimeTimeCapabilityAccepted=False, rewrittenFixture=rewritten_fixture,
+                                      trustedOwnerRootBoundary=report["trusted_owner_root_boundary"])
                 runs.append(run_record)
     # Preserve post-measurement independent full-file digest binding, never prewarm sample0.
     assets = {}; frozen = {r["source"]: r for r in index["records"] if r["copy"].startswith("art/")}
@@ -234,7 +255,7 @@ def owning_main():
                    full_file_hash_length_and_independent_digest_checks_passed=True,
                    ancillaryRealCorpusAccepted=False, limits="Actual full named Units/Preview metadata banks and real BCrypt; fixture process memory/API reads only, no native/physical IO/GPU/live-startup or five-provider full-corpus claim.")
     if successor:
-        receipt.update(convertedRoot=str(converted), corpusBinding=corpus, dependencyRoot=str(stack),
+        receipt.update(hostBinary=host_binary, convertedRoot=str(converted), corpusBinding=corpus, dependencyRoot=str(stack),
                        dependencyContextSHA256=data["dependencyContextSHA256"], runtimeTimeCapabilityAccepted=False)
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"passed": True, "runs": len(runs), "receipt": str(out / "receipt.json")}, indent=2))

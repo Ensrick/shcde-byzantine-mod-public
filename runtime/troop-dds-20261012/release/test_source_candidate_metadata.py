@@ -159,6 +159,7 @@ def run(t, output):
         _artifact_closure(t, root / 'tail', check)
         tests.extend(_compiler_flow(t, root / 'flow'))
         tests.extend(_post_dds_parent_checks(capture, t, root / 'post-dds'))
+        tests.extend(_corpus_copy_contract_checks(t, root / 'corpus-contract'))
     if any(t.sha(Path(path)) != fingerprint for path, fingerprint in inputs.items()):
         raise RuntimeError('Focused source candidate test inputs changed')
     report = {'schema': 'troop_dds_source_candidate_metadata_regression/1', 'passed': True, 'count': len(tests),
@@ -168,6 +169,7 @@ def run(t, output):
                   'Context/parent/proof/compiler/scope/ABI/deep-QA authority callees are explicit test doubles; no authority issued.',
                   'No-overlay current DDS Units.73 versus legacy PNG178 refusal is preserved; post-DDS chain tests model seven fixed-authority metadata roles without issuing real Root authority.',
                   'Offline calls are prepared and observed by invoke spy; inert model-dotnet is never executed.',
+                  'Corpus controls use actual production JSON/binary hash checks on tiny inert files; role/context/map authority is modeled, and inventory controls stop before deeper authority.',
                   'No SDK/CLR, real capture/package/corpus, native/process/game/install or production time session.']}
     t.write(out / 'tests.json', report)
     return report
@@ -445,4 +447,184 @@ def _post_dds_parent_checks(capture, t, root):
     _, post = call(); path = game / providers[0]; raw = path.read_bytes(); path.write_bytes(raw + b'X')
     refusal('terminal physical executable churn refused', lambda: capture._candidate_post_dds_closure(post, policy), 'terminal churn')
     path.write_bytes(raw)
+    return tests
+
+
+def _corpus_contract_model(t, root, mutation=None, after_seal=None):
+    """Tiny physical files and JSON; supplied role/context/map facts are models only."""
+    root.mkdir(parents=True)
+    converted, dependency = root / 'converted-tiny', root / 'dependency-metadata-only'
+    converted.mkdir(); dependency.mkdir()
+    sha = lambda raw: hashlib.sha256(raw).hexdigest()
+    FIELDS = ('file_opens', 'read_calls', 'returned_bytes', 'full_byte_array_reads', 'hash_calls', 'hashed_bytes')
+    payloads = {'page0.dds': b'D' * 164, 'frames.tsv': b'F\n', 'manifest.json': b'{}\n'}
+    def factory():
+        for n, raw in payloads.items(): (converted / n).write_bytes(raw)
+        providers = ['ByzantinePreview', 'ByzantineUnits', 'ByzantineBorderRiderActions', 'ByzantineIconBearerController', 'ByzantineTeamHeraldry']
+        roles = {p: {r: {'sha256': sha((p + r).encode()), 'bytes': 100}
+                 for r in ('historicalPng', 'currentDds', 'candidateDds')} for p in providers}
+        compiler = {'source': 'compiler.json', 'sha256': '1' * 64, 'bytes': 1}
+        selected = {'originalArtBaselineIndexSHA256': '2' * 64, 'candidateStackContext': {'sha256': '3' * 64}, 'selectedPaths': {'gamePath': str(dependency)}}
+        fixture = {'fixture-' + str(n): sha(str(n).encode()) for n in range(18)}
+        baseline = {'schema': 'troop_dds_baseline/1', 'complete': True, 'records': [
+            {'source': 'frames.tsv', 'copy': 'art/frames.tsv', 'sha256': sha(payloads['frames.tsv']), 'bytes': len(payloads['frames.tsv'])}]}
+        mapping = {'schema': 'troop_dds_conversion/1', 'complete': True,
+                   'files': [{'target': 'page0.dds', 'newSHA256': sha(payloads['page0.dds']), 'payloadBytes': 16, 'dds': {'headerBytes': 148, 'payloadBytes': 16}}],
+                   'metadata': [{'target': 'manifest.json', 'newSHA256': sha(payloads['manifest.json'])}], 'preserved': {'frames.tsv': sha(payloads['frames.tsv'])}}
+        mapping_sha = sha(json.dumps(mapping).encode())
+        banks = {p: [p + '/bank-' + str(n) for n in range(123 if p == 'ByzantinePreview' else 34)] for p in providers[:2]}
+        assets = {n: {'sha256': sha(raw), 'bytes': len(raw)} for n, raw in payloads.items()}
+        runs, details = [], {}
+        host_raw = b'INERT corpus host; never executable'
+        host_path = root / 'qa/corpus/host/bin/TroopDdsCorpus.dll'
+        host_path.parent.mkdir(parents=True, exist_ok=True); host_path.write_bytes(host_raw)
+        host_sha = sha(host_raw)
+        host_binary = {'source': 'host/bin/TroopDdsCorpus.dll', 'sha256': host_sha, 'bytes': len(host_raw)}
+        for sample in range(4):
+            for provider in providers[:2]:
+                coverage = [{'folder': n, 'provider': provider, 'order': i, 'flags': [True, False],
+                             'normal_count': 1, 'alternate_count': 0, 'normal_length': 2, 'alternate_length': 0,
+                             'wrapper_references': 1, 'unique_wrappers': 1, 'alias_references': 0} for i, n in enumerate(banks[provider])]
+                for outcome, role in [('current-dds', 'currentDds'), ('candidate-dds', 'candidateDds')]:
+                    visits = [{'path': n, 'entrypoint': 'metadata-model', 'file_opens': 1, 'read_calls': 1, 'returned_bytes': len(raw),
+                               'full_byte_array_reads': 1, 'hash_calls': 1, 'hashed_bytes': len(raw),
+                               'algorithms': ['ByzantineStartupHash.WindowsSha256'], 'digests': [sha(raw).upper()]} for n, raw in payloads.items()]
+                    visits.append({'path': '<unattributed-buffer>', 'entrypoint': 'ByzantineStartupHash.FastHash::Create()',
+                                   **{f: 0 for f in FIELDS}, 'algorithms': [], 'digests': []})
+                    totals = {f: sum(v[f] for v in visits) for f in FIELDS}
+                    totals.update(unique_paths=4, algorithms=['ByzantineStartupHash.WindowsSha256'])
+                    memory = {n: 1 for n in ('initial_private_bytes', 'end_private_bytes', 'peak_working_set_bytes', 'peak_virtual_bytes')}
+                    relative_copy = f'sample-{sample}/{provider}/{outcome}/NONDEPLOYABLE-CORPUS.dll'
+                    copy_path = root / 'qa/corpus' / relative_copy
+                    copy_path.parent.mkdir(parents=True, exist_ok=True)
+                    copy_raw = ('INERT rewritten metadata model:' + relative_copy).encode()
+                    copy_path.write_bytes(copy_raw)
+                    rewritten = {'source': relative_copy, 'sha256': sha(copy_raw), 'bytes': len(copy_raw)}
+                    owner = ({'kind': 'relocated-corpus-generated-owner-root-only',
+                        'method': 'System.String ByzantineTroopDds.TrustedPageIndexData::OwnerRoot()',
+                        'original': 'dirname(executing assembly.Location)',
+                        'replacement': str((converted / 'BepInEx/plugins/ByzantinePreview').resolve()),
+                        'productionRowsLookupDimensionsAndCctorUnchanged': True, 'productionArtCopiedOrModified': False}
+                        if provider == 'ByzantinePreview' and role == 'candidateDds' else None)
+                    report = {'schema': 'troop_dds_owning_source_metadata_corpus_run/1', 'passed': True, 'failure': None,
+                              'provider': provider, 'inputKind': 'actual-owning-source', 'input_sha256': roles[provider][role]['sha256'],
+                              'host_sha256': host_sha, 'fixture_sha256': rewritten['sha256'], 'moduleRole': role,
+                              'trusted_owner_root_boundary': copy.deepcopy(owner), 'trace_observation_controls_passed': True,
+                              'host_platform': {'captured_platform_assemblies_loaded': False},
+                              'native_boundary_snapshot': {k: 0 for k in ('Textures', 'Materials', 'Sprites', 'Decodes', 'Live')},
+                              'elapsed_us': 100 if role == 'currentDds' else 50, 'trace_totals': totals, 'memory': memory,
+                              'coverage': copy.deepcopy(coverage), 'skipped_catalog_entries': [], 'file_hash_visits': visits}
+                    relative = f'sample-{sample}/{provider}/{outcome}/report.json'
+                    run = {'provider': provider, 'outcome': outcome, 'sample': sample, 'moduleRole': role,
+                           'input_sha256': roles[provider][role]['sha256'], 'input': {'path': '/ROLE_MODEL_ONLY.dll', **roles[provider][role]},
+                           'target': f'BepInEx/plugins/{provider}/{provider}.dll', 'passed': True,
+                           'cache_request': 'uncontrolled' if sample == 0 else 'warm-requested', 'coverage_banks': len(coverage),
+                           'dependencyRoot': str(dependency), 'dependencyContextSHA256': '3' * 64, 'runtimeTimeCapabilityAccepted': False,
+                           'elapsed_us': report['elapsed_us'], 'trace_totals': totals, 'memory': memory, 'report': relative,
+                           'rewrittenFixture': rewritten, 'trustedOwnerRootBoundary': copy.deepcopy(owner)}
+                    runs.append(run); details[relative] = report
+        combined = {'schema': 'troop_dds_owning_source_metadata_corpus_checks/2', 'passed': True, 'kind': 'actual-owning-source',
+                    'loaderBuildKind': 'owning-source', 'sourceCompilerBuilds': compiler, 'sourceCompilerBuildsSHA256': compiler['sha256'],
+                    'moduleRoles': copy.deepcopy(roles), 'historicalBaselineIndexSHA256': '2' * 64, 'baseline_index_sha256': '2' * 64,
+                    'source_inputs': fixture.copy(), 'source_and_module_identities_stable': True,
+                    'full_file_hash_length_and_independent_digest_checks_passed': True, 'legacyGraftReceiptReused': False,
+                    'providerTokenPreservationClaimed': False, 'runtimeTimeCapabilityAccepted': False, 'ancillaryRealCorpusAccepted': False,
+                    'dependencyRoot': str(dependency), 'dependencyContextSHA256': '3' * 64, 'host_dll_sha256': host_sha, 'hostBinary': host_binary,
+                    'convertedRoot': str(converted), 'mapping_sha256': mapping_sha,
+                    'corpusBinding': {'baselineIndex': {'path': '/AUTHORITY_MODEL_ONLY/index.json', 'sha256': '2' * 64, 'bytes': 1},
+                                      'mapping': {'path': '/AUTHORITY_MODEL_ONLY/mapping.json', 'sha256': mapping_sha, 'bytes': 1},
+                                      'convertedRoot': str(converted), 'banks': banks, 'skippedCatalogEntries': {p: [] for p in providers[:2]}},
+                    'runs': runs, 'asset_inputs': {k: copy.deepcopy(assets) for k in ('current-dds', 'candidate-dds')},
+                    'summary': [{'provider': p, 'warm_requested_median_us': {'current-dds': 100, 'candidate-dds': 50}, 'currentDDS_over_candidateDDS': 2} for p in providers[:2]]}
+        return {'combined': combined, 'details': details, 'roles': roles, 'compiler': compiler, 'selected': selected,
+                'fixture': fixture, 'baseline': baseline, 'mapping': mapping}
+
+    b = factory()
+    if mutation: mutation(b)
+    for run in b['combined']['runs']:
+        path = root / 'qa/corpus' / run['report']
+        t.write(path, b['details'][run['report']])
+        run['report_sha256'], run['report_bytes'] = t.sha(path), path.stat().st_size
+    path = root / 'qa/corpus/receipt.json'
+    t.write(path, b['combined'])
+    b['binding'] = {'source': 'qa/corpus/receipt.json', 'sha256': t.sha(path), 'bytes': path.stat().st_size}
+    b['document'] = lambda ref: t.read(t.source_build_file(root, ref))
+    b['root'] = root
+    if after_seal: after_seal(b)
+    return b
+
+
+def _corpus_copy_contract_checks(t, root):
+    """Execute the production deep verifier; no host/CLR or real cohort authority."""
+    root.mkdir(parents=True)
+    tests = []
+    def first(b, n=0): return b['details'][b['combined']['runs'][n]['report']]
+    def execute(name, mutation=None, marker=None, after_seal=None):
+        with tempfile.TemporaryDirectory(prefix='copy-', dir=root) as temporary:
+            b = _corpus_contract_model(t, Path(temporary) / 'model', mutation, after_seal)
+            try:
+                actual = t.source_candidate_corpus_evidence(b['root'], b['binding'], b['document'], b['roles'],
+                    b['compiler'], b['selected'], b['fixture'], b['baseline'], b['mapping'])
+            except RuntimeError as error:
+                if marker is None or marker not in str(error): raise
+                tests.append({'name': name, 'passed': True, 'refusal': str(error)})
+            else:
+                if marker is not None: raise AssertionError('Expected refusal: ' + name)
+                assert actual == b['combined']
+                tests.append({'name': name, 'passed': True})
+    execute('corpus distinct host and sixteen physically hashed rewritten copies GREEN')
+    cases = [
+        ('missing physical host reference', lambda b: b['combined'].pop('hostBinary'), 'canonical host reference'),
+        ('host reference swapped with copy role', lambda b: b['combined'].update(hostBinary=copy.deepcopy(b['combined']['runs'][0]['rewrittenFixture'])), 'canonical host reference'),
+        ('host scalar versus physical reference', lambda b: b['combined'].update(host_dll_sha256='0' * 64), 'host scalar differs'),
+        ('physical host digest', lambda b: (b['combined']['hostBinary'].update(sha256='0' * 64), b['combined'].update(host_dll_sha256='0' * 64)), 'artifact bytes differ'),
+        ('missing copy reference', lambda b: b['combined']['runs'][0].pop('rewrittenFixture'), 'rewritten-copy reference'),
+        ('swapped copy role path', lambda b: b['combined']['runs'][0].update(rewrittenFixture=copy.deepcopy(b['combined']['runs'][1]['rewrittenFixture'])), 'rewritten-copy reference'),
+        ('escaping copy path', lambda b: b['combined']['runs'][0]['rewrittenFixture'].update(source='../NONDEPLOYABLE-CORPUS.dll'), 'rewritten-copy reference'),
+        ('changed copy SHA', lambda b: b['combined']['runs'][0]['rewrittenFixture'].update(sha256='0' * 64), 'artifact bytes differ'),
+        ('boolean copy size', lambda b: b['combined']['runs'][0]['rewrittenFixture'].update(bytes=True), 'rewritten-copy reference'),
+        ('missing detail host identity', lambda b: first(b).pop('host_sha256'), 'detailed identity'),
+        ('host replaced with rewritten identity', lambda b: first(b).update(host_sha256=first(b)['fixture_sha256']), 'detailed identity'),
+        ('copy replaced with host identity', lambda b: first(b).update(fixture_sha256=first(b)['host_sha256']), 'detailed identity'),
+        ('missing detailed module role', lambda b: first(b).pop('moduleRole'), 'detailed identity'),
+        ('swapped detailed module role', lambda b: first(b).update(moduleRole='candidateDds'), 'detailed identity'),
+        ('missing run null root boundary', lambda b: b['combined']['runs'][0].pop('trustedOwnerRootBoundary'), 'owner-root boundary'),
+        ('missing detailed null root boundary', lambda b: first(b).pop('trusted_owner_root_boundary'), 'owner-root boundary'),
+        ('candidate root outside accepted art', lambda b: first(b, 1)['trusted_owner_root_boundary'].update(replacement=str(root)), 'owner-root boundary'),
+        ('candidate run boundary omitted', lambda b: b['combined']['runs'][1].update(trustedOwnerRootBoundary=None), 'owner-root boundary'),
+        ('current role claims candidate boundary', lambda b: first(b).update(trusted_owner_root_boundary=copy.deepcopy(first(b, 1)['trusted_owner_root_boundary'])), 'owner-root boundary'),
+        ('numeric true is not unchanged boolean', lambda b: first(b, 1)['trusted_owner_root_boundary'].update(productionRowsLookupDimensionsAndCctorUnchanged=1), 'owner-root boundary')]
+    for name, mutation, marker in cases: execute('corpus refuses ' + name, mutation, marker)
+    def drift(b):
+        path = b['root'] / 'qa/corpus' / b['combined']['runs'][0]['rewrittenFixture']['source']
+        path.write_bytes(path.read_bytes() + b'drift')
+    execute('corpus refuses physical copy drift after receipt seal', marker='artifact bytes differ', after_seal=drift)
+    def host_drift(b):
+        path = b['root'] / 'qa/corpus' / b['combined']['hostBinary']['source']
+        path.write_bytes(path.read_bytes() + b'drift')
+    execute('corpus refuses physical host drift after receipt seal', marker='artifact bytes differ', after_seal=host_drift)
+    # The actual /2 outer inventory branch executes. Expensive authority callees
+    # are declared models; the sentinel stops before they can issue QA acceptance.
+    with tempfile.TemporaryDirectory(prefix='inventory-', dir=root) as temporary:
+        b = _corpus_contract_model(t, Path(temporary) / 'model')
+        copies = [t._source_candidate_corpus_rewritten_reference(b['binding'], run) for run in b['combined']['runs']]
+        host = t._source_candidate_corpus_host_reference(b['binding'], b['combined'])
+        artifacts = [host, *copies]
+        receipt = {'qa': {'entrypoints': {'source': 'unused-modeled-entry.json'}, 'corpus': b['binding']}, 'artifacts': artifacts}
+        compiler = {'candidateStackContext': {}, 'originalArtBaseline': {}, 'installationStackBaseline': {}, 'sourceHashes': {}}
+        def document(ref): return b['combined'] if ref == b['binding'] else {}
+        for name, rows, marker in [('exact host and sixteen copies', artifacts, 'MODEL: inventory passed'),
+                ('missing copy', [host, *copies[1:]], 'exactly once'),
+                ('duplicate copy', artifacts + [copy.deepcopy(copies[0])], 'exactly once'),
+                ('missing host', copies, 'host must occur exactly once'),
+                ('duplicate host', artifacts + [copy.deepcopy(host)], 'host must occur exactly once')]:
+            receipt['artifacts'] = rows
+            with patch.object(t, 'source_candidate_stack_context', return_value=(None, b['selected'])), \
+                    patch.object(t, 'source_candidate_module_roles', return_value=b['roles']), \
+                    patch.object(t, 'source_candidate_dependency_binding', side_effect=RuntimeError('MODEL: inventory passed')):
+                try: t.source_candidate_qa_evidence(b['root'], receipt, compiler, {}, {}, '0' * 64, {}, document)
+                except RuntimeError as error:
+                    if marker not in str(error): raise
+                    tests.append({'name': 'corpus inventory ' + name, 'passed': True, 'refusal': str(error)})
+                else: raise AssertionError('Modeled authority boundary not reached/refused')
     return tests
