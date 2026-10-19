@@ -1,0 +1,1152 @@
+{
+  "native_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "tests": [
+    {
+      "name": "zero table + exact stream removes 75 HP",
+      "before": 1000,
+      "after": 925,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        925
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        75
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "nonzero table + exact stream still removes 75 HP",
+      "before": 1000,
+      "after": 925,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        925
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        75
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "unscoped native zero remains harmless",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "identity mismatch does not override zero",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "ordinary native 100 burn remains unchanged",
+      "before": 1000,
+      "after": 900,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        900
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        100
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "exact Siphoner retains 90 percent fire resistance",
+      "before": 1000,
+      "after": 992,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        992
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        8
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "Icon Bearer aura composes after resistance",
+      "before": 1000,
+      "after": 994,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        994
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        6
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "lethal stream clamps health and selects native fire death",
+      "before": 50,
+      "after": 0,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        0
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        75
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "native protected record is never bypassed",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 0,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 0,
+      "post_half_amounts": [],
+      "post_policy_amounts": [],
+      "half_matrix": false
+    },
+    {
+      "name": "observed Slave 6000 HP: first new pulse halves health",
+      "before": 6000,
+      "after": 3000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        3000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        3000
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "observed Slave: second new pulse triggers native fire death",
+      "before": 3000,
+      "after": 0,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        0
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        3000
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "new damage retains 90 percent Siphoner resistance",
+      "before": 16000,
+      "after": 15700,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        15700
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        300
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "new damage composes with Icon aura",
+      "before": 16000,
+      "after": 15790,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        15790
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        210
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "10000HP Spearman: twelve rapid834HP contacts on same record",
+      "before": 10000,
+      "after": 0,
+      "contacts": 12,
+      "pulses": 12,
+      "health_history": [
+        9166,
+        8332,
+        7498,
+        6664,
+        5830,
+        4996,
+        4162,
+        3328,
+        2494,
+        1660,
+        826,
+        0
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 12,
+      "post_half_amounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "post_policy_amounts": [
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834,
+        834
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "rapid pulse preserves90percent Siphoner resistance",
+      "before": 16000,
+      "after": 15917,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        15917
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        83
+      ],
+      "half_matrix": false
+    },
+    {
+      "name": "half matrix table=5 half=1 policy=0",
+      "before": 1000,
+      "after": 998,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        998
+      ],
+      "half": 1,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        2
+      ],
+      "post_policy_amounts": [
+        2
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=1 policy=1",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 1,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        2
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=1 policy=2",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 1,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        2
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=1 policy=3",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 1,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        2
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=0 policy=0",
+      "before": 1000,
+      "after": 995,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        995
+      ],
+      "half": 0,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        5
+      ],
+      "post_policy_amounts": [
+        5
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=0 policy=1",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        5
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=0 policy=2",
+      "before": 1000,
+      "after": 996,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        996
+      ],
+      "half": 0,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        5
+      ],
+      "post_policy_amounts": [
+        4
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=5 half=0 policy=3",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 5,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        5
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=1 policy=0",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=1 policy=1",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=1 policy=2",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=1 policy=3",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=0 policy=0",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        1
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=0 policy=1",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        1
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=0 policy=2",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        1
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=1 half=0 policy=3",
+      "before": 1000,
+      "after": 999,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        999
+      ],
+      "half": 0,
+      "simulated_table_amount": 1,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        1
+      ],
+      "post_policy_amounts": [
+        1
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=1 policy=0",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=1 policy=1",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=1 policy=2",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=1 policy=3",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 1,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=0 policy=0",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=0 policy=1",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=0 policy=2",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=0 half=0 policy=3",
+      "before": 1000,
+      "after": 1000,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        1000
+      ],
+      "half": 0,
+      "simulated_table_amount": 0,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        0
+      ],
+      "post_policy_amounts": [
+        0
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=1 policy=0",
+      "before": 1000,
+      "after": 963,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        963
+      ],
+      "half": 1,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        37
+      ],
+      "post_policy_amounts": [
+        37
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=1 policy=1",
+      "before": 1000,
+      "after": 996,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        996
+      ],
+      "half": 1,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        37
+      ],
+      "post_policy_amounts": [
+        4
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=1 policy=2",
+      "before": 1000,
+      "after": 974,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        974
+      ],
+      "half": 1,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        37
+      ],
+      "post_policy_amounts": [
+        26
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=1 policy=3",
+      "before": 1000,
+      "after": 997,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        997
+      ],
+      "half": 1,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        37
+      ],
+      "post_policy_amounts": [
+        3
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=0 policy=0",
+      "before": 1000,
+      "after": 925,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        925
+      ],
+      "half": 0,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        75
+      ],
+      "post_policy_amounts": [
+        75
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=0 policy=1",
+      "before": 1000,
+      "after": 992,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        992
+      ],
+      "half": 0,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        75
+      ],
+      "post_policy_amounts": [
+        8
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=0 policy=2",
+      "before": 1000,
+      "after": 947,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        947
+      ],
+      "half": 0,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        75
+      ],
+      "post_policy_amounts": [
+        53
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=75 half=0 policy=3",
+      "before": 1000,
+      "after": 994,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        994
+      ],
+      "half": 0,
+      "simulated_table_amount": 75,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        75
+      ],
+      "post_policy_amounts": [
+        6
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=1 policy=0",
+      "before": 1000,
+      "after": 950,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        950
+      ],
+      "half": 1,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        50
+      ],
+      "post_policy_amounts": [
+        50
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=1 policy=1",
+      "before": 1000,
+      "after": 995,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        995
+      ],
+      "half": 1,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        50
+      ],
+      "post_policy_amounts": [
+        5
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=1 policy=2",
+      "before": 1000,
+      "after": 965,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        965
+      ],
+      "half": 1,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        50
+      ],
+      "post_policy_amounts": [
+        35
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=1 policy=3",
+      "before": 1000,
+      "after": 996,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        996
+      ],
+      "half": 1,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        50
+      ],
+      "post_policy_amounts": [
+        4
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=0 policy=0",
+      "before": 1000,
+      "after": 900,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        900
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        100
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=0 policy=1",
+      "before": 1000,
+      "after": 990,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        990
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        10
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=0 policy=2",
+      "before": 1000,
+      "after": 930,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        930
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        70
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "half matrix table=100 half=0 policy=3",
+      "before": 1000,
+      "after": 993,
+      "contacts": 1,
+      "pulses": 1,
+      "health_history": [
+        993
+      ],
+      "half": 0,
+      "simulated_table_amount": 100,
+      "table_hook_visits": 1,
+      "post_half_amounts": [
+        100
+      ],
+      "post_policy_amounts": [
+        7
+      ],
+      "half_matrix": true
+    },
+    {
+      "name": "cadence duration 2",
+      "ticks": 96,
+      "all_phases_retained": true
+    },
+    {
+      "name": "cadence duration 1",
+      "ticks": 64,
+      "all_phases_retained": true
+    }
+  ],
+  "scope": "Actual pinned burn/half/subtraction instructions; simulated SE table and controlled Python resistance/aura reference, not managed OnBurn execution; scalar cadence rule",
+  "managed_OnBurn_executed": false,
+  "game_process_accessed": false,
+  "native_game_dll_loaded": false,
+  "native_game_bytes_emulated_only": true,
+  "half_matrix_cases": 40,
+  "legacy_cases": 17,
+  "live_game_acceptance": "pending author"
+}

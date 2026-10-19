@@ -1,5 +1,9 @@
 # Byzantine fire resistance: source-only route
 
+> **2026-10-19 status update:** the 2026-09-27 research below is historical. Current owned `FireDamageHook` already implements a guarded exact-victim post-half seam for Siphoner resistance and the optional Icon Bearer burn aura; this scope does not require the proposed new SE event below. General roster factors remain unapproved (queue D7), and named fire-source/live managed-hook acceptance remains unverified. The existing native fixture coverage gap is corrected with 57 isolated cases; managed policies are explicitly simulated. See [current P-08 evidence](../../docs/issues/fire-resistance-20261019/REPORT.md). No production or installed change is claimed.
+
+## Historical research (2026-09-27)
+
 Status: research and proposed implementation, **not active in the game**. No carrier fire table, installed plugin, or game file was changed for this note. The observations below are from the local installed game and the checked-out Script Extender/Tweaker sources on 2026-09-27.
 
 ## What the existing fire table can and cannot do

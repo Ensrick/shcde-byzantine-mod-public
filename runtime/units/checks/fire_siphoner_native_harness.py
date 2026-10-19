@@ -14,12 +14,13 @@ import struct
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_64, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9,
-    UC_X86_REG_RSP, UC_X86_REG_RBX,
+    UC_X86_REG_RSP, UC_X86_REG_RBX, UC_X86_REG_R11,
 )
 
 PIN = "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2"
 BASE, MANAGER, STACK = 0x180000000, 0x20000000, 0x40000000
 ENTRY, SITE, END = BASE + 0x192400, BASE + 0x1924DC, BASE + 0x192748
+TABLE_SITE = BASE + 0x1924B0
 
 
 def run(dll, output):
@@ -41,11 +42,14 @@ def run(dll, output):
 
     assert hashlib.sha256(bytes_at(0x192400, 256)).hexdigest() == (
         "e954995195301443ba16065da1cf36b207851e2b49ed8497c3cb0cd48fb24b1e")
+    assert bytes_at(0x1924B0, 12).hex() == "418bc8d1e94585db410f44c8"
     results = []
 
     def burn(label, hp=1000, native=0, scoped=True, matched=True,
              resistant=False, aura=False, protected=False, expected=925,
-             contact_amount=75, unit_type=0x2E, max_health=1000, pulses=1):
+             contact_amount=75, unit_type=0x2E, max_health=1000, pulses=1, half=0, matrix=False):
+        assert half in (0, 1)
+        assert not scoped or half == 0, "Production exact stream explicitly passes half=0"
         emu = Uc(UC_ARCH_X86, UC_MODE_64)
         emu.mem_map(BASE + 0x192000, 0x1000)
         emu.mem_write(BASE + 0x192000, bytes_at(0x192000, 0x1000))
@@ -69,23 +73,36 @@ def run(dll, output):
         emu.reg_write(UC_X86_REG_RCX, MANAGER)
         emu.reg_write(UC_X86_REG_RDX, 1)
         emu.reg_write(UC_X86_REG_R8, 2)  # attacker owner
-        emu.reg_write(UC_X86_REG_R9, 0)
+        emu.reg_write(UC_X86_REG_R9, half)
         emu.reg_write(UC_X86_REG_RSP, STACK + 0x8008)
         emu.mem_write(STACK + 0x8008, struct.pack("<Q", END))
-        contacted = []
+        contacted, table_visits, post_half_amounts, post_policy_amounts = [], [], [], []
 
         def context(machine, address, size, unused):
+            if address == TABLE_SITE:
+                assert machine.reg_read(UC_X86_REG_RBX) == record
+                # Controlled boundary: simulate SE's configured table result in
+                # R8 before the ORIGINAL mov/shr/test/cmove half-damage sequence.
+                machine.reg_write(UC_X86_REG_R8, native)
+                table_visits.append(address)
+                return
             if address != SITE:
                 return
             assert machine.reg_read(UC_X86_REG_RBX) == record
             contacted.append(address)
-            # Represents SE's type table result followed by OnBurn's scoped
-            # ContactDamage + resistance/aura composition, not a native HP write.
-            damage = contact_amount if scoped and matched and read(0x6F0, "<I") == 1234 else native
+            post_half = machine.reg_read(UC_X86_REG_RCX) & 0xFFFFFFFF
+            assert (machine.reg_read(UC_X86_REG_R11) & 0xFFFFFFFF) == half
+            assert post_half == (native >> 1 if half else native)
+            post_half_amounts.append(post_half)
+            # Controlled Python reference only, NOT execution of managed OnBurn.
+            # Match ContactDamage's exact-stream override and Scale's positive
+            # guard: an ambient amount zero remains zero, never clamped to one.
+            damage = contact_amount if scoped and matched and read(0x6F0, "<I") == 1234 else post_half
             if damage > 0 and resistant:
                 damage = max(1, (damage * 10 + 50) // 100)
             if damage > 0 and aura:
                 damage = max(1, (damage * 70 + 50) // 100)
+            post_policy_amounts.append(damage)
             machine.reg_write(UC_X86_REG_RCX, damage)
 
         emu.hook_add(UC_HOOK_CODE, context)
@@ -95,7 +112,7 @@ def run(dll, output):
             emu.reg_write(UC_X86_REG_RCX, MANAGER)
             emu.reg_write(UC_X86_REG_RDX, 1)
             emu.reg_write(UC_X86_REG_R8, 2)
-            emu.reg_write(UC_X86_REG_R9, 0)
+            emu.reg_write(UC_X86_REG_R9, half)
             emu.reg_write(UC_X86_REG_RSP, STACK + 0x8008)
             emu.mem_write(STACK + 0x8008, struct.pack("<Q", END))
             emu.emu_start(ENTRY, END, count=1000)
@@ -123,7 +140,11 @@ def run(dll, output):
                 expected_bank = {0x192635: 2, 0x192614: 0x10044, 0x192629: 0x10045}[destination]
                 assert read(0x922, "<I") == expected_bank, (label, hex(read(0x922, "<I")))
         results.append({"name": label, "before": hp, "after": after,
-                        "contacts": pulses, "health_history": health_history})
+                        "contacts": len(contacted), "pulses": pulses, "health_history": health_history,
+                        "half": half, "simulated_table_amount": native,
+                        "table_hook_visits": len(table_visits), "post_half_amounts": post_half_amounts,
+                        "post_policy_amounts": post_policy_amounts, "half_matrix": matrix})
+        print("PASS", label)
 
     burn("zero table + exact stream removes 75 HP")
     burn("nonzero table + exact stream still removes 75 HP", native=100)
@@ -147,6 +168,24 @@ def run(dll, output):
     burn("rapid pulse preserves90percent Siphoner resistance", hp=16000,
          contact_amount=834, max_health=16000, resistant=True, expected=15917)
 
+    # Fixed independent expected rows: ordinary, Siphoner, aura, both.
+    # Existing 10% and 70% are references, not newly selected balance factors.
+    expected_rows = {
+        0: (0, 0, 0, 0), 1: (1, 1, 1, 1), 2: (2, 1, 1, 1),
+        5: (5, 1, 4, 1), 37: (37, 4, 26, 3),
+        50: (50, 5, 35, 4), 75: (75, 8, 53, 6), 100: (100, 10, 70, 7),
+    }
+    # Start with the explicit old-fixture gap witness: table5/half1 must be2,
+    # not the5 previously forced into ECX at the subtraction site.
+    for table in (5, 1, 0, 75, 100):
+        for half in (1, 0):
+            base_amount = table >> 1 if half else table
+            for policy, (resistant, aura) in enumerate(((False, False), (True, False), (False, True), (True, True))):
+                damage = expected_rows[base_amount][policy]
+                burn(f"half matrix table={table} half={half} policy={policy}",
+                     scoped=False, native=table, resistant=resistant, aura=aura,
+                     half=half, matrix=True, expected=1000 - damage)
+
     # Same native elapsed > duration rule; keep all 32 phases, do not skip the
     # phase-four hurt-cue or either action's recovery while increasing loop rate.
     for duration, expected in ((2, 96), (1, 64)):
@@ -161,7 +200,10 @@ def run(dll, output):
         results.append({"name": "cadence duration " + str(duration), "ticks": ticks,
                         "all_phases_retained": True})
     report = {"native_sha256": PIN, "tests": results,
-              "scope": "Actual native burn routine with simulated managed context hooks; scalar native cadence rule",
+              "scope": "Actual pinned burn/half/subtraction instructions; simulated SE table and controlled Python resistance/aura reference, not managed OnBurn execution; scalar cadence rule",
+              "managed_OnBurn_executed": False, "game_process_accessed": False,
+              "native_game_dll_loaded": False, "native_game_bytes_emulated_only": True,
+              "half_matrix_cases": 40, "legacy_cases": 17,
               "live_game_acceptance": "pending author"}
     if output:
         output.write_text(json.dumps(report, indent=2) + "\n")

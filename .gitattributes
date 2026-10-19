@@ -1,2 +1,5 @@
 # Preserve the exact audited embedded FireSockets resource bytes.
 runtime/units/assets/fire_siphoner_sockets.tsv -text
+# Preserve exact exercised P-08 fixture and captured native evidence bytes.
+runtime/units/checks/fire_siphoner_native_harness.py -text
+docs/issues/fire-resistance-20261019/native-half-reference.json -text
