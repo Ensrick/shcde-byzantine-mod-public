@@ -18,8 +18,18 @@ namespace ByzantineUnits
             7, 6, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
         };
 
+        // GM 195 state 3 uses table RVA 0x330500: three identical 32-pose motifs.
+        // For this fixed 28-pose audition, shorten only the initial phase-1 hold
+        // from five poses to one; retain every phase change and the terminal pose.
+        // Native image = phase + 0x130, so zero-based slot = phase + 303; no facing term.
+        private static readonly int[] ArabianSwordsmanPhases =
+        {
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10,
+            9, 8, 7, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+        };
+
         internal static bool HasVictoryArt(int gm) =>
-            gm == 18 || gm == 39 || gm == 42 || gm == 43 || gm == 44;
+            gm == 18 || gm == 39 || gm == 42 || gm == 43 || gm == 44 || gm == 195;
 
         internal static bool TrySlot(int gm, int nativeSlot, int update, int facing, out int artSlot)
         {
@@ -52,6 +62,9 @@ namespace ByzantineUnits
                     return true;
                 case 44 when nativeSlot >= 1104 && nativeSlot <= 1199:
                     artSlot = 1200 + (step % 12) * 8 + facing;
+                    return true;
+                case 195 when nativeSlot >= 320 && nativeSlot <= 335:
+                    artSlot = 303 + ArabianSwordsmanPhases[step];
                     return true;
                 default: return false;
             }

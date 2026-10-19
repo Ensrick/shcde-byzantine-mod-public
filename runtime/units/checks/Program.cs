@@ -1594,6 +1594,41 @@ internal static class Program
             !EditorCheerSequence.TrySlot(209, 640, 0, 0, out _) &&
             !EditorCheerSequence.TrySlot(18, 688, EditorCheerSequence.TotalUpdates, 0, out _);
         Report(all, "Developer Cheer maps only documented native victory blocks and stops after one audition");
+        // Native GM 195 victory table RVA 0x330500 repeats this 32-pose motif.
+        // The fixed audition removes only four redundant initial phase-1 holds.
+        int[] arabianNativeMotif =
+        {
+            1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+            11, 10, 9, 8, 7, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+        };
+        int[] arabianAudition = arabianNativeMotif.Skip(4).ToArray();
+        bool arabian = EditorCheerSequence.HasVictoryArt(195) &&
+            EditorCheerSequence.UpdatesPerSecond == 40 &&
+            arabianAudition.Length * 5 == EditorCheerSequence.TotalUpdates;
+        for (int nativeSlot = 320; nativeSlot <= 335; nativeSlot++)
+            for (int facing = 0; facing < 8; facing++)
+                for (int update = 0; update < EditorCheerSequence.TotalUpdates; update++)
+                    arabian &= EditorCheerSequence.TrySlot(195, nativeSlot, update, facing, out int slot) &&
+                        slot == 303 + arabianAudition[update / 5];
+        bool RefusesArabian(int nativeSlot, int update, int facing) =>
+            !EditorCheerSequence.TrySlot(195, nativeSlot, update, facing, out int slot) && slot == -1;
+        for (int nativeSlot = 0; nativeSlot <= 911; nativeSlot++)
+            if (nativeSlot < 320 || nativeSlot > 335)
+                foreach (int update in new[] { 0, 69, 139 })
+                    for (int facing = 0; facing < 8; facing++)
+                        arabian &= RefusesArabian(nativeSlot, update, facing);
+        for (int nativeSlot = 320; nativeSlot <= 335; nativeSlot++)
+        {
+            for (int facing = 0; facing < 8; facing++)
+                arabian &= RefusesArabian(nativeSlot, -1, facing) &&
+                    RefusesArabian(nativeSlot, EditorCheerSequence.TotalUpdates, facing);
+            for (int update = 0; update < EditorCheerSequence.TotalUpdates; update++)
+                arabian &= RefusesArabian(nativeSlot, update, -1) && RefusesArabian(nativeSlot, update, 8);
+        }
+        arabian &= !EditorCheerSequence.HasVictoryArt(190) &&
+            !EditorCheerSequence.TrySlot(190, 936, 0, 0, out _);
+        Report(arabian, "Developer Cheer maps Arabian Swordsman idle to its exact native one-facing victory motif; " +
+            "opening hold shortened only, non-idle slots and invalid time/facing boundaries refused, Arabian Archer remains unmapped");
     }
 
     // 5. Art -----------------------------------------------------------------------------------------
