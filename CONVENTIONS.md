@@ -212,3 +212,6 @@ The author's 2026-10-07 no-op requirement also mandates the explicit lifecycle,
 identity, output-observation and deployment gates in
 [ENGINEERING_REVIEW.md](ENGINEERING_REVIEW.md). Silent readiness gates and tests
 that bypass the failed production entry point cannot establish that it works.
+## Diagnostic subprocess lifecycle
+
+Diagnostic process lifecycle: use the existing bounded operator for metadata subprocesses and record their closed state. Avoid PowerShell automatic variables such as `$Host`; stop on errors and serializer depth warnings, and serialize only explicit primitive DTOs. Retain every complete tool result, including yielded `session_id` values; poll to completion or terminate only the proven owned command, then verify closure before dispatching other work. Output containing an error does not prove a yielded command stopped. See the [diagnostic shell memory incident](docs/issues/diagnostic-shell-memory-20261019/REPORT.md).
