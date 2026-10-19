@@ -40,3 +40,31 @@ Authority and ownership remain [ISSUES.md](../../../ISSUES.md),
 [PROJECT_WORK_ITEMS.json](../../../PROJECT_WORK_ITEMS.json) and
 [OWNERS.md](../../../OWNERS.md). Current author/runtime acceptance, sound
 quarantine and coordinated deployment gates remain in force.
+## V-03 idle catalog and route reconciliation
+
+Read-only audit, 2026-10-19: the installed `ee793d47` Units DLL is current by
+hash; all 19 Vanguard banks physically contain 1,024 current quiet-idle normal
+rows each (slots 3552–4575). The base retains the old look-2 spin/glance/swing
+rows (128/256/256); each of the 18 shield overlays has zero special-clip rows
+before base fill. Relevant installed DDS pages/masks match the accepted
+conversion mapping, and all 19,456 current idle rows match exact installed R4
+standing-test rules. This corrects V-03's old claim that the atlas simply lacks
+the clips; V-15 already superseded that claim.
+
+Current source favors `VanguardAnimation` in both normal paint and refresh,
+making `RelaxedIdle`'s legacy clips unreachable while current banks are complete.
+The final standing-test callback chooses one pose per facing, as explicitly
+scoped for the provisional color review. Changing cadence or measuring legacy
+clip lengths again after base fill would not create current-appearance clips.
+No isolated selector arithmetic defect was proved, so no runtime change was made.
+
+Preserve the recorded quiet-idle approvals and standing-test scope. Current-look
+special-clip source/export, a shared selection policy for both draw routes,
+native-versus-visual clock joins and author live verdict remain open. Existing
+`runtime/units/checks/Program.cs` idle checks simulate the legacy scheduler;
+they do not establish final composition with current banks and the standing test.
+Source findings and fresh installed data are not a new installed-IL execution,
+Unity render proof or native acceptance. Exact inputs, hashes, per-bank counts,
+proof limits and read-only peer review are in
+`_work/bc7-dds-20261012/dds-followups-20261018-1/backlog-20261019-1/v03-idle-audit-1/{REPORT.md,AUDIT.json,REVIEW.md}`.
+
