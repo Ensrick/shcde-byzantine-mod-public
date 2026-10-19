@@ -20,10 +20,10 @@ using ByzantineHorse;
 ///     fits its carrier's slots, and its block coverage is reported (COVER lines).
 ///  6. The Varangian voice route: the voice API, the Sword_ table against the game, and
 ///     VarangianVoices.dat against its WAV masters (VoiceChecks.cs).
-/// Usage: UnitsChecks [gameDir] [unitsDir] [artRoot] [source|installed]
-///   source: artRoot is runtime\preview\out (atlas at artRoot\identity_units\&lt;unit&gt;\&lt;file&gt;,
+/// Usage: UnitsChecks [gameDir] [unitsDir] [artRoot] source-png
+///   source-png: editable source audit only; artRoot is runtime\preview\out (atlas at artRoot\identity_units\&lt;unit&gt;\&lt;file&gt;,
 ///           else artRoot\units\&lt;unit&gt;\&lt;file&gt;; the first that exists is used)
-///   installed: artRoot is the plugin's units folder (atlas at artRoot\&lt;variant folder&gt;\&lt;file&gt;)
+///   Native DDS deployment/installed validation belongs to the authenticated DDS release transaction.
 /// </summary>
 internal static class Program
 {
@@ -31,6 +31,18 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 3 && args[0] == "--source-art-format-only")
+        {
+            SourceArtFormatChecks.Check(args[1], args[2], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
+        if (args.Length == 1 && args[0] == "--cheer-only")
+        {
+            CheckEditorCheer();
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 2 && args[0] == "--editor-pixie-only")
         {
             EditorPixieChecks.Check(args[1], Report);
@@ -59,13 +71,13 @@ internal static class Program
         string units = Path.GetFullPath(args.Length > 1 ? args[1]
             : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
         string artRoot = Path.GetFullPath(args.Length > 2 ? args[2] : Path.Combine(units, "..", "preview", "out"));
-        string layout = args.Length > 3 ? args[3] : "source";
+        string layout = args.Length > 3 ? args[3] : "";
         string managed = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Managed");
         string extender = Path.Combine(game, "BepInEx", "plugins", "000shcdese");
         string core = Path.Combine(game, "BepInEx", "core");
         string built = Path.Combine(units, "bin", "Release", "net481", "ByzantineUnits.dll");
         Console.WriteLine($"game: {game}\nunits: {units}\nart: {artRoot} ({layout})");
-        if (layout != "source" && layout != "installed") { Fail("layout must be 'source' or 'installed'"); return 1; }
+        if (layout != "source-png") { Fail("Full art checks require explicit source-png (editable PNG audit only). Native DDS installation uses the authenticated DDS release transaction; legacy source/installed modes are retired."); return 1; }
 
         CheckCatalog();
         CheckEditorMenu(units);
@@ -1648,7 +1660,7 @@ internal static class Program
         {
             // The first candidate holding the atlas folder is the source; the button picture comes
             // from the same folder, or from the other candidate when that folder has none.
-            string[] candidates = layout == "source" ? v.Sources : new[] { v.Folder };
+            string[] candidates = v.Sources; // This path audits editable source PNG only.
             string[] present = candidates.Where(c => Directory.Exists(Path.Combine(ArtFolder(artRoot, c), v.File.Name))).ToArray();
             string source = present.FirstOrDefault();
             string buttonSource = new[] { source }.Concat(candidates).Where(c => c != null)
@@ -1671,7 +1683,7 @@ internal static class Program
             found++;
             try
             {
-                VerifiedAtlas verified = AtlasManifest.ReadVerified(atlas, v);
+                VerifiedAtlas verified = SourcePngAtlas.ReadVerified(atlas, v);
                 AtlasManifest m = verified.Manifest;
                 CrossCheckJson(atlas, m, v);
                 if (v.DisplayName == "Cataphract")
@@ -1716,7 +1728,7 @@ internal static class Program
                 Console.WriteLine($"COVER\t{v.Index}\t{v.DisplayName}\tart\t{normal.Count}\t{alternate}\t{ranges}\t{blocks}");
                 if (button != null)
                 {
-                    (int w, int h) = AtlasManifest.PngSize(File.ReadAllBytes(button), button);
+                    (int w, int h) = SourcePngAtlas.Size(File.ReadAllBytes(button), button);
                     Report(w > 0 && h > 0 && w <= 256 && h <= 256, $"{v.DisplayName}: button.png ({buttonSource}) is a {w}x{h} PNG");
                 }
                 else Console.WriteLine($"INFO {v.DisplayName}: no button.png; the button shows its name.");
@@ -1747,7 +1759,7 @@ internal static class Program
             string folder = Path.Combine(coatRoot, name, "body_knight");
             try
             {
-                VerifiedAtlas verified = AtlasManifest.ReadVerified(folder, variant);
+                VerifiedAtlas verified = SourcePngAtlas.ReadVerified(folder, variant);
                 AtlasManifest m = verified.Manifest;
                 using JsonDocument json = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
                 JsonElement coat = json.RootElement.GetProperty("horseCoat");
@@ -1837,8 +1849,8 @@ internal static class Program
             try
             {
                 byte[] steelManifestBytes = File.ReadAllBytes(Path.Combine(steel, "manifest.json"));
-                AtlasManifest steelManifest = AtlasManifest.ReadVerified(steel, variant).Manifest;
-                VerifiedAtlas verified = AtlasManifest.ReadVerified(gold, variant);
+                AtlasManifest steelManifest = SourcePngAtlas.ReadVerified(steel, variant).Manifest;
+                VerifiedAtlas verified = SourcePngAtlas.ReadVerified(gold, variant);
                 AtlasManifest m = verified.Manifest;
                 using JsonDocument steelJson = JsonDocument.Parse(steelManifestBytes);
                 using JsonDocument goldJson = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(gold, "manifest.json")));

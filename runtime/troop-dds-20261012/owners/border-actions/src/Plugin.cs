@@ -11,7 +11,7 @@ using System.Reflection;
 using UnityEngine;
 namespace ByzantineBorderRiderActions
 {
- [BepInPlugin("ByzantineBorderRiderActions","Border Rider approved action bank","0.1.2")]
+ [BepInPlugin("ByzantineBorderRiderActions","Border Rider approved action bank","0.1.4")]
  [BepInDependency("000shcdese")]
  [BepInDependency("ByzantinePreview")]
  [BepInDependency("ByzantineUnits",BepInDependency.DependencyFlags.SoftDependency)]
@@ -53,7 +53,7 @@ namespace ByzantineBorderRiderActions
      bank=new ArtBank(root);
      MethodInfo method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;
-     log.LogInfo("[BR_R138] art-route-ready version=0.1.2 actions=29 horse-aim=64 standing+moving exact saved identity; base=Bay/ChiRho; no gameplay/state writes");
+     log.LogInfo("[BR_R138] art-route-ready version=0.1.4 actions=29 horse-aim=64 standing+moving exact saved identity; base=Bay/ChiRho; no gameplay/state writes");
     }
     if(Time.realtimeSinceStartup-scanned>=1 || scanned<0)
     {

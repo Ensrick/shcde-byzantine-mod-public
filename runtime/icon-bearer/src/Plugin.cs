@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.9")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.11")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin

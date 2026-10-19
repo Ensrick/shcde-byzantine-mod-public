@@ -1,4 +1,11 @@
 # Byzantine Icon Bearer controller
+<!-- owning-dds-source 0.1.11 2026-10-19 -->
+
+## 0.1.11 owning DDS source preparation (2026-10-19, not installed)
+
+- Advance the actual project, plugin and metadata together for the exact SE 2.14.3 time contract. Existing action/rendering/identity behavior remains in the owning source.
+- Fresh coordinated compiler/QA/native/cohort gates and author acceptance remain pending.
+
 
 ## 0.1.8 standing color test (2026-10-12)
 

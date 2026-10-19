@@ -46,6 +46,8 @@ param(
     [switch]$AllowHopliteArtChange
 )
 $ErrorActionPreference = 'Stop'
+# This historical route copies PNG art and cannot deploy the owning DDS provider.
+throw 'The Preview PNG installer is retired for DDS. See runtime/preview/DDS_OWNING_BUILD.md; deployment requires the committed DDS release transaction and coordinated dependency cohort.'
 . (Join-Path $PSScriptRoot 'common.ps1')
 . (Join-Path $PSScriptRoot 'install_guard.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }

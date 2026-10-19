@@ -25,8 +25,9 @@ namespace ByzantineUnits
 
     /// <summary>
     /// manifest.json of one atlas folder (schema byzantine_preview_assets/1, written by
-    /// runtime/preview/tools/build_preview_assets.py). The plugin and the offline checks both use
-    /// this class, so an atlas the checks pass is exactly an atlas the plugin accepts. No Unity types.
+    /// runtime/preview/tools/build_preview_assets.py). Runtime entry points accept native DDS only.
+    /// The checks-only SourcePngAtlas adapter shares the parser and verification rules for editable
+    /// PNG source art; a source audit is not runtime or deployment acceptance. No Unity types here.
     /// </summary>
     public sealed class AtlasManifest
     {
@@ -50,12 +51,19 @@ namespace ByzantineUnits
         /// <summary>Parse and check the fields the plugin relies on; throws InvalidDataException.</summary>
         public static AtlasManifest Parse(string json, UnitVariant variant)
         {
-            return ParsePages(json, variant, ".png");
+            return ParsePages(json, variant, ".dds");
         }
 
         internal static AtlasManifest ParseDds(string json, UnitVariant variant)
         {
-            return ParsePages(json, variant, ".dds");
+            return Parse(json, variant);
+        }
+
+        // Original editable PNG source art is audited by checks-only SourcePngAtlas.
+        // Runtime troop callers use the fixed DDS Parse/ParseDds route above.
+        internal static AtlasManifest ParseSourcePng(string json, UnitVariant variant)
+        {
+            return ParsePages(json, variant, ".png");
         }
 
         private static AtlasManifest ParsePages(string json, UnitVariant variant, string suffix)
@@ -99,15 +107,12 @@ namespace ByzantineUnits
             }
         }
 
-        /// <summary>Width and height from a PNG's IHDR chunk.</summary>
+        /// <summary>Legacy API name retained; width and height from a complete validated native DDS buffer.</summary>
         public static (int Width, int Height) PngSize(byte[] data, string label)
         {
-            if (data == null || data.Length < 24 || data[0] != 0x89 || data[1] != (byte)'P' || data[2] != (byte)'N' ||
-                data[3] != (byte)'G' || data[12] != (byte)'I' || data[13] != (byte)'H' || data[14] != (byte)'D' || data[15] != (byte)'R')
-                throw new InvalidDataException("Not a PNG file: " + label);
-            int width = data[16] << 24 | data[17] << 16 | data[18] << 8 | data[19];
-            int height = data[20] << 24 | data[21] << 16 | data[22] << 8 | data[23];
-            return (width, height);
+            ByzantineTroopDds.DdsInfo info = ByzantineTroopDds.DdsHeader.Validate(
+                data, data == null ? 0L : data.LongLength, label);
+            return (info.Width, info.Height);
         }
 
         /// <summary>
@@ -121,8 +126,15 @@ namespace ByzantineUnits
             string manifestPath = Path.Combine(directory, "manifest.json");
             if (!System.IO.File.Exists(manifestPath)) throw new FileNotFoundException("No manifest.json.", manifestPath);
             AtlasManifest manifest = Parse(System.IO.File.ReadAllText(manifestPath, Encoding.UTF8), variant);
-            if (System.IO.File.Exists(Path.Combine(directory, $"page{manifest.Pages.Count}.png")))
-                throw new InvalidDataException($"page{manifest.Pages.Count}.png exists but the manifest lists {manifest.Pages.Count} page(s).");
+            return ReadVerifiedPages(directory, variant, manifest, PngSize, ".dds");
+        }
+
+        // Both fixed-format callers retain one file/hash/dimension/frame verification implementation.
+        internal static VerifiedAtlas ReadVerifiedPages(string directory, UnitVariant variant, AtlasManifest manifest,
+            Func<byte[], string, (int Width, int Height)> dimensions, string suffix)
+        {
+            if (System.IO.File.Exists(Path.Combine(directory, $"page{manifest.Pages.Count}{suffix}")))
+                throw new InvalidDataException($"page{manifest.Pages.Count}{suffix} exists but the manifest lists {manifest.Pages.Count} page(s).");
             var colours = new List<byte[]>();
             var masks = new List<byte[]>();
             var sizes = new List<(int Width, int Height)>();
@@ -130,8 +142,8 @@ namespace ByzantineUnits
             {
                 byte[] colour = ReadMatching(directory, page.Name, page.Sha256);
                 byte[] mask = ReadMatching(directory, page.Mask, page.MaskSha256);
-                (int width, int height) = PngSize(colour, page.Name);
-                if (PngSize(mask, page.Mask) != (width, height))
+                (int width, int height) = dimensions(colour, page.Name);
+                if (dimensions(mask, page.Mask) != (width, height))
                     throw new InvalidDataException($"{page.Name} and {page.Mask} differ in size.");
                 if (width != page.Width || height != page.Height)
                     throw new InvalidDataException($"{page.Name} is {width}x{height}; the manifest says {page.Width}x{page.Height}.");

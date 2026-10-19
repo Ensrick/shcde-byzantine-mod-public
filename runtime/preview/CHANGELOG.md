@@ -1,4 +1,12 @@
 # Byzantine animation preview
+<!-- owning-dds-source 0.1.15 2026-10-19 -->
+
+## 0.1.15 owning DDS source preparation (2026-10-19, not installed)
+
+- Bind the exact SE 2.14.3 time contract and compiled frozen Preview page identities through the maintained generator. Discovery reads bounded DDS headers; first-use payload verification and resource rollback remain in place.
+- Preserve central metadata/page publication and failure evidence; reuse the frozen identity for appearance DDS inventory entries while retaining full hashes for non-DDS inventory.
+- The legacy PNG installer is held. Fresh coordinated compiler/QA/native/cohort gates and author acceptance remain pending.
+
 
 ## 0.1.14 editor preview and editor placement voice (2026-10-16, not installed)
 

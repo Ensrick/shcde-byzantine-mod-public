@@ -62,6 +62,7 @@ param(
     [string]$WorkRoot
 )
 $ErrorActionPreference = 'Stop'
+throw 'Retired PNG installer: this script cannot deploy native troop DDS. See runtime/preview/DDS_OWNING_BUILD.md for Preview compile-only work and runtime/troop-dds-20261012/release/README.md for authenticated transaction requirements. A complete owning-source producer/cohort remains pending; no build, dry-run plan or installation is supported here.'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 $units = $PSScriptRoot # installed.json and backups\ stay here, next to rollback.ps1

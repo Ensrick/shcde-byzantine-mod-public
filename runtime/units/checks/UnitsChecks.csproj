@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Offline checks for the Byzantine units plugin; never starts the game and never writes to it. Run:
          dotnet build runtime\units\checks\UnitsChecks.csproj -c Release
-         dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll <gameDir> <unitsDir> <artRoot> source|installed -->
+         dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll <gameDir> <unitsDir> <artRoot> source-png -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition</GameDir>
+    <SourceArtUnityCore Condition="'$(SourceArtUnityCore)' == ''">$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll</SourceArtUnityCore>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
@@ -72,4 +75,13 @@
     <Compile Include="EditorPixieChecks.cs" />
     <Compile Include="../src/EditorPixie.cs" Link="UnitsEditorPixie.cs" />
     <Compile Include="../../preview/src/EditorPixie.cs" Link="PreviewEditorPixie.cs" />
-  </ItemGroup></Project>
+  </ItemGroup><ItemGroup>
+    <Compile Include="SourcePngAtlas.cs" />
+    <Compile Include="DdsCheckAliases.cs" />
+    <Compile Include="SourceArtFormatChecks.cs" />
+    <Compile Include="../../troop-dds-20261012/loader/DdsHeader.cs" Link="DdsHeader.cs" />
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SourceArtUnityCore)</HintPath><Aliases>NativeUnity</Aliases><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="ValidateSourceArtCoreInput" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(SourceArtUnityCore)')" Text="The exact game UnityEngine.CoreModule is required for the DDS header enum contract; no fake format type is permitted." />
+  </Target></Project>

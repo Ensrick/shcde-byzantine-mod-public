@@ -239,6 +239,8 @@ internal static class FixtureHost
                 WriteAtlas(atlasPath);
             }
 
+            if(candidate&&provider=="ByzantinePreview") AuditAppearanceFirstUse(assembly,output,Check);
+
             Audited:
             if(diagnostics!=null) diagnostics.Finish(Check);
             if(guardUnaccountedRed && diagnostics!=null) Record("art-evidence/actual_guard_silent_measurement_fallback_is_unaccounted_RED",false);
@@ -357,7 +359,7 @@ internal static class FixtureHost
         owner.Body=new Mono.Cecil.Cil.MethodBody(owner);
         var il=owner.Body.GetILProcessor();il.Emit(Mono.Cecil.Cil.OpCodes.Ldstr,output);il.Emit(Mono.Cecil.Cil.OpCodes.Ret);
         var rows=new List<string>();
-        foreach(string folder in new[]{"atlas","diagnostic-deferred"})for(int page=0;page<2;page++)foreach(bool mask in new[]{false,true})
+        foreach(string folder in new[]{"atlas","diagnostic-deferred","inventory/variants/fixture"})for(int page=0;page<2;page++)foreach(bool mask in new[]{false,true})
         {
             string path="units/"+folder+"/page"+page+(mask?"_m":"")+".dds";
             string hash=HashBytes(Dds(16,16,(byte)(page+(mask?8:1)),mask));
@@ -453,16 +455,27 @@ internal static class FixtureHost
             if(owningSource)
             {
                 Type manifest=assembly.GetType(provider+".AtlasManifest",true);
-                MethodInfo parseDds=manifest.GetMethod("ParseDds",Members),parsePng=manifest.GetMethod("Parse",Members);
-                string json=File.ReadAllText(Path.Combine(atlas,"manifest.json"));
-                object parsed=parseDds.Invoke(null,new object[]{json,unit});
-                check(((IEnumerable)Get(parsed,"Pages")).Cast<object>().Count()==2,"metadata/internal_DDS_manifest_real_pages");
-                check(Rejects(()=>parsePng.Invoke(null,new object[]{json,unit}),typeof(InvalidDataException)),"metadata/public_PNG_Parse_does_not_accept_DDS");
-                MethodInfo verified=manifest.GetMethod("ReadVerified",Members);
-                check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_PNG_ReadVerified_remains_PNG_only");
-                // Structural PNG metadata only: exercise the preserved public parser,
-                // full-file hashes and real FrameTable without a PNG decoder/native call.
-                string pngRoot=Path.Combine(Path.GetDirectoryName(atlas),"public-png-api");Directory.CreateDirectory(pngRoot);
+                MethodInfo parseDds=manifest.GetMethod("ParseDds",Members),parse=manifest.GetMethod("Parse",Members),verified=manifest.GetMethod("ReadVerified",Members),size=manifest.GetMethod("PngSize",Members);
+                string manifestPath=Path.Combine(atlas,"manifest.json"),json=File.ReadAllText(manifestPath),framePath=Path.Combine(atlas,"frames.tsv");
+                byte[] frameBytes=File.ReadAllBytes(framePath),colourBytes=File.ReadAllBytes(Path.Combine(atlas,"page0.dds")),maskBytes=File.ReadAllBytes(Path.Combine(atlas,"page0_m.dds"));
+                var apiControls=new List<Dictionary<string,object>>();
+                object Attempt(Func<object> call,out Exception error)
+                {
+                    try {error=null;return call();}
+                    catch(Exception caught){error=Unwrap(caught);if(error is not InvalidDataException)throw;return null;}
+                }
+                void ApiControl(string name,bool passed,Exception error=null)=>apiControls.Add(new Dictionary<string,object>{{"name",name},{"passed",passed},{"errorType",error?.GetType().FullName},{"error",error?.Message}});
+                object parsedInternal=parseDds.Invoke(null,new object[]{json,unit});
+                check(((IEnumerable)Get(parsedInternal,"Pages")).Cast<object>().Count()==2,"metadata/internal_DDS_manifest_real_pages");
+                object parsed=Attempt(()=>parse.Invoke(null,new object[]{json,unit}),out Exception parseError);
+                string PageKey(object page)=>string.Join("|",new[]{"Name","Mask","Sha256","MaskSha256","Width","Height"}.Select(name=>Convert.ToString(Get(page,name),System.Globalization.CultureInfo.InvariantCulture)));
+                ApiControl("public-DDS-Parse",parsed!=null&&((IEnumerable)Get(parsed,"Pages")).Cast<object>().Select(PageKey).SequenceEqual(((IEnumerable)Get(parsedInternal,"Pages")).Cast<object>().Select(PageKey)),parseError);
+                object colourSize=Attempt(()=>size.Invoke(null,new object[]{colourBytes,"page0.dds"}),out Exception sizeError);
+                ApiControl("public-DDS-size",colourSize is ValueTuple<int,int> cs&&cs==(16,16),sizeError);
+                object verifiedDds=Attempt(()=>verified.Invoke(null,new[]{(object)atlas,unit}),out Exception verifiedError);
+                ApiControl("public-DDS-ReadVerified",verifiedDds!=null&&((IEnumerable)Get(verifiedDds,"Frames")).Cast<object>().Count()==3,verifiedError);
+                // A valid structural PNG bank proves explicit format refusal without any PNG decoder.
+                string pngRoot=Path.Combine(Path.GetDirectoryName(atlas),"public-png-refusal");Directory.CreateDirectory(pngRoot);
                 byte[] png=new byte[24];png[0]=137;png[1]=80;png[2]=78;png[3]=71;png[12]=73;png[13]=72;png[14]=68;png[15]=82;png[19]=16;png[23]=16;
                 var pngManifest=System.Text.Json.Nodes.JsonNode.Parse(json).AsObject();
                 foreach(var page in pngManifest["pages"].AsArray())
@@ -471,26 +484,52 @@ internal static class FixtureHost
                     File.WriteAllBytes(Path.Combine(pngRoot,colour),png);File.WriteAllBytes(Path.Combine(pngRoot,mask),png);
                     page["name"]=colour;page["mask"]=mask;page["sha256"]=Hash(Path.Combine(pngRoot,colour));page["maskSha256"]=Hash(Path.Combine(pngRoot,mask));
                 }
-                File.Copy(Path.Combine(atlas,"frames.tsv"),Path.Combine(pngRoot,"frames.tsv"),true);
-                File.WriteAllText(Path.Combine(pngRoot,"manifest.json"),pngManifest.ToJsonString());
-                object verifiedPng=verified.Invoke(null,new[]{(object)pngRoot,unit});
-                check(((IEnumerable)Get(verifiedPng,"Frames")).Cast<object>().Count()==3,"metadata/public_PNG_ReadVerified_full_hash_and_real_FrameTable_preserved");
-                // The main entry already executes actual Load/FrameTable/counts. Avoid
-                // creating a second set of deferred descriptors before its counter assertions.
-                Type table=assembly.GetType(provider+".FrameTable",true);
-                object frames=table.GetMethod("Parse",Members).Invoke(null,new object[]{File.ReadAllText(Path.Combine(atlas,"frames.tsv")),new List<(int Width,int Height)>{(16,16),(16,16)},4});
-                check(((IEnumerable)frames).Cast<object>().Count()==3,"metadata/actual_source_FrameTable_preserves_all_three_frames");
-                MethodInfo readPage=assembly.GetType("ByzantineStartupArt.DemandLoader",true).GetMethod("ReadPage",Members);
-                string maskPath=Path.Combine(atlas,"page0_m.dds");object[] args={maskPath,"page0_m.dds",Hash(maskPath),0,0,0L};
-                readPage.Invoke(null,args);
-                check((int)args[3]==16&&(int)args[4]==16&&(long)args[5]==new FileInfo(maskPath).Length,"metadata/actual_DDS_ReadPage_validates_full_pair_identity");
-                byte[] original=File.ReadAllBytes(Path.Combine(atlas,"page0_m.dds"));
+                File.WriteAllBytes(Path.Combine(pngRoot,"frames.tsv"),frameBytes);File.WriteAllText(Path.Combine(pngRoot,"manifest.json"),pngManifest.ToJsonString());
+                ApiControl("public-PNG-Parse-refused",Rejects(()=>parse.Invoke(null,new object[]{pngManifest.ToJsonString(),unit}),typeof(InvalidDataException)));
+                ApiControl("public-PNG-ReadVerified-refused",Rejects(()=>verified.Invoke(null,new[]{(object)pngRoot,unit}),typeof(InvalidDataException)));
+                File.WriteAllText(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(atlas)),"public-api-controls.json"),JsonSerializer.Serialize(apiControls,new JsonSerializerOptions{WriteIndented=true})+"\n");
+                check(apiControls.All(row=>(bool)row["passed"]),"metadata/public_DDS_API_preserves_installed_format_contract");
+                var beforeApi=UnityEngine.FixtureUnity.Snapshot();
+                check(size.Invoke(null,new object[]{maskBytes,"page0_m.dds"}) is ValueTuple<int,int> ms&&ms==(16,16),"metadata/public_DDS_size_accepts_native_mask");
+                check(Rejects(()=>size.Invoke(null,new object[]{png,"not-dds.png"}),typeof(InvalidDataException)),"metadata/public_DDS_size_rejects_PNG");
+                foreach(var data in new[]{colourBytes,maskBytes})
+                {
+                    check(Rejects(()=>size.Invoke(null,new object[]{data[..^1],"truncated.dds"}),typeof(InvalidDataException)),"metadata/public_DDS_size_rejects_truncated_payload_"+data.Length);
+                    byte[] malformed=(byte[])data.Clone();malformed[0]=0;
+                    check(Rejects(()=>size.Invoke(null,new object[]{malformed,"bad-header.dds"}),typeof(InvalidDataException)),"metadata/public_DDS_size_rejects_bad_header_"+data.Length);
+                }
+                string extra=Path.Combine(atlas,"page2.dds");
+                try {File.WriteAllBytes(extra,colourBytes);check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_DDS_ReadVerified_rejects_unlisted_DDS_page");}
+                finally {File.Delete(extra);}
+                foreach(var pair in new[]{("page0.dds",colourBytes),("page0_m.dds",maskBytes)})
+                {
+                    string path=Path.Combine(atlas,pair.Item1);byte[] changed=(byte[])pair.Item2.Clone();changed[^1]^=1;
+                    try {File.WriteAllBytes(path,changed);check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_DDS_ReadVerified_rejects_changed_payload_"+pair.Item1);}
+                    finally {File.WriteAllBytes(path,pair.Item2);}
+                }
                 try
                 {
-                    File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original[..^1]);
-                    check(Rejects(()=>readPage.Invoke(null,args),typeof(InvalidDataException)),"metadata/actual_DDS_ReadPage_rejects_corrupt_pair");
+                    var wrong=System.Text.Json.Nodes.JsonNode.Parse(json).AsObject();wrong["pages"].AsArray()[0]["width"]=32;File.WriteAllText(manifestPath,wrong.ToJsonString());
+                    check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_DDS_ReadVerified_rejects_metadata_dimensions");
                 }
-                finally{File.WriteAllBytes(Path.Combine(atlas,"page0_m.dds"),original);}
+                finally {File.WriteAllText(manifestPath,json);}
+                try
+                {
+                    File.AppendAllText(framePath,"bad-row\n");
+                    check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(InvalidDataException)),"metadata/public_DDS_ReadVerified_rejects_changed_frames_hash");
+                    var wrong=System.Text.Json.Nodes.JsonNode.Parse(json).AsObject();wrong["framesSha256"]=Hash(framePath);File.WriteAllText(manifestPath,wrong.ToJsonString());
+                    check(Rejects(()=>verified.Invoke(null,new[]{(object)atlas,unit}),typeof(FormatException)),"metadata/public_DDS_ReadVerified_rejects_hashed_malformed_FrameTable");
+                }
+                finally {File.WriteAllBytes(framePath,frameBytes);File.WriteAllText(manifestPath,json);}
+                check(UnityEngine.FixtureUnity.Snapshot()==beforeApi,"metadata/public_DDS_API_uses_no_Unity_art_allocations");
+                Type table=assembly.GetType(provider+".FrameTable",true);
+                object frames=table.GetMethod("Parse",Members).Invoke(null,new object[]{File.ReadAllText(framePath),new List<(int Width,int Height)>{(16,16),(16,16)},4});
+                check(((IEnumerable)frames).Cast<object>().Count()==3,"metadata/actual_source_FrameTable_preserves_all_three_frames");
+                MethodInfo readPage=assembly.GetType("ByzantineStartupArt.DemandLoader",true).GetMethod("ReadPage",Members);
+                string maskPath=Path.Combine(atlas,"page0_m.dds");object[] args={maskPath,"page0_m.dds",Hash(maskPath),0,0,0L};readPage.Invoke(null,args);
+                check((int)args[3]==16&&(int)args[4]==16&&(long)args[5]==new FileInfo(maskPath).Length,"metadata/actual_DDS_ReadPage_validates_full_pair_identity");
+                try {File.WriteAllBytes(maskPath,maskBytes[..^1]);check(Rejects(()=>readPage.Invoke(null,args),typeof(InvalidDataException)),"metadata/actual_DDS_ReadPage_rejects_corrupt_pair");}
+                finally {File.WriteAllBytes(maskPath,maskBytes);}
             }
             else
             {
@@ -529,16 +568,130 @@ internal static class FixtureHost
             File.Move(Path.Combine(folder,"page0_m.dds"),Path.Combine(folder,"missing.dds"),true);
             check(Rejects(()=>preflight.Invoke(null,new[]{(object)folder,file}),typeof(FileNotFoundException)),"metadata/actual_Preflight_rejects_missing_pair");
             File.Move(Path.Combine(folder,"missing.dds"),Path.Combine(folder,"page0_m.dds"),true);
-            string inventory=Path.Combine(Path.GetDirectoryName(atlas),"inventory"),variants=Path.Combine(inventory,"variants","fixture");Directory.CreateDirectory(variants);
-            File.WriteAllBytes(Path.Combine(variants,"page0.dds"),Dds(16,16,9,false));
-            File.WriteAllText(Path.Combine(inventory,"assets.sha256"),Hash(Path.Combine(variants,"page0.dds"))+"\t"+Path.Combine("variants","fixture","page0.dds")+"\n");
-            MethodInfo hashes=owner.GetMethod("VerifyHashes",Members);hashes.Invoke(null,new object[]{inventory});
-            check(true,"metadata/actual_inventory_full_DDS_hash_verification");
-            byte[] changed=File.ReadAllBytes(Path.Combine(variants,"page0.dds"));changed[^1]^=1;File.WriteAllBytes(Path.Combine(variants,"page0.dds"),changed);
-            check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"metadata/actual_inventory_rejects_changed_DDS_payload");
+            string inventory=Path.Combine(Path.GetDirectoryName(atlas),"inventory"),variants=Path.Combine(inventory,"variants","fixture");
+            WriteAtlas(variants);
+            File.WriteAllBytes(Path.Combine(variants,"reference.png"),new byte[]{137,80,78,71,1,2,3,4});
+            string inventoryPath=Path.Combine(inventory,"assets.sha256");
+            string originalInventory=string.Concat(Directory.GetFiles(variants).OrderBy(p=>p,StringComparer.Ordinal)
+                .Select(p=>Hash(p)+"\t"+Path.GetRelativePath(inventory,p)+"\n"));
+            File.WriteAllText(inventoryPath,originalInventory);
+            Dictionary<string,long> AppearanceDdsCounts()
+            {
+                object value=assembly.GetType("ByzantineTroopDds.DdsTexture",true).GetMethod("GetStatistics",Members).Invoke(null,null);
+                return new[]{"FileReads","FileBytes","HashAttempts","UploadAttempts"}.ToDictionary(name=>name,name=>(long)value.GetType().GetField(name,Members).GetValue(value));
+            }
+            MethodInfo hashes=owner.GetMethod("VerifyHashes",Members);
+            var beforeInventory=AppearanceDdsCounts();hashes.Invoke(null,new object[]{inventory});
+            check(AppearanceDdsCounts().All(pair=>pair.Value==beforeInventory[pair.Key]),"perf01/appearance_inventory_never_calls_full_ReadVerified");
+            check(true,"perf01/appearance_actual_inventory_accepts_frozen_DDS_metadata_and_fully_verified_nonDDS");
+            foreach(string name in new[]{"frames.tsv","manifest.json","reference.png"})
+            {
+                string path=Path.Combine(variants,name);byte[] original=File.ReadAllBytes(path);
+                try
+                {
+                    File.WriteAllBytes(path,original.Concat(new byte[]{1}).ToArray());
+                    check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_nonDDS_still_full_hash_"+name);
+                }
+                finally{File.WriteAllBytes(path,original);}
+            }
+            string colourPath=Path.Combine(variants,"page0.dds");byte[] colour=File.ReadAllBytes(colourPath);
+            foreach(string fault in new[]{"header","length","dimensions"})
+            {
+                byte[] changed=(byte[])colour.Clone();
+                if(fault=="header")changed[0]^=1;
+                else if(fault=="length")Array.Resize(ref changed,changed.Length-1);
+                else changed=Dds(32,16,1,false);
+                try
+                {
+                    File.WriteAllBytes(colourPath,changed);
+                    check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_metadata_rejects_"+fault);
+                }
+                finally{File.WriteAllBytes(colourPath,colour);}
+            }
+            string missing=Path.Combine(variants,"page1_m.dds");byte[] inventoryMask=File.ReadAllBytes(missing);
+            try
+            {
+                File.Delete(missing);
+                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(FileNotFoundException)),"perf01/appearance_missing_inventory_DDS_is_not_silently_deferred");
+            }
+            finally{File.WriteAllBytes(missing,inventoryMask);}
+            byte[] payload=(byte[])colour.Clone();payload[^1]^=1;
+            try
+            {
+                File.WriteAllBytes(colourPath,payload);
+                hashes.Invoke(null,new object[]{inventory});
+                check(true,"perf01/appearance_same_length_payload_validation_is_deferred_until_first_use");
+                File.WriteAllText(inventoryPath,originalInventory.Replace(HashBytes(colour),HashBytes(payload),StringComparison.OrdinalIgnoreCase));
+                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_editable_inventory_cannot_relearn_changed_DDS_payload");
+                File.WriteAllText(inventoryPath,originalInventory);
+
+            }
+            finally{File.WriteAllBytes(colourPath,colour);File.WriteAllText(inventoryPath,originalInventory);}
+            string unknown=Path.Combine(variants,"page99.dds");
+            try
+            {
+                File.WriteAllBytes(unknown,Dds(16,16,9,false));
+                File.WriteAllText(inventoryPath,originalInventory+Hash(unknown)+"\t"+Path.GetRelativePath(inventory,unknown)+"\n");
+                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_unknown_DDS_identity_is_never_learned");
+            }
+            finally{File.Delete(unknown);File.WriteAllText(inventoryPath,originalInventory);}
+            string extra=Path.Combine(variants,"unrecorded.txt");
+            try
+            {
+                File.WriteAllText(extra,"unrecorded");
+                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_unrecorded_variant_file_sweep_is_preserved");
+            }
+            finally{File.Delete(extra);}
+            try
+            {
+                File.WriteAllText(inventoryPath,originalInventory+originalInventory.Split('\n')[0]+"\n");
+                check(Rejects(()=>hashes.Invoke(null,new object[]{inventory}),typeof(InvalidDataException)),"perf01/appearance_duplicate_inventory_entry_is_preserved");
+            }
+            finally{File.WriteAllText(inventoryPath,originalInventory);}
+
         }
         check(UnityEngine.FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0),"metadata/preflight_verified_helpers_do_not_allocate_Unity_art");
     }
+    private static void AuditAppearanceFirstUse(Assembly assembly,string output,Action<bool,string> check)
+    {
+        // Run after the existing cumulative metadata counter assertions; never reset provider counters.
+        const string provider="ByzantinePreview";
+        string inventory=Path.Combine(output,"units","inventory"),variants=Path.Combine(inventory,"variants","fixture");
+        string inventoryPath=Path.Combine(inventory,"assets.sha256"),originalInventory=File.ReadAllText(inventoryPath);
+        Type loader=assembly.GetType(provider+".PreviewArtLoader",true),deferred=assembly.GetType("ByzantineStartupArt.DeferredArt",true),frame=assembly.GetType(provider+".FrameArt",true);
+        MethodInfo hashes=assembly.GetType(provider+".HopliteAppearanceArt",true).GetMethod("VerifyHashes",Members);
+        Dictionary<string,long> Counts()
+        {
+            object value=assembly.GetType("ByzantineTroopDds.DdsTexture",true).GetMethod("GetStatistics",Members).Invoke(null,null);
+            return new[]{"FileReads","FileBytes","HashAttempts","UploadAttempts"}.ToDictionary(name=>name,name=>(long)value.GetType().GetField(name,Members).GetValue(value));
+        }
+        foreach(bool mask in new[]{false,true})
+        {
+            WriteAtlas(variants);
+            string path=Path.Combine(variants,mask?"page0_m.dds":"page0.dds");byte[] original=File.ReadAllBytes(path),changed=(byte[])original.Clone();changed[^1]^=1;
+            object art=null;
+            try
+            {
+                File.WriteAllBytes(path,changed);hashes.Invoke(null,new object[]{inventory});
+                UnityEngine.FixtureUnity.Reset();art=Load(assembly,loader,variants,provider);
+                object first=((Array)Get(art,"Normal")).GetValue(0);var before=Counts();
+                check(Rejects(()=>Get(first,"Sprite"),typeof(InvalidDataException)),"perf01/appearance_real_first_frame_ReadVerified_refuses_changed_payload_mask_"+mask);
+                var after=Counts();long bytes=original.Length+(mask?new FileInfo(Path.Combine(variants,"page0.dds")).Length:0);
+                check(after["FileReads"]-before["FileReads"]==(mask?2:1)&&after["FileBytes"]-before["FileBytes"]==bytes&&
+                    after["HashAttempts"]-before["HashAttempts"]==(mask?2:1)&&after["UploadAttempts"]-before["UploadAttempts"]==(mask?1:0),
+                    "perf01/appearance_first_failure_full_read_hash_counts_mask_"+mask);
+                var unity=UnityEngine.FixtureUnity.Snapshot();
+                check(unity.Sprites==0&&unity.Materials==0&&unity.Live==0&&unity.Textures==(mask?1:0)&&unity.Destroys==(mask?1:0),
+                    "perf01/appearance_hash_refusal_precedes_publication_and_rolls_back_mask_"+mask);
+            }
+            finally
+            {
+                if(art!=null)Release(assembly,art,deferred,frame,provider);
+                File.WriteAllBytes(path,original);File.WriteAllText(inventoryPath,originalInventory);
+            }
+        }
+    }
+
     private static string HashBytes(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
 
     internal sealed class FixtureContext : AssemblyLoadContext

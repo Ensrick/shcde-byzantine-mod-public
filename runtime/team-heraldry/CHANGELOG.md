@@ -1,4 +1,12 @@
 # Byzantine Team Heraldry
+<!-- owning-dds-source 0.1.3 2026-10-19 -->
+
+## 0.1.3 file version, owning DDS source preparation (2026-10-19, not installed)
+
+- Explicit file version 0.1.3.0; source assembly identity remains 0.1.2.0 and must be bound honestly by the future coordinated consumers.
+- Route both owning hash factories through the existing BCrypt-backed implementation and bind the exact SE 2.14.3 time contract.
+- Fresh coordinated compiler/QA/native/cohort gates and author acceptance remain pending.
+
 
 ## 0.1.2 (2026-10-17)
 

@@ -33,7 +33,7 @@ namespace ByzantineTeamHeraldry
         private static readonly Dictionary<Material, Material> originalMaterials = new Dictionary<Material, Material>();
         private static Exception failure;
         private static int notices;
-        private static string Hash(byte[] b) { using (var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
+        private static string Hash(byte[] b) { using (var sha=ByzantineStartupHash.FastHash.Create()) return BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
         private static string Safe(string name)
         {
             string p=Path.GetFullPath(Path.Combine(root,name));

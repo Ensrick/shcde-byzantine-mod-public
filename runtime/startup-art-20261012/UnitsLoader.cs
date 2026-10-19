@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading;
 using ByzantineUnits;
 using UnityEngine;
 using ByzantineTroopDds;
@@ -16,7 +15,6 @@ namespace ByzantineStartupArt
     // AtlasManifest.ReadVerified API remains unchanged for existing offline callers.
     internal static class DemandLoader
     {
-        private static int metadataNotices;
 
         public static VariantArt Load(string directory, UnitVariant variant, Shader shader)
         {
@@ -105,16 +103,10 @@ namespace ByzantineStartupArt
                     // Preserve the constructor-time idle snapshot before the installed
                     // Vanguard startup code fills its missing slots with base aliases.
                     var art = new VariantArt(variant, normal, alternate, manifest.TeamColour);
-                    if (Interlocked.Increment(ref metadataNotices) <= 16)
-                    {
-                        try
-                        {
-                            Console.WriteLine($"STARTUP_ART schema=2 format=dds counter_semantics=dds_owner_invocation_return_v1 stage=metadata owner=units bank={variant.File.Name} " +
-                                $"frames={frames.Count} pages={pages.Count} page_file_bytes={pageFileBytes} elapsed_ms={timer.ElapsedMilliseconds} resources=deferred");
-                        }
-                        catch { /* Diagnostics must not disable a verified art bank. */ }
-                    }
                     ArtScopeGuard.Complete(metadata, 0, 0);
+                    ArtScopeGuard.Dispose(metadata);
+                    metadata = null;
+                    ArtScopeGuard.Summary("metadata-published");
                     return art;
                 }
                 catch
@@ -131,25 +123,24 @@ namespace ByzantineStartupArt
             out int width, out int height, out long length)
         {
             if (!File.Exists(path)) throw new FileNotFoundException("Missing " + name + ".", path);
-            using (FileStream stream = File.OpenRead(path))
+            if (expectedHash == null || expectedHash.Length != 64)
+                throw new InvalidDataException(name + " has an invalid manifest hash.");
+            foreach (char value in expectedHash)
+                if (!((value >= '0' && value <= '9') || (value >= 'a' && value <= 'f') || (value >= 'A' && value <= 'F')))
+                    throw new InvalidDataException(name + " has an invalid manifest hash.");
+            ArtOperation header = ArtScopeGuard.Begin("header-read", path);
+            try
             {
-                DdsInfo info;
-                ArtOperation header = ArtScopeGuard.Begin("header-read", path);
-                try
+                using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     byte[] prefix = DdsHeader.ReadPrefix(stream);
-                    info = DdsHeader.Validate(prefix, stream.Length, path);
+                    DdsInfo info = DdsHeader.Validate(prefix, stream.Length, name);
+                    width = info.Width; height = info.Height; length = stream.Length;
                     ArtScopeGuard.Complete(header, prefix.LongLength, 0);
                 }
-                catch (Exception error) { ArtScopeGuard.Fail(header, error); throw; }
-                finally { ArtScopeGuard.Dispose(header); }
-                width = info.Width; height = info.Height;
-                length = stream.Length;
-                stream.Position = 0;
-                string actual = ArtScopeGuard.HashStream(stream, name, length);
-                if (!string.Equals(actual, expectedHash, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException(name + " does not match its manifest hash.");
             }
+            catch (Exception error) { ArtScopeGuard.Fail(header, error); throw; }
+            finally { ArtScopeGuard.Dispose(header); }
         }
     }
 }

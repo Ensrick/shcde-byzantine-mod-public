@@ -76,7 +76,6 @@ namespace ByzantineStartupArt
         private static readonly Dictionary<PageSpec, Page> pages = new Dictionary<PageSpec, Page>();
         private static readonly Dictionary<FrameArt, Frame> frames = new Dictionary<FrameArt, Frame>();
         private static readonly ArtStatistics totals = new ArtStatistics();
-        private static int readyNotices, failureNotices;
 
         public static FrameArt Create(PageSpec page, FrameSpec frame)
         {
@@ -248,6 +247,8 @@ namespace ByzantineStartupArt
                 totals.ResidentPages++; totals.ResidentSprites++;
                 totals.ResidentRgbaBytes += (long)page.Width * page.Height * 8;
                 ArtScopeGuard.Complete(realizationPage, 0, 0);
+                ArtScopeGuard.Dispose(realizationPage);
+                realizationPage = null;
                 ReadyNotice(page, timer.ElapsedMilliseconds);
             }
             catch (Exception error)
@@ -435,23 +436,16 @@ namespace ByzantineStartupArt
 
         private static void ReadyNotice(Page page, long elapsed)
         {
-            if (readyNotices++ >= 16) return;
-            WriteNotice("startup-art|schema=2|format=dds|counter_semantics=dds_owner_invocation_return_v1|stage=page-realized|label=" + page.Label + "|context=" + page.Context +
-                "|elapsed_ms=" + elapsed + "|reads=" + totals.FileReads + "|upload_invocations=" + totals.DecodeAttempts +
-                "|validated_texture_returns=" + totals.TextureAllocations +
-                "|resident_pages=" + totals.ResidentPages + "|resident_sprites=" + totals.ResidentSprites +
-                "|resident_rgba_estimate_bytes=" + totals.ResidentRgbaBytes + "|pixels_observed=false");
+            ArtScopeGuard.Summary("page-published/" + page.Label + "/" + page.Context);
         }
 
         private static void FailureNotice(string label, string stage, Exception error)
         {
-            if (failureNotices++ >= 16) return;
-            WriteNotice("startup-art|schema=2|format=dds|counter_semantics=dds_owner_invocation_return_v1|stage=" + stage + "|FAILED|label=" + label + "|error=" +
-                error.GetType().Name + "|reason=" + error.Message + "|retry=false|original_route_preserved=true");
+            ArtOperation operation = ArtScopeGuard.Begin("failure-notice/" + stage, label);
+            try { ArtScopeGuard.Fail(operation, error); }
+            finally { ArtScopeGuard.Dispose(operation); }
         }
 
-        // Diagnostics must not turn a fully published page into a failed page.
-        private static void WriteNotice(string notice) { try { Console.WriteLine(notice); } catch { } }
 
         public static ArtStatistics GetStatistics()
         {

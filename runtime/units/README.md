@@ -376,48 +376,45 @@ non-Hoplite speech line).
 
 ## Commands
 
-The optional [armor order pack](../../art/sfx/ARMOR_ORDERS.md) gives exact
-Vanguards and all three Varangian loadouts one armor accent when a move or
-target order is issued. For exact Varangians it replaces only the native
-Swordsman one/two/many walk cue queued by that order; ordinary and mixed
-groups keep native audio. Build `runtime/preview/out/audio/ArmorOrders.dat`
-from the five fixed Downloads WAVs with
-`py -3 -B art/sfx/build_armor_order_pack.py` before the installer dry run.
-The pack is local QA material until the ElevenLabs account tier at generation
-is confirmed for public distribution.
+The legacy `install.ps1` is retired for the native-DDS runtime, including its old `-DryRun`
+plan. It stops before loading helpers, exporting source, building or changing files. Its original
+PNG-copy and audio plan remains below the hold for historical reference. Do not use it or the
+old folder rollback script to deploy or roll back the current DDS stack. The
+`runtime/preview/DDS_OWNING_BUILD.md` workflow is Preview compile-only, and
+`runtime/troop-dds-20261012/release/README.md` documents the authenticated transaction requirements.
+A complete owning-source producer/cohort remains pending. These documents do not authorize reuse
+of a frozen historical recipe for the new source cohort.
 
-Dry run (builds, runs the offline checks and prints what would be copied where; changes nothing):
+The old ArmorOrders instructions are historical: that effect is withdrawn. Source-art checks do
+not authorize restoring sound packs; the current scope is in
+[runtime sound quarantine](../combat-audio/quarantine/README.md).
 
-```
-pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\units\install.ps1 -DryRun
-```
-
-Install, only after the author's go, with the game closed (it refuses while the game runs and
-never starts it):
-
-```
-pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\units\install.ps1
-```
-
-It moves an earlier install to `runtime\units\backups\<stamp>-install\`, verifies every copied
-file's SHA-256, runs the offline checks again on the installed folder, checks that no other file
-under `BepInEx\plugins` or `BepInEx\config` changed, and records everything in
-`runtime\units\installed.json`.
-
-Rollback (moves the plugin folder, and our config, to `runtime\units\backups\<stamp>-rollback\`;
-nothing is deleted; `-DryRun` shows what it would move):
+The maintained checker explicitly audits editable PNG source art with `source-png`. Its original
+PNG team-mask check remains a source-art check. Runtime `AtlasManifest.Parse`, `PngSize` (legacy
+name) and `ReadVerified` accept DDS only; there is no format detection or fallback. PNG menu and
+button artwork uses the checks-only PNG dimension helper. Generic old `source` and `installed`
+full modes refuse before art checks; installed DDS validation belongs to the authenticated DDS
+coverage and owning-entry gates.
 
 ```
-pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\units\rollback.ps1
+dotnet build runtime\units\checks\UnitsChecks.csproj -c Release -p:GameDir="<game>"
+dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\units runtime\preview\out source-png
 ```
 
-Offline checks alone:
+The full source audit retains its catalog, source, ABI, voice and art prerequisites; the bounded
+format regression is not a claim that the whole source-art corpus passes. A focused regression
+uses a tiny original PNG plus constructed DDS pages and frame tables:
 
 ```
-dotnet build runtime\units\ByzantineUnits.csproj -c Release
-dotnet build runtime\units\checks\UnitsChecks.csproj -c Release
-dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\units runtime\preview\out source
+dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll --source-art-format-only runtime\units\assets\menu_hoplite.png "<fresh owned output>"
 ```
+
+The checker compiles the unchanged DDS header against the actual game's `TextureFormat` through
+an aliased Unity Core reference, isolated from the EditorPixie fixture's modeled Unity objects.
+No game, Unity API, native hooks or rendering is run by these focused checks. The private
+2026-10-19 qualification passes 34 format checks, 53 EditorPixie checks and the three capture-time
+Cheer checks; a separate actual owning-entry replay retains all 163 public-DDS checks. The
+source-PNG checker is not a deployment authority or a live/pixel acceptance result.
 
 ## Testing in the Map Editor (for the author)
 

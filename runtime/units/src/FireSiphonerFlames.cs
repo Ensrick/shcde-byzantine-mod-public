@@ -21,7 +21,7 @@ namespace ByzantineUnits
     internal sealed class FireSiphonerFlames : IDisposable
     {
         internal const string Key = "byzantine:fire_siphoner";
-        internal const string AtlasHash = "A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC2368803174F";
+        internal const string AtlasHash = "27A752CDAFF41313C6ECD0EA88A8FBD57CE5BECC0779B2BAFE1CFE45829125E6";
         private const int FireGm = 118, MaxEmitters = 64;
         private readonly ManualLogSource log;
         private readonly UnitPlacement placement;

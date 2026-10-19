@@ -1,4 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
+<!-- owning-dds-source 0.1.74 2026-10-19 -->
+
+## 0.1.74 owning DDS source preparation (2026-10-19, not installed)
+
+- Bind the exact SE 2.14.3 time contract; preserve the installed Fire manifest/raw socket bytes and defer full DDS page verification to first demand.
+- Restore central publication/failure evidence. Separate strict public DDS parsing from the explicitly named source-PNG checker; preserve the committed EditorPixie and stock Cheer corrections.
+- The legacy PNG/audio installer is held. Fresh coordinated compiler/QA/native/cohort gates and author acceptance remain pending.
+
 
 ## 0.1.73 editor preview, editor placement voice, selection bar (2026-10-16, not installed)
 

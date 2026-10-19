@@ -139,6 +139,28 @@ namespace ByzantinePreview
                 string path = Path.GetFullPath(Path.Combine(root, parts[1]));
                 if (!path.StartsWith(resolved, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("Appearance hash path escapes its unit folder.");
+                if (string.Equals(Path.GetExtension(path), ".dds", StringComparison.OrdinalIgnoreCase))
+                {
+                    // The release-bound index owns the identity; the editable inventory cannot relearn bytes.
+                    TrustedPageIndex.PageIdentity page = TrustedPageIndex.Resolve(path);
+                    if (!string.Equals(page.Hash, parts[0], StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("Appearance page declaration differs from its frozen identity: " + parts[1]);
+                    ArtOperation header = ArtScopeGuard.Begin("header-read", path);
+                    try
+                    {
+                        using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+                        {
+                            byte[] prefix = DdsHeader.ReadPrefix(stream);
+                            DdsInfo info = DdsHeader.Validate(prefix, stream.Length, path);
+                            TrustedPageIndex.Dimensions(page, info.Width, info.Height);
+                            ArtScopeGuard.Complete(header, prefix.LongLength, 0);
+                        }
+                    }
+                    catch (Exception error) { ArtScopeGuard.Fail(header, error); throw; }
+                    finally { ArtScopeGuard.Dispose(header); }
+                    // Full ReadVerified still checks the frozen hash before any first-use upload/publication.
+                    continue;
+                }
                 using (SHA256 sha = FastHash.Create())
                 using (FileStream stream = File.OpenRead(path))
                     if (!string.Equals(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", ""),

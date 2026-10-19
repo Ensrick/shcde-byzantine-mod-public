@@ -17,9 +17,10 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <DdsRuntimeSourceRoot Condition="'$(DdsRuntimeSourceRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</DdsRuntimeSourceRoot>
     <DdsArtScopeGuardSource Condition="'$(DdsArtScopeGuardSource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtScopeGuard.cs</DdsArtScopeGuardSource>
-    <DdsArtTimeCapabilitySource Condition="'$(DdsArtTimeCapabilitySource)' == ''">$(DdsRuntimeSourceRoot)/startup-art-20261012/DdsArtTimeCapability2142.cs</DdsArtTimeCapabilitySource>
+    <DdsArtTimeCapabilitySource Condition="'$(DdsArtTimeCapabilitySource)' == ''">$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/ArtTimeCapability.cs</DdsArtTimeCapabilitySource>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <HeraldryReferencePath Condition="'$(HeraldryReferencePath)' == ''">$(GameDir)\BepInEx\plugins\ByzantineTeamHeraldry\ByzantineTeamHeraldry.dll</HeraldryReferencePath>
     <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
     <ExtenderDir Condition="'$(ExtenderDir)' == ''">$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
     <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
@@ -64,14 +65,15 @@
     <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Noesis.NoesisGUI"><HintPath>$(ManagedDir)\Noesis.NoesisGUI.dll</HintPath><Private>false</Private></Reference>
     <!-- Team heraldry helper (b2764241): a plain reference, no [BepInDependency], as the installed graft. -->
-    <Reference Include="ByzantineTeamHeraldry"><HintPath>$(GameDir)\BepInEx\plugins\ByzantineTeamHeraldry\ByzantineTeamHeraldry.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ByzantineTeamHeraldry"><HintPath>$(HeraldryReferencePath)</HintPath><Private>false</Private></Reference>
   </ItemGroup>
   <Target Name="CheckGameReferences" BeforeTargets="BeforeBuild">
     <Error Condition="!Exists('$(ExtenderDir)\SHCDESE.dll')" Text="Script Extender not found: $(ExtenderDir)\SHCDESE.dll" />
     <Error Condition="!Exists('$(ManagedDir)\Assembly-CSharp.dll')" Text="Game assemblies not found: $(ManagedDir)" />
   </Target>
   <Target Name="ValidateDdsSourceInputs" BeforeTargets="CoreCompile">
-    <Error Condition="'$(DdsRuntimeSourceRoot)' == '' or '$(DdsArtScopeGuardSource)' == '' or '$(DdsArtTimeCapabilitySource)' == ''" Text="DDS runtime, scope guard and SE 2.14.2 time-capability source bindings are required." />
+    <Error Condition="!Exists('$(HeraldryReferencePath)')" Text="Heraldry reference not found: $(HeraldryReferencePath). Supply HeraldryReferencePath with the freshly built reviewed cohort helper." />
+    <Error Condition="'$(DdsRuntimeSourceRoot)' == '' or '$(DdsArtScopeGuardSource)' == '' or '$(DdsArtTimeCapabilitySource)' == ''" Text="DDS runtime, scope guard and exact reviewed time-capability source bindings are required." />
     <Error Condition="!Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsHeader.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/DdsTexture.cs') or !Exists('$(DdsRuntimeSourceRoot)/troop-dds-20261012/loader/ArtEvidence.cs') or !Exists('$(DdsRuntimeSourceRoot)/startup-hash-20261012/FastHash.cs')" Text="The DDS runtime source closure is incomplete." />
     <Error Condition="!Exists('$(DdsArtScopeGuardSource)') or !Exists('$(DdsArtTimeCapabilitySource)')" Text="Exact reviewed DDS scope/time sources are missing; no fallback is permitted." />
   </Target>

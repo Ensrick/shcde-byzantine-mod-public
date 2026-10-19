@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
-using System.Threading;
 using ByzantinePreview;
 using UnityEngine;
 using ByzantineTroopDds;
@@ -15,7 +14,6 @@ namespace ByzantineStartupArt
     // Its earlier complete-atlas/appearance package gates remain in their callers.
     internal static class DemandLoader
     {
-        private static int metadataNotices;
 
         public static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader,
             bool requireCompleteAlert = false, bool requireCompleteRest = false,
@@ -98,16 +96,10 @@ namespace ByzantineStartupArt
                         (entry.Alternate ? alternate : normal)[entry.Slot] = frame;
                     }
                     var art = new FileArt(unit, file, normal, alternate);
-                    if (Interlocked.Increment(ref metadataNotices) <= 16)
-                    {
-                        try
-                        {
-                            Console.WriteLine($"STARTUP_ART schema=2 format=dds counter_semantics=dds_owner_invocation_return_v1 stage=metadata owner=preview bank={file.Name} " +
-                                $"frames={frames.Count} pages={pages.Count} page_file_bytes={pageFileBytes} elapsed_ms={timer.ElapsedMilliseconds} resources=deferred");
-                        }
-                        catch { /* Diagnostics must not disable a verified art bank. */ }
-                    }
                     ArtScopeGuard.Complete(metadata, 0, 0);
+                    ArtScopeGuard.Dispose(metadata);
+                    metadata = null;
+                    ArtScopeGuard.Summary("metadata-published");
                     return art;
                 }
                 catch
@@ -160,23 +152,21 @@ namespace ByzantineStartupArt
 
         private static void ReadPage(string path, out int width, out int height, out string hash, out long length)
         {
-            using (FileStream stream = File.OpenRead(path))
+            TrustedPageIndex.PageIdentity page=TrustedPageIndex.Resolve(path);
+            ArtOperation operation=ArtScopeGuard.Begin("header-read",path);
+            try
             {
-                DdsInfo info;
-                ArtOperation header = ArtScopeGuard.Begin("header-read", path);
-                try
+                using(var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
                 {
-                    byte[] prefix = DdsHeader.ReadPrefix(stream);
-                    info = DdsHeader.Validate(prefix, stream.Length, path);
-                    ArtScopeGuard.Complete(header, prefix.LongLength, 0);
+                    byte[] prefix=DdsHeader.ReadPrefix(stream);
+                    DdsInfo info=DdsHeader.Validate(prefix,stream.Length,path);
+                    TrustedPageIndex.Dimensions(page,info.Width,info.Height);
+                    width=info.Width;height=info.Height;length=stream.Length;hash=page.Hash;
+                    ArtScopeGuard.Complete(operation,prefix.LongLength,0);
                 }
-                catch (Exception error) { ArtScopeGuard.Fail(header, error); throw; }
-                finally { ArtScopeGuard.Dispose(header); }
-                width = info.Width; height = info.Height;
-                length = stream.Length;
-                stream.Position = 0;
-                hash = ArtScopeGuard.HashStream(stream, path, length);
             }
+            catch(Exception error){ArtScopeGuard.Fail(operation,error);throw;}
+            finally{ArtScopeGuard.Dispose(operation);}
         }
     }
 }

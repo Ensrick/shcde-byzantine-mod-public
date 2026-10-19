@@ -370,6 +370,7 @@ internal sealed class ArtEvidenceIntegration
 
     private void Deferred(Action<bool,string> check)
     {
+        CentralPublicationTelemetry(check);
         Type loader=assembly.GetType(provider+(provider=="ByzantineUnits"?".UnitArtLoader":".PreviewArtLoader"),true),helper=assembly.GetType("ByzantineStartupArt.DeferredArt",true),frameType=assembly.GetType(provider+".FrameArt",true);
         string root=Path.Combine(output,"units","diagnostic-deferred");FixtureHost.WriteAtlas(root);
         object New()=>FixtureHost.Load(assembly,loader,root,provider);
@@ -511,6 +512,49 @@ internal sealed class ArtEvidenceIntegration
         FixtureHost.WriteAtlas(root);
         RunMany(()=>{art=New();FixtureHost.Get(First(art),"Sprite");Release(art);},check,"deferred");
         RunDiagnosticFaults(()=>{art=New();FixtureHost.Get(First(art),"Sprite");return art;},value=>Release(value),check,new FixtureSnapshot(2,7,1,2,0,10));
+    }
+
+    // Actual owning loader/getter calls with the existing controlled ArtEvidence sink.
+    // Record all three missing signals before the aggregate assertion so baseline
+    // RED cannot hide the second or third regression by stopping at the first.
+    private void CentralPublicationTelemetry(Action<bool,string> check)
+    {
+        Type loader=assembly.GetType(provider+(provider=="ByzantineUnits"?".UnitArtLoader":".PreviewArtLoader"),true),
+            helper=assembly.GetType("ByzantineStartupArt.DeferredArt",true),frameType=assembly.GetType(provider+".FrameArt",true);
+        string root=Path.Combine(output,"units","diagnostic-deferred");
+        object New()=>FixtureHost.Load(assembly,loader,root,provider);
+        object First(object value)=>((Array)FixtureHost.Get(value,"Normal")).GetValue(0);
+        void Release(object value)=>FixtureHost.Release(assembly,value,helper,frameType,provider);
+        Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);object art=New();
+        var metadata=lines.Select(Parse).Where(row=>row.GetValueOrDefault("event")=="art-summary"&&
+            row.GetValueOrDefault("context")=="metadata-published;guard_faults=0;guard_unreported=0").ToArray();
+        bool metadataSignal=metadata.Length==1&&metadata[0]["started"]==metadata[0]["completed"]&&
+            Stat("Started")==Stat("Completed")&&evidence.GetField("current",Members).GetValue(null)==null&&
+            FixtureUnity.Snapshot()==new FixtureSnapshot(0,0,0,0,0,0);
+        FixtureHost.Get(First(art),"Sprite");
+        string pageLabel=provider+"_Fixture_body_fixture_page0";
+        var ready=lines.Select(Parse).Where(row=>row.GetValueOrDefault("event")=="art-summary"&&
+            row.GetValueOrDefault("context")=="page-published/"+pageLabel+"/"+root+";guard_faults=0;guard_unreported=0").ToArray();
+        bool readySignal=ready.Length==1&&ready[0]["started"]==ready[0]["completed"]&&
+            Stat("Started")==Stat("Completed")&&evidence.GetField("current",Members).GetValue(null)==null&&
+            deferredPublications.Count==1&&deferredPublications[0]&&FixtureUnity.Snapshot()==new FixtureSnapshot(2,7,1,2,0,10);
+        Release(art);SaveSection("central-publication-success");
+        Session(true);FixtureUnity.Reset();FixtureHost.WriteAtlas(root);art=New();object first=First(art);
+        File.Move(Path.Combine(root,"page0_m.dds"),Path.Combine(root,"missing.dds"),true);
+        Exception original=Error(()=>FixtureHost.Get(first,"Sprite"));int records=Records().Length;
+        var failure=Records().Where(row=>row["stage"]=="failure-notice/mask").ToArray();
+        bool failureSignal=failure.Length==1&&failure[0]["result"]=="failed"&&failure[0]["asset"]==pageLabel&&
+            original is FileNotFoundException&&failure[0]["reason"]==original.GetType().Name+": "+original.Message&&
+            Stat("Started")==Stat("Completed")&&evidence.GetField("current",Members).GetValue(null)==null&&FixtureUnity.Snapshot().Live==0&&
+            ReferenceEquals(original,Error(()=>FixtureHost.Get(first,"Sprite")))&&Records().Length==records;
+        Release(art);SaveSection("central-publication-failure");FixtureHost.WriteAtlas(root);
+        var controls=new[]{new {name="metadata-published",passed=metadataSignal},new {name="page-published",passed=readySignal},new {name="failure-notice/mask",passed=failureSignal}};
+        File.WriteAllText(Path.Combine(output,"central-publication-controls.json"),JsonSerializer.Serialize(new {
+            schema="owning_actual_central_publication_controls/1",provider,controls,metadata,ready,failure,
+            finalSnapshot=FixtureUnity.Snapshot(),originalException=original?.GetType().FullName,
+            originalExceptionMessage=original?.Message,scopeClosed=evidence.GetField("current",Members).GetValue(null)==null,
+            started=Stat("Started"),completed=Stat("Completed")},new JsonSerializerOptions{WriteIndented=true})+"\n");
+        check(controls.All(control=>control.passed),"telemetry/actual_metadata_page_and_failure_records_preserve_publication_closed_scopes_and_original_failure");
     }
 
     private void Border(Action<bool,string> check)

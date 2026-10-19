@@ -35,7 +35,7 @@ namespace ByzantineTeamHeraldry
             try
             {
                 string result;
-                using (var sha = SHA256.Create())
+                using (var sha = ByzantineStartupHash.FastHash.Create())
                     result = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
                 ArtScopeGuard.Complete(operation, ArtScopeGuard.Bytes(bytes), 0);
                 return result;
