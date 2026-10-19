@@ -43,8 +43,11 @@ behavior. The SDK C# alone likewise does not establish installed ED3B4AF6 public
 metadata or native SE 577f9aab execution. Join their existing exact provenance
 before treating a source correction as a current runtime correction.
 
-The smallest next step is an owner-led source-port/provenance reconciliation,
-then an extension of the existing recruitment session with explicit validated
+The [recorded original Garrison input set has now been recovered](../garrison-source-recovery-20261019/REPORT.md): 27/27 hashes match the existing backup, including all 19 production C# files and the project. The original Sentinel 60+bow bill is explained by the later committed R78 change to 20+bow+leather. Missing original source is therefore not the current obstacle; a complete current C# port/rebuild is still unqualified.
+
+The next step is an owner-controlled port of that recovered baseline plus its
+recorded API, offer, quiet-UI and diagnostic deltas, followed by an extension of
+the existing recruitment session with explicit validated
 owner/origin, owner-specific effective quote and readiness, caller order ID,
 and typed exact-provider acknowledgement plus queryable outcome. Repeated
 orders must return the same outcome without another payment or variant draw.

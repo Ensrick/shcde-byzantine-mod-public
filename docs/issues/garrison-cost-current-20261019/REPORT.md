@@ -20,6 +20,8 @@ The current Garrison DLL matches the preserved installation receipt for commit `
 
 The sibling `stronghold-static-preview` directory is not a Git repository. Its source still says Sentinel 60 plus bow and uses an earlier API route. It is not the source authority for the installed costs and must not drive a current rebuild or price change. A future full-source Garrison release needs an explicit owner-controlled port from the installed behavior and a protected-method comparison; the diagnostic transform receipt alone does not establish that port.
 
+Recovery follow-up, 2026-10-19: [all 27 recorded original Garrison inputs were found](../garrison-source-recovery-20261019/REPORT.md) in the existing `garrison-native-ui-20261004-171753` backup, including all 19 production C# files and the project. Six check files are relocated, with exact hashes retained. Sentinel 60+bow is the original baseline bill; the committed R78 transform produces the installed 20+bow+leather bill. This corrects the historical missing-original-source claim. A current full-source SDK port and protected-method/build comparison remain unperformed.
+
 The selected maintained SDK, Units contract/receipt, and Preview receipt sources were HEAD/index equivalent and matched working bytes after CRLF normalization. The selected actual bodies agree with their cost-related branches. This is a source-linked inspection, not a fresh compilation or proof that every method in those assemblies came from the current source. The old broad `installed.json` records are not current-DLL provenance and were left intact.
 
 ## Current enum values and remaining native limits
