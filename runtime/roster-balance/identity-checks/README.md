@@ -11,11 +11,12 @@ The adapter keeps current owner-reference/readiness checks and resolves Preview
 owners first. Its Units reader is closed once over the separate owner's runtime
 reference type. It calls a closed five-parameter delegate and two open getter
 delegates using fresh local outputs. It does not cache identities or replace the
-existing key/loadout composition and profile lookup. Reflection is retained for
-the readiness getter and one-time binding.
+existing key/loadout composition and profile lookup. Readiness uses a constructor-bound Boolean delegate which still polls the owner
+on every call. Reflection remains for owner-field reference checks and one-time
+binding.
 
-The 41 earlier cases remain unchanged. The extended suite has 61 .NET cases,
-including its allocation requirement, or 60 semantic cases on Mono. New controls
+The earlier controls remain unchanged. The current suite has 70 .NET cases,
+including two allocation requirements, or 68 semantic cases on Mono. New controls
 cover seven malformed Units contracts, a private nested output type/private
 getters, exact getter gating/order, target/getter exceptions, Units reentrancy
 and changed records. All four reader outputs must have exact `out` metadata;
@@ -23,7 +24,7 @@ ref-only outputs are deliberately refused before binding. Variants must be
 reference types and their string properties must have readable, nonindexed
 instance getters. These stricter malformed-ABI refusals are intentional.
 
-The private actual-source pair passed all 61 .NET controls. Its old source failed
+The earlier Units-reader pair passed all 61 .NET controls. Its old source failed
 the seven new malformed-ABI refusals and the allocation requirement. At 100,000
 warmed Units misses, allocation changed from 28,000,832 to 2,400,000 bytes. The
 unchanged Preview-hit/readiness residual was also 2,400,000 bytes. Each .NET run's
@@ -57,3 +58,27 @@ project links, captured Csc inputs and both build binlogs. It repeated neither
 the baseline nor Mono. Do not add another process framework or download a
 replacement runtime. P-12/PERF-02 remain open for their other requirements and
 author in-game acceptance.
+
+
+The subsequent readiness correction replaces only the reflected Boolean return
+with a once-bound `Func<bool>` and exact getter guards. Owner-reference checks,
+their order, live polling and catch-to-false behavior remain. Indexed/write-only
+readiness properties are deliberately refused at construction. Eight added
+semantic controls prove repeated live changes, all three owner replacement and
+restoration paths, target failures, a private getter and malformed contracts.
+The causal Ready-only allocation requirement is additional to the existing
+Units-versus-Preview comparison.
+
+One private old-ad5/new pair passed all 70 candidate .NET controls; old source
+failed the two intentional getter refusals and the causal allocation requirement.
+At 100,000 direct Ready polls, both versions invoked the actual controlled getter
+100,000 times, while allocations changed from 2,400,000 to zero bytes. The three
+measured Resolve paths (Hoplite hit, Border hit and Units miss) also changed from
+2,400,000 to zero; the positive control remained 155,648. This is a bounded .NET
+adapter result, not a promise for every successful loadout/string composition.
+The exact same emitted candidate passed 68 Mono semantic controls. Mono's
+positive allocation control still returned zero, so its allocation meter remains
+unavailable. No new live/game/FPS result is implied. The earlier `ad5c5cff` SDK
+port predates this readiness change; the changed committed sources require their
+own project qualification after admission. No SDK, baseline or Mono proof is
+silently relabeled or replaced.

@@ -163,3 +163,26 @@ Private actual readback fc1d6cf1 and independent review 910d8408 bind the exact
 50f64881 adapter and controlled-owner source. Source admission does not activate
 the protected installed Roster DLL. Versioned production release, real native
 identity/stat flow, Unity frame time and author acceptance remain separate.
+## 2026-10-19 UTC: readiness Boolean allocation
+
+The readiness correction binds the exact owner's Boolean getter once
+to Func<bool>. All three owner-reference checks, their order, current readiness
+polling and catch-to-false behavior remain; identity readers/mapping and native
+state are unchanged. Indexed/write-only getters now fail closed at construction.
+This is an intentional malformed-ABI refusal matching the actual owner contract.
+
+One actual private pair retains the prior suite and adds live getter counts,
+owner replacement/restoration, failures, private getter and malformed controls.
+The old ad5 source has three expected failures; candidate passes 70 .NET cases.
+The causal Ready-only100k loop invokes the getter100k times on each side while
+allocation changes2,400,000 to0B. All three measured100k Resolve paths also change
+2,400,000 to0B, with valid155,648B positive controls. Same emitted candidate
+passes68 semantic checks on copied Mono; its zero positive allocation control
+makes that meter unavailable. No Mono/game/FPS saving is claimed.
+
+Six commands close under the existing contained runner in41.821s, with stable
+source/compiler/runtime bookends, actual typed handle closes and empty owned
+Job. This is direct-Csc/controlled-owner qualification. Earlier ad5 SDK61 port
+remains intact; the changed committed sources still need their own project port.
+Protected installed Roster, stats, movement, game/native/Unity acceptance and
+P-12/PERF-02 remain unchanged/open.

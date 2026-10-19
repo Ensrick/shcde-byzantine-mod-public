@@ -15,10 +15,11 @@ public static class RosterOwnerFixture
     private static bool nested;
     private static bool unitsNested, trackLabels;
     private static string labels;
+    private static int readyCalls;
     public static void Reset()
     {
         PreviewFields.Set(0, new PreviewOwner(0)); PreviewFields.Set(1, new PreviewOwner(1)); UnitsFields.Set(new UnitsOwner());
-        ClearCalls(); Array.Clear(throwing, 0, 3); hopCallback = unitsCallback = null; nested = unitsNested = trackLabels = false; labels = "";
+        ClearCalls(); Array.Clear(throwing, 0, 3); hopCallback = unitsCallback = null; nested = unitsNested = trackLabels = false; labels = ""; readyCalls = 0;
         ControlledVariant.ThrowKey = ControlledVariant.ThrowLoadout = false;
     }
     public static object Owner(int kind) => kind == 2 ? UnitsFields.Current : PreviewFields.Get(kind);
@@ -37,6 +38,9 @@ public static class RosterOwnerFixture
     public static void OnUnitsRead(Action callback) { unitsCallback = callback; }
     public static void CaptureLabels() { trackLabels = true; labels = ""; }
     public static string Labels => labels;
+    public static int ReadyCalls => readyCalls;
+    public static void ClearReadyCalls() { readyCalls = 0; }
+    internal static void ReadReady() { readyCalls++; }
     internal static void LabelRead(char label) { if (trackLabels) labels += label; }
     public static void PrivateRecord(int slot, int global, string key, string loadout)
     { var owner = new PrivateGetterOwner(); owner.Set(slot, global, key, loadout); Activate(2, owner); }
@@ -52,6 +56,8 @@ public static class RosterOwnerFixture
             case "value-variant": owner = new UnitsValueVariant(); break;
             case "write-only": owner = new UnitsWriteOnly(); break;
             case "indexed": owner = new UnitsIndexed(); break;
+            case "ready-indexed": owner = new UnitsIndexedReady(); break;
+            case "ready-write-only": owner = new UnitsWriteOnlyReady(); break;
             default: throw new ArgumentException(shape);
         }
         Activate(2, owner);
@@ -127,7 +133,7 @@ public static class RosterOwnerFixture
         private int slot, global;
         private PrivateVariant variant;
         internal void Set(int id, int g, string key, string loadout) { slot = id; global = g; variant = new PrivateVariant(key, loadout); }
-        private bool IsReady => true;
+        private bool IsReady { get { ReadReady(); return true; } }
         private bool TryReadTag(int id, out int g, out PrivateVariant v, out int state, out int facing)
         { Read(2); g = global; v = id == slot ? variant : null; state = 101; facing = 0; return id == slot; }
         private sealed class PrivateVariant
@@ -188,6 +194,19 @@ public static class RosterOwnerFixture
         private bool TryReadTag(int slot, out int global, out IndexedVariant variant, out int state, out int facing)
         { global = 0; variant = null; state = 0; facing = 0; return false; }
     }
+    private sealed class UnitsIndexedReady
+    {
+        [System.Runtime.CompilerServices.IndexerName("IsReady")]
+        public bool this[int index] => true;
+        private bool TryReadTag(int slot, out int global, out ControlledVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
+    private sealed class UnitsWriteOnlyReady
+    {
+        private bool IsReady { set { } }
+        private bool TryReadTag(int slot, out int global, out ControlledVariant variant, out int state, out int facing)
+        { global = 0; variant = null; state = 0; facing = 0; return false; }
+    }
 }
 
 internal sealed class PreviewOwner
@@ -217,7 +236,7 @@ internal sealed class UnitsOwner
     private struct Data { internal int Global; internal ControlledVariant Variant; internal bool Success; }
     private readonly Dictionary<int, Data> rows = new Dictionary<int, Data>();
     internal bool Ready = true, ThrowReady;
-    internal bool IsReady { get { if (ThrowReady) throw new InvalidOperationException("controlled Ready getter"); return Ready; } }
+    internal bool IsReady { get { RosterOwnerFixture.ReadReady(); if (ThrowReady) throw new InvalidOperationException("controlled Ready getter"); return Ready; } }
     internal void Set(int slot, int global, ControlledVariant variant, bool success)
     { rows[slot] = new Data { Global = global, Variant = variant, Success = success }; }
     internal bool TryReadTag(int slot, out int global, out ControlledVariant variant, out int state, out int facing)

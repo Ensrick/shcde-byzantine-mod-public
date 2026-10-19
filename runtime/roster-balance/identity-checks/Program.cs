@@ -24,6 +24,7 @@ public static class RosterIdentityChecks
     private static readonly List<string> failures = new List<string>();
     private static string sink;
     private static object allocationSink;
+    private static bool readySink;
     private static void Need(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
     private static void Check(string name, Action run)
     { checks++; try { run(); } catch (Exception error) { failures.Add(name + ": " + error.GetType().Name + ": " + error.Message); } }
@@ -105,6 +106,20 @@ public static class RosterIdentityChecks
         Check("Units reentrant independent outputs", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null); F.UnitRecord(8, 108, "byzantine:varangian", "sword_shield"); string inner = null; F.OnUnitsRead(() => inner = r.Resolve(8, 108)); Need(r.Resolve(7, 107) == "byzantine:vanguard" && inner == "byzantine:varangian:sword_shield" && F.Calls(2) == 2, "Units reentrant outputs changed"); });
         Check("Units identity not cached", () => { var r = Fresh(); F.UnitRecord(7, 107, "byzantine:vanguard", null); Need(r.Resolve(7, 107) == "byzantine:vanguard", "Initial Units identity missing"); F.UnitRecord(7, 999, "byzantine:vanguard", null); Need(r.Resolve(7, 107) == null && F.Calls(2) == 2, "Old Units identity cached"); });
 
+        Check("Ready live toggles each poll", () => { var r = Fresh(); F.ClearReadyCalls(); Need(r.Ready && F.ReadyCalls == 1, "Initial Ready poll"); F.Ready(false); Need(!r.Ready && F.ReadyCalls == 2, "False state was cached"); F.Ready(true); Need(r.Ready && F.ReadyCalls == 3, "True state was cached"); F.Ready(false); Need(!r.Ready && F.ReadyCalls == 4, "Later false was cached"); NoCalls(); });
+        for (int kind = 0; kind < 3; kind++)
+        {
+            int selected = kind;
+            Check("Ready owner short circuit and restoration " + kind, () => { var r = Fresh(); F.Ready(false); object original = F.Owner(selected); F.ClearReadyCalls(); F.Replace(selected); Need(!r.Ready && F.ReadyCalls == 0, "Replaced owner called captured getter"); F.Activate(selected, original); Need(!r.Ready && F.ReadyCalls == 1, "Restored owner ignored live false"); F.Ready(true); Need(r.Ready && F.ReadyCalls == 2, "Restored owner did not poll again"); NoCalls(); });
+        }
+        Check("Ready target failure polls once and closes", () => { var r = Fresh(); F.ThrowReady(true); F.ClearReadyCalls(); Need(!r.Ready && F.ReadyCalls == 1, "Throwing Ready count changed"); Need(r.Resolve(7, 107) == null && F.ReadyCalls == 2, "Resolve did not poll failing getter once"); NoCalls(); });
+        Check("Private Ready getter polls without caching", () => { F.Reset(); F.PrivateRecord(7, 107, "byzantine:vanguard", null); var r = Bind(); F.ClearReadyCalls(); Need(r.Ready && F.ReadyCalls == 1, "Private Ready poll failed"); Need(r.Resolve(7, 107) == "byzantine:vanguard" && F.ReadyCalls == 2, "Private Ready was cached"); });
+        foreach (string shape in new[] { "ready-indexed", "ready-write-only" })
+        {
+            string selected = shape;
+            Check("Ready ABI " + shape + " refused", () => { F.Reset(); F.MalformedUnits(selected); Refuses<MissingMemberException>(() => Bind()); });
+        }
+
         var metrics = new StringBuilder();
         long previewBytes = -1, unitsBytes = -1;
         for (int scenario = 0; scenario < 3; scenario++)
@@ -124,6 +139,14 @@ public static class RosterIdentityChecks
             if (metrics.Length != 0) metrics.Append(',');
             metrics.Append("{\"label\":").Append(Quote(label)).Append(",\"calls\":100000,\"bytes\":").Append(bytes.ToString(CultureInfo.InvariantCulture)).Append('}');
         }
+        var readiness = Fresh();
+        for (int n = 0; n < 1024; n++) readySink = readiness.Ready;
+        F.ClearReadyCalls();
+        long readyBefore = GC.GetAllocatedBytesForCurrentThread();
+        for (int n = 0; n < 100000; n++) readySink = readiness.Ready;
+        long readyBytes = GC.GetAllocatedBytesForCurrentThread() - readyBefore;
+        Need(readySink && F.ReadyCalls == 100000, "Repeated Ready polls/result changed");
+        NoCalls();
         long meterBefore = GC.GetAllocatedBytesForCurrentThread();
         for (int n = 0; n < 1024; n++) allocationSink = new byte[128];
         long allocationControlBytes = GC.GetAllocatedBytesForCurrentThread() - meterBefore;
@@ -131,6 +154,7 @@ public static class RosterIdentityChecks
         bool meterAvailable = allocationControlBytes >= 1024L * 128;
         bool realMono = Type.GetType("Mono.Runtime") != null;
         if (!realMono) Check("Units miss near Preview allocation", () => Need(meterAvailable && unitsBytes <= previewBytes + 16384, "Units fallback still allocates beyond Ready residual"));
+        if (!realMono) Check("Ready-only near zero allocation", () => Need(meterAvailable && readyBytes <= 16384, "Ready getter still boxes each poll"));
         var assemblies = new StringBuilder();
         foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
@@ -140,6 +164,6 @@ public static class RosterIdentityChecks
         }
         var errors = new StringBuilder();
         foreach (string failure in failures) { if (errors.Length != 0) errors.Append(','); errors.Append(Quote(failure)); }
-        return "{\"passed\":" + (failures.Count == 0 ? "true" : "false") + ",\"real_mono\":" + (realMono ? "true" : "false") + ",\"checks\":" + checks + ",\"failures\":[" + errors + "],\"allocations\":[" + metrics + "],\"allocationCounter\":{\"available\":" + (meterAvailable ? "true" : "false") + ",\"positiveControlBytes\":" + allocationControlBytes.ToString(CultureInfo.InvariantCulture) + ",\"controlObjects\":1024,\"payloadBytesEach\":128},\"assemblies\":[" + assemblies + "],\"nativeOrGameExecuted\":false,\"scope\":\"actual adapter; separate controlled owners and explicit StatProfile label boundary; NET allocations and same-source Mono semantics\"}";
+        return "{\"passed\":" + (failures.Count == 0 ? "true" : "false") + ",\"real_mono\":" + (realMono ? "true" : "false") + ",\"checks\":" + checks + ",\"failures\":[" + errors + "],\"allocations\":[" + metrics + "],\"readyAllocation\":{\"calls\":100000,\"getterCalls\":" + F.ReadyCalls + ",\"bytes\":" + readyBytes.ToString(CultureInfo.InvariantCulture) + "},\"allocationCounter\":{\"available\":" + (meterAvailable ? "true" : "false") + ",\"positiveControlBytes\":" + allocationControlBytes.ToString(CultureInfo.InvariantCulture) + ",\"controlObjects\":1024,\"payloadBytesEach\":128},\"assemblies\":[" + assemblies + "],\"nativeOrGameExecuted\":false,\"scope\":\"actual adapter; separate controlled owners and explicit StatProfile label boundary; NET allocations and same-source Mono semantics\"}";
     }
 }

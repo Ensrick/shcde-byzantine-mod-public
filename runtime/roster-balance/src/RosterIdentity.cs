@@ -13,7 +13,7 @@ namespace ByzantineStats
         private delegate void PreviewRead(int slot, out int global, out bool exact);
         private readonly PreviewRead hopRead, riderRead;
         private readonly IUnitsReader unitsRead;
-        private readonly PropertyInfo unitsReady;
+        private readonly Func<bool> unitsReady;
 
         internal RosterIdentity(Type previewType, Type unitsType)
         {
@@ -34,8 +34,13 @@ namespace ByzantineStats
             if (variant == null || variant.IsValueType || variant.IsPointer || variant.IsByRef || variant.ContainsGenericParameters)
                 throw new MissingMethodException("UnitPlacement.TryReadTag reference variant ABI changed.");
             MethodInfo key = LabelGetter(variant, "Key"), loadout = LabelGetter(variant, "Loadout");
-            unitsReady = units.GetType().GetProperty("IsReady", Instance);
-            if (unitsReady?.PropertyType != typeof(bool)) throw new MissingMemberException("Exact unit identity ABI changed.");
+            PropertyInfo ready = units.GetType().GetProperty("IsReady", Instance);
+            MethodInfo readyGetter = ready?.GetGetMethod(true);
+            if (ready?.PropertyType != typeof(bool) || ready.GetIndexParameters().Length != 0 ||
+                readyGetter == null || readyGetter.IsStatic || readyGetter.ContainsGenericParameters ||
+                readyGetter.ReturnType != typeof(bool) || readyGetter.GetParameters().Length != 0)
+                throw new MissingMemberException("Exact unit readiness getter ABI changed.");
+            unitsReady = (Func<bool>)Delegate.CreateDelegate(typeof(Func<bool>), units, readyGetter);
             // The variant type belongs to the separate owner assembly. Close this
             // small typed reader once; never share mutable per-call argument arrays.
             try
@@ -110,7 +115,7 @@ namespace ByzantineStats
             {
                 try { return ReferenceEquals(hopField.GetValue(null), hop) &&
                     ReferenceEquals(riderField.GetValue(null), rider) &&
-                    ReferenceEquals(unitsField.GetValue(null), units) && (bool)unitsReady.GetValue(units); }
+                    ReferenceEquals(unitsField.GetValue(null), units) && unitsReady(); }
                 catch { return false; }
             }
         }
