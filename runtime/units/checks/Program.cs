@@ -31,6 +31,17 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--sprite-log-keys-only")
+        {
+            SpriteLogChecks.Result result = SpriteLogChecks.Check(Report);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                schema = "units-sprite-log-key-checks/1", rawExit = failures == 0 ? 0 : 1,
+                totalCases = result.TotalCases, failedNames = result.FailedNames,
+                observations = result.Observations,
+                scope = "Actual managed sprite log state only; no Unity hook/native/render/full SDK/installed/game-performance acceptance"
+            }));
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length == 1 && args[0] == "--missing-slot-logs-only")
         {
             MissingSlotLogChecks.Result result = MissingSlotLogChecks.Check(Report);
@@ -95,6 +106,7 @@ internal static class Program
         CheckIdentities();
         CheckSlotRemap();
         MissingSlotLogChecks.Check(Report);
+        SpriteLogChecks.Check(Report);
         SentinelSlotChecks.Check(Report);
         SentinelGameplayChecks.Check(Report);
         FireSiphonerAnimationChecks.Check(Report);

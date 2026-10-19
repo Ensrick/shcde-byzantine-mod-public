@@ -41,6 +41,8 @@ namespace ByzantineUnits
         private static VariantArt[] vanguardShields;
         private static VariantArt VanguardArt(VariantArt fallback, int global) => vanguardShields == null || global <= 0 ? fallback : vanguardShields[placement.VanguardShieldFor(global)];
         private static readonly bool[] coveredFile = new bool[1024];
+        private static readonly SpriteLogState spriteLogs =
+            new SpriteLogState(UnitCatalog.Variants.Length, coveredFile.Length);
         private static readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private static readonly Dictionary<SpriteRenderer, Binding> bindings =
             new Dictionary<SpriteRenderer, Binding>(RendererReferenceComparer.Instance);
@@ -685,11 +687,11 @@ namespace ByzantineUnits
                     return;
                 }
                 if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" && variant.Key != "byzantine:sentinel" &&
-                    artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                    artSlot != slot && spriteLogs.FirstRemap(variant.Index, slot - artSlot))
                     log.LogInfo($"{variant.DisplayName}: " + SlotRemap.Describe(file, aiState) +
                         $" request for {variant.File.Name} slot {slot} " +
                         $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
-                if (idleClip && loggedOnce.Add($"clip:{variant.Index}:{binding.Idle.Clip}"))
+                if (idleClip && spriteLogs.FirstClip(variant.Index, binding.Idle.Clip))
                 {
                     IdleClip clip = variant.IdleClips[binding.Idle.Clip];
                     log.LogInfo($"{variant.DisplayName}: first relaxed idle clip '{clip.Name}' drawn over {variant.File.Name} " +
@@ -700,7 +702,7 @@ namespace ByzantineUnits
                     Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file, slot, alternateFrame);
                     if (!ReferenceEquals(renderer.sprite, stock))
                     {
-                        if (loggedOnce.Add($"conflict:{file}"))
+                        if (spriteLogs.FirstConflict(file))
                             log.LogWarning($"{variant.DisplayName}: another mod already changed a {variant.File.Name} sprite; that result is left alone.");
                         return;
                     }
@@ -743,7 +745,7 @@ namespace ByzantineUnits
                         log.LogInfo($"{diagnosticKey}: first managed frame assigned (global {global}, nativeAI {nativeState}, effectiveAI {aiState}, native {slot}, art {artSlot}, direction {facing}, targetAlive {sentinelTargetForDiagnostic}); native cadence unchanged. Author game acceptance pending.");
                     }
                 }
-                if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
+                if (spriteLogs.FirstApplied(variant.Index, ghost))
                     log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
                         $"({variant.File.Name} native slot {slot}, art slot {artSlot}{(ghost ? ", editor cursor idle" : "")}).");
             }

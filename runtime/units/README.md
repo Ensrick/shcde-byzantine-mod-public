@@ -493,3 +493,12 @@ dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --missing-slot-lo
 ```
 
 This early focused mode runs 17 managed checks without reading art or starting game/native/Unity work. It covers per-variant isolation, distinct-slot deduplication, the fortieth-detail closing notice and frozen capped streams. The machine-readable `units-missing-slot-log-checks/1` summary includes two warmed 100,000-call loops that must allocate zero bytes. The maintained project retains its NativeUnity reference and exact Core/Shared runtime dependencies; this mode does not verify rendering, installation or native performance.
+## Focused sprite diagnostic key checks
+
+After building the existing UnitsChecks project, run:
+
+```powershell
+dotnet runtime/units/checks/bin/Release/net9.0/UnitsChecks.dll --sprite-log-keys-only
+```
+
+This early mode runs 21 managed checks for the actual typed `SpriteLogState` helper: variant/category isolation, full signed numeric keys, first-observation behavior and warmed duplicate loops. Applied, remap, clip and conflict loops each reject 100,000 duplicate observations with zero allocated bytes. A separate positive allocation control must report a bounded value above zero; its byte size is not fixed by the oracle. The summary schema is `units-sprite-log-key-checks/1`. No art, native hooks or Unity rendering is executed. These checks preserve the maintained project's Core/Shared runtime dependencies and do not establish in-game performance or installation.
