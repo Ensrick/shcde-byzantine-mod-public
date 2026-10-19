@@ -1,0 +1,263 @@
+{
+  "schema": "c1_release_metadata_bindings/1",
+  "state": "SOURCE_ARTIFACTS_ONLY_NOT_DEPLOYMENT_READY",
+  "purpose": "Four exact release metadata artifacts; Version-only projections of preserved installed JSON bytes, separately sourced from the qualified DLLs.",
+  "origins": {
+    "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+    "executingToolCommit": "ef654532832d701efb1b41d78765a6fdaf38fb16",
+    "qualifiedRecipeCommit": "db6ac17581428efac17ae38ae9690d2c8b7e4a20",
+    "packagingOnlyBorderTemplateCorrectionCommit": "248bb0fee2c109d96deab5b96a84aebff534e2fd",
+    "metadataArtifactCommit": "Bind the commit containing these four exact artifacts externally; no compiler or context origin is retargeted."
+  },
+  "actualInventoryProofRoot": "_work/bc7-dds-20261012",
+  "bindings": [
+    {
+      "provider": "ByzantinePreview",
+      "GUID": "ByzantinePreview",
+      "metadataArtifact": {
+        "source": "runtime/troop-dds-20261012/release/metadata/c1-default-off-20261019/info/ByzantinePreview.info.json",
+        "sha256": "fdee82b3c5ed803b24ef0896d341a1dd96ca36d4fa20ed97069c00b143df07c5",
+        "bytes": 373
+      },
+      "target": "BepInEx/plugins/ByzantinePreview/info.json",
+      "installedMetadataPreimage": {
+        "target": "BepInEx/plugins/ByzantinePreview/info.json",
+        "sha256": "8d25baa0cd749b48db83dd36efdf88e4894eba90c915b9e3b7b048b66408b2b7",
+        "bytes": 373
+      },
+      "versionChange": {
+        "before": "0.1.10",
+        "after": "0.1.15",
+        "rawSpan": {
+          "offset": 343,
+          "oldAscii": "0.1.10",
+          "newAscii": "0.1.15"
+        }
+      },
+      "preservedParsedValues": {
+        "Manifest": 1,
+        "ManifestExplicit": true,
+        "AssetMode": 0,
+        "AssetModeExplicit": false,
+        "NetworkMode": 0,
+        "NetworkModeExplicit": false
+      },
+      "allNonVersionRawBytesPreserved": true,
+      "exactInverseToInstalledRawBytes": true,
+      "qualifiedDLL": {
+        "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+        "sha256": "6d904c3e4c730ae14e7e2978c81d9f962b91c1982909fc470ec5d38fe85e0daa",
+        "bytes": 349184,
+        "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+        "installedPreimageSHA256": "390233616e91c6125531ee60fbb16667805875e5e0790624b2665a52bf8c3928",
+        "installedPreimageBytes": 245760
+      },
+      "actualEmittedBepInPluginAttribute": "[instance [mscorlib]System.Void [BepInEx]BepInEx.BepInPlugin::.ctor([mscorlib]System.String,[mscorlib]System.String,[mscorlib]System.String)([mscorlib]System.String \"ByzantinePreview\", [mscorlib]System.String \"Byzantine animation preview\", [mscorlib]System.String \"0.1.15\")]",
+      "actualInventory": {
+        "source": "owning5-fullyheld-c1-1/pg2-preparation-1/preview/execution/output/INVENTORY.json",
+        "sha256": "45a36b964ecca8aff870c83d965cfa5920f915a943108cb3b005e7873a0ba72c",
+        "bytes": 4751694
+      }
+    },
+    {
+      "provider": "ByzantineUnits",
+      "GUID": "ByzantineUnits",
+      "metadataArtifact": {
+        "source": "runtime/troop-dds-20261012/release/metadata/c1-default-off-20261019/info/ByzantineUnits.info.json",
+        "sha256": "aed893b33a87c3efcf3ad8ee8d5221f20f5300d6d868ef1f26e4b294a5846f36",
+        "bytes": 454
+      },
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "installedMetadataPreimage": {
+        "target": "BepInEx/plugins/ByzantineUnits/info.json",
+        "sha256": "6d811e50489c2f375644db37c3b5025ada141fe188723bca7621b7f98949b3e2",
+        "bytes": 454
+      },
+      "versionChange": {
+        "before": "0.1.69",
+        "after": "0.1.74",
+        "rawSpan": {
+          "offset": 400,
+          "oldAscii": "0.1.69",
+          "newAscii": "0.1.74"
+        }
+      },
+      "preservedParsedValues": {
+        "Manifest": 1,
+        "ManifestExplicit": true,
+        "AssetMode": 0,
+        "AssetModeExplicit": false,
+        "NetworkMode": 0,
+        "NetworkModeExplicit": false
+      },
+      "allNonVersionRawBytesPreserved": true,
+      "exactInverseToInstalledRawBytes": true,
+      "qualifiedDLL": {
+        "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+        "sha256": "9a49091d9cd87de59951607d6dc7e0bb1cad28bae5ccd57813661fa9b216cb21",
+        "bytes": 406016,
+        "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+        "installedPreimageSHA256": "ee793d47f01f9df9ae3bbc2a388e86181fb126e4d34f01aa01b0561697375bc7",
+        "installedPreimageBytes": 406016
+      },
+      "actualEmittedBepInPluginAttribute": "[instance [mscorlib]System.Void [BepInEx]BepInEx.BepInPlugin::.ctor([mscorlib]System.String,[mscorlib]System.String,[mscorlib]System.String)([mscorlib]System.String \"ByzantineUnits\", [mscorlib]System.String \"Byzantine units\", [mscorlib]System.String \"0.1.74\")]",
+      "actualInventory": {
+        "source": "owning5-fullyheld-c1-1/pg2-preparation-1/units/execution/output/INVENTORY.json",
+        "sha256": "8ea68f63f7fa91bb4eff901728d859fb9483e8c39d66f7e3859b4af106f274b4",
+        "bytes": 6518257
+      }
+    },
+    {
+      "provider": "ByzantineIconBearerController",
+      "GUID": "ByzantineIconBearerController",
+      "metadataArtifact": {
+        "source": "runtime/troop-dds-20261012/release/metadata/c1-default-off-20261019/info/ByzantineIconBearerController.info.json",
+        "sha256": "96a172246994eec7446de86058c9d92bf1cfeead42644200f0895fd514a4dcd4",
+        "bytes": 384
+      },
+      "target": "BepInEx/plugins/ByzantineIconBearerController/info.json",
+      "installedMetadataPreimage": {
+        "target": "BepInEx/plugins/ByzantineIconBearerController/info.json",
+        "sha256": "575d061e01afc3a85a0afb2a18d19dd27ee6aacc42c2d5c5aeb33d8aee28c106",
+        "bytes": 383
+      },
+      "versionChange": {
+        "before": "0.1.8",
+        "after": "0.1.11",
+        "rawSpan": {
+          "offset": 354,
+          "oldAscii": "0.1.8",
+          "newAscii": "0.1.11"
+        }
+      },
+      "preservedParsedValues": {
+        "Manifest": 1,
+        "ManifestExplicit": true,
+        "AssetMode": 0,
+        "AssetModeExplicit": false,
+        "NetworkMode": 0,
+        "NetworkModeExplicit": false
+      },
+      "allNonVersionRawBytesPreserved": true,
+      "exactInverseToInstalledRawBytes": true,
+      "qualifiedDLL": {
+        "target": "BepInEx/plugins/ByzantineIconBearerController/ByzantineIconBearerController.dll",
+        "sha256": "7a5fd1c1c1fc1b5c31e392b2ce2a705f3c268de895800fd23a5e894ea79131d3",
+        "bytes": 91136,
+        "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+        "installedPreimageSHA256": "070219208beac577e934f2a715a609f135b5130a6482553f660bc0823d854d05",
+        "installedPreimageBytes": 92672
+      },
+      "actualEmittedBepInPluginAttribute": "[instance [mscorlib]System.Void [BepInEx]BepInEx.BepInPlugin::.ctor([mscorlib]System.String,[mscorlib]System.String,[mscorlib]System.String)([mscorlib]System.String \"ByzantineIconBearerController\", [mscorlib]System.String \"Byzantine Icon Bearer controller\", [mscorlib]System.String \"0.1.11\")]",
+      "actualInventory": {
+        "source": "owning5-fullyheld-c1-1/pg2-preparation-1/icon/execution/output/INVENTORY.json",
+        "sha256": "818872a97f8faf1e9b1de0522d872254747ac740e60fac656cc4a365593a0a62",
+        "bytes": 1468278
+      }
+    },
+    {
+      "provider": "ByzantineBorderRiderActions",
+      "GUID": "ByzantineBorderRiderActions",
+      "metadataArtifact": {
+        "source": "runtime/troop-dds-20261012/release/metadata/c1-default-off-20261019/info/ByzantineBorderRiderActions.info.json",
+        "sha256": "07d02a54162a98662af39ece3cb49a8362faabd1f518a25115aa4f3086a5e4c1",
+        "bytes": 193
+      },
+      "target": "BepInEx/plugins/ByzantineBorderRiderActions/info.json",
+      "installedMetadataPreimage": {
+        "target": "BepInEx/plugins/ByzantineBorderRiderActions/info.json",
+        "sha256": "4c5f678536cd728200327442b7d68e8fd0b1ab76140dd23cc9aabaadbb39e627",
+        "bytes": 193
+      },
+      "versionChange": {
+        "before": "0.1.1",
+        "after": "0.1.4",
+        "rawSpan": {
+          "offset": 88,
+          "oldAscii": "0.1.1",
+          "newAscii": "0.1.4"
+        }
+      },
+      "preservedParsedValues": {
+        "Manifest": 0,
+        "ManifestExplicit": false,
+        "AssetMode": 0,
+        "AssetModeExplicit": false,
+        "NetworkMode": 0,
+        "NetworkModeExplicit": false
+      },
+      "allNonVersionRawBytesPreserved": true,
+      "exactInverseToInstalledRawBytes": true,
+      "qualifiedDLL": {
+        "target": "BepInEx/plugins/ByzantineBorderRiderActions/ByzantineBorderRiderActions.dll",
+        "sha256": "a5da64f1c87bb5ca1eb70499ac7b33c5983e98459543611dc638290897253b63",
+        "bytes": 76288,
+        "productionCompilerCommit": "f98b53eb0fa862dcfaeca90ea9ebfec1b37283ba",
+        "installedPreimageSHA256": "93b6dee9407cc620455a356cdd63db87b013f71722a46ac10046fbcb8ef88669",
+        "installedPreimageBytes": 78336
+      },
+      "actualEmittedBepInPluginAttribute": "[instance [mscorlib]System.Void [BepInEx]BepInEx.BepInPlugin::.ctor([mscorlib]System.String,[mscorlib]System.String,[mscorlib]System.String)([mscorlib]System.String \"ByzantineBorderRiderActions\", [mscorlib]System.String \"Border Rider approved action bank\", [mscorlib]System.String \"0.1.4\")]",
+      "actualInventory": {
+        "source": "owning5-fullyheld-c1-1/pg2-preparation-1/border/execution/output/INVENTORY.json",
+        "sha256": "fb390629589f89464b0f3071afa06a0f81fda2d5091d0d59d31060fa2fb4cb54",
+        "bytes": 1255238
+      }
+    }
+  ],
+  "sourcePolicyAndQualification": {
+    "FOUR_BINDING_STAGE_PROPOSAL.json": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/four-owner-metadata-semantics-1/FOUR_BINDING_STAGE_PROPOSAL.json",
+      "sha256": "fb47edd0d872c680d6ef094bb9d2126ffcb3cb295eb3f87d4517a0e1c0174dda",
+      "bytes": 15567
+    },
+    "STAGE_PROVENANCE.json": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/private-five-dll-four-info-stage-1/STAGE_PROVENANCE.json",
+      "sha256": "23b42377977964e604f757a06f624ca4725cd88be33d2d856b6f866e41ae1445",
+      "bytes": 22369
+    },
+    "private-five-dll-four-info-stage-1": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/private-five-dll-four-info-stage-1/RESULT.json",
+      "sha256": "583dcef4443f3942f3a1e5887bdf3285de70b7f71f64e4361ec330e384c9b199",
+      "bytes": 919
+    },
+    "ROOT_CURRENT_C1_POLICY_DECISION.json": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/ROOT_CURRENT_C1_POLICY_DECISION.json",
+      "sha256": "b2a8c98533f17c6a7116e5314c57cca23a5c393789619e3b9f2174093311695a",
+      "bytes": 24622
+    },
+    "CURRENT_TYPED_DATA_INDEPENDENT_REVIEW.json": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/CURRENT_TYPED_DATA_INDEPENDENT_REVIEW.json",
+      "sha256": "db76331e21bbec2f932ed644c9125e7946dfd627a6f5d0a12a7b923c08d81f4e",
+      "bytes": 13042
+    },
+    "candidate-release.json": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-actual-1/candidate-release.json",
+      "sha256": "750c36c88e91f0927b5368f1724fa2dd51f2dafc22d1158976e0fa17663b114b",
+      "bytes": 104225
+    },
+    "final-consumer-publication-recovery-1": {
+      "source": "_work/bc7-dds-20261012/owning5-fullyheld-c1-1/final-consumer-publication-recovery-1/RESULT.json",
+      "sha256": "9dfa04ee4a878f4245223553912f31b9e3247bfd57e1449bf8187c8057281b6a",
+      "bytes": 7690
+    },
+    "source-compiler-builds-c1-final-1.json": {
+      "source": "_work/bc7-dds-20261012/source-compiler-builds-c1-final-1.json",
+      "sha256": "c7b09a95a256e445435d8eca5fb847905913e80f3ebb1adf122747f68af0d91b",
+      "bytes": 88461
+    }
+  },
+  "policyLimits": [
+    "Current static source-policy acceptance is limited to the exact qualified C1 five-provider cohort. Raw ParityGate2 remains FAIL with 656 differences; no raw parity PASS is issued.",
+    "The final maintained consumer passed; its original dispatcher remains FAIL, with a separate DATA-only publication recovery.",
+    "Fixture reference pins include 168 terminal-only references per host; full fixture SDK/import/reference/runtime closure is not claimed.",
+    "The map is review DATA. Existing installers enforce new-files source/replaces hashes but do not consume this extra DLL/metadata pairing map. Root must verify every pair before admitting a future bundle.",
+    "No native/time-capability/coexistence, author rendering/gameplay, performance, SE3 approval or installation acceptance."
+  ],
+  "preservedSemantics": {
+    "noGUIDManifestAssetModeNetworkModeChange": true,
+    "BorderManifestOmittedEffective0": true,
+    "noHeraldryInfoAdded": true,
+    "otherFiveHistoricalMetadataProposalsNotAdopted": true
+  },
+  "deploymentHeld": true
+}
